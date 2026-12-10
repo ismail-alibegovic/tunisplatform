@@ -10,7 +10,7 @@ import { brandConfig } from "@/config/brand";
 
 export const metadata: Metadata = {
   title: `Frequently Asked Questions — ${brandConfig.name}`,
-  description: `Answers on booking, EUR pricing, Monastir & Sahel pickups, 2-day Sahara tours, Kuriat sea weather policies, and cancellations on ${brandConfig.name}.`,
+  description: `Answers on booking, seasonal availability, EUR pricing, Monastir & coastal hotel pickups, 2-day Sahara tours, and cancellations on ${brandConfig.name}.`,
   robots: { index: false, follow: false },
 };
 
@@ -25,17 +25,35 @@ const FAQ_GROUPS: FaqCategoryGroup[] = [
         question:
           "What is the difference between per-person, per-vehicle/per-group, and on-request pricing?",
         answer:
-          "Shared small-group excursions are priced per adult and per child (often with free infant entry under age 3). Private vehicles and whole-boat charters are priced at one flat rate per vehicle or per boat up to the listed capacity — adding extra passengers within that cap never multiplies the base price. Custom boutique itineraries marked 'On request' are quoted individually by our Tunisia operations desk.",
+          "Shared small-group excursions are priced per adult and per child (often with free entry for young children under the listed age). Private vehicles and whole-boat charters are priced at one flat rate up to the listed passenger capacity — adding travellers within that cap does not multiply the base price. Experiences marked 'Price on request' are quoted individually by the local operator.",
       },
       {
         question: "Why do prices vary slightly depending on my departure city?",
         answer:
-          "Transfer distance and road tolls differ across our six departure hubs. For example, reaching El Jem from Mahdia or Monastir takes under an hour, whereas departing from Hammamet or Tunis involves a longer A1 motorway transfer. Selecting your active departure hub updates prices automatically.",
+          "Transfer distance and motorway tolls differ across our six departure cities. For example, reaching El Jem from Mahdia or Monastir takes under an hour, whereas departing from Hammamet or Tunis involves a longer A1 motorway transfer. Selecting your departure city updates starting prices accordingly.",
       },
       {
         question: "Are real payments charged on this preview platform?",
         answer:
-          "No. This preview demonstrates the full booking, deposit (30%), full payment, and voucher generation workflow locally in your browser. No real payment card details are collected and no live charges are processed.",
+          "No. Tunaya is a preview platform prepared for local Tunisian operations. Booking, quote, and transfer forms save locally in your browser so you can test the full experience — no real payment is processed and no email or reservation is sent to the operator.",
+      },
+    ],
+  },
+  {
+    id: "seasons-availability",
+    title: "Seasons & Availability",
+    description:
+      "Summer coastal schedules, autumn-to-spring travel, and illustrative seasonal calendars.",
+    items: [
+      {
+        question: "Which excursions run in autumn, winter, and spring?",
+        answer:
+          "Cultural heritage tours (El Jem, Kairouan, Tunis, Carthage, Dougga), countryside hikes in Zaghouan, family parks, and 2-day Sahara journeys operate year-round and are especially comfortable during the milder temperatures of autumn, winter, and spring.",
+      },
+      {
+        question: "Are Kuriat Islands and sea trips available year-round?",
+        answer:
+          "Most coastal swimming and boat excursions — including Kuriat Islands yachts, catamarans, and shallow-water family boats — are modelled for the warm sailing season (generally April/May through October) and do not operate in winter. Seasonal calendars shown here are illustrative and subject to operator confirmation.",
       },
     ],
   },
@@ -43,17 +61,17 @@ const FAQ_GROUPS: FaqCategoryGroup[] = [
     id: "pickups-departures",
     title: "Pickups & Departures",
     description:
-      "Hotel, riad, marina, and cruise-port pickups across our six verified Tunisian hubs.",
+      "Hotel, riad, marina, and cruise-port pickups across our six Tunisian departure cities.",
     items: [
       {
-        question: "Which Tunisian cities do you operate pickups from?",
+        question: "Which Tunisian cities do excursions depart from?",
         answer:
-          "We operate scheduled pickups strictly from six hubs: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui.",
+          "Excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui.",
       },
       {
-        question: "When will I receive my exact hotel pickup time?",
+        question: "When is my exact hotel pickup time confirmed?",
         answer:
-          "Each excursion page displays an illustrative pickup window for your selected hub. In live operations, the final exact lobby pickup time is confirmed by SMS/WhatsApp 24 hours prior to departure based on your hotel location.",
+          "Each excursion lists an illustrative pickup window for your selected departure city. Exact lobby or meeting-gate pickup times are confirmed directly by the local operator before departure once your hotel location is finalized.",
       },
       {
         question:
@@ -67,23 +85,23 @@ const FAQ_GROUPS: FaqCategoryGroup[] = [
     id: "sahara-2-day",
     title: "Sahara 2-Day Tours",
     description:
-      "Practical guidance for our 2-day / 1-night desert expeditions across Matmata, Douz, Ksar Ghilane, and Tozeur.",
+      "Practical guidance for 2-day / 1-night desert routes across Matmata, Douz, Ksar Ghilane, and Tozeur.",
     items: [
       {
-        question: "Why are Sahara itineraries strictly 2 days / 1 night?",
+        question: "Why are Sahara itineraries 2 days / 1 night?",
         answer:
-          "From Tunisia's Sahel and northern coast, reaching Matmata, Douz, or Tozeur takes roughly 4.5 to 6 hours each way. A 2-day / 1-night rhythm lets you experience El Jem, troglodyte homes, sunset dunes, Chott El Jerid, and mountain oases comfortably without exhausting single-day turnaround drives.",
+          "From Tunisia's Sahel and northern coast, reaching Matmata, Douz, or Tozeur takes roughly 4.5 to 6 hours each way. A 2-day / 1-night rhythm lets you experience El Jem, troglodyte homes, sunset dunes, Chott El Jerid, and mountain oases comfortably without exhausting single-day drives.",
       },
       {
         question: "What should I pack for an overnight Sahara camp or hotel?",
         answer:
-          "Bring an overnight small daypack (main luggage can stay at your coastal hotel or fit in the 4x4/coach hold), a warm layer for desert evenings between October and April, sun protection, closed walking shoes, and swimwear if visiting Ksar Ghilane's thermal spring.",
+          "Bring an overnight daypack (main luggage can stay at your coastal hotel or fit in the vehicle hold), a warm layer for desert evenings between October and April, sun protection, closed walking shoes, and swimwear if visiting Ksar Ghilane's thermal spring.",
       },
       {
         question:
           "Can I book another excursion on the day after my 2-day Sahara departure?",
         answer:
-          "No — a 2-day Sahara tour returns to the coast on the evening of Day 2 (typically 18:30–20:00). Our Custom Trip Builder automatically flags any Day 2 overlap if you try to schedule another tour on the return day.",
+          "No — a 2-day Sahara tour returns to the coast on the evening of Day 2. Build Your Trip automatically reserves both Day 1 and Day 2 and alerts you if another excursion overlaps.",
       },
     ],
   },
@@ -91,18 +109,13 @@ const FAQ_GROUPS: FaqCategoryGroup[] = [
     id: "boat-weather",
     title: "Boat & Weather",
     description:
-      "Kuriat Islands sailings, Port El Kantaoui catamarans, and Mediterranean sea conditions.",
+      "Kuriat Islands sailings, Port El Kantaoui catamarans, and sea conditions.",
     items: [
       {
         question:
-          "What happens if coastal wind or swell cancels a Kuriat Islands or catamaran sailing?",
+          "What happens if coastal wind or swell affects a boat trip?",
         answer:
-          "Safety and sea comfort come first. If Tunisian maritime authorities or our skippers determine sea conditions are unsuitable, we offer a priority transfer to the next calm sailing day or a full refund of your maritime booking.",
-      },
-      {
-        question: "Are the Kuriat Islands accessible year-round?",
-        answer:
-          "Kuriat Islands boat schedules operate primarily from May through October when water temperatures and sea state allow smooth anchorage off Grande and Petite Kuriat. During loggerhead sea-turtle nesting season, guests follow reserve conservation boundaries.",
+          "Marine departures depend on safe sea and wind conditions as assessed by Tunisian maritime authorities and local skippers. Reschedule or refund options for weather cancellations are confirmed by the operator when booking.",
       },
     ],
   },
@@ -110,18 +123,18 @@ const FAQ_GROUPS: FaqCategoryGroup[] = [
     id: "cancellations",
     title: "Cancellations & Changes",
     description:
-      "Demo cancellation reference guidelines and how to request modifications.",
+      "Illustrative cancellation guidelines awaiting final operator confirmation.",
     items: [
       {
         question:
-          "Can I cancel or reschedule a booking in this demonstration platform?",
+          "Can I test cancelling or rescheduling a booking in this preview?",
         answer:
-          "Yes — open Manage My Bookings (/booking/manage) using your booking reference (or one of the pre-seeded demo references) to view your voucher and submit a simulated cancellation or reschedule request.",
+          "Yes — open My Bookings (/booking/manage) using your saved preview reference to inspect your demo voucher and try the simulated reschedule or cancellation request flow.",
       },
       {
-        question: "What are the standard notice windows for free cancellation?",
+        question: "What are the reference notice windows for cancellation?",
         answer:
-          "Under our demo reference guidelines, shared day excursions typically allow free cancellation up to 24 hours before departure, while 2-day Sahara tours and private yacht/vehicle charters require 48–72 hours notice. Final commercial terms are subject to operator confirmation; see our Terms page for full details.",
+          "The Terms page outlines illustrative reference windows (24 hours for shared day tours, 48 hours for 2-day Sahara routes, and 72 hours for private charters). Final cancellation and refund terms will be confirmed directly by the local operator.",
       },
     ],
   },
@@ -139,9 +152,9 @@ export default function FaqPage() {
                 Frequently Asked Questions
               </h1>
               <p className="mt-3 max-w-[65ch] text-base sm:text-lg text-charcoal/80 leading-[1.65]">
-                Clear practical answers covering booking &amp; EUR pricing,
-                Monastir and coastal hotel pickups, 2-day Sahara logistics, boat
-                weather policies, and cancellations.
+                Practical answers covering booking and pricing, seasonal
+                schedules, hotel pickup areas across six departure cities, 2-day
+                Sahara trips, and preview policies.
               </p>
             </div>
             <Link
@@ -152,7 +165,7 @@ export default function FaqPage() {
                 className: "min-h-[44px] w-full sm:w-auto lg:shrink-0",
               })}
             >
-              Ask Concierge Directly
+              Send an Inquiry
             </Link>
           </div>
         </div>

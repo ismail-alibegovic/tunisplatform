@@ -714,7 +714,7 @@ export function CheckoutFlow({
             </h2>
             <p className="mt-1 text-sm text-slate">
               Select any preset to populate your booking draft with the next
-              valid departure date and inspect live pricing rules.
+              valid departure date and inspect illustrative pricing rules.
             </p>
           </div>
 
@@ -808,7 +808,7 @@ export function CheckoutFlow({
             <dt>
               Free child allowance (under {variant.priceRule.freeUnderAge} yrs)
             </dt>
-            <dd className="font-mono shrink-0">{pricing.freeChildren} × €0</dd>
+            <dd className="font-mono shrink-0">{pricing.freeChildren} free</dd>
           </div>
         )}
 
@@ -886,21 +886,22 @@ export function CheckoutFlow({
       <div className="border-t border-sand pt-3 text-xs text-slate space-y-1.5">
         <p className="flex items-center gap-1.5 text-charcoal font-medium">
           <Users className="h-3.5 w-3.5 text-mediterranean shrink-0" strokeWidth={1.75} />
-          {departureOption.availability.instantConfirmation &&
-          !pricing.isOnRequest
-            ? "Instant demo confirmation"
-            : "Operator confirmation request"}
+          {pricing.isOnRequest
+            ? "Demo quote request (on request)"
+            : departureOption.availability.instantConfirmation
+              ? "Demo confirmation preview"
+              : "Demo confirmation request"}
         </p>
         <p className="flex items-start gap-1.5 leading-relaxed">
           <Info className="h-3.5 w-3.5 text-mediterranean shrink-0 mt-0.5" strokeWidth={1.75} />
           <span>
-            Demo simulation only. No real card numbers or external payments are
-            processed.
+            Demo reservation saved only in this browser — no payment is charged
+            and no booking or email is sent to the operator.
           </span>
         </p>
         <p className="flex items-center gap-1.5 text-olive">
           <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          Free demo voucher download & lookup included.
+          Printable demo voucher preview included.
         </p>
       </div>
     </>
@@ -1016,7 +1017,11 @@ export function CheckoutFlow({
                       <Badge tone="linen">
                         {categoryMeta?.shortName ?? tour.category}
                       </Badge>
-                      <VerificationBadge status={tour.verificationStatus} compact />
+                      <VerificationBadge
+                        confirmationStatus={tour.confirmationStatus}
+                        status={tour.verificationStatus}
+                        compact
+                      />
                     </div>
                     <h2
                       id="step1-heading"
@@ -1169,12 +1174,16 @@ export function CheckoutFlow({
                         rule.basis === "on-request"
                           ? "Price on request"
                           : rule.basis === "per-person"
-                            ? `${formatPrice(rule.adultPrice, rule.currency)} / adult`
-                            : `${formatPrice(rule.flatPrice, rule.currency)} ${
-                                rule.basis === "per-vehicle"
-                                  ? "per vehicle"
-                                  : "per group"
-                              }`;
+                            ? rule.adultPrice && rule.adultPrice > 0
+                              ? `${formatPrice(rule.adultPrice, rule.currency)} / adult`
+                              : "Price on request"
+                            : rule.flatPrice && rule.flatPrice > 0
+                              ? `${formatPrice(rule.flatPrice, rule.currency)} ${
+                                  rule.basis === "per-vehicle"
+                                    ? "per vehicle (flat)"
+                                    : "per group (flat)"
+                                }`
+                              : "Price on request";
                       return (
                         <button
                           key={v.id}
@@ -1220,10 +1229,19 @@ export function CheckoutFlow({
                       {variant.priceRule.minParticipants}–
                       {variant.priceRule.maxParticipants} allowed)
                     </span>
-                    {variant.priceRule.freeUnderAge !== undefined && (
-                      <span className="text-xs text-olive font-medium">
-                        Children under {variant.priceRule.freeUnderAge} travel
-                        free
+                    {variant.priceRule.freeUnderAge !== undefined &&
+                      pricing.basis === "per-person" && (
+                        <span className="text-xs text-olive font-medium">
+                          Children under {variant.priceRule.freeUnderAge} travel
+                          free
+                        </span>
+                      )}
+                    {(pricing.basis === "per-vehicle" ||
+                      pricing.basis === "per-group") && (
+                      <span className="text-xs text-mediterranean font-medium">
+                        Flat{" "}
+                        {pricing.basis === "per-vehicle" ? "vehicle" : "group"}{" "}
+                        rate — does not multiply per guest
                       </span>
                     )}
                   </div>
@@ -1734,7 +1752,7 @@ export function CheckoutFlow({
                       inputMode="tel"
                       autoComplete="tel"
                       enterKeyHint="next"
-                      placeholder="For driver pickup ping on tour morning"
+                      placeholder="Optional (demo only — no WhatsApp messages sent)"
                       {...register("whatsapp")}
                       className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal"
                     />
@@ -1979,12 +1997,21 @@ export function CheckoutFlow({
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt>Departure</dt>
-                        <dd className="text-charcoal">
-                          {hubMeta?.name ?? departureOption.cityName} ·{" "}
-                          <span className="font-mono">
-                            {departureOption.schedule.departureTime}
-                          </span>
+                        <dt>Departure City</dt>
+                        <dd className="text-charcoal text-right">
+                          {hubMeta?.name ?? departureOption.cityName}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-2">
+                        <dt>Schedule</dt>
+                        <dd className="font-mono text-charcoal text-right">
+                          {departureOption.schedule.departureTime} –{" "}
+                          {departureOption.schedule.returnTime} (
+                          {formatDuration(
+                            departureOption.schedule.durationHours,
+                            departureOption.schedule.durationDays,
+                          )}
+                          )
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
@@ -2080,13 +2107,14 @@ export function CheckoutFlow({
                       className="rounded-[3px] border border-mediterranean/40 bg-mediterranean/10 p-4 text-xs text-charcoal space-y-1.5"
                     >
                       <p className="font-semibold text-mediterranean">
-                        Quote & Operator Confirmation Request (No Card Charge)
+                        Quote Request Preview (No Payment Charged)
                       </p>
                       <p className="leading-relaxed">
-                        Because this private tier is priced on request, submitting
-                        will create an official demo confirmation request with
+                        Because this option is priced on request, submitting
+                        will save a demo quote request in this browser with
                         reference <span className="font-mono">TNY-2026-...</span>{" "}
-                        directly without any simulated card charge.
+                        — no payment is charged and no booking or email is sent
+                        to the operator.
                       </p>
                     </div>
                   ) : (
@@ -2106,7 +2134,7 @@ export function CheckoutFlow({
                               Full Payment (100%)
                             </p>
                             <p className="mt-0.5 text-xs text-slate">
-                              Simulated full settlement today
+                              Preview full amount (no real charge)
                             </p>
                           </div>
                           <input
@@ -2142,7 +2170,7 @@ export function CheckoutFlow({
                                 Deposit ({variant.priceRule.depositPercentage}%)
                               </p>
                               <p className="mt-0.5 text-xs text-slate">
-                                Pay balance locally or before tour
+                                Preview deposit split (no real charge)
                               </p>
                             </div>
                             <input
@@ -2189,7 +2217,7 @@ export function CheckoutFlow({
                               Pay Later / Request
                             </p>
                             <p className="mt-0.5 text-xs text-slate">
-                              Hold space & settle upon confirmation
+                              Preview pay-later flow (no seat reserved)
                             </p>
                           </div>
                           <input
@@ -2220,20 +2248,20 @@ export function CheckoutFlow({
                       strokeWidth={1.75}
                     />
                     <h3 className="text-sm font-semibold text-charcoal">
-                      Cancellation & Operational Conditions
+                      Cancellation & Pickup Conditions (Illustrative)
                     </h3>
                   </div>
                   <p className="text-xs text-slate leading-relaxed">
                     {tour.cancellationPolicy}
                   </p>
                   <p className="text-xs text-slate leading-relaxed">
-                    Pickup window:{" "}
+                    Illustrative pickup window:{" "}
                     <span className="font-mono text-charcoal">
                       {selectedPickupLocation?.pickupWindow ??
                         departureOption.schedule.departureTime}
                     </span>
-                    . Please be ready at your hotel reception 10 minutes prior to
-                    the scheduled window.
+                    . Final pickup time and cancellation terms are confirmed by
+                    the local operator.
                   </p>
                   <p className="text-[11px] text-slate border-t border-sand/70 pt-2">
                     {brandConfig.demoDisclaimer}
@@ -2259,15 +2287,16 @@ export function CheckoutFlow({
                       className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
                     />
                     <span className="text-xs sm:text-xs text-charcoal leading-relaxed">
-                      I acknowledge the demo cancellation conditions,{" "}
+                      I acknowledge the illustrative cancellation conditions and{" "}
                       <Link
                         href="/terms"
                         className="font-semibold text-mediterranean underline underline-offset-2 hover:text-terracotta"
                       >
                         Booking Terms & Conditions
                       </Link>
-                      , and understand that this is a demonstration reservation
-                      with no real financial charge.
+                      , and understand that this demo reservation is saved only
+                      in this browser — no payment will be charged and no
+                      booking or email will be sent to the operator.
                     </span>
                   </label>
                   {termsError && (
@@ -2313,8 +2342,8 @@ export function CheckoutFlow({
                   >
                     {pricing.isOnRequest
                       ? isSubmitting
-                        ? "Submitting Request..."
-                        : "Submit Confirmation Request"
+                        ? "Saving Demo Quote Request..."
+                        : "Submit Demo Quote Request"
                       : "Proceed to Simulated Payment"}
                     <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   </Button>

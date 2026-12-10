@@ -54,14 +54,14 @@ export function Header() {
   const [openDrawerPath, setOpenDrawerPath] = useState<string | null>(null);
   const [drawerEntered, setDrawerEntered] = useState(false);
 
-  const hubMenuRef = useRef<HTMLDivElement>(null);
+  const cityMenuRef = useRef<HTMLDivElement>(null);
   const drawerPanelRef = useRef<HTMLDivElement>(null);
   const drawerCloseRef = useRef<HTMLButtonElement>(null);
 
-  const isHubMenuOpen = openMenuPath === pathname;
+  const isCityMenuOpen = openMenuPath === pathname;
   const isDrawerOpen = openDrawerPath === pathname;
 
-  const setIsHubMenuOpen = (
+  const setIsCityMenuOpen = (
     next: boolean | ((prev: boolean) => boolean),
   ) => {
     setOpenMenuPath((prev) => {
@@ -83,7 +83,7 @@ export function Header() {
     });
   };
 
-  const activeHub =
+  const activeCity =
     getDepartureHubMeta(preferredDepartureCity) ?? DEPARTURE_HUBS[0];
   const savedCount = isHydrated
     ? savedTourSlugs.length + savedCollectionSlugs.length
@@ -107,12 +107,12 @@ export function Header() {
   }, [isDrawerOpen]);
 
   useEffect(() => {
-    if (!isHubMenuOpen) return;
+    if (!isCityMenuOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
       if (
-        hubMenuRef.current &&
-        !hubMenuRef.current.contains(event.target as Node)
+        cityMenuRef.current &&
+        !cityMenuRef.current.contains(event.target as Node)
       ) {
         setOpenMenuPath(null);
       }
@@ -130,7 +130,7 @@ export function Header() {
       document.removeEventListener("mousedown", handleClickOutside);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isHubMenuOpen]);
+  }, [isCityMenuOpen]);
 
   return (
     <>
@@ -184,14 +184,14 @@ export function Header() {
 
         {/* Utility Controls */}
         <div className="flex items-center gap-2 xl:gap-2.5 shrink-0">
-          {/* Departure Hub Quick Switcher (sm+ / desktop; mobile uses drawer) */}
-          <div className="relative hidden sm:block" ref={hubMenuRef}>
+          {/* Departure City Quick Switcher (sm+ / desktop; mobile uses drawer) */}
+          <div className="relative hidden sm:block" ref={cityMenuRef}>
             <button
               type="button"
-              onClick={() => setIsHubMenuOpen((open) => !open)}
-              aria-expanded={isHubMenuOpen}
+              onClick={() => setIsCityMenuOpen((open) => !open)}
+              aria-expanded={isCityMenuOpen}
               aria-haspopup="menu"
-              aria-label={`Active departure hub: ${activeHub.name}. Switch departure city.`}
+              aria-label={`Active departure city: ${activeCity.name}. Switch departure city.`}
               className="inline-flex min-h-11 lg:min-h-0 items-center gap-1.5 rounded-[3px] border border-sand bg-linen/70 px-2.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:bg-linen cursor-pointer"
             >
               <MapPin
@@ -202,43 +202,43 @@ export function Header() {
                 From
               </span>
               <span className="font-semibold text-charcoal max-w-[84px] xl:max-w-[100px] truncate">
-                {activeHub.name}
+                {activeCity.name}
               </span>
               <ChevronDown
                 className={cn(
                   "h-3.5 w-3.5 text-slate transition-transform shrink-0",
-                  isHubMenuOpen && "rotate-180",
+                  isCityMenuOpen && "rotate-180",
                 )}
                 strokeWidth={1.75}
               />
             </button>
 
-            {isHubMenuOpen && (
+            {isCityMenuOpen && (
               <div
                 role="menu"
-                aria-label="Select departure hub"
+                aria-label="Select departure city"
                 className="absolute right-0 mt-2 w-72 rounded-[4px] border border-sand bg-ivory p-2 shadow-sm"
               >
                 <div className="border-b border-sand px-2.5 pb-2 pt-1">
                   <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
-                    Preferred Departure Hub
+                    Preferred Departure City
                   </p>
                   <p className="mt-0.5 text-xs text-slate">
                     Updates starting prices and pickup schedules across tours.
                   </p>
                 </div>
                 <div className="mt-1.5 space-y-0.5">
-                  {DEPARTURE_HUBS.map((hub) => {
-                    const selected = hub.slug === activeHub.slug;
+                  {DEPARTURE_HUBS.map((city) => {
+                    const selected = city.slug === activeCity.slug;
                     return (
                       <button
-                        key={hub.slug}
+                        key={city.slug}
                         type="button"
                         role="menuitemradio"
                         aria-checked={selected}
                         onClick={() => {
-                          setPreferredDepartureCity(hub.slug);
-                          setIsHubMenuOpen(false);
+                          setPreferredDepartureCity(city.slug);
+                          setIsCityMenuOpen(false);
                         }}
                         className={cn(
                           "flex w-full items-center justify-between rounded-[3px] px-2.5 py-2 text-left text-xs transition-colors cursor-pointer",
@@ -248,9 +248,9 @@ export function Header() {
                         )}
                       >
                         <span>
-                          <span className="block">{hub.name}</span>
+                          <span className="block">{city.name}</span>
                           <span className="block text-[11px] font-normal text-slate">
-                            {hub.regionLabel}
+                            {city.regionLabel}
                           </span>
                         </span>
                         {selected && (
@@ -265,11 +265,11 @@ export function Header() {
                 </div>
                 <div className="mt-2 border-t border-sand pt-2 px-2.5 pb-1">
                   <Link
-                    href={`/destinations/${activeHub.slug}`}
-                    onClick={() => setIsHubMenuOpen(false)}
+                    href={`/destinations/${activeCity.slug}`}
+                    onClick={() => setIsCityMenuOpen(false)}
                     className="text-xs font-semibold text-mediterranean hover:text-terracotta"
                   >
-                    View {activeHub.name} hub guide →
+                    Tours from {activeCity.name} →
                   </Link>
                 </div>
               </div>
@@ -385,9 +385,9 @@ export function Header() {
 
             {/* Scrollable Editorial Body */}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
-              {/* Departure Hub Switcher */}
+              {/* Departure City Switcher */}
               <section
-                aria-label="Preferred departure hub"
+                aria-label="Preferred departure city"
                 className="rounded-[4px] border border-sand bg-linen/70 p-3.5"
               >
                 <div className="flex items-center justify-between gap-2">
@@ -396,21 +396,21 @@ export function Header() {
                       className="h-3.5 w-3.5 text-mediterranean"
                       strokeWidth={1.75}
                     />
-                    Departing From
+                    Departure City
                   </p>
                   <span className="text-xs font-semibold text-charcoal">
-                    {activeHub.name}
+                    {activeCity.name}
                   </span>
                 </div>
                 <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-                  {DEPARTURE_HUBS.map((hub) => {
-                    const selected = hub.slug === activeHub.slug;
+                  {DEPARTURE_HUBS.map((city) => {
+                    const selected = city.slug === activeCity.slug;
                     return (
                       <button
-                        key={hub.slug}
+                        key={city.slug}
                         type="button"
                         aria-pressed={selected}
-                        onClick={() => setPreferredDepartureCity(hub.slug)}
+                        onClick={() => setPreferredDepartureCity(city.slug)}
                         className={cn(
                           "flex min-h-11 items-center justify-between gap-1.5 rounded-[3px] border px-2.5 py-2 text-left text-xs transition-colors cursor-pointer",
                           selected
@@ -418,7 +418,7 @@ export function Header() {
                             : "border-sand/80 bg-ivory/65 text-slate hover:text-charcoal",
                         )}
                       >
-                        <span className="truncate">{hub.name}</span>
+                        <span className="truncate">{city.name}</span>
                         {selected && (
                           <Check
                             className="h-3.5 w-3.5 shrink-0 text-terracotta"
@@ -473,26 +473,26 @@ export function Header() {
                   </ul>
                 </div>
 
-                {/* Destinations — 6 Hubs with Monastir First */}
+                {/* Destinations — 6 Departure Cities with Monastir First */}
                 <div>
                   <div className="flex items-center justify-between px-1 mb-2">
                     <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate">
-                      Destinations
+                      Departure Cities
                     </p>
                     <Link
                       href="/destinations"
                       onClick={() => setIsDrawerOpen(false)}
                       className="inline-flex min-h-11 items-center text-xs font-semibold text-mediterranean hover:text-terracotta"
                     >
-                      All hubs →
+                      All cities →
                     </Link>
                   </div>
                   <ul className="grid grid-cols-2 gap-2">
-                    {DEPARTURE_HUBS.map((hub) => {
-                      const href = `/destinations/${hub.slug}`;
+                    {DEPARTURE_HUBS.map((city) => {
+                      const href = `/destinations/${city.slug}`;
                       const isActive = pathname === href;
                       return (
-                        <li key={hub.slug}>
+                        <li key={city.slug}>
                           <Link
                             href={href}
                             onClick={() => setIsDrawerOpen(false)}
@@ -504,11 +504,11 @@ export function Header() {
                             )}
                           >
                             <span className="text-sm font-medium leading-tight">
-                              {hub.name}
+                              {city.name}
                             </span>
-                            {hub.isPrimary && (
+                            {city.isPrimary && (
                               <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-terracotta">
-                                Primary hub
+                                Primary city
                               </span>
                             )}
                           </Link>

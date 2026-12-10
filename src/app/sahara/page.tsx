@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Compass, MapPin, SunMedium } from "lucide-react";
+import {
+  ArrowRight,
+  Clock,
+  Compass,
+  MapPin,
+  Sun,
+  SunMedium,
+} from "lucide-react";
 import { SaharaRouteOverview } from "@/components/sahara/SaharaRouteOverview";
 import { TourCard } from "@/components/tours/TourCard";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import { brandConfig } from "@/config/brand";
 import { DEPARTURE_HUBS } from "@/config/navigation";
+import { getSeasonShortLabel } from "@/lib/availability";
 import { getServerCatalogService } from "@/lib/services/catalogServer";
+import { SEASONS } from "@/types/domain";
 
 export const metadata: Metadata = {
   title: "2-Day Sahara Desert Experiences from Coastal Tunisia",
-  description: `Compare ${brandConfig.name}'s strictly <= 2-day Sahara crossings across Matmata, Douz, Ksar Ghilane, Chott El Jerid, and Chebika—departing from Monastir, Sousse, Mahdia, Hammamet, Tunis, and Port El Kantaoui.`,
+  description: `Compare ${brandConfig.name}'s 2-day / 1-night Sahara crossings across Matmata, Douz, Ksar Ghilane, Chott El Jerid, and Chebika — departing from Monastir, Sousse, Mahdia, Hammamet, Tunis, and Port El Kantaoui.`,
   robots: {
     index: false,
     follow: false,
@@ -55,8 +64,10 @@ const SAHARA_LANDMARKS_COMPARISON = [
     subtitle: "Tunisia's Vast Desert Salt Lake",
     image: "/images/destinations/chott-el-jerid-horizon.webp",
     alt: "Mineral crust and wide salt-pan horizon across Chott El Jerid at sunrise",
-    terrain: "5,000 km² crystalline endorheic salt flat between Kebili & Tozeur",
-    highlight: "Dawn sunrise mirages & crystalline mineral flats en route to Chebika",
+    terrain:
+      "5,000 km² crystalline endorheic salt flat between Kebili & Tozeur",
+    highlight:
+      "Dawn sunrise mirages & crystalline mineral flats en route to Chebika",
     bestFor: "Day 2 dawn photography linking dunes to Atlas mountain oases",
     routes: "Sahara Express, Star Wars & Oases, Private Starlight Camp",
   },
@@ -71,19 +82,19 @@ export default async function SaharaPage() {
     (t) => t.category === "sahara-desert" && t.durationDays <= 2,
   );
 
-  // Build dynamic pickup coverage per authorized hub
-  const hubCoverage = DEPARTURE_HUBS.map((hub) => {
+  // Build dynamic pickup coverage per supported departure city
+  const cityCoverage = DEPARTURE_HUBS.map((city) => {
     const matching = saharaTours
       .map((tour) => {
         const option = tour.departureOptions.find(
-          (opt) => opt.citySlug === hub.slug && opt.isAvailable,
+          (opt) => opt.citySlug === city.slug && opt.isAvailable,
         );
         return option ? { tour, option } : null;
       })
       .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 
     return {
-      hub,
+      city,
       matching,
     };
   });
@@ -110,9 +121,12 @@ export default async function SaharaPage() {
         <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-[2px] border border-terracotta/60 bg-terracotta/25 px-3 py-1">
-              <SunMedium className="h-3.5 w-3.5 shrink-0 text-sand" strokeWidth={1.75} />
+              <SunMedium
+                className="h-3.5 w-3.5 shrink-0 text-sand"
+                strokeWidth={1.75}
+              />
               <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-sand">
-                Strictly &lt;= 2 Days / 1 Night · Coastal Resort Compatible
+                2 Days / 1 Night · Designed Around Your Coastal Stay
               </span>
             </div>
 
@@ -122,8 +136,8 @@ export default async function SaharaPage() {
 
             <p className="mt-3 sm:mt-4 text-[15px] sm:text-lg text-ivory/85 leading-relaxed">
               Experience southern Tunisia&apos;s troglodyte hills, salt flats,
-              thermal oasis springs, and Grand Erg dunes in one overnight loop—and
-              be back at your coastal hotel by the second evening.
+              thermal oasis springs, and Grand Erg dunes in one overnight loop —
+              and return to your coastal hotel by the second evening.
             </p>
 
             <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -142,7 +156,63 @@ export default async function SaharaPage() {
                 href="/build-your-trip?collection=into-the-sahara"
                 className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[3px] border border-sand/50 bg-charcoal/60 px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
               >
-                <span>Pair With Coastal Tours in Trip Builder</span>
+                <span>Pair With Coastal Excursions</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seasonal Guidance Strip */}
+      <section className="border-b border-sand bg-linen py-6 sm:py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-terracotta">
+                <Sun className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                <span>Best Seasons for the Sahara</span>
+              </p>
+              <p className="mt-1.5 text-sm text-charcoal/85 leading-relaxed">
+                Sahara crossings are especially recommended in{" "}
+                <strong className="font-semibold text-charcoal">
+                  autumn, winter, and spring
+                </strong>{" "}
+                for comfortable daytime dune temperatures and clear starlit
+                nights. Summer departures run with early-morning pacing.
+              </p>
+              <p className="mt-1 text-xs text-slate">
+                Illustrative seasonal availability — subject to operator
+                confirmation.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {SEASONS.map((s) => {
+                const isPeakDesert = s !== "summer";
+                return (
+                  <Link
+                    key={s}
+                    href={`/tours?category=sahara-desert&season=${s}`}
+                    className={buttonVariants({
+                      variant: isPeakDesert ? "secondary" : "outline",
+                      size: "sm",
+                      className: "min-h-[44px] sm:min-h-0",
+                    })}
+                  >
+                    {getSeasonShortLabel(s)}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/collections/tunisia-beyond-summer"
+                className={buttonVariants({
+                  variant: "editorial",
+                  size: "sm",
+                  className: "min-h-[44px] sm:min-h-0",
+                })}
+              >
+                <span>Tunisia Beyond Summer</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
               </Link>
             </div>
           </div>
@@ -155,7 +225,7 @@ export default async function SaharaPage() {
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
-                Four Focused Overnight Formats
+                Four Focused Overnight Routes
               </p>
               <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Choose your 2-day Sahara itinerary
@@ -187,18 +257,17 @@ export default async function SaharaPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
-              Landscape & Stop Comparison
+              Landscape &amp; Stop Comparison
             </p>
             <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
               Matmata vs Douz vs Ksar Ghilane vs Chott El Jerid
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-slate leading-relaxed">
-              Each southern region offers distinct geology and overnight atmosphere.
-              Compare them side by side before picking your route.
+              Each southern region offers distinct geology and overnight
+              atmosphere. Compare them side by side before picking your route.
             </p>
           </div>
 
-          {/* Visual 4-Card Comparison — horizontal scroll-snap on mobile with visible peek */}
           <div className="mt-6 sm:mt-8 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
             {SAHARA_LANDMARKS_COMPARISON.map((place) => (
               <article
@@ -227,7 +296,9 @@ export default async function SaharaPage() {
                         <dt className="font-mono uppercase tracking-[0.06em] text-slate">
                           Terrain
                         </dt>
-                        <dd className="mt-0.5 text-charcoal/85">{place.terrain}</dd>
+                        <dd className="mt-0.5 text-charcoal/85">
+                          {place.terrain}
+                        </dd>
                       </div>
                       <div>
                         <dt className="font-mono uppercase tracking-[0.06em] text-slate">
@@ -241,12 +312,15 @@ export default async function SaharaPage() {
                         <dt className="font-mono uppercase tracking-[0.06em] text-slate">
                           Best For
                         </dt>
-                        <dd className="mt-0.5 text-charcoal/85">{place.bestFor}</dd>
+                        <dd className="mt-0.5 text-charcoal/85">
+                          {place.bestFor}
+                        </dd>
                       </div>
                     </dl>
                   </div>
                   <div className="mt-4 border-t border-sand pt-3 text-[11px] text-mediterranean">
-                    Included on: <strong className="font-medium">{place.routes}</strong>
+                    Included on:{" "}
+                    <strong className="font-medium">{place.routes}</strong>
                   </div>
                 </div>
               </article>
@@ -260,14 +334,14 @@ export default async function SaharaPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-6 sm:mb-8 max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
-              Interactive Route Map & Checkpoints
+              Interactive Route Map &amp; Stops
             </p>
             <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-              Compare Day 1 & Day 2 checkpoints on the map
+              Compare Day 1 &amp; Day 2 stops on the map
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate leading-relaxed">
-              Select any 2-day Sahara itinerary below to inspect its coastal
-              departure, overnight desert stop, and return loop.
+              Select any 2-day Sahara itinerary below to inspect its departure
+              city, overnight desert stop, and return route.
             </p>
           </div>
 
@@ -275,26 +349,26 @@ export default async function SaharaPage() {
         </div>
       </section>
 
-      {/* Pickup Coverage Across All 6 Hubs */}
+      {/* Pickup Coverage Across All 6 Departure Cities */}
       <section className="border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
-              Coastal & Capital Pickup Network
+              Departure Cities &amp; Schedules
             </p>
             <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-              Sahara departure coverage by hub
+              Sahara departures by departure city
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate leading-relaxed">
-              Every 2-day desert itinerary states its exact early-morning departure
-              window and return schedule for your coastal or capital base.
+              Every 2-day desert itinerary lists its morning departure time and
+              next-evening return window for your departure city.
             </p>
           </div>
 
           <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {hubCoverage.map(({ hub, matching }) => (
+            {cityCoverage.map(({ city, matching }) => (
               <div
-                key={hub.slug}
+                key={city.slug}
                 className="flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-4 sm:p-5"
               >
                 <div>
@@ -304,9 +378,9 @@ export default async function SaharaPage() {
                         className="h-4 w-4 text-terracotta"
                         strokeWidth={1.75}
                       />
-                      {hub.name}
+                      {city.name}
                     </span>
-                    <Badge tone={hub.isPrimary ? "terracotta" : "linen"}>
+                    <Badge tone={city.isPrimary ? "terracotta" : "linen"}>
                       {matching.length} route{matching.length === 1 ? "" : "s"}
                     </Badge>
                   </div>
@@ -323,10 +397,13 @@ export default async function SaharaPage() {
                               {tour.title}
                             </span>
                             <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-slate">
-                              <Clock className="h-3 w-3 shrink-0 text-mediterranean" strokeWidth={1.75} />
+                              <Clock
+                                className="h-3 w-3 shrink-0 text-mediterranean"
+                                strokeWidth={1.75}
+                              />
                               <span>
-                                Departs {option.schedule.departureTime} · Returns{" "}
-                                {option.schedule.returnTime}
+                                Departs {option.schedule.departureTime} ·
+                                Returns {option.schedule.returnTime}
                               </span>
                             </div>
                           </Link>
@@ -335,21 +412,21 @@ export default async function SaharaPage() {
                     </ul>
                   ) : (
                     <p className="mt-4 text-xs text-slate leading-relaxed">
-                      Guests based in {hub.name} can request a custom private 4x4
-                      Sahara transfer via Build Your Trip.
+                      Guests based in {city.name} can request a custom private
+                      4x4 Sahara departure via Build Your Trip.
                     </p>
                   )}
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <Link
-                    href={`/destinations/${hub.slug}`}
+                    href={`/destinations/${city.slug}`}
                     className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-mediterranean hover:text-terracotta"
                   >
-                    {hub.name} pickup zones →
+                    Tours from {city.name} →
                   </Link>
                   <Link
-                    href={`/tours?city=${hub.slug}&category=sahara-desert`}
+                    href={`/tours?city=${city.slug}&category=sahara-desert`}
                     className="inline-flex min-h-[44px] sm:min-h-0 items-center text-slate hover:text-charcoal"
                   >
                     Filter Sahara
@@ -367,16 +444,19 @@ export default async function SaharaPage() {
           <div className="flex flex-col gap-6 rounded-[4px] border border-sand bg-charcoal p-5 text-ivory sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-sand">
-                <Compass className="h-3.5 w-3.5 shrink-0 text-terracotta" strokeWidth={1.75} />
-                <span>Combine Sahara + Coast Without Conflicts</span>
+                <Compass
+                  className="h-3.5 w-3.5 shrink-0 text-terracotta"
+                  strokeWidth={1.75}
+                />
+                <span>Plan Sahara &amp; Coastal Days Together</span>
               </div>
               <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-medium text-ivory text-balance">
                 Planning a 2-day Sahara trip alongside coastal excursions?
               </h2>
               <p className="mt-2 text-sm text-ivory/80 leading-relaxed">
-                Our Build Your Trip planner automatically blocks Day 2 return dates
-                so you never accidentally book a morning boat or El Jem trip while
-                still returning from the desert.
+                Use Build Your Trip to arrange your coastal day trips and 2-day
+                Sahara crossing on your holiday dates, with schedule checks that
+                flag Day 2 return overlaps and seasonal availability.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 shrink-0">
@@ -395,7 +475,7 @@ export default async function SaharaPage() {
                 href="/tours"
                 className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[3px] border border-sand/50 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
               >
-                <span>All 24 Excursions</span>
+                <span>All {allTours.length} Excursions</span>
               </Link>
             </div>
           </div>

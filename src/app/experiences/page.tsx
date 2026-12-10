@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sun } from "lucide-react";
 import { CATEGORY_EDITORIAL_MAP } from "@/app/experiences/categoryEditorial";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
@@ -11,7 +11,7 @@ import { getServerCatalogService } from "@/lib/services/catalogServer";
 
 export const metadata: Metadata = {
   title: "Tunisia Experience Categories",
-  description: `Explore ${brandConfig.name}'s five curated Tunisia excursion styles: Cultural & Historical, 2-Day Sahara, Mediterranean & Coastal, Adventure & Outdoor, and Family.`,
+  description: `Explore ${brandConfig.name}'s five Tunisia excursion styles: Cultural & Historical, 2-Day Sahara, Mediterranean & Coastal, Adventure & Outdoor, and Family.`,
   robots: {
     index: false,
     follow: false,
@@ -28,14 +28,14 @@ export default async function ExperiencesIndexPage() {
       <section className="border-b border-sand bg-linen py-8 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <Badge tone="terracotta">Five Curated Styles</Badge>
+            <Badge tone="terracotta">Five Travel Styles</Badge>
             <h1 className="mt-3 font-serif text-[clamp(1.75rem,6.5vw,3rem)] font-medium leading-[1.08] text-charcoal text-balance">
               Tunisia experiences by travel style
             </h1>
             <p className="mt-3 sm:mt-4 text-[15px] sm:text-base text-charcoal/80 leading-relaxed">
-              Every excursion in our {allTours.length}-tour catalogue belongs to a
-              clear editorial discipline—helping you match monument depth, sea
-              days, active trails, or overnight Sahara crossings to your pace.
+              Explore all {allTours.length} excursions grouped by style —
+              helping you match heritage visits, summer island sails, active
+              trails, family outings, or 2-day Sahara crossings to your trip.
             </p>
             <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <Link
@@ -46,7 +46,7 @@ export default async function ExperiencesIndexPage() {
                   className: "min-h-[44px] w-full sm:w-auto",
                 })}
               >
-                <span>Open Full Filterable Catalogue</span>
+                <span>Open Full Excursion Catalogue</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
               <Link
@@ -64,11 +64,11 @@ export default async function ExperiencesIndexPage() {
         </div>
       </section>
 
-      {/* 5 Category Dossiers */}
+      {/* 5 Category Sections */}
       <section className="py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8 px-4 sm:px-6 lg:px-8">
           {EXPERIENCE_CATEGORIES.map((category, index) => {
-            const dossier = CATEGORY_EDITORIAL_MAP[category.slug];
+            const guide = CATEGORY_EDITORIAL_MAP[category.slug];
             const matchingTours = allTours.filter(
               (t) =>
                 t.category === category.slug ||
@@ -90,8 +90,8 @@ export default async function ExperiencesIndexPage() {
                   }`}
                 >
                   <Image
-                    src={dossier.heroImage}
-                    alt={dossier.heroAlt}
+                    src={guide.heroImage}
+                    alt={guide.heroAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
@@ -105,9 +105,10 @@ export default async function ExperiencesIndexPage() {
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <Badge tone="ivory">{dossier.eyebrow}</Badge>
+                      <Badge tone="ivory">{guide.eyebrow}</Badge>
                       <span className="font-mono text-xs text-slate">
-                        {primaryCount} core · {matchingTours.length} total matching
+                        {primaryCount} core · {matchingTours.length} total
+                        matching
                       </span>
                     </div>
 
@@ -115,7 +116,7 @@ export default async function ExperiencesIndexPage() {
                       {category.name}
                     </h2>
                     <p className="mt-2.5 text-sm sm:text-base text-charcoal/85 leading-relaxed">
-                      {dossier.editorialLead}
+                      {guide.editorialLead}
                     </p>
 
                     <div className="mt-4 grid grid-cols-1 gap-2 border-y border-sand py-3 text-xs sm:grid-cols-2">
@@ -124,7 +125,7 @@ export default async function ExperiencesIndexPage() {
                           Pacing:{" "}
                         </span>
                         <span className="font-medium text-charcoal">
-                          {dossier.pacingNote}
+                          {guide.pacingNote}
                         </span>
                       </div>
                       <div>
@@ -132,8 +133,15 @@ export default async function ExperiencesIndexPage() {
                           Best for:{" "}
                         </span>
                         <span className="font-medium text-charcoal">
-                          {dossier.idealFor}
+                          {guide.idealFor}
                         </span>
+                      </div>
+                      <div className="sm:col-span-2 flex items-start gap-1.5 text-slate">
+                        <Sun
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-terracotta"
+                          strokeWidth={1.75}
+                        />
+                        <span>{guide.seasonalHighlight}</span>
                       </div>
                     </div>
 
@@ -160,7 +168,7 @@ export default async function ExperiencesIndexPage() {
                         className: "min-h-[44px] w-full sm:w-auto",
                       })}
                     >
-                      <span>Open {category.shortName} Dossier</span>
+                      <span>Explore {category.shortName}</span>
                       <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                     </Link>
                     <Link
@@ -183,7 +191,7 @@ export default async function ExperiencesIndexPage() {
                           className: "min-h-[44px] w-full sm:w-auto",
                         })}
                       >
-                        <span>Sahara Route Comparison</span>
+                        <span>Compare 2-Day Sahara Routes</span>
                       </Link>
                     )}
                   </div>

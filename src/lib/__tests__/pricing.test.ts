@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   calculateBookingPrice,
+  calculateTripSummaryTotal,
   getStartingPriceForTour,
 } from "@/lib/pricing";
 import type { OptionalExtra, Tour, TourPriceRule } from "@/types/domain";
@@ -158,7 +159,7 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(fiveGuests.capacityWarning).toContain("4");
   });
 
-  it("returns null totals (never 0) for on-request pricing", () => {
+  it("returns null totals (never 0) for on-request pricing and zero-priced rules", () => {
     const result = calculateBookingPrice({
       priceRule: onRequestRule,
       adults: 4,
@@ -172,6 +173,13 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(result.total).toBeNull();
     expect(result.deposit.amountDueNow).toBeNull();
     expect(result.deposit.amountRemaining).toBeNull();
+
+    const zeroGuard = calculateBookingPrice({
+      priceRule: { ...perPersonRule, adultPrice: 0 },
+      adults: 2,
+    });
+    expect(zeroGuard.isOnRequest).toBe(true);
+    expect(zeroGuard.total).toBeNull();
   });
 
   it("computes per-person and per-booking optional extras accurately", () => {
@@ -212,6 +220,7 @@ describe("pricing engine - getStartingPriceForTour", () => {
         availability: {
           availableDaysOfWeek: [1, 3, 5],
           blackoutDates: [],
+          dateExceptions: [],
           minAdvanceHours: 12,
           maxAdvanceDays: 180,
           instantConfirmation: true,
@@ -258,6 +267,7 @@ describe("pricing engine - getStartingPriceForTour", () => {
         availability: {
           availableDaysOfWeek: [2, 4, 6],
           blackoutDates: [],
+          dateExceptions: [],
           minAdvanceHours: 12,
           maxAdvanceDays: 180,
           instantConfirmation: false,
@@ -277,12 +287,30 @@ describe("pricing engine - getStartingPriceForTour", () => {
     ],
   };
 
-  it("returns the lowest priced non-on-request option overall", () => {
+  it("returns the lowest priced non-on-request option overall with clear scope label", () => {
     const starting = getStartingPriceForTour(mockTour);
     expect(starting.isOnRequest).toBe(false);
     expect(starting.amount).toBe(65);
     expect(starting.basis).toBe("per-person");
     expect(starting.citySlug).toBe("monastir");
+    expect(starting.matchesRequestedCity).toBe(true);
+    expect(starting.priceScopeLabel).toBe("Lowest across departure cities");
+  });
+
+  it("identifies when starting price matches the requested city vs falls back across cities", () => {
+    const monastirStarting = getStartingPriceForTour(mockTour, "monastir");
+    expect(monastirStarting.isOnRequest).toBe(false);
+    expect(monastirStarting.matchesRequestedCity).toBe(true);
+    expect(monastirStarting.priceScopeLabel).toBe("From Monastir");
+
+    const hammametFallback = getStartingPriceForTour(mockTour, "hammamet");
+    expect(hammametFallback.isOnRequest).toBe(false);
+    expect(hammametFallback.matchesRequestedCity).toBe(false);
+    expect(hammametFallback.requestedCitySlug).toBe("hammamet");
+    expect(hammametFallback.citySlug).toBe("monastir");
+    expect(hammametFallback.priceScopeLabel).toBe(
+      "Lowest across departure cities",
+    );
   });
 
   it("filters starting price by departure city and returns on-request when city has no fixed price", () => {
@@ -290,5 +318,103 @@ describe("pricing engine - getStartingPriceForTour", () => {
     expect(tunisStarting.isOnRequest).toBe(true);
     expect(tunisStarting.amount).toBeNull();
     expect(tunisStarting.basis).toBe("on-request");
+    expect(tunisStarting.matchesRequestedCity).toBe(true);
+    expect(tunisStarting.priceScopeLabel).toBe("Price on request");
+  });
+
+  it("never returns €0 as a starting price", () => {
+    const zeroTour: Pick<Tour, "departureOptions"> = {
+      departureOptions: [
+        {
+          ...mockTour.departureOptions[0],
+          variants: [
+            {
+              id: "zero-var",
+              tourType: "group",
+              title: "Invalid Zero",
+              description: "Test zero guard",
+              languages: ["English"],
+              priceRule: { ...perPersonRule, adultPrice: 0 },
+            },
+          ],
+        },
+      ],
+    };
+
+    const starting = getStartingPriceForTour(zeroTour, "monastir");
+    expect(starting.isOnRequest).toBe(true);
+    expect(starting.amount).toBeNull();
+    expect(starting.priceScopeLabel).toBe("Price on request");
+  });
+});
+
+describe("pricing engine - calculateTripSummaryTotal", () => {
+  it("marks total as complete when every selected excursion has a fixed estimate", () => {
+    const summary = calculateTripSummaryTotal([
+      {
+        id: "a",
+        tourSlug: "el-jem",
+        tourTitle: "El Jem",
+        isOnRequest: false,
+        estimatedTotal: 118,
+      },
+      {
+        id: "b",
+        tourSlug: "kuriat",
+        tourTitle: "Kuriat",
+        isOnRequest: false,
+        estimatedTotal: 116,
+      },
+    ]);
+
+    expect(summary.isCompleteTotal).toBe(true);
+    expect(summary.hasOnRequestItems).toBe(false);
+    expect(summary.pricedItemCount).toBe(2);
+    expect(summary.onRequestCount).toBe(0);
+    expect(summary.pricedSubtotal).toBe(234);
+  });
+
+  it("separates pricedSubtotal and onRequestCount so partial totals are never shown as complete", () => {
+    const summary = calculateTripSummaryTotal([
+      {
+        id: "a",
+        tourSlug: "el-jem",
+        tourTitle: "El Jem",
+        isOnRequest: false,
+        estimatedTotal: 118,
+      },
+      {
+        id: "b",
+        tourSlug: "starlight",
+        tourTitle: "Starlight Camp",
+        isOnRequest: true,
+        estimatedTotal: null,
+      },
+    ]);
+
+    expect(summary.isCompleteTotal).toBe(false);
+    expect(summary.hasOnRequestItems).toBe(true);
+    expect(summary.pricedItemCount).toBe(1);
+    expect(summary.onRequestCount).toBe(1);
+    expect(summary.pricedSubtotal).toBe(118);
+    expect(summary.displayLabel).toContain("Partial estimate");
+    expect(summary.note).toContain("1 on-request");
+  });
+
+  it("returns null subtotal and Price on request when all items are on request", () => {
+    const summary = calculateTripSummaryTotal([
+      {
+        id: "a",
+        tourSlug: "starlight",
+        tourTitle: "Starlight Camp",
+        isOnRequest: true,
+        estimatedTotal: null,
+      },
+    ]);
+
+    expect(summary.isCompleteTotal).toBe(false);
+    expect(summary.pricedSubtotal).toBeNull();
+    expect(summary.onRequestCount).toBe(1);
+    expect(summary.displayLabel).toBe("Price on request");
   });
 });

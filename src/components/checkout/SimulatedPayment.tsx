@@ -34,7 +34,7 @@ import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { formatPrice } from "@/lib/currency";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { bookingService } from "@/lib/services/bookingService";
-import { cn, formatDisplayDate } from "@/lib/utils";
+import { cn, formatDisplayDate, formatDuration } from "@/lib/utils";
 import type {
   DepartureCity,
   PaymentMode,
@@ -287,7 +287,7 @@ export function SimulatedPayment({
     <>
       <dl className="space-y-2 text-xs text-slate">
         <div className="flex justify-between gap-2">
-          <dt>Departure Hub</dt>
+          <dt>Departure City</dt>
           <dd className="font-medium text-charcoal text-right">
             {hubMeta?.name ?? departureOption.cityName}
           </dd>
@@ -303,6 +303,15 @@ export function SimulatedPayment({
           <dd className="font-mono text-charcoal text-right">
             {departureOption.schedule.departureTime} –{" "}
             {departureOption.schedule.returnTime}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-2">
+          <dt>Duration</dt>
+          <dd className="font-mono text-charcoal text-right">
+            {formatDuration(
+              departureOption.schedule.durationHours,
+              departureOption.schedule.durationDays,
+            )}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
@@ -409,9 +418,9 @@ export function SimulatedPayment({
               Demo Simulation Only · No Real Charges
             </p>
             <p className="text-xs sm:text-sm text-charcoal leading-relaxed">
-              No real card credentials are collected or transmitted. Use the
-              read-only test card below to preview success, decline, or
-              pay-later flows.
+              No payment is processed, no card details are collected, and no
+              booking, email, or WhatsApp message is sent to the operator. Demo
+              reservations are saved only in this browser.
             </p>
           </div>
         </div>
@@ -808,15 +817,15 @@ export function SimulatedPayment({
             <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5">
               <div className="border-b border-sand pb-4">
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                  Pay Later / Operator Confirmation
+                  Pay Later / Quote Preview
                 </span>
                 <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                  Reserve Now & Settle Locally
+                  Demo Pay-Later Reservation
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-slate leading-relaxed">
-                  No card simulation required. Your reservation will be recorded
-                  as Pay on Arrival / Confirmation Request with a demo voucher
-                  reference.
+                  No card simulation required. Your demo reservation will be
+                  saved locally in this browser — no payment is charged and no
+                  seat, email, or message is sent to the operator.
                 </p>
               </div>
 
@@ -840,8 +849,8 @@ export function SimulatedPayment({
               >
                 <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 {isProcessing
-                  ? "Creating Reservation..."
-                  : "Confirm Pay-Later Reservation"}
+                  ? "Saving Demo Reservation..."
+                  : "Save Demo Pay-Later Reservation"}
               </Button>
             </div>
           )}
@@ -902,7 +911,7 @@ export function SimulatedPayment({
               className="min-h-[44px] shrink-0"
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-              {isProcessing ? "Confirming..." : "Confirm Booking"}
+              {isProcessing ? "Saving..." : "Save Demo Booking"}
             </Button>
           )}
         </div>

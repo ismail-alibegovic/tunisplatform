@@ -9,6 +9,7 @@ import {
   ArrowDown,
   ArrowUp,
   Calendar,
+  Car,
   CheckCircle2,
   Clock,
   Compass,
@@ -22,6 +23,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
+import { TransferEnquiryForm } from "@/components/trip-builder/TransferEnquiryForm";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -38,10 +40,16 @@ import {
   getNextAvailableDates,
   isDateAvailableForTour,
   type PlannedTripItem,
+  type TripConflictSuggestion,
 } from "@/lib/availability";
 import { formatPrice } from "@/lib/currency";
 import type { ExtendedCollection } from "@/lib/data";
-import { calculateBookingPrice, getStartingPriceForTour } from "@/lib/pricing";
+import {
+  calculateBookingPrice,
+  calculateTripSummaryTotal,
+  getStartingPriceForTour,
+  type TripPricedItemInput,
+} from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
 import {
   addDaysToIsoDate,
@@ -156,6 +164,12 @@ export function TripBuilderClient({
   const urlCityParam = searchParams.get("city");
   const urlToursParam = searchParams.get("tours");
   const urlCollectionParam = searchParams.get("collection");
+  const urlTabParam = searchParams.get("tab");
+
+  const [activeTab, setActiveTab] = useState<"excursions" | "transfer">(() =>
+    urlTabParam === "transfer" ? "transfer" : "excursions",
+  );
+  const referenceDate = useMemo(() => new Date(), []);
 
   const [cityOverride, setCityOverride] = useState<DepartureHubSlug | null>(
     null,
@@ -423,20 +437,60 @@ export function TripBuilderClient({
     );
   };
 
-  // Build PlannedTripItems and run detectTripConflicts + availability validation
+  const applyConflictSuggestion = (suggestion: TripConflictSuggestion) => {
+    if (suggestion.type === "reschedule-date" && suggestion.date) {
+      updateItemDate(suggestion.itemId, suggestion.date);
+      return;
+    }
+    if (suggestion.type === "switch-departure-city" && suggestion.citySlug) {
+      updateItemCity(suggestion.itemId, suggestion.citySlug);
+      return;
+    }
+    if (suggestion.type === "alternative-tour" && suggestion.tourSlug) {
+      const replacement = tourBySlug.get(suggestion.tourSlug);
+      if (!replacement) return;
+      setItems((current) =>
+        current.map((item) =>
+          item.id === suggestion.itemId
+            ? { ...item, tourSlug: replacement.slug }
+            : item,
+        ),
+      );
+    }
+  };
+
+  // Build PlannedTripItems and run detectTripConflicts + calculateTripSummaryTotal
   const {
     conflicts,
     availabilityWarnings,
     cityMismatches,
-    estimate,
+    tripTotal,
+    itemPriceRows,
   } = useMemo(() => {
     const planned: PlannedTripItem[] = [];
     const availWarnings: AvailabilityWarning[] = [];
-    const mismatches: { itemId: string; tourTitle: string; itemCity: DepartureHubSlug }[] = [];
+    const mismatches: {
+      itemId: string;
+      tourTitle: string;
+      itemCity: DepartureHubSlug;
+    }[] = [];
+    const pricedItems: TripPricedItemInput[] = [];
+    const priceRows: {
+      id: string;
+      tourTitle: string;
+      date: string;
+      isOnRequest: boolean;
+      amount: number | null;
+      currency: "EUR" | "PLN" | "TND";
+    }[] = [];
 
-    let fixedTotalEur = 0;
-    let hasOnRequestItem = false;
-    let pricedItemCount = 0;
+    // Codes already surfaced with rich suggestions by detectTripConflicts({ tours, referenceDate })
+    const conflictHandledCodes = new Set([
+      "CITY_NOT_SUPPORTED",
+      "OUT_OF_SEASON",
+      "DAY_OF_WEEK_UNAVAILABLE",
+      "BLACKOUT_DATE",
+    ]);
 
     for (const item of items) {
       const tour = tourBySlug.get(item.tourSlug);
@@ -472,13 +526,17 @@ export function TripBuilderClient({
         tour,
         item.assignedDate,
         item.departureCitySlug,
+        referenceDate,
       );
-      if (!avail.available) {
+      if (
+        !avail.available &&
+        (!avail.code || !conflictHandledCodes.has(avail.code))
+      ) {
         const nextDates = getNextAvailableDates(
           tour,
           item.departureCitySlug,
           1,
-          parseIsoDate(item.assignedDate) ?? new Date(),
+          referenceDate,
         );
         availWarnings.push({
           itemId: item.id,
@@ -490,42 +548,74 @@ export function TripBuilderClient({
         });
       }
 
-      if (variant) {
+      const departsFromItemCity = tour.departureCitySlugs.includes(
+        item.departureCitySlug,
+      );
+      if (variant && departsFromItemCity) {
         const priceCalc = calculateBookingPrice({
           priceRule: variant.priceRule,
           adults,
           children,
         });
-        if (priceCalc.isOnRequest || priceCalc.total === null) {
-          hasOnRequestItem = true;
-        } else {
-          fixedTotalEur += priceCalc.total;
-          pricedItemCount += 1;
-        }
+        const isOnRequest = priceCalc.isOnRequest || priceCalc.total === null;
+        pricedItems.push({
+          id: item.id,
+          tourSlug: tour.slug,
+          tourTitle: tour.title,
+          isOnRequest,
+          estimatedTotal: isOnRequest ? null : priceCalc.total,
+          currency: priceCalc.currency,
+        });
+        priceRows.push({
+          id: item.id,
+          tourTitle: tour.title,
+          date: item.assignedDate,
+          isOnRequest,
+          amount: isOnRequest ? null : priceCalc.total,
+          currency: priceCalc.currency,
+        });
       } else {
-        hasOnRequestItem = true;
+        pricedItems.push({
+          id: item.id,
+          tourSlug: tour.slug,
+          tourTitle: tour.title,
+          isOnRequest: true,
+          estimatedTotal: null,
+          currency: "EUR",
+        });
+        priceRows.push({
+          id: item.id,
+          tourTitle: tour.title,
+          date: item.assignedDate,
+          isOnRequest: true,
+          amount: null,
+          currency: "EUR",
+        });
       }
     }
 
-    const detectedConflicts = detectTripConflicts(planned);
+    const detectedConflicts = detectTripConflicts(planned, {
+      tours,
+      referenceDate,
+    });
+    const totalSummary = calculateTripSummaryTotal(pricedItems);
 
     return {
       conflicts: detectedConflicts,
       availabilityWarnings: availWarnings,
       cityMismatches: mismatches,
-      estimate: {
-        fixedTotalEur: Math.round(fixedTotalEur * 100) / 100,
-        hasOnRequestItem,
-        pricedItemCount,
-      },
+      tripTotal: totalSummary,
+      itemPriceRows: priceRows,
     };
   }, [
     items,
+    tours,
     tourBySlug,
     transportPreference,
     departureCitySlug,
     adults,
     children,
+    referenceDate,
   ]);
 
   const hasBlockingIssues =
@@ -671,8 +761,65 @@ export function TripBuilderClient({
     getDepartureHubMeta(departureCitySlug);
 
   return (
-    <div className="space-y-10">
-      {/* Live Conflict & Availability Alert Banner */}
+    <div className="space-y-8">
+      {/* Mode Switcher: Multi-Day Excursions vs Optional Private Transfer Enquiry */}
+      <div
+        role="tablist"
+        aria-label="Trip planning mode"
+        className="flex flex-wrap items-center gap-2 border-b border-sand pb-4"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "excursions"}
+          onClick={() => setActiveTab("excursions")}
+          data-testid="tb-tab-excursions"
+          className={cn(
+            "inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+            activeTab === "excursions"
+              ? "border-terracotta bg-terracotta text-ivory"
+              : "border-sand bg-linen/70 text-charcoal hover:bg-linen",
+          )}
+        >
+          <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+          <span>Plan Multi-Day Excursions</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "transfer"}
+          onClick={() => setActiveTab("transfer")}
+          data-testid="tb-tab-transfer"
+          className={cn(
+            "inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+            activeTab === "transfer"
+              ? "border-terracotta bg-terracotta text-ivory"
+              : "border-sand bg-linen/70 text-charcoal hover:bg-linen",
+          )}
+        >
+          <Car className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+          <span>Private Transfer Enquiry</span>
+          <span
+            className={cn(
+              "rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] uppercase",
+              activeTab === "transfer"
+                ? "bg-ivory/20 text-ivory"
+                : "bg-ivory text-mediterranean",
+            )}
+          >
+            On request
+          </span>
+        </button>
+      </div>
+
+      {activeTab === "transfer" ? (
+        <div className="max-w-3xl">
+          <TransferEnquiryForm />
+        </div>
+      ) : (
+        <div className="space-y-10">
+      {/* Schedule Check Alert Banner (dates, seasons, weekdays & conflicts) */}
       {hasAnyWarning && (
         <div
           role="alert"
@@ -696,13 +843,18 @@ export function TripBuilderClient({
                 strokeWidth={1.75}
               />
             )}
-            <div className="min-w-0 flex-1 space-y-2">
+            <div className="min-w-0 flex-1 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-serif text-lg font-medium text-charcoal">
-                  {hasBlockingIssues
-                    ? "Scheduling or Availability Conflicts Detected"
-                    : "Departure Hub Alignment Notices"}
-                </h2>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                    Schedule check (dates, seasons &amp; weekdays)
+                  </p>
+                  <h2 className="font-serif text-lg font-medium text-charcoal">
+                    {hasBlockingIssues
+                      ? "Schedule or Availability Issues Found"
+                      : "Departure City & Turnaround Notices"}
+                  </h2>
+                </div>
                 {cityMismatches.length > 0 && (
                   <Button
                     type="button"
@@ -716,22 +868,49 @@ export function TripBuilderClient({
                 )}
               </div>
 
-              <ul className="space-y-2 text-sm text-charcoal/90">
+              <ul className="space-y-3 text-sm text-charcoal/90">
                 {conflicts.map((conflict) => (
                   <li
                     key={conflict.id}
-                    className="flex flex-wrap sm:flex-nowrap items-start gap-x-2 gap-y-0.5 break-words"
+                    className="rounded-[3px] border border-sand/80 bg-ivory/85 p-3 space-y-2"
                   >
-                    <span className="font-mono text-xs uppercase tracking-[0.06em] text-terracotta-hover mt-0.5 shrink-0">
-                      [{conflict.code}]
-                    </span>
-                    <span className="min-w-0 break-words">{conflict.message}</span>
+                    <p className="min-w-0 break-words leading-relaxed">
+                      <span
+                        className={cn(
+                          "mr-2 inline-block rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em]",
+                          conflict.severity === "error"
+                            ? "bg-terracotta/15 text-terracotta-hover"
+                            : "bg-mediterranean/15 text-mediterranean",
+                        )}
+                      >
+                        {conflict.severity === "error" ? "Action needed" : "Notice"}
+                      </span>
+                      {conflict.message}
+                    </p>
+                    {conflict.suggestions && conflict.suggestions.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
+                          One-click fix:
+                        </span>
+                        {conflict.suggestions.map((suggestion, sIdx) => (
+                          <button
+                            key={`${conflict.id}-sug-${sIdx}`}
+                            type="button"
+                            onClick={() => applyConflictSuggestion(suggestion)}
+                            data-testid={`tb-fix-${conflict.code.toLowerCase()}-${sIdx}`}
+                            className="inline-flex min-h-[40px] sm:min-h-[32px] items-center justify-center rounded-[3px] border border-mediterranean/45 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean transition-colors hover:border-terracotta hover:bg-ivory hover:text-terracotta cursor-pointer"
+                          >
+                            {suggestion.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </li>
                 ))}
                 {availabilityWarnings.map((warn) => (
                   <li
                     key={`avail-${warn.itemId}`}
-                    className="flex flex-wrap items-center justify-between gap-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-sand/80 bg-ivory/85 p-3"
                   >
                     <span className="min-w-0 break-words">
                       <strong className="text-charcoal">
@@ -746,7 +925,7 @@ export function TripBuilderClient({
                         onClick={() =>
                           updateItemDate(warn.itemId, warn.nextAvailableDate!)
                         }
-                        className="inline-flex min-h-[44px] lg:min-h-0 items-center justify-center rounded-[3px] border border-mediterranean/40 bg-ivory px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-semibold text-mediterranean hover:bg-linen cursor-pointer"
+                        className="inline-flex min-h-[40px] sm:min-h-[32px] items-center justify-center rounded-[3px] border border-mediterranean/45 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean hover:bg-ivory hover:text-terracotta cursor-pointer"
                       >
                         Move to {warn.nextAvailableDate}
                       </button>
@@ -754,13 +933,16 @@ export function TripBuilderClient({
                   </li>
                 ))}
                 {cityMismatches.map((mm) => (
-                  <li key={`mm-${mm.itemId}`} className="break-words">
+                  <li
+                    key={`mm-${mm.itemId}`}
+                    className="rounded-[3px] border border-sand/80 bg-ivory/85 p-3 break-words"
+                  >
                     <strong>{mm.tourTitle}</strong> is currently set to depart
                     from{" "}
                     <span className="font-semibold">
                       {getDepartureHubMeta(mm.itemCity)?.name ?? mm.itemCity}
                     </span>{" "}
-                    while your trip base is{" "}
+                    while your selected departure city is{" "}
                     <span className="font-semibold">
                       {activeCityMeta?.name}
                     </span>
@@ -785,7 +967,7 @@ export function TripBuilderClient({
                   Step 01 · Parameters
                 </span>
                 <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                  Hub, Dates, Travellers &amp; Style
+                  Departure City, Dates, Travellers &amp; Style
                 </h2>
               </div>
               <Badge tone="ivory">{tripDays.length}-Day Window</Badge>
@@ -798,7 +980,7 @@ export function TripBuilderClient({
                   htmlFor="tb-departure-city"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
                 >
-                  Departure Hub
+                  Departure City
                 </label>
                 <select
                   id="tb-departure-city"
@@ -809,10 +991,10 @@ export function TripBuilderClient({
                   data-testid="tb-departure-city"
                   className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 >
-                  {DEPARTURE_HUBS.map((hub) => (
-                    <option key={hub.slug} value={hub.slug}>
-                      {hub.name}
-                      {hub.isPrimary ? " (Primary Hub)" : ""}
+                  {DEPARTURE_HUBS.map((city) => (
+                    <option key={city.slug} value={city.slug}>
+                      {city.name}
+                      {city.isPrimary ? " (Primary Departure City)" : ""}
                     </option>
                   ))}
                 </select>
@@ -1116,7 +1298,7 @@ export function TripBuilderClient({
               <EmptyState
                 icon={<Compass className="h-5 w-5" />}
                 title="No excursions added yet"
-                description="Pick excursions from the catalogue below to assign them to specific travel dates and check live compatibility."
+                description="Pick excursions from the catalogue below to assign travel dates and run our schedule check (dates, seasons & weekdays)."
               />
             ) : (
               <div className="space-y-4">
@@ -1134,19 +1316,24 @@ export function TripBuilderClient({
                     tour,
                     item.assignedDate,
                     item.departureCitySlug,
+                    referenceDate,
                   );
 
                   const itemHasConflict = conflicts.some((c) =>
                     c.itemIds.includes(item.id),
                   );
 
-                  const priceCalc = variant
-                    ? calculateBookingPrice({
-                        priceRule: variant.priceRule,
-                        adults,
-                        children,
-                      })
-                    : null;
+                  const departsFromItemCity = tour.departureCitySlugs.includes(
+                    item.departureCitySlug,
+                  );
+                  const priceCalc =
+                    variant && departsFromItemCity
+                      ? calculateBookingPrice({
+                          priceRule: variant.priceRule,
+                          adults,
+                          children,
+                        })
+                      : null;
 
                   return (
                     <div
@@ -1169,11 +1356,29 @@ export function TripBuilderClient({
                               <Badge tone="terracotta">2-Day Sahara</Badge>
                             )}
                             {!avail.available && (
-                              <Badge tone="terracotta">Date Unavailable</Badge>
+                              <Badge tone="terracotta">
+                                {avail.statusLabel}
+                              </Badge>
                             )}
-                            {avail.available && !itemHasConflict && (
-                              <Badge tone="olive">Schedule Clear</Badge>
-                            )}
+                            {avail.available &&
+                              !itemHasConflict &&
+                              avail.status === "on-request" && (
+                                <Badge tone="mediterranean">On request</Badge>
+                              )}
+                            {avail.available &&
+                              !itemHasConflict &&
+                              avail.status === "to-be-confirmed" && (
+                                <Badge tone="linen">
+                                  Availability to be confirmed
+                                </Badge>
+                              )}
+                            {avail.available &&
+                              !itemHasConflict &&
+                              avail.status === "available" && (
+                                <Badge tone="olive">
+                                  Schedule check passed
+                                </Badge>
+                              )}
                           </div>
                           <Link
                             href={`/tours/${tour.slug}`}
@@ -1265,7 +1470,7 @@ export function TripBuilderClient({
                               htmlFor={`item-city-${item.id}`}
                               className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
                             >
-                              Departure Hub
+                              Departure City
                             </label>
                             <select
                               id={`item-city-${item.id}`}
@@ -1413,7 +1618,7 @@ export function TripBuilderClient({
                           {tour.title}
                         </span>
                         {!departsFromHub && (
-                          <Badge tone="sand">Other hub only</Badge>
+                          <Badge tone="sand">Other city only</Badge>
                         )}
                       </div>
                       <p className="mt-0.5 text-xs text-slate">
@@ -1506,47 +1711,126 @@ export function TripBuilderClient({
               ))}
             </div>
 
-            {/* Conditional Price Estimate */}
+            {/* Honest Trip Pricing Summary (powered by calculateTripSummaryTotal) */}
             <div
-              className="rounded-[3px] border border-sand bg-ivory p-4 space-y-2"
+              className="rounded-[3px] border border-sand bg-ivory p-4 space-y-3"
               data-testid="tb-price-estimate"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                  Estimated Reference Total
+                  {tripTotal.hasOnRequestItems && tripTotal.pricedSubtotal !== null
+                    ? "Partial Estimate"
+                    : "Trip Price Summary"}
                 </span>
-                <Badge tone={hasBlockingIssues || estimate.hasOnRequestItem ? "mediterranean" : "olive"}>
-                  {hasBlockingIssues || estimate.hasOnRequestItem
-                    ? "Not Guaranteed"
-                    : "Illustrative Estimate"}
+                <Badge
+                  tone={
+                    hasBlockingIssues || tripTotal.hasOnRequestItems
+                      ? "mediterranean"
+                      : "olive"
+                  }
+                >
+                  {hasBlockingIssues
+                    ? "Check Schedule First"
+                    : tripTotal.hasOnRequestItems
+                      ? "Operator Quote Required"
+                      : "Illustrative Subtotal"}
                 </Badge>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate border-b border-sand/70 pb-2.5">
+                <span>
+                  <strong className="text-charcoal">Departure city:</strong>{" "}
+                  {activeCityMeta?.name}
+                </span>
+                <span>·</span>
+                <span>
+                  <strong className="text-charcoal">Travellers:</strong>{" "}
+                  {adults} adult{adults === 1 ? "" : "s"}
+                  {children > 0
+                    ? `, ${children} child${children === 1 ? "" : "ren"}`
+                    : ""}
+                </span>
               </div>
 
               {items.length === 0 ? (
                 <p className="text-sm text-slate">
-                  Add excursions to generate an indicative budget estimate.
+                  Add excursions to see itemised prices and calculate an
+                  illustrative subtotal where rates are published.
                 </p>
               ) : (
                 <>
-                  <p className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal break-words">
-                    {estimate.pricedItemCount > 0
-                      ? `~${formatPrice(estimate.fixedTotalEur, "EUR")}`
-                      : "Quote on request"}
-                    {estimate.hasOnRequestItem && estimate.pricedItemCount > 0
-                      ? " + Custom Items"
-                      : ""}
-                  </p>
-                  <p className="text-xs text-slate leading-relaxed">
-                    {hasBlockingIssues
-                      ? "Resolve scheduling or date-availability conflicts above before relying on this estimate."
-                      : estimate.hasOnRequestItem
-                        ? "Partial estimate only: includes on-request excursion(s) requiring tailored operator pricing."
-                        : `Reference estimate for ${adults} adult${adults > 1 ? "s" : ""}${
+                  {/* Itemised line summary */}
+                  <ul className="space-y-1.5 text-xs">
+                    {itemPriceRows.map((row) => (
+                      <li
+                        key={row.id}
+                        className="flex items-baseline justify-between gap-2"
+                      >
+                        <span className="min-w-0 truncate text-charcoal/85">
+                          <span className="font-mono text-[11px] text-slate mr-1.5">
+                            {row.date}
+                          </span>
+                          {row.tourTitle}
+                        </span>
+                        <span className="shrink-0 font-mono font-medium text-charcoal">
+                          {row.isOnRequest || row.amount === null ? (
+                            <span className="text-mediterranean">
+                              On request
+                            </span>
+                          ) : (
+                            formatPrice(row.amount, row.currency)
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="border-t border-sand pt-2.5 space-y-1.5">
+                    {tripTotal.pricedItemCount > 0 &&
+                    tripTotal.onRequestCount > 0 &&
+                    tripTotal.pricedSubtotal !== null ? (
+                      <>
+                        <p className="font-serif text-xl sm:text-2xl font-semibold text-charcoal break-words">
+                          {formatPrice(
+                            tripTotal.pricedSubtotal,
+                            tripTotal.currency,
+                          )}{" "}
+                          <span className="text-sm font-sans font-normal text-slate">
+                            (priced items) + {tripTotal.onRequestCount}{" "}
+                            {tripTotal.onRequestCount === 1 ? "item" : "items"}{" "}
+                            on request
+                          </span>
+                        </p>
+                        <p className="text-xs font-medium text-mediterranean leading-relaxed">
+                          Partial estimate — final total requires operator
+                          quote.
+                        </p>
+                      </>
+                    ) : tripTotal.isCompleteTotal &&
+                      tripTotal.pricedSubtotal !== null ? (
+                      <p className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal break-words">
+                        {formatPrice(
+                          tripTotal.pricedSubtotal,
+                          tripTotal.currency,
+                        )}
+                      </p>
+                    ) : (
+                      <p className="font-serif text-2xl font-semibold text-mediterranean">
+                        Price on request
+                      </p>
+                    )}
+
+                    <p className="text-xs text-slate leading-relaxed">
+                      {hasBlockingIssues
+                        ? "Resolve the schedule or availability notices above before relying on this summary."
+                        : tripTotal.note ??
+                          `Illustrative subtotal for ${adults} adult${adults > 1 ? "s" : ""}${
                             children > 0
                               ? ` & ${children} child${children > 1 ? "ren" : ""}`
                               : ""
-                          } (${transportPreference}). Final confirmation issued by our local desk.`}
-                  </p>
+                          } (${transportPreference}). Final schedule and pricing are confirmed by our local operator.`}
+                    </p>
+                  </div>
                 </>
               )}
             </div>
@@ -1597,10 +1881,12 @@ export function TripBuilderClient({
                   <span className="font-mono">
                     {submittedQuote.preferredStartDate}
                   </span>{" "}
-                  has been saved locally in this demo preview.
+                  has been saved locally in this browser as a demo preview.
                 </p>
-                <p className="rounded-[3px] border border-sand bg-linen/70 p-3 text-xs text-slate leading-relaxed">
-                  {brandConfig.demoDisclaimer}
+                <p className="rounded-[3px] border border-mediterranean/30 bg-linen/70 p-3 text-xs text-charcoal/85 leading-relaxed">
+                  <strong>Local demo preview only:</strong> No email or message
+                  has been sent, and no excursion has been reserved with our
+                  local operator. {brandConfig.demoDisclaimer}
                 </p>
                 <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
                   <Button
@@ -1634,8 +1920,8 @@ export function TripBuilderClient({
                     Request Operator Quote
                   </h2>
                   <p className="mt-1 text-xs text-slate">
-                    Submit your planned itinerary to generate a demo quote
-                    reference (Pending Operator Confirmation).
+                    Save your planned itinerary as a local demo quote preview in
+                    this browser (no email is sent to the operator).
                   </p>
                 </div>
 
@@ -1806,16 +2092,20 @@ export function TripBuilderClient({
               <span className="block truncate font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
                 {items.length === 0
                   ? "Custom Itinerary"
-                  : `${items.length} Excursion${items.length === 1 ? "" : "s"} · Est.`}
+                  : `${items.length} Excursion${items.length === 1 ? "" : "s"} · ${
+                      tripTotal.hasOnRequestItems ? "Partial est." : "Est."
+                    }`}
               </span>
               <span className="block truncate font-serif text-lg font-semibold leading-tight text-charcoal">
                 {items.length === 0
                   ? "Add excursions"
-                  : estimate.pricedItemCount > 0
-                    ? `~${formatPrice(estimate.fixedTotalEur, "EUR")}${
-                        estimate.hasOnRequestItem ? "+" : ""
+                  : tripTotal.pricedSubtotal !== null
+                    ? `${formatPrice(tripTotal.pricedSubtotal, tripTotal.currency)}${
+                        tripTotal.onRequestCount > 0
+                          ? ` + ${tripTotal.onRequestCount} quote`
+                          : ""
                       }`
-                    : "On request"}
+                    : "Price on request"}
               </span>
             </div>
             <Button
@@ -1826,7 +2116,7 @@ export function TripBuilderClient({
               data-testid="tb-mobile-sticky-submit"
               className="min-h-[44px] shrink-0 px-3.5 sm:px-5 text-xs sm:text-sm"
             >
-              <span>{submittedQuote ? "View quote" : "Submit quote request"}</span>
+              <span>{submittedQuote ? "View quote" : "Save quote request"}</span>
             </Button>
           </div>
         </div>
@@ -1862,7 +2152,7 @@ export function TripBuilderClient({
                       <MapPin className="h-3 w-3 shrink-0" />{" "}
                       {compatible
                         ? `Departs ${activeCityMeta?.name}`
-                        : "Other hubs"}
+                        : "Other cities"}
                     </span>
                   </p>
                 </div>
@@ -1882,6 +2172,8 @@ export function TripBuilderClient({
           })}
         </div>
       </Modal>
+        </div>
+      )}
     </div>
   );
 }

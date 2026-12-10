@@ -13,8 +13,8 @@ import { getDestinationDossiers, getServerCatalogService } from "@/lib/data";
 import { getStartingPriceForTour } from "@/lib/pricing";
 
 export const metadata: Metadata = {
-  title: "Departure Hubs & Destinations Across Tunisia",
-  description: `Explore all six ${brandConfig.name} departure hubs — Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui — with pickup zones, route maps, and local excursions.`,
+  title: "Departure Cities & Destinations Across Tunisia",
+  description: `Explore all six ${brandConfig.name} departure cities — Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui — with hotel pickup areas, seasonal browsing, and local excursions.`,
   robots: { index: false, follow: false },
 };
 
@@ -23,6 +23,8 @@ export default async function DestinationsPage() {
     getDestinationDossiers(),
     getServerCatalogService(),
   ]);
+
+  const allToursCount = catalog.getAllTours().length;
 
   const hubs: DestinationHubCardData[] = dossiers.map((dossier) => {
     const cityTours = catalog.getToursByDepartureCity(dossier.slug);
@@ -46,7 +48,7 @@ export default async function DestinationsPage() {
   const overviewMarkers: DestinationMapMarker[] = dossiers.map((d) => ({
     id: `hub-${d.slug}`,
     label: d.name,
-    subtitle: `${d.region} · ${d.pickupZones.length} pickup zones`,
+    subtitle: `${d.region} · ${d.pickupZones.length} hotel pickup areas`,
     kind: d.isPrimaryHub ? "hub" : "pickup",
     coordinates: d.coordinates,
     href: `/destinations/${d.slug}`,
@@ -59,45 +61,46 @@ export default async function DestinationsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="terracotta">Six Departure Hubs</Badge>
+              <Badge tone="terracotta">Six Departure Cities</Badge>
               <Badge tone="mediterranean">Sahel &amp; Northern Coast</Badge>
             </div>
             <h1 className="mt-4 font-serif text-[clamp(1.85rem,7vw,3rem)] font-medium leading-[1.12] tracking-tight text-charcoal">
               Where Your Tunisia Journey Begins
             </h1>
             <p className="mt-3.5 text-[15px] sm:text-lg text-charcoal/85 leading-[1.68]">
-              {brandConfig.name} operates scheduled hotel, riad, and marina
-              pickups exclusively across six verified coastal and capital hubs —
-              anchored by our primary Sahel gateway in{" "}
-              <strong className="font-semibold text-charcoal">Monastir</strong>.
-              Select your active hub below to tailor starting prices, schedules,
-              and availability across the entire platform.
+              {brandConfig.name} organizes excursions from six coastal and
+              capital departure cities — anchored by{" "}
+              <strong className="font-semibold text-charcoal">Monastir</strong>{" "}
+              alongside Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.
+              Choose your departure city below to see only tours departing from
+              your stay area, along with local hotel pickup areas and seasonal
+              availability.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Flagship + 5 Hubs Grid */}
+      {/* Flagship + 5 Departure Cities Grid */}
       <section className="py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <DestinationsOverviewGrid hubs={hubs} />
         </div>
       </section>
 
-      {/* Tunisia 6-Hub Map */}
+      {/* Tunisia 6-City Map */}
       <section className="border-t border-sand bg-linen/50 py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                Geographic Network
+                Departure Network
               </p>
               <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-                Interactive Tunisia Hub Map
+                Interactive Tunisia Departure Map
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate leading-relaxed">
-                Tap any departure hub marker to inspect its pickup zones and
-                launch the dedicated city guide.
+                Tap any departure city marker to inspect its hotel pickup areas
+                and open the city excursion guide.
               </p>
             </div>
             <Link
@@ -108,7 +111,7 @@ export default async function DestinationsPage() {
                 className: "min-h-[44px] w-full sm:w-auto",
               })}
             >
-              Browse All 24 Excursions
+              Browse All {allToursCount} Excursions
             </Link>
           </div>
 

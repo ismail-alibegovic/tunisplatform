@@ -40,10 +40,12 @@ export function CollectionPlannerClient({
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
 
-  const [hubOverride, setHubOverride] = useState<DepartureHubSlug | null>(null);
+  const [cityOverride, setCityOverride] = useState<DepartureHubSlug | null>(
+    null,
+  );
 
-  const selectedHub: DepartureHubSlug =
-    hubOverride ??
+  const selectedCity: DepartureHubSlug =
+    cityOverride ??
     (isHydrated ? preferredDepartureCity : collection.recommendedHub);
 
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() =>
@@ -54,7 +56,7 @@ export function CollectionPlannerClient({
       .map((item) => item.tour.slug),
   );
 
-  const selectedHubMeta = getDepartureHubMeta(selectedHub);
+  const selectedCityMeta = getDepartureHubMeta(selectedCity);
 
   const toggleSlug = (slug: string) => {
     setSelectedSlugs((current) =>
@@ -67,7 +69,7 @@ export function CollectionPlannerClient({
   const selectAllCompatible = () => {
     setSelectedSlugs(
       items
-        .filter((item) => item.tour.departureCitySlugs.includes(selectedHub))
+        .filter((item) => item.tour.departureCitySlugs.includes(selectedCity))
         .map((item) => item.tour.slug),
     );
   };
@@ -82,7 +84,7 @@ export function CollectionPlannerClient({
     );
 
     const incompatibleItems = selectedItems.filter(
-      (item) => !item.tour.departureCitySlugs.includes(selectedHub),
+      (item) => !item.tour.departureCitySlugs.includes(selectedCity),
     );
 
     let perPersonSum = 0;
@@ -91,11 +93,7 @@ export function CollectionPlannerClient({
     let onRequestCount = 0;
 
     for (const item of selectedItems) {
-      const compatible = item.tour.departureCitySlugs.includes(selectedHub);
-      const start = getStartingPriceForTour(
-        item.tour,
-        compatible ? selectedHub : undefined,
-      );
+      const start = getStartingPriceForTour(item.tour, selectedCity);
 
       if (start.isOnRequest || start.amount === null) {
         onRequestCount += 1;
@@ -115,7 +113,7 @@ export function CollectionPlannerClient({
       flatCharterSum,
       onRequestCount,
     };
-  }, [items, selectedSlugs, selectedHub]);
+  }, [items, selectedSlugs, selectedCity]);
 
   const tripBuilderHref = useMemo(() => {
     const params = new URLSearchParams();
@@ -123,32 +121,36 @@ export function CollectionPlannerClient({
       params.set("tours", selectedSlugs.join(","));
     }
     params.set("collection", collection.slug);
-    params.set("city", selectedHub);
+    params.set("city", selectedCity);
     return `/build-your-trip?${params.toString()}`;
-  }, [selectedSlugs, collection.slug, selectedHub]);
+  }, [selectedSlugs, collection.slug, selectedCity]);
 
   const selectedCount = selectionAnalysis.selectedItems.length;
+  const hasPartialPricing =
+    selectionAnalysis.onRequestCount > 0 ||
+    (selectionAnalysis.perPersonSum > 0 &&
+      selectionAnalysis.flatCharterCount > 0);
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Departure Hub Compatibility Toolbar */}
+      {/* Departure City Compatibility Toolbar */}
       <div className="rounded-[4px] border border-sand bg-linen/75 p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-mediterranean">
-              Departure Compatibility Check
+              Departure City Check
             </p>
             <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-              Select Your Departure Hub &amp; Pick Excursions
+              Select Your Departure City &amp; Pick Excursions
             </h2>
             <p className="mt-1 text-xs sm:text-[13px] text-slate leading-relaxed">
-              Recommended hub for this collection:{" "}
+              Recommended departure city for this collection:{" "}
               <strong className="text-charcoal">
                 {getDepartureHubMeta(collection.recommendedHub)?.name ??
                   collection.recommendedHub}
               </strong>
-              . Tap any excursion card to include or exclude it before sending
-              to the Trip Builder.
+              . Starting prices reflect your selected city when supported, or
+              clearly show the lowest starting rate across departure cities.
             </p>
           </div>
 
@@ -157,23 +159,23 @@ export function CollectionPlannerClient({
               htmlFor="collection-hub-select"
               className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
             >
-              Depart from:
+              Departure city:
             </label>
             <select
               id="collection-hub-select"
-              value={selectedHub}
+              value={selectedCity}
               onChange={(e) => {
                 const next = e.target.value as DepartureHubSlug;
-                setHubOverride(next);
+                setCityOverride(next);
                 setPreferredDepartureCity(next);
               }}
               data-testid="collection-hub-select"
               className="min-h-[44px] w-full sm:w-auto rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm font-medium text-charcoal"
             >
-              {DEPARTURE_HUBS.map((hub) => (
-                <option key={hub.slug} value={hub.slug}>
-                  {hub.name}
-                  {hub.slug === collection.recommendedHub
+              {DEPARTURE_HUBS.map((city) => (
+                <option key={city.slug} value={city.slug}>
+                  {city.name}
+                  {city.slug === collection.recommendedHub
                     ? " (Recommended)"
                     : ""}
                 </option>
@@ -189,7 +191,7 @@ export function CollectionPlannerClient({
               onClick={selectAllCompatible}
               className="inline-flex min-h-[44px] items-center font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
             >
-              Select all compatible from {selectedHubMeta?.name}
+              Select all departing from {selectedCityMeta?.name}
             </button>
             <span className="text-sand" aria-hidden="true">
               ·
@@ -212,13 +214,10 @@ export function CollectionPlannerClient({
       <div className="space-y-4">
         {items.map(({ tour, recommendedDay, editorialNote }, index) => {
           const isChecked = selectedSlugs.includes(tour.slug);
-          const isCompatible = tour.departureCitySlugs.includes(selectedHub);
+          const isCompatible = tour.departureCitySlugs.includes(selectedCity);
           const cover =
             tour.images.find((i) => i.isPrimary) ?? tour.images[0] ?? null;
-          const start = getStartingPriceForTour(
-            tour,
-            isCompatible ? selectedHub : undefined,
-          );
+          const start = getStartingPriceForTour(tour, selectedCity);
           const compatibleCityNames = tour.departureCitySlugs
             .map((s) => getDepartureHubMeta(s)?.name ?? s)
             .join(", ");
@@ -304,7 +303,7 @@ export function CollectionPlannerClient({
 
                       <div className="pl-11 sm:pl-0 sm:text-right shrink-0">
                         {!start.isOnRequest && start.amount !== null ? (
-                          <div className="flex items-baseline gap-1.5 sm:block">
+                          <div className="flex flex-wrap items-baseline gap-x-1.5 sm:block">
                             <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-slate sm:block">
                               From
                             </span>
@@ -318,11 +317,26 @@ export function CollectionPlannerClient({
                                   ? "per vehicle"
                                   : "per group"}
                             </span>
+                            <span
+                              className={cn(
+                                "block text-[10px] font-mono mt-0.5",
+                                start.matchesRequestedCity
+                                  ? "text-olive"
+                                  : "text-mediterranean",
+                              )}
+                            >
+                              {start.priceScopeLabel}
+                            </span>
                           </div>
                         ) : (
-                          <span className="font-serif text-base font-medium text-mediterranean">
-                            Price on request
-                          </span>
+                          <div>
+                            <span className="font-serif text-base font-medium text-mediterranean">
+                              Price on request
+                            </span>
+                            <span className="block text-[10px] font-mono text-slate mt-0.5">
+                              {start.priceScopeLabel}
+                            </span>
+                          </div>
                         )}
                       </div>
                     </div>
@@ -334,18 +348,18 @@ export function CollectionPlannerClient({
                     )}
                   </div>
 
-                  {/* Live Compatibility Status & Link */}
+                  {/* Compatibility Status & Link */}
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand/80 pt-2.5">
                     {isCompatible ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-olive">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
-                        Departs directly from {selectedHubMeta?.name}
+                        Departs from {selectedCityMeta?.name}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-terracotta-hover">
                         <AlertTriangle className="h-4 w-4 shrink-0" />
-                        Not scheduled from {selectedHubMeta?.name} (departs:{" "}
-                        {compatibleCityNames})
+                        Does not depart from {selectedCityMeta?.name} (available
+                        from: {compatibleCityNames})
                       </span>
                     )}
 
@@ -354,7 +368,7 @@ export function CollectionPlannerClient({
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
                     >
-                      <span>View full dossier</span>
+                      <span>Tour details</span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                     </Link>
                   </div>
@@ -375,20 +389,20 @@ export function CollectionPlannerClient({
             <h3 className="font-serif text-2xl font-medium text-charcoal">
               {selectedCount === 0
                 ? "Select at least one excursion above"
-                : `${selectedCount} excursion${selectedCount > 1 ? "s" : ""} ready for ${selectedHubMeta?.name}`}
+                : `${selectedCount} excursion${selectedCount > 1 ? "s" : ""} selected for ${selectedCityMeta?.name}`}
             </h3>
 
             {selectedCount > 0 && (
               <div className="space-y-1.5 text-sm text-charcoal/85">
                 {selectionAnalysis.perPersonSum > 0 && (
                   <p>
-                    Estimated combined per-person starting base:{" "}
+                    {hasPartialPricing
+                      ? "Partial starting estimate (per-person items only): "
+                      : "Illustrative starting base (shared per-person): "}
                     <strong className="font-serif text-lg text-charcoal">
                       From {formatPrice(selectionAnalysis.perPersonSum, "EUR")}
                     </strong>{" "}
-                    <span className="text-xs text-slate">
-                      / adult (shared departures)
-                    </span>
+                    <span className="text-xs text-slate">/ adult</span>
                   </p>
                 )}
                 {selectionAnalysis.flatCharterCount > 0 && (
@@ -405,7 +419,7 @@ export function CollectionPlannerClient({
                     Includes {selectionAnalysis.onRequestCount} on-request
                     excursion
                     {selectionAnalysis.onRequestCount > 1 ? "s" : ""} — final
-                    combined price requires operator confirmation.
+                    combined price requires an operator quote.
                   </p>
                 )}
                 {selectionAnalysis.incompatibleItems.length > 0 && (
@@ -415,9 +429,9 @@ export function CollectionPlannerClient({
                     {selectionAnalysis.incompatibleItems.length > 1
                       ? "s do"
                       : " does"}{" "}
-                    not depart from {selectedHubMeta?.name}. The Trip Builder
-                    will flag hub mismatches so you can adjust or request a
-                    custom transfer.
+                    not depart from {selectedCityMeta?.name}. The Trip Builder
+                    will flag departure city mismatches and suggest compatible
+                    alternatives.
                   </p>
                 )}
               </div>
@@ -451,7 +465,7 @@ export function CollectionPlannerClient({
               })}
             >
               <Check className="h-4 w-4 shrink-0" />
-              <span>Load Full Blueprint</span>
+              <span>Load Full Collection</span>
             </Link>
           </div>
         </div>
@@ -470,13 +484,21 @@ export function CollectionPlannerClient({
                 <span className="font-normal text-slate">
                   {" "}
                   · From {formatPrice(selectionAnalysis.perPersonSum, "EUR")}
+                  {selectionAnalysis.onRequestCount > 0 ? " + quote" : ""}
                 </span>
               )}
+              {selectionAnalysis.perPersonSum === 0 &&
+                selectionAnalysis.onRequestCount > 0 && (
+                  <span className="font-normal text-slate">
+                    {" "}
+                    · On request
+                  </span>
+                )}
             </p>
             <p className="text-[11px] text-slate truncate">
               {selectedCount === 0
                 ? "Tap excursions above to pick"
-                : `Departing ${selectedHubMeta?.name ?? selectedHub}`}
+                : `From ${selectedCityMeta?.name ?? selectedCity}`}
             </p>
           </div>
 

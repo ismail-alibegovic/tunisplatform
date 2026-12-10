@@ -3,15 +3,18 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  CalendarCheck,
+  CalendarRange,
   Check,
   ChevronDown,
   ChevronRight,
   Clock,
+  CloudSun,
   Compass,
   Info,
   MapPin,
   Minus,
+  PlusCircle,
+  Route,
   ShieldAlert,
   Shirt,
   Sparkles,
@@ -25,22 +28,33 @@ import { MobileExpandableSection } from "@/components/tour-detail/MobileExpandab
 import { PhotoGallery } from "@/components/tour-detail/PhotoGallery";
 import { QuickFacts } from "@/components/tour-detail/QuickFacts";
 import { StickyBookingModule } from "@/components/tour-detail/StickyBookingModule";
+import {
+  ILLUSTRATIVE_SEASONAL_NOTICE,
+  formatActiveDuration,
+  formatOperatingMonths,
+  formatSeasonList,
+  getCancellationSummary,
+  getConfirmationBadgeMeta,
+  getEffectiveSeasonsAndMonths,
+  getWeatherDependencyMeta,
+} from "@/components/tour-detail/tourDetailFormat";
 import { TourCard } from "@/components/tours/TourCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { SaveButton } from "@/components/ui/SaveButton";
-import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { getSeasonShortLabel } from "@/lib/availability";
 import { formatPrice } from "@/lib/currency";
 import type { FaqItem } from "@/lib/data";
 import { getStartingPriceForTour } from "@/lib/pricing";
-import { cn, formatDuration } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type {
   DepartureCity,
   DepartureHubSlug,
   PickupLocation,
   PricingBasis,
+  Season,
   Tour,
 } from "@/types/domain";
 
@@ -59,6 +73,13 @@ const SHORT_BASIS_LABEL: Record<PricingBasis, string> = {
   "per-group": "/ group",
   "on-request": "on request",
 };
+
+const DISPLAY_SEASONS: readonly Season[] = [
+  "spring",
+  "summer",
+  "autumn",
+  "winter",
+];
 
 export function TourDetailClient({
   tour,
@@ -109,7 +130,7 @@ export function TourDetailClient({
     defaultCitySlug,
   ]);
 
-  const preferredHubUnsupported =
+  const preferredCityUnsupported =
     isHydrated &&
     manualCitySlug === null &&
     !availableOptions.some((opt) => opt.citySlug === preferredDepartureCity);
@@ -218,21 +239,43 @@ export function TourDetailClient({
 
   const categoryMeta = getCategoryMeta(tour.category);
   const categoryName = categoryMeta?.name ?? tour.category;
-  const preferredHubName =
+  const preferredCityName =
     getDepartureHubMeta(preferredDepartureCity)?.name ?? preferredDepartureCity;
-  const durationText =
-    tour.durationLabel || formatDuration(tour.durationHours, tour.durationDays);
+  const durationText = formatActiveDuration(tour, activeOption);
 
-  const availabilityHint = startingPrice.isOnRequest
-    ? "Quote on request"
-    : activeOption.availability.blackoutDates.length > 0
-      ? "Seasonal departures"
-      : "Scheduled departures";
+  const { availableSeasons, operatingMonths, isYearRound } =
+    getEffectiveSeasonsAndMonths(tour, activeOption);
+  const operatingMonthsLabel = formatOperatingMonths(operatingMonths);
+  const availableSeasonsLabel = isYearRound
+    ? `All 4 seasons${operatingMonthsLabel ? ` (${operatingMonthsLabel})` : ""}`
+    : `${formatSeasonList(availableSeasons)}${operatingMonthsLabel ? ` (${operatingMonthsLabel})` : ""}`;
+  const recommendedSeasonsLabel = formatSeasonList(tour.recommendedSeasons);
+  const weatherMeta = getWeatherDependencyMeta(tour.weatherDependency.level);
+  const statusMeta = getConfirmationBadgeMeta(tour.confirmationStatus);
+  const cancellationSummary = getCancellationSummary(tour);
+  const isSampleUnconfirmed = tour.confirmationStatus === "sample-unconfirmed";
+
+  const isStartingPriceOnRequest =
+    startingPrice.isOnRequest ||
+    startingPrice.amount === null ||
+    startingPrice.amount <= 0;
+
+  const mobileSeasonSummary = isYearRound
+    ? "Year-round"
+    : operatingMonthsLabel ?? formatSeasonList(availableSeasons);
 
   const pickupStripSummary =
     activeCityPickups.length > 0
       ? `Hotel pickup (${activeCityPickups.length} zone${activeCityPickups.length > 1 ? "s" : ""})`
-      : `Pickup in ${activeOption.cityName}`;
+      : `Hotel pickup in ${activeOption.cityName}`;
+
+  const activityStops = useMemo(() => {
+    const primaryStops = sortedCheckpoints.filter(
+      (cp) => cp.type === "attraction" || cp.type === "overnight",
+    );
+    const source = primaryStops.length > 0 ? primaryStops : sortedCheckpoints;
+    return Array.from(new Set(source.map((cp) => cp.locationName))).slice(0, 4);
+  }, [sortedCheckpoints]);
 
   const faqItems = useMemo(
     () =>
@@ -301,7 +344,16 @@ export function TourDetailClient({
                   <Clock className="h-3 w-3 text-mediterranean" strokeWidth={1.75} />
                   <span>{durationText}</span>
                 </Badge>
-                <VerificationBadge status={tour.verificationStatus} compact />
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 text-[11px] font-medium tracking-[0.03em]",
+                    statusMeta.toneClass,
+                  )}
+                  title={statusMeta.label}
+                >
+                  <Info className="h-3 w-3 shrink-0" strokeWidth={1.75} />
+                  <span>{statusMeta.shortLabel}</span>
+                </span>
               </div>
 
               <h1 className="mt-2.5 md:mt-3 font-serif text-[1.75rem] sm:text-4xl lg:text-[2.65rem] font-medium leading-[1.14] tracking-[-0.02em] text-charcoal">
@@ -311,6 +363,23 @@ export function TourDetailClient({
               <p className="mt-2.5 md:mt-3 text-[15px] sm:text-lg text-charcoal/80 leading-[1.6] max-w-[65ch]">
                 {tour.subtitle}
               </p>
+
+              {isSampleUnconfirmed && (
+                <p
+                  data-testid="sample-unconfirmed-notice"
+                  className="mt-3 inline-flex items-start gap-2 rounded-[3px] border border-mediterranean/30 bg-mediterranean/8 px-3 py-2 text-xs text-charcoal/90 leading-relaxed"
+                >
+                  <Info
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mediterranean"
+                    strokeWidth={1.75}
+                  />
+                  <span>
+                    Sample itinerary — operating schedule, inclusions, and final
+                    pricing are unconfirmed and will be confirmed directly by
+                    our local Tunisia operator upon request.
+                  </span>
+                </p>
+              )}
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
@@ -334,8 +403,8 @@ export function TourDetailClient({
                 From Price
               </div>
               <div className="mt-0.5 font-serif text-lg font-semibold text-charcoal leading-tight">
-                {startingPrice.isOnRequest ? (
-                  "On request"
+                {isStartingPriceOnRequest ? (
+                  "Price on request"
                 ) : (
                   <>
                     {formatPrice(startingPrice.amount, startingPrice.currency)}{" "}
@@ -359,20 +428,20 @@ export function TourDetailClient({
             <div className="min-w-0 border-t border-sand/70 pt-2">
               <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
                 <MapPin className="h-3 w-3 text-mediterranean shrink-0" strokeWidth={1.75} />
-                <span>Departure &amp; Pickup</span>
+                <span>Departure City</span>
               </div>
               <div className="mt-0.5 text-[13px] font-medium text-charcoal leading-snug">
-                {activeOption.cityName} · {pickupStripSummary}
+                From {activeOption.cityName} · {pickupStripSummary}
               </div>
             </div>
 
             <div className="min-w-0 border-t border-sand/70 pt-2">
               <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
-                <CalendarCheck className="h-3 w-3 text-olive shrink-0" strokeWidth={1.75} />
-                <span>Availability</span>
+                <CalendarRange className="h-3 w-3 text-olive shrink-0" strokeWidth={1.75} />
+                <span>Seasons</span>
               </div>
               <div className="mt-0.5 text-[13px] font-medium text-charcoal leading-snug">
-                {availabilityHint}
+                {mobileSeasonSummary}
               </div>
             </div>
           </div>
@@ -382,7 +451,7 @@ export function TourDetailClient({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-slate mr-1">
                 <MapPin className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
-                <span>Departs from:</span>
+                <span>Departure city:</span>
               </span>
               {availableOptions.map((opt) => {
                 const isSelected = opt.citySlug === activeOption.citySlug;
@@ -407,9 +476,9 @@ export function TourDetailClient({
             </div>
 
             <p className="text-xs text-slate">
-              {preferredHubUnsupported
-                ? `Preferred hub (${preferredHubName}) not offered on this route · Showing ${activeOption.cityName}`
-                : `Showing live schedule & pricing ex ${activeOption.cityName}`}
+              {preferredCityUnsupported
+                ? `${preferredCityName} is not a departure city for this route · Showing From ${activeOption.cityName}`
+                : `Showing illustrative schedule & pricing from ${activeOption.cityName}`}
             </p>
           </div>
 
@@ -437,7 +506,7 @@ export function TourDetailClient({
             <section aria-label="About this excursion" className="space-y-5 sm:space-y-6">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
-                  Editorial Overview · {tour.destinationRegion}
+                  Overview · {tour.destinationRegion}
                 </p>
                 <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
                   About This Experience
@@ -498,6 +567,138 @@ export function TourDetailClient({
               </div>
             </section>
 
+            {/* Seasonal Information & Weather Dependency */}
+            <section
+              aria-label="Seasonal availability and weather conditions"
+              data-testid="seasonal-weather-section"
+              className="rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-6 space-y-4"
+            >
+              <div className="border-b border-sand pb-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+                  Seasonality &amp; Conditions
+                </p>
+                <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                  When to Go &amp; Weather Dependency
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {/* Seasons breakdown: Available vs Recommended */}
+                <div className="rounded-[3px] border border-sand bg-ivory p-4 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <CalendarRange
+                      className="h-4 w-4 text-mediterranean shrink-0"
+                      strokeWidth={1.75}
+                    />
+                    <h3 className="font-serif text-base font-medium text-charcoal">
+                      Seasonal Availability
+                    </h3>
+                  </div>
+
+                  {/* 4-season visual chips */}
+                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                    {DISPLAY_SEASONS.map((season) => {
+                      const isAvailable = availableSeasons.includes(season);
+                      const isRecommended =
+                        tour.recommendedSeasons.includes(season);
+                      return (
+                        <div
+                          key={season}
+                          className={cn(
+                            "rounded-[2px] border px-2 py-1.5 text-center",
+                            !isAvailable
+                              ? "border-sand/70 bg-linen/50 text-slate/65"
+                              : isRecommended
+                                ? "border-olive/45 bg-olive/12 text-charcoal"
+                                : "border-sand bg-linen/40 text-charcoal",
+                          )}
+                        >
+                          <div className="text-xs font-semibold">
+                            {getSeasonShortLabel(season)}
+                          </div>
+                          <div className="mt-0.5 text-[10px] leading-tight">
+                            {!isAvailable
+                              ? "Closed"
+                              : isRecommended
+                                ? "Recommended"
+                                : "Available"}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <dl className="space-y-1.5 text-xs">
+                    <div className="flex flex-wrap justify-between gap-1 border-t border-sand/70 pt-2">
+                      <dt className="font-semibold text-slate">
+                        Available seasons
+                      </dt>
+                      <dd className="font-medium text-charcoal text-right">
+                        {availableSeasonsLabel}
+                      </dd>
+                    </div>
+                    <div className="flex flex-wrap justify-between gap-1 border-t border-sand/70 pt-1.5">
+                      <dt className="font-semibold text-slate">
+                        Recommended seasons
+                      </dt>
+                      <dd className="font-medium text-olive text-right">
+                        {recommendedSeasonsLabel}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  {tour.seasonalNote && (
+                    <p className="text-xs text-charcoal/85 leading-relaxed">
+                      {tour.seasonalNote}
+                    </p>
+                  )}
+
+                  <p className="text-[11px] text-slate leading-snug border-t border-sand/70 pt-2">
+                    {ILLUSTRATIVE_SEASONAL_NOTICE}
+                  </p>
+                </div>
+
+                {/* Weather dependency */}
+                <div className="rounded-[3px] border border-sand bg-ivory p-4 space-y-3 flex flex-col justify-between">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <CloudSun
+                          className="h-4 w-4 text-terracotta shrink-0"
+                          strokeWidth={1.75}
+                        />
+                        <h3 className="font-serif text-base font-medium text-charcoal">
+                          Weather Dependency
+                        </h3>
+                      </div>
+                      <span
+                        data-testid="weather-dependency-level"
+                        className={cn(
+                          "inline-flex items-center rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold",
+                          weatherMeta.toneClass,
+                        )}
+                      >
+                        {weatherMeta.label}
+                      </span>
+                    </div>
+
+                    <p
+                      data-testid="weather-dependency-note"
+                      className="text-[14px] sm:text-sm text-charcoal/85 leading-[1.6]"
+                    >
+                      {tour.weatherDependency.note}
+                    </p>
+                  </div>
+
+                  {activeOption.availability.availabilityNote && (
+                    <p className="text-xs text-slate leading-relaxed border-t border-sand/70 pt-2.5">
+                      {activeOption.availability.availabilityNote}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </section>
+
             {/* Interactive Route Map */}
             <div ref={mapSectionRef}>
               <InteractiveRouteMap
@@ -525,14 +726,22 @@ export function TourDetailClient({
               checkpointImagesById={checkpointImagesById}
             />
 
-            {/* Included vs Excluded Services (clearly separated stacked blocks on mobile) */}
+            {/* Included vs Excluded Services + Optional Extras */}
             <MobileExpandableSection
               eyebrow="Service Breakdown"
               title="What Is Included & Excluded"
-              summary={`${tour.included.length} included · ${tour.excluded.length} not included`}
+              summary={`${tour.included.length} included · ${tour.excluded.length} not included${tour.optionalExtras.length > 0 ? ` · ${tour.optionalExtras.length} optional extras` : ""}`}
               ariaLabel="Included and excluded services"
               defaultOpenMobile
             >
+              {isSampleUnconfirmed && (
+                <p className="rounded-[3px] border border-mediterranean/30 bg-mediterranean/8 px-3.5 py-2.5 text-xs text-charcoal/90 leading-relaxed">
+                  Sample inclusions — the items below are indicative proposals
+                  and will be confirmed by the operator when you request a
+                  quote.
+                </p>
+              )}
+
               <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
                 <div className="rounded-[4px] border border-olive/35 bg-linen/55 p-4 sm:p-5">
                   <div className="flex items-center gap-2 border-b border-sand pb-2.5">
@@ -540,7 +749,9 @@ export function TourDetailClient({
                       <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
                     </span>
                     <h3 className="font-serif text-lg font-medium text-charcoal">
-                      Included in This Excursion
+                      {isSampleUnconfirmed
+                        ? "Proposed Inclusions (Sample)"
+                        : "Included in This Excursion"}
                     </h3>
                   </div>
                   <ul className="mt-3.5 space-y-2.5">
@@ -584,9 +795,51 @@ export function TourDetailClient({
                   </ul>
                 </div>
               </div>
+
+              {tour.optionalExtras.length > 0 && (
+                <div className="rounded-[4px] border border-sand bg-linen/45 p-4 sm:p-5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-2.5">
+                    <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
+                      <PlusCircle
+                        className="h-4 w-4 text-mediterranean"
+                        strokeWidth={1.75}
+                      />
+                      <span>Optional Extras</span>
+                    </h3>
+                    <span className="text-xs text-slate">
+                      Selectable in the booking panel
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {tour.optionalExtras.map((extra) => (
+                      <div
+                        key={extra.id}
+                        className="rounded-[3px] border border-sand bg-ivory p-3"
+                      >
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-sm font-semibold text-charcoal">
+                            {extra.title}
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-mediterranean shrink-0">
+                            +{formatPrice(extra.price, extra.currency)}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-slate leading-snug">
+                          {extra.description}
+                        </p>
+                        <span className="mt-1.5 inline-block font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
+                          {extra.pricingBasis === "per-person"
+                            ? "Per person"
+                            : "Per booking"}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </MobileExpandableSection>
 
-            {/* Pickup & Meeting Information (Dynamic per city) */}
+            {/* Pickup, Departure City & Route Stops Information (Dynamic per city) */}
             <section
               aria-label="Pickup and meeting information"
               data-testid="pickup-meeting-section"
@@ -595,7 +848,7 @@ export function TourDetailClient({
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-3.5">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
-                    Departure Logistics · {activeOption.cityName}
+                    Departure &amp; Pickup · From {activeOption.cityName}
                   </p>
                   <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                     Pickup &amp; Meeting Information
@@ -605,38 +858,59 @@ export function TourDetailClient({
                   href={`/destinations/${activeOption.citySlug}`}
                   className="inline-flex min-h-[44px] sm:min-h-0 items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta transition-colors"
                 >
-                  Explore {activeOption.cityName} hub
+                  Tours from {activeOption.cityName}
                 </Link>
               </div>
 
+              {/* Explicit distinction: Departure City vs Hotel Pickup Area vs Activity / Route Stops */}
               <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-3">
                 <div className="rounded-[3px] border border-sand bg-ivory p-3.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-                    Pickup Window
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+                    <MapPin
+                      className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                      strokeWidth={1.75}
+                    />
+                    <span>Departure City</span>
+                  </div>
+                  <div className="mt-1 text-sm font-semibold text-charcoal">
+                    From {activeOption.cityName}
+                  </div>
+                  <div className="mt-1 font-mono text-xs text-slate">
+                    {activeOption.schedule.departureTime} →{" "}
+                    {activeOption.schedule.returnTime} · {durationText}
+                  </div>
+                </div>
+
+                <div className="rounded-[3px] border border-sand bg-ivory p-3.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+                    <Clock
+                      className="h-3.5 w-3.5 text-terracotta shrink-0"
+                      strokeWidth={1.75}
+                    />
+                    <span>Hotel Pickup Area</span>
                   </div>
                   <div className="mt-1 font-mono text-sm font-semibold text-charcoal">
                     {activeOption.schedule.pickupWindowStart
                       ? `${activeOption.schedule.pickupWindowStart} – ${activeOption.schedule.pickupWindowEnd ?? activeOption.schedule.departureTime}`
                       : `Approx. ${activeOption.schedule.departureTime}`}
                   </div>
-                </div>
-                <div className="rounded-[3px] border border-sand bg-ivory p-3.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-                    Departure / Return
-                  </div>
-                  <div className="mt-1 font-mono text-sm font-semibold text-charcoal">
-                    {activeOption.schedule.departureTime} →{" "}
-                    {activeOption.schedule.returnTime}
+                  <div className="mt-1 text-xs text-slate">
+                    {activeCityPickups.length > 0
+                      ? `${activeCityPickups.length} resort/hotel zone${activeCityPickups.length > 1 ? "s" : ""} in ${activeOption.cityName}`
+                      : `Hotel & central meeting points in ${activeOption.cityName}`}
                   </div>
                 </div>
+
                 <div className="rounded-[3px] border border-sand bg-ivory p-3.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-                    Operating Schedule
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+                    <Route
+                      className="h-3.5 w-3.5 text-olive shrink-0"
+                      strokeWidth={1.75}
+                    />
+                    <span>Activity &amp; Route Stops</span>
                   </div>
                   <div className="mt-1 text-[13px] sm:text-xs font-medium text-charcoal leading-snug">
-                    {activeOption.schedule.scheduleNote ??
-                      activeOption.availability.availabilityNote ??
-                      "Scheduled departures on active calendar dates."}
+                    {activityStops.join(" · ")}
                   </div>
                 </div>
               </div>
@@ -650,7 +924,7 @@ export function TourDetailClient({
               {activeCityPickups.length > 0 && (
                 <div className="space-y-2.5 pt-1">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-slate">
-                    Designated Pickup Zones in {activeOption.cityName}
+                    Hotel Pickup Zones in {activeOption.cityName}
                   </h3>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {activeCityPickups.map((loc) => (
@@ -679,42 +953,44 @@ export function TourDetailClient({
               )}
             </section>
 
-            {/* Important Information (collapsible on mobile, open on desktop) */}
-            <MobileExpandableSection
-              eyebrow="Preparation & Conditions"
-              title="Important Information"
-              summary="What to bring, physical pace & cancellation policy"
-              ariaLabel="Important traveller information"
-              defaultOpenMobile={false}
-            >
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-5 space-y-2.5">
-                  <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
-                    <Shirt className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
-                    <span>What to Bring &amp; Clothing</span>
-                  </h3>
-                  <ul className="space-y-2 text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
-                    {tour.goodToKnow.length > 0 ? (
-                      tour.goodToKnow.map((note) => (
-                        <li key={note} className="flex items-start gap-2">
-                          <Info
-                            className="mt-1 h-3.5 w-3.5 shrink-0 text-mediterranean"
-                            strokeWidth={1.75}
-                          />
-                          <span>{note}</span>
+            {/* Progressive Disclosure: Secondary Information (expandable on both desktop & mobile) */}
+            <div className="space-y-4">
+              <MobileExpandableSection
+                eyebrow="Preparation & Pace"
+                title="Practical Information"
+                summary="What to bring, clothing recommendations, and physical pace"
+                ariaLabel="Practical traveller information"
+                dataTestId="practical-info-section"
+                collapsibleOnDesktop
+                defaultOpenDesktop={false}
+              >
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div className="rounded-[4px] border border-sand bg-linen/40 p-4 space-y-2.5">
+                    <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
+                      <Shirt className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
+                      <span>What to Bring &amp; Clothing</span>
+                    </h3>
+                    <ul className="space-y-2 text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
+                      {tour.goodToKnow.length > 0 ? (
+                        tour.goodToKnow.map((note) => (
+                          <li key={note} className="flex items-start gap-2">
+                            <Info
+                              className="mt-1 h-3.5 w-3.5 shrink-0 text-mediterranean"
+                              strokeWidth={1.75}
+                            />
+                            <span>{note}</span>
+                          </li>
+                        ))
+                      ) : (
+                        <li>
+                          Bring sun protection, water, comfortable walking
+                          shoes, and valid photo identification.
                         </li>
-                      ))
-                    ) : (
-                      <li>
-                        Bring sun protection, water, comfortable walking shoes,
-                        and valid photo identification.
-                      </li>
-                    )}
-                  </ul>
-                </div>
+                      )}
+                    </ul>
+                  </div>
 
-                <div className="space-y-4">
-                  <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-5">
+                  <div className="rounded-[4px] border border-sand bg-linen/40 p-4">
                     <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
                       <Compass
                         className="h-4 w-4 text-mediterranean"
@@ -729,22 +1005,55 @@ export function TourDetailClient({
                         : "Best suited for adults and confident outdoor participants."}
                     </p>
                   </div>
+                </div>
+              </MobileExpandableSection>
 
-                  <div className="rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-5">
+              <MobileExpandableSection
+                eyebrow="Conditions & Policies"
+                title="Weather & Cancellation Notes"
+                summary={`${weatherMeta.label} · ${cancellationSummary}`}
+                ariaLabel="Weather and cancellation policy"
+                dataTestId="weather-cancellation-section"
+                collapsibleOnDesktop
+                defaultOpenDesktop={false}
+              >
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div className="rounded-[4px] border border-sand bg-linen/40 p-4 space-y-2">
+                    <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
+                      <CloudSun
+                        className="h-4 w-4 text-terracotta"
+                        strokeWidth={1.75}
+                      />
+                      <span>Weather &amp; Schedule Adjustments</span>
+                    </h3>
+                    <p className="text-xs font-semibold text-mediterranean">
+                      {weatherMeta.label}
+                    </p>
+                    <p className="text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
+                      {tour.weatherDependency.note}
+                    </p>
+                    {activeOption.schedule.scheduleNote && (
+                      <p className="text-xs text-slate leading-relaxed">
+                        {activeOption.schedule.scheduleNote}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="rounded-[4px] border border-sand bg-linen/40 p-4 space-y-2">
                     <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
                       <ShieldAlert
                         className="h-4 w-4 text-olive"
                         strokeWidth={1.75}
                       />
-                      <span>Weather &amp; Cancellation Policy</span>
+                      <span>Cancellation Information</span>
                     </h3>
-                    <p className="mt-2 text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
-                      {tour.cancellationPolicy}
+                    <p className="text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
+                      {cancellationSummary}
                     </p>
                   </div>
                 </div>
-              </div>
-            </MobileExpandableSection>
+              </MobileExpandableSection>
+            </div>
 
             {/* Tour-Specific FAQ Accordion */}
             {faqItems.length > 0 && (

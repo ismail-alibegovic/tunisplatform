@@ -1,11 +1,35 @@
 # Client Confirmation Register (Pre-Production Sign-Off)
 
-**Platform Working Brand:** Tunaya *(temporary working brand; configurable for Tuniway / Zayra)* `[requires-client-confirmation]`  
-**Purpose:** Track every commercial, legal, operational, and technical item currently marked `[inferred-demo]` or `[requires-client-confirmation]` that must be confirmed by the client / Tunisian operating partner before going live.
+**Operator:** Zohajr *(local Tunisian excursion operator)*  
+**Platform Working Brand:** Tunaya *(temporary working brand; final commercial name to be confirmed by Zohajr)*  
+**Purpose:** Track every commercial, operational, legal, and technical item currently running with illustrative demo assumptions or unconfirmed sample placeholders so Zohajr can sign off cleanly before public launch.
 
 ---
 
-## 1. Brand, Domain & Legal Identity
+## Zohajr Pre-Launch Confirmation Checklist (12 Core Items)
+
+Before switching Tunaya from demonstration mode to live guest bookings, Zohajr needs to review and confirm the **12 operational essentials** below:
+
+| # | Area | What Zohajr Needs to Confirm | Current Demo Status | Status |
+|---|---|---|---|---|
+| **1** | **Excursions** | Confirm the exact final list of tours Zohajr actually operates (approving, editing, or removing any of the 24 illustrative tours, the 3 `sample-unconfirmed` additions, and any items from `docs/REFERENCE-AUDIT-AND-CANDIDATES.md`). | 24 illustrative + 3 `sample-unconfirmed` tours | `[ ] Pending` |
+| **2** | **Departure Cities** | Confirm which of the 6 supported departure cities (**Monastir**, **Tunis**, **Hammamet**, **Mahdia**, **Sousse**, **Port El Kantaoui**) are active for each excursion and whether any city requires a minimum group size or private-only tier. | 6 cities mapped illustratively per tour | `[ ] Pending` |
+| **3** | **Seasons & Months** | Confirm true operating seasons and opening/closing months per tour (especially Kuriat Islands & marine cruises, winter Sahara/heritage schedules, and weather cutoffs). | Illustrative meteorological seasons (see `docs/SEASONAL-ASSUMPTIONS.md`) | `[ ] Pending` |
+| **4** | **Weekdays** | Confirm exact weekly departure days (Monday–Sunday) for shared group tours, Friday Nabeul market timing, museum closures (e.g., Bardo Monday closure), and any annual blackout dates. | Illustrative weekday schedules | `[ ] Pending` |
+| **5** | **Pickup Times** | Confirm real hotel pickup windows, resort zones, and non-hotel / Airbnb meeting points for every departure city, plus how final pickup time is communicated the evening before. | Illustrative pickup windows | `[ ] Pending` |
+| **6** | **Durations** | Confirm realistic door-to-door durations and departure/return times per departure city (accounting for highway transfer time from further cities and Day 1 / Day 2 desert pacing). | Consistency-checked illustrative durations | `[ ] Pending` |
+| **7** | **Prices** | Confirm authoritative retail prices per excursion, departure city, and tour type (shared per-person vs private per-vehicle/per-group), currency (EUR/TND), optional extras, and which tours stay `"Price on request"`. | Illustrative EUR demo rates / `Price on request` for unconfirmed samples | `[ ] Pending` |
+| **8** | **Child Rates** | Confirm exact child age brackets (e.g., 3–11 vs other cutoffs), infant free-travel rules, child seat availability, and minimum age/height rules for quads, buggies, horses, camels, and boats. | Illustrative child/infant rules | `[ ] Pending` |
+| **9** | **Inclusions** | Confirm explicitly for every excursion and tier what is included vs optional/excluded: return transport, licensed multilingual guide, lunch/meals, bottled water, monument entry tickets, and activity gear. | Standardized demo assumptions; unconfirmed on sample tours | `[ ] Pending` |
+| **10** | **Cancellation Terms** | Confirm binding guest cancellation deadlines (e.g., 24h vs 48h prior), no-show policy, partial deposit refund rules, and marine/desert bad-weather rescheduling or full-refund terms. | Marked subject to operator confirmation | `[ ] Pending` |
+| **11** | **Contact Details** | Provide real public contact channels and legal details: phone number, WhatsApp Business number, booking/support email, registered Tunisian company name, ONTT/FTAV agency license number, tax ID, and office address. | No fabricated clickable `tel:` / `mailto:` links; awaiting real config | `[ ] Pending` |
+| **12** | **Payment Arrangements** | Confirm how guests will pay at launch: online card/wallet (Stripe vs Tunisian ClicToPay/Flouci/Konnect), percentage deposit vs full payment vs pay-on-arrival cash/card, and settlement rules for private transfers & custom requests. | Demo-only booking simulation (no real charge processed) | `[ ] Pending` |
+
+---
+
+## Detailed Confirmation Register (`CC-01` to `CC-19`)
+
+### 1. Brand, Domain & Legal Identity
 
 | ID | Item | Current Working Assumption | Client Decision Needed | Priority |
 |---|---|---|---|---|
@@ -15,7 +39,7 @@
 
 ---
 
-## 2. Commercial Pricing, Taxes & Currency Settlement
+### 2. Commercial Pricing, Taxes & Currency Settlement
 
 | ID | Item | Current Working Assumption | Client Decision Needed | Priority |
 |---|---|---|---|---|
@@ -28,7 +52,7 @@
 
 ---
 
-## 3. Operations: Pickups, Schedules & Cancellation Policies
+### 3. Operations: Pickups, Schedules & Cancellation Policies
 
 | ID | Item | Current Working Assumption | Client Decision Needed | Priority |
 |---|---|---|---|---|
@@ -40,7 +64,7 @@
 
 ---
 
-## 4. Media, Content & SEO Rights
+### 4. Media, Content & SEO Rights
 
 | ID | Item | Current Working Assumption | Client Decision Needed | Priority |
 |---|---|---|---|---|
@@ -49,7 +73,7 @@
 
 ---
 
-## 5. Travline API & Technical Integration Boundary
+### 5. Travline API & Technical Integration Boundary
 
 | ID | Item | Current Working Assumption | Client Decision Needed | Priority |
 |---|---|---|---|---|

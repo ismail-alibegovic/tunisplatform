@@ -1,14 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, MapPin } from "lucide-react";
-import { TourCard } from "@/components/tours/TourCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { cn } from "@/lib/utils";
-import type { DepartureCity, DepartureHubSlug, Tour } from "@/types/domain";
+import type { DepartureCity, Tour } from "@/types/domain";
 
 export interface DepartureHubsExplorerProps {
   cities: DepartureCity[];
@@ -19,179 +17,190 @@ export function DepartureHubsExplorer({
   cities,
   tours,
 }: DepartureHubsExplorerProps) {
-  const { preferredDepartureCity, setPreferredDepartureCity } =
+  const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
 
-  // Order with Monastir primary hub first
+  const activePreference = isHydrated ? preferredDepartureCity : "monastir";
+
+  // Keep Monastir prominent first while showing all 6 departure cities clearly
   const orderedCities = [...cities].sort((a, b) => {
     if (a.isPrimaryHub && !b.isPrimaryHub) return -1;
     if (!a.isPrimaryHub && b.isPrimaryHub) return 1;
     return 0;
   });
 
-  const [selectedSlug, setSelectedSlug] = useState<DepartureHubSlug>(
-    orderedCities[0]?.slug ?? "monastir",
-  );
+  const primaryCity = orderedCities[0];
+  const otherCities = orderedCities.slice(1);
 
-  const activeCity =
-    orderedCities.find((c) => c.slug === selectedSlug) ?? orderedCities[0];
-
-  const cityTours = tours.filter((t) =>
-    t.departureCitySlugs.includes(activeCity.slug),
-  );
-
-  const previewTours = [...cityTours]
-    .sort((a, b) => {
-      const aFeat = a.featured ? (a.featuredPriority ?? 50) : 99;
-      const bFeat = b.featured ? (b.featuredPriority ?? 50) : 99;
-      return aFeat - bFeat;
-    })
-    .slice(0, 3);
-
-  const isGlobalPreference = preferredDepartureCity === activeCity.slug;
+  const countToursForCity = (slug: DepartureCity["slug"]) =>
+    tours.filter((t) => t.departureCitySlugs.includes(slug)).length;
 
   return (
-    <div>
-      {/* Hub Switcher Tabs — horizontally scrollable segmented strip on mobile */}
-      <div
-        role="tablist"
-        aria-label="Select Tunisia departure hub"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
-      >
-        {orderedCities.map((city) => {
-          const count = tours.filter((t) =>
-            t.departureCitySlugs.includes(city.slug),
-          ).length;
-          const isSelected = city.slug === activeCity.slug;
+    <div className="space-y-5 sm:space-y-6">
+      {/* Monastir Primary Departure City Highlight */}
+      {primaryCity && (
+        <article className="rounded-[4px] border border-terracotta/35 bg-ivory p-5 sm:p-7">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone="terracotta">Primary Departure City</Badge>
+                <Badge tone="linen">{primaryCity.region}</Badge>
+                <span className="font-mono text-xs text-slate">
+                  {countToursForCity(primaryCity.slug)} excursions available
+                </span>
+              </div>
+
+              <h3 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
+                Tours from {primaryCity.name}
+              </h3>
+
+              <p className="mt-2 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                {primaryCity.description}
+              </p>
+
+              {primaryCity.pickupNotes && (
+                <p className="mt-2.5 flex items-start gap-2 text-xs sm:text-sm text-slate leading-relaxed">
+                  <MapPin
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-terracotta"
+                    strokeWidth={1.75}
+                  />
+                  <span>{primaryCity.pickupNotes}</span>
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Button
+                type="button"
+                variant={
+                  activePreference === primaryCity.slug
+                    ? "outline"
+                    : "mediterranean"
+                }
+                size="sm"
+                onClick={() => setPreferredDepartureCity(primaryCity.slug)}
+                disabled={activePreference === primaryCity.slug}
+                className="min-h-[44px] sm:min-h-0"
+              >
+                {activePreference === primaryCity.slug ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-olive" strokeWidth={2} />
+                    <span>Active Departure City</span>
+                  </>
+                ) : (
+                  <span>Set as Departure City</span>
+                )}
+              </Button>
+
+              <Link
+                href={`/destinations/${primaryCity.slug}`}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "sm",
+                  className: "min-h-[44px] sm:min-h-0",
+                })}
+              >
+                <span>Destination guide</span>
+              </Link>
+
+              <Link
+                href={`/tours?city=${primaryCity.slug}`}
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "sm",
+                  className: "min-h-[44px] sm:min-h-0",
+                })}
+              >
+                <span>Tours from {primaryCity.name}</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </Link>
+            </div>
+          </div>
+        </article>
+      )}
+
+      {/* Remaining 5 Departure Cities — All Visible Without Hiding */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {otherCities.map((city) => {
+          const count = countToursForCity(city.slug);
+          const isSelected = activePreference === city.slug;
 
           return (
-            <button
+            <article
               key={city.slug}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => setSelectedSlug(city.slug)}
               className={cn(
-                "inline-flex min-h-[44px] shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-[3px] border px-3.5 py-2.5 text-sm transition-colors cursor-pointer",
-                isSelected
-                  ? "border-charcoal bg-charcoal text-ivory"
-                  : "border-sand bg-ivory text-charcoal hover:border-charcoal/40 hover:bg-linen",
+                "flex flex-col justify-between rounded-[4px] border bg-ivory p-5 transition-colors",
+                isSelected ? "border-mediterranean" : "border-sand",
               )}
             >
-              <span className="font-medium">{city.name}</span>
-              {city.isPrimaryHub && (
-                <span
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Badge tone="mediterranean">{city.region}</Badge>
+                  <span className="font-mono text-xs text-slate">
+                    {count} excursion{count === 1 ? "" : "s"}
+                  </span>
+                </div>
+
+                <h3 className="mt-3 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                  {city.name}
+                </h3>
+
+                <p className="mt-2 line-clamp-3 text-sm text-charcoal/80 leading-relaxed">
+                  {city.description}
+                </p>
+
+                {city.pickupNotes && (
+                  <p className="mt-2.5 flex items-start gap-1.5 text-xs text-slate leading-relaxed">
+                    <MapPin
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mediterranean"
+                      strokeWidth={1.75}
+                    />
+                    <span className="line-clamp-2">{city.pickupNotes}</span>
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-sand pt-3.5 text-xs">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href={`/tours?city=${city.slug}`}
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 font-semibold text-terracotta hover:underline"
+                  >
+                    <span>Tours from {city.name}</span>
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  </Link>
+                  <Link
+                    href={`/destinations/${city.slug}`}
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center font-medium text-mediterranean hover:text-terracotta"
+                  >
+                    <span>Destination guide</span>
+                  </Link>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPreferredDepartureCity(city.slug)}
+                  disabled={isSelected}
                   className={cn(
-                    "rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em]",
+                    "inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 rounded-[2px] px-2 py-1 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer disabled:cursor-default",
                     isSelected
-                      ? "bg-terracotta text-ivory"
-                      : "bg-terracotta/15 text-terracotta-hover",
+                      ? "bg-olive/15 text-olive"
+                      : "text-slate hover:bg-linen hover:text-charcoal",
                   )}
                 >
-                  Primary
-                </span>
-              )}
-              <span
-                className={cn(
-                  "font-mono text-xs",
-                  isSelected ? "text-sand" : "text-slate",
-                )}
-              >
-                {count}
-              </span>
-            </button>
+                  {isSelected ? (
+                    <>
+                      <Check className="h-3 w-3" strokeWidth={2} />
+                      <span>Active</span>
+                    </>
+                  ) : (
+                    <span>Use city</span>
+                  )}
+                </button>
+              </div>
+            </article>
           );
         })}
-      </div>
-
-      {/* Active Hub Editorial Panel */}
-      <div className="mt-5 sm:mt-6 rounded-[4px] border border-sand bg-ivory p-4 sm:p-7">
-        <div className="flex flex-col gap-4 sm:gap-5 border-b border-sand pb-5 sm:pb-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge tone={activeCity.isPrimaryHub ? "terracotta" : "mediterranean"}>
-                {activeCity.region}
-              </Badge>
-              <span className="font-mono text-xs text-slate">
-                {activeCity.coordinates[0].toFixed(4)}° N,{" "}
-                {activeCity.coordinates[1].toFixed(4)}° E
-              </span>
-            </div>
-            <h3 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
-              Departing from {activeCity.name}
-            </h3>
-            <p className="mt-2 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-              {activeCity.description}
-            </p>
-            {activeCity.pickupNotes && (
-              <p className="mt-2.5 flex items-start gap-2 text-xs sm:text-sm text-slate leading-relaxed">
-                <MapPin
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mediterranean"
-                  strokeWidth={1.75}
-                />
-                <span>{activeCity.pickupNotes}</span>
-              </p>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <Button
-              type="button"
-              variant={isGlobalPreference ? "outline" : "mediterranean"}
-              size="sm"
-              onClick={() => setPreferredDepartureCity(activeCity.slug)}
-              disabled={isGlobalPreference}
-              className="min-h-[44px] sm:min-h-0"
-            >
-              {isGlobalPreference ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-olive" strokeWidth={2} />
-                  <span>Active Hub</span>
-                </>
-              ) : (
-                <span>Set {activeCity.name} as My Hub</span>
-              )}
-            </Button>
-
-            <Link
-              href={`/destinations/${activeCity.slug}`}
-              className={buttonVariants({
-                variant: "outline",
-                size: "sm",
-                className: "min-h-[44px] sm:min-h-0",
-              })}
-            >
-              <span>{activeCity.name} Hub Guide</span>
-            </Link>
-
-            <Link
-              href={`/tours?city=${activeCity.slug}`}
-              className={buttonVariants({
-                variant: "primary",
-                size: "sm",
-                className: "min-h-[44px] sm:min-h-0",
-              })}
-            >
-              <span>All {cityTours.length} Tours</span>
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </Link>
-          </div>
-        </div>
-
-        {/* Representative Hub Excursions — scroll-snap carousel on mobile with visible peek */}
-        <div className="mt-5 sm:mt-6 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-          {previewTours.map((tour) => (
-            <div
-              key={tour.id}
-              className="w-[80vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none"
-            >
-              <TourCard
-                tour={tour}
-                preferredCitySlug={activeCity.slug}
-              />
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   );

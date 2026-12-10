@@ -54,14 +54,14 @@ export function SetActiveHubButton({
           <Check className="h-4 w-4 shrink-0" strokeWidth={2} />
           <span>
             {justSelected
-              ? `${cityName} set as active hub`
-              : `Active Hub: ${cityName}`}
+              ? `${cityName} set as departure city`
+              : `Departure City: ${cityName}`}
           </span>
         </>
       ) : (
         <>
           <MapPin className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-          <span>Set {cityName} as Active Hub</span>
+          <span>Set {cityName} as Departure City</span>
         </>
       )}
     </Button>

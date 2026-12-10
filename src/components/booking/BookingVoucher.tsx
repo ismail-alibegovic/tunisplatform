@@ -19,6 +19,7 @@ import {
   BOOKING_STATUS_META,
   PAYMENT_MODE_LABELS,
   PAYMENT_STATUS_META,
+  PRICING_BASIS_DISPLAY_LABELS,
   buildDownloadableVoucherHtml,
 } from "@/components/booking/bookingDisplay";
 import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
@@ -30,7 +31,7 @@ import { brandConfig } from "@/config/brand";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { formatPrice } from "@/lib/currency";
 import { bookingService } from "@/lib/services/bookingService";
-import { formatDisplayDate } from "@/lib/utils";
+import { formatDisplayDate, formatDuration } from "@/lib/utils";
 import type { PickupLocation, Tour } from "@/types/domain";
 
 export interface BookingVoucherProps {
@@ -71,13 +72,31 @@ export function BookingVoucher({
     return pickupLocations.find((p) => p.id === booking.pickupLocationId);
   }, [pickupLocations, booking]);
 
+  const departureOption = useMemo(() => {
+    if (!tour || !booking) return undefined;
+    return tour.departureOptions.find(
+      (opt) => opt.citySlug === booking.departureCitySlug,
+    );
+  }, [tour, booking]);
+
+  const durationText = departureOption
+    ? formatDuration(
+        departureOption.schedule.durationHours,
+        departureOption.schedule.durationDays,
+      )
+    : undefined;
+
   const handlePrint = () => {
     window.print();
   };
 
   const handleDownloadVoucher = () => {
     if (!booking) return;
-    const html = buildDownloadableVoucherHtml(booking, pickupLocation);
+    const html = buildDownloadableVoucherHtml(
+      booking,
+      pickupLocation,
+      durationText,
+    );
     const blob = new Blob([html], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -174,6 +193,13 @@ export function BookingVoucher({
                     {booking.reference}
                   </span>
                 </h1>
+                <p className="mt-1.5 text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                  {booking.status === "on-request"
+                    ? "Demo quote request saved in this browser — no payment was charged and no request or email was sent to the operator."
+                    : isCancelled
+                      ? "Demo cancellation saved in this browser — no operator booking or email was affected."
+                      : "Demo reservation saved in this browser — no payment was charged and no booking or email was sent to the operator."}
+                </p>
               </div>
             </div>
 
@@ -214,9 +240,9 @@ export function BookingVoucher({
           className="rounded-[3px] border border-mediterranean/35 bg-mediterranean/10 px-4 py-2.5 text-xs text-mediterranean flex flex-wrap items-center justify-between gap-2"
         >
           <span className="font-mono font-semibold uppercase tracking-[0.1em]">
-            Demo Voucher · Illustrative Platform Preview
+            Demo Voucher · Saved in This Browser Only
           </span>
-          <span>No real card charge processed</span>
+          <span>No payment charged · Not sent to operator</span>
         </div>
 
         {/* Voucher Top Header */}
@@ -224,14 +250,30 @@ export function BookingVoucher({
           <div className="space-y-2">
             <BrandLogo variant="horizontal" tone="dark" />
             <p className="text-xs text-slate">
-              {brandConfig.legalName} · {brandConfig.supportEmail} ·{" "}
-              <span className="font-mono">{brandConfig.supportPhone}</span>
+              {brandConfig.legalName}
+              {brandConfig.hasConfiguredContact ? (
+                <>
+                  {brandConfig.supportEmail
+                    ? ` · ${brandConfig.supportEmail}`
+                    : ""}
+                  {brandConfig.supportPhone ? (
+                    <>
+                      {" · "}
+                      <span className="font-mono">
+                        {brandConfig.supportPhone}
+                      </span>
+                    </>
+                  ) : null}
+                </>
+              ) : (
+                " · Preview mode — operator contact details pending confirmation"
+              )}
             </p>
           </div>
 
           <div className="sm:text-right space-y-1.5">
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
-              Official Demo Voucher Reference
+              Demo Voucher Reference
             </p>
             <p className="font-mono text-xl font-semibold text-charcoal">
               {booking.reference}
@@ -310,10 +352,11 @@ export function BookingVoucher({
                 </dt>
                 <dd className="font-mono text-charcoal text-right">
                   {booking.departureTime} – {booking.returnTime}
+                  {durationText ? ` (${durationText})` : ""}
                 </dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-slate">Departure Hub</dt>
+                <dt className="text-slate">Departure City</dt>
                 <dd className="font-medium text-charcoal text-right">
                   {hubMeta?.name ?? booking.departureCitySlug}
                 </dd>
@@ -410,7 +453,8 @@ export function BookingVoucher({
           <div className="space-y-2 text-sm">
             <div className="flex justify-between gap-3">
               <span className="text-slate">
-                Excursion Base ({booking.pricingSummary.basis})
+                Excursion Base (
+                {PRICING_BASIS_DISPLAY_LABELS[booking.pricingSummary.basis]})
               </span>
               <span className="font-mono text-charcoal">
                 {booking.pricingSummary.isOnRequest
@@ -466,7 +510,9 @@ export function BookingVoucher({
                 </span>
               </div>
               <div className="pt-2.5 sm:pt-0">
-                <span className="block text-slate">Simulated Paid / Due Now</span>
+                <span className="block text-slate">
+                  Simulated Amount (Not Charged)
+                </span>
                 <span className="font-mono font-semibold text-olive">
                   {booking.pricingSummary.isOnRequest
                     ? "On request"
@@ -507,7 +553,9 @@ export function BookingVoucher({
                 strokeWidth={1.75}
               />
               <span>
-                <strong className="text-charcoal">Cancellation policy:</strong>{" "}
+                <strong className="text-charcoal">
+                  Illustrative cancellation policy:
+                </strong>{" "}
                 {tour.cancellationPolicy}
               </span>
             </p>

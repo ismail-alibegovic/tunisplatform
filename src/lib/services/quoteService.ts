@@ -1,11 +1,17 @@
 import {
   getStoredCustomTripQuotes,
+  getTransferRequests,
   saveCustomTripQuote,
+  saveTransferRequest,
 } from "@/lib/storage";
 import { generateBookingReference } from "@/lib/utils";
 import {
   CustomTripRequestSchema,
+  TransferRequestInputSchema,
+  TransferRequestSchema,
   type CustomTripRequest,
+  type TransferRequest,
+  type TransferRequestInput,
 } from "@/types/domain";
 
 export interface QuoteService {
@@ -14,6 +20,9 @@ export interface QuoteService {
   submitCustomTripRequest(
     input: Omit<CustomTripRequest, "id" | "reference" | "status" | "createdAt">,
   ): CustomTripRequest;
+  listTransferRequests(): TransferRequest[];
+  getTransferRequestByReference(reference: string): TransferRequest | undefined;
+  submitTransferRequest(input: TransferRequestInput): TransferRequest;
 }
 
 export class LocalQuoteService implements QuoteService {
@@ -41,6 +50,33 @@ export class LocalQuoteService implements QuoteService {
       createdAt: new Date().toISOString(),
     };
     saveCustomTripQuote(created);
+    return created;
+  }
+
+  listTransferRequests(): TransferRequest[] {
+    return getTransferRequests();
+  }
+
+  getTransferRequestByReference(
+    reference: string,
+  ): TransferRequest | undefined {
+    const normalized = reference.trim().toUpperCase();
+    return getTransferRequests().find(
+      (req) => req.reference.toUpperCase() === normalized,
+    );
+  }
+
+  submitTransferRequest(input: TransferRequestInput): TransferRequest {
+    const validated = TransferRequestInputSchema.parse(input);
+    const reference = generateBookingReference("TNT");
+    const created = TransferRequestSchema.parse({
+      ...validated,
+      id: `transfer-${Date.now()}`,
+      reference,
+      createdAt: new Date().toISOString(),
+      demoOnly: true,
+    });
+    saveTransferRequest(created);
     return created;
   }
 }

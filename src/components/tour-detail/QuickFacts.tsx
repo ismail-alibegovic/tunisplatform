@@ -1,18 +1,27 @@
 import {
-  Accessibility,
   BedDouble,
+  CalendarRange,
   Car,
   Clock,
+  CloudSun,
   Compass,
   Globe,
+  Info,
   MapPin,
   Sunrise,
   Sunset,
   Users,
   Utensils,
 } from "lucide-react";
-import { VerificationBadge } from "@/components/ui/VerificationBadge";
-import { formatDuration } from "@/lib/utils";
+import {
+  formatActiveDuration,
+  formatOperatingMonths,
+  formatSeasonList,
+  getConfirmationBadgeMeta,
+  getEffectiveSeasonsAndMonths,
+  getWeatherDependencyMeta,
+} from "@/components/tour-detail/tourDetailFormat";
+import { cn } from "@/lib/utils";
 import type {
   PickupLocation,
   Tour,
@@ -28,6 +37,10 @@ export interface QuickFactsProps {
 }
 
 function inferMealsLabel(tour: Tour): string {
+  if (tour.confirmationStatus === "sample-unconfirmed") {
+    return "Confirmed by operator on inquiry";
+  }
+
   const includedText = tour.included.join(" ").toLowerCase();
   const hasBreakfast = includedText.includes("breakfast");
   const hasLunch = includedText.includes("lunch") || includedText.includes("bbq");
@@ -64,23 +77,6 @@ function inferTourTypeLabel(tour: Tour): string {
   return "Shared Small-Group Excursion";
 }
 
-function inferAccessibilityLabel(tour: Tour): string {
-  const difficultyLabels: Record<Tour["difficulty"], string> = {
-    easy: "Easy pace",
-    moderate: "Moderate walking",
-    active: "Active outdoor",
-  };
-  const base = difficultyLabels[tour.difficulty];
-  const notesText = tour.goodToKnow.join(" ").toLowerCase();
-  if (notesText.includes("uneven") || notesText.includes("stair")) {
-    return `${base} · Uneven historic stone/stairs`;
-  }
-  if (notesText.includes("swim") || notesText.includes("ladder")) {
-    return `${base} · Boarding steps / sea swim`;
-  }
-  return `${base} · Check notes for mobility access`;
-}
-
 export function QuickFacts({
   tour,
   activeOption,
@@ -93,8 +89,8 @@ export function QuickFacts({
 
   const pickupSummary =
     pickupLocations.length > 0
-      ? `Hotel / zone pickup in ${activeOption.cityName} (${pickupLocations.length} zone${pickupLocations.length > 1 ? "s" : ""})`
-      : `Central meeting & hotel pickup in ${activeOption.cityName}`;
+      ? `Hotel pickup area in ${activeOption.cityName} (${pickupLocations.length} zone${pickupLocations.length > 1 ? "s" : ""})`
+      : `Hotel & central pickup in ${activeOption.cityName}`;
 
   const transportLabel =
     activeVariant.vehicleLabel ??
@@ -102,27 +98,40 @@ export function QuickFacts({
       ? "Marine vessel + hotel transfer"
       : "Air-conditioned tour vehicle");
 
+  const durationText = formatActiveDuration(tour, activeOption);
   const mealsLabel = inferMealsLabel(tour);
   const tourTypeLabel = inferTourTypeLabel(tour);
-  const accessibilityLabel = inferAccessibilityLabel(tour);
   const suitableLabel = tour.familyFriendly
     ? "Families, couples & cultural travellers"
     : "Adults & active outdoor travellers";
 
+  const { availableSeasons, operatingMonths, isYearRound } =
+    getEffectiveSeasonsAndMonths(tour, activeOption);
+  const monthsLabel = formatOperatingMonths(operatingMonths);
+  const availableSeasonsSummary = isYearRound
+    ? `Year-round${monthsLabel ? ` (${monthsLabel})` : ""}`
+    : `${formatSeasonList(availableSeasons)}${monthsLabel ? ` (${monthsLabel})` : ""}`;
+
+  const recommendedSeasonsSummary = formatSeasonList(tour.recommendedSeasons);
+  const weatherMeta = getWeatherDependencyMeta(tour.weatherDependency.level);
+  const statusMeta = getConfirmationBadgeMeta(tour.confirmationStatus);
+
   const isTwoDay =
-    tour.durationDays >= 2 || activeOption.schedule.overnightIncluded;
+    activeOption.schedule.durationDays >= 2 ||
+    activeOption.schedule.overnightIncluded;
 
   const facts = [
     {
       label: "Duration",
-      value:
-        tour.durationLabel ||
-        formatDuration(
-          activeOption.schedule.durationHours,
-          activeOption.schedule.durationDays,
-        ),
+      value: durationText,
       Icon: Clock,
       mono: true,
+    },
+    {
+      label: "Departure City",
+      value: `From ${activeOption.cityName}`,
+      Icon: MapPin,
+      mono: false,
     },
     {
       label: "Departure Time",
@@ -139,13 +148,31 @@ export function QuickFacts({
       mono: true,
     },
     {
-      label: "Pickup Method",
+      label: "Available Seasons",
+      value: availableSeasonsSummary,
+      Icon: CalendarRange,
+      mono: false,
+    },
+    {
+      label: "Recommended Seasons",
+      value: recommendedSeasonsSummary,
+      Icon: CalendarRange,
+      mono: false,
+    },
+    {
+      label: "Weather Dependency",
+      value: weatherMeta.shortLabel,
+      Icon: CloudSun,
+      mono: false,
+    },
+    {
+      label: "Hotel Pickup Area",
       value: pickupSummary,
       Icon: MapPin,
       mono: false,
     },
     {
-      label: "Tour Type",
+      label: "Format",
       value: tourTypeLabel,
       Icon: Compass,
       mono: false,
@@ -171,19 +198,13 @@ export function QuickFacts({
     ...(isTwoDay
       ? [
           {
-            label: "Overnight Accommodation",
+            label: "Overnight Stay",
             value: "1 night Sahara desert camp / oasis lodge (2-day route)",
             Icon: BedDouble,
             mono: false,
           },
         ]
       : []),
-    {
-      label: "Accessibility & Pace",
-      value: accessibilityLabel,
-      Icon: Accessibility,
-      mono: false,
-    },
     {
       label: "Suitable Travellers",
       value: suitableLabel,
@@ -194,20 +215,30 @@ export function QuickFacts({
 
   return (
     <section
-      aria-label="Quick facts"
+      aria-label="Tour details"
       data-testid="quick-facts"
       className="rounded-[4px] border border-sand bg-linen/70 p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand pb-3.5 sm:pb-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
-            Operational Summary · From {activeOption.cityName}
+            Tour details · From {activeOption.cityName}
           </p>
           <h2 className="mt-0.5 font-serif text-xl font-medium text-charcoal">
             Key Excursion Facts
           </h2>
         </div>
-        <VerificationBadge status={tour.verificationStatus} />
+
+        <span
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 text-[11px] font-medium tracking-[0.03em]",
+            statusMeta.toneClass,
+          )}
+          title={statusMeta.label}
+        >
+          <Info className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+          <span>{statusMeta.label}</span>
+        </span>
       </div>
 
       {/* Clean 2-column grid on mobile and up */}

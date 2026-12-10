@@ -1,3 +1,4 @@
+import { getDepartureHubMeta } from "@/config/navigation";
 import type {
   CurrencyCode,
   DepartureHubSlug,
@@ -56,10 +57,39 @@ export interface StartingPriceResult {
   currency: CurrencyCode;
   variantId?: string;
   citySlug?: DepartureHubSlug;
+  requestedCitySlug?: DepartureHubSlug;
+  matchesRequestedCity: boolean;
+  priceScopeLabel: string;
+}
+
+export interface TripPricedItemInput {
+  id: string;
+  tourSlug: string;
+  tourTitle: string;
+  isOnRequest: boolean;
+  estimatedTotal: number | null;
+  currency?: CurrencyCode;
+}
+
+export interface TripTotalSummary {
+  currency: CurrencyCode;
+  pricedItemCount: number;
+  onRequestCount: number;
+  totalItemCount: number;
+  pricedSubtotal: number | null;
+  isCompleteTotal: boolean;
+  hasOnRequestItems: boolean;
+  displayLabel: string;
+  note: string | null;
 }
 
 function roundCurrency(value: number): number {
   return Math.round(value * 100) / 100;
+}
+
+function formatCityName(citySlug?: DepartureHubSlug): string | null {
+  if (!citySlug) return null;
+  return getDepartureHubMeta(citySlug)?.name ?? citySlug;
 }
 
 function resolveChargeableChildren(
@@ -208,7 +238,19 @@ export function calculateBookingPrice(
   const effectiveDepositPct =
     depositPercentageOverride ?? priceRule.depositPercentage ?? 30;
 
-  if (priceRule.basis === "on-request") {
+  const hasValidPerPersonPrice =
+    priceRule.basis === "per-person" &&
+    priceRule.adultPrice !== null &&
+    priceRule.adultPrice > 0;
+  const hasValidFlatPrice =
+    (priceRule.basis === "per-group" || priceRule.basis === "per-vehicle") &&
+    ((priceRule.flatPrice !== null && priceRule.flatPrice > 0) ||
+      (priceRule.adultPrice !== null && priceRule.adultPrice > 0));
+
+  if (
+    priceRule.basis === "on-request" ||
+    (!hasValidPerPersonPrice && !hasValidFlatPrice)
+  ) {
     return {
       basis: "on-request",
       currency: priceRule.currency,
@@ -239,14 +281,21 @@ export function calculateBookingPrice(
   let baseTotal = 0;
 
   if (priceRule.basis === "per-person") {
-    const adultUnit = priceRule.adultPrice ?? 0;
-    const childUnit = priceRule.childPrice ?? adultUnit;
+    const adultUnit = priceRule.adultPrice!;
+    const childUnit =
+      priceRule.childPrice !== null && priceRule.childPrice > 0
+        ? priceRule.childPrice
+        : adultUnit;
     baseTotal = roundCurrency(
       safeAdults * adultUnit + chargeableChildren * childUnit,
     );
   } else {
-    // per-group and per-vehicle are fixed flat prices up to maxParticipants
-    baseTotal = roundCurrency(priceRule.flatPrice ?? priceRule.adultPrice ?? 0);
+    // per-group and per-vehicle are fixed flat prices up to maxParticipants — never multiplied by passengers
+    const flatAmount =
+      priceRule.flatPrice !== null && priceRule.flatPrice > 0
+        ? priceRule.flatPrice
+        : priceRule.adultPrice!;
+    baseTotal = roundCurrency(flatAmount);
   }
 
   const total = roundCurrency(baseTotal + extrasTotal);
@@ -278,17 +327,30 @@ export function getStartingPriceForTour(
   tour: Pick<Tour, "departureOptions">,
   citySlug?: DepartureHubSlug,
 ): StartingPriceResult {
-  const options = citySlug
+  const cityOptions = citySlug
     ? tour.departureOptions.filter(
         (opt) => opt.citySlug === citySlug && opt.isAvailable,
       )
-    : tour.departureOptions.filter((opt) => opt.isAvailable);
+    : [];
 
-  const candidateOptions =
-    options.length > 0 ? options : tour.departureOptions;
+  const availableOptions = tour.departureOptions.filter(
+    (opt) => opt.isAvailable,
+  );
 
-  let bestFixed: StartingPriceResult | null = null;
-  let fallbackOnRequest: StartingPriceResult | null = null;
+  const matchesRequestedCity = !citySlug || cityOptions.length > 0;
+  const candidateOptions = citySlug
+    ? cityOptions.length > 0
+      ? cityOptions
+      : availableOptions.length > 0
+        ? availableOptions
+        : tour.departureOptions
+    : availableOptions.length > 0
+      ? availableOptions
+      : tour.departureOptions;
+
+  let bestFixed: Omit<StartingPriceResult, "priceScopeLabel"> | null = null;
+  let fallbackOnRequest: Omit<StartingPriceResult, "priceScopeLabel"> | null =
+    null;
 
   for (const option of candidateOptions) {
     for (const variant of option.variants) {
@@ -302,6 +364,8 @@ export function getStartingPriceForTour(
             currency: rule.currency,
             variantId: variant.id,
             citySlug: option.citySlug,
+            requestedCitySlug: citySlug,
+            matchesRequestedCity,
           };
         }
         continue;
@@ -310,7 +374,24 @@ export function getStartingPriceForTour(
       const candidateAmount =
         rule.basis === "per-person" ? rule.adultPrice : rule.flatPrice;
 
-      if (candidateAmount === null || candidateAmount === undefined) {
+      // Never allow 0 or negative amounts to display as a fixed price
+      if (
+        candidateAmount === null ||
+        candidateAmount === undefined ||
+        candidateAmount <= 0
+      ) {
+        if (!fallbackOnRequest) {
+          fallbackOnRequest = {
+            isOnRequest: true,
+            amount: null,
+            basis: "on-request",
+            currency: rule.currency,
+            variantId: variant.id,
+            citySlug: option.citySlug,
+            requestedCitySlug: citySlug,
+            matchesRequestedCity,
+          };
+        }
         continue;
       }
 
@@ -322,13 +403,31 @@ export function getStartingPriceForTour(
           currency: rule.currency,
           variantId: variant.id,
           citySlug: option.citySlug,
+          requestedCitySlug: citySlug,
+          matchesRequestedCity,
         };
       }
     }
   }
 
-  if (bestFixed) return bestFixed;
-  if (fallbackOnRequest) return fallbackOnRequest;
+  if (bestFixed) {
+    const cityLabel = formatCityName(bestFixed.citySlug);
+    const priceScopeLabel =
+      citySlug && matchesRequestedCity && cityLabel
+        ? `From ${cityLabel}`
+        : "Lowest across departure cities";
+    return {
+      ...bestFixed,
+      priceScopeLabel,
+    };
+  }
+
+  if (fallbackOnRequest) {
+    return {
+      ...fallbackOnRequest,
+      priceScopeLabel: "Price on request",
+    };
+  }
 
   return {
     isOnRequest: true,
@@ -336,5 +435,91 @@ export function getStartingPriceForTour(
     basis: "on-request",
     currency: "EUR",
     citySlug,
+    requestedCitySlug: citySlug,
+    matchesRequestedCity,
+    priceScopeLabel: "Price on request",
+  };
+}
+
+/**
+ * Calculates a transparent trip total for Build Your Trip.
+ * Never presents a partial sum as a complete trip price when any selected
+ * excursion is priced on request.
+ */
+export function calculateTripSummaryTotal(
+  items: TripPricedItemInput[],
+): TripTotalSummary {
+  const currency: CurrencyCode = items[0]?.currency ?? "EUR";
+  const totalItemCount = items.length;
+
+  let pricedItemCount = 0;
+  let onRequestCount = 0;
+  let subtotal = 0;
+
+  for (const item of items) {
+    if (
+      item.isOnRequest ||
+      item.estimatedTotal === null ||
+      item.estimatedTotal <= 0
+    ) {
+      onRequestCount += 1;
+    } else {
+      pricedItemCount += 1;
+      subtotal = roundCurrency(subtotal + item.estimatedTotal);
+    }
+  }
+
+  if (totalItemCount === 0) {
+    return {
+      currency,
+      pricedItemCount: 0,
+      onRequestCount: 0,
+      totalItemCount: 0,
+      pricedSubtotal: null,
+      isCompleteTotal: true,
+      hasOnRequestItems: false,
+      displayLabel: "No excursions selected",
+      note: null,
+    };
+  }
+
+  if (pricedItemCount === 0 && onRequestCount > 0) {
+    return {
+      currency,
+      pricedItemCount: 0,
+      onRequestCount,
+      totalItemCount,
+      pricedSubtotal: null,
+      isCompleteTotal: false,
+      hasOnRequestItems: true,
+      displayLabel: "Price on request",
+      note: `All ${onRequestCount} selected ${onRequestCount === 1 ? "experience requires" : "experiences require"} an operator quote.`,
+    };
+  }
+
+  if (onRequestCount > 0) {
+    return {
+      currency,
+      pricedItemCount,
+      onRequestCount,
+      totalItemCount,
+      pricedSubtotal: subtotal,
+      isCompleteTotal: false,
+      hasOnRequestItems: true,
+      displayLabel: "Partial estimate (excludes on-request experiences)",
+      note: `Subtotal covers ${pricedItemCount} priced ${pricedItemCount === 1 ? "excursion" : "excursions"}; ${onRequestCount} on-request ${onRequestCount === 1 ? "experience is" : "experiences are"} quoted separately by the operator.`,
+    };
+  }
+
+  return {
+    currency,
+    pricedItemCount,
+    onRequestCount: 0,
+    totalItemCount,
+    pricedSubtotal: subtotal,
+    isCompleteTotal: true,
+    hasOnRequestItems: false,
+    displayLabel: "Illustrative trip subtotal",
+    note: null,
   };
 }

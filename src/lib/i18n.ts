@@ -53,7 +53,7 @@ const EN_DICTIONARY: TranslationDictionary = {
   nav: {
     excursions: "Excursions",
     collections: "Collections",
-    departures: "Departure Hubs",
+    departures: "Departure Cities",
     buildTrip: "Build Your Trip",
     customRequest: "Custom Request",
     bookings: "My Bookings",
@@ -90,7 +90,7 @@ const EN_DICTIONARY: TranslationDictionary = {
     adults: "Adults",
     children: "Children",
     infants: "Infants",
-    departureHub: "Departure hub",
+    departureHub: "Departure city",
     saveTour: "Save",
     savedTour: "Saved",
     bookNow: "Reserve excursion",

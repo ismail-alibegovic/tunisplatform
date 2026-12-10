@@ -4,9 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
+  Building2,
   Clock,
   Compass,
   MapPin,
+  Navigation,
+  Route,
   ShieldCheck,
 } from "lucide-react";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
@@ -18,7 +21,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import { brandConfig } from "@/config/brand";
-import { DEPARTURE_HUBS } from "@/config/navigation";
+import { DEPARTURE_HUBS, EXPERIENCE_CATEGORIES } from "@/config/navigation";
 import {
   getDestinationDossierBySlug,
   getDestinationDossiers,
@@ -53,7 +56,7 @@ const MONASTIR_LOGISTICS_ROWS = [
     destination: "Skanes Resort Strip & Airport",
     distance: "6–10 km",
     driveTime: "10–15 min",
-    note: "Direct lobby pickup for all Monastir departures",
+    note: "Direct hotel lobby pickup for Monastir departures",
   },
   {
     destination: "Monastir Cap Marina & Ribat",
@@ -71,19 +74,19 @@ const MONASTIR_LOGISTICS_ROWS = [
     destination: "El Jem Roman Amphitheatre",
     distance: "58 km south",
     driveTime: "~55 min",
-    note: "Fastest Sahel inland highway link",
+    note: "Direct Sahel inland highway link",
   },
   {
     destination: "Kairouan Great Mosque",
     distance: "70 km west",
     driveTime: "~65 min",
-    note: "Combined smoothly with El Jem in one day",
+    note: "Paired smoothly with El Jem in one day",
   },
   {
     destination: "Douz & Sahara Dunes (2-Day)",
     distance: "390 km south",
     driveTime: "~5h via El Jem & Matmata",
-    note: "Saves 60–90 min vs northern hubs",
+    note: "Shorter drive than from northern departure cities",
   },
 ];
 
@@ -107,11 +110,11 @@ export async function generateMetadata({
   }
 
   return {
-    title: `Excursions from ${dossier.name} — ${dossier.region}`,
+    title: `Tours from ${dossier.name} — ${dossier.region}`,
     description: dossier.description,
     robots: { index: false, follow: false },
     openGraph: {
-      title: `Excursions from ${dossier.name} | ${brandConfig.name}`,
+      title: `Tours from ${dossier.name} | ${brandConfig.name}`,
       description: dossier.description,
       images: dossier.heroImagePath ? [dossier.heroImagePath] : undefined,
     },
@@ -145,10 +148,27 @@ export default async function DestinationDetailPage({
 
   const isMonastir = dossier.slug === "monastir";
 
+  // Categories available from this departure city
+  const availableCategories = EXPERIENCE_CATEGORIES.map((cat) => {
+    const count = cityTours.filter(
+      (tour) =>
+        tour.category === cat.slug ||
+        tour.secondaryCategories.includes(cat.slug),
+    ).length;
+    return { ...cat, count };
+  }).filter((cat) => cat.count > 0);
+
+  // Distinct route regions & notable activity locations reached from this city
+  const routeRegions = Array.from(
+    new Set(cityTours.map((tour) => tour.destinationRegion)),
+  ).slice(0, 6);
+
+  const pickupAreaNames = dossier.pickupZones.map((z) => z.name);
+
   const mapMarkers: DestinationMapMarker[] = [
     {
       id: `hub-${dossier.slug}`,
-      label: `${dossier.name} Departure Hub`,
+      label: `${dossier.name} Departure City`,
       subtitle: dossier.region,
       kind: "hub",
       coordinates: dossier.coordinates,
@@ -178,7 +198,7 @@ export default async function DestinationDetailPage({
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const otherHubs = allDossiers.filter((d) => d.slug !== dossier.slug);
+  const otherCities = allDossiers.filter((d) => d.slug !== dossier.slug);
 
   return (
     <div className="bg-ivory">
@@ -194,7 +214,7 @@ export default async function DestinationDetailPage({
             </Link>
             <span aria-hidden="true">/</span>
             <Link href="/destinations" className="hover:text-terracotta">
-              Destinations
+              Departure Cities
             </Link>
             <span aria-hidden="true">/</span>
             <span className="font-medium text-charcoal">{dossier.name}</span>
@@ -207,12 +227,12 @@ export default async function DestinationDetailPage({
                   {dossier.region}
                 </Badge>
                 {isMonastir && (
-                  <Badge tone="olive">Flagship Primary Hub</Badge>
+                  <Badge tone="olive">Primary Departure City</Badge>
                 )}
               </div>
 
               <h1 className="font-serif text-[clamp(1.85rem,7.2vw,3rem)] font-medium leading-[1.1] tracking-tight text-charcoal">
-                Excursions from {dossier.name}
+                Tours from {dossier.name}
               </h1>
 
               <p className="text-[15px] sm:text-base text-charcoal/85 leading-[1.68]">
@@ -236,14 +256,14 @@ export default async function DestinationDetailPage({
                   })}
                 >
                   <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  <span>Build Custom Trip</span>
+                  <span>Build Your Trip</span>
                 </Link>
               </div>
 
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3 border-t border-sand pt-4">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
-                    Departures
+                    Departing Tours
                   </p>
                   <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {cityTours.length}
@@ -251,21 +271,18 @@ export default async function DestinationDetailPage({
                 </div>
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
-                    Pickup Zones
+                    Pickup Areas
                   </p>
                   <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {dossier.pickupZones.length}
                   </p>
                 </div>
-                <div className="min-w-0">
+                <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
-                    Coordinates
+                    Categories
                   </p>
-                  <p className="mt-1 font-mono text-[11px] sm:text-xs text-charcoal leading-snug pt-0.5 sm:pt-1.5">
-                    {dossier.coordinates[0].toFixed(2)}°N,{" "}
-                    <span className="whitespace-nowrap">
-                      {dossier.coordinates[1].toFixed(2)}°E
-                    </span>
+                  <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                    {availableCategories.length}
                   </p>
                 </div>
               </div>
@@ -294,13 +311,144 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Editorial Introduction & Monastir Visual Dossier */}
+      {/* Clear 4-Part Geographic & Logistics Distinction */}
+      <section className="border-b border-sand bg-ivory py-8 sm:py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-[4px] border border-sand bg-linen/55 p-4 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-terracotta">
+                <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                <span>Departure City</span>
+              </div>
+              <p className="font-serif text-lg font-medium text-charcoal">
+                {dossier.name}
+              </p>
+              <p className="text-xs text-slate leading-relaxed">
+                Only the {cityTours.length} excursions departing directly from{" "}
+                {dossier.name} are shown on this page.
+              </p>
+            </div>
+
+            <div className="rounded-[4px] border border-sand bg-linen/55 p-4 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-mediterranean">
+                <Building2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                <span>Hotel Pickup Areas</span>
+              </div>
+              <p className="font-serif text-lg font-medium text-charcoal">
+                {dossier.pickupZones.length} local pickup corridors
+              </p>
+              <p className="text-xs text-slate leading-relaxed">
+                {pickupAreaNames.join(" · ")}.
+              </p>
+            </div>
+
+            <div className="rounded-[4px] border border-sand bg-linen/55 p-4 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-olive">
+                <Navigation className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                <span>Activity Locations</span>
+              </div>
+              <p className="font-serif text-lg font-medium text-charcoal">
+                Local &amp; regional sites
+              </p>
+              <p className="text-xs text-slate leading-relaxed">
+                Activities take place at local marinas, rural trails, inland
+                heritage monuments, or southern desert camps depending on the
+                itinerary.
+              </p>
+            </div>
+
+            <div className="rounded-[4px] border border-sand bg-linen/55 p-4 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal">
+                <Route className="h-3.5 w-3.5 shrink-0 text-terracotta" strokeWidth={1.75} />
+                <span>Route Destinations &amp; Stops</span>
+              </div>
+              <p className="font-serif text-lg font-medium text-charcoal">
+                {routeRegions.length} Tunisia regions reached
+              </p>
+              <p className="text-xs text-slate leading-relaxed">
+                {routeRegions.slice(0, 4).join(", ")}
+                {routeRegions.length > 4 ? " & more." : "."}
+              </p>
+            </div>
+          </div>
+
+          {/* Available Excursion Categories from This City */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-sand bg-linen/35 px-4 py-3.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate mr-1">
+                Available categories from {dossier.name}:
+              </span>
+              {availableCategories.map((cat) => (
+                <a
+                  key={cat.slug}
+                  href="#excursions"
+                  className="inline-flex items-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-2.5 py-1 text-xs font-medium text-charcoal transition-colors hover:border-terracotta hover:text-terracotta"
+                >
+                  <span>{cat.name}</span>
+                  <span className="font-mono text-[10px] text-slate">
+                    ({cat.count})
+                  </span>
+                </a>
+              ))}
+            </div>
+            <a
+              href="#excursions"
+              className="text-xs font-semibold text-mediterranean hover:text-terracotta"
+            >
+              Browse seasonal tours ↓
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Excursions Explorer from This City (with Seasonal Browsing) */}
+      <section
+        id="excursions"
+        className="border-b border-sand bg-linen/45 py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                Tours from {dossier.name}
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-medium text-charcoal">
+                Excursions Departing from {dossier.name}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-slate leading-relaxed">
+                Every excursion listed below departs from{" "}
+                <strong className="text-charcoal">{dossier.name}</strong>. Use
+                the season pills, category filter, or date checker to explore
+                what operates during your stay.
+              </p>
+            </div>
+            <Link
+              href={`/build-your-trip?city=${dossier.slug}`}
+              className={buttonVariants({
+                variant: "mediterranean",
+                size: "sm",
+                className: "min-h-[44px] w-full sm:w-auto",
+              })}
+            >
+              Combine Multiple Tours →
+            </Link>
+          </div>
+
+          <DestinationToursExplorer
+            citySlug={dossier.slug}
+            cityName={dossier.name}
+            tours={cityTours}
+          />
+        </div>
+      </section>
+
+      {/* Destination Guide & Visual Gallery */}
       <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                Destination Dossier
+                Destination Guide
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
                 Why Depart from {dossier.name}
@@ -320,7 +468,7 @@ export default async function DestinationDetailPage({
                     strokeWidth={1.75}
                   />
                   <h3 className="font-serif text-xl font-medium text-charcoal">
-                    Pickup Coverage Summary
+                    Hotel Pickup Area Summary
                   </h3>
                 </div>
                 <p className="text-sm sm:text-[15px] text-charcoal/85 leading-relaxed">
@@ -329,11 +477,11 @@ export default async function DestinationDetailPage({
                 {isMonastir && (
                   <div className="rounded-[3px] border border-sand bg-ivory p-3.5 text-xs sm:text-[13px] text-slate leading-relaxed">
                     <strong className="text-charcoal">
-                      Monastir Flagship Advantage:
+                      Monastir Coastal Reach:
                     </strong>{" "}
                     Direct Cap Marina quay boarding for Kuriat Islands boats
-                    plus central Sahel proximity to El Jem (55 min) and Kairouan
-                    (65 min).
+                    during the warm sailing season, plus central Sahel proximity
+                    to El Jem (~55 min) and Kairouan (~65 min).
                   </div>
                 )}
                 <div className="border-t border-sand pt-2 flex flex-wrap gap-x-4 gap-y-1">
@@ -341,10 +489,10 @@ export default async function DestinationDetailPage({
                     href="#pickup-zones"
                     className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
                   >
-                    Inspect Pickup Zones ↓
+                    Inspect Pickup Areas ↓
                   </a>
                   <a
-                    href="#hub-map"
+                    href="#city-map"
                     className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
                   >
                     View Interactive Map ↓
@@ -354,17 +502,17 @@ export default async function DestinationDetailPage({
             </div>
           </div>
 
-          {/* Gallery Strip (horizontal scroll-snap on mobile, editorial grid on sm+) */}
+          {/* Gallery Strip */}
           {galleryImages.length > 1 && (
             <div className="mt-10">
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-serif text-xl font-medium text-charcoal">
                   {isMonastir
-                    ? "Monastir Visual Archive — Ribat, Marina & Medina"
+                    ? "Monastir in Photographs — Ribat, Marina & Medina"
                     : `${dossier.name} & Regional Highlights`}
                 </h3>
                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                  {galleryImages.length} verified photographs
+                  {galleryImages.length} photographs
                 </span>
               </div>
               <div
@@ -402,14 +550,15 @@ export default async function DestinationDetailPage({
             <div className="mt-10 sm:mt-12 rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-8">
               <div className="max-w-2xl">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                  Flagship Hub Logistics
+                  Monastir Travel Reach
                 </p>
                 <h3 className="mt-1 font-serif text-2xl font-medium text-charcoal">
                   Road &amp; Maritime Reach from Monastir
                 </h3>
                 <p className="mt-2 text-sm text-slate leading-relaxed">
-                  Approximate travel times illustrate why Monastir anchors{" "}
-                  {brandConfig.name}&apos;s widest weekly departure schedule.
+                  Approximate travel times to key stops and regions illustrate
+                  why Monastir anchors {brandConfig.name}&apos;s widest
+                  departure schedule.
                 </p>
               </div>
 
@@ -443,10 +592,10 @@ export default async function DestinationDetailPage({
                 <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-sand font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                      <th className="py-2.5 pr-4">Destination / Corridor</th>
+                      <th className="py-2.5 pr-4">Route Destination / Stop</th>
                       <th className="py-2.5 pr-4">Distance</th>
                       <th className="py-2.5 pr-4">Typical Transit</th>
-                      <th className="py-2.5">Operational Note</th>
+                      <th className="py-2.5">Route Note</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-sand/70">
@@ -472,57 +621,17 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Interactive Excursions Explorer from This City */}
-      <section
-        id="excursions"
-        className="border-y border-sand bg-linen/45 py-12 sm:py-16"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                Live Hub Departures
-              </p>
-              <h2 className="mt-1 font-serif text-3xl font-medium text-charcoal">
-                Excursions Departing from {dossier.name}
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm text-slate leading-relaxed">
-                All starting prices, pickup windows, and weekday availability
-                below are filtered specifically for departures from{" "}
-                {dossier.name}.
-              </p>
-            </div>
-            <Link
-              href={`/build-your-trip?city=${dossier.slug}`}
-              className={buttonVariants({
-                variant: "mediterranean",
-                size: "sm",
-                className: "min-h-[44px] w-full sm:w-auto",
-              })}
-            >
-              Combine Multiple Tours →
-            </Link>
-          </div>
-
-          <DestinationToursExplorer
-            citySlug={dossier.slug}
-            cityName={dossier.name}
-            tours={cityTours}
-          />
-        </div>
-      </section>
-
       {/* Recommended Experiences */}
       {recommendedTours.length > 0 && (
-        <section className="py-12 sm:py-16">
+        <section className="border-t border-sand py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-                  Curator Picks
+                  Featured Highlights
                 </p>
                 <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-                  Recommended Experiences from {dossier.name}
+                  Popular Excursions from {dossier.name}
                 </h2>
               </div>
               <Link
@@ -546,9 +655,9 @@ export default async function DestinationDetailPage({
         </section>
       )}
 
-      {/* Nearby Attractions & Interactive Leaflet Hub Map */}
+      {/* Nearby Attractions & Interactive Map */}
       <section
-        id="hub-map"
+        id="city-map"
         className="border-t border-sand bg-linen/50 py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -559,7 +668,7 @@ export default async function DestinationDetailPage({
                   Around {dossier.name}
                 </p>
                 <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-                  Popular Nearby Attractions
+                  Route Destinations &amp; Nearby Stops
                 </h2>
               </div>
 
@@ -588,10 +697,10 @@ export default async function DestinationDetailPage({
             <div className="lg:col-span-7 space-y-4">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-                  Interactive Orientation
+                  Interactive Map
                 </p>
                 <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-                  {dossier.name} Pickup Zones &amp; Landmarks Map
+                  {dossier.name} Pickup Areas &amp; Landmarks
                 </h2>
               </div>
               <DestinationMap
@@ -605,15 +714,15 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Hotel Pickup Zone Guide */}
+      {/* Hotel Pickup Area Guide */}
       <section id="pickup-zones" className="border-t border-sand py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-              Logistics &amp; Boarding
+              Hotel Pickup Information
             </p>
             <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-              {dossier.name} Hotel Pickup Zone Guide
+              {dossier.name} Hotel Pickup Areas
             </h2>
             <p className="mt-2 text-sm text-slate leading-relaxed">
               {dossier.pickupNotes}
@@ -651,12 +760,6 @@ export default async function DestinationDetailPage({
                     />
                     {zone.pickupWindow}
                   </span>
-                  {zone.coordinates && (
-                    <span className="font-mono text-[11px] text-slate">
-                      {zone.coordinates[0].toFixed(3)},{" "}
-                      {zone.coordinates[1].toFixed(3)}
-                    </span>
-                  )}
                 </div>
               </div>
             ))}
@@ -664,7 +767,7 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Destination FAQs & Other Hubs */}
+      {/* Destination FAQs & Other Departure Cities */}
       <section className="border-t border-sand bg-linen/45 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -690,25 +793,25 @@ export default async function DestinationDetailPage({
             <div className="lg:col-span-5">
               <div className="rounded-[4px] border border-sand bg-ivory p-6">
                 <h3 className="font-serif text-xl font-medium text-charcoal">
-                  Switch to Another Departure Hub
+                  Switch to Another Departure City
                 </h3>
                 <p className="mt-1.5 text-sm text-slate">
-                  Staying elsewhere on the coast? Explore schedules and pickup
-                  zones from our other five Tunisian hubs.
+                  Staying elsewhere on the coast? Browse tours and hotel pickup
+                  areas from our other five Tunisian departure cities.
                 </p>
                 <ul className="mt-4 divide-y divide-sand border-y border-sand">
-                  {otherHubs.map((hub) => (
-                    <li key={hub.slug}>
+                  {otherCities.map((city) => (
+                    <li key={city.slug}>
                       <Link
-                        href={`/destinations/${hub.slug}`}
+                        href={`/destinations/${city.slug}`}
                         className="flex min-h-[48px] items-center justify-between py-3 text-sm transition-colors hover:text-terracotta"
                       >
                         <span>
                           <span className="font-medium text-charcoal">
-                            {hub.name}
+                            {city.name}
                           </span>
                           <span className="block text-xs text-slate">
-                            {hub.region}
+                            {city.region}
                           </span>
                         </span>
                         <ArrowRight className="h-4 w-4 text-slate" />

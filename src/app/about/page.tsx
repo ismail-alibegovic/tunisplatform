@@ -15,31 +15,31 @@ import { brandConfig } from "@/config/brand";
 import { DEPARTURE_HUBS } from "@/config/navigation";
 
 export const metadata: Metadata = {
-  title: `About ${brandConfig.name} — Local Tunisia Operations`,
-  description: `Learn about ${brandConfig.name}, our Monastir and Sahel operational roots, our six-hub departure network across Tunisia, and our transparent booking model.`,
+  title: `About ${brandConfig.name} — Local Tunisia Excursions`,
+  description: `Learn about ${brandConfig.name}, our focus on Monastir and Tunisia's six departure cities, and our 1-day and 2-day cultural, coastal, and Sahara itineraries.`,
   robots: { index: false, follow: false },
 };
 
 const OPERATIONAL_PRINCIPLES = [
   {
     icon: MapPin,
-    title: "Six Verified Departure Hubs",
-    body: "Rather than claiming vague nationwide pickups that mask three-hour shuttle detours, every itinerary lists exact hotel, riad, and marina pickup windows across Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.",
+    title: "Six Clear Departure Cities",
+    body: "Every excursion lists its exact supported departure cities and local hotel pickup areas across Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui — so you always see realistic pickup windows for where you are staying.",
   },
   {
     icon: Compass,
-    title: "Strictly 1-Day & 2-Day Journeys",
-    body: "Built around real coastal holiday stays in Tunisia: crisp half-day and full-day cultural, maritime, and adventure routes plus focused 2-day / 1-night Sahara circuits — never multi-week marathons.",
+    title: "Focused 1-Day & 2-Day Journeys",
+    body: "Designed around coastal holidays in Tunisia: half-day and full-day cultural, marine, countryside, and outdoor excursions alongside 2-day / 1-night Sahara routes that fit naturally into a week by the sea.",
   },
   {
     icon: ShieldCheck,
-    title: "Transparent Pricing & Verification",
-    body: "Per-person shared departures, flat-rate private vehicle/yacht charters, and custom-quoted private camps are separated cleanly. Every itinerary displays source-verified highlights alongside honest demo policy markers.",
+    title: "Clear Pricing & Seasonal Guidance",
+    body: "Per-person shared departures, flat-rate private vehicle or boat charters, and on-request experiences are clearly distinguished, alongside seasonal availability guidance for summer sea trips and cooler off-season cultural or desert travel.",
   },
   {
     icon: Users,
-    title: "Licensed Tunisian Guides & Skippers",
-    body: "Cultural itineraries work with ONTT-licensed heritage guides fluent in English and European languages, while Kuriat marine routes board directly at Monastir Cap Marina and Port El Kantaoui.",
+    title: "Local Tunisian Guides & Skippers",
+    body: "Itineraries are structured around local Tunisian heritage guides, licensed drivers, and marina crews departing from Monastir Cap Marina, Port El Kantaoui, and neighbouring coastal towns.",
   },
 ];
 
@@ -52,30 +52,26 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="terracotta">About &amp; Operations</Badge>
+                <Badge tone="terracotta">About {brandConfig.name}</Badge>
                 <Badge tone="mediterranean">Monastir &amp; Sahel Roots</Badge>
               </div>
               <h1 className="font-serif text-[clamp(1.875rem,6vw,3rem)] leading-[1.12] sm:text-5xl font-medium tracking-tight text-charcoal">
-                Grounded in the Tunisian Sahel. Built for Effortless Discovery.
+                Grounded in the Tunisian Sahel. Built for Clear Discovery.
               </h1>
               <p className="max-w-[65ch] text-base sm:text-lg text-charcoal/85 leading-[1.65]">
-                {brandConfig.name} connects coastal and capital travellers with
-                curated cultural day journeys, Kuriat marine escapes, and 2-day
-                Sahara crossings — anchored from our primary operational base in{" "}
-                <strong className="font-semibold text-charcoal">Monastir</strong>.
+                {brandConfig.name} brings together cultural day trips, coastal
+                sailings, family outings, and 2-day Sahara crossings across
+                Tunisia — anchored in{" "}
+                <strong className="font-semibold text-charcoal">Monastir</strong>{" "}
+                and five companion coastal and capital departure cities.
               </p>
 
-              {/* Configurable Working Brand Notice */}
+              {/* Concise Preview Notice */}
               <div className="rounded-[4px] border border-sand bg-ivory p-4 text-sm sm:text-xs text-charcoal/85 leading-relaxed">
                 <div className="flex items-start gap-2.5">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-mediterranean" />
                   <div className="space-y-1">
-                    <p>
-                      <strong className="text-charcoal">
-                        Configurable Brand Architecture:
-                      </strong>{" "}
-                      {brandConfig.workingBrandNote}
-                    </p>
+                    <p>{brandConfig.workingBrandNote}</p>
                     <p className="text-slate">{brandConfig.demoDisclaimer}</p>
                   </div>
                 </div>
@@ -86,7 +82,7 @@ export default function AboutPage() {
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-sand bg-linen">
                 <Image
                   src="/images/hero/hero-monastir-ribat.webp"
-                  alt="Monastir Ribat and Mediterranean seafront, anchor of Tunaya operations"
+                  alt="Monastir Ribat and Mediterranean seafront in Tunisia"
                   fill
                   priority
                   sizes="(max-width: 1024px) calc(100vw - 2rem), 50vw"
@@ -112,36 +108,33 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-7 max-w-[65ch] space-y-4 text-base text-charcoal/85 leading-[1.68]">
               <p>
-                Most generic Tunisia booking marketplaces treat the Sahel coast
-                as an afterthought, routing guests through confusing third-party
-                resellers with unclear hotel pickup times. {brandConfig.name}{" "}
-                was designed from the ground up around Monastir&apos;s natural
-                geographic advantage: an 8th-century fortress harbour less than
-                an hour from El Jem&apos;s Roman Colosseum and Kairouan&apos;s
-                Great Mosque, and an effortless maritime launchpad to the
-                protected Kuriat Islands.
+                {brandConfig.name} is built around Monastir&apos;s natural
+                position on Tunisia&apos;s central Sahel coast: an 8th-century
+                fortress harbour within an hour of El Jem&apos;s Roman
+                amphitheatre and Kairouan&apos;s Great Mosque, and a direct
+                boarding point for warm-season sailings to the Kuriat Islands.
               </p>
               <p>
-                From Monastir, our coordinated network extends across five
-                companion hubs — Sousse, Port El Kantaoui, Mahdia, Hammamet, and
-                Tunis — ensuring travellers staying anywhere along Tunisia&apos;s
-                eastern or northern coast receive accurate, city-specific
-                pricing and realistic pickup schedules.
+                From Monastir, the catalogue extends across five additional
+                departure cities — Tunis, Hammamet, Mahdia, Sousse, and Port El
+                Kantaoui — so travellers staying along Tunisia&apos;s northern
+                or eastern coast can browse only excursions that genuinely
+                depart from their city.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Operational Model Cards */}
+      {/* How Departures Work */}
       <section className="border-y border-sand bg-linen/55 py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-              Operational Model
+              How It Works
             </p>
             <h2 className="mt-1 font-serif text-[clamp(1.625rem,4.5vw,1.875rem)] leading-[1.2] sm:text-3xl font-medium text-charcoal">
-              How {brandConfig.name} Structures Every Departure
+              How {brandConfig.name} Organizes Every Excursion
             </h2>
           </div>
 
@@ -169,16 +162,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Six-Hub Network Strip */}
+      {/* Six Departure Cities Strip */}
       <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between mb-8">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                Six-Hub Network
+                Departure Cities
               </p>
               <h2 className="mt-1 font-serif text-[clamp(1.625rem,4.5vw,1.875rem)] leading-[1.2] sm:text-3xl font-medium text-charcoal">
-                Direct Pickups Across Six Tunisian Cities
+                Pickups Across Six Tunisian Cities
               </h2>
             </div>
             <Link
@@ -189,28 +182,28 @@ export default function AboutPage() {
                 className: "min-h-[44px] w-full sm:w-auto",
               })}
             >
-              View Hub Guides
+              View Destination Guides
             </Link>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {DEPARTURE_HUBS.map((hub) => (
+            {DEPARTURE_HUBS.map((city) => (
               <Link
-                key={hub.slug}
-                href={`/destinations/${hub.slug}`}
+                key={city.slug}
+                href={`/destinations/${city.slug}`}
                 className="group rounded-[4px] border border-sand bg-linen/50 p-5 transition-colors hover:border-charcoal/40 hover:bg-linen"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-mediterranean">
-                    {hub.regionLabel}
+                    {city.regionLabel}
                   </span>
-                  {hub.isPrimary && <Badge tone="terracotta">Primary</Badge>}
+                  {city.isPrimary && <Badge tone="terracotta">Primary</Badge>}
                 </div>
                 <h3 className="mt-2 font-serif text-xl font-medium text-charcoal group-hover:text-terracotta">
-                  {hub.name}
+                  {city.name}
                 </h3>
                 <p className="mt-1.5 text-sm sm:text-xs text-slate leading-relaxed">
-                  {hub.shortDescription}
+                  {city.shortDescription}
                 </p>
               </Link>
             ))}
@@ -223,7 +216,7 @@ export default function AboutPage() {
                 <span>Ready to Plan?</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-medium text-ivory">
-                Explore Scheduled Excursions or Build a Custom Itinerary
+                Explore Excursions or Build a Custom Itinerary
               </h2>
             </div>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 shrink-0">
@@ -241,7 +234,7 @@ export default function AboutPage() {
                 href="/contact"
                 className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-[3px] border border-sand/50 px-5 py-3 text-sm font-semibold text-ivory hover:bg-ivory/10"
               >
-                Contact Concierge
+                Contact &amp; Inquiries
               </Link>
             </div>
           </div>

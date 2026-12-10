@@ -1,6 +1,6 @@
-import type { ExperienceCategorySlug } from "@/types/domain";
+import type { ExperienceCategorySlug, Season } from "@/types/domain";
 
-export interface CategoryEditorialDossier {
+export interface CategoryEditorialGuide {
   slug: ExperienceCategorySlug;
   heroImage: string;
   heroAlt: string;
@@ -8,24 +8,29 @@ export interface CategoryEditorialDossier {
   editorialLead: string;
   pacingNote: string;
   idealFor: string;
+  seasonalHighlight: string;
+  recommendedSeasons: Season[];
   featuredCollectionSlug: string;
   featuredCollectionTitle: string;
 }
 
 export const CATEGORY_EDITORIAL_MAP: Record<
   ExperienceCategorySlug,
-  CategoryEditorialDossier
+  CategoryEditorialGuide
 > = {
   "cultural-historical": {
     slug: "cultural-historical",
     heroImage: "/images/hero/hero-el-jem.webp",
     heroAlt:
       "Panoramic facade of the monumental 3rd-century Roman amphitheatre in El Jem, Tunisia",
-    eyebrow: "UNESCO & Three Millennia of Stone",
+    eyebrow: "UNESCO Sites & Living Medinas",
     editorialLead:
-      "Trace Punic harbours, Roman colosseums, Aghlabid mosques, and Andalusian hill towns—curated with licensed heritage guides and generous monument time.",
+      "Trace Punic harbours, Roman amphitheatres, Aghlabid mosques, and Andalusian hill towns — curated with licensed local guides and unhurried monument time.",
     pacingNote: "Half-day (3.5–5h) to Full-day (6–9.5h) departures",
     idealFor: "History enthusiasts, first-time visitors & architecture lovers",
+    seasonalHighlight:
+      "Operates year-round; autumn, winter, and spring bring mild temperatures for walking ancient sites and medinas.",
+    recommendedSeasons: ["autumn", "winter", "spring"],
     featuredCollectionSlug: "through-the-centuries",
     featuredCollectionTitle: "Through the Centuries",
   },
@@ -34,11 +39,14 @@ export const CATEGORY_EDITORIAL_MAP: Record<
     heroImage: "/images/hero/hero-sahara-dunes.webp",
     heroAlt:
       "Sweeping golden sand dunes of the Grand Erg Oriental near Douz in southern Tunisia",
-    eyebrow: "Strictly <= 2 Days / 1 Night",
+    eyebrow: "2 Days / 1 Night Desert Crossings",
     editorialLead:
-      "Reach Matmata troglodyte homes, Douz dunes, Ksar Ghilane thermal springs, and Chott El Jerid on realistic overnight loops built around a coastal stay.",
-    pacingNote: "2 Days / 1 Night overnight circuits only",
-    idealFor: "Resort guests seeking a complete Sahara crossing without multi-week travel",
+      "Reach Matmata troglodyte homes, Douz dunes, Ksar Ghilane thermal springs, and Chott El Jerid on realistic overnight routes built around your coastal stay.",
+    pacingNote: "2 Days / 1 Night overnight routes",
+    idealFor: "Coastal stay guests seeking a memorable overnight Sahara crossing",
+    seasonalHighlight:
+      "Especially recommended in autumn, winter, and spring for comfortable daytime desert light and crisp starry evenings.",
+    recommendedSeasons: ["autumn", "winter", "spring"],
     featuredCollectionSlug: "into-the-sahara",
     featuredCollectionTitle: "Into the Sahara",
   },
@@ -47,24 +55,30 @@ export const CATEGORY_EDITORIAL_MAP: Record<
     heroImage: "/images/destinations/kuriat-islands-beach.webp",
     heroAlt:
       "Clear turquoise shallows and sandy shoreline on the protected Kuriat Islands off Monastir",
-    eyebrow: "Sahel Waters & Offshore Sanctuaries",
+    eyebrow: "Sahel Waters & Island Escapes",
     editorialLead:
-      "Set sail from Monastir Cap Marina, Port El Kantaoui, and Mahdia harbour aboard 25-metre yachts, sleek catamarans, wooden schooners, or private flat-rate charters.",
+      "Set sail from Monastir Cap Marina, Port El Kantaoui, and Mahdia harbour aboard yachts, catamarans, wooden boats, or private flat-rate charters.",
     pacingNote: "Short (2.5h) sails to Full-day (6.5h) island escapes",
     idealFor: "Swimmers, snorkelers, couples & small private charter groups",
-    featuredCollectionSlug: "mediterranean-escapes",
-    featuredCollectionTitle: "Mediterranean Escapes",
+    seasonalHighlight:
+      "Peak season runs from late spring through summer and early autumn; sea excursions depend on calm marine conditions.",
+    recommendedSeasons: ["summer", "spring", "autumn"],
+    featuredCollectionSlug: "summer-in-tunisia",
+    featuredCollectionTitle: "Summer in Tunisia",
   },
   "adventure-outdoor": {
     slug: "adventure-outdoor",
     heroImage: "/images/activities/activity-quad-safari.webp",
     heroAlt:
       "Quad bikes riding along dusty olive-grove trails in the Tunisian Sahel countryside",
-    eyebrow: "Olive Trails, Ridges & Coastal Saddles",
+    eyebrow: "Olive Trails, Ridges & Coastal Rides",
     editorialLead:
-      "Trade paved highways for sandy Chott Mariem olive tracks, coastal Barb horse trails, sunset camel caravans, and Djebel Zaghouan limestone footpaths.",
+      "Trade main roads for sandy Chott Mariem olive tracks, coastal horse trails, sunset camel rides, and Djebel Zaghouan mountain footpaths.",
     pacingNote: "Short (2h) active sessions to Full-day (7.5h) mountain hikes",
     idealFor: "Active travellers, outdoor explorers & photographers",
+    seasonalHighlight:
+      "Great year-round for coastal rides, with autumn, winter, and spring ideal for full-day mountain hikes.",
+    recommendedSeasons: ["spring", "autumn", "winter"],
     featuredCollectionSlug: "adventure-seekers",
     featuredCollectionTitle: "Adventure Seekers",
   },
@@ -75,9 +89,12 @@ export const CATEGORY_EDITORIAL_MAP: Record<
       "Giraffes along the raised boardwalk walkways at Friguia Animal Park in Tunisia",
     eyebrow: "Unhurried & Multi-Generational",
     editorialLead:
-      "Designed around family energy: shaded morning wildlife boardwalks, calm-bay swimming cruises with child float aids, and free under-3 rules where stated.",
+      "Designed around family energy: shaded morning wildlife boardwalks, calm-bay swimming cruises with child float aids, and relaxed half-day pacing.",
     pacingNote: "Half-day (3.5–4.5h) morning or late-afternoon departures",
     idealFor: "Families travelling with children ages 3–15",
+    seasonalHighlight:
+      "Wildlife, countryside, and medina outings operate year-round; calm-bay boat cruises focus on warmer months.",
+    recommendedSeasons: ["spring", "summer", "autumn"],
     featuredCollectionSlug: "family-adventures",
     featuredCollectionTitle: "Family Adventures",
   },

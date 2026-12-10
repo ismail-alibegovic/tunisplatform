@@ -59,6 +59,32 @@ export const CheckpointTypeSchema = z.enum([
 ]);
 export type CheckpointType = z.infer<typeof CheckpointTypeSchema>;
 
+export const SEASONS = ["summer", "autumn", "winter", "spring"] as const;
+export const SeasonSchema = z.enum(SEASONS);
+export type Season = z.infer<typeof SeasonSchema>;
+
+export const SEASON_FILTERS = ["all", ...SEASONS] as const;
+export const SeasonFilterSchema = z.enum(SEASON_FILTERS);
+export type SeasonFilter = z.infer<typeof SeasonFilterSchema>;
+
+export const WeatherDependencyLevelSchema = z.enum(["low", "moderate", "high"]);
+export type WeatherDependencyLevel = z.infer<
+  typeof WeatherDependencyLevelSchema
+>;
+
+export const WeatherDependencySchema = z.object({
+  level: WeatherDependencyLevelSchema,
+  note: z.string().min(1),
+});
+export type WeatherDependency = z.infer<typeof WeatherDependencySchema>;
+
+export const ConfirmationStatusSchema = z.enum([
+  "demo-illustrative",
+  "sample-unconfirmed",
+  "operator-confirmed",
+]);
+export type ConfirmationStatus = z.infer<typeof ConfirmationStatusSchema>;
+
 export const VerificationStatusSchema = z.enum([
   "source-verified",
   "inferred-demo",
@@ -121,11 +147,18 @@ export type TourSchedule = z.infer<typeof TourScheduleSchema>;
 export const TourAvailabilitySchema = z.object({
   availableDaysOfWeek: z.array(DayOfWeekSchema).min(1),
   blackoutDates: z.array(IsoDateStringSchema).default([]),
+  dateExceptions: z.array(IsoDateStringSchema).default([]),
   seasonStart: IsoDateStringSchema.optional(),
   seasonEnd: IsoDateStringSchema.optional(),
+  availableSeasons: z.array(SeasonSchema).min(1).optional(),
+  operatingMonths: z.array(z.number().int().min(1).max(12)).min(1).optional(),
   minAdvanceHours: z.number().int().min(0).default(12),
   maxAdvanceDays: z.number().int().positive().default(365),
   instantConfirmation: z.boolean().default(true),
+  availabilityStatusOverride: z
+    .enum(["on-request", "to-be-confirmed"])
+    .optional(),
+  capacityByDate: z.record(z.string(), z.number().int().nonnegative()).optional(),
   availabilityNote: z.string().optional(),
 });
 export type TourAvailability = z.infer<typeof TourAvailabilitySchema>;
@@ -226,7 +259,22 @@ export const TourSchema = z.object({
   checkpoints: z.array(TourCheckpointSchema).min(2),
   optionalExtras: z.array(OptionalExtraSchema).default([]),
   cancellationPolicy: z.string().min(1),
-  verificationStatus: VerificationStatusSchema.default("source-verified"),
+  availableSeasons: z
+    .array(SeasonSchema)
+    .min(1)
+    .default(["summer", "autumn", "winter", "spring"]),
+  operatingMonths: z.array(z.number().int().min(1).max(12)).min(1).optional(),
+  recommendedSeasons: z
+    .array(SeasonSchema)
+    .min(1)
+    .default(["spring", "autumn"]),
+  seasonalNote: z.string().optional(),
+  weatherDependency: WeatherDependencySchema.default({
+    level: "low",
+    note: "Operates in most conditions; outdoor stops may adjust in heavy rain or strong winds.",
+  }),
+  confirmationStatus: ConfirmationStatusSchema.default("demo-illustrative"),
+  verificationStatus: VerificationStatusSchema.default("inferred-demo"),
   sourceUrls: z.array(z.string()).default([]),
 });
 export type Tour = z.infer<typeof TourSchema>;
@@ -250,6 +298,8 @@ export const CollectionSchema = z.object({
   heroImageId: z.string().min(1),
   items: z.array(CollectionItemSchema).min(1),
   featured: z.boolean().default(false),
+  seasonFocus: z.array(SeasonSchema).min(1).optional(),
+  filteredToursHref: z.string().min(1).optional(),
 });
 export type Collection = z.infer<typeof CollectionSchema>;
 
@@ -416,3 +466,39 @@ export const CustomTripRequestSchema = z.object({
   createdAt: z.string().optional(),
 });
 export type CustomTripRequest = z.infer<typeof CustomTripRequestSchema>;
+
+export const TRANSFER_DIRECTIONS = [
+  "airport-to-hotel",
+  "hotel-to-airport",
+  "private-transfer",
+] as const;
+export const TransferDirectionSchema = z.enum(TRANSFER_DIRECTIONS);
+export type TransferDirection = z.infer<typeof TransferDirectionSchema>;
+
+export const TransferRequestInputSchema = z.object({
+  direction: TransferDirectionSchema,
+  airport: z.string().trim().min(1, "Airport or pickup point is required"),
+  destinationOrHotel: z
+    .string()
+    .trim()
+    .min(1, "Destination city or hotel is required"),
+  date: IsoDateStringSchema,
+  time: z.string().trim().min(1, "Pickup or flight time is required"),
+  adults: z.number().int().min(1).max(50),
+  children: z.number().int().min(0).max(50).default(0),
+  luggage: z.number().int().min(0).max(50).default(2),
+  flightNumber: z.string().trim().max(32).optional(),
+  customerName: z.string().trim().min(1, "Full name is required"),
+  email: z.string().trim().email("Valid email address is required"),
+  phone: z.string().trim().min(6, "Phone or WhatsApp number is required"),
+  notes: z.string().trim().max(2000).optional(),
+});
+export type TransferRequestInput = z.infer<typeof TransferRequestInputSchema>;
+
+export const TransferRequestSchema = TransferRequestInputSchema.extend({
+  id: z.string().min(1).optional(),
+  reference: z.string().min(1),
+  createdAt: z.string().min(1),
+  demoOnly: z.literal(true).default(true),
+});
+export type TransferRequest = z.infer<typeof TransferRequestSchema>;

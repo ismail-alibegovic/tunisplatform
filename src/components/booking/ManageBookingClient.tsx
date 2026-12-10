@@ -31,7 +31,7 @@ import { getNextAvailableDates } from "@/lib/availability";
 import { formatPrice } from "@/lib/currency";
 import { bookingService } from "@/lib/services/bookingService";
 import { DEMO_SEED_BOOKINGS } from "@/lib/storage";
-import { cn, formatDisplayDate } from "@/lib/utils";
+import { cn, formatDisplayDate, formatDuration } from "@/lib/utils";
 import type { Booking, PickupLocation, Tour } from "@/types/domain";
 
 export interface ManageBookingClientProps {
@@ -113,6 +113,13 @@ export function ManageBookingClient({
     return pickupLocations.find((p) => p.id === activeBooking.pickupLocationId);
   }, [pickupLocations, activeBooking]);
 
+  const activeDepartureOption = useMemo(() => {
+    if (!activeTour || !activeBooking) return undefined;
+    return activeTour.departureOptions.find(
+      (opt) => opt.citySlug === activeBooking.departureCitySlug,
+    );
+  }, [activeTour, activeBooking]);
+
   const suggestedDates = useMemo(() => {
     if (!activeTour || !activeBooking) return [];
     return getNextAvailableDates(
@@ -177,7 +184,7 @@ export function ManageBookingClient({
       setConfirmingCancel(false);
       setActionMessage({
         type: "success",
-        text: `Simulated cancellation processed for ${updated.reference}. Booking status is now Cancelled and simulated payment status is ${PAYMENT_STATUS_META[updated.payment.status].label}.`,
+        text: `Demo cancellation saved in this browser for ${updated.reference}. Status is now ${BOOKING_STATUS_META[updated.status].label} and simulated payment status is ${PAYMENT_STATUS_META[updated.payment.status].label}. No real refund or operator email was sent.`,
       });
     }
   };
@@ -198,7 +205,7 @@ export function ManageBookingClient({
         setRescheduleDate("");
         setActionMessage({
           type: "success",
-          text: `Demo departure date updated to ${formatDisplayDate(updated.date)}.`,
+          text: `Demo departure date updated to ${formatDisplayDate(updated.date)} in this browser only — no operator schedule or email was updated.`,
         });
       }
     } catch (err) {
@@ -246,9 +253,9 @@ export function ManageBookingClient({
           </Link>
         </div>
         <p className="max-w-2xl text-sm text-slate leading-relaxed">
-          Look up any reservation created during your browser session or test the
-          pre-seeded demonstration bookings to view, print, reschedule, or
-          simulate cancellation.
+          Look up any demo reservation saved in this browser session or inspect
+          the pre-seeded samples to view vouchers, reschedule dates, or simulate
+          cancellation. No bookings, payments, or emails are sent externally.
         </p>
       </div>
 
@@ -508,9 +515,15 @@ export function ManageBookingClient({
                         <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
                         Time
                       </dt>
-                      <dd className="font-mono text-charcoal">
+                      <dd className="font-mono text-charcoal text-right">
                         {activeBooking.departureTime} –{" "}
                         {activeBooking.returnTime}
+                        {activeDepartureOption
+                          ? ` (${formatDuration(
+                              activeDepartureOption.schedule.durationHours,
+                              activeDepartureOption.schedule.durationDays,
+                            )})`
+                          : ""}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
@@ -581,8 +594,8 @@ export function ManageBookingClient({
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2 border-t border-sand/70 pt-1.5">
-                      <dt className="text-slate">Total / Paid Now</dt>
-                      <dd className="font-mono font-semibold text-charcoal">
+                      <dt className="text-slate">Total / Simulated</dt>
+                      <dd className="font-mono font-semibold text-charcoal text-right">
                         {activeBooking.pricingSummary.isOnRequest
                           ? "On request"
                           : `${formatPrice(
@@ -591,7 +604,7 @@ export function ManageBookingClient({
                             )} (${formatPrice(
                               activeBooking.payment.amountDueNow,
                               activeBooking.payment.currency,
-                            )} paid)`}
+                            )} simulated, not charged)`}
                       </dd>
                     </div>
                     {!activeBooking.pricingSummary.isOnRequest && (

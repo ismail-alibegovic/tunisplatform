@@ -51,11 +51,11 @@ export function DestinationsOverviewGrid({
               />
             )}
             <div className="absolute left-3 top-3 sm:left-4 sm:top-4 flex flex-wrap gap-2">
-              <Badge tone="charcoal">Primary Departure Hub</Badge>
+              <Badge tone="charcoal">Primary Departure City</Badge>
               {activeSlug === flagship.dossier.slug && (
                 <Badge tone="olive" className="bg-ivory text-olive">
                   <Check className="h-3 w-3" />
-                  Your Active Hub
+                  Selected Departure City
                 </Badge>
               )}
             </div>
@@ -84,7 +84,7 @@ export function DestinationsOverviewGrid({
                 </div>
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
-                    Pickup Zones
+                    Pickup Areas
                   </dt>
                   <dd className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {flagship.dossier.pickupZones.length}
@@ -116,7 +116,7 @@ export function DestinationsOverviewGrid({
                   className: "min-h-[44px] w-full sm:w-auto",
                 })}
               >
-                <span>Open Monastir Hub Guide</span>
+                <span>Tours from Monastir</span>
                 <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               </Link>
               <SetActiveHubButton
@@ -136,10 +136,10 @@ export function DestinationsOverviewGrid({
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-              Five Regional Gateways
+              Five More Departure Cities
             </p>
             <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-              All Coastal &amp; Capital Departure Cities
+              Tunis, Hammamet, Mahdia, Sousse &amp; Port El Kantaoui
             </h2>
           </div>
           <Link
@@ -147,7 +147,7 @@ export function DestinationsOverviewGrid({
             className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-mediterranean hover:text-terracotta"
           >
             <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-            <span>Plan a multi-day trip from any hub →</span>
+            <span>Plan a multi-day trip from any city →</span>
           </Link>
         </div>
 
@@ -185,7 +185,7 @@ export function DestinationsOverviewGrid({
                     </Badge>
                     {isActive && (
                       <Badge tone="olive" className="bg-ivory/95">
-                        Active Hub
+                        Selected City
                       </Badge>
                     )}
                   </div>
@@ -215,7 +215,7 @@ export function DestinationsOverviewGrid({
                     <div className="flex items-center justify-between text-xs text-slate">
                       <span className="inline-flex items-center gap-1 font-mono">
                         <MapPin className="h-3.5 w-3.5 text-terracotta" />
-                        {hub.dossier.pickupZones.length} pickup zones
+                        {hub.dossier.pickupZones.length} pickup areas
                       </span>
                       <span>
                         {hub.lowestStartingPriceEur
@@ -233,7 +233,7 @@ export function DestinationsOverviewGrid({
                           className: "min-h-[44px] w-full min-[380px]:flex-1",
                         })}
                       >
-                        Explore Hub
+                        Tours from {hub.dossier.name}
                       </Link>
                       <SetActiveHubButton
                         citySlug={hub.dossier.slug}

@@ -2,22 +2,29 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock, MapPin } from "lucide-react";
+import { ArrowUpRight, Calendar, Clock, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import type { AvailabilityStatus } from "@/lib/availability";
 import { formatPrice } from "@/lib/currency";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { cn, formatDuration } from "@/lib/utils";
 import type { DepartureHubSlug, PricingBasis, Tour } from "@/types/domain";
+
+export interface TourCardAvailabilityBadge {
+  status: AvailabilityStatus;
+  message: string;
+}
 
 export interface TourCardProps {
   tour: Tour;
   variant?: "editorial" | "compact";
   preferredCitySlug?: DepartureHubSlug;
   showVerification?: boolean;
+  availabilityBadge?: TourCardAvailabilityBadge;
   priority?: boolean;
   className?: string;
 }
@@ -27,6 +34,34 @@ const PRICING_BASIS_LABELS: Record<PricingBasis, string> = {
   "per-vehicle": "per vehicle",
   "per-group": "per group",
   "on-request": "Price on request",
+};
+
+const SHORT_MONTHS = [
+  "",
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+const AVAILABILITY_BADGE_STYLES: Record<AvailabilityStatus, string> = {
+  available: "border-olive/35 bg-olive/10 text-olive",
+  "on-request": "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+  "to-be-confirmed":
+    "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+  "out-of-season":
+    "border-terracotta/40 bg-terracotta/10 text-terracotta-hover",
+  "no-scheduled-departure":
+    "border-terracotta/40 bg-terracotta/10 text-terracotta-hover",
+  "sold-out": "border-terracotta/50 bg-terracotta/15 text-terracotta-hover",
 };
 
 function formatCardDuration(tour: Tour): string {
@@ -45,6 +80,38 @@ function formatCardDuration(tour: Tour): string {
   return "Full-Day";
 }
 
+function formatSeasonalIndicator(tour: Tour): string {
+  const seasons = tour.availableSeasons ?? [];
+  const recommended = tour.recommendedSeasons ?? [];
+  const months = tour.operatingMonths ?? [];
+
+  if (seasons.length > 0 && seasons.length < 4) {
+    if (months.length > 0 && months.length < 12) {
+      const sorted = [...months].sort((a, b) => a - b);
+      const start = SHORT_MONTHS[sorted[0]];
+      const end = SHORT_MONTHS[sorted[sorted.length - 1]];
+      if (start && end) {
+        return recommended.includes("summer")
+          ? `Summer · ${start}–${end}`
+          : `Seasonal · ${start}–${end}`;
+      }
+    }
+    return recommended.includes("summer") ? "Summer & warm months" : "Seasonal";
+  }
+
+  if (
+    recommended.length > 0 &&
+    !recommended.includes("summer") &&
+    (recommended.includes("autumn") ||
+      recommended.includes("winter") ||
+      recommended.includes("spring"))
+  ) {
+    return "Year-round · Best Autumn–Spring";
+  }
+
+  return "Year-round";
+}
+
 function formatDepartureSummary(
   tour: Tour,
   activeCity: DepartureHubSlug,
@@ -56,7 +123,7 @@ function formatDepartureSummary(
     const otherCount = tour.departureCitySlugs.length - 1;
     const summary =
       otherCount > 0
-        ? `From ${activeMeta.name} · +${otherCount} hub${otherCount > 1 ? "s" : ""}`
+        ? `From ${activeMeta.name} · +${otherCount} ${otherCount === 1 ? "city" : "cities"}`
         : `From ${activeMeta.name}`;
     return { summary, departsFromActive: true };
   }
@@ -78,6 +145,7 @@ export function TourCard({
   variant = "editorial",
   preferredCitySlug,
   showVerification = false,
+  availabilityBadge,
   priority = false,
   className,
 }: TourCardProps) {
@@ -90,24 +158,18 @@ export function TourCard({
   const categoryMeta = getCategoryMeta(tour.category);
   const categoryLabel = categoryMeta?.shortName ?? tour.category;
   const durationLabel = formatCardDuration(tour);
-  const { summary: departureSummary, departsFromActive } =
-    formatDepartureSummary(tour, activeCity);
-
-  const startingPrice = getStartingPriceForTour(
+  const seasonalLabel = formatSeasonalIndicator(tour);
+  const { summary: departureSummary } = formatDepartureSummary(
     tour,
-    departsFromActive ? activeCity : undefined,
+    activeCity,
   );
+
+  const startingPrice = getStartingPriceForTour(tour, activeCity);
 
   const hasValidFixedPrice =
     !startingPrice.isOnRequest &&
     startingPrice.amount !== null &&
     startingPrice.amount > 0;
-
-  const fallbackCityName =
-    !departsFromActive && startingPrice.citySlug
-      ? getDepartureHubMeta(startingPrice.citySlug)?.name ??
-        startingPrice.citySlug
-      : null;
 
   const tourHref = `/tours/${tour.slug}`;
 
@@ -194,26 +256,54 @@ export function TourCard({
             <p className="hidden sm:line-clamp-2 sm:block mt-1.5 text-sm text-slate leading-relaxed">
               {tour.subtitle || tour.summary}
             </p>
+
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-[2px] border border-sand/80 bg-linen/70 px-1.5 py-0.5 text-[10px] sm:text-[11px] text-slate">
+                <Calendar
+                  className="h-3 w-3 shrink-0 text-mediterranean"
+                  strokeWidth={1.75}
+                />
+                <span>{seasonalLabel}</span>
+              </span>
+              {availabilityBadge && (
+                <span
+                  data-testid="tour-card-availability-badge"
+                  className={cn(
+                    "inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-[10px] sm:text-[11px] font-medium",
+                    AVAILABILITY_BADGE_STYLES[availabilityBadge.status],
+                  )}
+                >
+                  {availabilityBadge.message}
+                </span>
+              )}
+            </div>
           </div>
 
           <div className="mt-3 sm:mt-4 flex flex-wrap items-end justify-between gap-2 sm:gap-3 border-t border-sand pt-2.5 sm:pt-3">
             <div className="min-w-0">
               {hasValidFixedPrice ? (
-                <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
-                  <span className="text-[10px] sm:text-xs uppercase tracking-[0.06em] text-slate">
-                    From
-                  </span>
-                  <span className="font-serif text-base sm:text-xl font-semibold text-charcoal leading-none">
-                    {formatPrice(startingPrice.amount, startingPrice.currency)}
-                  </span>
-                  <span className="text-[11px] sm:text-xs text-slate">
-                    {PRICING_BASIS_LABELS[startingPrice.basis]}
-                  </span>
-                  {fallbackCityName && (
-                    <span className="text-[10px] sm:text-[11px] text-mediterranean">
-                      (ex {fallbackCityName})
+                <div>
+                  <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
+                    <span className="text-[10px] sm:text-xs uppercase tracking-[0.06em] text-slate">
+                      From
                     </span>
-                  )}
+                    <span className="font-serif text-base sm:text-xl font-semibold text-charcoal leading-none">
+                      {formatPrice(startingPrice.amount, startingPrice.currency)}
+                    </span>
+                    <span className="text-[11px] sm:text-xs text-slate">
+                      {PRICING_BASIS_LABELS[startingPrice.basis]}
+                    </span>
+                  </div>
+                  <p
+                    className={cn(
+                      "mt-0.5 text-[10px] sm:text-[11px]",
+                      startingPrice.matchesRequestedCity
+                        ? "text-slate"
+                        : "text-mediterranean font-medium",
+                    )}
+                  >
+                    {startingPrice.priceScopeLabel}
+                  </p>
                 </div>
               ) : (
                 <span className="font-serif text-sm sm:text-lg font-medium text-charcoal">
@@ -222,7 +312,11 @@ export function TourCard({
               )}
               {showVerification && (
                 <div className="mt-1.5 hidden sm:block">
-                  <VerificationBadge status={tour.verificationStatus} compact />
+                  <VerificationBadge
+                    confirmationStatus={tour.confirmationStatus}
+                    status={tour.verificationStatus}
+                    compact
+                  />
                 </div>
               )}
             </div>
@@ -281,7 +375,7 @@ export function TourCard({
         </div>
       </div>
 
-      {/* 2. Title + Hook + 3. Hub & Duration Meta + 4. Price & Format */}
+      {/* 2. Title + Hook + 3. City, Duration & Season Meta + 4. Price & Format */}
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate">
@@ -310,11 +404,32 @@ export function TourCard({
           <p className="mt-2 line-clamp-2 text-sm text-slate leading-relaxed">
             {tour.subtitle || tour.summary}
           </p>
+
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-[2px] border border-sand/80 bg-linen/70 px-2 py-0.5 text-[11px] text-slate">
+              <Calendar
+                className="h-3 w-3 shrink-0 text-mediterranean"
+                strokeWidth={1.75}
+              />
+              <span>{seasonalLabel}</span>
+            </span>
+            {availabilityBadge && (
+              <span
+                data-testid="tour-card-availability-badge"
+                className={cn(
+                  "inline-flex items-center rounded-[2px] border px-2 py-0.5 text-[11px] font-medium",
+                  AVAILABILITY_BADGE_STYLES[availabilityBadge.status],
+                )}
+              >
+                {availabilityBadge.message}
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="mt-4 sm:mt-5 border-t border-sand pt-3.5">
           <div className="flex items-end justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               {hasValidFixedPrice ? (
                 <>
                   <div className="flex items-baseline gap-1.5">
@@ -327,7 +442,16 @@ export function TourCard({
                   </div>
                   <p className="mt-1 text-xs text-slate">
                     {PRICING_BASIS_LABELS[startingPrice.basis]}
-                    {fallbackCityName ? ` · ex ${fallbackCityName}` : ""}
+                    {" · "}
+                    <span
+                      className={
+                        startingPrice.matchesRequestedCity
+                          ? undefined
+                          : "text-mediterranean font-medium"
+                      }
+                    >
+                      {startingPrice.priceScopeLabel}
+                    </span>
                   </p>
                 </>
               ) : (
@@ -344,7 +468,7 @@ export function TourCard({
 
             <Link
               href={tourHref}
-              className="inline-flex min-h-11 md:min-h-0 items-center gap-1 px-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean transition-colors hover:text-terracotta"
+              className="inline-flex min-h-11 md:min-h-0 shrink-0 items-center gap-1 px-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean transition-colors hover:text-terracotta"
             >
               <span>Explore</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -353,7 +477,11 @@ export function TourCard({
 
           {showVerification && (
             <div className="mt-3 pt-2.5 border-t border-sand/60">
-              <VerificationBadge status={tour.verificationStatus} compact />
+              <VerificationBadge
+                confirmationStatus={tour.confirmationStatus}
+                status={tour.verificationStatus}
+                compact
+              />
             </div>
           )}
         </div>

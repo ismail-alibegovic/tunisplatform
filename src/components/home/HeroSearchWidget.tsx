@@ -9,13 +9,20 @@ import {
   Minus,
   Plus,
   Search,
+  Sun,
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { DEPARTURE_HUBS, EXPERIENCE_CATEGORIES } from "@/config/navigation";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { SEASON_SHORT_LABELS } from "@/lib/availability";
 import { toIsoDateString } from "@/lib/utils";
-import type { DepartureHubSlug, ExperienceCategorySlug } from "@/types/domain";
+import {
+  SEASONS,
+  type DepartureHubSlug,
+  type ExperienceCategorySlug,
+  type SeasonFilter,
+} from "@/types/domain";
 
 const MIN_TRAVELLERS = 1;
 const MAX_TRAVELLERS = 12;
@@ -29,6 +36,7 @@ export function HeroSearchWidget() {
     null,
   );
   const [date, setDate] = useState<string>("");
+  const [season, setSeason] = useState<SeasonFilter>("all");
   const [category, setCategory] = useState<ExperienceCategorySlug | "all">("all");
   const [travellers, setTravellers] = useState<number>(2);
 
@@ -44,6 +52,9 @@ export function HeroSearchWidget() {
     params.set("city", city);
     if (date) {
       params.set("date", date);
+    }
+    if (season && season !== "all") {
+      params.set("season", season);
     }
     if (category && category !== "all") {
       params.set("category", category);
@@ -67,18 +78,18 @@ export function HeroSearchWidget() {
     <form
       onSubmit={handleSubmit}
       data-testid="hero-search-form"
-      aria-label="Search Tunisia excursions by departure hub, date, and experience type"
+      aria-label="Search Tunisia excursions by departure city, date, season, and experience type"
       className="rounded-[4px] border border-sand bg-ivory p-3.5 sm:p-4"
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end lg:gap-3">
-        {/* Departure Hub */}
-        <div className="min-w-0 lg:col-span-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1.25fr_1.15fr_1fr_1.25fr_0.7fr_auto] lg:items-end lg:gap-3">
+        {/* Departure City */}
+        <div className="min-w-0">
           <label
             htmlFor="hero-city"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
             <MapPin className="h-3.5 w-3.5 shrink-0 text-terracotta" strokeWidth={1.75} />
-            <span>Departure Hub</span>
+            <span>Departure City</span>
           </label>
           <select
             id="hero-city"
@@ -89,23 +100,23 @@ export function HeroSearchWidget() {
             }
             className="min-h-[44px] h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           >
-            {DEPARTURE_HUBS.map((hub) => (
-              <option key={hub.slug} value={hub.slug}>
-                {hub.name}
-                {hub.isPrimary ? " (Primary Hub)" : ""}
+            {DEPARTURE_HUBS.map((cityMeta) => (
+              <option key={cityMeta.slug} value={cityMeta.slug}>
+                {cityMeta.name}
+                {cityMeta.isPrimary ? " (Primary)" : ""}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Date */}
-        <div className="min-w-0 lg:col-span-3">
+        {/* Travel Date */}
+        <div className="min-w-0">
           <label
             htmlFor="hero-date"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
             <Calendar className="h-3.5 w-3.5 shrink-0 text-mediterranean" strokeWidth={1.75} />
-            <span>Preferred Date</span>
+            <span>Travel Date</span>
           </label>
           <input
             id="hero-date"
@@ -118,14 +129,39 @@ export function HeroSearchWidget() {
           />
         </div>
 
+        {/* Season */}
+        <div className="min-w-0">
+          <label
+            htmlFor="hero-season"
+            className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
+          >
+            <Sun className="h-3.5 w-3.5 shrink-0 text-terracotta" strokeWidth={1.75} />
+            <span>Season</span>
+          </label>
+          <select
+            id="hero-season"
+            data-testid="hero-season-select"
+            value={season}
+            onChange={(e) => setSeason(e.target.value as SeasonFilter)}
+            className="min-h-[44px] h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
+          >
+            <option value="all">{SEASON_SHORT_LABELS.all}</option>
+            {SEASONS.map((s) => (
+              <option key={s} value={s}>
+                {SEASON_SHORT_LABELS[s]}
+              </option>
+            ))}
+          </select>
+        </div>
+
         {/* Experience Type */}
-        <div className="min-w-0 lg:col-span-3">
+        <div className="min-w-0">
           <label
             htmlFor="hero-category"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
             <Compass className="h-3.5 w-3.5 shrink-0 text-olive" strokeWidth={1.75} />
-            <span>Experience Type</span>
+            <span>Experience</span>
           </label>
           <select
             id="hero-category"
@@ -136,7 +172,7 @@ export function HeroSearchWidget() {
             }
             className="min-h-[44px] h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           >
-            <option value="all">All 5 Experience Styles</option>
+            <option value="all">All experiences</option>
             {EXPERIENCE_CATEGORIES.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
                 {cat.name}
@@ -146,7 +182,7 @@ export function HeroSearchWidget() {
         </div>
 
         {/* Travellers: 44px stepper on mobile/tablet, compact select on desktop */}
-        <div className="min-w-0 sm:col-span-1 lg:col-span-1">
+        <div className="min-w-0">
           <label
             htmlFor="hero-travellers"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
@@ -203,13 +239,13 @@ export function HeroSearchWidget() {
         </div>
 
         {/* Submit */}
-        <div className="sm:col-span-2 lg:col-span-2">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Button
             type="submit"
             variant="primary"
             size="lg"
             data-testid="hero-search-submit"
-            className="min-h-[44px] h-12 sm:h-11 w-full text-base sm:text-sm"
+            className="min-h-[44px] h-12 sm:h-11 w-full lg:px-6 text-base sm:text-sm"
           >
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span>Search</span>

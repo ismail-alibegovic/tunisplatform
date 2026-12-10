@@ -216,10 +216,10 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-sand pt-4 text-xs">
             <span className="text-slate">
-              Starting from Monastir:{" "}
+              {startingPrice.priceScopeLabel}:{" "}
               <strong className="text-charcoal">
                 {!startingPrice.isOnRequest && startingPrice.amount !== null
-                  ? formatPrice(startingPrice.amount, startingPrice.currency)
+                  ? `From ${formatPrice(startingPrice.amount, startingPrice.currency)}`
                   : "Price on request"}
               </strong>
             </span>

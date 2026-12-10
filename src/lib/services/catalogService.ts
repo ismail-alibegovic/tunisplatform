@@ -1,3 +1,7 @@
+import {
+  isDateAvailableForTour,
+  isTourAvailableInSeason,
+} from "@/lib/availability";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import type {
   Collection,
@@ -5,6 +9,7 @@ import type {
   DepartureHubSlug,
   ExperienceCategorySlug,
   PickupLocation,
+  SeasonFilter,
   Tour,
   TourType,
 } from "@/types/domain";
@@ -20,6 +25,8 @@ export interface TourFilterCriteria {
   query?: string;
   departureCity?: DepartureHubSlug | "all";
   category?: ExperienceCategorySlug | "all";
+  season?: SeasonFilter;
+  date?: string;
   tourType?: TourType | "all";
   durationBucket?: "half-day" | "full-day" | "multi-day" | "all";
   maxPriceEur?: number;
@@ -83,6 +90,21 @@ export function filterAndSortTours(
       !tour.secondaryCategories.includes(criteria.category)
     ) {
       return false;
+    }
+
+    if (
+      criteria.season &&
+      criteria.season !== "all" &&
+      !isTourAvailableInSeason(tour, criteria.season, cityFilter)
+    ) {
+      return false;
+    }
+
+    if (criteria.date) {
+      const check = isDateAvailableForTour(tour, criteria.date, cityFilter);
+      if (!check.available) {
+        return false;
+      }
     }
 
     if (

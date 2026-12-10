@@ -1,9 +1,87 @@
 [
   {
+    "id": "col-summer-in-tunisia",
+    "slug": "summer-in-tunisia",
+    "title": "Summer in Tunisia",
+    "subtitle": "Turquoise island anchorages, breezy coastal sails, shallow-water snorkeling, and morning outdoor escapes built for warm Mediterranean days.",
+    "description": "Designed around Tunisia's peak coastal season from June to August — featuring Kuriat Islands crossings, catamaran sails, calm-bay family boat trips, and morning harbour fishing when sea conditions are warmest.",
+    "idealFor": "Summer beachgoers, snorkelers & coastal families",
+    "recommendedHub": "monastir",
+    "durationBadge": "Seasonal · June – August",
+    "collectionKind": "editorial",
+    "heroImageId": "activity-catamaran-sailing",
+    "featured": true,
+    "seasonFocus": ["summer"],
+    "filteredToursHref": "/tours?season=summer",
+    "items": [
+      {
+        "tourSlug": "kuriat-islands-sea-escape",
+        "editorialNote": "Signature full-day sail from Monastir Cap Marina to the protected Kuriat lagoons."
+      },
+      {
+        "tourSlug": "mediterranean-catamaran-sailing",
+        "editorialNote": "Breezy 2h 30m catamaran outing with offshore swimming and dolphin watch."
+      },
+      {
+        "tourSlug": "family-pirate-ship-calm-water-snorkeling",
+        "editorialNote": "Relaxed morning boat trip in calm shallow water tailored for families."
+      },
+      {
+        "tourSlug": "mahdia-traditional-fishing-cove-swim",
+        "editorialNote": "Early-morning reef line-fishing and sheltered Mediterranean cove swim."
+      },
+      {
+        "tourSlug": "private-mediterranean-yacht-charter",
+        "editorialNote": "Private full-day boat charter priced per group for unhurried summer island hopping."
+      }
+    ]
+  },
+  {
+    "id": "col-tunisia-beyond-summer",
+    "slug": "tunisia-beyond-summer",
+    "title": "Tunisia Beyond Summer",
+    "subtitle": "Crisp desert skies, uncrowded Roman cities, living medinas, and green mountain trails across autumn, winter, and spring.",
+    "description": "From September through May, mild Mediterranean temperatures open Tunisia's finest cultural and desert landscapes — making Kairouan, El Jem, Carthage, Dougga, Zaghouan's foothills, and 2-day Sahara routes far more comfortable to explore.",
+    "idealFor": "Off-season explorers, culture lovers & desert travellers",
+    "recommendedHub": "monastir",
+    "durationBadge": "Seasonal · Autumn, Winter & Spring",
+    "collectionKind": "editorial",
+    "heroImageId": "dougga-capitol",
+    "featured": true,
+    "seasonFocus": ["autumn", "winter", "spring"],
+    "filteredToursHref": "/tours?season=autumn",
+    "items": [
+      {
+        "tourSlug": "el-jem-kairouan-monastir-heritage",
+        "editorialNote": "Walk El Jem's sunlit arena and Kairouan's Great Mosque courtyard in mild weather."
+      },
+      {
+        "tourSlug": "tunis-medina-carthage-sidi-bou-said",
+        "editorialNote": "Unrushed medina souks, Carthage coastal ruins, and Sidi Bou Saïd cafés without summer crowds."
+      },
+      {
+        "tourSlug": "dougga-testour-heritage-day",
+        "editorialNote": "Green northern hills around Tunisia's best-preserved hillside Roman city."
+      },
+      {
+        "tourSlug": "zaghouan-zriba-el-oulia-mountain-hike",
+        "editorialNote": "Ideal autumn-to-spring hiking temperatures along Zriba El Oulia and Takrouna."
+      },
+      {
+        "tourSlug": "two-day-sahara-express",
+        "editorialNote": "Comfortable daytime dune light and crisp starry desert evenings across Matmata and Douz."
+      },
+      {
+        "tourSlug": "zaghouan-countryside-farm-culinary-day",
+        "editorialNote": "Sample countryside olive-grove and culinary day trip tailored for autumn harvest, winter, and spring (on request)."
+      }
+    ]
+  },
+  {
     "id": "col-into-the-sahara",
     "slug": "into-the-sahara",
     "title": "Into the Sahara",
-    "subtitle": "Two-day desert crossings, troglodyte hills, and starlit dunes — zero multi-week marathons.",
+    "subtitle": "Two-day desert crossings, troglodyte hills, and starlit dunes — easy to fit into a coastal stay.",
     "description": "Every desert itinerary in this collection keeps strictly to 2 days / 1 night from your coastal hotel, balancing Roman monuments, subterranean Berber villages, thermal oasis springs, and golden Grand Erg dunes.",
     "idealFor": "First-time Sahara travellers & resort guests",
     "recommendedHub": "monastir",
@@ -73,7 +151,7 @@
     "description": "Explore three thousand years of North African stone architecture in depth — curated to pair Tunisia's headline UNESCO sites with quieter regional treasures like Dougga, Testour, and Mahdia.",
     "idealFor": "History enthusiasts & slow travellers",
     "recommendedHub": "tunis",
-    "durationBadge": "Editorial · Cultural Dossiers",
+    "durationBadge": "Editorial · Heritage Routes",
     "collectionKind": "editorial",
     "heroImageId": "hero-el-jem",
     "featured": true,
@@ -219,7 +297,7 @@
       {
         "tourSlug": "sahel-tricity-monastir-sousse-kantaoui",
         "recommendedDay": 3,
-        "editorialNote": "Private coastal loop at €90–€120 per vehicle."
+        "editorialNote": "Private coastal loop priced per vehicle."
       },
       {
         "tourSlug": "two-day-private-desert-camp-starlight",
@@ -268,7 +346,7 @@
     "slug": "tunisia-essentials",
     "title": "Tunisia Essentials",
     "subtitle": "The balanced first-timer blueprint covering Roman stone, blue-and-white cliffs, turquoise islands, and two desert days.",
-    "description": "Built for a classic 7-night coastal holiday, this curated package sequence pairs Tunisia's four defining landscapes — without cramming, without overnight coach marathons, and with full Monastir and Sahel hub pickup.",
+    "description": "Built for a classic 7-night coastal holiday, this curated package sequence pairs Tunisia's four defining landscapes — without cramming, without overnight coach marathons, and with Monastir and Sahel hotel pickup.",
     "idealFor": "First-time visitors to Tunisia",
     "recommendedHub": "monastir",
     "durationBadge": "Package · 4-Part Classic",

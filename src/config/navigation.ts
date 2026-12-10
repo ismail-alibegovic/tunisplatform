@@ -29,7 +29,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
   {
     slug: "monastir",
     name: "Monastir",
-    regionLabel: "Sahel Coast · Primary Hub",
+    regionLabel: "Sahel Coast · Primary departure city",
     isPrimary: true,
     shortDescription:
       "Historic Ribat city and central Sahel gateway for El Jem, Kairouan, Kuriat Islands, and 2-day Sahara departures.",
@@ -41,7 +41,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
     regionLabel: "Northern Capital & Carthage Coast",
     isPrimary: false,
     shortDescription:
-      "Capital hub linking the Tunis Medina, Bardo mosaics, Carthage, Sidi Bou Saïd, Dougga, and Cap Bon.",
+      "Capital departure city linking the Tunis Medina, Bardo mosaics, Carthage, Sidi Bou Saïd, Dougga, and Cap Bon.",
     coordinates: [36.8065, 10.1815],
   },
   {
@@ -50,7 +50,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
     regionLabel: "Cap Bon & Gulf of Hammamet",
     isPrimary: false,
     shortDescription:
-      "Coastal resort hub well positioned for Cap Bon crafts, Tunis-Carthage day trips, and Sahara express circuits.",
+      "Coastal resort city well positioned for Cap Bon crafts, Tunis-Carthage day trips, and Sahara express routes.",
     coordinates: [36.4, 10.6167],
   },
   {
@@ -68,7 +68,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
     regionLabel: "Central Sahel Medina & Coast",
     isPrimary: false,
     shortDescription:
-      "UNESCO medina hub offering daily departures to Kairouan, El Jem, Friguia, and northern heritage circuits.",
+      "UNESCO medina city offering regular departures to Kairouan, El Jem, Friguia, and northern heritage routes.",
     coordinates: [35.8256, 10.6369],
   },
   {
@@ -77,7 +77,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
     regionLabel: "Sousse Marina Resort",
     isPrimary: false,
     shortDescription:
-      "Andalusian-style yacht harbour specializing in catamaran sails, private charters, quad safaris, and cultural tours.",
+      "Andalusian-style yacht harbour specializing in catamaran sails, private charters, quad trails, and cultural tours.",
     coordinates: [35.8931, 10.5942],
   },
 ];
@@ -95,7 +95,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategoryMeta[] = [
     name: "Sahara & Desert",
     shortName: "Sahara",
     description:
-      "Two-day express desert circuits and Oasis adventures across Matmata, Douz, Ksar Ghilane, Chott El Jerid, and Chebika.",
+      "Two-day express desert routes and oasis adventures across Matmata, Douz, Ksar Ghilane, Chott El Jerid, and Chebika.",
   },
   {
     slug: "mediterranean-coastal",
@@ -109,7 +109,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategoryMeta[] = [
     name: "Adventure & Outdoor",
     shortName: "Adventure",
     description:
-      "Sahel olive-grove quad safaris, coastal horseback rides, desert 4x4 tracks, and canyon hikes.",
+      "Sahel olive-grove quad trails, coastal horseback rides, desert 4x4 tracks, and canyon hikes.",
   },
   {
     slug: "family",
@@ -123,7 +123,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategoryMeta[] = [
 export const PRIMARY_NAV_ITEMS: NavLink[] = [
   { label: "Excursions", href: "/tours" },
   { label: "Collections", href: "/collections" },
-  { label: "Departure Hubs", href: "/destinations" },
+  { label: "Departure Cities", href: "/destinations" },
   { label: "Build Your Trip", href: "/build-your-trip" },
   { label: "My Bookings", href: "/booking/manage" },
 ];
@@ -134,15 +134,16 @@ export const FOOTER_LINK_GROUPS: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "All Excursions", href: "/tours" },
       { label: "Curated Collections", href: "/collections" },
+      { label: "Summer in Tunisia", href: "/tours?season=summer" },
+      { label: "Tunisia Beyond Summer", href: "/collections/tunisia-beyond-summer" },
       { label: "Build Your Trip", href: "/build-your-trip" },
-      { label: "Private & Custom Quotes", href: "/build-your-trip" },
     ],
   },
   {
-    title: "Departure Hubs",
-    links: DEPARTURE_HUBS.map((hub) => ({
-      label: `From ${hub.name}`,
-      href: `/destinations/${hub.slug}`,
+    title: "Departure Cities",
+    links: DEPARTURE_HUBS.map((city) => ({
+      label: `From ${city.name}`,
+      href: `/destinations/${city.slug}`,
     })),
   },
   {
@@ -150,8 +151,8 @@ export const FOOTER_LINK_GROUPS: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Manage My Bookings", href: "/booking/manage" },
       { label: "Saved Wishlist", href: "/saved" },
-      { label: "About & Operations", href: "/about" },
-      { label: "Contact Concierge", href: "/contact" },
+      { label: "About Our Operations", href: "/about" },
+      { label: "Contact & Inquiries", href: "/contact" },
     ],
   },
 ];

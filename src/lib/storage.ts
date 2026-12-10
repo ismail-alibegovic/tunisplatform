@@ -5,6 +5,7 @@ import type {
   CheckoutDraft,
   CustomTripRequest,
   DepartureHubSlug,
+  TransferRequest,
 } from "@/types/domain";
 import { DEPARTURE_HUB_SLUGS } from "@/types/domain";
 
@@ -16,6 +17,7 @@ const STORAGE_KEYS = {
   checkoutDraft: "tunaya_checkout_draft_v1",
   customTripQuotes: "tunaya_custom_trip_quotes_v1",
   plannedTripItems: "tunaya_planned_trip_items_v1",
+  transferRequests: "tunaya_transfer_requests_v1",
 } as const;
 
 export const DEMO_SEED_BOOKINGS: Booking[] = [
@@ -169,8 +171,8 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     variantTitle: "Private Executive Vehicle & Licensed Guide (Up to 6)",
     tourType: "private",
     date: "2026-07-04",
-    departureTime: "08:30",
-    returnTime: "17:00",
+    departureTime: "08:00",
+    returnTime: "17:15",
     adults: 4,
     children: 0,
     infants: 0,
@@ -372,4 +374,20 @@ export function savePlannedTripItems(
 ): PlannedTripItem[] {
   writeJson(STORAGE_KEYS.plannedTripItems, items);
   return items;
+}
+
+export function getTransferRequests(): TransferRequest[] {
+  return readJson<TransferRequest[]>(STORAGE_KEYS.transferRequests, []);
+}
+
+export function saveTransferRequest(
+  request: TransferRequest,
+): TransferRequest[] {
+  const current = getTransferRequests();
+  const next = [
+    request,
+    ...current.filter((item) => item.reference !== request.reference),
+  ];
+  writeJson(STORAGE_KEYS.transferRequests, next);
+  return next;
 }

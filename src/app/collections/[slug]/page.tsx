@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, Info, Layers, MapPin } from "lucide-react";
+import { ArrowRight, BookOpen, Info, Layers, MapPin, Sun } from "lucide-react";
 import {
   CollectionPlannerClient,
   type CollectionResolvedItem,
@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { brandConfig } from "@/config/brand";
 import { getDepartureHubMeta } from "@/config/navigation";
+import { getSeasonLabel, getSeasonShortLabel } from "@/lib/availability";
 import {
   getExtendedCollections,
   getMediaAssetById,
@@ -75,6 +76,8 @@ export default async function CollectionDetailPage({
     .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 
   const isPackage = collection.collectionKind === "package";
+  const seasonFocus = collection.seasonFocus ?? [];
+  const hasSeasonFocus = seasonFocus.length > 0;
   const recommendedHubMeta = getDepartureHubMeta(collection.recommendedHub);
   const relatedCollections = collections
     .filter((c) => c.slug !== collection.slug)
@@ -111,6 +114,11 @@ export default async function CollectionDetailPage({
                       <Layers className="h-3 w-3" />
                       Customizable Package Blueprint
                     </>
+                  ) : hasSeasonFocus ? (
+                    <>
+                      <Sun className="h-3 w-3" />
+                      Seasonal Editorial Collection
+                    </>
                   ) : (
                     <>
                       <BookOpen className="h-3 w-3" />
@@ -143,7 +151,7 @@ export default async function CollectionDetailPage({
                 />
                 <span className="inline-flex items-center gap-1.5 text-xs text-slate">
                   <MapPin className="h-3.5 w-3.5 text-mediterranean" />
-                  Recommended base:{" "}
+                  Recommended departure city:{" "}
                   <Link
                     href={`/destinations/${collection.recommendedHub}`}
                     className="font-semibold text-charcoal underline decoration-sand underline-offset-4 hover:text-terracotta"
@@ -152,6 +160,55 @@ export default async function CollectionDetailPage({
                   </Link>
                 </span>
               </div>
+
+              {/* Seasonal Editorial Context & Filtered /tours?season= Links */}
+              {hasSeasonFocus && (
+                <div
+                  className="rounded-[4px] border border-terracotta/30 bg-ivory p-4 space-y-3 text-xs text-charcoal/85 leading-relaxed"
+                  data-testid="collection-seasonal-context"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <Sun
+                      className="mt-0.5 h-4 w-4 shrink-0 text-terracotta"
+                      strokeWidth={1.75}
+                    />
+                    <div className="space-y-1">
+                      <p>
+                        <strong className="text-charcoal">
+                          Seasonal Editorial Focus (
+                          {seasonFocus
+                            .map((s) => getSeasonLabel(s))
+                            .join(" · ")}
+                          ):
+                        </strong>{" "}
+                        This collection groups editorial suggestions suited to
+                        these months. It is not proof of operating availability
+                        on every specific date, and many year-round excursions
+                        also operate outside these suggested seasons — check
+                        each excursion&apos;s date availability or confirm with
+                        our local operator.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                      Filter full catalogue:
+                    </span>
+                    {seasonFocus.map((seasonKey) => (
+                      <Link
+                        key={seasonKey}
+                        href={`/tours?season=${seasonKey}`}
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded-[3px] border border-mediterranean/35 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean transition-colors hover:border-terracotta hover:bg-linen hover:text-terracotta"
+                      >
+                        <span>
+                          View all {getSeasonShortLabel(seasonKey)} tours
+                        </span>
+                        <ArrowRight className="h-3 w-3 shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Explicit Editorial vs Package Distinction Callout */}
               <div
@@ -171,26 +228,26 @@ export default async function CollectionDetailPage({
                         </strong>{" "}
                         This collection proposes a suggested multi-day excursion
                         sequence. You can toggle individual excursions below,
-                        verify departure compatibility, and transfer them into
-                        the{" "}
+                        check departure city compatibility, and transfer them
+                        into{" "}
                         <Link
                           href={`/build-your-trip?collection=${collection.slug}`}
                           className="font-semibold text-mediterranean underline"
                         >
-                          Custom Trip Builder
+                          Build Your Trip
                         </Link>{" "}
-                        to schedule exact dates and request a consolidated{" "}
-                        {brandConfig.name} operator quote.
+                        to schedule dates and prepare a custom{" "}
+                        {brandConfig.name} trip quote request.
                       </>
                     ) : (
                       <>
                         <strong className="text-charcoal">
                           Editorial Collection Notice:
                         </strong>{" "}
-                        This is a thematic editorial showcase rather than a
-                        pre-bundled itinerary. Compare the excursions below,
-                        book any single day trip directly, or check the ones you
-                        want to combine in the Trip Builder.
+                        This is a thematic showcase rather than a fixed bundle.
+                        Compare the excursions below, explore any single tour in
+                        detail, or pick the ones you want to combine in Build
+                        Your Trip.
                       </>
                     )}
                   </div>
@@ -246,7 +303,7 @@ export default async function CollectionDetailPage({
               href="/collections"
               className="inline-flex min-h-[44px] items-center text-sm font-semibold text-mediterranean hover:text-terracotta"
             >
-              View all 9 collections →
+              View all {collections.length} collections →
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -265,7 +322,9 @@ export default async function CollectionDetailPage({
                 >
                   {rel.collectionKind === "package"
                     ? "Package Blueprint"
-                    : "Editorial Guide"}
+                    : rel.seasonFocus?.length
+                      ? "Seasonal Guide"
+                      : "Editorial Guide"}
                 </Badge>
                 <h3 className="mt-3 font-serif text-xl font-medium text-charcoal group-hover:text-terracotta">
                   {rel.title}

@@ -29,7 +29,7 @@ const MARKER_STYLES: Record<
     bg: "#B85F41",
     border: "#F7F3EB",
     text: "#F7F3EB",
-    tag: "HUB",
+    tag: "CITY",
   },
   pickup: {
     bg: "#174B63",
@@ -57,12 +57,12 @@ function createPinIcon(marker: DestinationMapMarker, index: number): L.DivIcon {
   const style = MARKER_STYLES[marker.kind];
   const labelText =
     marker.kind === "hub"
-      ? "HUB"
+      ? "CITY"
       : marker.kind === "pickup"
         ? `P${index}`
         : `A${index}`;
 
-  const pillWidth = marker.kind === "hub" ? 42 : 30;
+  const pillWidth = marker.kind === "hub" ? 44 : 30;
   const pillHeight = 26;
 
   return L.divIcon({
@@ -150,13 +150,13 @@ export default function DestinationMapInner({
 
       const kindLabel =
         marker.kind === "hub"
-          ? "Departure Hub"
+          ? "Departure City"
           : marker.kind === "pickup"
-            ? "Pickup Zone"
+            ? "Hotel Pickup Area"
             : "Nearby Attraction";
 
       const linkHtml = marker.href
-        ? `<div style="margin-top:8px;"><a href="${escapeHtml(marker.href)}" style="display:inline-block;padding:4px 0;color:#174B63;font-weight:600;text-decoration:underline;font-size:13px;">Explore hub guide →</a></div>`
+        ? `<div style="margin-top:8px;"><a href="${escapeHtml(marker.href)}" style="display:inline-block;padding:4px 0;color:#174B63;font-weight:600;text-decoration:underline;font-size:13px;">View tours from this city →</a></div>`
         : "";
 
       const subtitleHtml = marker.subtitle
@@ -255,7 +255,7 @@ export default function DestinationMapInner({
           touchAction:
             isTouchGuardActive && !isInteractive ? "pan-y" : "none",
         }}
-        aria-label="Interactive departure hub and pickup zone map"
+        aria-label="Interactive departure city and hotel pickup area map"
       />
 
       {isTouchGuardActive && !isInteractive && (

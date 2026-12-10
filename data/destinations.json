@@ -2,14 +2,14 @@
   {
     "slug": "monastir",
     "name": "Monastir",
-    "region": "Sahel Coast · Primary Hub",
+    "region": "Sahel Coast · Primary departure city",
     "isPrimaryHub": true,
     "coordinates": [35.7643, 10.8113],
-    "description": "Our flagship Sahel departure hub anchored by the 8th-century Ribat, Cap Marina, and Habib Bourguiba International Airport — offering Tunisia's widest schedule of heritage, Kuriat marine, and 2-day Sahara excursions.",
+    "description": "Our primary Sahel departure city anchored by the 8th-century Ribat, Cap Marina, and Habib Bourguiba International Airport — offering Tunisia's widest schedule of heritage, Kuriat marine, and 2-day Sahara excursions.",
     "heroImageId": "hero-monastir-ribat",
     "heroImagePath": "/images/hero/hero-monastir-ribat.webp",
-    "pickupNotes": "Complimentary hotel, riad, and marina pickups cover Skanes resort strip, Monastir Corniche, Cap Marina, and central medina gates. Exact pickup times are confirmed 24 hours before departure.",
-    "editorialIntro": "Set on a limestone promontory jutting into the Gulf of Hammamet, Monastir combines centuries of coastal fortification with effortless logistical reach across Tunisia. Its 8th-century Ribat of Harthema — Tunisia's oldest surviving Aghlabid sea fortress — rises directly beside Cap Marina, where yachts and wooden schooners cast off each morning toward the protected Kuriat Islands.\n\nUnlike northern hubs that face long highway transfers to reach the south, Monastir sits at the geographic crossroads of the Sahel. Within 45 to 75 minutes by road lie the colossal Roman amphitheatre of El Jem, the sacred Aghlabid mosques of Kairouan, and the UNESCO medina of Sousse, while two-day Sahara expeditions clear the coastal plain before mid-morning. Whether you are staying along the sandy Skanes resort corridor or within walking distance of Bab El Gharbi, Monastir serves as Tunaya's richest and most balanced departure base.",
+    "pickupNotes": "Hotel, riad, and marina pickups cover the Skanes resort strip, Monastir Corniche, Cap Marina, and central medina gates. Exact pickup times are confirmed with the operator before departure.",
+    "editorialIntro": "Set on a limestone promontory jutting into the Gulf of Hammamet, Monastir combines centuries of coastal fortification with effortless logistical reach across Tunisia. Its 8th-century Ribat of Harthema — Tunisia's oldest surviving Aghlabid sea fortress — rises directly beside Cap Marina, where yachts and wooden schooners cast off during the warmer sailing season toward the protected Kuriat Islands.\n\nUnlike northern cities that face longer highway drives to reach the south, Monastir sits at the geographic crossroads of the Sahel. Within 45 to 75 minutes by road lie the colossal Roman amphitheatre of El Jem, the sacred Aghlabid mosques of Kairouan, and the UNESCO medina of Sousse, while two-day Sahara journeys clear the coastal plain before mid-morning. Whether you are staying along the sandy Skanes resort corridor or within walking distance of Bab El Gharbi, Monastir serves as our richest and most balanced departure base.",
     "galleryImageIds": [
       "hero-monastir-ribat",
       "monastir-ribat-exterior",
@@ -92,7 +92,7 @@
     "region": "Northern Capital & Carthage Coast",
     "isPrimaryHub": false,
     "coordinates": [36.8065, 10.1815],
-    "description": "Tunisia's capital hub linking the UNESCO Medina of Tunis, Bardo National Museum mosaics, Carthage archaeological park, cliffside Sidi Bou Saïd, Dougga's Roman hills, and the Cap Bon coast.",
+    "description": "Tunisia's capital departure city linking the UNESCO Medina of Tunis, Bardo National Museum mosaics, Carthage archaeological park, cliffside Sidi Bou Saïd, Dougga's Roman hills, and the Cap Bon coast.",
     "heroImageId": "hero-sidi-bou-said",
     "heroImagePath": "/images/hero/hero-sidi-bou-said.webp",
     "pickupNotes": "Door-to-door pickups operate across downtown Tunis (Avenue Habib Bourguiba), Lac 1 & Lac 2 business districts, La Marsa, Gammarth resorts, Sidi Bou Saïd, and La Goulette cruise terminal.",
@@ -240,7 +240,7 @@
     "heroImageId": "mahdia-skifa-el-kahla",
     "heroImagePath": "/images/destinations/mahdia-skifa-el-kahla.webp",
     "pickupNotes": "Pickups operate along Mahdia's Zone Touristique beachfront, Corniche, and the Fatimid Medina / Skifa El Kahla square.",
-    "editorialIntro": "Founded in AD 916 as the first Fatimid capital on a narrow rocky finger extending into the Mediterranean, Mahdia moves at a quieter, more traditional rhythm than Tunisia's larger resort cities. Its fortified Skifa El Kahla gateway opens onto weavers' workshops, a whitewashed marine cemetery overlooking Cape Africa lighthouse, and a working blue-and-white fishing harbour. Mahdia is the closest coastal hub to the Roman amphitheatre of El Jem — just 40 minutes inland — and offers direct departures toward Monastir, Kuriat boats, coastal cruises, and two-day Sahara routes.",
+    "editorialIntro": "Founded in AD 916 as the first Fatimid capital on a narrow rocky finger extending into the Mediterranean, Mahdia moves at a quieter, more traditional rhythm than Tunisia's larger resort cities. Its fortified Skifa El Kahla gateway opens onto weavers' workshops, a whitewashed marine cemetery overlooking Cape Africa lighthouse, and a working blue-and-white fishing harbour. Mahdia is the closest coastal departure city to the Roman amphitheatre of El Jem — just 40 minutes inland — and offers direct departures toward Monastir, Kuriat boats, coastal cruises, and two-day Sahara routes.",
     "galleryImageIds": [
       "mahdia-skifa-el-kahla",
       "mahdia-medina",
@@ -288,7 +288,7 @@
     "faqs": [
       {
         "question": "How long does it take to reach El Jem from Mahdia?",
-        "answer": "Mahdia is the closest coastal resort hub to El Jem — just 40 to 45 minutes inland across olive plains, making half-day morning visits effortless."
+        "answer": "Mahdia is the closest coastal resort city to El Jem — just 40 to 45 minutes inland across olive plains, making half-day morning visits effortless."
       },
       {
         "question": "Do Kuriat Islands and Sahara tours also pick up in Mahdia?",
@@ -372,7 +372,7 @@
     "heroImageId": "port-el-kantaoui-marina",
     "heroImagePath": "/images/destinations/port-el-kantaoui-marina.webp",
     "pickupNotes": "Pickups cover all Port El Kantaoui marina hotels, Tantana / Chott Mariem beachfront resorts, and the main Marina Captaincy quay.",
-    "editorialIntro": "Designed in classic whitewashed Andalusian style around a 340-berth yacht harbour just north of Sousse, Port El Kantaoui is the Sahel's dedicated hub for maritime recreation and countryside adventure. Sailing catamarans, wooden pirate galleons, and traditional line-fishing boats cast off directly from the central basin, while five minutes inland lie the ancient olive groves of Chott Mariem and the cliffside fishing village of Hergla — ideal terrain for quad bikes, horseback rides, and coastal combos.",
+    "editorialIntro": "Designed in classic whitewashed Andalusian style around a 340-berth yacht harbour just north of Sousse, Port El Kantaoui is the Sahel's dedicated marina base for maritime recreation and countryside adventure. Sailing catamarans, wooden pirate galleons, and traditional line-fishing boats cast off directly from the central basin, while five minutes inland lie the ancient olive groves of Chott Mariem and the cliffside fishing village of Hergla — ideal terrain for quad bikes, horseback rides, and coastal combos.",
     "galleryImageIds": [
       "port-el-kantaoui-marina",
       "port-el-kantaoui-harbour",

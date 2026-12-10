@@ -15,8 +15,8 @@ import {
 } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Curated Collections & Multi-Day Frameworks",
-  description: `Browse all nine ${brandConfig.name} curated collections across Tunisia — from 2-day Sahara circuits and Kuriat coastal escapes to Best of Monastir blueprints.`,
+  title: "Curated Collections & Seasonal Guides",
+  description: `Browse ${brandConfig.name}'s curated Tunisia collections — including Summer in Tunisia, Tunisia Beyond Summer, 2-day Sahara circuits, and coastal blueprints.`,
   robots: { index: false, follow: false },
 };
 
@@ -50,19 +50,29 @@ export default async function CollectionsPage() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="terracotta">Nine Curated Collections</Badge>
+                <Badge tone="terracotta">
+                  {collections.length} Curated Collections
+                </Badge>
                 <Badge tone="mediterranean">
-                  Editorial &amp; Package Formats
+                  Seasonal, Editorial &amp; Package Formats
                 </Badge>
               </div>
               <h1 className="mt-4 font-serif text-[clamp(1.85rem,7vw,3rem)] font-medium leading-[1.12] tracking-tight text-charcoal">
                 Curated Tunisia Collections
               </h1>
               <p className="mt-3.5 text-[15px] sm:text-lg text-charcoal/85 leading-[1.68]">
-                Explore thematic editorial guides alongside ready-to-customize
-                multi-excursion frameworks. Select any combination of
-                excursions inside a collection to verify hub compatibility and
-                send them directly into the Custom Trip Builder.
+                Start with our seasonal guides —{" "}
+                <strong className="font-semibold text-charcoal">
+                  Summer in Tunisia
+                </strong>{" "}
+                and{" "}
+                <strong className="font-semibold text-charcoal">
+                  Tunisia Beyond Summer
+                </strong>{" "}
+                — or explore thematic collections and ready-to-customize
+                multi-excursion blueprints. Pick any combination of excursions
+                inside a collection to check departure city compatibility and
+                send them straight to Build Your Trip.
               </p>
             </div>
 
@@ -75,7 +85,7 @@ export default async function CollectionsPage() {
               })}
             >
               <Compass className="h-4 w-4 shrink-0" />
-              <span>Open Custom Trip Builder</span>
+              <span>Open Trip Builder</span>
             </Link>
           </div>
         </div>

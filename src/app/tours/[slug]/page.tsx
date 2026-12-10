@@ -153,7 +153,10 @@ export default async function TourDetailPage({
       })),
     },
     offers:
-      !startingPrice.isOnRequest && startingPrice.amount !== null
+      !startingPrice.isOnRequest &&
+      startingPrice.amount !== null &&
+      startingPrice.amount > 0 &&
+      tour.confirmationStatus !== "sample-unconfirmed"
         ? {
             "@type": "Offer",
             price: startingPrice.amount,

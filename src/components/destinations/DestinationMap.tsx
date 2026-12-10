@@ -68,15 +68,15 @@ export function DestinationMap({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-terracotta" />
-          Departure Hub
+          Departure City
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-mediterranean" />
-          Hotel Pickup Zone
+          Hotel Pickup Area
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-olive" />
-          Nearby Landmark
+          Nearby Attraction / Stop
         </span>
         <span className="font-mono text-[11px] text-slate/85 leading-snug">
           Coordinates are approximate reference points for pickup orientation.

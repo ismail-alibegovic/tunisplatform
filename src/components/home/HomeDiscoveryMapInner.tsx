@@ -113,7 +113,7 @@ export function HomeDiscoveryMapInner({
       coordinates: c.coordinates,
       summary: c.description,
       href: `/destinations/${c.slug}`,
-      ctaLabel: `Explore ${c.name} Departures`,
+      ctaLabel: `Tours from ${c.name}`,
       kind: "hub" as const,
       tourCount: tourCountsByCity[c.slug] ?? 0,
       isPrimaryHub: c.isPrimaryHub,
@@ -241,7 +241,7 @@ export function HomeDiscoveryMapInner({
       <div className="lg:col-span-5 flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-4 sm:p-5">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
-            6 Departure Hubs · Key Tunisia Highlights
+            6 Departure Cities · Key Tunisia Highlights
           </p>
 
           <div className="mt-3 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:gap-1.5">
@@ -286,7 +286,7 @@ export function HomeDiscoveryMapInner({
                       : "olive"
                 }
               >
-                {activePoint.kind === "hub" ? "Departure Hub" : "Key Highlight"}
+                {activePoint.kind === "hub" ? "Departure City" : "Key Highlight"}
               </Badge>
               <span className="font-mono text-[11px] text-slate">
                 {activePoint.coordinates[0].toFixed(4)}° N,{" "}
@@ -339,11 +339,11 @@ export function HomeDiscoveryMapInner({
         <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sand pt-4 text-xs text-slate">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-terracotta" />
-            <span>Primary Hub (Monastir)</span>
+            <span>Primary Departure City (Monastir)</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-mediterranean" />
-            <span>Coastal & Capital Hubs</span>
+            <span>Coastal & Capital Cities</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-olive" />
@@ -372,7 +372,7 @@ export function HomeDiscoveryMapInner({
           <div
             ref={mapContainerRef}
             className="h-[300px] sm:h-[400px] lg:h-[440px] w-full overflow-hidden z-10"
-            aria-label="Interactive map of Tunisia departure hubs and excursion highlights"
+            aria-label="Interactive map of Tunisia departure cities and excursion highlights"
           />
           {isTouchDevice && !mapUnlocked && (
             <div className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center bg-charcoal/10 p-3">

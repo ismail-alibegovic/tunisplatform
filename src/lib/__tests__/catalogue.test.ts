@@ -3,7 +3,11 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { isDateAvailableForTour } from "@/lib/availability";
+import { resolveBrandConfig } from "@/config/brand";
+import {
+  isDateAvailableForTour,
+  isTourAvailableInSeason,
+} from "@/lib/availability";
 import {
   getDestinationDossiers,
   getExtendedCollections,
@@ -30,8 +34,14 @@ async function readRawJson(relPath: string): Promise<unknown> {
   return JSON.parse(raw) as unknown;
 }
 
+function parseClockMinutes(clock: string): number {
+  const match = clock.match(/^(\d{1,2}):(\d{2})/);
+  expect(match, `Invalid clock format: ${clock}`).not.toBeNull();
+  return Number(match![1]) * 60 + Number(match![2]);
+}
+
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json, destinations.json, and collections.json against domain Zod schemas", async () => {
+  it("validates excursions.json (27 tours), destinations.json (6 cities), and collections.json (11 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -42,18 +52,18 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(24);
+    expect(tours).toHaveLength(27);
     expect(destinations).toHaveLength(6);
-    expect(collections).toHaveLength(9);
+    expect(collections).toHaveLength(11);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(24);
+    expect(dataset.tours).toHaveLength(27);
     expect(dataset.departureCities).toHaveLength(6);
-    expect(dataset.collections).toHaveLength(9);
+    expect(dataset.collections).toHaveLength(11);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
   });
 
-  it("enforces strictly 6 authorized departure hubs with Monastir as primary (>= 16 excursions) and zero Djerba/Zarzis", async () => {
+  it("enforces strictly 6 authorized departure cities with Monastir as primary (>= 19 excursions) and zero Djerba/Zarzis", async () => {
     const catalog = await getServerCatalogService();
     const cities = catalog.getAllDepartureCities();
     const citySlugs = cities.map((c) => c.slug);
@@ -68,10 +78,105 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(serialized).not.toContain('"zarzis"');
 
     const monastirTours = catalog.getToursByDepartureCity("monastir");
-    expect(monastirTours.length).toBeGreaterThanOrEqual(16);
+    expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(24);
+    expect(slugs.size).toBe(27);
+  });
+
+  it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
+    const catalog = await getServerCatalogService();
+    const tours = catalog.getAllTours();
+
+    for (const tour of tours) {
+      const primaryOption = tour.departureOptions.find(
+        (opt) => opt.citySlug === tour.primaryDepartureCity,
+      );
+      expect(
+        primaryOption,
+        `Primary departure option missing on ${tour.slug}`,
+      ).toBeDefined();
+
+      expect(
+        tour.durationHours,
+        `${tour.slug}: top-level durationHours must match primary option`,
+      ).toBeCloseTo(primaryOption!.schedule.durationHours, 2);
+
+      // Verify first and last checkpoint illustrative times align with primary departure/return
+      const firstCpTime = tour.checkpoints[0].illustrativeTime.replace(/^~/, "");
+      const lastCpTime = tour.checkpoints[
+        tour.checkpoints.length - 1
+      ].illustrativeTime.replace(/^~/, "");
+      const primaryReturnClock = primaryOption!.schedule.returnTime.replace(
+        /\s*\(\+1 day\)\s*/i,
+        "",
+      );
+      expect(firstCpTime, `${tour.slug} first checkpoint`).toBe(
+        primaryOption!.schedule.departureTime,
+      );
+      expect(lastCpTime, `${tour.slug} last checkpoint`).toBe(
+        primaryReturnClock,
+      );
+
+      for (const opt of tour.departureOptions) {
+        expect(opt.schedule.durationDays).toBe(tour.durationDays);
+        const depMin = parseClockMinutes(opt.schedule.departureTime);
+        const retMin = parseClockMinutes(opt.schedule.returnTime);
+
+        const expectedHours =
+          opt.schedule.durationDays === 1
+            ? ((retMin - depMin + 1440) % 1440 || 1440) / 60
+            : (opt.schedule.durationDays - 1) * 24 + (retMin - depMin) / 60;
+
+        expect(
+          opt.schedule.durationHours,
+          `${tour.slug} (${opt.citySlug}): ${opt.schedule.departureTime} -> ${opt.schedule.returnTime} should be ${expectedHours}h`,
+        ).toBeCloseTo(expectedHours, 2);
+      }
+    }
+
+    // Specific regression check for El Jem / Kairouan / Monastir (07:45 -> 17:15 = 9h 30m)
+    const elJem = catalog.getTourBySlug("el-jem-kairouan-monastir-heritage")!;
+    expect(elJem.durationHours).toBe(9.5);
+    expect(elJem.durationLabel).toBe("Full-Day · 9h 30m");
+  });
+
+  it("removes all misleading source-verified claims and validates the 3 vetted sample-unconfirmed additions", async () => {
+    const catalog = await getServerCatalogService();
+    const tours = catalog.getAllTours();
+
+    for (const tour of tours) {
+      expect(tour.verificationStatus).not.toBe("source-verified");
+      expect(tour.availableSeasons.length).toBeGreaterThanOrEqual(1);
+      expect(tour.recommendedSeasons.length).toBeGreaterThanOrEqual(1);
+      expect(tour.weatherDependency.note.length).toBeGreaterThan(5);
+    }
+
+    const expectedSampleSlugs = [
+      "zaghouan-countryside-farm-culinary-day",
+      "sahel-family-leisure-centre-session",
+      "hammamet-medina-nabeul-korba-wetlands",
+    ];
+
+    for (const slug of expectedSampleSlugs) {
+      const tour = catalog.getTourBySlug(slug);
+      expect(tour, `Missing vetted sample tour: ${slug}`).toBeDefined();
+      expect(tour!.confirmationStatus).toBe("sample-unconfirmed");
+      expect(tour!.verificationStatus).toBe("requires-client-confirmation");
+      expect(tour!.sourceUrls).toEqual([]);
+
+      const startPrice = getStartingPriceForTour(tour!);
+      expect(startPrice.isOnRequest).toBe(true);
+      expect(startPrice.amount).toBeNull();
+      expect(startPrice.priceScopeLabel).toBe("Price on request");
+
+      for (const opt of tour!.departureOptions) {
+        expect(opt.availability.instantConfirmation).toBe(false);
+        for (const variant of opt.variants) {
+          expect(variant.priceRule.basis).toBe("on-request");
+        }
+      }
+    }
   });
 
   it("covers all 5 categories and strictly limits all durations to <= 2 days (2-day Sahara only)", async () => {
@@ -80,7 +185,7 @@ describe("catalogue data integrity & schema conformance", () => {
 
     for (const category of EXPERIENCE_CATEGORY_SLUGS) {
       const catTours = tours.filter((t) => t.category === category);
-      expect(catTours.length).toBeGreaterThanOrEqual(2);
+      expect(catTours.length).toBeGreaterThanOrEqual(3);
     }
 
     for (const tour of tours) {
@@ -88,9 +193,6 @@ describe("catalogue data integrity & schema conformance", () => {
       expect(tour.durationDays).toBeLessThanOrEqual(2);
       if (tour.durationDays === 2) {
         expect(tour.category).toBe("sahara-desert");
-      }
-      for (const opt of tour.departureOptions) {
-        expect(opt.schedule.durationDays).toBe(tour.durationDays);
       }
     }
   });
@@ -181,7 +283,7 @@ describe("catalogue data integrity & schema conformance", () => {
     }
   });
 
-  it("guarantees zero €0 prices, validates per-group private yacht flat pricing, on-request quote rule, and blackoutDates", async () => {
+  it("guarantees zero €0 prices, validates flat yacht pricing, on-request rules, winter marine seasonality, and blackoutDates", async () => {
     const catalog = await getServerCatalogService();
     const tours = catalog.getAllTours();
 
@@ -226,7 +328,7 @@ describe("catalogue data integrity & schema conformance", () => {
       }
     }
 
-    expect(onRequestCount).toBeGreaterThanOrEqual(1);
+    expect(onRequestCount).toBeGreaterThanOrEqual(4);
     expect(blackoutCount).toBeGreaterThanOrEqual(1);
 
     // Private Mediterranean Yacht Charter must use flat per-group/per-vehicle pricing
@@ -262,27 +364,42 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(startPrice.isOnRequest).toBe(true);
     expect(startPrice.amount).toBeNull();
 
-    // Blackout date validation on Kuriat Islands Sea Escape
-    const kuriatTour = catalog.getTourBySlug("kuriat-islands-sea-escape");
-    expect(kuriatTour).toBeDefined();
+    // Blackout date & winter out-of-season validation on Kuriat Islands Sea Escape
+    const kuriatTour = catalog.getTourBySlug("kuriat-islands-sea-escape")!;
     const refMay = new Date(2026, 4, 1, 9, 0, 0);
     const blockedRes = isDateAvailableForTour(
-      kuriatTour!,
+      kuriatTour,
       "2026-06-25",
       "monastir",
       refMay,
     );
     expect(blockedRes.available).toBe(false);
     expect(blockedRes.code).toBe("BLACKOUT_DATE");
+    expect(blockedRes.status).toBe("no-scheduled-departure");
+
+    const refJan = new Date(2026, 0, 5, 9, 0, 0);
+    const winterRes = isDateAvailableForTour(
+      kuriatTour,
+      "2026-01-15",
+      "monastir",
+      refJan,
+    );
+    expect(winterRes.available).toBe(false);
+    expect(winterRes.status).toBe("out-of-season");
+    expect(winterRes.statusLabel).toBe("Not operating in this season");
+    expect(isTourAvailableInSeason(kuriatTour, "winter")).toBe(false);
+    expect(isTourAvailableInSeason(kuriatTour, "summer")).toBe(true);
   });
 
-  it("validates all 9 curated collections map cleanly to existing excursion slugs", async () => {
+  it("validates all 11 curated collections including Summer in Tunisia and Tunisia Beyond Summer", async () => {
     const [catalog, extendedCollections] = await Promise.all([
       getServerCatalogService(),
       getExtendedCollections(),
     ]);
 
     const expectedSlugs = [
+      "summer-in-tunisia",
+      "tunisia-beyond-summer",
       "into-the-sahara",
       "mediterranean-escapes",
       "through-the-centuries",
@@ -298,14 +415,17 @@ describe("catalogue data integrity & schema conformance", () => {
       [...expectedSlugs].sort(),
     );
 
-    const editorialCount = extendedCollections.filter(
-      (c) => c.collectionKind === "editorial",
-    ).length;
-    const packageCount = extendedCollections.filter(
-      (c) => c.collectionKind === "package",
-    ).length;
-    expect(editorialCount).toBeGreaterThanOrEqual(3);
-    expect(packageCount).toBeGreaterThanOrEqual(4);
+    const summerCol = extendedCollections.find(
+      (c) => c.slug === "summer-in-tunisia",
+    )!;
+    expect(summerCol.seasonFocus).toEqual(["summer"]);
+    expect(summerCol.filteredToursHref).toBe("/tours?season=summer");
+
+    const beyondSummerCol = extendedCollections.find(
+      (c) => c.slug === "tunisia-beyond-summer",
+    )!;
+    expect(beyondSummerCol.seasonFocus).toEqual(["autumn", "winter", "spring"]);
+    expect(beyondSummerCol.filteredToursHref).toBe("/tours?season=autumn");
 
     for (const col of extendedCollections) {
       for (const item of col.items) {
@@ -315,5 +435,15 @@ describe("catalogue data integrity & schema conformance", () => {
         ).toBeDefined();
       }
     }
+  });
+
+  it("removes fabricated contact channels from default brandConfig", () => {
+    const cfg = resolveBrandConfig("tunaya");
+    expect(cfg.supportPhone).toBeNull();
+    expect(cfg.supportEmail).toBeNull();
+    expect(cfg.whatsappNumber).toBeNull();
+    expect(cfg.hasConfiguredContact).toBe(false);
+    expect(cfg.demoContactNotice.length).toBeGreaterThan(10);
+    expect(cfg.workingBrandNote.toLowerCase()).not.toContain("config file");
   });
 });

@@ -1,15 +1,130 @@
+import { getDepartureHubMeta } from "@/config/navigation";
+import {
+  calculateTripSummaryTotal,
+  type TripPricedItemInput,
+  type TripTotalSummary,
+} from "@/lib/pricing";
 import {
   addDaysToIsoDate,
   parseIsoDate,
   toIsoDateString,
 } from "@/lib/utils";
 import type {
+  ConfirmationStatus,
   DayOfWeek,
   DepartureHubSlug,
+  Season,
+  SeasonFilter,
   Tour,
   TourAvailability,
   TourDepartureOption,
 } from "@/types/domain";
+
+export {
+  calculateTripSummaryTotal,
+  type TripPricedItemInput,
+  type TripTotalSummary,
+};
+
+export const SEASON_MONTHS: Record<Season, readonly number[]> = {
+  summer: [6, 7, 8],
+  autumn: [9, 10, 11],
+  winter: [12, 1, 2],
+  spring: [3, 4, 5],
+} as const;
+
+export const SEASON_LABELS: Record<SeasonFilter, string> = {
+  all: "All seasons",
+  summer: "Summer (Jun–Aug)",
+  autumn: "Autumn (Sep–Nov)",
+  winter: "Winter (Dec–Feb)",
+  spring: "Spring (Mar–May)",
+};
+
+export const SEASON_SHORT_LABELS: Record<SeasonFilter, string> = {
+  all: "All seasons",
+  summer: "Summer",
+  autumn: "Autumn",
+  winter: "Winter",
+  spring: "Spring",
+};
+
+export function getSeasonForMonth(month: number): Season | null {
+  if (!Number.isInteger(month) || month < 1 || month > 12) return null;
+  if (month >= 6 && month <= 8) return "summer";
+  if (month >= 9 && month <= 11) return "autumn";
+  if (month === 12 || month === 1 || month === 2) return "winter";
+  return "spring";
+}
+
+export function getSeasonForDate(isoDate: string): Season | null {
+  const parsed = parseIsoDate(isoDate);
+  if (!parsed) return null;
+  return getSeasonForMonth(parsed.getMonth() + 1);
+}
+
+export function getSeasonLabel(season: Season | SeasonFilter): string {
+  return SEASON_LABELS[season];
+}
+
+export function getSeasonShortLabel(season: Season | SeasonFilter): string {
+  return SEASON_SHORT_LABELS[season];
+}
+
+export interface DateSeasonContradictionResult {
+  hasContradiction: boolean;
+  dateSeason: Season | null;
+  selectedSeason: Season | null;
+  message: string | null;
+}
+
+/**
+ * Checks whether an explicitly selected travel date falls outside the chosen
+ * season filter. Never overrides the guest's date — returns a clear explanation
+ * so the UI can surface the contradiction transparently.
+ */
+export function checkDateSeasonContradiction(
+  date?: string,
+  seasonFilter?: SeasonFilter,
+): DateSeasonContradictionResult {
+  const selectedSeason: Season | null =
+    seasonFilter && seasonFilter !== "all" ? seasonFilter : null;
+  const dateSeason = date ? getSeasonForDate(date) : null;
+
+  if (!dateSeason || !selectedSeason || dateSeason === selectedSeason) {
+    return {
+      hasContradiction: false,
+      dateSeason,
+      selectedSeason,
+      message: null,
+    };
+  }
+
+  return {
+    hasContradiction: true,
+    dateSeason,
+    selectedSeason,
+    message: `Your selected date (${date}) is in ${getSeasonShortLabel(dateSeason)}, while your season filter is set to ${getSeasonShortLabel(selectedSeason)}. Availability is checked for your exact date without changing it.`,
+  };
+}
+
+export type AvailabilityStatus =
+  | "available"
+  | "out-of-season"
+  | "no-scheduled-departure"
+  | "on-request"
+  | "to-be-confirmed"
+  | "sold-out";
+
+export const AVAILABILITY_STATUS_MESSAGES: Record<AvailabilityStatus, string> =
+  {
+    available: "Available",
+    "out-of-season": "Not operating in this season",
+    "no-scheduled-departure": "No scheduled departure on this date",
+    "on-request": "On request",
+    "to-be-confirmed": "Availability to be confirmed",
+    "sold-out": "Sold out",
+  };
 
 export type AvailabilityErrorCode =
   | "INVALID_DATE"
@@ -19,87 +134,186 @@ export type AvailabilityErrorCode =
   | "BLACKOUT_DATE"
   | "MIN_ADVANCE_NOT_MET"
   | "MAX_ADVANCE_EXCEEDED"
-  | "CITY_NOT_SUPPORTED";
+  | "CITY_NOT_SUPPORTED"
+  | "SOLD_OUT";
 
 export interface DateValidationResult {
   available: boolean;
+  status: AvailabilityStatus;
+  statusLabel: string;
   code?: AvailabilityErrorCode;
   reason?: string;
+  remainingSeats?: number | null;
+  dateSeason?: Season | null;
 }
+
+export type AvailabilityResult = DateValidationResult;
 
 export interface ValidateAvailabilityOptions {
   availability: TourAvailability;
   date: string;
   referenceDate?: Date;
+  availableSeasons?: Season[];
+  operatingMonths?: number[];
+  isOnRequest?: boolean;
+  isUnconfirmed?: boolean;
+  /**
+   * Optional real capacity count from an operator/inventory source.
+   * Only when a numeric value of 0 is supplied (or present in capacityByDate)
+   * will status resolve to "sold-out".
+   */
+  remainingSeats?: number | null;
+}
+
+function makeStatusResult(
+  available: boolean,
+  status: AvailabilityStatus,
+  extras?: {
+    code?: AvailabilityErrorCode;
+    reason?: string;
+    remainingSeats?: number | null;
+    dateSeason?: Season | null;
+  },
+): AvailabilityResult {
+  return {
+    available,
+    status,
+    statusLabel: AVAILABILITY_STATUS_MESSAGES[status],
+    ...extras,
+  };
+}
+
+function formatCityLabel(citySlug: string): string {
+  return getDepartureHubMeta(citySlug)?.name ?? citySlug;
 }
 
 export function validateAvailabilityForDate({
   availability,
   date,
   referenceDate = new Date(),
-}: ValidateAvailabilityOptions): DateValidationResult {
+  availableSeasons,
+  operatingMonths,
+  isOnRequest = false,
+  isUnconfirmed = false,
+  remainingSeats,
+}: ValidateAvailabilityOptions): AvailabilityResult {
   const targetDate = parseIsoDate(date);
   if (!targetDate) {
-    return {
-      available: false,
+    return makeStatusResult(false, "no-scheduled-departure", {
       code: "INVALID_DATE",
       reason: "Please provide a valid date in YYYY-MM-DD format.",
-    };
+      dateSeason: null,
+    });
   }
 
+  const month = targetDate.getMonth() + 1;
+  const dateSeason = getSeasonForMonth(month);
   const todayIso = toIsoDateString(referenceDate);
+
   if (date < todayIso) {
-    return {
-      available: false,
+    return makeStatusResult(false, "no-scheduled-departure", {
       code: "PAST_DATE",
       reason: "Selected date is in the past.",
-    };
+      dateSeason,
+    });
   }
 
-  if (availability.seasonStart && date < availability.seasonStart) {
-    return {
-      available: false,
+  // (b) Check operating season & months (annual MM-DD window so recurring seasonal tours work across calendar years)
+  if (availability.seasonStart || availability.seasonEnd) {
+    const dateMd = date.slice(5);
+    const startMd = availability.seasonStart?.slice(5);
+    const endMd = availability.seasonEnd?.slice(5);
+
+    if (startMd && endMd) {
+      const inAnnualWindow =
+        startMd <= endMd
+          ? dateMd >= startMd && dateMd <= endMd
+          : dateMd >= startMd || dateMd <= endMd;
+      if (!inAnnualWindow) {
+        return makeStatusResult(false, "out-of-season", {
+          code: "OUT_OF_SEASON",
+          reason: `${AVAILABILITY_STATUS_MESSAGES["out-of-season"]}. Typical operating season runs ${startMd} to ${endMd}.`,
+          dateSeason,
+        });
+      }
+    } else if (startMd && dateMd < startMd) {
+      return makeStatusResult(false, "out-of-season", {
+        code: "OUT_OF_SEASON",
+        reason: `${AVAILABILITY_STATUS_MESSAGES["out-of-season"]}.`,
+        dateSeason,
+      });
+    } else if (endMd && dateMd > endMd) {
+      return makeStatusResult(false, "out-of-season", {
+        code: "OUT_OF_SEASON",
+        reason: `${AVAILABILITY_STATUS_MESSAGES["out-of-season"]}.`,
+        dateSeason,
+      });
+    }
+  }
+
+  const effectiveOperatingMonths =
+    availability.operatingMonths ?? operatingMonths;
+  if (
+    effectiveOperatingMonths &&
+    effectiveOperatingMonths.length > 0 &&
+    !effectiveOperatingMonths.includes(month)
+  ) {
+    return makeStatusResult(false, "out-of-season", {
       code: "OUT_OF_SEASON",
-      reason: `This excursion operates starting ${availability.seasonStart}.`,
-    };
+      reason: `${AVAILABILITY_STATUS_MESSAGES["out-of-season"]}.`,
+      dateSeason,
+    });
   }
 
-  if (availability.seasonEnd && date > availability.seasonEnd) {
-    return {
-      available: false,
+  const effectiveSeasons = availability.availableSeasons ?? availableSeasons;
+  if (
+    dateSeason &&
+    effectiveSeasons &&
+    effectiveSeasons.length > 0 &&
+    !effectiveSeasons.includes(dateSeason)
+  ) {
+    return makeStatusResult(false, "out-of-season", {
       code: "OUT_OF_SEASON",
-      reason: `This excursion operates until ${availability.seasonEnd}.`,
-    };
+      reason: `${AVAILABILITY_STATUS_MESSAGES["out-of-season"]} (${getSeasonShortLabel(dateSeason)}).`,
+      dateSeason,
+    });
   }
 
-  if (availability.blackoutDates.includes(date)) {
-    return {
-      available: false,
+  // (d) Check blackoutDates and dateExceptions
+  const allExceptions = new Set([
+    ...(availability.blackoutDates ?? []),
+    ...(availability.dateExceptions ?? []),
+  ]);
+  if (allExceptions.has(date)) {
+    return makeStatusResult(false, "no-scheduled-departure", {
       code: "BLACKOUT_DATE",
-      reason: "Selected date is unavailable due to an operational blackout.",
-    };
+      reason: `${AVAILABILITY_STATUS_MESSAGES["no-scheduled-departure"]} (date exception).`,
+      dateSeason,
+    });
   }
 
+  // (c) Check operating weekday
   const dayOfWeek = targetDate.getDay() as DayOfWeek;
   if (!availability.availableDaysOfWeek.includes(dayOfWeek)) {
-    return {
-      available: false,
+    return makeStatusResult(false, "no-scheduled-departure", {
       code: "DAY_OF_WEEK_UNAVAILABLE",
-      reason: "This excursion does not depart on the selected day of the week.",
-    };
+      reason: `${AVAILABILITY_STATUS_MESSAGES["no-scheduled-departure"]}.`,
+      dateSeason,
+    });
   }
 
+  // Advance booking window checks
   const todayMidnight = parseIsoDate(todayIso);
   if (todayMidnight) {
     const diffDays = Math.round(
       (targetDate.getTime() - todayMidnight.getTime()) / (1000 * 60 * 60 * 24),
     );
     if (diffDays > availability.maxAdvanceDays) {
-      return {
-        available: false,
+      return makeStatusResult(false, "no-scheduled-departure", {
         code: "MAX_ADVANCE_EXCEEDED",
-        reason: `Bookings open up to ${availability.maxAdvanceDays} days in advance.`,
-      };
+        reason: `Schedule preview opens up to ${availability.maxAdvanceDays} days in advance.`,
+        dateSeason,
+      });
     }
 
     if (availability.minAdvanceHours > 0) {
@@ -107,56 +321,166 @@ export function validateAvailabilityForDate({
       const hoursAhead =
         (targetStartMs - referenceDate.getTime()) / (1000 * 60 * 60);
       if (hoursAhead < availability.minAdvanceHours) {
-        return {
-          available: false,
+        return makeStatusResult(false, "no-scheduled-departure", {
           code: "MIN_ADVANCE_NOT_MET",
           reason: `Requires at least ${availability.minAdvanceHours} hours advance notice.`,
-        };
+          dateSeason,
+        });
       }
     }
   }
 
-  return { available: true };
+  // (e) Capacity check ONLY when real capacity data exists
+  const mappedSeats =
+    availability.capacityByDate && date in availability.capacityByDate
+      ? availability.capacityByDate[date]
+      : undefined;
+  const effectiveRemainingSeats =
+    typeof remainingSeats === "number"
+      ? remainingSeats
+      : typeof mappedSeats === "number"
+        ? mappedSeats
+        : null;
+
+  if (effectiveRemainingSeats !== null && effectiveRemainingSeats <= 0) {
+    return makeStatusResult(false, "sold-out", {
+      code: "SOLD_OUT",
+      reason: AVAILABILITY_STATUS_MESSAGES["sold-out"],
+      remainingSeats: 0,
+      dateSeason,
+    });
+  }
+
+  // (f) Reflect on-request / to-be-confirmed / available accurately
+  if (
+    isOnRequest ||
+    availability.availabilityStatusOverride === "on-request"
+  ) {
+    return makeStatusResult(true, "on-request", {
+      reason: AVAILABILITY_STATUS_MESSAGES["on-request"],
+      remainingSeats: effectiveRemainingSeats,
+      dateSeason,
+    });
+  }
+
+  if (
+    isUnconfirmed ||
+    availability.availabilityStatusOverride === "to-be-confirmed" ||
+    !availability.instantConfirmation
+  ) {
+    return makeStatusResult(true, "to-be-confirmed", {
+      reason: AVAILABILITY_STATUS_MESSAGES["to-be-confirmed"],
+      remainingSeats: effectiveRemainingSeats,
+      dateSeason,
+    });
+  }
+
+  return makeStatusResult(true, "available", {
+    remainingSeats: effectiveRemainingSeats,
+    dateSeason,
+  });
+}
+
+export type AvailabilityCheckTour = Pick<Tour, "departureOptions"> &
+  Partial<
+    Pick<
+      Tour,
+      "availableSeasons" | "operatingMonths" | "confirmationStatus"
+    >
+  >;
+
+export function isTourAvailableInSeason(
+  tour: Pick<Tour, "availableSeasons" | "operatingMonths" | "departureOptions">,
+  season: SeasonFilter,
+  citySlug?: DepartureHubSlug,
+): boolean {
+  if (season === "all") return true;
+
+  const option = citySlug
+    ? tour.departureOptions.find(
+        (opt) => opt.citySlug === citySlug && opt.isAvailable,
+      )
+    : undefined;
+
+  const seasons = option?.availability.availableSeasons ?? tour.availableSeasons;
+  if (seasons && seasons.length > 0) {
+    return seasons.includes(season);
+  }
+
+  const months = option?.availability.operatingMonths ?? tour.operatingMonths;
+  if (months && months.length > 0) {
+    const seasonMonths = SEASON_MONTHS[season];
+    return seasonMonths.some((m) => months.includes(m));
+  }
+
+  return true;
+}
+
+export function isTourRecommendedForSeason(
+  tour: Pick<Tour, "recommendedSeasons">,
+  season: SeasonFilter,
+): boolean {
+  if (season === "all") return true;
+  return tour.recommendedSeasons.includes(season);
 }
 
 export function isDateAvailableForTour(
-  tour: Pick<Tour, "departureOptions">,
+  tour: AvailabilityCheckTour,
   date: string,
   citySlug?: DepartureHubSlug,
   referenceDate: Date = new Date(),
-): DateValidationResult {
+  remainingSeats?: number | null,
+): AvailabilityResult {
+  // (a) Match departure city
   const option: TourDepartureOption | undefined = citySlug
     ? tour.departureOptions.find((opt) => opt.citySlug === citySlug)
     : tour.departureOptions.find((opt) => opt.isAvailable) ??
       tour.departureOptions[0];
 
   if (!option || !option.isAvailable) {
-    return {
-      available: false,
+    return makeStatusResult(false, "no-scheduled-departure", {
       code: "CITY_NOT_SUPPORTED",
       reason: citySlug
-        ? `This excursion does not depart from ${citySlug}.`
+        ? `This excursion does not depart from ${formatCityLabel(citySlug)}.`
         : "No active departure option available for this excursion.",
-    };
+      dateSeason: getSeasonForDate(date),
+    });
   }
+
+  const allVariantsOnRequest =
+    option.variants.length > 0 &&
+    option.variants.every((v) => v.priceRule.basis === "on-request");
+  const isUnconfirmed: boolean =
+    (tour.confirmationStatus as ConfirmationStatus | undefined) ===
+    "sample-unconfirmed";
 
   return validateAvailabilityForDate({
     availability: option.availability,
     date,
     referenceDate,
+    availableSeasons: tour.availableSeasons,
+    operatingMonths: tour.operatingMonths,
+    isOnRequest: allVariantsOnRequest,
+    isUnconfirmed,
+    remainingSeats,
   });
 }
 
 export function getNextAvailableDates(
-  tour: Pick<Tour, "departureOptions">,
+  tour: AvailabilityCheckTour,
   citySlug?: DepartureHubSlug,
   count = 5,
   referenceDate: Date = new Date(),
+  maxLookaheadDays = 365,
 ): string[] {
   const results: string[] = [];
   const startIso = toIsoDateString(referenceDate);
 
-  for (let offset = 0; offset < 120 && results.length < count; offset += 1) {
+  for (
+    let offset = 0;
+    offset < maxLookaheadDays && results.length < count;
+    offset += 1
+  ) {
     const candidate = addDaysToIsoDate(startIso, offset);
     if (!candidate) break;
     const validation = isDateAvailableForTour(
@@ -189,15 +513,35 @@ export type TripConflictCode =
   | "DUPLICATE_TOUR_SAME_DAY"
   | "MULTI_DAY_OVERLAP"
   | "SAME_DAY_OVERLAP"
-  | "INCOMPATIBLE_DEPARTURE_CITY";
+  | "INCOMPATIBLE_DEPARTURE_CITY"
+  | "OUT_OF_SEASON"
+  | "DAY_OF_WEEK_UNAVAILABLE"
+  | "BLACKOUT_DATE"
+  | "CITY_NOT_SUPPORTED"
+  | "TIGHT_TRANSFER_WINDOW";
+
+export interface TripConflictSuggestion {
+  type: "reschedule-date" | "switch-departure-city" | "alternative-tour";
+  itemId: string;
+  label: string;
+  date?: string;
+  citySlug?: DepartureHubSlug;
+  tourSlug?: string;
+}
 
 export interface TripConflict {
   id: string;
   code: TripConflictCode;
   severity: "error" | "warning";
   message: string;
-  itemIds: [string, string];
+  itemIds: string[];
   affectedDates: string[];
+  suggestions?: TripConflictSuggestion[];
+}
+
+export interface DetectTripConflictsOptions {
+  tours?: Tour[];
+  referenceDate?: Date;
 }
 
 function parseMinutesFromClock(timeStr?: string): number | null {
@@ -223,25 +567,246 @@ function getCoveredDates(startIso: string, durationDays: number): string[] {
 function checkSameDayTimeOverlap(
   a: PlannedTripItem,
   b: PlannedTripItem,
-): boolean {
+): { overlaps: boolean; tightGapOnly: boolean } {
   const aStart = parseMinutesFromClock(a.departureTime);
   const aEnd = parseMinutesFromClock(a.returnTime);
   const bStart = parseMinutesFromClock(b.departureTime);
   const bEnd = parseMinutesFromClock(b.returnTime);
 
   if (aStart !== null && aEnd !== null && bStart !== null && bEnd !== null) {
-    // Require a 45-minute buffer between excursions on the same day
+    const strictOverlap = aStart < bEnd && bStart < aEnd;
+    if (strictOverlap) {
+      return { overlaps: true, tightGapOnly: false };
+    }
     const buffer = 45;
-    return aStart < bEnd + buffer && bStart < aEnd + buffer;
+    const withinBuffer = aStart < bEnd + buffer && bStart < aEnd + buffer;
+    if (withinBuffer) {
+      return { overlaps: true, tightGapOnly: true };
+    }
+    return { overlaps: false, tightGapOnly: false };
   }
 
-  // Fallback when explicit clock strings are omitted: two excursions >= 4h each on the same day collide
-  return a.durationHours + b.durationHours > 8 || a.durationHours >= 5 || b.durationHours >= 5;
+  const fallbackOverlap =
+    a.durationHours + b.durationHours > 8 ||
+    a.durationHours >= 5 ||
+    b.durationHours >= 5;
+  return { overlaps: fallbackOverlap, tightGapOnly: false };
 }
 
-export function detectTripConflicts(items: PlannedTripItem[]): TripConflict[] {
-  const conflicts: TripConflict[] = [];
+function findNextFreeDateSuggestion(
+  item: PlannedTripItem,
+  occupiedDates: Set<string>,
+  tour?: Tour,
+  referenceDate: Date = new Date(),
+): TripConflictSuggestion | undefined {
+  if (tour) {
+    const candidates = getNextAvailableDates(
+      tour,
+      item.departureCitySlug,
+      12,
+      referenceDate,
+      180,
+    );
+    for (const candidate of candidates) {
+      const covered = getCoveredDates(candidate, item.durationDays);
+      if (covered.every((d) => !occupiedDates.has(d))) {
+        return {
+          type: "reschedule-date",
+          itemId: item.id,
+          date: candidate,
+          label: `Move "${item.tourTitle}" to ${candidate}`,
+        };
+      }
+    }
+  }
 
+  for (let offset = 1; offset <= 14; offset += 1) {
+    const candidate = addDaysToIsoDate(item.date, offset);
+    if (!candidate) continue;
+    const covered = getCoveredDates(candidate, item.durationDays);
+    if (covered.every((d) => !occupiedDates.has(d))) {
+      return {
+        type: "reschedule-date",
+        itemId: item.id,
+        date: candidate,
+        label: `Move "${item.tourTitle}" to ${candidate}`,
+      };
+    }
+  }
+  return undefined;
+}
+
+function findCompatibleAlternativeTours(
+  item: PlannedTripItem,
+  allTours: Tour[],
+  existingSlugs: Set<string>,
+  referenceDate: Date,
+  limit = 2,
+): TripConflictSuggestion[] {
+  const suggestions: TripConflictSuggestion[] = [];
+  for (const candidate of allTours) {
+    if (
+      candidate.slug === item.tourSlug ||
+      existingSlugs.has(candidate.slug)
+    ) {
+      continue;
+    }
+    const check = isDateAvailableForTour(
+      candidate,
+      item.date,
+      item.departureCitySlug,
+      referenceDate,
+    );
+    if (check.available) {
+      suggestions.push({
+        type: "alternative-tour",
+        itemId: item.id,
+        tourSlug: candidate.slug,
+        label: `Try "${candidate.title}" on ${item.date}`,
+      });
+      if (suggestions.length >= limit) break;
+    }
+  }
+  return suggestions;
+}
+
+export function detectTripConflicts(
+  items: PlannedTripItem[],
+  options?: DetectTripConflictsOptions,
+): TripConflict[] {
+  const conflicts: TripConflict[] = [];
+  const toursBySlug = new Map<string, Tour>(
+    (options?.tours ?? []).map((t) => [t.slug, t]),
+  );
+  const allTours = options?.tours ?? [];
+  const referenceDate = options?.referenceDate ?? new Date();
+  const existingSlugs = new Set(items.map((i) => i.tourSlug));
+
+  const occupiedDates = new Set<string>();
+  for (const item of items) {
+    for (const d of getCoveredDates(item.date, item.durationDays)) {
+      occupiedDates.add(d);
+    }
+  }
+
+  // 1. Per-item availability checks when catalog tour data is provided
+  if (toursBySlug.size > 0) {
+    for (const item of items) {
+      const tour = toursBySlug.get(item.tourSlug);
+      if (!tour) continue;
+
+      const check = isDateAvailableForTour(
+        tour,
+        item.date,
+        item.departureCitySlug,
+        referenceDate,
+      );
+
+      if (!check.available) {
+        const suggestions: TripConflictSuggestion[] = [];
+
+        if (check.code === "CITY_NOT_SUPPORTED") {
+          for (const opt of tour.departureOptions.filter((o) => o.isAvailable)) {
+            const altCheck = isDateAvailableForTour(
+              tour,
+              item.date,
+              opt.citySlug,
+              referenceDate,
+            );
+            if (altCheck.available) {
+              suggestions.push({
+                type: "switch-departure-city",
+                itemId: item.id,
+                citySlug: opt.citySlug,
+                label: `Depart from ${formatCityLabel(opt.citySlug)} instead`,
+              });
+              if (suggestions.length >= 2) break;
+            }
+          }
+          suggestions.push(
+            ...findCompatibleAlternativeTours(
+              item,
+              allTours,
+              existingSlugs,
+              referenceDate,
+              2,
+            ),
+          );
+          conflicts.push({
+            id: `city-unsupported-${item.id}`,
+            code: "CITY_NOT_SUPPORTED",
+            severity: "error",
+            message: `"${item.tourTitle}" does not depart from ${formatCityLabel(item.departureCitySlug)}.`,
+            itemIds: [item.id],
+            affectedDates: [item.date],
+            suggestions,
+          });
+        } else if (check.code === "OUT_OF_SEASON") {
+          const dateMove = findNextFreeDateSuggestion(
+            item,
+            occupiedDates,
+            tour,
+            referenceDate,
+          );
+          if (dateMove) suggestions.push(dateMove);
+          suggestions.push(
+            ...findCompatibleAlternativeTours(
+              item,
+              allTours,
+              existingSlugs,
+              referenceDate,
+              2,
+            ),
+          );
+          conflicts.push({
+            id: `season-${item.id}`,
+            code: "OUT_OF_SEASON",
+            severity: "error",
+            message: `"${item.tourTitle}" is not operating in this season on ${item.date}.`,
+            itemIds: [item.id],
+            affectedDates: [item.date],
+            suggestions,
+          });
+        } else if (check.code === "BLACKOUT_DATE") {
+          const dateMove = findNextFreeDateSuggestion(
+            item,
+            occupiedDates,
+            tour,
+            referenceDate,
+          );
+          if (dateMove) suggestions.push(dateMove);
+          conflicts.push({
+            id: `blackout-${item.id}`,
+            code: "BLACKOUT_DATE",
+            severity: "error",
+            message: `"${item.tourTitle}" has no scheduled departure on ${item.date} (date exception).`,
+            itemIds: [item.id],
+            affectedDates: [item.date],
+            suggestions,
+          });
+        } else if (check.code === "DAY_OF_WEEK_UNAVAILABLE") {
+          const dateMove = findNextFreeDateSuggestion(
+            item,
+            occupiedDates,
+            tour,
+            referenceDate,
+          );
+          if (dateMove) suggestions.push(dateMove);
+          conflicts.push({
+            id: `weekday-${item.id}`,
+            code: "DAY_OF_WEEK_UNAVAILABLE",
+            severity: "error",
+            message: `"${item.tourTitle}" has no scheduled departure on ${item.date}.`,
+            itemIds: [item.id],
+            affectedDates: [item.date],
+            suggestions,
+          });
+        }
+      }
+    }
+  }
+
+  // 2. Pairwise schedule, multi-day, city, and transfer-window checks
   for (let i = 0; i < items.length; i += 1) {
     for (let j = i + 1; j < items.length; j += 1) {
       const a = items[i];
@@ -252,6 +817,12 @@ export function detectTripConflicts(items: PlannedTripItem[]): TripConflict[] {
       const overlappingDates = aDates.filter((d) => bDates.includes(d));
 
       if (a.tourSlug === b.tourSlug && a.date === b.date) {
+        const moveB = findNextFreeDateSuggestion(
+          b,
+          occupiedDates,
+          toursBySlug.get(b.tourSlug),
+          referenceDate,
+        );
         conflicts.push({
           id: `dup-${a.id}-${b.id}`,
           code: "DUPLICATE_TOUR_SAME_DAY",
@@ -259,20 +830,31 @@ export function detectTripConflicts(items: PlannedTripItem[]): TripConflict[] {
           message: `"${a.tourTitle}" is scheduled twice on ${a.date}.`,
           itemIds: [a.id, b.id],
           affectedDates: [a.date],
+          suggestions: moveB ? [moveB] : undefined,
         });
         continue;
       }
 
-      if (overlappingDates.length > 0 && (a.durationDays > 1 || b.durationDays > 1)) {
+      if (
+        overlappingDates.length > 0 &&
+        (a.durationDays > 1 || b.durationDays > 1)
+      ) {
         const multiDayTour = a.durationDays > 1 ? a : b;
         const otherTour = a.durationDays > 1 ? b : a;
+        const moveOther = findNextFreeDateSuggestion(
+          otherTour,
+          occupiedDates,
+          toursBySlug.get(otherTour.tourSlug),
+          referenceDate,
+        );
         conflicts.push({
           id: `multiday-${a.id}-${b.id}`,
           code: "MULTI_DAY_OVERLAP",
           severity: "error",
-          message: `"${multiDayTour.tourTitle}" (${multiDayTour.durationDays}-day itinerary) overlaps with "${otherTour.tourTitle}" on ${overlappingDates.join(", ")}.`,
+          message: `"${multiDayTour.tourTitle}" (${multiDayTour.durationDays}-day itinerary) reserves both Day 1 and Day 2 and overlaps with "${otherTour.tourTitle}" on ${overlappingDates.join(", ")}.`,
           itemIds: [a.id, b.id],
           affectedDates: overlappingDates,
+          suggestions: moveOther ? [moveOther] : undefined,
         });
       } else if (a.date === b.date) {
         if (a.departureCitySlug !== b.departureCitySlug) {
@@ -280,36 +862,90 @@ export function detectTripConflicts(items: PlannedTripItem[]): TripConflict[] {
             id: `city-sameday-${a.id}-${b.id}`,
             code: "INCOMPATIBLE_DEPARTURE_CITY",
             severity: "error",
-            message: `Cannot depart from both ${a.departureCitySlug} and ${b.departureCitySlug} on ${a.date}.`,
+            message: `Cannot depart from both ${formatCityLabel(a.departureCitySlug)} and ${formatCityLabel(b.departureCitySlug)} on ${a.date}.`,
             itemIds: [a.id, b.id],
             affectedDates: [a.date],
           });
         }
 
-        if (checkSameDayTimeOverlap(a, b)) {
+        const timeCheck = checkSameDayTimeOverlap(a, b);
+        if (timeCheck.overlaps) {
+          const moveB = findNextFreeDateSuggestion(
+            b,
+            occupiedDates,
+            toursBySlug.get(b.tourSlug),
+            referenceDate,
+          );
           conflicts.push({
             id: `sameday-${a.id}-${b.id}`,
             code: "SAME_DAY_OVERLAP",
             severity: "error",
-            message: `"${a.tourTitle}" and "${b.tourTitle}" have overlapping schedules on ${a.date}.`,
+            message: timeCheck.tightGapOnly
+              ? `"${a.tourTitle}" and "${b.tourTitle}" have less than 45 minutes between return and next pickup on ${a.date}.`
+              : `"${a.tourTitle}" and "${b.tourTitle}" have overlapping schedules on ${a.date}.`,
             itemIds: [a.id, b.id],
             affectedDates: [a.date],
+            suggestions: moveB ? [moveB] : undefined,
           });
         }
-      } else if (a.departureCitySlug !== b.departureCitySlug) {
-        // Different hubs across different days in one trip plan: warn about hotel base mismatch
-        const northernHubs = new Set(["tunis", "hammamet"]);
-        const aIsNorth = northernHubs.has(a.departureCitySlug);
-        const bIsNorth = northernHubs.has(b.departureCitySlug);
-        if (aIsNorth !== bIsNorth) {
-          conflicts.push({
-            id: `city-region-${a.id}-${b.id}`,
-            code: "INCOMPATIBLE_DEPARTURE_CITY",
-            severity: "warning",
-            message: `Departure hubs span northern (${aIsNorth ? a.departureCitySlug : b.departureCitySlug}) and Sahel (${aIsNorth ? b.departureCitySlug : a.departureCitySlug}) regions; confirm your hotel transfer base.`,
-            itemIds: [a.id, b.id],
-            affectedDates: [a.date, b.date].sort(),
-          });
+      } else {
+        // Check late multi-day return before an early next-morning pickup
+        const checkLateReturn = (
+          first: PlannedTripItem,
+          second: PlannedTripItem,
+        ) => {
+          if (first.durationDays < 2) return;
+          const firstEndDate = addDaysToIsoDate(
+            first.date,
+            first.durationDays - 1,
+          );
+          const dayAfterFirst = firstEndDate
+            ? addDaysToIsoDate(firstEndDate, 1)
+            : null;
+          if (dayAfterFirst !== second.date) return;
+          const returnMin = parseMinutesFromClock(first.returnTime);
+          const nextDepMin = parseMinutesFromClock(second.departureTime);
+          if (
+            returnMin !== null &&
+            nextDepMin !== null &&
+            returnMin >= 19 * 60 &&
+            nextDepMin <= 7 * 60 + 30
+          ) {
+            const moveSecond = findNextFreeDateSuggestion(
+              second,
+              occupiedDates,
+              toursBySlug.get(second.tourSlug),
+              referenceDate,
+            );
+            conflicts.push({
+              id: `tight-turnaround-${first.id}-${second.id}`,
+              code: "TIGHT_TRANSFER_WINDOW",
+              severity: "warning",
+              message: `"${first.tourTitle}" returns late on ${firstEndDate} (${first.returnTime}), leaving a tight turnaround before "${second.tourTitle}" departs at ${second.departureTime} on ${second.date}.`,
+              itemIds: [first.id, second.id],
+              affectedDates: [firstEndDate!, second.date],
+              suggestions: moveSecond ? [moveSecond] : undefined,
+            });
+          }
+        };
+        checkLateReturn(a, b);
+        checkLateReturn(b, a);
+
+        if (a.departureCitySlug !== b.departureCitySlug) {
+          // Different departure cities across northern vs Sahel regions: warn about hotel transfer base
+          const northernCities = new Set(["tunis", "hammamet"]);
+          const aIsNorth = northernCities.has(a.departureCitySlug);
+          const bIsNorth = northernCities.has(b.departureCitySlug);
+          if (aIsNorth !== bIsNorth) {
+            conflicts.push({
+              id: `city-region-${a.id}-${b.id}`,
+              code: "INCOMPATIBLE_DEPARTURE_CITY",
+              severity: "warning",
+              message: `Departure cities span northern (${formatCityLabel(aIsNorth ? a.departureCitySlug : b.departureCitySlug)}) and Sahel (${formatCityLabel(aIsNorth ? b.departureCitySlug : a.departureCitySlug)}) regions; confirm your hotel base.`,
+              itemIds: [a.id, b.id],
+              affectedDates: [a.date, b.date].sort(),
+            });
+          }
         }
       }
     }

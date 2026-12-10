@@ -129,7 +129,7 @@ export function ItineraryTimeline({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-sand pb-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
-            Checkpoint Route Sequence
+            Route Checkpoints
           </p>
           <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
             Itinerary &amp; Checkpoints
@@ -142,7 +142,7 @@ export function ItineraryTimeline({
 
         {!isMultiDay && (
           <span className="inline-flex items-center rounded-[2px] border border-sand bg-linen px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-charcoal self-start sm:self-auto">
-            Day 1 · Single-Day Circuit
+            Day 1 · Single-Day Route
           </span>
         )}
       </div>
@@ -191,7 +191,7 @@ export function ItineraryTimeline({
           const isActive = activeCheckpointId === cp.id;
           const isExpanded = expandedIds.includes(cp.id);
           const thumb = cp.imageId ? checkpointImagesById[cp.imageId] : undefined;
-          const isOperationalLeg =
+          const isTransitLeg =
             cp.type === "departure" ||
             cp.type === "transit" ||
             cp.type === "return";
@@ -200,7 +200,7 @@ export function ItineraryTimeline({
             cp.expandableNotes ??
             (cp.type === "attraction"
               ? `Coordinated stop at ${cp.locationName}. Illustrative timing (${cp.illustrativeTime}) for approximately ${formatMinutes(cp.durationMinutes)}.`
-              : `Operational ${meta.label.toLowerCase()} leg along the ${cp.locationName} corridor.`);
+              : `Scheduled ${meta.label.toLowerCase()} segment along the ${cp.locationName} route.`);
 
           return (
             <li
@@ -236,7 +236,7 @@ export function ItineraryTimeline({
                   "rounded-[4px] border transition-colors min-w-0",
                   isActive
                     ? "border-terracotta bg-linen/95"
-                    : isOperationalLeg
+                    : isTransitLeg
                       ? "border-sand/85 bg-linen/45 hover:border-charcoal/30"
                       : "border-sand bg-ivory hover:border-charcoal/35",
                 )}

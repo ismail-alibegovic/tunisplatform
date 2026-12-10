@@ -3,30 +3,29 @@ import Link from "next/link";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
-import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { brandConfig } from "@/config/brand";
 
 export const metadata: Metadata = {
   title: `Terms & Cancellation Policy — ${brandConfig.name}`,
-  description: `Review ${brandConfig.name}'s platform preview notice, demo cancellation rules, weather reschedule guidelines, and operator confirmation terms.`,
+  description: `Review ${brandConfig.name}'s preview platform notice, illustrative cancellation windows, weather reschedule guidelines, and operator confirmation terms.`,
   robots: { index: false, follow: false },
 };
 
 const CANCELLATION_TIERS = [
   {
     type: "Shared Half-Day & Full-Day Excursions",
-    window: "Up to 24 hours before departure",
-    note: "Within 24h or no-show: subject to operator confirmation / partial fee.",
+    window: "Illustrative: up to 24 hours before departure",
+    note: "Final cancellation and no-show terms to be confirmed by the operator.",
   },
   {
     type: "2-Day / 1-Night Sahara Tours",
-    window: "Up to 48 hours before departure",
-    note: "Desert camp / hotel room allocation applies within 48h.",
+    window: "Illustrative: up to 48 hours before departure",
+    note: "Overnight camp or hotel allocation rules to be confirmed by the operator.",
   },
   {
-    type: "Private Vehicles & Private Yacht Charters",
-    window: "Up to 72 hours before departure",
-    note: "Dedicated vessel or driver reservation fee may apply within 72h.",
+    type: "Private Vehicles & Private Boat Charters",
+    window: "Illustrative: up to 72 hours before departure",
+    note: "Dedicated vehicle or vessel reservation terms to be confirmed by the operator.",
   },
 ] as const;
 
@@ -36,44 +35,38 @@ export default function TermsPage() {
       <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="terracotta">Policy &amp; Legal Notice</Badge>
-            <VerificationBadge status="requires-client-confirmation" />
+            <Badge tone="terracotta">Policy &amp; Preview Notice</Badge>
+            <Badge tone="mediterranean">Operator Confirmation Pending</Badge>
           </div>
           <h1 className="font-serif text-[clamp(1.875rem,6vw,3rem)] leading-[1.12] sm:text-5xl font-medium tracking-tight text-charcoal">
             Terms &amp; Cancellation Information
           </h1>
           <p className="max-w-[65ch] text-base sm:text-[17px] text-charcoal/80 leading-[1.65]">
-            Transparent booking guidelines, cancellation reference windows,
-            and platform preview disclosures for {brandConfig.legalName}.
+            Illustrative booking guidelines, cancellation reference windows, and
+            preview disclosures for {brandConfig.name}.
           </p>
         </div>
       </section>
 
       <section className="py-9 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
-          {/* Honest Demo Policy Notice */}
+          {/* Concise Honest Preview Notice */}
           <div
             className="rounded-[4px] border border-mediterranean/40 bg-mediterranean/10 p-5 sm:p-6 space-y-3"
             data-testid="terms-demo-notice"
           >
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-mediterranean" />
-              <div className="space-y-2.5 text-base sm:text-sm text-charcoal/90 leading-relaxed">
+              <div className="space-y-2 text-base sm:text-sm text-charcoal/90 leading-relaxed">
                 <h2 className="font-serif text-xl font-medium text-charcoal">
-                  Demo Policy Notice &amp; Operator Confirmation Requirement
+                  Preview Platform Notice
                 </h2>
-                <p>{brandConfig.demoDisclaimer}</p>
+                <p>{brandConfig.workingBrandNote}</p>
                 <p>
-                  All cancellation deadlines, deposit percentages, and refund
-                  schedules displayed below represent standard Tunisian
-                  excursion reference rules prepared for this preview and{" "}
-                  <strong>
-                    require final written confirmation by the local operator
-                  </strong>{" "}
-                  before production commercial launch.
-                </p>
-                <p className="text-sm sm:text-xs text-slate">
-                  {brandConfig.workingBrandNote}
+                  {brandConfig.demoDisclaimer} All cancellation deadlines,
+                  deposit rules, and weather policies below are illustrative
+                  guidelines prepared for this preview and will be confirmed by
+                  the local operator before live commercial bookings open.
                 </p>
               </div>
             </div>
@@ -83,12 +76,12 @@ export default function TermsPage() {
           <article className="space-y-4 border-b border-sand pb-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif text-[clamp(1.375rem,4vw,1.5rem)] leading-[1.25] sm:text-2xl font-medium text-charcoal">
-                1. Reference Cancellation Windows
+                1. Illustrative Cancellation Windows
               </h2>
-              <Badge tone="mediterranean">Requires Operator Confirmation</Badge>
+              <Badge tone="mediterranean">Subject to Operator Confirmation</Badge>
             </div>
 
-            {/* Mobile stacked editorial rows (zero horizontal scroll) */}
+            {/* Mobile stacked editorial rows */}
             <div className="divide-y divide-sand border-y border-sand sm:hidden">
               {CANCELLATION_TIERS.map((tier) => (
                 <div key={tier.type} className="py-4 space-y-1.5">
@@ -96,7 +89,7 @@ export default function TermsPage() {
                     {tier.type}
                   </p>
                   <p className="font-mono text-xs font-medium text-olive">
-                    Free cancellation: {tier.window}
+                    {tier.window}
                   </p>
                   <p className="text-sm text-slate leading-relaxed">
                     {tier.note}
@@ -111,8 +104,8 @@ export default function TermsPage() {
                 <thead>
                   <tr className="border-b border-sand font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
                     <th className="py-2.5 pr-4">Excursion Type</th>
-                    <th className="py-2.5 pr-4">Free Cancellation Window</th>
-                    <th className="py-2.5">Late / No-Show Note</th>
+                    <th className="py-2.5 pr-4">Reference Notice Window</th>
+                    <th className="py-2.5">Confirmation Note</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-sand/70">
@@ -132,43 +125,42 @@ export default function TermsPage() {
             </div>
           </article>
 
-          {/* Section 2: Weather & Maritime Safety */}
+          {/* Section 2: Weather & Seasonal Operations */}
           <article className="space-y-3 border-b border-sand pb-8">
             <h2 className="font-serif text-[clamp(1.375rem,4vw,1.5rem)] leading-[1.25] sm:text-2xl font-medium text-charcoal">
-              2. Maritime Weather &amp; Force Majeure
+              2. Seasonal Schedules &amp; Weather Conditions
             </h2>
             <p className="max-w-[65ch] text-base text-charcoal/85 leading-[1.68]">
-              Sea trips departing from Monastir Cap Marina, Port El Kantaoui,
-              and Mahdia (including Kuriat Islands yachts, catamaran sails, and
-              coastal pirate boats) depend on safe wind and swell conditions.
-              If an operator or maritime authority cancels a departure due to
-              weather, travellers are offered a complimentary date transfer or a
-              full refund of amounts paid.
+              Coastal and marine excursions (such as Kuriat Islands boats,
+              catamarans, and harbour fishing trips) operate seasonally and
+              depend on safe sea and wind conditions. When weather prevents a
+              departure, rescheduling or refund terms are confirmed directly by
+              the local operator.
             </p>
           </article>
 
-          {/* Section 3: Pricing, Deposits & Custom Quotes */}
+          {/* Section 3: Pricing, Quotes & Preview Bookings */}
           <article className="space-y-3 border-b border-sand pb-8">
             <h2 className="font-serif text-[clamp(1.375rem,4vw,1.5rem)] leading-[1.25] sm:text-2xl font-medium text-charcoal">
-              3. Pricing Basis, Deposits &amp; Custom Trip Quotes
+              3. Pricing, Quotes &amp; Preview Bookings
             </h2>
             <ul className="max-w-[65ch] list-disc pl-5 space-y-2.5 text-base text-charcoal/85 leading-[1.68]">
               <li>
                 <strong>Flat-Rate Charters:</strong> Private vehicle and private
-                boat excursions quote one total price up to the listed maximum
+                boat excursions quote one flat total up to the listed maximum
                 passenger capacity.
               </li>
               <li>
-                <strong>On-Request Items:</strong> Bespoke desert camps and
-                custom multi-excursion requests submitted via the Trip Builder
-                are issued a reference number labelled{" "}
-                <em>Pending Operator Confirmation</em> until confirmed in
-                writing by our local desk.
+                <strong>On-Request Experiences &amp; Transfers:</strong> Custom
+                trip plans, sample itineraries, and private transfer enquiries
+                are priced on request and require confirmation by the local
+                operator.
               </li>
               <li>
-                <strong>Preview Environment:</strong> Simulated card and 30%
-                deposit steps in this preview do not transmit real payment
-                credentials or execute financial settlement.
+                <strong>Local Browser Preview:</strong> Checkout, quote, and
+                transfer forms in this preview store entries locally in your
+                browser only — no payment is processed and no external message
+                is sent.
               </li>
             </ul>
           </article>
@@ -182,11 +174,11 @@ export default function TermsPage() {
               </h2>
             </div>
             <p className="max-w-[65ch] text-base text-charcoal/85 leading-[1.68]">
-              Guests are asked to wait at the designated hotel reception or
-              medina gate 10 minutes prior to the confirmed pickup window.
+              Guests are generally asked to wait at their hotel reception or
+              confirmed medina gate 10 minutes before the confirmed pickup time.
               Modest attire covering shoulders and knees is required when
-              entering active religious sites such as the Great Mosque of
-              Kairouan or Al-Zaytuna courtyard in Tunis.
+              visiting active religious sites such as the Great Mosque of
+              Kairouan or Al-Zaytuna Mosque in Tunis.
             </p>
           </article>
 
@@ -209,7 +201,7 @@ export default function TermsPage() {
                 className: "min-h-[44px] w-full sm:w-auto",
               })}
             >
-              Contact Operations Desk
+              Contact &amp; Inquiries
             </Link>
           </div>
         </div>

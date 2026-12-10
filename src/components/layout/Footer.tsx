@@ -19,7 +19,8 @@ const FOOTER_EXPLORE_LINKS = [
 
 const FOOTER_COLLECTION_LINKS = [
   { label: "All Curated Collections", href: "/collections" },
-  { label: "Monastir Coast & Heritage", href: "/destinations/monastir" },
+  { label: "Summer in Tunisia", href: "/tours?season=summer" },
+  { label: "Tunisia Beyond Summer", href: "/collections/tunisia-beyond-summer" },
   { label: "Cultural & Historical", href: "/tours?category=cultural-historical" },
   { label: "Mediterranean & Coastal", href: "/tours?category=mediterranean-coastal" },
   { label: "Family Excursions", href: "/tours?category=family" },
@@ -28,9 +29,9 @@ const FOOTER_COLLECTION_LINKS = [
 const FOOTER_SUPPORT_LINKS = [
   { label: "Manage My Bookings", href: "/booking/manage" },
   { label: "Saved Wishlist", href: "/saved" },
-  { label: "All Departure Hubs", href: "/destinations" },
+  { label: "All Departure Cities", href: "/destinations" },
   { label: "About & Operations", href: "/about" },
-  { label: "Contact Concierge", href: "/contact" },
+  { label: "Contact & Inquiries", href: "/contact" },
 ];
 
 const FOOTER_SECTIONS = [
@@ -40,11 +41,11 @@ const FOOTER_SECTIONS = [
     links: FOOTER_EXPLORE_LINKS,
   },
   {
-    id: "hubs",
-    title: "Departure Hubs",
-    links: DEPARTURE_HUBS.map((hub) => ({
-      label: `From ${hub.name}`,
-      href: `/destinations/${hub.slug}`,
+    id: "cities",
+    title: "Departure Cities",
+    links: DEPARTURE_HUBS.map((city) => ({
+      label: `From ${city.name}`,
+      href: `/destinations/${city.slug}`,
     })),
   },
   {
@@ -141,11 +142,42 @@ export function Footer() {
                     </ul>
 
                     {section.id === "support" && (
-                      <div className="mt-3 sm:mt-4 pt-3 border-t border-sand/20 text-xs text-ivory/75 space-y-1">
-                        <p className="font-mono">{brandConfig.supportPhone}</p>
-                        <p className="break-all sm:break-normal">
-                          {brandConfig.supportEmail}
-                        </p>
+                      <div className="mt-3 sm:mt-4 pt-3 border-t border-sand/20 text-xs text-ivory/75 space-y-1.5">
+                        {brandConfig.hasConfiguredContact ? (
+                          <>
+                            {brandConfig.supportPhone && (
+                              <p>
+                                <a
+                                  href={`tel:${brandConfig.supportPhone.replace(/[^+\d]/g, "")}`}
+                                  className="font-mono hover:text-sand transition-colors"
+                                >
+                                  {brandConfig.supportPhone}
+                                </a>
+                              </p>
+                            )}
+                            {brandConfig.supportEmail && (
+                              <p className="break-all sm:break-normal">
+                                <a
+                                  href={`mailto:${brandConfig.supportEmail}`}
+                                  className="hover:text-sand transition-colors"
+                                >
+                                  {brandConfig.supportEmail}
+                                </a>
+                              </p>
+                            )}
+                          </>
+                        ) : (
+                          <p className="leading-relaxed">
+                            Direct operator contact details pending
+                            confirmation.{" "}
+                            <Link
+                              href="/contact"
+                              className="text-sand underline underline-offset-2 hover:text-ivory transition-colors"
+                            >
+                              Preview inquiry form
+                            </Link>
+                          </p>
+                        )}
                       </div>
                     )}
                   </div>
@@ -194,7 +226,7 @@ export function Footer() {
 
           <p className="text-xs text-ivory/65 leading-relaxed">
             © {new Date().getFullYear()} {brandConfig.legalName}. All rights
-            reserved. Preview environment (`noindex`).
+            reserved. Preview platform.
           </p>
         </div>
       </div>

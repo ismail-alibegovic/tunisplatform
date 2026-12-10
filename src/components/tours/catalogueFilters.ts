@@ -1,8 +1,10 @@
 import {
   DEPARTURE_HUB_SLUGS,
   EXPERIENCE_CATEGORY_SLUGS,
+  SEASON_FILTERS,
   type DepartureHubSlug,
   type ExperienceCategorySlug,
+  type SeasonFilter,
   type TourType,
 } from "@/types/domain";
 
@@ -14,16 +16,22 @@ export type DurationFilter =
   | "two-day";
 
 export type DifficultyFilter = "all" | "easy" | "moderate" | "active";
-export type SortOption = "recommended" | "price-asc" | "price-desc" | "duration";
+export type SortOption =
+  | "recommended"
+  | "price-asc"
+  | "price-desc"
+  | "duration";
 
 export interface InitialCatalogueFilters {
   city: DepartureHubSlug | "all";
   date: string;
+  season: SeasonFilter;
   category: ExperienceCategorySlug | "all";
   duration: DurationFilter;
   q: string;
   tourType: TourType | "all";
   maxPrice: string;
+  includeOnRequest: boolean;
   family: boolean;
   difficulty: DifficultyFilter;
   language: string;
@@ -45,6 +53,13 @@ export function parseInitialCatalogueFilters(
     ? (rawCity as DepartureHubSlug)
     : "all";
 
+  const rawSeason = first("season").toLowerCase();
+  const season: SeasonFilter = (SEASON_FILTERS as readonly string[]).includes(
+    rawSeason,
+  )
+    ? (rawSeason as SeasonFilter)
+    : "all";
+
   const rawCategory = first("category");
   const category = (EXPERIENCE_CATEGORY_SLUGS as readonly string[]).includes(
     rawCategory,
@@ -61,9 +76,10 @@ export function parseInitialCatalogueFilters(
       ? rawDuration
       : "all";
 
-  const rawTourType = first("tourType");
+  // Accept canonical "format" param as well as legacy "tourType"
+  const rawFormat = first("format") || first("tourType");
   const tourType: TourType | "all" =
-    rawTourType === "group" || rawTourType === "private" ? rawTourType : "all";
+    rawFormat === "group" || rawFormat === "private" ? rawFormat : "all";
 
   const rawDifficulty = first("difficulty");
   const difficulty: DifficultyFilter =
@@ -86,11 +102,15 @@ export function parseInitialCatalogueFilters(
   return {
     city,
     date: /^\d{4}-\d{2}-\d{2}$/.test(first("date")) ? first("date") : "",
+    season,
     category,
     duration,
     q: first("q"),
     tourType,
     maxPrice: /^\d+$/.test(first("maxPrice")) ? first("maxPrice") : "",
+    includeOnRequest:
+      first("includeOnRequest") === "true" ||
+      first("includeOnRequest") === "1",
     family: first("family") === "true" || first("family") === "1",
     difficulty,
     language: first("language") || "all",
@@ -98,4 +118,28 @@ export function parseInitialCatalogueFilters(
     sort,
     view,
   };
+}
+
+export function serializeCatalogueFilters(
+  filters: InitialCatalogueFilters,
+): URLSearchParams {
+  const params = new URLSearchParams();
+  if (filters.city !== "all") params.set("city", filters.city);
+  if (filters.date) params.set("date", filters.date);
+  if (filters.season !== "all") params.set("season", filters.season);
+  if (filters.category !== "all") params.set("category", filters.category);
+  if (filters.duration !== "all") params.set("duration", filters.duration);
+  if (filters.q.trim()) params.set("q", filters.q.trim());
+  if (filters.tourType !== "all") params.set("format", filters.tourType);
+  if (filters.maxPrice) params.set("maxPrice", filters.maxPrice);
+  if (filters.maxPrice && filters.includeOnRequest) {
+    params.set("includeOnRequest", "true");
+  }
+  if (filters.family) params.set("family", "true");
+  if (filters.difficulty !== "all") params.set("difficulty", filters.difficulty);
+  if (filters.language !== "all") params.set("language", filters.language);
+  if (filters.travellers) params.set("travellers", filters.travellers);
+  if (filters.sort !== "recommended") params.set("sort", filters.sort);
+  if (filters.view !== "grid") params.set("view", filters.view);
+  return params;
 }

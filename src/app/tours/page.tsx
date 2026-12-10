@@ -11,7 +11,7 @@ import { getServerCatalogService } from "@/lib/services/catalogServer";
 
 export const metadata: Metadata = {
   title: "Explore Tunisia Excursions",
-  description: `Browse ${brandConfig.name}'s full catalogue of shared and private Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.`,
+  description: `Browse ${brandConfig.name}'s catalogue of shared and private Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.`,
   robots: {
     index: false,
     follow: false,
@@ -40,15 +40,19 @@ export default async function ToursPage({
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <Badge tone="terracotta">
-                {tours.length} Curated Routes · 6 Departure Hubs
+                {tours.length} Excursions · 6 Departure Cities
               </Badge>
               <h1 className="mt-2.5 sm:mt-3 font-serif text-[clamp(1.75rem,6.5vw,3rem)] font-medium leading-[1.1] text-charcoal text-balance">
                 Explore Tunisia Excursions
               </h1>
               <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                Filter by departure city, live date availability, duration,
-                group or private format, adventure level, and guide language.
-                All desert crossings strictly remain two days or shorter.
+                Filter by departure city, travel date, season, duration, shared
+                or private format, budget, and guide language. All Sahara
+                itineraries are 2 days / 1 night or shorter.
+              </p>
+              <p className="mt-2 text-xs text-slate">
+                Illustrative seasonal availability — subject to operator
+                confirmation.
               </p>
             </div>
 
@@ -61,7 +65,7 @@ export default async function ToursPage({
                   className: "min-h-[44px] sm:min-h-0",
                 })}
               >
-                <span>2-Day Sahara Hub</span>
+                <span>2-Day Sahara Trips</span>
               </Link>
               <Link
                 href="/build-your-trip"

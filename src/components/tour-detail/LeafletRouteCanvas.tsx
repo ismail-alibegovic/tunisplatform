@@ -185,7 +185,7 @@ export default function LeafletRouteCanvas({
       (a, b) => a.order - b.order,
     );
 
-    // Pickup zone indicator circle around selected departure hub
+    // Pickup zone indicator circle around selected departure city
     const pickupCircle = L.circle(departureCity.coordinates, {
       radius: 4500,
       color: "#174B63",
@@ -195,13 +195,13 @@ export default function LeafletRouteCanvas({
       fillOpacity: 0.12,
     }).bindPopup(
       `<div>
-        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#174B63;font-weight:700;">Pickup Coverage Area</div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#174B63;font-weight:700;">Hotel Pickup Area</div>
         <div style="font-weight:600;margin-top:2px;">${escapeHtml(departureCity.name)} Resort &amp; Hotel Zone</div>
       </div>`,
     );
     layerGroup.addLayer(pickupCircle);
 
-    // Schematic polyline connecting departure hub + ordered checkpoints
+    // Schematic polyline connecting departure city + ordered checkpoints
     const rawCoords: [number, number][] = [
       departureCity.coordinates,
       ...sortedCheckpoints.map((cp) => cp.coordinates),
@@ -225,12 +225,12 @@ export default function LeafletRouteCanvas({
       layerGroup.addLayer(polyline);
     }
 
-    // Departure hub pin (44x44 touch target wrapping 32x32 visual badge)
+    // Departure city pin (44x44 touch target wrapping 32x32 visual badge)
     const hubIcon = L.divIcon({
       className: "tunaya-map-pin",
       iconSize: [44, 44],
       iconAnchor: [22, 22],
-      html: `<button type="button" data-testid="map-hub-marker" aria-label="Departure hub: ${escapeHtml(departureCity.name)}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:#174B63;border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(36,39,35,0.25);">HUB</span></button>`,
+      html: `<button type="button" data-testid="map-hub-marker" aria-label="Departure city: ${escapeHtml(departureCity.name)}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:#174B63;border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(36,39,35,0.25);">DEP</span></button>`,
     });
 
     const hubMarker = L.marker(departureCity.coordinates, {
@@ -238,7 +238,7 @@ export default function LeafletRouteCanvas({
       zIndexOffset: 200,
     }).bindPopup(
       `<div>
-        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#174B63;font-weight:700;">Selected Departure Hub</div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#174B63;font-weight:700;">Selected Departure City</div>
         <div style="font-weight:600;font-size:14px;margin-top:2px;">${escapeHtml(departureCity.name)}</div>
         <div style="font-size:12px;color:#5A5D56;margin-top:2px;">${escapeHtml(departureCity.region)}</div>
         <div style="font-size:11px;font-family:monospace;color:#5A5D56;margin-top:4px;">${formatGps(departureCity.coordinates)}</div>

@@ -5,18 +5,25 @@ import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   Check,
+  Clock,
   MapPin,
   Minus,
   Plus,
   ShieldCheck,
 } from "lucide-react";
+import {
+  formatActiveDuration,
+  getCancellationSummary,
+} from "@/components/tour-detail/tourDetailFormat";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
+  AVAILABILITY_STATUS_MESSAGES,
   getNextAvailableDates,
   isDateAvailableForTour,
+  type AvailabilityStatus,
 } from "@/lib/availability";
 import { formatPrice } from "@/lib/currency";
 import {
@@ -242,11 +249,53 @@ export function StickyBookingModule({
     !priceResult.capacityExceeded &&
     !priceResult.belowMinimumParticipants;
 
-  const availabilityHint = priceResult.isOnRequest
-    ? "Quote on request"
-    : dateValidation.available
-      ? "Available"
-      : "Check dates";
+  const effectiveAvailabilityStatus: AvailabilityStatus =
+    !dateValidation.available
+      ? dateValidation.status
+      : priceResult.isOnRequest
+        ? "on-request"
+        : dateValidation.status;
+
+  const effectiveAvailabilityLabel =
+    AVAILABILITY_STATUS_MESSAGES[effectiveAvailabilityStatus];
+
+  const availabilityDetail = useMemo(() => {
+    const raw = dateValidation.reason?.trim();
+    if (!raw) return null;
+    const normalizedRaw = raw.replace(/\.$/, "");
+    const normalizedLabel = effectiveAvailabilityLabel.replace(/\.$/, "");
+    if (normalizedRaw.toLowerCase() === normalizedLabel.toLowerCase()) {
+      return null;
+    }
+    if (raw.startsWith(`${effectiveAvailabilityLabel}. `)) {
+      return raw.slice(effectiveAvailabilityLabel.length + 2).trim() || null;
+    }
+    if (raw.startsWith(`${effectiveAvailabilityLabel} `)) {
+      return raw.slice(effectiveAvailabilityLabel.length + 1).trim() || null;
+    }
+    return raw;
+  }, [dateValidation.reason, effectiveAvailabilityLabel]);
+
+  const activeDurationLabel = useMemo(
+    () => formatActiveDuration(tour, activeOption),
+    [tour, activeOption],
+  );
+
+  const cancellationSummary = useMemo(
+    () => getCancellationSummary(tour),
+    [tour],
+  );
+
+  const isHeaderOnRequest =
+    priceResult.isOnRequest ||
+    startingPrice.isOnRequest ||
+    startingPrice.amount === null ||
+    startingPrice.amount <= 0;
+
+  const isFlatRateBasis =
+    priceResult.basis === "per-vehicle" || priceResult.basis === "per-group";
+
+  const availabilityHint = effectiveAvailabilityLabel;
 
   const handleSelectVariant = (variant: TourVariant) => {
     setSelectedVariantId(variant.id);
@@ -359,12 +408,12 @@ export function StickyBookingModule({
         <div className="border-b border-sand pb-3.5">
           <div className="flex items-baseline justify-between gap-2">
             <div>
-              {priceResult.isOnRequest ? (
+              {isHeaderOnRequest ? (
                 <p className="font-serif text-2xl font-semibold text-charcoal">
                   Price on request
                 </p>
               ) : (
-                <div className="flex items-baseline gap-1.5">
+                <div className="flex items-baseline gap-1.5 flex-wrap">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
                     From
                   </span>
@@ -389,7 +438,9 @@ export function StickyBookingModule({
 
           <p className="mt-1.5 text-xs text-slate">
             {activeVariant.priceRule.priceNote ||
-              "Transparent local pricing · Instant draft confirmation"}
+              (priceResult.isOnRequest
+                ? "Quote confirmed by our local Tunisia operator."
+                : "Illustrative pricing · Final schedule confirmed by operator.")}
           </p>
         </div>
       )}
@@ -439,12 +490,19 @@ export function StickyBookingModule({
                     : "Private Option"
                   : variant.title.split("(")[0].trim();
 
+              const candidateUnitAmount =
+                variant.priceRule.basis === "per-person"
+                  ? variant.priceRule.adultPrice
+                  : variant.priceRule.flatPrice;
+
               const unitPrice =
-                variant.priceRule.basis === "on-request"
-                  ? "On request"
+                variant.priceRule.basis === "on-request" ||
+                candidateUnitAmount === null ||
+                candidateUnitAmount <= 0
+                  ? "Price on request"
                   : variant.priceRule.basis === "per-person"
-                    ? `${formatPrice(variant.priceRule.adultPrice, variant.priceRule.currency)} / person`
-                    : `${formatPrice(variant.priceRule.flatPrice, variant.priceRule.currency)} ${PRICING_BASIS_LABEL[variant.priceRule.basis]}`;
+                    ? `${formatPrice(candidateUnitAmount, variant.priceRule.currency)} / person`
+                    : `${formatPrice(candidateUnitAmount, variant.priceRule.currency)} ${PRICING_BASIS_LABEL[variant.priceRule.basis]}`;
 
               return (
                 <button
@@ -479,7 +537,7 @@ export function StickyBookingModule({
         )}
       </div>
 
-      {/* 3. Travel Date + Instant Availability Validation */}
+      {/* 3. Travel Date + Canonical Availability Status */}
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label
@@ -522,7 +580,19 @@ export function StickyBookingModule({
                 className="mt-0.5 h-4 w-4 shrink-0"
                 strokeWidth={1.75}
               />
-              <span>{dateValidation.reason}</span>
+              <div className="space-y-0.5">
+                <div
+                  data-testid="booking-availability-status"
+                  data-availability-status={effectiveAvailabilityStatus}
+                >
+                  {effectiveAvailabilityLabel}
+                </div>
+                {availabilityDetail && (
+                  <p className="font-normal text-[11px] text-charcoal/85">
+                    {availabilityDetail}
+                  </p>
+                )}
+              </div>
             </div>
             {suggestedDates.length > 0 && (
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
@@ -541,9 +611,31 @@ export function StickyBookingModule({
             )}
           </div>
         ) : (
-          <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs lg:text-[11px] text-olive">
-            <Check className="h-3.5 w-3.5" strokeWidth={2} />
-            <span>Available on {formatDisplayDate(selectedDate)}</span>
+          <p
+            className={cn(
+              "mt-1.5 inline-flex items-center gap-1.5 text-xs lg:text-[11px]",
+              effectiveAvailabilityStatus === "available"
+                ? "text-olive"
+                : "text-mediterranean",
+            )}
+          >
+            {effectiveAvailabilityStatus === "available" ? (
+              <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+            ) : (
+              <Clock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+            )}
+            <span>
+              <span
+                data-testid="booking-availability-status"
+                data-availability-status={effectiveAvailabilityStatus}
+                className="font-semibold"
+              >
+                {effectiveAvailabilityLabel}
+              </span>{" "}
+              <span className="text-slate">
+                · {formatDisplayDate(selectedDate)}
+              </span>
+            </span>
           </p>
         )}
       </div>
@@ -560,13 +652,17 @@ export function StickyBookingModule({
           <select
             id="booking-time-select"
             data-testid="booking-time-select"
-            value={selectedTimeSlot}
+            value={
+              selectedTimeSlot === activeOption.schedule.departureTime
+                ? selectedTimeSlot
+                : activeOption.schedule.departureTime
+            }
             onChange={(event) => setCustomTimeSlot(event.target.value)}
             className="w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 font-mono text-base lg:text-sm text-charcoal focus:border-mediterranean focus:outline-none"
           >
             <option value={activeOption.schedule.departureTime}>
-              {activeOption.schedule.departureTime} departure · Return ~
-              {activeOption.schedule.returnTime}
+              {activeOption.schedule.departureTime} →{" "}
+              {activeOption.schedule.returnTime} ({activeDurationLabel})
             </option>
           </select>
         </div>
@@ -774,7 +870,7 @@ export function StickyBookingModule({
         </div>
       )}
 
-      {/* 8. Live Itemized Price Breakdown */}
+      {/* 8. Itemized Price Breakdown */}
       <div className="rounded-[3px] border border-sand bg-ivory p-3.5 space-y-2">
         <div className="flex items-center justify-between text-xs text-slate">
           <span>Pricing basis</span>
@@ -795,11 +891,21 @@ export function StickyBookingModule({
             data-testid="price-base-subtotal"
             className="font-mono font-medium shrink-0"
           >
-            {priceResult.isOnRequest
-              ? "On request"
+            {priceResult.isOnRequest ||
+            priceResult.baseTotal === null ||
+            priceResult.baseTotal <= 0
+              ? "Price on request"
               : formatPrice(priceResult.baseTotal, priceResult.currency)}
           </span>
         </div>
+
+        {isFlatRateBasis && (
+          <p className="text-[11px] text-slate leading-snug">
+            Flat rate {PRICING_BASIS_LABEL[priceResult.basis]} (up to{" "}
+            {maxParticipants} guests) — passenger count does not multiply base
+            price.
+          </p>
+        )}
 
         {priceResult.extrasTotal > 0 && (
           <div className="flex items-center justify-between gap-2 text-xs text-charcoal">
@@ -823,7 +929,9 @@ export function StickyBookingModule({
               data-testid="booking-total-price"
               className="font-serif text-xl font-semibold text-charcoal"
             >
-              {priceResult.isOnRequest
+              {priceResult.isOnRequest ||
+              priceResult.total === null ||
+              priceResult.total <= 0
                 ? "Price on request"
                 : formatPrice(priceResult.total, priceResult.currency)}
             </span>
@@ -832,8 +940,8 @@ export function StickyBookingModule({
 
         {priceResult.isOnRequest ? (
           <p className="text-xs lg:text-[11px] text-mediterranean leading-snug">
-            No upfront payment. Submit a quote request and our local concierge
-            confirms availability and exact camp pricing.
+            No upfront payment. Submit a quote request in this preview and our
+            local Tunisia operator confirms availability and final pricing.
           </p>
         ) : (
           priceResult.deposit.amountDueNow !== null && (
@@ -872,7 +980,7 @@ export function StickyBookingModule({
           className="mt-0.5 h-4 w-4 shrink-0 text-olive"
           strokeWidth={1.75}
         />
-        <span>{tour.cancellationPolicy}</span>
+        <span>{cancellationSummary}</span>
       </div>
     </div>
   );
@@ -899,7 +1007,7 @@ export function StickyBookingModule({
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-baseline gap-1.5 flex-wrap">
-                {startingPrice.isOnRequest ? (
+                {isHeaderOnRequest ? (
                   <span className="font-serif text-lg font-semibold text-charcoal leading-tight">
                     Price on request
                   </span>
@@ -923,7 +1031,7 @@ export function StickyBookingModule({
                   strokeWidth={1.75}
                 />
                 <span className="truncate">
-                  {activeOption.cityName} · {availabilityHint}
+                  From {activeOption.cityName} · {availabilityHint}
                 </span>
               </div>
             </div>
@@ -947,7 +1055,7 @@ export function StickyBookingModule({
           isOpen={isMobileSheetOpen}
           onClose={() => setIsMobileSheetOpen(false)}
           title={tour.title}
-          description={`Configure departure ex ${activeOption.cityName}`}
+          description={`Configure departure from ${activeOption.cityName}`}
           closeLabel="Close booking configurator"
           dataTestId="mobile-booking-sheet"
           className="bg-linen"
@@ -961,13 +1069,17 @@ export function StickyBookingModule({
                   data-testid="booking-total-price"
                   className="font-serif text-xl font-semibold text-charcoal leading-tight truncate"
                 >
-                  {priceResult.isOnRequest
+                  {priceResult.isOnRequest ||
+                  priceResult.total === null ||
+                  priceResult.total <= 0
                     ? "Price on request"
                     : formatPrice(priceResult.total, priceResult.currency)}
                 </div>
                 <div className="text-[11px] text-slate truncate">
                   {adults}A{children > 0 ? ` + ${children}C` : ""} ·{" "}
-                  {PRICING_BASIS_LABEL[priceResult.basis]}
+                  {isFlatRateBasis
+                    ? `Flat rate ${PRICING_BASIS_LABEL[priceResult.basis]}`
+                    : PRICING_BASIS_LABEL[priceResult.basis]}
                 </div>
               </div>
 

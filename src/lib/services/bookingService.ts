@@ -83,7 +83,7 @@ export class LocalBookingService implements BookingService {
     );
     if (!departureOption) {
       throw new Error(
-        `Departure hub "${input.departureCitySlug}" is unavailable for "${input.tour.title}".`,
+        `Departure city "${input.departureCitySlug}" is unavailable for "${input.tour.title}".`,
       );
     }
 

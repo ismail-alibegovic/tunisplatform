@@ -9,7 +9,15 @@ import type {
   PaymentMode,
   PaymentStatus,
   PickupLocation,
+  PricingBasis,
 } from "@/types/domain";
+
+export const PRICING_BASIS_DISPLAY_LABELS: Record<PricingBasis, string> = {
+  "per-person": "per person",
+  "per-vehicle": "per vehicle (flat rate)",
+  "per-group": "per group (flat rate)",
+  "on-request": "price on request",
+};
 
 export const BOOKING_STATUS_META: Record<
   BookingStatus,
@@ -29,13 +37,13 @@ export const PAYMENT_STATUS_META: Record<
   PaymentStatus,
   { label: string; tone: BadgeTone }
 > = {
-  paid: { label: "Paid (Simulated)", tone: "olive" },
-  "deposit-paid": { label: "Deposit Paid (Simulated)", tone: "olive" },
-  "pay-on-arrival": { label: "Pay on Arrival", tone: "mediterranean" },
-  "on-request-quote": { label: "Quote Pending", tone: "mediterranean" },
-  pending: { label: "Pending", tone: "sand" },
-  refunded: { label: "Refunded (Simulated)", tone: "linen" },
-  cancelled: { label: "Cancelled", tone: "terracotta" },
+  paid: { label: "Simulated Full Payment", tone: "olive" },
+  "deposit-paid": { label: "Simulated Deposit", tone: "olive" },
+  "pay-on-arrival": { label: "Pay on Arrival (Demo)", tone: "mediterranean" },
+  "on-request-quote": { label: "Quote Request (Demo)", tone: "mediterranean" },
+  pending: { label: "Pending (Demo)", tone: "sand" },
+  refunded: { label: "Simulated Refund", tone: "linen" },
+  cancelled: { label: "Cancelled (Demo)", tone: "terracotta" },
 };
 
 export const PAYMENT_MODE_LABELS: Record<PaymentMode, string> = {
@@ -56,8 +64,9 @@ export function escapeHtml(value: string): string {
 export function buildDownloadableVoucherHtml(
   booking: Booking,
   pickupLocation?: PickupLocation,
+  durationLabel?: string,
 ): string {
-  const hubName =
+  const cityName =
     getDepartureHubMeta(booking.departureCitySlug)?.name ??
     booking.departureCitySlug;
   const statusLabel = BOOKING_STATUS_META[booking.status].label;
@@ -66,6 +75,25 @@ export function buildDownloadableVoucherHtml(
     booking.payment.mode === "deposit"
       ? `Deposit (${booking.payment.depositPercentage}%)`
       : PAYMENT_MODE_LABELS[booking.payment.mode];
+  const pricingBasisLabel =
+    PRICING_BASIS_DISPLAY_LABELS[booking.pricingSummary.basis];
+
+  const configuredContacts = [
+    brandConfig.supportEmail,
+    brandConfig.supportPhone,
+    brandConfig.whatsappNumber
+      ? `WhatsApp: ${brandConfig.whatsappNumber}`
+      : null,
+  ].filter((value): value is string => Boolean(value));
+
+  const supportFooterHtml =
+    brandConfig.hasConfiguredContact && configuredContacts.length > 0
+      ? `<p><strong>Operator Contact:</strong> ${configuredContacts
+          .map(escapeHtml)
+          .join(" · ")}</p>`
+      : `<p><strong>Operator Contact:</strong> ${escapeHtml(
+          brandConfig.demoContactNotice,
+        )}</p>`;
 
   const extrasRows =
     booking.selectedExtras.length > 0
@@ -293,7 +321,7 @@ export function buildDownloadableVoucherHtml(
 <body>
   <div class="voucher">
     <div class="watermark">
-      DEMO VOUCHER · ILLUSTRATIVE PREVIEW — NO REAL PAYMENT PROCESSED
+      DEMO VOUCHER · SAVED IN THIS BROWSER ONLY — NO PAYMENT CHARGED &amp; NO BOOKING SENT TO THE OPERATOR
     </div>
 
     <div class="header">
@@ -315,8 +343,8 @@ export function buildDownloadableVoucherHtml(
       <div class="panel">
         <h2>Departure & Pickup</h2>
         <div class="row"><span class="muted">Date</span><span class="mono">${escapeHtml(formatDisplayDate(booking.date))}</span></div>
-        <div class="row"><span class="muted">Departure Hub</span><span>${escapeHtml(hubName)}</span></div>
-        <div class="row"><span class="muted">Schedule</span><span class="mono">${escapeHtml(booking.departureTime)} – ${escapeHtml(booking.returnTime)}</span></div>
+        <div class="row"><span class="muted">Departure City</span><span>${escapeHtml(cityName)}</span></div>
+        <div class="row"><span class="muted">Schedule</span><span class="mono">${escapeHtml(booking.departureTime)} – ${escapeHtml(booking.returnTime)}${durationLabel ? ` (${escapeHtml(durationLabel)})` : ""}</span></div>
         ${pickupLocation ? `<div class="row"><span class="muted">Pickup Zone</span><span>${escapeHtml(pickupLocation.name)} (${escapeHtml(pickupLocation.pickupWindow)})</span></div>` : ""}
         <div class="row"><span class="muted">Hotel / Address</span><span>${escapeHtml(booking.pickupHotel)}</span></div>
       </div>
@@ -335,7 +363,7 @@ export function buildDownloadableVoucherHtml(
       <h2>Pricing & Payment Summary</h2>
       <table>
         <tr>
-          <td>Excursion Base (${escapeHtml(booking.pricingSummary.basis)})</td>
+          <td>Excursion Base (${escapeHtml(pricingBasisLabel)})</td>
           <td class="mono right">${escapeHtml(baseDisplay)}</td>
         </tr>
         ${extrasRows}
@@ -348,7 +376,7 @@ export function buildDownloadableVoucherHtml(
           <td class="right"><span class="badge">${escapeHtml(paymentStatusLabel)}</span></td>
         </tr>
         <tr>
-          <td>Simulated Amount Paid / Due Now</td>
+          <td>Simulated Amount (Not Charged)</td>
           <td class="mono right">${escapeHtml(amountDueDisplay)}</td>
         </tr>
         <tr>
@@ -360,7 +388,7 @@ export function buildDownloadableVoucherHtml(
     </div>
 
     <div class="footer">
-      <p><strong>Support & Concierge:</strong> ${escapeHtml(brandConfig.supportEmail)} · ${escapeHtml(brandConfig.supportPhone)}</p>
+      ${supportFooterHtml}
       <p>${escapeHtml(brandConfig.demoDisclaimer)}</p>
     </div>
   </div>

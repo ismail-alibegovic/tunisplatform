@@ -4,19 +4,17 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarCheck,
-  Clock,
+  Car,
   Compass,
   Mail,
-  MapPin,
   Phone,
-  ShieldCheck,
+  Sun,
   SunMedium,
   Users,
 } from "lucide-react";
+import { CATEGORY_EDITORIAL_MAP } from "@/app/experiences/categoryEditorial";
 import { DepartureHubsExplorer } from "@/components/home/DepartureHubsExplorer";
 import { HeroSearchWidget } from "@/components/home/HeroSearchWidget";
-import { HomeDiscoveryMap } from "@/components/home/HomeDiscoveryMap";
-import { HomePopularExcursions } from "@/components/home/HomePopularExcursions";
 import { TourCard } from "@/components/tours/TourCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
@@ -31,78 +29,62 @@ import type { Tour } from "@/types/domain";
 
 const HOME_FAQ_ITEMS = [
   {
-    id: "faq-hubs",
-    title: "Which Tunisia departure cities are supported?",
-    meta: "Departures",
+    id: "faq-cities",
+    title: "Which departure cities in Tunisia are supported?",
+    meta: "Departure cities",
     content:
-      "All excursions operate exclusively from six coastal and capital hubs: Monastir (our primary Sahel base), Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui. Hotel, marina, or medina-gate pickup zones are included in each hub's schedule.",
+      "Excursions depart from six coastal and capital cities: Monastir (our primary Sahel departure city), Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui. Hotel, marina, or central pickup areas are listed on every itinerary.",
+  },
+  {
+    id: "faq-seasons",
+    title: "Which seasons can I travel, and do all excursions run year-round?",
+    meta: "Seasons",
+    content:
+      "Cultural heritage tours, city walks, and 2-day Sahara crossings run across the year and are especially comfortable in autumn, winter, and spring. Sea and island excursions typically operate between April and October, weather permitting. Seasonal availability shown here is illustrative and subject to operator confirmation.",
   },
   {
     id: "faq-sahara",
-    title: "Why are all Sahara tours two days or shorter?",
-    meta: "Sahara <= 2 Days",
+    title: "How long are the Sahara desert excursions?",
+    meta: "2-Day Sahara",
     content:
-      "Tunaya focuses on realistic day trips and 2-day / 1-night Sahara crossings designed around a coastal stay—so you experience Matmata troglodyte homes, Douz dunes, Chott El Jerid, or Ksar Ghilane without committing to week-long overland circuits.",
+      "All Sahara excursions are designed as 2-day / 1-night journeys from your coastal stay, covering Matmata, Douz, Chott El Jerid, or Ksar Ghilane and returning to your hotel the next evening.",
   },
   {
     id: "faq-pricing",
     title: "How do per-person, per-vehicle, and on-request prices work?",
     meta: "Pricing",
     content:
-      "Shared group tours are priced per adult and child, while private yachts and dedicated cars use flat per-group or per-vehicle pricing that does not multiply by passenger count. Bespoke starlight desert camps show Price on request and route directly for operator confirmation.",
+      "Shared group tours are priced per adult and child, while private boats and dedicated cars use a flat per-group or per-vehicle rate that does not multiply by passenger count. Bespoke itineraries and sample experiences show Price on request for direct operator quoting.",
   },
   {
-    id: "faq-demo",
-    title: "Is checkout on this platform a live payment or a demonstration?",
+    id: "faq-preview",
+    title: "Does this preview process live payments or real reservations?",
     meta: "Preview",
     content:
-      "This platform preview demonstrates the complete selection, availability validation, and simulated checkout flow. No real card numbers are collected or charged, and generated booking references (TNY-2026-...) can be inspected in Manage Booking.",
+      "This preview demonstrates excursion browsing, date and seasonal availability checks, trip planning, and a local reservation walkthrough. No real card charges are made and requests are saved only in your browser until live operator channels are connected.",
   },
 ];
 
 const BOOKING_STEPS = [
   {
     step: "01",
-    title: "Choose your departure hub",
-    body: "Set Monastir, Sousse, Mahdia, Hammamet, Tunis, or Port El Kantaoui once and prices, pickup zones, and departure clocks adapt automatically.",
+    title: "Pick your departure city",
+    body: "Choose Monastir, Tunis, Hammamet, Mahdia, Sousse, or Port El Kantaoui to see relevant departures, pickup windows, and starting prices.",
   },
   {
     step: "02",
-    title: "Check dates & format",
-    body: "Validate weekday schedules and seasonal windows in real time, then compare shared small-group departures against private flat-rate vehicles or yachts.",
+    title: "Check dates, seasons & format",
+    body: "Filter by travel date or season, check illustrative operating schedules, and choose between shared small-group tours and flat-rate private options.",
   },
   {
     step: "03",
-    title: "Inspect every checkpoint",
-    body: "Review Day 1 and Day 2 stops on the synchronized map and timeline—with illustrative times, coordinates, included tickets, and optional extras.",
+    title: "Review the route & inclusions",
+    body: "Inspect the stop-by-stop itinerary, route map, included and excluded services, and any optional extras before deciding.",
   },
   {
     step: "04",
-    title: "Complete demo reservation",
-    body: "Choose full, 30% deposit, or pay-later simulation in checkout, receive an instant demo voucher reference, or combine multiple tours in Build Your Trip.",
-  },
-];
-
-const WHY_PILLARS = [
-  {
-    icon: MapPin,
-    title: "Six anchored hubs, zero guesswork",
-    body: "Every itinerary explicitly lists pickup zones, departure windows, and hub-specific pricing from Monastir through Tunis.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Transparent pricing & inclusions",
-    body: "Flat-rate private charters never multiply per guest, and on-request custom expeditions never masquerade as €0 bookings.",
-  },
-  {
-    icon: Compass,
-    title: "Route clarity before you book",
-    body: "Every excursion maps verified Tunisia GPS coordinates across Day 1 and Day 2 checkpoints so travel pacing is clear upfront.",
-  },
-  {
-    icon: CalendarCheck,
-    title: "Honest schedule conflict checks",
-    body: "Pair day trips with a 2-day Sahara crossing in Build Your Trip with automatic detection of date overlaps and hub mismatches.",
+    title: "Save a preview booking or enquiry",
+    body: "Walk through the demo booking checkout, request a quote for custom dates, or combine excursions and transfers in Build Your Trip.",
   },
 ];
 
@@ -119,40 +101,32 @@ export default async function HomePage() {
 
   const allTours = catalog.getAllTours();
   const cities = catalog.getAllDepartureCities();
-  const featuredTours = catalog.getFeaturedTours(6);
 
-  const leadFeatured = featuredTours[0] ?? allTours[0];
-  const secondaryFeatured = featuredTours.slice(1, 3);
-  const gridFeatured = featuredTours.slice(3, 6);
+  // Keep Section 2 (Featured) and Section 6 (Sahara) completely free of duplicates
+  const featuredNonSahara = allTours
+    .filter((t) => t.featured && t.category !== "sahara-desert")
+    .sort((a, b) => (a.featuredPriority ?? 50) - (b.featuredPriority ?? 50))
+    .slice(0, 6);
+
+  const leadFeatured = featuredNonSahara[0] ?? allTours[0];
+  const secondaryFeatured = featuredNonSahara.slice(1, 3);
+  const gridFeatured = featuredNonSahara.slice(3, 6);
 
   const saharaTours = allTours
     .filter((t) => t.category === "sahara-desert" && t.durationDays <= 2)
     .slice(0, 4);
 
-  const shortTours = allTours
-    .filter((t) => t.durationDays === 1 && t.durationHours <= 3)
-    .slice(0, 3);
-  const halfDayTours = allTours
-    .filter(
-      (t) =>
-        t.durationDays === 1 && t.durationHours > 3 && t.durationHours <= 5.5,
-    )
-    .slice(0, 3);
-  const fullDayTours = allTours
-    .filter((t) => t.durationDays === 1 && t.durationHours > 5.5)
-    .slice(0, 3);
-
-  const featuredCollections = extendedCollections
-    .filter((c) => c.featured)
-    .slice(0, 4);
+  const summerCollection = extendedCollections.find(
+    (c) => c.slug === "summer-in-tunisia",
+  );
+  const beyondSummerCollection = extendedCollections.find(
+    (c) => c.slug === "tunisia-beyond-summer",
+  );
   const mediaMap = new Map(mediaManifest.map((m) => [m.id, m]));
 
-  const tourCountsByCity: Record<string, number> = {};
-  for (const city of cities) {
-    tourCountsByCity[city.slug] = allTours.filter((t) =>
-      t.departureCitySlugs.includes(city.slug),
-    ).length;
-  }
+  const monastirCount = allTours.filter((t) =>
+    t.departureCitySlugs.includes("monastir"),
+  ).length;
 
   const leadCover = leadFeatured ? getCoverImage(leadFeatured) : undefined;
   const leadStartPrice = leadFeatured
@@ -161,8 +135,8 @@ export default async function HomePage() {
 
   return (
     <div className="bg-ivory text-charcoal">
-      {/* 1. CINEMATIC EDITORIAL HERO */}
-      <section className="relative flex min-h-[78svh] sm:min-h-0 flex-col justify-end overflow-hidden border-b border-sand bg-charcoal text-ivory">
+      {/* 1. HERO WITH NATURAL HEADLINE & SEARCH */}
+      <section className="relative flex min-h-[76svh] sm:min-h-0 flex-col justify-end overflow-hidden border-b border-sand bg-charcoal text-ivory">
         <div className="absolute inset-0">
           <Image
             src="/images/hero/hero-monastir-ribat.webp"
@@ -179,68 +153,53 @@ export default async function HomePage() {
         </div>
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8 lg:pb-20 lg:pt-28">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <div className="lg:col-span-8">
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-[2px] border border-sand/40 bg-charcoal/75 px-3 py-1">
-                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-sand">
-                  Monastir Primary Hub · 6 Coastal & Capital Departures
-                </span>
-              </div>
-
-              <h1 className="mt-4 sm:mt-5 font-serif text-[clamp(2rem,8.4vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.02em] text-ivory text-balance">
-                Discover Tunisia beyond the ordinary.
-              </h1>
-
-              <p className="mt-3 sm:mt-4 max-w-2xl text-[15px] sm:text-lg text-ivory/90 leading-relaxed">
-                Curated shared and private excursions across Roman amphitheatres,
-                protected Kuriat sea reserves, and two-day Sahara crossings—departing
-                directly from Monastir, Sousse, Mahdia, Hammamet, Tunis, and Port El
-                Kantaoui.
-              </p>
-
-              <div className="mt-5 sm:mt-6 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 text-xs">
-                <Link
-                  href="/tours?city=monastir"
-                  className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/50 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
-                >
-                  <span>Monastir ({tourCountsByCity.monastir ?? 23} tours)</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </Link>
-                <Link
-                  href="/sahara"
-                  className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/40 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
-                >
-                  <span>2-Day Sahara Hub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </Link>
-                <Link
-                  href="/experiences"
-                  className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/40 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
-                >
-                  <span>5 Experience Categories</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </Link>
-              </div>
+          <div className="max-w-3xl">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-[2px] border border-sand/40 bg-charcoal/75 px-3 py-1">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-sand">
+                Monastir &amp; 5 Coastal &amp; Capital Departure Cities
+              </span>
             </div>
 
-            <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
-              <div className="rounded-[4px] border border-sand/35 bg-charcoal/80 p-4 text-xs text-ivory/85 backdrop-blur-[2px] max-w-sm">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-sand">
-                  {brandConfig.name} · Mediterranean Craft
-                </p>
-                <p className="mt-2 leading-relaxed">
-                  {allTours.length} vetted routes from 2-hour coastal sails to
-                  overnight desert camps—never multi-week bus marathons and zero
-                  hidden per-person markups on private charters.
-                </p>
-                <Link
-                  href="/build-your-trip"
-                  className="mt-3 inline-flex items-center gap-1 font-semibold text-sand hover:text-ivory"
-                >
-                  <span>Combine tours in Build Your Trip</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </Link>
-              </div>
+            <h1 className="mt-4 sm:mt-5 font-serif text-[clamp(2rem,8.4vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.02em] text-ivory text-balance">
+              Tunisia excursions shaped around your stay.
+            </h1>
+
+            <p className="mt-3 sm:mt-4 max-w-2xl text-[15px] sm:text-lg text-ivory/90 leading-relaxed">
+              Shared small-group and private day trips across Roman monuments,
+              turquoise islands, coastal medinas, and 2-day Sahara routes —
+              departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port
+              El Kantaoui.
+            </p>
+
+            <div className="mt-5 sm:mt-6 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 text-xs">
+              <Link
+                href="/tours?city=monastir"
+                className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/50 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
+              >
+                <span>Tours from Monastir ({monastirCount})</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </Link>
+              <Link
+                href="/tours?season=summer"
+                className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/40 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
+              >
+                <span>Summer in Tunisia</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </Link>
+              <Link
+                href="/collections/tunisia-beyond-summer"
+                className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/40 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
+              >
+                <span>Tunisia Beyond Summer</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </Link>
+              <Link
+                href="/sahara"
+                className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/40 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
+              >
+                <span>2-Day Sahara Trips</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </Link>
             </div>
           </div>
 
@@ -251,16 +210,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. FEATURED EXPERIENCES — ASYMMETRIC SHOWCASE */}
+      {/* 2. FEATURED EXCURSIONS — CURATED ASYMMETRIC SHOWCASE */}
       <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
-                Editorial Selection
+                Handpicked Day Trips
               </p>
               <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                Featured Tunisia experiences
+                Featured Tunisia excursions
               </h2>
             </div>
             <Link
@@ -271,12 +230,11 @@ export default async function HomePage() {
                 className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
               })}
             >
-              <span>Browse full {allTours.length}-tour catalogue</span>
+              <span>Browse all {allTours.length} excursions</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
 
-          {/* Asymmetric 7/12 Lead + 5/12 Stacked Pair */}
           {leadFeatured && (
             <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
               <article className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-linen lg:col-span-7">
@@ -309,7 +267,10 @@ export default async function HomePage() {
                       <span>{leadFeatured.destinationRegion}</span>
                     </div>
 
-                    <Link href={`/tours/${leadFeatured.slug}`} className="mt-2.5 sm:mt-3 block">
+                    <Link
+                      href={`/tours/${leadFeatured.slug}`}
+                      className="mt-2.5 sm:mt-3 block"
+                    >
                       <h3 className="font-serif text-2xl sm:text-3xl font-medium leading-tight text-charcoal transition-colors group-hover:text-terracotta text-balance">
                         {leadFeatured.title}
                       </h3>
@@ -332,21 +293,26 @@ export default async function HomePage() {
                   <div className="mt-5 sm:mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-sand pt-4">
                     <div>
                       <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-slate">
-                        From Monastir
+                        {leadStartPrice?.priceScopeLabel ??
+                          "Lowest across departure cities"}
                       </span>
                       <span className="font-serif text-2xl font-semibold text-charcoal">
-                        {leadStartPrice && !leadStartPrice.isOnRequest
+                        {leadStartPrice &&
+                        !leadStartPrice.isOnRequest &&
+                        leadStartPrice.amount !== null
                           ? formatPrice(
                               leadStartPrice.amount,
                               leadStartPrice.currency,
                             )
                           : "Price on request"}
                       </span>
-                      {leadStartPrice && !leadStartPrice.isOnRequest && (
-                        <span className="ml-1.5 text-xs text-slate">
-                          {leadStartPrice.basis.replace("-", " ")}
-                        </span>
-                      )}
+                      {leadStartPrice &&
+                        !leadStartPrice.isOnRequest &&
+                        leadStartPrice.amount !== null && (
+                          <span className="ml-1.5 text-xs text-slate">
+                            {leadStartPrice.basis.replace("-", " ")}
+                          </span>
+                        )}
                     </div>
 
                     <Link
@@ -357,7 +323,7 @@ export default async function HomePage() {
                         className: "min-h-[44px] w-full sm:w-auto",
                       })}
                     >
-                      <span>View Full Itinerary</span>
+                      <span>View Itinerary</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
                     </Link>
                   </div>
@@ -378,7 +344,6 @@ export default async function HomePage() {
             </div>
           )}
 
-          {/* Supporting Featured Trio — scroll-snap carousel on mobile with visible peek */}
           {gridFeatured.length > 0 && (
             <div className="mt-5 sm:mt-6 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
               {gridFeatured.map((tour) => (
@@ -394,21 +359,224 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. EXPLORE BY 6 DEPARTURE DESTINATIONS */}
+      {/* 3. SUMMER & BEYOND SUMMER SEASONAL COLLECTIONS SPOTLIGHT */}
       <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
-                Six Verified Coastal & Capital Hubs
+              <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
+                <Sun className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+                <span>Year-Round Discovery</span>
               </p>
               <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                Explore by departure destination
+                Travel Tunisia by season
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
-                Monastir anchors our Sahel network with {tourCountsByCity.monastir ?? 23}{" "}
-                direct departures, alongside dedicated pickups in Sousse, Mahdia,
-                Port El Kantaoui, Hammamet, and Tunis.
+                Explore warm-water island crossings in summer, or discover
+                mild-weather Roman ruins, mountain footpaths, and desert dunes
+                from autumn through spring.
+              </p>
+            </div>
+            <Link
+              href="/collections"
+              className={buttonVariants({
+                variant: "editorial",
+                size: "md",
+                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
+              })}
+            >
+              <span>All {extendedCollections.length} curated collections</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+            </Link>
+          </div>
+
+          <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {/* Summer in Tunisia */}
+            {summerCollection && (
+              <article className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory">
+                <Link
+                  href={`/collections/${summerCollection.slug}`}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal"
+                >
+                  {mediaMap.get(summerCollection.heroImageId) && (
+                    <Image
+                      src={mediaMap.get(summerCollection.heroImageId)!.path}
+                      alt={mediaMap.get(summerCollection.heroImageId)!.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  )}
+                  <div className="absolute left-4 top-4">
+                    <Badge tone="terracotta">
+                      {summerCollection.durationBadge}
+                    </Badge>
+                  </div>
+                </Link>
+
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
+                  <div>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                      <Link
+                        href={`/collections/${summerCollection.slug}`}
+                        className="transition-colors hover:text-terracotta"
+                      >
+                        {summerCollection.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2.5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      {summerCollection.subtitle}
+                    </p>
+                    <p className="mt-2 text-xs text-slate">
+                      {summerCollection.items.length} curated summer excursions ·{" "}
+                      {summerCollection.idealFor}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-sand pt-4">
+                    <Link
+                      href={`/collections/${summerCollection.slug}`}
+                      className={buttonVariants({
+                        variant: "primary",
+                        size: "sm",
+                        className: "min-h-[44px] sm:min-h-0",
+                      })}
+                    >
+                      <span>Open collection</span>
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </Link>
+                    <Link
+                      href="/tours?season=summer"
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "sm",
+                        className: "min-h-[44px] sm:min-h-0",
+                      })}
+                    >
+                      <span>Filter Summer tours</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            )}
+
+            {/* Tunisia Beyond Summer */}
+            {beyondSummerCollection && (
+              <article className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory">
+                <Link
+                  href={`/collections/${beyondSummerCollection.slug}`}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal"
+                >
+                  {mediaMap.get(beyondSummerCollection.heroImageId) && (
+                    <Image
+                      src={
+                        mediaMap.get(beyondSummerCollection.heroImageId)!.path
+                      }
+                      alt={
+                        mediaMap.get(beyondSummerCollection.heroImageId)!.alt
+                      }
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  )}
+                  <div className="absolute left-4 top-4">
+                    <Badge tone="olive">
+                      {beyondSummerCollection.durationBadge}
+                    </Badge>
+                  </div>
+                </Link>
+
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
+                  <div>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                      <Link
+                        href={`/collections/${beyondSummerCollection.slug}`}
+                        className="transition-colors hover:text-terracotta"
+                      >
+                        {beyondSummerCollection.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2.5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                      {beyondSummerCollection.subtitle}
+                    </p>
+                    <p className="mt-2 text-xs text-slate">
+                      {beyondSummerCollection.items.length} curated off-peak
+                      excursions · {beyondSummerCollection.idealFor}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-sand pt-4">
+                    <Link
+                      href={`/collections/${beyondSummerCollection.slug}`}
+                      className={buttonVariants({
+                        variant: "primary",
+                        size: "sm",
+                        className: "min-h-[44px] sm:min-h-0",
+                      })}
+                    >
+                      <span>Open collection</span>
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </Link>
+                    <Link
+                      href="/tours?season=autumn"
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "sm",
+                        className: "min-h-[44px] sm:min-h-0",
+                      })}
+                    >
+                      <span>Autumn</span>
+                    </Link>
+                    <Link
+                      href="/tours?season=winter"
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "sm",
+                        className: "min-h-[44px] sm:min-h-0",
+                      })}
+                    >
+                      <span>Winter</span>
+                    </Link>
+                    <Link
+                      href="/tours?season=spring"
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "sm",
+                        className: "min-h-[44px] sm:min-h-0",
+                      })}
+                    >
+                      <span>Spring</span>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            )}
+          </div>
+
+          <p className="mt-4 text-xs text-slate">
+            Illustrative seasonal availability — subject to operator
+            confirmation.
+          </p>
+        </div>
+      </section>
+
+      {/* 4. EXPLORE BY DEPARTURE CITY (ALL 6 CITIES VISIBLE) */}
+      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
+                Six Supported Departure Cities
+              </p>
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
+                Explore by departure city
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
+                Monastir anchors our Sahel routes with {monastirCount}{" "}
+                excursions, alongside dedicated departures from Tunis, Hammamet,
+                Mahdia, Sousse, and Port El Kantaoui.
               </p>
             </div>
             <Link
@@ -419,7 +587,7 @@ export default async function HomePage() {
                 className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
               })}
             >
-              <span>All 6 hub dossiers</span>
+              <span>All 6 destination guides</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
@@ -430,27 +598,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. POPULAR DEMO EXCURSIONS (CONTEXT-AWARE) */}
-      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HomePopularExcursions tours={allTours} />
-        </div>
-      </section>
-
-      {/* 5. SHORT, HALF-DAY & FULL-DAY EXPERIENCES — EDITORIAL RHYTHM */}
-      <section className="border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
+      {/* 5. EXPERIENCE CATEGORIES */}
+      <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
-                Paced For Your Week
+                Five Travel Styles
               </p>
               <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                Short, half-day & full-day rhythms
+                Browse by experience category
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
-                Balance pool or beach mornings with brisk 2-hour coastal rides,
-                half-day medina dives, or full-day UNESCO circuits.
+                Match your week to Roman heritage, desert dunes, coastal sails,
+                active countryside trails, or relaxed family outings.
               </p>
             </div>
             <Link
@@ -461,109 +622,98 @@ export default async function HomePage() {
                 className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
               })}
             >
-              <span>Browse by experience category</span>
+              <span>Compare all 5 categories</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
 
-          <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3">
-            {[
-              {
-                label: "Short · 2 – 2.5 Hours",
-                subtitle: "Golden-hour saddles, olive-grove quads & quick harbour sails.",
-                href: "/tours?duration=short",
-                items: shortTours,
-                tone: "olive" as const,
-              },
-              {
-                label: "Half-Day · 3.5 – 5.5 Hours",
-                subtitle: "Back by lunch or sunset: Ribat forts, El Jem tunnels & wildlife parks.",
-                href: "/tours?duration=half-day",
-                items: halfDayTours,
-                tone: "mediterranean" as const,
-              },
-              {
-                label: "Full-Day · 6 – 9.5 Hours",
-                subtitle: "Deep cultural loops, Kuriat reserve crossings & Dougga hill ruins.",
-                href: "/tours?duration=full-day",
-                items: fullDayTours,
-                tone: "terracotta" as const,
-              },
-            ].map((bucket) => (
-              <div
-                key={bucket.label}
-                className="flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-5 sm:p-6"
-              >
-                <div>
-                  <Badge tone={bucket.tone}>{bucket.label}</Badge>
-                  <p className="mt-3 text-sm text-slate leading-relaxed">
-                    {bucket.subtitle}
-                  </p>
+          <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {EXPERIENCE_CATEGORIES.map((category) => {
+              const editorial = CATEGORY_EDITORIAL_MAP[category.slug];
+              const count = allTours.filter(
+                (t) =>
+                  t.category === category.slug ||
+                  t.secondaryCategories.includes(category.slug),
+              ).length;
 
-                  <ul className="mt-4 sm:mt-5 divide-y divide-sand border-y border-sand">
-                    {bucket.items.map((tour) => {
-                      const sp = getStartingPriceForTour(tour);
-                      return (
-                        <li key={tour.id}>
-                          <Link
-                            href={`/tours/${tour.slug}`}
-                            className="group flex min-h-[44px] items-start justify-between gap-3 py-3.5 transition-colors"
-                          >
-                            <div className="min-w-0">
-                              <span className="font-serif text-base font-medium text-charcoal group-hover:text-terracotta">
-                                {tour.title}
-                              </span>
-                              <span className="mt-1 flex items-center gap-2 font-mono text-[11px] text-slate">
-                                <Clock className="h-3 w-3 shrink-0 text-terracotta" strokeWidth={1.75} />
-                                <span>{tour.durationLabel}</span>
-                              </span>
-                            </div>
-                            <span className="shrink-0 font-serif text-base font-semibold text-charcoal">
-                              {!sp.isOnRequest && sp.amount !== null
-                                ? formatPrice(sp.amount, sp.currency)
-                                : "Quote"}
-                            </span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                <Link
-                  href={bucket.href}
-                  className="mt-4 inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+              return (
+                <article
+                  key={category.slug}
+                  className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory transition-colors hover:border-charcoal/40"
                 >
-                  <span>Filter all in catalogue</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </Link>
-              </div>
-            ))}
+                  <Link
+                    href={`/experiences/${category.slug}`}
+                    className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal"
+                  >
+                    <Image
+                      src={editorial.heroImage}
+                      alt={editorial.heroAlt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </Link>
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
+                        {count} excursions
+                      </p>
+                      <h3 className="mt-1 font-serif text-lg font-medium text-charcoal group-hover:text-terracotta">
+                        <Link href={`/experiences/${category.slug}`}>
+                          {category.name}
+                        </Link>
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs text-slate leading-relaxed">
+                        {category.description}
+                      </p>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-sand pt-3 text-xs">
+                      <Link
+                        href={`/experiences/${category.slug}`}
+                        className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 font-semibold text-mediterranean hover:text-terracotta"
+                      >
+                        <span>Explore</span>
+                        <ArrowRight className="h-3 w-3" strokeWidth={1.75} />
+                      </Link>
+                      <Link
+                        href={`/tours?category=${category.slug}`}
+                        className="inline-flex min-h-[44px] sm:min-h-0 items-center text-slate hover:text-charcoal"
+                      >
+                        Filter →
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 6. SAHARA ADVENTURES (<= 2 DAYS) — DARK CHARCOAL EDITORIAL CHAPTER */}
+      {/* 6. SAHARA FEATURE (<= 2 DAYS / 1 NIGHT) */}
       <section className="overflow-x-clip border-b border-sand bg-charcoal py-12 text-ivory sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-[2px] border border-terracotta/50 bg-terracotta/20 px-3 py-1">
-                <SunMedium className="h-3.5 w-3.5 shrink-0 text-sand" strokeWidth={1.75} />
+                <SunMedium
+                  className="h-3.5 w-3.5 shrink-0 text-sand"
+                  strokeWidth={1.75}
+                />
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-sand">
-                  Strictly 2 Days / 1 Night · Zero Multi-Week Marathons
+                  2 Days / 1 Night · Especially Comfortable Autumn to Spring
                 </span>
               </div>
 
               <h2 className="mt-4 font-serif text-[clamp(1.75rem,6vw,3rem)] font-medium leading-[1.1] text-ivory text-balance">
-                Sahara crossings built around your coastal week.
+                Sahara crossings built around your coastal stay.
               </h2>
 
               <p className="mt-3 sm:mt-4 text-[15px] sm:text-base text-ivory/85 leading-relaxed">
-                Leave Monastir, Sousse, Mahdia, Hammamet, or Tunis after early
-                breakfast and return the next evening—crossing Matmata troglodyte
-                courtyards, Douz dunes, Ksar Ghilane thermal springs, Chott El
-                Jerid salt flats, and Chebika canyon waterfalls.
+                Leave Monastir, Sousse, Mahdia, Hammamet, or Tunis in the
+                morning and return the next evening — crossing Matmata
+                troglodyte courtyards, Douz dunes, Ksar Ghilane thermal springs,
+                Chott El Jerid salt flats, and Chebika canyon waterfalls.
               </p>
 
               <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -575,7 +725,7 @@ export default async function HomePage() {
                     className: "min-h-[44px] w-full sm:w-auto",
                   })}
                 >
-                  <span>Explore the 2-Day Sahara Hub</span>
+                  <span>Compare 2-Day Sahara Routes</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                 </Link>
                 <Link
@@ -631,14 +781,19 @@ export default async function HomePage() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-baseline justify-between border-t border-sand/20 pt-3">
-                    <span className="font-serif text-lg font-semibold text-ivory">
-                      {!sp.isOnRequest && sp.amount !== null
-                        ? `From ${formatPrice(sp.amount, sp.currency)}`
-                        : "Price on request"}
-                    </span>
+                  <div className="mt-5 flex items-end justify-between gap-2 border-t border-sand/20 pt-3">
+                    <div>
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-sand/80">
+                        {sp.priceScopeLabel}
+                      </span>
+                      <span className="font-serif text-lg font-semibold text-ivory">
+                        {!sp.isOnRequest && sp.amount !== null
+                          ? `From ${formatPrice(sp.amount, sp.currency)}`
+                          : "Price on request"}
+                      </span>
+                    </div>
                     <ArrowUpRight
-                      className="h-4 w-4 text-sand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="h-4 w-4 shrink-0 text-sand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.75}
                     />
                   </div>
@@ -649,146 +804,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 7. CURATED COLLECTIONS SHOWCASE */}
-      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
-                Editorial Stories & Ready Packages
-              </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                Curated collections
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
-                Select thematic chapters—from Monastir signature itineraries to
-                private fleet charters—or send any combination straight into Build
-                Your Trip.
-              </p>
-            </div>
-            <Link
-              href="/collections"
-              className={buttonVariants({
-                variant: "editorial",
-                size: "md",
-                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
-              })}
-            >
-              <span>Explore all {extendedCollections.length} collections</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-            </Link>
-          </div>
-
-          <div className="mt-7 sm:mt-10 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-            {featuredCollections.map((col) => {
-              const asset = mediaMap.get(col.heroImageId);
-              return (
-                <Link
-                  key={col.id}
-                  href={`/collections/${col.slug}`}
-                  className="group grid w-[82vw] max-w-[330px] shrink-0 snap-start md:w-auto md:max-w-none grid-cols-1 overflow-hidden rounded-[4px] border border-sand bg-linen transition-colors hover:border-charcoal/40 sm:grid-cols-12"
-                >
-                  <div className="relative aspect-[4/3] sm:aspect-auto sm:col-span-5 overflow-hidden bg-charcoal">
-                    {asset && (
-                      <Image
-                        src={asset.path}
-                        alt={asset.alt}
-                        fill
-                        sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    )}
-                  </div>
-                  <div className="flex flex-col justify-between p-4 sm:col-span-7 sm:p-6">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge
-                          tone={
-                            col.collectionKind === "package"
-                              ? "terracotta"
-                              : "mediterranean"
-                          }
-                        >
-                          {col.collectionKind === "package"
-                            ? "Package Plan"
-                            : "Editorial Dossier"}
-                        </Badge>
-                        <span className="font-mono text-[11px] text-slate">
-                          {col.items.length} excursions
-                        </span>
-                      </div>
-                      <h3 className="mt-3 font-serif text-xl sm:text-2xl font-medium text-charcoal group-hover:text-terracotta">
-                        {col.title}
-                      </h3>
-                      <p className="mt-2 line-clamp-2 text-sm text-slate leading-relaxed">
-                        {col.subtitle}
-                      </p>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-sand pt-3 text-xs">
-                      <span className="truncate text-slate">{col.idealFor}</span>
-                      <span className="inline-flex shrink-0 items-center gap-1 font-semibold uppercase tracking-[0.08em] text-mediterranean group-hover:text-terracotta">
-                        <span>Open</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. INTERACTIVE TUNISIA DESTINATION DISCOVERY MAP */}
-      <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 sm:mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
-                Interactive Geography
-              </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                Map your departure hub & route landmarks
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
-                Tap any departure hub or landmark pin to see verified coordinates
-                and jump straight to departures or itineraries.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {EXPERIENCE_CATEGORIES.slice(0, 3).map((cat) => (
-                <Link
-                  key={cat.slug}
-                  href={`/experiences/${cat.slug}`}
-                  className="inline-flex min-h-[44px] sm:min-h-0 items-center rounded-[2px] border border-sand bg-ivory px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium text-charcoal hover:border-terracotta hover:text-terracotta"
-                >
-                  {cat.shortName}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <HomeDiscoveryMap
-            cities={cities}
-            tourCountsByCity={tourCountsByCity}
-          />
-        </div>
-      </section>
-
-      {/* 9. PERSONALIZED TRIP CTA */}
+      {/* 7. BUILD YOUR TRIP & PRIVATE TRANSFERS CTA */}
       <section className="border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 sm:gap-8 rounded-[4px] border border-sand bg-linen p-5 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <Badge tone="mediterranean">Custom Multi-Day Planner</Badge>
               <h2 className="mt-3 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                Build a conflict-free Tunisia itinerary around your stay.
+                Plan a custom multi-day Tunisia itinerary
               </h2>
               <p className="mt-3 max-w-2xl text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                Combine a half-day El Jem visit, a Kuriat yacht sail, and a 2-day
-                Sahara crossing on your exact holiday dates. Our planner checks
-                weekday schedules, blackout dates, and 2-day overlaps live before
-                generating a custom operator quote request.
+                Combine coastal day trips, cultural routes, and a 2-day Sahara
+                crossing on your preferred dates. Review seasonal schedules and
+                timing checks together, or submit a private airport and hotel
+                transfer enquiry in the same place.
               </p>
               <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <Link
@@ -803,14 +832,14 @@ export default async function HomePage() {
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                 </Link>
                 <Link
-                  href="/tours"
+                  href="/contact"
                   className={buttonVariants({
                     variant: "outline",
                     size: "lg",
                     className: "min-h-[44px] w-full sm:w-auto",
                   })}
                 >
-                  <span>Compare All Tours</span>
+                  <span>Private Transfer Enquiry</span>
                 </Link>
               </div>
             </div>
@@ -822,25 +851,31 @@ export default async function HomePage() {
                   Shared or Private
                 </p>
                 <p className="mt-1 text-xs text-slate leading-relaxed">
-                  Mix small-group day trips with private flat-rate vehicles or yachts.
+                  Mix small-group day trips with flat-rate private vehicles or
+                  boats.
                 </p>
               </div>
               <div className="rounded-[4px] border border-sand bg-ivory p-4">
-                <CalendarCheck className="h-5 w-5 text-mediterranean" strokeWidth={1.5} />
+                <CalendarCheck
+                  className="h-5 w-5 text-mediterranean"
+                  strokeWidth={1.5}
+                />
                 <p className="mt-2.5 font-serif text-lg font-medium text-charcoal">
-                  Live Conflict Checks
+                  Schedule &amp; Season Checks
                 </p>
                 <p className="mt-1 text-xs text-slate leading-relaxed">
-                  Flags same-day time clashes and Day 2 Sahara overlaps automatically.
+                  Flags overlapping days, seasonal closures, and weekday
+                  schedules as you plan.
                 </p>
               </div>
               <div className="min-[360px]:col-span-2 rounded-[4px] border border-sand bg-ivory p-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-olive">
-                  Example 5-Day Monastir Framework
-                </p>
+                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-olive">
+                  <Car className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                  <span>Airport &amp; Hotel Transfers</span>
+                </div>
                 <p className="mt-1.5 text-sm text-charcoal">
-                  Day 1 Monastir Ribat · Day 2 Kuriat Islands Sail · Day 4–5 Two-Day
-                  Sahara Express
+                  Enquire for private airport-to-hotel, hotel-to-airport, or
+                  city-to-city transfers (quoted on request).
                 </p>
               </div>
             </div>
@@ -848,71 +883,52 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 10. WHY TRAVEL WITH US + HOW BOOKING WORKS */}
+      {/* 8. BRIEF BOOKING EXPLANATION */}
       <section className="border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
-                Why Travel With {brandConfig.name}
-              </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                Grounded local logistics, zero marketplace noise.
-              </h2>
-              <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-3.5 sm:gap-4 sm:grid-cols-2">
-                {WHY_PILLARS.map((pillar) => {
-                  const Icon = pillar.icon;
-                  return (
-                    <div
-                      key={pillar.title}
-                      className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-5"
-                    >
-                      <Icon
-                        className="h-5 w-5 text-mediterranean"
-                        strokeWidth={1.5}
-                      />
-                      <h3 className="mt-2.5 sm:mt-3 font-serif text-lg font-medium text-charcoal">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs sm:text-sm text-slate leading-relaxed">
-                        {pillar.body}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
-                How Booking Works
-              </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                From selection to printable voucher in four steps.
-              </h2>
-              <ol className="mt-6 sm:mt-8 divide-y divide-sand border-y border-sand bg-ivory px-4 sm:px-5">
-                {BOOKING_STEPS.map((item) => (
-                  <li key={item.step} className="flex gap-3.5 sm:gap-4 py-4">
-                    <span className="font-mono text-sm font-semibold text-terracotta shrink-0">
-                      {item.step}
-                    </span>
-                    <div>
-                      <h3 className="font-serif text-lg font-medium text-charcoal">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-xs sm:text-sm text-slate leading-relaxed">
-                        {item.body}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
+              How Booking Works
+            </p>
+            <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
+              Simple planning in four steps
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate leading-relaxed">
+              Every excursion clearly states its departure city, seasonal
+              operating window, and pricing basis before you submit a request.
+            </p>
           </div>
+
+          <ol className="mt-6 sm:mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {BOOKING_STEPS.map((item) => (
+              <li
+                key={item.step}
+                className="flex flex-col rounded-[4px] border border-sand bg-ivory p-5"
+              >
+                <span className="font-mono text-sm font-semibold text-terracotta">
+                  {item.step}
+                </span>
+                <h3 className="mt-2.5 font-serif text-lg font-medium text-charcoal">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-slate leading-relaxed">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-5 flex items-start gap-2 rounded-[3px] border border-sand bg-ivory/80 px-4 py-3 text-xs text-slate leading-relaxed">
+            <Compass
+              className="mt-0.5 h-4 w-4 shrink-0 text-terracotta"
+              strokeWidth={1.75}
+            />
+            <span>{brandConfig.demoDisclaimer}</span>
+          </p>
         </div>
       </section>
 
-      {/* 11. FAQ PREVIEW & CONTACT STRIP */}
+      {/* 9. FAQ & HONEST CONTACT STRIP */}
       <section className="bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12">
@@ -939,43 +955,64 @@ export default async function HomePage() {
                 </Link>
               </div>
               <div className="mt-5 sm:mt-6">
-                <Accordion items={HOME_FAQ_ITEMS} defaultOpenIds={["faq-hubs"]} />
+                <Accordion
+                  items={HOME_FAQ_ITEMS}
+                  defaultOpenIds={["faq-cities"]}
+                />
               </div>
             </div>
 
             <div className="lg:col-span-5">
               <div className="flex h-full flex-col justify-between rounded-[4px] border border-sand bg-linen p-5 sm:p-8">
                 <div>
-                  <Badge tone="olive">Local Desk & Concierge</Badge>
+                  <Badge tone="olive">Local Tunisia Operator</Badge>
                   <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
-                    Questions about hotel pickup or private charters?
+                    Questions about hotel pickup, seasons, or private quotes?
                   </h2>
                   <p className="mt-2.5 text-sm text-charcoal/80 leading-relaxed">
-                    Reach our Sahel operations desk for custom family itineraries,
-                    La Goulette port transfers, or group requests.
+                    Ask about custom family itineraries, private transfers, or
+                    group arrangements departing from Monastir and five other
+                    Tunisia cities.
                   </p>
 
                   <div className="mt-5 sm:mt-6 space-y-2 border-t border-sand pt-4 text-sm">
-                    <a
-                      href={`tel:${brandConfig.supportPhone.replace(/\s+/g, "")}`}
-                      className="flex min-h-[44px] items-center gap-3 text-charcoal hover:text-terracotta"
-                    >
-                      <Phone
-                        className="h-4 w-4 text-terracotta shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      <span className="font-mono">{brandConfig.supportPhone}</span>
-                    </a>
-                    <a
-                      href={`mailto:${brandConfig.supportEmail}`}
-                      className="flex min-h-[44px] items-center gap-3 text-charcoal hover:text-terracotta break-all sm:break-normal"
-                    >
-                      <Mail
-                        className="h-4 w-4 text-mediterranean shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      <span>{brandConfig.supportEmail}</span>
-                    </a>
+                    {brandConfig.hasConfiguredContact ? (
+                      <>
+                        {brandConfig.supportPhone && (
+                          <a
+                            href={`tel:${brandConfig.supportPhone.replace(/\s+/g, "")}`}
+                            className="flex min-h-[44px] items-center gap-3 text-charcoal hover:text-terracotta"
+                          >
+                            <Phone
+                              className="h-4 w-4 text-terracotta shrink-0"
+                              strokeWidth={1.75}
+                            />
+                            <span className="font-mono">
+                              {brandConfig.supportPhone}
+                            </span>
+                          </a>
+                        )}
+                        {brandConfig.supportEmail && (
+                          <a
+                            href={`mailto:${brandConfig.supportEmail}`}
+                            className="flex min-h-[44px] items-center gap-3 text-charcoal hover:text-terracotta break-all sm:break-normal"
+                          >
+                            <Mail
+                              className="h-4 w-4 text-mediterranean shrink-0"
+                              strokeWidth={1.75}
+                            />
+                            <span>{brandConfig.supportEmail}</span>
+                          </a>
+                        )}
+                      </>
+                    ) : (
+                      <p
+                        data-testid="home-demo-contact-notice"
+                        className="rounded-[3px] border border-sand bg-ivory p-3.5 text-xs text-slate leading-relaxed"
+                      >
+                        {brandConfig.demoContactNotice}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -988,7 +1025,7 @@ export default async function HomePage() {
                       className: "min-h-[44px] w-full sm:w-auto",
                     })}
                   >
-                    <span>Contact Concierge</span>
+                    <span>Send Preview Inquiry</span>
                     <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                   </Link>
                   <Link

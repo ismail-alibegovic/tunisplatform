@@ -11,9 +11,11 @@ export interface BrandConfig {
   tagline: string;
   workingBrandNote: string;
   demoDisclaimer: string;
-  supportEmail: string;
-  supportPhone: string;
-  whatsappNumber: string;
+  supportEmail: string | null;
+  supportPhone: string | null;
+  whatsappNumber: string | null;
+  hasConfiguredContact: boolean;
+  demoContactNotice: string;
   domain: string;
   primaryHubSlug: DepartureHubSlug;
   defaultLocale: SupportedLocale;
@@ -21,18 +23,55 @@ export interface BrandConfig {
   operatorRegion: string;
 }
 
-const BRAND_PRESETS: Record<BrandKey, Omit<BrandConfig, "key">> = {
+function readOptionalEnv(value: string | undefined): string | null {
+  const trimmed = value?.trim();
+  return trimmed && trimmed.length > 0 ? trimmed : null;
+}
+
+function resolveContactChannels(): Pick<
+  BrandConfig,
+  "supportEmail" | "supportPhone" | "whatsappNumber" | "hasConfiguredContact"
+> {
+  const supportEmail = readOptionalEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
+  const supportPhone = readOptionalEnv(process.env.NEXT_PUBLIC_CONTACT_PHONE);
+  const whatsappNumber = readOptionalEnv(
+    process.env.NEXT_PUBLIC_CONTACT_WHATSAPP,
+  );
+  return {
+    supportEmail,
+    supportPhone,
+    whatsappNumber,
+    hasConfiguredContact: Boolean(
+      supportEmail || supportPhone || whatsappNumber,
+    ),
+  };
+}
+
+const DEFAULT_DEMO_DISCLAIMER =
+  "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.";
+
+const DEFAULT_CONTACT_NOTICE =
+  "Direct phone, email, and WhatsApp details will be published once confirmed by our local operator in Tunisia. Please use the preview inquiry form in the meantime.";
+
+const BRAND_PRESETS: Record<
+  BrandKey,
+  Omit<
+    BrandConfig,
+    | "key"
+    | "supportEmail"
+    | "supportPhone"
+    | "whatsappNumber"
+    | "hasConfiguredContact"
+  >
+> = {
   tunaya: {
     name: "Tunaya",
     legalName: "Tunaya Mediterranean Experiences",
     tagline: "Curated Tunisia Excursions & Private Journeys",
     workingBrandNote:
-      "Tunaya is a temporary working brand configured for this platform preview. Brand identity, domain, and legal details can be swapped in one config file (e.g. to Tuniway or Zayra).",
-    demoDisclaimer:
-      "Platform preview: illustrated reference prices, departure windows, and bookings stored in your browser are for demonstration and remain subject to operator confirmation.",
-    supportEmail: "concierge@tunaya.travel",
-    supportPhone: "+216 73 000 410",
-    whatsappNumber: "+21673000410",
+      "Tunaya is a temporary working brand for this preview platform, designed for local Tunisia excursion operator Zohajr.",
+    demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
+    demoContactNotice: DEFAULT_CONTACT_NOTICE,
     domain: "tunaya.travel",
     primaryHubSlug: "monastir",
     defaultLocale: "en",
@@ -43,12 +82,10 @@ const BRAND_PRESETS: Record<BrandKey, Omit<BrandConfig, "key">> = {
     name: "Tuniway",
     legalName: "Tuniway Experiences Tunisia",
     tagline: "Curated Tunisia Excursions & Private Journeys",
-    workingBrandNote: "Configured for Tuniway brand identity.",
-    demoDisclaimer:
-      "Platform preview: illustrated reference prices, departure windows, and bookings stored in your browser are for demonstration and remain subject to operator confirmation.",
-    supportEmail: "concierge@tuniway.com",
-    supportPhone: "+216 73 000 410",
-    whatsappNumber: "+21673000410",
+    workingBrandNote:
+      "Preview platform for local Tunisia excursions and private journeys.",
+    demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
+    demoContactNotice: DEFAULT_CONTACT_NOTICE,
     domain: "tuniway.com",
     primaryHubSlug: "monastir",
     defaultLocale: "en",
@@ -59,12 +96,10 @@ const BRAND_PRESETS: Record<BrandKey, Omit<BrandConfig, "key">> = {
     name: "Zayra",
     legalName: "Zayra Tunisia Journeys",
     tagline: "Curated Tunisia Excursions & Private Journeys",
-    workingBrandNote: "Configured for Zayra brand identity.",
-    demoDisclaimer:
-      "Platform preview: illustrated reference prices, departure windows, and bookings stored in your browser are for demonstration and remain subject to operator confirmation.",
-    supportEmail: "concierge@zayra.travel",
-    supportPhone: "+216 73 000 410",
-    whatsappNumber: "+21673000410",
+    workingBrandNote:
+      "Preview platform for local Tunisia excursions and private journeys.",
+    demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
+    demoContactNotice: DEFAULT_CONTACT_NOTICE,
     domain: "zayra.travel",
     primaryHubSlug: "monastir",
     defaultLocale: "en",
@@ -75,9 +110,11 @@ const BRAND_PRESETS: Record<BrandKey, Omit<BrandConfig, "key">> = {
 
 export function resolveBrandConfig(key: BrandKey = "tunaya"): BrandConfig {
   const preset = BRAND_PRESETS[key] ?? BRAND_PRESETS.tunaya;
+  const contacts = resolveContactChannels();
   return {
     key,
     ...preset,
+    ...contacts,
   };
 }
 

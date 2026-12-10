@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Car, Info, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactFormClient } from "@/components/contact/ContactFormClient";
 import { Badge } from "@/components/ui/Badge";
 import { brandConfig } from "@/config/brand";
 
 export const metadata: Metadata = {
-  title: `Contact Concierge — ${brandConfig.name}`,
-  description: `Reach ${brandConfig.name}'s Monastir and Tunis local operations desks for hotel pickup confirmation, private yacht charters, and 2-day Sahara inquiries.`,
+  title: `Contact & Inquiries — ${brandConfig.name}`,
+  description: `Send an excursion or private transfer inquiry to ${brandConfig.name} for Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui departures.`,
   robots: { index: false, follow: false },
 };
 
@@ -16,14 +16,14 @@ export default function ContactPage() {
     <div className="bg-ivory">
       <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Badge tone="terracotta">Concierge &amp; Local Desks</Badge>
+          <Badge tone="terracotta">Contact &amp; Inquiries</Badge>
           <h1 className="mt-4 font-serif text-[clamp(1.875rem,6vw,3rem)] leading-[1.12] sm:text-5xl font-medium tracking-tight text-charcoal">
             Contact Our Tunisia Operations Team
           </h1>
           <p className="mt-3 max-w-[65ch] text-base sm:text-lg text-charcoal/80 leading-[1.65]">
-            Questions about Skanes hotel pickup windows, Kuriat Islands boat
-            charters, or custom 2-day Sahara itineraries? Reach our Monastir
-            flagship desk or send an inquiry below.
+            Questions about hotel pickup areas, seasonal sailing schedules,
+            2-day Sahara journeys, or private airport transfers? Use the preview
+            inquiry or transfer form below.
           </p>
         </div>
       </section>
@@ -36,66 +36,103 @@ export default function ContactPage() {
             </div>
 
             <aside className="lg:col-span-5 space-y-6">
-              {/* Monastir Primary Office */}
+              {/* Direct Contact Channels (only rendered as clickable links when configured) */}
               <div className="rounded-[4px] border border-sand bg-linen/70 p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-terracotta">
-                    Primary Operations Office
+                    Direct Contact Details
                   </span>
-                  <Badge tone="olive">Flagship Hub</Badge>
+                  <Badge tone={brandConfig.hasConfiguredContact ? "olive" : "mediterranean"}>
+                    {brandConfig.hasConfiguredContact
+                      ? "Operator Channels"
+                      : "Preview Mode"}
+                  </Badge>
                 </div>
+
                 <h2 className="font-serif text-2xl font-medium text-charcoal">
-                  Monastir Sahel Desk
+                  Monastir &amp; Sahel Operations
                 </h2>
-                <ul className="space-y-2 text-base sm:text-sm text-charcoal/85">
-                  <li className="flex items-start gap-2.5 py-1">
-                    <MapPin className="mt-1 h-4 w-4 shrink-0 text-mediterranean" />
-                    <span>
-                      Cap Marina Promenade, Zone Portuaire, 5000 Monastir,
-                      Tunisia
-                    </span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 shrink-0 text-mediterranean" />
-                    <a
-                      href={`tel:${brandConfig.supportPhone.replace(/[^+\d]/g, "")}`}
-                      className="inline-flex min-h-[44px] items-center font-mono text-charcoal underline-offset-4 hover:text-terracotta hover:underline"
-                    >
-                      {brandConfig.supportPhone}
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Mail className="h-4 w-4 shrink-0 text-mediterranean" />
-                    <a
-                      href={`mailto:${brandConfig.supportEmail}`}
-                      className="inline-flex min-h-[44px] items-center break-all text-charcoal underline-offset-4 hover:text-terracotta hover:underline"
-                    >
-                      {brandConfig.supportEmail}
-                    </a>
-                  </li>
-                  <li className="flex items-start gap-2.5 py-1">
-                    <Clock className="mt-1 h-4 w-4 shrink-0 text-mediterranean" />
-                    <span>Daily 07:30 – 20:00 CET (Local Tunisia Time)</span>
-                  </li>
-                </ul>
+
+                {brandConfig.hasConfiguredContact ? (
+                  <ul className="space-y-2 text-base sm:text-sm text-charcoal/85">
+                    <li className="flex items-start gap-2.5 py-1">
+                      <MapPin className="mt-1 h-4 w-4 shrink-0 text-mediterranean" />
+                      <span>
+                        Primary departure city: Monastir &amp; Sahel Coast,
+                        Tunisia
+                      </span>
+                    </li>
+                    {brandConfig.supportPhone && (
+                      <li className="flex items-center gap-2.5">
+                        <Phone className="h-4 w-4 shrink-0 text-mediterranean" />
+                        <a
+                          href={`tel:${brandConfig.supportPhone.replace(/[^+\d]/g, "")}`}
+                          className="inline-flex min-h-[44px] items-center font-mono text-charcoal underline-offset-4 hover:text-terracotta hover:underline"
+                        >
+                          {brandConfig.supportPhone}
+                        </a>
+                      </li>
+                    )}
+                    {brandConfig.supportEmail && (
+                      <li className="flex items-center gap-2.5">
+                        <Mail className="h-4 w-4 shrink-0 text-mediterranean" />
+                        <a
+                          href={`mailto:${brandConfig.supportEmail}`}
+                          className="inline-flex min-h-[44px] items-center break-all text-charcoal underline-offset-4 hover:text-terracotta hover:underline"
+                        >
+                          {brandConfig.supportEmail}
+                        </a>
+                      </li>
+                    )}
+                    {brandConfig.whatsappNumber && (
+                      <li className="flex items-center gap-2.5">
+                        <MessageCircle className="h-4 w-4 shrink-0 text-mediterranean" />
+                        <a
+                          href={`https://wa.me/${brandConfig.whatsappNumber.replace(/[^\d]/g, "")}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[44px] items-center font-mono text-charcoal underline-offset-4 hover:text-terracotta hover:underline"
+                        >
+                          WhatsApp: {brandConfig.whatsappNumber}
+                        </a>
+                      </li>
+                    )}
+                  </ul>
+                ) : (
+                  <div
+                    className="rounded-[3px] border border-mediterranean/30 bg-ivory p-4 text-sm text-charcoal/85 leading-relaxed space-y-2"
+                    data-testid="contact-demo-notice"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-mediterranean" />
+                      <p>{brandConfig.demoContactNotice}</p>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Tunis Northern Coordination Desk */}
+              {/* Coverage Areas */}
               <div className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-6 space-y-3">
                 <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-mediterranean">
-                  Northern Dispatch Desk
+                  Departure Coverage
                 </span>
                 <h2 className="font-serif text-xl font-medium text-charcoal">
-                  Tunis, Carthage &amp; Hammamet Coordination
+                  Six Supported Departure Cities
                 </h2>
                 <p className="text-base sm:text-sm text-slate leading-relaxed">
-                  Handles La Goulette cruise port arrivals, Tunis city &amp;
-                  Dougga private vehicles, and Cap Bon / Yasmine Hammamet
-                  transfers.
+                  Excursions and pickup coordination cover Monastir (primary
+                  departure city), Sousse, Port El Kantaoui, Mahdia, Hammamet,
+                  and Tunis.
                 </p>
-                <p className="font-mono text-xs text-charcoal">
-                  Les Berges du Lac 1, 1053 Tunis · Tunisia
-                </p>
+                <div className="pt-1">
+                  <Link
+                    href="/build-your-trip?tab=transfer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm sm:text-xs font-semibold text-mediterranean hover:text-terracotta"
+                  >
+                    <Car className="h-4 w-4 shrink-0" />
+                    <span>Open Private Transfer Enquiry in Trip Builder →</span>
+                  </Link>
+                </div>
               </div>
 
               {/* Helpful Quick Links */}
@@ -117,7 +154,7 @@ export default function ContactPage() {
                       href="/booking/manage"
                       className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-mediterranean hover:text-terracotta"
                     >
-                      Look up or manage an existing booking →
+                      Look up a saved demo booking →
                     </Link>
                   </li>
                   <li>
@@ -125,7 +162,7 @@ export default function ContactPage() {
                       href="/terms"
                       className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-mediterranean hover:text-terracotta"
                     >
-                      View cancellation &amp; weather policy →
+                      View policy &amp; preview guidelines →
                     </Link>
                   </li>
                 </ul>
