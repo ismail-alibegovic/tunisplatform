@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 36" fill="none">
+  <path
+    d="M6.5 29V16.5C6.5 11.2 10.9 7.2 16.5 5.4C22.1 7.2 26.5 11.2 26.5 16.5V29"
+    stroke="#242723"
+    stroke-width="1.65"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M4.5 29H28.5"
+    stroke="#242723"
+    stroke-width="1.65"
+    stroke-linecap="round"
+  />
+  <path
+    d="M16.5 5.4V31"
+    stroke="#B85F41"
+    stroke-width="1.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M9.5 18.5H23.5"
+    stroke="#242723"
+    stroke-width="1.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M16.5 15.5L18.8 18.5L16.5 21.5L14.2 18.5Z"
+    fill="#B85F41"
+    stroke="#242723"
+    stroke-width="1"
+    stroke-linejoin="round"
+  />
+  <text
+    x="36"
+    y="24"
+    fill="#242723"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="18"
+    font-weight="500"
+    letter-spacing="2.2"
+  >
+    TUNAYA
+  </text>
+</svg>

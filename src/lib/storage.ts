@@ -1,0 +1,375 @@
+import { brandConfig } from "@/config/brand";
+import type { PlannedTripItem } from "@/lib/availability";
+import type {
+  Booking,
+  CheckoutDraft,
+  CustomTripRequest,
+  DepartureHubSlug,
+} from "@/types/domain";
+import { DEPARTURE_HUB_SLUGS } from "@/types/domain";
+
+const STORAGE_KEYS = {
+  savedTourSlugs: "tunaya_saved_tour_slugs_v1",
+  savedCollectionSlugs: "tunaya_saved_collection_slugs_v1",
+  preferredDepartureCity: "tunaya_preferred_departure_city_v1",
+  bookings: "tunaya_bookings_v1",
+  checkoutDraft: "tunaya_checkout_draft_v1",
+  customTripQuotes: "tunaya_custom_trip_quotes_v1",
+  plannedTripItems: "tunaya_planned_trip_items_v1",
+} as const;
+
+export const DEMO_SEED_BOOKINGS: Booking[] = [
+  {
+    id: "booking-demo-mon01",
+    reference: "TNY-2026-MON01",
+    tourSlug: "el-jem-kairouan-monastir-heritage",
+    tourTitle: "El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",
+    departureCitySlug: "monastir",
+    variantId: "monastir-group",
+    variantTitle: "Small-Group Coach & Certified Guide",
+    tourType: "group",
+    date: "2026-06-18",
+    departureTime: "07:45",
+    returnTime: "17:15",
+    adults: 2,
+    children: 0,
+    infants: 0,
+    selectedExtras: [
+      {
+        extraId: "el-jem-museum-audio",
+        title: "El Jem Mosaic Museum Guided Audio Pass",
+        pricingBasis: "per-person",
+        unitPrice: 8,
+        quantity: 2,
+        lineTotal: 16,
+      },
+    ],
+    pickupLocationId: "monastir-skanes-hotels",
+    pickupHotel: "Iberostar Selection Kuriat Palace, Skanes",
+    leadTraveller: {
+      firstName: "Claire",
+      lastName: "Bennett",
+      email: "claire.bennett@example.test",
+      phone: "+44 7700 900112",
+      whatsapp: "+44 7700 900112",
+      nationality: "United Kingdom",
+      type: "adult",
+    },
+    travellers: [
+      { firstName: "Claire", lastName: "Bennett", type: "adult" },
+      { firstName: "Thomas", lastName: "Bennett", type: "adult" },
+    ],
+    pricingSummary: {
+      basis: "per-person",
+      currency: "EUR",
+      isOnRequest: false,
+      baseTotal: 118,
+      extrasTotal: 16,
+      total: 134,
+      adultsCount: 2,
+      childrenCount: 0,
+      infantsCount: 0,
+    },
+    payment: {
+      id: "pay-demo-mon01",
+      method: "deposit",
+      mode: "deposit",
+      currency: "EUR",
+      depositPercentage: 30,
+      totalAmount: 134,
+      amountDueNow: 40.2,
+      amountRemaining: 93.8,
+      status: "deposit-paid",
+      paidAt: "2026-05-12T09:15:00.000Z",
+      transactionReference: "DEMO-TXN-MON01",
+    },
+    status: "confirmed",
+    specialRequests: "Window seats preferred if available.",
+    createdAt: "2026-05-12T09:15:00.000Z",
+    updatedAt: "2026-05-12T09:15:00.000Z",
+    isDemoSeed: true,
+  },
+  {
+    id: "booking-demo-sah02",
+    reference: "TNY-2026-SAH02",
+    tourSlug: "two-day-sahara-express",
+    tourTitle: "2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",
+    departureCitySlug: "monastir",
+    variantId: "mon-sah-grp",
+    variantTitle: "2-Day Shared 4x4 / Coach Circuit + Desert Camp",
+    tourType: "group",
+    date: "2026-06-20",
+    departureTime: "06:30",
+    returnTime: "19:30 (+1 day)",
+    adults: 2,
+    children: 1,
+    infants: 0,
+    selectedExtras: [
+      {
+        extraId: "camel-sunset-douz",
+        title: "Sunset Camel Caravan in Douz Dunes",
+        pricingBasis: "per-person",
+        unitPrice: 18,
+        quantity: 3,
+        lineTotal: 54,
+      },
+    ],
+    pickupLocationId: "monastir-marina-zone",
+    pickupHotel: "Royal Thalassa Monastir",
+    leadTraveller: {
+      firstName: "Marek",
+      lastName: "Kowalski",
+      email: "marek.kowalski@example.test",
+      phone: "+48 500 120 340",
+      nationality: "Poland",
+      type: "adult",
+    },
+    travellers: [
+      { firstName: "Marek", lastName: "Kowalski", type: "adult" },
+      { firstName: "Anna", lastName: "Kowalska", type: "adult" },
+      { firstName: "Lukas", lastName: "Kowalski", type: "child", age: 9 },
+    ],
+    pricingSummary: {
+      basis: "per-person",
+      currency: "EUR",
+      isOnRequest: false,
+      baseTotal: 415,
+      extrasTotal: 54,
+      total: 469,
+      adultsCount: 2,
+      childrenCount: 1,
+      infantsCount: 0,
+    },
+    payment: {
+      id: "pay-demo-sah02",
+      method: "card",
+      mode: "full",
+      currency: "EUR",
+      depositPercentage: 100,
+      totalAmount: 469,
+      amountDueNow: 469,
+      amountRemaining: 0,
+      status: "paid",
+      paidAt: "2026-05-14T14:30:00.000Z",
+      transactionReference: "DEMO-TXN-SAH02",
+    },
+    status: "confirmed",
+    specialRequests: "Vegetarian dinner option for one adult at the desert camp.",
+    createdAt: "2026-05-14T14:30:00.000Z",
+    updatedAt: "2026-05-14T14:30:00.000Z",
+    isDemoSeed: true,
+  },
+  {
+    id: "booking-demo-pvt03",
+    reference: "TNY-2026-PVT03",
+    tourSlug: "tunis-medina-carthage-sidi-bou-said",
+    tourTitle: "Private Tunis Medina, Carthage & Sidi Bou Saïd Cultural Day",
+    departureCitySlug: "hammamet",
+    variantId: "hammamet-private-vehicle",
+    variantTitle: "Private Executive Vehicle & Licensed Guide (Up to 6)",
+    tourType: "private",
+    date: "2026-07-04",
+    departureTime: "08:30",
+    returnTime: "17:00",
+    adults: 4,
+    children: 0,
+    infants: 0,
+    selectedExtras: [],
+    pickupLocationId: "hammamet-yasmine-marina",
+    pickupHotel: "La Badira Hammamet",
+    leadTraveller: {
+      firstName: "Amira",
+      lastName: "Hadzic",
+      email: "amira.hadzic@example.test",
+      phone: "+387 61 555 210",
+      nationality: "Bosnia and Herzegovina",
+      type: "adult",
+    },
+    travellers: [
+      { firstName: "Amira", lastName: "Hadzic", type: "adult" },
+      { firstName: "Emir", lastName: "Hadzic", type: "adult" },
+      { firstName: "Selma", lastName: "Begovic", type: "adult" },
+      { firstName: "Tarik", lastName: "Begovic", type: "adult" },
+    ],
+    pricingSummary: {
+      basis: "per-vehicle",
+      currency: "EUR",
+      isOnRequest: false,
+      baseTotal: 290,
+      extrasTotal: 0,
+      total: 290,
+      adultsCount: 4,
+      childrenCount: 0,
+      infantsCount: 0,
+    },
+    payment: {
+      id: "pay-demo-pvt03",
+      method: "pay-later",
+      mode: "pay-later",
+      currency: "EUR",
+      depositPercentage: 0,
+      totalAmount: 290,
+      amountDueNow: 0,
+      amountRemaining: 290,
+      status: "pay-on-arrival",
+      transactionReference: "DEMO-TXN-PVT03",
+    },
+    status: "pending-confirmation",
+    specialRequests: "Extra time at Sidi Bou Saïd Café des Nattes.",
+    createdAt: "2026-05-18T11:05:00.000Z",
+    updatedAt: "2026-05-18T11:05:00.000Z",
+    isDemoSeed: true,
+  },
+];
+
+function isBrowser(): boolean {
+  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+}
+
+function readJson<T>(key: string, fallback: T): T {
+  if (!isBrowser()) return fallback;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson<T>(key: string, value: T): void {
+  if (!isBrowser()) return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota / privacy mode errors in browser
+  }
+}
+
+export function getSavedTourSlugs(): string[] {
+  return readJson<string[]>(STORAGE_KEYS.savedTourSlugs, []);
+}
+
+export function setSavedTourSlugs(slugs: string[]): string[] {
+  const unique = Array.from(new Set(slugs));
+  writeJson(STORAGE_KEYS.savedTourSlugs, unique);
+  return unique;
+}
+
+export function toggleSavedTourSlug(slug: string): {
+  saved: boolean;
+  slugs: string[];
+} {
+  const current = getSavedTourSlugs();
+  const exists = current.includes(slug);
+  const next = exists
+    ? current.filter((item) => item !== slug)
+    : [...current, slug];
+  setSavedTourSlugs(next);
+  return { saved: !exists, slugs: next };
+}
+
+export function getSavedCollectionSlugs(): string[] {
+  return readJson<string[]>(STORAGE_KEYS.savedCollectionSlugs, []);
+}
+
+export function toggleSavedCollectionSlug(slug: string): {
+  saved: boolean;
+  slugs: string[];
+} {
+  const current = getSavedCollectionSlugs();
+  const exists = current.includes(slug);
+  const next = exists
+    ? current.filter((item) => item !== slug)
+    : [...current, slug];
+  writeJson(STORAGE_KEYS.savedCollectionSlugs, Array.from(new Set(next)));
+  return { saved: !exists, slugs: next };
+}
+
+export function getPreferredDepartureCity(): DepartureHubSlug {
+  if (!isBrowser()) return brandConfig.primaryHubSlug;
+  try {
+    const stored = window.localStorage.getItem(
+      STORAGE_KEYS.preferredDepartureCity,
+    );
+    if (
+      stored &&
+      (DEPARTURE_HUB_SLUGS as readonly string[]).includes(stored)
+    ) {
+      return stored as DepartureHubSlug;
+    }
+  } catch {
+    // ignore
+  }
+  return brandConfig.primaryHubSlug;
+}
+
+export function setPreferredDepartureCity(citySlug: DepartureHubSlug): void {
+  if (!isBrowser()) return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.preferredDepartureCity, citySlug);
+  } catch {
+    // ignore
+  }
+}
+
+export function getStoredBookings(): Booking[] {
+  if (!isBrowser()) return DEMO_SEED_BOOKINGS;
+  const existing = readJson<Booking[] | null>(STORAGE_KEYS.bookings, null);
+  if (!existing) {
+    writeJson(STORAGE_KEYS.bookings, DEMO_SEED_BOOKINGS);
+    return DEMO_SEED_BOOKINGS;
+  }
+  return existing;
+}
+
+export function saveStoredBookings(bookings: Booking[]): Booking[] {
+  writeJson(STORAGE_KEYS.bookings, bookings);
+  return bookings;
+}
+
+export function resetStoredBookingsToDemo(): Booking[] {
+  writeJson(STORAGE_KEYS.bookings, DEMO_SEED_BOOKINGS);
+  return DEMO_SEED_BOOKINGS;
+}
+
+export function getCheckoutDraft(): CheckoutDraft | null {
+  return readJson<CheckoutDraft | null>(STORAGE_KEYS.checkoutDraft, null);
+}
+
+export function saveCheckoutDraft(draft: CheckoutDraft): void {
+  writeJson(STORAGE_KEYS.checkoutDraft, draft);
+}
+
+export function clearCheckoutDraft(): void {
+  if (!isBrowser()) return;
+  try {
+    window.localStorage.removeItem(STORAGE_KEYS.checkoutDraft);
+  } catch {
+    // ignore
+  }
+}
+
+export function getStoredCustomTripQuotes(): CustomTripRequest[] {
+  return readJson<CustomTripRequest[]>(STORAGE_KEYS.customTripQuotes, []);
+}
+
+export function saveCustomTripQuote(
+  quote: CustomTripRequest,
+): CustomTripRequest[] {
+  const current = getStoredCustomTripQuotes();
+  const next = [quote, ...current.filter((item) => item.id !== quote.id)];
+  writeJson(STORAGE_KEYS.customTripQuotes, next);
+  return next;
+}
+
+export function getPlannedTripItems(): PlannedTripItem[] {
+  return readJson<PlannedTripItem[]>(STORAGE_KEYS.plannedTripItems, []);
+}
+
+export function savePlannedTripItems(
+  items: PlannedTripItem[],
+): PlannedTripItem[] {
+  writeJson(STORAGE_KEYS.plannedTripItems, items);
+  return items;
+}

@@ -1,0 +1,431 @@
+[
+  {
+    "slug": "monastir",
+    "name": "Monastir",
+    "region": "Sahel Coast · Primary Hub",
+    "isPrimaryHub": true,
+    "coordinates": [35.7643, 10.8113],
+    "description": "Our flagship Sahel departure hub anchored by the 8th-century Ribat, Cap Marina, and Habib Bourguiba International Airport — offering Tunisia's widest schedule of heritage, Kuriat marine, and 2-day Sahara excursions.",
+    "heroImageId": "hero-monastir-ribat",
+    "heroImagePath": "/images/hero/hero-monastir-ribat.webp",
+    "pickupNotes": "Complimentary hotel, riad, and marina pickups cover Skanes resort strip, Monastir Corniche, Cap Marina, and central medina gates. Exact pickup times are confirmed 24 hours before departure.",
+    "editorialIntro": "Set on a limestone promontory jutting into the Gulf of Hammamet, Monastir combines centuries of coastal fortification with effortless logistical reach across Tunisia. Its 8th-century Ribat of Harthema — Tunisia's oldest surviving Aghlabid sea fortress — rises directly beside Cap Marina, where yachts and wooden schooners cast off each morning toward the protected Kuriat Islands.\n\nUnlike northern hubs that face long highway transfers to reach the south, Monastir sits at the geographic crossroads of the Sahel. Within 45 to 75 minutes by road lie the colossal Roman amphitheatre of El Jem, the sacred Aghlabid mosques of Kairouan, and the UNESCO medina of Sousse, while two-day Sahara expeditions clear the coastal plain before mid-morning. Whether you are staying along the sandy Skanes resort corridor or within walking distance of Bab El Gharbi, Monastir serves as Tunaya's richest and most balanced departure base.",
+    "galleryImageIds": [
+      "hero-monastir-ribat",
+      "monastir-ribat-exterior",
+      "monastir-ribat-courtyard",
+      "monastir-bourguiba-mausoleum",
+      "monastir-marina",
+      "monastir-medina",
+      "monastir-bab-el-gharbi",
+      "monastir-coast"
+    ],
+    "pickupZones": [
+      {
+        "id": "monastir-skanes-hotels",
+        "citySlug": "monastir",
+        "name": "Skanes Resort Corridor",
+        "zone": "Skanes & Dkhila Beachfront",
+        "pickupWindow": "06:15 – 09:15 (tour dependent)",
+        "coordinates": [35.7712, 10.7618],
+        "notes": "Main hotel lobby reception pickup along Route Touristique de Skanes (including Iberostar, Royal Thalassa, Hilton Skanes, and nearby resorts)."
+      },
+      {
+        "id": "monastir-marina-zone",
+        "citySlug": "monastir",
+        "name": "Monastir Cap Marina & Corniche",
+        "zone": "Marina & Falaise Seafront",
+        "pickupWindow": "06:30 – 09:30 (tour dependent)",
+        "coordinates": [35.7814, 10.8364],
+        "notes": "Direct quay boarding for Kuriat Islands boats or roadside pickup opposite Cap Marina entrance and Marina hotel residences."
+      },
+      {
+        "id": "monastir-medina-bab-el-gharbi",
+        "citySlug": "monastir",
+        "name": "Monastir Medina & Bab El Gharbi",
+        "zone": "Historic Centre",
+        "pickupWindow": "06:25 – 09:15 (tour dependent)",
+        "coordinates": [35.7749, 10.8257],
+        "notes": "Meeting point beside Bab El Gharbi gate or Place du 3 Août for guests staying in central guesthouses and medina apartments."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Ribat of Monastir",
+        "distanceLabel": "Central seafront",
+        "summary": "8th-century Aghlabid coastal fortress featuring watchtower panoramas and an Islamic art museum."
+      },
+      {
+        "name": "Habib Bourguiba Mausoleum",
+        "distanceLabel": "5 min walk from Ribat",
+        "summary": "Marble-paved promenade, twin minarets, and gilded dome honouring modern Tunisia's first president."
+      },
+      {
+        "name": "Kuriat Islands Marine Reserve",
+        "distanceLabel": "18 km offshore (~1h sail)",
+        "summary": "Protected dual-island sanctuary famous for turquoise shallows and loggerhead sea-turtle nesting beaches."
+      },
+      {
+        "name": "El Jem Roman Amphitheatre",
+        "distanceLabel": "58 km south (~55 min drive)",
+        "summary": "Monumental 3rd-century UNESCO Roman arena — the best-preserved Colosseum in North Africa."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does Monastir offer the widest selection of excursions on Tunaya?",
+        "answer": "Monastir sits centrally on the Sahel coast, placing El Jem, Kairouan, Sousse, Mahdia, and Monastir Cap Marina within easy reach while keeping southern road times to Matmata and Douz shorter than from Tunis or Hammamet."
+      },
+      {
+        "question": "Do Kuriat Islands boats depart directly from Monastir Marina?",
+        "answer": "Yes. Both shared 25m yachts and private VIP vessels embark directly from Monastir Cap Marina, with complimentary road transfers included from Skanes, Sousse, Mahdia, and Hammamet."
+      },
+      {
+        "question": "Are hotel pickups included in Skanes and near Monastir Airport?",
+        "answer": "Yes. Every excursion departing from Monastir includes round-trip reception pickup from all Skanes beachfront resorts, Marina residences, and central medina meeting points."
+      }
+    ]
+  },
+  {
+    "slug": "tunis",
+    "name": "Tunis",
+    "region": "Northern Capital & Carthage Coast",
+    "isPrimaryHub": false,
+    "coordinates": [36.8065, 10.1815],
+    "description": "Tunisia's capital hub linking the UNESCO Medina of Tunis, Bardo National Museum mosaics, Carthage archaeological park, cliffside Sidi Bou Saïd, Dougga's Roman hills, and the Cap Bon coast.",
+    "heroImageId": "hero-sidi-bou-said",
+    "heroImagePath": "/images/hero/hero-sidi-bou-said.webp",
+    "pickupNotes": "Door-to-door pickups operate across downtown Tunis (Avenue Habib Bourguiba), Lac 1 & Lac 2 business districts, La Marsa, Gammarth resorts, Sidi Bou Saïd, and La Goulette cruise terminal.",
+    "editorialIntro": "Stretching from the narrow vaulted souks of the UNESCO-listed Medina to the pine-shaded promontories of Carthage and Sidi Bou Saïd, Tunis anchors the country's deepest concentration of Punic, Roman, and Hafsid heritage. From here, day journeys fan out effortlessly toward the hillside Roman temples of Dougga, the Andalusian clocktower town of Testour, and the turquoise coves of Cap Bon, alongside early-morning two-day departures bound for the Sahara and Tozeur's mountain oases.",
+    "galleryImageIds": [
+      "hero-sidi-bou-said",
+      "tunis-medina-bab-el-bhar",
+      "tunis-medina-souks",
+      "tunis-zitouna-mosque",
+      "tunis-bardo-mosaics",
+      "carthage-antonine-baths",
+      "sidi-bou-said-streets"
+    ],
+    "pickupZones": [
+      {
+        "id": "tunis-centre-bourguiba",
+        "citySlug": "tunis",
+        "name": "Tunis City Centre & Medina Gate",
+        "zone": "Avenue Habib Bourguiba / Bab El Bhar",
+        "pickupWindow": "06:00 – 08:30 (tour dependent)",
+        "coordinates": [36.7992, 10.1758],
+        "notes": "Convenient pickup outside central hotels along Avenue Habib Bourguiba, Avenue Mohamed V, or Place de la Victoire (Bab El Bhar)."
+      },
+      {
+        "id": "tunis-marsa-gammarth",
+        "citySlug": "tunis",
+        "name": "La Marsa, Gammarth & Sidi Bou Saïd",
+        "zone": "Northern Coastal Suburbs",
+        "pickupWindow": "06:15 – 08:45 (tour dependent)",
+        "coordinates": [36.8891, 10.3264],
+        "notes": "Direct lobby pickup at Gammarth beachfront resorts, La Marsa boutique hotels, and Sidi Bou Saïd access squares."
+      },
+      {
+        "id": "tunis-lac-goulette",
+        "citySlug": "tunis",
+        "name": "Les Berges du Lac & La Goulette Port",
+        "zone": "Lac 1–2 & Cruise Terminal",
+        "pickupWindow": "06:15 – 08:45 (tour dependent)",
+        "coordinates": [36.8352, 10.2584],
+        "notes": "Covers Lac 1/Lac 2 hotels and La Goulette maritime port gate for shore-excursion arrivals."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Medina of Tunis & Al-Zaytuna Mosque",
+        "distanceLabel": "City centre",
+        "summary": "UNESCO labyrinth of 700 monuments, perfume souks, brass workshops, and historic madrasas."
+      },
+      {
+        "name": "Bardo National Museum",
+        "distanceLabel": "15 min west of centre",
+        "summary": "Former Beylical palace housing one of the world's finest collections of Roman polychrome mosaics."
+      },
+      {
+        "name": "Carthage & Sidi Bou Saïd",
+        "distanceLabel": "25 min northeast",
+        "summary": "Seaside Roman Antonine Baths, Punic harbours, and the blue-and-white cliff village above the bay."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I book a private excursion from Tunis Airport or La Goulette Cruise Port?",
+        "answer": "Yes. Private Tunis, Carthage, and Sidi Bou Saïd options support pickup at La Goulette port gates and Les Berges du Lac hotels near Tunis-Carthage Airport."
+      },
+      {
+        "question": "Is the Bardo National Museum always open on Tunis city tours?",
+        "answer": "The Bardo Museum typically closes on Mondays and during occasional state gallery rotations; when closed, guides substitute extended time at Carthage's museums and Tunis Medina palaces."
+      }
+    ]
+  },
+  {
+    "slug": "hammamet",
+    "name": "Hammamet",
+    "region": "Cap Bon & Gulf of Hammamet",
+    "isPrimaryHub": false,
+    "coordinates": [36.4, 10.6167],
+    "description": "Sun-washed resort town linking Cap Bon's pottery and Punic ruins, northern Carthage day trips, Zaghouan's mountain springs, and Sahel coastal adventures.",
+    "heroImageId": "hammamet-kasbah-medina",
+    "heroImagePath": "/images/destinations/hammamet-kasbah-medina.webp",
+    "pickupNotes": "Pickups cover Hammamet North (Mrezga / Nabeul border), Old Medina & Kasbah hotels, Hammamet South, and Yasmine Hammamet Marina resorts.",
+    "editorialIntro": "Set along a sheltered sandy arc at the southern neck of the Cap Bon peninsula, Hammamet balances relaxed seaside hospitality with enviable north-south highway connectivity. From Yasmine Hammamet Marina and the 15th-century Kasbah walls, morning excursions head north to Nabeul's ceramic workshops, Kerkouane's Punic ruins, and Tunis-Carthage, inland toward Zaghouan's Roman Water Temple and Friguia Wildlife Park, or south along the A1 motorway into El Jem, Kairouan, and the Sahara.",
+    "galleryImageIds": [
+      "hammamet-kasbah-medina",
+      "hammamet-yasmine-marina",
+      "hammamet-beach",
+      "cap-bon-nabeul-pottery",
+      "cap-bon-kelibia-fort",
+      "zaghouan-water-temple"
+    ],
+    "pickupZones": [
+      {
+        "id": "hammamet-yasmine-marina",
+        "citySlug": "hammamet",
+        "name": "Yasmine Hammamet & Marina",
+        "zone": "Yasmine Resort Quarter",
+        "pickupWindow": "06:15 – 09:00 (tour dependent)",
+        "coordinates": [36.3698, 10.5387],
+        "notes": "Hotel reception pickups across Yasmine Hammamet esplanade, Marina promenade, and Medina Mediterranea."
+      },
+      {
+        "id": "hammamet-centre-north",
+        "citySlug": "hammamet",
+        "name": "Hammamet Kasbah, Centre & North Bay",
+        "zone": "Old Medina & Avenue des Nations Unies",
+        "pickupWindow": "06:30 – 09:15 (tour dependent)",
+        "coordinates": [36.4018, 10.6254],
+        "notes": "Covers beachfront hotels in Hammamet North, Sultan / Radisson zone, and central medina pickup bays."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Kasbah & Medina of Hammamet",
+        "distanceLabel": "Seafront centre",
+        "summary": "15th-century fortified walls and whitewashed alleys curving straight onto a calm Mediterranean beach."
+      },
+      {
+        "name": "Friguia Wildlife Park",
+        "distanceLabel": "25 min south (Bouficha)",
+        "summary": "36-hectare semi-open animal reserve home to over 60 African species and family marine presentations."
+      },
+      {
+        "name": "Nabeul Pottery & Cap Bon Coast",
+        "distanceLabel": "20 min northeast",
+        "summary": "Tunisia's historic ceramics capital leading onward to Kerkouane Punic ruins and Kelibia Fort."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is Hammamet convenient for both Tunis-Carthage and El Jem-Kairouan excursions?",
+        "answer": "Yes. Positioned halfway between Tunis and Sousse on the A1 motorway, Hammamet sits roughly 1 hour from Tunis/Carthage and 1 hour 30 minutes from El Jem."
+      },
+      {
+        "question": "Are both Yasmine Hammamet and Hammamet North hotels covered?",
+        "answer": "Yes. All departures from Hammamet include round-trip pickup across both Yasmine Hammamet and Hammamet North/Centre."
+      }
+    ]
+  },
+  {
+    "slug": "mahdia",
+    "name": "Mahdia",
+    "region": "Southern Sahel Peninsula",
+    "isPrimaryHub": false,
+    "coordinates": [35.5047, 11.0622],
+    "description": "Fatimid maritime peninsula prized for unhurried medina alleys, Skifa El Kahla gate, traditional fishing boats, and the Sahel's closest coastal access to El Jem.",
+    "heroImageId": "mahdia-skifa-el-kahla",
+    "heroImagePath": "/images/destinations/mahdia-skifa-el-kahla.webp",
+    "pickupNotes": "Pickups operate along Mahdia's Zone Touristique beachfront, Corniche, and the Fatimid Medina / Skifa El Kahla square.",
+    "editorialIntro": "Founded in AD 916 as the first Fatimid capital on a narrow rocky finger extending into the Mediterranean, Mahdia moves at a quieter, more traditional rhythm than Tunisia's larger resort cities. Its fortified Skifa El Kahla gateway opens onto weavers' workshops, a whitewashed marine cemetery overlooking Cape Africa lighthouse, and a working blue-and-white fishing harbour. Mahdia is the closest coastal hub to the Roman amphitheatre of El Jem — just 40 minutes inland — and offers direct departures toward Monastir, Kuriat boats, coastal cruises, and two-day Sahara routes.",
+    "galleryImageIds": [
+      "mahdia-skifa-el-kahla",
+      "mahdia-medina",
+      "mahdia-marine-cemetery-lighthouse",
+      "mahdia-fishing-port",
+      "el-jem-exterior"
+    ],
+    "pickupZones": [
+      {
+        "id": "mahdia-zone-touristique",
+        "citySlug": "mahdia",
+        "name": "Mahdia Zone Touristique & Corniche",
+        "zone": "Northern Beachfront Resorts",
+        "pickupWindow": "06:00 – 08:45 (tour dependent)",
+        "coordinates": [35.5342, 11.0456],
+        "notes": "Main reception pickups along Mahdia's northern sandy bay (El Mouradi, Iberostar, Mahdia Palace, Thalassa)."
+      },
+      {
+        "id": "mahdia-medina-harbour",
+        "citySlug": "mahdia",
+        "name": "Mahdia Medina & Traditional Port",
+        "zone": "Skifa El Kahla & Cap Afrique",
+        "pickupWindow": "06:15 – 09:00 (tour dependent)",
+        "coordinates": [35.5041, 11.0672],
+        "notes": "Central meeting point beside Skifa El Kahla archway or the harbour quay for local boat departures."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Skifa El Kahla & Fatimid Medina",
+        "distanceLabel": "Peninsula heart",
+        "summary": "Monumental 10th-century fortified gate guarding silk-weaving alleys and historic mosques."
+      },
+      {
+        "name": "Cape Africa Lighthouse & Marine Cemetery",
+        "distanceLabel": "Peninsula tip",
+        "summary": "Dramatic sea headland framed by whitewashed tombs, Ottoman Borj El Kebir, and sweeping Mediterranean horizon."
+      },
+      {
+        "name": "El Jem Roman Amphitheatre",
+        "distanceLabel": "42 km west (~40 min drive)",
+        "summary": "Tunisia's closest major coastal departure point to the UNESCO Roman Colosseum and Mosaic Museum."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How long does it take to reach El Jem from Mahdia?",
+        "answer": "Mahdia is the closest coastal resort hub to El Jem — just 40 to 45 minutes inland across olive plains, making half-day morning visits effortless."
+      },
+      {
+        "question": "Do Kuriat Islands and Sahara tours also pick up in Mahdia?",
+        "answer": "Yes. Scheduled shuttles collect guests in Mahdia Zone Touristique for Monastir Marina Kuriat yacht sailings as well as 2-day Sahara departures."
+      }
+    ]
+  },
+  {
+    "slug": "sousse",
+    "name": "Sousse",
+    "region": "Central Sahel Medina & Coast",
+    "isPrimaryHub": false,
+    "coordinates": [35.8256, 10.6369],
+    "description": "UNESCO-listed medina city combining an 8th-century Ribat, world-class Roman mosaics, Boujaffar seafront resorts, and daily connections across every Tunisian region.",
+    "heroImageId": "sousse-ribat-medina",
+    "heroImagePath": "/images/destinations/sousse-ribat-medina.webp",
+    "pickupNotes": "Pickups cover Boulevard du 14 Janvier (Boujaffar beachfront), Sousse Medina Bab Bhar square, and Sahloul / Hammam Sousse corridors.",
+    "editorialIntro": "The historic 'Pearl of the Sahel' pairs one of North Africa's most intact UNESCO-listed medinas with a sweeping crescent beachfront. Within its 9th-century ramparts stand the Great Mosque of Sousse, the watchtower Ribat, and the Kasbah Archaeological Museum — second only to the Bardo for Roman mosaic artistry. Centrally positioned between Hammamet and Monastir, Sousse supports near-daily departures across cultural heritage, coastal sailing, quad and camel tracks, family parks, and overnight Sahara expeditions.",
+    "galleryImageIds": [
+      "sousse-ribat-medina",
+      "sousse-great-mosque",
+      "sousse-museum-mosaics",
+      "sousse-boujaffar-coast",
+      "port-el-kantaoui-marina"
+    ],
+    "pickupZones": [
+      {
+        "id": "sousse-boujaffar-corniche",
+        "citySlug": "sousse",
+        "name": "Boujaffar Beachfront & Corniche",
+        "zone": "Boulevard du 14 Janvier",
+        "pickupWindow": "06:15 – 09:00 (tour dependent)",
+        "coordinates": [35.8388, 10.6258],
+        "notes": "Direct lobby pickup at beachfront hotels stretching from central Boujaffar north toward Hammam Sousse."
+      },
+      {
+        "id": "sousse-medina-bab-bhar",
+        "citySlug": "sousse",
+        "name": "Sousse Medina & Port Gate",
+        "zone": "Place Farhat Hached / Medina Ramparts",
+        "pickupWindow": "06:25 – 09:00 (tour dependent)",
+        "coordinates": [35.8277, 10.6409],
+        "notes": "Accessible meeting point just outside the northeast medina walls for riad and city-centre guests."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Medina & Ribat of Sousse",
+        "distanceLabel": "Historic centre",
+        "summary": "UNESCO walled old town crowned by an 8th-century stone Ribat tower and Aghlabid Great Mosque."
+      },
+      {
+        "name": "Sousse Archaeological Museum",
+        "distanceLabel": "Medina upper Kasbah",
+        "summary": "Hilltop fortress museum showcasing monumental Roman Neptune, Dionysus, and Medusa mosaics."
+      },
+      {
+        "name": "Port El Kantaoui Harbour",
+        "distanceLabel": "10 km north (~15 min)",
+        "summary": "Andalusian-inspired marina hosting sailing catamarans, fishing trips, and waterfront dining."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do Sousse excursions overlap with Port El Kantaoui departures?",
+        "answer": "Most regional heritage and Sahara routes collect guests sequentially in Sousse and neighbouring Port El Kantaoui within a 15-minute window."
+      },
+      {
+        "question": "Can I combine Sousse and Monastir highlights in a single half-day or full-day tour?",
+        "answer": "Yes. Our Sahel Tri-City Heritage excursion links Monastir's Ribat and Mausoleum with Sousse's UNESCO Medina and Port El Kantaoui."
+      }
+    ]
+  },
+  {
+    "slug": "port-el-kantaoui",
+    "name": "Port El Kantaoui",
+    "region": "Sousse Marina Resort",
+    "isPrimaryHub": false,
+    "coordinates": [35.8931, 10.5942],
+    "description": "Tunisia's purpose-built Andalusian yacht harbour specializing in catamaran sails, open-sea fishing, private charters, Chott Mariem quad trails, and seamless Sahel excursions.",
+    "heroImageId": "port-el-kantaoui-marina",
+    "heroImagePath": "/images/destinations/port-el-kantaoui-marina.webp",
+    "pickupNotes": "Pickups cover all Port El Kantaoui marina hotels, Tantana / Chott Mariem beachfront resorts, and the main Marina Captaincy quay.",
+    "editorialIntro": "Designed in classic whitewashed Andalusian style around a 340-berth yacht harbour just north of Sousse, Port El Kantaoui is the Sahel's dedicated hub for maritime recreation and countryside adventure. Sailing catamarans, wooden pirate galleons, and traditional line-fishing boats cast off directly from the central basin, while five minutes inland lie the ancient olive groves of Chott Mariem and the cliffside fishing village of Hergla — ideal terrain for quad bikes, horseback rides, and coastal combos.",
+    "galleryImageIds": [
+      "port-el-kantaoui-marina",
+      "port-el-kantaoui-harbour",
+      "activity-catamaran-sailing",
+      "activity-fishing-boat",
+      "activity-olive-groves"
+    ],
+    "pickupZones": [
+      {
+        "id": "pek-marina-hotels",
+        "citySlug": "port-el-kantaoui",
+        "name": "Port El Kantaoui Marina & Golf Quarter",
+        "zone": "Harbour & Central Resort Ring",
+        "pickupWindow": "06:15 – 09:30 (tour dependent)",
+        "coordinates": [35.8939, 10.5944],
+        "notes": "Lobby pickup at all Port El Kantaoui marina and golf resorts, or direct quay boarding 15 minutes before maritime departures."
+      },
+      {
+        "id": "pek-tantana-chott-mariem",
+        "citySlug": "port-el-kantaoui",
+        "name": "Tantana & Chott Mariem Coast",
+        "zone": "Northern Resort Strip",
+        "pickupWindow": "06:10 – 09:20 (tour dependent)",
+        "coordinates": [35.9185, 10.5762],
+        "notes": "Hotel reception pickups north of the marina toward Chott Mariem and Hergla road."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Port El Kantaoui Yacht Harbour",
+        "distanceLabel": "Marina centre",
+        "summary": "Arched whitewashed quayside hosting sailing catamarans, pirate ships, and fresh-catch harbour restaurants."
+      },
+      {
+        "name": "Chott Mariem Olive Trails",
+        "distanceLabel": "10 min north",
+        "summary": "Rural coastal olive groves and sandy tracks popular for 2-hour quad bike and camel excursions."
+      },
+      {
+        "name": "Hergla Cliffside Village",
+        "distanceLabel": "20 min north",
+        "summary": "Traditional whitewashed fishing village overlooking open Mediterranean cliffs and woven esparto workshops."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which maritime excursions depart directly from Port El Kantaoui harbour?",
+        "answer": "Our 2-hour Mediterranean catamaran sail, traditional open-sea fishing trip, and coastal pirate boat all board directly at Port El Kantaoui Marina, while Kuriat Islands boats include a shuttle to Monastir Marina."
+      },
+      {
+        "question": "Are Chott Mariem quad tours close to Port El Kantaoui hotels?",
+        "answer": "Yes — the quad and camel ranch in Chott Mariem is only a 10 to 15 minute transfer from Port El Kantaoui hotels."
+      }
+    ]
+  }
+]

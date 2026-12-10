@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #F7F3EB;
+  --bg-linen: #EFE9DC;
+  --bg-linen-deep: #E6DEC9;
+  --border-sand: #DCC9AA;
+  --accent-terracotta: #B85F41;
+  --accent-terracotta-hover: #9F4F34;
+  --accent-mediterranean: #174B63;
+  --accent-mediterranean-hover: #11394B;
+  --accent-olive: #65704D;
+  --text-charcoal: #242723;
+  --text-slate: #5A5D56;
+  --text-muted: rgba(36, 39, 35, 0.72);
+}
+
+@theme inline {
+  --color-ivory: var(--bg-ivory);
+  --color-linen: var(--bg-linen);
+  --color-linen-deep: var(--bg-linen-deep);
+  --color-sand: var(--border-sand);
+  --color-terracotta: var(--accent-terracotta);
+  --color-terracotta-hover: var(--accent-terracotta-hover);
+  --color-mediterranean: var(--accent-mediterranean);
+  --color-mediterranean-hover: var(--accent-mediterranean-hover);
+  --color-olive: var(--accent-olive);
+  --color-charcoal: var(--text-charcoal);
+  --color-slate: var(--text-slate);
+  --color-background: var(--bg-ivory);
+  --color-foreground: var(--text-charcoal);
+  --font-serif: var(--font-fraunces), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ivory);
+    color: var(--text-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--text-charcoal);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: var(--text-charcoal);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: rgba(184, 95, 65, 0.18);
+    color: var(--text-charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-mediterranean);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle paper grain & architectural surfaces */
+.surface-paper-grain {
+  position: relative;
+}
+
+.surface-paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hairline-rule {
+  border-color: var(--border-sand);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Editorial Leaflet map overrides */
+.leaflet-container {
+  background-color: var(--bg-linen);
+  font-family: var(--font-sans);
+  color: var(--text-charcoal);
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  border: 1px solid var(--border-sand);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(36, 39, 35, 0.08);
+  padding: 2px;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.leaflet-popup-tip {
+  background-color: var(--bg-ivory);
+  border-left: 1px solid var(--border-sand);
+  border-bottom: 1px solid var(--border-sand);
+  box-shadow: none;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--text-slate);
+  padding: 6px 8px 0 0;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: var(--text-charcoal);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--border-sand) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background-color: var(--bg-ivory) !important;
+  color: var(--text-charcoal) !important;
+  border-bottom-color: var(--border-sand) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--bg-linen) !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(247, 243, 235, 0.88) !important;
+  color: var(--text-slate) !important;
+  font-size: 11px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--accent-mediterranean) !important;
+}
+
+.tunaya-map-pin {
+  background: transparent;
+  border: none;
+}
+
+/* Clean voucher & itinerary printing */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #242723 !important;
+    font-size: 11pt;
+  }
+
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-voucher {
+    background: #ffffff !important;
+    border: 1px solid #dcc9aa !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

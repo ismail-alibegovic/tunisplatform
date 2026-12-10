@@ -1,0 +1,803 @@
+"use client";
+
+import { useMemo, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import {
+  AlertCircle,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  MapPin,
+  Printer,
+  RefreshCw,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Users,
+  XCircle,
+} from "lucide-react";
+import {
+  BOOKING_STATUS_META,
+  PAYMENT_MODE_LABELS,
+  PAYMENT_STATUS_META,
+} from "@/components/booking/bookingDisplay";
+import { Badge } from "@/components/ui/Badge";
+import { Button, buttonVariants } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { brandConfig } from "@/config/brand";
+import { getDepartureHubMeta } from "@/config/navigation";
+import { getNextAvailableDates } from "@/lib/availability";
+import { formatPrice } from "@/lib/currency";
+import { bookingService } from "@/lib/services/bookingService";
+import { DEMO_SEED_BOOKINGS } from "@/lib/storage";
+import { cn, formatDisplayDate } from "@/lib/utils";
+import type { Booking, PickupLocation, Tour } from "@/types/domain";
+
+export interface ManageBookingClientProps {
+  initialReference?: string;
+  tours: Tour[];
+  pickupLocations: PickupLocation[];
+}
+
+const emptySubscribe = () => () => {};
+
+function useIsClientHydrated(): boolean {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+}
+
+export function ManageBookingClient({
+  initialReference,
+  tours,
+  pickupLocations,
+}: ManageBookingClientProps) {
+  const isHydrated = useIsClientHydrated();
+
+  const [referenceInput, setReferenceInput] = useState(
+    initialReference?.trim().toUpperCase() ?? "",
+  );
+  const [requireEmailVerification, setRequireEmailVerification] =
+    useState(false);
+  const [verificationQuery, setVerificationQuery] = useState("");
+  const [activeRef, setActiveRef] = useState<string | null>(
+    initialReference?.trim().toUpperCase() || null,
+  );
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [refreshTick, setRefreshTick] = useState(0);
+
+  // Simulated status action states
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
+  const [rescheduleDate, setRescheduleDate] = useState("");
+  const [actionMessage, setActionMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const allBookings: Booking[] = useMemo(() => {
+    if (!isHydrated) return [];
+    void refreshTick;
+    return bookingService.listBookings();
+  }, [isHydrated, refreshTick]);
+
+  const sessionBookings = useMemo(
+    () => allBookings.filter((b) => !b.isDemoSeed),
+    [allBookings],
+  );
+
+  const demoSeedBookings = useMemo(
+    () =>
+      DEMO_SEED_BOOKINGS.map(
+        (seed) =>
+          allBookings.find((b) => b.reference === seed.reference) ?? seed,
+      ),
+    [allBookings],
+  );
+
+  const activeBooking = useMemo(() => {
+    if (!isHydrated || !activeRef) return undefined;
+    void refreshTick;
+    return bookingService.getBookingByReference(activeRef);
+  }, [isHydrated, activeRef, refreshTick]);
+
+  const activeTour = useMemo(() => {
+    if (!activeBooking) return undefined;
+    return tours.find((t) => t.slug === activeBooking.tourSlug);
+  }, [tours, activeBooking]);
+
+  const activePickup = useMemo(() => {
+    if (!activeBooking?.pickupLocationId) return undefined;
+    return pickupLocations.find((p) => p.id === activeBooking.pickupLocationId);
+  }, [pickupLocations, activeBooking]);
+
+  const suggestedDates = useMemo(() => {
+    if (!activeTour || !activeBooking) return [];
+    return getNextAvailableDates(
+      activeTour,
+      activeBooking.departureCitySlug,
+      4,
+    );
+  }, [activeTour, activeBooking]);
+
+  const selectBooking = (ref: string) => {
+    const normalized = ref.trim().toUpperCase();
+    setReferenceInput(normalized);
+    setActiveRef(normalized);
+    setLookupError(null);
+    setActionMessage(null);
+    setConfirmingCancel(false);
+    setRescheduleDate("");
+  };
+
+  const handleLookupSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    setLookupError(null);
+    setActionMessage(null);
+    setConfirmingCancel(false);
+
+    const normalized = referenceInput.trim().toUpperCase();
+    if (!normalized) {
+      setLookupError("Please enter a booking reference (e.g. TNY-2026-MON01).");
+      return;
+    }
+
+    if (requireEmailVerification && !verificationQuery.trim()) {
+      setLookupError(
+        "Please enter the lead traveller email or last name to verify.",
+      );
+      return;
+    }
+
+    const found = bookingService.getBookingByReference(
+      normalized,
+      requireEmailVerification ? verificationQuery : undefined,
+    );
+
+    if (!found) {
+      setActiveRef(null);
+      setLookupError(
+        requireEmailVerification
+          ? `No booking matched reference "${normalized}" with that email or last name.`
+          : `No booking found with reference "${normalized}". Try one of the pre-seeded demo references below.`,
+      );
+      return;
+    }
+
+    selectBooking(found.reference);
+  };
+
+  const handleConfirmCancel = () => {
+    if (!activeBooking) return;
+    const updated = bookingService.cancelBooking(activeBooking.reference);
+    if (updated) {
+      setRefreshTick((t) => t + 1);
+      setConfirmingCancel(false);
+      setActionMessage({
+        type: "success",
+        text: `Simulated cancellation processed for ${updated.reference}. Booking status is now Cancelled and simulated payment status is ${PAYMENT_STATUS_META[updated.payment.status].label}.`,
+      });
+    }
+  };
+
+  const handleRescheduleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!activeBooking || !rescheduleDate) return;
+    setActionMessage(null);
+
+    try {
+      const updated = bookingService.rescheduleBooking(
+        activeBooking.reference,
+        rescheduleDate,
+        activeTour,
+      );
+      if (updated) {
+        setRefreshTick((t) => t + 1);
+        setRescheduleDate("");
+        setActionMessage({
+          type: "success",
+          text: `Demo departure date updated to ${formatDisplayDate(updated.date)}.`,
+        });
+      }
+    } catch (err) {
+      setActionMessage({
+        type: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Selected date is not available for this excursion.",
+      });
+    }
+  };
+
+  const handleResetDemoBookings = () => {
+    bookingService.resetDemoBookings();
+    setRefreshTick((t) => t + 1);
+    setActionMessage({
+      type: "success",
+      text: "Restored the 3 pre-seeded fictional demo bookings.",
+    });
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-8">
+      {/* Header */}
+      <div className="border-b border-sand pb-6 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
+              Reservations & Vouchers
+            </p>
+            <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              Manage & Lookup Demo Bookings
+            </h1>
+          </div>
+          <Link
+            href="/tours"
+            className={buttonVariants({ variant: "outline", size: "sm" })}
+          >
+            Explore Excursions
+          </Link>
+        </div>
+        <p className="max-w-2xl text-sm text-slate leading-relaxed">
+          Look up any reservation created during your browser session or test the
+          pre-seeded demonstration bookings to view, print, reschedule, or
+          simulate cancellation.
+        </p>
+      </div>
+
+      {/* Lookup Form + Quick-load Demo Pills */}
+      <section
+        aria-labelledby="lookup-heading"
+        className="rounded-[4px] border border-sand bg-linen/60 p-5 sm:p-6 space-y-5"
+      >
+        <h2
+          id="lookup-heading"
+          className="font-serif text-xl font-medium text-charcoal"
+        >
+          Find Reservation by Reference
+        </h2>
+
+        <form onSubmit={handleLookupSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 items-end">
+            <div
+              className={
+                requireEmailVerification ? "sm:col-span-5" : "sm:col-span-9"
+              }
+            >
+              <label
+                htmlFor="lookup-reference"
+                className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
+              >
+                Booking Reference
+              </label>
+              <input
+                id="lookup-reference"
+                data-testid="lookup-reference-input"
+                type="text"
+                value={referenceInput}
+                onChange={(e) => setReferenceInput(e.target.value)}
+                placeholder="e.g. TNY-2026-MON01"
+                className="w-full rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 font-mono text-sm text-charcoal placeholder:text-slate/60"
+              />
+            </div>
+
+            {requireEmailVerification && (
+              <div className="sm:col-span-4">
+                <label
+                  htmlFor="lookup-verification"
+                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
+                >
+                  Lead Email or Last Name
+                </label>
+                <input
+                  id="lookup-verification"
+                  data-testid="lookup-verification-input"
+                  type="text"
+                  value={verificationQuery}
+                  onChange={(e) => setVerificationQuery(e.target.value)}
+                  placeholder="e.g. claire.bennett@example.test"
+                  className="w-full rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate/60"
+                />
+              </div>
+            )}
+
+            <div className="sm:col-span-3">
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                data-testid="lookup-submit-btn"
+                className="w-full"
+              >
+                <Search className="h-4 w-4" strokeWidth={1.75} />
+                Find Booking
+              </Button>
+            </div>
+          </div>
+
+          <label className="inline-flex items-center gap-2 text-xs text-slate cursor-pointer">
+            <input
+              type="checkbox"
+              data-testid="lookup-verify-toggle"
+              checked={requireEmailVerification}
+              onChange={(e) => setRequireEmailVerification(e.target.checked)}
+              className="h-4 w-4 accent-mediterranean"
+            />
+            <span>Require email or last name verification</span>
+          </label>
+        </form>
+
+        {lookupError && (
+          <p
+            role="alert"
+            data-testid="lookup-error"
+            className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-terracotta-hover"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            {lookupError}
+          </p>
+        )}
+
+        {/* Quick-load Demo Booking Pills */}
+        <div className="border-t border-sand pt-4 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+              Quick-Load Pre-Seeded Demo Bookings
+            </span>
+            <button
+              type="button"
+              onClick={handleResetDemoBookings}
+              className="inline-flex items-center gap-1 text-xs font-medium text-mediterranean hover:text-terracotta cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+              Reset Demo Samples
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {demoSeedBookings.map((seed) => {
+              const selected = activeBooking?.reference === seed.reference;
+              return (
+                <button
+                  key={seed.reference}
+                  type="button"
+                  data-testid={`demo-pill-${seed.reference}`}
+                  onClick={() => selectBooking(seed.reference)}
+                  className={cn(
+                    "inline-flex flex-wrap items-center gap-2 rounded-[3px] border px-3 py-2 text-left text-xs transition-colors cursor-pointer",
+                    selected
+                      ? "border-terracotta bg-ivory font-semibold text-charcoal"
+                      : "border-sand bg-ivory/80 text-charcoal hover:border-mediterranean",
+                  )}
+                >
+                  <span className="font-mono font-semibold text-terracotta-hover">
+                    {seed.reference}
+                  </span>
+                  <span className="text-slate">
+                    {seed.leadTraveller.firstName} {seed.leadTraveller.lastName}
+                  </span>
+                  <Badge tone={PAYMENT_STATUS_META[seed.payment.status].tone}>
+                    {PAYMENT_STATUS_META[seed.payment.status].label}
+                  </Badge>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content: Session List + Active Booking Details */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left: Active Booking Details */}
+        <div className="lg:col-span-8 space-y-5 min-w-0">
+          {!isHydrated ? (
+            <div className="h-80 rounded-[4px] border border-sand bg-linen/50 animate-pulse" />
+          ) : activeBooking ? (
+            <section
+              data-testid="manage-booking-detail"
+              aria-label={`Details for ${activeBooking.reference}`}
+              className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-7 space-y-6"
+            >
+              {/* Top Summary Bar */}
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-sand pb-5">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-sm font-semibold text-terracotta-hover">
+                      {activeBooking.reference}
+                    </span>
+                    <Badge tone={BOOKING_STATUS_META[activeBooking.status].tone}>
+                      {BOOKING_STATUS_META[activeBooking.status].label}
+                    </Badge>
+                    <Badge
+                      tone={
+                        PAYMENT_STATUS_META[activeBooking.payment.status].tone
+                      }
+                    >
+                      {PAYMENT_STATUS_META[activeBooking.payment.status].label}
+                    </Badge>
+                  </div>
+                  <h2 className="font-serif text-2xl font-medium text-charcoal">
+                    {activeBooking.tourTitle}
+                  </h2>
+                  <p className="text-sm text-slate">
+                    {activeBooking.variantTitle} ·{" "}
+                    {activeBooking.tourType === "private"
+                      ? "Private Tier"
+                      : "Shared Group"}
+                  </p>
+                </div>
+
+                <Link
+                  href={`/booking/confirmation/${encodeURIComponent(activeBooking.reference)}`}
+                  data-testid="open-voucher-link"
+                  className={buttonVariants({
+                    variant: "primary",
+                    size: "md",
+                    className: "shrink-0",
+                  })}
+                >
+                  <Printer className="h-4 w-4" strokeWidth={1.75} />
+                  Open & Print Voucher
+                </Link>
+              </div>
+
+              {actionMessage && (
+                <div
+                  role="status"
+                  className={cn(
+                    "rounded-[3px] border p-3.5 text-xs flex items-start gap-2",
+                    actionMessage.type === "success"
+                      ? "border-olive/40 bg-olive/10 text-charcoal"
+                      : "border-terracotta/50 bg-terracotta/10 text-terracotta-hover",
+                  )}
+                >
+                  {actionMessage.type === "success" ? (
+                    <CheckCircle2
+                      className="h-4 w-4 text-olive shrink-0 mt-0.5"
+                      strokeWidth={1.75}
+                    />
+                  ) : (
+                    <AlertCircle
+                      className="h-4 w-4 shrink-0 mt-0.5"
+                      strokeWidth={1.75}
+                    />
+                  )}
+                  <span>{actionMessage.text}</span>
+                </div>
+              )}
+
+              {/* Details Grid */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-[3px] border border-sand bg-linen/45 p-4 space-y-2.5 text-xs">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
+                    Schedule & Pickup
+                  </p>
+                  <dl className="space-y-1.5">
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-slate inline-flex items-center gap-1">
+                        <Calendar className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+                        Date
+                      </dt>
+                      <dd className="font-mono font-semibold text-charcoal">
+                        {formatDisplayDate(activeBooking.date)}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-slate inline-flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+                        Time
+                      </dt>
+                      <dd className="font-mono text-charcoal">
+                        {activeBooking.departureTime} –{" "}
+                        {activeBooking.returnTime}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-slate inline-flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+                        Departure City
+                      </dt>
+                      <dd className="font-medium text-charcoal">
+                        {getDepartureHubMeta(activeBooking.departureCitySlug)
+                          ?.name ?? activeBooking.departureCitySlug}
+                      </dd>
+                    </div>
+                    {activePickup && (
+                      <div className="flex justify-between gap-2">
+                        <dt className="text-slate">Pickup Zone</dt>
+                        <dd className="text-charcoal text-right">
+                          {activePickup.name} ({activePickup.pickupWindow})
+                        </dd>
+                      </div>
+                    )}
+                    <div className="flex justify-between gap-2 border-t border-sand/70 pt-1.5">
+                      <dt className="text-slate">Hotel / Address</dt>
+                      <dd className="font-medium text-charcoal text-right">
+                        {activeBooking.pickupHotel}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="rounded-[3px] border border-sand bg-linen/45 p-4 space-y-2.5 text-xs">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
+                    Traveller & Payment
+                  </p>
+                  <dl className="space-y-1.5">
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-slate inline-flex items-center gap-1">
+                        <Users className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+                        Lead Traveller
+                      </dt>
+                      <dd className="font-medium text-charcoal text-right">
+                        {activeBooking.leadTraveller.firstName}{" "}
+                        {activeBooking.leadTraveller.lastName}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-slate">Party</dt>
+                      <dd className="text-charcoal">
+                        {activeBooking.adults} Adult
+                        {activeBooking.adults > 1 ? "s" : ""}
+                        {activeBooking.children > 0
+                          ? `, ${activeBooking.children} Child${
+                              activeBooking.children > 1 ? "ren" : ""
+                            }`
+                          : ""}
+                        {activeBooking.infants > 0
+                          ? `, ${activeBooking.infants} Infant${
+                              activeBooking.infants > 1 ? "s" : ""
+                            }`
+                          : ""}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-slate">Payment Mode</dt>
+                      <dd className="text-charcoal text-right">
+                        {activeBooking.payment.mode === "deposit"
+                          ? `Deposit (${activeBooking.payment.depositPercentage}%)`
+                          : PAYMENT_MODE_LABELS[activeBooking.payment.mode]}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-2 border-t border-sand/70 pt-1.5">
+                      <dt className="text-slate">Total / Paid Now</dt>
+                      <dd className="font-mono font-semibold text-charcoal">
+                        {activeBooking.pricingSummary.isOnRequest
+                          ? "On request"
+                          : `${formatPrice(
+                              activeBooking.pricingSummary.total,
+                              activeBooking.pricingSummary.currency,
+                            )} (${formatPrice(
+                              activeBooking.payment.amountDueNow,
+                              activeBooking.payment.currency,
+                            )} paid)`}
+                      </dd>
+                    </div>
+                    {!activeBooking.pricingSummary.isOnRequest && (
+                      <div className="flex justify-between gap-2">
+                        <dt className="text-slate">Remaining Balance</dt>
+                        <dd className="font-mono text-charcoal">
+                          {formatPrice(
+                            activeBooking.payment.amountRemaining,
+                            activeBooking.payment.currency,
+                          )}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </div>
+              </div>
+
+              {/* Simulated Status Actions */}
+              <div className="rounded-[3px] border border-sand bg-linen/50 p-4 sm:p-5 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-charcoal">
+                    Simulated Management Actions
+                  </h3>
+                  {activeTour && (
+                    <Link
+                      href={`/tours/${activeTour.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-mediterranean hover:text-terracotta"
+                    >
+                      View Tour Page
+                      <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
+                    </Link>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {/* Reschedule Date */}
+                  <form
+                    onSubmit={handleRescheduleSubmit}
+                    className="rounded-[3px] border border-sand bg-ivory p-3.5 space-y-2.5"
+                  >
+                    <label
+                      htmlFor="reschedule-date-input"
+                      className="block text-xs font-semibold text-charcoal"
+                    >
+                      Demo Reschedule Date
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        id="reschedule-date-input"
+                        type="date"
+                        value={rescheduleDate}
+                        onChange={(e) => setRescheduleDate(e.target.value)}
+                        className="flex-1 min-w-0 rounded-[3px] border border-sand bg-linen/40 px-2.5 py-1.5 font-mono text-xs text-charcoal"
+                      />
+                      <Button
+                        type="submit"
+                        variant="outline"
+                        size="sm"
+                        disabled={!rescheduleDate}
+                      >
+                        <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        Update
+                      </Button>
+                    </div>
+                    {suggestedDates.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {suggestedDates.slice(0, 3).map((d) => (
+                          <button
+                            key={d}
+                            type="button"
+                            onClick={() => setRescheduleDate(d)}
+                            className="rounded-[2px] border border-sand bg-linen px-1.5 py-0.5 font-mono text-[10px] text-charcoal hover:border-terracotta cursor-pointer"
+                          >
+                            {d}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </form>
+
+                  {/* Demo Cancellation */}
+                  <div className="rounded-[3px] border border-sand bg-ivory p-3.5 flex flex-col justify-between gap-2.5">
+                    <div>
+                      <p className="text-xs font-semibold text-charcoal">
+                        Demo Cancellation Request
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate">
+                        Simulates cancelling this reservation locally in your
+                        browser.
+                      </p>
+                    </div>
+                    {activeBooking.status === "cancelled" ? (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-terracotta-hover">
+                        <XCircle className="h-4 w-4" strokeWidth={1.75} />
+                        Already cancelled in demo session
+                      </span>
+                    ) : confirmingCancel ? (
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          data-testid="confirm-cancel-booking-btn"
+                          onClick={handleConfirmCancel}
+                        >
+                          Confirm Cancellation
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setConfirmingCancel(false)}
+                        >
+                          Keep Booking
+                        </Button>
+                      </div>
+                    ) : (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        data-testid="cancel-booking-btn"
+                        onClick={() => setConfirmingCancel(true)}
+                      >
+                        Request Demo Cancellation
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <p className="flex items-start gap-2 border-t border-sand pt-4 text-xs text-slate">
+                <ShieldCheck
+                  className="h-4 w-4 text-olive shrink-0 mt-0.5"
+                  strokeWidth={1.75}
+                />
+                <span>{brandConfig.demoDisclaimer}</span>
+              </p>
+            </section>
+          ) : (
+            <EmptyState
+              title="Select or search a reservation"
+              description="Enter a booking reference above or click one of the pre-seeded demo bookings (or any booking created in this session) to inspect its voucher and status."
+              actionLabel="Load TNY-2026-MON01"
+              onAction={() => selectBooking("TNY-2026-MON01")}
+              secondaryAction={
+                <Link
+                  href="/checkout"
+                  className={buttonVariants({ variant: "outline", size: "md" })}
+                >
+                  Start New Demo Checkout
+                </Link>
+              }
+            />
+          )}
+        </div>
+
+        {/* Right: Session Bookings List */}
+        <aside className="lg:col-span-4 space-y-5">
+          <div className="rounded-[4px] border border-sand bg-linen/60 p-5 space-y-4">
+            <div className="border-b border-sand pb-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
+                Your Browser Session
+              </p>
+              <h2 className="mt-1 font-serif text-xl font-medium text-charcoal">
+                Created Bookings ({sessionBookings.length})
+              </h2>
+            </div>
+
+            {sessionBookings.length === 0 ? (
+              <div className="space-y-3 text-xs text-slate">
+                <p className="leading-relaxed">
+                  No new reservations have been created in this browser session
+                  yet. Complete a simulated booking in Checkout to see it listed
+                  here.
+                </p>
+                <Link
+                  href="/checkout"
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "sm",
+                    className: "w-full",
+                  })}
+                >
+                  Open Checkout
+                </Link>
+              </div>
+            ) : (
+              <ul className="space-y-2.5" data-testid="session-bookings-list">
+                {sessionBookings.map((booking) => {
+                  const selected =
+                    activeBooking?.reference === booking.reference;
+                  return (
+                    <li key={booking.id}>
+                      <button
+                        type="button"
+                        onClick={() => selectBooking(booking.reference)}
+                        className={cn(
+                          "w-full rounded-[3px] border p-3 text-left transition-colors cursor-pointer",
+                          selected
+                            ? "border-terracotta bg-ivory"
+                            : "border-sand bg-ivory/80 hover:border-mediterranean",
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs font-semibold text-terracotta-hover">
+                            {booking.reference}
+                          </span>
+                          <Badge tone={BOOKING_STATUS_META[booking.status].tone}>
+                            {BOOKING_STATUS_META[booking.status].label}
+                          </Badge>
+                        </div>
+                        <p className="mt-1 text-xs font-medium text-charcoal line-clamp-1">
+                          {booking.tourTitle}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[11px] text-slate">
+                          {booking.date} · {booking.leadTraveller.firstName}{" "}
+                          {booking.leadTraveller.lastName}
+                        </p>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,301 @@
+[
+  {
+    "id": "col-into-the-sahara",
+    "slug": "into-the-sahara",
+    "title": "Into the Sahara",
+    "subtitle": "Two-day desert crossings, troglodyte hills, and starlit dunes — zero multi-week marathons.",
+    "description": "Every desert itinerary in this collection keeps strictly to 2 days / 1 night from your coastal hotel, balancing Roman monuments, subterranean Berber villages, thermal oasis springs, and golden Grand Erg dunes.",
+    "idealFor": "First-time Sahara travellers & resort guests",
+    "recommendedHub": "monastir",
+    "durationBadge": "2-Day Package Collection",
+    "collectionKind": "package",
+    "heroImageId": "hero-sahara-dunes",
+    "featured": true,
+    "items": [
+      {
+        "tourSlug": "two-day-sahara-express",
+        "recommendedDay": 1,
+        "editorialNote": "Our signature all-round 2-day route via El Jem, Matmata, Douz, Chott El Jerid, and Chebika."
+      },
+      {
+        "tourSlug": "two-day-ksar-ghilane-matmata",
+        "recommendedDay": 1,
+        "editorialNote": "Deep desert thermal oasis swim and Tataouine granaries for dune lovers."
+      },
+      {
+        "tourSlug": "two-day-star-wars-desert-oases",
+        "recommendedDay": 1,
+        "editorialNote": "Tozeur palm groves, Mos Espa film set, and Atlas canyon waterfalls."
+      },
+      {
+        "tourSlug": "two-day-private-desert-camp-starlight",
+        "recommendedDay": 1,
+        "editorialNote": "Private-only 4x4 stargazing camp quoted to order."
+      }
+    ]
+  },
+  {
+    "id": "col-mediterranean-escapes",
+    "slug": "mediterranean-escapes",
+    "title": "Mediterranean Escapes",
+    "subtitle": "Protected turtle islands, wooden schooners, and unhurried days under coastal sail.",
+    "description": "An editorial curation of Tunisia's clearest coastal anchorages — from Monastir Cap Marina out to the twin Kuriat nature sanctuary and traditional Mahdia fishing reefs.",
+    "idealFor": "Sea lovers, snorkelers & sun-seekers",
+    "recommendedHub": "monastir",
+    "durationBadge": "Editorial · Half & Full Day",
+    "collectionKind": "editorial",
+    "heroImageId": "kuriat-islands-beach",
+    "featured": true,
+    "items": [
+      {
+        "tourSlug": "kuriat-islands-sea-escape",
+        "editorialNote": "Full-day yacht sail to Grande and Petite Kuriat marine reserve."
+      },
+      {
+        "tourSlug": "private-mediterranean-yacht-charter",
+        "editorialNote": "Exclusive whole-boat charter for up to 7 guests at one flat rate."
+      },
+      {
+        "tourSlug": "mediterranean-catamaran-sailing",
+        "editorialNote": "Crisp 2.5-hour wind-powered sail with bow nets and dolphin watch."
+      },
+      {
+        "tourSlug": "mahdia-traditional-fishing-cove-swim",
+        "editorialNote": "Morning reef fishing with local skippers and harbour catch lunch."
+      }
+    ]
+  },
+  {
+    "id": "col-through-the-centuries",
+    "slug": "through-the-centuries",
+    "title": "Through the Centuries",
+    "subtitle": "Punic harbours, Roman colosseums, Aghlabid mosques, and Fatimid fortresses.",
+    "description": "Explore three thousand years of North African stone architecture in depth — curated to pair Tunisia's headline UNESCO sites with quieter regional treasures like Dougga, Testour, and Mahdia.",
+    "idealFor": "History enthusiasts & slow travellers",
+    "recommendedHub": "tunis",
+    "durationBadge": "Editorial · Cultural Dossiers",
+    "collectionKind": "editorial",
+    "heroImageId": "hero-el-jem",
+    "featured": true,
+    "items": [
+      {
+        "tourSlug": "el-jem-kairouan-monastir-heritage",
+        "editorialNote": "The essential Sahel trilogy linking Kairouan, El Jem, and Monastir."
+      },
+      {
+        "tourSlug": "tunis-medina-carthage-sidi-bou-said",
+        "editorialNote": "Capital medina, Carthage ruins, Sidi Bou Saïd, and optional Bardo mosaics."
+      },
+      {
+        "tourSlug": "dougga-testour-heritage-day",
+        "editorialNote": "Hillside Roman city of Dougga paired with Andalusian Testour."
+      },
+      {
+        "tourSlug": "el-jem-roman-amphitheatre-half-day",
+        "editorialNote": "Focused morning dive into El Jem's Colosseum and Villa Museum."
+      }
+    ]
+  },
+  {
+    "id": "col-authentic-tunisia",
+    "slug": "authentic-tunisia",
+    "title": "Authentic Tunisia",
+    "subtitle": "Working fishing harbours, clay-oven bread, silk weavers, and hilltop Amazigh hamlets.",
+    "description": "Step past souvenir corridors into everyday Tunisian craft: Nabeul's ceramic kilns, Mahdia's hand-loom medina, Takrouna's mountain terrace, and warm tabouna bread under Sahel olive trees.",
+    "idealFor": "Culture-first & culinary explorers",
+    "recommendedHub": "mahdia",
+    "durationBadge": "Editorial · Local Craft",
+    "collectionKind": "editorial",
+    "heroImageId": "mahdia-skifa-el-kahla",
+    "featured": false,
+    "items": [
+      {
+        "tourSlug": "mahdia-fatimid-medina-cape-africa",
+        "editorialNote": "Fatimid peninsula heritage and quiet blue-and-white artisans."
+      },
+      {
+        "tourSlug": "cap-bon-punic-coast-nabeul-kelibia",
+        "editorialNote": "Nabeul pottery ateliers, Kerkouane Punic coast, and Kelibia Fort."
+      },
+      {
+        "tourSlug": "zaghouan-zriba-el-oulia-mountain-hike",
+        "editorialNote": "Abandoned Berber ridge villages and Roman mountain springs."
+      },
+      {
+        "tourSlug": "camel-caravan-sunset-experience",
+        "editorialNote": "Late-afternoon olive grove caravan with warm tabouna bread tasting."
+      }
+    ]
+  },
+  {
+    "id": "col-family-adventures",
+    "slug": "family-adventures",
+    "title": "Family Adventures",
+    "subtitle": "Pushchair-friendly wildlife walkways, calm-bay snorkeling, and relaxed half-day pacing.",
+    "description": "Designed around real family energy — short morning or late-afternoon departures, free infant/toddler rules under age 3, and gentle hands-on experiences everyone enjoys together.",
+    "idealFor": "Families with children ages 3–15",
+    "recommendedHub": "monastir",
+    "durationBadge": "Package · Half-Day Pace",
+    "collectionKind": "package",
+    "heroImageId": "friguia-park-giraffes",
+    "featured": true,
+    "items": [
+      {
+        "tourSlug": "friguia-animal-park-family-safari",
+        "recommendedDay": 1,
+        "editorialNote": "Morning boardwalk wildlife safari with free under-3 entry."
+      },
+      {
+        "tourSlug": "family-pirate-ship-calm-water-snorkeling",
+        "recommendedDay": 2,
+        "editorialNote": "Calm shallow-bay wooden boat cruise with child float aids."
+      },
+      {
+        "tourSlug": "camel-caravan-sunset-experience",
+        "recommendedDay": 3,
+        "editorialNote": "Late-afternoon caravan where children under 10 ride with a parent."
+      },
+      {
+        "tourSlug": "el-jem-roman-amphitheatre-half-day",
+        "recommendedDay": 4,
+        "editorialNote": "Underground gladiator tunnels that captivate older kids before lunch."
+      }
+    ]
+  },
+  {
+    "id": "col-adventure-seekers",
+    "slug": "adventure-seekers",
+    "title": "Adventure Seekers",
+    "subtitle": "Quad tracks, coastal gallops, limestone ridge hikes, and offshore reef fishing.",
+    "description": "An editorial roundup of Tunaya's active half-day and full-day routes — built to get you off asphalt roads and onto sandy olive trails, mountain footpaths, and open water.",
+    "idealFor": "Active travellers & outdoor explorers",
+    "recommendedHub": "port-el-kantaoui",
+    "durationBadge": "Editorial · Active Pace",
+    "collectionKind": "editorial",
+    "heroImageId": "activity-quad-safari",
+    "featured": false,
+    "items": [
+      {
+        "tourSlug": "sahel-olive-groves-quad-safari",
+        "editorialNote": "2-hour Single or Double automatic quad loop through Chott Mariem."
+      },
+      {
+        "tourSlug": "zaghouan-zriba-el-oulia-mountain-hike",
+        "editorialNote": "4 km mountain ridge trek beneath Djebel Zaghouan."
+      },
+      {
+        "tourSlug": "coastal-horseback-riding",
+        "editorialNote": "Barb and Arabian horses along pine tracks and empty beach sand."
+      },
+      {
+        "tourSlug": "quad-camel-coastal-hergla-combo",
+        "editorialNote": "All-in active morning mixing quad, camel, marina, and Hergla cliffs."
+      }
+    ]
+  },
+  {
+    "id": "col-private-experiences",
+    "slug": "private-experiences",
+    "title": "Private Experiences",
+    "subtitle": "Fixed-rate private yachts, dedicated cars, and bespoke Sahara camps on your own clock.",
+    "description": "Travel without group buses or rigid photo stops. Every itinerary in this package collection offers dedicated private vehicles, whole-boat charters priced per group, or custom-quoted 4x4 expeditions.",
+    "idealFor": "Couples, small groups & bespoke travellers",
+    "recommendedHub": "monastir",
+    "durationBadge": "Package · Private Fleet",
+    "collectionKind": "package",
+    "heroImageId": "activity-private-yacht",
+    "featured": true,
+    "items": [
+      {
+        "tourSlug": "private-mediterranean-yacht-charter",
+        "recommendedDay": 1,
+        "editorialNote": "Whole boat to Kuriat Islands up to 7 guests at one flat rate."
+      },
+      {
+        "tourSlug": "tunis-medina-carthage-sidi-bou-said",
+        "recommendedDay": 2,
+        "editorialNote": "Private car & licensed guide for Tunis, Carthage, and Sidi Bou Saïd."
+      },
+      {
+        "tourSlug": "sahel-tricity-monastir-sousse-kantaoui",
+        "recommendedDay": 3,
+        "editorialNote": "Private coastal loop at €90–€120 per vehicle."
+      },
+      {
+        "tourSlug": "two-day-private-desert-camp-starlight",
+        "recommendedDay": 4,
+        "editorialNote": "Custom-quoted 2-day Land Cruiser & boutique starlight desert camp."
+      }
+    ]
+  },
+  {
+    "id": "col-best-of-monastir",
+    "slug": "best-of-monastir",
+    "title": "Best of Monastir",
+    "subtitle": "Four signature departures showcasing why Monastir is Tunaya's richest Sahel base.",
+    "description": "A ready-to-book four-part Monastir holiday framework: explore the Ribat on foot, sail straight from Cap Marina to the Kuriat Islands, head inland to El Jem and Kairouan, and escape overnight to the Sahara.",
+    "idealFor": "Guests staying in Monastir & Skanes",
+    "recommendedHub": "monastir",
+    "durationBadge": "Package · 4-Excursion Plan",
+    "collectionKind": "package",
+    "heroImageId": "hero-monastir-ribat",
+    "featured": true,
+    "items": [
+      {
+        "tourSlug": "monastir-ribat-medina-half-day",
+        "recommendedDay": 1,
+        "editorialNote": "Start right in town with the Ribat tower, Medina, and Mausoleum."
+      },
+      {
+        "tourSlug": "kuriat-islands-sea-escape",
+        "recommendedDay": 2,
+        "editorialNote": "Sail directly out of Monastir Cap Marina to the Kuriat turtle reserve."
+      },
+      {
+        "tourSlug": "el-jem-kairouan-monastir-heritage",
+        "recommendedDay": 3,
+        "editorialNote": "Full-day UNESCO heritage loop into Kairouan and El Jem."
+      },
+      {
+        "tourSlug": "two-day-sahara-express",
+        "recommendedDay": 5,
+        "editorialNote": "Cap your week with our flagship 2-day / 1-night Sahara expedition."
+      }
+    ]
+  },
+  {
+    "id": "col-tunisia-essentials",
+    "slug": "tunisia-essentials",
+    "title": "Tunisia Essentials",
+    "subtitle": "The balanced first-timer blueprint covering Roman stone, blue-and-white cliffs, turquoise islands, and two desert days.",
+    "description": "Built for a classic 7-night coastal holiday, this curated package sequence pairs Tunisia's four defining landscapes — without cramming, without overnight coach marathons, and with full Monastir and Sahel hub pickup.",
+    "idealFor": "First-time visitors to Tunisia",
+    "recommendedHub": "monastir",
+    "durationBadge": "Package · 4-Part Classic",
+    "collectionKind": "package",
+    "heroImageId": "hero-sidi-bou-said",
+    "featured": true,
+    "items": [
+      {
+        "tourSlug": "el-jem-kairouan-monastir-heritage",
+        "recommendedDay": 1,
+        "editorialNote": "Essential central Tunisia: El Jem Colosseum and Kairouan Great Mosque."
+      },
+      {
+        "tourSlug": "tunis-medina-carthage-sidi-bou-said",
+        "recommendedDay": 2,
+        "editorialNote": "Northern capital souks, Carthage ruins, and Sidi Bou Saïd cliffs."
+      },
+      {
+        "tourSlug": "kuriat-islands-sea-escape",
+        "recommendedDay": 4,
+        "editorialNote": "Restful day at sea swimming and snorkeling off the Kuriat Islands."
+      },
+      {
+        "tourSlug": "two-day-sahara-express",
+        "recommendedDay": 5,
+        "editorialNote": "2-day desert overnight through Matmata, Douz dunes, and Chebika."
+      }
+    ]
+  }
+]

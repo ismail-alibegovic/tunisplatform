@@ -1,0 +1,691 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  ArrowRight,
+  Clock,
+  Compass,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
+import { DestinationMap } from "@/components/destinations/DestinationMap";
+import type { DestinationMapMarker } from "@/components/destinations/DestinationMapInner";
+import { DestinationToursExplorer } from "@/components/destinations/DestinationToursExplorer";
+import { SetActiveHubButton } from "@/components/destinations/SetActiveHubButton";
+import { TourCard } from "@/components/tours/TourCard";
+import { Accordion } from "@/components/ui/Accordion";
+import { Badge } from "@/components/ui/Badge";
+import { buttonVariants } from "@/components/ui/Button";
+import { brandConfig } from "@/config/brand";
+import { DEPARTURE_HUBS } from "@/config/navigation";
+import {
+  getDestinationDossierBySlug,
+  getDestinationDossiers,
+  getMediaManifest,
+  getServerCatalogService,
+} from "@/lib/data";
+import type { DepartureHubSlug } from "@/types/domain";
+
+const ATTRACTION_COORDINATES: Record<string, [number, number]> = {
+  "Ribat of Monastir": [35.7763, 10.8331],
+  "Habib Bourguiba Mausoleum": [35.7779, 10.8295],
+  "Kuriat Islands Marine Reserve": [35.7995, 11.0338],
+  "El Jem Roman Amphitheatre": [35.2964, 10.7069],
+  "Medina of Tunis & Al-Zaytuna Mosque": [36.7972, 10.1712],
+  "Bardo National Museum": [36.8094, 10.1344],
+  "Carthage & Sidi Bou Saïd": [36.8531, 10.3233],
+  "Kasbah & Medina of Hammamet": [36.3941, 10.6131],
+  "Friguia Wildlife Park": [36.1972, 10.4222],
+  "Nabeul Pottery & Cap Bon Coast": [36.4561, 10.7376],
+  "Skifa El Kahla & Fatimid Medina": [35.5036, 11.0694],
+  "Cape Africa Lighthouse & Marine Cemetery": [35.5067, 11.0806],
+  "Medina & Ribat of Sousse": [35.8276, 10.6388],
+  "Sousse Archaeological Museum": [35.8229, 10.6352],
+  "Port El Kantaoui Harbour": [35.8931, 10.5942],
+  "Port El Kantaoui Yacht Harbour": [35.8931, 10.5942],
+  "Chott Mariem Olive Trails": [35.9325, 10.5586],
+  "Hergla Cliffside Village": [36.0303, 10.5089],
+};
+
+const MONASTIR_LOGISTICS_ROWS = [
+  {
+    destination: "Skanes Resort Strip & Airport",
+    distance: "6–10 km",
+    driveTime: "10–15 min",
+    note: "Direct lobby pickup for all Monastir departures",
+  },
+  {
+    destination: "Monastir Cap Marina & Ribat",
+    distance: "City seafront",
+    driveTime: "5 min",
+    note: "Direct boarding quay for Kuriat Islands boats",
+  },
+  {
+    destination: "Sousse UNESCO Medina",
+    distance: "22 km north",
+    driveTime: "~30 min",
+    note: "Easy morning or half-day coastal link",
+  },
+  {
+    destination: "El Jem Roman Amphitheatre",
+    distance: "58 km south",
+    driveTime: "~55 min",
+    note: "Fastest Sahel inland highway link",
+  },
+  {
+    destination: "Kairouan Great Mosque",
+    distance: "70 km west",
+    driveTime: "~65 min",
+    note: "Combined smoothly with El Jem in one day",
+  },
+  {
+    destination: "Douz & Sahara Dunes (2-Day)",
+    distance: "390 km south",
+    driveTime: "~5h via El Jem & Matmata",
+    note: "Saves 60–90 min vs northern hubs",
+  },
+];
+
+export async function generateStaticParams() {
+  return DEPARTURE_HUBS.map((hub) => ({ slug: hub.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const dossier = await getDestinationDossierBySlug(slug);
+
+  if (!dossier) {
+    return {
+      title: "Destination Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return {
+    title: `Excursions from ${dossier.name} — ${dossier.region}`,
+    description: dossier.description,
+    robots: { index: false, follow: false },
+    openGraph: {
+      title: `Excursions from ${dossier.name} | ${brandConfig.name}`,
+      description: dossier.description,
+      images: dossier.heroImagePath ? [dossier.heroImagePath] : undefined,
+    },
+  };
+}
+
+export default async function DestinationDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const [dossier, allDossiers, catalog, mediaManifest] = await Promise.all([
+    getDestinationDossierBySlug(slug),
+    getDestinationDossiers(),
+    getServerCatalogService(),
+    getMediaManifest(),
+  ]);
+
+  if (!dossier) {
+    notFound();
+  }
+
+  const cityTours = catalog.getToursByDepartureCity(
+    dossier.slug as DepartureHubSlug,
+  );
+  const recommendedTours = cityTours.filter((t) => t.featured).slice(0, 3);
+  const galleryImages = dossier.galleryImageIds
+    .map((id) => mediaManifest.find((m) => m.id === id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  const isMonastir = dossier.slug === "monastir";
+
+  const mapMarkers: DestinationMapMarker[] = [
+    {
+      id: `hub-${dossier.slug}`,
+      label: `${dossier.name} Departure Hub`,
+      subtitle: dossier.region,
+      kind: "hub",
+      coordinates: dossier.coordinates,
+    },
+    ...dossier.pickupZones
+      .filter((z) => Array.isArray(z.coordinates))
+      .map((zone) => ({
+        id: `pickup-${zone.id}`,
+        label: zone.name,
+        subtitle: `${zone.zone} · Pickup ${zone.pickupWindow}`,
+        kind: "pickup" as const,
+        coordinates: zone.coordinates as [number, number],
+      })),
+    ...dossier.nearbyAttractions
+      .filter((a) => Boolean(ATTRACTION_COORDINATES[a.name]))
+      .map((attraction, idx) => ({
+        id: `attr-${idx}`,
+        label: attraction.name,
+        subtitle: `${attraction.distanceLabel} — ${attraction.summary}`,
+        kind: "attraction" as const,
+        coordinates: ATTRACTION_COORDINATES[attraction.name],
+      })),
+  ];
+
+  const introParagraphs = dossier.editorialIntro
+    .split("\n\n")
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const otherHubs = allDossiers.filter((d) => d.slug !== dossier.slug);
+
+  return (
+    <div className="bg-ivory">
+      {/* Breadcrumb & Hero */}
+      <section className="border-b border-sand bg-linen/50">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs text-slate"
+          >
+            <Link href="/" className="hover:text-terracotta">
+              Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/destinations" className="hover:text-terracotta">
+              Destinations
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="font-medium text-charcoal">{dossier.name}</span>
+          </nav>
+
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone={isMonastir ? "terracotta" : "mediterranean"}>
+                  {dossier.region}
+                </Badge>
+                {isMonastir && (
+                  <Badge tone="olive">Flagship Primary Hub</Badge>
+                )}
+              </div>
+
+              <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal">
+                Excursions from {dossier.name}
+              </h1>
+
+              <p className="text-base text-charcoal/85 leading-relaxed">
+                {dossier.description}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <SetActiveHubButton
+                  citySlug={dossier.slug}
+                  cityName={dossier.name}
+                  variant="primary"
+                  size="md"
+                />
+                <Link
+                  href={`/build-your-trip?city=${dossier.slug}`}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "md",
+                  })}
+                >
+                  <Compass className="h-4 w-4" strokeWidth={1.75} />
+                  <span>Build Custom Trip</span>
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 border-t border-sand pt-4">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                    Departures
+                  </p>
+                  <p className="mt-1 font-serif text-2xl font-semibold text-charcoal">
+                    {cityTours.length}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                    Pickup Zones
+                  </p>
+                  <p className="mt-1 font-serif text-2xl font-semibold text-charcoal">
+                    {dossier.pickupZones.length}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                    Coordinates
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-charcoal pt-1.5">
+                    {dossier.coordinates[0].toFixed(2)}°N,{" "}
+                    {dossier.coordinates[1].toFixed(2)}°E
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-sand bg-linen">
+                {dossier.heroImagePath && (
+                  <Image
+                    src={dossier.heroImagePath}
+                    alt={`${dossier.name} — ${dossier.region}`}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover"
+                  />
+                )}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/65 via-charcoal/20 to-transparent p-4 sm:p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ivory/90">
+                    {dossier.name} · {dossier.region}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Introduction & Monastir Visual Dossier */}
+      <section className="py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                Destination Dossier
+              </p>
+              <h2 className="font-serif text-3xl font-medium text-charcoal">
+                Why Depart from {dossier.name}
+              </h2>
+              <div className="space-y-4 text-base text-charcoal/85 leading-relaxed">
+                {introParagraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-[4px] border border-sand bg-linen/70 p-6 space-y-4">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck
+                    className="h-4 w-4 text-olive"
+                    strokeWidth={1.75}
+                  />
+                  <h3 className="font-serif text-xl font-medium text-charcoal">
+                    Pickup Coverage Summary
+                  </h3>
+                </div>
+                <p className="text-sm text-charcoal/85 leading-relaxed">
+                  {dossier.pickupNotes}
+                </p>
+                {isMonastir && (
+                  <div className="rounded-[3px] border border-sand bg-ivory p-3.5 text-xs text-slate leading-relaxed">
+                    <strong className="text-charcoal">
+                      Monastir Flagship Advantage:
+                    </strong>{" "}
+                    Direct Cap Marina quay boarding for Kuriat Islands boats
+                    plus central Sahel proximity to El Jem (55 min) and Kairouan
+                    (65 min).
+                  </div>
+                )}
+                <div className="border-t border-sand pt-4 flex flex-wrap gap-3">
+                  <a
+                    href="#pickup-zones"
+                    className="text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+                  >
+                    Inspect Pickup Zones ↓
+                  </a>
+                  <a
+                    href="#hub-map"
+                    className="text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+                  >
+                    View Interactive Map ↓
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Gallery Strip (especially deep 8-image strip for Monastir) */}
+          {galleryImages.length > 1 && (
+            <div className="mt-10">
+              <div className="mb-4 flex items-center justify-between">
+                <h3 className="font-serif text-xl font-medium text-charcoal">
+                  {isMonastir
+                    ? "Monastir Visual Archive — Ribat, Marina & Medina"
+                    : `${dossier.name} & Regional Highlights`}
+                </h3>
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                  {galleryImages.length} verified photographs
+                </span>
+              </div>
+              <div
+                className={
+                  isMonastir
+                    ? "grid grid-cols-2 gap-3 sm:grid-cols-4"
+                    : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+                }
+              >
+                {galleryImages.map((img) => (
+                  <figure
+                    key={img.id}
+                    className="overflow-hidden rounded-[4px] border border-sand bg-linen"
+                  >
+                    <div className="relative aspect-[4/3] w-full">
+                      <Image
+                        src={img.path}
+                        alt={img.alt}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 25vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="p-2.5 text-xs text-slate leading-snug">
+                      {img.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Monastir-exclusive Sahel Logistics & Reach Matrix */}
+          {isMonastir && (
+            <div className="mt-12 rounded-[4px] border border-sand bg-linen/60 p-6 sm:p-8">
+              <div className="max-w-2xl">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                  Flagship Hub Logistics
+                </p>
+                <h3 className="mt-1 font-serif text-2xl font-medium text-charcoal">
+                  Road &amp; Maritime Reach from Monastir
+                </h3>
+                <p className="mt-2 text-sm text-slate leading-relaxed">
+                  Approximate travel times illustrate why Monastir anchors{" "}
+                  {brandConfig.name}&apos;s widest weekly departure schedule.
+                </p>
+              </div>
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-sand font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                      <th className="py-2.5 pr-4">Destination / Corridor</th>
+                      <th className="py-2.5 pr-4">Distance</th>
+                      <th className="py-2.5 pr-4">Typical Transit</th>
+                      <th className="py-2.5">Operational Note</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-sand/70">
+                    {MONASTIR_LOGISTICS_ROWS.map((row) => (
+                      <tr key={row.destination}>
+                        <td className="py-3 pr-4 font-medium text-charcoal">
+                          {row.destination}
+                        </td>
+                        <td className="py-3 pr-4 font-mono text-xs text-slate">
+                          {row.distance}
+                        </td>
+                        <td className="py-3 pr-4 font-mono text-xs text-mediterranean">
+                          {row.driveTime}
+                        </td>
+                        <td className="py-3 text-xs text-slate">{row.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Interactive Excursions Explorer from This City */}
+      <section
+        id="excursions"
+        className="border-y border-sand bg-linen/45 py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                Live Hub Departures
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-medium text-charcoal">
+                Excursions Departing from {dossier.name}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-slate leading-relaxed">
+                All starting prices, pickup windows, and weekday availability
+                below are filtered specifically for departures from{" "}
+                {dossier.name}.
+              </p>
+            </div>
+            <Link
+              href={`/build-your-trip?city=${dossier.slug}`}
+              className={buttonVariants({ variant: "mediterranean", size: "sm" })}
+            >
+              Combine Multiple Tours →
+            </Link>
+          </div>
+
+          <DestinationToursExplorer
+            citySlug={dossier.slug}
+            cityName={dossier.name}
+            tours={cityTours}
+          />
+        </div>
+      </section>
+
+      {/* Recommended Experiences */}
+      {recommendedTours.length > 0 && (
+        <section className="py-12 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
+                  Curator Picks
+                </p>
+                <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                  Recommended Experiences from {dossier.name}
+                </h2>
+              </div>
+              <Link
+                href="/collections"
+                className="text-sm font-semibold text-mediterranean hover:text-terracotta"
+              >
+                Explore curated collections →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {recommendedTours.map((tour) => (
+                <TourCard
+                  key={tour.id}
+                  tour={tour}
+                  preferredCitySlug={dossier.slug}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Nearby Attractions & Interactive Leaflet Hub Map */}
+      <section
+        id="hub-map"
+        className="border-t border-sand bg-linen/50 py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                  Around {dossier.name}
+                </p>
+                <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                  Popular Nearby Attractions
+                </h2>
+              </div>
+
+              <div className="space-y-4">
+                {dossier.nearbyAttractions.map((attr) => (
+                  <div
+                    key={attr.name}
+                    className="rounded-[4px] border border-sand bg-ivory p-4"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-serif text-lg font-medium text-charcoal">
+                        {attr.name}
+                      </h3>
+                      <span className="font-mono text-[11px] text-mediterranean">
+                        {attr.distanceLabel}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm text-slate leading-relaxed">
+                      {attr.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
+                  Interactive Orientation
+                </p>
+                <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                  {dossier.name} Pickup Zones &amp; Landmarks Map
+                </h2>
+              </div>
+              <DestinationMap
+                center={dossier.coordinates}
+                zoom={11}
+                markers={mapMarkers}
+                heightClassName="h-[360px] sm:h-[440px]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Hotel Pickup Zone Guide */}
+      <section id="pickup-zones" className="border-t border-sand py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+              Logistics &amp; Boarding
+            </p>
+            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+              {dossier.name} Hotel Pickup Zone Guide
+            </h2>
+            <p className="mt-2 text-sm text-slate leading-relaxed">
+              {dossier.pickupNotes}
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {dossier.pickupZones.map((zone) => (
+              <div
+                key={zone.id}
+                className="flex flex-col justify-between rounded-[4px] border border-sand bg-linen/60 p-5"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-mediterranean">
+                      <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      {zone.zone}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-serif text-xl font-medium text-charcoal">
+                    {zone.name}
+                  </h3>
+                  {zone.notes && (
+                    <p className="mt-2 text-sm text-slate leading-relaxed">
+                      {zone.notes}
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-sand pt-3 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-charcoal">
+                    <Clock
+                      className="h-3.5 w-3.5 text-terracotta"
+                      strokeWidth={1.75}
+                    />
+                    {zone.pickupWindow}
+                  </span>
+                  {zone.coordinates && (
+                    <span className="font-mono text-[11px] text-slate">
+                      {zone.coordinates[0].toFixed(3)},{" "}
+                      {zone.coordinates[1].toFixed(3)}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Destination FAQs & Other Hubs */}
+      <section className="border-t border-sand bg-linen/45 py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                Traveller Questions
+              </p>
+              <h2 className="mt-1 mb-6 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                {dossier.name} Departure FAQs
+              </h2>
+
+              <Accordion
+                items={dossier.faqs.map((faq, index) => ({
+                  id: `${dossier.slug}-faq-${index}`,
+                  meta: `0${index + 1}`,
+                  title: faq.question,
+                  content: <p>{faq.answer}</p>,
+                }))}
+                defaultOpenIds={[`${dossier.slug}-faq-0`]}
+              />
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-[4px] border border-sand bg-ivory p-6">
+                <h3 className="font-serif text-xl font-medium text-charcoal">
+                  Switch to Another Departure Hub
+                </h3>
+                <p className="mt-1.5 text-sm text-slate">
+                  Staying elsewhere on the coast? Explore schedules and pickup
+                  zones from our other five Tunisian hubs.
+                </p>
+                <ul className="mt-4 divide-y divide-sand border-y border-sand">
+                  {otherHubs.map((hub) => (
+                    <li key={hub.slug}>
+                      <Link
+                        href={`/destinations/${hub.slug}`}
+                        className="flex items-center justify-between py-3 text-sm transition-colors hover:text-terracotta"
+                      >
+                        <span>
+                          <span className="font-medium text-charcoal">
+                            {hub.name}
+                          </span>
+                          <span className="block text-xs text-slate">
+                            {hub.region}
+                          </span>
+                        </span>
+                        <ArrowRight className="h-4 w-4 text-slate" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

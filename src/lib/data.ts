@@ -1,0 +1,134 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { z } from "zod";
+import {
+  getServerCatalogService,
+  loadCatalogDatasetFromDisk,
+} from "@/lib/services/catalogServer";
+import {
+  CollectionSchema,
+  DepartureCitySchema,
+  type DepartureHubSlug,
+  PickupLocationSchema,
+} from "@/types/domain";
+
+export { getServerCatalogService, loadCatalogDatasetFromDisk };
+
+export const FaqItemSchema = z.object({
+  question: z.string().min(1),
+  answer: z.string().min(1),
+});
+export type FaqItem = z.infer<typeof FaqItemSchema>;
+
+export const NearbyAttractionSchema = z.object({
+  name: z.string().min(1),
+  distanceLabel: z.string().min(1),
+  summary: z.string().min(1),
+});
+export type NearbyAttraction = z.infer<typeof NearbyAttractionSchema>;
+
+export const DestinationDossierSchema = DepartureCitySchema.extend({
+  heroImagePath: z.string().min(1).optional(),
+  editorialIntro: z.string().min(1),
+  galleryImageIds: z.array(z.string().min(1)).default([]),
+  pickupZones: z.array(PickupLocationSchema).default([]),
+  nearbyAttractions: z.array(NearbyAttractionSchema).default([]),
+  faqs: z.array(FaqItemSchema).default([]),
+});
+export type DestinationDossier = z.infer<typeof DestinationDossierSchema>;
+
+export const MediaAssetSchema = z.object({
+  id: z.string().min(1),
+  path: z.string().min(1),
+  category: z.string().min(1),
+  subject: z.string().min(1),
+  alt: z.string().min(1),
+  caption: z.string().min(1),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  sourceUrl: z.string().min(1),
+  license: z.string().min(1),
+  author: z.string().min(1),
+});
+export type MediaAsset = z.infer<typeof MediaAssetSchema>;
+
+export const CollectionKindSchema = z.enum(["editorial", "package"]);
+export type CollectionKind = z.infer<typeof CollectionKindSchema>;
+
+export const ExtendedCollectionSchema = CollectionSchema.extend({
+  collectionKind: CollectionKindSchema.default("editorial"),
+});
+export type ExtendedCollection = z.infer<typeof ExtendedCollectionSchema>;
+
+const TourFaqRecordSchema = z.object({
+  slug: z.string().min(1),
+  faqs: z.array(FaqItemSchema).default([]),
+});
+
+async function readDataFile<T>(
+  fileName: string,
+  schema: z.ZodType<T>,
+): Promise<T> {
+  const filePath = path.join(process.cwd(), "data", fileName);
+  const raw = await readFile(filePath, "utf8");
+  return schema.parse(JSON.parse(raw) as unknown);
+}
+
+/**
+ * Load all verified local media entries from data/media-manifest.json.
+ */
+export async function getMediaManifest(): Promise<MediaAsset[]> {
+  return readDataFile("media-manifest.json", z.array(MediaAssetSchema));
+}
+
+/**
+ * Look up a single media asset by manifest ID.
+ */
+export async function getMediaAssetById(
+  id: string,
+): Promise<MediaAsset | undefined> {
+  const manifest = await getMediaManifest();
+  return manifest.find((item) => item.id === id);
+}
+
+/**
+ * Load rich destination dossiers (editorial copy, pickup zones, attractions, FAQs)
+ * from data/destinations.json.
+ */
+export async function getDestinationDossiers(): Promise<DestinationDossier[]> {
+  return readDataFile(
+    "destinations.json",
+    z.array(DestinationDossierSchema),
+  );
+}
+
+/**
+ * Load a single destination dossier by departure hub slug.
+ */
+export async function getDestinationDossierBySlug(
+  slug: DepartureHubSlug | string,
+): Promise<DestinationDossier | undefined> {
+  const dossiers = await getDestinationDossiers();
+  return dossiers.find((item) => item.slug === slug);
+}
+
+/**
+ * Load FAQs attached to a specific excursion slug in data/excursions.json.
+ */
+export async function getTourFaqs(slug: string): Promise<FaqItem[]> {
+  const records = await readDataFile(
+    "excursions.json",
+    z.array(TourFaqRecordSchema),
+  );
+  return records.find((item) => item.slug === slug)?.faqs ?? [];
+}
+
+/**
+ * Load all curated collections including editorial vs package classification.
+ */
+export async function getExtendedCollections(): Promise<ExtendedCollection[]> {
+  return readDataFile(
+    "collections.json",
+    z.array(ExtendedCollectionSchema),
+  );
+}

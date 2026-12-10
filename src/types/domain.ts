@@ -1,0 +1,418 @@
+import { z } from "zod";
+
+export const DEPARTURE_HUB_SLUGS = [
+  "monastir",
+  "tunis",
+  "hammamet",
+  "mahdia",
+  "sousse",
+  "port-el-kantaoui",
+] as const;
+
+export const DepartureHubSlugSchema = z.enum(DEPARTURE_HUB_SLUGS);
+export type DepartureHubSlug = z.infer<typeof DepartureHubSlugSchema>;
+
+export const EXPERIENCE_CATEGORY_SLUGS = [
+  "cultural-historical",
+  "sahara-desert",
+  "mediterranean-coastal",
+  "adventure-outdoor",
+  "family",
+] as const;
+
+export const ExperienceCategorySlugSchema = z.enum(EXPERIENCE_CATEGORY_SLUGS);
+export type ExperienceCategorySlug = z.infer<
+  typeof ExperienceCategorySlugSchema
+>;
+
+export const TourTypeSchema = z.enum(["group", "private"]);
+export type TourType = z.infer<typeof TourTypeSchema>;
+
+export const PricingBasisSchema = z.enum([
+  "per-person",
+  "per-group",
+  "per-vehicle",
+  "on-request",
+]);
+export type PricingBasis = z.infer<typeof PricingBasisSchema>;
+
+export const CurrencyCodeSchema = z.enum(["EUR", "PLN", "TND"]);
+export type CurrencyCode = z.infer<typeof CurrencyCodeSchema>;
+
+export const DayOfWeekSchema = z.union([
+  z.literal(0),
+  z.literal(1),
+  z.literal(2),
+  z.literal(3),
+  z.literal(4),
+  z.literal(5),
+  z.literal(6),
+]);
+export type DayOfWeek = z.infer<typeof DayOfWeekSchema>;
+
+export const CheckpointTypeSchema = z.enum([
+  "departure",
+  "transit",
+  "attraction",
+  "overnight",
+  "return",
+]);
+export type CheckpointType = z.infer<typeof CheckpointTypeSchema>;
+
+export const VerificationStatusSchema = z.enum([
+  "source-verified",
+  "inferred-demo",
+  "requires-client-confirmation",
+]);
+export type VerificationStatus = z.infer<typeof VerificationStatusSchema>;
+
+export const IsoDateStringSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format");
+
+export const TourImageSchema = z.object({
+  id: z.string().min(1),
+  src: z.string().min(1),
+  alt: z.string().min(1),
+  caption: z.string().optional(),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+  credit: z.string().optional(),
+  license: z.string().optional(),
+  isPrimary: z.boolean().optional(),
+});
+export type TourImage = z.infer<typeof TourImageSchema>;
+
+export const DepartureCitySchema = z.object({
+  slug: DepartureHubSlugSchema,
+  name: z.string().min(1),
+  region: z.string().min(1),
+  isPrimaryHub: z.boolean(),
+  coordinates: z.tuple([z.number(), z.number()]),
+  description: z.string().min(1),
+  heroImageId: z.string().optional(),
+  pickupNotes: z.string().optional(),
+});
+export type DepartureCity = z.infer<typeof DepartureCitySchema>;
+
+export const PickupLocationSchema = z.object({
+  id: z.string().min(1),
+  citySlug: DepartureHubSlugSchema,
+  name: z.string().min(1),
+  zone: z.string().min(1),
+  pickupWindow: z.string().min(1),
+  coordinates: z.tuple([z.number(), z.number()]).optional(),
+  notes: z.string().optional(),
+});
+export type PickupLocation = z.infer<typeof PickupLocationSchema>;
+
+export const TourScheduleSchema = z.object({
+  departureTime: z.string().min(1),
+  returnTime: z.string().min(1),
+  pickupWindowStart: z.string().optional(),
+  pickupWindowEnd: z.string().optional(),
+  durationHours: z.number().positive(),
+  durationDays: z.number().int().min(1).max(2).default(1),
+  overnightIncluded: z.boolean().default(false),
+  scheduleNote: z.string().optional(),
+});
+export type TourSchedule = z.infer<typeof TourScheduleSchema>;
+
+export const TourAvailabilitySchema = z.object({
+  availableDaysOfWeek: z.array(DayOfWeekSchema).min(1),
+  blackoutDates: z.array(IsoDateStringSchema).default([]),
+  seasonStart: IsoDateStringSchema.optional(),
+  seasonEnd: IsoDateStringSchema.optional(),
+  minAdvanceHours: z.number().int().min(0).default(12),
+  maxAdvanceDays: z.number().int().positive().default(365),
+  instantConfirmation: z.boolean().default(true),
+  availabilityNote: z.string().optional(),
+});
+export type TourAvailability = z.infer<typeof TourAvailabilitySchema>;
+
+export const TourPriceRuleSchema = z.object({
+  id: z.string().min(1),
+  basis: PricingBasisSchema,
+  currency: CurrencyCodeSchema.default("EUR"),
+  adultPrice: z.number().nonnegative().nullable().default(null),
+  childPrice: z.number().nonnegative().nullable().default(null),
+  flatPrice: z.number().nonnegative().nullable().default(null),
+  freeUnderAge: z.number().int().min(0).max(12).optional(),
+  childMaxAge: z.number().int().min(1).max(17).default(11),
+  minParticipants: z.number().int().min(1).default(1),
+  maxParticipants: z.number().int().min(1).default(50),
+  depositPercentage: z.number().min(0).max(100).default(30),
+  priceNote: z.string().optional(),
+});
+export type TourPriceRule = z.infer<typeof TourPriceRuleSchema>;
+
+export const TourVariantSchema = z.object({
+  id: z.string().min(1),
+  tourType: TourTypeSchema,
+  title: z.string().min(1),
+  description: z.string().min(1),
+  vehicleLabel: z.string().optional(),
+  languages: z.array(z.string()).min(1),
+  priceRule: TourPriceRuleSchema,
+});
+export type TourVariant = z.infer<typeof TourVariantSchema>;
+
+export const TourDepartureOptionSchema = z.object({
+  citySlug: DepartureHubSlugSchema,
+  cityName: z.string().min(1),
+  isAvailable: z.boolean().default(true),
+  schedule: TourScheduleSchema,
+  availability: TourAvailabilitySchema,
+  pickupLocationIds: z.array(z.string()).default([]),
+  variants: z.array(TourVariantSchema).min(1),
+  transferNote: z.string().optional(),
+});
+export type TourDepartureOption = z.infer<typeof TourDepartureOptionSchema>;
+
+export const TourCheckpointSchema = z.object({
+  id: z.string().min(1),
+  order: z.number().int().min(1),
+  day: z.number().int().min(1).max(2),
+  type: CheckpointTypeSchema,
+  title: z.string().min(1),
+  locationName: z.string().min(1),
+  coordinates: z.tuple([z.number(), z.number()]),
+  illustrativeTime: z.string().min(1),
+  durationMinutes: z.number().int().min(0),
+  imageId: z.string().optional(),
+  summary: z.string().min(1),
+  expandableNotes: z.string().optional(),
+});
+export type TourCheckpoint = z.infer<typeof TourCheckpointSchema>;
+
+export const OptionalExtraSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().min(1),
+  pricingBasis: z.enum(["per-person", "per-booking"]),
+  price: z.number().nonnegative(),
+  currency: CurrencyCodeSchema.default("EUR"),
+  maxQuantity: z.number().int().positive().optional(),
+});
+export type OptionalExtra = z.infer<typeof OptionalExtraSchema>;
+
+export const TourSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  category: ExperienceCategorySlugSchema,
+  secondaryCategories: z.array(ExperienceCategorySlugSchema).default([]),
+  destinationRegion: z.string().min(1),
+  featured: z.boolean().default(false),
+  featuredPriority: z.number().int().optional(),
+  primaryDepartureCity: DepartureHubSlugSchema,
+  departureCitySlugs: z.array(DepartureHubSlugSchema).min(1),
+  departureOptions: z.array(TourDepartureOptionSchema).min(1),
+  durationLabel: z.string().min(1),
+  durationDays: z.number().int().min(1).max(2),
+  durationHours: z.number().positive(),
+  tourTypes: z.array(TourTypeSchema).min(1),
+  summary: z.string().min(1),
+  editorialDescription: z.string().min(1),
+  highlights: z.array(z.string()).min(1),
+  included: z.array(z.string()).min(1),
+  excluded: z.array(z.string()).min(1),
+  goodToKnow: z.array(z.string()).default([]),
+  languages: z.array(z.string()).min(1),
+  difficulty: z.enum(["easy", "moderate", "active"]).default("easy"),
+  familyFriendly: z.boolean().default(true),
+  images: z.array(TourImageSchema).min(1),
+  checkpoints: z.array(TourCheckpointSchema).min(2),
+  optionalExtras: z.array(OptionalExtraSchema).default([]),
+  cancellationPolicy: z.string().min(1),
+  verificationStatus: VerificationStatusSchema.default("source-verified"),
+  sourceUrls: z.array(z.string()).default([]),
+});
+export type Tour = z.infer<typeof TourSchema>;
+
+export const CollectionItemSchema = z.object({
+  tourSlug: z.string().min(1),
+  recommendedDay: z.number().int().min(1).max(7).optional(),
+  editorialNote: z.string().optional(),
+});
+export type CollectionItem = z.infer<typeof CollectionItemSchema>;
+
+export const CollectionSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  description: z.string().min(1),
+  idealFor: z.string().min(1),
+  recommendedHub: DepartureHubSlugSchema,
+  durationBadge: z.string().min(1),
+  heroImageId: z.string().min(1),
+  items: z.array(CollectionItemSchema).min(1),
+  featured: z.boolean().default(false),
+});
+export type Collection = z.infer<typeof CollectionSchema>;
+
+export const TravellerSchema = z.object({
+  firstName: z.string().trim().min(1, "First name is required"),
+  lastName: z.string().trim().min(1, "Last name is required"),
+  email: z.string().trim().email("Valid email address is required").optional(),
+  phone: z.string().trim().min(6, "Phone number is required").optional(),
+  whatsapp: z.string().trim().optional(),
+  nationality: z.string().trim().optional(),
+  type: z.enum(["adult", "child", "infant"]).default("adult"),
+  age: z.number().int().min(0).max(110).optional(),
+  dietaryOrAccessibilityNotes: z.string().trim().optional(),
+});
+export type Traveller = z.infer<typeof TravellerSchema>;
+
+export const LeadTravellerSchema = TravellerSchema.extend({
+  email: z.string().trim().email("Valid email address is required"),
+  phone: z.string().trim().min(6, "Phone or WhatsApp number is required"),
+});
+export type LeadTraveller = z.infer<typeof LeadTravellerSchema>;
+
+export const PaymentModeSchema = z.enum(["full", "deposit", "pay-later"]);
+export type PaymentMode = z.infer<typeof PaymentModeSchema>;
+
+export const PaymentMethodSchema = z.enum([
+  "card",
+  "deposit",
+  "pay-later",
+  "bank-transfer",
+]);
+export type PaymentMethod = z.infer<typeof PaymentMethodSchema>;
+
+export const PaymentStatusSchema = z.enum([
+  "pending",
+  "deposit-paid",
+  "paid",
+  "pay-on-arrival",
+  "on-request-quote",
+  "refunded",
+  "cancelled",
+]);
+export type PaymentStatus = z.infer<typeof PaymentStatusSchema>;
+
+export const PaymentSchema = z.object({
+  id: z.string().min(1),
+  method: PaymentMethodSchema,
+  mode: PaymentModeSchema,
+  currency: CurrencyCodeSchema.default("EUR"),
+  depositPercentage: z.number().min(0).max(100),
+  totalAmount: z.number().nonnegative().nullable(),
+  amountDueNow: z.number().nonnegative().nullable(),
+  amountRemaining: z.number().nonnegative().nullable(),
+  status: PaymentStatusSchema,
+  paidAt: z.string().optional(),
+  transactionReference: z.string().optional(),
+});
+export type Payment = z.infer<typeof PaymentSchema>;
+
+export const SelectedExtraSelectionSchema = z.object({
+  extraId: z.string().min(1),
+  title: z.string().min(1),
+  pricingBasis: z.enum(["per-person", "per-booking"]),
+  unitPrice: z.number().nonnegative(),
+  quantity: z.number().int().min(1),
+  lineTotal: z.number().nonnegative(),
+});
+export type SelectedExtraSelection = z.infer<
+  typeof SelectedExtraSelectionSchema
+>;
+
+export const BookingStatusSchema = z.enum([
+  "confirmed",
+  "pending-confirmation",
+  "on-request",
+  "cancelled",
+  "completed",
+]);
+export type BookingStatus = z.infer<typeof BookingStatusSchema>;
+
+export const BookingPricingSummarySchema = z.object({
+  basis: PricingBasisSchema,
+  currency: CurrencyCodeSchema.default("EUR"),
+  isOnRequest: z.boolean(),
+  baseTotal: z.number().nonnegative().nullable(),
+  extrasTotal: z.number().nonnegative(),
+  total: z.number().nonnegative().nullable(),
+  adultsCount: z.number().int().min(1),
+  childrenCount: z.number().int().min(0),
+  infantsCount: z.number().int().min(0),
+});
+export type BookingPricingSummary = z.infer<typeof BookingPricingSummarySchema>;
+
+export const BookingSchema = z.object({
+  id: z.string().min(1),
+  reference: z.string().min(1),
+  tourSlug: z.string().min(1),
+  tourTitle: z.string().min(1),
+  departureCitySlug: DepartureHubSlugSchema,
+  variantId: z.string().min(1),
+  variantTitle: z.string().min(1),
+  tourType: TourTypeSchema,
+  date: IsoDateStringSchema,
+  departureTime: z.string().min(1),
+  returnTime: z.string().min(1),
+  adults: z.number().int().min(1),
+  children: z.number().int().min(0),
+  infants: z.number().int().min(0),
+  selectedExtras: z.array(SelectedExtraSelectionSchema).default([]),
+  pickupLocationId: z.string().optional(),
+  pickupHotel: z.string().trim().min(1),
+  leadTraveller: LeadTravellerSchema,
+  travellers: z.array(TravellerSchema).default([]),
+  pricingSummary: BookingPricingSummarySchema,
+  payment: PaymentSchema,
+  status: BookingStatusSchema,
+  specialRequests: z.string().optional(),
+  createdAt: z.string().min(1),
+  updatedAt: z.string().min(1),
+  isDemoSeed: z.boolean().default(false),
+});
+export type Booking = z.infer<typeof BookingSchema>;
+
+export const CheckoutDraftSchema = z.object({
+  tourSlug: z.string().min(1),
+  departureCitySlug: DepartureHubSlugSchema,
+  variantId: z.string().min(1),
+  date: IsoDateStringSchema,
+  adults: z.number().int().min(1).default(2),
+  children: z.number().int().min(0).default(0),
+  infants: z.number().int().min(0).default(0),
+  childAges: z.array(z.number().int().min(0).max(17)).default([]),
+  selectedExtraIds: z.array(z.string()).default([]),
+  pickupLocationId: z.string().optional(),
+  pickupHotel: z.string().default(""),
+  paymentMode: PaymentModeSchema.default("deposit"),
+  specialRequests: z.string().default(""),
+  updatedAt: z.string().min(1),
+});
+export type CheckoutDraft = z.infer<typeof CheckoutDraftSchema>;
+
+export const CustomTripRequestSchema = z.object({
+  id: z.string().min(1).optional(),
+  reference: z.string().min(1).optional(),
+  departureCitySlug: DepartureHubSlugSchema,
+  preferredStartDate: IsoDateStringSchema,
+  durationDays: z.number().int().min(1).max(14),
+  adults: z.number().int().min(1).max(50),
+  children: z.number().int().min(0).max(50).default(0),
+  preferredStyle: z
+    .enum(["private-luxury", "private-standard", "small-group", "family"])
+    .default("private-standard"),
+  interests: z.array(ExperienceCategorySlugSchema).default([]),
+  selectedTourSlugs: z.array(z.string()).default([]),
+  budgetBand: z
+    .enum(["essential", "comfort", "signature", "bespoke"])
+    .default("comfort"),
+  pickupHotel: z.string().trim().optional(),
+  leadTraveller: LeadTravellerSchema,
+  notes: z.string().trim().max(2000).optional(),
+  status: z
+    .enum(["submitted", "reviewing", "quoted", "archived"])
+    .default("submitted"),
+  createdAt: z.string().optional(),
+});
+export type CustomTripRequest = z.infer<typeof CustomTripRequestSchema>;

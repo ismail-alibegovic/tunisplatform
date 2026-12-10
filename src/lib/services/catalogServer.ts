@@ -1,0 +1,90 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { z } from "zod";
+import {
+  createCatalogService,
+  type CatalogDataset,
+  type CatalogService,
+} from "@/lib/services/catalogService";
+import {
+  CollectionSchema,
+  DepartureCitySchema,
+  PickupLocationSchema,
+  TourSchema,
+} from "@/types/domain";
+
+async function readRawJsonArray(fileName: string): Promise<unknown[] | null> {
+  const filePath = path.join(process.cwd(), "data", fileName);
+  try {
+    const raw = await readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      error.code === "ENOENT"
+    ) {
+      return null;
+    }
+    throw error;
+  }
+}
+
+async function readJsonArray<T>(
+  fileName: string,
+  schema: z.ZodType<T>,
+): Promise<T[]> {
+  const raw = await readRawJsonArray(fileName);
+  if (raw === null) return [];
+  return z.array(schema).parse(raw);
+}
+
+function extractPickupLocationsFromDestinations(
+  rawDestinations: unknown[],
+): z.infer<typeof PickupLocationSchema>[] {
+  const collected: unknown[] = [];
+  for (const entry of rawDestinations) {
+    if (!entry || typeof entry !== "object") continue;
+    const record = entry as Record<string, unknown>;
+    const zones = Array.isArray(record.pickupZones)
+      ? record.pickupZones
+      : Array.isArray(record.pickupLocations)
+        ? record.pickupLocations
+        : [];
+    collected.push(...zones);
+  }
+  return z.array(PickupLocationSchema).parse(collected);
+}
+
+export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
+  const [tours, collections, rawDepartures, rawDestinations, rawPickups] =
+    await Promise.all([
+      readJsonArray("excursions.json", TourSchema),
+      readJsonArray("collections.json", CollectionSchema),
+      readRawJsonArray("departures.json"),
+      readRawJsonArray("destinations.json"),
+      readRawJsonArray("pickup-locations.json"),
+    ]);
+
+  const departureSource = rawDepartures ?? rawDestinations ?? [];
+  const departureCities = z.array(DepartureCitySchema).parse(departureSource);
+
+  const pickupLocations =
+    rawPickups !== null
+      ? z.array(PickupLocationSchema).parse(rawPickups)
+      : extractPickupLocationsFromDestinations(rawDestinations ?? []);
+
+  return {
+    tours,
+    collections,
+    departureCities,
+    pickupLocations,
+  };
+}
+
+export async function getServerCatalogService(): Promise<CatalogService> {
+  const dataset = await loadCatalogDatasetFromDisk();
+  return createCatalogService(dataset);
+}
