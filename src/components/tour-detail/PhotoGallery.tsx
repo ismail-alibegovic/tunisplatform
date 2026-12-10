@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Image from "next/image";
 import {
   Camera,
@@ -9,6 +16,7 @@ import {
   Expand,
   X,
 } from "lucide-react";
+import { useScrollLock } from "@/components/ui/useScrollLock";
 import { cn } from "@/lib/utils";
 import type { TourImage } from "@/types/domain";
 
@@ -17,14 +25,45 @@ export interface PhotoGalleryProps {
   tourTitle: string;
 }
 
+function subscribeMdQuery(listener: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia("(min-width: 768px)");
+  mq.addEventListener("change", listener);
+  return () => mq.removeEventListener("change", listener);
+}
+
+function getMdSnapshot(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.matchMedia("(min-width: 768px)").matches;
+}
+
+function getMdServerSnapshot(): boolean {
+  return true;
+}
+
 export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
-  const orderedImages = [...images].sort((a, b) =>
-    a.isPrimary === b.isPrimary ? 0 : a.isPrimary ? -1 : 1,
+  const orderedImages = useMemo(
+    () =>
+      [...images].sort((a, b) =>
+        a.isPrimary === b.isPrimary ? 0 : a.isPrimary ? -1 : 1,
+      ),
+    [images],
+  );
+
+  const isMdUp = useSyncExternalStore(
+    subscribeMdQuery,
+    getMdSnapshot,
+    getMdServerSnapshot,
   );
 
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+
+  const carouselRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const multiTouchDetected = useRef(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -32,6 +71,9 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
   const primaryImage = orderedImages[0];
   const supportingImages = orderedImages.slice(1, 5);
   const currentImage = orderedImages[activeIndex] ?? primaryImage;
+  const activeMobileImage = orderedImages[carouselIndex] ?? primaryImage;
+
+  useScrollLock(isLightboxOpen);
 
   const openAt = useCallback((index: number) => {
     previousFocusRef.current = document.activeElement as HTMLElement | null;
@@ -51,11 +93,31 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
     setActiveIndex((prev) => (prev + 1) % totalCount);
   }, [totalCount]);
 
+  const handleCarouselScroll = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el || el.clientWidth <= 0) return;
+    const nextIdx = Math.round(el.scrollLeft / el.clientWidth);
+    const clamped = Math.max(0, Math.min(totalCount - 1, nextIdx));
+    setCarouselIndex(clamped);
+  }, [totalCount]);
+
+  const scrollCarouselTo = useCallback((index: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(totalCount - 1, index));
+    el.scrollTo({
+      left: clamped * el.clientWidth,
+      behavior:
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+    });
+    setCarouselIndex(clamped);
+  }, [totalCount]);
+
   useEffect(() => {
     if (!isLightboxOpen) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     const timer = window.setTimeout(() => {
       closeButtonRef.current?.focus();
@@ -78,7 +140,6 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = prevOverflow;
       previousFocusRef.current?.focus?.();
     };
   }, [isLightboxOpen, closeLightbox, showPrevious, showNext]);
@@ -89,108 +150,244 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
 
   return (
     <section aria-label="Excursion photography">
-      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
-        {/* Primary editorial image */}
-        <div
-          className={cn(
-            "relative overflow-hidden rounded-[4px] border border-sand bg-linen",
-            supportingImages.length > 0 ? "md:col-span-7 lg:col-span-8" : "md:col-span-12",
-          )}
-        >
+      {/* Mobile (<768px): Full-bleed swipeable scroll-snap carousel */}
+      <div className="md:hidden -mx-4 sm:-mx-6">
+        <div className="relative bg-linen border-y border-sand">
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            data-testid="gallery-mobile-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={`${tourTitle} photos`}
+            className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-x"
+          >
+            {orderedImages.map((img, idx) => (
+              <div
+                key={img.id}
+                className="w-full shrink-0 snap-center snap-always"
+              >
+                <button
+                  type="button"
+                  onClick={() => openAt(idx)}
+                  data-testid={
+                    !isMdUp && idx === 0
+                      ? "gallery-primary-btn"
+                      : `gallery-mobile-slide-${idx}`
+                  }
+                  aria-label={`Open photo ${idx + 1} of ${totalCount} in fullscreen: ${img.alt}`}
+                  className="relative block aspect-[4/3] sm:aspect-[3/2] w-full overflow-hidden text-left cursor-pointer"
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    priority={idx === 0}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    sizes="100vw"
+                    className="object-cover"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal/50 to-transparent" />
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {/* Live slide counter pill */}
+          <div
+            aria-live="polite"
+            data-testid="gallery-mobile-counter"
+            className="pointer-events-none absolute bottom-3 right-3 rounded-[3px] border border-ivory/25 bg-charcoal/80 px-2.5 py-1 font-mono text-xs font-semibold tracking-[0.06em] text-ivory backdrop-blur-xs"
+          >
+            {carouselIndex + 1} / {totalCount}
+          </div>
+
+          {/* Fullscreen trigger badge */}
           <button
             type="button"
-            onClick={() => openAt(0)}
-            data-testid="gallery-primary-btn"
-            aria-label={`Open photo gallery: ${primaryImage.alt}`}
-            className="group relative block aspect-[16/10] w-full overflow-hidden text-left cursor-pointer"
+            onClick={() => openAt(carouselIndex)}
+            data-testid={!isMdUp ? "gallery-view-all-btn" : undefined}
+            aria-label={`View all ${totalCount} photos in fullscreen`}
+            className="absolute bottom-2.5 left-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-sand/85 bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-xs cursor-pointer"
           >
-            <Image
-              src={primaryImage.src}
-              alt={primaryImage.alt}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 66vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-            />
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal/45 to-transparent" />
-            <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-[3px] border border-sand/80 bg-ivory/92 px-2.5 py-1 text-xs font-medium text-charcoal">
-              <Expand className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-              <span>View full frame</span>
-            </span>
+            <Expand className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+            <span>Fullscreen</span>
           </button>
         </div>
 
-        {/* Supporting thumbnails grid */}
-        {supportingImages.length > 0 && (
-          <div className="grid grid-cols-2 gap-2.5 md:col-span-5 lg:col-span-4">
-            {supportingImages.map((img, idx) => {
-              const globalIdx = idx + 1;
-              const isLastVisible = idx === supportingImages.length - 1;
-              return (
-                <div
-                  key={img.id}
-                  className="relative overflow-hidden rounded-[4px] border border-sand bg-linen"
-                >
+        {/* Compact caption + dot progress row */}
+        <div className="px-4 sm:px-6 pt-2.5 flex items-center justify-between gap-3">
+          <p className="text-xs text-slate line-clamp-1 min-w-0">
+            {activeMobileImage?.caption ?? tourTitle}
+          </p>
+          {totalCount > 1 && (
+            <div
+              className="flex items-center gap-1.5 shrink-0"
+              role="tablist"
+              aria-label="Photo slides"
+            >
+              {orderedImages.map((img, idx) => {
+                const isCurrent = idx === carouselIndex;
+                return (
                   <button
+                    key={img.id}
                     type="button"
-                    onClick={() => openAt(globalIdx)}
-                    data-testid={`gallery-thumb-${globalIdx}`}
-                    aria-label={`View photo ${globalIdx + 1}: ${img.alt}`}
-                    className="group relative block aspect-[4/3] h-full w-full overflow-hidden cursor-pointer"
+                    role="tab"
+                    aria-selected={isCurrent}
+                    aria-label={`Go to photo ${idx + 1}`}
+                    onClick={() => scrollCarouselTo(idx)}
+                    className="inline-flex h-6 w-4 items-center justify-center cursor-pointer"
                   >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 20vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    <span
+                      className={cn(
+                        "block h-1.5 rounded-full transition-all",
+                        isCurrent ? "w-4 bg-terracotta" : "w-1.5 bg-sand",
+                      )}
                     />
-                    {isLastVisible && totalCount > 5 && (
-                      <span className="absolute inset-0 flex items-center justify-center bg-charcoal/50 text-xs font-semibold tracking-[0.06em] text-ivory uppercase">
-                        +{totalCount - 5} more
-                      </span>
-                    )}
                   </button>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Desktop (>=768px): Editorial Bento Grid (unchanged) */}
+      <div className="hidden md:block">
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
+          {/* Primary editorial image */}
+          <div
+            className={cn(
+              "relative overflow-hidden rounded-[4px] border border-sand bg-linen",
+              supportingImages.length > 0
+                ? "md:col-span-7 lg:col-span-8"
+                : "md:col-span-12",
+            )}
+          >
+            <button
+              type="button"
+              onClick={() => openAt(0)}
+              data-testid={isMdUp ? "gallery-primary-btn" : undefined}
+              aria-label={`Open photo gallery: ${primaryImage.alt}`}
+              className="group relative block aspect-[16/10] w-full overflow-hidden text-left cursor-pointer"
+            >
+              <Image
+                src={primaryImage.src}
+                alt={primaryImage.alt}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 66vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal/45 to-transparent" />
+              <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-[3px] border border-sand/80 bg-ivory/92 px-2.5 py-1 text-xs font-medium text-charcoal">
+                <Expand className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+                <span>View full frame</span>
+              </span>
+            </button>
           </div>
-        )}
+
+          {/* Supporting thumbnails grid */}
+          {supportingImages.length > 0 && (
+            <div className="grid grid-cols-2 gap-2.5 md:col-span-5 lg:col-span-4">
+              {supportingImages.map((img, idx) => {
+                const globalIdx = idx + 1;
+                const isLastVisible = idx === supportingImages.length - 1;
+                return (
+                  <div
+                    key={img.id}
+                    className="relative overflow-hidden rounded-[4px] border border-sand bg-linen"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => openAt(globalIdx)}
+                      data-testid={`gallery-thumb-${globalIdx}`}
+                      aria-label={`View photo ${globalIdx + 1}: ${img.alt}`}
+                      className="group relative block aspect-[4/3] h-full w-full overflow-hidden cursor-pointer"
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 50vw, 20vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      {isLastVisible && totalCount > 5 && (
+                        <span className="absolute inset-0 flex items-center justify-center bg-charcoal/50 text-xs font-semibold tracking-[0.06em] text-ivory uppercase">
+                          +{totalCount - 5} more
+                        </span>
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Trigger bar below bento */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-slate">
+            {primaryImage.caption ?? tourTitle}
+          </p>
+          <button
+            type="button"
+            onClick={() => openAt(0)}
+            data-testid={isMdUp ? "gallery-view-all-btn" : undefined}
+            className="inline-flex items-center gap-2 rounded-[3px] border border-sand bg-linen px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-charcoal transition-colors hover:border-charcoal/35 hover:bg-linen-deep cursor-pointer"
+          >
+            <Camera className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+            <span>View all photos ({totalCount})</span>
+          </button>
+        </div>
       </div>
 
-      {/* Trigger bar below bento */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-slate">
-          {primaryImage.caption ?? tourTitle}
-        </p>
-        <button
-          type="button"
-          onClick={() => openAt(0)}
-          data-testid="gallery-view-all-btn"
-          className="inline-flex items-center gap-2 rounded-[3px] border border-sand bg-linen px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-charcoal transition-colors hover:border-charcoal/35 hover:bg-linen-deep cursor-pointer"
-        >
-          <Camera className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-          <span>View all photos ({totalCount})</span>
-        </button>
-      </div>
-
-      {/* Accessible Fullscreen Lightbox */}
+      {/* Accessible Fullscreen Lightbox (pinch-friendly, safe-area aware, 44px controls) */}
       {isLightboxOpen && currentImage && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`${tourTitle} photo gallery`}
           data-testid="gallery-lightbox"
-          className="fixed inset-0 z-50 flex flex-col bg-charcoal/95 text-ivory"
+          className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-charcoal/96 text-ivory"
           onTouchStart={(event) => {
+            if (event.touches.length > 1) {
+              multiTouchDetected.current = true;
+              touchStartX.current = null;
+              touchStartY.current = null;
+              return;
+            }
+            multiTouchDetected.current = false;
             touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+            touchStartY.current = event.changedTouches[0]?.clientY ?? null;
+          }}
+          onTouchMove={(event) => {
+            if (event.touches.length > 1) {
+              multiTouchDetected.current = true;
+            }
           }}
           onTouchEnd={(event) => {
-            if (touchStartX.current === null) return;
+            if (multiTouchDetected.current || touchStartX.current === null) {
+              touchStartX.current = null;
+              touchStartY.current = null;
+              return;
+            }
+            // Don't hijack swipe when the user is pinch-zoomed in
+            const vvScale = window.visualViewport?.scale ?? 1;
+            if (vvScale > 1.05) {
+              touchStartX.current = null;
+              touchStartY.current = null;
+              return;
+            }
             const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+            const endY = event.changedTouches[0]?.clientY ?? (touchStartY.current ?? 0);
             const deltaX = endX - touchStartX.current;
+            const deltaY = endY - (touchStartY.current ?? endY);
             touchStartX.current = null;
-            if (Math.abs(deltaX) > 45) {
+            touchStartY.current = null;
+
+            if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
               if (deltaX > 0) {
                 showPrevious();
               } else {
@@ -199,12 +396,12 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
             }
           }}
         >
-          {/* Top bar */}
-          <div className="flex items-center justify-between gap-4 border-b border-ivory/15 px-4 py-3.5 sm:px-6">
+          {/* Top bar with safe-area top inset */}
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-ivory/15 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6">
             <div className="flex items-center gap-3 min-w-0">
               <span
                 data-testid="lightbox-counter"
-                className="rounded-[2px] border border-ivory/25 bg-ivory/10 px-2.5 py-0.5 font-mono text-xs tracking-[0.08em] text-ivory"
+                className="shrink-0 rounded-[2px] border border-ivory/25 bg-ivory/10 px-2.5 py-1 font-mono text-xs tracking-[0.08em] text-ivory"
               >
                 {activeIndex + 1} / {totalCount}
               </span>
@@ -218,25 +415,30 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
               onClick={closeLightbox}
               data-testid="lightbox-close-btn"
               aria-label="Close photo gallery"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-ivory/25 bg-ivory/10 text-ivory transition-colors hover:bg-ivory/20 cursor-pointer"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-ivory/25 bg-ivory/10 text-ivory transition-colors hover:bg-ivory/20 cursor-pointer"
             >
-              <X className="h-4 w-4" strokeWidth={1.75} />
+              <X className="h-5 w-5" strokeWidth={1.75} />
             </button>
           </div>
 
-          {/* Main image stage */}
-          <div className="relative flex flex-1 items-center justify-center px-4 py-4 sm:px-14">
-            <button
-              type="button"
-              onClick={showPrevious}
-              data-testid="lightbox-prev-btn"
-              aria-label="Previous photo"
-              className="absolute left-3 sm:left-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-ivory/25 bg-charcoal/80 text-ivory transition-colors hover:bg-ivory hover:text-charcoal cursor-pointer"
-            >
-              <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
-            </button>
+          {/* Main image stage (pinch-zoom friendly) */}
+          <div
+            className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-3 sm:px-16"
+            style={{ touchAction: "pinch-zoom pan-x pan-y" }}
+          >
+            {totalCount > 1 && (
+              <button
+                type="button"
+                onClick={showPrevious}
+                data-testid="lightbox-prev-btn"
+                aria-label="Previous photo"
+                className="absolute left-2 sm:left-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-ivory/25 bg-charcoal/80 text-ivory transition-colors hover:bg-ivory hover:text-charcoal cursor-pointer"
+              >
+                <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
+              </button>
+            )}
 
-            <div className="relative h-full max-h-[68vh] w-full max-w-5xl">
+            <div className="relative h-full w-full max-w-5xl">
               <Image
                 src={currentImage.src}
                 alt={currentImage.alt}
@@ -246,24 +448,26 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
               />
             </div>
 
-            <button
-              type="button"
-              onClick={showNext}
-              data-testid="lightbox-next-btn"
-              aria-label="Next photo"
-              className="absolute right-3 sm:right-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-ivory/25 bg-charcoal/80 text-ivory transition-colors hover:bg-ivory hover:text-charcoal cursor-pointer"
-            >
-              <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
-            </button>
+            {totalCount > 1 && (
+              <button
+                type="button"
+                onClick={showNext}
+                data-testid="lightbox-next-btn"
+                aria-label="Next photo"
+                className="absolute right-2 sm:right-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-ivory/25 bg-charcoal/80 text-ivory transition-colors hover:bg-ivory hover:text-charcoal cursor-pointer"
+              >
+                <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
+              </button>
+            )}
           </div>
 
-          {/* Caption + thumbnails */}
-          <div className="border-t border-ivory/15 bg-charcoal/90 px-4 py-3.5 sm:px-6">
+          {/* Caption + thumbnails with safe-area bottom inset */}
+          <div className="shrink-0 border-t border-ivory/15 bg-charcoal/95 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6">
             <div className="mx-auto max-w-5xl">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                 <p
                   data-testid="lightbox-caption"
-                  className="text-sm text-ivory/95 leading-snug"
+                  className="text-sm text-ivory/95 leading-snug line-clamp-2 sm:line-clamp-none"
                 >
                   {currentImage.caption || currentImage.alt}
                 </p>
@@ -275,30 +479,33 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 )}
               </div>
 
-              <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-                {orderedImages.map((img, idx) => (
-                  <button
-                    key={img.id}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`Select photo ${idx + 1}`}
-                    className={cn(
-                      "relative h-12 w-16 shrink-0 overflow-hidden rounded-[2px] border transition-opacity cursor-pointer",
-                      idx === activeIndex
-                        ? "border-terracotta opacity-100 ring-1 ring-terracotta"
-                        : "border-ivory/25 opacity-60 hover:opacity-90",
-                    )}
-                  >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="64px"
-                      className="object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
+              {totalCount > 1 && (
+                <div className="mt-2.5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  {orderedImages.map((img, idx) => (
+                    <button
+                      key={img.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Select photo ${idx + 1}`}
+                      className={cn(
+                        "relative h-11 w-16 shrink-0 overflow-hidden rounded-[2px] border transition-opacity cursor-pointer",
+                        idx === activeIndex
+                          ? "border-terracotta opacity-100 ring-1 ring-terracotta"
+                          : "border-ivory/25 opacity-60 hover:opacity-90",
+                      )}
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        loading="lazy"
+                        sizes="64px"
+                        className="object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

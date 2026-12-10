@@ -91,7 +91,7 @@ export default async function SaharaPage() {
   return (
     <div className="bg-ivory">
       {/* Dark Desert Editorial Hero */}
-      <section className="relative overflow-hidden border-b border-sand bg-charcoal text-ivory">
+      <section className="relative flex min-h-[64svh] sm:min-h-0 flex-col justify-end overflow-hidden border-b border-sand bg-charcoal text-ivory">
         <div className="absolute inset-0">
           <Image
             src="/images/hero/hero-sahara-dunes.webp"
@@ -99,44 +99,48 @@ export default async function SaharaPage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-50"
+            className="object-cover object-[55%_45%] sm:object-center opacity-50"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-charcoal/45"
+            className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-charcoal via-charcoal/80 to-charcoal/40"
           />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-[2px] border border-terracotta/60 bg-terracotta/25 px-3 py-1">
-              <SunMedium className="h-3.5 w-3.5 text-sand" strokeWidth={1.75} />
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-sand">
+              <SunMedium className="h-3.5 w-3.5 shrink-0 text-sand" strokeWidth={1.75} />
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-sand">
                 Strictly &lt;= 2 Days / 1 Night · Coastal Resort Compatible
               </span>
             </div>
 
-            <h1 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] text-ivory">
+            <h1 className="mt-4 font-serif text-[clamp(2rem,8vw,3.75rem)] font-medium leading-[1.08] text-ivory text-balance">
               Two-Day Sahara Desert Crossings
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-ivory/85 leading-relaxed">
+            <p className="mt-3 sm:mt-4 text-[15px] sm:text-lg text-ivory/85 leading-relaxed">
               Experience southern Tunisia&apos;s troglodyte hills, salt flats,
               thermal oasis springs, and Grand Erg dunes in one overnight loop—and
               be back at your coastal hotel by the second evening.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <Link
                 href="/tours?category=sahara-desert"
-                className={buttonVariants({ variant: "primary", size: "lg" })}
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "lg",
+                  className: "min-h-[44px] w-full sm:w-auto",
+                })}
               >
                 <span>Browse All {saharaTours.length} Sahara Tours</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
               <Link
                 href="/build-your-trip?collection=into-the-sahara"
-                className="inline-flex items-center gap-2 rounded-[3px] border border-sand/50 bg-charcoal/60 px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[3px] border border-sand/50 bg-charcoal/60 px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
               >
                 <span>Pair With Coastal Tours in Trip Builder</span>
               </Link>
@@ -146,27 +150,31 @@ export default async function SaharaPage() {
       </section>
 
       {/* All <= 2-Day Sahara Tours */}
-      <section className="border-b border-sand bg-ivory py-14 sm:py-18">
+      <section className="border-b border-sand bg-ivory py-10 sm:py-16 lg:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
                 Four Focused Overnight Formats
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Choose your 2-day Sahara itinerary
               </h2>
             </div>
             <Link
               href="/collections/into-the-sahara"
-              className={buttonVariants({ variant: "editorial", size: "sm" })}
+              className={buttonVariants({
+                variant: "editorial",
+                size: "sm",
+                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
+              })}
             >
               <span>View Into the Sahara Collection</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
             {saharaTours.map((tour) => (
               <TourCard key={tour.id} tour={tour} showVerification />
             ))}
@@ -175,13 +183,13 @@ export default async function SaharaPage() {
       </section>
 
       {/* Matmata vs Douz vs Ksar Ghilane vs Chott El Jerid Comparison */}
-      <section className="border-b border-sand bg-linen py-14 sm:py-20">
+      <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
               Landscape & Stop Comparison
             </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+            <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
               Matmata vs Douz vs Ksar Ghilane vs Chott El Jerid
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-slate leading-relaxed">
@@ -190,23 +198,23 @@ export default async function SaharaPage() {
             </p>
           </div>
 
-          {/* Visual 4-Card Comparison */}
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Visual 4-Card Comparison — horizontal scroll-snap on mobile with visible peek */}
+          <div className="mt-6 sm:mt-8 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
             {SAHARA_LANDMARKS_COMPARISON.map((place) => (
               <article
                 key={place.name}
-                className="flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory"
+                className="flex w-[80vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
                   <Image
                     src={place.image}
                     alt={place.alt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-terracotta">
                       {place.subtitle}
@@ -248,13 +256,13 @@ export default async function SaharaPage() {
       </section>
 
       {/* Interactive Sahara Route Overview */}
-      <section className="border-b border-sand bg-ivory py-14 sm:py-20">
+      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-2xl">
+          <div className="mb-6 sm:mb-8 max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
               Interactive Route Map & Checkpoints
             </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+            <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
               Compare Day 1 & Day 2 checkpoints on the map
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate leading-relaxed">
@@ -268,13 +276,13 @@ export default async function SaharaPage() {
       </section>
 
       {/* Pickup Coverage Across All 6 Hubs */}
-      <section className="border-b border-sand bg-linen py-14 sm:py-20">
+      <section className="border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
               Coastal & Capital Pickup Network
             </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+            <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
               Sahara departure coverage by hub
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate leading-relaxed">
@@ -283,11 +291,11 @@ export default async function SaharaPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {hubCoverage.map(({ hub, matching }) => (
               <div
                 key={hub.slug}
-                className="flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-5"
+                className="flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-4 sm:p-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -306,20 +314,22 @@ export default async function SaharaPage() {
                   {matching.length > 0 ? (
                     <ul className="mt-4 divide-y divide-sand border-y border-sand">
                       {matching.map(({ tour, option }) => (
-                        <li key={tour.id} className="py-2.5 text-xs">
+                        <li key={tour.id} className="text-xs">
                           <Link
                             href={`/tours/${tour.slug}`}
-                            className="font-semibold text-charcoal hover:text-terracotta"
+                            className="block min-h-[44px] py-2.5 group"
                           >
-                            {tour.title}
-                          </Link>
-                          <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-slate">
-                            <Clock className="h-3 w-3 text-mediterranean" strokeWidth={1.75} />
-                            <span>
-                              Departs {option.schedule.departureTime} · Returns{" "}
-                              {option.schedule.returnTime}
+                            <span className="font-semibold text-charcoal group-hover:text-terracotta">
+                              {tour.title}
                             </span>
-                          </div>
+                            <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-slate">
+                              <Clock className="h-3 w-3 shrink-0 text-mediterranean" strokeWidth={1.75} />
+                              <span>
+                                Departs {option.schedule.departureTime} · Returns{" "}
+                                {option.schedule.returnTime}
+                              </span>
+                            </div>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -331,16 +341,16 @@ export default async function SaharaPage() {
                   )}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between text-xs">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <Link
                     href={`/destinations/${hub.slug}`}
-                    className="font-semibold text-mediterranean hover:text-terracotta"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-mediterranean hover:text-terracotta"
                   >
                     {hub.name} pickup zones →
                   </Link>
                   <Link
                     href={`/tours?city=${hub.slug}&category=sahara-desert`}
-                    className="text-slate hover:text-charcoal"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center text-slate hover:text-charcoal"
                   >
                     Filter Sahara
                   </Link>
@@ -352,15 +362,15 @@ export default async function SaharaPage() {
       </section>
 
       {/* Build Your Trip CTA */}
-      <section className="bg-ivory py-14 sm:py-18">
+      <section className="bg-ivory py-10 sm:py-16 lg:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 rounded-[4px] border border-sand bg-charcoal p-7 text-ivory sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 rounded-[4px] border border-sand bg-charcoal p-5 text-ivory sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-sand">
-                <Compass className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+                <Compass className="h-3.5 w-3.5 shrink-0 text-terracotta" strokeWidth={1.75} />
                 <span>Combine Sahara + Coast Without Conflicts</span>
               </div>
-              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-medium text-ivory">
+              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-medium text-ivory text-balance">
                 Planning a 2-day Sahara trip alongside coastal excursions?
               </h2>
               <p className="mt-2 text-sm text-ivory/80 leading-relaxed">
@@ -369,17 +379,21 @@ export default async function SaharaPage() {
                 still returning from the desert.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 shrink-0">
               <Link
                 href="/build-your-trip?collection=into-the-sahara"
-                className={buttonVariants({ variant: "primary", size: "lg" })}
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "lg",
+                  className: "min-h-[44px] w-full sm:w-auto",
+                })}
               >
                 <span>Open Build Your Trip</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
               <Link
                 href="/tours"
-                className="inline-flex items-center gap-2 rounded-[3px] border border-sand/50 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[3px] border border-sand/50 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
               >
                 <span>All 24 Excursions</span>
               </Link>

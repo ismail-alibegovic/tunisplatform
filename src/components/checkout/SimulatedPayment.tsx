@@ -1,13 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   AlertTriangle,
   ArrowLeft,
+  Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   CreditCard,
   Lock,
   RefreshCw,
@@ -54,14 +57,25 @@ export function SimulatedPayment({
   const { checkoutDraft, setCheckoutDraft, isHydrated } =
     useTravelPreferences();
 
-  const [customer, setCustomer] = useState<CheckoutCustomerInfo | null>(() =>
-    getSavedCheckoutCustomer(),
-  );
+  const [customerOverride, setCustomerOverride] =
+    useState<CheckoutCustomerInfo | null>(null);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
   const [paymentStatus, setPaymentStatus] = useState<"ready" | "declined">(
     "ready",
   );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const declinedBannerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const customer = useMemo(() => {
+    if (customerOverride) return customerOverride;
+    if (!isHydrated) return null;
+    return getSavedCheckoutCustomer();
+  }, [customerOverride, isHydrated]);
 
   const resolved = useMemo(() => {
     if (!checkoutDraft) return null;
@@ -139,7 +153,7 @@ export function SimulatedPayment({
       specialRequests: checkoutDraft?.specialRequests ?? "",
     };
     saveCheckoutCustomer(fallbackGuest);
-    setCustomer(fallbackGuest);
+    setCustomerOverride(fallbackGuest);
   };
 
   const handleCompleteBooking = (overrideMode?: PaymentMode) => {
@@ -203,6 +217,15 @@ export function SimulatedPayment({
   const handleSimulateDecline = () => {
     setErrorMessage(null);
     setPaymentStatus("declined");
+    window.requestAnimationFrame(() => {
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      declinedBannerRef.current?.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "center",
+      });
+    });
   };
 
   const handleRetryPayment = () => {
@@ -253,20 +276,113 @@ export function SimulatedPayment({
     variant.priceRule.depositPercentage > 0 &&
     variant.priceRule.depositPercentage < 100;
 
+  const totalDisplayLabel = pricing.isOnRequest
+    ? "On request"
+    : formatPrice(pricing.total, pricing.currency);
+  const dueNowDisplayLabel = pricing.isOnRequest
+    ? "On request"
+    : formatPrice(pricing.deposit.amountDueNow, pricing.currency);
+
+  const renderSummaryBody = (withTestIds: boolean) => (
+    <>
+      <dl className="space-y-2 text-xs text-slate">
+        <div className="flex justify-between gap-2">
+          <dt>Departure Hub</dt>
+          <dd className="font-medium text-charcoal text-right">
+            {hubMeta?.name ?? departureOption.cityName}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-2">
+          <dt>Date</dt>
+          <dd className="font-mono text-charcoal text-right">
+            {formatDisplayDate(checkoutDraft.date)}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-2">
+          <dt>Schedule</dt>
+          <dd className="font-mono text-charcoal text-right">
+            {departureOption.schedule.departureTime} –{" "}
+            {departureOption.schedule.returnTime}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-2">
+          <dt>Format</dt>
+          <dd className="text-charcoal text-right min-w-0 break-words">
+            {variant.title}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-2">
+          <dt>Travellers</dt>
+          <dd className="text-charcoal text-right">
+            {pricing.adults} Adult{pricing.adults > 1 ? "s" : ""}
+            {pricing.children > 0
+              ? `, ${pricing.children} Child${
+                  pricing.children > 1 ? "ren" : ""
+                }`
+              : ""}
+            {pricing.infants > 0
+              ? `, ${pricing.infants} Infant${pricing.infants > 1 ? "s" : ""}`
+              : ""}
+          </dd>
+        </div>
+        {customer && (
+          <div className="flex justify-between gap-2 border-t border-sand/70 pt-2">
+            <dt>Lead Guest</dt>
+            <dd className="font-medium text-charcoal text-right">
+              {customer.firstName} {customer.lastName}
+            </dd>
+          </div>
+        )}
+        {customer && (
+          <div className="flex justify-between gap-2">
+            <dt>Pickup</dt>
+            <dd className="text-charcoal text-right min-w-0 break-words">
+              {customer.pickupHotel}
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      <div className="border-t border-sand pt-3 space-y-2 text-sm">
+        <div className="flex justify-between gap-2">
+          <span className="text-slate">Total Reservation Value</span>
+          <span className="font-mono font-semibold text-charcoal shrink-0">
+            {totalDisplayLabel}
+          </span>
+        </div>
+        <div className="flex justify-between gap-2">
+          <span className="text-slate">Simulated Amount Due Now</span>
+          <span
+            data-testid={withTestIds ? "payment-due-now" : undefined}
+            className="font-mono text-lg font-semibold text-terracotta-hover shrink-0"
+          >
+            {dueNowDisplayLabel}
+          </span>
+        </div>
+        <div className="flex justify-between gap-2 text-xs text-slate">
+          <span>Remaining Balance</span>
+          <span className="font-mono text-charcoal shrink-0">
+            {formatPrice(pricing.deposit.amountRemaining, pricing.currency)}
+          </span>
+        </div>
+      </div>
+    </>
+  );
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <div className="has-mobile-bar mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 sm:pt-10 lg:px-8 lg:pb-10">
       {/* Header & Stepper */}
-      <div className="space-y-5 border-b border-sand pb-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+      <div className="space-y-4 sm:space-y-5 border-b border-sand pb-5 sm:pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="min-w-0">
             <Link
               href="/checkout"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
             >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
               Back to Checkout
             </Link>
-            <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+            <h1 className="font-serif text-2xl sm:text-4xl font-medium text-charcoal">
               Simulated Payment Gateway
             </h1>
           </div>
@@ -276,38 +392,80 @@ export function SimulatedPayment({
         <CheckoutStepper currentStep={4} maxReachableStep={3} />
       </div>
 
-      {/* Prominent Demo Payment Simulation Notice */}
+      {/* Compact Demo Payment Simulation Notice */}
       <div
         role="region"
         aria-label="Demo Payment Simulation Notice"
         data-testid="demo-payment-notice"
-        className="mt-6 rounded-[4px] border-2 border-mediterranean/45 bg-mediterranean/10 p-4 sm:p-5"
+        className="mt-4 sm:mt-6 rounded-[4px] border border-mediterranean/45 bg-mediterranean/10 p-3.5 sm:p-4"
       >
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-2.5 sm:gap-3">
           <ShieldCheck
             className="h-5 w-5 text-mediterranean shrink-0 mt-0.5"
             strokeWidth={1.75}
           />
-          <div className="space-y-1">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-mediterranean">
-              Demo Payment Simulation Notice
+          <div className="space-y-0.5 min-w-0">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-mediterranean">
+              Demo Simulation Only · No Real Charges
             </p>
-            <p className="text-sm font-medium text-charcoal">
-              No real credit card credentials are collected, stored, or
-              transmitted, and no real charges are processed.
-            </p>
-            <p className="text-xs text-slate leading-relaxed">
-              This screen demonstrates the full checkout settlement experience
-              (100% full payment, 30% deposit, or Pay Later confirmation) using a
-              safe read-only test card display and explicit simulation triggers.
+            <p className="text-xs sm:text-sm text-charcoal leading-relaxed">
+              No real card credentials are collected or transmitted. Use the
+              read-only test card below to preview success, decline, or
+              pay-later flows.
             </p>
           </div>
         </div>
       </div>
 
+      {/* Collapsible Reservation Summary (Mobile & Tablet < lg) */}
+      <div className="mt-4 lg:hidden rounded-[4px] border border-sand bg-linen">
+        <button
+          type="button"
+          data-testid="mobile-payment-summary-toggle"
+          aria-expanded={mobileSummaryOpen}
+          aria-controls="mobile-payment-summary-panel"
+          onClick={() => setMobileSummaryOpen((open) => !open)}
+          className="flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+        >
+          <span className="flex items-center gap-2 min-w-0">
+            <span className="text-sm font-semibold text-charcoal">
+              {mobileSummaryOpen ? "Hide summary" : "Show summary"}
+            </span>
+            <span className="text-slate" aria-hidden="true">
+              ·
+            </span>
+            <span className="font-mono text-sm font-semibold text-terracotta-hover truncate">
+              {dueNowDisplayLabel} due now
+            </span>
+          </span>
+          {mobileSummaryOpen ? (
+            <ChevronUp className="h-4 w-4 text-slate shrink-0" strokeWidth={1.75} />
+          ) : (
+            <ChevronDown className="h-4 w-4 text-slate shrink-0" strokeWidth={1.75} />
+          )}
+        </button>
+
+        {mobileSummaryOpen && (
+          <div
+            id="mobile-payment-summary-panel"
+            className="border-t border-sand px-4 py-4 space-y-4"
+          >
+            <div className="border-b border-sand/70 pb-2.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
+                Reservation Summary
+              </p>
+              <p className="mt-0.5 font-serif text-lg font-medium text-charcoal">
+                {tour.title}
+              </p>
+            </div>
+            {renderSummaryBody(false)}
+          </div>
+        )}
+      </div>
+
       {/* Missing Customer Info Warning */}
       {!customer && (
-        <div className="mt-6 rounded-[4px] border border-terracotta/50 bg-terracotta/10 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="mt-5 rounded-[4px] border border-terracotta/50 bg-terracotta/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <p className="text-sm font-semibold text-charcoal">
               Lead traveller details not found in current session
@@ -317,10 +475,14 @@ export function SimulatedPayment({
               record for quick simulation.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 shrink-0">
             <Link
               href="/checkout"
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              className={buttonVariants({
+                variant: "outline",
+                size: "sm",
+                className: "min-h-[44px] sm:min-h-[36px] w-full sm:w-auto",
+              })}
             >
               Return to Checkout
             </Link>
@@ -329,6 +491,7 @@ export function SimulatedPayment({
               size="sm"
               data-testid="load-demo-guest-payment"
               onClick={handleLoadFallbackGuest}
+              className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto whitespace-normal text-center"
             >
               Use Demo Guest & Continue
             </Button>
@@ -336,74 +499,135 @@ export function SimulatedPayment({
         </div>
       )}
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="mt-6 lg:mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left: Simulation Panel */}
         <div className="lg:col-span-8 space-y-6 min-w-0">
           {/* Mode Selector */}
           {!pricing.isOnRequest && (
-            <div className="rounded-[4px] border border-sand bg-linen/50 p-5 sm:p-6 space-y-4">
+            <div className="rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-6 space-y-3.5">
               <h2 className="font-serif text-xl font-medium text-charcoal">
                 Payment Option
               </h2>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div
+                role="radiogroup"
+                aria-label="Payment option"
+                className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3"
+              >
                 <button
                   type="button"
+                  role="radio"
+                  aria-checked={effectiveMode === "full"}
                   onClick={() => handleModeChange("full")}
                   className={cn(
-                    "rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
+                    "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
                     effectiveMode === "full"
-                      ? "border-terracotta bg-ivory"
+                      ? "border-terracotta bg-ivory ring-1 ring-terracotta/30"
                       : "border-sand bg-ivory/60 hover:bg-ivory",
                   )}
                 >
-                  <p className="text-sm font-semibold text-charcoal">
-                    Full Payment (100%)
-                  </p>
-                  <p className="mt-1 font-mono text-xs text-terracotta-hover font-semibold">
-                    {formatPrice(pricing.total, pricing.currency)} now
-                  </p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-charcoal">
+                      Full Payment (100%)
+                    </p>
+                    <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
+                      {formatPrice(pricing.total, pricing.currency)} now
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                      effectiveMode === "full"
+                        ? "border-terracotta bg-terracotta text-ivory"
+                        : "border-sand bg-ivory",
+                    )}
+                  >
+                    {effectiveMode === "full" && (
+                      <Check className="h-3 w-3" strokeWidth={2.5} />
+                    )}
+                  </span>
                 </button>
 
                 {depositEligible && (
                   <button
                     type="button"
+                    role="radio"
+                    aria-checked={effectiveMode === "deposit"}
                     onClick={() => handleModeChange("deposit")}
                     className={cn(
-                      "rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
+                      "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
                       effectiveMode === "deposit"
-                        ? "border-terracotta bg-ivory"
+                        ? "border-terracotta bg-ivory ring-1 ring-terracotta/30"
                         : "border-sand bg-ivory/60 hover:bg-ivory",
                     )}
                   >
-                    <p className="text-sm font-semibold text-charcoal">
-                      Deposit ({variant.priceRule.depositPercentage}%)
-                    </p>
-                    <p className="mt-1 font-mono text-xs text-terracotta-hover font-semibold">
-                      {formatPrice(
-                        pricing.deposit.amountDueNow,
-                        pricing.currency,
-                      )}{" "}
-                      now
-                    </p>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-charcoal">
+                        Deposit ({variant.priceRule.depositPercentage}%)
+                      </p>
+                      <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
+                        {formatPrice(
+                          pricing.total !== null
+                            ? Math.round(
+                                pricing.total *
+                                  (variant.priceRule.depositPercentage / 100) *
+                                  100,
+                              ) / 100
+                            : null,
+                          pricing.currency,
+                        )}{" "}
+                        now
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                        effectiveMode === "deposit"
+                          ? "border-terracotta bg-terracotta text-ivory"
+                          : "border-sand bg-ivory",
+                      )}
+                    >
+                      {effectiveMode === "deposit" && (
+                        <Check className="h-3 w-3" strokeWidth={2.5} />
+                      )}
+                    </span>
                   </button>
                 )}
 
                 <button
                   type="button"
+                  role="radio"
+                  aria-checked={effectiveMode === "pay-later"}
                   onClick={() => handleModeChange("pay-later")}
                   className={cn(
-                    "rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
+                    "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
                     effectiveMode === "pay-later"
-                      ? "border-terracotta bg-ivory"
+                      ? "border-terracotta bg-ivory ring-1 ring-terracotta/30"
                       : "border-sand bg-ivory/60 hover:bg-ivory",
                   )}
                 >
-                  <p className="text-sm font-semibold text-charcoal">
-                    Pay Later / Request
-                  </p>
-                  <p className="mt-1 font-mono text-xs text-olive font-semibold">
-                    {formatPrice(0, pricing.currency)} due now
-                  </p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-charcoal">
+                      Pay Later / Request
+                    </p>
+                    <p className="mt-0.5 font-mono text-xs text-olive font-semibold">
+                      {formatPrice(0, pricing.currency)} due now
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                      effectiveMode === "pay-later"
+                        ? "border-terracotta bg-terracotta text-ivory"
+                        : "border-sand bg-ivory",
+                    )}
+                  >
+                    {effectiveMode === "pay-later" && (
+                      <Check className="h-3 w-3" strokeWidth={2.5} />
+                    )}
+                  </span>
                 </button>
               </div>
             </div>
@@ -412,17 +636,18 @@ export function SimulatedPayment({
           {/* Declined State */}
           {paymentStatus === "declined" && (
             <div
+              ref={declinedBannerRef}
               role="alert"
               data-testid="payment-declined-banner"
-              className="rounded-[4px] border border-terracotta bg-terracotta/10 p-5 sm:p-6 space-y-4"
+              className="rounded-[4px] border border-terracotta bg-terracotta/10 p-4 sm:p-6 space-y-4"
             >
               <div className="flex items-start gap-3">
                 <AlertTriangle
                   className="h-5 w-5 text-terracotta-hover shrink-0 mt-0.5"
                   strokeWidth={1.75}
                 />
-                <div className="space-y-1.5">
-                  <h2 className="font-serif text-xl font-medium text-charcoal">
+                <div className="space-y-1.5 min-w-0">
+                  <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal">
                     Simulated Card Payment Declined
                   </h2>
                   <p className="text-sm text-charcoal/90 leading-relaxed">
@@ -433,14 +658,15 @@ export function SimulatedPayment({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                 <Button
                   variant="primary"
                   size="md"
                   data-testid="retry-payment-btn"
                   onClick={handleRetryPayment}
+                  className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                 >
-                  <RefreshCw className="h-4 w-4" strokeWidth={1.75} />
+                  <RefreshCw className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   Retry Payment
                 </Button>
                 <Button
@@ -448,6 +674,7 @@ export function SimulatedPayment({
                   size="md"
                   data-testid="switch-pay-later-btn"
                   onClick={handleSwitchToPayLater}
+                  className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                 >
                   Switch to Pay Later / Request Confirmation
                 </Button>
@@ -457,25 +684,25 @@ export function SimulatedPayment({
 
           {/* Card Display vs Pay Later Panel */}
           {effectiveMode !== "pay-later" && !pricing.isOnRequest ? (
-            <div className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-6 space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand pb-4">
-                <div className="flex items-center gap-2.5">
+            <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5 sm:space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand pb-4">
+                <div className="flex items-start sm:items-center gap-2.5 min-w-0">
                   <CreditCard
-                    className="h-5 w-5 text-mediterranean"
+                    className="h-5 w-5 text-mediterranean shrink-0 mt-0.5 sm:mt-0"
                     strokeWidth={1.75}
                   />
-                  <div>
-                    <h2 className="font-serif text-xl font-medium text-charcoal">
-                      Credit / Debit Card (Demo Visual Display)
+                  <div className="min-w-0">
+                    <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal">
+                      Credit / Debit Card (Demo Visual)
                     </h2>
                     <p className="text-xs text-slate">
-                      Pre-filled non-interactive test instrument — no real card
-                      input fields.
+                      Pre-filled read-only test instrument — no real card input
+                      fields.
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-olive">
-                  <Lock className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-olive shrink-0">
+                  <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                   Read-Only Test Display
                 </span>
               </div>
@@ -483,23 +710,26 @@ export function SimulatedPayment({
               {/* Visual Safe Pre-filled Card Display */}
               <div
                 aria-label="Simulated test card details"
-                className="rounded-[4px] border border-sand bg-charcoal p-5 sm:p-6 text-ivory space-y-5"
+                className="rounded-[4px] border border-sand bg-charcoal p-4 sm:p-6 text-ivory space-y-4 sm:space-y-5"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-sand">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-sand">
                     {brandConfig.name} Sandbox Test Instrument
                   </span>
-                  <Badge tone="sand" className="bg-ivory/15 text-ivory border-sand/40">
+                  <Badge
+                    tone="sand"
+                    className="bg-ivory/15 text-ivory border-sand/40"
+                  >
                     TEST VISA · 4242
                   </Badge>
                 </div>
 
-                <div className="font-mono text-lg sm:text-2xl tracking-[0.16em] text-ivory">
+                <div className="font-mono text-base sm:text-2xl tracking-[0.12em] sm:tracking-[0.16em] text-ivory whitespace-nowrap">
                   •••• &nbsp;•••• &nbsp;•••• &nbsp;4242
                 </div>
 
-                <div className="grid grid-cols-3 gap-4 border-t border-sand/25 pt-4 text-xs">
-                  <div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 border-t border-sand/25 pt-3.5 sm:pt-4 text-xs">
+                  <div className="col-span-2 sm:col-span-1 min-w-0">
                     <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-sand/80">
                       Demo Cardholder
                     </span>
@@ -539,7 +769,7 @@ export function SimulatedPayment({
               )}
 
               {/* Explicit Simulation Actions */}
-              <div className="space-y-3 border-t border-sand pt-5">
+              <div className="space-y-3 border-t border-sand pt-4 sm:pt-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
                   Choose a Demo Outcome to Test
                 </p>
@@ -550,9 +780,9 @@ export function SimulatedPayment({
                     data-testid="simulate-payment-success"
                     disabled={!customer || isProcessing}
                     onClick={() => handleCompleteBooking()}
-                    className="flex-1"
+                    className="flex-1 min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+                    <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                     {isProcessing
                       ? "Generating Demo Voucher..."
                       : `Simulate Successful Payment (${formatPrice(
@@ -567,6 +797,7 @@ export function SimulatedPayment({
                     data-testid="simulate-payment-decline"
                     disabled={!customer || isProcessing}
                     onClick={handleSimulateDecline}
+                    className="min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
                   >
                     Simulate Declined Payment
                   </Button>
@@ -574,15 +805,15 @@ export function SimulatedPayment({
               </div>
             </div>
           ) : (
-            <div className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-6 space-y-5">
+            <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5">
               <div className="border-b border-sand pb-4">
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
                   Pay Later / Operator Confirmation
                 </span>
-                <h2 className="mt-1 font-serif text-2xl font-medium text-charcoal">
+                <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                   Reserve Now & Settle Locally
                 </h2>
-                <p className="mt-1 text-xs text-slate leading-relaxed">
+                <p className="mt-1 text-xs sm:text-sm text-slate leading-relaxed">
                   No card simulation required. Your reservation will be recorded
                   as Pay on Arrival / Confirmation Request with a demo voucher
                   reference.
@@ -605,8 +836,9 @@ export function SimulatedPayment({
                 data-testid="confirm-pay-later-btn"
                 disabled={!customer || isProcessing}
                 onClick={() => handleCompleteBooking("pay-later")}
+                className="min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
               >
-                <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+                <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 {isProcessing
                   ? "Creating Reservation..."
                   : "Confirm Pay-Later Reservation"}
@@ -615,8 +847,8 @@ export function SimulatedPayment({
           )}
         </div>
 
-        {/* Right: Reservation & Payment Summary */}
-        <aside className="lg:col-span-4">
+        {/* Right: Reservation & Payment Summary (Desktop lg+) */}
+        <aside className="hidden lg:block lg:col-span-4">
           <div className="lg:sticky lg:top-24 rounded-[4px] border border-sand bg-linen p-5 sm:p-6 space-y-4">
             <div className="border-b border-sand pb-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
@@ -626,93 +858,54 @@ export function SimulatedPayment({
                 {tour.title}
               </h2>
             </div>
-
-            <dl className="space-y-2 text-xs text-slate">
-              <div className="flex justify-between gap-2">
-                <dt>Departure Hub</dt>
-                <dd className="font-medium text-charcoal">
-                  {hubMeta?.name ?? departureOption.cityName}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>Date</dt>
-                <dd className="font-mono text-charcoal">
-                  {formatDisplayDate(checkoutDraft.date)}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>Schedule</dt>
-                <dd className="font-mono text-charcoal">
-                  {departureOption.schedule.departureTime} –{" "}
-                  {departureOption.schedule.returnTime}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>Format</dt>
-                <dd className="text-charcoal text-right">{variant.title}</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>Travellers</dt>
-                <dd className="text-charcoal">
-                  {pricing.adults} Adult{pricing.adults > 1 ? "s" : ""}
-                  {pricing.children > 0
-                    ? `, ${pricing.children} Child${
-                        pricing.children > 1 ? "ren" : ""
-                      }`
-                    : ""}
-                  {pricing.infants > 0
-                    ? `, ${pricing.infants} Infant${
-                        pricing.infants > 1 ? "s" : ""
-                      }`
-                    : ""}
-                </dd>
-              </div>
-              {customer && (
-                <div className="flex justify-between gap-2 border-t border-sand/70 pt-2">
-                  <dt>Lead Guest</dt>
-                  <dd className="font-medium text-charcoal text-right">
-                    {customer.firstName} {customer.lastName}
-                  </dd>
-                </div>
-              )}
-              {customer && (
-                <div className="flex justify-between gap-2">
-                  <dt>Pickup</dt>
-                  <dd className="text-charcoal text-right">
-                    {customer.pickupHotel}
-                  </dd>
-                </div>
-              )}
-            </dl>
-
-            <div className="border-t border-sand pt-3 space-y-2 text-sm">
-              <div className="flex justify-between gap-2">
-                <span className="text-slate">Total Reservation Value</span>
-                <span className="font-mono font-semibold text-charcoal">
-                  {formatPrice(pricing.total, pricing.currency)}
-                </span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-slate">Simulated Amount Due Now</span>
-                <span
-                  data-testid="payment-due-now"
-                  className="font-mono text-lg font-semibold text-terracotta-hover"
-                >
-                  {formatPrice(pricing.deposit.amountDueNow, pricing.currency)}
-                </span>
-              </div>
-              <div className="flex justify-between gap-2 text-xs text-slate">
-                <span>Remaining Balance</span>
-                <span className="font-mono text-charcoal">
-                  {formatPrice(
-                    pricing.deposit.amountRemaining,
-                    pricing.currency,
-                  )}
-                </span>
-              </div>
-            </div>
+            {renderSummaryBody(true)}
           </div>
         </aside>
+      </div>
+
+      {/* Mobile Sticky Bottom Action Bar */}
+      <div
+        data-testid="mobile-payment-bar"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-ivory/95 backdrop-blur-sm px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden shadow-[0_-4px_16px_rgba(36,39,35,0.06)]"
+      >
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate truncate">
+              {effectiveMode === "pay-later" || pricing.isOnRequest
+                ? "Pay on arrival"
+                : "Simulated due now"}
+            </p>
+            <p className="font-serif text-lg font-semibold text-charcoal leading-tight truncate">
+              {dueNowDisplayLabel}
+            </p>
+          </div>
+
+          {effectiveMode !== "pay-later" && !pricing.isOnRequest ? (
+            <Button
+              variant="primary"
+              size="md"
+              data-testid="mobile-payment-submit"
+              disabled={!customer || isProcessing}
+              onClick={() => handleCompleteBooking()}
+              className="min-h-[44px] shrink-0"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              {isProcessing ? "Processing..." : "Pay (Demo)"}
+            </Button>
+          ) : (
+            <Button
+              variant="primary"
+              size="md"
+              data-testid="mobile-payment-submit"
+              disabled={!customer || isProcessing}
+              onClick={() => handleCompleteBooking("pay-later")}
+              className="min-h-[44px] shrink-0"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              {isProcessing ? "Confirming..." : "Confirm Booking"}
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );

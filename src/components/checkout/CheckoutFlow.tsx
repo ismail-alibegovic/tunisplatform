@@ -1,17 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   Calendar,
   Check,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Info,
   MapPin,
@@ -23,10 +25,15 @@ import {
 import {
   CheckoutCustomerSchema,
   clearCheckoutCustomer,
+  clearCheckoutProgress,
   getSavedCheckoutCustomer,
+  getSavedCheckoutCustomerDraft,
+  getSavedCheckoutProgress,
   resolvePickupLocationsForOption,
   resolveTourAndSelection,
   saveCheckoutCustomer,
+  saveCheckoutCustomerDraft,
+  saveCheckoutProgress,
   type CheckoutCustomerInfo,
 } from "@/components/checkout/checkoutSession";
 import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
@@ -105,6 +112,31 @@ const PRICING_BASIS_LABELS = {
   "on-request": "on request",
 } as const;
 
+const CUSTOMER_FIELD_ORDER: (keyof CheckoutCustomerInfo)[] = [
+  "firstName",
+  "lastName",
+  "email",
+  "phone",
+  "whatsapp",
+  "nationality",
+  "pickupHotel",
+  "leadTravellerNotes",
+  "specialRequests",
+];
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function scrollPageToTop() {
+  if (typeof window === "undefined") return;
+  window.scrollTo({
+    top: 0,
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
+  });
+}
+
 export function CheckoutFlow({
   tours,
   departureCities,
@@ -114,16 +146,61 @@ export function CheckoutFlow({
   const { checkoutDraft, setCheckoutDraft, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [maxReachableStep, setMaxReachableStep] = useState<number>(1);
+  const [stepOverride, setStepOverride] = useState<1 | 2 | 3 | null>(null);
+  const [maxReachableOverride, setMaxReachableOverride] = useState<
+    1 | 2 | 3 | null
+  >(null);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [termsError, setTermsError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [savedCustomer, setSavedCustomer] = useState<CheckoutCustomerInfo | null>(
-    () => getSavedCheckoutCustomer(),
-  );
+  const [savedCustomerOverride, setSavedCustomerOverride] =
+    useState<CheckoutCustomerInfo | null>(null);
+  const restoredForSlugRef = useRef<string | null>(null);
+  const customerFormRef = useRef<HTMLFormElement | null>(null);
+  const termsCheckboxRef = useRef<HTMLInputElement | null>(null);
+  const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
+
+  const savedCustomer = useMemo(() => {
+    if (savedCustomerOverride) return savedCustomerOverride;
+    if (!isHydrated) return null;
+    return getSavedCheckoutCustomer();
+  }, [savedCustomerOverride, isHydrated]);
+
+  const persistedProgress = useMemo(() => {
+    if (!isHydrated || !checkoutDraft) return null;
+    return getSavedCheckoutProgress(checkoutDraft.tourSlug);
+  }, [isHydrated, checkoutDraft]);
+
+  const step: 1 | 2 | 3 = useMemo(() => {
+    if (stepOverride !== null) return stepOverride;
+    if (!persistedProgress) return 1;
+    return persistedProgress.step === 3 && !savedCustomer
+      ? 2
+      : persistedProgress.step;
+  }, [stepOverride, persistedProgress, savedCustomer]);
+
+  const maxReachableStep: 1 | 2 | 3 = useMemo(() => {
+    if (maxReachableOverride !== null) return maxReachableOverride;
+    if (!persistedProgress) return 1;
+    return persistedProgress.maxReachableStep === 3 && !savedCustomer
+      ? 2
+      : persistedProgress.maxReachableStep;
+  }, [maxReachableOverride, persistedProgress, savedCustomer]);
+
+  const setStep = (next: 1 | 2 | 3) => setStepOverride(next);
+  const setMaxReachableStep = (
+    next: 1 | 2 | 3 | ((prev: 1 | 2 | 3) => 1 | 2 | 3),
+  ) => {
+    setMaxReachableOverride((prev) => {
+      const current = prev ?? maxReachableStep;
+      return typeof next === "function" ? next(current) : next;
+    });
+  };
+  const setSavedCustomer = (next: CheckoutCustomerInfo | null) =>
+    setSavedCustomerOverride(next);
 
   const resolved = useMemo(() => {
     if (!checkoutDraft) return null;
@@ -197,23 +274,68 @@ export function CheckoutFlow({
     handleSubmit,
     reset: resetCustomerForm,
     setValue: setCustomerField,
+    getValues: getCustomerFormValues,
     formState: { errors: customerErrors },
   } = useForm<CheckoutCustomerInfo>({
     resolver: zodResolver(CheckoutCustomerSchema),
     defaultValues: {
-      firstName: savedCustomer?.firstName ?? "",
-      lastName: savedCustomer?.lastName ?? "",
-      email: savedCustomer?.email ?? "",
-      phone: savedCustomer?.phone ?? "",
-      whatsapp: savedCustomer?.whatsapp ?? "",
-      nationality: savedCustomer?.nationality ?? "",
-      pickupHotel:
-        savedCustomer?.pickupHotel || checkoutDraft?.pickupHotel || "",
-      leadTravellerNotes: savedCustomer?.leadTravellerNotes ?? "",
-      specialRequests:
-        savedCustomer?.specialRequests || checkoutDraft?.specialRequests || "",
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      whatsapp: "",
+      nationality: "",
+      pickupHotel: "",
+      leadTravellerNotes: "",
+      specialRequests: "",
     },
   });
+
+  // Restore saved customer draft fields into react-hook-form once hydrated
+  useEffect(() => {
+    if (!isHydrated || !checkoutDraft) return;
+    if (restoredForSlugRef.current === checkoutDraft.tourSlug) return;
+    restoredForSlugRef.current = checkoutDraft.tourSlug;
+
+    const validatedCustomer = getSavedCheckoutCustomer();
+    const customerDraft = getSavedCheckoutCustomerDraft();
+    const source = customerDraft ?? validatedCustomer;
+
+    if (source || checkoutDraft.pickupHotel || checkoutDraft.specialRequests) {
+      resetCustomerForm({
+        firstName: source?.firstName ?? "",
+        lastName: source?.lastName ?? "",
+        email: source?.email ?? "",
+        phone: source?.phone ?? "",
+        whatsapp: source?.whatsapp ?? "",
+        nationality: source?.nationality ?? "",
+        pickupHotel: source?.pickupHotel || checkoutDraft.pickupHotel || "",
+        leadTravellerNotes: source?.leadTravellerNotes ?? "",
+        specialRequests:
+          source?.specialRequests || checkoutDraft.specialRequests || "",
+      });
+    }
+  }, [isHydrated, checkoutDraft, resetCustomerForm]);
+
+  // Persist step progress across refreshes and back navigation
+  useEffect(() => {
+    if (!isHydrated || !checkoutDraft) return;
+    saveCheckoutProgress({
+      step,
+      maxReachableStep,
+      tourSlug: checkoutDraft.tourSlug,
+    });
+  }, [isHydrated, checkoutDraft, step, maxReachableStep]);
+
+  const handlePersistCustomerDraft = () => {
+    const values = getCustomerFormValues();
+    const hasAnyValue = Object.values(values).some(
+      (v) => typeof v === "string" && v.length > 0,
+    );
+    if (hasAnyValue) {
+      saveCheckoutCustomerDraft(values);
+    }
+  };
 
   const updateDraft = (patch: Partial<CheckoutDraft>) => {
     if (!checkoutDraft) return;
@@ -270,6 +392,8 @@ export function CheckoutFlow({
       updatedAt: new Date().toISOString(),
     };
 
+    clearCheckoutProgress();
+    restoredForSlugRef.current = tour.slug;
     setPreferredDepartureCity(option.citySlug);
     setCheckoutDraft(newDraft);
     setStep(1);
@@ -406,8 +530,8 @@ export function CheckoutFlow({
     }
 
     setStep(2);
-    setMaxReachableStep((prev) => Math.max(prev, 2));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setMaxReachableStep((prev) => (prev < 2 ? 2 : prev));
+    scrollPageToTop();
   };
 
   const handleAutofillDemoCustomer = () => {
@@ -427,6 +551,22 @@ export function CheckoutFlow({
         "Prefer English-speaking guide.",
     };
     resetCustomerForm(sample);
+    saveCheckoutCustomerDraft(sample);
+  };
+
+  const handleCustomerInvalid = (errors: FieldErrors<CheckoutCustomerInfo>) => {
+    const firstInvalidKey = CUSTOMER_FIELD_ORDER.find((field) =>
+      Boolean(errors[field]),
+    );
+    if (!firstInvalidKey) return;
+    const el = document.getElementById(firstInvalidKey);
+    if (el) {
+      el.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "center",
+      });
+      el.focus({ preventScroll: true });
+    }
   };
 
   const handleCustomerSubmit = handleSubmit((data) => {
@@ -443,9 +583,9 @@ export function CheckoutFlow({
     }
 
     setStep(3);
-    setMaxReachableStep((prev) => Math.max(prev, 3));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+    setMaxReachableStep(3);
+    scrollPageToTop();
+  }, handleCustomerInvalid);
 
   const handleStep3Proceed = () => {
     setTermsError(null);
@@ -455,6 +595,13 @@ export function CheckoutFlow({
       setTermsError(
         "Please confirm that you have reviewed the booking summary and demo terms before continuing.",
       );
+      if (termsCheckboxRef.current) {
+        termsCheckboxRef.current.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "center",
+        });
+        termsCheckboxRef.current.focus({ preventScroll: true });
+      }
       return;
     }
 
@@ -621,24 +768,162 @@ export function CheckoutFlow({
     pricing.capacityExceeded ||
     pricing.belowMinimumParticipants;
 
+  const totalDisplayLabel = pricing.isOnRequest
+    ? "On request"
+    : formatPrice(pricing.total, pricing.currency);
+  const dueNowDisplayLabel = pricing.isOnRequest
+    ? "On request"
+    : formatPrice(pricing.deposit.amountDueNow, pricing.currency);
+
+  const renderPriceBreakdown = (withTestIds: boolean) => (
+    <>
+      <dl className="space-y-2.5 text-sm">
+        <div className="flex items-start justify-between gap-3">
+          <dt className="text-slate min-w-0">
+            <span className="block font-medium text-charcoal">
+              {variant.title}
+            </span>
+            <span className="text-xs text-slate">
+              {PRICING_BASIS_LABELS[pricing.basis]} · {pricing.adults} adult
+              {pricing.adults > 1 ? "s" : ""}
+              {pricing.children > 0
+                ? `, ${pricing.children} child${
+                    pricing.children > 1 ? "ren" : ""
+                  }`
+                : ""}
+            </span>
+          </dt>
+          <dd
+            data-testid={withTestIds ? "checkout-base-total" : undefined}
+            className="font-mono font-semibold text-charcoal shrink-0"
+          >
+            {pricing.isOnRequest
+              ? "On request"
+              : formatPrice(pricing.baseTotal, pricing.currency)}
+          </dd>
+        </div>
+
+        {pricing.freeChildren > 0 && (
+          <div className="flex items-center justify-between gap-2 text-xs text-olive">
+            <dt>
+              Free child allowance (under {variant.priceRule.freeUnderAge} yrs)
+            </dt>
+            <dd className="font-mono shrink-0">{pricing.freeChildren} × €0</dd>
+          </div>
+        )}
+
+        {pricing.extrasBreakdown.length > 0 && (
+          <div className="border-t border-sand/70 pt-2.5 space-y-2">
+            <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
+              Optional Extras
+            </dt>
+            {pricing.extrasBreakdown.map((extra) => (
+              <div
+                key={extra.extraId}
+                className="flex items-start justify-between gap-2 text-xs"
+              >
+                <span className="text-charcoal min-w-0">
+                  {extra.title}{" "}
+                  <span className="text-slate">
+                    ({extra.quantity} ×{" "}
+                    {formatPrice(extra.unitPrice, pricing.currency)})
+                  </span>
+                </span>
+                <span className="font-mono font-medium text-charcoal shrink-0">
+                  {formatPrice(extra.lineTotal, pricing.currency)}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="border-t border-sand pt-3 flex items-baseline justify-between gap-3">
+          <dt className="font-serif text-lg font-medium text-charcoal">
+            Total Estimate
+          </dt>
+          <dd
+            data-testid={withTestIds ? "checkout-total-price" : undefined}
+            className="font-serif text-2xl font-semibold text-charcoal shrink-0"
+          >
+            {totalDisplayLabel}
+          </dd>
+        </div>
+
+        {!pricing.isOnRequest && (
+          <div className="rounded-[3px] border border-sand bg-ivory p-3 space-y-1.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate">Selected mode</span>
+              <span className="font-semibold text-charcoal capitalize text-right">
+                {pricing.deposit.mode === "full"
+                  ? "Full Payment (100%)"
+                  : pricing.deposit.mode === "deposit"
+                    ? `Deposit (${pricing.deposit.depositPercentage}%)`
+                    : "Pay Later / Request"}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate">Simulated due now</span>
+              <span
+                data-testid={withTestIds ? "checkout-due-now" : undefined}
+                className="font-mono font-semibold text-terracotta-hover shrink-0"
+              >
+                {dueNowDisplayLabel}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-slate">Balance on arrival / later</span>
+              <span className="font-mono text-charcoal shrink-0">
+                {formatPrice(
+                  pricing.deposit.amountRemaining,
+                  pricing.currency,
+                )}
+              </span>
+            </div>
+          </div>
+        )}
+      </dl>
+
+      <div className="border-t border-sand pt-3 text-xs text-slate space-y-1.5">
+        <p className="flex items-center gap-1.5 text-charcoal font-medium">
+          <Users className="h-3.5 w-3.5 text-mediterranean shrink-0" strokeWidth={1.75} />
+          {departureOption.availability.instantConfirmation &&
+          !pricing.isOnRequest
+            ? "Instant demo confirmation"
+            : "Operator confirmation request"}
+        </p>
+        <p className="flex items-start gap-1.5 leading-relaxed">
+          <Info className="h-3.5 w-3.5 text-mediterranean shrink-0 mt-0.5" strokeWidth={1.75} />
+          <span>
+            Demo simulation only. No real card numbers or external payments are
+            processed.
+          </span>
+        </p>
+        <p className="flex items-center gap-1.5 text-olive">
+          <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+          Free demo voucher download & lookup included.
+        </p>
+      </div>
+    </>
+  );
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <div className="has-mobile-bar mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 sm:pt-10 lg:px-8 lg:pb-10">
       {/* Header & Stepper */}
-      <div className="space-y-5 border-b border-sand pb-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+      <div className="space-y-4 sm:space-y-5 border-b border-sand pb-5 sm:pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="min-w-0">
             <Link
               href={`/tours/${tour.slug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
             >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
               Back to Excursion
             </Link>
-            <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+            <h1 className="font-serif text-2xl sm:text-4xl font-medium text-charcoal">
               Reservation Checkout
             </h1>
           </div>
-          <Badge tone="mediterranean">Demo Booking Flow · No Real Charges</Badge>
+          <Badge tone="mediterranean">Demo Flow · No Real Charges</Badge>
         </div>
 
         <CheckoutStepper
@@ -646,13 +931,60 @@ export function CheckoutFlow({
           maxReachableStep={maxReachableStep}
           onStepSelect={(target) => {
             setStep(target);
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            scrollPageToTop();
           }}
         />
       </div>
 
+      {/* Collapsible Booking Summary (Mobile & Tablet < lg) */}
+      <div className="mt-5 lg:hidden rounded-[4px] border border-sand bg-linen">
+        <button
+          type="button"
+          data-testid="mobile-summary-toggle"
+          aria-expanded={mobileSummaryOpen}
+          aria-controls="mobile-checkout-summary-panel"
+          onClick={() => setMobileSummaryOpen((open) => !open)}
+          className="flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+        >
+          <span className="flex items-center gap-2 min-w-0">
+            <span className="text-sm font-semibold text-charcoal">
+              {mobileSummaryOpen ? "Hide summary" : "Show summary"}
+            </span>
+            <span className="text-slate" aria-hidden="true">
+              ·
+            </span>
+            <span className="font-mono text-sm font-semibold text-terracotta-hover truncate">
+              {totalDisplayLabel}
+            </span>
+          </span>
+          {mobileSummaryOpen ? (
+            <ChevronUp className="h-4 w-4 text-slate shrink-0" strokeWidth={1.75} />
+          ) : (
+            <ChevronDown className="h-4 w-4 text-slate shrink-0" strokeWidth={1.75} />
+          )}
+        </button>
+
+        {mobileSummaryOpen && (
+          <div
+            id="mobile-checkout-summary-panel"
+            data-testid="mobile-summary-panel"
+            className="border-t border-sand px-4 py-4 space-y-4"
+          >
+            <div className="border-b border-sand/70 pb-2.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
+                Itemized Price Breakdown
+              </p>
+              <p className="mt-0.5 font-serif text-lg font-medium text-charcoal">
+                {tour.title}
+              </p>
+            </div>
+            {renderPriceBreakdown(false)}
+          </div>
+        )}
+      </div>
+
       {/* Main 2-column grid */}
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="mt-6 lg:mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Column: Active Step */}
         <div className="lg:col-span-8 space-y-6 min-w-0">
           {step === 1 && (
@@ -729,7 +1061,7 @@ export function CheckoutFlow({
 
                 {/* Departure City & Format */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="checkout-city"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
@@ -745,7 +1077,7 @@ export function CheckoutFlow({
                           e.target.value as DepartureHubSlug,
                         )
                       }
-                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-sm text-charcoal focus:border-mediterranean"
+                      className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal focus:border-mediterranean"
                     >
                       {tour.departureOptions
                         .filter((opt) => opt.isAvailable)
@@ -757,7 +1089,7 @@ export function CheckoutFlow({
                     </select>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="checkout-date"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
@@ -768,9 +1100,16 @@ export function CheckoutFlow({
                       id="checkout-date"
                       data-testid="checkout-date-input"
                       type="date"
+                      min={todayIso}
                       value={checkoutDraft.date}
+                      aria-invalid={!dateValidation.available}
+                      aria-describedby={
+                        !dateValidation.available
+                          ? "checkout-date-error-msg"
+                          : undefined
+                      }
                       onChange={(e) => updateDraft({ date: e.target.value })}
-                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm font-mono text-charcoal focus:border-mediterranean"
+                      className="w-full min-w-0 max-w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm font-mono text-charcoal focus:border-mediterranean"
                     />
                   </div>
                 </div>
@@ -778,6 +1117,7 @@ export function CheckoutFlow({
                 {/* Date validation alert */}
                 {!dateValidation.available && (
                   <div
+                    id="checkout-date-error-msg"
                     role="alert"
                     data-testid="checkout-date-error"
                     className="rounded-[3px] border border-terracotta/50 bg-terracotta/10 p-3.5 text-xs text-charcoal space-y-2"
@@ -797,8 +1137,8 @@ export function CheckoutFlow({
                       </div>
                     </div>
                     {nextAvailableDates.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="text-[11px] font-medium text-slate mr-1">
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <span className="text-xs font-medium text-slate">
                           Next open dates:
                         </span>
                         {nextAvailableDates.map((d) => (
@@ -806,7 +1146,7 @@ export function CheckoutFlow({
                             key={d}
                             type="button"
                             onClick={() => updateDraft({ date: d })}
-                            className="rounded-[2px] border border-sand bg-ivory px-2 py-1 font-mono text-[11px] text-charcoal hover:border-terracotta cursor-pointer"
+                            className="inline-flex min-h-[44px] sm:min-h-[32px] items-center rounded-[2px] border border-sand bg-ivory px-3 py-2 sm:px-2.5 sm:py-1 font-mono text-xs text-charcoal hover:border-terracotta cursor-pointer"
                           >
                             {d}
                           </button>
@@ -890,28 +1230,28 @@ export function CheckoutFlow({
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {/* Adults */}
-                    <div className="flex items-center justify-between rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
-                      <div>
+                    <div className="flex items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
+                      <div className="min-w-0">
                         <p className="text-sm font-medium text-charcoal">
                           Adults
                         </p>
-                        <p className="text-[11px] text-slate">
+                        <p className="text-xs text-slate">
                           Age {variant.priceRule.childMaxAge + 1}+
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
                           aria-label="Decrease adults"
                           onClick={() => handleAdultsChange(-1)}
                           disabled={checkoutDraft.adults <= 1}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer"
+                          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
                         >
-                          <Minus className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <Minus className="h-4 w-4" strokeWidth={1.75} />
                         </button>
                         <span
                           data-testid="checkout-adults-count"
-                          className="w-6 text-center font-mono text-sm font-semibold"
+                          className="w-7 text-center font-mono text-sm font-semibold"
                         >
                           {checkoutDraft.adults}
                         </span>
@@ -924,36 +1264,36 @@ export function CheckoutFlow({
                             pricing.totalParticipants >=
                             variant.priceRule.maxParticipants
                           }
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer"
+                          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
                         >
-                          <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <Plus className="h-4 w-4" strokeWidth={1.75} />
                         </button>
                       </div>
                     </div>
 
                     {/* Children */}
-                    <div className="flex items-center justify-between rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
-                      <div>
+                    <div className="flex items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
+                      <div className="min-w-0">
                         <p className="text-sm font-medium text-charcoal">
                           Children
                         </p>
-                        <p className="text-[11px] text-slate">
+                        <p className="text-xs text-slate">
                           Ages 0–{variant.priceRule.childMaxAge}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
                           aria-label="Decrease children"
                           onClick={() => handleChildrenChange(-1)}
                           disabled={checkoutDraft.children <= 0}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer"
+                          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
                         >
-                          <Minus className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <Minus className="h-4 w-4" strokeWidth={1.75} />
                         </button>
                         <span
                           data-testid="checkout-children-count"
-                          className="w-6 text-center font-mono text-sm font-semibold"
+                          className="w-7 text-center font-mono text-sm font-semibold"
                         >
                           {checkoutDraft.children}
                         </span>
@@ -966,34 +1306,34 @@ export function CheckoutFlow({
                             pricing.totalParticipants >=
                             variant.priceRule.maxParticipants
                           }
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer"
+                          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
                         >
-                          <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <Plus className="h-4 w-4" strokeWidth={1.75} />
                         </button>
                       </div>
                     </div>
 
                     {/* Infants */}
-                    <div className="flex items-center justify-between rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
-                      <div>
+                    <div className="flex items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
+                      <div className="min-w-0">
                         <p className="text-sm font-medium text-charcoal">
                           Infants
                         </p>
-                        <p className="text-[11px] text-slate">
-                          Under 2 (lap/seat note)
+                        <p className="text-xs text-slate">
+                          Under 2 (lap/seat)
                         </p>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
                           aria-label="Decrease infants"
                           onClick={() => handleInfantsChange(-1)}
                           disabled={checkoutDraft.infants <= 0}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer"
+                          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
                         >
-                          <Minus className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <Minus className="h-4 w-4" strokeWidth={1.75} />
                         </button>
-                        <span className="w-6 text-center font-mono text-sm font-semibold">
+                        <span className="w-7 text-center font-mono text-sm font-semibold">
                           {checkoutDraft.infants}
                         </span>
                         <button
@@ -1004,9 +1344,9 @@ export function CheckoutFlow({
                             pricing.totalParticipants >=
                             variant.priceRule.maxParticipants
                           }
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer"
+                          className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
                         >
-                          <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <Plus className="h-4 w-4" strokeWidth={1.75} />
                         </button>
                       </div>
                     </div>
@@ -1036,7 +1376,7 @@ export function CheckoutFlow({
                                       Number(e.target.value),
                                     )
                                   }
-                                  className="rounded-[2px] border border-sand bg-linen px-2 py-1 font-mono text-xs text-charcoal"
+                                  className="min-h-[44px] sm:min-h-[36px] rounded-[2px] border border-sand bg-linen px-2.5 py-1.5 font-mono text-base sm:text-xs text-charcoal"
                                 >
                                   {Array.from(
                                     {
@@ -1071,7 +1411,7 @@ export function CheckoutFlow({
 
                 {/* Pickup Zone & Hotel */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="checkout-pickup-zone"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
@@ -1084,7 +1424,7 @@ export function CheckoutFlow({
                       onChange={(e) =>
                         updateDraft({ pickupLocationId: e.target.value })
                       }
-                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-sm text-charcoal focus:border-mediterranean"
+                      className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal focus:border-mediterranean"
                     >
                       {availablePickups.map((loc) => (
                         <option key={loc.id} value={loc.id}>
@@ -1093,13 +1433,13 @@ export function CheckoutFlow({
                       ))}
                     </select>
                     {selectedPickupLocation?.notes && (
-                      <p className="mt-1 text-[11px] text-slate">
+                      <p className="mt-1 text-xs text-slate">
                         {selectedPickupLocation.notes}
                       </p>
                     )}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="checkout-pickup-hotel"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
@@ -1109,12 +1449,15 @@ export function CheckoutFlow({
                     <input
                       id="checkout-pickup-hotel"
                       type="text"
+                      inputMode="text"
+                      autoComplete="street-address"
+                      enterKeyHint="done"
                       value={checkoutDraft.pickupHotel}
                       onChange={(e) =>
                         updateDraft({ pickupHotel: e.target.value })
                       }
                       placeholder="e.g. Iberostar Kuriat Palace, Skanes"
-                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal placeholder:text-slate/60 focus:border-mediterranean"
+                      className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal placeholder:text-slate/60 focus:border-mediterranean"
                     />
                   </div>
                 </div>
@@ -1134,7 +1477,7 @@ export function CheckoutFlow({
                           <label
                             key={extra.id}
                             className={cn(
-                              "flex items-start justify-between gap-4 rounded-[3px] border p-3.5 cursor-pointer transition-colors",
+                              "flex min-h-[48px] items-start justify-between gap-3 rounded-[3px] border p-3.5 cursor-pointer transition-colors",
                               checked
                                 ? "border-terracotta bg-ivory"
                                 : "border-sand bg-ivory/60 hover:bg-ivory",
@@ -1145,7 +1488,7 @@ export function CheckoutFlow({
                                 type="checkbox"
                                 checked={checked}
                                 onChange={() => handleToggleExtra(extra.id)}
-                                className="mt-0.5 h-4 w-4 accent-terracotta rounded-[2px]"
+                                className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta rounded-[2px]"
                               />
                               <div className="min-w-0">
                                 <p className="text-sm font-medium text-charcoal">
@@ -1180,9 +1523,10 @@ export function CheckoutFlow({
                     data-testid="checkout-continue-step2"
                     disabled={isStep1Blocked}
                     onClick={handleContinueFromStep1}
+                    className="w-full sm:w-auto min-h-[44px] whitespace-normal text-center"
                   >
                     Continue to Customer Information
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   </Button>
                 </div>
               </div>
@@ -1213,12 +1557,19 @@ export function CheckoutFlow({
                   size="sm"
                   data-testid="autofill-demo-guest"
                   onClick={handleAutofillDemoCustomer}
+                  className="min-h-[44px] sm:min-h-[36px]"
                 >
                   Autofill demo guest
                 </Button>
               </div>
 
-              <form onSubmit={handleCustomerSubmit} noValidate className="space-y-5">
+              <form
+                ref={customerFormRef}
+                onSubmit={handleCustomerSubmit}
+                onChange={handlePersistCustomerDraft}
+                noValidate
+                className="space-y-5"
+              >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -1231,18 +1582,27 @@ export function CheckoutFlow({
                       id="firstName"
                       data-testid="input-first-name"
                       type="text"
+                      inputMode="text"
                       autoComplete="given-name"
+                      enterKeyHint="next"
                       aria-invalid={Boolean(customerErrors.firstName)}
+                      aria-describedby={
+                        customerErrors.firstName ? "firstName-error" : undefined
+                      }
                       {...register("firstName")}
                       className={cn(
-                        "w-full rounded-[3px] border bg-ivory px-3 py-2.5 text-sm text-charcoal",
+                        "w-full min-h-[44px] rounded-[3px] border bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal",
                         customerErrors.firstName
                           ? "border-terracotta"
                           : "border-sand",
                       )}
                     />
                     {customerErrors.firstName && (
-                      <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                      <p
+                        id="firstName-error"
+                        role="alert"
+                        className="mt-1 text-xs font-medium text-terracotta-hover"
+                      >
                         {customerErrors.firstName.message}
                       </p>
                     )}
@@ -1259,18 +1619,27 @@ export function CheckoutFlow({
                       id="lastName"
                       data-testid="input-last-name"
                       type="text"
+                      inputMode="text"
                       autoComplete="family-name"
+                      enterKeyHint="next"
                       aria-invalid={Boolean(customerErrors.lastName)}
+                      aria-describedby={
+                        customerErrors.lastName ? "lastName-error" : undefined
+                      }
                       {...register("lastName")}
                       className={cn(
-                        "w-full rounded-[3px] border bg-ivory px-3 py-2.5 text-sm text-charcoal",
+                        "w-full min-h-[44px] rounded-[3px] border bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal",
                         customerErrors.lastName
                           ? "border-terracotta"
                           : "border-sand",
                       )}
                     />
                     {customerErrors.lastName && (
-                      <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                      <p
+                        id="lastName-error"
+                        role="alert"
+                        className="mt-1 text-xs font-medium text-terracotta-hover"
+                      >
                         {customerErrors.lastName.message}
                       </p>
                     )}
@@ -1289,17 +1658,26 @@ export function CheckoutFlow({
                       id="email"
                       data-testid="input-email"
                       type="email"
+                      inputMode="email"
                       autoComplete="email"
+                      enterKeyHint="next"
                       placeholder="traveller@example.test"
                       aria-invalid={Boolean(customerErrors.email)}
+                      aria-describedby={
+                        customerErrors.email ? "email-error" : undefined
+                      }
                       {...register("email")}
                       className={cn(
-                        "w-full rounded-[3px] border bg-ivory px-3 py-2.5 text-sm text-charcoal",
+                        "w-full min-h-[44px] rounded-[3px] border bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal",
                         customerErrors.email ? "border-terracotta" : "border-sand",
                       )}
                     />
                     {customerErrors.email && (
-                      <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                      <p
+                        id="email-error"
+                        role="alert"
+                        className="mt-1 text-xs font-medium text-terracotta-hover"
+                      >
                         {customerErrors.email.message}
                       </p>
                     )}
@@ -1316,17 +1694,26 @@ export function CheckoutFlow({
                       id="phone"
                       data-testid="input-phone"
                       type="tel"
+                      inputMode="tel"
                       autoComplete="tel"
+                      enterKeyHint="next"
                       placeholder="+44 7700 900112"
                       aria-invalid={Boolean(customerErrors.phone)}
+                      aria-describedby={
+                        customerErrors.phone ? "phone-error" : undefined
+                      }
                       {...register("phone")}
                       className={cn(
-                        "w-full rounded-[3px] border bg-ivory px-3 py-2.5 text-sm text-charcoal",
+                        "w-full min-h-[44px] rounded-[3px] border bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal",
                         customerErrors.phone ? "border-terracotta" : "border-sand",
                       )}
                     />
                     {customerErrors.phone && (
-                      <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                      <p
+                        id="phone-error"
+                        role="alert"
+                        className="mt-1 text-xs font-medium text-terracotta-hover"
+                      >
                         {customerErrors.phone.message}
                       </p>
                     )}
@@ -1344,9 +1731,12 @@ export function CheckoutFlow({
                     <input
                       id="whatsapp"
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      enterKeyHint="next"
                       placeholder="For driver pickup ping on tour morning"
                       {...register("whatsapp")}
-                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-sm text-charcoal"
+                      className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal"
                     />
                   </div>
 
@@ -1361,18 +1751,30 @@ export function CheckoutFlow({
                       id="nationality"
                       data-testid="input-nationality"
                       type="text"
+                      inputMode="text"
+                      autoComplete="country-name"
+                      enterKeyHint="next"
                       placeholder="e.g. United Kingdom, Poland, France"
                       aria-invalid={Boolean(customerErrors.nationality)}
+                      aria-describedby={
+                        customerErrors.nationality
+                          ? "nationality-error"
+                          : undefined
+                      }
                       {...register("nationality")}
                       className={cn(
-                        "w-full rounded-[3px] border bg-ivory px-3 py-2.5 text-sm text-charcoal",
+                        "w-full min-h-[44px] rounded-[3px] border bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal",
                         customerErrors.nationality
                           ? "border-terracotta"
                           : "border-sand",
                       )}
                     />
                     {customerErrors.nationality && (
-                      <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                      <p
+                        id="nationality-error"
+                        role="alert"
+                        className="mt-1 text-xs font-medium text-terracotta-hover"
+                      >
                         {customerErrors.nationality.message}
                       </p>
                     )}
@@ -1390,18 +1792,32 @@ export function CheckoutFlow({
                     id="pickupHotel"
                     data-testid="input-pickup-hotel"
                     type="text"
+                    inputMode="text"
+                    autoComplete="street-address"
+                    enterKeyHint="next"
                     placeholder="e.g. Iberostar Selection Kuriat Palace, Skanes"
                     aria-invalid={Boolean(customerErrors.pickupHotel)}
+                    aria-describedby={
+                      [
+                        selectedPickupLocation ? "pickupHotel-hint" : null,
+                        customerErrors.pickupHotel ? "pickupHotel-error" : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" ") || undefined
+                    }
                     {...register("pickupHotel")}
                     className={cn(
-                      "w-full rounded-[3px] border bg-ivory px-3 py-2.5 text-sm text-charcoal",
+                      "w-full min-h-[44px] rounded-[3px] border bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal",
                       customerErrors.pickupHotel
                         ? "border-terracotta"
                         : "border-sand",
                     )}
                   />
                   {selectedPickupLocation && (
-                    <p className="mt-1 text-xs text-slate">
+                    <p
+                      id="pickupHotel-hint"
+                      className="mt-1 text-xs text-slate"
+                    >
                       Selected zone: {selectedPickupLocation.name} (
                       <span className="font-mono">
                         {selectedPickupLocation.pickupWindow}
@@ -1410,7 +1826,11 @@ export function CheckoutFlow({
                     </p>
                   )}
                   {customerErrors.pickupHotel && (
-                    <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                    <p
+                      id="pickupHotel-error"
+                      role="alert"
+                      className="mt-1 text-xs font-medium text-terracotta-hover"
+                    >
                       {customerErrors.pickupHotel.message}
                     </p>
                   )}
@@ -1427,10 +1847,26 @@ export function CheckoutFlow({
                     <textarea
                       id="leadTravellerNotes"
                       rows={3}
+                      enterKeyHint="next"
                       placeholder="Optional dietary, child seat, or accessibility notes"
+                      aria-invalid={Boolean(customerErrors.leadTravellerNotes)}
+                      aria-describedby={
+                        customerErrors.leadTravellerNotes
+                          ? "leadTravellerNotes-error"
+                          : undefined
+                      }
                       {...register("leadTravellerNotes")}
-                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal"
                     />
+                    {customerErrors.leadTravellerNotes && (
+                      <p
+                        id="leadTravellerNotes-error"
+                        role="alert"
+                        className="mt-1 text-xs font-medium text-terracotta-hover"
+                      >
+                        {customerErrors.leadTravellerNotes.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -1443,20 +1879,40 @@ export function CheckoutFlow({
                     <textarea
                       id="specialRequests"
                       rows={3}
+                      enterKeyHint="done"
                       placeholder="Language preference, hotel reception note, etc."
+                      aria-invalid={Boolean(customerErrors.specialRequests)}
+                      aria-describedby={
+                        customerErrors.specialRequests
+                          ? "specialRequests-error"
+                          : undefined
+                      }
                       {...register("specialRequests")}
-                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                      className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal"
                     />
+                    {customerErrors.specialRequests && (
+                      <p
+                        id="specialRequests-error"
+                        role="alert"
+                        className="mt-1 text-xs font-medium text-terracotta-hover"
+                      >
+                        {customerErrors.specialRequests.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sand pt-4">
+                <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-sand pt-4">
                   <Button
                     variant="outline"
                     size="md"
-                    onClick={() => setStep(1)}
+                    onClick={() => {
+                      setStep(1);
+                      scrollPageToTop();
+                    }}
+                    className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+                    <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                     Back to Booking Review
                   </Button>
                   <Button
@@ -1464,9 +1920,10 @@ export function CheckoutFlow({
                     variant="primary"
                     size="lg"
                     data-testid="checkout-continue-step3"
+                    className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
                     Continue to Review & Terms
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   </Button>
                 </div>
               </form>
@@ -1502,8 +1959,11 @@ export function CheckoutFlow({
                       </span>
                       <button
                         type="button"
-                        onClick={() => setStep(1)}
-                        className="text-xs font-semibold text-terracotta hover:underline cursor-pointer"
+                        onClick={() => {
+                          setStep(1);
+                          scrollPageToTop();
+                        }}
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-end text-xs font-semibold text-terracotta hover:underline cursor-pointer"
                       >
                         Edit
                       </button>
@@ -1558,8 +2018,11 @@ export function CheckoutFlow({
                       </span>
                       <button
                         type="button"
-                        onClick={() => setStep(2)}
-                        className="text-xs font-semibold text-terracotta hover:underline cursor-pointer"
+                        onClick={() => {
+                          setStep(2);
+                          scrollPageToTop();
+                        }}
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-end text-xs font-semibold text-terracotta hover:underline cursor-pointer"
                       >
                         Edit
                       </button>
@@ -1631,7 +2094,7 @@ export function CheckoutFlow({
                       {/* Full Payment */}
                       <label
                         className={cn(
-                          "flex flex-col justify-between rounded-[3px] border p-3.5 cursor-pointer transition-colors",
+                          "flex min-h-[56px] flex-col justify-between rounded-[3px] border p-3.5 cursor-pointer transition-colors",
                           checkoutDraft.paymentMode === "full"
                             ? "border-terracotta bg-ivory"
                             : "border-sand bg-ivory/60 hover:bg-ivory",
@@ -1655,7 +2118,7 @@ export function CheckoutFlow({
                             onChange={() =>
                               updateDraft({ paymentMode: "full" })
                             }
-                            className="mt-1 accent-terracotta"
+                            className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
                           />
                         </div>
                         <p className="mt-3 font-mono text-sm font-semibold text-charcoal">
@@ -1667,7 +2130,7 @@ export function CheckoutFlow({
                       {depositEligible && (
                         <label
                           className={cn(
-                            "flex flex-col justify-between rounded-[3px] border p-3.5 cursor-pointer transition-colors",
+                            "flex min-h-[56px] flex-col justify-between rounded-[3px] border p-3.5 cursor-pointer transition-colors",
                             checkoutDraft.paymentMode === "deposit"
                               ? "border-terracotta bg-ivory"
                               : "border-sand bg-ivory/60 hover:bg-ivory",
@@ -1691,7 +2154,7 @@ export function CheckoutFlow({
                               onChange={() =>
                                 updateDraft({ paymentMode: "deposit" })
                               }
-                              className="mt-1 accent-terracotta"
+                              className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
                             />
                           </div>
                           <p className="mt-3 font-mono text-sm font-semibold text-charcoal">
@@ -1714,7 +2177,7 @@ export function CheckoutFlow({
                       {/* Pay Later */}
                       <label
                         className={cn(
-                          "flex flex-col justify-between rounded-[3px] border p-3.5 cursor-pointer transition-colors",
+                          "flex min-h-[56px] flex-col justify-between rounded-[3px] border p-3.5 cursor-pointer transition-colors",
                           checkoutDraft.paymentMode === "pay-later"
                             ? "border-terracotta bg-ivory"
                             : "border-sand bg-ivory/60 hover:bg-ivory",
@@ -1738,7 +2201,7 @@ export function CheckoutFlow({
                             onChange={() =>
                               updateDraft({ paymentMode: "pay-later" })
                             }
-                            className="mt-1 accent-terracotta"
+                            className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
                           />
                         </div>
                         <p className="mt-3 font-mono text-sm font-semibold text-charcoal">
@@ -1779,18 +2242,23 @@ export function CheckoutFlow({
 
                 {/* Mandatory Terms Consent */}
                 <div className="space-y-2">
-                  <label className="flex items-start gap-3 rounded-[3px] border border-sand bg-ivory p-3.5 cursor-pointer">
+                  <label className="flex min-h-[48px] items-start gap-3 rounded-[3px] border border-sand bg-ivory p-3.5 cursor-pointer">
                     <input
+                      ref={termsCheckboxRef}
                       type="checkbox"
                       data-testid="terms-consent-checkbox"
                       checked={termsAccepted}
+                      aria-invalid={Boolean(termsError)}
+                      aria-describedby={
+                        termsError ? "terms-consent-error-msg" : undefined
+                      }
                       onChange={(e) => {
                         setTermsAccepted(e.target.checked);
                         if (e.target.checked) setTermsError(null);
                       }}
-                      className="mt-0.5 h-4 w-4 accent-terracotta"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
                     />
-                    <span className="text-xs text-charcoal leading-relaxed">
+                    <span className="text-xs sm:text-xs text-charcoal leading-relaxed">
                       I acknowledge the demo cancellation conditions,{" "}
                       <Link
                         href="/terms"
@@ -1804,6 +2272,7 @@ export function CheckoutFlow({
                   </label>
                   {termsError && (
                     <p
+                      id="terms-consent-error-msg"
                       role="alert"
                       data-testid="terms-consent-error"
                       className="text-xs font-medium text-terracotta-hover"
@@ -1821,13 +2290,17 @@ export function CheckoutFlow({
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sand pt-4">
+                <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-sand pt-4">
                   <Button
                     variant="outline"
                     size="md"
-                    onClick={() => setStep(2)}
+                    onClick={() => {
+                      setStep(2);
+                      scrollPageToTop();
+                    }}
+                    className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+                    <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                     Back to Customer Info
                   </Button>
                   <Button
@@ -1836,13 +2309,14 @@ export function CheckoutFlow({
                     disabled={isSubmitting}
                     data-testid="checkout-proceed-payment"
                     onClick={handleStep3Proceed}
+                    className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
                     {pricing.isOnRequest
                       ? isSubmitting
                         ? "Submitting Request..."
                         : "Submit Confirmation Request"
                       : "Proceed to Simulated Payment"}
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   </Button>
                 </div>
               </div>
@@ -1850,8 +2324,8 @@ export function CheckoutFlow({
           )}
         </div>
 
-        {/* Right Column: Sticky Itemized Price Breakdown */}
-        <aside className="lg:col-span-4">
+        {/* Right Column: Sticky Itemized Price Breakdown (Desktop lg+) */}
+        <aside className="hidden lg:block lg:col-span-4">
           <div className="lg:sticky lg:top-24 rounded-[4px] border border-sand bg-linen p-5 sm:p-6 space-y-5">
             <div className="border-b border-sand pb-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
@@ -1861,140 +2335,73 @@ export function CheckoutFlow({
                 {tour.title}
               </h2>
             </div>
-
-            <dl className="space-y-2.5 text-sm">
-              <div className="flex items-start justify-between gap-3">
-                <dt className="text-slate">
-                  <span className="block font-medium text-charcoal">
-                    {variant.title}
-                  </span>
-                  <span className="text-xs text-slate">
-                    {PRICING_BASIS_LABELS[pricing.basis]} ·{" "}
-                    {pricing.adults} adult{pricing.adults > 1 ? "s" : ""}
-                    {pricing.children > 0
-                      ? `, ${pricing.children} child${
-                          pricing.children > 1 ? "ren" : ""
-                        }`
-                      : ""}
-                  </span>
-                </dt>
-                <dd
-                  data-testid="checkout-base-total"
-                  className="font-mono font-semibold text-charcoal shrink-0"
-                >
-                  {pricing.isOnRequest
-                    ? "On request"
-                    : formatPrice(pricing.baseTotal, pricing.currency)}
-                </dd>
-              </div>
-
-              {pricing.freeChildren > 0 && (
-                <div className="flex items-center justify-between gap-2 text-xs text-olive">
-                  <dt>
-                    Free child allowance (under{" "}
-                    {variant.priceRule.freeUnderAge} yrs)
-                  </dt>
-                  <dd className="font-mono">
-                    {pricing.freeChildren} × €0
-                  </dd>
-                </div>
-              )}
-
-              {pricing.extrasBreakdown.length > 0 && (
-                <div className="border-t border-sand/70 pt-2.5 space-y-2">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
-                    Optional Extras
-                  </dt>
-                  {pricing.extrasBreakdown.map((extra) => (
-                    <div
-                      key={extra.extraId}
-                      className="flex items-start justify-between gap-2 text-xs"
-                    >
-                      <span className="text-charcoal">
-                        {extra.title}{" "}
-                        <span className="text-slate">
-                          ({extra.quantity} ×{" "}
-                          {formatPrice(extra.unitPrice, pricing.currency)})
-                        </span>
-                      </span>
-                      <span className="font-mono font-medium text-charcoal shrink-0">
-                        {formatPrice(extra.lineTotal, pricing.currency)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="border-t border-sand pt-3 flex items-baseline justify-between gap-3">
-                <dt className="font-serif text-lg font-medium text-charcoal">
-                  Total Estimate
-                </dt>
-                <dd
-                  data-testid="checkout-total-price"
-                  className="font-serif text-2xl font-semibold text-charcoal"
-                >
-                  {pricing.isOnRequest
-                    ? "On request"
-                    : formatPrice(pricing.total, pricing.currency)}
-                </dd>
-              </div>
-
-              {!pricing.isOnRequest && (
-                <div className="rounded-[3px] border border-sand bg-ivory p-3 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate">Selected mode</span>
-                    <span className="font-semibold text-charcoal capitalize">
-                      {pricing.deposit.mode === "full"
-                        ? "Full Payment (100%)"
-                        : pricing.deposit.mode === "deposit"
-                          ? `Deposit (${pricing.deposit.depositPercentage}%)`
-                          : "Pay Later / Request"}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate">Simulated due now</span>
-                    <span
-                      data-testid="checkout-due-now"
-                      className="font-mono font-semibold text-terracotta-hover"
-                    >
-                      {formatPrice(pricing.deposit.amountDueNow, pricing.currency)}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate">Balance on arrival / later</span>
-                    <span className="font-mono text-charcoal">
-                      {formatPrice(
-                        pricing.deposit.amountRemaining,
-                        pricing.currency,
-                      )}
-                    </span>
-                  </div>
-                </div>
-              )}
-            </dl>
-
-            <div className="border-t border-sand pt-3 text-xs text-slate space-y-1.5">
-              <p className="flex items-center gap-1.5 text-charcoal font-medium">
-                <Users className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
-                {departureOption.availability.instantConfirmation &&
-                !pricing.isOnRequest
-                  ? "Instant demo confirmation"
-                  : "Operator confirmation request"}
-              </p>
-              <p className="flex items-start gap-1.5 leading-relaxed">
-                <Info className="h-3.5 w-3.5 text-mediterranean shrink-0 mt-0.5" strokeWidth={1.75} />
-                <span>
-                  Demo simulation only. No real card numbers or external payments
-                  are processed.
-                </span>
-              </p>
-              <p className="flex items-center gap-1.5 text-olive">
-                <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-                Free demo voucher download & lookup included.
-              </p>
-            </div>
+            {renderPriceBreakdown(true)}
           </div>
         </aside>
+      </div>
+
+      {/* Mobile Sticky Bottom Action Bar */}
+      <div
+        data-testid="mobile-checkout-bar"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-ivory/95 backdrop-blur-sm px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden shadow-[0_-4px_16px_rgba(36,39,35,0.06)]"
+      >
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate truncate">
+              {pricing.isOnRequest
+                ? "Quote Request"
+                : step === 3
+                  ? "Due now"
+                  : "Estimated total"}
+            </p>
+            <p className="font-serif text-lg font-semibold text-charcoal leading-tight truncate">
+              {step === 3 ? dueNowDisplayLabel : totalDisplayLabel}
+            </p>
+          </div>
+
+          {step === 1 && (
+            <Button
+              variant="primary"
+              size="md"
+              data-testid="mobile-checkout-continue"
+              disabled={isStep1Blocked}
+              onClick={handleContinueFromStep1}
+              className="min-h-[44px] shrink-0"
+            >
+              Continue
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            </Button>
+          )}
+          {step === 2 && (
+            <Button
+              variant="primary"
+              size="md"
+              data-testid="mobile-checkout-continue"
+              onClick={() => customerFormRef.current?.requestSubmit()}
+              className="min-h-[44px] shrink-0"
+            >
+              Review & Terms
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            </Button>
+          )}
+          {step === 3 && (
+            <Button
+              variant="primary"
+              size="md"
+              data-testid="mobile-checkout-continue"
+              disabled={isSubmitting}
+              onClick={handleStep3Proceed}
+              className="min-h-[44px] shrink-0"
+            >
+              {pricing.isOnRequest
+                ? isSubmitting
+                  ? "Submitting..."
+                  : "Submit Request"
+                : "Continue to Pay"}
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -14,6 +14,7 @@ import {
   Compass,
   FileCheck2,
   MapPin,
+  Minus,
   Plus,
   RefreshCw,
   Search,
@@ -271,6 +272,31 @@ export function TripBuilderClient({
   const [submittedQuote, setSubmittedQuote] =
     useState<CustomTripRequest | null>(null);
   const [quoteVersion, setQuoteVersion] = useState(0);
+  const quoteSectionRef = useRef<HTMLDivElement | null>(null);
+  const [isQuoteSectionVisible, setIsQuoteSectionVisible] = useState(false);
+
+  useEffect(() => {
+    const el = quoteSectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsQuoteSectionVisible(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToQuoteForm = () => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    quoteSectionRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
 
   const savedQuotes = useMemo(() => {
     void quoteVersion;
@@ -652,7 +678,7 @@ export function TripBuilderClient({
           role="alert"
           data-testid="trip-conflicts-banner"
           className={cn(
-            "rounded-[4px] border p-5",
+            "rounded-[4px] border p-4 sm:p-5",
             hasBlockingIssues
               ? "border-terracotta bg-terracotta/10"
               : "border-mediterranean/40 bg-mediterranean/10",
@@ -670,7 +696,7 @@ export function TripBuilderClient({
                 strokeWidth={1.75}
               />
             )}
-            <div className="flex-1 space-y-2">
+            <div className="min-w-0 flex-1 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif text-lg font-medium text-charcoal">
                   {hasBlockingIssues
@@ -683,19 +709,23 @@ export function TripBuilderClient({
                     size="sm"
                     variant="outline"
                     onClick={syncAllItemsToTripCity}
+                    className="min-h-[44px] lg:min-h-0 whitespace-normal text-left"
                   >
                     Sync all excursions to {activeCityMeta?.name}
                   </Button>
                 )}
               </div>
 
-              <ul className="space-y-1.5 text-sm text-charcoal/90">
+              <ul className="space-y-2 text-sm text-charcoal/90">
                 {conflicts.map((conflict) => (
-                  <li key={conflict.id} className="flex items-start gap-2">
-                    <span className="font-mono text-xs uppercase tracking-[0.06em] text-terracotta-hover mt-0.5">
+                  <li
+                    key={conflict.id}
+                    className="flex flex-wrap sm:flex-nowrap items-start gap-x-2 gap-y-0.5 break-words"
+                  >
+                    <span className="font-mono text-xs uppercase tracking-[0.06em] text-terracotta-hover mt-0.5 shrink-0">
                       [{conflict.code}]
                     </span>
-                    <span>{conflict.message}</span>
+                    <span className="min-w-0 break-words">{conflict.message}</span>
                   </li>
                 ))}
                 {availabilityWarnings.map((warn) => (
@@ -703,7 +733,7 @@ export function TripBuilderClient({
                     key={`avail-${warn.itemId}`}
                     className="flex flex-wrap items-center justify-between gap-2"
                   >
-                    <span>
+                    <span className="min-w-0 break-words">
                       <strong className="text-charcoal">
                         {warn.tourTitle}
                       </strong>{" "}
@@ -716,7 +746,7 @@ export function TripBuilderClient({
                         onClick={() =>
                           updateItemDate(warn.itemId, warn.nextAvailableDate!)
                         }
-                        className="rounded-[3px] border border-mediterranean/40 bg-ivory px-2.5 py-1 text-xs font-semibold text-mediterranean hover:bg-linen cursor-pointer"
+                        className="inline-flex min-h-[44px] lg:min-h-0 items-center justify-center rounded-[3px] border border-mediterranean/40 bg-ivory px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-semibold text-mediterranean hover:bg-linen cursor-pointer"
                       >
                         Move to {warn.nextAvailableDate}
                       </button>
@@ -724,7 +754,7 @@ export function TripBuilderClient({
                   </li>
                 ))}
                 {cityMismatches.map((mm) => (
-                  <li key={`mm-${mm.itemId}`}>
+                  <li key={`mm-${mm.itemId}`} className="break-words">
                     <strong>{mm.tourTitle}</strong> is currently set to depart
                     from{" "}
                     <span className="font-semibold">
@@ -748,13 +778,13 @@ export function TripBuilderClient({
         {/* Left Column: Step 1 Parameters + Step 2 Excursion Lineup + Catalogue Picker */}
         <div className="lg:col-span-7 space-y-8">
           {/* Panel 1: Trip Parameters */}
-          <section className="rounded-[4px] border border-sand bg-linen/65 p-5 sm:p-6 space-y-6">
+          <section className="rounded-[4px] border border-sand bg-linen/65 p-4 sm:p-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-4">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
                   Step 01 · Parameters
                 </span>
-                <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
+                <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                   Hub, Dates, Travellers &amp; Style
                 </h2>
               </div>
@@ -763,7 +793,7 @@ export function TripBuilderClient({
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {/* Departure City */}
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-departure-city"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
@@ -777,7 +807,7 @@ export function TripBuilderClient({
                     handleCityChange(e.target.value as DepartureHubSlug)
                   }
                   data-testid="tb-departure-city"
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 >
                   {DEPARTURE_HUBS.map((hub) => (
                     <option key={hub.slug} value={hub.slug}>
@@ -789,7 +819,7 @@ export function TripBuilderClient({
               </div>
 
               {/* Transport Preference */}
-              <div>
+              <div className="min-w-0">
                 <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
                   Transport &amp; Pacing
                 </span>
@@ -808,7 +838,7 @@ export function TripBuilderClient({
                         onClick={() => setTransportPreference(opt.id)}
                         data-testid={`tb-transport-${opt.id}`}
                         className={cn(
-                          "rounded-[3px] border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                          "min-h-[44px] lg:min-h-0 rounded-[3px] border px-2.5 sm:px-3 py-2 text-xs font-semibold transition-colors cursor-pointer",
                           active
                             ? "border-terracotta bg-terracotta text-ivory"
                             : "border-sand bg-ivory text-charcoal hover:bg-linen",
@@ -822,7 +852,7 @@ export function TripBuilderClient({
               </div>
 
               {/* Travel Start Date */}
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-start-date"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
@@ -835,12 +865,12 @@ export function TripBuilderClient({
                   value={startDate}
                   onChange={(e) => handleStartDateChange(e.target.value)}
                   data-testid="tb-start-date"
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                  className="mt-1.5 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 />
               </div>
 
               {/* Travel End Date */}
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-end-date"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
@@ -854,53 +884,103 @@ export function TripBuilderClient({
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
                   data-testid="tb-end-date"
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                  className="mt-1.5 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 />
               </div>
 
-              {/* Adults & Children */}
-              <div>
+              {/* Adults & Children Steppers */}
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-adults"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
                 >
                   Adults (12+ yrs)
                 </label>
-                <input
-                  id="tb-adults"
-                  type="number"
-                  min={1}
-                  max={30}
-                  value={adults}
-                  onChange={(e) =>
-                    setAdults(Math.max(1, Number(e.target.value) || 1))
-                  }
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
-                />
+                <div className="mt-1.5 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAdults((a) => Math.max(1, a - 1))}
+                    disabled={adults <= 1}
+                    aria-label="Decrease adults"
+                    data-testid="tb-adults-decrement"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+                  >
+                    <Minus className="h-4 w-4" />
+                  </button>
+                  <input
+                    id="tb-adults"
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    max={30}
+                    value={adults}
+                    onChange={(e) =>
+                      setAdults(
+                        Math.min(30, Math.max(1, Number(e.target.value) || 1)),
+                      )
+                    }
+                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-center font-mono text-base sm:text-sm font-medium text-charcoal"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setAdults((a) => Math.min(30, a + 1))}
+                    disabled={adults >= 30}
+                    aria-label="Increase adults"
+                    data-testid="tb-adults-increment"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-children"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
                 >
                   Children (3–11 yrs)
                 </label>
-                <input
-                  id="tb-children"
-                  type="number"
-                  min={0}
-                  max={20}
-                  value={children}
-                  onChange={(e) =>
-                    setChildren(Math.max(0, Number(e.target.value) || 0))
-                  }
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
-                />
+                <div className="mt-1.5 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setChildren((c) => Math.max(0, c - 1))}
+                    disabled={children <= 0}
+                    aria-label="Decrease children"
+                    data-testid="tb-children-decrement"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+                  >
+                    <Minus className="h-4 w-4" />
+                  </button>
+                  <input
+                    id="tb-children"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    max={20}
+                    value={children}
+                    onChange={(e) =>
+                      setChildren(
+                        Math.min(20, Math.max(0, Number(e.target.value) || 0)),
+                      )
+                    }
+                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-center font-mono text-base sm:text-sm font-medium text-charcoal"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setChildren((c) => Math.min(20, c + 1))}
+                    disabled={children >= 20}
+                    aria-label="Increase children"
+                    data-testid="tb-children-increment"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
               {/* Pickup Zone */}
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-pickup-zone"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
@@ -911,7 +991,7 @@ export function TripBuilderClient({
                   id="tb-pickup-zone"
                   value={selectedPickupId}
                   onChange={(e) => setSelectedPickupId(e.target.value)}
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 >
                   <option value="">Any zone in {activeCityMeta?.name}</option>
                   {cityPickups.map((loc) => (
@@ -923,7 +1003,7 @@ export function TripBuilderClient({
               </div>
 
               {/* Hotel / Riad Name */}
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-hotel"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
@@ -936,12 +1016,12 @@ export function TripBuilderClient({
                   placeholder="e.g. Iberostar Selection Kuriat Palace"
                   value={hotelName}
                   onChange={(e) => setHotelName(e.target.value)}
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 />
               </div>
 
               {/* Target Budget */}
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-budget"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
@@ -951,18 +1031,19 @@ export function TripBuilderClient({
                 <input
                   id="tb-budget"
                   type="number"
+                  inputMode="numeric"
                   min={50}
                   step={25}
                   value={targetBudgetEur}
                   onChange={(e) =>
                     setTargetBudgetEur(Math.max(50, Number(e.target.value) || 50))
                   }
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 />
               </div>
 
               {/* Special Requests */}
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="tb-requests"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
@@ -975,7 +1056,7 @@ export function TripBuilderClient({
                   placeholder="Child seat, language guide, dietary needs…"
                   value={specialRequests}
                   onChange={(e) => setSpecialRequests(e.target.value)}
-                  className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 />
               </div>
             </div>
@@ -995,7 +1076,7 @@ export function TripBuilderClient({
                       onClick={() => toggleInterest(cat.slug)}
                       aria-pressed={selected}
                       className={cn(
-                        "rounded-[3px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                        "inline-flex min-h-[44px] lg:min-h-0 items-center rounded-[3px] border px-3 py-2 lg:py-1.5 text-xs font-medium transition-colors cursor-pointer",
                         selected
                           ? "border-mediterranean bg-mediterranean text-ivory"
                           : "border-sand bg-ivory text-charcoal hover:bg-linen",
@@ -1010,13 +1091,13 @@ export function TripBuilderClient({
           </section>
 
           {/* Panel 2: Scheduled Excursions Lineup */}
-          <section className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-6 space-y-5">
+          <section className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand pb-4">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
                   Step 02 · Scheduled Excursions
                 </span>
-                <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
+                <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                   Your Excursion Lineup ({items.length})
                 </h2>
               </div>
@@ -1024,7 +1105,7 @@ export function TripBuilderClient({
                 <button
                   type="button"
                   onClick={() => setItems([])}
-                  className="text-xs font-medium text-slate hover:text-terracotta cursor-pointer"
+                  className="inline-flex min-h-[44px] lg:min-h-0 items-center px-2 text-xs font-medium text-slate hover:text-terracotta cursor-pointer"
                 >
                   Clear all
                 </button>
@@ -1078,8 +1159,8 @@ export function TripBuilderClient({
                           : "border-sand bg-linen/50",
                       )}
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="space-y-1">
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
+                        <div className="min-w-0 flex-1 space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-mediterranean">
                               #{idx + 1}
@@ -1096,7 +1177,7 @@ export function TripBuilderClient({
                           </div>
                           <Link
                             href={`/tours/${tour.slug}`}
-                            className="block font-serif text-lg sm:text-xl font-medium text-charcoal hover:text-terracotta"
+                            className="block font-serif text-lg sm:text-xl font-medium text-charcoal hover:text-terracotta break-words"
                           >
                             {tour.title}
                           </Link>
@@ -1108,18 +1189,18 @@ export function TripBuilderClient({
                           </p>
                         </div>
 
-                        <div className="text-right shrink-0">
+                        <div className="sm:text-right shrink-0">
                           {priceCalc &&
                           !priceCalc.isOnRequest &&
                           priceCalc.total !== null ? (
-                            <div>
+                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:block">
                               <span className="font-serif text-lg font-semibold text-charcoal">
                                 {formatPrice(
                                   priceCalc.total,
                                   priceCalc.currency,
                                 )}
                               </span>
-                              <span className="block text-[11px] text-slate">
+                              <span className="text-[11px] text-slate sm:block">
                                 {variant?.title}
                               </span>
                             </div>
@@ -1131,93 +1212,135 @@ export function TripBuilderClient({
                         </div>
                       </div>
 
-                      {/* Controls: Date, Hub, Reorder, Replace, Remove */}
-                      <div className="grid grid-cols-1 gap-3 border-t border-sand/80 pt-3 sm:grid-cols-12 sm:items-end">
-                        <div className="sm:col-span-5">
-                          <label
-                            htmlFor={`item-date-${item.id}`}
-                            className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                          >
-                            Assigned Date
-                          </label>
-                          <input
-                            id={`item-date-${item.id}`}
-                            type="date"
-                            value={item.assignedDate}
-                            onChange={(e) =>
-                              updateItemDate(item.id, e.target.value)
-                            }
-                            data-testid={`tb-item-date-${item.tourSlug}`}
-                            className="mt-1 w-full rounded-[3px] border border-sand bg-ivory px-2.5 py-1.5 text-xs text-charcoal"
-                          />
+                      {/* Controls: Move to Day, Date, Hub, Reorder, Replace, Remove */}
+                      <div className="space-y-3 border-t border-sand/80 pt-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end">
+                          <div className="sm:col-span-4 min-w-0">
+                            <label
+                              htmlFor={`item-day-${item.id}`}
+                              className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                            >
+                              Move to Day
+                            </label>
+                            <select
+                              id={`item-day-${item.id}`}
+                              value={item.assignedDate}
+                              onChange={(e) =>
+                                updateItemDate(item.id, e.target.value)
+                              }
+                              aria-label={`Move ${tour.title} to day`}
+                              data-testid={`tb-item-move-day-${item.tourSlug}`}
+                              className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
+                            >
+                              {timelineByDate.map((day) => (
+                                <option key={day.dateIso} value={day.dateIso}>
+                                  Day {String(day.dayNumber).padStart(2, "0")} ·{" "}
+                                  {formatDisplayDate(day.dateIso)}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div className="sm:col-span-4 min-w-0">
+                            <label
+                              htmlFor={`item-date-${item.id}`}
+                              className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                            >
+                              Assigned Date
+                            </label>
+                            <input
+                              id={`item-date-${item.id}`}
+                              type="date"
+                              value={item.assignedDate}
+                              onChange={(e) =>
+                                updateItemDate(item.id, e.target.value)
+                              }
+                              data-testid={`tb-item-date-${item.tourSlug}`}
+                              className="mt-1 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
+                            />
+                          </div>
+
+                          <div className="sm:col-span-4 min-w-0">
+                            <label
+                              htmlFor={`item-city-${item.id}`}
+                              className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                            >
+                              Departure Hub
+                            </label>
+                            <select
+                              id={`item-city-${item.id}`}
+                              value={item.departureCitySlug}
+                              onChange={(e) =>
+                                updateItemCity(
+                                  item.id,
+                                  e.target.value as DepartureHubSlug,
+                                )
+                              }
+                              className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
+                            >
+                              {DEPARTURE_HUBS.map((h) => (
+                                <option key={h.slug} value={h.slug}>
+                                  {h.name}
+                                  {!tour.departureCitySlugs.includes(h.slug)
+                                    ? " (Not supported)"
+                                    : ""}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
                         </div>
 
-                        <div className="sm:col-span-4">
-                          <label
-                            htmlFor={`item-city-${item.id}`}
-                            className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                          >
-                            Departure Hub
-                          </label>
-                          <select
-                            id={`item-city-${item.id}`}
-                            value={item.departureCitySlug}
-                            onChange={(e) =>
-                              updateItemCity(
-                                item.id,
-                                e.target.value as DepartureHubSlug,
-                              )
-                            }
-                            className="mt-1 w-full rounded-[3px] border border-sand bg-ivory px-2.5 py-1.5 text-xs text-charcoal"
-                          >
-                            {DEPARTURE_HUBS.map((h) => (
-                              <option key={h.slug} value={h.slug}>
-                                {h.name}
-                                {!tour.departureCitySlugs.includes(h.slug)
-                                  ? " (Not supported)"
-                                  : ""}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => moveTourItem(idx, -1)}
+                              disabled={idx === 0}
+                              aria-label="Move excursion up"
+                              title="Move up"
+                              data-testid={`tb-item-move-up-${item.tourSlug}`}
+                              className="inline-flex h-11 min-w-[44px] lg:h-8 lg:min-w-[32px] items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 lg:px-2 text-xs font-medium text-charcoal disabled:opacity-40 hover:bg-linen cursor-pointer"
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                              <span className="lg:hidden">Up</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => moveTourItem(idx, 1)}
+                              disabled={idx === items.length - 1}
+                              aria-label="Move excursion down"
+                              title="Move down"
+                              data-testid={`tb-item-move-down-${item.tourSlug}`}
+                              className="inline-flex h-11 min-w-[44px] lg:h-8 lg:min-w-[32px] items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 lg:px-2 text-xs font-medium text-charcoal disabled:opacity-40 hover:bg-linen cursor-pointer"
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                              <span className="lg:hidden">Down</span>
+                            </button>
+                          </div>
 
-                        <div className="sm:col-span-3 flex flex-wrap items-center justify-end gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => moveTourItem(idx, -1)}
-                            disabled={idx === 0}
-                            aria-label="Move excursion earlier"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal disabled:opacity-40 hover:bg-linen cursor-pointer"
-                          >
-                            <ArrowUp className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => moveTourItem(idx, 1)}
-                            disabled={idx === items.length - 1}
-                            aria-label="Move excursion later"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal disabled:opacity-40 hover:bg-linen cursor-pointer"
-                          >
-                            <ArrowDown className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setReplaceTargetId(item.id)}
-                            aria-label={`Replace ${tour.title}`}
-                            title="Replace excursion"
-                            className="inline-flex h-8 items-center gap-1 rounded-[3px] border border-sand bg-ivory px-2 text-xs text-charcoal hover:bg-linen cursor-pointer"
-                          >
-                            <RefreshCw className="h-3 w-3" />
-                            <span>Swap</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => removeTourItem(item.id)}
-                            aria-label={`Remove ${tour.title}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-sand bg-ivory text-terracotta hover:bg-terracotta/10 cursor-pointer"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setReplaceTargetId(item.id)}
+                              aria-label={`Replace ${tour.title}`}
+                              title="Replace excursion"
+                              data-testid={`tb-item-replace-${item.tourSlug}`}
+                              className="inline-flex h-11 lg:h-8 items-center justify-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-3 lg:px-2.5 text-xs font-medium text-charcoal hover:bg-linen cursor-pointer"
+                            >
+                              <RefreshCw className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
+                              <span>Swap</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removeTourItem(item.id)}
+                              aria-label={`Remove ${tour.title}`}
+                              title="Remove excursion"
+                              data-testid={`tb-item-remove-${item.tourSlug}`}
+                              className="inline-flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-ivory text-terracotta hover:bg-terracotta/10 cursor-pointer"
+                            >
+                              <Trash2 className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1228,29 +1351,29 @@ export function TripBuilderClient({
           </section>
 
           {/* Excursion Picker */}
-          <section className="rounded-[4px] border border-sand bg-linen/50 p-5 sm:p-6 space-y-5">
+          <section className="rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-6 space-y-5">
             <div className="border-b border-sand pb-4">
               <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
                 Add to Itinerary
               </span>
-              <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
+              <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                 Available Tunisia Excursions ({filteredCatalogTours.length})
               </h2>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-              <div className="relative sm:col-span-7">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate" />
+              <div className="relative sm:col-span-7 min-w-0">
+                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate" />
                 <input
                   type="search"
                   value={catalogSearch}
                   onChange={(e) => setCatalogSearch(e.target.value)}
                   placeholder="Search El Jem, Kuriat, Sahara, quad…"
                   aria-label="Search excursions to add"
-                  className="w-full rounded-[3px] border border-sand bg-ivory pl-9 pr-3 py-2 text-sm text-charcoal"
+                  className="w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory pl-9 pr-3 py-2 text-base sm:text-sm text-charcoal"
                 />
               </div>
-              <div className="sm:col-span-5">
+              <div className="sm:col-span-5 min-w-0">
                 <select
                   value={catalogCategory}
                   onChange={(e) =>
@@ -1259,7 +1382,7 @@ export function TripBuilderClient({
                     )
                   }
                   aria-label="Filter excursions by category"
-                  className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                  className="w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                 >
                   <option value="all">All categories</option>
                   {EXPERIENCE_CATEGORIES.map((c) => (
@@ -1271,7 +1394,7 @@ export function TripBuilderClient({
               </div>
             </div>
 
-            <div className="max-h-[420px] space-y-2.5 overflow-y-auto pr-1">
+            <div className="max-h-[440px] lg:max-h-[420px] space-y-2.5 overflow-y-auto pr-1">
               {filteredCatalogTours.map((tour) => {
                 const departsFromHub =
                   tour.departureCitySlugs.includes(departureCitySlug);
@@ -1284,9 +1407,9 @@ export function TripBuilderClient({
                     key={tour.id}
                     className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-sand bg-ivory p-3.5"
                   >
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-[160px] flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-serif text-base font-medium text-charcoal">
+                        <span className="font-serif text-base font-medium text-charcoal break-words">
                           {tour.title}
                         </span>
                         {!departsFromHub && (
@@ -1306,6 +1429,7 @@ export function TripBuilderClient({
                       variant={departsFromHub ? "mediterranean" : "outline"}
                       onClick={() => addTourToTrip(tour)}
                       data-testid={`tb-add-${tour.slug}`}
+                      className="min-h-[44px] min-w-[76px] lg:min-h-0 lg:min-w-0 shrink-0"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add</span>
@@ -1320,13 +1444,13 @@ export function TripBuilderClient({
         {/* Right Column: Visual Day-by-Day Summary, Conditional Estimate & Quote Request */}
         <aside className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
           {/* Day-by-Day Itinerary Summary */}
-          <div className="rounded-[4px] border border-sand bg-linen p-5 sm:p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-sand pb-3.5">
+          <div className="rounded-[4px] border border-sand bg-linen p-4 sm:p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-3.5">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
                   Step 03 · Day-by-Day Plan
                 </span>
-                <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
+                <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                   Itinerary Overview
                 </h2>
               </div>
@@ -1336,18 +1460,18 @@ export function TripBuilderClient({
               </span>
             </div>
 
-            <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+            <div className="space-y-3 lg:max-h-[380px] lg:overflow-y-auto lg:pr-1">
               {timelineByDate.map((day) => (
                 <div
                   key={day.dateIso}
                   className="rounded-[3px] border border-sand bg-ivory p-3.5"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean">
                       Day {String(day.dayNumber).padStart(2, "0")}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate">
-                      <Calendar className="h-3 w-3" />
+                      <Calendar className="h-3 w-3 shrink-0" />
                       {formatDisplayDate(day.dateIso)}
                     </span>
                   </div>
@@ -1363,7 +1487,7 @@ export function TripBuilderClient({
                           key={`${item.id}-${isDayTwoContinuation ? "d2" : "d1"}`}
                           className="border-l-2 border-terracotta pl-2.5 text-xs"
                         >
-                          <p className="font-semibold text-charcoal">
+                          <p className="font-semibold text-charcoal break-words">
                             {tour.title}
                           </p>
                           <p className="text-slate">
@@ -1387,7 +1511,7 @@ export function TripBuilderClient({
               className="rounded-[3px] border border-sand bg-ivory p-4 space-y-2"
               data-testid="tb-price-estimate"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
                   Estimated Reference Total
                 </span>
@@ -1404,7 +1528,7 @@ export function TripBuilderClient({
                 </p>
               ) : (
                 <>
-                  <p className="font-serif text-3xl font-semibold text-charcoal">
+                  <p className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal break-words">
                     {estimate.pricedItemCount > 0
                       ? `~${formatPrice(estimate.fixedTotalEur, "EUR")}`
                       : "Quote on request"}
@@ -1429,7 +1553,11 @@ export function TripBuilderClient({
           </div>
 
           {/* Quote Submission Card */}
-          <div className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-6">
+          <div
+            ref={quoteSectionRef}
+            id="tb-quote-section"
+            className="scroll-mt-24 rounded-[4px] border border-sand bg-ivory p-4 sm:p-6"
+          >
             {submittedQuote ? (
               <div
                 className="space-y-4"
@@ -1441,9 +1569,9 @@ export function TripBuilderClient({
                     Demo Quote Request Saved
                   </span>
                 </div>
-                <h3 className="font-serif text-2xl font-medium text-charcoal">
+                <h3 className="font-serif text-xl sm:text-2xl font-medium text-charcoal break-words">
                   Reference:{" "}
-                  <span className="font-mono text-terracotta">
+                  <span className="font-mono text-terracotta break-all">
                     {submittedQuote.reference}
                   </span>
                 </h3>
@@ -1471,15 +1599,16 @@ export function TripBuilderClient({
                   </span>{" "}
                   has been saved locally in this demo preview.
                 </p>
-                <p className="rounded-[3px] border border-sand bg-linen/70 p-3 text-xs text-slate">
+                <p className="rounded-[3px] border border-sand bg-linen/70 p-3 text-xs text-slate leading-relaxed">
                   {brandConfig.demoDisclaimer}
                 </p>
-                <div className="flex flex-wrap gap-3 pt-1">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => setSubmittedQuote(null)}
+                    className="min-h-[44px] lg:min-h-0 w-full sm:w-auto"
                   >
                     Modify &amp; Submit Another
                   </Button>
@@ -1488,6 +1617,7 @@ export function TripBuilderClient({
                     className={buttonVariants({
                       variant: "mediterranean",
                       size: "sm",
+                      className: "min-h-[44px] lg:min-h-0 w-full sm:w-auto",
                     })}
                   >
                     Browse Individual Tours
@@ -1500,7 +1630,7 @@ export function TripBuilderClient({
                   <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
                     Step 04 · Concierge Quote
                   </span>
-                  <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
+                  <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                     Request Operator Quote
                   </h2>
                   <p className="mt-1 text-xs text-slate">
@@ -1510,7 +1640,7 @@ export function TripBuilderClient({
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="tb-first-name"
                       className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
@@ -1520,9 +1650,10 @@ export function TripBuilderClient({
                     <input
                       id="tb-first-name"
                       type="text"
+                      autoComplete="given-name"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      className="mt-1 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                      className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                     />
                     {formErrors["leadTraveller.firstName"] && (
                       <p className="mt-1 text-xs text-terracotta-hover">
@@ -1531,7 +1662,7 @@ export function TripBuilderClient({
                     )}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="tb-last-name"
                       className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
@@ -1541,9 +1672,10 @@ export function TripBuilderClient({
                     <input
                       id="tb-last-name"
                       type="text"
+                      autoComplete="family-name"
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      className="mt-1 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                      className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                     />
                     {formErrors["leadTraveller.lastName"] && (
                       <p className="mt-1 text-xs text-terracotta-hover">
@@ -1553,7 +1685,7 @@ export function TripBuilderClient({
                   </div>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="tb-email"
                     className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
@@ -1563,9 +1695,10 @@ export function TripBuilderClient({
                   <input
                     id="tb-email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                    className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                   />
                   {formErrors["leadTraveller.email"] && (
                     <p className="mt-1 text-xs text-terracotta-hover">
@@ -1575,7 +1708,7 @@ export function TripBuilderClient({
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="tb-phone"
                       className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
@@ -1585,10 +1718,11 @@ export function TripBuilderClient({
                     <input
                       id="tb-phone"
                       type="tel"
+                      autoComplete="tel"
                       placeholder="+44 7700 900112"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="mt-1 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                      className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                     />
                     {formErrors["leadTraveller.phone"] && (
                       <p className="mt-1 text-xs text-terracotta-hover">
@@ -1597,7 +1731,7 @@ export function TripBuilderClient({
                     )}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <label
                       htmlFor="tb-whatsapp"
                       className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
@@ -1609,7 +1743,7 @@ export function TripBuilderClient({
                       type="tel"
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(e.target.value)}
-                      className="mt-1 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+                      className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
                     />
                   </div>
                 </div>
@@ -1618,7 +1752,7 @@ export function TripBuilderClient({
                   type="submit"
                   variant="primary"
                   size="lg"
-                  className="w-full"
+                  className="min-h-[48px] w-full"
                   data-testid="tb-submit-quote"
                 >
                   <Sparkles className="h-4 w-4" />
@@ -1630,9 +1764,9 @@ export function TripBuilderClient({
 
           {/* Previously Saved Browser Quotes */}
           {savedQuotes.length > 0 && (
-            <div className="rounded-[4px] border border-sand bg-linen/60 p-5 space-y-3">
+            <div className="rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-5 space-y-3">
               <div className="flex items-center gap-2">
-                <FileCheck2 className="h-4 w-4 text-mediterranean" />
+                <FileCheck2 className="h-4 w-4 shrink-0 text-mediterranean" />
                 <h3 className="font-serif text-lg font-medium text-charcoal">
                   Your Saved Quote Requests ({savedQuotes.length})
                 </h3>
@@ -1641,10 +1775,10 @@ export function TripBuilderClient({
                 {savedQuotes.slice(0, 4).map((q) => (
                   <li
                     key={q.id ?? q.reference}
-                    className="flex items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3 py-2"
                   >
-                    <div>
-                      <span className="font-mono font-semibold text-charcoal">
+                    <div className="min-w-0">
+                      <span className="font-mono font-semibold text-charcoal break-all">
                         {q.reference}
                       </span>
                       <span className="ml-2 text-slate">
@@ -1661,6 +1795,43 @@ export function TripBuilderClient({
         </aside>
       </div>
 
+      {/* Mobile & Tablet Sticky Bottom Bar (<1024px) */}
+      {!isQuoteSectionVisible && (
+        <div
+          data-testid="tb-mobile-sticky-bar"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-ivory/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(26,24,22,0.08)] backdrop-blur-sm lg:hidden"
+        >
+          <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+            <div className="min-w-0">
+              <span className="block truncate font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                {items.length === 0
+                  ? "Custom Itinerary"
+                  : `${items.length} Excursion${items.length === 1 ? "" : "s"} · Est.`}
+              </span>
+              <span className="block truncate font-serif text-lg font-semibold leading-tight text-charcoal">
+                {items.length === 0
+                  ? "Add excursions"
+                  : estimate.pricedItemCount > 0
+                    ? `~${formatPrice(estimate.fixedTotalEur, "EUR")}${
+                        estimate.hasOnRequestItem ? "+" : ""
+                      }`
+                    : "On request"}
+              </span>
+            </div>
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              onClick={scrollToQuoteForm}
+              data-testid="tb-mobile-sticky-submit"
+              className="min-h-[44px] shrink-0 px-3.5 sm:px-5 text-xs sm:text-sm"
+            >
+              <span>{submittedQuote ? "View quote" : "Submit quote request"}</span>
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Replace Excursion Modal */}
       <Modal
         isOpen={replaceTargetId !== null}
@@ -1676,19 +1847,23 @@ export function TripBuilderClient({
             return (
               <div
                 key={tour.id}
-                className="flex items-center justify-between gap-3 rounded-[3px] border border-sand bg-linen/50 p-3"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[3px] border border-sand bg-linen/50 p-3"
               >
-                <div>
-                  <p className="font-serif text-base font-medium text-charcoal">
+                <div className="min-w-0">
+                  <p className="font-serif text-base font-medium text-charcoal break-words">
                     {tour.title}
                   </p>
-                  <p className="text-xs text-slate flex items-center gap-2">
-                    <Clock className="h-3 w-3" /> {tour.durationLabel}
+                  <p className="text-xs text-slate flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3 w-3 shrink-0" /> {tour.durationLabel}
+                    </span>
                     <span>·</span>
-                    <MapPin className="h-3 w-3" />{" "}
-                    {compatible
-                      ? `Departs ${activeCityMeta?.name}`
-                      : "Other hubs"}
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-3 w-3 shrink-0" />{" "}
+                      {compatible
+                        ? `Departs ${activeCityMeta?.name}`
+                        : "Other hubs"}
+                    </span>
                   </p>
                 </div>
                 <Button
@@ -1698,6 +1873,7 @@ export function TripBuilderClient({
                   onClick={() =>
                     replaceTargetId && replaceTourItem(replaceTargetId, tour)
                   }
+                  className="min-h-[44px] lg:min-h-0 w-full sm:w-auto shrink-0"
                 >
                   Select
                 </Button>

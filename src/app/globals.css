@@ -13,6 +13,13 @@
   --text-charcoal: #242723;
   --text-slate: #5A5D56;
   --text-muted: rgba(36, 39, 35, 0.72);
+
+  /* Mobile layout & fluid type tokens */
+  --mobile-header-h: 3.5rem;
+  --mobile-bar-h: 4.75rem;
+  --type-display-hero: clamp(2rem, 6.2vw + 0.75rem, 3.75rem);
+  --type-display-section: clamp(1.5rem, 3.4vw + 0.65rem, 2.5rem);
+  --type-display-card: clamp(1.125rem, 1.5vw + 0.75rem, 1.375rem);
 }
 
 @theme inline {
@@ -39,6 +46,9 @@
     background-color: var(--bg-ivory);
     color: var(--text-charcoal);
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -49,6 +59,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(184, 95, 65, 0.14);
   }
 
   h1,
@@ -60,6 +71,30 @@
     letter-spacing: -0.02em;
   }
 
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari automatic zoom on focused form controls */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: max(16px, 1rem);
+    }
+  }
+
   ::selection {
     background-color: rgba(184, 95, 65, 0.18);
     color: var(--text-charcoal);
@@ -69,6 +104,73 @@
     outline: 2px solid var(--accent-mediterranean);
     outline-offset: 2px;
   }
+}
+
+/* Fluid editorial display scale */
+.type-display-hero {
+  font-size: var(--type-display-hero);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.type-display-section {
+  font-size: var(--type-display-section);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-display-card {
+  font-size: var(--type-display-card);
+  line-height: 1.25;
+}
+
+/* Safe-area utilities */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pb-safe-plus {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.pl-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.pr-safe {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Reserve space for persistent mobile bottom bars (e.g. booking / checkout bar) */
+@media (max-width: 1023px) {
+  .has-mobile-bar {
+    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* iOS Safari-safe scroll lock used by useScrollLock / modals / drawers */
+html.scroll-lock {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body.scroll-lock {
+  position: fixed;
+  inset-inline: 0;
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 /* Subtle paper grain & architectural surfaces */

@@ -1,19 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore, type FocusEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
-  Calendar,
   Check,
-  Clock,
   MapPin,
   Minus,
   Plus,
   ShieldCheck,
-  Users,
-  X,
 } from "lucide-react";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
@@ -26,7 +23,12 @@ import {
   calculateBookingPrice,
   getStartingPriceForTour,
 } from "@/lib/pricing";
-import { cn, formatDisplayDate, parseIsoDate, toIsoDateString } from "@/lib/utils";
+import {
+  cn,
+  formatDisplayDate,
+  parseIsoDate,
+  toIsoDateString,
+} from "@/lib/utils";
 import type {
   CheckoutDraft,
   DepartureHubSlug,
@@ -149,8 +151,6 @@ export function StickyBookingModule({
   const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>([]);
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
 
-  const mobileSheetCloseRef = useRef<HTMLButtonElement>(null);
-
   const activeVariant: TourVariant = useMemo(
     () =>
       activeOption.variants.find((v) => v.id === selectedVariantId) ??
@@ -165,30 +165,6 @@ export function StickyBookingModule({
   );
 
   const selectedTimeSlot = customTimeSlot ?? activeOption.schedule.departureTime;
-
-  // Lock body scroll & focus close button when mobile sheet is open
-  useEffect(() => {
-    if (!isMobileSheetOpen || isDesktop) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => {
-      mobileSheetCloseRef.current?.focus();
-    }, 0);
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setIsMobileSheetOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [isMobileSheetOpen, isDesktop]);
 
   const pickupOptions = useMemo(() => {
     const allCityPickups = pickupLocationsByCity[activeOption.citySlug] ?? [];
@@ -265,6 +241,12 @@ export function StickyBookingModule({
     dateValidation.available &&
     !priceResult.capacityExceeded &&
     !priceResult.belowMinimumParticipants;
+
+  const availabilityHint = priceResult.isOnRequest
+    ? "Quote on request"
+    : dateValidation.available
+      ? "Available"
+      : "Check dates";
 
   const handleSelectVariant = (variant: TourVariant) => {
     setSelectedVariantId(variant.id);
@@ -350,45 +332,67 @@ export function StickyBookingModule({
     router.push("/checkout");
   };
 
-  const renderConfiguratorForm = () => (
-    <div className="space-y-4">
-      {/* Header summary */}
-      <div className="border-b border-sand pb-3.5">
-        <div className="flex items-baseline justify-between gap-2">
-          <div>
-            {priceResult.isOnRequest ? (
-              <p className="font-serif text-2xl font-semibold text-charcoal">
-                Price on request
-              </p>
-            ) : (
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-                  From
-                </span>
-                <span className="font-serif text-2xl font-semibold text-charcoal">
-                  {formatPrice(startingPrice.amount, startingPrice.currency)}
-                </span>
-                <span className="text-xs text-slate">
-                  {PRICING_BASIS_LABEL[startingPrice.basis]}
-                </span>
-              </div>
-            )}
+  // Keep focused form controls visible above the mobile software keyboard
+  const handleSheetFocusCapture = (event: FocusEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+    if (
+      target.tagName === "INPUT" ||
+      target.tagName === "SELECT" ||
+      target.tagName === "TEXTAREA"
+    ) {
+      window.setTimeout(() => {
+        target.scrollIntoView({ block: "center", behavior: "smooth" });
+      }, 160);
+    }
+  };
+
+  const renderConfiguratorForm = (options: { inMobileSheet: boolean }) => (
+    <div
+      className="space-y-4"
+      onFocusCapture={
+        options.inMobileSheet ? handleSheetFocusCapture : undefined
+      }
+    >
+      {/* Header summary (desktop sidebar; mobile sheet has its own header) */}
+      {!options.inMobileSheet && (
+        <div className="border-b border-sand pb-3.5">
+          <div className="flex items-baseline justify-between gap-2">
+            <div>
+              {priceResult.isOnRequest ? (
+                <p className="font-serif text-2xl font-semibold text-charcoal">
+                  Price on request
+                </p>
+              ) : (
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+                    From
+                  </span>
+                  <span className="font-serif text-2xl font-semibold text-charcoal">
+                    {formatPrice(startingPrice.amount, startingPrice.currency)}
+                  </span>
+                  <span className="text-xs text-slate">
+                    {PRICING_BASIS_LABEL[startingPrice.basis]}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <SaveButton
+              slug={tour.slug}
+              itemType="tour"
+              itemTitle={tour.title}
+              showLabel
+              variant="outline"
+            />
           </div>
 
-          <SaveButton
-            slug={tour.slug}
-            itemType="tour"
-            itemTitle={tour.title}
-            showLabel
-            variant="outline"
-          />
+          <p className="mt-1.5 text-xs text-slate">
+            {activeVariant.priceRule.priceNote ||
+              "Transparent local pricing · Instant draft confirmation"}
+          </p>
         </div>
-
-        <p className="mt-1.5 text-xs text-slate">
-          {activeVariant.priceRule.priceNote ||
-            "Transparent local pricing · Instant draft confirmation"}
-        </p>
-      </div>
+      )}
 
       {/* 1. Departure City Selector */}
       <div>
@@ -406,7 +410,7 @@ export function StickyBookingModule({
             onChange={(event) =>
               onChangeCitySlug(event.target.value as DepartureHubSlug)
             }
-            className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm font-medium text-charcoal focus:border-mediterranean focus:outline-none"
+            className="w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-charcoal focus:border-mediterranean focus:outline-none"
           >
             {availableOptions.map((opt) => (
               <option key={opt.citySlug} value={opt.citySlug}>
@@ -451,7 +455,7 @@ export function StickyBookingModule({
                   aria-pressed={isSelected}
                   onClick={() => handleSelectVariant(variant)}
                   className={cn(
-                    "rounded-[3px] border px-3 py-2 text-left transition-colors cursor-pointer",
+                    "min-h-[48px] lg:min-h-0 rounded-[3px] border px-3 py-2.5 lg:py-2 text-left transition-colors cursor-pointer",
                     isSelected
                       ? "border-terracotta bg-terracotta/10 text-charcoal"
                       : "border-sand bg-ivory text-charcoal/80 hover:border-charcoal/35",
@@ -468,7 +472,7 @@ export function StickyBookingModule({
         ) : (
           <div
             data-testid={`booking-variant-${activeVariant.id}`}
-            className="mt-1.5 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-xs font-medium text-charcoal"
+            className="mt-1.5 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-xs font-medium text-charcoal"
           >
             {activeVariant.title}
           </div>
@@ -477,7 +481,7 @@ export function StickyBookingModule({
 
       {/* 3. Travel Date + Instant Availability Validation */}
       <div>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <label
             htmlFor="booking-date-input"
             className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
@@ -499,7 +503,7 @@ export function StickyBookingModule({
             value={selectedDate}
             onChange={(event) => setCustomDate(event.target.value)}
             className={cn(
-              "w-full rounded-[3px] border bg-ivory px-3 py-2 text-sm font-medium text-charcoal focus:outline-none",
+              "w-full min-h-[44px] lg:min-h-0 rounded-[3px] border bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-charcoal focus:outline-none",
               dateValidation.available
                 ? "border-sand focus:border-mediterranean"
                 : "border-terracotta bg-terracotta/5",
@@ -521,14 +525,14 @@ export function StickyBookingModule({
               <span>{dateValidation.reason}</span>
             </div>
             {suggestedDates.length > 0 && (
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                 <span className="text-[11px] text-slate">Next available:</span>
                 {suggestedDates.map((d) => (
                   <button
                     key={d}
                     type="button"
                     onClick={() => setCustomDate(d)}
-                    className="rounded-[2px] border border-sand bg-ivory px-2 py-0.5 font-mono text-[11px] text-charcoal hover:border-mediterranean cursor-pointer"
+                    className="inline-flex min-h-[44px] lg:min-h-0 items-center rounded-[2px] border border-sand bg-ivory px-3 py-2 lg:px-2 lg:py-0.5 font-mono text-xs lg:text-[11px] text-charcoal hover:border-mediterranean cursor-pointer"
                   >
                     {d}
                   </button>
@@ -537,7 +541,7 @@ export function StickyBookingModule({
             )}
           </div>
         ) : (
-          <p className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-olive">
+          <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs lg:text-[11px] text-olive">
             <Check className="h-3.5 w-3.5" strokeWidth={2} />
             <span>Available on {formatDisplayDate(selectedDate)}</span>
           </p>
@@ -558,7 +562,7 @@ export function StickyBookingModule({
             data-testid="booking-time-select"
             value={selectedTimeSlot}
             onChange={(event) => setCustomTimeSlot(event.target.value)}
-            className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 font-mono text-xs sm:text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+            className="w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 font-mono text-base lg:text-sm text-charcoal focus:border-mediterranean focus:outline-none"
           >
             <option value={activeOption.schedule.departureTime}>
               {activeOption.schedule.departureTime} departure · Return ~
@@ -568,29 +572,29 @@ export function StickyBookingModule({
         </div>
       </div>
 
-      {/* 5. Travellers: Adults, Children + Child Ages */}
-      <div className="space-y-2.5 rounded-[3px] border border-sand bg-ivory p-3">
-        <div className="flex items-center justify-between">
-          <div>
+      {/* 5. Travellers: Adults, Children + Child Ages (44x44 steppers on mobile) */}
+      <div className="space-y-3 rounded-[3px] border border-sand bg-ivory p-3.5 lg:p-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
             <div className="text-sm font-medium text-charcoal">Adults</div>
-            <div className="text-[11px] text-slate">
+            <div className="text-xs lg:text-[11px] text-slate">
               Age {activeVariant.priceRule.childMaxAge + 1}+
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               data-testid="adults-decrement"
               aria-label="Decrease adults"
               onClick={() => handleAdultsChange(-1)}
               disabled={adults <= 1}
-              className="flex h-8 w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
+              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
             >
-              <Minus className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <Minus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
             </button>
             <span
               data-testid="adults-count"
-              className="w-6 text-center font-mono text-sm font-semibold text-charcoal"
+              className="w-7 text-center font-mono text-sm font-semibold text-charcoal"
             >
               {adults}
             </span>
@@ -600,37 +604,37 @@ export function StickyBookingModule({
               aria-label="Increase adults"
               onClick={() => handleAdultsChange(1)}
               disabled={totalGuests >= maxParticipants}
-              className="flex h-8 w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
+              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
             >
-              <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <Plus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
             </button>
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-sand/60 pt-2.5">
-          <div>
+        <div className="flex items-center justify-between gap-2 border-t border-sand/60 pt-3">
+          <div className="min-w-0">
             <div className="text-sm font-medium text-charcoal">Children</div>
-            <div className="text-[11px] text-slate">
+            <div className="text-xs lg:text-[11px] text-slate">
               Ages 0–{activeVariant.priceRule.childMaxAge}
               {activeVariant.priceRule.freeUnderAge !== undefined
                 ? ` · Free under ${activeVariant.priceRule.freeUnderAge}`
                 : ""}
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               data-testid="children-decrement"
               aria-label="Decrease children"
               onClick={() => handleChildrenChange(-1)}
               disabled={children <= 0}
-              className="flex h-8 w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
+              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
             >
-              <Minus className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <Minus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
             </button>
             <span
               data-testid="children-count"
-              className="w-6 text-center font-mono text-sm font-semibold text-charcoal"
+              className="w-7 text-center font-mono text-sm font-semibold text-charcoal"
             >
               {children}
             </span>
@@ -640,19 +644,19 @@ export function StickyBookingModule({
               aria-label="Increase children"
               onClick={() => handleChildrenChange(1)}
               disabled={totalGuests >= maxParticipants}
-              className="flex h-8 w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
+              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
             >
-              <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <Plus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
             </button>
           </div>
         </div>
 
         {children > 0 && (
-          <div className="border-t border-sand/60 pt-2.5 space-y-2">
+          <div className="border-t border-sand/60 pt-3 space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate">
               Child Ages (for age-tier pricing)
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2.5">
               {Array.from({ length: children }).map((_, idx) => (
                 <label key={idx} className="block text-xs text-slate">
                   <span className="block mb-1">Child {idx + 1}</span>
@@ -662,7 +666,7 @@ export function StickyBookingModule({
                     onChange={(event) =>
                       handleChildAgeChange(idx, Number(event.target.value))
                     }
-                    className="w-full rounded-[3px] border border-sand bg-linen px-2 py-1 text-xs font-medium text-charcoal"
+                    className="w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-linen px-2.5 py-2 lg:px-2 lg:py-1 text-base lg:text-xs font-medium text-charcoal"
                   >
                     {Array.from(
                       { length: activeVariant.priceRule.childMaxAge + 1 },
@@ -708,7 +712,7 @@ export function StickyBookingModule({
             data-testid="booking-pickup-select"
             value={selectedPickupId}
             onChange={(event) => setCustomPickupId(event.target.value)}
-            className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-xs sm:text-sm font-medium text-charcoal focus:border-mediterranean focus:outline-none"
+            className="mt-1.5 w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-charcoal focus:border-mediterranean focus:outline-none"
           >
             {pickupOptions.map((loc) => (
               <option key={loc.id} value={loc.id}>
@@ -732,7 +736,7 @@ export function StickyBookingModule({
                 <label
                   key={extra.id}
                   className={cn(
-                    "flex items-start gap-2.5 rounded-[3px] border p-2.5 text-xs transition-colors cursor-pointer",
+                    "flex min-h-[48px] items-start gap-3 rounded-[3px] border p-3 lg:p-2.5 text-xs transition-colors cursor-pointer",
                     checked
                       ? "border-mediterranean bg-mediterranean/5"
                       : "border-sand bg-ivory hover:bg-linen/50",
@@ -743,18 +747,18 @@ export function StickyBookingModule({
                     data-testid={`extra-checkbox-${extra.id}`}
                     checked={checked}
                     onChange={() => toggleExtra(extra.id)}
-                    className="mt-0.5 h-4 w-4 accent-terracotta rounded-[2px]"
+                    className="mt-0.5 h-5 w-5 lg:h-4 lg:w-4 shrink-0 accent-terracotta rounded-[2px]"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold text-charcoal">
+                      <span className="font-semibold text-charcoal text-[13px] lg:text-xs">
                         {extra.title}
                       </span>
                       <span className="font-mono font-semibold text-charcoal shrink-0">
                         +{formatPrice(extra.price, extra.currency)}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-slate leading-snug">
+                    <p className="mt-0.5 text-xs lg:text-[11px] text-slate leading-snug">
                       {extra.description}
                     </p>
                     <span className="mt-1 inline-block rounded-[2px] border border-sand bg-linen px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
@@ -779,7 +783,7 @@ export function StickyBookingModule({
           </span>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-charcoal">
+        <div className="flex items-center justify-between gap-2 text-xs text-charcoal">
           <span>
             {priceResult.basis === "per-person"
               ? `Base (${adults} adult${adults > 1 ? "s" : ""}${children > 0 ? `, ${priceResult.chargeableChildren} child` : ""}${priceResult.freeChildren > 0 ? `, ${priceResult.freeChildren} free` : ""})`
@@ -787,7 +791,10 @@ export function StickyBookingModule({
                 ? "Base itinerary quote"
                 : `Flat rate (${PRICING_BASIS_LABEL[priceResult.basis]})`}
           </span>
-          <span data-testid="price-base-subtotal" className="font-mono font-medium">
+          <span
+            data-testid="price-base-subtotal"
+            className="font-mono font-medium shrink-0"
+          >
             {priceResult.isOnRequest
               ? "On request"
               : formatPrice(priceResult.baseTotal, priceResult.currency)}
@@ -795,36 +802,42 @@ export function StickyBookingModule({
         </div>
 
         {priceResult.extrasTotal > 0 && (
-          <div className="flex items-center justify-between text-xs text-charcoal">
+          <div className="flex items-center justify-between gap-2 text-xs text-charcoal">
             <span>Optional extras ({priceResult.extrasBreakdown.length})</span>
-            <span data-testid="price-extras-subtotal" className="font-mono font-medium">
+            <span
+              data-testid="price-extras-subtotal"
+              className="font-mono font-medium shrink-0"
+            >
               {formatPrice(priceResult.extrasTotal, priceResult.currency)}
             </span>
           </div>
         )}
 
-        <div className="flex items-baseline justify-between border-t border-sand pt-2.5">
-          <span className="text-sm font-semibold text-charcoal">
-            Estimated Total
-          </span>
-          <span
-            data-testid="booking-total-price"
-            className="font-serif text-xl font-semibold text-charcoal"
-          >
-            {priceResult.isOnRequest
-              ? "Price on request"
-              : formatPrice(priceResult.total, priceResult.currency)}
-          </span>
-        </div>
+        {/* Total row inside body on desktop only (mobile sheet puts it in sticky footer) */}
+        {!options.inMobileSheet && (
+          <div className="flex items-baseline justify-between border-t border-sand pt-2.5">
+            <span className="text-sm font-semibold text-charcoal">
+              Estimated Total
+            </span>
+            <span
+              data-testid="booking-total-price"
+              className="font-serif text-xl font-semibold text-charcoal"
+            >
+              {priceResult.isOnRequest
+                ? "Price on request"
+                : formatPrice(priceResult.total, priceResult.currency)}
+            </span>
+          </div>
+        )}
 
         {priceResult.isOnRequest ? (
-          <p className="text-[11px] text-mediterranean leading-snug">
+          <p className="text-xs lg:text-[11px] text-mediterranean leading-snug">
             No upfront payment. Submit a quote request and our local concierge
             confirms availability and exact camp pricing.
           </p>
         ) : (
           priceResult.deposit.amountDueNow !== null && (
-            <p className="text-[11px] text-slate leading-snug">
+            <p className="text-xs lg:text-[11px] text-slate leading-snug">
               {activeVariant.priceRule.depositPercentage}% deposit option
               available at checkout (
               <span className="font-mono text-charcoal">
@@ -840,19 +853,21 @@ export function StickyBookingModule({
         )}
       </div>
 
-      {/* 9. Primary CTA */}
-      <Button
-        variant="primary"
-        size="lg"
-        data-testid="booking-submit-btn"
-        disabled={!canSubmitBooking}
-        onClick={handleProceedToCheckout}
-        className="w-full"
-      >
-        {priceResult.isOnRequest ? "Request Quote" : "Book Now"}
-      </Button>
+      {/* 9. Primary CTA (Desktop sidebar only; mobile sheet has sticky footer CTA) */}
+      {!options.inMobileSheet && (
+        <Button
+          variant="primary"
+          size="lg"
+          data-testid="booking-submit-btn"
+          disabled={!canSubmitBooking}
+          onClick={handleProceedToCheckout}
+          className="w-full"
+        >
+          {priceResult.isOnRequest ? "Request Quote" : "Book Now"}
+        </Button>
+      )}
 
-      <div className="flex items-start gap-2 text-[11px] text-slate leading-relaxed">
+      <div className="flex items-start gap-2 text-xs lg:text-[11px] text-slate leading-relaxed">
         <ShieldCheck
           className="mt-0.5 h-4 w-4 shrink-0 text-olive"
           strokeWidth={1.75}
@@ -864,95 +879,52 @@ export function StickyBookingModule({
 
   return (
     <>
-      {/* Desktop Sticky Configurator */}
-      {isDesktop ? (
+      {/* Desktop Sticky Configurator (>= 1024px) */}
+      {isDesktop && (
         <aside
           aria-label="Excursion booking configurator"
           data-testid="desktop-booking-module"
           className="lg:sticky lg:top-24 rounded-[4px] border border-sand bg-linen p-5 sm:p-6"
         >
-          {renderConfiguratorForm()}
-        </aside>
-      ) : (
-        /* Mobile Inline Summary Card (opens accessible sheet) */
-        <aside
-          aria-label="Excursion booking summary"
-          className="rounded-[4px] border border-sand bg-linen p-5"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-                From {activeOption.cityName}
-              </p>
-              <p className="mt-0.5 font-serif text-2xl font-semibold text-charcoal">
-                {priceResult.isOnRequest
-                  ? "Price on request"
-                  : formatPrice(priceResult.total, priceResult.currency)}
-              </p>
-              <p className="mt-1 text-xs text-slate">
-                {formatDisplayDate(selectedDate)} · {totalGuests} guest
-                {totalGuests > 1 ? "s" : ""}
-              </p>
-            </div>
-            <SaveButton
-              slug={tour.slug}
-              itemType="tour"
-              itemTitle={tour.title}
-              variant="outline"
-            />
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-2 text-xs text-charcoal/85">
-            <span className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-ivory px-2 py-1">
-              <Calendar className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-              <span>{selectedDate}</span>
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-ivory px-2 py-1">
-              <Clock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
-              <span>{activeOption.schedule.departureTime}</span>
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-ivory px-2 py-1">
-              <Users className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} />
-              <span>
-                {adults}A{children > 0 ? ` + ${children}C` : ""}
-              </span>
-            </span>
-          </div>
-
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={() => setIsMobileSheetOpen(true)}
-            className="mt-4 w-full"
-          >
-            {priceResult.isOnRequest
-              ? "Configure & Request Quote"
-              : "Configure Date & Book"}
-          </Button>
+          {renderConfiguratorForm({ inMobileSheet: false })}
         </aside>
       )}
 
-      {/* Mobile Fixed Sticky Bottom Bar */}
+      {/* Mobile / Tablet Persistent Bottom Bar (< 1024px) */}
       {!isDesktop && (
         <div
           data-testid="mobile-booking-bar"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-sand bg-ivory/95 backdrop-blur-sm px-4 py-3"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-sand bg-ivory/96 backdrop-blur-sm px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(36,39,35,0.06)]"
         >
-          <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+          <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate">
-                <MapPin className="h-3 w-3 text-mediterranean" strokeWidth={1.75} />
-                <span className="truncate">From {activeOption.cityName}</span>
-              </div>
-              <div className="font-serif text-lg font-semibold text-charcoal leading-tight">
-                {priceResult.isOnRequest
-                  ? "Price on request"
-                  : formatPrice(priceResult.total, priceResult.currency)}
-                {!priceResult.isOnRequest && (
-                  <span className="ml-1 font-sans text-[11px] font-normal text-slate">
-                    total
+              <div className="flex items-baseline gap-1.5 flex-wrap">
+                {startingPrice.isOnRequest ? (
+                  <span className="font-serif text-lg font-semibold text-charcoal leading-tight">
+                    Price on request
                   </span>
+                ) : (
+                  <>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate">
+                      From
+                    </span>
+                    <span className="font-serif text-lg font-semibold text-charcoal leading-tight">
+                      {formatPrice(startingPrice.amount, startingPrice.currency)}
+                    </span>
+                    <span className="text-xs text-slate">
+                      {PRICING_BASIS_LABEL[startingPrice.basis]}
+                    </span>
+                  </>
                 )}
+              </div>
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate truncate">
+                <MapPin
+                  className="h-3 w-3 shrink-0 text-mediterranean"
+                  strokeWidth={1.75}
+                />
+                <span className="truncate">
+                  {activeOption.cityName} · {availabilityHint}
+                </span>
               </div>
             </div>
 
@@ -961,56 +933,59 @@ export function StickyBookingModule({
               size="md"
               data-testid="mobile-booking-open-btn"
               onClick={() => setIsMobileSheetOpen(true)}
-              className="shrink-0"
+              className="shrink-0 min-h-[44px] px-4 text-xs sm:text-sm"
             >
-              {priceResult.isOnRequest ? "Request Quote" : "Book Now"}
+              {priceResult.isOnRequest ? "Request Quote" : "Check availability"}
             </Button>
           </div>
         </div>
       )}
 
-      {/* Accessible Slide-Over Mobile Booking Sheet */}
-      {!isDesktop && isMobileSheetOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-50 flex flex-col justify-end"
-          role="presentation"
-        >
-          <div
-            className="fixed inset-0 bg-charcoal/55"
-            aria-hidden="true"
-            onClick={() => setIsMobileSheetOpen(false)}
-          />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Configure booking for ${tour.title}`}
-            data-testid="mobile-booking-sheet"
-            className="relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-t-[8px] border-t border-sand bg-linen p-5 pb-8 text-charcoal"
-          >
-            <div className="mb-4 flex items-center justify-between gap-3 border-b border-sand pb-3">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-                  Configure Excursion
-                </p>
-                <h2 className="font-serif text-lg font-medium text-charcoal line-clamp-1">
-                  {tour.title}
-                </h2>
+      {/* Accessible Mobile Bottom Sheet (auto-fullscreen on landscape / <=460px height) */}
+      {!isDesktop && (
+        <BottomSheet
+          isOpen={isMobileSheetOpen}
+          onClose={() => setIsMobileSheetOpen(false)}
+          title={tour.title}
+          description={`Configure departure ex ${activeOption.cityName}`}
+          closeLabel="Close booking configurator"
+          dataTestId="mobile-booking-sheet"
+          className="bg-linen"
+          footer={
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
+                  Estimated Total
+                </div>
+                <div
+                  data-testid="booking-total-price"
+                  className="font-serif text-xl font-semibold text-charcoal leading-tight truncate"
+                >
+                  {priceResult.isOnRequest
+                    ? "Price on request"
+                    : formatPrice(priceResult.total, priceResult.currency)}
+                </div>
+                <div className="text-[11px] text-slate truncate">
+                  {adults}A{children > 0 ? ` + ${children}C` : ""} ·{" "}
+                  {PRICING_BASIS_LABEL[priceResult.basis]}
+                </div>
               </div>
-              <button
-                ref={mobileSheetCloseRef}
-                type="button"
-                onClick={() => setIsMobileSheetOpen(false)}
-                data-testid="mobile-booking-close-btn"
-                aria-label="Close booking configurator"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal cursor-pointer"
-              >
-                <X className="h-4 w-4" strokeWidth={1.75} />
-              </button>
-            </div>
 
-            {renderConfiguratorForm()}
-          </div>
-        </div>
+              <Button
+                variant="primary"
+                size="md"
+                data-testid="booking-submit-btn"
+                disabled={!canSubmitBooking}
+                onClick={handleProceedToCheckout}
+                className="shrink-0 min-h-[44px] px-5"
+              >
+                {priceResult.isOnRequest ? "Request Quote" : "Book Now"}
+              </Button>
+            </div>
+          }
+        >
+          {renderConfiguratorForm({ inMobileSheet: true })}
+        </BottomSheet>
       )}
     </>
   );

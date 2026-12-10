@@ -70,7 +70,7 @@ export function CollectionsIndexClient({
                 aria-selected={active}
                 onClick={() => setKindFilter(tab.id)}
                 className={cn(
-                  "rounded-[3px] border px-3.5 py-2 text-xs font-semibold tracking-[0.04em] transition-colors cursor-pointer",
+                  "min-h-[44px] rounded-[3px] border px-3.5 py-2 text-xs font-semibold tracking-[0.04em] transition-colors cursor-pointer",
                   active
                     ? "border-terracotta bg-terracotta text-ivory"
                     : "border-sand bg-linen/70 text-charcoal hover:bg-linen",
@@ -100,7 +100,7 @@ export function CollectionsIndexClient({
               key={collection.id}
               className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory transition-colors hover:border-charcoal/35"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-linen">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-linen">
                 <Link
                   href={`/collections/${collection.slug}`}
                   className="block h-full w-full"
@@ -143,7 +143,7 @@ export function CollectionsIndexClient({
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-5">
+              <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate">
                     <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-charcoal/80">
@@ -194,21 +194,22 @@ export function CollectionsIndexClient({
                     className={buttonVariants({
                       variant: "primary",
                       size: "sm",
-                      className: "flex-1",
+                      className: "min-h-[44px] flex-1",
                     })}
                   >
                     <span>Explore Collection</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </Link>
                   <Link
                     href={`/build-your-trip?collection=${collection.slug}`}
                     className={buttonVariants({
                       variant: "outline",
                       size: "sm",
+                      className: "min-h-[44px]",
                     })}
                     title="Open in Custom Trip Builder"
                   >
-                    <Compass className="h-3.5 w-3.5" />
+                    <Compass className="h-3.5 w-3.5 shrink-0" />
                     <span>Build</span>
                   </Link>
                 </div>

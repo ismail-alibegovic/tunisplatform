@@ -162,7 +162,7 @@ export default async function HomePage() {
   return (
     <div className="bg-ivory text-charcoal">
       {/* 1. CINEMATIC EDITORIAL HERO */}
-      <section className="relative overflow-hidden border-b border-sand bg-charcoal text-ivory">
+      <section className="relative flex min-h-[78svh] sm:min-h-0 flex-col justify-end overflow-hidden border-b border-sand bg-charcoal text-ivory">
         <div className="absolute inset-0">
           <Image
             src="/images/hero/hero-monastir-ribat.webp"
@@ -170,52 +170,52 @@ export default async function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center opacity-65"
+            className="object-cover object-[60%_38%] sm:object-center opacity-65"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/65 to-charcoal/30"
+            className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/30"
           />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8 lg:pb-20 lg:pt-28">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="relative mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8 lg:pb-20 lg:pt-28">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
             <div className="lg:col-span-8">
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-[2px] border border-sand/40 bg-charcoal/70 px-3 py-1">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-sand">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-[2px] border border-sand/40 bg-charcoal/75 px-3 py-1">
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-sand">
                   Monastir Primary Hub · 6 Coastal & Capital Departures
                 </span>
               </div>
 
-              <h1 className="mt-5 font-serif text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 sm:mt-5 font-serif text-[clamp(2rem,8.4vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.02em] text-ivory text-balance">
                 Discover Tunisia beyond the ordinary.
               </h1>
 
-              <p className="mt-4 max-w-2xl text-base text-ivory/90 leading-relaxed sm:text-lg">
+              <p className="mt-3 sm:mt-4 max-w-2xl text-[15px] sm:text-lg text-ivory/90 leading-relaxed">
                 Curated shared and private excursions across Roman amphitheatres,
                 protected Kuriat sea reserves, and two-day Sahara crossings—departing
                 directly from Monastir, Sousse, Mahdia, Hammamet, Tunis, and Port El
                 Kantaoui.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs">
+              <div className="mt-5 sm:mt-6 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 text-xs">
                 <Link
                   href="/tours?city=monastir"
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-sand/50 bg-charcoal/75 px-3 py-1.5 font-medium text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
+                  className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/50 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
                 >
                   <span>Monastir ({tourCountsByCity.monastir ?? 23} tours)</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </Link>
                 <Link
                   href="/sahara"
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-sand/40 bg-charcoal/75 px-3 py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
+                  className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/40 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
                 >
                   <span>2-Day Sahara Hub</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </Link>
                 <Link
                   href="/experiences"
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-sand/40 bg-charcoal/75 px-3 py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
+                  className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand/40 bg-charcoal/80 px-3.5 py-2 sm:px-3 sm:py-1.5 font-medium text-ivory transition-colors hover:border-sand hover:bg-ivory hover:text-charcoal"
                 >
                   <span>5 Experience Categories</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -223,7 +223,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 lg:flex lg:justify-end">
+            <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
               <div className="rounded-[4px] border border-sand/35 bg-charcoal/80 p-4 text-xs text-ivory/85 backdrop-blur-[2px] max-w-sm">
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-sand">
                   {brandConfig.name} · Mediterranean Craft
@@ -245,27 +245,31 @@ export default async function HomePage() {
           </div>
 
           {/* Integrated Functional Search Widget */}
-          <div className="mt-8 sm:mt-10">
+          <div className="mt-5 sm:mt-10">
             <HeroSearchWidget />
           </div>
         </div>
       </section>
 
       {/* 2. FEATURED EXPERIENCES — ASYMMETRIC SHOWCASE */}
-      <section className="border-b border-sand bg-ivory py-16 sm:py-20">
+      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
                 Editorial Selection
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Featured Tunisia experiences
               </h2>
             </div>
             <Link
               href="/tours"
-              className={buttonVariants({ variant: "editorial", size: "md" })}
+              className={buttonVariants({
+                variant: "editorial",
+                size: "md",
+                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
+              })}
             >
               <span>Browse full {allTours.length}-tour catalogue</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -274,7 +278,7 @@ export default async function HomePage() {
 
           {/* Asymmetric 7/12 Lead + 5/12 Stacked Pair */}
           {leadFeatured && (
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
               <article className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-linen lg:col-span-7">
                 <Link
                   href={`/tours/${leadFeatured.slug}`}
@@ -297,25 +301,25 @@ export default async function HomePage() {
                   </div>
                 </Link>
 
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-8">
                   <div>
-                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.08em] text-slate">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs uppercase tracking-[0.08em] text-slate">
                       <span>{leadFeatured.durationLabel}</span>
                       <span aria-hidden="true">·</span>
                       <span>{leadFeatured.destinationRegion}</span>
                     </div>
 
-                    <Link href={`/tours/${leadFeatured.slug}`} className="mt-3 block">
-                      <h3 className="font-serif text-2xl sm:text-3xl font-medium leading-tight text-charcoal transition-colors group-hover:text-terracotta">
+                    <Link href={`/tours/${leadFeatured.slug}`} className="mt-2.5 sm:mt-3 block">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-medium leading-tight text-charcoal transition-colors group-hover:text-terracotta text-balance">
                         {leadFeatured.title}
                       </h3>
                     </Link>
 
-                    <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                    <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
                       {leadFeatured.summary}
                     </p>
 
-                    <ul className="mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-2 text-xs text-charcoal/85">
+                    <ul className="mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-2 text-xs sm:text-sm text-charcoal/85">
                       {leadFeatured.highlights.slice(0, 4).map((hl) => (
                         <li key={hl} className="flex items-start gap-2">
                           <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-terracotta shrink-0" />
@@ -325,7 +329,7 @@ export default async function HomePage() {
                     </ul>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-sand pt-4">
+                  <div className="mt-5 sm:mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-sand pt-4">
                     <div>
                       <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-slate">
                         From Monastir
@@ -347,7 +351,11 @@ export default async function HomePage() {
 
                     <Link
                       href={`/tours/${leadFeatured.slug}`}
-                      className={buttonVariants({ variant: "primary", size: "md" })}
+                      className={buttonVariants({
+                        variant: "primary",
+                        size: "md",
+                        className: "min-h-[44px] w-full sm:w-auto",
+                      })}
                     >
                       <span>View Full Itinerary</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
@@ -357,7 +365,7 @@ export default async function HomePage() {
               </article>
 
               {/* Stacked Compact Pair */}
-              <div className="flex flex-col gap-6 lg:col-span-5">
+              <div className="flex flex-col gap-5 sm:gap-6 lg:col-span-5">
                 {secondaryFeatured.map((tour) => (
                   <TourCard
                     key={tour.id}
@@ -370,11 +378,16 @@ export default async function HomePage() {
             </div>
           )}
 
-          {/* Supporting Featured Trio */}
+          {/* Supporting Featured Trio — scroll-snap carousel on mobile with visible peek */}
           {gridFeatured.length > 0 && (
-            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-5 sm:mt-6 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
               {gridFeatured.map((tour) => (
-                <TourCard key={tour.id} tour={tour} />
+                <div
+                  key={tour.id}
+                  className="w-[80vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none"
+                >
+                  <TourCard tour={tour} />
+                </div>
               ))}
             </div>
           )}
@@ -382,14 +395,14 @@ export default async function HomePage() {
       </section>
 
       {/* 3. EXPLORE BY 6 DEPARTURE DESTINATIONS */}
-      <section className="border-b border-sand bg-linen py-16 sm:py-20">
+      <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
                 Six Verified Coastal & Capital Hubs
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Explore by departure destination
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
@@ -400,35 +413,39 @@ export default async function HomePage() {
             </div>
             <Link
               href="/destinations"
-              className={buttonVariants({ variant: "editorial", size: "md" })}
+              className={buttonVariants({
+                variant: "editorial",
+                size: "md",
+                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
+              })}
             >
               <span>All 6 hub dossiers</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <DepartureHubsExplorer cities={cities} tours={allTours} />
           </div>
         </div>
       </section>
 
       {/* 4. POPULAR DEMO EXCURSIONS (CONTEXT-AWARE) */}
-      <section className="border-b border-sand bg-ivory py-16 sm:py-20">
+      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <HomePopularExcursions tours={allTours} />
         </div>
       </section>
 
       {/* 5. SHORT, HALF-DAY & FULL-DAY EXPERIENCES — EDITORIAL RHYTHM */}
-      <section className="border-b border-sand bg-linen py-16 sm:py-20">
+      <section className="border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
                 Paced For Your Week
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Short, half-day & full-day rhythms
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
@@ -438,14 +455,18 @@ export default async function HomePage() {
             </div>
             <Link
               href="/experiences"
-              className={buttonVariants({ variant: "editorial", size: "md" })}
+              className={buttonVariants({
+                variant: "editorial",
+                size: "md",
+                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
+              })}
             >
               <span>Browse by experience category</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3">
             {[
               {
                 label: "Short · 2 – 2.5 Hours",
@@ -471,7 +492,7 @@ export default async function HomePage() {
             ].map((bucket) => (
               <div
                 key={bucket.label}
-                className="flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-6"
+                className="flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-5 sm:p-6"
               >
                 <div>
                   <Badge tone={bucket.tone}>{bucket.label}</Badge>
@@ -479,21 +500,21 @@ export default async function HomePage() {
                     {bucket.subtitle}
                   </p>
 
-                  <ul className="mt-5 divide-y divide-sand border-y border-sand">
+                  <ul className="mt-4 sm:mt-5 divide-y divide-sand border-y border-sand">
                     {bucket.items.map((tour) => {
                       const sp = getStartingPriceForTour(tour);
                       return (
                         <li key={tour.id}>
                           <Link
                             href={`/tours/${tour.slug}`}
-                            className="group flex items-start justify-between gap-3 py-3.5 transition-colors"
+                            className="group flex min-h-[44px] items-start justify-between gap-3 py-3.5 transition-colors"
                           >
-                            <div>
+                            <div className="min-w-0">
                               <span className="font-serif text-base font-medium text-charcoal group-hover:text-terracotta">
                                 {tour.title}
                               </span>
                               <span className="mt-1 flex items-center gap-2 font-mono text-[11px] text-slate">
-                                <Clock className="h-3 w-3 text-terracotta" strokeWidth={1.75} />
+                                <Clock className="h-3 w-3 shrink-0 text-terracotta" strokeWidth={1.75} />
                                 <span>{tour.durationLabel}</span>
                               </span>
                             </div>
@@ -511,7 +532,7 @@ export default async function HomePage() {
 
                 <Link
                   href={bucket.href}
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+                  className="mt-4 inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
                 >
                   <span>Filter all in catalogue</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -523,52 +544,56 @@ export default async function HomePage() {
       </section>
 
       {/* 6. SAHARA ADVENTURES (<= 2 DAYS) — DARK CHARCOAL EDITORIAL CHAPTER */}
-      <section className="border-b border-sand bg-charcoal py-16 text-ivory sm:py-24">
+      <section className="overflow-x-clip border-b border-sand bg-charcoal py-12 text-ivory sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-[2px] border border-terracotta/50 bg-terracotta/20 px-3 py-1">
-                <SunMedium className="h-3.5 w-3.5 text-sand" strokeWidth={1.75} />
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-sand">
+                <SunMedium className="h-3.5 w-3.5 shrink-0 text-sand" strokeWidth={1.75} />
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-sand">
                   Strictly 2 Days / 1 Night · Zero Multi-Week Marathons
                 </span>
               </div>
 
-              <h2 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.1] text-ivory">
+              <h2 className="mt-4 font-serif text-[clamp(1.75rem,6vw,3rem)] font-medium leading-[1.1] text-ivory text-balance">
                 Sahara crossings built around your coastal week.
               </h2>
 
-              <p className="mt-4 text-base text-ivory/80 leading-relaxed">
+              <p className="mt-3 sm:mt-4 text-[15px] sm:text-base text-ivory/85 leading-relaxed">
                 Leave Monastir, Sousse, Mahdia, Hammamet, or Tunis after early
                 breakfast and return the next evening—crossing Matmata troglodyte
                 courtyards, Douz dunes, Ksar Ghilane thermal springs, Chott El
                 Jerid salt flats, and Chebika canyon waterfalls.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <Link
                   href="/sahara"
-                  className={buttonVariants({ variant: "primary", size: "lg" })}
+                  className={buttonVariants({
+                    variant: "primary",
+                    size: "lg",
+                    className: "min-h-[44px] w-full sm:w-auto",
+                  })}
                 >
                   <span>Explore the 2-Day Sahara Hub</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                 </Link>
                 <Link
                   href="/tours?category=sahara-desert"
-                  className="inline-flex items-center gap-2 rounded-[3px] border border-sand/40 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[3px] border border-sand/40 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
                 >
                   <span>Filter Sahara Tours</span>
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] border border-sand/25">
                 <Image
                   src="/images/hero/hero-sahara-dunes.webp"
                   alt="Golden sand dunes of the Grand Erg Oriental near Douz in southern Tunisia"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 25vw"
+                  sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover"
                 />
               </div>
@@ -577,21 +602,21 @@ export default async function HomePage() {
                   src="/images/destinations/matmata-troglodyte-pit.webp"
                   alt="Traditional sunken courtyard of a troglodyte cave dwelling in Matmata"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 25vw"
+                  sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover"
                 />
               </div>
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 sm:mt-10 -mx-4 flex gap-3.5 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
             {saharaTours.map((tour) => {
               const sp = getStartingPriceForTour(tour, "monastir");
               return (
                 <Link
                   key={tour.id}
                   href={`/tours/${tour.slug}`}
-                  className="group flex flex-col justify-between rounded-[4px] border border-sand/25 bg-ivory/5 p-5 transition-colors hover:border-terracotta hover:bg-ivory/10"
+                  className="group flex w-[78vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none flex-col justify-between rounded-[4px] border border-sand/25 bg-ivory/5 p-4 sm:p-5 transition-colors hover:border-terracotta hover:bg-ivory/10"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-sand">
@@ -625,14 +650,14 @@ export default async function HomePage() {
       </section>
 
       {/* 7. CURATED COLLECTIONS SHOWCASE */}
-      <section className="border-b border-sand bg-ivory py-16 sm:py-20">
+      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
                 Editorial Stories & Ready Packages
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Curated collections
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
@@ -643,21 +668,25 @@ export default async function HomePage() {
             </div>
             <Link
               href="/collections"
-              className={buttonVariants({ variant: "editorial", size: "md" })}
+              className={buttonVariants({
+                variant: "editorial",
+                size: "md",
+                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
+              })}
             >
               <span>Explore all {extendedCollections.length} collections</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-7 sm:mt-10 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {featuredCollections.map((col) => {
               const asset = mediaMap.get(col.heroImageId);
               return (
                 <Link
                   key={col.id}
                   href={`/collections/${col.slug}`}
-                  className="group grid grid-cols-1 overflow-hidden rounded-[4px] border border-sand bg-linen transition-colors hover:border-charcoal/40 sm:grid-cols-12"
+                  className="group grid w-[82vw] max-w-[330px] shrink-0 snap-start md:w-auto md:max-w-none grid-cols-1 overflow-hidden rounded-[4px] border border-sand bg-linen transition-colors hover:border-charcoal/40 sm:grid-cols-12"
                 >
                   <div className="relative aspect-[4/3] sm:aspect-auto sm:col-span-5 overflow-hidden bg-charcoal">
                     {asset && (
@@ -665,12 +694,12 @@ export default async function HomePage() {
                         src={asset.path}
                         alt={asset.alt}
                         fill
-                        sizes="(max-width: 640px) 100vw, 25vw"
+                        sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     )}
                   </div>
-                  <div className="flex flex-col justify-between p-5 sm:col-span-7 sm:p-6">
+                  <div className="flex flex-col justify-between p-4 sm:col-span-7 sm:p-6">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge
@@ -688,16 +717,16 @@ export default async function HomePage() {
                           {col.items.length} excursions
                         </span>
                       </div>
-                      <h3 className="mt-3 font-serif text-2xl font-medium text-charcoal group-hover:text-terracotta">
+                      <h3 className="mt-3 font-serif text-xl sm:text-2xl font-medium text-charcoal group-hover:text-terracotta">
                         {col.title}
                       </h3>
                       <p className="mt-2 line-clamp-2 text-sm text-slate leading-relaxed">
                         {col.subtitle}
                       </p>
                     </div>
-                    <div className="mt-4 flex items-center justify-between border-t border-sand pt-3 text-xs">
-                      <span className="text-slate">{col.idealFor}</span>
-                      <span className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.08em] text-mediterranean group-hover:text-terracotta">
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-sand pt-3 text-xs">
+                      <span className="truncate text-slate">{col.idealFor}</span>
+                      <span className="inline-flex shrink-0 items-center gap-1 font-semibold uppercase tracking-[0.08em] text-mediterranean group-hover:text-terracotta">
                         <span>Open</span>
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                       </span>
@@ -711,18 +740,18 @@ export default async function HomePage() {
       </section>
 
       {/* 8. INTERACTIVE TUNISIA DESTINATION DISCOVERY MAP */}
-      <section className="border-b border-sand bg-linen py-16 sm:py-20">
+      <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="mb-6 sm:mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
                 Interactive Geography
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Map your departure hub & route landmarks
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
-                Click any departure hub or landmark pin to see verified coordinates
+                Tap any departure hub or landmark pin to see verified coordinates
                 and jump straight to departures or itineraries.
               </p>
             </div>
@@ -731,7 +760,7 @@ export default async function HomePage() {
                 <Link
                   key={cat.slug}
                   href={`/experiences/${cat.slug}`}
-                  className="rounded-[2px] border border-sand bg-ivory px-3 py-1.5 text-xs font-medium text-charcoal hover:border-terracotta hover:text-terracotta"
+                  className="inline-flex min-h-[44px] sm:min-h-0 items-center rounded-[2px] border border-sand bg-ivory px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium text-charcoal hover:border-terracotta hover:text-terracotta"
                 >
                   {cat.shortName}
                 </Link>
@@ -747,12 +776,12 @@ export default async function HomePage() {
       </section>
 
       {/* 9. PERSONALIZED TRIP CTA */}
-      <section className="border-b border-sand bg-ivory py-16 sm:py-20">
+      <section className="border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 rounded-[4px] border border-sand bg-linen p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 rounded-[4px] border border-sand bg-linen p-5 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <Badge tone="mediterranean">Custom Multi-Day Planner</Badge>
-              <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-3 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Build a conflict-free Tunisia itinerary around your stay.
               </h2>
               <p className="mt-3 max-w-2xl text-sm sm:text-base text-charcoal/80 leading-relaxed">
@@ -761,27 +790,35 @@ export default async function HomePage() {
                 weekday schedules, blackout dates, and 2-day overlaps live before
                 generating a custom operator quote request.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <Link
                   href="/build-your-trip"
-                  className={buttonVariants({ variant: "primary", size: "lg" })}
+                  className={buttonVariants({
+                    variant: "primary",
+                    size: "lg",
+                    className: "min-h-[44px] w-full sm:w-auto",
+                  })}
                 >
                   <span>Open Build Your Trip</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                 </Link>
                 <Link
                   href="/tours"
-                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className: "min-h-[44px] w-full sm:w-auto",
+                  })}
                 >
                   <span>Compare All Tours</span>
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 lg:col-span-5">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 lg:col-span-5">
               <div className="rounded-[4px] border border-sand bg-ivory p-4">
                 <Users className="h-5 w-5 text-terracotta" strokeWidth={1.5} />
-                <p className="mt-3 font-serif text-lg font-medium text-charcoal">
+                <p className="mt-2.5 font-serif text-lg font-medium text-charcoal">
                   Shared or Private
                 </p>
                 <p className="mt-1 text-xs text-slate leading-relaxed">
@@ -790,14 +827,14 @@ export default async function HomePage() {
               </div>
               <div className="rounded-[4px] border border-sand bg-ivory p-4">
                 <CalendarCheck className="h-5 w-5 text-mediterranean" strokeWidth={1.5} />
-                <p className="mt-3 font-serif text-lg font-medium text-charcoal">
+                <p className="mt-2.5 font-serif text-lg font-medium text-charcoal">
                   Live Conflict Checks
                 </p>
                 <p className="mt-1 text-xs text-slate leading-relaxed">
                   Flags same-day time clashes and Day 2 Sahara overlaps automatically.
                 </p>
               </div>
-              <div className="col-span-2 rounded-[4px] border border-sand bg-ivory p-4">
+              <div className="min-[360px]:col-span-2 rounded-[4px] border border-sand bg-ivory p-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-olive">
                   Example 5-Day Monastir Framework
                 </p>
@@ -812,32 +849,32 @@ export default async function HomePage() {
       </section>
 
       {/* 10. WHY TRAVEL WITH US + HOW BOOKING WORKS */}
-      <section className="border-b border-sand bg-linen py-16 sm:py-20">
+      <section className="border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
                 Why Travel With {brandConfig.name}
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 Grounded local logistics, zero marketplace noise.
               </h2>
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-3.5 sm:gap-4 sm:grid-cols-2">
                 {WHY_PILLARS.map((pillar) => {
                   const Icon = pillar.icon;
                   return (
                     <div
                       key={pillar.title}
-                      className="rounded-[4px] border border-sand bg-ivory p-5"
+                      className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-5"
                     >
                       <Icon
                         className="h-5 w-5 text-mediterranean"
                         strokeWidth={1.5}
                       />
-                      <h3 className="mt-3 font-serif text-lg font-medium text-charcoal">
+                      <h3 className="mt-2.5 sm:mt-3 font-serif text-lg font-medium text-charcoal">
                         {pillar.title}
                       </h3>
-                      <p className="mt-1.5 text-xs text-slate leading-relaxed">
+                      <p className="mt-1.5 text-xs sm:text-sm text-slate leading-relaxed">
                         {pillar.body}
                       </p>
                     </div>
@@ -850,12 +887,12 @@ export default async function HomePage() {
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
                 How Booking Works
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
                 From selection to printable voucher in four steps.
               </h2>
-              <ol className="mt-8 divide-y divide-sand border-y border-sand bg-ivory px-5">
+              <ol className="mt-6 sm:mt-8 divide-y divide-sand border-y border-sand bg-ivory px-4 sm:px-5">
                 {BOOKING_STEPS.map((item) => (
-                  <li key={item.step} className="flex gap-4 py-4">
+                  <li key={item.step} className="flex gap-3.5 sm:gap-4 py-4">
                     <span className="font-mono text-sm font-semibold text-terracotta shrink-0">
                       {item.step}
                     </span>
@@ -876,37 +913,41 @@ export default async function HomePage() {
       </section>
 
       {/* 11. FAQ PREVIEW & CONTACT STRIP */}
-      <section className="bg-ivory py-16 sm:py-20">
+      <section className="bg-ivory py-10 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="flex items-end justify-between gap-4">
+              <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
                     Practical Answers
                   </p>
-                  <h2 className="mt-2 font-serif text-3xl font-medium text-charcoal">
+                  <h2 className="mt-2 font-serif text-[clamp(1.5rem,5vw,1.875rem)] font-medium text-charcoal text-balance">
                     Frequently asked questions
                   </h2>
                 </div>
                 <Link
                   href="/faq"
-                  className={buttonVariants({ variant: "editorial", size: "sm" })}
+                  className={buttonVariants({
+                    variant: "editorial",
+                    size: "sm",
+                    className: "min-h-[44px] sm:min-h-0",
+                  })}
                 >
                   <span>Full FAQ</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </Link>
               </div>
-              <div className="mt-6">
+              <div className="mt-5 sm:mt-6">
                 <Accordion items={HOME_FAQ_ITEMS} defaultOpenIds={["faq-hubs"]} />
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="flex h-full flex-col justify-between rounded-[4px] border border-sand bg-linen p-6 sm:p-8">
+              <div className="flex h-full flex-col justify-between rounded-[4px] border border-sand bg-linen p-5 sm:p-8">
                 <div>
                   <Badge tone="olive">Local Desk & Concierge</Badge>
-                  <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                  <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
                     Questions about hotel pickup or private charters?
                   </h2>
                   <p className="mt-2.5 text-sm text-charcoal/80 leading-relaxed">
@@ -914,35 +955,49 @@ export default async function HomePage() {
                     La Goulette port transfers, or group requests.
                   </p>
 
-                  <div className="mt-6 space-y-3 border-t border-sand pt-5 text-sm">
-                    <div className="flex items-center gap-3 text-charcoal">
+                  <div className="mt-5 sm:mt-6 space-y-2 border-t border-sand pt-4 text-sm">
+                    <a
+                      href={`tel:${brandConfig.supportPhone.replace(/\s+/g, "")}`}
+                      className="flex min-h-[44px] items-center gap-3 text-charcoal hover:text-terracotta"
+                    >
                       <Phone
                         className="h-4 w-4 text-terracotta shrink-0"
                         strokeWidth={1.75}
                       />
                       <span className="font-mono">{brandConfig.supportPhone}</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-charcoal">
+                    </a>
+                    <a
+                      href={`mailto:${brandConfig.supportEmail}`}
+                      className="flex min-h-[44px] items-center gap-3 text-charcoal hover:text-terracotta break-all sm:break-normal"
+                    >
                       <Mail
                         className="h-4 w-4 text-mediterranean shrink-0"
                         strokeWidth={1.75}
                       />
                       <span>{brandConfig.supportEmail}</span>
-                    </div>
+                    </a>
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <Link
                     href="/contact"
-                    className={buttonVariants({ variant: "secondary", size: "md" })}
+                    className={buttonVariants({
+                      variant: "secondary",
+                      size: "md",
+                      className: "min-h-[44px] w-full sm:w-auto",
+                    })}
                   >
                     <span>Contact Concierge</span>
                     <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                   </Link>
                   <Link
                     href="/booking/manage"
-                    className={buttonVariants({ variant: "outline", size: "md" })}
+                    className={buttonVariants({
+                      variant: "outline",
+                      size: "md",
+                      className: "min-h-[44px] w-full sm:w-auto",
+                    })}
                   >
                     <span>Manage Demo Booking</span>
                   </Link>

@@ -230,13 +230,17 @@ export function ManageBookingClient({
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
               Reservations & Vouchers
             </p>
-            <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+            <h1 className="mt-1 font-serif text-2xl sm:text-4xl font-medium text-charcoal">
               Manage & Lookup Demo Bookings
             </h1>
           </div>
           <Link
             href="/tours"
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "min-h-[44px] sm:min-h-[36px]",
+            })}
           >
             Explore Excursions
           </Link>
@@ -260,7 +264,7 @@ export function ManageBookingClient({
           Find Reservation by Reference
         </h2>
 
-        <form onSubmit={handleLookupSubmit} className="space-y-4">
+        <form onSubmit={handleLookupSubmit} noValidate className="space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 items-end">
             <div
               className={
@@ -277,10 +281,16 @@ export function ManageBookingClient({
                 id="lookup-reference"
                 data-testid="lookup-reference-input"
                 type="text"
+                inputMode="text"
+                autoComplete="off"
+                autoCapitalize="characters"
+                enterKeyHint="search"
+                aria-invalid={Boolean(lookupError)}
+                aria-describedby={lookupError ? "lookup-error-msg" : undefined}
                 value={referenceInput}
                 onChange={(e) => setReferenceInput(e.target.value)}
                 placeholder="e.g. TNY-2026-MON01"
-                className="w-full rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 font-mono text-sm text-charcoal placeholder:text-slate/60"
+                className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 font-mono text-base sm:text-sm text-charcoal placeholder:text-slate/60"
               />
             </div>
 
@@ -296,10 +306,15 @@ export function ManageBookingClient({
                   id="lookup-verification"
                   data-testid="lookup-verification-input"
                   type="text"
+                  inputMode="email"
+                  autoComplete="email"
+                  enterKeyHint="search"
+                  aria-invalid={Boolean(lookupError)}
+                  aria-describedby={lookupError ? "lookup-error-msg" : undefined}
                   value={verificationQuery}
                   onChange={(e) => setVerificationQuery(e.target.value)}
                   placeholder="e.g. claire.bennett@example.test"
-                  className="w-full rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slate/60"
+                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 text-base sm:text-sm text-charcoal placeholder:text-slate/60"
                 />
               </div>
             )}
@@ -310,21 +325,21 @@ export function ManageBookingClient({
                 variant="primary"
                 size="lg"
                 data-testid="lookup-submit-btn"
-                className="w-full"
+                className="min-h-[44px] w-full"
               >
-                <Search className="h-4 w-4" strokeWidth={1.75} />
+                <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 Find Booking
               </Button>
             </div>
           </div>
 
-          <label className="inline-flex items-center gap-2 text-xs text-slate cursor-pointer">
+          <label className="inline-flex min-h-[44px] items-center gap-2.5 text-xs sm:text-sm text-slate cursor-pointer">
             <input
               type="checkbox"
               data-testid="lookup-verify-toggle"
               checked={requireEmailVerification}
               onChange={(e) => setRequireEmailVerification(e.target.checked)}
-              className="h-4 w-4 accent-mediterranean"
+              className="h-5 w-5 shrink-0 accent-mediterranean"
             />
             <span>Require email or last name verification</span>
           </label>
@@ -332,6 +347,7 @@ export function ManageBookingClient({
 
         {lookupError && (
           <p
+            id="lookup-error-msg"
             role="alert"
             data-testid="lookup-error"
             className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-terracotta-hover"
@@ -350,13 +366,13 @@ export function ManageBookingClient({
             <button
               type="button"
               onClick={handleResetDemoBookings}
-              className="inline-flex items-center gap-1 text-xs font-medium text-mediterranean hover:text-terracotta cursor-pointer"
+              className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 text-xs font-medium text-mediterranean hover:text-terracotta cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
               Reset Demo Samples
             </button>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
             {demoSeedBookings.map((seed) => {
               const selected = activeBooking?.reference === seed.reference;
               return (
@@ -366,17 +382,19 @@ export function ManageBookingClient({
                   data-testid={`demo-pill-${seed.reference}`}
                   onClick={() => selectBooking(seed.reference)}
                   className={cn(
-                    "inline-flex flex-wrap items-center gap-2 rounded-[3px] border px-3 py-2 text-left text-xs transition-colors cursor-pointer",
+                    "flex min-h-[48px] sm:min-h-[40px] w-full sm:w-auto flex-wrap items-center justify-between sm:justify-start gap-2 rounded-[3px] border px-3 py-2 text-left text-xs transition-colors cursor-pointer",
                     selected
                       ? "border-terracotta bg-ivory font-semibold text-charcoal"
                       : "border-sand bg-ivory/80 text-charcoal hover:border-mediterranean",
                   )}
                 >
-                  <span className="font-mono font-semibold text-terracotta-hover">
-                    {seed.reference}
-                  </span>
-                  <span className="text-slate">
-                    {seed.leadTraveller.firstName} {seed.leadTraveller.lastName}
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                    <span className="font-mono font-semibold text-terracotta-hover">
+                      {seed.reference}
+                    </span>
+                    <span className="text-slate">
+                      {seed.leadTraveller.firstName} {seed.leadTraveller.lastName}
+                    </span>
                   </span>
                   <Badge tone={PAYMENT_STATUS_META[seed.payment.status].tone}>
                     {PAYMENT_STATUS_META[seed.payment.status].label}
@@ -435,10 +453,11 @@ export function ManageBookingClient({
                   className={buttonVariants({
                     variant: "primary",
                     size: "md",
-                    className: "shrink-0",
+                    className:
+                      "shrink-0 min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
                   })}
                 >
-                  <Printer className="h-4 w-4" strokeWidth={1.75} />
+                  <Printer className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   Open & Print Voucher
                 </Link>
               </div>
@@ -619,21 +638,22 @@ export function ManageBookingClient({
                     >
                       Demo Reschedule Date
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col sm:flex-row gap-2">
                       <input
                         id="reschedule-date-input"
                         type="date"
                         value={rescheduleDate}
                         onChange={(e) => setRescheduleDate(e.target.value)}
-                        className="flex-1 min-w-0 rounded-[3px] border border-sand bg-linen/40 px-2.5 py-1.5 font-mono text-xs text-charcoal"
+                        className="flex-1 min-w-0 max-w-full min-h-[44px] rounded-[3px] border border-sand bg-linen/40 px-2.5 py-2 font-mono text-base sm:text-xs text-charcoal"
                       />
                       <Button
                         type="submit"
                         variant="outline"
                         size="sm"
                         disabled={!rescheduleDate}
+                        className="min-h-[44px] w-full sm:w-auto"
                       >
-                        <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <RefreshCw className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                         Update
                       </Button>
                     </div>
@@ -644,7 +664,7 @@ export function ManageBookingClient({
                             key={d}
                             type="button"
                             onClick={() => setRescheduleDate(d)}
-                            className="rounded-[2px] border border-sand bg-linen px-1.5 py-0.5 font-mono text-[10px] text-charcoal hover:border-terracotta cursor-pointer"
+                            className="inline-flex min-h-[44px] sm:min-h-[30px] items-center rounded-[2px] border border-sand bg-linen px-3 py-1.5 sm:px-2 sm:py-0.5 font-mono text-xs sm:text-[10px] text-charcoal hover:border-terracotta cursor-pointer"
                           >
                             {d}
                           </button>
@@ -659,23 +679,24 @@ export function ManageBookingClient({
                       <p className="text-xs font-semibold text-charcoal">
                         Demo Cancellation Request
                       </p>
-                      <p className="mt-0.5 text-[11px] text-slate">
+                      <p className="mt-0.5 text-xs text-slate">
                         Simulates cancelling this reservation locally in your
                         browser.
                       </p>
                     </div>
                     {activeBooking.status === "cancelled" ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-terracotta-hover">
-                        <XCircle className="h-4 w-4" strokeWidth={1.75} />
+                        <XCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                         Already cancelled in demo session
                       </span>
                     ) : confirmingCancel ? (
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-col sm:flex-row flex-wrap gap-2">
                         <Button
                           variant="primary"
                           size="sm"
                           data-testid="confirm-cancel-booking-btn"
                           onClick={handleConfirmCancel}
+                          className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto"
                         >
                           Confirm Cancellation
                         </Button>
@@ -683,6 +704,7 @@ export function ManageBookingClient({
                           variant="outline"
                           size="sm"
                           onClick={() => setConfirmingCancel(false)}
+                          className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto"
                         >
                           Keep Booking
                         </Button>
@@ -693,6 +715,7 @@ export function ManageBookingClient({
                         size="sm"
                         data-testid="cancel-booking-btn"
                         onClick={() => setConfirmingCancel(true)}
+                        className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto"
                       >
                         Request Demo Cancellation
                       </Button>

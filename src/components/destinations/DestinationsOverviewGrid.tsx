@@ -39,7 +39,7 @@ export function DestinationsOverviewGrid({
       {/* Flagship Monastir Spotlight */}
       <article className="overflow-hidden rounded-[4px] border border-sand bg-ivory">
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="relative min-h-[280px] sm:min-h-[360px] lg:col-span-7 bg-linen">
+          <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[400px] lg:col-span-7 bg-linen">
             {flagship.dossier.heroImagePath && (
               <Image
                 src={flagship.dossier.heroImagePath}
@@ -50,7 +50,7 @@ export function DestinationsOverviewGrid({
                 className="object-cover"
               />
             )}
-            <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+            <div className="absolute left-3 top-3 sm:left-4 sm:top-4 flex flex-wrap gap-2">
               <Badge tone="charcoal">Primary Departure Hub</Badge>
               {activeSlug === flagship.dossier.slug && (
                 <Badge tone="olive" className="bg-ivory text-olive">
@@ -61,40 +61,40 @@ export function DestinationsOverviewGrid({
             </div>
           </div>
 
-          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between p-4 sm:p-8 lg:col-span-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
                 {flagship.dossier.region}
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
+              <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
                 {flagship.dossier.name}
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-charcoal/85 leading-relaxed">
+              <p className="mt-3 text-[15px] sm:text-base text-charcoal/85 leading-[1.65]">
                 {flagship.dossier.description}
               </p>
 
-              <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-sand py-4">
+              <dl className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3 border-y border-sand py-3.5 sm:py-4">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
                     Excursions
                   </dt>
-                  <dd className="mt-1 font-serif text-2xl font-semibold text-charcoal">
+                  <dd className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {flagship.tourCount}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
                     Pickup Zones
                   </dt>
-                  <dd className="mt-1 font-serif text-2xl font-semibold text-charcoal">
+                  <dd className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {flagship.dossier.pickupZones.length}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
                     From
                   </dt>
-                  <dd className="mt-1 font-serif text-2xl font-semibold text-charcoal">
+                  <dd className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {flagship.lowestStartingPriceEur
                       ? `€${flagship.lowestStartingPriceEur}`
                       : "Quote"}
@@ -102,24 +102,29 @@ export function DestinationsOverviewGrid({
                 </div>
               </dl>
 
-              <p className="mt-4 text-xs text-slate leading-relaxed">
+              <p className="mt-3.5 text-xs sm:text-[13px] text-slate leading-relaxed">
                 {flagship.dossier.pickupNotes}
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href={`/destinations/${flagship.dossier.slug}`}
-                className={buttonVariants({ variant: "primary", size: "md" })}
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "md",
+                  className: "min-h-[44px] w-full sm:w-auto",
+                })}
               >
                 <span>Open Monastir Hub Guide</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               </Link>
               <SetActiveHubButton
                 citySlug={flagship.dossier.slug}
                 cityName={flagship.dossier.name}
                 variant="outline"
                 size="md"
+                className="w-full sm:w-auto"
               />
             </div>
           </div>
@@ -139,9 +144,9 @@ export function DestinationsOverviewGrid({
           </div>
           <Link
             href="/build-your-trip"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-mediterranean hover:text-terracotta"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-mediterranean hover:text-terracotta"
           >
-            <Compass className="h-4 w-4" strokeWidth={1.75} />
+            <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span>Plan a multi-day trip from any hub →</span>
           </Link>
         </div>
@@ -159,7 +164,7 @@ export function DestinationsOverviewGrid({
                     : "border-sand hover:border-charcoal/35",
                 )}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-linen">
+                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-linen">
                   <Link
                     href={`/destinations/${hub.dossier.slug}`}
                     className="block h-full w-full"
@@ -186,7 +191,7 @@ export function DestinationsOverviewGrid({
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-mediterranean">
@@ -219,13 +224,13 @@ export function DestinationsOverviewGrid({
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-col gap-2 min-[380px]:flex-row min-[380px]:flex-wrap min-[380px]:items-center">
                       <Link
                         href={`/destinations/${hub.dossier.slug}`}
                         className={buttonVariants({
                           variant: "primary",
                           size: "sm",
-                          className: "flex-1",
+                          className: "min-h-[44px] w-full min-[380px]:flex-1",
                         })}
                       >
                         Explore Hub
@@ -235,6 +240,7 @@ export function DestinationsOverviewGrid({
                         cityName={hub.dossier.name}
                         variant="outline"
                         size="sm"
+                        className="w-full min-[380px]:w-auto"
                       />
                     </div>
                   </div>

@@ -130,15 +130,15 @@ const FAQ_GROUPS: FaqCategoryGroup[] = [
 export default function FaqPage() {
   return (
     <div className="bg-ivory">
-      <section className="border-b border-sand bg-linen/65 py-12 sm:py-16">
+      <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <Badge tone="mediterranean">Traveller Help Centre</Badge>
-              <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal">
+              <h1 className="mt-4 font-serif text-[clamp(1.875rem,6vw,3rem)] leading-[1.12] sm:text-5xl font-medium tracking-tight text-charcoal">
                 Frequently Asked Questions
               </h1>
-              <p className="mt-3 text-base sm:text-lg text-charcoal/80 leading-relaxed">
+              <p className="mt-3 max-w-[65ch] text-base sm:text-lg text-charcoal/80 leading-[1.65]">
                 Clear practical answers covering booking &amp; EUR pricing,
                 Monastir and coastal hotel pickups, 2-day Sahara logistics, boat
                 weather policies, and cancellations.
@@ -146,7 +146,11 @@ export default function FaqPage() {
             </div>
             <Link
               href="/contact"
-              className={buttonVariants({ variant: "outline", size: "md" })}
+              className={buttonVariants({
+                variant: "outline",
+                size: "md",
+                className: "min-h-[44px] w-full sm:w-auto lg:shrink-0",
+              })}
             >
               Ask Concierge Directly
             </Link>
@@ -154,7 +158,7 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
+      <section className="py-9 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <FaqPageClient groups={FAQ_GROUPS} />
         </div>

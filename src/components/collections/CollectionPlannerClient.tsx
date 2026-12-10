@@ -127,10 +127,12 @@ export function CollectionPlannerClient({
     return `/build-your-trip?${params.toString()}`;
   }, [selectedSlugs, collection.slug, selectedHub]);
 
+  const selectedCount = selectionAnalysis.selectedItems.length;
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Departure Hub Compatibility Toolbar */}
-      <div className="rounded-[4px] border border-sand bg-linen/75 p-5">
+      <div className="rounded-[4px] border border-sand bg-linen/75 p-4 sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-mediterranean">
@@ -139,18 +141,18 @@ export function CollectionPlannerClient({
             <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
               Select Your Departure Hub &amp; Pick Excursions
             </h2>
-            <p className="mt-1 text-xs text-slate">
+            <p className="mt-1 text-xs sm:text-[13px] text-slate leading-relaxed">
               Recommended hub for this collection:{" "}
               <strong className="text-charcoal">
                 {getDepartureHubMeta(collection.recommendedHub)?.name ??
                   collection.recommendedHub}
               </strong>
-              . Switch hubs to check pickup compatibility before sending to the
-              Trip Builder.
+              . Tap any excursion card to include or exclude it before sending
+              to the Trip Builder.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
             <label
               htmlFor="collection-hub-select"
               className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
@@ -166,7 +168,7 @@ export function CollectionPlannerClient({
                 setPreferredDepartureCity(next);
               }}
               data-testid="collection-hub-select"
-              className="rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm font-medium text-charcoal"
+              className="min-h-[44px] w-full sm:w-auto rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm font-medium text-charcoal"
             >
               {DEPARTURE_HUBS.map((hub) => (
                 <option key={hub.slug} value={hub.slug}>
@@ -180,20 +182,22 @@ export function CollectionPlannerClient({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-sand pt-3.5 text-xs">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-sand pt-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <button
               type="button"
               onClick={selectAllCompatible}
-              className="font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
+              className="inline-flex min-h-[44px] items-center font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
             >
               Select all compatible from {selectedHubMeta?.name}
             </button>
-            <span className="text-sand">·</span>
+            <span className="text-sand" aria-hidden="true">
+              ·
+            </span>
             <button
               type="button"
               onClick={clearSelection}
-              className="text-slate hover:text-charcoal cursor-pointer"
+              className="inline-flex min-h-[44px] items-center text-slate hover:text-charcoal cursor-pointer"
             >
               Clear selection
             </button>
@@ -204,7 +208,7 @@ export function CollectionPlannerClient({
         </div>
       </div>
 
-      {/* Excursion Selection List */}
+      {/* Excursion Selection List — whole card tappable with 44px checkbox */}
       <div className="space-y-4">
         {items.map(({ tour, recommendedDay, editorialNote }, index) => {
           const isChecked = selectedSlugs.includes(tour.slug);
@@ -222,19 +226,24 @@ export function CollectionPlannerClient({
           return (
             <div
               key={tour.id}
+              onClick={() => toggleSlug(tour.slug)}
               className={cn(
-                "rounded-[4px] border bg-ivory transition-colors overflow-hidden",
+                "rounded-[4px] border bg-ivory transition-colors overflow-hidden cursor-pointer",
                 isChecked
                   ? isCompatible
-                    ? "border-terracotta/70"
-                    : "border-mediterranean"
-                  : "border-sand",
+                    ? "border-terracotta ring-1 ring-terracotta/25"
+                    : "border-mediterranean ring-1 ring-mediterranean/25"
+                  : "border-sand hover:border-charcoal/35",
               )}
             >
               <div className="flex flex-col md:flex-row">
                 {/* Image */}
-                <div className="relative aspect-[16/10] w-full md:w-64 md:shrink-0 bg-linen">
-                  <Link href={`/tours/${tour.slug}`} className="block h-full w-full">
+                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full md:aspect-auto md:w-64 md:shrink-0 bg-linen">
+                  <Link
+                    href={`/tours/${tour.slug}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="block h-full w-full"
+                  >
                     {cover && (
                       <Image
                         src={cover.src}
@@ -254,46 +263,55 @@ export function CollectionPlannerClient({
                   </div>
                 </div>
 
-                {/* Details + Checkbox */}
-                <div className="flex flex-1 flex-col justify-between p-5">
+                {/* Details + 44px Checkbox */}
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
                   <div>
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <label className="inline-flex items-start gap-3 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={() => toggleSlug(tour.slug)}
-                          data-testid={`collection-select-${tour.slug}`}
-                          className="mt-1 h-4 w-4 rounded-[2px] border-sand accent-terracotta cursor-pointer"
-                        />
-                        <div>
-                          <span className="font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        {/* 44x44px dedicated checkbox tap area */}
+                        <label
+                          onClick={(e) => e.stopPropagation()}
+                          className="-ml-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] cursor-pointer hover:bg-linen/70"
+                          aria-label={`Select ${tour.title}`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => toggleSlug(tour.slug)}
+                            data-testid={`collection-select-${tour.slug}`}
+                            className="h-5 w-5 rounded-[2px] border-sand accent-terracotta cursor-pointer"
+                          />
+                        </label>
+                        <div className="min-w-0">
+                          <span className="block font-serif text-xl sm:text-2xl font-medium leading-snug text-charcoal">
                             {tour.title}
                           </span>
-                          <div className="mt-1 flex flex-wrap items-center gap-2.5 text-xs text-slate">
+                          <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate">
                             <span className="inline-flex items-center gap-1 font-mono">
-                              <Clock className="h-3.5 w-3.5 text-terracotta" />
+                              <Clock className="h-3.5 w-3.5 shrink-0 text-terracotta" />
                               {tour.durationLabel}
                             </span>
-                            <span className="text-sand">·</span>
+                            <span className="text-sand" aria-hidden="true">
+                              ·
+                            </span>
                             <span className="inline-flex items-center gap-1">
-                              <MapPin className="h-3.5 w-3.5 text-mediterranean" />
+                              <MapPin className="h-3.5 w-3.5 shrink-0 text-mediterranean" />
                               {tour.destinationRegion}
                             </span>
                           </div>
                         </div>
-                      </label>
+                      </div>
 
-                      <div className="text-right shrink-0">
+                      <div className="pl-11 sm:pl-0 sm:text-right shrink-0">
                         {!start.isOnRequest && start.amount !== null ? (
-                          <div>
-                            <span className="block text-[10px] font-mono uppercase tracking-[0.08em] text-slate">
+                          <div className="flex items-baseline gap-1.5 sm:block">
+                            <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-slate sm:block">
                               From
                             </span>
                             <span className="font-serif text-xl font-semibold text-charcoal">
                               {formatPrice(start.amount, start.currency)}
                             </span>
-                            <span className="block text-[11px] text-slate">
+                            <span className="text-[11px] text-slate sm:block">
                               {start.basis === "per-person"
                                 ? "per person"
                                 : start.basis === "per-vehicle"
@@ -317,7 +335,7 @@ export function CollectionPlannerClient({
                   </div>
 
                   {/* Live Compatibility Status & Link */}
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-sand/80 pt-3">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand/80 pt-2.5">
                     {isCompatible ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-olive">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -333,10 +351,11 @@ export function CollectionPlannerClient({
 
                     <Link
                       href={`/tours/${tour.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
                     >
                       <span>View full dossier</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                     </Link>
                   </div>
                 </div>
@@ -347,19 +366,19 @@ export function CollectionPlannerClient({
       </div>
 
       {/* Combined Starting Estimate & Trip Builder Hand-off */}
-      <div className="rounded-[4px] border border-sand bg-linen p-6">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="rounded-[4px] border border-sand bg-linen p-5 sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
           <div className="space-y-2 max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-terracotta">
               Collection Selection Summary
             </p>
             <h3 className="font-serif text-2xl font-medium text-charcoal">
-              {selectionAnalysis.selectedItems.length === 0
+              {selectedCount === 0
                 ? "Select at least one excursion above"
-                : `${selectionAnalysis.selectedItems.length} excursion${selectionAnalysis.selectedItems.length > 1 ? "s" : ""} ready for ${selectedHubMeta?.name}`}
+                : `${selectedCount} excursion${selectedCount > 1 ? "s" : ""} ready for ${selectedHubMeta?.name}`}
             </h3>
 
-            {selectionAnalysis.selectedItems.length > 0 && (
+            {selectedCount > 0 && (
               <div className="space-y-1.5 text-sm text-charcoal/85">
                 {selectionAnalysis.perPersonSum > 0 && (
                   <p>
@@ -393,7 +412,9 @@ export function CollectionPlannerClient({
                   <p className="text-xs font-medium text-terracotta-hover">
                     Note: {selectionAnalysis.incompatibleItems.length} selected
                     excursion
-                    {selectionAnalysis.incompatibleItems.length > 1 ? "s do" : " does"}{" "}
+                    {selectionAnalysis.incompatibleItems.length > 1
+                      ? "s do"
+                      : " does"}{" "}
                     not depart from {selectedHubMeta?.name}. The Trip Builder
                     will flag hub mismatches so you can adjust or request a
                     custom transfer.
@@ -403,32 +424,78 @@ export function CollectionPlannerClient({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 shrink-0">
             <Link
               href={tripBuilderHref}
               data-testid="send-collection-to-builder"
               className={buttonVariants({
                 variant: "primary",
                 size: "lg",
-                className:
-                  selectionAnalysis.selectedItems.length === 0
-                    ? "pointer-events-none opacity-50"
-                    : "",
+                className: cn(
+                  "min-h-[44px] w-full sm:w-auto",
+                  selectedCount === 0 && "pointer-events-none opacity-50",
+                ),
               })}
-              aria-disabled={selectionAnalysis.selectedItems.length === 0}
+              aria-disabled={selectedCount === 0}
             >
-              <Compass className="h-4 w-4" />
+              <Compass className="h-4 w-4 shrink-0" />
               <span>Send Selected to Trip Builder</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
             <Link
               href={`/build-your-trip?collection=${collection.slug}`}
-              className={buttonVariants({ variant: "outline", size: "lg" })}
+              className={buttonVariants({
+                variant: "outline",
+                size: "lg",
+                className: "min-h-[44px] w-full sm:w-auto",
+              })}
             >
-              <Check className="h-4 w-4" />
+              <Check className="h-4 w-4 shrink-0" />
               <span>Load Full Blueprint</span>
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Sticky Bottom Selection Bar (<lg) with safe-area padding */}
+      <div
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-ivory/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(36,39,35,0.08)] backdrop-blur-md lg:hidden"
+        data-testid="mobile-collection-sticky-bar"
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-mono text-xs font-semibold text-charcoal truncate">
+              {selectedCount} selected
+              {selectionAnalysis.perPersonSum > 0 && (
+                <span className="font-normal text-slate">
+                  {" "}
+                  · From {formatPrice(selectionAnalysis.perPersonSum, "EUR")}
+                </span>
+              )}
+            </p>
+            <p className="text-[11px] text-slate truncate">
+              {selectedCount === 0
+                ? "Tap excursions above to pick"
+                : `Departing ${selectedHubMeta?.name ?? selectedHub}`}
+            </p>
+          </div>
+
+          <Link
+            href={tripBuilderHref}
+            data-testid="mobile-send-collection-to-builder"
+            aria-disabled={selectedCount === 0}
+            className={buttonVariants({
+              variant: "primary",
+              size: "sm",
+              className: cn(
+                "min-h-[44px] shrink-0 px-3.5 text-xs sm:text-sm",
+                selectedCount === 0 && "pointer-events-none opacity-50",
+              ),
+            })}
+          >
+            <span>Send to Trip Builder</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+          </Link>
         </div>
       </div>
     </div>

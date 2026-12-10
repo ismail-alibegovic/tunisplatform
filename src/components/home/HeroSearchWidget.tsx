@@ -2,12 +2,23 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Calendar, Compass, MapPin, Search, Users } from "lucide-react";
+import {
+  Calendar,
+  Compass,
+  MapPin,
+  Minus,
+  Plus,
+  Search,
+  Users,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { DEPARTURE_HUBS, EXPERIENCE_CATEGORIES } from "@/config/navigation";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { toIsoDateString } from "@/lib/utils";
 import type { DepartureHubSlug, ExperienceCategorySlug } from "@/types/domain";
+
+const MIN_TRAVELLERS = 1;
+const MAX_TRAVELLERS = 12;
 
 export function HeroSearchWidget() {
   const router = useRouter();
@@ -19,7 +30,7 @@ export function HeroSearchWidget() {
   );
   const [date, setDate] = useState<string>("");
   const [category, setCategory] = useState<ExperienceCategorySlug | "all">("all");
-  const [travellers, setTravellers] = useState<string>("2");
+  const [travellers, setTravellers] = useState<number>(2);
 
   const city: DepartureHubSlug =
     cityOverride ?? (isHydrated ? preferredDepartureCity : "monastir");
@@ -38,10 +49,18 @@ export function HeroSearchWidget() {
       params.set("category", category);
     }
     if (travellers) {
-      params.set("travellers", travellers);
+      params.set("travellers", String(travellers));
     }
 
     router.push(`/tours?${params.toString()}`);
+  };
+
+  const decrementTravellers = () => {
+    setTravellers((prev) => Math.max(MIN_TRAVELLERS, prev - 1));
+  };
+
+  const incrementTravellers = () => {
+    setTravellers((prev) => Math.min(MAX_TRAVELLERS, prev + 1));
   };
 
   return (
@@ -49,16 +68,16 @@ export function HeroSearchWidget() {
       onSubmit={handleSubmit}
       data-testid="hero-search-form"
       aria-label="Search Tunisia excursions by departure hub, date, and experience type"
-      className="rounded-[4px] border border-sand bg-ivory p-3 sm:p-4"
+      className="rounded-[4px] border border-sand bg-ivory p-3.5 sm:p-4"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end lg:gap-3">
         {/* Departure Hub */}
-        <div className="lg:col-span-3">
+        <div className="min-w-0 lg:col-span-3">
           <label
             htmlFor="hero-city"
-            className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
+            className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <MapPin className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-terracotta" strokeWidth={1.75} />
             <span>Departure Hub</span>
           </label>
           <select
@@ -68,7 +87,7 @@ export function HeroSearchWidget() {
             onChange={(e) =>
               setCityOverride(e.target.value as DepartureHubSlug)
             }
-            className="h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
+            className="min-h-[44px] h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           >
             {DEPARTURE_HUBS.map((hub) => (
               <option key={hub.slug} value={hub.slug}>
@@ -80,12 +99,12 @@ export function HeroSearchWidget() {
         </div>
 
         {/* Date */}
-        <div className="lg:col-span-3">
+        <div className="min-w-0 lg:col-span-3">
           <label
             htmlFor="hero-date"
-            className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
+            className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <Calendar className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-mediterranean" strokeWidth={1.75} />
             <span>Preferred Date</span>
           </label>
           <input
@@ -95,17 +114,17 @@ export function HeroSearchWidget() {
             data-testid="hero-date-input"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
+            className="min-h-[44px] h-11 w-full min-w-0 rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           />
         </div>
 
         {/* Experience Type */}
-        <div className="lg:col-span-3">
+        <div className="min-w-0 lg:col-span-3">
           <label
             htmlFor="hero-category"
-            className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
+            className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <Compass className="h-3.5 w-3.5 text-olive" strokeWidth={1.75} />
+            <Compass className="h-3.5 w-3.5 shrink-0 text-olive" strokeWidth={1.75} />
             <span>Experience Type</span>
           </label>
           <select
@@ -115,7 +134,7 @@ export function HeroSearchWidget() {
             onChange={(e) =>
               setCategory(e.target.value as ExperienceCategorySlug | "all")
             }
-            className="h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
+            className="min-h-[44px] h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           >
             <option value="all">All 5 Experience Styles</option>
             {EXPERIENCE_CATEGORIES.map((cat) => (
@@ -126,21 +145,54 @@ export function HeroSearchWidget() {
           </select>
         </div>
 
-        {/* Travellers */}
-        <div className="sm:col-span-1 lg:col-span-1">
+        {/* Travellers: 44px stepper on mobile/tablet, compact select on desktop */}
+        <div className="min-w-0 sm:col-span-1 lg:col-span-1">
           <label
             htmlFor="hero-travellers"
-            className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
+            className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <Users className="h-3.5 w-3.5 text-charcoal/70" strokeWidth={1.75} />
+            <Users className="h-3.5 w-3.5 shrink-0 text-charcoal/70" strokeWidth={1.75} />
             <span>Guests</span>
           </label>
+
+          {/* Touch-friendly stepper (< lg) */}
+          <div className="flex min-h-[44px] h-11 items-center justify-between rounded-[3px] border border-sand bg-linen/60 lg:hidden">
+            <button
+              type="button"
+              data-testid="hero-travellers-decrement"
+              aria-label="Decrease guests"
+              onClick={decrementTravellers}
+              disabled={travellers <= MIN_TRAVELLERS}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+            >
+              <Minus className="h-4 w-4" strokeWidth={2} />
+            </button>
+            <span
+              data-testid="hero-travellers-count"
+              aria-live="polite"
+              className="px-2 text-base sm:text-sm font-semibold text-charcoal tabular-nums"
+            >
+              {travellers} {travellers === 1 ? "guest" : "guests"}
+            </span>
+            <button
+              type="button"
+              data-testid="hero-travellers-increment"
+              aria-label="Increase guests"
+              onClick={incrementTravellers}
+              disabled={travellers >= MAX_TRAVELLERS}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+            >
+              <Plus className="h-4 w-4" strokeWidth={2} />
+            </button>
+          </div>
+
+          {/* Compact desktop select (lg+) */}
           <select
             id="hero-travellers"
             data-testid="hero-travellers-select"
-            value={travellers}
-            onChange={(e) => setTravellers(e.target.value)}
-            className="h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-2.5 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
+            value={String(travellers)}
+            onChange={(e) => setTravellers(Number(e.target.value))}
+            className="hidden lg:block h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-2.5 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           >
             {[1, 2, 3, 4, 5, 6, 7, 8, 10, 12].map((count) => (
               <option key={count} value={String(count)}>
@@ -151,13 +203,13 @@ export function HeroSearchWidget() {
         </div>
 
         {/* Submit */}
-        <div className="sm:col-span-1 lg:col-span-2">
+        <div className="sm:col-span-2 lg:col-span-2">
           <Button
             type="submit"
             variant="primary"
             size="lg"
             data-testid="hero-search-submit"
-            className="h-11 w-full"
+            className="min-h-[44px] h-12 sm:h-11 w-full text-base sm:text-sm"
           >
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span>Search</span>

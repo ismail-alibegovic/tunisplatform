@@ -212,7 +212,11 @@ export function buildDownloadableVoucherHtml(
       justify-content: space-between;
       gap: 12px;
       font-size: 13px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+    }
+    .row > span:last-child {
+      text-align: right;
+      overflow-wrap: anywhere;
     }
     .muted { color: #5A5D56; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -226,6 +230,12 @@ export function buildDownloadableVoucherHtml(
     td {
       padding: 7px 0;
       border-bottom: 1px solid #EFE9DC;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    td.right {
+      padding-left: 12px;
+      white-space: nowrap;
     }
     .total-row td {
       border-top: 1px solid #DCC9AA;
@@ -240,6 +250,39 @@ export function buildDownloadableVoucherHtml(
       border-top: 1px solid #DCC9AA;
       font-size: 11px;
       color: #5A5D56;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+      .voucher {
+        padding: 18px 16px;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .ref-box {
+        text-align: left;
+      }
+      .brand {
+        font-size: 20px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      td.right {
+        white-space: normal;
+      }
     }
     @media print {
       body { background: #FFFFFF; padding: 0; }

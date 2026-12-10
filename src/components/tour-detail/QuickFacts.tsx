@@ -1,6 +1,7 @@
 import {
   Accessibility,
   BedDouble,
+  Car,
   Clock,
   Compass,
   Globe,
@@ -9,7 +10,6 @@ import {
   Sunset,
   Users,
   Utensils,
-  Car,
 } from "lucide-react";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { formatDuration } from "@/lib/utils";
@@ -42,7 +42,11 @@ function inferMealsLabel(tour: Tour): string {
   if (hasLunch) {
     return "Lunch included (see Inclusions)";
   }
-  if (includedText.includes("tea") || includedText.includes("refreshment") || includedText.includes("water")) {
+  if (
+    includedText.includes("tea") ||
+    includedText.includes("refreshment") ||
+    includedText.includes("water")
+  ) {
     return "Light refreshments / mint tea included";
   }
   return "Meals not included (free time stops)";
@@ -192,9 +196,9 @@ export function QuickFacts({
     <section
       aria-label="Quick facts"
       data-testid="quick-facts"
-      className="rounded-[4px] border border-sand bg-linen/70 p-5 sm:p-6"
+      className="rounded-[4px] border border-sand bg-linen/70 p-4 sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand pb-3.5 sm:pb-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
             Operational Summary · From {activeOption.cityName}
@@ -206,23 +210,34 @@ export function QuickFacts({
         <VerificationBadge status={tour.verificationStatus} />
       </div>
 
-      <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+      {/* Clean 2-column grid on mobile and up */}
+      <dl className="mt-4 grid grid-cols-2 gap-x-3.5 gap-y-4 sm:gap-x-6 sm:gap-y-4">
         {facts.map((fact) => {
           const Icon = fact.Icon;
           return (
-            <div key={fact.label} className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-mediterranean">
+            <div
+              key={fact.label}
+              className="flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-3 min-w-0"
+            >
+              {/* Desktop icon box */}
+              <div className="hidden sm:flex mt-0.5 h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-mediterranean">
                 <Icon className="h-4 w-4" strokeWidth={1.75} />
               </div>
+
               <div className="min-w-0">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-                  {fact.label}
+                <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
+                  <Icon
+                    className="h-3.5 w-3.5 shrink-0 text-mediterranean sm:hidden"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{fact.label}</span>
                 </dt>
                 <dd
                   className={
                     fact.mono
-                      ? "mt-0.5 font-mono text-xs sm:text-[13px] font-medium text-charcoal"
-                      : "mt-0.5 text-sm font-medium text-charcoal leading-snug"
+                      ? "mt-0.5 font-mono text-[13px] font-medium text-charcoal leading-snug break-words"
+                      : "mt-0.5 text-[13px] sm:text-sm font-medium text-charcoal leading-snug break-words"
                   }
                 >
                   {fact.value}

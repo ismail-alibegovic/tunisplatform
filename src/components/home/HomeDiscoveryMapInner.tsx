@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { ArrowUpRight, Compass, MapPin } from "lucide-react";
+import { ArrowUpRight, Compass, Hand, Lock, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -122,15 +122,25 @@ export function HomeDiscoveryMapInner({
   ];
 
   const [activeId, setActiveId] = useState<string>("hub-monastir");
+  const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
+  const [mapUnlocked, setMapUnlocked] = useState<boolean>(false);
   const activePoint = points.find((p) => p.id === activeId) ?? points[0];
 
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
+    const coarse =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches ||
+        "ontouchstart" in window);
+    setIsTouchDevice(coarse);
+
     const map = L.map(mapContainerRef.current, {
       center: [35.35, 10.05],
       zoom: 7,
       scrollWheelZoom: false,
+      dragging: !coarse,
+      touchZoom: !coarse,
       attributionControl: true,
     });
 
@@ -180,13 +190,36 @@ export function HomeDiscoveryMapInner({
       markersRef.current[pt.id] = marker;
     });
 
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            map.invalidateSize();
+          })
+        : null;
+    if (resizeObserver && mapContainerRef.current) {
+      resizeObserver.observe(mapContainerRef.current);
+    }
+
     return () => {
+      resizeObserver?.disconnect();
       map.remove();
       mapInstanceRef.current = null;
       markersRef.current = {};
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !isTouchDevice) return;
+    if (mapUnlocked) {
+      map.dragging.enable();
+      map.touchZoom.enable();
+    } else {
+      map.dragging.disable();
+      map.touchZoom.disable();
+    }
+  }, [isTouchDevice, mapUnlocked]);
 
   const handleSelectPoint = (pt: DiscoveryLandmark) => {
     setActiveId(pt.id);
@@ -205,13 +238,13 @@ export function HomeDiscoveryMapInner({
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left Selector & Active Dossier */}
-      <div className="lg:col-span-5 flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-5">
+      <div className="lg:col-span-5 flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-4 sm:p-5">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
             6 Departure Hubs · Key Tunisia Highlights
           </p>
 
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-3 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:gap-1.5">
             {points.map((pt) => {
               const selected = pt.id === activePoint.id;
               return (
@@ -220,7 +253,7 @@ export function HomeDiscoveryMapInner({
                   type="button"
                   onClick={() => handleSelectPoint(pt)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-xs transition-colors cursor-pointer",
+                    "inline-flex min-h-[44px] sm:min-h-0 shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-3 py-2 sm:px-2.5 sm:py-1.5 text-xs transition-colors cursor-pointer",
                     selected
                       ? "border-charcoal bg-charcoal text-ivory font-semibold"
                       : "border-sand bg-linen/60 text-charcoal hover:bg-linen",
@@ -242,7 +275,7 @@ export function HomeDiscoveryMapInner({
             })}
           </div>
 
-          <div className="mt-5 rounded-[4px] border border-sand bg-linen/50 p-4">
+          <div className="mt-4 sm:mt-5 rounded-[4px] border border-sand bg-linen/50 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Badge
                 tone={
@@ -277,7 +310,11 @@ export function HomeDiscoveryMapInner({
             <div className="mt-4 flex flex-wrap gap-2.5">
               <Link
                 href={activePoint.href}
-                className={buttonVariants({ variant: "primary", size: "sm" })}
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "sm",
+                  className: "min-h-[44px] sm:min-h-0",
+                })}
               >
                 <span>{activePoint.ctaLabel}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -285,7 +322,11 @@ export function HomeDiscoveryMapInner({
               {activePoint.kind === "hub" && (
                 <Link
                   href={`/tours?city=${activePoint.id.replace("hub-", "")}`}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "sm",
+                    className: "min-h-[44px] sm:min-h-0",
+                  })}
                 >
                   <span>Filter Catalogue</span>
                 </Link>
@@ -295,7 +336,7 @@ export function HomeDiscoveryMapInner({
         </div>
 
         {/* Legend */}
-        <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-sand pt-4 text-xs text-slate">
+        <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sand pt-4 text-xs text-slate">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-terracotta" />
             <span>Primary Hub (Monastir)</span>
@@ -313,21 +354,49 @@ export function HomeDiscoveryMapInner({
 
       {/* Right Leaflet Canvas */}
       <div className="lg:col-span-7 overflow-hidden rounded-[4px] border border-sand bg-linen">
-        <div className="flex items-center justify-between border-b border-sand bg-ivory px-4 py-2.5 text-xs text-slate">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand bg-ivory px-4 py-2.5 text-xs text-slate">
           <span className="inline-flex items-center gap-1.5 font-medium text-charcoal">
             <Compass className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
             <span>Tunisia Excursion Geography</span>
           </span>
           <span className="inline-flex items-center gap-1 font-mono text-[11px]">
             <MapPin className="h-3 w-3 text-mediterranean" strokeWidth={1.75} />
-            <span>Click any marker to inspect</span>
+            <span>
+              {isTouchDevice && !mapUnlocked
+                ? "Scroll-safe · Tap map to pan"
+                : "Click any marker to inspect"}
+            </span>
           </span>
         </div>
-        <div
-          ref={mapContainerRef}
-          className="h-[380px] sm:h-[440px] w-full z-10"
-          aria-label="Interactive map of Tunisia departure hubs and excursion highlights"
-        />
+        <div className="relative overflow-hidden">
+          <div
+            ref={mapContainerRef}
+            className="h-[300px] sm:h-[400px] lg:h-[440px] w-full overflow-hidden z-10"
+            aria-label="Interactive map of Tunisia departure hubs and excursion highlights"
+          />
+          {isTouchDevice && !mapUnlocked && (
+            <div className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center bg-charcoal/10 p-3">
+              <button
+                type="button"
+                onClick={() => setMapUnlocked(true)}
+                className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs cursor-pointer"
+              >
+                <Hand className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
+                <span>Tap to pan & zoom map</span>
+              </button>
+            </div>
+          )}
+          {isTouchDevice && mapUnlocked && (
+            <button
+              type="button"
+              onClick={() => setMapUnlocked(false)}
+              className="absolute right-3 top-3 z-20 inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-sm cursor-pointer"
+            >
+              <Lock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+              <span>Lock map</span>
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

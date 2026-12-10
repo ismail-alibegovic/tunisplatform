@@ -200,7 +200,7 @@ export default async function DestinationDetailPage({
             <span className="font-medium text-charcoal">{dossier.name}</span>
           </nav>
 
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="mt-5 grid grid-cols-1 gap-6 lg:mt-6 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="lg:col-span-5 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone={isMonastir ? "terracotta" : "mediterranean"}>
@@ -211,64 +211,68 @@ export default async function DestinationDetailPage({
                 )}
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal">
+              <h1 className="font-serif text-[clamp(1.85rem,7.2vw,3rem)] font-medium leading-[1.1] tracking-tight text-charcoal">
                 Excursions from {dossier.name}
               </h1>
 
-              <p className="text-base text-charcoal/85 leading-relaxed">
+              <p className="text-[15px] sm:text-base text-charcoal/85 leading-[1.68]">
                 {dossier.description}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <SetActiveHubButton
                   citySlug={dossier.slug}
                   cityName={dossier.name}
                   variant="primary"
                   size="md"
+                  className="w-full sm:w-auto"
                 />
                 <Link
                   href={`/build-your-trip?city=${dossier.slug}`}
                   className={buttonVariants({
                     variant: "outline",
                     size: "md",
+                    className: "min-h-[44px] w-full sm:w-auto",
                   })}
                 >
-                  <Compass className="h-4 w-4" strokeWidth={1.75} />
+                  <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   <span>Build Custom Trip</span>
                 </Link>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 border-t border-sand pt-4">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3 border-t border-sand pt-4">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
                     Departures
                   </p>
-                  <p className="mt-1 font-serif text-2xl font-semibold text-charcoal">
+                  <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {cityTours.length}
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
                     Pickup Zones
                   </p>
-                  <p className="mt-1 font-serif text-2xl font-semibold text-charcoal">
+                  <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {dossier.pickupZones.length}
                   </p>
                 </div>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
                     Coordinates
                   </p>
-                  <p className="mt-1 font-mono text-xs text-charcoal pt-1.5">
+                  <p className="mt-1 font-mono text-[11px] sm:text-xs text-charcoal leading-snug pt-0.5 sm:pt-1.5">
                     {dossier.coordinates[0].toFixed(2)}°N,{" "}
-                    {dossier.coordinates[1].toFixed(2)}°E
+                    <span className="whitespace-nowrap">
+                      {dossier.coordinates[1].toFixed(2)}°E
+                    </span>
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-sand bg-linen">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-sand bg-linen">
                 {dossier.heroImagePath && (
                   <Image
                     src={dossier.heroImagePath}
@@ -291,17 +295,17 @@ export default async function DestinationDetailPage({
       </section>
 
       {/* Editorial Introduction & Monastir Visual Dossier */}
-      <section className="py-12 sm:py-16">
+      <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
                 Destination Dossier
               </p>
-              <h2 className="font-serif text-3xl font-medium text-charcoal">
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
                 Why Depart from {dossier.name}
               </h2>
-              <div className="space-y-4 text-base text-charcoal/85 leading-relaxed">
+              <div className="max-w-[65ch] space-y-4 text-[15px] sm:text-base text-charcoal/85 leading-[1.72]">
                 {introParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -309,21 +313,21 @@ export default async function DestinationDetailPage({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-[4px] border border-sand bg-linen/70 p-6 space-y-4">
+              <div className="rounded-[4px] border border-sand bg-linen/70 p-5 sm:p-6 space-y-4">
                 <div className="flex items-center gap-2">
                   <ShieldCheck
-                    className="h-4 w-4 text-olive"
+                    className="h-4 w-4 shrink-0 text-olive"
                     strokeWidth={1.75}
                   />
                   <h3 className="font-serif text-xl font-medium text-charcoal">
                     Pickup Coverage Summary
                   </h3>
                 </div>
-                <p className="text-sm text-charcoal/85 leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-charcoal/85 leading-relaxed">
                   {dossier.pickupNotes}
                 </p>
                 {isMonastir && (
-                  <div className="rounded-[3px] border border-sand bg-ivory p-3.5 text-xs text-slate leading-relaxed">
+                  <div className="rounded-[3px] border border-sand bg-ivory p-3.5 text-xs sm:text-[13px] text-slate leading-relaxed">
                     <strong className="text-charcoal">
                       Monastir Flagship Advantage:
                     </strong>{" "}
@@ -332,16 +336,16 @@ export default async function DestinationDetailPage({
                     (65 min).
                   </div>
                 )}
-                <div className="border-t border-sand pt-4 flex flex-wrap gap-3">
+                <div className="border-t border-sand pt-2 flex flex-wrap gap-x-4 gap-y-1">
                   <a
                     href="#pickup-zones"
-                    className="text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+                    className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
                   >
                     Inspect Pickup Zones ↓
                   </a>
                   <a
                     href="#hub-map"
-                    className="text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+                    className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
                   >
                     View Interactive Map ↓
                   </a>
@@ -350,10 +354,10 @@ export default async function DestinationDetailPage({
             </div>
           </div>
 
-          {/* Gallery Strip (especially deep 8-image strip for Monastir) */}
+          {/* Gallery Strip (horizontal scroll-snap on mobile, editorial grid on sm+) */}
           {galleryImages.length > 1 && (
             <div className="mt-10">
-              <div className="mb-4 flex items-center justify-between">
+              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-serif text-xl font-medium text-charcoal">
                   {isMonastir
                     ? "Monastir Visual Archive — Ribat, Marina & Medina"
@@ -366,21 +370,21 @@ export default async function DestinationDetailPage({
               <div
                 className={
                   isMonastir
-                    ? "grid grid-cols-2 gap-3 sm:grid-cols-4"
-                    : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+                    ? "flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-4"
+                    : "flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 lg:grid-cols-5"
                 }
               >
                 {galleryImages.map((img) => (
                   <figure
                     key={img.id}
-                    className="overflow-hidden rounded-[4px] border border-sand bg-linen"
+                    className="w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-[4px] border border-sand bg-linen sm:w-auto sm:max-w-none"
                   >
                     <div className="relative aspect-[4/3] w-full">
                       <Image
                         src={img.path}
                         alt={img.alt}
                         fill
-                        sizes="(max-width: 640px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 78vw, 25vw"
                         className="object-cover"
                       />
                     </div>
@@ -395,7 +399,7 @@ export default async function DestinationDetailPage({
 
           {/* Monastir-exclusive Sahel Logistics & Reach Matrix */}
           {isMonastir && (
-            <div className="mt-12 rounded-[4px] border border-sand bg-linen/60 p-6 sm:p-8">
+            <div className="mt-10 sm:mt-12 rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-8">
               <div className="max-w-2xl">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
                   Flagship Hub Logistics
@@ -408,7 +412,34 @@ export default async function DestinationDetailPage({
                   {brandConfig.name}&apos;s widest weekly departure schedule.
                 </p>
               </div>
-              <div className="mt-6 overflow-x-auto">
+
+              {/* Mobile stacked cards (<md) */}
+              <div className="mt-5 space-y-3 md:hidden">
+                {MONASTIR_LOGISTICS_ROWS.map((row) => (
+                  <div
+                    key={row.destination}
+                    className="rounded-[3px] border border-sand bg-ivory p-3.5"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-medium text-sm text-charcoal">
+                        {row.destination}
+                      </p>
+                      <span className="font-mono text-xs font-semibold text-mediterranean">
+                        {row.driveTime}
+                      </span>
+                    </div>
+                    <p className="mt-1 font-mono text-[11px] text-slate">
+                      {row.distance}
+                    </p>
+                    <p className="mt-1.5 text-xs text-charcoal/80 leading-relaxed">
+                      {row.note}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop / tablet table (md+) */}
+              <div className="mt-6 hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-sand font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
@@ -463,7 +494,11 @@ export default async function DestinationDetailPage({
             </div>
             <Link
               href={`/build-your-trip?city=${dossier.slug}`}
-              className={buttonVariants({ variant: "mediterranean", size: "sm" })}
+              className={buttonVariants({
+                variant: "mediterranean",
+                size: "sm",
+                className: "min-h-[44px] w-full sm:w-auto",
+              })}
             >
               Combine Multiple Tours →
             </Link>
@@ -492,7 +527,7 @@ export default async function DestinationDetailPage({
               </div>
               <Link
                 href="/collections"
-                className="text-sm font-semibold text-mediterranean hover:text-terracotta"
+                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-mediterranean hover:text-terracotta"
               >
                 Explore curated collections →
               </Link>
@@ -563,7 +598,7 @@ export default async function DestinationDetailPage({
                 center={dossier.coordinates}
                 zoom={11}
                 markers={mapMarkers}
-                heightClassName="h-[360px] sm:h-[440px]"
+                heightClassName="h-[300px] sm:h-[440px]"
               />
             </div>
           </div>
@@ -608,10 +643,10 @@ export default async function DestinationDetailPage({
                   )}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-sand pt-3 text-xs">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand pt-3 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-mono text-charcoal">
                     <Clock
-                      className="h-3.5 w-3.5 text-terracotta"
+                      className="h-3.5 w-3.5 shrink-0 text-terracotta"
                       strokeWidth={1.75}
                     />
                     {zone.pickupWindow}
@@ -666,7 +701,7 @@ export default async function DestinationDetailPage({
                     <li key={hub.slug}>
                       <Link
                         href={`/destinations/${hub.slug}`}
-                        className="flex items-center justify-between py-3 text-sm transition-colors hover:text-terracotta"
+                        className="flex min-h-[48px] items-center justify-between py-3 text-sm transition-colors hover:text-terracotta"
                       >
                         <span>
                           <span className="font-medium text-charcoal">

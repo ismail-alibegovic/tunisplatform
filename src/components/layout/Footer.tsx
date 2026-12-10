@@ -1,8 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { brandConfig } from "@/config/brand";
 import { LOCALE_REGISTRY, SUPPORTED_LOCALES } from "@/config/locales";
 import { DEPARTURE_HUBS } from "@/config/navigation";
+import { cn } from "@/lib/utils";
 
 const FOOTER_EXPLORE_LINKS = [
   { label: "All Excursions", href: "/tours" },
@@ -28,14 +33,48 @@ const FOOTER_SUPPORT_LINKS = [
   { label: "Contact Concierge", href: "/contact" },
 ];
 
+const FOOTER_SECTIONS = [
+  {
+    id: "explore",
+    title: "Explore",
+    links: FOOTER_EXPLORE_LINKS,
+  },
+  {
+    id: "hubs",
+    title: "Departure Hubs",
+    links: DEPARTURE_HUBS.map((hub) => ({
+      label: `From ${hub.name}`,
+      href: `/destinations/${hub.slug}`,
+    })),
+  },
+  {
+    id: "collections",
+    title: "Collections",
+    links: FOOTER_COLLECTION_LINKS,
+  },
+  {
+    id: "support",
+    title: "Support & Booking",
+    links: FOOTER_SUPPORT_LINKS,
+  },
+] as const;
+
 export function Footer() {
+  const [openSections, setOpenSections] = useState<string[]>(["explore"]);
+
+  const toggleSection = (id: string) => {
+    setOpenSections((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
   return (
     <footer className="border-t border-sand bg-charcoal text-ivory no-print">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-[max(2.5rem,calc(1.5rem+env(safe-area-inset-bottom)))] sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand & Transparency Column */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-flex min-h-11 items-center">
               <BrandLogo variant="horizontal" tone="light" />
             </Link>
             <p className="text-sm text-ivory/80 leading-relaxed max-w-sm">
@@ -48,119 +87,112 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Route Groups */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
-            <div>
-              <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sand">
-                Explore
-              </h2>
-              <ul className="mt-3.5 space-y-2 text-sm">
-                {FOOTER_EXPLORE_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-ivory/80 transition-colors hover:text-sand"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Route Groups — Accordion on mobile (<sm), 4-column grid on sm+ */}
+          <div className="divide-y divide-sand/20 border-y border-sand/20 sm:border-y-0 sm:divide-y-0 sm:grid sm:grid-cols-2 sm:gap-8 md:grid-cols-4 lg:col-span-8">
+            {FOOTER_SECTIONS.map((section) => {
+              const isOpen = openSections.includes(section.id);
+              const panelId = `footer-section-${section.id}`;
 
-            <div>
-              <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sand">
-                Departure Hubs
-              </h2>
-              <ul className="mt-3.5 space-y-2 text-sm">
-                {DEPARTURE_HUBS.map((hub) => (
-                  <li key={hub.slug}>
-                    <Link
-                      href={`/destinations/${hub.slug}`}
-                      className="text-ivory/80 transition-colors hover:text-sand"
+              return (
+                <div key={section.id} className="py-1 sm:py-0">
+                  {/* Mobile Accordion Trigger */}
+                  <h2 className="sm:hidden">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleSection(section.id)}
+                      className="flex min-h-12 w-full items-center justify-between gap-3 py-2 text-left font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sand cursor-pointer"
                     >
-                      From {hub.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                      <span>{section.title}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 shrink-0 text-sand/80 transition-transform duration-200",
+                          isOpen && "rotate-180",
+                        )}
+                        strokeWidth={1.75}
+                      />
+                    </button>
+                  </h2>
 
-            <div>
-              <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sand">
-                Collections
-              </h2>
-              <ul className="mt-3.5 space-y-2 text-sm">
-                {FOOTER_COLLECTION_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-ivory/80 transition-colors hover:text-sand"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  {/* Desktop Static Heading */}
+                  <h2 className="hidden sm:block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sand">
+                    {section.title}
+                  </h2>
 
-            <div>
-              <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-sand">
-                Support & Booking
-              </h2>
-              <ul className="mt-3.5 space-y-2 text-sm">
-                {FOOTER_SUPPORT_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-ivory/80 transition-colors hover:text-sand"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 pt-3 border-t border-sand/20 text-xs text-ivory/70 space-y-1">
-                <p className="font-mono">{brandConfig.supportPhone}</p>
-                <p>{brandConfig.supportEmail}</p>
-              </div>
-            </div>
+                  <div
+                    id={panelId}
+                    className={cn(
+                      "pb-3 sm:pb-0",
+                      isOpen ? "block" : "hidden sm:block",
+                    )}
+                  >
+                    <ul className="mt-1 sm:mt-3.5 space-y-0.5 sm:space-y-2 text-sm">
+                      {section.links.map((link) => (
+                        <li key={link.label}>
+                          <Link
+                            href={link.href}
+                            className="flex min-h-11 items-center sm:inline-flex sm:min-h-0 text-ivory/80 transition-colors hover:text-sand"
+                          >
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {section.id === "support" && (
+                      <div className="mt-3 sm:mt-4 pt-3 border-t border-sand/20 text-xs text-ivory/75 space-y-1">
+                        <p className="font-mono">{brandConfig.supportPhone}</p>
+                        <p className="break-all sm:break-normal">
+                          {brandConfig.supportEmail}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
         {/* Language Roadmap & Legal Bar */}
-        <div className="mt-12 flex flex-col gap-5 border-t border-sand/25 pt-7 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-sand mr-1">
-              Languages:
+        <div className="mt-8 sm:mt-12 flex flex-col gap-5 border-t border-sand/25 pt-6 sm:pt-7 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-sand">
+              Languages
             </span>
-            {SUPPORTED_LOCALES.map((code) => {
-              const locale = LOCALE_REGISTRY[code];
-              return (
-                <span
-                  key={code}
-                  title={
-                    locale.enabled
-                      ? `${locale.englishName} (Active)`
-                      : `${locale.englishName} — coming soon`
-                  }
-                  className={
-                    locale.enabled
-                      ? "inline-flex items-center gap-1.5 rounded-[2px] border border-sand/60 bg-ivory/15 px-2.5 py-1 text-[11px] font-semibold text-ivory"
-                      : "inline-flex items-center gap-1.5 rounded-[2px] border border-sand/20 bg-transparent px-2.5 py-1 text-[11px] text-ivory/55"
-                  }
-                >
-                  <span>{locale.shortLabel}</span>
-                  <span>{locale.nativeName}</span>
-                  <span className="text-[10px] opacity-80">
-                    {locale.enabled ? "· Active" : "· Coming soon"}
-                  </span>
-                </span>
-              );
-            })}
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 text-xs">
+              {SUPPORTED_LOCALES.map((code) => {
+                const locale = LOCALE_REGISTRY[code];
+                return (
+                  <li
+                    key={code}
+                    title={
+                      locale.enabled
+                        ? `${locale.englishName} (Active)`
+                        : `${locale.englishName} — coming soon`
+                    }
+                    className={cn(
+                      "inline-flex items-baseline gap-1.5",
+                      locale.enabled
+                        ? "font-semibold text-ivory"
+                        : "text-ivory/55",
+                    )}
+                  >
+                    <span className="font-mono text-[11px]">
+                      {locale.shortLabel}
+                    </span>
+                    <span>{locale.nativeName}</span>
+                    <span className="text-[10px] opacity-80">
+                      {locale.enabled ? "· Active" : "· Soon"}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          <p className="text-xs text-ivory/65">
+          <p className="text-xs text-ivory/65 leading-relaxed">
             © {new Date().getFullYear()} {brandConfig.legalName}. All rights
             reserved. Preview environment (`noindex`).
           </p>

@@ -165,11 +165,11 @@ export function BookingVoucher({
                         ? "Demo Reservation Cancelled"
                         : "Demo Reservation Confirmed"}
                 </p>
-                <h1 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                <h1 className="mt-1 font-serif text-xl sm:text-3xl font-medium text-charcoal break-words">
                   Reference:{" "}
                   <span
                     data-testid="booking-reference-code"
-                    className="font-mono text-terracotta-hover"
+                    className="font-mono text-terracotta-hover break-all"
                   >
                     {booking.reference}
                   </span>
@@ -177,14 +177,15 @@ export function BookingVoucher({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
               <Button
                 variant="outline"
                 size="md"
                 data-testid="print-voucher-btn"
                 onClick={handlePrint}
+                className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
               >
-                <Printer className="h-4 w-4" strokeWidth={1.75} />
+                <Printer className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 Print Voucher
               </Button>
               <Button
@@ -192,8 +193,9 @@ export function BookingVoucher({
                 size="md"
                 data-testid="download-voucher-btn"
                 onClick={handleDownloadVoucher}
+                className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
               >
-                <Download className="h-4 w-4" strokeWidth={1.75} />
+                <Download className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 Download Demo Voucher
               </Button>
             </div>
@@ -204,7 +206,7 @@ export function BookingVoucher({
       {/* Printable Demo Voucher */}
       <article
         aria-label={`Excursion voucher ${booking.reference}`}
-        className="print-voucher rounded-[4px] border border-sand bg-ivory p-5 sm:p-8 space-y-6"
+        className="print-voucher rounded-[4px] border border-sand bg-ivory p-4 sm:p-8 space-y-6"
       >
         {/* Demo Watermark Banner */}
         <div
@@ -329,8 +331,8 @@ export function BookingVoucher({
                 </div>
               )}
               <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
-                <dt className="text-slate">Hotel / Address</dt>
-                <dd className="font-medium text-charcoal text-right">
+                <dt className="text-slate shrink-0">Hotel / Address</dt>
+                <dd className="font-medium text-charcoal text-right min-w-0 break-words">
                   {booking.pickupHotel}
                 </dd>
               </div>
@@ -454,8 +456,8 @@ export function BookingVoucher({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[3px] border border-sand bg-ivory p-3 text-xs">
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-sand/60 gap-3 rounded-[3px] border border-sand bg-ivory p-3.5 text-xs">
+              <div className="pt-0">
                 <span className="block text-slate">Payment Mode</span>
                 <span className="font-semibold text-charcoal">
                   {booking.payment.mode === "deposit"
@@ -463,7 +465,7 @@ export function BookingVoucher({
                     : PAYMENT_MODE_LABELS[booking.payment.mode]}
                 </span>
               </div>
-              <div>
+              <div className="pt-2.5 sm:pt-0">
                 <span className="block text-slate">Simulated Paid / Due Now</span>
                 <span className="font-mono font-semibold text-olive">
                   {booking.pricingSummary.isOnRequest
@@ -474,7 +476,7 @@ export function BookingVoucher({
                       )}
                 </span>
               </div>
-              <div>
+              <div className="pt-2.5 sm:pt-0">
                 <span className="block text-slate">Remaining Balance</span>
                 <span className="font-mono font-semibold text-charcoal">
                   {booking.pricingSummary.isOnRequest
@@ -515,21 +517,29 @@ export function BookingVoucher({
       </article>
 
       {/* Bottom Action Links (hidden in print) */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-5">
-        <p className="text-xs text-slate">
+      <div className="no-print flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-5">
+        <p className="text-xs sm:text-sm text-slate">
           Need to review, reschedule, or cancel this demo reservation?
         </p>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
           <Link
             href={`/booking/manage?ref=${encodeURIComponent(booking.reference)}`}
             data-testid="manage-booking-link"
-            className={buttonVariants({ variant: "mediterranean", size: "md" })}
+            className={buttonVariants({
+              variant: "mediterranean",
+              size: "md",
+              className: "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
+            })}
           >
             Manage Booking ({booking.reference})
           </Link>
           <Link
             href="/tours"
-            className={buttonVariants({ variant: "outline", size: "md" })}
+            className={buttonVariants({
+              variant: "outline",
+              size: "md",
+              className: "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
+            })}
           >
             Explore More Excursions
           </Link>

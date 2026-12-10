@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { Hand, Lock } from "lucide-react";
 import type { TourCheckpoint } from "@/types/domain";
 
 export interface SaharaRouteMapInnerProps {
@@ -20,14 +21,24 @@ export function SaharaRouteMapInner({
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const markersRef = useRef<Record<string, L.Marker>>({});
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [mapUnlocked, setMapUnlocked] = useState(false);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
+
+    const coarse =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches ||
+        "ontouchstart" in window);
+    setIsTouchDevice(coarse);
 
     const map = L.map(containerRef.current, {
       center: [34.2, 9.4],
       zoom: 7,
       scrollWheelZoom: false,
+      dragging: !coarse,
+      touchZoom: !coarse,
       attributionControl: true,
     });
 
@@ -39,13 +50,36 @@ export function SaharaRouteMapInner({
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
 
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            map.invalidateSize();
+          })
+        : null;
+    if (resizeObserver && containerRef.current) {
+      resizeObserver.observe(containerRef.current);
+    }
+
     return () => {
+      resizeObserver?.disconnect();
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
       markersRef.current = {};
     };
   }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !isTouchDevice) return;
+    if (mapUnlocked) {
+      map.dragging.enable();
+      map.touchZoom.enable();
+    } else {
+      map.dragging.disable();
+      map.touchZoom.disable();
+    }
+  }, [isTouchDevice, mapUnlocked]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -113,10 +147,34 @@ export function SaharaRouteMapInner({
   }, [activeCheckpointId, checkpoints]);
 
   return (
-    <div
-      ref={containerRef}
-      className="h-[360px] sm:h-[440px] w-full z-10"
-      aria-label="Interactive Sahara 2-day route map"
-    />
+    <div className="relative overflow-hidden">
+      <div
+        ref={containerRef}
+        className="h-[300px] sm:h-[400px] lg:h-[440px] w-full overflow-hidden z-10"
+        aria-label="Interactive Sahara 2-day route map"
+      />
+      {isTouchDevice && !mapUnlocked && (
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center bg-charcoal/10 p-3">
+          <button
+            type="button"
+            onClick={() => setMapUnlocked(true)}
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs cursor-pointer"
+          >
+            <Hand className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
+            <span>Tap to pan & zoom map</span>
+          </button>
+        </div>
+      )}
+      {isTouchDevice && mapUnlocked && (
+        <button
+          type="button"
+          onClick={() => setMapUnlocked(false)}
+          className="absolute right-3 top-3 z-20 inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-sm cursor-pointer"
+        >
+          <Lock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+          <span>Lock map</span>
+        </button>
+      )}
+    </div>
   );
 }

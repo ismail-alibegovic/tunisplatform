@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { Hand, Lock } from "lucide-react";
 import type { DepartureCity, TourCheckpoint } from "@/types/domain";
 
 export interface LeafletRouteCanvasProps {
@@ -12,6 +13,8 @@ export interface LeafletRouteCanvasProps {
   focusRequestTick: number;
   onSelectCheckpoint: (checkpointId: string) => void;
   heightClassName?: string;
+  /** When true (e.g. inside fullscreen modal), dragging/pinch are enabled immediately. */
+  interactiveByDefault?: boolean;
 }
 
 function escapeHtml(value: string): string {
@@ -30,13 +33,21 @@ function formatGps(coords: [number, number]): string {
   return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lng).toFixed(4)}° ${lngDir}`;
 }
 
+function isTouchDeviceViewport(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024
+  );
+}
+
 export default function LeafletRouteCanvas({
   departureCity,
   checkpoints,
   activeCheckpointId,
   focusRequestTick,
   onSelectCheckpoint,
-  heightClassName = "h-[360px] sm:h-[420px]",
+  heightClassName = "h-[320px] sm:h-[420px]",
+  interactiveByDefault = false,
 }: LeafletRouteCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -44,20 +55,41 @@ export default function LeafletRouteCanvas({
   const markersByIdRef = useRef<Map<string, L.Marker>>(new Map());
   const onSelectRef = useRef(onSelectCheckpoint);
 
+  const hasUserSelectedRef = useRef(false);
+  const [isTouchViewport, setIsTouchViewport] = useState(false);
+  const [isTouchUnlocked, setIsTouchUnlocked] = useState(interactiveByDefault);
+
   useEffect(() => {
     onSelectRef.current = onSelectCheckpoint;
   }, [onSelectCheckpoint]);
+
+  useEffect(() => {
+    const updateTouchMode = () => {
+      const touch = isTouchDeviceViewport();
+      setIsTouchViewport(touch);
+      if (!touch || interactiveByDefault) {
+        setIsTouchUnlocked(true);
+      }
+    };
+    updateTouchMode();
+    window.addEventListener("resize", updateTouchMode);
+    return () => window.removeEventListener("resize", updateTouchMode);
+  }, [interactiveByDefault]);
 
   // Initialize Leaflet map once
   useEffect(() => {
     const container = containerRef.current;
     if (!container || mapRef.current) return;
 
+    const startLocked = !interactiveByDefault && isTouchDeviceViewport();
+
     const map = L.map(container, {
       center: departureCity.coordinates,
       zoom: 8,
       scrollWheelZoom: false,
       zoomControl: true,
+      dragging: !startLocked,
+      touchZoom: !startLocked,
     });
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -71,7 +103,53 @@ export default function LeafletRouteCanvas({
     mapRef.current = map;
     layerGroupRef.current = layerGroup;
 
+    // Invalidate size on container resize, window resize, orientation change, and visibility
+    let rafId: number | null = null;
+    const scheduleInvalidate = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        map.invalidateSize({ pan: false });
+      });
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleInvalidate)
+        : null;
+    resizeObserver?.observe(container);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        scheduleInvalidate();
+      }
+    };
+
+    window.addEventListener("resize", scheduleInvalidate);
+    window.addEventListener("orientationchange", scheduleInvalidate);
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    // Unlock map automatically when user starts a two-finger touch gesture
+    const handleTwoFingerTouch = (event: TouchEvent) => {
+      if (event.touches.length >= 2) {
+        setIsTouchUnlocked(true);
+      }
+    };
+    container.addEventListener("touchstart", handleTwoFingerTouch, {
+      passive: true,
+    });
+
+    // Initial invalidate after layout settles
+    const settleTimer = window.setTimeout(scheduleInvalidate, 120);
+
     return () => {
+      window.clearTimeout(settleTimer);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", scheduleInvalidate);
+      window.removeEventListener("orientationchange", scheduleInvalidate);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      container.removeEventListener("touchstart", handleTwoFingerTouch);
       map.remove();
       mapRef.current = null;
       layerGroupRef.current = null;
@@ -80,7 +158,21 @@ export default function LeafletRouteCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Redraw route layers whenever departure city, checkpoints, or active state change
+  // Sync dragging / touchZoom with touch-unlock state
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (interactiveByDefault || !isTouchViewport || isTouchUnlocked) {
+      map.dragging.enable();
+      map.touchZoom.enable();
+    } else {
+      map.dragging.disable();
+      map.touchZoom.disable();
+    }
+  }, [interactiveByDefault, isTouchViewport, isTouchUnlocked]);
+
+  // Redraw route layers whenever departure city or checkpoints change
   useEffect(() => {
     const map = mapRef.current;
     const layerGroup = layerGroupRef.current;
@@ -133,12 +225,12 @@ export default function LeafletRouteCanvas({
       layerGroup.addLayer(polyline);
     }
 
-    // Departure hub pin
+    // Departure hub pin (44x44 touch target wrapping 32x32 visual badge)
     const hubIcon = L.divIcon({
       className: "tunaya-map-pin",
-      iconSize: [30, 30],
-      iconAnchor: [15, 15],
-      html: `<button type="button" data-testid="map-hub-marker" aria-label="Departure hub: ${escapeHtml(departureCity.name)}" style="width:30px;height:30px;border-radius:9999px;background:#174B63;border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:10px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(36,39,35,0.25);">HUB</button>`,
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+      html: `<button type="button" data-testid="map-hub-marker" aria-label="Departure hub: ${escapeHtml(departureCity.name)}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:#174B63;border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(36,39,35,0.25);">HUB</span></button>`,
     });
 
     const hubMarker = L.marker(departureCity.coordinates, {
@@ -154,7 +246,7 @@ export default function LeafletRouteCanvas({
     );
     layerGroup.addLayer(hubMarker);
 
-    // Numbered checkpoint pins (including overnight camp pin for 2-day tours)
+    // Numbered checkpoint pins (44x44 touch target wrapping 32x32 visual badge)
     for (const cp of sortedCheckpoints) {
       const isSelected = cp.id === activeCheckpointId;
       const isOvernight = cp.type === "overnight";
@@ -166,7 +258,7 @@ export default function LeafletRouteCanvas({
             ? "#B85F41"
             : "#65704D";
       const ringStyle = isSelected
-        ? "box-shadow:0 0 0 3px rgba(184,95,65,0.35),0 2px 8px rgba(36,39,35,0.3);transform:scale(1.14);"
+        ? "box-shadow:0 0 0 3px rgba(184,95,65,0.35),0 2px 8px rgba(36,39,35,0.3);transform:scale(1.12);"
         : "box-shadow:0 2px 6px rgba(36,39,35,0.24);";
       const labelText = isOvernight
         ? `C${cp.order}`
@@ -174,9 +266,9 @@ export default function LeafletRouteCanvas({
 
       const icon = L.divIcon({
         className: "tunaya-map-pin",
-        iconSize: [30, 30],
-        iconAnchor: [15, 15],
-        html: `<button type="button" data-testid="map-marker-${escapeHtml(cp.id)}" aria-label="Checkpoint ${cp.order}: ${escapeHtml(cp.title)}" style="width:30px;height:30px;border-radius:9999px;background:${bgColor};border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;cursor:pointer;${ringStyle}">${labelText}</button>`,
+        iconSize: [44, 44],
+        iconAnchor: [22, 22],
+        html: `<button type="button" data-testid="map-marker-${escapeHtml(cp.id)}" aria-label="Checkpoint ${cp.order}: ${escapeHtml(cp.title)}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:${bgColor};border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;${ringStyle}">${labelText}</span></button>`,
       });
 
       const typeLabel = isOvernight
@@ -199,6 +291,7 @@ export default function LeafletRouteCanvas({
       );
 
       marker.on("click", () => {
+        hasUserSelectedRef.current = true;
         onSelectRef.current(cp.id);
       });
 
@@ -230,7 +323,6 @@ export default function LeafletRouteCanvas({
     );
     const targetMarker = markersByIdRef.current.get(activeCheckpointId);
 
-    // Update marker button visuals in place without resetting map bounds
     for (const [id, marker] of markersByIdRef.current.entries()) {
       const cp = checkpoints.find((c) => c.id === id);
       if (!cp) continue;
@@ -244,7 +336,7 @@ export default function LeafletRouteCanvas({
             ? "#B85F41"
             : "#65704D";
       const ringStyle = isSelected
-        ? "box-shadow:0 0 0 3px rgba(184,95,65,0.35),0 2px 8px rgba(36,39,35,0.3);transform:scale(1.14);"
+        ? "box-shadow:0 0 0 3px rgba(184,95,65,0.35),0 2px 8px rgba(36,39,35,0.3);transform:scale(1.12);"
         : "box-shadow:0 2px 6px rgba(36,39,35,0.24);";
       const labelText = isOvernight
         ? `C${cp.order}`
@@ -253,9 +345,9 @@ export default function LeafletRouteCanvas({
       marker.setIcon(
         L.divIcon({
           className: "tunaya-map-pin",
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-          html: `<button type="button" data-testid="map-marker-${escapeHtml(cp.id)}" aria-label="Checkpoint ${cp.order}: ${escapeHtml(cp.title)}" style="width:30px;height:30px;border-radius:9999px;background:${bgColor};border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;cursor:pointer;${ringStyle}">${labelText}</button>`,
+          iconSize: [44, 44],
+          iconAnchor: [22, 22],
+          html: `<button type="button" data-testid="map-marker-${escapeHtml(cp.id)}" aria-label="Checkpoint ${cp.order}: ${escapeHtml(cp.title)}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:${bgColor};border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;${ringStyle}">${labelText}</span></button>`,
         }),
       );
       marker.setZIndexOffset(isSelected ? 400 : 300);
@@ -272,15 +364,51 @@ export default function LeafletRouteCanvas({
         map.flyTo(targetCheckpoint.coordinates, nextZoom, { duration: 0.55 });
       }
       targetMarker?.openPopup();
-    } else if (targetMarker) {
+    } else if (targetMarker && hasUserSelectedRef.current) {
       targetMarker.openPopup();
     }
   }, [activeCheckpointId, focusRequestTick, checkpoints]);
 
+  const showTouchControls = !interactiveByDefault && isTouchViewport;
+
   return (
     <div
-      ref={containerRef}
-      className={`w-full ${heightClassName} rounded-[3px] border border-sand overflow-hidden z-0`}
-    />
+      className={`relative isolate w-full ${heightClassName} rounded-[3px] border border-sand overflow-hidden [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-control-zoom_a]:!text-base lg:[&_.leaflet-control-zoom_a]:!h-[30px] lg:[&_.leaflet-control-zoom_a]:!w-[30px] lg:[&_.leaflet-control-zoom_a]:!leading-[30px]`}
+    >
+      <div
+        ref={containerRef}
+        className="h-full w-full z-0"
+        style={{
+          touchAction:
+            showTouchControls && !isTouchUnlocked ? "pan-y" : "none",
+        }}
+      />
+
+      {showTouchControls && (
+        <div className="pointer-events-none absolute bottom-2.5 left-2.5 z-[450]">
+          {!isTouchUnlocked ? (
+            <button
+              type="button"
+              data-testid="map-unlock-touch-btn"
+              onClick={() => setIsTouchUnlocked(true)}
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs cursor-pointer"
+            >
+              <Hand className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+              <span>Tap to interact</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-testid="map-lock-touch-btn"
+              onClick={() => setIsTouchUnlocked(false)}
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-mediterranean/40 bg-mediterranean px-3 py-2 text-xs font-semibold text-ivory shadow-sm cursor-pointer"
+            >
+              <Lock className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Lock map</span>
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

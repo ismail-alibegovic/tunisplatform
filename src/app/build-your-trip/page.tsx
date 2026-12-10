@@ -24,14 +24,14 @@ export default async function BuildYourTripPage() {
 
   return (
     <div className="bg-ivory">
-      <section className="border-b border-sand bg-linen/65 py-10 sm:py-14">
+      <section className="border-b border-sand bg-linen/65 py-7 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="terracotta">Custom Trip Builder</Badge>
               <Badge tone="mediterranean">Live Conflict Detection</Badge>
             </div>
-            <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal">
+            <h1 className="mt-3 sm:mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-charcoal">
               Build Your Tunisia Itinerary
             </h1>
             <p className="mt-3 text-base sm:text-lg text-charcoal/80 leading-relaxed">
@@ -44,7 +44,7 @@ export default async function BuildYourTripPage() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14">
+      <section className="py-8 pb-28 sm:py-12 sm:pb-28 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Suspense
             fallback={

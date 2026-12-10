@@ -81,7 +81,7 @@ export default async function CollectionDetailPage({
     .slice(0, 3);
 
   return (
-    <div className="bg-ivory">
+    <div className="bg-ivory pb-24 lg:pb-0">
       {/* Breadcrumb & Hero */}
       <section className="border-b border-sand bg-linen/50">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -121,15 +121,15 @@ export default async function CollectionDetailPage({
                 <Badge tone="linen">{collection.durationBadge}</Badge>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal">
+              <h1 className="font-serif text-[clamp(1.85rem,7vw,3rem)] font-medium leading-[1.12] tracking-tight text-charcoal">
                 {collection.title}
               </h1>
 
-              <p className="text-lg text-charcoal/90 leading-relaxed">
+              <p className="text-base sm:text-lg text-charcoal/90 leading-relaxed">
                 {collection.subtitle}
               </p>
 
-              <p className="text-sm sm:text-base text-slate leading-relaxed">
+              <p className="text-[15px] sm:text-base text-slate leading-[1.68]">
                 {collection.description}
               </p>
 
@@ -199,7 +199,7 @@ export default async function CollectionDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[4px] border border-sand bg-linen">
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[4px] border border-sand bg-linen">
                 {heroAsset && (
                   <Image
                     src={heroAsset.path}
@@ -226,7 +226,7 @@ export default async function CollectionDetailPage({
       </section>
 
       {/* Interactive Collection Selector & Trip Builder Hand-off */}
-      <section className="py-12 sm:py-16">
+      <section className="py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <CollectionPlannerClient
             collection={collection}
@@ -236,15 +236,15 @@ export default async function CollectionDetailPage({
       </section>
 
       {/* Sibling Collections */}
-      <section className="border-t border-sand bg-linen/50 py-12 sm:py-14">
+      <section className="border-t border-sand bg-linen/50 py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex items-center justify-between">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-serif text-2xl font-medium text-charcoal">
               More Curated Collections
             </h2>
             <Link
               href="/collections"
-              className="text-sm font-semibold text-mediterranean hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-mediterranean hover:text-terracotta"
             >
               View all 9 collections →
             </Link>

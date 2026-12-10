@@ -58,7 +58,7 @@ export function Accordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(item.id)}
-                className="flex w-full items-center justify-between gap-4 py-4 px-1 text-left transition-colors hover:text-terracotta cursor-pointer"
+                className="flex min-h-11 w-full items-center justify-between gap-4 py-3.5 sm:py-4 px-1 text-left transition-colors hover:text-terracotta cursor-pointer"
               >
                 <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
                   {item.meta && (

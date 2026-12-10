@@ -22,13 +22,13 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-transparent text-charcoal border border-sand hover:bg-linen hover:border-charcoal/30",
   ghost: "bg-transparent text-charcoal border border-transparent hover:bg-linen",
   editorial:
-    "bg-transparent text-charcoal border-b border-charcoal/40 hover:border-terracotta hover:text-terracotta px-0 py-1 rounded-none",
+    "min-h-11 md:min-h-0 bg-transparent text-charcoal border-b border-charcoal/40 hover:border-terracotta hover:text-terracotta px-0 py-2.5 md:py-1 rounded-none",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "px-3.5 py-2 text-xs font-semibold tracking-[0.04em]",
-  md: "px-5 py-2.5 text-sm font-semibold tracking-[0.02em]",
-  lg: "px-6 py-3.5 text-sm font-semibold tracking-[0.03em]",
+  sm: "min-h-11 md:min-h-0 px-3.5 py-2.5 md:py-2 text-xs font-semibold tracking-[0.04em]",
+  md: "min-h-11 md:min-h-0 px-5 py-2.5 text-sm font-semibold tracking-[0.02em]",
+  lg: "min-h-12 px-6 py-3.5 text-sm font-semibold tracking-[0.03em]",
 };
 
 export function buttonVariants({

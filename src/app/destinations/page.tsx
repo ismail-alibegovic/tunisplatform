@@ -55,17 +55,17 @@ export default async function DestinationsPage() {
   return (
     <div className="bg-ivory">
       {/* Header Band */}
-      <section className="border-b border-sand bg-linen/65 py-12 sm:py-16">
+      <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="terracotta">Six Departure Hubs</Badge>
               <Badge tone="mediterranean">Sahel &amp; Northern Coast</Badge>
             </div>
-            <h1 className="mt-4 font-serif text-4xl sm:text-5xl font-medium tracking-tight text-charcoal">
+            <h1 className="mt-4 font-serif text-[clamp(1.85rem,7vw,3rem)] font-medium leading-[1.12] tracking-tight text-charcoal">
               Where Your Tunisia Journey Begins
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-charcoal/80 leading-relaxed">
+            <p className="mt-3.5 text-[15px] sm:text-lg text-charcoal/85 leading-[1.68]">
               {brandConfig.name} operates scheduled hotel, riad, and marina
               pickups exclusively across six verified coastal and capital hubs —
               anchored by our primary Sahel gateway in{" "}
@@ -78,16 +78,16 @@ export default async function DestinationsPage() {
       </section>
 
       {/* Flagship + 5 Hubs Grid */}
-      <section className="py-12 sm:py-16">
+      <section className="py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <DestinationsOverviewGrid hubs={hubs} />
         </div>
       </section>
 
       {/* Tunisia 6-Hub Map */}
-      <section className="border-t border-sand bg-linen/50 py-12 sm:py-16">
+      <section className="border-t border-sand bg-linen/50 py-9 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
                 Geographic Network
@@ -96,13 +96,17 @@ export default async function DestinationsPage() {
                 Interactive Tunisia Hub Map
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate leading-relaxed">
-                Click any departure hub marker to inspect its pickup zones and
+                Tap any departure hub marker to inspect its pickup zones and
                 launch the dedicated city guide.
               </p>
             </div>
             <Link
               href="/tours"
-              className={buttonVariants({ variant: "outline", size: "md" })}
+              className={buttonVariants({
+                variant: "outline",
+                size: "md",
+                className: "min-h-[44px] w-full sm:w-auto",
+              })}
             >
               Browse All 24 Excursions
             </Link>
@@ -112,7 +116,7 @@ export default async function DestinationsPage() {
             center={[36.05, 10.65]}
             zoom={7}
             markers={overviewMarkers}
-            heightClassName="h-[380px] sm:h-[440px]"
+            heightClassName="h-[300px] sm:h-[440px]"
           />
         </div>
       </section>

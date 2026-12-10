@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, Compass, Moon } from "lucide-react";
@@ -19,7 +19,7 @@ const SaharaRouteMapInner = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[440px] w-full bg-linen animate-pulse" />
+      <div className="h-[300px] sm:h-[400px] lg:h-[440px] w-full bg-linen animate-pulse" />
     ),
   },
 );
@@ -40,6 +40,33 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
     activeTour?.checkpoints[1]?.id ?? activeTour?.checkpoints[0]?.id ?? "",
   );
 
+  const mapSentinelRef = useRef<HTMLDivElement | null>(null);
+  const [shouldMountMap, setShouldMountMap] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      typeof IntersectionObserver === "undefined",
+  );
+
+  useEffect(() => {
+    const el = mapSentinelRef.current;
+    if (!el || shouldMountMap || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMountMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldMountMap]);
+
   if (!activeTour) return null;
 
   const startingPrice = getStartingPriceForTour(activeTour, "monastir");
@@ -52,12 +79,12 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Route Switcher Tabs */}
+    <div className="space-y-5 sm:space-y-6">
+      {/* Route Switcher Tabs — horizontal scroll-snap on mobile */}
       <div
         role="tablist"
         aria-label="Select 2-day Sahara route"
-        className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
+        className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0"
       >
         {saharaTours.map((tour) => {
           const isSelected = tour.slug === activeTour.slug;
@@ -70,7 +97,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
               aria-selected={isSelected}
               onClick={() => handleSelectTour(tour)}
               className={cn(
-                "flex flex-col justify-between rounded-[4px] border p-4 text-left transition-colors cursor-pointer",
+                "flex min-h-[44px] w-[72vw] max-w-[260px] shrink-0 snap-start sm:w-auto sm:max-w-none flex-col justify-between rounded-[4px] border p-3.5 sm:p-4 text-left transition-colors cursor-pointer",
                 isSelected
                   ? "border-charcoal bg-charcoal text-ivory"
                   : "border-sand bg-ivory text-charcoal hover:border-charcoal/40 hover:bg-linen",
@@ -85,7 +112,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                 >
                   {tour.durationLabel}
                 </span>
-                <p className="mt-1.5 font-serif text-lg font-medium leading-snug">
+                <p className="mt-1.5 font-serif text-base sm:text-lg font-medium leading-snug">
                   {tour.title}
                 </p>
               </div>
@@ -105,20 +132,24 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
       </div>
 
       {/* Synchronized Map & Checkpoint List */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-6 rounded-[4px] border border-sand bg-ivory p-5">
+      <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-6 rounded-[4px] border border-sand bg-ivory p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-4">
-            <div>
+            <div className="min-w-0">
               <Badge tone="terracotta">
                 {activeTour.checkpoints.length} Checkpoints · 2 Days
               </Badge>
-              <h3 className="mt-2 font-serif text-2xl font-medium text-charcoal">
+              <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                 {activeTour.title}
               </h3>
             </div>
             <Link
               href={`/tours/${activeTour.slug}`}
-              className={buttonVariants({ variant: "primary", size: "sm" })}
+              className={buttonVariants({
+                variant: "primary",
+                size: "sm",
+                className: "min-h-[44px] sm:min-h-0",
+              })}
             >
               <span>Open Tour</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -134,7 +165,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                     type="button"
                     onClick={() => setActiveCheckpointId(cp.id)}
                     className={cn(
-                      "flex w-full items-start gap-3 py-3 px-2 text-left transition-colors rounded-[3px] cursor-pointer",
+                      "flex min-h-[44px] w-full items-start gap-3 py-3 px-2 text-left transition-colors rounded-[3px] cursor-pointer",
                       isSelected ? "bg-linen" : "hover:bg-linen/50",
                     )}
                   >
@@ -194,14 +225,17 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
             </span>
             <Link
               href={`/build-your-trip?tours=${activeTour.slug}`}
-              className="font-semibold text-mediterranean hover:text-terracotta"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-mediterranean hover:text-terracotta"
             >
               Add to Build Your Trip →
             </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-6 overflow-hidden rounded-[4px] border border-sand bg-linen">
+        <div
+          ref={mapSentinelRef}
+          className="lg:col-span-6 overflow-hidden rounded-[4px] border border-sand bg-linen"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand bg-ivory px-4 py-2.5 text-xs text-slate">
             <span className="inline-flex items-center gap-1.5 font-medium text-charcoal">
               <Compass className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
@@ -211,11 +245,15 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
               Blue: Day 1 · Terracotta: Overnight · Olive: Day 2
             </span>
           </div>
-          <SaharaRouteMapInner
-            checkpoints={activeTour.checkpoints}
-            activeCheckpointId={activeCheckpointId}
-            onSelectCheckpoint={setActiveCheckpointId}
-          />
+          {shouldMountMap ? (
+            <SaharaRouteMapInner
+              checkpoints={activeTour.checkpoints}
+              activeCheckpointId={activeCheckpointId}
+              onSelectCheckpoint={setActiveCheckpointId}
+            />
+          ) : (
+            <div className="h-[300px] sm:h-[400px] lg:h-[440px] w-full bg-linen animate-pulse" />
+          )}
         </div>
       </div>
     </div>

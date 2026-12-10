@@ -52,11 +52,11 @@ export function DepartureHubsExplorer({
 
   return (
     <div>
-      {/* Hub Switcher Tabs */}
+      {/* Hub Switcher Tabs — horizontally scrollable segmented strip on mobile */}
       <div
         role="tablist"
         aria-label="Select Tunisia departure hub"
-        className="flex flex-wrap gap-2"
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
       >
         {orderedCities.map((city) => {
           const count = tours.filter((t) =>
@@ -72,7 +72,7 @@ export function DepartureHubsExplorer({
               aria-selected={isSelected}
               onClick={() => setSelectedSlug(city.slug)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-[3px] border px-3.5 py-2.5 text-sm transition-colors cursor-pointer",
+                "inline-flex min-h-[44px] shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-[3px] border px-3.5 py-2.5 text-sm transition-colors cursor-pointer",
                 isSelected
                   ? "border-charcoal bg-charcoal text-ivory"
                   : "border-sand bg-ivory text-charcoal hover:border-charcoal/40 hover:bg-linen",
@@ -105,8 +105,8 @@ export function DepartureHubsExplorer({
       </div>
 
       {/* Active Hub Editorial Panel */}
-      <div className="mt-6 rounded-[4px] border border-sand bg-ivory p-5 sm:p-7">
-        <div className="flex flex-col gap-5 border-b border-sand pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mt-5 sm:mt-6 rounded-[4px] border border-sand bg-ivory p-4 sm:p-7">
+        <div className="flex flex-col gap-4 sm:gap-5 border-b border-sand pb-5 sm:pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge tone={activeCity.isPrimaryHub ? "terracotta" : "mediterranean"}>
@@ -117,14 +117,14 @@ export function DepartureHubsExplorer({
                 {activeCity.coordinates[1].toFixed(4)}° E
               </span>
             </div>
-            <h3 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+            <h3 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
               Departing from {activeCity.name}
             </h3>
             <p className="mt-2 text-sm sm:text-base text-charcoal/80 leading-relaxed">
               {activeCity.description}
             </p>
             {activeCity.pickupNotes && (
-              <p className="mt-2.5 flex items-start gap-2 text-xs text-slate leading-relaxed">
+              <p className="mt-2.5 flex items-start gap-2 text-xs sm:text-sm text-slate leading-relaxed">
                 <MapPin
                   className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mediterranean"
                   strokeWidth={1.75}
@@ -141,6 +141,7 @@ export function DepartureHubsExplorer({
               size="sm"
               onClick={() => setPreferredDepartureCity(activeCity.slug)}
               disabled={isGlobalPreference}
+              className="min-h-[44px] sm:min-h-0"
             >
               {isGlobalPreference ? (
                 <>
@@ -154,14 +155,22 @@ export function DepartureHubsExplorer({
 
             <Link
               href={`/destinations/${activeCity.slug}`}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              className={buttonVariants({
+                variant: "outline",
+                size: "sm",
+                className: "min-h-[44px] sm:min-h-0",
+              })}
             >
               <span>{activeCity.name} Hub Guide</span>
             </Link>
 
             <Link
               href={`/tours?city=${activeCity.slug}`}
-              className={buttonVariants({ variant: "primary", size: "sm" })}
+              className={buttonVariants({
+                variant: "primary",
+                size: "sm",
+                className: "min-h-[44px] sm:min-h-0",
+              })}
             >
               <span>All {cityTours.length} Tours</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -169,14 +178,18 @@ export function DepartureHubsExplorer({
           </div>
         </div>
 
-        {/* Representative Hub Excursions */}
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {/* Representative Hub Excursions — scroll-snap carousel on mobile with visible peek */}
+        <div className="mt-5 sm:mt-6 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
           {previewTours.map((tour) => (
-            <TourCard
+            <div
               key={tour.id}
-              tour={tour}
-              preferredCitySlug={activeCity.slug}
-            />
+              className="w-[80vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none"
+            >
+              <TourCard
+                tour={tour}
+                preferredCitySlug={activeCity.slug}
+              />
+            </div>
           ))}
         </div>
       </div>

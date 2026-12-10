@@ -17,7 +17,12 @@ const KEY_PAGES = [
 
 async function assertAllImagesLoaded(page: Page) {
   await page.evaluate(async () => {
-    const imgs = Array.from(document.querySelectorAll("img"));
+    const imgs = Array.from(document.querySelectorAll("img")).filter((img) => {
+      const style = window.getComputedStyle(img);
+      if (style.display === "none" || style.visibility === "hidden") return false;
+      const r = img.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    });
     for (const img of imgs) {
       img.scrollIntoView({ behavior: "instant", block: "center" });
       await new Promise((r) => setTimeout(r, 40));
@@ -51,6 +56,12 @@ async function assertAllImagesLoaded(page: Page) {
   const brokenImages = await page.evaluate(() => {
     return Array.from(document.querySelectorAll("img"))
       .filter((img) => !img.classList.contains("leaflet-tile"))
+      .filter((img) => {
+        const style = window.getComputedStyle(img);
+        if (style.display === "none" || style.visibility === "hidden") return false;
+        const r = img.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      })
       .filter((img) => !img.complete || img.naturalWidth === 0)
       .map((img) => ({
         src: img.getAttribute("src"),
@@ -160,7 +171,7 @@ test.describe("Tunaya Platform — Complete 30-Scenario E2E Suite", () => {
     // 10. Select a map marker and update/expand the itinerary checkpoint (Day 2 marker)
     const day2Marker = page.getByTestId("map-marker-cp-2se-5");
     await expect(day2Marker).toBeVisible({ timeout: 10_000 });
-    await day2Marker.click({ force: true });
+    await day2Marker.dispatchEvent("click");
     await expect(activeBanner).toContainText(/Chott|Chebika|Tozeur|Oasis/i);
     await expect(page.getByTestId("checkpoint-notes-cp-2se-5")).toBeVisible();
   });

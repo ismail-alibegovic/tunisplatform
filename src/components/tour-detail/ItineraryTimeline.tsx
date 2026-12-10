@@ -124,7 +124,7 @@ export function ItineraryTimeline({
     <section
       aria-label="Interactive itinerary timeline"
       data-testid="itinerary-timeline"
-      className="space-y-5"
+      className="space-y-4 sm:space-y-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-sand pb-4">
         <div>
@@ -134,17 +134,26 @@ export function ItineraryTimeline({
           <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
             Itinerary &amp; Checkpoints
           </h2>
-          <p className="mt-1 text-xs text-slate">
+          <p className="mt-1 text-xs text-slate leading-relaxed">
             Times shown are illustrative estimates and may shift slightly with
             hotel pickup sequence and seasonal traffic.
           </p>
         </div>
 
-        {isMultiDay ? (
+        {!isMultiDay && (
+          <span className="inline-flex items-center rounded-[2px] border border-sand bg-linen px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-charcoal self-start sm:self-auto">
+            Day 1 · Single-Day Circuit
+          </span>
+        )}
+      </div>
+
+      {/* Sticky Day 1 / Day 2 / All Days tabs for 2-day tours */}
+      {isMultiDay && (
+        <div className="sticky top-[60px] z-20 -mx-4 px-4 py-2 bg-ivory/95 backdrop-blur-xs border-b border-sand/70 sm:static sm:mx-0 sm:p-0 sm:bg-transparent sm:border-b-0">
           <div
             role="tablist"
             aria-label="Itinerary days"
-            className="inline-flex rounded-[3px] border border-sand bg-linen p-1 self-start sm:self-auto"
+            className="grid grid-cols-3 sm:inline-flex rounded-[3px] border border-sand bg-linen p-1"
           >
             {[
               { key: 1 as const, label: "Day 1" },
@@ -161,7 +170,7 @@ export function ItineraryTimeline({
                   data-testid={`timeline-day-tab-${tab.key}`}
                   onClick={() => onChangeActiveDay(tab.key)}
                   className={cn(
-                    "rounded-[2px] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer",
+                    "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center rounded-[2px] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer",
                     selected
                       ? "bg-charcoal text-ivory"
                       : "text-charcoal/80 hover:text-charcoal hover:bg-ivory/60",
@@ -172,14 +181,10 @@ export function ItineraryTimeline({
               );
             })}
           </div>
-        ) : (
-          <span className="inline-flex items-center rounded-[2px] border border-sand bg-linen px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-charcoal self-start sm:self-auto">
-            Day 1 · Single-Day Circuit
-          </span>
-        )}
-      </div>
+        </div>
+      )}
 
-      <ol className="relative space-y-4 before:absolute before:left-[17px] before:top-4 before:bottom-4 before:w-px before:bg-sand">
+      <ol className="relative space-y-4 before:absolute before:left-[15px] sm:before:left-[17px] before:top-4 before:bottom-4 before:w-px before:bg-sand">
         {visibleCheckpoints.map((cp) => {
           const meta = CHECKPOINT_TYPE_META[cp.type];
           const TypeIcon = meta.Icon;
@@ -205,25 +210,30 @@ export function ItineraryTimeline({
               }}
               data-testid={`checkpoint-${cp.id}`}
               aria-current={isActive ? "step" : undefined}
-              className="relative pl-12"
+              className="relative pl-10 sm:pl-12"
             >
-              {/* Numbered timeline node */}
+              {/* Numbered timeline node: 44x44 touch target wrapping visual 32px/36px badge */}
               <button
                 type="button"
                 onClick={() => onSelectCheckpoint(cp.id)}
                 aria-label={`Select checkpoint ${cp.order}: ${cp.title}`}
-                className={cn(
-                  "absolute left-0 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-transform cursor-pointer",
-                  meta.nodeClass,
-                  isActive && "ring-2 ring-terracotta ring-offset-2 ring-offset-ivory scale-105",
-                )}
+                className="absolute -left-1.5 sm:-left-1 top-2.5 sm:top-3 z-10 flex h-11 w-11 items-center justify-center cursor-pointer"
               >
-                {String(cp.order).padStart(2, "0")}
+                <span
+                  className={cn(
+                    "flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-transform",
+                    meta.nodeClass,
+                    isActive &&
+                      "ring-2 ring-terracotta ring-offset-2 ring-offset-ivory scale-105",
+                  )}
+                >
+                  {String(cp.order).padStart(2, "0")}
+                </span>
               </button>
 
               <div
                 className={cn(
-                  "rounded-[4px] border transition-colors",
+                  "rounded-[4px] border transition-colors min-w-0",
                   isActive
                     ? "border-terracotta bg-linen/95"
                     : isOperationalLeg
@@ -231,16 +241,17 @@ export function ItineraryTimeline({
                       : "border-sand bg-ivory hover:border-charcoal/35",
                 )}
               >
-                <div className="p-4 sm:p-5">
-                  <div className="flex flex-col gap-4 sm:flex-row">
+                <div className="p-3.5 sm:p-5">
+                  <div className="flex flex-col gap-3.5 sm:gap-4 sm:flex-row">
                     {/* Representative thumbnail */}
                     {thumb && (
-                      <div className="relative aspect-[4/3] w-full sm:w-36 sm:shrink-0 overflow-hidden rounded-[3px] border border-sand bg-linen">
+                      <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full sm:w-36 sm:shrink-0 overflow-hidden rounded-[3px] border border-sand bg-linen">
                         <Image
                           src={thumb.src}
                           alt={thumb.alt}
                           fill
-                          sizes="(max-width: 640px) 100vw, 144px"
+                          loading="lazy"
+                          sizes="(max-width: 640px) calc(100vw - 88px), 144px"
                           className="object-cover"
                         />
                       </div>
@@ -248,7 +259,7 @@ export function ItineraryTimeline({
 
                     <div className="flex-1 min-w-0">
                       {/* Top badges & illustrative timing */}
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span
                           className={cn(
                             "inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]",
@@ -267,11 +278,11 @@ export function ItineraryTimeline({
 
                         <span className="inline-flex items-center gap-1 font-mono text-[11px] text-charcoal/85">
                           <Clock
-                            className="h-3 w-3 text-terracotta"
+                            className="h-3 w-3 text-terracotta shrink-0"
                             strokeWidth={1.75}
                           />
                           <span>
-                            Illustrative {cp.illustrativeTime} ·{" "}
+                            {cp.illustrativeTime} ·{" "}
                             {formatMinutes(cp.durationMinutes)}
                           </span>
                         </span>
@@ -285,25 +296,27 @@ export function ItineraryTimeline({
                         {cp.locationName}
                       </p>
 
-                      <p className="mt-2 text-sm text-charcoal/85 leading-relaxed">
+                      <p className="mt-2 text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
                         {cp.summary}
                       </p>
 
-                      {/* Bottom meta + controls */}
-                      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-sand/70 pt-3">
+                      {/* Bottom meta + 44px touch controls */}
+                      <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between border-t border-sand/70 pt-3">
                         <span className="font-mono text-[11px] text-slate">
                           {formatCoordinates(cp.coordinates)}
                         </span>
 
-                        <div className="flex flex-wrap items-center gap-2">
+                        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
                           <button
                             type="button"
                             onClick={() => onToggleExpanded(cp.id)}
                             aria-expanded={isExpanded}
                             data-testid={`checkpoint-notes-toggle-${cp.id}`}
-                            className="inline-flex items-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 py-1 text-xs font-medium text-charcoal transition-colors hover:bg-linen cursor-pointer"
+                            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 sm:py-1 text-xs font-medium text-charcoal transition-colors hover:bg-linen cursor-pointer"
                           >
-                            <span>{isExpanded ? "Hide notes" : "Visit notes"}</span>
+                            <span>
+                              {isExpanded ? "Hide notes" : "Visit notes"}
+                            </span>
                             <ChevronDown
                               className={cn(
                                 "h-3.5 w-3.5 transition-transform",
@@ -318,14 +331,14 @@ export function ItineraryTimeline({
                             onClick={() => onFocusOnMap(cp.id)}
                             data-testid={`focus-map-${cp.id}`}
                             className={cn(
-                              "inline-flex items-center gap-1 rounded-[3px] border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer",
+                              "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-[3px] border px-2.5 py-2 sm:py-1 text-xs font-semibold transition-colors cursor-pointer",
                               isActive
                                 ? "border-terracotta bg-terracotta text-ivory"
                                 : "border-mediterranean/35 bg-mediterranean/10 text-mediterranean hover:bg-mediterranean hover:text-ivory",
                             )}
                           >
                             <LocateFixed
-                              className="h-3.5 w-3.5"
+                              className="h-3.5 w-3.5 shrink-0"
                               strokeWidth={1.75}
                             />
                             <span>Focus on map</span>
@@ -339,7 +352,7 @@ export function ItineraryTimeline({
                   {isExpanded && (
                     <div
                       data-testid={`checkpoint-notes-${cp.id}`}
-                      className="mt-3.5 rounded-[3px] border border-sand bg-ivory/85 px-3.5 py-2.5 text-xs sm:text-sm text-charcoal/85 leading-relaxed"
+                      className="mt-3.5 rounded-[3px] border border-sand bg-ivory/85 px-3.5 py-2.5 text-[14px] sm:text-sm text-charcoal/85 leading-[1.6]"
                     >
                       {additionalNotes}
                     </div>

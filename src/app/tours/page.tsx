@@ -35,17 +35,17 @@ export default async function ToursPage({
   return (
     <div className="bg-ivory">
       {/* Editorial Catalogue Header */}
-      <section className="border-b border-sand bg-linen py-10 sm:py-14">
+      <section className="border-b border-sand bg-linen py-7 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <Badge tone="terracotta">
                 {tours.length} Curated Routes · 6 Departure Hubs
               </Badge>
-              <h1 className="mt-3 font-serif text-3xl sm:text-5xl font-medium leading-[1.1] text-charcoal">
+              <h1 className="mt-2.5 sm:mt-3 font-serif text-[clamp(1.75rem,6.5vw,3rem)] font-medium leading-[1.1] text-charcoal text-balance">
                 Explore Tunisia Excursions
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
                 Filter by departure city, live date availability, duration,
                 group or private format, adventure level, and guide language.
                 All desert crossings strictly remain two days or shorter.
@@ -55,13 +55,21 @@ export default async function ToursPage({
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href="/sahara"
-                className={buttonVariants({ variant: "secondary", size: "sm" })}
+                className={buttonVariants({
+                  variant: "secondary",
+                  size: "sm",
+                  className: "min-h-[44px] sm:min-h-0",
+                })}
               >
                 <span>2-Day Sahara Hub</span>
               </Link>
               <Link
                 href="/build-your-trip"
-                className={buttonVariants({ variant: "outline", size: "sm" })}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "sm",
+                  className: "min-h-[44px] sm:min-h-0",
+                })}
               >
                 <span>Build Your Trip</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />

@@ -3,14 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { CheckCircle2, Send } from "lucide-react";
 import { z } from "zod";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { brandConfig } from "@/config/brand";
 import { DEPARTURE_HUBS } from "@/config/navigation";
-import { generateBookingReference } from "@/lib/utils";
+import { cn, generateBookingReference } from "@/lib/utils";
 
 const ContactSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name."),
@@ -32,6 +32,15 @@ const ContactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof ContactSchema>;
 
+const FIELD_ORDER: (keyof ContactFormValues)[] = [
+  "fullName",
+  "email",
+  "phone",
+  "departureHub",
+  "topic",
+  "message",
+];
+
 const TOPIC_LABELS: Record<ContactFormValues["topic"], string> = {
   "excursion-question": "General Excursion Question",
   "private-charter": "Private Vehicle or Kuriat Yacht Charter",
@@ -39,6 +48,9 @@ const TOPIC_LABELS: Record<ContactFormValues["topic"], string> = {
   "hotel-pickup": "Hotel Pickup & Marina Boarding Window",
   "booking-change": "Existing Booking Modification",
 };
+
+const FIELD_BASE_CLASS =
+  "mt-1.5 w-full min-h-[44px] rounded-[3px] border bg-ivory px-3.5 py-2.5 text-base text-charcoal transition-colors focus:border-mediterranean";
 
 export function ContactFormClient() {
   const [receipt, setReceipt] = useState<{
@@ -50,9 +62,11 @@ export function ContactFormClient() {
     register,
     handleSubmit,
     reset,
+    setFocus,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(ContactSchema),
+    shouldFocusError: true,
     defaultValues: {
       fullName: "",
       email: "",
@@ -68,37 +82,45 @@ export function ContactFormClient() {
     setReceipt({ reference, values });
   };
 
+  const onInvalid = (fieldErrors: FieldErrors<ContactFormValues>) => {
+    const firstInvalid = FIELD_ORDER.find((field) => Boolean(fieldErrors[field]));
+    if (firstInvalid) {
+      setFocus(firstInvalid);
+    }
+  };
+
   if (receipt) {
     return (
       <div
-        className="rounded-[4px] border border-sand bg-linen/70 p-6 sm:p-8 space-y-4"
+        className="rounded-[4px] border border-sand bg-linen/70 p-5 sm:p-8 space-y-4"
         data-testid="contact-receipt"
       >
         <div className="flex items-center gap-2 text-olive">
-          <CheckCircle2 className="h-5 w-5" />
+          <CheckCircle2 className="h-5 w-5 shrink-0" />
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em]">
             Simulated Inquiry Recorded
           </span>
         </div>
-        <h2 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+        <h2 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal break-words">
           Inquiry Reference:{" "}
           <span className="font-mono text-terracotta">{receipt.reference}</span>
         </h2>
         <Badge tone="mediterranean">Demo Simulation · No Email Dispatched</Badge>
-        <p className="text-sm text-charcoal/85 leading-relaxed">
+        <p className="text-base sm:text-sm text-charcoal/85 leading-relaxed">
           Thank you, <strong>{receipt.values.fullName}</strong>. Your inquiry
           regarding{" "}
           <strong>{TOPIC_LABELS[receipt.values.topic]}</strong> from{" "}
           <strong>{receipt.values.departureHub}</strong> has been validated and
           logged for this preview session.
         </p>
-        <p className="rounded-[3px] border border-sand bg-ivory p-3.5 text-xs text-slate">
+        <p className="rounded-[3px] border border-sand bg-ivory p-3.5 text-sm sm:text-xs text-slate leading-relaxed">
           {brandConfig.demoDisclaimer}
         </p>
-        <div className="flex flex-wrap gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
           <Button
             type="button"
             variant="primary"
+            className="min-h-[44px] w-full sm:w-auto"
             onClick={() => {
               setReceipt(null);
               reset();
@@ -108,7 +130,11 @@ export function ContactFormClient() {
           </Button>
           <Link
             href="/build-your-trip"
-            className={buttonVariants({ variant: "outline", size: "md" })}
+            className={buttonVariants({
+              variant: "outline",
+              size: "md",
+              className: "min-h-[44px] w-full sm:w-auto",
+            })}
           >
             Open Custom Trip Builder
           </Link>
@@ -119,8 +145,8 @@ export function ContactFormClient() {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="rounded-[4px] border border-sand bg-ivory p-6 sm:p-8 space-y-5"
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
+      className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-8 space-y-5"
       noValidate
     >
       <div className="border-b border-sand pb-4">
@@ -143,11 +169,25 @@ export function ContactFormClient() {
           <input
             id="contact-name"
             type="text"
+            inputMode="text"
+            autoComplete="name"
+            enterKeyHint="next"
+            aria-invalid={errors.fullName ? "true" : undefined}
+            aria-describedby={
+              errors.fullName ? "contact-name-error" : undefined
+            }
             {...register("fullName")}
-            className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+            className={cn(
+              FIELD_BASE_CLASS,
+              errors.fullName ? "border-terracotta" : "border-sand",
+            )}
           />
           {errors.fullName && (
-            <p className="mt-1 text-xs text-terracotta-hover">
+            <p
+              id="contact-name-error"
+              role="alert"
+              className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+            >
               {errors.fullName.message}
             </p>
           )}
@@ -163,11 +203,23 @@ export function ContactFormClient() {
           <input
             id="contact-email"
             type="email"
+            inputMode="email"
+            autoComplete="email"
+            enterKeyHint="next"
+            aria-invalid={errors.email ? "true" : undefined}
+            aria-describedby={errors.email ? "contact-email-error" : undefined}
             {...register("email")}
-            className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+            className={cn(
+              FIELD_BASE_CLASS,
+              errors.email ? "border-terracotta" : "border-sand",
+            )}
           />
           {errors.email && (
-            <p className="mt-1 text-xs text-terracotta-hover">
+            <p
+              id="contact-email-error"
+              role="alert"
+              className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+            >
               {errors.email.message}
             </p>
           )}
@@ -183,10 +235,27 @@ export function ContactFormClient() {
           <input
             id="contact-phone"
             type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            enterKeyHint="next"
             placeholder="+216 / +44 / +48…"
+            aria-invalid={errors.phone ? "true" : undefined}
+            aria-describedby={errors.phone ? "contact-phone-error" : undefined}
             {...register("phone")}
-            className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+            className={cn(
+              FIELD_BASE_CLASS,
+              errors.phone ? "border-terracotta" : "border-sand",
+            )}
           />
+          {errors.phone && (
+            <p
+              id="contact-phone-error"
+              role="alert"
+              className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+            >
+              {errors.phone.message}
+            </p>
+          )}
         </div>
 
         <div>
@@ -198,8 +267,15 @@ export function ContactFormClient() {
           </label>
           <select
             id="contact-hub"
+            aria-invalid={errors.departureHub ? "true" : undefined}
+            aria-describedby={
+              errors.departureHub ? "contact-hub-error" : undefined
+            }
             {...register("departureHub")}
-            className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+            className={cn(
+              FIELD_BASE_CLASS,
+              errors.departureHub ? "border-terracotta" : "border-sand",
+            )}
           >
             {DEPARTURE_HUBS.map((hub) => (
               <option key={hub.slug} value={hub.slug}>
@@ -208,6 +284,15 @@ export function ContactFormClient() {
             ))}
             <option value="undecided">Not yet decided</option>
           </select>
+          {errors.departureHub && (
+            <p
+              id="contact-hub-error"
+              role="alert"
+              className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+            >
+              {errors.departureHub.message}
+            </p>
+          )}
         </div>
       </div>
 
@@ -220,8 +305,13 @@ export function ContactFormClient() {
         </label>
         <select
           id="contact-topic"
+          aria-invalid={errors.topic ? "true" : undefined}
+          aria-describedby={errors.topic ? "contact-topic-error" : undefined}
           {...register("topic")}
-          className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+          className={cn(
+            FIELD_BASE_CLASS,
+            errors.topic ? "border-terracotta" : "border-sand",
+          )}
         >
           {Object.entries(TOPIC_LABELS).map(([key, label]) => (
             <option key={key} value={key}>
@@ -229,6 +319,15 @@ export function ContactFormClient() {
             </option>
           ))}
         </select>
+        {errors.topic && (
+          <p
+            id="contact-topic-error"
+            role="alert"
+            className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+          >
+            {errors.topic.message}
+          </p>
+        )}
       </div>
 
       <div>
@@ -241,12 +340,25 @@ export function ContactFormClient() {
         <textarea
           id="contact-message"
           rows={5}
+          enterKeyHint="enter"
           placeholder="Tell us your hotel or stay area, travel dates, group size, and any excursions you are considering…"
+          aria-invalid={errors.message ? "true" : undefined}
+          aria-describedby={
+            errors.message ? "contact-message-error" : undefined
+          }
           {...register("message")}
-          className="mt-1.5 w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal"
+          className={cn(
+            FIELD_BASE_CLASS,
+            "min-h-[132px] leading-relaxed",
+            errors.message ? "border-terracotta" : "border-sand",
+          )}
         />
         {errors.message && (
-          <p className="mt-1 text-xs text-terracotta-hover">
+          <p
+            id="contact-message-error"
+            role="alert"
+            className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+          >
             {errors.message.message}
           </p>
         )}
@@ -257,8 +369,9 @@ export function ContactFormClient() {
         variant="primary"
         size="lg"
         data-testid="contact-submit"
+        className="min-h-[48px] w-full sm:w-auto"
       >
-        <Send className="h-4 w-4" />
+        <Send className="h-4 w-4 shrink-0" />
         <span>Submit Concierge Inquiry</span>
       </Button>
     </form>

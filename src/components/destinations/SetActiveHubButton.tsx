@@ -43,6 +43,7 @@ export function SetActiveHubButton({
       aria-pressed={isActive}
       data-testid={`set-active-hub-${citySlug}`}
       className={cn(
+        "min-h-[44px] h-auto py-2.5 text-center leading-snug",
         isActive &&
           "border-olive bg-olive/10 text-olive hover:bg-olive/15 hover:border-olive",
         className,

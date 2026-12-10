@@ -67,7 +67,9 @@ export function SaveButton({
       aria-label={ariaLabel}
       className={cn(
         "inline-flex items-center justify-center gap-1.5 rounded-[3px] transition-colors cursor-pointer",
-        showLabel ? "px-3 py-1.5 text-xs font-semibold" : "h-8 w-8",
+        showLabel
+          ? "min-h-11 md:min-h-0 px-3.5 py-2 md:px-3 md:py-1.5 text-xs font-semibold"
+          : "h-11 w-11 md:h-8 md:w-8",
         variantClasses,
         saved && "text-terracotta border-terracotta/40",
         className,

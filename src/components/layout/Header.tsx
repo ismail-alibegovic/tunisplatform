@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowRight,
   Check,
   ChevronDown,
   Heart,
@@ -13,6 +14,8 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { buttonVariants } from "@/components/ui/Button";
+import { useFocusTrap } from "@/components/ui/useFocusTrap";
+import { useScrollLock } from "@/components/ui/useScrollLock";
 import {
   DEPARTURE_HUBS,
   getDepartureHubMeta,
@@ -29,6 +32,14 @@ const HEADER_NAV_LINKS = [
   { label: "Build Your Trip", href: "/build-your-trip" },
 ] as const;
 
+const MOBILE_PRIMARY_LINKS = [
+  { label: "Explore Tours", href: "/tours", hint: "Full catalogue" },
+  { label: "Experiences", href: "/experiences", hint: "By interest" },
+  { label: "Sahara", href: "/sahara", hint: "Desert journeys" },
+  { label: "Collections", href: "/collections", hint: "Curated edits" },
+  { label: "Build Your Trip", href: "/build-your-trip", hint: "Private & custom" },
+] as const;
+
 export function Header() {
   const pathname = usePathname();
   const {
@@ -41,7 +52,10 @@ export function Header() {
 
   const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
   const [openDrawerPath, setOpenDrawerPath] = useState<string | null>(null);
+  const [drawerEntered, setDrawerEntered] = useState(false);
+
   const hubMenuRef = useRef<HTMLDivElement>(null);
+  const drawerPanelRef = useRef<HTMLDivElement>(null);
   const drawerCloseRef = useRef<HTMLButtonElement>(null);
 
   const isHubMenuOpen = openMenuPath === pathname;
@@ -75,6 +89,23 @@ export function Header() {
     ? savedTourSlugs.length + savedCollectionSlugs.length
     : 0;
 
+  useScrollLock(isDrawerOpen);
+  useFocusTrap(drawerPanelRef, isDrawerOpen, {
+    onEscape: () => setOpenDrawerPath(null),
+    initialFocusRef: drawerCloseRef,
+  });
+
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const raf = window.requestAnimationFrame(() => {
+      setDrawerEntered(true);
+    });
+    return () => {
+      window.cancelAnimationFrame(raf);
+      setDrawerEntered(false);
+    };
+  }, [isDrawerOpen]);
+
   useEffect(() => {
     if (!isHubMenuOpen) return;
 
@@ -101,36 +132,14 @@ export function Header() {
     };
   }, [isHubMenuOpen]);
 
-  useEffect(() => {
-    if (!isDrawerOpen) return;
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => {
-      drawerCloseRef.current?.focus();
-    }, 0);
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpenDrawerPath(null);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [isDrawerOpen]);
-
   return (
-    <header className="sticky top-0 z-40 border-b border-sand bg-ivory/95 backdrop-blur-xs">
-      <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 xl:px-8">
+    <>
+    <header className="sticky top-0 z-40 border-b border-sand bg-ivory/95 backdrop-blur-xs pt-safe">
+      <div className="mx-auto flex h-14 sm:h-16 lg:h-[72px] max-w-7xl items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6 xl:px-8">
         {/* Brand */}
         <Link
           href="/"
-          className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="inline-flex min-h-11 items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <span className="xl:hidden">
             <BrandLogo
@@ -173,24 +182,26 @@ export function Header() {
           })}
         </nav>
 
-        {/* Desktop & Tablet Utility Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 shrink-0">
-          {/* Departure Hub Quick Switcher */}
-          <div className="relative" ref={hubMenuRef}>
+        {/* Utility Controls */}
+        <div className="flex items-center gap-2 xl:gap-2.5 shrink-0">
+          {/* Departure Hub Quick Switcher (sm+ / desktop; mobile uses drawer) */}
+          <div className="relative hidden sm:block" ref={hubMenuRef}>
             <button
               type="button"
               onClick={() => setIsHubMenuOpen((open) => !open)}
               aria-expanded={isHubMenuOpen}
               aria-haspopup="menu"
               aria-label={`Active departure hub: ${activeHub.name}. Switch departure city.`}
-              className="inline-flex items-center gap-1 sm:gap-1.5 rounded-[3px] border border-sand bg-linen/70 px-1.5 sm:px-2.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:bg-linen cursor-pointer"
+              className="inline-flex min-h-11 lg:min-h-0 items-center gap-1.5 rounded-[3px] border border-sand bg-linen/70 px-2.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:bg-linen cursor-pointer"
             >
               <MapPin
                 className="h-3.5 w-3.5 text-mediterranean shrink-0"
                 strokeWidth={1.75}
               />
-              <span className="hidden sm:inline lg:hidden xl:inline text-slate">From</span>
-              <span className="font-semibold text-charcoal max-w-[60px] sm:max-w-[84px] xl:max-w-[100px] truncate">
+              <span className="hidden sm:inline lg:hidden xl:inline text-slate">
+                From
+              </span>
+              <span className="font-semibold text-charcoal max-w-[84px] xl:max-w-[100px] truncate">
                 {activeHub.name}
               </span>
               <ChevronDown
@@ -265,20 +276,24 @@ export function Header() {
             )}
           </div>
 
-          {/* Saved Wishlist Link */}
+          {/* Saved Wishlist Link — always reachable, 44px target on mobile */}
           <Link
             href="/saved"
             aria-label={`Saved excursions (${savedCount})`}
-            className="inline-flex h-8 items-center gap-1 sm:gap-1.5 rounded-[3px] border border-sand bg-ivory px-2 sm:px-2.5 text-xs font-medium text-charcoal transition-colors hover:bg-linen"
+            className="inline-flex h-11 min-w-11 lg:h-8 lg:min-w-0 items-center justify-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-2.5 text-xs font-medium text-charcoal transition-colors hover:bg-linen"
           >
             <Heart
               className={cn(
-                "h-3.5 w-3.5",
-                savedCount > 0 ? "fill-terracotta text-terracotta" : "text-charcoal",
+                "h-4 w-4 lg:h-3.5 lg:w-3.5",
+                savedCount > 0
+                  ? "fill-terracotta text-terracotta"
+                  : "text-charcoal",
               )}
               strokeWidth={1.75}
             />
-            <span className="font-mono text-[11px]">{savedCount}</span>
+            <span className="font-mono text-xs lg:text-[11px]">
+              {savedCount}
+            </span>
           </Link>
 
           {/* Manage Booking (Desktop) */}
@@ -301,22 +316,23 @@ export function Header() {
             Book
           </Link>
 
-          {/* Mobile Drawer Trigger */}
+          {/* Mobile Drawer Trigger — guaranteed 44x44px target */}
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
             aria-expanded={isDrawerOpen}
             aria-controls="mobile-nav-drawer"
             aria-label="Open navigation menu"
-            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-[3px] border border-sand bg-linen/70 text-charcoal transition-colors hover:bg-linen lg:hidden cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-sand bg-linen/70 text-charcoal transition-colors hover:bg-linen lg:hidden cursor-pointer"
           >
-            <Menu className="h-4 w-4" strokeWidth={1.75} />
+            <Menu className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Accessible Mobile Navigation Drawer */}
-      {isDrawerOpen && (
+    {/* Editorial Mobile Navigation Drawer (rendered as sibling so header backdrop-filter never clips fixed positioning) */}
+    {isDrawerOpen && (
         <div
           id="mobile-nav-drawer"
           role="dialog"
@@ -324,125 +340,259 @@ export function Header() {
           aria-label="Navigation menu"
           className="fixed inset-0 z-50 flex justify-end lg:hidden"
         >
+          {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-charcoal/50"
+            className={cn(
+              "fixed inset-0 bg-charcoal/55 transition-opacity duration-200",
+              drawerEntered ? "opacity-100" : "opacity-0",
+            )}
             aria-hidden="true"
             onClick={() => setIsDrawerOpen(false)}
           />
-          <div className="relative z-10 flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-l border-sand bg-ivory p-5 text-charcoal">
-            <div className="flex items-center justify-between border-b border-sand pb-4">
-              <Link href="/" onClick={() => setIsDrawerOpen(false)}>
-                <BrandLogo variant="compact" tone="dark" />
+
+          {/* Drawer Panel */}
+          <div
+            ref={drawerPanelRef}
+            tabIndex={-1}
+            className={cn(
+              "relative z-10 flex h-[100dvh] w-full max-w-[390px] flex-col border-l border-sand bg-ivory text-charcoal focus:outline-none transition-transform duration-200 ease-out pt-safe",
+              drawerEntered ? "translate-x-0" : "translate-x-full",
+            )}
+          >
+            {/* Top Bar */}
+            <div className="flex shrink-0 items-center justify-between border-b border-sand px-4 py-3">
+              <Link
+                href="/"
+                onClick={() => setIsDrawerOpen(false)}
+                className="inline-flex min-h-11 items-center"
+              >
+                <BrandLogo
+                  variant="compact"
+                  tone="dark"
+                  className="gap-2 [&>svg]:h-6 [&>svg]:w-6 [&>span]:text-base"
+                />
               </Link>
               <button
                 ref={drawerCloseRef}
                 type="button"
                 onClick={() => setIsDrawerOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal transition-colors hover:bg-linen-deep cursor-pointer"
               >
-                <X className="h-4 w-4" strokeWidth={1.75} />
+                <X className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
 
-            {/* Active Departure Hub inside Mobile Drawer */}
-            <div className="mt-4 rounded-[4px] border border-sand bg-linen/70 p-3.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
-                Active Departure Hub
-              </p>
-              <div className="mt-2 grid grid-cols-2 gap-1.5">
-                {DEPARTURE_HUBS.map((hub) => {
-                  const selected = hub.slug === activeHub.slug;
-                  return (
-                    <button
-                      key={hub.slug}
-                      type="button"
-                      onClick={() => setPreferredDepartureCity(hub.slug)}
-                      className={cn(
-                        "rounded-[3px] border px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer",
-                        selected
-                          ? "border-terracotta bg-ivory font-semibold text-charcoal"
-                          : "border-sand/80 bg-ivory/60 text-slate hover:text-charcoal",
-                      )}
+            {/* Scrollable Editorial Body */}
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
+              {/* Departure Hub Switcher */}
+              <section
+                aria-label="Preferred departure hub"
+                className="rounded-[4px] border border-sand bg-linen/70 p-3.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
+                    <MapPin
+                      className="h-3.5 w-3.5 text-mediterranean"
+                      strokeWidth={1.75}
+                    />
+                    Departing From
+                  </p>
+                  <span className="text-xs font-semibold text-charcoal">
+                    {activeHub.name}
+                  </span>
+                </div>
+                <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+                  {DEPARTURE_HUBS.map((hub) => {
+                    const selected = hub.slug === activeHub.slug;
+                    return (
+                      <button
+                        key={hub.slug}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setPreferredDepartureCity(hub.slug)}
+                        className={cn(
+                          "flex min-h-11 items-center justify-between gap-1.5 rounded-[3px] border px-2.5 py-2 text-left text-xs transition-colors cursor-pointer",
+                          selected
+                            ? "border-terracotta bg-ivory font-semibold text-charcoal"
+                            : "border-sand/80 bg-ivory/65 text-slate hover:text-charcoal",
+                        )}
+                      >
+                        <span className="truncate">{hub.name}</span>
+                        {selected && (
+                          <Check
+                            className="h-3.5 w-3.5 shrink-0 text-terracotta"
+                            strokeWidth={2}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Primary Editorial Navigation */}
+              <nav aria-label="Mobile navigation" className="mt-5 space-y-5">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate px-1 mb-1.5">
+                    Explore Tunisia
+                  </p>
+                  <ul className="divide-y divide-sand border-y border-sand">
+                    {MOBILE_PRIMARY_LINKS.map((item) => {
+                      const isActive =
+                        item.href === "/tours"
+                          ? pathname === "/tours"
+                          : pathname === item.href ||
+                            pathname.startsWith(`${item.href}/`);
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setIsDrawerOpen(false)}
+                            className={cn(
+                              "flex min-h-12 items-center justify-between gap-3 py-2.5 px-1 transition-colors",
+                              isActive
+                                ? "text-terracotta"
+                                : "text-charcoal hover:text-terracotta",
+                            )}
+                          >
+                            <span className="font-serif text-[1.0625rem] font-medium">
+                              {item.label}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-xs text-slate">
+                              <span>{item.hint}</span>
+                              <ArrowRight
+                                className="h-3.5 w-3.5"
+                                strokeWidth={1.75}
+                              />
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+
+                {/* Destinations — 6 Hubs with Monastir First */}
+                <div>
+                  <div className="flex items-center justify-between px-1 mb-2">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate">
+                      Destinations
+                    </p>
+                    <Link
+                      href="/destinations"
+                      onClick={() => setIsDrawerOpen(false)}
+                      className="inline-flex min-h-11 items-center text-xs font-semibold text-mediterranean hover:text-terracotta"
                     >
-                      {hub.name}
-                    </button>
-                  );
-                })}
-              </div>
+                      All hubs →
+                    </Link>
+                  </div>
+                  <ul className="grid grid-cols-2 gap-2">
+                    {DEPARTURE_HUBS.map((hub) => {
+                      const href = `/destinations/${hub.slug}`;
+                      const isActive = pathname === href;
+                      return (
+                        <li key={hub.slug}>
+                          <Link
+                            href={href}
+                            onClick={() => setIsDrawerOpen(false)}
+                            className={cn(
+                              "flex min-h-11 flex-col justify-center rounded-[3px] border px-3 py-2 transition-colors",
+                              isActive
+                                ? "border-terracotta bg-linen text-terracotta"
+                                : "border-sand bg-ivory hover:bg-linen/70 text-charcoal",
+                            )}
+                          >
+                            <span className="text-sm font-medium leading-tight">
+                              {hub.name}
+                            </span>
+                            {hub.isPrimary && (
+                              <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-terracotta">
+                                Primary hub
+                              </span>
+                            )}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+
+                {/* Traveller Utilities */}
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate px-1 mb-1.5">
+                    Your Journey
+                  </p>
+                  <ul className="divide-y divide-sand border-y border-sand">
+                    <li>
+                      <Link
+                        href="/saved"
+                        onClick={() => setIsDrawerOpen(false)}
+                        className="flex min-h-12 items-center justify-between py-2.5 px-1 text-sm font-medium text-charcoal hover:text-terracotta"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Heart
+                            className={cn(
+                              "h-4 w-4",
+                              savedCount > 0
+                                ? "fill-terracotta text-terracotta"
+                                : "text-slate",
+                            )}
+                            strokeWidth={1.75}
+                          />
+                          <span>Saved</span>
+                        </span>
+                        <span className="font-mono text-xs font-semibold text-terracotta">
+                          {savedCount}
+                        </span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/booking/manage"
+                        onClick={() => setIsDrawerOpen(false)}
+                        className="flex min-h-12 items-center justify-between py-2.5 px-1 text-sm font-medium text-charcoal hover:text-terracotta"
+                      >
+                        <span>Manage Booking</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 text-slate"
+                          strokeWidth={1.75}
+                        />
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/contact"
+                        onClick={() => setIsDrawerOpen(false)}
+                        className="flex min-h-12 items-center justify-between py-2.5 px-1 text-sm font-medium text-charcoal hover:text-terracotta"
+                      >
+                        <span>Contact</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 text-slate"
+                          strokeWidth={1.75}
+                        />
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/about"
+                        onClick={() => setIsDrawerOpen(false)}
+                        className="flex min-h-12 items-center justify-between py-2.5 px-1 text-sm font-medium text-charcoal hover:text-terracotta"
+                      >
+                        <span>About & Operations</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 text-slate"
+                          strokeWidth={1.75}
+                        />
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </nav>
             </div>
 
-            {/* Mobile Links */}
-            <nav aria-label="Mobile navigation" className="mt-5 flex-1">
-              <ul className="divide-y divide-sand border-y border-sand">
-                {HEADER_NAV_LINKS.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setIsDrawerOpen(false)}
-                      className="flex items-center justify-between py-3 text-sm font-medium text-charcoal hover:text-terracotta"
-                    >
-                      <span>{item.label}</span>
-                      <span className="text-xs text-slate">→</span>
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    href="/build-your-trip"
-                    onClick={() => setIsDrawerOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-charcoal hover:text-terracotta"
-                  >
-                    <span>Private & Custom Quote</span>
-                    <span className="text-xs text-slate">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/booking/manage"
-                    onClick={() => setIsDrawerOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-charcoal hover:text-terracotta"
-                  >
-                    <span>Manage My Bookings</span>
-                    <span className="text-xs text-slate">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/saved"
-                    onClick={() => setIsDrawerOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-charcoal hover:text-terracotta"
-                  >
-                    <span>Saved Wishlist</span>
-                    <span className="font-mono text-xs text-terracotta">
-                      {savedCount}
-                    </span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/about"
-                    onClick={() => setIsDrawerOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-charcoal hover:text-terracotta"
-                  >
-                    <span>About & Operations</span>
-                    <span className="text-xs text-slate">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    onClick={() => setIsDrawerOpen(false)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-charcoal hover:text-terracotta"
-                  >
-                    <span>Contact Concierge</span>
-                    <span className="text-xs text-slate">→</span>
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-
-            <div className="mt-5 pt-2">
+            {/* Sticky Bottom CTA respecting safe-area */}
+            <div className="shrink-0 border-t border-sand bg-ivory px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
               <Link
                 href="/tours"
                 onClick={() => setIsDrawerOpen(false)}
@@ -452,12 +602,12 @@ export function Header() {
                   className: "w-full",
                 })}
               >
-                Explore All Excursions
+                Book an Excursion
               </Link>
             </div>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

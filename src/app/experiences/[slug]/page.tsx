@@ -71,17 +71,17 @@ export default async function ExperienceCategoryPage({
   return (
     <div className="bg-ivory">
       {/* Category Hero */}
-      <section className="border-b border-sand bg-linen py-12 sm:py-16">
+      <section className="border-b border-sand bg-linen py-8 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/experiences"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>All Experience Categories</span>
           </Link>
 
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="mt-4 sm:mt-6 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2.5">
                 <Badge tone="terracotta">{dossier.eyebrow}</Badge>
@@ -90,11 +90,11 @@ export default async function ExperienceCategoryPage({
                 </span>
               </div>
 
-              <h1 className="mt-3 font-serif text-3xl sm:text-5xl font-medium leading-[1.08] text-charcoal">
+              <h1 className="mt-3 font-serif text-[clamp(1.75rem,6.5vw,3rem)] font-medium leading-[1.08] text-charcoal text-balance">
                 {categoryMeta.name}
               </h1>
 
-              <p className="mt-4 text-base text-charcoal/85 leading-relaxed">
+              <p className="mt-3 sm:mt-4 text-[15px] sm:text-base text-charcoal/85 leading-relaxed">
                 {dossier.editorialLead}
               </p>
 
@@ -121,17 +121,25 @@ export default async function ExperienceCategoryPage({
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3">
                 <Link
                   href={`/tours?category=${typedSlug}`}
-                  className={buttonVariants({ variant: "primary", size: "md" })}
+                  className={buttonVariants({
+                    variant: "primary",
+                    size: "md",
+                    className: "min-h-[44px] w-full sm:w-auto",
+                  })}
                 >
                   <span>Filter {categoryMeta.shortName} by City & Date</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                 </Link>
                 <Link
                   href={`/collections/${dossier.featuredCollectionSlug}`}
-                  className={buttonVariants({ variant: "outline", size: "md" })}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "md",
+                    className: "min-h-[44px] w-full sm:w-auto",
+                  })}
                 >
                   <Layers className="h-4 w-4 text-mediterranean" strokeWidth={1.75} />
                   <span>Collection: {dossier.featuredCollectionTitle}</span>
@@ -139,7 +147,11 @@ export default async function ExperienceCategoryPage({
                 {typedSlug === "sahara-desert" && (
                   <Link
                     href="/sahara"
-                    className={buttonVariants({ variant: "secondary", size: "md" })}
+                    className={buttonVariants({
+                      variant: "secondary",
+                      size: "md",
+                      className: "min-h-[44px] w-full sm:w-auto",
+                    })}
                   >
                     <span>Open Sahara Comparison Hub</span>
                   </Link>
@@ -164,28 +176,32 @@ export default async function ExperienceCategoryPage({
       </section>
 
       {/* Primary Category Tours */}
-      <section className="border-b border-sand bg-ivory py-14 sm:py-16">
+      <section className="border-b border-sand bg-ivory py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-terracotta">
                 Core {categoryMeta.name}
               </p>
-              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
                 {primaryTours.length} signature {categoryMeta.shortName.toLowerCase()}{" "}
                 excursions
               </h2>
             </div>
             <Link
               href="/tours"
-              className={buttonVariants({ variant: "editorial", size: "sm" })}
+              className={buttonVariants({
+                variant: "editorial",
+                size: "sm",
+                className: "min-h-[44px] sm:min-h-0 self-start sm:self-auto",
+              })}
             >
               <span>View full catalogue</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {primaryTours.map((tour) => (
               <TourCard key={tour.id} tour={tour} showVerification />
             ))}
@@ -195,18 +211,18 @@ export default async function ExperienceCategoryPage({
 
       {/* Secondary / Cross-Category Tours */}
       {secondaryTours.length > 0 && (
-        <section className="border-b border-sand bg-linen py-14 sm:py-16">
+        <section className="border-b border-sand bg-linen py-10 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-mediterranean">
                 Complementary Routes
               </p>
-              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
                 Also recommended for {categoryMeta.shortName.toLowerCase()} travellers
               </h2>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {secondaryTours.map((tour) => (
                 <TourCard key={tour.id} tour={tour} showVerification />
               ))}
@@ -216,13 +232,13 @@ export default async function ExperienceCategoryPage({
       )}
 
       {/* Other Categories Strip */}
-      <section className="bg-ivory py-12">
+      <section className="overflow-x-clip bg-ivory py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.12em] text-slate">
             <Compass className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
             <span>Switch Experience Category</span>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2.5">
+          <div className="mt-4 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:gap-2.5">
             {EXPERIENCE_CATEGORIES.map((cat) => (
               <Link
                 key={cat.slug}
@@ -230,6 +246,7 @@ export default async function ExperienceCategoryPage({
                 className={buttonVariants({
                   variant: cat.slug === typedSlug ? "secondary" : "outline",
                   size: "sm",
+                  className: "min-h-[44px] sm:min-h-0 shrink-0",
                 })}
               >
                 {cat.name}

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { Hand, Lock } from "lucide-react";
 
 export interface DestinationMapMarker {
   id: string;
@@ -61,35 +62,70 @@ function createPinIcon(marker: DestinationMapMarker, index: number): L.DivIcon {
         ? `P${index}`
         : `A${index}`;
 
-  const width = marker.kind === "hub" ? 42 : 30;
-  const height = marker.kind === "hub" ? 26 : 26;
+  const pillWidth = marker.kind === "hub" ? 42 : 30;
+  const pillHeight = 26;
 
   return L.divIcon({
     className: "tunaya-map-pin",
-    iconSize: [width, height],
-    iconAnchor: [width / 2, height / 2],
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
     popupAnchor: [0, -14],
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:${width}px;height:${height}px;border-radius:3px;background:${style.bg};color:${style.text};border:2px solid ${style.border};font-family:var(--font-jetbrains-mono),monospace;font-size:10px;font-weight:700;letter-spacing:0.04em;box-shadow:0 2px 6px rgba(36,39,35,0.22);">${escapeHtml(labelText)}</div>`,
+    html: `<div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;"><div style="display:flex;align-items:center;justify-content:center;width:${pillWidth}px;height:${pillHeight}px;border-radius:3px;background:${style.bg};color:${style.text};border:2px solid ${style.border};font-family:var(--font-jetbrains-mono),monospace;font-size:10px;font-weight:700;letter-spacing:0.04em;box-shadow:0 2px 6px rgba(36,39,35,0.22);">${escapeHtml(labelText)}</div></div>`,
   });
+}
+
+function detectTouchOrMobile(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024
+  );
 }
 
 export default function DestinationMapInner({
   center,
   zoom = 11,
   markers,
-  heightClassName = "h-[360px] sm:h-[420px]",
+  heightClassName = "h-[300px] sm:h-[420px]",
 }: DestinationMapInnerProps) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
+
+  const [isTouchGuardActive, setIsTouchGuardActive] = useState<boolean>(() =>
+    detectTouchOrMobile(),
+  );
+  const [isInteractive, setIsInteractive] = useState<boolean>(
+    () => !detectTouchOrMobile(),
+  );
+
+  // Sync Leaflet dragging & touchZoom when interactive state changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (isInteractive) {
+      map.dragging.enable();
+      map.touchZoom.enable();
+    } else {
+      map.dragging.disable();
+      map.touchZoom.disable();
+    }
+  }, [isInteractive]);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
+    const guarded = detectTouchOrMobile();
+    setIsTouchGuardActive(guarded);
+    setIsInteractive(!guarded);
+
     const map = L.map(el, {
       center,
       zoom,
       scrollWheelZoom: false,
+      dragging: !guarded,
+      touchZoom: !guarded,
     });
     mapRef.current = map;
 
@@ -120,43 +156,133 @@ export default function DestinationMapInner({
             : "Nearby Attraction";
 
       const linkHtml = marker.href
-        ? `<div style="margin-top:6px;"><a href="${escapeHtml(marker.href)}" style="color:#174B63;font-weight:600;text-decoration:underline;font-size:12px;">Explore hub guide →</a></div>`
+        ? `<div style="margin-top:8px;"><a href="${escapeHtml(marker.href)}" style="display:inline-block;padding:4px 0;color:#174B63;font-weight:600;text-decoration:underline;font-size:13px;">Explore hub guide →</a></div>`
         : "";
 
       const subtitleHtml = marker.subtitle
-        ? `<div style="margin-top:3px;color:#5A5D56;font-size:12px;line-height:1.4;">${escapeHtml(marker.subtitle)}</div>`
+        ? `<div style="margin-top:3px;color:#5A5D56;font-size:12px;line-height:1.45;">${escapeHtml(marker.subtitle)}</div>`
         : "";
 
       pin.bindPopup(
-        `<div style="min-width:170px;max-width:240px;">
+        `<div style="min-width:160px;max-width:220px;">
           <div style="font-family:var(--font-jetbrains-mono),monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#B85F41;font-weight:600;">${escapeHtml(kindLabel)}</div>
           <div style="margin-top:2px;font-weight:600;color:#242723;font-size:13px;">${escapeHtml(marker.label)}</div>
           ${subtitleHtml}
           ${linkHtml}
         </div>`,
+        { maxWidth: 230 },
       );
 
       boundsPoints.push(marker.coordinates);
     }
 
+    const fitAndInvalidate = () => {
+      if (!mapRef.current) return;
+      mapRef.current.invalidateSize({ animate: false });
+      if (boundsPoints.length > 1) {
+        mapRef.current.fitBounds(L.latLngBounds(boundsPoints), {
+          padding: [32, 32],
+          maxZoom: 12,
+        });
+      }
+    };
+
     if (boundsPoints.length > 1) {
       map.fitBounds(L.latLngBounds(boundsPoints), {
-        padding: [36, 36],
+        padding: [32, 32],
         maxZoom: 12,
       });
     }
 
+    const rafId = window.requestAnimationFrame(() => {
+      map.invalidateSize({ animate: false });
+    });
+    const timerId = window.setTimeout(fitAndInvalidate, 180);
+
+    const handleResize = () => {
+      const nextGuarded = detectTouchOrMobile();
+      setIsTouchGuardActive(nextGuarded);
+      if (!nextGuarded) {
+        setIsInteractive(true);
+      }
+      map.invalidateSize({ animate: false });
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        map.invalidateSize({ animate: false });
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(() => {
+        map.invalidateSize({ animate: false });
+      });
+      resizeObserver.observe(el);
+    }
+
     return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+      window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      resizeObserver?.disconnect();
       map.remove();
       mapRef.current = null;
     };
   }, [center, zoom, markers]);
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (isTouchGuardActive && !isInteractive && e.touches.length >= 2) {
+      setIsInteractive(true);
+    }
+  };
+
   return (
     <div
-      ref={containerRef}
-      className={`w-full rounded-[4px] border border-sand ${heightClassName}`}
-      aria-label="Interactive departure hub and pickup zone map"
-    />
+      ref={wrapperRef}
+      onTouchStart={handleTouchStart}
+      className={`relative w-full overflow-hidden rounded-[4px] border border-sand ${heightClassName}`}
+    >
+      <div
+        ref={containerRef}
+        className="h-full w-full"
+        style={{
+          touchAction:
+            isTouchGuardActive && !isInteractive ? "pan-y" : "none",
+        }}
+        aria-label="Interactive departure hub and pickup zone map"
+      />
+
+      {isTouchGuardActive && !isInteractive && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-[450] flex justify-center px-3">
+          <button
+            type="button"
+            onClick={() => setIsInteractive(true)}
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
+          >
+            <Hand className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
+            <span>Tap to explore map</span>
+          </button>
+        </div>
+      )}
+
+      {isTouchGuardActive && isInteractive && (
+        <div className="pointer-events-none absolute right-3 top-3 z-[450]">
+          <button
+            type="button"
+            onClick={() => setIsInteractive(false)}
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
+          >
+            <Lock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+            <span>Lock scroll</span>
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
