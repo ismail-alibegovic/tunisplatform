@@ -1,5 +1,6 @@
 "use client";
 
+import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
 import { useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -65,10 +66,10 @@ function matchesDurationFilter(tour: Tour, duration: DurationFilter): boolean {
     return (
       tour.durationDays === 1 &&
       tour.durationHours > 3 &&
-      tour.durationHours <= 5.5
+      tour.durationHours <= HALF_DAY_MAX_HOURS
     );
   }
-  return tour.durationDays === 1 && tour.durationHours > 5.5;
+  return tour.durationDays === 1 && tour.durationHours > HALF_DAY_MAX_HOURS;
 }
 
 export function DestinationToursExplorer({

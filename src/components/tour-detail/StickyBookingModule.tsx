@@ -9,28 +9,16 @@ import {
   type FormEvent,
 } from "react";
 import { useRouter } from "next/navigation";
-import {
-  AlertCircle,
-  Building2,
-  Car,
-  Check,
-  Clock,
-  MapPin,
-  Minus,
-  Plus,
-  ShieldCheck,
-  Sparkles,
-  Tag,
-  X,
-} from "lucide-react";
+import { Check, Minus, Plus } from "lucide-react";
+import { formatGuideLanguages } from "@/components/about/GuideCard";
 import {
   formatActiveDuration,
-  formatReturnTime,
   getCancellationSummary,
 } from "@/components/tour-detail/tourDetailFormat";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
+import { DayLine } from "@/components/ui/DayLine";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
@@ -45,18 +33,18 @@ import {
   formatChildrenCount,
   formatDateLocalized,
   localizeAvailabilityResult,
-  pluralizePl,
 } from "@/lib/i18n/formatting";
+import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { calculateBookingPrice, validatePromoCode } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
 import {
   getExperienceTierLabel,
-  getPricingBasisLabel,
 } from "@/lib/terminology";
 import { cn, parseIsoDate, toIsoDateString } from "@/lib/utils";
 import type {
   CheckoutDraft,
   DepartureHubSlug,
+  GuideLanguage,
   PickupLocation,
   Tour,
   TourDepartureOption,
@@ -70,6 +58,13 @@ export interface StickyBookingModuleProps {
   pickupLocationsByCity: Record<string, PickupLocation[]>;
   onVariantChange?: (variant: TourVariant) => void;
 }
+
+/** Languages the team guides in. A preference, confirmed after booking. */
+const TEAM_LANGUAGES: GuideLanguage[] = ["pl", "en", "de", "fr", "bs", "sr"];
+
+const fieldClass =
+  "h-12 w-full min-w-0 border-0 border-b-2 border-ink/25 bg-transparent text-base font-semibold text-ink transition-colors placeholder:font-normal placeholder:text-slate hover:border-ink focus:border-petrol";
+const labelClass = "block text-[15px] text-slate";
 
 function subscribeDesktopQuery(listener: () => void): () => void {
   if (typeof window === "undefined") return () => {};
@@ -137,6 +132,7 @@ export function StickyBookingModule({
   const isPl = locale === "pl";
   const bp = messages.tourDetail.bookingPanel;
   const promoMessages = messages.checkout.promo;
+  const copy = getPageCopy(locale).booking;
 
   const { setCheckoutDraft } = useTravelPreferences();
   const isDesktop = useSyncExternalStore(
@@ -167,7 +163,6 @@ export function StickyBookingModule({
   const [isVipEnquiryMode, setIsVipEnquiryMode] = useState(false);
 
   const [customDate, setCustomDate] = useState<string | null>(null);
-  const [customTimeSlot, setCustomTimeSlot] = useState<string | null>(null);
   const [adults, setAdults] = useState<number>(() =>
     Math.max(2, activeOption.variants[0]?.priceRule.minParticipants ?? 1),
   );
@@ -175,6 +170,10 @@ export function StickyBookingModule({
   const [childAges, setChildAges] = useState<number[]>([]);
   const [customPickupId, setCustomPickupId] = useState<string>("");
   const [hotelName, setHotelName] = useState<string>("");
+  const [guidingLanguage, setGuidingLanguage] = useState<GuideLanguage | "">(
+    "",
+  );
+  const [specialRequests, setSpecialRequests] = useState<string>("");
   const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>([]);
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
 
@@ -217,8 +216,6 @@ export function StickyBookingModule({
     () => customDate ?? getDefaultDateForOption(tour, activeOption),
     [customDate, tour, activeOption],
   );
-
-  const selectedTimeSlot = customTimeSlot ?? activeOption.schedule.departureTime;
 
   const pickupOptions = useMemo(() => {
     const allCityPickups = pickupLocationsByCity[activeOption.citySlug] ?? [];
@@ -357,11 +354,6 @@ export function StickyBookingModule({
     [tour, activeOption, locale],
   );
 
-  const returnTimeDisplay = useMemo(
-    () => formatReturnTime(activeOption.schedule.returnTime, locale),
-    [activeOption.schedule.returnTime, locale],
-  );
-
   const cancellationSummary = useMemo(
     () => getCancellationSummary(tour, locale),
     [tour, locale],
@@ -379,10 +371,6 @@ export function StickyBookingModule({
   const isHeaderOnRequest =
     effectiveIsOnRequest || activeUnitAmount === null || activeUnitAmount <= 0;
 
-  const effectiveBasis = effectiveVipEnquiryMode
-    ? ("on-request" as const)
-    : priceResult.basis;
-
   const activeExperienceTierLabel = effectiveVipEnquiryMode
     ? messages.terminology.vipExperience
     : getExperienceTierLabel(activeVariant.tourType, locale);
@@ -390,18 +378,9 @@ export function StickyBookingModule({
   const isVipSelected =
     effectiveVipEnquiryMode || activeVariant.tourType === "private";
 
-  const activeTransportNote = effectiveVipEnquiryMode
-    ? isPl
-      ? "Dedykowany pojazd i elastyczne godziny odbioru ustalane indywidualnie na zapytanie."
-      : "Dedicated vehicle and tailored pickup timing confirmed by our operator on request."
-    : activeVariant.vehicleLabel ??
-      (tour.category === "mediterranean-coastal"
-        ? isPl
-          ? "Łódź wycieczkowa + transfer z hotelu"
-          : "Marine vessel + hotel transfer"
-        : isPl
-          ? "Klimatyzowany pojazd wycieczkowy"
-          : "Air-conditioned tour vehicle");
+  const transportNote = effectiveVipEnquiryMode
+    ? null
+    : activeVariant.vehicleLabel;
 
   const activeDiscount = !effectiveVipEnquiryMode ? priceResult.discount : null;
 
@@ -526,6 +505,9 @@ export function StickyBookingModule({
       if (!vipHotel && hotelName.trim()) {
         setVipHotel(hotelName.trim());
       }
+      if (!vipNotes && specialRequests.trim()) {
+        setVipNotes(specialRequests.trim());
+      }
       setIsMobileSheetOpen(false);
       setIsVipModalOpen(true);
       return;
@@ -551,7 +533,8 @@ export function StickyBookingModule({
       discountAmount: activeDiscount?.amount,
       discountLabel: activeDiscount?.label,
       paymentMode: priceResult.isOnRequest ? "pay-later" : "deposit",
-      specialRequests: "",
+      guidingLanguage: guidingLanguage || undefined,
+      specialRequests: specialRequests.trim(),
       locale,
       experienceTierLabel: getExperienceTierLabel(activeVariant.tourType, locale),
       updatedAt: new Date().toISOString(),
@@ -611,8 +594,10 @@ export function StickyBookingModule({
           type: "adult",
         },
         notes: `[${activeExperienceTierLabel}] ${tour.title} · ${activeOption.cityName} · ${selectedDate}${
-          vipNotes.trim() ? ` · ${vipNotes.trim()}` : ""
-        }`,
+          guidingLanguage
+            ? ` · ${copy.language}: ${formatGuideLanguages([guidingLanguage], locale)}`
+            : ""
+        }${vipNotes.trim() ? ` · ${vipNotes.trim()}` : ""}`,
         locale,
       });
       setVipReceiptRef(created.reference ?? "ADQ-PREVIEW");
@@ -656,76 +641,137 @@ export function StickyBookingModule({
     ? "Skorzystaj z bardziej indywidualnej formy zwiedzania, dopasowanej do Twoich oczekiwań."
     : "Enjoy a more personal experience with arrangements tailored to your preferences.";
 
-  const renderConfiguratorForm = (options: { inMobileSheet: boolean }) => (
+  const money = (amount: number) =>
+    formatPrice(amount, priceResult.currency, {
+      showDecimals: amount % 1 !== 0,
+      locale,
+    });
+  const onRequestLabel = messages.terminology.priceOnRequest;
+  const totalLabel =
+    effectiveIsOnRequest || priceResult.total === null || priceResult.total <= 0
+      ? onRequestLabel
+      : money(priceResult.total);
+
+  const tiers = [
+    ...activeOption.variants.map((variant) => {
+      const sameType = activeOption.variants.filter(
+        (v) => v.tourType === variant.tourType,
+      ).length;
+      const tier = getExperienceTierLabel(variant.tourType, locale);
+      const amount = variant.priceRule.adultPrice;
+      return {
+        key: variant.id,
+        testId: `booking-variant-${variant.id}`,
+        tourType: variant.tourType,
+        title: sameType > 1 ? `${tier}: ${variant.title}` : tier,
+        price:
+          variant.priceRule.basis === "per-person" && amount && amount > 0
+            ? money(amount)
+            : null,
+        selected: !effectiveVipEnquiryMode && variant.id === activeVariant.id,
+        select: () => handleSelectVariant(variant),
+      };
+    }),
+    ...(hasNativeVipVariant
+      ? []
+      : [
+          {
+            key: "vip-enquiry",
+            testId: "booking-variant-vip-enquiry",
+            tourType: "private" as const,
+            title: messages.terminology.vipExperience,
+            price: null,
+            selected: effectiveVipEnquiryMode,
+            select: handleSelectVipEnquiry,
+          },
+        ]),
+  ];
+
+  const stepper = (
+    kind: "adults" | "children",
+    label: string,
+    note: string,
+    value: number,
+    change: (delta: number) => void,
+    min: number,
+    actions: [string, string],
+  ) => (
+    <div className="flex items-center justify-between gap-3 py-2">
+      <div>
+        <p className="text-lg font-bold leading-tight">{label}</p>
+        <p className="text-[13px] text-slate">{note}</p>
+      </div>
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          data-testid={`${kind}-decrement`}
+          aria-label={actions[0]}
+          onClick={() => change(-1)}
+          disabled={value <= min}
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ink/25 hover:border-ink disabled:cursor-default disabled:opacity-35"
+        >
+          <Minus className="h-4 w-4" />
+        </button>
+        <span
+          data-testid={`${kind}-count`}
+          aria-live="polite"
+          className="w-10 text-center text-xl font-extrabold tabular-nums"
+        >
+          {value}
+        </span>
+        <button
+          type="button"
+          data-testid={`${kind}-increment`}
+          aria-label={actions[1]}
+          onClick={() => change(1)}
+          disabled={totalGuests >= maxParticipants}
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ink/25 hover:border-ink disabled:cursor-default disabled:opacity-35"
+        >
+          <Plus className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+
+  const priceRow = (
+    label: string,
+    amount: string,
+    testId?: string,
+    className?: string,
+  ) => (
+    <div className={cn("flex items-baseline justify-between gap-4", className)}>
+      <dt>{label}</dt>
+      <dd data-testid={testId} className="shrink-0 font-semibold tabular-nums">
+        {amount}
+      </dd>
+    </div>
+  );
+
+  const rule = activeVariant.priceRule;
+
+  const renderConfiguratorForm = (inSheet: boolean) => (
     <div
-      className="space-y-4"
-      onFocusCapture={
-        options.inMobileSheet ? handleSheetFocusCapture : undefined
-      }
+      className="space-y-7"
+      onFocusCapture={inSheet ? handleSheetFocusCapture : undefined}
     >
-      {/* Header summary (desktop sidebar; mobile sheet has its own header) */}
-      {!options.inMobileSheet && (
-        <div className="border-b border-sand pb-4">
-          <div className="flex items-baseline justify-between gap-2">
-            <div className="min-w-0">
-              {isHeaderOnRequest ? (
-                <p className="font-display text-[1.48rem] text-ink leading-tight">
-                  {messages.terminology.priceOnRequest}
-                </p>
-              ) : (
-                <div className="flex items-baseline gap-1.5 flex-wrap">
-                  <span className="tabular-nums text-[13px] font-medium text-petrol">
-                    {messages.pricing.from}
-                  </span>
-                  <span className="font-display text-[1.6rem] text-ink leading-none">
-                    {formatPrice(
-                      activeUnitAmount,
-                      activeVariant.priceRule.currency,
-                      { locale },
-                    )}
-                  </span>
-                  <span className="text-xs text-slate">
-                    {getPricingBasisLabel(activeVariant.priceRule.basis, locale)}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            <SaveButton
-              slug={tour.slug}
-              itemType="tour"
-              itemTitle={tour.title}
-              showLabel
-              variant="outline"
-            />
-          </div>
-
-          <p className="mt-2 text-xs text-slate leading-relaxed">
-            {effectiveVipEnquiryMode
-              ? isPl
-                ? "Indywidualna wycena Wycieczki VIP na zapytanie."
-                : "Tailored VIP Experience quote confirmed by our local operator."
-              : activeVariant.priceRule.priceNote ||
-                (priceResult.isOnRequest
-                  ? isPl
-                    ? "Wycena potwierdzana przez lokalnego organizatora w Tunezji."
-                    : "Quote confirmed by our local Tunisia operator."
-                  : isPl
-                    ? "Ceny orientacyjne · Ostateczny harmonogram potwierdza organizator."
-                    : "Illustrative pricing · Final schedule confirmed by operator.")}
-          </p>
+      {!inSheet && (
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="text-[1.75rem] leading-none">{copy.title}</h2>
+          <SaveButton
+            slug={tour.slug}
+            itemType="tour"
+            itemTitle={tour.title}
+            variant="ghost"
+            className="-mr-2 -mt-2"
+          />
         </div>
       )}
 
-      {/* 1. Departure City Selector */}
-      <div>
-        <label
-          htmlFor="booking-city-select"
-          className="block tabular-nums text-[13px] font-medium text-petrol"
-        >
-          {bp.selectDepartureCity}
-        </label>
-        <div className="relative mt-1.5">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <div>
+          <label htmlFor="booking-city-select" className={labelClass}>
+            {copy.from}
+          </label>
           <select
             id="booking-city-select"
             data-testid="booking-city-select"
@@ -733,7 +779,7 @@ export function StickyBookingModule({
             onChange={(event) =>
               onChangeCitySlug(event.target.value as DepartureHubSlug)
             }
-            className="w-full min-h-[44px] lg:min-h-0 rounded-lg border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-ink focus:border-petrol focus:outline-none"
+            className={cn(fieldClass, "cursor-pointer")}
           >
             {availableOptions.map((opt) => (
               <option key={opt.citySlug} value={opt.citySlug}>
@@ -742,238 +788,56 @@ export function StickyBookingModule({
             ))}
           </select>
         </div>
-      </div>
-
-      {/* 2. Standard vs VIP Experience Selector */}
-      <div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="block tabular-nums text-[13px] font-medium text-petrol">
-            {messages.terminology.standardOrVip}
-          </span>
-          {!hasNativeVipVariant && (
-            <span className="tabular-nums text-[13px] font-medium text-petrol">
-              {isPl ? "VIP na zapytanie" : "VIP on request"}
-            </span>
-          )}
-        </div>
-
-        <div className="mt-1.5 grid grid-cols-1 gap-2">
-          {activeOption.variants.map((variant) => {
-            const isSelected =
-              !effectiveVipEnquiryMode && variant.id === activeVariant.id;
-            const sameTypeCount = activeOption.variants.filter(
-              (v) => v.tourType === variant.tourType,
-            ).length;
-            const tierTitle = getExperienceTierLabel(variant.tourType, locale);
-            const shortLabel =
-              sameTypeCount === 1
-                ? tierTitle
-                : `${tierTitle} · ${variant.title.split("(")[0].trim()}`;
-
-            const tierDescription =
-              variant.tourType === "private" ? vipTierDesc : standardTierDesc;
-
-            const candidateUnitAmount = variant.priceRule.adultPrice;
-
-            const unitPrice =
-              variant.priceRule.basis === "on-request" ||
-              candidateUnitAmount === null ||
-              candidateUnitAmount <= 0
-                ? messages.terminology.priceOnRequest
-                : `${formatPrice(
-                    candidateUnitAmount,
-                    variant.priceRule.currency,
-                    { locale },
-                  )} ${getPricingBasisLabel(variant.priceRule.basis, locale)}`;
-
-            return (
-              <button
-                key={variant.id}
-                type="button"
-                data-testid={`booking-variant-${variant.id}`}
-                data-tour-type={variant.tourType}
-                aria-pressed={isSelected}
-                onClick={() => handleSelectVariant(variant)}
-                className={cn(
-                  "min-h-[48px] rounded-lg border px-3 py-2.5 text-left transition-colors cursor-pointer",
-                  isSelected
-                    ? variant.tourType === "private"
-                      ? "border-petrol bg-petrol text-ivory"
-                      : "border-terracotta bg-ivory ring-1 ring-terracotta text-ink"
-                    : "border-sand bg-ivory text-ink/85 hover:border-petrol/40",
-                )}
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span
-                    className={cn(
-                      "inline-flex items-center gap-1.5 text-xs font-semibold",
-                      isSelected && variant.tourType === "private"
-                        ? "text-ivory"
-                        : "text-ink",
-                    )}
-                  >
-                    {variant.tourType === "private" && (
-                      <Sparkles
-                        className={cn(
-                          "h-3.5 w-3.5 shrink-0",
-                          isSelected ? "text-aqua" : "text-petrol",
-                        )}
-                        strokeWidth={1.75}
-                      />
-                    )}
-                    <span>{shortLabel}</span>
-                  </span>
-                  <span
-                    className={cn(
-                      "tabular-nums text-[13px] font-semibold shrink-0",
-                      isSelected && variant.tourType === "private"
-                        ? "text-aqua"
-                        : "text-ink",
-                    )}
-                  >
-                    {unitPrice}
-                  </span>
-                </div>
-                <p
-                  className={cn(
-                    "mt-1 text-[13px] leading-snug",
-                    isSelected && variant.tourType === "private"
-                      ? "text-ivory/80"
-                      : "text-slate",
-                  )}
-                >
-                  {tierDescription}
-                </p>
-              </button>
-            );
-          })}
-
-          {!hasNativeVipVariant && (
-            <button
-              type="button"
-              data-testid="booking-variant-vip-enquiry"
-              data-tour-type="private"
-              aria-pressed={effectiveVipEnquiryMode}
-              onClick={handleSelectVipEnquiry}
-              className={cn(
-                "min-h-[48px] rounded-lg border px-3 py-2.5 text-left transition-colors cursor-pointer",
-                effectiveVipEnquiryMode
-                  ? "border-petrol bg-petrol text-ivory"
-                  : "border-sand bg-ivory text-ink/85 hover:border-petrol/40",
-              )}
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 text-xs font-semibold",
-                    effectiveVipEnquiryMode ? "text-ivory" : "text-ink",
-                  )}
-                >
-                  <Sparkles
-                    className={cn(
-                      "h-3.5 w-3.5 shrink-0",
-                      effectiveVipEnquiryMode ? "text-aqua" : "text-petrol",
-                    )}
-                    strokeWidth={1.75}
-                  />
-                  <span>{messages.terminology.vipExperience}</span>
-                </span>
-                <span
-                  className={cn(
-                    "tabular-nums text-[13px] font-semibold shrink-0",
-                    effectiveVipEnquiryMode ? "text-aqua" : "text-petrol",
-                  )}
-                >
-                  {messages.terminology.priceOnRequest}
-                </span>
-              </div>
-              <p
-                className={cn(
-                  "mt-1 text-[13px] leading-snug",
-                  effectiveVipEnquiryMode ? "text-ivory/80" : "text-slate",
-                )}
-              >
-                {vipTierDesc}
-              </p>
-            </button>
-          )}
-        </div>
-
-        {/* Dynamic transport & arrangement note for the active tier */}
-        <div className="mt-2 flex items-start gap-2 rounded-lg border border-sand/80 bg-ivory/85 px-2.5 py-2 text-[13px] text-slate leading-snug">
-          <Car
-            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-petrol"
-            strokeWidth={1.75}
-          />
-          <div className="min-w-0">
-            <span className="font-semibold text-ink">
-              {activeExperienceTierLabel}:
-            </span>{" "}
-            <span>{activeTransportNote}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. Travel Date + Canonical Availability Status */}
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <label
-            htmlFor="booking-date-input"
-            className="block tabular-nums text-[13px] font-medium text-petrol"
-          >
-            {bp.selectDate}
+        <div>
+          <label htmlFor="booking-date-input" className={labelClass}>
+            {copy.date}
           </label>
-          {isDemoSeasonFallback && activeOption.availability.seasonStart && (
-            <span className="tabular-nums text-[13px] text-petrol">
-              {isPl ? "Sezon" : "Season"} {activeOption.availability.seasonStart}{" "}
-              – {activeOption.availability.seasonEnd}
-            </span>
-          )}
-        </div>
-        <div className="relative mt-1.5">
           <input
             id="booking-date-input"
             data-testid="booking-date-input"
             type="date"
             value={selectedDate}
+            suppressHydrationWarning
             onChange={(event) => setCustomDate(event.target.value)}
             className={cn(
-              "w-full min-h-[44px] lg:min-h-0 rounded-lg border bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-ink focus:outline-none",
-              dateValidation.available
-                ? "border-sand focus:border-petrol"
-                : "border-terracotta bg-terracotta/5",
+              fieldClass,
+              !dateValidation.available && "border-terracotta",
             )}
           />
         </div>
+      </div>
 
-        {!dateValidation.available ? (
+      <div className="!mt-4">
+        {dateValidation.available ? (
+          <p className="text-[15px]">
+            <span
+              data-testid="booking-availability-status"
+              data-availability-status={effectiveAvailabilityStatus}
+              className="font-bold text-olive"
+            >
+              {effectiveAvailabilityLabel}
+            </span>
+            , {formatDateLocalized(selectedDate, locale)}
+          </p>
+        ) : (
           <div
             role="alert"
             data-testid="booking-availability-error"
-            className="mt-2 rounded-lg border border-terracotta/50 bg-terracotta/10 p-3 text-xs text-ink"
+            className="border-l-4 border-terracotta pl-4"
           >
-            <div className="flex items-start gap-2 font-semibold text-accent">
-              <AlertCircle
-                className="mt-0.5 h-4 w-4 shrink-0"
-                strokeWidth={1.75}
-              />
-              <div className="space-y-0.5">
-                <div
-                  data-testid="booking-availability-status"
-                  data-availability-status={effectiveAvailabilityStatus}
-                >
-                  {effectiveAvailabilityLabel}
-                </div>
-                {availabilityDetail && (
-                  <p className="font-normal text-[13px] text-ink/85">
-                    {availabilityDetail}
-                  </p>
-                )}
-              </div>
-            </div>
+            <p
+              data-testid="booking-availability-status"
+              data-availability-status={effectiveAvailabilityStatus}
+              className="font-bold text-accent"
+            >
+              {effectiveAvailabilityLabel}
+            </p>
+            {availabilityDetail && (
+              <p className="text-[15px]">{availabilityDetail}</p>
+            )}
             {suggestedDates.length > 0 && (
-              <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                <span className="text-[13px] text-slate">
+              <div className="mt-1 flex flex-wrap items-center gap-x-4">
+                <span className="text-[15px] text-slate">
                   {bp.nextAvailableDates}:
                 </span>
                 {suggestedDates.map((d) => (
@@ -981,228 +845,222 @@ export function StickyBookingModule({
                     key={d}
                     type="button"
                     onClick={() => setCustomDate(d)}
-                    className="inline-flex min-h-[44px] lg:min-h-0 items-center rounded-lg border border-sand bg-ivory px-3 py-2 lg:px-2 lg:py-0.5 tabular-nums text-xs lg:text-[13px] text-ink hover:border-petrol cursor-pointer"
+                    className="min-h-11 cursor-pointer text-[15px] font-bold underline decoration-terracotta decoration-2 underline-offset-4"
                   >
-                    {d}
+                    {formatDateLocalized(d, locale)}
                   </button>
                 ))}
               </div>
             )}
           </div>
-        ) : (
-          <p
-            className={cn(
-              "mt-1.5 inline-flex items-center gap-1.5 text-xs lg:text-[13px]",
-              effectiveAvailabilityStatus === "available"
-                ? "text-olive"
-                : "text-petrol",
+        )}
+        {isDemoSeasonFallback && activeOption.availability.seasonStart && (
+          <p className="mt-1 text-[13px] text-slate">
+            {copy.season}:{" "}
+            {formatDateLocalized(activeOption.availability.seasonStart, locale)}
+            {" – "}
+            {formatDateLocalized(
+              activeOption.availability.seasonEnd ?? "",
+              locale,
             )}
-          >
-            {effectiveAvailabilityStatus === "available" ? (
-              <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-            ) : (
-              <Clock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-            )}
-            <span>
-              <span
-                data-testid="booking-availability-status"
-                data-availability-status={effectiveAvailabilityStatus}
-                className="font-semibold"
-              >
-                {effectiveAvailabilityLabel}
-              </span>{" "}
-              <span className="text-slate">
-                · {formatDateLocalized(selectedDate, locale)}
-              </span>
-            </span>
           </p>
         )}
-      </div>
-
-      {/* 4. Departure Time Selector */}
-      <div>
-        <label
-          htmlFor="booking-time-select"
-          className="block tabular-nums text-[13px] font-medium text-petrol"
+        <div
+          data-testid="booking-time-select"
+          className="mt-4"
+          aria-label={copy.runs}
         >
-          {isPl ? "Godziny wyjazdu i powrotu" : "Departure Schedule"}
-        </label>
-        <div className="mt-1.5">
-          <select
-            id="booking-time-select"
-            data-testid="booking-time-select"
-            value={
-              selectedTimeSlot === activeOption.schedule.departureTime
-                ? selectedTimeSlot
-                : activeOption.schedule.departureTime
-            }
-            onChange={(event) => setCustomTimeSlot(event.target.value)}
-            className="w-full min-h-[44px] lg:min-h-0 rounded-lg border border-sand bg-ivory px-3 py-2.5 lg:py-2 tabular-nums text-base lg:text-xs text-ink focus:border-petrol focus:outline-none"
-          >
-            <option value={activeOption.schedule.departureTime}>
-              {activeOption.schedule.departureTime} → {returnTimeDisplay} (
-              {activeDurationLabel})
-            </option>
-          </select>
+          <p className="mb-2 flex justify-between gap-3 text-[15px] font-semibold tabular-nums">
+            <span>
+              {activeOption.schedule.departureTime} →{" "}
+              {activeOption.schedule.returnTime.slice(0, 5)}
+            </span>
+            <span className="text-right font-medium text-slate">
+              {activeDurationLabel}
+            </span>
+          </p>
+          <DayLine
+            departure={activeOption.schedule.departureTime}
+            back={activeOption.schedule.returnTime}
+            days={activeOption.schedule.durationDays}
+            locale={locale}
+            showTimes={false}
+          />
         </div>
       </div>
 
-      {/* 5. Travellers: Adults, Children + Child Ages (44x44 steppers on mobile) */}
-      <div className="space-y-3 rounded-lg border border-sand bg-ivory p-3.5 lg:p-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <div className="text-sm font-medium text-ink">{bp.adults}</div>
-            <div className="text-xs lg:text-[13px] text-slate">
-              {isPl
-                ? `${activeVariant.priceRule.childMaxAge + 1}+ lat`
-                : `Age ${activeVariant.priceRule.childMaxAge + 1}+`}
-            </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              data-testid="adults-decrement"
-              aria-label={
-                isPl ? "Zmniejsz liczbę dorosłych" : "Decrease adults"
-              }
-              onClick={() => handleAdultsChange(-1)}
-              disabled={adults <= 1}
-              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-lg border border-sand bg-limestone text-ink disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
-            >
-              <Minus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
-            </button>
-            <span
-              data-testid="adults-count"
-              className="w-7 text-center tabular-nums text-sm font-semibold text-ink"
-            >
-              {adults}
-            </span>
-            <button
-              type="button"
-              data-testid="adults-increment"
-              aria-label={isPl ? "Zwiększ liczbę dorosłych" : "Increase adults"}
-              onClick={() => handleAdultsChange(1)}
-              disabled={totalGuests >= maxParticipants}
-              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-lg border border-sand bg-limestone text-ink disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
-            >
-              <Plus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
-            </button>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 border-t border-sand/60 pt-3">
-          <div className="min-w-0">
-            <div className="text-sm font-medium text-ink">{bp.children}</div>
-            <div className="text-xs lg:text-[13px] text-slate">
-              {isPl
-                ? `Wiek 0–${activeVariant.priceRule.childMaxAge}`
-                : `Ages 0–${activeVariant.priceRule.childMaxAge}`}
-              {activeVariant.priceRule.freeUnderAge !== undefined
-                ? isPl
-                  ? ` · Gratis poniżej ${activeVariant.priceRule.freeUnderAge} lat`
-                  : ` · Free under ${activeVariant.priceRule.freeUnderAge}`
-                : ""}
-            </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              data-testid="children-decrement"
-              aria-label={isPl ? "Zmniejsz liczbę dzieci" : "Decrease children"}
-              onClick={() => handleChildrenChange(-1)}
-              disabled={children <= 0}
-              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-lg border border-sand bg-limestone text-ink disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
-            >
-              <Minus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
-            </button>
-            <span
-              data-testid="children-count"
-              className="w-7 text-center tabular-nums text-sm font-semibold text-ink"
-            >
-              {children}
-            </span>
-            <button
-              type="button"
-              data-testid="children-increment"
-              aria-label={isPl ? "Zwiększ liczbę dzieci" : "Increase children"}
-              onClick={() => handleChildrenChange(1)}
-              disabled={totalGuests >= maxParticipants}
-              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-lg border border-sand bg-limestone text-ink disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
-            >
-              <Plus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
-            </button>
-          </div>
-        </div>
-
-        {children > 0 && (
-          <div className="border-t border-sand/60 pt-3 space-y-2">
-            <p className="tabular-nums text-[13px] font-medium text-slate">
-              {isPl
-                ? "Wiek dzieci (do wyliczenia zniżek)"
-                : "Child Ages (for age-tier pricing)"}
-            </p>
-            <div className="grid grid-cols-2 gap-2.5">
-              {Array.from({ length: children }).map((_, idx) => (
-                <label key={idx} className="block text-xs text-slate">
-                  <span className="block mb-1">
-                    {isPl ? `Dziecko ${idx + 1}` : `Child ${idx + 1}`}
-                  </span>
-                  <select
-                    data-testid={`child-age-${idx}`}
-                    value={childAges[idx] ?? 8}
-                    onChange={(event) =>
-                      handleChildAgeChange(idx, Number(event.target.value))
-                    }
-                    className="w-full min-h-[44px] lg:min-h-0 rounded-lg border border-sand bg-limestone px-2.5 py-2 lg:px-2 lg:py-1 text-base lg:text-xs font-medium text-ink"
-                  >
-                    {Array.from(
-                      { length: activeVariant.priceRule.childMaxAge + 1 },
-                      (__, age) => (
-                        <option key={age} value={age}>
-                          {isPl
-                            ? `${age} ${pluralizePl(age, "rok", "lata", "lat")}`
-                            : `${age} yrs`}
-                        </option>
-                      ),
+      {/* Standard or VIP */}
+      <fieldset>
+        <legend className={labelClass}>{copy.option}</legend>
+        <div className="mt-2 grid gap-2">
+          {tiers.map((tier) => {
+            const vip = tier.tourType === "private";
+            return (
+              <button
+                key={tier.key}
+                type="button"
+                data-testid={tier.testId}
+                data-tour-type={tier.tourType}
+                aria-pressed={tier.selected}
+                onClick={tier.select}
+                className={cn(
+                  "grid cursor-pointer grid-cols-[1fr_auto] gap-x-4 gap-y-1 rounded-2xl border-2 p-4 text-left transition-colors",
+                  tier.selected
+                    ? vip
+                      ? "border-petrol bg-petrol text-ivory"
+                      : "border-ink bg-ivory"
+                    : "border-ink/15 hover:border-ink/50",
+                )}
+              >
+                <span className="text-lg font-extrabold leading-tight tracking-[-0.02em]">
+                  {tier.title}
+                </span>
+                <span className="text-right">
+                  <span
+                    className={cn(
+                      "block font-extrabold leading-tight tracking-[-0.03em]",
+                      tier.price ? "text-xl" : "text-[15px]",
                     )}
-                  </select>
-                </label>
-              ))}
-            </div>
+                  >
+                    {tier.price ?? onRequestLabel}
+                  </span>
+                  {tier.price && (
+                    <span className="block text-[13px] opacity-80">
+                      {messages.terminology.perPerson}
+                    </span>
+                  )}
+                </span>
+                {tier.selected && (
+                  <span className="col-span-2 text-[15px] leading-snug opacity-90">
+                    {vip ? vipTierDesc : standardTierDesc}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {transportNote && (
+          <p className="mt-2 text-[13px] text-slate">{transportNote}</p>
+        )}
+      </fieldset>
+
+      {/* Travellers */}
+      <fieldset>
+        <legend className={labelClass}>{copy.travellers}</legend>
+        {stepper(
+          "adults",
+          copy.adults,
+          fill(copy.agesFrom, { age: rule.childMaxAge + 1 }),
+          adults,
+          handleAdultsChange,
+          1,
+          isPl
+            ? ["Zmniejsz liczbę dorosłych", "Zwiększ liczbę dorosłych"]
+            : ["Decrease adults", "Increase adults"],
+        )}
+        {stepper(
+          "children",
+          copy.children,
+          `${fill(copy.agesTo, { age: rule.childMaxAge })}${
+            rule.freeUnderAge !== undefined
+              ? `, ${fill(copy.freeUnder, { age: rule.freeUnderAge })}`
+              : ""
+          }`,
+          children,
+          handleChildrenChange,
+          0,
+          isPl
+            ? ["Zmniejsz liczbę dzieci", "Zwiększ liczbę dzieci"]
+            : ["Decrease children", "Increase children"],
+        )}
+        {children > 0 && (
+          <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-3">
+            {Array.from({ length: children }, (_, idx) => (
+              <label key={idx} className={labelClass}>
+                {fill(copy.childAge, { n: idx + 1 })}
+                <select
+                  data-testid={`child-age-${idx}`}
+                  value={childAges[idx] ?? 8}
+                  onChange={(event) =>
+                    handleChildAgeChange(idx, Number(event.target.value))
+                  }
+                  className={cn(fieldClass, "cursor-pointer")}
+                >
+                  {Array.from({ length: rule.childMaxAge + 1 }, (_, age) => (
+                    <option key={age} value={age}>
+                      {age}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
           </div>
         )}
-
-        <p className="tabular-nums text-[13px] text-slate pt-0.5">
-          {isPl
-            ? `Limit miejsc (${activeExperienceTierLabel}): ${minParticipants}–${maxParticipants} osób`
-            : `Capacity (${activeExperienceTierLabel}): ${minParticipants}–${maxParticipants} guests`}
-        </p>
-
-        {!effectiveVipEnquiryMode && priceResult.capacityWarning && (
+        {!effectiveVipEnquiryMode && priceResult.capacityWarning ? (
           <p
             role="alert"
             data-testid="booking-capacity-warning"
-            className="rounded-lg border border-terracotta/40 bg-terracotta/10 px-2.5 py-1.5 text-xs font-medium text-accent"
+            className="mt-2 font-semibold text-accent"
           >
             {priceResult.capacityWarning}
           </p>
+        ) : (
+          totalGuests >= maxParticipants && (
+            <p className="mt-2 text-[15px] text-slate">
+              {fill(copy.capacity, {
+                min: minParticipants,
+                max: maxParticipants,
+              })}
+            </p>
+          )
         )}
-      </div>
+      </fieldset>
 
-      {/* 6. Hotel Name Input & Pickup Location Selector */}
-      <div className="space-y-3">
-        <div>
-          <label
-            htmlFor="booking-hotel-input"
-            className="block tabular-nums text-[13px] font-medium text-petrol"
-          >
-            {messages.checkout.hotelLabel}
-          </label>
-          <div className="relative mt-1.5">
-            <Building2
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate/80"
-              strokeWidth={1.75}
-            />
+      {tour.optionalExtras.length > 0 && (
+        <fieldset>
+          <legend className={labelClass}>{bp.optionalExtras}</legend>
+          <div className="mt-1 divide-y divide-ink/10">
+            {tour.optionalExtras.map((extra) => (
+              <label
+                key={extra.id}
+                className="flex cursor-pointer items-start gap-3 py-3"
+              >
+                <input
+                  type="checkbox"
+                  data-testid={`extra-checkbox-${extra.id}`}
+                  checked={selectedExtraIds.includes(extra.id)}
+                  onChange={() => toggleExtra(extra.id)}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-petrol"
+                />
+                <span className="min-w-0 flex-1 font-semibold leading-snug">
+                  {extra.title}
+                </span>
+                <span className="shrink-0 text-right font-bold">
+                  +{formatPrice(extra.price, extra.currency, { locale })}
+                  <span className="block text-[13px] font-normal text-slate">
+                    {extra.pricingBasis === "per-person"
+                      ? messages.terminology.perPerson
+                      : getPageCopy(locale).detail.perBooking}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {/* Everything that can wait */}
+      <details className="group border-y border-ink/15 [&[open]]:pb-5">
+        <summary
+          data-testid="booking-more-toggle"
+          className="flex min-h-12 cursor-pointer list-none items-center justify-between font-bold [&::-webkit-details-marker]:hidden"
+        >
+          {copy.more}
+          <Plus className="h-4 w-4 text-accent transition-transform group-open:rotate-45" />
+        </summary>
+        <div className="space-y-5 pt-2">
+          <label className={labelClass}>
+            {copy.hotel}
             <input
               id="booking-hotel-input"
               data-testid="booking-hotel-input"
@@ -1210,115 +1068,70 @@ export function StickyBookingModule({
               value={hotelName}
               onChange={(event) => setHotelName(event.target.value)}
               placeholder={messages.checkout.hotelPlaceholder}
-              className="w-full min-h-[44px] lg:min-h-0 rounded-lg border border-sand bg-ivory pl-9 pr-3 py-2.5 lg:py-2 text-base lg:text-sm text-ink placeholder:text-slate/60 focus:border-petrol focus:outline-none"
+              className={fieldClass}
             />
-          </div>
-        </div>
-
-        {pickupOptions.length > 0 && (
+          </label>
+          {pickupOptions.length > 0 && (
+            <label className={labelClass}>
+              {copy.pickup}
+              <select
+                id="booking-pickup-select"
+                data-testid="booking-pickup-select"
+                value={selectedPickupId}
+                onChange={(event) => setCustomPickupId(event.target.value)}
+                className={cn(fieldClass, "cursor-pointer")}
+              >
+                {pickupOptions.map((loc) => (
+                  <option key={loc.id} value={loc.id}>
+                    {loc.name} ({loc.pickupWindow})
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div>
-            <label
-              htmlFor="booking-pickup-select"
-              className="block tabular-nums text-[13px] font-medium text-petrol"
-            >
-              {isPl
-                ? `Strefa odbioru (${activeOption.cityName})`
-                : `Pickup Location (${activeOption.cityName})`}
+            <label htmlFor="booking-language-select" className={labelClass}>
+              {copy.language}
             </label>
             <select
-              id="booking-pickup-select"
-              data-testid="booking-pickup-select"
-              value={selectedPickupId}
-              onChange={(event) => setCustomPickupId(event.target.value)}
-              className="mt-1.5 w-full min-h-[44px] lg:min-h-0 rounded-lg border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-ink focus:border-petrol focus:outline-none"
+              id="booking-language-select"
+              data-testid="booking-language-select"
+              value={guidingLanguage}
+              onChange={(event) =>
+                setGuidingLanguage(event.target.value as GuideLanguage | "")
+              }
+              className={cn(fieldClass, "cursor-pointer")}
             >
-              {pickupOptions.map((loc) => (
-                <option key={loc.id} value={loc.id}>
-                  {loc.name} ({loc.pickupWindow})
+              <option value="">{copy.noPreference}</option>
+              {TEAM_LANGUAGES.map((code) => (
+                <option key={code} value={code}>
+                  {formatGuideLanguages([code], locale)}
                 </option>
               ))}
             </select>
+            <p className="mt-1.5 text-[13px] text-slate">{copy.languageNote}</p>
           </div>
-        )}
-      </div>
-
-      {/* 7. Optional Extras Checkboxes */}
-      {tour.optionalExtras.length > 0 && (
-        <div>
-          <span className="block tabular-nums text-[13px] font-medium text-petrol">
-            {bp.optionalExtras}
-          </span>
-          <div className="mt-1.5 space-y-2">
-            {tour.optionalExtras.map((extra) => {
-              const checked = selectedExtraIds.includes(extra.id);
-              return (
-                <label
-                  key={extra.id}
-                  className={cn(
-                    "flex min-h-[48px] items-start gap-3 rounded-lg border p-3 lg:p-2.5 text-xs transition-colors cursor-pointer",
-                    checked
-                      ? "border-petrol bg-petrol/5"
-                      : "border-sand bg-ivory hover:bg-limestone/60",
-                  )}
-                >
-                  <input
-                    type="checkbox"
-                    data-testid={`extra-checkbox-${extra.id}`}
-                    checked={checked}
-                    onChange={() => toggleExtra(extra.id)}
-                    className="mt-0.5 h-5 w-5 lg:h-4 lg:w-4 shrink-0 accent-terracotta rounded-lg"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold text-ink text-[13px] lg:text-xs">
-                        {extra.title}
-                      </span>
-                      <span className="tabular-nums font-semibold text-ink shrink-0">
-                        +{formatPrice(extra.price, extra.currency, { locale })}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs lg:text-[13px] text-slate leading-snug">
-                      {extra.description}
-                    </p>
-                    <span className="mt-1 inline-block rounded-lg border border-sand bg-limestone px-1.5 py-0.5 tabular-nums text-[13px] text-slate">
-                      {extra.pricingBasis === "per-person"
-                        ? messages.terminology.perPerson
-                        : isPl
-                          ? "za rezerwację"
-                          : "Per booking"}
-                    </span>
-                  </div>
-                </label>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* 8. Promotional Code / Discount Control */}
-      <div className="rounded-lg border border-sand bg-ivory p-3.5 lg:p-3 space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <label
-            htmlFor="booking-promo-input"
-            className="inline-flex items-center gap-1.5 tabular-nums text-[13px] font-medium text-petrol"
-          >
-            <Tag className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
-            <span>{promoMessages.label}</span>
+          <label className={labelClass}>
+            {copy.requests}
+            <textarea
+              data-testid="booking-requests-input"
+              rows={2}
+              maxLength={600}
+              value={specialRequests}
+              onChange={(event) => setSpecialRequests(event.target.value)}
+              placeholder={copy.requestsHint}
+              className={cn(fieldClass, "h-auto py-3")}
+            />
           </label>
-          {activeDiscount && (
-            <button
-              type="button"
-              data-testid="booking-promo-remove"
-              onClick={handleRemovePromo}
-              className="inline-flex items-center gap-1 tabular-nums text-[13px] font-semibold text-accent hover:text-ink cursor-pointer"
-            >
-              <X className="h-3 w-3" strokeWidth={2} />
-              <span>{promoMessages.removeBtn}</span>
-            </button>
-          )}
         </div>
+      </details>
 
-        <div className="flex items-stretch gap-2">
+      {/* Code */}
+      <div className="!mt-5">
+        <label htmlFor="booking-promo-input" className={labelClass}>
+          {copy.promo}
+        </label>
+        <div className="flex items-end gap-3">
           <input
             id="booking-promo-input"
             data-testid="booking-promo-input"
@@ -1336,531 +1149,327 @@ export function StickyBookingModule({
             }}
             placeholder={promoMessages.placeholder}
             aria-invalid={Boolean(displayedPromoError)}
-            className="min-w-0 flex-1 min-h-[44px] lg:min-h-[38px] rounded-lg border border-sand bg-ivory px-3 py-2 tabular-nums text-sm lg:text-xs text-ink placeholder:normal-case placeholder:tracking-normal placeholder:font-sans placeholder:text-slate/60 focus:border-petrol focus:outline-none"
+            className={fieldClass}
           />
           <Button
-            type="button"
-            variant="petrol"
+            variant="outline"
             size="sm"
             data-testid="booking-promo-apply"
             onClick={handleApplyPromo}
-            className="shrink-0 min-h-[44px] lg:min-h-[38px] px-3.5"
+            className="min-h-11 shrink-0 border-ink/25"
           >
             {promoMessages.applyBtn}
           </Button>
         </div>
-
         {activeDiscount && (
-          <div className="flex items-center justify-between gap-2 rounded-lg border border-olive/35 bg-olive/10 px-2.5 py-1.5 text-xs text-olive">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-              <span>
-                {promoMessages.appliedNote}:{" "}
-                <strong className="tabular-nums">{activeDiscount.code}</strong>
-              </span>
+          <p className="mt-2 flex items-center justify-between gap-3 text-[15px] font-semibold text-olive">
+            <span>
+              {promoMessages.appliedNote}: {activeDiscount.code}
             </span>
-            <span className="tabular-nums text-[13px] font-semibold">
-              {activeDiscount.label}
-            </span>
-          </div>
+            <button
+              type="button"
+              data-testid="booking-promo-remove"
+              onClick={handleRemovePromo}
+              className="min-h-11 cursor-pointer text-ink underline underline-offset-4"
+            >
+              {promoMessages.removeBtn}
+            </button>
+          </p>
         )}
-
         {displayedPromoError && (
           <p
             role="alert"
             data-testid="booking-promo-error"
-            className="flex items-start gap-1.5 text-xs text-accent leading-snug"
+            className="mt-2 text-[15px] font-semibold text-accent"
           >
-            <AlertCircle
-              className="mt-0.5 h-3.5 w-3.5 shrink-0"
-              strokeWidth={1.75}
-            />
-            <span>{displayedPromoError}</span>
+            {displayedPromoError}
           </p>
         )}
-
         {!activeDiscount && !displayedPromoError && (
-          <p className="text-[13px] text-slate leading-snug">
-            {promoMessages.hint}
-          </p>
+          <p className="mt-2 text-[13px] text-slate">{promoMessages.hint}</p>
         )}
       </div>
 
-      {/* 9. Itemized Price Breakdown */}
-      <div className="rounded-lg border border-sand bg-ivory p-3.5 space-y-2">
-        <div className="flex items-center justify-between gap-2 text-xs text-slate">
-          <span>{isPl ? "Wybrany format" : "Experience tier"}</span>
-          <span className="font-medium text-ink text-right">
-            {activeExperienceTierLabel}
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 text-xs text-slate">
-          <span>{isPl ? "Sposób wyceny" : "Pricing basis"}</span>
-          <span className="font-medium text-ink text-right">
-            {getPricingBasisLabel(effectiveBasis, locale)}
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 text-xs text-ink">
-          <span>
-            {effectiveBasis === "per-person"
-              ? isPl
-                ? `Cena bazowa (${formatAdultsCount(adults, "pl")}${
-                    children > 0
-                      ? `, ${formatChildrenCount(priceResult.chargeableChildren, "pl")}`
-                      : ""
-                  }${
-                    priceResult.freeChildren > 0
-                      ? `, ${priceResult.freeChildren} gratis`
-                      : ""
-                  })`
-                : `Base (${formatAdultsCount(adults, "en")}${
-                    children > 0
-                      ? `, ${priceResult.chargeableChildren} child`
-                      : ""
-                  }${
-                    priceResult.freeChildren > 0
-                      ? `, ${priceResult.freeChildren} free`
-                      : ""
-                  })`
-              : isPl
-                ? "Wycena programu VIP"
-                : "VIP itinerary quote"}
-          </span>
-          <span
-            data-testid="price-base-subtotal"
-            className="tabular-nums font-medium shrink-0"
-          >
-            {effectiveIsOnRequest ||
-            priceResult.baseTotal === null ||
-            priceResult.baseTotal <= 0
-              ? messages.terminology.priceOnRequest
-              : formatPrice(priceResult.baseTotal, priceResult.currency, {
-                  locale,
-                })}
-          </span>
-        </div>
-
-
-        {!effectiveVipEnquiryMode && priceResult.extrasTotal > 0 && (
-          <div className="flex items-center justify-between gap-2 text-xs text-ink">
-            <span>
-              {bp.optionalExtras} ({priceResult.extrasBreakdown.length})
-            </span>
-            <span
-              data-testid="price-extras-subtotal"
-              className="tabular-nums font-medium shrink-0"
-            >
-              {formatPrice(priceResult.extrasTotal, priceResult.currency, {
-                locale,
-              })}
-            </span>
-          </div>
-        )}
-
-        {activeDiscount && activeDiscount.amount > 0 && (
-          <div
-            data-testid="booking-discount-row"
-            className="flex items-center justify-between gap-2 text-xs font-medium text-olive"
-          >
-            <span>
-              {promoMessages.discountLabel} · {activeDiscount.label}
-            </span>
-            <span className="tabular-nums font-semibold shrink-0">
-              -
-              {formatPrice(activeDiscount.amount, priceResult.currency, {
-                showDecimals: activeDiscount.amount % 1 !== 0,
-                locale,
-              })}
-            </span>
-          </div>
-        )}
-
-        {/* Total row inside body on desktop only (mobile sheet puts it in sticky footer) */}
-        {!options.inMobileSheet && (
-          <div className="flex items-baseline justify-between gap-2 border-t border-sand pt-2.5">
-            <span className="text-sm font-semibold text-ink">
-              {bp.totalLabel}
-            </span>
-            <span
-              data-testid="booking-total-price"
-              className="font-display text-[1.28rem] text-ink text-right leading-none"
-            >
-              {effectiveIsOnRequest ||
-              priceResult.total === null ||
-              priceResult.total <= 0
-                ? messages.terminology.priceOnRequest
-                : formatPrice(priceResult.total, priceResult.currency, {
-                    showDecimals: priceResult.total % 1 !== 0,
-                    locale,
-                  })}
-            </span>
-          </div>
-        )}
-
-        {effectiveIsOnRequest ? (
-          <p className="text-xs lg:text-[13px] text-petrol leading-snug">
-            {bp.priceOnRequestNote}
-          </p>
-        ) : (
-          priceResult.deposit.amountDueNow !== null && (
-            <p className="text-xs lg:text-[13px] text-slate leading-snug">
-              {isPl ? (
+      {/* Price */}
+      <div className="border-t-2 border-ink pt-5">
+        <dl className="space-y-1.5">
+          {effectiveIsOnRequest ||
+          priceResult.adultUnitPrice === null ||
+          priceResult.adultSubtotal === null ||
+          priceResult.baseTotal === null ? (
+            priceRow(copy.quote, onRequestLabel, "price-base-subtotal")
+          ) : (
+            <>
+              {children > 0 ? (
                 <>
-                  Możliwość wpłaty zaliczki{" "}
-                  {activeVariant.priceRule.depositPercentage}% (
-                  <span className="tabular-nums text-ink">
-                    {formatPrice(
-                      priceResult.deposit.amountDueNow,
-                      priceResult.currency,
-                      { showDecimals: true, locale },
+                  {priceRow(
+                    `${copy.adults}, ${adults} × ${money(priceResult.adultUnitPrice)}`,
+                    money(priceResult.adultSubtotal),
+                    "price-adult-subtotal",
+                  )}
+                  {priceResult.chargeableChildren > 0 &&
+                    priceRow(
+                      `${copy.children}, ${priceResult.chargeableChildren} × ${money(priceResult.childUnitPrice ?? 0)}`,
+                      money(priceResult.childSubtotal ?? 0),
+                      "price-child-subtotal",
                     )}
-                  </span>{" "}
-                  teraz).
+                  {priceResult.freeChildren > 0 &&
+                    priceRow(
+                      `${copy.children}, ${priceResult.freeChildren}`,
+                      copy.free,
+                    )}
+                  <span data-testid="price-base-subtotal" className="sr-only">
+                    {money(priceResult.baseTotal)}
+                  </span>
                 </>
               ) : (
-                <>
-                  {activeVariant.priceRule.depositPercentage}% deposit option
-                  available at checkout (
-                  <span className="tabular-nums text-ink">
-                    {formatPrice(
-                      priceResult.deposit.amountDueNow,
-                      priceResult.currency,
-                      { showDecimals: true, locale },
-                    )}
-                  </span>{" "}
-                  due now).
-                </>
+                priceRow(
+                  `${copy.adults}, ${adults} × ${money(priceResult.adultUnitPrice)}`,
+                  money(priceResult.baseTotal),
+                  "price-base-subtotal",
+                )
               )}
-            </p>
-          )
+              {priceResult.extrasTotal > 0 &&
+                priceRow(
+                  bp.optionalExtras,
+                  money(priceResult.extrasTotal),
+                  "price-extras-subtotal",
+                )}
+              {activeDiscount && activeDiscount.amount > 0 && (
+                <div data-testid="booking-discount-row">
+                  {priceRow(
+                    activeDiscount.label,
+                    `−${money(activeDiscount.amount)}`,
+                    undefined,
+                    "text-olive",
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </dl>
+
+        {!inSheet && (
+          <>
+            <div className="mt-4 flex items-end justify-between gap-4">
+              <span className="text-lg font-bold">{bp.totalLabel}</span>
+              <span
+                data-testid="booking-total-price"
+                aria-live="polite"
+                className={cn(
+                  "text-right font-extrabold leading-none tracking-[-0.05em]",
+                  effectiveIsOnRequest ? "text-2xl" : "text-[2.6rem]",
+                )}
+              >
+                {totalLabel}
+              </span>
+            </div>
+            <Button
+              size="lg"
+              data-testid="booking-submit-btn"
+              disabled={!canSubmitBooking}
+              onClick={handleProceedToCheckout}
+              className="mt-5 w-full"
+            >
+              {primaryCtaLabel}
+            </Button>
+          </>
         )}
-      </div>
-
-      {/* 10. Primary CTA (Desktop sidebar only; mobile sheet has sticky footer CTA) */}
-      {!options.inMobileSheet && (
-        <Button
-          variant="primary"
-          size="lg"
-          data-testid="booking-submit-btn"
-          disabled={!canSubmitBooking}
-          onClick={handleProceedToCheckout}
-          className="w-full"
-        >
-          {primaryCtaLabel}
-        </Button>
-      )}
-
-      <div className="flex items-start gap-2 text-xs lg:text-[13px] text-slate leading-relaxed">
-        <ShieldCheck
-          className="mt-0.5 h-4 w-4 shrink-0 text-olive"
-          strokeWidth={1.75}
-        />
-        <span>{cancellationSummary}</span>
+        <p className="mt-4 text-[13px] leading-relaxed text-slate">
+          {effectiveIsOnRequest
+            ? `${bp.priceOnRequestNote} `
+            : priceResult.deposit.amountDueNow !== null &&
+              `${fill(copy.deposit, {
+                pct: rule.depositPercentage,
+                amount: formatPrice(
+                  priceResult.deposit.amountDueNow,
+                  priceResult.currency,
+                  { showDecimals: true, locale },
+                ),
+              })} `}
+          {cancellationSummary} {copy.demo}
+        </p>
       </div>
     </div>
   );
 
+  const vipField = (
+    label: string,
+    type: string,
+    value: string,
+    onChange: (value: string) => void,
+    required = true,
+  ) => (
+    <label className={labelClass}>
+      {label}
+      <input
+        type={type}
+        required={required}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={fieldClass}
+      />
+    </label>
+  );
+
   return (
     <>
-      {/* Desktop Sticky Configurator (>= 1024px) */}
       {isDesktop && (
         <aside
-          aria-label={
-            isPl
-              ? "Konfigurator rezerwacji wycieczki"
-              : "Excursion booking configurator"
-          }
+          id="book"
+          aria-label={copy.title}
           data-testid="desktop-booking-module"
-          className="lg:sticky lg:top-24 rounded-lg border border-sand border-t-2 border-t-petrol bg-limestone/85 p-5 sm:p-6"
+          className="scroll-mt-28 rounded-[1.75rem] bg-linen p-6 xl:p-8"
         >
-          {renderConfiguratorForm({ inMobileSheet: false })}
+          {renderConfiguratorForm(false)}
         </aside>
       )}
 
-      {/* Mobile / Tablet Persistent Bottom Bar (< 1024px) */}
       {!isDesktop && (
         <div
           data-testid="mobile-booking-bar"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-sand bg-ivory/96 backdrop-blur-sm px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(4,42,48,0.08)]"
+          className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-ivory px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden"
         >
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex items-baseline gap-1.5 flex-wrap">
-                {isHeaderOnRequest ? (
-                  <span className="font-display text-lg text-ink leading-tight">
-                    {messages.terminology.priceOnRequest}
-                  </span>
-                ) : (
-                  <>
-                    <span className="tabular-nums text-[13px] font-medium text-petrol">
-                      {messages.pricing.from}
-                    </span>
-                    <span className="font-display text-lg text-ink leading-tight">
-                      {formatPrice(
-                        activeUnitAmount,
-                        activeVariant.priceRule.currency,
-                        { locale },
-                      )}
-                    </span>
-                    <span className="text-xs text-slate">
-                      {getPricingBasisLabel(
-                        activeVariant.priceRule.basis,
-                        locale,
-                      )}
-                    </span>
-                  </>
+            <p className="min-w-0 leading-tight">
+              <span
+                className={cn(
+                  "font-extrabold tracking-[-0.04em]",
+                  isHeaderOnRequest ? "text-lg" : "text-2xl",
                 )}
-              </div>
-              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate truncate">
-                <MapPin
-                  className="h-3 w-3 shrink-0 text-petrol"
-                  strokeWidth={1.75}
-                />
-                <span className="truncate">
-                  {isPl
-                    ? `Z: ${activeOption.cityName}`
-                    : `From ${activeOption.cityName}`}{" "}
-                  · {effectiveAvailabilityLabel}
-                </span>
-              </div>
-            </div>
-
+              >
+                {isHeaderOnRequest || activeUnitAmount === null
+                  ? onRequestLabel
+                  : money(activeUnitAmount)}
+              </span>
+              <span className="block truncate text-[13px] text-slate">
+                {!isHeaderOnRequest && `${messages.terminology.perPerson}, `}
+                {activeOption.cityName}
+              </span>
+            </p>
             <Button
-              variant="primary"
-              size="md"
               data-testid="mobile-booking-open-btn"
               onClick={() => setIsMobileSheetOpen(true)}
-              className="shrink-0 min-h-[44px] px-4 text-xs sm:text-sm"
+              className="shrink-0"
             >
-              {effectiveIsOnRequest
-                ? isVipSelected
-                  ? bp.requestVipQuote
-                  : messages.common.requestQuote
-                : bp.checkAvailability}
+              {copy.configure}
             </Button>
           </div>
         </div>
       )}
 
-      {/* Accessible Mobile Bottom Sheet */}
       {!isDesktop && (
         <BottomSheet
           isOpen={isMobileSheetOpen}
           onClose={() => setIsMobileSheetOpen(false)}
           title={tour.title}
-          description={
-            isPl
-              ? `Skonfiguruj wyjazd z: ${activeOption.cityName}`
-              : `Configure departure from ${activeOption.cityName}`
-          }
-          closeLabel={
-            isPl
-              ? "Zamknij konfigurator rezerwacji"
-              : "Close booking configurator"
-          }
+          closeLabel={messages.common.close}
           dataTestId="mobile-booking-sheet"
-          className="bg-limestone"
+          className="bg-linen"
           footer={
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="tabular-nums text-[13px] font-medium text-petrol">
-                  {bp.totalLabel}
-                </div>
-                <div
+                <p
                   data-testid="booking-total-price"
-                  className="font-display text-xl text-ink leading-tight truncate"
+                  aria-live="polite"
+                  className={cn(
+                    "font-extrabold leading-tight tracking-[-0.04em]",
+                    effectiveIsOnRequest ? "text-lg" : "text-2xl",
+                  )}
                 >
-                  {effectiveIsOnRequest ||
-                  priceResult.total === null ||
-                  priceResult.total <= 0
-                    ? messages.terminology.priceOnRequest
-                    : formatPrice(priceResult.total, priceResult.currency, {
-                        showDecimals: priceResult.total % 1 !== 0,
-                        locale,
-                      })}
-                </div>
-                <div className="text-[13px] text-slate truncate">
-                  {adults}
-                  {isPl ? " dor." : "A"}
-                  {children > 0
-                    ? isPl
-                      ? ` + ${children} dz.`
-                      : ` + ${children}C`
-                    : ""}{" "}
-                  · {activeExperienceTierLabel}
-                  {activeDiscount ? ` · -${activeDiscount.percentage}%` : ""}
-                </div>
+                  {totalLabel}
+                </p>
+                <p className="truncate text-[13px] text-slate">
+                  {formatAdultsCount(adults, locale)}
+                  {children > 0 && `, ${formatChildrenCount(children, locale)}`}
+                </p>
               </div>
-
               <Button
-                variant="primary"
-                size="md"
                 data-testid="booking-submit-btn"
                 disabled={!canSubmitBooking}
                 onClick={handleProceedToCheckout}
-                className="shrink-0 min-h-[44px] px-4 sm:px-5"
+                className="shrink-0"
               >
                 {primaryCtaLabel}
               </Button>
             </div>
           }
         >
-          {renderConfiguratorForm({ inMobileSheet: true })}
+          {renderConfiguratorForm(true)}
         </BottomSheet>
       )}
 
-      {/* Dedicated VIP Experience Request Modal (for tours/cities without fixed VIP pricing) */}
+      {/* VIP enquiry, for departures without a fixed VIP price */}
       <Modal
         isOpen={isVipModalOpen}
         onClose={() => setIsVipModalOpen(false)}
         title={bp.requestVipQuote}
-        description={
-          isPl
-            ? `${tour.title} · Z: ${activeOption.cityName} · ${formatDateLocalized(selectedDate, "pl")}`
-            : `${tour.title} · From ${activeOption.cityName} · ${formatDateLocalized(selectedDate, "en")}`
-        }
+        description={`${tour.title}, ${activeOption.cityName}, ${formatDateLocalized(selectedDate, locale)}`}
         dataTestId="vip-request-modal"
         size="md"
       >
         {vipReceiptRef ? (
-          <div
-            data-testid="vip-request-confirmation"
-            className="space-y-4 rounded-lg border border-olive/40 bg-limestone/70 p-4"
-          >
-            <div className="flex items-start gap-2.5">
-              <Check className="mt-0.5 h-5 w-5 shrink-0 text-olive" strokeWidth={2} />
-              <div>
-                <h3 className="font-display text-lg text-ink">
-                  {isPl
-                    ? "Zapisano zapytanie o wycieczkę VIP (podgląd)"
-                    : "VIP Experience Request Recorded (Preview)"}
-                </h3>
-                <p className="mt-1 text-xs text-slate leading-relaxed">
-                  {isPl
-                    ? "Twoje zgłoszenie zostało zapisane lokalnie w tej przeglądarce z oznaczeniem Wycieczka VIP. Żadna płatność nie została pobrana."
-                    : "Your enquiry has been saved locally in this browser with VIP Experience selected. No payment has been charged."}
-                </p>
-              </div>
-            </div>
-            <div className="rounded-lg border border-sand bg-ivory px-3 py-2 text-xs">
-              <span className="text-slate">
-                {isPl ? "Numer zgłoszenia:" : "Reference:"}{" "}
-              </span>
-              <span className="tabular-nums font-semibold text-ink">
-                {vipReceiptRef}
-              </span>
-            </div>
+          <div data-testid="vip-request-confirmation">
+            <Check className="h-9 w-9 text-olive" strokeWidth={2.5} />
+            <h3 className="mt-3 text-2xl">
+              {isPl ? "Zapytanie VIP zapisane" : "VIP request saved"}
+            </h3>
+            <p className="mt-2 text-slate">
+              {isPl
+                ? "Zapisaliśmy je w tej przeglądarce. Nie pobraliśmy żadnej płatności."
+                : "It is saved in this browser. No payment has been taken."}
+            </p>
+            <p className="mt-4 text-lg">
+              {isPl ? "Numer" : "Reference"}:{" "}
+              <strong className="tabular-nums">{vipReceiptRef}</strong>
+            </p>
             <Button
-              type="button"
-              variant="primary"
               onClick={() => setIsVipModalOpen(false)}
-              className="w-full"
+              className="mt-6 w-full"
             >
               {messages.common.close}
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleVipEnquirySubmit} className="space-y-3.5">
-            <div className="rounded-lg border border-petrol/25 bg-limestone/60 px-3 py-2.5 text-xs text-ink/85 space-y-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">{activeExperienceTierLabel}</span>
-                <span className="tabular-nums text-petrol font-semibold">
-                  {messages.terminology.priceOnRequest}
-                </span>
-              </div>
-              <p className="text-slate">
-                {formatAdultsCount(adults, locale)}
-                {children > 0 ? `, ${formatChildrenCount(children, locale)}` : ""}{" "}
-                · {activeOption.cityName}
-              </p>
-            </div>
-
+          <form onSubmit={handleVipEnquirySubmit} className="space-y-5">
+            <p className="text-[15px] text-slate">
+              {formatAdultsCount(adults, locale)}
+              {children > 0 && `, ${formatChildrenCount(children, locale)}`},{" "}
+              {onRequestLabel.toLowerCase()}
+            </p>
             {vipFormError && (
-              <p
-                role="alert"
-                className="rounded-lg border border-terracotta/50 bg-terracotta/10 px-3 py-2 text-xs font-medium text-accent"
-              >
+              <p role="alert" className="font-semibold text-accent">
                 {vipFormError}
               </p>
             )}
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block text-xs font-medium text-ink">
-                <span className="block mb-1">{messages.checkout.firstName}</span>
-                <input
-                  type="text"
-                  required
-                  value={vipFirstName}
-                  onChange={(e) => setVipFirstName(e.target.value)}
-                  className="w-full min-h-[44px] rounded-lg border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
-                />
-              </label>
-              <label className="block text-xs font-medium text-ink">
-                <span className="block mb-1">{messages.checkout.lastName}</span>
-                <input
-                  type="text"
-                  required
-                  value={vipLastName}
-                  onChange={(e) => setVipLastName(e.target.value)}
-                  className="w-full min-h-[44px] rounded-lg border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
-                />
-              </label>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {vipField(
+                messages.checkout.firstName,
+                "text",
+                vipFirstName,
+                setVipFirstName,
+              )}
+              {vipField(
+                messages.checkout.lastName,
+                "text",
+                vipLastName,
+                setVipLastName,
+              )}
+              {vipField(messages.checkout.email, "email", vipEmail, setVipEmail)}
+              {vipField(messages.checkout.phone, "tel", vipPhone, setVipPhone)}
             </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block text-xs font-medium text-ink">
-                <span className="block mb-1">{messages.checkout.email}</span>
-                <input
-                  type="email"
-                  required
-                  value={vipEmail}
-                  onChange={(e) => setVipEmail(e.target.value)}
-                  className="w-full min-h-[44px] rounded-lg border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
-                />
-              </label>
-              <label className="block text-xs font-medium text-ink">
-                <span className="block mb-1">{messages.checkout.phone}</span>
-                <input
-                  type="tel"
-                  required
-                  value={vipPhone}
-                  onChange={(e) => setVipPhone(e.target.value)}
-                  className="w-full min-h-[44px] rounded-lg border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
-                />
-              </label>
-            </div>
-
-            <label className="block text-xs font-medium text-ink">
-              <span className="block mb-1">{messages.checkout.hotelLabel}</span>
-              <input
-                type="text"
-                value={vipHotel}
-                onChange={(e) => setVipHotel(e.target.value)}
-                placeholder={messages.checkout.hotelPlaceholder}
-                className="w-full min-h-[44px] rounded-lg border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
-              />
-            </label>
-
-            <label className="block text-xs font-medium text-ink">
-              <span className="block mb-1">
-                {messages.checkout.specialRequestsLabel}
-              </span>
+            {vipField(copy.hotel, "text", vipHotel, setVipHotel, false)}
+            <label className={labelClass}>
+              {copy.requests}
               <textarea
                 rows={3}
                 value={vipNotes}
-                onChange={(e) => setVipNotes(e.target.value)}
-                placeholder={
-                  isPl
-                    ? "Preferowana godzina odbioru, język obsługi lub dodatkowe oczekiwania"
-                    : "Preferred pickup time, guide language, or itinerary preferences"
-                }
-                className="w-full rounded-lg border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
+                onChange={(event) => setVipNotes(event.target.value)}
+                placeholder={copy.requestsHint}
+                className={cn(fieldClass, "h-auto py-3")}
               />
             </label>
-
-            <Button type="submit" variant="primary" size="lg" className="w-full">
+            <Button type="submit" size="lg" className="w-full">
               {bp.requestVipQuote}
             </Button>
           </form>

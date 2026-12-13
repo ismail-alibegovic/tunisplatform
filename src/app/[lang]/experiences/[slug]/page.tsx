@@ -283,7 +283,7 @@ export default async function ExperienceCategoryPage({
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {primaryTours.map((tour) => (
-              <TourCard key={tour.id} tour={tour} showVerification />
+              <TourCard key={tour.id} tour={tour} />
             ))}
           </div>
         </div>
@@ -306,7 +306,7 @@ export default async function ExperienceCategoryPage({
 
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {secondaryTours.map((tour) => (
-                <TourCard key={tour.id} tour={tour} showVerification />
+                <TourCard key={tour.id} tour={tour} />
               ))}
             </div>
           </div>

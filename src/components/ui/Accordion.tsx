@@ -40,7 +40,7 @@ export function Accordion({
   return (
     <div
       className={cn(
-        "divide-y divide-sand border-y border-sand bg-transparent",
+        "divide-y divide-sand border-b border-t-2 border-b-sand border-t-ink",
         className,
       )}
     >
@@ -58,7 +58,7 @@ export function Accordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(item.id)}
-                className="flex min-h-12 w-full items-center justify-between gap-4 py-4 px-1 text-left transition-colors hover:text-accent cursor-pointer"
+                className="flex min-h-12 w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-accent cursor-pointer"
               >
                 <span className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3.5">
                   {item.meta && (
@@ -66,7 +66,7 @@ export function Accordion({
                       {item.meta}
                     </span>
                   )}
-                  <span className="font-display text-[0.96rem] sm:text-[1.08rem] leading-snug text-ink">
+                  <span className="text-[17px] font-bold leading-snug tracking-[-0.02em] text-ink">
                     {item.title}
                   </span>
                 </span>
@@ -84,7 +84,7 @@ export function Accordion({
               role="region"
               aria-labelledby={triggerId}
               hidden={!isOpen}
-              className="pb-5 px-1 text-sm text-ink/85 leading-relaxed"
+              className="max-w-[40rem] pb-5 leading-relaxed text-slate"
             >
               {item.content}
             </div>

@@ -328,7 +328,7 @@ export const plMessages: Messages = {
     allDurations: "Dowolny czas",
     durationOptions: {
       short: "1–3 godziny",
-      halfDay: "Pół dnia (do 5,5 godz.)",
+      halfDay: "Pół dnia (do 6 godz.)",
       fullDay: "Cały dzień (6+ godz.)",
       multiDay: "Dwudniowa Sahara",
     },
@@ -656,7 +656,7 @@ export const plMessages: Messages = {
       invalidMinTotal:
         "Kod DAYMORE10 obowiązuje przy wartości zamówienia od 30 €.",
       invalidHotel5:
-        "Kod HOTEL5 dotyczy wyłącznie krótkich wycieczek półdniowych (do 5,5 godz.).",
+        "Kod HOTEL5 dotyczy wyłącznie krótkich wycieczek półdniowych (do 6 godz.).",
     },
     title: "Dokończ rezerwację podglądową",
     subtitle:

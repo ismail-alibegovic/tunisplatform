@@ -10,7 +10,6 @@ import {
 } from "react";
 import Image from "next/image";
 import {
-  Camera,
   ChevronLeft,
   ChevronRight,
   Expand,
@@ -161,8 +160,8 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
       aria-label={isPl ? "Zdjęcia z wycieczki" : "Excursion photography"}
     >
       {/* Mobile (<768px): Full-bleed swipeable scroll-snap carousel */}
-      <div className="md:hidden -mx-4 sm:-mx-6">
-        <div className="relative bg-limestone border-y border-sand">
+      <div className="-mx-[clamp(1.25rem,3.4vw,3rem)] md:hidden">
+        <div className="relative bg-linen">
           <div
             ref={carouselRef}
             onScroll={handleCarouselScroll}
@@ -190,7 +189,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                       ? `Otwórz zdjęcie ${idx + 1} z ${totalCount} na pełnym ekranie: ${img.alt}`
                       : `Open photo ${idx + 1} of ${totalCount} in fullscreen: ${img.alt}`
                   }
-                  className="relative block aspect-[4/3] sm:aspect-[3/2] w-full overflow-hidden text-left cursor-pointer"
+                  className="relative block aspect-[5/4] sm:aspect-[3/2] w-full overflow-hidden text-left cursor-pointer"
                 >
                   <Image
                     src={img.src}
@@ -201,7 +200,6 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                     sizes="100vw"
                     className="object-cover"
                   />
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-petrol-deep/65 to-transparent" />
                 </button>
               </div>
             ))}
@@ -211,7 +209,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
           <div
             aria-live="polite"
             data-testid="gallery-mobile-counter"
-            className="pointer-events-none absolute bottom-3 right-3 rounded-lg border border-ivory/25 bg-petrol-deep/85 px-2.5 py-1 tabular-nums text-xs font-medium text-ivory"
+            className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-petrol-deep px-3 py-1 tabular-nums text-sm font-semibold text-ivory"
           >
             {carouselIndex + 1} / {totalCount}
           </div>
@@ -226,7 +224,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 ? `Zobacz wszystkie zdjęcia (${totalCount}) na pełnym ekranie`
                 : `View all ${totalCount} photos in fullscreen`
             }
-            className="absolute bottom-2.5 left-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-ivory/35 bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-xs cursor-pointer"
+            className="absolute bottom-2.5 left-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-ivory px-4 text-sm font-bold text-ink"
           >
             <Expand className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
             <span>{isPl ? "Pełny ekran" : "Fullscreen"}</span>
@@ -234,8 +232,8 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
         </div>
 
         {/* Compact caption + dot progress row */}
-        <div className="px-4 sm:px-6 pt-2.5 flex items-center justify-between gap-3">
-          <p className="text-xs text-slate line-clamp-1 min-w-0">
+        <div className="flex items-center justify-between gap-3 px-[clamp(1.25rem,3.4vw,3rem)] pt-3">
+          <p className="min-w-0 text-[13px] leading-snug text-slate">
             {activeMobileImage?.caption ?? tourTitle}
           </p>
           {totalCount > 1 && (
@@ -272,117 +270,66 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
         </div>
       </div>
 
-      {/* Desktop (>=768px): Asymmetric Magazine Cover Collage */}
+      {/* Desktop: one wide photo, the rest beside it */}
       <div className="hidden md:block">
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
-          {/* Primary panoramic cover */}
-          <div
-            className={cn(
-              "relative overflow-hidden rounded-lg bg-limestone",
-              supportingImages.length > 0
-                ? "md:col-span-7 lg:col-span-7"
-                : "md:col-span-12",
-            )}
-          >
+        <div
+          className={cn(
+            "grid h-[clamp(24rem,42vw,39rem)] gap-3",
+            supportingImages.length > 2
+              ? "grid-cols-[1.9fr_1fr_0.8fr] grid-rows-2"
+              : supportingImages.length > 0
+                ? "grid-cols-[1.9fr_1fr] grid-rows-2"
+                : "grid-cols-1",
+          )}
+        >
+          {[primaryImage, ...supportingImages].map((img, idx) => (
             <button
+              key={img.id}
               type="button"
-              onClick={() => openAt(0)}
-              data-testid={isMdUp ? "gallery-primary-btn" : undefined}
+              onClick={() => openAt(idx)}
+              data-testid={
+                idx > 0
+                  ? `gallery-thumb-${idx}`
+                  : isMdUp
+                    ? "gallery-primary-btn"
+                    : undefined
+              }
               aria-label={
                 isPl
-                  ? `Otwórz galerię zdjęć: ${primaryImage.alt}`
-                  : `Open photo gallery: ${primaryImage.alt}`
+                  ? `Otwórz zdjęcie ${idx + 1}: ${img.alt}`
+                  : `Open photo ${idx + 1}: ${img.alt}`
               }
-              className="group relative block aspect-[16/10] h-full w-full overflow-hidden text-left cursor-pointer"
+              className={cn(
+                "group relative cursor-pointer overflow-hidden rounded-[1.25rem] bg-linen",
+                idx === 0 && "rounded-[1.75rem]",
+                (idx === 0 ||
+                  supportingImages.length === 1 ||
+                  (supportingImages.length === 3 && idx === 1)) &&
+                  "row-span-2",
+              )}
             >
               <Image
-                src={primaryImage.src}
-                alt={primaryImage.alt}
+                src={img.src}
+                alt={img.alt}
                 fill
-                priority
-                sizes="(max-width: 768px) 100vw, 58vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                priority={idx === 0}
+                sizes={idx === 0 ? "52vw" : "26vw"}
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
               />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-petrol-deep/55 to-transparent" />
-              <span className="pointer-events-none absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-lg border border-ivory/25 bg-ivory/95 px-3 py-1.5 tabular-nums text-[13px] font-medium text-ink">
-                <Expand className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
-                <span>{isPl ? "Powiększ zdjęcie" : "View full frame"}</span>
-              </span>
             </button>
-          </div>
-
-          {/* Asymmetric supporting collage */}
-          {supportingImages.length > 0 && (
-            <div className="grid grid-cols-2 gap-2.5 md:col-span-5 lg:col-span-5">
-              {supportingImages.map((img, idx) => {
-                const globalIdx = idx + 1;
-                const isLastVisible = idx === supportingImages.length - 1;
-                const spanFullCol =
-                  supportingImages.length === 1 ||
-                  (supportingImages.length === 3 && idx === 0);
-
-                return (
-                  <div
-                    key={img.id}
-                    className={cn(
-                      "relative overflow-hidden rounded-lg bg-limestone",
-                      spanFullCol && "col-span-2",
-                    )}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => openAt(globalIdx)}
-                      data-testid={`gallery-thumb-${globalIdx}`}
-                      aria-label={
-                        isPl
-                          ? `Zobacz zdjęcie ${globalIdx + 1}: ${img.alt}`
-                          : `View photo ${globalIdx + 1}: ${img.alt}`
-                      }
-                      className={cn(
-                        "group relative block h-full w-full overflow-hidden cursor-pointer",
-                        spanFullCol ? "aspect-[16/8]" : "aspect-[4/3]",
-                      )}
-                    >
-                      <Image
-                        src={img.src}
-                        alt={img.alt}
-                        fill
-                        loading="lazy"
-                        sizes={
-                          spanFullCol
-                            ? "(max-width: 768px) 100vw, 40vw"
-                            : "(max-width: 768px) 50vw, 20vw"
-                        }
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                      {isLastVisible && totalCount > 5 && (
-                        <span className="absolute inset-0 flex items-center justify-center bg-petrol-deep/65 tabular-nums text-xs font-medium text-ivory">
-                          +{totalCount - 5} {isPl ? "więcej" : "more"}
-                        </span>
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          ))}
         </div>
-
-        {/* Editorial caption & archive trigger */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-sand/60 pt-2.5">
-          <p className="text-xs text-slate max-w-2xl">
+        <div className="mt-3 flex items-baseline justify-between gap-6">
+          <p className="max-w-2xl text-sm text-slate">
             {primaryImage.caption ?? tourTitle}
           </p>
           <button
             type="button"
             onClick={() => openAt(0)}
             data-testid={isMdUp ? "gallery-view-all-btn" : undefined}
-            className="inline-flex items-center gap-2 tabular-nums text-[13px] font-medium text-petrol transition-colors hover:text-accent cursor-pointer"
+            className="min-h-11 shrink-0 cursor-pointer text-[15px] font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
           >
-            <Camera className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
-            <span>
-              {td.viewAllPhotos} ({totalCount})
-            </span>
+            {td.viewAllPhotos} ({totalCount})
           </button>
         </div>
       </div>
@@ -444,11 +391,11 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
             <div className="flex items-center gap-3 min-w-0">
               <span
                 data-testid="lightbox-counter"
-                className="shrink-0 rounded-lg border border-aqua/30 bg-petrol px-2.5 py-1 tabular-nums text-xs text-ivory"
+                className="shrink-0 rounded-full bg-petrol px-3 py-1 tabular-nums text-sm text-ivory"
               >
                 {activeIndex + 1} / {totalCount}
               </span>
-              <span className="truncate font-display text-base sm:text-lg text-ivory/95">
+              <span className="truncate font-bold text-ivory">
                 {tourTitle}
               </span>
             </div>
@@ -458,7 +405,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
               onClick={closeLightbox}
               data-testid="lightbox-close-btn"
               aria-label={td.closeLightbox}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-aqua/30 bg-petrol text-ivory transition-colors hover:bg-terracotta hover:border-terracotta cursor-pointer"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-aqua/40 text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
             >
               <X className="h-5 w-5" strokeWidth={1.75} />
             </button>
@@ -475,7 +422,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 onClick={showPrevious}
                 data-testid="lightbox-prev-btn"
                 aria-label={td.previousPhoto}
-                className="absolute left-2 sm:left-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-aqua/30 bg-petrol-deep/90 text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
+                className="absolute left-2 sm:left-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-aqua/40 bg-petrol-deep text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
               </button>
@@ -497,7 +444,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 onClick={showNext}
                 data-testid="lightbox-next-btn"
                 aria-label={td.nextPhoto}
-                className="absolute right-2 sm:right-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-aqua/30 bg-petrol-deep/90 text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
+                className="absolute right-2 sm:right-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-aqua/40 bg-petrol-deep text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
               </button>

@@ -241,13 +241,13 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await page.goto("/en/tours");
     await expect(
       page.getByTestId("season-filter-summer").first(),
-    ).toContainText("Summer Experiences");
+    ).toContainText("Summer");
     await expect(
       page.getByTestId("season-filter-off-season").first(),
-    ).toContainText("Autumn, Winter & Spring Experiences");
+    ).toContainText("Outside summer");
     await expect(
       page.getByTestId("season-filter-year-round").first(),
-    ).toContainText("Available All Year");
+    ).toContainText("All year");
     await page.getByTestId("season-filter-summer").first().click();
     await page.waitForURL(/\/en\/tours\?.*season=summer/);
     await expect(
@@ -257,13 +257,13 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await page.goto("/pl/tours");
     await expect(
       page.getByTestId("season-filter-summer").first(),
-    ).toContainText("Wycieczki letnie");
+    ).toContainText("Lato");
     await expect(
       page.getByTestId("season-filter-off-season").first(),
-    ).toContainText("Wycieczki jesienne, zimowe i wiosenne");
+    ).toContainText("Poza latem");
     await expect(
       page.getByTestId("season-filter-year-round").first(),
-    ).toContainText("Dostępne przez cały rok");
+    ).toContainText("Cały rok");
     await page.getByTestId("season-filter-summer").first().click();
     await page.waitForURL(/\/pl\/tours\?.*season=summer/);
     await expect(

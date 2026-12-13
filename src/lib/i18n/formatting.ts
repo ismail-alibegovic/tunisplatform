@@ -1,3 +1,4 @@
+import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
 import { type ActiveLocale, LOCALE_REGISTRY } from "@/config/locales";
 import type { DateValidationResult } from "@/lib/availability";
 import { parseIsoDate } from "@/lib/utils";
@@ -223,7 +224,7 @@ export function formatDurationBadge(
   if (tour.durationHours <= 3) {
     return locale === "pl" ? "1–3 godziny" : "1–3 Hours";
   }
-  if (tour.durationHours <= 5.5) {
+  if (tour.durationHours <= HALF_DAY_MAX_HOURS) {
     return locale === "pl" ? "Pół dnia" : "Half Day";
   }
   return locale === "pl" ? "Cały dzień" : "Full Day";

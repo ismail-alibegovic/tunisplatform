@@ -10,7 +10,7 @@ import {
   type ActiveLocale,
 } from "@/config/locales";
 import { getCategoryMeta } from "@/config/navigation";
-import { getMediaManifest } from "@/lib/data";
+import { getAttractions, getMediaManifest, getRoadRoutes } from "@/lib/data";
 import {
   getLocalizedCatalogService,
   getLocalizedMediaMap,
@@ -105,11 +105,13 @@ export default async function TourDetailPage({
     notFound();
   }
 
-  const [catalog, faqs, mediaMap, mediaManifest] = await Promise.all([
+  const [catalog, faqs, mediaMap, mediaManifest, roads, allAttractions] = await Promise.all([
     getLocalizedCatalogService(lang),
     getLocalizedTourFaqs(slug, lang),
     getLocalizedMediaMap(lang),
     getMediaManifest(),
+    getRoadRoutes(slug),
+    getAttractions(),
   ]);
 
   const tour = catalog.getTourBySlug(slug);
@@ -128,25 +130,31 @@ export default async function TourDetailPage({
     );
   }
 
-  // Build localized thumbnail map covering tour images + media manifest IDs used by checkpoints
+  const attractionIds = new Set(tour.checkpoints.map((cp) => cp.attractionId));
+  const attractions = allAttractions.filter(({ id }) => attractionIds.has(id));
+
+  // Only the photos this page can show: checkpoint and attraction covers.
+  const photoIds = new Set([
+    ...tour.checkpoints.map((cp) => cp.imageId),
+    ...attractions.map((attraction) => attraction.coverImageId),
+  ]);
   const checkpointImagesById: Record<string, CheckpointThumbnail> = {};
-  for (const img of tour.images) {
-    const localized = mediaMap[img.id];
-    checkpointImagesById[img.id] = {
-      src: img.src,
-      alt: localized?.alt || img.alt,
-      caption: localized?.caption || img.caption,
+  for (const asset of mediaManifest) {
+    if (!photoIds.has(asset.id)) continue;
+    const localized = mediaMap[asset.id];
+    checkpointImagesById[asset.id] = {
+      src: asset.path,
+      alt: localized?.alt || asset.alt,
+      caption: localized?.caption || asset.caption,
     };
   }
-  for (const asset of mediaManifest) {
-    if (!checkpointImagesById[asset.id]) {
-      const localized = mediaMap[asset.id];
-      checkpointImagesById[asset.id] = {
-        src: asset.path,
-        alt: localized?.alt || asset.alt,
-        caption: localized?.caption || asset.caption,
-      };
-    }
+  for (const img of tour.images) {
+    if (!photoIds.has(img.id)) continue;
+    checkpointImagesById[img.id] = {
+      src: img.src,
+      alt: mediaMap[img.id]?.alt || img.alt,
+      caption: mediaMap[img.id]?.caption || img.caption,
+    };
   }
 
   const startingPrice = getStartingPriceForTour(tour, undefined, lang);
@@ -220,6 +228,8 @@ export default async function TourDetailPage({
         pickupLocationsByCity={pickupLocationsByCity}
         faqs={faqs}
         checkpointImagesById={checkpointImagesById}
+        roads={roads}
+        attractions={attractions}
       />
     </>
   );

@@ -30,6 +30,7 @@
   --mobile-header-h: 3.5rem;
   --mobile-bar-h: 4.75rem;
   --type-display-hero: clamp(2.75rem, 6.6vw, 6.25rem);
+  --type-display-page: clamp(2.5rem, 5.9vw, 5.4rem);
   --type-display-section: clamp(2.1rem, 4.6vw, 4.25rem);
   --type-display-card: clamp(1.1rem, 0.6vw + 0.95rem, 1.35rem);
 }
@@ -137,6 +138,7 @@
 }
 
 .type-display-hero,
+.type-display-page,
 .type-display-section,
 .type-display-card {
   font-family: var(--font-sans);
@@ -146,6 +148,12 @@
 
 .type-display-hero {
   font-size: var(--type-display-hero);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.type-display-page {
+  font-size: var(--type-display-page);
   line-height: 0.98;
   letter-spacing: -0.05em;
 }

@@ -1,12 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Calendar, Clock, MapPin } from "lucide-react";
+import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
-import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import type { ActiveLocale } from "@/config/locales";
-import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type { AvailabilityStatus } from "@/lib/availability";
@@ -14,13 +12,10 @@ import {
   formatDurationBadge,
   formatPriceEur,
   formatSeasonLabel,
-  pluralizeEn,
-  pluralizePl,
 } from "@/lib/i18n/formatting";
-import type { Messages } from "@/lib/i18n/messages.en";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
-import type { DepartureHubSlug, PricingBasis, Tour } from "@/types/domain";
+import type { DepartureHubSlug, Tour } from "@/types/domain";
 
 export interface TourCardAvailabilityBadge {
   status: AvailabilityStatus;
@@ -29,395 +24,200 @@ export interface TourCardAvailabilityBadge {
 
 export interface TourCardProps {
   tour: Tour;
+  /** "editorial" is photo-led; "compact" is one row of a timetable. */
   variant?: "editorial" | "compact";
+  size?: "md" | "lg";
   preferredCitySlug?: DepartureHubSlug;
-  showVerification?: boolean;
   availabilityBadge?: TourCardAvailabilityBadge;
   priority?: boolean;
+  /** Frame of the photo, so a grid can vary its rhythm. */
+  photoClassName?: string;
   className?: string;
 }
 
-const SHORT_MONTHS_BY_LOCALE: Record<ActiveLocale, readonly string[]> = {
-  en: [
-    "",
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ],
-  pl: [
-    "",
-    "sty",
-    "lut",
-    "mar",
-    "kwi",
-    "maj",
-    "cze",
-    "lip",
-    "sie",
-    "wrz",
-    "paź",
-    "lis",
-    "gru",
-  ],
+const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
+  available: "text-olive",
+  "on-request": "text-petrol",
+  "to-be-confirmed": "text-petrol",
+  "out-of-season": "text-accent",
+  "sold-out": "text-accent",
+  "no-scheduled-departure": "text-accent",
 };
 
-const AVAILABILITY_BADGE_STYLES: Record<AvailabilityStatus, string> = {
-  available: "border-olive/35 bg-olive/10 text-olive",
-  "on-request": "border-petrol/35 bg-petrol/10 text-petrol",
-  "to-be-confirmed": "border-petrol/35 bg-petrol/10 text-petrol",
-  "out-of-season":
-    "border-terracotta/40 bg-terracotta/10 text-accent",
-  "no-scheduled-departure":
-    "border-terracotta/40 bg-terracotta/10 text-accent",
-  "sold-out": "border-terracotta/50 bg-terracotta/15 text-accent",
-};
-
-function getLocalizedPricingBasis(
-  basis: PricingBasis,
-  messages: Messages,
-): string {
-  switch (basis) {
-    case "per-person":
-      return messages.tourCard.perPerson;
-    case "on-request":
-      return messages.tourCard.priceOnRequest;
-  }
-}
-
-function formatSeasonalIndicator(
-  tour: Tour,
-  locale: ActiveLocale,
-  messages: Messages,
-): string {
-  const seasons = tour.availableSeasons ?? [];
-  const recommended = tour.recommendedSeasons ?? [];
-  const months = tour.operatingMonths ?? [];
-  const shortMonths = SHORT_MONTHS_BY_LOCALE[locale];
-
-  if (seasons.length > 0 && seasons.length < 4) {
-    const primarySeason = recommended.includes("summer")
-      ? formatSeasonLabel("summer", locale, true)
-      : formatSeasonLabel(seasons[0], locale, true);
-
-    if (months.length > 0 && months.length < 12) {
-      const sorted = [...months].sort((a, b) => a - b);
-      const start = shortMonths[sorted[0]];
-      const end = shortMonths[sorted[sorted.length - 1]];
-      if (start && end) {
-        return `${primarySeason} · ${start}–${end}`;
-      }
-    }
-    return recommended.includes("summer")
-      ? locale === "pl"
-        ? "Lato i ciepłe miesiące"
-        : "Summer & warm months"
-      : primarySeason;
-  }
-
-  if (
-    recommended.length > 0 &&
-    !recommended.includes("summer") &&
-    (recommended.includes("autumn") ||
-      recommended.includes("winter") ||
-      recommended.includes("spring"))
-  ) {
-    return locale === "pl"
-      ? `Cały rok · Najlepiej ${messages.tourCard.offSeasonBadge}`
-      : `Year-round · Best ${messages.tourCard.offSeasonBadge}`;
-  }
-
-  return messages.tourCard.allYearBadge;
-}
-
-function formatDepartureSummary(
-  tour: Tour,
-  activeCity: DepartureHubSlug,
-  locale: ActiveLocale,
-  messages: Messages,
-): { summary: string; departsFromActive: boolean } {
-  const departsFromActive = tour.departureCitySlugs.includes(activeCity);
-  const activeMeta = getDepartureHubMeta(activeCity, locale);
-  const prefix = messages.nav.fromPrefix;
-
-  if (departsFromActive && activeMeta) {
-    const otherCount = tour.departureCitySlugs.length - 1;
-    if (otherCount > 0) {
-      const cityWord =
-        locale === "pl"
-          ? pluralizePl(otherCount, "miasto", "miasta", "miast")
-          : pluralizeEn(otherCount, "city", "cities");
-      return {
-        summary: `${prefix} ${activeMeta.name} · +${otherCount} ${cityWord}`,
-        departsFromActive: true,
-      };
-    }
-    return {
-      summary: `${prefix} ${activeMeta.name}`,
-      departsFromActive: true,
-    };
-  }
-
-  const cityNames = tour.departureCitySlugs
-    .slice(0, 2)
-    .map((slug) => getDepartureHubMeta(slug, locale)?.name ?? slug);
-  const remaining = tour.departureCitySlugs.length - cityNames.length;
-  const summary =
-    remaining > 0
-      ? `${prefix} ${cityNames.join(", ")} +${remaining}`
-      : `${prefix} ${cityNames.join(", ")}`;
-
-  return { summary, departsFromActive: false };
+/** Only worth a word when the tour does not run all year. */
+function seasonNote(tour: Tour, locale: ActiveLocale): string | null {
+  const seasons = tour.availableSeasons;
+  if (seasons.length === 0 || seasons.length >= 4) return null;
+  return seasons.map((s) => formatSeasonLabel(s, locale, true)).join(", ");
 }
 
 export function TourCard({
   tour,
   variant = "editorial",
+  size = "md",
   preferredCitySlug,
-  showVerification = false,
   availabilityBadge,
   priority = false,
+  photoClassName,
   className,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
-  const activeCity =
+  const wantedCity =
     preferredCitySlug ?? (isHydrated ? preferredDepartureCity : "monastir");
+  const price = getStartingPriceForTour(tour, wantedCity, locale);
+  const option =
+    tour.departureOptions.find(
+      (o) => o.citySlug === wantedCity && o.isAvailable,
+    ) ??
+    tour.departureOptions.find((o) => o.citySlug === tour.primaryDepartureCity);
 
-  const coverImage =
-    tour.images.find((img) => img.isPrimary) ?? tour.images[0] ?? null;
-  const categoryMeta = getCategoryMeta(tour.category, locale);
-  const categoryLabel = categoryMeta?.shortName ?? tour.category;
-  const durationBadge = formatDurationBadge(tour, locale);
-  const seasonalLabel = formatSeasonalIndicator(tour, locale, messages);
-  const { summary: departureSummary } = formatDepartureSummary(
-    tour,
-    activeCity,
-    locale,
-    messages,
+  const cover = tour.images.find((i) => i.isPrimary) ?? tour.images[0];
+  const href = `/tours/${tour.slug}`;
+  const season = seasonNote(tour, locale);
+  const compact = variant === "compact";
+  const hasPrice = !price.isOnRequest && price.amount !== null;
+
+  const meta = (
+    <p className="text-[15px] text-slate">
+      <span data-testid="tour-card-duration" className="font-semibold text-ink">
+        {formatDurationBadge(tour, locale)}
+      </span>
+      {season && <span> · {season}</span>}
+      {tour.tourTypes.includes("private") && (
+        <span>
+          {" · "}
+          {tour.tourTypes.includes("group")
+            ? messages.tourCard.standardAndVip
+            : messages.tourCard.vipBadge}
+        </span>
+      )}
+    </p>
   );
-  const hasVipOption = tour.tourTypes.includes("private");
-  const vipAvailableLabel =
-    locale === "pl" ? "Dostępna opcja VIP" : "VIP available";
 
-  const startingPrice = getStartingPriceForTour(tour, activeCity, locale);
+  const priceBlock = (
+    <p className={cn("shrink-0", compact ? "lg:text-right" : "text-right")}>
+      <span
+        className={cn(
+          "block font-extrabold leading-none tracking-[-0.04em]",
+          hasPrice ? "text-[1.65rem]" : "text-lg",
+        )}
+      >
+        {hasPrice
+          ? formatPriceEur(price.amount, locale)
+          : messages.tourCard.priceOnRequest}
+      </span>
+      <span className="mt-1 block text-[13px] leading-snug text-slate">
+        {hasPrice && (
+          <>
+            {messages.tourCard.perPerson}
+            <br />
+            {price.priceScopeLabel}
+          </>
+        )}
+      </span>
+    </p>
+  );
 
-  const hasValidFixedPrice =
-    !startingPrice.isOnRequest &&
-    startingPrice.amount !== null &&
-    startingPrice.amount > 0;
+  const dayLine = option && (
+    <DayLine
+      departure={option.schedule.departureTime}
+      back={option.schedule.returnTime}
+      days={tour.durationDays}
+      locale={locale}
+    />
+  );
 
-  const tourHref = `/tours/${tour.slug}`;
+  const badge = availabilityBadge && (
+    <p
+      data-testid="tour-card-availability-badge"
+      className={cn(
+        "text-[13px] font-semibold",
+        AVAILABILITY_STYLES[availabilityBadge.status],
+      )}
+    >
+      {availabilityBadge.message}
+    </p>
+  );
 
-  if (variant === "compact") {
+  const photo = cover && (
+    <LocaleLink
+      href={href}
+      tabIndex={-1}
+      aria-hidden="true"
+      className="absolute inset-0"
+    >
+      <Image
+        src={cover.src}
+        alt=""
+        fill
+        priority={priority}
+        sizes={
+          compact
+            ? "200px"
+            : size === "lg"
+              ? "(max-width: 767px) 100vw, 58vw"
+              : "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 40vw"
+        }
+        className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]"
+      />
+    </LocaleLink>
+  );
+
+  if (compact) {
     return (
       <article
         className={cn(
-          "group relative flex h-full flex-col sm:flex-row gap-4 sm:gap-5 border-b border-sand/80 pb-5 sm:pb-6 transition-colors",
+          "group grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 border-b border-sand py-5 sm:grid-cols-[9rem_1fr_auto] sm:gap-x-6 lg:grid-cols-[10rem_minmax(0,1.3fr)_minmax(0,1fr)_8.5rem_auto] lg:items-center",
           className,
         )}
       >
-        <div className="relative aspect-[4/3] sm:aspect-[3/2] w-full sm:w-60 sm:shrink-0 overflow-hidden rounded-lg border border-sand/70 bg-linen">
-          <LocaleLink href={tourHref} className="block h-full w-full">
-            {coverImage ? (
-              <Image
-                src={coverImage.src}
-                alt={coverImage.alt}
-                fill
-                priority={priority}
-                loading={priority ? "eager" : "lazy"}
-                sizes="(max-width: 639px) 100vw, 240px"
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-linen tabular-nums text-[13px] text-slate">
-                {tour.destinationRegion}
-              </div>
-            )}
-          </LocaleLink>
-          <div className="absolute right-2 top-2 z-10 sm:hidden">
-            <SaveButton
-              slug={tour.slug}
-              itemType="tour"
-              itemTitle={tour.title}
-              variant="overlay"
-            />
-          </div>
+        <div
+          className={cn(
+            "relative aspect-square overflow-hidden rounded-xl bg-linen sm:aspect-[4/3]",
+            photoClassName,
+          )}
+        >
+          {photo}
         </div>
-
-        <div className="flex min-w-0 flex-1 flex-col justify-between">
-          <div className="min-w-0">
-            <div className="flex items-start justify-between gap-2 sm:gap-3">
-              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 tabular-nums text-[13px] text-slate">
-                <span className="text-petrol font-medium">{categoryLabel}</span>
-                <span aria-hidden="true" className="text-sand">
-                  ·
-                </span>
-                <span
-                  data-testid="tour-card-duration"
-                  className="inline-flex items-center gap-1 text-ink"
-                >
-                  <Clock
-                    className="h-3 w-3 shrink-0 text-accent"
-                    strokeWidth={1.75}
-                  />
-                  <span className="truncate">{durationBadge}</span>
-                </span>
-                <span aria-hidden="true" className="text-sand">
-                  ·
-                </span>
-                <span className="inline-flex min-w-0 items-center gap-1 truncate normal-case tracking-normal font-sans text-xs">
-                  <MapPin
-                    className="h-3 w-3 shrink-0 text-petrol"
-                    strokeWidth={1.75}
-                  />
-                  <span className="truncate">{departureSummary}</span>
-                </span>
-              </div>
-              <SaveButton
-                slug={tour.slug}
-                itemType="tour"
-                itemTitle={tour.title}
-                variant="outline"
-                className="hidden sm:inline-flex shrink-0"
-              />
-            </div>
-
-            <LocaleLink href={tourHref} className="mt-2 block">
-              <h3 className="line-clamp-2 font-display text-[1rem] sm:text-[1.16rem] leading-tight text-ink transition-colors group-hover:text-accent">
-                {tour.title}
-              </h3>
-            </LocaleLink>
-            <p className="hidden sm:line-clamp-2 sm:block mt-1.5 text-sm text-slate leading-relaxed">
-              {tour.subtitle || tour.summary}
-            </p>
-
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-              <span className="inline-flex items-center gap-1.5 text-slate">
-                <Calendar
-                  className="h-3 w-3 shrink-0 text-petrol"
-                  strokeWidth={1.75}
-                />
-                <span>{seasonalLabel}</span>
-              </span>
-              {hasVipOption && (
-                <span className="inline-flex items-center gap-1.5 font-medium text-petrol">
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-aqua ring-1 ring-petrol/40"
-                  />
-                  <span>{vipAvailableLabel}</span>
-                </span>
-              )}
-              {availabilityBadge && (
-                <span
-                  data-testid="tour-card-availability-badge"
-                  className={cn(
-                    "inline-flex items-center rounded-lg border px-1.5 py-0.5 text-[13px] sm:text-[13px] font-medium",
-                    AVAILABILITY_BADGE_STYLES[availabilityBadge.status],
-                  )}
-                >
-                  {availabilityBadge.message}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-3 sm:mt-4 flex flex-wrap items-end justify-between gap-2 sm:gap-3 border-t border-sand/70 pt-3">
-            <div className="min-w-0">
-              {hasValidFixedPrice ? (
-                <div>
-                  <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                    <span className="tabular-nums text-[13px] text-slate">
-                      {messages.tourCard.from}
-                    </span>
-                    <span className="font-display text-[1.08rem] sm:text-[1.2rem] text-ink leading-none">
-                      {formatPriceEur(startingPrice.amount, locale)}
-                    </span>
-                    <span className="text-[13px] sm:text-xs text-slate">
-                      {getLocalizedPricingBasis(startingPrice.basis, messages)}
-                    </span>
-                  </div>
-                  <p
-                    className={cn(
-                      "mt-0.5 text-[13px] sm:text-[13px]",
-                      startingPrice.matchesRequestedCity
-                        ? "text-slate"
-                        : "text-petrol font-medium",
-                    )}
-                  >
-                    {startingPrice.priceScopeLabel}
-                  </p>
-                </div>
-              ) : (
-                <span className="font-display text-lg text-ink">
-                  {messages.tourCard.priceOnRequest}
-                </span>
-              )}
-              {showVerification && (
-                <div className="mt-1.5 hidden sm:block">
-                  <VerificationBadge
-                    confirmationStatus={tour.confirmationStatus}
-                    status={tour.verificationStatus}
-                    compact
-                  />
-                </div>
-              )}
-            </div>
-
+        <div className="min-w-0">
+          <h3 className="text-xl leading-[1.1] lg:text-[1.4rem]">
             <LocaleLink
-              href={tourHref}
-              className="hidden sm:inline-flex items-center gap-1 tabular-nums text-[13px] font-medium text-petrol transition-colors hover:text-accent"
+              href={href}
+              className="transition-colors hover:text-accent"
             >
-              <span>{messages.tourCard.viewDetails}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              {tour.title}
             </LocaleLink>
-          </div>
+          </h3>
+          <div className="mt-1.5">{meta}</div>
+          {badge}
+        </div>
+        <div className="col-span-2 sm:col-span-1 sm:col-start-2 lg:col-start-auto">
+          {dayLine}
+        </div>
+        <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:flex-col sm:items-end lg:contents">
+          {priceBlock}
+          <SaveButton
+            slug={tour.slug}
+            itemType="tour"
+            itemTitle={tour.title}
+            variant="ghost"
+          />
         </div>
       </article>
     );
   }
 
   return (
-    <article
-      className={cn(
-        "group relative flex h-full flex-col bg-transparent",
-        className,
-      )}
-    >
-      {/* 1. Meridia Editorial Photography Frame */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-sand/70 bg-linen">
-        <LocaleLink href={tourHref} className="block h-full w-full">
-          {coverImage ? (
-            <Image
-              src={coverImage.src}
-              alt={coverImage.alt}
-              fill
-              priority={priority}
-              loading={priority ? "eager" : "lazy"}
-              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center bg-linen tabular-nums text-[13px] text-slate">
-              {tour.destinationRegion}
-            </div>
-          )}
-        </LocaleLink>
-        <div className="absolute left-3 bottom-3 pointer-events-none">
-          <span className="inline-flex items-center rounded-lg border border-sand/80 bg-ivory/95 px-2 py-0.5 tabular-nums text-[13px] font-medium text-ink">
-            {categoryLabel}
-          </span>
-        </div>
-        <div className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3 z-10">
+    <article className={cn("group flex flex-col", className)}>
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-[1.5rem] bg-linen",
+          photoClassName ?? "aspect-[4/3]",
+        )}
+      >
+        {photo}
+        <div className="absolute right-3 top-3 z-10">
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -426,130 +226,27 @@ export function TourCard({
           />
         </div>
       </div>
-
-      {/* 2. Metadata Eyebrow + 3. Instrument Serif Title + 4. Grounded Base Price */}
-      <div className="flex flex-1 flex-col justify-between pt-3.5 sm:pt-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums text-[13px] text-slate">
-            <span
-              data-testid="tour-card-duration"
-              className="inline-flex items-center gap-1 font-medium text-ink"
-            >
-              <Clock className="h-3 w-3 text-accent" strokeWidth={1.75} />
-              <span>{durationBadge}</span>
-            </span>
-            <span aria-hidden="true" className="text-sand">
-              ·
-            </span>
-            <span className="inline-flex min-w-0 items-center gap-1 font-sans text-xs normal-case tracking-normal text-slate">
-              <MapPin
-                className="h-3.5 w-3.5 text-petrol shrink-0"
-                strokeWidth={1.75}
-              />
-              <span className="truncate">{departureSummary}</span>
-            </span>
-          </div>
-
-          <LocaleLink href={tourHref} className="mt-2 block">
-            <h3 className="line-clamp-2 font-display text-[1.12rem] leading-tight text-ink transition-colors group-hover:text-accent">
-              {tour.title}
-            </h3>
-          </LocaleLink>
-
-          <p className="mt-2 line-clamp-2 text-sm text-slate leading-relaxed">
-            {tour.subtitle || tour.summary}
-          </p>
-
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-            <span className="inline-flex items-center gap-1.5 text-slate">
-              <Calendar
-                className="h-3.5 w-3.5 shrink-0 text-petrol"
-                strokeWidth={1.75}
-              />
-              <span>{seasonalLabel}</span>
-            </span>
-            {hasVipOption && (
-              <span className="inline-flex items-center gap-1.5 font-medium text-petrol">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-aqua ring-1 ring-petrol/40"
-                />
-                <span>{vipAvailableLabel}</span>
-              </span>
-            )}
-            {availabilityBadge && (
-              <span
-                data-testid="tour-card-availability-badge"
-                className={cn(
-                  "inline-flex items-center rounded-lg border px-2 py-0.5 text-[13px] font-medium",
-                  AVAILABILITY_BADGE_STYLES[availabilityBadge.status],
-                )}
-              >
-                {availabilityBadge.message}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-4 sm:mt-5 border-t border-sand/80 pt-3">
-          <div className="flex items-end justify-between gap-3">
-            <div className="min-w-0">
-              {hasValidFixedPrice ? (
-                <>
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="tabular-nums text-[13px] font-medium text-slate">
-                      {messages.tourCard.from}
-                    </span>
-                    <span className="font-display text-[1.16rem] text-ink leading-none">
-                      {formatPriceEur(startingPrice.amount, locale)}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate">
-                    {getLocalizedPricingBasis(startingPrice.basis, messages)}
-                    {" · "}
-                    <span
-                      className={
-                        startingPrice.matchesRequestedCity
-                          ? undefined
-                          : "text-petrol font-medium"
-                      }
-                    >
-                      {startingPrice.priceScopeLabel}
-                    </span>
-                  </p>
-                </>
-              ) : (
-                <>
-                  <span className="font-display text-[0.96rem] text-ink">
-                    {messages.tourCard.priceOnRequest}
-                  </span>
-                  <p className="mt-0.5 text-xs text-slate">
-                    {locale === "pl"
-                      ? "Indywidualna wycena organizatora"
-                      : "Tailored operator quote"}
-                  </p>
-                </>
-              )}
-            </div>
-
-            <LocaleLink
-              href={tourHref}
-              className="inline-flex min-h-11 md:min-h-0 shrink-0 items-center gap-1 px-1 tabular-nums text-[13px] font-medium text-petrol transition-colors hover:text-accent"
-            >
-              <span>{messages.tourCard.viewDetails}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </LocaleLink>
-          </div>
-
-          {showVerification && (
-            <div className="mt-3 pt-2.5 border-t border-sand/60">
-              <VerificationBadge
-                confirmationStatus={tour.confirmationStatus}
-                status={tour.verificationStatus}
-                compact
-              />
-            </div>
+      <div className="mt-5 flex flex-1 flex-col">
+        <h3
+          className={cn(
+            "max-w-[18em] leading-[1.06]",
+            size === "lg"
+              ? "text-[clamp(1.6rem,2.7vw,2.4rem)] leading-[1.04]"
+              : "text-[clamp(1.4rem,1.9vw,1.7rem)] leading-[1.08]",
           )}
+        >
+          <LocaleLink
+            href={href}
+            className="transition-colors hover:text-accent"
+          >
+            {tour.title}
+          </LocaleLink>
+        </h3>
+        <div className="mt-2">{meta}</div>
+        {badge}
+        <div className="mt-auto flex items-end gap-5 pt-4">
+          {dayLine}
+          {priceBlock}
         </div>
       </div>
     </article>

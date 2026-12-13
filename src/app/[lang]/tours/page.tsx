@@ -1,15 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, Globe } from "lucide-react";
 import { ExploreCatalogue } from "@/components/tours/ExploreCatalogue";
 import { parseInitialCatalogueFilters } from "@/components/tours/catalogueFilters";
-import { buttonVariants } from "@/components/ui/Button";
-import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { brandConfig } from "@/config/brand";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
-import { formatToursCount } from "@/lib/i18n/formatting";
+import { getPageCopy } from "@/lib/i18n/pages";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 
 export async function generateMetadata({
@@ -52,81 +50,25 @@ export default async function ToursPage({
     getLocalizedCatalogService(locale),
   ]);
 
-  const messages = getMessages(locale);
-  const tours = catalog.getAllTours();
-  const cities = catalog.getAllDepartureCities();
-  const initialFilters = parseInitialCatalogueFilters(resolvedParams);
-  const isPl = locale === "pl";
+  const copy = getPageCopy(locale).catalogue;
 
   return (
-    <div className="bg-ivory text-ink">
-      {/* Deep Petrol Editorial Catalogue Masthead */}
-      <section className="border-b border-aqua/20 bg-petrol py-10 text-ivory sm:py-14 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-aqua/30 bg-petrol-deep/75 px-3 py-1">
-                <Globe className="h-3.5 w-3.5 text-aqua" strokeWidth={1.6} />
-                <span className="tabular-nums text-[13px] text-aqua">
-                  {messages.country.tunisia} ·{" "}
-                  {formatToursCount(tours.length, locale)} ·{" "}
-                  {isPl ? "6 miast wyjazdu" : "6 Departure Cities"}
-                </span>
-              </div>
+    <>
+      <header className="page-shell pb-10 pt-10 sm:pb-14 sm:pt-16">
+        <h1 className="type-display-page max-w-5xl">
+          <SplitTitle parts={copy.title} />
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate sm:text-xl">
+          {copy.body}
+        </p>
+      </header>
 
-              <h1 className="mt-4 type-display-section text-ivory">
-                {messages.catalogue.title}
-              </h1>
-
-              <p className="mt-3 max-w-2xl text-sm sm:text-base text-ivory/85 leading-relaxed">
-                {messages.catalogue.subtitle}
-              </p>
-
-              <p className="mt-2.5 tabular-nums text-[13px] text-aqua/85">
-                {isPl
-                  ? "Przykładowa dostępność sezonowa — wymaga potwierdzenia przez lokalnego organizatora."
-                  : "Illustrative seasonal availability — subject to operator confirmation."}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2.5">
-              <LocaleLink
-                href="/sahara"
-                className={buttonVariants({
-                  variant: "primary",
-                  size: "sm",
-                  className: "min-h-[44px] sm:min-h-0",
-                })}
-              >
-                <span>{messages.catalogue.durationOptions.multiDay}</span>
-              </LocaleLink>
-              <LocaleLink
-                href="/build-your-trip"
-                className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-2 rounded-lg border border-aqua/40 px-4 py-2 text-xs font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
-              >
-                <span>{messages.nav.buildTrip}</span>
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </LocaleLink>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-slate sm:px-6 lg:px-8">
-            {isPl
-              ? "Ładowanie katalogu wycieczek..."
-              : "Loading excursion catalogue..."}
-          </div>
-        }
-      >
+      <Suspense fallback={<div className="min-h-screen" />}>
         <ExploreCatalogue
-          tours={tours}
-          cities={cities}
-          initialFilters={initialFilters}
+          tours={catalog.getAllTours()}
+          initialFilters={parseInitialCatalogueFilters(resolvedParams)}
         />
       </Suspense>
-    </div>
+    </>
   );
 }

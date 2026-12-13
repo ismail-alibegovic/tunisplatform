@@ -432,7 +432,7 @@ export default async function SaharaPage({
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {saharaTours.map((tour) => (
-              <TourCard key={tour.id} tour={tour} showVerification />
+              <TourCard key={tour.id} tour={tour} />
             ))}
           </div>
         </div>

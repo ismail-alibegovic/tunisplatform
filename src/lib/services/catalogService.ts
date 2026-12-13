@@ -1,3 +1,4 @@
+import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
 import {
   getActiveCountries,
   getAllCountries,
@@ -78,9 +79,9 @@ function matchesDurationBucket(
   if (!bucket || bucket === "all") return true;
   if (bucket === "multi-day") return tour.durationDays >= 2;
   if (bucket === "half-day") {
-    return tour.durationDays === 1 && tour.durationHours <= 5.5;
+    return tour.durationDays === 1 && tour.durationHours <= HALF_DAY_MAX_HOURS;
   }
-  return tour.durationDays === 1 && tour.durationHours > 5.5;
+  return tour.durationDays === 1 && tour.durationHours > HALF_DAY_MAX_HOURS;
 }
 
 export function filterAndSortTours(

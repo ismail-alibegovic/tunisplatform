@@ -1181,7 +1181,7 @@ export const enMessages: Messages = {
     allDurations: "Any duration",
     durationOptions: {
       short: "1–3 Hours",
-      halfDay: "Half Day (up to 5.5h)",
+      halfDay: "Half Day (up to 6h)",
       fullDay: "Full Day (6h+)",
       multiDay: "2-Day Sahara",
     },
@@ -1194,7 +1194,7 @@ export const enMessages: Messages = {
     anyPrice: "Any price",
     sortLabel: "Sort by",
     sortOptions: {
-      featured: "Featured priority",
+      featured: "Recommended",
       priceAsc: "Price: low to high",
       priceDesc: "Price: high to low",
       durationAsc: "Duration: shortest first",
@@ -1506,7 +1506,7 @@ export const enMessages: Messages = {
       invalidMinTotal:
         "DAYMORE10 applies to excursions with a subtotal of at least €30.",
       invalidHotel5:
-        "HOTEL5 is valid only on short or half-day hotel excursions (up to 5.5 hours).",
+        "HOTEL5 is valid only on short or half-day hotel excursions (up to 6 hours).",
     },
     title: "Complete Your Preview Booking",
     subtitle:

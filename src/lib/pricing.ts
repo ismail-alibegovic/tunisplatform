@@ -1,3 +1,4 @@
+import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
 import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import type {
@@ -31,7 +32,7 @@ export const PROMO_CODES: Record<string, PromoCodeRule> = {
     code: "HOTEL5",
     percentage: 5,
     maxDurationDays: 1,
-    maxDurationHours: 5.5,
+    maxDurationHours: HALF_DAY_MAX_HOURS,
   },
 };
 

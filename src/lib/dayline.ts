@@ -1,3 +1,6 @@
+/** Longest excursion still called half a day. */
+export const HALF_DAY_MAX_HOURS = 6;
+
 /** The day line runs from 6:00 to 22:00, the waking part of a hotel day. */
 export const DAY_START_MINUTES = 6 * 60;
 export const DAY_END_MINUTES = 22 * 60;
