@@ -10,13 +10,13 @@
         "editorialNote": "Dzień VIP na łodzi do Wysp Kuriat, wyceniany na zapytanie."
       },
       "tunis-medina-carthage-sidi-bou-said": {
-        "editorialNote": "Tunis, Kartagina i Sidi Bou Saïd w bardziej osobistym wydaniu."
+        "editorialNote": "Tunis, Kartagina i Sidi Bou Said w bardziej osobistym wydaniu."
       },
       "two-day-private-desert-camp-starlight": {
         "editorialNote": "Indywidualnie wyceniana dwudniowa wyprawa VIP autem 4x4 z noclegiem w kameralnym obozie pod gwiazdami."
       },
       "el-jem-kairouan-monastir-heritage": {
-        "editorialNote": "Pełnodniowy szlak UNESCO w El Jem, Kairuanie i Monastirze dostępny także w wariancie VIP."
+        "editorialNote": "Pełnodniowy szlak UNESCO w El Dżem, Kairuanie i Monastyrze dostępny także w wariancie VIP."
       }
     }
   },
@@ -28,7 +28,7 @@
     "durationBadge": "Krótkie wypady · 2–5 godzin",
     "items": {
       "monastir-ribat-medina-half-day": {
-        "editorialNote": "3,5 godziny w sercu Monastiru: Ribat, Mauzoleum Habiba Burgiby i spacer po medinie z powrotem na lunch."
+        "editorialNote": "3,5 godziny w sercu Monastyru: Ribat, Mauzoleum Habiba Burgiby i spacer po medynie z powrotem na lunch."
       },
       "mediterranean-catamaran-sailing": {
         "editorialNote": "Orzeźwiający 2,5-godzinny rejs katamaranem z kąpielą na otwartym morzu i wypatrywaniem delfinów."
@@ -46,10 +46,10 @@
         "editorialNote": "3,5-godzinny poranny rejs po spokojnej zatoce ze snorkelingiem i przyjaznym tempem dla dzieci."
       },
       "el-jem-roman-amphitheatre-half-day": {
-        "editorialNote": "5-godzinny poranny wyjazd do rzymskiego koloseum w El Jem i Muzeum Mozaik przed popołudniowym relaksem."
+        "editorialNote": "5-godzinny poranny wyjazd do rzymskiego koloseum w El Dżem i Muzeum Mozaik przed popołudniowym relaksem."
       },
       "mahdia-fatimid-medina-cape-africa": {
-        "editorialNote": "4 godziny w kameralnej medinie Mahdii, przy bramie Skifa El Kahla i latarni na Przylądku Afrykańskim."
+        "editorialNote": "4 godziny w kameralnej medynie Mahdii, przy bramie Skifa El Kahla i latarni na Przylądku Afrykańskim."
       },
       "sahel-pirate-boat-coastal-cruise": {
         "editorialNote": "4-godzinny rejs stylizowanym drewnianym statkiem wzdłuż wybrzeża Sahelu z kąpielą w morzu."
@@ -64,46 +64,64 @@
         "editorialNote": "3,5-godzinna sesja rodzinna na świeżym powietrzu z pokazem lokalnego rzemiosła w Sahelu."
       },
       "hammamet-medina-nabeul-korba-wetlands": {
-        "editorialNote": "5-godzinne przedpołudnie łączące kazbę w Hammamecie, ceramikę Nabeul i mokradła z flamingami w Korbie."
+        "editorialNote": "5-godzinne przedpołudnie łączące kazbę w Hammamecie, ceramikę Nabulu i mokradła z flamingami w Korbie."
+      },
+      "kairouan-half-day-discovery": {
+        "editorialNote": "Z powrotem na późny obiad."
+      },
+      "hammamet-nabeul-cap-bon": {
+        "editorialNote": "Stare miasto, widok na morze i ręcznie malowana ceramika."
       }
     }
   },
   "summer-in-tunisia": {
-    "title": "Lato w Tunezji",
-    "subtitle": "Turkusowe kotwicowiska na wyspach, rześkie rejsy pod żaglami, snorkeling w płytkich zatokach i poranne wypady stworzone na ciepłe śródziemnomorskie dni.",
-    "description": "Kolekcja ułożona wokół szczytu letniego sezonu nad morzem od czerwca do sierpnia — obejmująca przeprawy na Wyspy Kuriat, rejsy katamaranem, spokojne rodzinne rejsy przybrzeżne oraz poranne połowy przy najcieplejszej wodzie w roku.",
-    "idealFor": "Miłośników plaż, snorkelingu i rodzinnych rejsów latem",
+    "title": "Letnie wycieczki",
+    "subtitle": "Wykorzystaj lato w pełni.",
+    "description": "Dziewięć dni z kulturą i widokami: wczesny start, krótkie spacery i czas, by wrócić nad morze.",
+    "idealFor": "Plażowy urlop z miejscem na jeden lub dwa niezapomniane dni",
     "durationBadge": "Sezonowo · Czerwiec – Sierpień",
     "items": {
-      "kuriat-islands-sea-escape": {
-        "editorialNote": "Flagowy całodniowy rejs z portu Monastir Cap Marina na chronione laguny Wysp Kuriat."
+      "kairouan-half-day-discovery": {
+        "editorialNote": "Z powrotem na późny obiad."
       },
-      "mediterranean-catamaran-sailing": {
-        "editorialNote": "2,5-godzinny rejs katamaranem po Morzu Śródziemnym z postojem na kąpiel i szansą na obserwację delfinów."
+      "kairouan-monastir-day": {
+        "editorialNote": "Od cichych dziedzińców po twierdzę nad morzem."
       },
-      "family-pirate-ship-calm-water-snorkeling": {
-        "editorialNote": "Spokojny poranny rejs w płytkiej zatoce, idealnie dopasowany do rodzin z dziećmi."
+      "el-jem-monastir-day": {
+        "editorialNote": "Rzymska arena, a potem spokojne popołudnie przy marinie."
       },
-      "mahdia-traditional-fishing-cove-swim": {
-        "editorialNote": "Poranny połów przy rafie oraz kąpiel w osłoniętej śródziemnomorskiej zatoce."
+      "el-jem-kairouan-day": {
+        "editorialNote": "Dwa miejsca z Listy UNESCO na jednej krótkiej trasie."
       },
-      "private-mediterranean-yacht-charter": {
-        "editorialNote": "Całodniowy czarter jachtu VIP w cenie za całą grupę dla niespiesznego odkrywania wysp."
+      "hergla-zriba-el-oulia": {
+        "editorialNote": "Klify i pusta kamienna wioska z dala od tłumów."
+      },
+      "zriba-el-oulia-zaghouan": {
+        "editorialNote": "Górskie powietrze, gdy na plaży robi się za gorąco."
+      },
+      "hammamet-nabeul-cap-bon": {
+        "editorialNote": "Stare miasto, widok na morze i ręcznie malowana ceramika."
+      },
+      "tunis-medina-carthage-sidi-bou-said": {
+        "editorialNote": "Suki, ruiny nad morzem i biało-niebieska wioska."
+      },
+      "dougga-testour-heritage-day": {
+        "editorialNote": "Najlepiej zachowane rzymskie miasto w regionie."
       }
     }
   },
   "tunisia-beyond-summer": {
     "title": "Tunezja poza latem",
     "subtitle": "Przejrzyste niebo nad pustynią, rzymskie miasta bez upałów i tłumów, żywe mediny oraz zielone górskie szlaki jesienią, zimą i wiosną.",
-    "description": "Od września do maja łagodne śródziemnomorskie temperatury odsłaniają najpiękniejsze oblicze kulturowe i pustynne Tunezji — dzięki czemu Kairuan, El Jem, Kartagina, Dougga, wzgórza Zaghouan oraz dwudniowe trasy na Saharę zwiedza się z pełnym komfortem.",
+    "description": "Od września do maja łagodne śródziemnomorskie temperatury odsłaniają najpiękniejsze oblicze kulturowe i pustynne Tunezji — dzięki czemu Kairuan, El Dżem, Kartagina, Dugga, wzgórza Zaghouan oraz dwudniowe trasy na Saharę zwiedza się z pełnym komfortem.",
     "idealFor": "Podróżników poza szczytem sezonu, pasjonatów historii i pustyni",
     "durationBadge": "Sezonowo · Jesień, zima i wiosna",
     "items": {
       "el-jem-kairouan-monastir-heritage": {
-        "editorialNote": "Spacer po słonecznej arenie w El Jem i dziedzińcu Wielkiego Meczetu w Kairuanie w łagodnej temperaturze."
+        "editorialNote": "Spacer po słonecznej arenie w El Dżem i dziedzińcu Wielkiego Meczetu w Kairuanie w łagodnej temperaturze."
       },
       "tunis-medina-carthage-sidi-bou-said": {
-        "editorialNote": "Suki mediny w Tunisie, nadmorskie ruiny Kartaginy i kawiarnie Sidi Bou Saïd bez letniego tłoku."
+        "editorialNote": "Suki mediny w Tunisie, nadmorskie ruiny Kartaginy i kawiarnie Sidi Bou Said bez letniego tłoku."
       },
       "dougga-testour-heritage-day": {
         "editorialNote": "Zielone północne wzgórza wokół najlepiej zachowanego górskiego miasta rzymskiego w Tunezji."
@@ -127,7 +145,7 @@
     "durationBadge": "Pakiet · 2 dni / 1 noc",
     "items": {
       "two-day-sahara-express": {
-        "editorialNote": "Nasza flagowa wszechstronna trasa dwudniowa przez El Jem, Matmatę, Douz, Chott El Jerid i Chebikę."
+        "editorialNote": "Nasza flagowa wszechstronna trasa dwudniowa przez El Dżem, Matmatę, Douz, Chott El Jerid i Chebikę."
       },
       "two-day-ksar-ghilane-matmata": {
         "editorialNote": "Kąpiel w ciepłym źródle głębokopustynnej oazy oraz spichlerze regionu Tataouine dla miłośników wydm."
@@ -143,7 +161,7 @@
   "mediterranean-escapes": {
     "title": "Morskie rejsy i wyspy",
     "subtitle": "Chronione wyspy żółwi morskich, drewniane szkunery i spokojne godziny pod żaglami na Morzu Śródziemnym.",
-    "description": "Autorski wybór najczystszych akwenów i kotwicowisk w Tunezji — od mariny Cap Marina w Monastirze po rezerwat bliźniaczych Wysp Kuriat i tradycyjne łowiska u wybrzeży Mahdii.",
+    "description": "Autorski wybór najczystszych akwenów i kotwicowisk w Tunezji — od mariny Cap Marina w Monastyrze po rezerwat bliźniaczych Wysp Kuriat i tradycyjne łowiska u wybrzeży Mahdii.",
     "idealFor": "Miłośników morza, snorkelingu i słońca na pokładzie",
     "durationBadge": "Kolekcja · Pół dnia i cały dzień",
     "items": {
@@ -162,44 +180,53 @@
     }
   },
   "through-the-centuries": {
-    "title": "Śladami wielkich cywilizacji",
+    "title": "Kultura i historia",
     "subtitle": "Punickie porty, rzymskie amfiteatry, meczety Aghlabidów i fatymidzkie twierdze.",
-    "description": "Poznaj trzy tysiące lat północnoafrykańskiej architektury w kamieniu — od najbardziej znanych obiektów z listy UNESCO po spokojniejsze perły historii, takie jak Dougga, Testour czy Mahdia.",
+    "description": "Poznaj trzy tysiące lat północnoafrykańskiej architektury w kamieniu — od najbardziej znanych obiektów z listy UNESCO po spokojniejsze perły historii, takie jak Dugga, Testur czy Mahdia.",
     "idealFor": "Miłośników historii i niespiesznego zwiedzania",
     "durationBadge": "Kolekcja · Szlaki dziedzictwa",
     "items": {
       "el-jem-kairouan-monastir-heritage": {
-        "editorialNote": "Najważniejsza trylogia Sahelu łącząca Kairuan, El Jem oraz Monastir."
+        "editorialNote": "Najważniejsza trylogia Sahelu łącząca Kairuan, El Dżem oraz Monastyr."
       },
       "tunis-medina-carthage-sidi-bou-said": {
-        "editorialNote": "Stołeczna medina, ruiny Kartaginy, Sidi Bou Saïd oraz opcjonalnie mozaiki Muzeum Bardo."
+        "editorialNote": "Stołeczna medina, ruiny Kartaginy, Sidi Bou Said oraz opcjonalnie mozaiki Muzeum Bardo."
       },
       "dougga-testour-heritage-day": {
-        "editorialNote": "Położone na wzgórzach rzymskie miasto Dougga połączone z andaluzyjskim Testour."
+        "editorialNote": "Położone na wzgórzach rzymskie miasto Dugga połączone z andaluzyjskim Testurem."
       },
       "el-jem-roman-amphitheatre-half-day": {
-        "editorialNote": "Skupiona poranna wyprawa do koloseum w El Jem i Muzeum Mozaik w dawnej willi."
+        "editorialNote": "Skupiona poranna wyprawa do koloseum w El Dżem i Muzeum Mozaik w dawnej willi."
+      },
+      "el-jem-kairouan-day": {
+        "editorialNote": "Dwa miejsca z Listy UNESCO na jednej krótkiej trasie."
+      },
+      "kairouan-half-day-discovery": {
+        "editorialNote": "Z powrotem na późny obiad."
       }
     }
   },
   "authentic-tunisia": {
     "title": "Autentyczna Tunezja",
     "subtitle": "Czynne porty rybackie, chleb z glinianego pieca, tkalnie jedwabiu i górskie osady Amazighów.",
-    "description": "Zejdź ze szlaków sklepików z pamiątkami w stronę codziennego tunezyjskiego rzemiosła: pieców garncarskich w Nabeul, tkackich uliczek Mahdii, górskiego tarasu w Takrounie i ciepłego chleba tabouna w cieniu drzew oliwnych.",
+    "description": "Zejdź ze szlaków sklepików z pamiątkami w stronę codziennego tunezyjskiego rzemiosła: pieców garncarskich w Nabulu, tkackich uliczek Mahdii, górskiego tarasu w Takrounie i ciepłego chleba tabouna w cieniu drzew oliwnych.",
     "idealFor": "Poszukiwaczy lokalnej kultury i smaków regionu",
     "durationBadge": "Kolekcja · Lokalne rzemiosło",
     "items": {
       "mahdia-fatimid-medina-cape-africa": {
-        "editorialNote": "Dziedzictwo fatymidzkiego półwyspu i spokojne pracownie w biało-błękitnej medinie."
+        "editorialNote": "Dziedzictwo fatymidzkiego półwyspu i spokojne pracownie w biało-błękitnej medynie."
       },
       "cap-bon-punic-coast-nabeul-kelibia": {
-        "editorialNote": "Pracownie ceramiczne Nabeul, punickie wybrzeże Kerkouane i twierdza w Kelibii."
+        "editorialNote": "Pracownie ceramiczne w Nabulu, punickie wybrzeże Kerkouane i twierdza w Kelibii."
       },
       "zaghouan-zriba-el-oulia-mountain-hike": {
         "editorialNote": "Opuszczone berberyjskie osady grzbietowe i rzymskie źródła u stóp gór."
       },
       "camel-caravan-sunset-experience": {
         "editorialNote": "Popołudniowa karawana przez gaje oliwne połączona z degustacją ciepłego chleba tabouna."
+      },
+      "hergla-zriba-el-oulia": {
+        "editorialNote": "Klify i pusta kamienna wioska z dala od tłumów."
       }
     }
   },
@@ -246,38 +273,44 @@
     }
   },
   "best-of-monastir": {
-    "title": "Najlepsze z Monastiru",
-    "subtitle": "Cztery flagowe wyjazdy pokazujące, dlaczego Monastir jest najbogatszą bazą wypadową w Sahelu.",
-    "description": "Gotowy czteroczęściowy plan na urlop w Monastirze: odkryj Ribat pieszo, wypłyń wprost z portu Cap Marina na Wyspy Kuriat, pojedź w głąb lądu do El Jem i Kairuanu, a na finał wyrusz na dwudniową noc pod gwiazdami Sahary.",
-    "idealFor": "Gości zatrzymujących się w Monastirze i Skanes",
+    "title": "Najlepsze z Monastyru",
+    "subtitle": "Cztery flagowe wyjazdy pokazujące, dlaczego Monastyr jest najbogatszą bazą wypadową w Sahelu.",
+    "description": "Gotowy czteroczęściowy plan na urlop w Monastyrze: odkryj Ribat pieszo, wypłyń wprost z portu Cap Marina na Wyspy Kuriat, pojedź w głąb lądu do El Dżem i Kairuanu, a na finał wyrusz na dwudniową noc pod gwiazdami Sahary.",
+    "idealFor": "Gości zatrzymujących się w Monastyrze i Skanes",
     "durationBadge": "Pakiet · Plan 4 wycieczek",
     "items": {
       "monastir-ribat-medina-half-day": {
         "editorialNote": "Zacznij na miejscu od wieży Ribatu, mediny i Mauzoleum Habiba Burgiby."
       },
       "kuriat-islands-sea-escape": {
-        "editorialNote": "Wypłyń bezpośrednio z portu Monastir Cap Marina do rezerwatu żółwi na Wyspach Kuriat."
+        "editorialNote": "Wypłyń bezpośrednio z portu Monastyr Cap Marina do rezerwatu żółwi na Wyspach Kuriat."
       },
       "el-jem-kairouan-monastir-heritage": {
-        "editorialNote": "Całodniowa pętla dziedzictwa UNESCO obejmująca Kairuan oraz El Jem."
+        "editorialNote": "Całodniowa pętla dziedzictwa UNESCO obejmująca Kairuan oraz El Dżem."
       },
       "two-day-sahara-express": {
         "editorialNote": "Zwieńcz tydzień naszą flagową wyprawą 2 dni / 1 noc na Saharę."
+      },
+      "el-jem-monastir-day": {
+        "editorialNote": "Rzymska arena, a potem spokojne popołudnie przy marinie."
+      },
+      "kairouan-half-day-discovery": {
+        "editorialNote": "Z powrotem na późny obiad."
       }
     }
   },
   "tunisia-essentials": {
     "title": "Tunezja w pigułce",
     "subtitle": "Wyważony plan pierwszego pobytu łączący rzymskie kamienie, błękitno-białe klify, turkusowe wyspy i dwa dni na pustyni.",
-    "description": "Ułożony pod klasyczny tygodniowy wypoczynek na wybrzeżu zestaw czterech kluczowych krajobrazów Tunezji — bez przeładowanego grafiku, bez nocnych przejazdów autokarem i z wygodnym odbiorem z hoteli w Monastirze i Sahelu.",
+    "description": "Ułożony pod klasyczny tygodniowy wypoczynek na wybrzeżu zestaw czterech kluczowych krajobrazów Tunezji — bez przeładowanego grafiku, bez nocnych przejazdów autokarem i z wygodnym odbiorem z hoteli w Monastyrze i Sahelu.",
     "idealFor": "Odwiedzających Tunezję po raz pierwszy",
     "durationBadge": "Pakiet · 4 klasyczne etapy",
     "items": {
       "el-jem-kairouan-monastir-heritage": {
-        "editorialNote": "Esencja środkowej Tunezji: koloseum w El Jem i Wielki Meczet w Kairuanie."
+        "editorialNote": "Esencja środkowej Tunezji: koloseum w El Dżem i Wielki Meczet w Kairuanie."
       },
       "tunis-medina-carthage-sidi-bou-said": {
-        "editorialNote": "Stołeczne suki mediny, ruiny Kartaginy oraz klify Sidi Bou Saïd na północy."
+        "editorialNote": "Stołeczne suki mediny, ruiny Kartaginy oraz klify Sidi Bou Said na północy."
       },
       "kuriat-islands-sea-escape": {
         "editorialNote": "Odprężający dzień na morzu z pływaniem i snorkelingiem przy Wyspach Kuriat."
@@ -307,16 +340,22 @@
         "editorialNote": "2,5-godzinna przejażdżka konna ścieżkami sosnowymi i pustą plażą — rano lub przed zachodem słońca."
       },
       "monastir-ribat-medina-half-day": {
-        "editorialNote": "3,5 godziny z przewodnikiem: Ribat w Monastirze, Mauzoleum Habiba Burgiby i stara medina."
+        "editorialNote": "3,5 godziny z przewodnikiem: Ribat w Monastyrze, Mauzoleum Habiba Burgiby i stara medina."
       },
       "family-pirate-ship-calm-water-snorkeling": {
         "editorialNote": "3,5-godzinny poranny rejs po spokojnej zatoce ze snorkelingiem i sprzętem asekuracyjnym dla dzieci."
       },
       "mahdia-fatimid-medina-cape-africa": {
-        "editorialNote": "4-godzinny spacer przez nadmorską medinę Mahdii, bramę Skifa El Kahla i latarnię na Przylądku Afrykańskim."
+        "editorialNote": "4-godzinny spacer przez nadmorską medynę Mahdii, bramę Skifa El Kahla i latarnię na Przylądku Afrykańskim."
       },
       "el-jem-roman-amphitheatre-half-day": {
-        "editorialNote": "5-godzinny poranny wyjazd do rzymskiego amfiteatru w El Jem oraz Muzeum Mozaik."
+        "editorialNote": "5-godzinny poranny wyjazd do rzymskiego amfiteatru w El Dżem oraz Muzeum Mozaik."
+      },
+      "kairouan-half-day-discovery": {
+        "editorialNote": "Z powrotem na późny obiad."
+      },
+      "hammamet-nabeul-cap-bon": {
+        "editorialNote": "Stare miasto, widok na morze i ręcznie malowana ceramika."
       }
     }
   }

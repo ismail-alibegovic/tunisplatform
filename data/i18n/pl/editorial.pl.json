@@ -7,16 +7,16 @@
       "eyebrow": "Obiekty UNESCO i żywe mediny",
       "intro": "Odkrywaj punickie porty, rzymskie amfiteatry, meczety Aghlabidów oraz andaluzyjsko-berberyjskie miasteczka na wzgórzach — z licencjonowanymi lokalnymi przewodnikami i spokojnym czasem na zwiedzanie każdego zabytku.",
       "highlights": [
-        "Rzymski amfiteatr w El Jem oraz Muzeum Mozaik w dawnej willi",
+        "Rzymski amfiteatr w El Dżem oraz Muzeum Mozaik w dawnej willi",
         "Wielki Meczet w Kairuanie, medyny Tunisu, Susy i Mahdii",
-        "Kartagina, błękitno-białe Sidi Bou Saïd oraz kolekcja Muzeum Bardo",
-        "Górska Dougga, andaluzyjskie Testour i półwysep Cap Bon"
+        "Kartagina, błękitno-białe Sidi Bou Said oraz kolekcja Muzeum Bardo",
+        "Górska Dugga, andaluzyjski Testur i półwysep Cap Bon"
       ],
       "bestFor": "Pasjonatów historii, osób odwiedzających Tunezję po raz pierwszy i miłośników architektury",
       "pacingNote": "Wyjazdy półdniowe (3,5–5 godz.) oraz całodniowe (6–9,5 godz.)",
       "seasonalHighlight": "Wycieczki odbywają się przez cały rok; jesień, zima i wiosna zapewniają łagodną temperaturę idealną do zwiedzania stanowisk archeologicznych i medin.",
       "featuredCollectionTitle": "Śladami wielkich cywilizacji",
-      "heroAlt": "Monumentalna fasada III-wiecznego rzymskiego amfiteatru w El Jem w Tunezji"
+      "heroAlt": "Monumentalna fasada III-wiecznego rzymskiego amfiteatru w El Dżem w Tunezji"
     },
     "sahara-desert": {
       "title": "Sahara i pustynia",
@@ -41,7 +41,7 @@
       "shortTitle": "Wybrzeże",
       "tagline": "Wyspy Kuriat, katamarany i kameralne rejsy",
       "eyebrow": "Wody Sahelu i morskie wyprawy",
-      "intro": "Wypłyń z mariny w Monastirze, portu Port El Kantaoui lub przystani w Mahdii jachtem, katamaranem albo drewnianym statkiem.",
+      "intro": "Wypłyń z mariny w Monastyrze, portu Port El Kantaoui lub przystani w Mahdii jachtem, katamaranem albo drewnianym statkiem.",
       "highlights": [
         "Całodniowe rejsy na chronione Wyspy Kuriat — rezerwat żółwi morskich karetta",
         "Żegluga katamaranem z Port El Kantaoui z postojami na kąpiel i obserwacją delfinów",
@@ -52,7 +52,7 @@
       "pacingNote": "Od krótkich rejsów (2,5 godz.) po całodniowe wyprawy na wyspy (6,5–7,5 godz.)",
       "seasonalHighlight": "Główny sezon żeglarski trwa od późnej wiosny przez lato do wczesnej jesieni; realizacja rejsów zależy od spokojnego stanu morza.",
       "featuredCollectionTitle": "Lato w Tunezji",
-      "heroAlt": "Przejrzyste turkusowe płycizny i piaszczysty brzeg chronionych Wysp Kuriat u wybrzeży Monastiru"
+      "heroAlt": "Przejrzyste turkusowe płycizny i piaszczysty brzeg chronionych Wysp Kuriat u wybrzeży Monastyru"
     },
     "adventure-outdoor": {
       "title": "Przygoda i aktywny wypoczynek",
@@ -141,7 +141,7 @@
     },
     "transferNote": {
       "title": "Transfer VIP z lotniska i pomiędzy miastami",
-      "description": "Planujesz bezpośredni przejazd z lotniska Monastir (MIR), Enfidha-Hammamet (NBE) lub Tunis-Kartagina (TUN) do hotelu w Skanes, Susie, Port El Kantaoui, Mahdii albo Hammamecie? Wyślij zapytanie o Transfer VIP w planerze podróży.",
+      "description": "Planujesz bezpośredni przejazd z lotniska Monastyr (MIR), Enfidha-Hammamet (NBE) lub Tunis-Kartagina (TUN) do hotelu w Skanes, Susie, Port El Kantaoui, Mahdii albo Hammamecie? Wyślij zapytanie o Transfer VIP w planerze podróży.",
       "pricingLabel": "Cena na zapytanie",
       "ctaLabel": "Zamów Transfer VIP"
     },
@@ -255,7 +255,7 @@
       "subtitle": "Każda dwudniowa wyprawa podaje orientacyjną godzinę porannego wyjazdu oraz wieczornego powrotu drugiego dnia dla wybranego kurortu.",
       "logisticsNotes": [
         "Główny bagaż urlopowy może bezpiecznie pozostać w hotelu na wybrzeżu — na 2 dni na Saharę wystarczy lekki plecak podręczny.",
-        "Powrót do hoteli w Monastirze, Susie, Port El Kantaoui, Mahdii, Hammamecie i Tunisie następuje wieczorem 2. dnia.",
+        "Powrót do hoteli w Monastyrze, Susie, Port El Kantaoui, Mahdii, Hammamecie i Tunisie następuje wieczorem 2. dnia.",
         "Planer podróży automatycznie rezerwuje Dzień 1 i Dzień 2 przy dodaniu wyprawy na Saharę, zapobiegając kolizjom terminów."
       ],
       "customRequestNote": "Goście z miast bez stałej linii grupowej dla danej trasy mogą złożyć zapytanie o indywidualny wyjazd VIP samochodem 4x4 w Planerze podróży."
@@ -270,17 +270,17 @@
   },
   "about": {
     "badge": "O marce adaymore",
-    "regionBadge": "Korzenie w Monastirze i Sahelu",
+    "regionBadge": "Korzenie w Monastyrze i Sahelu",
     "heroTitle": "Zakorzenieni w tunezyjskim Sahelu. Stworzeni z myślą o jasnym wyborze.",
-    "heroSubtitle": "adaymore gromadzi jednodniowe wycieczki kulturowe, rejsy morskie, wypady rodzinne oraz dwudniowe wyprawy na Saharę w Tunezji — z główną bazą w Monastirze oraz pięcioma pozostałymi miastami wyjazdowymi.",
+    "heroSubtitle": "adaymore gromadzi jednodniowe wycieczki kulturowe, rejsy morskie, wypady rodzinne oraz dwudniowe wyprawy na Saharę w Tunezji — z główną bazą w Monastyrze oraz pięcioma pozostałymi miastami wyjazdowymi.",
     "previewNotice": "adaymore to nazwa tej platformy podglądowej, przygotowanej we współpracy z lokalnym tunezyjskim organizatorem wycieczek Zohajrem.",
     "demoDisclaimer": "Tryb podglądu: przykładowe rozkłady, dostępność sezonowa oraz ceny mają charakter poglądowy i podlegają potwierdzeniu przez lokalnego operatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie lokalnie w Twojej przeglądarce.",
     "storySection": {
-      "eyebrow": "Dlaczego najpierw Monastir",
+      "eyebrow": "Dlaczego najpierw Monastyr",
       "title": "Od nabrzeża Ribatu po wydmy Wielkiego Ergu",
       "paragraphs": [
-        "adaymore powstało wokół naturalnego położenia Monastiru na środkowym wybrzeżu Sahelu: VIII-wiecznej twierdzy portowej oddalonej o niecałą godzinę drogi od rzymskiego amfiteatru w El Jem i Wielkiego Meczetu w Kairuanie oraz bezpośredniej przystani dla rejsów na Wyspy Kuriat w cieplejszej części roku.",
-        "Z Monastiru oferta obejmuje pięć kolejnych miast wyjazdowych — Tunis, Hammamet, Mahdię, Susę (Sousse) oraz Port El Kantaoui — tak aby podróżni wypoczywający na północy lub wschodnim wybrzeżu Tunezji widzieli wyłącznie wycieczki faktycznie wyruszające z ich kurortu."
+        "adaymore powstało wokół naturalnego położenia Monastyru na środkowym wybrzeżu Sahelu: VIII-wiecznej twierdzy portowej oddalonej o niecałą godzinę drogi od rzymskiego amfiteatru w El Dżem i Wielkiego Meczetu w Kairuanie oraz bezpośredniej przystani dla rejsów na Wyspy Kuriat w cieplejszej części roku.",
+        "Z Monastyru oferta obejmuje pięć kolejnych miast wyjazdowych — Tunis, Hammamet, Mahdię, Susę (Sousse) oraz Port El Kantaoui — tak aby podróżni wypoczywający na północy lub wschodnim wybrzeżu Tunezji widzieli wyłącznie wycieczki faktycznie wyruszające z ich kurortu."
       ]
     },
     "howItWorksSection": {
@@ -289,7 +289,7 @@
       "principles": [
         {
           "title": "Sześć przejrzystych miast wyjazdowych",
-          "body": "Każda wycieczka jasno określa obsługiwane miasta wyjazdowe i lokalne strefy odbiorów hotelowych w Monastirze, Tunisie, Hammamecie, Mahdii, Susie i Port El Kantaoui — dzięki czemu od razu widzisz realistyczne okna godzinowe dla miejsca swojego pobytu."
+          "body": "Każda wycieczka jasno określa obsługiwane miasta wyjazdowe i lokalne strefy odbiorów hotelowych w Monastyrze, Tunisie, Hammamecie, Mahdii, Susie i Port El Kantaoui — dzięki czemu od razu widzisz realistyczne okna godzinowe dla miejsca swojego pobytu."
         },
         {
           "title": "Przemyślane wyprawy 1- i 2-dniowe",
@@ -301,7 +301,7 @@
         },
         {
           "title": "Lokalni przewodnicy i szyprowie z Tunezji",
-          "body": "Współpraca opiera się na zespołach lokalnych przewodników dziedzictwa, licencjonowanych kierowców oraz załóg jednostek pływających z Monastiru Cap Marina, Port El Kantaoui i sąsiednich miast wybrzeża."
+          "body": "Współpraca opiera się na zespołach lokalnych przewodników dziedzictwa, licencjonowanych kierowców oraz załóg jednostek pływających z Monastyru Cap Marina, Port El Kantaoui i sąsiednich miast wybrzeża."
         }
       ]
     },
@@ -335,7 +335,7 @@
           },
           {
             "question": "Dlaczego ceny mogą różnić się nieznacznie w zależności od miasta wyjazdowego?",
-            "answer": "Odległość przejazdu i opłaty autostradowe różnią się między sześcioma miastami wyjazdowymi. Przykładowo dojazd do El Jem z Mahdii lub Monastiru trwa poniżej godziny, natomiast wyjazd z Hammametu czy Tunisu wiąże się z dłuższym przejazdem autostradą A1. Wybór miasta wyjazdowego automatycznie dopasowuje cenę startową."
+            "answer": "Odległość przejazdu i opłaty autostradowe różnią się między sześcioma miastami wyjazdowymi. Przykładowo dojazd do El Dżem z Mahdii lub Monastyru trwa poniżej godziny, natomiast wyjazd z Hammametu czy Tunisu wiąże się z dłuższym przejazdem autostradą A1. Wybór miasta wyjazdowego automatycznie dopasowuje cenę startową."
           },
           {
             "question": "Czy w tej wersji podglądowej pobierane są prawdziwe płatności?",
@@ -350,7 +350,7 @@
         "items": [
           {
             "question": "Które wycieczki odbywają się jesienią, zimą i wiosną?",
-            "answer": "Wycieczki kulturowe (El Jem, Kairuan, Tunis, Kartagina, Dougga), wędrówki w rejonie Zaghouan, parki rodzinne oraz dwudniowe wyprawy na Saharę działają przez cały rok i są szczególnie wygodne przy łagodnych temperaturach od jesieni do wiosny."
+            "answer": "Wycieczki kulturowe (El Dżem, Kairuan, Tunis, Kartagina, Dugga), wędrówki w rejonie Zaghouan, parki rodzinne oraz dwudniowe wyprawy na Saharę działają przez cały rok i są szczególnie wygodne przy łagodnych temperaturach od jesieni do wiosny."
           },
           {
             "question": "Czy rejsy na Wyspy Kuriat i wyprawy morskie działają przez cały rok?",
@@ -365,7 +365,7 @@
         "items": [
           {
             "question": "Z których tunezyjskich miast wyruszają wycieczki?",
-            "answer": "Wycieczki zorganizowane są wokół sześciu miast wyjazdowych: Monastir (nasza główna baza w Sahelu wraz ze strefą Skanes i Cap Marina), Tunis, Hammamet (w tym Yasmine Hammamet), Mahdia, Susa (Sousse) oraz Port El Kantaoui."
+            "answer": "Wycieczki zorganizowane są wokół sześciu miast wyjazdowych: Monastyr (nasza główna baza w Sahelu wraz ze strefą Skanes i Cap Marina), Tunis, Hammamet (w tym Yasmine Hammamet), Mahdia, Sousse oraz Port El Kantaoui."
           },
           {
             "question": "Kiedy potwierdzana jest dokładna godzina odbioru spod hotelu?",
@@ -373,7 +373,7 @@
           },
           {
             "question": "Gdzie spotykają się goście mieszkający wewnątrz historycznej mediny?",
-            "answer": "Ponieważ wąskie uliczki historycznych medin w Monastirze, Susie, Tunisie i Mahdii są strefami pieszymi, odbiór następuje przy najbliższej dostępnej bramie miejskiej (np. Bab El Gharbi w Monastirze, Bab El Bhar w Tunisie lub Skifa El Kahla w Mahdii)."
+            "answer": "Ponieważ wąskie uliczki historycznych medin w Monastyrze, Susie, Tunisie i Mahdii są strefami pieszymi, odbiór następuje przy najbliższej dostępnej bramie miejskiej (np. Bab El Gharbi w Monastyrze, Bab El Bhar w Tunisie lub Skifa El Kahla w Mahdii)."
           }
         ]
       },
@@ -384,7 +384,7 @@
         "items": [
           {
             "question": "Dlaczego wyprawy na Saharę trwają 2 dni / 1 noc?",
-            "answer": "Z wybrzeża Sahelu i północy Tunezji przejazd do Matmaty, Douz czy Tozeur zajmuje około 4,5–6 godzin w jedną stronę. Rytm 2 dni / 1 noc pozwala spokojnie zobaczyć El Jem, domy troglodytów, wydmy o zachodzie słońca, Chott El Jerid i górskie oazy bez wyczerpującego powrotu tego samego dnia."
+            "answer": "Z wybrzeża Sahelu i północy Tunezji przejazd do Matmaty, Douz czy Tozeur zajmuje około 4,5–6 godzin w jedną stronę. Rytm 2 dni / 1 noc pozwala spokojnie zobaczyć El Dżem, domy troglodytów, wydmy o zachodzie słońca, Chott El Jerid i górskie oazy bez wyczerpującego powrotu tego samego dnia."
           },
           {
             "question": "Co warto spakować na nocleg w obozie na Saharze lub w hotelu na południu?",

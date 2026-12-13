@@ -15,9 +15,12 @@ import {
   isTourAvailableInSeason,
 } from "@/lib/availability";
 import {
+  getAttractions,
   getDestinationDossiers,
   getExtendedCollections,
+  getGuides,
   getMediaManifest,
+  getRoadRoutes,
   getTourFaqs,
 } from "@/lib/data";
 import { getStartingPriceForTour } from "@/lib/pricing";
@@ -49,7 +52,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (27 tours), destinations.json (6 cities), and collections.json (13 collections)", async () => {
+  it("validates excursions.json (34 tours), destinations.json (6 cities), and collections.json (13 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -60,12 +63,12 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(27);
+    expect(tours).toHaveLength(34);
     expect(destinations).toHaveLength(6);
     expect(collections).toHaveLength(13);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(27);
+    expect(dataset.tours).toHaveLength(34);
     expect(dataset.departureCities).toHaveLength(6);
     expect(dataset.collections).toHaveLength(13);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
@@ -91,7 +94,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(27);
+    expect(slugs.size).toBe(34);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -207,7 +210,7 @@ describe("catalogue data integrity & schema conformance", () => {
     }
   });
 
-  it("verifies every tour has 4-6 distinct local .webp images that exist on disk and match media-manifest.json", async () => {
+  it("verifies every tour has 4-8 distinct local .webp images that exist on disk and match media-manifest.json", async () => {
     const [catalog, manifest, dossiers] = await Promise.all([
       getServerCatalogService(),
       getMediaManifest(),
@@ -224,7 +227,7 @@ describe("catalogue data integrity & schema conformance", () => {
 
     for (const tour of catalog.getAllTours()) {
       expect(tour.images.length).toBeGreaterThanOrEqual(4);
-      expect(tour.images.length).toBeLessThanOrEqual(6);
+      expect(tour.images.length).toBeLessThanOrEqual(8);
 
       const uniqueIds = new Set(tour.images.map((img) => img.id));
       expect(uniqueIds.size).toBe(tour.images.length);
@@ -416,7 +419,7 @@ describe("catalogue data integrity & schema conformance", () => {
       (c) => c.slug === "summer-in-tunisia",
     )!;
     expect(summerCol.seasonFocus).toEqual(["summer"]);
-    expect(summerCol.filteredToursHref).toBe("/tours?season=summer");
+    expect(summerCol.filteredToursHref).toBe("/summer");
 
     const beyondSummerCol = extendedCollections.find(
       (c) => c.slug === "tunisia-beyond-summer",
@@ -459,7 +462,7 @@ describe("catalogue data integrity & schema conformance", () => {
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
     expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(6);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(27);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(34);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
       "ADM-2026-MON01",
@@ -535,5 +538,73 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(
       migrateStoredBookings([stale, { ...stale, id: "mine" }, null]),
     ).toEqual([seed]);
+  });
+
+  it("offers all nine summer excursions with both tiers on every departure", async () => {
+    const catalog = await getServerCatalogService();
+    const summer = (await getExtendedCollections()).find(
+      (c) => c.slug === "summer-in-tunisia",
+    )!;
+    expect(summer.items).toHaveLength(9);
+    for (const { tourSlug } of summer.items) {
+      const tour = catalog.getTourBySlug(tourSlug)!;
+      expect(tour, tourSlug).toBeDefined();
+      expect(tour.images.length).toBeGreaterThanOrEqual(5);
+      for (const option of tour.departureOptions) {
+        expect(
+          option.variants.map((v) => v.tourType).sort(),
+          `${tourSlug} / ${option.citySlug}`,
+        ).toEqual(["group", "private"]);
+      }
+    }
+  });
+
+  it("links attractions, images and checkpoints without dangling ids", async () => {
+    const [attractions, manifest, catalog] = await Promise.all([
+      getAttractions(),
+      getMediaManifest(),
+      getServerCatalogService(),
+    ]);
+    const ids = new Set(attractions.map((a) => a.id));
+    const media = new Set(manifest.map((m) => m.id));
+    expect(ids.size).toBe(attractions.length);
+    for (const a of attractions) {
+      for (const image of [a.coverImageId, ...a.imageIds]) {
+        expect(media.has(image), `${a.id}: ${image}`).toBe(true);
+      }
+    }
+    for (const tour of catalog.getAllTours()) {
+      const checkpoints = new Set(tour.checkpoints.map((c) => c.id));
+      for (const c of tour.checkpoints) {
+        if (c.attractionId) expect(ids.has(c.attractionId)).toBe(true);
+      }
+      for (const option of tour.departureOptions) {
+        if (!option.checkpointOrder) continue;
+        expect(new Set(option.checkpointOrder)).toEqual(checkpoints);
+      }
+    }
+  });
+
+  it("stores road routes with one leg between each pair of stops", async () => {
+    const catalog = await getServerCatalogService();
+    for (const tour of catalog.getAllTours()) {
+      const routes = await getRoadRoutes(tour.slug);
+      for (const [city, route] of Object.entries(routes)) {
+        expect(route!.legs.length, `${tour.slug} / ${city}`).toBe(
+          tour.checkpoints.length - 1,
+        );
+      }
+    }
+    expect(await getRoadRoutes("kuriat-islands-sea-escape")).toEqual({});
+  });
+
+  it("describes both guides as supplied, with no invented surname or photo", async () => {
+    const guides = await getGuides();
+    expect(guides.map((g) => [g.name, g.languages])).toEqual([
+      ["Maher Sghair", ["pl", "de", "en", "fr"]],
+      ["Zouhaier", ["bs", "sr", "en", "fr"]],
+    ]);
+    expect(guides.every((g) => g.photoImageId === null)).toBe(true);
+    expect(guides.every((g) => g.tourSlugs.length === 0)).toBe(true);
   });
 });

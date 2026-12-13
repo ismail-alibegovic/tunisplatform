@@ -218,6 +218,10 @@ export const TourDepartureOptionSchema = z.object({
   pickupLocationIds: z.array(z.string()).default([]),
   variants: z.array(TourVariantSchema).min(1),
   transferNote: z.string().optional(),
+  /** Stop order for this city when it differs from the tour default. */
+  checkpointOrder: z.array(z.string()).optional(),
+  /** Local times per checkpoint id, worked out from real drive times. */
+  checkpointTimes: z.record(z.string(), z.string()).optional(),
 });
 export type TourDepartureOption = z.infer<typeof TourDepartureOptionSchema>;
 
@@ -234,6 +238,7 @@ export const TourCheckpointSchema = z.object({
   imageId: z.string().optional(),
   summary: z.string().min(1),
   expandableNotes: z.string().optional(),
+  attractionId: z.string().optional(),
 });
 export type TourCheckpoint = z.infer<typeof TourCheckpointSchema>;
 
@@ -298,6 +303,99 @@ export const TourSchema = z.object({
   sourceUrls: z.array(z.string()).default([]),
 });
 export type Tour = z.infer<typeof TourSchema>;
+
+export const VISITOR_REQUIREMENTS = [
+  "modest-dress",
+  "worship-times",
+  "ticketed",
+  "uneven-ground",
+  "steps",
+  "sun",
+  "swim",
+] as const;
+export type VisitorRequirement = (typeof VISITOR_REQUIREMENTS)[number];
+
+const LocalizedPlaceSchema = z.object({
+  name: z.string().min(1),
+  description: z.string().min(1),
+});
+
+/** One record per place, reused by excursions, maps and the trip builder. */
+export const AttractionSchema = z.object({
+  id: z.string().min(1),
+  countrySlug: z.string().min(1),
+  region: z.string().min(1),
+  category: z.enum([
+    "religious-site",
+    "monument",
+    "old-town",
+    "archaeology",
+    "museum",
+    "fortress",
+    "village",
+    "craft-town",
+    "viewpoint",
+    "marina",
+    "nature",
+    "desert",
+  ]),
+  coordinates: z.tuple([z.number(), z.number()]),
+  visitMinutes: z.number().int().positive(),
+  coverImageId: z.string().min(1),
+  imageIds: z.array(z.string()).default([]),
+  requirements: z.array(z.enum(VISITOR_REQUIREMENTS)).default([]),
+  accessibility: z.enum(["good", "partial", "limited"]),
+  openingNote: z.string().optional(),
+  en: LocalizedPlaceSchema,
+  pl: LocalizedPlaceSchema,
+  sourceUrls: z.array(z.string()).min(1),
+  verificationStatus: VerificationStatusSchema,
+});
+export type Attraction = z.infer<typeof AttractionSchema>;
+
+export const GUIDE_LANGUAGES = [
+  "en",
+  "pl",
+  "fr",
+  "de",
+  "it",
+  "bs",
+  "sr",
+] as const;
+export const GuideLanguageSchema = z.enum(GUIDE_LANGUAGES);
+export type GuideLanguage = z.infer<typeof GuideLanguageSchema>;
+
+const LocalizedGuideSchema = z.object({
+  role: z.string().min(1),
+  bio: z.string().min(1),
+});
+
+export const GuideSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  countrySlug: z.string().min(1),
+  order: z.number().int(),
+  available: z.boolean(),
+  /** Null until the guide supplies an approved photo. Never generated. */
+  photoImageId: z.string().nullable(),
+  yearsOfExperience: z.number().int().positive(),
+  languages: z.array(GuideLanguageSchema).min(1),
+  specialties: z.array(z.string()).default([]),
+  regions: z.array(z.string()).default([]),
+  tourSlugs: z.array(z.string()).default([]),
+  en: LocalizedGuideSchema,
+  pl: LocalizedGuideSchema,
+});
+export type Guide = z.infer<typeof GuideSchema>;
+
+/** Road geometry per departure city, precomputed by scripts/build-routes.mjs. */
+export const RoadRouteSchema = z.object({
+  key: z.string(),
+  geometry: z.string().min(1),
+  km: z.number().positive(),
+  legs: z.array(z.object({ km: z.number(), minutes: z.number() })),
+});
+export type RoadRoute = z.infer<typeof RoadRouteSchema>;
 
 export const CollectionItemSchema = z.object({
   tourSlug: z.string().min(1),
@@ -490,6 +588,8 @@ export const BookingSchema = z.object({
   payment: PaymentSchema,
   status: BookingStatusSchema,
   specialRequests: z.string().optional(),
+  childAges: z.array(z.number().int().min(0).max(17)).optional(),
+  guidingLanguage: GuideLanguageSchema.optional(),
   locale: ActiveLocaleSchema.optional(),
   experienceTierLabel: z.string().optional(),
   createdAt: z.string().min(1),
@@ -508,6 +608,7 @@ export const CheckoutDraftSchema = z.object({
   children: z.number().int().min(0).default(0),
   infants: z.number().int().min(0).default(0),
   childAges: z.array(z.number().int().min(0).max(17)).default([]),
+  guidingLanguage: GuideLanguageSchema.optional(),
   selectedExtraIds: z.array(z.string()).default([]),
   pickupLocationId: z.string().optional(),
   pickupHotel: z.string().default(""),

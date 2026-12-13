@@ -96,3 +96,41 @@ All visual assets in `public/images/` are locally stored, watermark-free photogr
 | `activity-tunisian-mint-tea` | `public/images/activities/activity-tunisian-mint-tea.webp` | activities | Tunisian Mint Tea with Pine Nuts | 1200x1021 | 201.8 KB | Henning Leweke | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Th%C3%A9_aux_pignons_de_Tunisie,_10_mars_2008.jpg) | Verified WebP |
 | `activity-desert-camp-stars` | `public/images/activities/activity-desert-camp-stars.webp` | activities | Sahara Desert Camp | 1440x960 | 163.3 KB | cattan2011 | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Berber_camp,_Erg_Chebbi,_Sahara_Desert,_Morocco.jpg) | Verified WebP |
 | `activity-olive-groves` | `public/images/activities/activity-olive-groves.webp` | activities | Tunisian Olive Groves | 1440x960 | 244.1 KB | Skander zarrad | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oliveraie_-_Dahar.jpg) | Verified WebP |
+## Photos added for the redesign
+
+All from Wikimedia Commons. Licences allow reuse with attribution; the gallery shows the credit. Share-alike terms apply to edited versions. Files were resized and converted to WebP, nothing else.
+
+| Image | Author | Licence | Source |
+|---|---|---|---|
+| Zriba El Oulia (`zriba-mosque-ochre`) | Cheima fezzani | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Masjed_Zriba_Olia_6.jpg) |
+| Zriba El Oulia (`zriba-mosque-interior`) | Cheima fezzani | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Masjed_Zriba_Olia_3.jpg) |
+| Zriba El Oulia (`zriba-ruined-lane`) | Aliyazidi | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Zriba_Olia,_Mosque.jpg) |
+| Zriba El Oulia (`zriba-village-above`) | KarimJerbi | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Zriba_Olia_village_from_an_adjacent_mountain.jpg) |
+| Zriba El Oulia (`zriba-evening-lane`) | Brahim Guedich | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:ZRIBA-2019_by_brahim_Guedich-0003.jpg) |
+| Zriba El Oulia (`zriba-rock-tree`) | Bechir Ouali | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Zriba_el_Alia.jpg) |
+| Djebel Zaghouan (`zaghouan-mountain`) | Smailtn | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Climb_Jbal_Zaghouan.jpg) |
+| Djebel Zaghouan (`zaghouan-massif`) | Nono vlf | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Djebel_Zaghouan_vu_de_Zriba.jpg) |
+| Zaghouan countryside (`zaghouan-spring-fields`) | Smailtn | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Paysage_de_Zaghouan_au_Printemps.jpg) |
+| Temple of the Waters (`zaghouan-temple-nymphaeum`) | Citizen59 | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:TempleEauxZaghouan.jpg) |
+| Hergla (`hergla-cliff-path`) | EzzDahmed | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hergla_tunisia-1.jpg) |
+| Hergla (`hergla-harbour`) | Habib M'henni | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hergla,_Tunisia,_ZVE06925.jpg) |
+| Hergla (`hergla-sidi-bou-mendil`) | Rais67 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hergla_Sidi_Bou_Mendil.jpg) |
+| Hammamet medina (`hammamet-medina-rooftops`) | Marc Ryckaert (MJJR) | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hammamet_Medina_R01.jpg) |
+| Hammamet medina (`hammamet-medina-lane`) | RAFFA Ranya | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Medina_of_Hammamet,_Tunisia.jpg) |
+| Nabeul ceramics (`nabeul-ceramic-painter`) | SouthAngel:) | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ceramist_in_Nabeul_painting_a_plate.jpg) |
+| Nabeul pottery (`nabeul-potter`) | SouthAngel:) | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Potter_in_Nabeul.jpg) |
+| Sidi Sahbi Mausoleum (`kairouan-sidi-sahbi-courtyard`) | China Crisis | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:ZaouiaSidiSahab.Kairouan.jpg) |
+| Sidi Sahbi Mausoleum (`kairouan-sidi-sahbi-minaret`) | John Whitaker | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Courtyard_Sidi_Sahbi.jpg) |
+| Great Mosque of Kairouan (`kairouan-mosque-courtyard`) | Yamen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Medina_of_Kairouan_17042022_010.jpg) |
+| Ribat of Monastir (`monastir-ribat-walls`) | Habib M'henni | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ribat_of_Monastir,_April_3,_2025_(02).jpg) |
+| Ribat of Monastir (`monastir-ribat-stairs`) | Habib M'henni | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ribat_of_Monastir,_April_3,_2025_(06).jpg) |
+| Monastir (`monastir-from-ribat-tower`) | Gorik Francois | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:View_of_Monastir_from_the_ribat_tower.jpg) |
+| Antonine Baths (`carthage-antonine-sea`) | Institute for the Study of the Ancient World | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Antonine_Baths_at_Carthage.jpg) |
+| Sidi Bou Saïd (`sidi-bou-said-rooftops`) | Habib M'henni | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said,_Tunisia,_19_March_2018_DSC_8004.jpg) |
+| Sidi Bou Saïd (`sidi-bou-said-door`) | Bernard Gagnon | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Door_Sidi_Bou_Said.jpg) |
+| Great Mosque of Testour (`testour-mosque-doors`) | Noomen9 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Grande_mosqu%C3%A9e_de_Testour_49.jpg) |
+| Great Mosque of Testour (`testour-minaret`) | Noomen9 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Minaret_de_la_grande_mosqu%C3%A9e_de_testour_3.jpg) |
+| Testour (`testour-square`) | Cimoi | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Place_Testour.jpg) |
+| Dougga (`dougga-capitol-front`) | Monaam Ben Fredj | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Capitole_of_Dougga,_Tunisia.jpg) |
+| Dougga (`dougga-capitol-street`) | Smailtn | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Le_Capitole_de_Dougga,_vue_de_c%C3%B4t%C3%A9.jpg) |
+| Dougga (`dougga-theatre-view`) | Monaam Ben Fredj | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Theatre_of_Dougga,_Tunisia.jpg) |

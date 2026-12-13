@@ -205,16 +205,16 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
   },
   pl: {
     monastir: {
-      name: "Monastir",
+      name: "Monastyr",
       regionLabel: "Wybrzeże Sahelu · Główny punkt wyjazdu",
       shortDescription:
-        "Historyczne miasto Ribatu i brama centralnego Sahelu na wycieczki do El Jem, Kairouan, na Wyspy Kuriat oraz 2-dniowe wyprawy na Saharę.",
+        "Historyczne miasto Ribatu i brama centralnego Sahelu na wycieczki do El Dżem, Kairuan, na Wyspy Kuriat oraz 2-dniowe wyprawy na Saharę.",
     },
     tunis: {
       name: "Tunis",
       regionLabel: "Stolica północy i wybrzeże Kartaginy",
       shortDescription:
-        "Punkt wyjazdu ze stolicy łączący medynę Tunisu, mozaiki Bardo, Kartaginę, Sidi Bou Saïd, Douggę oraz półwysep Cap Bon.",
+        "Punkt wyjazdu ze stolicy łączący medynę Tunisu, mozaiki Bardo, Kartaginę, Sidi Bou Said, Duggę oraz półwysep Cap Bon.",
     },
     hammamet: {
       name: "Hammamet",
@@ -226,17 +226,17 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       name: "Mahdia",
       regionLabel: "Południowy półwysep Sahelu",
       shortDescription:
-        "Fatymidzkie miasto portowe z bezpośrednim dojazdem do El Jem, tradycyjnymi rejsami przybrzeżnymi i trasami na południe.",
+        "Fatymidzkie miasto portowe z bezpośrednim dojazdem do El Dżem, tradycyjnymi rejsami przybrzeżnymi i trasami na południe.",
     },
     sousse: {
-      name: "Susa (Sousse)",
+      name: "Sousse",
       regionLabel: "Medyna i wybrzeże centralnego Sahelu",
       shortDescription:
-        "Miasto z medyną UNESCO oferujące regularne wyjazdy do Kairouan, El Jem, parku Friguia i na północ Tunezji.",
+        "Miasto z medyną UNESCO oferujące regularne wyjazdy do Kairuanu, El Dżem, parku Friguia i na północ Tunezji.",
     },
     "port-el-kantaoui": {
       name: "Port El Kantaoui",
-      regionLabel: "Kurort i marina w okolicach Susy",
+      regionLabel: "Kurort i marina w okolicach Sousse",
       shortDescription:
         "Andaluzyjski port jachtowy słynący z rejsów katamaranem, czarterów VIP, tras quadowych i wycieczek kulturowych.",
     },

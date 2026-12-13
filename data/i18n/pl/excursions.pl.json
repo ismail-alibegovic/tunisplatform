@@ -1,22 +1,22 @@
 {
   "el-jem-kairouan-monastir-heritage": {
-    "title": "Amfiteatr w El Jem, Wielki Meczet w Kairuanie i Ribat w Monastirze",
+    "title": "Amfiteatr w El Dżem, Wielki Meczet w Kairuanie i Ribat w Monastyrze",
     "subtitle": "Trzy zabytki klasy UNESCO na terenie tunezyjskiego Sahelu podczas jednej starannie zaplanowanej całodniowej wycieczki.",
-    "destinationRegion": "Kairuan, El Jem i Monastir",
+    "destinationRegion": "Kairuan, El Dżem i Monastyr",
     "durationLabel": "Cały dzień · 9 godz. 30 min",
-    "summary": "Połącz największy rzymski amfiteatr Afryki Północnej w El Jem ze świętym miastem Aghlabidów w Kairuanie oraz VIII-wiecznym ribatem w Monastirze.",
-    "editorialDescription": "Ta klasyczna trasa po tunezyjskim Sahelu pozwala prześledzić dwanaście stuleci kamiennej i sakralnej architektury w ciągu jednego, dobrze rozplanowanego dnia. Poranne światło wydobywa urok marmurowego dziedzińca i trzykondygnacyjnego minaretu Wielkiego Meczetu w Kairuanie, a program uzupełniają IX-wieczne baseny Aghlabidów oraz warsztaty tkackie w medynie.\n\nPo tradycyjnym tunezyjskim obiedzie trasa wiedzie na południe przez rozległe gaje oliwne do El Jem, gdzie nad miastem góruje rzymskie koloseum dawnego Thysdrus na 35 000 widzów. Uczestnicy schodzą do podziemnych korytarzy gladiatorów, a następnie wracają na wybrzeże Morza Śródziemnego na popołudniowy spacer po VIII-wiecznym ribacie w Monastirze i marmurowej promenadzie Mauzoleum Habiba Burgiby.",
+    "summary": "Połącz największy rzymski amfiteatr Afryki Północnej w El Dżem ze świętym miastem Aghlabidów w Kairuanie oraz VIII-wiecznym ribatem w Monastyrze.",
+    "editorialDescription": "Ta klasyczna trasa po tunezyjskim Sahelu pozwala prześledzić dwanaście stuleci kamiennej i sakralnej architektury w ciągu jednego, dobrze rozplanowanego dnia. Poranne światło wydobywa urok marmurowego dziedzińca i trzykondygnacyjnego minaretu Wielkiego Meczetu w Kairuanie, a program uzupełniają IX-wieczne baseny Aghlabidów oraz warsztaty tkackie w medynie.\n\nPo tradycyjnym tunezyjskim obiedzie trasa wiedzie na południe przez rozległe gaje oliwne do El Dżem, gdzie nad miastem góruje rzymskie koloseum dawnego Thysdrus na 35 000 widzów. Uczestnicy schodzą do podziemnych korytarzy gladiatorów, a następnie wracają na wybrzeże Morza Śródziemnego na popołudniowy spacer po VIII-wiecznym ribacie w Monastyrze i marmurowej promenadzie Mauzoleum Habiba Burgiby.",
     "highlights": [
       "Zwiedzanie z przewodnikiem dziedzińca Wielkiego Meczetu w Kairuanie oraz basenów Aghlabidów",
-      "Odkrywanie areny, sklepionych galerii i podziemnych korytarzy amfiteatru w El Jem",
-      "Spacer po VIII-wiecznym ribacie w Monastirze i Mauzoleum Habiba Burgiby",
+      "Odkrywanie areny, sklepionych galerii i podziemnych korytarzy amfiteatru w El Dżem",
+      "Spacer po VIII-wiecznym ribacie w Monastyrze i Mauzoleum Habiba Burgiby",
       "Pokaz tradycyjnego ręcznego wiązania dywanów kairuańskich w medynie"
     ],
     "included": [
       "Transport w obie strony klimatyzowanym pojazdem z hotelu",
       "Licencjonowany przewodnik wielojęzyczny (wycieczka standardowa)",
       "Tradycyjny tunezyjski obiad w Kairuanie (wycieczka standardowa)",
-      "Bilety wstępu do Wielkiego Meczetu w Kairuanie i amfiteatru w El Jem (wycieczka standardowa)"
+      "Bilety wstępu do Wielkiego Meczetu w Kairuanie i amfiteatru w El Dżem (wycieczka standardowa)"
     ],
     "excluded": [
       "Napoje do obiadu oraz podczas przerw kawowych",
@@ -25,12 +25,12 @@
     ],
     "goodToKnow": [
       "Na terenie dziedzińca Wielkiego Meczetu w Kairuanie wymagany jest skromny strój zakrywający ramiona i kolana; chusty są udostępniane przy wejściu.",
-      "Zwiedzanie El Jem obejmuje kamienne schody i nierówną rzymską posadzkę — zalecamy wygodne obuwie.",
-      "Wycieczki standardowe zazwyczaj obejmują postój przed obiektami oraz zwiedzanie dziedzińca ribatu i mauzoleum w Monastirze.",
+      "Zwiedzanie El Dżem obejmuje kamienne schody i nierówną rzymską posadzkę — zalecamy wygodne obuwie.",
+      "Wycieczki standardowe zazwyczaj obejmują postój przed obiektami oraz zwiedzanie dziedzińca ribatu i mauzoleum w Monastyrze.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Orientacyjny harmonogram całoroczny — łagodne dni jesienią, zimą i wiosną zapewniają największy komfort zwiedzania odkrytej areny w El Jem i dziedzińców w Kairuanie. Wymaga potwierdzenia organizatora.",
+    "seasonalNote": "Orientacyjny harmonogram całoroczny — łagodne dni jesienią, zimą i wiosną zapewniają największy komfort zwiedzania odkrytej areny w El Dżem i dziedzińców w Kairuanie. Wymaga potwierdzenia organizatora.",
     "weatherDependency": {
       "note": "Wycieczka odbywa się przez cały rok w większości warunków pogodowych; przy zwiedzaniu odkrytych zabytków najcieplej jest w lipcu i sierpniu, a najłagodniej od października do kwietnia."
     },
@@ -43,10 +43,10 @@
     "checkpoints": {
       "cp-ejkm-1": {
         "title": "Odbiór z hotelu i wyjazd z Sahelu",
-        "locationName": "Monastir / pas kurortów Sahelu",
+        "locationName": "Monastyr / pas kurortów Sahelu",
         "illustrativeTime": "~07:45",
         "summary": "Poranny odbiór spod recepcji hotelowych i wyjazd w głąb lądu w kierunku Kairuanu.",
-        "expandableNotes": "Odbiory odbywają się kolejno w strefie Skanes, przy marinie w Monastirze oraz w głównych miastach wyjazdowych; dokładną godzinę potwierdzamy wieczorem przed wycieczką."
+        "expandableNotes": "Odbiory odbywają się kolejno w strefie Skanes, przy marinie w Monastyrze oraz w głównych miastach wyjazdowych; dokładną godzinę potwierdzamy wieczorem przed wycieczką."
       },
       "cp-ejkm-2": {
         "title": "Wielki Meczet i Baseny Aghlabidów",
@@ -56,15 +56,15 @@
         "expandableNotes": "Wizyta na marmurowym dziedzińcu otoczonym antycznymi kolumnami rzymskimi oraz krótka prezentacja kairuańskiego tkactwa z listy UNESCO."
       },
       "cp-ejkm-3": {
-        "title": "Rzymski amfiteatr w El Jem",
-        "locationName": "El Jem",
+        "title": "Rzymski amfiteatr w El Dżem",
+        "locationName": "El Dżem",
         "illustrativeTime": "~12:45",
         "summary": "Zwiedzanie monumentalnego III-wiecznego koloseum starożytnego Thysdrus, płyty areny i podziemnych korytarzy.",
-        "expandableNotes": "Zbudowany około 238 r. n.e. dla 35 000 widzów amfiteatr w El Jem udostępnia zarówno górne galerie arkadowe, jak i podziemne przejścia dla zwierząt i gladiatorów."
+        "expandableNotes": "Zbudowany około 238 r. n.e. dla 35 000 widzów amfiteatr w El Dżem udostępnia zarówno górne galerie arkadowe, jak i podziemne przejścia dla zwierząt i gladiatorów."
       },
       "cp-ejkm-4": {
         "title": "Ribat i Mauzoleum Burgiby",
-        "locationName": "Monastir",
+        "locationName": "Monastyr",
         "illustrativeTime": "~15:45",
         "summary": "Popołudniowy przystanek nad morzem obejmujący VIII-wieczną twierdzę nadbrzeżną oraz mauzoleum ze złoconą kopułą i bliźniaczymi minaretami.",
         "expandableNotes": "Podziwianie widoków na marinę Cap Marina i zatokę Skanes przed powrotem do hotelu."
@@ -79,8 +79,8 @@
     },
     "optionalExtras": {
       "el-jem-museum-audio": {
-        "title": "Muzeum Mozaik w El Jem z audioprzewodnikiem",
-        "description": "Rozszerzony wstęp i przygotowany komentarz audio podczas zwiedzania Muzeum Archeologicznego w El Jem."
+        "title": "Muzeum Mozaik w El Dżem z audioprzewodnikiem",
+        "description": "Rozszerzony wstęp i przygotowany komentarz audio podczas zwiedzania Muzeum Archeologicznego w El Dżem."
       },
       "private-licensed-guide": {
         "title": "Dedykowany licencjonowany przewodnik po zabytkach (opcja VIP)",
@@ -89,17 +89,17 @@
     },
     "faqs": [
       {
-        "question": "Czy program obejmuje wejście do wnętrza amfiteatru w El Jem i Wielkiego Meczetu?",
+        "question": "Czy program obejmuje wejście do wnętrza amfiteatru w El Dżem i Wielkiego Meczetu?",
         "answer": "Tak. W wycieczce standardowej oba bilety wstępu są wliczone w cenę. W opcji VIP organizator potwierdza dokładny zakres świadczeń przy rezerwacji."
       },
       {
-        "question": "Ile trwa przejazd z Monastiru do Kairuanu?",
-        "answer": "Przejazd w głąb lądu z Monastiru do Kairuanu zajmuje około 1 godziny i 15 minut malowniczą trasą wśród gajów oliwnych."
+        "question": "Ile trwa przejazd z Monastyru do Kairuanu?",
+        "answer": "Przejazd w głąb lądu z Monastyru do Kairuanu zajmuje około 1 godziny i 15 minut malowniczą trasą wśród gajów oliwnych."
       }
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Wyjazdy w każdy poniedziałek, wtorek, czwartek i sobotę."
         },
@@ -115,7 +115,7 @@
               "polski"
             ],
             "priceRule": {
-              "priceNote": "Cena obejmuje bilety wstępu w El Jem i Kairuanie oraz tradycyjny obiad."
+              "priceNote": "Cena obejmuje bilety wstępu w El Dżem i Kairuanie oraz tradycyjny obiad."
             }
           },
           "monastir-private": {
@@ -269,12 +269,12 @@
     }
   },
   "monastir-ribat-medina-half-day": {
-    "title": "Ribat w Monastirze, Mauzoleum Burgiby i spacer po starej medynie",
-    "subtitle": "Spokojny poranek poświęcony aghlabidzkiej twierdzy w Monastirze, zabytkowym bramom i nadmorskiej promenadzie.",
-    "destinationRegion": "Monastir",
+    "title": "Ribat w Monastyrze, Mauzoleum Burgiby i spacer po starej medynie",
+    "subtitle": "Spokojny poranek poświęcony aghlabidzkiej twierdzy w Monastyrze, zabytkowym bramom i nadmorskiej promenadzie.",
+    "destinationRegion": "Monastyr",
     "durationLabel": "Pół dnia · 3 godz. 30 min",
-    "summary": "Poznaj Monastir znacznie głębiej niż podczas krótkiego postoju autokaru — wejdź na wieżę VIII-wiecznego ribatu, zobacz bramę Bab El Gharbi, kryte zaułki medyny i Mauzoleum Burgiby.",
-    "editorialDescription": "Tradycyjne wycieczki objazdowe poświęcają Monastirowi zaledwie dwadzieścia minut na parkingu. Ten kameralny półdniowy program pozwala poznać miasto pieszo i bez pośpiechu — zaczynając od wejścia spiralnymi schodami na wieżę strażniczą Nador w VIII-wiecznym ribacie, skąd rozciąga się panorama 360 stopni na Morze Śródziemne i cmentarz Sidi El Mezeri.\n\nZ murów twierdzy przechodzimy marmurową promenadą do Mauzoleum Habiba Burgiby, a następnie przez odrestaurowane piaskowcowe łuki bramy Bab El Gharbi wkraczamy do tętniącej życiem medyny Monastiru, kończąc poranek przerwą na herbatę miętową przy nabrzeżu Cap Marina.",
+    "summary": "Poznaj Monastyr znacznie głębiej niż podczas krótkiego postoju autokaru — wejdź na wieżę VIII-wiecznego ribatu, zobacz bramę Bab El Gharbi, kryte zaułki medyny i Mauzoleum Burgiby.",
+    "editorialDescription": "Tradycyjne wycieczki objazdowe poświęcają Monastyrowi zaledwie dwadzieścia minut na parkingu. Ten kameralny półdniowy program pozwala poznać miasto pieszo i bez pośpiechu — zaczynając od wejścia spiralnymi schodami na wieżę strażniczą Nador w VIII-wiecznym ribacie, skąd rozciąga się panorama 360 stopni na Morze Śródziemne i cmentarz Sidi El Mezeri.\n\nZ murów twierdzy przechodzimy marmurową promenadą do Mauzoleum Habiba Burgiby, a następnie przez odrestaurowane piaskowcowe łuki bramy Bab El Gharbi wkraczamy do tętniącej życiem medyny Monastyru, kończąc poranek przerwą na herbatę miętową przy nabrzeżu Cap Marina.",
     "highlights": [
       "Wejście na wieżę obserwacyjną Nador wewnątrz VIII-wiecznego Ribatu Harthemy",
       "Zwiedzanie Muzeum Sztuki Islamskiej w górnej sali modlitewnej ribatu",
@@ -284,7 +284,7 @@
     "included": [
       "Lokalny transfer w obie strony ze Skanes lub sąsiednich miast Sahelu",
       "Licencjonowany lokalny przewodnik (angielski/francuski)",
-      "Bilet wstępu do ribatu w Monastirze oraz Muzeum Sztuki Islamskiej"
+      "Bilet wstępu do ribatu w Monastyrze oraz Muzeum Sztuki Islamskiej"
     ],
     "excluded": [
       "Napoje i przekąski w kawiarni przy Cap Marina",
@@ -308,35 +308,35 @@
     "checkpoints": {
       "cp-mrm-1": {
         "title": "Odbiór z hotelu i przyjazd pod Bab El Gharbi",
-        "locationName": "Bab El Gharbi, Monastir",
+        "locationName": "Bab El Gharbi, Monastyr",
         "illustrativeTime": "~09:00",
         "summary": "Spotkanie z przewodnikiem przy odrestaurowanej zachodniej bramie medyny z piaskowca.",
-        "expandableNotes": "Krótkie wprowadzenie do rzymskich korzeni Monastiru (Ruspina) i średniowiecznych fortyfikacji Aghlabidów."
+        "expandableNotes": "Krótkie wprowadzenie do rzymskich korzeni Monastyru (Ruspina) i średniowiecznych fortyfikacji Aghlabidów."
       },
       "cp-mrm-2": {
-        "title": "Medyna w Monastirze i alejki przypraw",
-        "locationName": "Stara Medyna w Monastirze",
+        "title": "Medyna w Monastyrze i alejki przypraw",
+        "locationName": "Stara Medyna w Monastyrze",
         "illustrativeTime": "~09:20",
         "summary": "Spacer po krytych arkadach targowych, warsztatach snycerzy drewna oliwnego i lokalnych piekarniach.",
         "expandableNotes": "Spokojne spojrzenie na codzienne życie w kameralnej, otoczonej murami części miasta bez nachalnego nagabywania."
       },
       "cp-mrm-3": {
         "title": "Mauzoleum Habiba Burgiby",
-        "locationName": "Esplanada w Monastirze",
+        "locationName": "Esplanada w Monastyrze",
         "illustrativeTime": "~10:10",
         "summary": "Przejście trawertynową kolumnadą pod złoconą kopułę wzniesioną dla założyciela współczesnej Tunezji.",
         "expandableNotes": "Obejmuje wizytę w bocznym skrzydle z archiwalnymi fotografiami i pamiątkami historycznymi."
       },
       "cp-mrm-4": {
-        "title": "Ribat w Monastirze i Cap Marina",
-        "locationName": "Nabrzeże w Monastirze",
+        "title": "Ribat w Monastyrze i Cap Marina",
+        "locationName": "Nabrzeże w Monastyrze",
         "illustrativeTime": "~10:55",
         "summary": "Pełne zwiedzanie wnętrz nadmorskiej twierdzy z 796 r., arkadowych dziedzińców oraz promenady portowej.",
         "expandableNotes": "Przy bezchmurnej pogodzie z wieży strażniczej widać Wyspy Kuriat."
       },
       "cp-mrm-5": {
         "title": "Powrót do hotelu",
-        "locationName": "Monastir / Sahel",
+        "locationName": "Monastyr / Sahel",
         "illustrativeTime": "~12:30",
         "summary": "Krótki przejazd powrotny nadmorską aleją Corniche do hotelu.",
         "expandableNotes": "Goście chcący zostać dłużej na obiad w Cap Marina mogą zrezygnować z powrotnego transferu."
@@ -351,12 +351,12 @@
     "faqs": [
       {
         "question": "Czy można dołączyć do tej wycieczki, nocując w strefie Skanes?",
-        "answer": "Tak, odbiór z hoteli w strefie Skanes jest wliczony we wszystkie wyjazdy z Monastiru."
+        "answer": "Tak, odbiór z hoteli w strefie Skanes jest wliczony we wszystkie wyjazdy z Monastyru."
       }
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -462,7 +462,7 @@
         "variants": {
           "mahdia-ribat-group": {
             "title": "Wycieczka standardowa: poranny spacer w małej grupie",
-            "description": "Transfer nadmorską drogą z Mahdii na północ do Monastiru.",
+            "description": "Transfer nadmorską drogą z Mahdii na północ do Monastyru.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -490,14 +490,14 @@
     }
   },
   "sahel-tricity-monastir-sousse-kantaoui": {
-    "title": "Trzy perły Sahelu: Monastir, Medyna w Sousse i Port El Kantaoui",
+    "title": "Trzy perły Sahelu: Monastyr, Medyna w Sousse i Port El Kantaoui",
     "subtitle": "Połącz dwie nadmorskie medyny i słynny andaluzyjski port jachtowy Tunezji w jednej zrównoważonej nadmorskiej pętli.",
-    "destinationRegion": "Monastir, Sousse i Port El Kantaoui",
+    "destinationRegion": "Monastyr, Sousse i Port El Kantaoui",
     "durationLabel": "Cały dzień · 6 godz.",
-    "summary": "Porównaj ribat i mauzoleum w Monastirze z wpisaną na listę UNESCO medyną w Sousse oraz andaluzyjskim portem jachtowym Port El Kantaoui.",
-    "editorialDescription": "Trasa stworzona z myślą o gościach, którzy chcą zobaczyć pełen obraz centralnego wybrzeża Sahelu bez męczącej 10-godzinnej podróży — łącząc dwie siostrzane twierdze z nowoczesną promenadą portową. Dzień zaczyna się od VIII-wiecznego ribatu i Mauzoleum Habiba Burgiby w Monastirze, po czym wzdłuż wybrzeża Skanes docieramy do Sousse.\n\nW wpisanej na listę UNESCO medynie w Sousse odwiedzamy obronny Wielki Meczet i gwarne suki u stóp murów kasby. Wycieczkę wieńczy pobyt pod bielonymi łukami Port El Kantaoui, gdzie można napić się espresso przy nabrzeżu lub zjeść grillowaną rybę przed powrotem do hotelu.",
+    "summary": "Porównaj ribat i mauzoleum w Monastyrze z wpisaną na listę UNESCO medyną w Sousse oraz andaluzyjskim portem jachtowym Port El Kantaoui.",
+    "editorialDescription": "Trasa stworzona z myślą o gościach, którzy chcą zobaczyć pełen obraz centralnego wybrzeża Sahelu bez męczącej 10-godzinnej podróży — łącząc dwie siostrzane twierdze z nowoczesną promenadą portową. Dzień zaczyna się od VIII-wiecznego ribatu i Mauzoleum Habiba Burgiby w Monastyrze, po czym wzdłuż wybrzeża Skanes docieramy do Sousse.\n\nW wpisanej na listę UNESCO medynie w Sousse odwiedzamy obronny Wielki Meczet i gwarne suki u stóp murów kasby. Wycieczkę wieńczy pobyt pod bielonymi łukami Port El Kantaoui, gdzie można napić się espresso przy nabrzeżu lub zjeść grillowaną rybę przed powrotem do hotelu.",
     "highlights": [
-      "Ribat w Monastirze i promenada Mauzoleum Habiba Burgiby",
+      "Ribat w Monastyrze i promenada Mauzoleum Habiba Burgiby",
       "Wpisana na listę UNESCO medyna w Sousse i mury Wielkiego Meczetu",
       "Spacer wzdłuż andaluzyjskiego portu jachtowego Port El Kantaoui",
       "Opcjonalne zwiedzanie mozaik w Muzeum Archeologicznym w kasbie w Sousse"
@@ -505,7 +505,7 @@
     "included": [
       "Klimatyzowany transport z odbiorem i odwiezieniem do hotelu",
       "Lokalny kierowca-przewodnik (opcja VIP) lub opieka przewodnika (wycieczka standardowa)",
-      "Bilet wstępu do ribatu w Monastirze (wycieczka standardowa)"
+      "Bilet wstępu do ribatu w Monastyrze (wycieczka standardowa)"
     ],
     "excluded": [
       "Obiad w porcie Port El Kantaoui",
@@ -531,14 +531,14 @@
     "checkpoints": {
       "cp-tri-1": {
         "title": "Odbiór z hoteli Sahelu",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~08:45",
         "summary": "Poranny odbiór spod hoteli wzdłuż wybrzeża Sahelu.",
-        "expandableNotes": "Kolejność odbiorów zaczyna się od dalszych kurortów w kierunku Monastiru."
+        "expandableNotes": "Kolejność odbiorów zaczyna się od dalszych kurortów w kierunku Monastyru."
       },
       "cp-tri-2": {
-        "title": "Ribat i Mauzoleum w Monastirze",
-        "locationName": "Monastir",
+        "title": "Ribat i Mauzoleum w Monastyrze",
+        "locationName": "Monastyr",
         "illustrativeTime": "~09:15",
         "summary": "Zwiedzanie nadmorskiej twierdzy ribat oraz marmurowej promenady Burgiby.",
         "expandableNotes": "Czas wolny na zdjęcia z nadmorskiej esplanady."
@@ -583,14 +583,14 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
         "variants": {
           "mon-tri-grp": {
             "title": "Wycieczka standardowa: wspólny minibus i przewodnik",
-            "description": "Zwiedzanie z przewodnikiem w Monastirze i Sousse oraz czas wolny w marinie Port El Kantaoui.",
+            "description": "Zwiedzanie z przewodnikiem w Monastyrze i Sousse oraz czas wolny w marinie Port El Kantaoui.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -750,16 +750,16 @@
     }
   },
   "tunis-medina-carthage-sidi-bou-said": {
-    "title": "Tunis (Medyna), ruiny Kartaginy i Sidi Bou Saïd (+ opcja Muzeum Bardo)",
-    "subtitle": "Odkryj suki stolicy z listy UNESCO, punicką i rzymską Kartaginę oraz biało-niebieski klif Sidi Bou Saïd.",
-    "destinationRegion": "Tunis, Kartagina i Sidi Bou Saïd",
+    "title": "Tunis, Kartagina i Sidi Bou Said",
+    "subtitle": "Odkryj suki stolicy z listy UNESCO, punicką i rzymską Kartaginę oraz biało-niebieski klif Sidi Bou Said.",
+    "destinationRegion": "Tunis, Kartagina i Sidi Bou Said",
     "durationLabel": "Cały dzień · 11 godz.",
-    "summary": "Zwiedź wpisaną na listę UNESCO medynę w Tunisie, nadmorskie Termy Antoninusa i porty punickie w Kartaginie oraz Sidi Bou Saïd — z opcją wizyty w Muzeum Mozaik Bardo.",
-    "editorialDescription": "Północna stolica Tunezji opowiada trzy tysiąclecia śródziemnomorskiej historii na zaledwie dwudziestokilometrowym łuku wybrzeża. Przekrocz łukową bramę Bab El Bhar, by wkroczyć do medyny w Tunisie, błądząc pod sklepionymi ceglanymi sukami obok destylarni perfum i minaretu Wielkiego Meczetu Al-Zaytuna.\n\nPo nadmorskim obiedzie w okolicach La Goulette odkryjesz rozległe tarasy archeologiczne starożytnej Kartaginy — od kolistych punickich portów wojennych po monumentalne nadbrzeżne kolumny Term Antoninusa. Popołudnie zwieńczy spacer po brukowanych, biało-niebieskich uliczkach Sidi Bou Saïd nad Zatoką Tuniską, z czasem na herbatę miętową z orzeszkami piniowymi w Café des Nattes lub opcjonalne zwiedzanie rzymskich mozaik w Muzeum Narodowym Bardo.",
+    "summary": "Zwiedź wpisaną na listę UNESCO medynę w Tunisie, nadmorskie Termy Antoninusa i porty punickie w Kartaginie oraz Sidi Bou Said — z opcją wizyty w Muzeum Mozaik Bardo.",
+    "editorialDescription": "Północna stolica Tunezji opowiada trzy tysiąclecia śródziemnomorskiej historii na zaledwie dwudziestokilometrowym łuku wybrzeża. Przekrocz łukową bramę Bab El Bhar, by wkroczyć do medyny w Tunisie, błądząc pod sklepionymi ceglanymi sukami obok destylarni perfum i minaretu meczetu Az-Zajtuna.\n\nPo nadmorskim obiedzie w okolicach La Goulette odkryjesz rozległe tarasy archeologiczne starożytnej Kartaginy — od kolistych punickich portów wojennych po monumentalne nadbrzeżne kolumny Term Antoninusa. Popołudnie zwieńczy spacer po brukowanych, biało-niebieskich uliczkach Sidi Bou Said nad Zatoką Tuniską, z czasem na herbatę miętową z orzeszkami piniowymi w Café des Nattes lub opcjonalne zwiedzanie rzymskich mozaik w Muzeum Narodowym Bardo.",
     "highlights": [
-      "Spacer z przewodnikiem przez Bab El Bhar, kryte suki oraz dzielnicę Wielkiego Meczetu Al-Zaytuna w Tunisie",
+      "Spacer z przewodnikiem przez Bab El Bhar, kryte suki oraz dzielnicę meczetu Az-Zajtuna w Tunisie",
       "Zwiedzanie nadmorskich Term Antoninusa, wzgórza Byrsa oraz starożytnych portów punickich w Kartaginie",
-      "Spokojne popołudnie w biało-niebieskich uliczkach na klifie Sidi Bou Saïd",
+      "Spokojne popołudnie w biało-niebieskich uliczkach na klifie Sidi Bou Said",
       "Opcjonalne rozszerzenie programu o galerię rzymskich mozaik w Muzeum Narodowym Bardo"
     ],
     "included": [
@@ -774,11 +774,11 @@
     ],
     "goodToKnow": [
       "Muzeum Narodowe Bardo jest nieczynne w poniedziałki; od wtorku do niedzieli można dodać opcję zwiedzania galerii mozaik.",
-      "Na strome brukowane uliczki Sidi Bou Saïd warto zabrać okulary przeciwsłoneczne i wygodne buty.",
+      "Na strome brukowane uliczki Sidi Bou Said warto zabrać okulary przeciwsłoneczne i wygodne buty.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Orientacyjny harmonogram całoroczny — wiosna, jesień i zima zapewniają łagodniejszą pogodę na zwiedzanie ruin Kartaginy i Sidi Bou Saïd. Wymaga potwierdzenia organizatora.",
+    "seasonalNote": "Orientacyjny harmonogram całoroczny — wiosna, jesień i zima zapewniają łagodniejszą pogodę na zwiedzanie ruin Kartaginy i Sidi Bou Said. Wymaga potwierdzenia organizatora.",
     "weatherDependency": {
       "note": "Wycieczka odbywa się przez cały rok; w deszczowe dni schronienie zapewniają kryte suki medyny oraz opcjonalne sale muzealne."
     },
@@ -792,7 +792,7 @@
     "checkpoints": {
       "cp-tcs-1": {
         "title": "Odbiór z hotelu i autostrada na północ",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~07:00",
         "summary": "Poranny odbiór z wybranego miasta i przejazd autostradą na północ do Tunisu.",
         "expandableNotes": "Przy wyjazdach z miast Sahelu przewidziany jest krótki postój na kawę po drodze."
@@ -801,7 +801,7 @@
         "title": "Medyna w Tunisie i suki",
         "locationName": "Bab El Bhar, Tunis",
         "illustrativeTime": "~09:30",
-        "summary": "Spacer przez historyczne kwartały rzemieślnicze, Suk El Attarine oraz okolice Wielkiego Meczetu Al-Zaytuna.",
+        "summary": "Spacer przez historyczne kwartały rzemieślnicze, Suk El Attarine oraz okolice meczetu Az-Zajtuna.",
         "expandableNotes": "Od wtorku do niedzieli możliwość wcześniejszej wizyty w Muzeum Bardo przed wejściem do medyny."
       },
       "cp-tcs-3": {
@@ -812,8 +812,8 @@
         "expandableNotes": "Wspólny bilet archeologiczny obejmuje zarówno wzgórze Byrsa z widokiem na zatokę, jak i Termy Antoninusa."
       },
       "cp-tcs-4": {
-        "title": "Miasteczko na klifie Sidi Bou Saïd",
-        "locationName": "Sidi Bou Saïd",
+        "title": "Miasteczko na klifie Sidi Bou Said",
+        "locationName": "Sidi Bou Said",
         "illustrativeTime": "~15:15",
         "summary": "Spacer po bielonych uliczkach z kutymi balkonami i tarasami widokowymi nad Zatoką Tuniską.",
         "expandableNotes": "Czas na tradycyjną herbatę miętową z prażonymi orzeszkami piniowymi w Café des Nattes."
@@ -844,14 +844,14 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
         "variants": {
           "mon-tun-grp": {
             "title": "Wycieczka standardowa: autokar i licencjonowany przewodnik",
-            "description": "Całodniowa podróż autostradą z Monastiru z obiadem i biletami do Kartaginy.",
+            "description": "Całodniowa podróż autostradą z Monastyru z obiadem i biletami do Kartaginy.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1044,21 +1044,21 @@
     }
   },
   "el-jem-roman-amphitheatre-half-day": {
-    "title": "Półdniowa wycieczka: rzymski amfiteatr w El Jem i Muzeum Mozaik",
+    "title": "Półdniowa wycieczka: rzymski amfiteatr w El Dżem i Muzeum Mozaik",
     "subtitle": "Bezpośredni poranny wyjazd do największego rzymskiego koloseum Afryki Północnej i muzeum willowych mozaik dawnego Thysdrus.",
-    "destinationRegion": "El Jem (gubernatorstwo Mahdia)",
+    "destinationRegion": "El Dżem (gubernatorstwo Mahdia)",
     "durationLabel": "Pół dnia · 5 godz.",
-    "summary": "Wróć na późny obiad do hotelu, odkrywając wcześniej wszystkie trzy kondygnacje koloseum w El Jem oraz sąsiednie Muzeum Mozaik Rzymskich.",
-    "editorialDescription": "Wzniesiony w okresie rozkwitu handlu oliwą w III-wiecznym rzymskim Thysdrus amfiteatr w El Jem dorównuje rozmachem rzymskiemu Koloseum, a jednocześnie pozwala swobodnie przechadzać się sklepionymi korytarzami i podziemnymi galeriami gladiatorów.\n\nTa skoncentrowana półdniowa wycieczka eliminuje długie wieloprzystankowe przejazdy autokarowe, dzięki czemu zyskują Państwo spokojny czas zarówno na samej arenie, jak i w Muzeum Archeologicznym w El Jem, gdzie zrekonstruowane perystylowe wille prezentują misternie zdobione mozaiki dionizyjskie i myśliwskie.",
+    "summary": "Wróć na późny obiad do hotelu, odkrywając wcześniej wszystkie trzy kondygnacje koloseum w El Dżem oraz sąsiednie Muzeum Mozaik Rzymskich.",
+    "editorialDescription": "Wzniesiony w okresie rozkwitu handlu oliwą w III-wiecznym rzymskim Thysdrus amfiteatr w El Dżem dorównuje rozmachem rzymskiemu Koloseum, a jednocześnie pozwala swobodnie przechadzać się sklepionymi korytarzami i podziemnymi galeriami gladiatorów.\n\nTa skoncentrowana półdniowa wycieczka eliminuje długie wieloprzystankowe przejazdy autokarowe, dzięki czemu zyskują Państwo spokojny czas zarówno na samej arenie, jak i w Muzeum Archeologicznym w El Dżem, gdzie zrekonstruowane perystylowe wille prezentują misternie zdobione mozaiki dionizyjskie i myśliwskie.",
     "highlights": [
-      "Spacer po górnych arkadach dla widzów oraz podziemnych tunelach gladiatorów w El Jem",
-      "Zwiedzanie Muzeum Archeologicznego w El Jem i rzymskich willi Domus Sollertiana",
+      "Spacer po górnych arkadach dla widzów oraz podziemnych tunelach gladiatorów w El Dżem",
+      "Zwiedzanie Muzeum Archeologicznego w El Dżem i rzymskich willi Domus Sollertiana",
       "Powrót do hotelu nad morzem wczesnym popołudniem"
     ],
     "included": [
       "Klimatyzowany transport w obie strony z hotelu",
       "Opieka kierowcy-przewodnika lub licencjonowanego pilota",
-      "Wspólny bilet do amfiteatru i Muzeum Archeologicznego w El Jem (wycieczka standardowa)"
+      "Wspólny bilet do amfiteatru i Muzeum Archeologicznego w El Dżem (wycieczka standardowa)"
     ],
     "excluded": [
       "Posiłki oraz napoje w kawiarniach",
@@ -1085,20 +1085,20 @@
     "checkpoints": {
       "cp-ej-1": {
         "title": "Poranny odbiór z hotelu",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~08:30",
-        "summary": "Bezpośredni poranny przejazd na południe przez równiny oliwne Sahelu do El Jem.",
-        "expandableNotes": "Czas przejazdu wynosi ok. 40 min z Mahdii, ok. 55 min z Monastiru i ok. 70 min z Sousse."
+        "summary": "Bezpośredni poranny przejazd na południe przez równiny oliwne Sahelu do El Dżem.",
+        "expandableNotes": "Czas przejazdu wynosi ok. 40 min z Mahdii, ok. 55 min z Monastyru i ok. 70 min z Sousse."
       },
       "cp-ej-2": {
-        "title": "Rzymski amfiteatr w El Jem",
-        "locationName": "El Jem",
+        "title": "Rzymski amfiteatr w El Dżem",
+        "locationName": "El Dżem",
         "illustrativeTime": "~09:30",
         "summary": "Wejście na wszystkie trzy kamienne kondygnacje oraz zejście do 65-metrowego podziemnego hypogeum.",
         "expandableNotes": "Dużo czasu na panoramiczne widoki z najwyższego poziomu na miasto i gaje oliwne."
       },
       "cp-ej-3": {
-        "title": "Muzeum Archeologiczne w El Jem",
+        "title": "Muzeum Archeologiczne w El Dżem",
         "locationName": "Dzielnica willowa Thysdrus",
         "illustrativeTime": "~11:20",
         "summary": "Podziwianie polichromowanych rzymskich mozaik podłogowych i zrekonstruowanych dziedzińców perystylowych.",
@@ -1114,19 +1114,19 @@
     },
     "optionalExtras": {
       "el-jem-archaeologist-briefing": {
-        "title": "Dedykowany lokalny przewodnik po dziedzictwie (El Jem)",
-        "description": "90-minutowe indywidualne oprowadzanie ze specjalistą czekającym przy wejściu do El Jem."
+        "title": "Dedykowany lokalny przewodnik po dziedzictwie (El Dżem)",
+        "description": "90-minutowe indywidualne oprowadzanie ze specjalistą czekającym przy wejściu do El Dżem."
       }
     },
     "faqs": [
       {
         "question": "Czy półdniowa wycieczka obejmuje także Muzeum Mozaik?",
-        "answer": "Tak, w programie zawarte jest zwiedzanie zarówno amfiteatru, jak i Muzeum Archeologicznego w El Jem."
+        "answer": "Tak, w programie zawarte jest zwiedzanie zarówno amfiteatru, jak i Muzeum Archeologicznego w El Dżem."
       }
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -1166,7 +1166,7 @@
         "variants": {
           "mah-ej-grp": {
             "title": "Wycieczka standardowa: poranny wyjazd w małej grupie",
-            "description": "Krótki, 40-minutowy przejazd z Mahdii bezpośrednio do El Jem.",
+            "description": "Krótki, 40-minutowy przejazd z Mahdii bezpośrednio do El Dżem.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1293,15 +1293,15 @@
     }
   },
   "dougga-testour-heritage-day": {
-    "title": "Starożytna Dougga (UNESCO) i andaluzyjskie dziedzictwo Testour",
-    "subtitle": "Wjedź do najlepiej zachowanego rzymskiego miasta na wzgórzu przez moryski meczet w Testour, z opcją rozszerzenia o Bulla Regia.",
-    "destinationRegion": "Testour, Dougga i Bulla Regia",
+    "title": "Testur i Dugga",
+    "subtitle": "Wjedź do najlepiej zachowanego rzymskiego miasta na wzgórzu przez moryski meczet w Testurze, z opcją rozszerzenia o Bulla Regia.",
+    "destinationRegion": "Testur, Dugga i Bulla Regia",
     "durationLabel": "Cały dzień · 9 godz. 30 min",
-    "summary": "Odkryj andaluzyjskie miasteczko Testour ze słynnym zegarem biegnącym wspak, a następnie spędź dwie spokojne godziny wśród wzgórzowych ruin rzymskiego Kapitolu i teatru w Dougga.",
-    "editorialDescription": "Położona na zielonym grzbiecie zbożowej doliny w północno-zachodniej Tunezji Dougga (starożytna Thugga) zachwyca brakiem współczesnej zabudowy. Jej teatr rzymski na 3 500 miejsc, świątynia Kapitolu w porządku korynckim, Termy Licyniusza i libijsko-punickie mauzoleum górują nad dolinami srebrzystozielonych gajów oliwnych.\n\nPo drodze w dolinie rzeki Medjerda zatrzymujemy się w XVII-wiecznym Testour — założonym przez wygnańców moryskich z Andaluzji, których Wielki Meczet łączy hiszpański styl mudéjar ze słynnym zegarem obracającym się przeciwnie do ruchu wskazówek. Goście w opcji VIP mogą przedłużyć popołudnie o przejazd na zachód do Bulla Regia, by zobaczyć jedyne w Tunezji dwukondygnacyjne podziemne wille rzymskie.",
+    "summary": "Odkryj andaluzyjskie miasteczko Testur ze słynnym zegarem biegnącym wspak, a następnie spędź dwie spokojne godziny wśród wzgórzowych ruin rzymskiego Kapitolu i teatru w Dugdze.",
+    "editorialDescription": "Położona na zielonym grzbiecie zbożowej doliny w północno-zachodniej Tunezji Dugga (starożytna Thugga) zachwyca brakiem współczesnej zabudowy. Jej teatr rzymski na 3 500 miejsc, świątynia Kapitolu w porządku korynckim, Termy Licyniusza i libijsko-punickie mauzoleum górują nad dolinami srebrzystozielonych gajów oliwnych.\n\nPo drodze w dolinie rzeki Medjerda zatrzymujemy się w XVII-wiecznym Testurze — założonym przez wygnańców moryskich z Andaluzji, których Wielki Meczet łączy hiszpański styl mudéjar ze słynnym zegarem obracającym się przeciwnie do ruchu wskazówek. Goście w opcji VIP mogą przedłużyć popołudnie o przejazd na zachód do Bulla Regia, by zobaczyć jedyne w Tunezji dwukondygnacyjne podziemne wille rzymskie.",
     "highlights": [
-      "Spacer po dziedzińcu Wielkiego Meczetu w Testour i zobaczenie zegara biegnącego wspak",
-      "Zwiedzanie rzymskiego Kapitolu, teatru, Domu Trifolium i Term Licyniusza w Dougga (UNESCO)",
+      "Spacer po dziedzińcu Wielkiego Meczetu w Testurze i zobaczenie zegara biegnącego wspak",
+      "Zwiedzanie rzymskiego Kapitolu, teatru, Domu Trifolium i Term Licyniusza w Dugdze (UNESCO)",
       "Opcjonalne rozszerzenie VIP o podziemne rzymskie wille w Bulla Regia"
     ],
     "included": [
@@ -1314,12 +1314,12 @@
       "Napoje oraz opcjonalne rozszerzenie o Bulla Regia"
     ],
     "goodToKnow": [
-      "Dougga leży na stromym wzgórzu ze starożytnym brukiem kamiennym; niezbędne są stabilne zakryte buty i ochrona przeciwsłoneczna.",
+      "Dugga leży na stromym wzgórzu ze starożytnym brukiem kamiennym; niezbędne są stabilne zakryte buty i ochrona przeciwsłoneczna.",
       "Dodanie rozszerzenia Bulla Regia wydłuża czas powrotu o około 90 minut.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Orientacyjny harmonogram całoroczny — wiosenne polne kwiaty oraz rześkie niebo jesienią i zimą najlepiej podkreślają zieleń północnych wzgórz Douggi. Wymaga potwierdzenia organizatora.",
+    "seasonalNote": "Orientacyjny harmonogram całoroczny — wiosenne polne kwiaty oraz rześkie niebo jesienią i zimą najlepiej podkreślają zieleń północnych wzgórz Duggi. Wymaga potwierdzenia organizatora.",
     "weatherDependency": {
       "note": "Odsłonięte ruiny na wzgórzu są wystawione na letnie słońce i zimowy wiatr; warto zabrać nakrycie głowy lub lekką kurtkę."
     },
@@ -1332,29 +1332,22 @@
         "title": "Poranny wyjazd na zachód",
         "locationName": "Tunis / wybrane miasto",
         "illustrativeTime": "~08:00",
-        "summary": "Malownicza trasa w głąb lądu doliną rzeki Medjerda w kierunku Testour.",
+        "summary": "Malownicza trasa w głąb lądu doliną rzeki Medjerda w kierunku Testuru.",
         "expandableNotes": "Zielone pofałdowane wzgórza wyraźnie kontrastują z nadmorskim krajobrazem Sahelu."
       },
       "cp-dt-2": {
-        "title": "Andaluzyjski meczet i miasteczko Testour",
-        "locationName": "Testour",
+        "title": "Andaluzyjski meczet i miasteczko Testur",
+        "locationName": "Testur",
         "illustrativeTime": "~09:20",
-        "summary": "Odkrywanie moryskiego dziedzictwa Testour, dachów krytych dachówką i zegara biegnącego wspak.",
+        "summary": "Odkrywanie moryskiego dziedzictwa Testuru, dachów krytych dachówką i zegara biegnącego wspak.",
         "expandableNotes": "W sezonie możliwość spróbowania świeżego lokalnego sera koziego lub słodyczy z granatu."
       },
       "cp-dt-3": {
-        "title": "Starożytne miasto Dougga (UNESCO)",
-        "locationName": "Dougga (Thugga)",
+        "title": "Starożytne miasto Dugga (UNESCO)",
+        "locationName": "Dugga (Thugga)",
         "illustrativeTime": "~10:45",
         "summary": "Kompleksowe zwiedzanie z przewodnikiem od rzymskiego teatru przez Kapitol i termy aż po punickie mauzoleum.",
-        "expandableNotes": "Niezmącone widoki na dolinę czynią Douggę jednym z najpiękniejszych plenerowych stanowisk archeologicznych Tunezji."
-      },
-      "cp-dt-4": {
-        "title": "Podziemne wille w Bulla Regia (opcjonalnie)",
-        "locationName": "Bulla Regia",
-        "illustrativeTime": "~14:15",
-        "summary": "Opcjonalny popołudniowy przystanek VIP przy chłodnych podziemnych domach z mozaikami w Bulla Regia.",
-        "expandableNotes": "Goście bez rozszerzenia spędzają w tym czasie spokojną przerwę na obiad w okolicach Teboursouk."
+        "expandableNotes": "Niezmącone widoki na dolinę czynią Duggę jednym z najpiękniejszych plenerowych stanowisk archeologicznych Tunezji."
       },
       "cp-dt-5": {
         "title": "Wieczorny powrót do hotelu",
@@ -1389,7 +1382,7 @@
         "variants": {
           "tun-dou-grp": {
             "title": "Wycieczka standardowa: objazd archeologiczny w małej grupie",
-            "description": "Całodniowa wycieczka z przewodnikiem z Tunisu do Testour i Douggi.",
+            "description": "Całodniowa wycieczka z przewodnikiem z Tunisu do Testuru i Duggi.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1481,14 +1474,14 @@
         }
       },
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
         "variants": {
           "mon-dou-grp": {
             "title": "Wycieczka standardowa: objazd archeologiczny w małej grupie",
-            "description": "Całodniowa trasa lądowa po zabytkach z Monastiru.",
+            "description": "Całodniowa trasa lądowa po zabytkach z Monastyru.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1586,7 +1579,7 @@
         "locationName": "Mahdia / Sahel",
         "illustrativeTime": "~13:00",
         "summary": "Przejazd powrotny do recepcji hotelowej.",
-        "expandableNotes": "Transfery do Monastiru i Sousse docierają z powrotem około 13:30–13:45."
+        "expandableNotes": "Transfery do Monastyru i Sousse docierają z powrotem około 13:30–13:45."
       }
     },
     "optionalExtras": {
@@ -1636,14 +1629,14 @@
         }
       },
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
         "variants": {
           "mon-med-grp": {
             "title": "Wycieczka standardowa: wyprawa do Mahdii w małej grupie",
-            "description": "Nadmorski transfer z Monastiru na południe przez Lamtę i Bekaltę.",
+            "description": "Nadmorski transfer z Monastyru na południe przez Lamtę i Bekaltę.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1737,14 +1730,14 @@
     }
   },
   "cap-bon-punic-coast-nabeul-kelibia": {
-    "title": "Półwysep Cap Bon: ceramika w Nabeul, Kerkouane i twierdza w Kelibii",
+    "title": "Półwysep Cap Bon: ceramika w Nabulu, Kerkouane i twierdza w Kelibii",
     "subtitle": "Przemierz urodzajny północno-wschodni półwysep od pieców garncarskich po punickie ruiny UNESCO i klifową cytadelę bizantyjską.",
-    "destinationRegion": "Półwysep Cap Bon (Nabeul, Kerkouane i Kelibia)",
+    "destinationRegion": "Półwysep Cap Bon (Nabul, Kerkouane i Kelibia)",
     "durationLabel": "Cały dzień · 7 godz. 30 min",
-    "summary": "Połącz mistrzowskie pracownie ceramiki w Nabeul z nietkniętymi przez Rzymian ruinami kartagińskiego Kerkouane, VI-wieczną twierdzą w Kelibii i termalnym wybrzeżem Korbous.",
-    "editorialDescription": "Położony między Zatoką Tuniską a Zatoką Hammamet półwysep Cap Bon to zielony ogród Tunezji — słynący z sadów cytrusowych, ręcznie malowanej ceramiki i dzikich śródziemnomorskich przylądków.\n\nZaczynamy w rodzinnej pracowni garncarskiej w Nabeul, a następnie jedziemy na północ wzdłuż piaszczystych zatok do Kerkouane — jedynego na świecie miasta punickiego nigdy nieprzebudowanego przez Rzymian, gdzie zachowały się oryginalne kartagińskie wanny i mozaiki ze znakiem bogini Tanit. Dalej ruszamy do imponującej nadmorskiej twierdzy w Kelibii i wracamy malowniczą trasą przez strome klify i naturalne gorące źródła w Korbous.",
+    "summary": "Połącz mistrzowskie pracownie ceramiki w Nabulu z nietkniętymi przez Rzymian ruinami kartagińskiego Kerkouane, VI-wieczną twierdzą w Kelibii i termalnym wybrzeżem Korbous.",
+    "editorialDescription": "Położony między Zatoką Tuniską a Zatoką Hammamet półwysep Cap Bon to zielony ogród Tunezji — słynący z sadów cytrusowych, ręcznie malowanej ceramiki i dzikich śródziemnomorskich przylądków.\n\nZaczynamy w rodzinnej pracowni garncarskiej w Nabulu, a następnie jedziemy na północ wzdłuż piaszczystych zatok do Kerkouane — jedynego na świecie miasta punickiego nigdy nieprzebudowanego przez Rzymian, gdzie zachowały się oryginalne kartagińskie wanny i mozaiki ze znakiem bogini Tanit. Dalej ruszamy do imponującej nadmorskiej twierdzy w Kelibii i wracamy malowniczą trasą przez strome klify i naturalne gorące źródła w Korbous.",
     "highlights": [
-      "Pokaz toczenia na kole garncarskim i ręcznego zdobienia ceramiki w warsztatach w Nabeul",
+      "Pokaz toczenia na kole garncarskim i ręcznego zdobienia ceramiki w warsztatach w Nabulu",
       "Zwiedzanie wpisanego na listę UNESCO punickiego miasta Kerkouane nad samym morzem",
       "Wejście na VI-wieczne bizantyjsko-osmańskie mury twierdzy w Kelibii",
       "Przejazd spektakularną trasą klifową przez uzdrowisko termalne Korbous nad Zatoką Tuniską"
@@ -1752,7 +1745,7 @@
     "included": [
       "Klimatyzowany pojazd w obie strony z wybranego miasta wyjazdu",
       "Kierowca-przewodnik lub opieka pilota (angielski/francuski)",
-      "Wizyta w pracowni ceramiki w Nabeul oraz wstęp do Kerkouane (wycieczka standardowa)"
+      "Wizyta w pracowni ceramiki w Nabulu oraz wstęp do Kerkouane (wycieczka standardowa)"
     ],
     "excluded": [
       "Obiad z owoców morza w okolicach portu w Kelibii",
@@ -1760,7 +1753,7 @@
       "Opcjonalna degustacja w winnicy na Cap Bon"
     ],
     "goodToKnow": [
-      "W piątki w Nabeul odbywa się słynny cotygodniowy targ garncarski i przyprawowy.",
+      "W piątki w Nabulu odbywa się słynny cotygodniowy targ garncarski i przyprawowy.",
       "Twierdza w Kelibii stoi na skalistym cyplu, gdzie przez cały rok wieje przyjemna bryza znad morza.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
@@ -1777,8 +1770,8 @@
     ],
     "checkpoints": {
       "cp-cb-1": {
-        "title": "Odbiór z hotelu i przyjazd do Nabeul",
-        "locationName": "Nabeul",
+        "title": "Odbiór z hotelu i przyjazd do Nabulu",
+        "locationName": "Nabul",
         "illustrativeTime": "~08:30",
         "summary": "Poranna wizyta w czynnej pracowni ceramicznej w garncarskiej stolicy Tunezji.",
         "expandableNotes": "Możliwość zobaczenia tradycyjnego szkliwienia w piecu i ręcznego malowania wzorów przed dalszą drogą na północ."
@@ -1820,7 +1813,7 @@
     },
     "faqs": [
       {
-        "question": "Czy w Nabeul można obejrzeć i kupić ceramikę bez nachalności?",
+        "question": "Czy w Nabulu można obejrzeć i kupić ceramikę bez nachalności?",
         "answer": "Tak — pracownie serdecznie witają zwiedzających, oferując przejrzyste stałe ceny w salonach wystawowych i bezpieczne pakowanie do bagażu."
       }
     ],
@@ -1833,7 +1826,7 @@
         "variants": {
           "ham-cb-grp": {
             "title": "Wycieczka standardowa: pętla po Cap Bon w małej grupie",
-            "description": "Wspólny minibus obejmujący Nabeul, Kerkouane, twierdzę w Kelibii oraz źródła Korbous.",
+            "description": "Wspólny minibus obejmujący Nabul, Kerkouane, twierdzę w Kelibii oraz źródła Korbous.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1960,14 +1953,14 @@
     }
   },
   "two-day-sahara-express": {
-    "title": "Dwudniowa Sahara Express: El Jem, Matmata, wydmy Douz i Chott El Jerid",
+    "title": "Dwudniowa Sahara Express: El Dżem, Matmata, wydmy Douz i Chott El Jerid",
     "subtitle": "Kultowa dwudniowa wyprawa na pustynię łącząca rzymski kamień, berberyjskie groty, złote wydmy Sahary, słone jezioro i górską oazę Chebika.",
-    "destinationRegion": "El Jem, Matmata, Douz, Chott El Jerid i Chebika",
+    "destinationRegion": "El Dżem, Matmata, Douz, Chott El Jerid i Chebika",
     "durationLabel": "2 dni / 1 noc",
-    "summary": "Przemierz Tunezję od rzymskiego koloseum w El Jem i podziemnych domów w Matmacie po zachód słońca na wydmach w Douz, słone jezioro Chott El Jerid oraz pustynny wodospad w Chebice.",
-    "editorialDescription": "Zaprojektowana jako zwarta dwudniowa wyprawa z jednym noclegiem, bez długich wielodniowych objazdów, ta klasyczna pętla na południe ukazuje niezwykłą przemianę krajobrazu od śródziemnomorskich gajów oliwnych po saharyjskie morze wydm. Pierwszego dnia zatrzymujemy się w amfiteatrze w El Jem, by następnie wjechać w ochrowe wzgórza Matmaty — tam odwiedzamy rodziny berberyjskie w wykutych w skale podziemnych domostwach i hotel Sidi Driss. Późnym popołudniem docieramy na złote piaski Douz/Sabrii na pokaz wypieku chleba w żarze piasku i kolację przy ognisku w obozie pustynnym pod gwiazdami.\n\nDrugi dzień zaczyna się o wschodzie słońca przejazdem przez lśniącą skorupę solną jeziora Chott El Jerid, po czym samochodami terenowymi 4x4 docieramy do palmowego kanionu i wodospadu w Chebice, wracając na północ przez okolice Kairuanu wczesnym wieczorem.",
+    "summary": "Przemierz Tunezję od rzymskiego koloseum w El Dżem i podziemnych domów w Matmacie po zachód słońca na wydmach w Douz, słone jezioro Chott El Jerid oraz pustynny wodospad w Chebice.",
+    "editorialDescription": "Zaprojektowana jako zwarta dwudniowa wyprawa z jednym noclegiem, bez długich wielodniowych objazdów, ta klasyczna pętla na południe ukazuje niezwykłą przemianę krajobrazu od śródziemnomorskich gajów oliwnych po saharyjskie morze wydm. Pierwszego dnia zatrzymujemy się w amfiteatrze w El Dżem, by następnie wjechać w ochrowe wzgórza Matmaty — tam odwiedzamy rodziny berberyjskie w wykutych w skale podziemnych domostwach i hotel Sidi Driss. Późnym popołudniem docieramy na złote piaski Douz/Sabrii na pokaz wypieku chleba w żarze piasku i kolację przy ognisku w obozie pustynnym pod gwiazdami.\n\nDrugi dzień zaczyna się o wschodzie słońca przejazdem przez lśniącą skorupę solną jeziora Chott El Jerid, po czym samochodami terenowymi 4x4 docieramy do palmowego kanionu i wodospadu w Chebice, wracając na północ przez okolice Kairuanu wczesnym wieczorem.",
     "highlights": [
-      "Dzień 1: Amfiteatr w El Jem, podziemne domy troglodytów w Matmacie i zachód słońca na wydmach w Douz",
+      "Dzień 1: Amfiteatr w El Dżem, podziemne domy troglodytów w Matmacie i zachód słońca na wydmach w Douz",
       "Nocleg w saharyjskim obozie pustynnym z pokazem wypieku chleba w piasku i kolacją przy ognisku",
       "Dzień 2: Przejazd przez słone jezioro Chott El Jerid o wschodzie słońca oraz wyprawa 4x4 do górskiej oazy Chebika",
       "Powrót na północ w okolice medyny w Kairuanie i do kurortów wczesnym wieczorem drugiego dnia"
@@ -2003,9 +1996,9 @@
     "checkpoints": {
       "cp-2se-1": {
         "title": "Wczesny wyjazd z Sahelu",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~06:30",
-        "summary": "Poranny odbiór z hoteli i pierwszy postój fotograficzno-zabytkowy przy amfiteatrze w El Jem.",
+        "summary": "Poranny odbiór z hoteli i pierwszy postój fotograficzno-zabytkowy przy amfiteatrze w El Dżem.",
         "expandableNotes": "Przejazd autostradą na południe pozwala optymalnie wykorzystać światło dzienne."
       },
       "cp-2se-2": {
@@ -2066,14 +2059,14 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Wyjazdy we wtorki, czwartki i soboty o 06:30; powrót drugiego dnia około 19:30."
         },
         "variants": {
           "mon-sah-grp": {
             "title": "Wycieczka standardowa: 2-dniowy objazd autokar / 4x4 + obóz pustynny",
-            "description": "Nocleg w obozie lub hotelu w oazie, 4 posiłki, El Jem, Matmata, Douz, Chott El Jerid i Chebika.",
+            "description": "Nocleg w obozie lub hotelu w oazie, 4 posiłki, El Dżem, Matmata, Douz, Chott El Jerid i Chebika.",
             "vehicleLabel": "Klimatyzowany autokar + transfer pustynny 4x4",
             "languages": [
               "angielski",
@@ -2308,9 +2301,9 @@
     "checkpoints": {
       "cp-kgm-1": {
         "title": "Odbiór z Sahelu i autostrada na południe",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~06:45",
-        "summary": "Wczesny wyjazd na południe z krótką przerwą na kawę i zdjęciem z zewnątrz przy El Jem.",
+        "summary": "Wczesny wyjazd na południe z krótką przerwą na kawę i zdjęciem z zewnątrz przy El Dżem.",
         "expandableNotes": "Sprawny przejazd równiną nadmorską pozwala dotrzeć na wzgórza Matmaty w okolicach południa."
       },
       "cp-kgm-2": {
@@ -2346,7 +2339,7 @@
         "locationName": "Wybrane miasto wyjazdu",
         "illustrativeTime": "~20:30",
         "summary": "Wieczorny transfer powrotny do hotelu.",
-        "expandableNotes": "Godziny powrotu mogą się nieznacznie różnić między Mahdią, Monastirem i Hammametem."
+        "expandableNotes": "Godziny powrotu mogą się nieznacznie różnić między Mahdią, Monastyrem i Hammametem."
       }
     },
     "optionalExtras": {
@@ -2367,7 +2360,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -2573,7 +2566,7 @@
     "checkpoints": {
       "cp-sw-1": {
         "title": "Wczesny wyjazd autostradą",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~06:00",
         "summary": "Przejazd lądowy przez Kairuan i Gafsę do południowo-zachodniego pasa oaz Tunezji.",
         "expandableNotes": "Poranny postój na odpoczynek na trasie przez centralny step."
@@ -2628,7 +2621,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -2802,7 +2795,7 @@
     "checkpoints": {
       "cp-star-1": {
         "title": "Odbiór VIP spod hotelu",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~07:00",
         "summary": "Odbiór samochodem 4x4 Land Cruiser bezpośrednio spod wejścia do hotelu.",
         "expandableNotes": "Tempo podróży oraz przystanki na kawę dopasowywane są do Państwa grupy."
@@ -2850,7 +2843,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -2944,19 +2937,19 @@
   },
   "kuriat-islands-sea-escape": {
     "title": "Rejs do rezerwatu morskiego Wysp Kuriat ze snorkelingiem",
-    "subtitle": "Wypłyń bezpośrednio z mariny Cap Marina w Monastirze do chronionego archipelagu żółwi morskich na kąpiel w otwartym morzu i obiad z grilla na pokładzie.",
+    "subtitle": "Wypłyń bezpośrednio z mariny Cap Marina w Monastyrze do chronionego archipelagu żółwi morskich na kąpiel w otwartym morzu i obiad z grilla na pokładzie.",
     "destinationRegion": "Wyspy Kuriat (Grande i Petite Kuriat)",
     "durationLabel": "Cały dzień · 7 godz. 30 min",
-    "summary": "Pokonaj osiemnaście kilometrów czystych wód z mariny w Monastirze na wyspy Grande i Petite Kuriat, gdzie czekają płytkie turkusowe laguny do snorkelingu, edukacja o żółwiach i obiad ze świeżej ryby.",
-    "editorialDescription": "Położone 18 kilometrów na północny wschód od Monastiru bezludne bliźniacze wyspy Grande i Petite Kuriat tworzą jeden z najcenniejszych rezerwatów morskich Tunezji — pełen podwodnych łąk trawy morskiej Posidonia oraz sezonowych lęgowisk żółwia karetta (Caretta caretta).\n\nZ mariny Cap Marina w Monastirze wypływają Państwo przestronnym 25-metrowym jachtem w godzinny rejs, wypatrując po drodze dzikich delfinów butlonosych. Kotwiczymy w sięgającej kolan turkusowej wodzie przy piaszczystej mierzei na pływanie i snorkeling, po czym załoga serwuje świeżo przygotowany obiad z grillowanej dorady, sałatki mechouia, tunezyjskiego brika i sezonowych owoców. Przed powrotem o 17:00 jest także czas na spacer w pobliżu zabytkowej latarni morskiej Kuriat.",
+    "summary": "Pokonaj osiemnaście kilometrów czystych wód z mariny w Monastyrze na wyspy Grande i Petite Kuriat, gdzie czekają płytkie turkusowe laguny do snorkelingu, edukacja o żółwiach i obiad ze świeżej ryby.",
+    "editorialDescription": "Położone 18 kilometrów na północny wschód od Monastyru bezludne bliźniacze wyspy Grande i Petite Kuriat tworzą jeden z najcenniejszych rezerwatów morskich Tunezji — pełen podwodnych łąk trawy morskiej Posidonia oraz sezonowych lęgowisk żółwia karetta (Caretta caretta).\n\nZ mariny Cap Marina w Monastyrze wypływają Państwo przestronnym 25-metrowym jachtem w godzinny rejs, wypatrując po drodze dzikich delfinów butlonosych. Kotwiczymy w sięgającej kolan turkusowej wodzie przy piaszczystej mierzei na pływanie i snorkeling, po czym załoga serwuje świeżo przygotowany obiad z grillowanej dorady, sałatki mechouia, tunezyjskiego brika i sezonowych owoców. Przed powrotem o 17:00 jest także czas na spacer w pobliżu zabytkowej latarni morskiej Kuriat.",
     "highlights": [
-      "Godzinny rejs z mariny Cap Marina w Monastirze z wypatrywaniem dzikich delfinów",
+      "Godzinny rejs z mariny Cap Marina w Monastyrze z wypatrywaniem dzikich delfinów",
       "Dwa postoje na pływanie na otwartym morzu oraz przy piaszczystej mierzei Grande i Petite Kuriat",
       "Świeży tunezyjski obiad serwowany na pokładzie (grillowana ryba, brik, sałatki, owoce sezonowe)",
       "Poznanie programu ochrony gniazd żółwi morskich karetta na terenie rezerwatu"
     ],
     "included": [
-      "Transfer hotelowy w obie strony do mariny Cap Marina w Monastirze",
+      "Transfer hotelowy w obie strony do mariny Cap Marina w Monastyrze",
       "Całodniowy rejs 25-metrowym jachtem z załogą",
       "Grillowany tunezyjski obiad (ryba lub kurczak), woda i napoje bezalkoholowe"
     ],
@@ -2984,15 +2977,15 @@
     ],
     "checkpoints": {
       "cp-kur-1": {
-        "title": "Odbiór z hotelu i zaokrętowanie w Cap Marina w Monastirze",
-        "locationName": "Cap Marina, Monastir",
+        "title": "Odbiór z hotelu i zaokrętowanie w Cap Marina w Monastyrze",
+        "locationName": "Cap Marina, Monastyr",
         "illustrativeTime": "~09:15",
         "summary": "Dowóz busem na nabrzeże mariny i powitalna odprawa prowadzona przez kapitana.",
         "expandableNotes": "Wypłynięcie następuje punktualnie około 10:00, gdy dotrą transfery z wszystkich miast."
       },
       "cp-kur-2": {
         "title": "Przeprawa przez szlak delfinów",
-        "locationName": "Zatoka Monastir",
+        "locationName": "Zatoka Monastyr",
         "illustrativeTime": "~10:15",
         "summary": "Godzinna żegluga po otwartym morzu w stronę archipelagu Kuriat.",
         "expandableNotes": "Dzikie delfiny często płyną na dziobie statku, choć obserwacja dzikiej przyrody nie może być zagwarantowana."
@@ -3012,8 +3005,8 @@
         "expandableNotes": "Spokojna woda sięgająca pasa — idealna do relaksu i zdjęć."
       },
       "cp-kur-5": {
-        "title": "Powrót do mariny w Monastirze",
-        "locationName": "Cap Marina, Monastir",
+        "title": "Powrót do mariny w Monastyrze",
+        "locationName": "Cap Marina, Monastyr",
         "illustrativeTime": "~16:45",
         "summary": "Rejs powrotny obok murów ribatu do Cap Marina i transfer do hoteli.",
         "expandableNotes": "Busy odjeżdżają z nabrzeża od razu w stronę Sousse, Mahdii i Hammametu."
@@ -3033,7 +3026,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -3043,7 +3036,7 @@
         "variants": {
           "mon-kur-grp": {
             "title": "Wycieczka standardowa: rejs 25-metrowym jachtem z obiadem",
-            "description": "Wypłynięcie z Cap Marina w Monastirze o 10:00 z tunezyjskim obiadem z grilla, postojami na plaży i wypatrywaniem delfinów.",
+            "description": "Wypłynięcie z Cap Marina w Monastyrze o 10:00 z tunezyjskim obiadem z grilla, postojami na plaży i wypatrywaniem delfinów.",
             "vehicleLabel": "25-metrowy śródziemnomorski jacht motorowo-żaglowy",
             "languages": [
               "angielski",
@@ -3062,7 +3055,7 @@
         "variants": {
           "sou-kur-grp": {
             "title": "Wycieczka standardowa: rejs 25-metrowym jachtem z obiadem (z transferem z Sousse)",
-            "description": "Obejmuje poranny odbiór z hotelu w Sousse oraz transfer powrotny z Cap Marina w Monastirze.",
+            "description": "Obejmuje poranny odbiór z hotelu w Sousse oraz transfer powrotny z Cap Marina w Monastyrze.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -3100,7 +3093,7 @@
         "variants": {
           "mah-kur-grp": {
             "title": "Wycieczka standardowa: rejs 25-metrowym jachtem z obiadem (z transferem z Mahdii)",
-            "description": "Bezpośredni transfer wybrzeżem z Mahdii na północ do mariny w Monastirze.",
+            "description": "Bezpośredni transfer wybrzeżem z Mahdii na północ do mariny w Monastyrze.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -3119,7 +3112,7 @@
         "variants": {
           "ham-kur-grp": {
             "title": "Wycieczka standardowa: rejs 25-metrowym jachtem z obiadem (z transferem z Hammametu)",
-            "description": "Transfer autostradą A1 z Hammametu do Cap Marina w Monastirze.",
+            "description": "Transfer autostradą A1 z Hammametu do Cap Marina w Monastyrze.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -3135,10 +3128,10 @@
   "sahel-pirate-boat-coastal-cruise": {
     "title": "Rejs drewnianym statkiem pirackim wzdłuż wybrzeża Sahelu z kąpielą",
     "subtitle": "Wejdź na pokład ożaglowanego drewnianego szkunera z najbliższego portu na panoramę wybrzeża, animacje załogi i kąpiel w otwartym morzu.",
-    "destinationRegion": "Monastir, Port El Kantaoui, Mahdia i Zatoka Hammamet",
+    "destinationRegion": "Monastyr, Port El Kantaoui, Mahdia i Zatoka Hammamet",
     "durationLabel": "Pół dnia · 4 godz.",
     "summary": "Pełen życia półdniowy rejs przybrzeżny tradycyjnym drewnianym galeonem z widokiem na linię brzegową, postojem na pływanie w morzu i świeżo grillowanym obiadem na pokładzie.",
-    "editorialDescription": "Zbudowane w tradycyjnych tunezyjskich stoczniach drewniane szkunery zamieniają zwykły poranek na morzu w radosną nadmorską przygodę. Wypływając z portu położonego najbliżej Państwa hotelu — w Monastirze, Port El Kantaoui, Mahdii lub Yasmine Hammamet — statek płynie równolegle do piaszczystych plaż i wapiennych twierdz.\n\nPrzed południem kapitan rzuca kotwicę w spokojnej, osłoniętej wodzie na skoki i pływanie prosto z drabinki pokładowej, po czym załoga serwuje grillowaną rybę lub kurczaka, tunezyjską sałatkę i świeże owoce pod zacienionymi zadaszeniami przed powrotem wczesnym popołudniem.",
+    "editorialDescription": "Zbudowane w tradycyjnych tunezyjskich stoczniach drewniane szkunery zamieniają zwykły poranek na morzu w radosną nadmorską przygodę. Wypływając z portu położonego najbliżej Państwa hotelu — w Monastyrze, Port El Kantaoui, Mahdii lub Yasmine Hammamet — statek płynie równolegle do piaszczystych plaż i wapiennych twierdz.\n\nPrzed południem kapitan rzuca kotwicę w spokojnej, osłoniętej wodzie na skoki i pływanie prosto z drabinki pokładowej, po czym załoga serwuje grillowaną rybę lub kurczaka, tunezyjską sałatkę i świeże owoce pod zacienionymi zadaszeniami przed powrotem wczesnym popołudniem.",
     "highlights": [
       "Wypłynięcie z mariny najbliższej Państwa miastu bez długich dojazdów autobusem",
       "Postój na kąpiel w otwartym morzu w przejrzystych, osłoniętych wodach Morza Śródziemnego",
@@ -3173,7 +3166,7 @@
     "checkpoints": {
       "cp-pir-1": {
         "title": "Zaokrętowanie w porcie",
-        "locationName": "Monastir / najbliższa marina",
+        "locationName": "Monastyr / najbliższa marina",
         "illustrativeTime": "~09:00",
         "summary": "Powitanie na pokładzie drewnianego statku i krótki instruktaż bezpieczeństwa.",
         "expandableNotes": "Przypisana marina odpowiada wybranemu miastu wyjazdu."
@@ -3209,19 +3202,19 @@
     "faqs": [
       {
         "question": "Z którego portu wypływamy, jeśli nocujemy w Mahdii lub Hammamecie?",
-        "answer": "Goście wchodzą na pokład lokalnie w porcie w Mahdii, marinie w Monastirze, Port El Kantaoui lub Yasmine Hammamet — w zależności od wybranego miasta wyjazdu."
+        "answer": "Goście wchodzą na pokład lokalnie w porcie w Mahdii, marinie w Monastyrze, Port El Kantaoui lub Yasmine Hammamet — w zależności od wybranego miasta wyjazdu."
       }
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
         "variants": {
           "mon-pir-grp": {
             "title": "Wycieczka standardowa: półdniowy rejs drewnianym statkiem z obiadem",
-            "description": "Wypłynięcie z portu w Monastirze z obiadem z grilla, muzyką i postojem na kąpiel.",
+            "description": "Wypłynięcie z portu w Monastyrze z obiadem z grilla, muzyką i postojem na kąpiel.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -3313,7 +3306,7 @@
   "mediterranean-catamaran-sailing": {
     "title": "Rejs katamaranem po Morzu Śródziemnym i wypatrywanie delfinów",
     "subtitle": "Krótka 2,5-godzinna żegluga po otwartych wodach Sahelu z relaksem na przednich siatkach, przerwą na kąpiel i opcją czarteru VIP.",
-    "destinationRegion": "Zatoka Port El Kantaoui, Sousse i Monastiru",
+    "destinationRegion": "Zatoka Port El Kantaoui, Sousse i Monastyru",
     "durationLabel": "Krótka · 2 godz. 30 min",
     "summary": "Odpocznij na dziobowych siatkach pod białymi żaglami podczas 2,5-godzinnego rejsu przez otwarte wody zatoki, z postojem na kąpiel w przejrzystej wodzie i wypatrywaniem delfinów.",
     "editorialDescription": "Stworzony dla podróżników szukających cichej żeglugi napędzanej wiatrem zamiast głośnych łodzi imprezowych — nasz dwukadłubowy katamaran wypływa z Port El Kantaoui (lub Yasmine Hammamet) na błękit otwartego morza. Rozłóż się na dziobowych siatkach, gdy kapitan stawia żagle i wypatruje stad dzikich delfinów butlonosych na horyzoncie.\n\nW połowie rejsu katamaran staje na kotwicy w spokojnej zatoce na dwudziestominutową kąpiel, po której na pokładzie czekają schłodzone napoje bezalkoholowe oraz świeże owoce sezonowe przed powrotem do mariny.",
@@ -3456,14 +3449,14 @@
         }
       },
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
         "variants": {
           "mon-cat-grp": {
             "title": "Wycieczka standardowa: wspólny 2,5-godzinny rejs katamaranem",
-            "description": "Cena obejmuje transfer między Monastirem a nabrzeżem mariny.",
+            "description": "Cena obejmuje transfer między Monastyrem a nabrzeżem mariny.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -3525,11 +3518,11 @@
   },
   "private-mediterranean-yacht-charter": {
     "title": "Dzień VIP na jachcie: Wyspy Kuriat",
-    "subtitle": "Dzień na łodzi z Cap Marina w Monastirze ze snorkelingiem nad wrakiem i obiadem na plaży, wyceniany na zapytanie.",
-    "destinationRegion": "Cap Marina w Monastirze i Wyspy Kuriat",
+    "subtitle": "Dzień na łodzi z Cap Marina w Monastyrze ze snorkelingiem nad wrakiem i obiadem na plaży, wyceniany na zapytanie.",
+    "destinationRegion": "Cap Marina w Monastyrze i Wyspy Kuriat",
     "durationLabel": "Cały dzień · 7 godz.",
-    "summary": "Dzień na łodzi ze sternikiem z Cap Marina w Monastirze: snorkeling przy wraku, postój w turkusowej lagunie i obiad w cieniu na plaży. Cena VIP za osobę na zapytanie.",
-    "editorialDescription": "W przeciwieństwie do dużych 50-osobowych statków wycieczkowych ten czarter VIP z mariny pozwala spędzić cały dzień według własnego rytmu. Wypłynięcie z Cap Marina w Monastirze o 10:00 z dedykowanym sternikiem, który w 20 minut pokonuje szlak delfinów, by dotrzeć na Grande i Petite Kuriat przed większymi jednostkami.\n\nZanurkuj z maską nad płytkim zatopionym wrakiem przy rafie, odpocznij w szmaragdowej lagunie między wyspami i zejdź na brzeg do przygotowanego w cieniu stołu z grillowaną doradą, sałatkami, tunezyjskim brikiem i schłodzonymi owocami — poznając też działalność stowarzyszenia Notre Grand Bleu na rzecz ochrony żółwi morskich.",
+    "summary": "Dzień na łodzi ze sternikiem z Cap Marina w Monastyrze: snorkeling przy wraku, postój w turkusowej lagunie i obiad w cieniu na plaży. Cena VIP za osobę na zapytanie.",
+    "editorialDescription": "W przeciwieństwie do dużych 50-osobowych statków wycieczkowych ten czarter VIP z mariny pozwala spędzić cały dzień według własnego rytmu. Wypłynięcie z Cap Marina w Monastyrze o 10:00 z dedykowanym sternikiem, który w 20 minut pokonuje szlak delfinów, by dotrzeć na Grande i Petite Kuriat przed większymi jednostkami.\n\nZanurkuj z maską nad płytkim zatopionym wrakiem przy rafie, odpocznij w szmaragdowej lagunie między wyspami i zejdź na brzeg do przygotowanego w cieniu stołu z grillowaną doradą, sałatkami, tunezyjskim brikiem i schłodzonymi owocami — poznając też działalność stowarzyszenia Notre Grand Bleu na rzecz ochrony żółwi morskich.",
     "highlights": [
       "Łódź ze sternikiem dla Twojej grupy do 7 osób",
       "Wcześniejsze przypłynięcie na snorkeling przy wraku na Grande Kuriat przed większymi łodziami",
@@ -3537,7 +3530,7 @@
       "Wprowadzenie do prac nad ochroną lęgowisk żółwi karetta w rezerwacie Kuriat"
     ],
     "included": [
-      "Transfer VIP w obie strony z hotelu do Cap Marina w Monastirze",
+      "Transfer VIP w obie strony z hotelu do Cap Marina w Monastyrze",
       "Czarter łodzi VIP ze sternikiem i paliwem",
       "Maski i fajki do snorkelingu oraz rozstawienie parasola i stolika na plaży",
       "Orientacyjny obiad z grillowanych owoców morza, napoje bezalkoholowe i woda mineralna (potwierdzane przez organizatora)"
@@ -3562,10 +3555,10 @@
     ],
     "checkpoints": {
       "cp-ych-1": {
-        "title": "Transfer VIP i zaokrętowanie w marinie w Monastirze",
-        "locationName": "Cap Marina, Monastir",
+        "title": "Transfer VIP i zaokrętowanie w marinie w Monastyrze",
+        "locationName": "Cap Marina, Monastyr",
         "illustrativeTime": "~09:30",
-        "summary": "Spotkanie ze sternikiem na nabrzeżu jednostek czarterowych w Cap Marina w Monastirze.",
+        "summary": "Spotkanie ze sternikiem na nabrzeżu jednostek czarterowych w Cap Marina w Monastyrze.",
         "expandableNotes": "Sprawne wypłynięcie pozwala minąć falochron w zaledwie kilka minut."
       },
       "cp-ych-2": {
@@ -3583,8 +3576,8 @@
         "expandableNotes": "Popołudniowa prezentacja przy sezonowej stacji ochrony żółwi Notre Grand Bleu."
       },
       "cp-ych-4": {
-        "title": "Powrót VIP do Monastiru",
-        "locationName": "Cap Marina, Monastir",
+        "title": "Powrót VIP do Monastyru",
+        "locationName": "Cap Marina, Monastyr",
         "illustrativeTime": "~16:30",
         "summary": "Spokojny popołudniowy powrót do Cap Marina i transfer VIP do hotelu.",
         "expandableNotes": "Łączny czas spędzony na morzu wynosi 6,5 godziny."
@@ -3593,7 +3586,7 @@
     "optionalExtras": {
       "yacht-sunset-hour": {
         "title": "Dodatkowa godzina rejsu o złotej godzinie (+1 godz.)",
-        "description": "Wydłużenie powrotu do 17:30 z widokiem na zachód słońca przy ribacie w Monastirze."
+        "description": "Wydłużenie powrotu do 17:30 z widokiem na zachód słońca przy ribacie w Monastyrze."
       }
     },
     "faqs": [
@@ -3604,7 +3597,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -3633,7 +3626,7 @@
         "variants": {
           "sou-yacht-charter": {
             "title": "Wycieczka VIP",
-            "description": "Obejmuje transfer VIP minivanem w obie strony z Sousse do mariny w Monastirze.",
+            "description": "Obejmuje transfer VIP minivanem w obie strony z Sousse do mariny w Monastyrze.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
@@ -3677,7 +3670,7 @@
         "variants": {
           "mah-yacht-charter": {
             "title": "Wycieczka VIP",
-            "description": "Obejmuje transfer VIP z Mahdii na północ do Cap Marina w Monastirze.",
+            "description": "Obejmuje transfer VIP z Mahdii na północ do Cap Marina w Monastyrze.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
@@ -3837,7 +3830,7 @@
         }
       },
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -4021,14 +4014,14 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
         "variants": {
           "mon-quad-single": {
             "title": "Quad pojedynczy (1 osoba na maszynie)",
-            "description": "2-godzinna trasa z przewodnikiem na automatycznym quadzie z kaskiem i transferami z Monastiru.",
+            "description": "2-godzinna trasa z przewodnikiem na automatycznym quadzie z kaskiem i transferami z Monastyru.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -4205,7 +4198,7 @@
   "camel-caravan-sunset-experience": {
     "title": "Karawana na wielbłądach o zachodzie słońca i degustacja chleba tabouna",
     "subtitle": "Nastrojowa późnopopołudniowa wyprawa na dromaderach przez gaje palmowe i oliwne Sahelu zakończona ciepłym chlebem z glinianego pieca i herbatą miętową.",
-    "destinationRegion": "Korytarz gajów oliwnych Monastir–Sousse",
+    "destinationRegion": "Korytarz gajów oliwnych Monastyr–Sousse",
     "durationLabel": "Krótka · 2 godz. 30 min",
     "summary": "Wyrusz w złotym popołudniowym świetle na spokojną karawanę wielbłądów przez wiejskie gaje oliwne, kończąc ją ciepłym chlebem tabouna, lokalną oliwą z oliwek i miodem.",
     "editorialDescription": "Dla gości, którzy nie wybierają się na dwudniową wyprawę na Saharę, późnopopołudniowa karawana na wielbłądach jest spokojnym spotkaniem z tunezyjską gościnnością blisko wybrzeża. Doświadczeni opiekunowie pomagają każdemu bezpiecznie wsiąść w ranczu, a następnie prowadzą karawanę niespiesznym krokiem przez stare alejki oliwne i palmowe.\n\nGdy światło łagodnieje nad wzgórzami Sahelu, uczestnicy zsiadają na zacienionym dziedzińcu, by spróbować świeżo upieczonego w glinianym piecu chleba tabouna z tłoczoną na zimno oliwą z oliwek, miodem z dzikich kwiatów i gorącą herbatą miętową.",
@@ -4248,7 +4241,7 @@
       },
       "cp-cam-2": {
         "title": "Karawana przez gaje oliwne i palmowe",
-        "locationName": "Okolice Monastir–Sousse",
+        "locationName": "Okolice Monastyr–Sousse",
         "illustrativeTime": "~16:05",
         "summary": "Niespieszny spacer karawany piaszczystymi wiejskimi traktami wśród gajów oliwnych.",
         "expandableNotes": "Spokojne tempo z przerwami na zdjęcia w ciepłym popołudniowym słońcu."
@@ -4282,7 +4275,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -4381,7 +4374,7 @@
   "coastal-horseback-riding": {
     "title": "Nadmorska jazda konna wśród sosen i plaż Sahelu",
     "subtitle": "Jazda na koniach berberyjskich i arabskich leśnymi ścieżkami sosnowymi oraz spokojnym brzegiem morza w tempie dopasowanym do umiejętności.",
-    "destinationRegion": "Wybrzeże Monastir–Skanes i Południowy Hammamet",
+    "destinationRegion": "Wybrzeże Monastyr–Skanes i Południowy Hammamet",
     "durationLabel": "Krótka · 2 godz. 30 min",
     "summary": "Dosiądź tunezyjskich koni berberyjskich i arabskich na spokojnych ścieżkach sosnowych i niezatłoczonych odcinkach plaży — z podziałem na grupy początkujące i zaawansowane.",
     "editorialDescription": "Rdzenne tunezyjskie konie berberyjskie słyną w całej Afryce Północnej z pewnego kroku, wytrzymałości i łagodnego usposobienia. W nadmorskiej stajni w okolicach Skanes (lub Południowego Hammametu) każdy jeździec otrzymuje konia dobranego do wzrostu i umiejętności, po czym grupa rusza zacienionymi traktami sosny alepskiej ku spokojnym odcinkom piaszczystego brzegu.\n\nOsoby początkujące jadą spokojnym stępem pod opieką instruktora idącego obok konia, natomiast doświadczeni jeźdźcy wybierający opcję VIP mogą przejść do kłusa i galopu po twardszym piasku tuż przy linii wody o poranku lub złotej godzinie.",
@@ -4458,7 +4451,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -4631,7 +4624,7 @@
     "checkpoints": {
       "cp-zag-1": {
         "title": "Poranny wyjazd na przedgórze",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~08:00",
         "summary": "Wyjazd znad wybrzeża na północ ku podnóżu pasma Dorsale.",
         "expandableNotes": "Przejazd przez pofałdowane równiny oliwne w stronę Enfidhy i Zaghouan."
@@ -4679,7 +4672,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -4930,7 +4923,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -5050,7 +5043,7 @@
     "checkpoints": {
       "cp-fri-1": {
         "title": "Odbiór z hotelu i przejazd autostradą",
-        "locationName": "Monastir / wybrane miasto",
+        "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~08:15",
         "summary": "Komfortowy poranny przejazd nadmorską autostradą A1 do miejscowości Bouficha.",
         "expandableNotes": "Wózki dziecięce bez problemu mieszczą się w bagażnikach pojazdów."
@@ -5095,7 +5088,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -5264,10 +5257,10 @@
   "family-pirate-ship-calm-water-snorkeling": {
     "title": "Rodzinny statek piracki i poranny snorkeling w spokojnej zatoce",
     "subtitle": "Łagodny 3,5-godzinny rejs drewnianą łodzią stworzony dla rodzin z dziecięcymi kamizelkami ratunkowymi, płytkim snorkelingiem i łagodnym obiadem.",
-    "destinationRegion": "Płytkie zatoki Monastiru, Mahdii i Port El Kantaoui",
+    "destinationRegion": "Płytkie zatoki Monastyru, Mahdii i Port El Kantaoui",
     "durationLabel": "Pół dnia · 3 godz. 30 min",
     "summary": "Spokojniejsza, krótsza rodzinna wersja rejsu drewnianym galeonem z dziecięcymi maskami do snorkelingu, kotwiczeniem na płytkiej wodzie i łagodnym obiadem na pokładzie.",
-    "editorialDescription": "Przygotowana specjalnie dla rodzin z młodszymi dziećmi, które chcą przeżyć przygodę na ożaglowanym drewnianym statku bez długiego rejsu po otwartym morzu. Wypływając o 09:15, jednostka trzyma się spokojnych, osłoniętych płycizn wzdłuż wybrzeża Monastiru, Kantaoui lub Mahdii.\n\nZałoga dopasowuje dziecięce kamizelki ratunkowe i wypornościowe przed zakotwiczeniem w przejrzystej, płytkiej wodzie, gdzie najmłodsi mogą wypatrywać małych rybek przez łatwe w użyciu maski. Na pokładzie serwowany jest łagodny obiad z grillowanych szaszłyków z kurczaka, makaronu lub frytek, świeżego arbuza oraz lekkich zabaw pirackich przed powrotem jeszcze przed południowym upałem.",
+    "editorialDescription": "Przygotowana specjalnie dla rodzin z młodszymi dziećmi, które chcą przeżyć przygodę na ożaglowanym drewnianym statku bez długiego rejsu po otwartym morzu. Wypływając o 09:15, jednostka trzyma się spokojnych, osłoniętych płycizn wzdłuż wybrzeża Monastyru, Kantaoui lub Mahdii.\n\nZałoga dopasowuje dziecięce kamizelki ratunkowe i wypornościowe przed zakotwiczeniem w przejrzystej, płytkiej wodzie, gdzie najmłodsi mogą wypatrywać małych rybek przez łatwe w użyciu maski. Na pokładzie serwowany jest łagodny obiad z grillowanych szaszłyków z kurczaka, makaronu lub frytek, świeżego arbuza oraz lekkich zabaw pirackich przed powrotem jeszcze przed południowym upałem.",
     "highlights": [
       "Krótki, 3,5-godzinny poranny rozkład rejsu dopasowany do rytmu młodszych dzieci",
       "Osłonięte kotwicowisko na płytkiej wodzie — spokojne dla początkujących w snorkelingu",
@@ -5303,7 +5296,7 @@
     "checkpoints": {
       "cp-fps-1": {
         "title": "Rodzinne zaokrętowanie w marinie",
-        "locationName": "Monastir / najbliższy port Sahelu",
+        "locationName": "Monastyr / najbliższy port Sahelu",
         "illustrativeTime": "~09:15",
         "summary": "Spokojne wejście na pokład przy pomoście i bezpłatne dopasowanie kamizelek dziecięcych.",
         "expandableNotes": "Wózki dziecięce można bezpiecznie schować na zadaszonym dolnym pokładzie."
@@ -5344,7 +5337,7 @@
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
+        "cityName": "Monastyr",
         "schedule": {
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
@@ -5598,8 +5591,8 @@
         }
       },
       "monastir": {
-        "cityName": "Monastir",
-        "transferNote": "Orientacyjny odbiór z hotelu w Monastirze; dokładne miejsce i godzinę odbioru potwierdzamy po złożeniu zapytania.",
+        "cityName": "Monastyr",
+        "transferNote": "Orientacyjny odbiór z hotelu w Monastyrze; dokładne miejsce i godzinę odbioru potwierdzamy po złożeniu zapytania.",
         "schedule": {
           "scheduleNote": "Przykładowy orientacyjny harmonogram — dni realizacji, przedział odbioru i dokładny zakres świadczeń wymagają potwierdzenia organizatora."
         },
@@ -5626,12 +5619,12 @@
   "sahel-family-leisure-centre-session": {
     "title": "Rodzinny ośrodek rekreacyjny w Sahelu i warsztaty tunezyjskiego rzemiosła",
     "subtitle": "Spokojne pół dnia blisko kurortów Sahelu łączące zajęcia pod opieką instruktorów na świeżym powietrzu z herbatą miętową i tradycją kulinarną.",
-    "destinationRegion": "Okolice Monastiru i Sousse w Sahelu",
+    "destinationRegion": "Okolice Monastyru i Sousse w Sahelu",
     "durationLabel": "Pół dnia · 3 godz. 30 min",
-    "summary": "Przykładowy rodzinny wyjazd z krótkim transferem w pobliżu Monastiru i Sousse łączący zajęcia plenerowe pod nadzorem instruktorów ze spokojną sesją herbaty miętowej i tradycji kulinarnej. Oferowany na zapytanie po potwierdzeniu przez organizatora.",
-    "editorialDescription": "Stworzona dla rodzin, które chcą spędzić ciekawy poranek blisko hotelu w Sahelu bez długich przejazdów autostradą — ta przykładowa wycieczka zabiera grupy wielopokoleniowe na wiejski teren rekreacyjny między Monastirem a Sousse. W zależności od wieku dzieci i potwierdzenia organizatora zajęcia mogą łączyć łagodne trasy terenowe pod opieką, gry ogrodowe oraz warsztat parzenia tunezyjskiej herbaty miętowej z przerwą na tradycyjny chleb lub wypieki. Konkretne miejsce partnerskie, zestaw atrakcji, limity wiekowe i stawki rodzinne potwierdzane są bezpośrednio na zapytanie.",
+    "summary": "Przykładowy rodzinny wyjazd z krótkim transferem w pobliżu Monastyru i Sousse łączący zajęcia plenerowe pod nadzorem instruktorów ze spokojną sesją herbaty miętowej i tradycji kulinarnej. Oferowany na zapytanie po potwierdzeniu przez organizatora.",
+    "editorialDescription": "Stworzona dla rodzin, które chcą spędzić ciekawy poranek blisko hotelu w Sahelu bez długich przejazdów autostradą — ta przykładowa wycieczka zabiera grupy wielopokoleniowe na wiejski teren rekreacyjny między Monastyrem a Sousse. W zależności od wieku dzieci i potwierdzenia organizatora zajęcia mogą łączyć łagodne trasy terenowe pod opieką, gry ogrodowe oraz warsztat parzenia tunezyjskiej herbaty miętowej z przerwą na tradycyjny chleb lub wypieki. Konkretne miejsce partnerskie, zestaw atrakcji, limity wiekowe i stawki rodzinne potwierdzane są bezpośrednio na zapytanie.",
     "highlights": [
-      "Krótkie czasy dojazdu z hoteli w Monastirze, Sousse i Port El Kantaoui",
+      "Krótkie czasy dojazdu z hoteli w Monastyrze, Sousse i Port El Kantaoui",
       "Elastyczny półdniowy format zaprojektowany dla rodzin w różnym wieku",
       "Połączenie nadzorowanego terenu rekreacyjnego ze spokojnym spotkaniem z tunezyjską gościnnością",
       "Brak długich przejazdów drogowych — powrót do hotelu wczesnym popołudniem"
@@ -5661,13 +5654,13 @@
     "checkpoints": {
       "sahelfam-cp1": {
         "title": "Odbiór z hotelu",
-        "locationName": "Monastir / wybrane miasto wyjazdu",
+        "locationName": "Monastyr / wybrane miasto wyjazdu",
         "illustrativeTime": "~09:30",
         "summary": "Orientacyjny krótki odbiór z hotelu i przejazd na pobliskie wiejskie tereny Sahelu."
       },
       "sahelfam-cp2": {
         "title": "Plenerowy ośrodek rekreacyjny w Sahelu",
-        "locationName": "Okolice Monastir–Sousse",
+        "locationName": "Okolice Monastyr–Sousse",
         "illustrativeTime": "~10:00",
         "summary": "Przykładowa rodzinna sesja plenerowa pod opieką instruktorów dopasowana do wieku dzieci; konkretne miejsce i zajęcia potwierdza organizator."
       },
@@ -5691,14 +5684,14 @@
         "answer": "Jest to przykładowy program rodzinny wyceniany na zapytanie. Po podaniu wieku dzieci nasz lokalny organizator potwierdza dokładny ośrodek rekreacyjny oraz zestaw zajęć odpowiednich do ich wieku."
       },
       {
-        "question": "Ile trwa transfer z hoteli w Monastirze lub Sousse?",
-        "answer": "Orientacyjny przejazd jest bardzo krótki (około 20–30 minut z Monastiru lub Sousse), co czyni tę propozycję lekką półdniową wycieczką."
+        "question": "Ile trwa transfer z hoteli w Monastyrze lub Sousse?",
+        "answer": "Orientacyjny przejazd jest bardzo krótki (około 20–30 minut z Monastyru lub Sousse), co czyni tę propozycję lekką półdniową wycieczką."
       }
     ],
     "departureOptions": {
       "monastir": {
-        "cityName": "Monastir",
-        "transferNote": "Orientacyjny odbiór z hotelu w Monastirze; dokładne miejsce i godzinę odbioru potwierdzamy po złożeniu zapytania.",
+        "cityName": "Monastyr",
+        "transferNote": "Orientacyjny odbiór z hotelu w Monastyrze; dokładne miejsce i godzinę odbioru potwierdzamy po złożeniu zapytania.",
         "schedule": {
           "scheduleNote": "Przykładowy orientacyjny harmonogram — dni realizacji, przedział odbioru i dokładny zakres świadczeń wymagają potwierdzenia organizatora."
         },
@@ -5819,15 +5812,15 @@
     }
   },
   "hammamet-medina-nabeul-korba-wetlands": {
-    "title": "Kasba w Hammamecie, ceramika w Nabeul i laguna flamingów w Korbie",
-    "subtitle": "Połącz nadmorską kasbę w Hammamecie i garncarską dzielnicę w Nabeul z sezonową obserwacją ptaków na przybrzeżnych lagunach Korby na Cap Bon.",
-    "destinationRegion": "Hammamet, Nabeul i przybrzeżna laguna Korba (Cap Bon)",
+    "title": "Kasba w Hammamecie, ceramika w Nabulu i laguna flamingów w Korbie",
+    "subtitle": "Połącz nadmorską kasbę w Hammamecie i garncarską dzielnicę w Nabulu z sezonową obserwacją ptaków na przybrzeżnych lagunach Korby na Cap Bon.",
+    "destinationRegion": "Hammamet, Nabul i przybrzeżna laguna Korba (Cap Bon)",
     "durationLabel": "Pół dnia · 5 godz.",
-    "summary": "Przykładowa półdniowa wycieczka kulturowo-przyrodnicza wzdłuż południowego Cap Bon łącząca nadmorską kasbę Hammametu, garncarnię w Nabeul i laguny w Korbie. Oferowana na zapytanie po potwierdzeniu przez organizatora.",
-    "editorialDescription": "W odróżnieniu od całodniowych wypraw archeologicznych na północny kraniec Cap Bon ta spokojna półdniowa trasa skupia się na południowym wybrzeżu półwyspu. Zaczynamy od bielonych nadmorskich zaułków XV-wiecznej kasby i starej medyny w Hammamecie, odwiedzamy pracownie ręcznie zdobionej ceramiki w Nabeul, a na koniec docieramy na punkty widokowe przy przybrzeżnych mokradłach w okolicach Korby — sezonowego siedliska flamingów różowych i ptaków wędrownych. Dni realizacji, dokładne przystanki i ceny są potwierdzane na zapytanie przez naszego lokalnego organizatora.",
+    "summary": "Przykładowa półdniowa wycieczka kulturowo-przyrodnicza wzdłuż południowego Cap Bon łącząca nadmorską kasbę Hammametu, garncarnię w Nabulu i laguny w Korbie. Oferowana na zapytanie po potwierdzeniu przez organizatora.",
+    "editorialDescription": "W odróżnieniu od całodniowych wypraw archeologicznych na północny kraniec Cap Bon ta spokojna półdniowa trasa skupia się na południowym wybrzeżu półwyspu. Zaczynamy od bielonych nadmorskich zaułków XV-wiecznej kasby i starej medyny w Hammamecie, odwiedzamy pracownie ręcznie zdobionej ceramiki w Nabulu, a na koniec docieramy na punkty widokowe przy przybrzeżnych mokradłach w okolicach Korby — sezonowego siedliska flamingów różowych i ptaków wędrownych. Dni realizacji, dokładne przystanki i ceny są potwierdzane na zapytanie przez naszego lokalnego organizatora.",
     "highlights": [
       "Bielone nadmorskie mury i uliczki kasby oraz starej medyny w Hammamecie",
-      "Tradycyjne pracownie garncarskie i dzielnica ceramiki w Nabeul",
+      "Tradycyjne pracownie garncarskie i dzielnica ceramiki w Nabulu",
       "Punkty widokowe nad mokradłami laguny Korba (sezonowe siedlisko ptaków wędrownych i flamingów)",
       "Spokojne półdniowe tempo idealne wiosną, jesienią i zimą"
     ],
@@ -5842,10 +5835,10 @@
     "goodToKnow": [
       "Przykładowy program wymagający potwierdzenia — harmonogram realizacji, dokładne przystanki i cena wymagają potwierdzenia organizatora.",
       "Obserwacja ptaków i flamingów na mokradłach w Korbie jest zjawiskiem naturalnym i sezonowym i nie może być zagwarantowana.",
-      "Tradycyjny cotygodniowy targ w Nabeul jest najbardziej ożywiony w piątki."
+      "Tradycyjny cotygodniowy targ w Nabulu jest najbardziej ożywiony w piątki."
     ],
     "cancellationPolicy": "Warunki podlegają potwierdzeniu przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Przykładowy przewodnik sezonowy — obserwacje ptaków na mokradłach Korby mają charakter naturalny i sezonowy (bez gwarancji); targ w Nabeul osiąga szczyt w piątki. Wymaga potwierdzenia organizatora.",
+    "seasonalNote": "Przykładowy przewodnik sezonowy — obserwacje ptaków na mokradłach Korby mają charakter naturalny i sezonowy (bez gwarancji); targ w Nabulu osiąga szczyt w piątki. Wymaga potwierdzenia organizatora.",
     "weatherDependency": {
       "note": "Nadmorskie punkty widokowe nad laguną oraz mury nad brzegiem morza w Hammamecie są wystawione na silniejszy wiatr lub deszcz."
     },
@@ -5867,10 +5860,10 @@
         "summary": "Spacer wzdłuż ufortyfikowanych murów nad morzem, bielonych uliczek i spokojnego widoku na zatokę starego Hammametu."
       },
       "hamkor-cp3": {
-        "title": "Tradycyjna ceramika i pracownie garncarskie w Nabeul",
-        "locationName": "Nabeul",
+        "title": "Tradycyjna ceramika i pracownie garncarskie w Nabulu",
+        "locationName": "Nabul",
         "illustrativeTime": "~10:25",
-        "summary": "Wizyta w tradycyjnych pracowniach ceramicznych prezentujących szkliwioną glinę z Nabeul."
+        "summary": "Wizyta w tradycyjnych pracowniach ceramicznych prezentujących szkliwioną glinę z Nabulu."
       },
       "hamkor-cp4": {
         "title": "Przybrzeżna laguna Korba i punkt obserwacji mokradeł",
@@ -5893,7 +5886,7 @@
       },
       {
         "question": "Czym ta wycieczka różni się od całodniowej wyprawy na Cap Bon?",
-        "answer": "Ten przykładowy program półdniowy skupia się na kasbie w Hammamecie, ceramice w Nabeul oraz mokradłach Korby bez jazdy na północ do Kerkouane i twierdzy w Kelibii."
+        "answer": "Ten przykładowy program półdniowy skupia się na kasbie w Hammamecie, ceramice w Nabulu oraz mokradłach Korby bez jazdy na północ do Kerkouane i twierdzy w Kelibii."
       }
     ],
     "departureOptions": {
@@ -5994,8 +5987,8 @@
         }
       },
       "monastir": {
-        "cityName": "Monastir",
-        "transferNote": "Orientacyjny odbiór z hotelu w Monastirze; dokładne miejsce i godzinę odbioru potwierdzamy po złożeniu zapytania.",
+        "cityName": "Monastyr",
+        "transferNote": "Orientacyjny odbiór z hotelu w Monastyrze; dokładne miejsce i godzinę odbioru potwierdzamy po złożeniu zapytania.",
         "schedule": {
           "scheduleNote": "Przykładowy orientacyjny harmonogram — dni realizacji, przedział odbioru i dokładny zakres świadczeń wymagają potwierdzenia organizatora."
         },
@@ -6013,6 +6006,1892 @@
             ],
             "priceRule": {
               "priceNote": "Przykładowa oferta wstępna — cena na zapytanie po potwierdzeniu przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "kairouan-half-day-discovery": {
+    "title": "Kairuan — wycieczka półdniowa",
+    "subtitle": "Dziedzińce, baseny i zaułki świętego miasta, a popołudnie zostaje na plażę.",
+    "destinationRegion": "Kairuan",
+    "durationLabel": "Cały dzień · 5 godz. 45 min",
+    "summary": "Wielki Meczet, baseny Aghlabidów, mauzoleum Sidi Sahbiego i warsztaty medyny w jedno przedpołudnie.",
+    "editorialDescription": "Kairuan leży godzinę drogi w głąb lądu: dość daleko, by poczuć się jak w innym kraju, i dość blisko, by wrócić na późny obiad. Zaczynamy przy Wielkim Meczecie z 670 roku, gdy dziedziniec jest jeszcze spokojny.\n\nStamtąd jest już blisko do okrągłych basenów Aghlabidów i wyłożonych płytkami wnętrz Sidi Sahbiego. Przedpołudnie kończymy w medynie, gdzie dywany wciąż wiąże się ręcznie, a cukiernicy sprzedają makrudy, słynne miejscowe ciastka z daktylami.",
+    "highlights": [
+      "Dziedziniec i czworoboczny minaret Wielkiego Meczetu",
+      "Okrągłe zbiorniki wodne z IX wieku",
+      "Wyłożone płytkami dziedzińce mauzoleum Sidi Sahbiego",
+      "Warsztaty dywanów i wypieków w medynie"
+    ],
+    "included": [
+      "Transport klimatyzowanym pojazdem w obie strony z miasta wyjazdu",
+      "Wielojęzyczny przewodnik podczas wycieczki standardowej",
+      "Czas na zwiedzanie w każdym miejscu na trasie"
+    ],
+    "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
+      "Posiłki i napoje",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "W miejscach kultu należy zakryć ramiona i kolana. Godziny zwiedzania zależą od modlitw, a sale modlitewne zwykle ogląda się z dziedzińca.",
+      "Nie ustalono jeszcze osobnej ceny dla dzieci, dlatego pokazujemy dla nich cenę dorosłego. Cenę dla dzieci potwierdza organizator.",
+      "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "W wersji demonstracyjnej dostępna przez cały rok. W lipcu i sierpniu wczesny start oznacza chłodniejszy spacer. Terminy potwierdza organizator.",
+    "weatherDependency": {
+      "note": "Zwiedzanie głównie na świeżym powietrzu. Kolejność może się zmienić przy dużym upale lub ulewie."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "cp-khd-1": {
+        "title": "Odbiór i wyjazd",
+        "locationName": "Monastyr",
+        "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
+        "illustrativeTime": "~08:00"
+      },
+      "cp-khd-2": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Wielki Meczet w Kairuanie",
+        "summary": "Spacer po dziedzińcu, antyczne kolumny, zegar słoneczny i widok na salę modlitewną przez otwarte drzwi.",
+        "expandableNotes": "Założony w 670 roku i przebudowany za Aghlabidów, należy do najstarszych miejsc kultu w świecie islamu. Zwiedzający oglądają rozległy dziedziniec, antyczne kolumny i czworoboczny minaret.",
+        "illustrativeTime": "~09:15"
+      },
+      "cp-khd-3": {
+        "title": "Baseny Aghlabidów",
+        "locationName": "Baseny Aghlabidów",
+        "summary": "Krótki postój przy wielkich okrągłych zbiornikach, które niegdyś zaopatrywały miasto.",
+        "expandableNotes": "Okrągłe zbiorniki pod gołym niebem, zbudowane w IX wieku, by zaopatrywać rosnące miasto w wodę.",
+        "illustrativeTime": "~10:20"
+      },
+      "cp-khd-4": {
+        "title": "Mauzoleum Sidi Sahbiego",
+        "locationName": "Mauzoleum Sidi Sahbiego",
+        "summary": "Dziedzińce zdobione malowanymi płytkami i rzeźbionym stiukiem.",
+        "expandableNotes": "Nazywane Meczetem Balwierza. Wyłożone płytkami dziedzińce i rzeźbione stiuki otaczają jedno z najczęściej odwiedzanych sanktuariów miasta; większość zabudowy pochodzi z XVII wieku.",
+        "illustrativeTime": "~10:55"
+      },
+      "cp-khd-5": {
+        "title": "Medyna w Kairuanie",
+        "locationName": "Medyna w Kairuanie",
+        "summary": "Czas wolny wśród warsztatów dywanów, cukierni i bielonych uliczek.",
+        "expandableNotes": "Bielone zaułki, malowane drzwi i warsztaty znane z dywanów oraz makrudów, ciastek z daktylami. Stare miasto jest na Liście Światowego Dziedzictwa UNESCO.",
+        "illustrativeTime": "~11:35"
+      },
+      "cp-khd-6": {
+        "title": "Powrót w okolice hotelu",
+        "locationName": "Monastyr",
+        "summary": "Powrót do tej samej strefy odbioru.",
+        "illustrativeTime": "~13:45"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy osoby innego wyznania mogą wejść do Wielkiego Meczetu?",
+        "answer": "Zwiedzający zwykle oglądają dziedziniec i mogą zajrzeć do sali modlitewnej przez drzwi. Godziny otwarcia zależą od pory modlitw."
+      },
+      {
+        "question": "Czy wrócę na obiad?",
+        "answer": "W poglądowym planie powrót do Monastyru, Sousse i Port El Kantaoui wypada wczesnym popołudniem."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "cityName": "Monastyr",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "khd-monastir-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "khd-monastir-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "cityName": "Sousse",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "khd-sousse-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "khd-sousse-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "cityName": "Port El Kantaoui",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "khd-port-el-kantaoui-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "khd-port-el-kantaoui-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      }
+    }
+  },
+  "kairouan-monastir-day": {
+    "title": "Kairuan i Monastyr",
+    "subtitle": "Przedpołudnie w świętym mieście, popołudnie w nadmorskiej twierdzy.",
+    "destinationRegion": "Kairuan i Monastyr",
+    "durationLabel": "Cały dzień · 8 godz. 45 min",
+    "summary": "Wielki Meczet i medyna w Kairuanie, a potem ribat, mauzoleum Burgiby i marina w Monastyrze.",
+    "editorialDescription": "Dwa miasta o zupełnie różnym nastroju. Kairuan to jasny kamień, zacienione zaułki i ciche dziedzińce. Monastyr to wiatr, mewy i twierdza stojąca tuż nad wodą.\n\nDzień prowadzi z jednego do drugiego, z przerwą na obiad po drodze. Dla widoku warto wejść na wieżę ribatu, a potem zakończyć kawą przy łodziach w marinie.",
+    "highlights": [
+      "Wielki Meczet założony w 670 roku",
+      "Baseny Aghlabidów i medyna w Kairuanie",
+      "Ribat w Monastyrze i jego wieża",
+      "Chwila nad morzem przed drogą powrotną"
+    ],
+    "included": [
+      "Transport klimatyzowanym pojazdem w obie strony z miasta wyjazdu",
+      "Wielojęzyczny przewodnik podczas wycieczki standardowej",
+      "Czas na zwiedzanie w każdym miejscu na trasie"
+    ],
+    "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
+      "Posiłki i napoje",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "W miejscach kultu należy zakryć ramiona i kolana. Godziny zwiedzania zależą od modlitw, a sale modlitewne zwykle ogląda się z dziedzińca.",
+      "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
+      "Nie ustalono jeszcze osobnej ceny dla dzieci, dlatego pokazujemy dla nich cenę dorosłego. Cenę dla dzieci potwierdza organizator.",
+      "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "W wersji demonstracyjnej dostępna przez cały rok. W lipcu i sierpniu wczesny start oznacza chłodniejszy spacer. Terminy potwierdza organizator.",
+    "weatherDependency": {
+      "note": "Zwiedzanie głównie na świeżym powietrzu. Kolejność może się zmienić przy dużym upale lub ulewie."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "cp-kmo-1": {
+        "title": "Odbiór i wyjazd",
+        "locationName": "Monastyr",
+        "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
+        "illustrativeTime": "~08:00"
+      },
+      "cp-kmo-2": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Wielki Meczet w Kairuanie",
+        "summary": "Rozległy dziedziniec, antyczne kolumny i trzykondygnacyjny minaret.",
+        "expandableNotes": "Założony w 670 roku i przebudowany za Aghlabidów, należy do najstarszych miejsc kultu w świecie islamu. Zwiedzający oglądają rozległy dziedziniec, antyczne kolumny i czworoboczny minaret.",
+        "illustrativeTime": "~09:15"
+      },
+      "cp-kmo-3": {
+        "title": "Baseny Aghlabidów",
+        "locationName": "Baseny Aghlabidów",
+        "summary": "Okrągłe zbiorniki, które doprowadzały wodę do rosnącego miasta.",
+        "expandableNotes": "Okrągłe zbiorniki pod gołym niebem, zbudowane w IX wieku, by zaopatrywać rosnące miasto w wodę.",
+        "illustrativeTime": "~10:20"
+      },
+      "cp-kmo-4": {
+        "title": "Medyna w Kairuanie",
+        "locationName": "Medyna w Kairuanie",
+        "summary": "Uliczki, warsztaty i cukiernie starego miasta.",
+        "expandableNotes": "Bielone zaułki, malowane drzwi i warsztaty znane z dywanów oraz makrudów, ciastek z daktylami. Stare miasto jest na Liście Światowego Dziedzictwa UNESCO.",
+        "illustrativeTime": "~11:00"
+      },
+      "cp-kmo-5": {
+        "title": "Przerwa na obiad",
+        "locationName": "Medyna w Kairuanie",
+        "summary": "Czas na posiłek przed dalszą drogą. Obiad nie jest wliczony, chyba że organizator to potwierdzi.",
+        "illustrativeTime": "~12:00"
+      },
+      "cp-kmo-6": {
+        "title": "Ribat w Monastyrze",
+        "locationName": "Ribat w Monastyrze",
+        "summary": "Spacer po murach i wejście na wieżę z widokiem na zatokę.",
+        "expandableNotes": "Nadmorska twierdza z wieżą, z której rozciąga się szeroki widok na miasto i zatokę. To najstarszy ribat wzniesiony przez arabskich zdobywców Afryki Północnej.",
+        "illustrativeTime": "~14:20"
+      },
+      "cp-kmo-7": {
+        "title": "Mauzoleum Burgiby",
+        "locationName": "Mauzoleum Burgiby",
+        "summary": "Brukowana aleja prowadzi do złoconej kopuły i dwóch minaretów.",
+        "expandableNotes": "Złocona kopuła, dwa smukłe minarety i długa brukowana aleja prowadzą do grobowca pierwszego prezydenta Tunezji.",
+        "illustrativeTime": "~15:15"
+      },
+      "cp-kmo-8": {
+        "title": "Medyna i marina w Monastyrze",
+        "locationName": "Medyna i marina w Monastyrze",
+        "summary": "Czas wolny na stare miasto lub kawę przy łodziach.",
+        "expandableNotes": "Zwarte stare miasto w obrębie murów, a kilka minut spacerem dalej marina z białymi łodziami i kawiarniami.",
+        "illustrativeTime": "~15:45"
+      },
+      "cp-kmo-9": {
+        "title": "Powrót w okolice hotelu",
+        "locationName": "Monastyr",
+        "summary": "Powrót do tej samej strefy odbioru.",
+        "illustrativeTime": "~16:45"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy w programie jest El Dżem?",
+        "answer": "Nie. Ta trasa obejmuje tylko Kairuan i Monastyr. Jeśli chcesz zobaczyć też amfiteatr, wybierz wycieczkę z trzema przystankami."
+      },
+      {
+        "question": "Czy można wejść na wieżę ribatu?",
+        "answer": "Wieża jest zwykle dostępna z biletem wstępu. Schody są strome i wąskie."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "cityName": "Monastyr",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "kmo-monastir-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "kmo-monastir-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "cityName": "Sousse",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "kmo-sousse-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "kmo-sousse-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "cityName": "Port El Kantaoui",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "kmo-port-el-kantaoui-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "kmo-port-el-kantaoui-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "cityName": "Mahdia",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "kmo-mahdia-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "kmo-mahdia-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "cityName": "Hammamet",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "kmo-hammamet-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "kmo-hammamet-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      }
+    }
+  },
+  "el-jem-monastir-day": {
+    "title": "El Dżem i Monastyr",
+    "subtitle": "Rzymska arena i nadmorska twierdza bez długiego dnia w trasie.",
+    "destinationRegion": "El Dżem i Monastyr",
+    "durationLabel": "Cały dzień · 6 godz. 45 min",
+    "summary": "Arena i podziemia El Dżem, miejscowe mozaiki, a reszta dnia nad morzem w Monastyrze.",
+    "editorialDescription": "Widać go na długo przed wjazdem do miasta: rzymski amfiteatr stojący na końcu zwyczajnej ulicy. W środku można stanąć na arenie, zejść do korytarzy pod nią i wrócić na górę, do światła.\n\nPobliskie muzeum dopowiada tę historię mozaikami z tutejszych willi. Potem droga prowadzi z powrotem na wybrzeże, do ribatu w Monastyrze i spokojnej chwili przy marinie.",
+    "highlights": [
+      "Arena, podziemia i wyższe kondygnacje w El Dżem",
+      "Rzymskie mozaiki w miejscowym muzeum",
+      "Nadmorska twierdza w Monastyrze",
+      "Krótkie przejazdy z kurortów Sahelu"
+    ],
+    "included": [
+      "Transport klimatyzowanym pojazdem w obie strony z miasta wyjazdu",
+      "Wielojęzyczny przewodnik podczas wycieczki standardowej",
+      "Czas na zwiedzanie w każdym miejscu na trasie"
+    ],
+    "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
+      "Posiłki i napoje",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
+      "Zabierz wodę, nakrycie głowy i krem z filtrem. Cienia jest niewiele.",
+      "Nie ustalono jeszcze osobnej ceny dla dzieci, dlatego pokazujemy dla nich cenę dorosłego. Cenę dla dzieci potwierdza organizator.",
+      "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "W wersji demonstracyjnej dostępna przez cały rok. W lipcu i sierpniu wczesny start oznacza chłodniejszy spacer. Terminy potwierdza organizator.",
+    "weatherDependency": {
+      "note": "Zwiedzanie głównie na świeżym powietrzu. Kolejność może się zmienić przy dużym upale lub ulewie."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "cp-ejm-1": {
+        "title": "Odbiór i wyjazd",
+        "locationName": "Monastyr",
+        "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
+        "illustrativeTime": "~08:30"
+      },
+      "cp-ejm-2": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "Amfiteatr w El Dżem",
+        "summary": "Wejście na arenę, do korytarzy pod nią i na wyższe kondygnacje.",
+        "expandableNotes": "Wielka rzymska arena starożytnego Thysdrus wyrasta wprost z niewielkiego miasteczka. Można wejść na arenę, do korytarzy pod nią i na wyższe kondygnacje.",
+        "illustrativeTime": "~09:50"
+      },
+      "cp-ejm-3": {
+        "title": "Muzeum Archeologiczne w El Dżem",
+        "locationName": "Muzeum Archeologiczne w El Dżem",
+        "summary": "Mozaiki z rzymskich willi pokazane niedaleko miejsca odkrycia.",
+        "expandableNotes": "Tuż obok amfiteatru, z dużymi rzymskimi mozaikami podłogowymi pokazanymi niedaleko miejsca odkrycia. Wstęp na bilet do amfiteatru.",
+        "illustrativeTime": "~11:10"
+      },
+      "cp-ejm-4": {
+        "title": "Ribat w Monastyrze",
+        "locationName": "Ribat w Monastyrze",
+        "summary": "Mury, schody i wieża nad zatoką.",
+        "expandableNotes": "Nadmorska twierdza z wieżą, z której rozciąga się szeroki widok na miasto i zatokę. To najstarszy ribat wzniesiony przez arabskich zdobywców Afryki Północnej.",
+        "illustrativeTime": "~13:05"
+      },
+      "cp-ejm-5": {
+        "title": "Mauzoleum Burgiby",
+        "locationName": "Mauzoleum Burgiby",
+        "summary": "Złocona kopuła i prowadząca do niej długa aleja.",
+        "expandableNotes": "Złocona kopuła, dwa smukłe minarety i długa brukowana aleja prowadzą do grobowca pierwszego prezydenta Tunezji.",
+        "illustrativeTime": "~14:00"
+      },
+      "cp-ejm-6": {
+        "title": "Medyna i marina w Monastyrze",
+        "locationName": "Medyna i marina w Monastyrze",
+        "summary": "Czas wolny przy łodziach lub w murach starego miasta.",
+        "expandableNotes": "Zwarte stare miasto w obrębie murów, a kilka minut spacerem dalej marina z białymi łodziami i kawiarniami.",
+        "illustrativeTime": "~14:25"
+      },
+      "cp-ejm-7": {
+        "title": "Powrót w okolice hotelu",
+        "locationName": "Monastyr",
+        "summary": "Powrót do tej samej strefy odbioru.",
+        "illustrativeTime": "~15:15"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Ile czasu spędzamy w amfiteatrze?",
+        "answer": "W poglądowym planie około 75 minut, a do tego mniej więcej pół godziny w muzeum."
+      },
+      {
+        "question": "Czy to wycieczka dla dzieci?",
+        "answer": "Dzieciom zwykle podobają się podziemia i wieża. Są tam jednak niezabezpieczone krawędzie i strome schody, więc młodsze warto mieć blisko siebie."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "cityName": "Monastyr",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejm-monastir-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejm-monastir-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "cityName": "Mahdia",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejm-mahdia-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejm-mahdia-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "cityName": "Sousse",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejm-sousse-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejm-sousse-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "cityName": "Port El Kantaoui",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejm-port-el-kantaoui-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejm-port-el-kantaoui-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "cityName": "Hammamet",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejm-hammamet-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejm-hammamet-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      }
+    }
+  },
+  "el-jem-kairouan-day": {
+    "title": "El Dżem i Kairuan",
+    "subtitle": "Największa rzymska arena Afryki i święte miasto, połączone krótką wiejską drogą.",
+    "destinationRegion": "El Dżem i Kairuan",
+    "durationLabel": "Cały dzień · 9 godz.",
+    "summary": "Dwa miejsca z Listy UNESCO w jeden dzień: amfiteatr w El Dżem i stare miasto w Kairuanie.",
+    "editorialDescription": "El Dżem i Kairuan dzieli niecałe półtorej godziny drogi, a opowiadają dwie różne historie. Pierwsza jest rzymska, głośna i teatralna. Druga, z początków islamu, jest spokojna i skupiona.\n\nZaczynamy na arenie, zanim zrobi się gorąco, potem przez oliwne równiny jedziemy na obiad, a popołudnie spędzamy wśród dziedzińców i warsztatów Kairuanu.",
+    "highlights": [
+      "Arena i podziemne korytarze w El Dżem",
+      "Wielki Meczet w Kairuanie",
+      "Baseny Aghlabidów z IX wieku",
+      "Czas na medynę i warsztaty rzemieślników"
+    ],
+    "included": [
+      "Transport klimatyzowanym pojazdem w obie strony z miasta wyjazdu",
+      "Wielojęzyczny przewodnik podczas wycieczki standardowej",
+      "Czas na zwiedzanie w każdym miejscu na trasie"
+    ],
+    "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
+      "Posiłki i napoje",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "W miejscach kultu należy zakryć ramiona i kolana. Godziny zwiedzania zależą od modlitw, a sale modlitewne zwykle ogląda się z dziedzińca.",
+      "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
+      "Zabierz wodę, nakrycie głowy i krem z filtrem. Cienia jest niewiele.",
+      "Nie ustalono jeszcze osobnej ceny dla dzieci, dlatego pokazujemy dla nich cenę dorosłego. Cenę dla dzieci potwierdza organizator.",
+      "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "W wersji demonstracyjnej dostępna przez cały rok. W lipcu i sierpniu wczesny start oznacza chłodniejszy spacer. Terminy potwierdza organizator.",
+    "weatherDependency": {
+      "note": "Zwiedzanie głównie na świeżym powietrzu. Kolejność może się zmienić przy dużym upale lub ulewie."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "cp-ejk-1": {
+        "title": "Odbiór i wyjazd",
+        "locationName": "Monastyr",
+        "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
+        "illustrativeTime": "~08:00"
+      },
+      "cp-ejk-2": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "Amfiteatr w El Dżem",
+        "summary": "Arena, korytarze pod nią i widok z wyższych kondygnacji.",
+        "expandableNotes": "Wielka rzymska arena starożytnego Thysdrus wyrasta wprost z niewielkiego miasteczka. Można wejść na arenę, do korytarzy pod nią i na wyższe kondygnacje.",
+        "illustrativeTime": "~09:20"
+      },
+      "cp-ejk-3": {
+        "title": "Przerwa na obiad",
+        "locationName": "Amfiteatr w El Dżem",
+        "summary": "Czas na posiłek przed dalszą drogą. Obiad nie jest wliczony, chyba że organizator to potwierdzi.",
+        "illustrativeTime": "~10:35"
+      },
+      "cp-ejk-4": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Wielki Meczet w Kairuanie",
+        "summary": "Ogromny dziedziniec z antycznymi kolumnami i czworobocznym minaretem.",
+        "expandableNotes": "Założony w 670 roku i przebudowany za Aghlabidów, należy do najstarszych miejsc kultu w świecie islamu. Zwiedzający oglądają rozległy dziedziniec, antyczne kolumny i czworoboczny minaret.",
+        "illustrativeTime": "~13:15"
+      },
+      "cp-ejk-5": {
+        "title": "Baseny Aghlabidów",
+        "locationName": "Baseny Aghlabidów",
+        "summary": "Okrągłe zbiorniki, które zasilały średniowieczne miasto.",
+        "expandableNotes": "Okrągłe zbiorniki pod gołym niebem, zbudowane w IX wieku, by zaopatrywać rosnące miasto w wodę.",
+        "illustrativeTime": "~14:20"
+      },
+      "cp-ejk-6": {
+        "title": "Medyna w Kairuanie",
+        "locationName": "Medyna w Kairuanie",
+        "summary": "Warsztaty dywanów, cukiernie i czas na spacer.",
+        "expandableNotes": "Bielone zaułki, malowane drzwi i warsztaty znane z dywanów oraz makrudów, ciastek z daktylami. Stare miasto jest na Liście Światowego Dziedzictwa UNESCO.",
+        "illustrativeTime": "~14:55"
+      },
+      "cp-ejk-7": {
+        "title": "Powrót w okolice hotelu",
+        "locationName": "Monastyr",
+        "summary": "Powrót do tej samej strefy odbioru.",
+        "illustrativeTime": "~17:00"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy można dodać Monastyr?",
+        "answer": "Ta trasa obejmuje dwa miejsca. Jeśli chcesz zobaczyć wszystkie trzy, wybierz wycieczkę El Dżem, Kairuan i Monastyr."
+      },
+      {
+        "question": "Czy wycieczka odbywa się codziennie?",
+        "answer": "Kalendarz pokazuje dni poglądowe. Ostateczny rozkład dla każdego miasta potwierdza organizator."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "cityName": "Monastyr",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejk-monastir-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejk-monastir-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "cityName": "Sousse",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejk-sousse-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejk-sousse-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "cityName": "Port El Kantaoui",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejk-port-el-kantaoui-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejk-port-el-kantaoui-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "cityName": "Mahdia",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejk-mahdia-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejk-mahdia-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "cityName": "Hammamet",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejk-hammamet-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejk-hammamet-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "cityName": "Tunis",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "ejk-tunis-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "ejk-tunis-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      }
+    }
+  },
+  "hergla-zriba-el-oulia": {
+    "title": "Hergla i Zriba El Oulia",
+    "subtitle": "Białe miasteczko nad morzem i kamienna wioska wśród wzgórz.",
+    "destinationRegion": "Hergla i Zriba El Oulia",
+    "durationLabel": "Cały dzień · 7 godz. 30 min",
+    "summary": "Dwa spokojne miejsca, które większość turystów omija: miasteczko na klifie nad Zatoką Hammamet i niemal pusta amazyska wioska.",
+    "editorialDescription": "Hergla to Tunezja z pocztówki, ale bez tłumów: niebieskie drzwi, białe ściany i ścieżka wzdłuż klifu, z morzem poniżej.\n\nGodzinę drogi w głąb lądu dominuje już ochra. Zriba El Oulia stoi między dwoma skalnymi szczytami, a większość domów opustoszała, odkąd rodziny przeniosły się na równinę. Przewodnik prowadzi przez uliczki i bramy aż do małego meczetu z rozległym widokiem.",
+    "highlights": [
+      "Spacer klifami w Hergli",
+      "Niebieskie drzwi i port rybacki",
+      "Opuszczone uliczki Zriby El Oulia",
+      "Rozległy widok spod wiejskiego meczetu"
+    ],
+    "included": [
+      "Transport klimatyzowanym pojazdem w obie strony z miasta wyjazdu",
+      "Wielojęzyczny przewodnik podczas wycieczki standardowej",
+      "Czas na zwiedzanie w każdym miejscu na trasie"
+    ],
+    "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
+      "Posiłki i napoje",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
+      "Zabierz wodę, nakrycie głowy i krem z filtrem. Cienia jest niewiele.",
+      "Nie ustalono jeszcze osobnej ceny dla dzieci, dlatego pokazujemy dla nich cenę dorosłego. Cenę dla dzieci potwierdza organizator.",
+      "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "W wersji demonstracyjnej dostępna przez cały rok. W lipcu i sierpniu wczesny start oznacza chłodniejszy spacer. Terminy potwierdza organizator.",
+    "weatherDependency": {
+      "note": "Zwiedzanie głównie na świeżym powietrzu. Kolejność może się zmienić przy dużym upale lub ulewie."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "cp-hzr-1": {
+        "title": "Odbiór i wyjazd",
+        "locationName": "Monastyr",
+        "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
+        "illustrativeTime": "~08:00"
+      },
+      "cp-hzr-2": {
+        "title": "Hergla",
+        "locationName": "Hergla",
+        "summary": "Ścieżka na klifie, białe uliczki i zejście w stronę portu.",
+        "expandableNotes": "Małe białe miasteczko na klifie nad Zatoką Hammamet: niebieskie drzwi, spokojne uliczki i port rybacki poniżej.",
+        "illustrativeTime": "~09:05"
+      },
+      "cp-hzr-3": {
+        "title": "Zriba El Oulia",
+        "locationName": "Zriba El Oulia",
+        "summary": "Spacer z przewodnikiem po kamiennych uliczkach i wejście do meczetu z widokiem.",
+        "expandableNotes": "W dużej mierze opuszczona wioska amazyska z ochrowego kamienia, położona na przełęczy między dwoma skalnymi szczytami. Mały meczet wciąż góruje nad pustymi uliczkami i równiną.",
+        "illustrativeTime": "~11:35"
+      },
+      "cp-hzr-4": {
+        "title": "Powrót w okolice hotelu",
+        "locationName": "Monastyr",
+        "summary": "Powrót do tej samej strefy odbioru.",
+        "illustrativeTime": "~15:30"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy spacer po Zribie jest trudny?",
+        "answer": "Jest krótki, ale po nierównym terenie, z luźnymi kamieniami i kilkoma stromymi stopniami. Załóż porządne buty."
+      },
+      {
+        "question": "Czy można tam coś zjeść?",
+        "answer": "W Hergli są kawiarnie i proste restauracje rybne. W Zribie mogą być dostępne tylko napoje, więc zabierz wodę."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "cityName": "Monastyr",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hzr-monastir-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hzr-monastir-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "cityName": "Sousse",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hzr-sousse-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hzr-sousse-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "cityName": "Port El Kantaoui",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hzr-port-el-kantaoui-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hzr-port-el-kantaoui-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "cityName": "Hammamet",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hzr-hammamet-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hzr-hammamet-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "cityName": "Tunis",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hzr-tunis-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hzr-tunis-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      }
+    }
+  },
+  "zriba-el-oulia-zaghouan": {
+    "title": "Zriba El Oulia i Zaghouan",
+    "subtitle": "Górskie powietrze, pusta wioska i źródło, które zasilało Kartaginę.",
+    "destinationRegion": "Region Zaghouan",
+    "durationLabel": "Cały dzień · 8 godz. 45 min",
+    "summary": "Dzień wśród wzgórz: kamienna Zriba El Oulia, stare miasto Zaghouan i rzymska Świątynia Wód.",
+    "editorialDescription": "Wystarczy na jeden dzień zostawić plażę, a zmienia się nawet powietrze. Najpierw Zriba El Oulia, wioska z ochrowego kamienia otoczona górami.\n\nZaghouan jest bardziej zielone. Ze skał wypływają tu źródła, a Rzymianie wznieśli przy jednym z nich świątynię i poprowadzili wodę 132 kilometry aż do Kartaginy. Między jednym a drugim miejscem jest czas na obiad u stóp gór.",
+    "highlights": [
+      "Spacer z przewodnikiem po Zribie El Oulia",
+      "Rzymska Świątynia Wód",
+      "Stare uliczki pod Dżabal Zaghouan",
+      "Chłodniejsze i bardziej zielone okolice niż na wybrzeżu"
+    ],
+    "included": [
+      "Transport klimatyzowanym pojazdem w obie strony z miasta wyjazdu",
+      "Wielojęzyczny przewodnik podczas wycieczki standardowej",
+      "Czas na zwiedzanie w każdym miejscu na trasie"
+    ],
+    "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
+      "Posiłki i napoje",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
+      "Zabierz wodę, nakrycie głowy i krem z filtrem. Cienia jest niewiele.",
+      "Nie ustalono jeszcze osobnej ceny dla dzieci, dlatego pokazujemy dla nich cenę dorosłego. Cenę dla dzieci potwierdza organizator.",
+      "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "W wersji demonstracyjnej dostępna przez cały rok. W lipcu i sierpniu wczesny start oznacza chłodniejszy spacer. Terminy potwierdza organizator.",
+    "weatherDependency": {
+      "note": "Zwiedzanie głównie na świeżym powietrzu. Kolejność może się zmienić przy dużym upale lub ulewie."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "cp-zza-1": {
+        "title": "Odbiór i wyjazd",
+        "locationName": "Monastyr",
+        "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
+        "illustrativeTime": "~07:45"
+      },
+      "cp-zza-2": {
+        "title": "Zriba El Oulia",
+        "locationName": "Zriba El Oulia",
+        "summary": "Kamienne uliczki, mały meczet i widok na równinę.",
+        "expandableNotes": "W dużej mierze opuszczona wioska amazyska z ochrowego kamienia, położona na przełęczy między dwoma skalnymi szczytami. Mały meczet wciąż góruje nad pustymi uliczkami i równiną.",
+        "illustrativeTime": "~09:40"
+      },
+      "cp-zza-3": {
+        "title": "Zaghouan",
+        "locationName": "Zaghouan",
+        "summary": "Przerwa na obiad i spacer po starych uliczkach u stóp góry.",
+        "expandableNotes": "Miasteczko na zboczu pod grzbietem Dżabal Zaghouan, znane ze źródeł i z róż, które jako pierwsi uprawiali tu uchodźcy z Hiszpanii.",
+        "illustrativeTime": "~11:45"
+      },
+      "cp-zza-4": {
+        "title": "Świątynia Wód w Zaghouan",
+        "locationName": "Świątynia Wód w Zaghouan",
+        "summary": "Rzymskie sanktuarium u źródła, gdzie zaczynał się akwedukt do Kartaginy.",
+        "expandableNotes": "Rzymskie sanktuarium przy źródle, które zasilało Kartaginę. Stąd akwedukt prowadził wodę przez 132 kilometry.",
+        "illustrativeTime": "~13:20"
+      },
+      "cp-zza-5": {
+        "title": "Powrót w okolice hotelu",
+        "locationName": "Monastyr",
+        "summary": "Powrót do tej samej strefy odbioru.",
+        "illustrativeTime": "~16:30"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym ta trasa różni się od wędrówki granią?",
+        "answer": "To spokojniejsza wersja: spacery po wiosce zamiast górskiego szlaku i więcej czasu w Zaghouan."
+      },
+      {
+        "question": "Czy jest tam chłodniej niż na wybrzeżu?",
+        "answer": "Na wzgórzach częściej wieje, ale latem w południe nadal jest gorąco. Zabierz wodę i nakrycie głowy."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "cityName": "Monastyr",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "zza-monastir-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "zza-monastir-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "cityName": "Sousse",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "zza-sousse-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "zza-sousse-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "cityName": "Port El Kantaoui",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "zza-port-el-kantaoui-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "zza-port-el-kantaoui-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "cityName": "Hammamet",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "zza-hammamet-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "zza-hammamet-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "cityName": "Tunis",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "zza-tunis-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "zza-tunis-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      }
+    }
+  },
+  "hammamet-nabeul-cap-bon": {
+    "title": "Hammamet i Nabul",
+    "subtitle": "Otoczone murem miasto przy plaży i sąsiednia stolica ceramiki.",
+    "destinationRegion": "Półwysep Cap Bon",
+    "durationLabel": "Pół dnia · 4 godz.",
+    "summary": "Spacer po medynie w Hammamet, widok na zatokę z kasby i ręcznie malowana ceramika w Nabulu.",
+    "editorialDescription": "Stare miasto w Hammamet jest na tyle małe, że można się w nim zgubić bez obaw. Jego mury sięgają samej plaży, a z kasby widać całą zatokę.\n\nNabul leży kilkanaście minut dalej i mieni się kolorami. Talerze, płytki i misy piętrzą się przed sklepami, a często można też podejrzeć garncarza albo malarza przy pracy.",
+    "highlights": [
+      "Medyna w Hammamet tuż przy plaży",
+      "Widok na morze z murów kasby",
+      "Ręcznie malowana ceramika w Nabulu",
+      "Spokojne tempo i krótkie przejazdy"
+    ],
+    "included": [
+      "Transport klimatyzowanym pojazdem w obie strony z miasta wyjazdu",
+      "Wielojęzyczny przewodnik podczas wycieczki standardowej",
+      "Czas na zwiedzanie w każdym miejscu na trasie"
+    ],
+    "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
+      "Posiłki i napoje",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Na kamiennych uliczkach starego miasta przydadzą się wygodne buty.",
+      "Nie ustalono jeszcze osobnej ceny dla dzieci, dlatego pokazujemy dla nich cenę dorosłego. Cenę dla dzieci potwierdza organizator.",
+      "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "W wersji demonstracyjnej dostępna przez cały rok. W lipcu i sierpniu wczesny start oznacza chłodniejszy spacer. Terminy potwierdza organizator.",
+    "weatherDependency": {
+      "note": "Zwiedzanie głównie na świeżym powietrzu. Kolejność może się zmienić przy dużym upale lub ulewie."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "cp-hna-1": {
+        "title": "Odbiór i wyjazd",
+        "locationName": "Hammamet",
+        "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
+        "illustrativeTime": "~09:00"
+      },
+      "cp-hna-2": {
+        "title": "Medyna i kasba w Hammamet",
+        "locationName": "Medyna i kasba w Hammamet",
+        "summary": "Białe uliczki, nabijane drzwi i mury kasby nad zatoką.",
+        "expandableNotes": "Otoczone murem stare miasto tuż przy plaży: białe uliczki, nabijane drzwi i twierdza, z której murów widać zatokę.",
+        "illustrativeTime": "~09:05"
+      },
+      "cp-hna-3": {
+        "title": "Nabul",
+        "locationName": "Nabul",
+        "summary": "Sklepy z ceramiką, a gdy jest otwarta, także wizyta w pracowni.",
+        "expandableNotes": "Miasto garncarzy na półwyspie Cap Bon. W sklepach i pracowniach w centrum można kupić ręcznie malowane talerze, płytki i misy. To, które pracownie są otwarte, zależy od dnia.",
+        "illustrativeTime": "~11:10"
+      },
+      "cp-hna-4": {
+        "title": "Powrót w okolice hotelu",
+        "locationName": "Hammamet",
+        "summary": "Powrót do tej samej strefy odbioru.",
+        "illustrativeTime": "~13:00"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy zobaczymy pracownię garncarską?",
+        "answer": "Często tak, ale nie możemy tego zagwarantować. Pracownie i targi mają własne godziny, a przewodnik dopasowuje plan na miejscu."
+      },
+      {
+        "question": "Czy można kupić ceramikę?",
+        "answer": "Tak. Sklepy zwykle pakują zakupy na podróż. Warto mieć przy sobie gotówkę."
+      }
+    ],
+    "departureOptions": {
+      "hammamet": {
+        "cityName": "Hammamet",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hna-hammamet-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hna-hammamet-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "cityName": "Tunis",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hna-tunis-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hna-tunis-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "cityName": "Sousse",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hna-sousse-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hna-sousse-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "cityName": "Port El Kantaoui",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hna-port-el-kantaoui-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hna-port-el-kantaoui-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
+            }
+          }
+        }
+      },
+      "monastir": {
+        "cityName": "Monastyr",
+        "schedule": {
+          "scheduleNote": "Poglądowy rozkład, potwierdzany przez organizatora."
+        },
+        "variants": {
+          "hna-monastir-standard": {
+            "title": "Wycieczka standardowa",
+            "description": "Wspólny dzień z przewodnikiem i innymi uczestnikami.",
+            "vehicleLabel": "Klimatyzowany transport współdzielony",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
+            }
+          },
+          "hna-monastir-vip": {
+            "title": "Wycieczka VIP",
+            "description": "Ta sama trasa dopasowana do Twojej grupy. Szczegóły usługi potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Poglądowa cena za osobę. Ostateczną cenę VIP i zakres usług potwierdza organizator."
             }
           }
         }

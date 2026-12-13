@@ -1,0 +1,54 @@
+[
+  {
+    "id": "maher-sghair",
+    "name": "Maher Sghair",
+    "countrySlug": "tunisia",
+    "order": 1,
+    "available": true,
+    "photoImageId": null,
+    "yearsOfExperience": 20,
+    "languages": [
+      "pl",
+      "de",
+      "en",
+      "fr"
+    ],
+    "specialties": [],
+    "regions": [],
+    "tourSlugs": [],
+    "en": {
+      "role": "Professional Tour Guide",
+      "bio": "An experienced professional tour guide with over 20 years of experience, combining local knowledge and multilingual expertise to create memorable journeys."
+    },
+    "pl": {
+      "role": "Profesjonalny przewodnik turystyczny",
+      "bio": "Doświadczony przewodnik turystyczny z ponad 20-letnim doświadczeniem, łączący znajomość lokalnej kultury i wielu języków, aby tworzyć niezapomniane wycieczki."
+    }
+  },
+  {
+    "id": "zouhaier",
+    "name": "Zouhaier",
+    "countrySlug": "tunisia",
+    "order": 2,
+    "available": true,
+    "photoImageId": null,
+    "yearsOfExperience": 20,
+    "languages": [
+      "bs",
+      "sr",
+      "en",
+      "fr"
+    ],
+    "specialties": [],
+    "regions": [],
+    "tourSlugs": [],
+    "en": {
+      "role": "Professional Tour Guide",
+      "bio": "An experienced professional tour guide with over 20 years of experience, dedicated to sharing authentic local culture and creating memorable travel experiences."
+    },
+    "pl": {
+      "role": "Profesjonalny przewodnik turystyczny",
+      "bio": "Doświadczony przewodnik turystyczny z ponad 20-letnim doświadczeniem, którego pasją jest przybliżanie lokalnej kultury i tworzenie niezapomnianych przeżyć."
+    }
+  }
+]

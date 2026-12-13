@@ -6,10 +6,16 @@ import {
   loadCatalogDatasetFromDisk,
 } from "@/lib/services/catalogServer";
 import {
+  type Attraction,
+  AttractionSchema,
   CollectionSchema,
   DepartureCitySchema,
   type DepartureHubSlug,
+  type Guide,
+  GuideSchema,
   PickupLocationSchema,
+  type RoadRoute,
+  RoadRouteSchema,
 } from "@/types/domain";
 
 export { getServerCatalogService, loadCatalogDatasetFromDisk };
@@ -131,4 +137,31 @@ export async function getExtendedCollections(): Promise<ExtendedCollection[]> {
     "collections.json",
     z.array(ExtendedCollectionSchema),
   );
+}
+
+/** Every attraction record, shared by excursions, maps and the trip builder. */
+export async function getAttractions(): Promise<Attraction[]> {
+  return readDataFile("attractions.json", z.array(AttractionSchema));
+}
+
+/** Guides that may be shown, in display order. */
+export async function getGuides(): Promise<Guide[]> {
+  const guides = await readDataFile("guides.json", z.array(GuideSchema));
+  return guides
+    .filter((guide) => guide.available)
+    .sort((a, b) => a.order - b.order);
+}
+
+/**
+ * Road geometry by departure city for one tour. Empty for boat trips and for
+ * stops the road router cannot reach; maps then draw a labelled straight line.
+ */
+export async function getRoadRoutes(
+  slug: string,
+): Promise<Partial<Record<DepartureHubSlug, RoadRoute>>> {
+  const routes = await readDataFile(
+    "routes.json",
+    z.record(z.string(), z.record(z.string(), RoadRouteSchema)),
+  );
+  return routes[slug] ?? {};
 }

@@ -6,7 +6,7 @@ export const plMessages: Messages = {
     defaultTitle: "adaymore — Wykorzystaj każdy dzień w pełni.",
     titleTemplate: "%s | adaymore",
     defaultDescription:
-      "Wycieczki standardowe w małych grupach i wycieczki VIP po Tunezji z wyjazdami z Monastiru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.",
+      "Wycieczki standardowe w małych grupach i wycieczki VIP po Tunezji z wyjazdami z Monastyru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.",
     ogLocale: "pl_PL",
     skipToContent: "Przejdź do treści",
   },
@@ -73,7 +73,7 @@ export const plMessages: Messages = {
   },
   footer: {
     descriptionSuffix:
-      "Lokalne wyjazdy z Monastiru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.",
+      "Lokalne wyjazdy z Monastyru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.",
     slogan: "Wykorzystaj każdy dzień w pełni.",
     manifesto:
       "Stworzone z myślą o spokojnym urlopie w hotelu — krótkie wypady, rejsy wzdłuż wybrzeża i dwudniowa Sahara bez rezygnacji z wypoczynku.",
@@ -146,21 +146,21 @@ export const plMessages: Messages = {
       eyebrow: "Krótkie wypady na pół dnia",
       title: "Odrobina przygody. Mnóstwo czasu na relaks.",
       subtitle:
-        "Nie musisz rezygnować z całego dnia na plaży czy przy basenie, aby poznać Tunezję. Wybierz 2,5–5-godzinne wypady — od Ribatu w Monastirze i quadów wśród gajów oliwnych po popołudniowy rejs katamaranem — i wróć przed kolacją.",
+        "Nie musisz rezygnować z całego dnia na plaży czy przy basenie, aby poznać Tunezję. Wybierz 2,5–5-godzinne wypady — od Ribatu w Monastyrze i quadów wśród gajów oliwnych po popołudniowy rejs katamaranem — i wróć przed kolacją.",
       cta: "Zobacz krótkie wycieczki",
       viewCollectionCta: "Idealne uzupełnienie wakacji",
     },
     manifesto: {
       eyebrow: "Manifest hotelowych wakacji",
       title: "Niespieszne dni między wybrzeżem a historią.",
-      body: "Udany urlop zostawia przestrzeń na oddech. Każdy program adaymore układamy pod hotelowe śniadania, realne odległości na wybrzeżu i spokojne powroty przed wieczorem — niezależnie od tego, czy wybierzesz 2,5-godzinny rejs katamaranem, półdniowe El Jem, czy dwudniową Saharę.",
+      body: "Udany urlop zostawia przestrzeń na oddech. Każdy program adaymore układamy pod hotelowe śniadania, realne odległości na wybrzeżu i spokojne powroty przed wieczorem — niezależnie od tego, czy wybierzesz 2,5-godzinny rejs katamaranem, półdniowe El Dżem, czy dwudniową Saharę.",
       highlight: "Odbiór spod recepcji hotelu · Powrót z zapasem czasu na relaks",
     },
     featured: {
       eyebrow: "Polecane trasy",
       title: "Wyselekcjonowane wyjazdy w Tunezji",
       subtitle:
-        "Dopracowane programy z wyjazdami z Monastiru oraz pięciu pozostałych miast wybrzeża i stolicy.",
+        "Dopracowane programy z wyjazdami z Monastyru oraz pięciu pozostałych miast wybrzeża i stolicy.",
       viewAllCta: "Wszystkie wycieczki",
     },
     vipSection: {
@@ -194,7 +194,7 @@ export const plMessages: Messages = {
         "Rejsy na Wyspy Kuriat, wyprawy katamaranem i kąpiele w spokojnych zatokach w ciepłych miesiącach letnich (czerwiec–sierpień).",
       offSeasonTitle: "Wycieczki jesienne, zimowe i wiosenne",
       offSeasonSubtitle:
-        "Łagodniejsze temperatury sprzyjające zwiedzaniu El Jem, Kairouan, Kartaginy, Douggi, gór Zaghouan i dwudniowej Sahary (wrzesień–maj).",
+        "Łagodniejsze temperatury sprzyjające zwiedzaniu El Dżem, Kairuan, Kartaginy, Duggi, gór Zaghouan i dwudniowej Sahary (wrzesień–maj).",
       allYearBadge: "Dostępne przez cały rok",
       exploreSummer: "Wycieczki letnie",
       exploreOffSeason: "Trasy poza sezonem letnim",
@@ -236,7 +236,7 @@ export const plMessages: Messages = {
         {
           step: "01",
           title: "Wybierz miasto wyjazdu",
-          body: "Wskaż Monastir, Tunis, Hammamet, Mahdię, Susę lub Port El Kantaoui, aby zobaczyć dostępne terminy, strefy odbioru i ceny.",
+          body: "Wskaż Monastyr, Tunis, Hammamet, Mahdię, Susę lub Port El Kantaoui, aby zobaczyć dostępne terminy, strefy odbioru i ceny.",
         },
         {
           step: "02",
@@ -265,7 +265,7 @@ export const plMessages: Messages = {
           title: "Z jakich miast w Tunezji organizowane są wyjazdy?",
           meta: "Miasta wyjazdu",
           content:
-            "Wyjazdy odbywają się z sześciu miast wybrzeża i stolicy: Monastiru (nasza główna baza w Sahelu), Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui. Każda wycieczka wskazuje obsługiwane strefy odbioru.",
+            "Wyjazdy odbywają się z sześciu miast wybrzeża i stolicy: Monastyru (nasza główna baza w Sahelu), Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui. Każda wycieczka wskazuje obsługiwane strefy odbioru.",
         },
         {
           id: "faq-seasons",
@@ -316,7 +316,7 @@ export const plMessages: Messages = {
     filtersTitle: "Filtry wycieczek",
     clearFilters: "Wyczyść filtry",
     searchLabel: "Wyszukaj po słowach kluczowych",
-    searchPlaceholder: "El Jem, Sahara, Kuriat, quady...",
+    searchPlaceholder: "El Dżem, Sahara, Kuriat, quady...",
     departureCityLabel: "Miasto wyjazdu",
     allCities: "Wszystkie miasta wyjazdu",
     categoryLabel: "Kategoria",
@@ -731,7 +731,7 @@ export const plMessages: Messages = {
   destinations: {
     indexTitle: "Miasta wyjazdu w Tunezji",
     indexSubtitle:
-      "Sześć lokalizacji startowych — na czele z Monastirem — z czytelnymi strefami odbioru spod hoteli i realistycznym harmonogramem.",
+      "Sześć lokalizacji startowych — na czele z Monastyrem — z czytelnymi strefami odbioru spod hoteli i realistycznym harmonogramem.",
     primaryHubBadge: "Główne miasto wyjazdu",
     excursionsCount: "dostępnych wyjazdów",
     exploreHubCta: "Zobacz wyjazdy",
@@ -777,7 +777,7 @@ export const plMessages: Messages = {
     eyebrow: "Wyprawy 2 dni / 1 noc na pustynię",
     heroTitle: "Tunezyjska Sahara — skrojona pod pobyt nad morzem",
     heroSubtitle:
-      "Każda trasa pustynna mieści się w formule 2 dni / 1 nocy z Monastiru, Susy, Mahdii, Hammametu, Tunisu lub Port El Kantaoui — łącząc Matmatę, Douz, Ksar Ghilane i Szott El Jerid.",
+      "Każda trasa pustynna mieści się w formule 2 dni / 1 nocy z Monastyru, Susy, Mahdii, Hammametu, Tunisu lub Port El Kantaoui — łącząc Matmatę, Douz, Ksar Ghilane i Szott El Jerid.",
     heroCta: "Porównaj wyprawy 2-dniowe",
     compareTitle: "Cztery charakterystyczne krajobrazy pustyni",
     compareSubtitle:
@@ -839,7 +839,7 @@ export const plMessages: Messages = {
       },
       {
         title: "Elastyczne godziny wyjazdu",
-        body: "Wyrusz wcześniej, by uniknąć południowego upału w El Jem, albo zostań dłużej w kawiarniach Sidi Bou Saïd bez czekania na grupę.",
+        body: "Wyrusz wcześniej, by uniknąć południowego upału w El Dżem, albo zostań dłużej w kawiarniach Sidi Bou Said bez czekania na grupę.",
       },
       {
         title: "Przejrzyste wyceny na zapytanie",
@@ -848,7 +848,7 @@ export const plMessages: Messages = {
     ],
     transferTitle: "Transfer VIP i odbiór z lotniska",
     transferSubtitle:
-      "Potrzebujesz bezpośredniego przejazdu z lotniska Monastir, Enfidha lub Tunis albo między miastami? Wyślij zgłoszenie poniżej.",
+      "Potrzebujesz bezpośredniego przejazdu z lotniska Monastyr, Enfidha lub Tunis albo między miastami? Wyślij zgłoszenie poniżej.",
     toursTitle: "Wycieczki dostępne w Opcji VIP",
     toursSubtitle:
       "Każdą z poniższych tras zarezerwujesz bezpośrednio w Opcji VIP lub zamówisz z indywidualną wyceną.",
@@ -914,7 +914,7 @@ export const plMessages: Messages = {
         vipTransfer: "Transfer VIP między punktami",
       },
       airportLabel: "Lotnisko lub miejsce odbioru",
-      airportPlaceholder: "np. Lotnisko Monastir Habib Bourguiba (MIR)",
+      airportPlaceholder: "np. Lotnisko Monastyr Habib Bourguiba (MIR)",
       destinationLabel: "Miasto docelowe lub hotel",
       destinationPlaceholder: "np. Iberostar Selection Kuriat Palace, Skanes",
       dateLabel: "Data",
@@ -975,9 +975,9 @@ export const plMessages: Messages = {
     eyebrow: "O platformie adaymore",
     title: "Zakorzenieni w tunezyjskim Sahelu. Stworzeni dla przejrzystego wyboru.",
     subtitle:
-      "adaymore łączy krótkie wycieczki, dni z kulturą, wypady nad morze, atrakcje rodzinne i dwudniowe wyprawy na Saharę z Monastiru i pięciu innych miast wyjazdu.",
+      "adaymore łączy krótkie wycieczki, dni z kulturą, wypady nad morze, atrakcje rodzinne i dwudniowe wyprawy na Saharę z Monastyru i pięciu innych miast wyjazdu.",
     principlesTitle: "Jak zorganizowany jest nasz katalog",
-    storyEyebrow: "Dlaczego zaczynamy od Monastiru",
+    storyEyebrow: "Dlaczego zaczynamy od Monastyru",
     storyTitle: "Od nabrzeża Ribatu po wydmy Wielkiego Ergu",
     hubsTitle: "Sześć miast wyjazdu w Tunezji",
     hubsSubtitle:

@@ -2,39 +2,55 @@
   {
     "id": "col-summer-in-tunisia",
     "slug": "summer-in-tunisia",
-    "title": "Summer in Tunisia",
-    "subtitle": "Turquoise island anchorages, breezy coastal sails, shallow-water snorkeling, and morning outdoor escapes built for warm Mediterranean days.",
-    "description": "Designed around Tunisia's peak coastal season from June to August — featuring Kuriat Islands crossings, catamaran sails, calm-bay family boat trips, and morning harbour fishing when sea conditions are warmest.",
-    "idealFor": "Summer beachgoers, snorkelers & coastal families",
+    "title": "Summer Experiences",
+    "subtitle": "Make more of your summer.",
+    "description": "Nine cultural and scenic days that start early, keep walking short and leave you time for the sea.",
+    "idealFor": "Beach holidays with room for one or two memorable days out",
     "recommendedHub": "monastir",
     "durationBadge": "Seasonal · June – August",
     "collectionKind": "editorial",
-    "heroImageId": "activity-catamaran-sailing",
+    "heroImageId": "sidi-bou-said-rooftops",
     "featured": true,
     "seasonFocus": [
       "summer"
     ],
-    "filteredToursHref": "/tours?season=summer",
+    "filteredToursHref": "/summer",
     "items": [
       {
-        "tourSlug": "kuriat-islands-sea-escape",
-        "editorialNote": "Signature full-day sail from Monastir Cap Marina to the protected Kuriat lagoons."
+        "tourSlug": "kairouan-half-day-discovery",
+        "editorialNote": "Back in time for a late lunch."
       },
       {
-        "tourSlug": "mediterranean-catamaran-sailing",
-        "editorialNote": "Breezy 2h 30m catamaran outing with offshore swimming and dolphin watch."
+        "tourSlug": "kairouan-monastir-day",
+        "editorialNote": "From quiet courtyards to a fortress by the sea."
       },
       {
-        "tourSlug": "family-pirate-ship-calm-water-snorkeling",
-        "editorialNote": "Relaxed morning boat trip in calm shallow water tailored for families."
+        "tourSlug": "el-jem-monastir-day",
+        "editorialNote": "A Roman arena, then an easy afternoon by the marina."
       },
       {
-        "tourSlug": "mahdia-traditional-fishing-cove-swim",
-        "editorialNote": "Early-morning reef line-fishing and sheltered Mediterranean cove swim."
+        "tourSlug": "el-jem-kairouan-day",
+        "editorialNote": "Two UNESCO sites on one short country road."
       },
       {
-        "tourSlug": "private-mediterranean-yacht-charter",
-        "editorialNote": "A VIP boat day for unhurried summer island hopping."
+        "tourSlug": "hergla-zriba-el-oulia",
+        "editorialNote": "Cliffs and an empty stone village, far from the crowds."
+      },
+      {
+        "tourSlug": "zriba-el-oulia-zaghouan",
+        "editorialNote": "Mountain air when the beach feels too warm."
+      },
+      {
+        "tourSlug": "hammamet-nabeul-cap-bon",
+        "editorialNote": "Old town, sea views and hand-painted ceramics."
+      },
+      {
+        "tourSlug": "tunis-medina-carthage-sidi-bou-said",
+        "editorialNote": "Souks, ruins by the sea and the blue-and-white village."
+      },
+      {
+        "tourSlug": "dougga-testour-heritage-day",
+        "editorialNote": "The best-preserved Roman town in the region."
       }
     ]
   },
@@ -152,7 +168,7 @@
   {
     "id": "col-through-the-centuries",
     "slug": "through-the-centuries",
-    "title": "Through the Centuries",
+    "title": "Culture & History",
     "subtitle": "Punic harbours, Roman colosseums, Aghlabid mosques, and Fatimid fortresses.",
     "description": "Explore three thousand years of North African stone architecture in depth — curated to pair Tunisia's headline UNESCO sites with quieter regional treasures like Dougga, Testour, and Mahdia.",
     "idealFor": "History enthusiasts & slow travellers",
@@ -177,6 +193,14 @@
       {
         "tourSlug": "el-jem-roman-amphitheatre-half-day",
         "editorialNote": "Focused morning dive into El Jem's Colosseum and Villa Museum."
+      },
+      {
+        "tourSlug": "el-jem-kairouan-day",
+        "editorialNote": "Two UNESCO sites on one short country road."
+      },
+      {
+        "tourSlug": "kairouan-half-day-discovery",
+        "editorialNote": "Back in time for a late lunch."
       }
     ]
   },
@@ -208,6 +232,10 @@
       {
         "tourSlug": "camel-caravan-sunset-experience",
         "editorialNote": "Late-afternoon olive grove caravan with warm tabouna bread tasting."
+      },
+      {
+        "tourSlug": "hergla-zriba-el-oulia",
+        "editorialNote": "Cliffs and an empty stone village, far from the crowds."
       }
     ]
   },
@@ -346,6 +374,14 @@
       {
         "tourSlug": "el-jem-roman-amphitheatre-half-day",
         "editorialNote": "5-hour morning excursion to Tunisia's monumental Roman arena."
+      },
+      {
+        "tourSlug": "kairouan-half-day-discovery",
+        "editorialNote": "Back in time for a late lunch."
+      },
+      {
+        "tourSlug": "hammamet-nabeul-cap-bon",
+        "editorialNote": "Old town, sea views and hand-painted ceramics."
       }
     ]
   },
@@ -381,6 +417,14 @@
         "tourSlug": "two-day-sahara-express",
         "recommendedDay": 5,
         "editorialNote": "Cap your week with our flagship 2-day / 1-night Sahara expedition."
+      },
+      {
+        "tourSlug": "el-jem-monastir-day",
+        "editorialNote": "A Roman arena, then an easy afternoon by the marina."
+      },
+      {
+        "tourSlug": "kairouan-half-day-discovery",
+        "editorialNote": "Back in time for a late lunch."
       }
     ]
   },
@@ -464,6 +508,14 @@
       {
         "tourSlug": "el-jem-roman-amphitheatre-half-day",
         "editorialNote": "5-hour morning dive into North Africa's grandest Roman arena and Mosaic Museum."
+      },
+      {
+        "tourSlug": "kairouan-half-day-discovery",
+        "editorialNote": "Back in time for a late lunch."
+      },
+      {
+        "tourSlug": "hammamet-nabeul-cap-bon",
+        "editorialNote": "Old town, sea views and hand-painted ceramics."
       }
     ]
   }
