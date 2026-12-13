@@ -90,7 +90,7 @@ export function Modal({
         data-testid={dataTestId}
         tabIndex={-1}
         className={cn(
-          "relative z-10 flex w-full max-h-[92dvh] sm:max-h-[90dvh] flex-col rounded-t-[10px] sm:rounded-[3px] border border-sand bg-ivory text-ink focus:outline-none",
+          "relative z-10 flex w-full max-h-[92dvh] sm:max-h-[90dvh] flex-col rounded-t-3xl sm:rounded-xl border border-sand bg-ivory text-ink focus:outline-none",
           SIZE_CLASSES[size],
           className,
         )}
@@ -106,7 +106,7 @@ export function Modal({
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="font-serif text-xl sm:text-2xl font-normal text-ink"
+              className="font-display text-lg sm:text-xl text-ink"
             >
               {title}
             </h2>
@@ -123,7 +123,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-[2px] border border-sand bg-linen/70 text-ink transition-colors hover:bg-linen cursor-pointer"
+            className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-sand bg-linen/70 text-ink transition-colors hover:bg-linen cursor-pointer"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>

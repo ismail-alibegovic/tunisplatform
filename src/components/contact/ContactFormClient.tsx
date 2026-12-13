@@ -84,7 +84,7 @@ const FIELD_ORDER: (keyof ContactFormValues)[] = [
 ];
 
 const FIELD_BASE_CLASS =
-  "mt-1.5 w-full min-h-[44px] rounded-[3px] border bg-ivory px-3.5 py-2.5 text-base text-ink transition-colors focus:border-petrol";
+  "mt-1.5 w-full min-h-[44px] rounded-xl border bg-ivory px-3.5 py-2.5 text-base text-ink transition-colors focus:border-petrol";
 
 export function ContactFormClient() {
   const { locale, messages } = useLocale();
@@ -167,7 +167,7 @@ export function ContactFormClient() {
           onClick={() => setFormTab("general")}
           data-testid="contact-tab-general"
           className={cn(
-            "inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+            "inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
             formTab === "general"
               ? "border-petrol bg-petrol text-ivory"
               : "border-sand bg-linen/70 text-ink hover:bg-linen",
@@ -184,7 +184,7 @@ export function ContactFormClient() {
           onClick={() => setFormTab("transfer")}
           data-testid="contact-tab-transfer"
           className={cn(
-            "inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+            "inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
             formTab === "transfer"
               ? "border-petrol bg-petrol text-ivory"
               : "border-sand bg-linen/70 text-ink hover:bg-linen",
@@ -201,18 +201,18 @@ export function ContactFormClient() {
         <TransferEnquiryForm compact />
       ) : receipt ? (
         <div
-          className="rounded-[3px] border border-petrol/25 bg-linen/65 p-5 sm:p-8 space-y-4"
+          className="rounded-xl border border-petrol/25 bg-linen/65 p-5 sm:p-8 space-y-4"
           data-testid="contact-receipt"
         >
           <div className="flex items-center gap-2 text-olive">
             <CheckCircle2 className="h-5 w-5 shrink-0" />
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em]">
+            <span className="tabular-nums text-xs font-semibold">
               {messages.contact.form.successTitle}
             </span>
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl text-ink break-words">
+          <h2 className="font-display text-xl sm:text-2xl text-ink break-words">
             {isPl ? "Numer zgłoszenia:" : "Preview Reference:"}{" "}
-            <span className="font-mono text-terracotta-hover">
+            <span className="tabular-nums text-accent">
               {receipt.reference}
             </span>
           </h2>
@@ -251,7 +251,7 @@ export function ContactFormClient() {
               </>
             )}
           </p>
-          <p className="rounded-[3px] border border-petrol/25 bg-ivory p-3.5 text-sm sm:text-xs text-ink/85 leading-relaxed">
+          <p className="rounded-xl border border-petrol/25 bg-ivory p-3.5 text-sm sm:text-xs text-ink/85 leading-relaxed">
             <strong>
               {isPl ? "Wyłącznie tryb podglądu:" : "Demo interaction only:"}
             </strong>{" "}
@@ -287,14 +287,14 @@ export function ContactFormClient() {
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit, onInvalid)}
-          className="rounded-[3px] border border-sand bg-linen/40 p-5 sm:p-8 space-y-5"
+          className="rounded-xl border border-sand bg-linen/40 p-5 sm:p-8 space-y-5"
           noValidate
         >
           <div className="border-b border-sand pb-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
+            <p className="tabular-nums text-[13px] text-petrol">
               {isPl ? "Formularz zapytania (podgląd)" : "Preview Inquiry Form"}
             </p>
-            <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-ink">
+            <h2 className="mt-1 font-display text-xl sm:text-2xl text-ink">
               {isPl
                 ? "Wyślij zapytanie o wycieczkę"
                 : "Send an Excursion Inquiry"}
@@ -310,7 +310,7 @@ export function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-name"
-                className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                className="block tabular-nums text-[13px] text-slate"
               >
                 {messages.contact.form.nameLabel} *
               </label>
@@ -334,7 +334,7 @@ export function ContactFormClient() {
                 <p
                   id="contact-name-error"
                   role="alert"
-                  className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+                  className="mt-1.5 text-sm sm:text-xs text-accent"
                 >
                   {errors.fullName.message}
                 </p>
@@ -344,7 +344,7 @@ export function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-email"
-                className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                className="block tabular-nums text-[13px] text-slate"
               >
                 {messages.contact.form.emailLabel} *
               </label>
@@ -368,7 +368,7 @@ export function ContactFormClient() {
                 <p
                   id="contact-email-error"
                   role="alert"
-                  className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+                  className="mt-1.5 text-sm sm:text-xs text-accent"
                 >
                   {errors.email.message}
                 </p>
@@ -378,7 +378,7 @@ export function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-phone"
-                className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                className="block tabular-nums text-[13px] text-slate"
               >
                 {messages.contact.form.phoneLabel}
               </label>
@@ -403,7 +403,7 @@ export function ContactFormClient() {
                 <p
                   id="contact-phone-error"
                   role="alert"
-                  className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+                  className="mt-1.5 text-sm sm:text-xs text-accent"
                 >
                   {errors.phone.message}
                 </p>
@@ -413,7 +413,7 @@ export function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-hub"
-                className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                className="block tabular-nums text-[13px] text-slate"
               >
                 {messages.contact.form.departureCityLabel}
               </label>
@@ -442,7 +442,7 @@ export function ContactFormClient() {
                 <p
                   id="contact-hub-error"
                   role="alert"
-                  className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+                  className="mt-1.5 text-sm sm:text-xs text-accent"
                 >
                   {errors.departureHub.message}
                 </p>
@@ -453,7 +453,7 @@ export function ContactFormClient() {
           <div>
             <label
               htmlFor="contact-topic"
-              className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+              className="block tabular-nums text-[13px] text-slate"
             >
               {messages.contact.form.subjectLabel}
             </label>
@@ -481,7 +481,7 @@ export function ContactFormClient() {
               <p
                 id="contact-topic-error"
                 role="alert"
-                className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+                className="mt-1.5 text-sm sm:text-xs text-accent"
               >
                 {errors.topic.message}
               </p>
@@ -491,7 +491,7 @@ export function ContactFormClient() {
           <div>
             <label
               htmlFor="contact-message"
-              className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+              className="block tabular-nums text-[13px] text-slate"
             >
               {messages.contact.form.messageLabel} *
             </label>
@@ -519,7 +519,7 @@ export function ContactFormClient() {
               <p
                 id="contact-message-error"
                 role="alert"
-                className="mt-1.5 text-sm sm:text-xs text-terracotta-hover"
+                className="mt-1.5 text-sm sm:text-xs text-accent"
               >
                 {errors.message.message}
               </p>

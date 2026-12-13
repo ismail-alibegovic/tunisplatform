@@ -36,7 +36,7 @@ export interface TransferEnquiryFormProps {
 const CUSTOM_PICKUP_VALUE = "__custom__";
 
 const FIELD_CLASS =
-  "mt-1.5 w-full min-w-0 max-w-full min-h-[44px] rounded-[3px] border bg-ivory px-3 py-2 text-base sm:text-sm text-ink transition-colors focus:border-petrol";
+  "mt-1.5 w-full min-w-0 max-w-full min-h-[44px] rounded-xl border bg-ivory px-3 py-2 text-base sm:text-sm text-ink transition-colors focus:border-petrol";
 
 function getDefaultTransferDate(): string {
   return addDaysToIsoDate(toIsoDateString(new Date()), 5) ?? "2026-06-15";
@@ -211,12 +211,12 @@ export function TransferEnquiryForm({
       {receipt ? (
         <div
           data-testid="transfer-enquiry-receipt"
-          className="rounded-[3px] border border-petrol/25 bg-linen/70 p-5 sm:p-6 space-y-4"
+          className="rounded-xl border border-petrol/25 bg-linen/70 p-5 sm:p-6 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-olive">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em]">
+              <span className="tabular-nums text-xs font-semibold">
                 {tf.successTitle}
               </span>
             </div>
@@ -225,30 +225,30 @@ export function TransferEnquiryForm({
             </Badge>
           </div>
 
-          <h3 className="font-serif text-2xl text-ink break-words">
+          <h3 className="font-display text-xl text-ink break-words">
             {tf.referenceLabel}:{" "}
-            <span className="font-mono text-terracotta-hover">
+            <span className="tabular-nums text-accent">
               {receipt.reference}
             </span>
           </h3>
 
-          <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 rounded-[3px] border border-sand bg-ivory p-4 text-xs">
+          <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 rounded-xl border border-sand bg-ivory p-4 text-xs">
             <div>
-              <dt className="font-mono uppercase tracking-[0.06em] text-slate">
+              <dt className="tabular-nums text-slate">
                 {tf.directionLabel}
               </dt>
               <dd className="mt-0.5 font-medium text-ink">{directionLabel}</dd>
             </div>
             <div>
-              <dt className="font-mono uppercase tracking-[0.06em] text-slate">
+              <dt className="tabular-nums text-slate">
                 {isPl ? "Data i godzina" : "Date & Time"}
               </dt>
-              <dd className="mt-0.5 font-mono font-medium text-ink">
+              <dd className="mt-0.5 tabular-nums font-medium text-ink">
                 {formatDateLocalized(receipt.date, locale)} · {receipt.time}
               </dd>
             </div>
             <div>
-              <dt className="font-mono uppercase tracking-[0.06em] text-slate">
+              <dt className="tabular-nums text-slate">
                 {receipt.direction === "private-transfer"
                   ? isPl
                     ? "Miejsce odbioru"
@@ -260,7 +260,7 @@ export function TransferEnquiryForm({
               <dd className="mt-0.5 font-medium text-ink">{receipt.airport}</dd>
             </div>
             <div>
-              <dt className="font-mono uppercase tracking-[0.06em] text-slate">
+              <dt className="tabular-nums text-slate">
                 {tf.destinationLabel}
               </dt>
               <dd className="mt-0.5 font-medium text-ink">
@@ -268,7 +268,7 @@ export function TransferEnquiryForm({
               </dd>
             </div>
             <div>
-              <dt className="font-mono uppercase tracking-[0.06em] text-slate">
+              <dt className="tabular-nums text-slate">
                 {isPl ? "Pasażerowie i bagaż" : "Travellers & Luggage"}
               </dt>
               <dd className="mt-0.5 font-medium text-ink">
@@ -281,17 +281,17 @@ export function TransferEnquiryForm({
             </div>
             {receipt.flightNumber && (
               <div>
-                <dt className="font-mono uppercase tracking-[0.06em] text-slate">
+                <dt className="tabular-nums text-slate">
                   {isPl ? "Numer lotu" : "Flight Number"}
                 </dt>
-                <dd className="mt-0.5 font-mono font-medium text-ink">
+                <dd className="mt-0.5 tabular-nums font-medium text-ink">
                   {receipt.flightNumber}
                 </dd>
               </div>
             )}
           </dl>
 
-          <p className="rounded-[3px] border border-petrol/25 bg-ivory p-3.5 text-xs text-ink/85 leading-relaxed">
+          <p className="rounded-xl border border-petrol/25 bg-ivory p-3.5 text-xs text-ink/85 leading-relaxed">
             <strong>{tf.successTitle}:</strong> {tf.successBody}
           </p>
 
@@ -315,18 +315,18 @@ export function TransferEnquiryForm({
           noValidate
           data-testid="transfer-enquiry-form"
           className={cn(
-            "overflow-hidden rounded-[3px] border border-sand bg-ivory",
+            "overflow-hidden rounded-xl border border-sand bg-ivory",
             className,
           )}
         >
           {/* Deep Petrol Header Strip */}
           <div className="bg-petrol px-5 py-4 sm:px-7 sm:py-5 text-ivory flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-aqua">
+              <p className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-aqua">
                 <Car className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{messages.terminology.vipTransfer}</span>
               </p>
-              <h2 className="mt-1 font-serif text-2xl sm:text-[1.75rem] text-ivory">
+              <h2 className="mt-1 font-display text-xl sm:text-[1.4rem] text-ivory">
                 {isPl ? "Zapytanie o Transfer VIP" : "VIP Transfer Enquiry"}
               </h2>
               <p className="mt-1 text-xs text-ivory/80 leading-relaxed max-w-xl">
@@ -351,7 +351,7 @@ export function TransferEnquiryForm({
           >
             {/* Transfer Type Selector */}
             <div>
-              <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+              <span className="block tabular-nums text-[13px] text-slate">
                 {tf.directionLabel} *
               </span>
               <div
@@ -370,7 +370,7 @@ export function TransferEnquiryForm({
                       onClick={() => handleDirectionChange(opt.id)}
                       data-testid={`transfer-type-${opt.id}`}
                       className={cn(
-                        "min-h-[44px] rounded-[3px] border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer text-center",
+                        "min-h-[44px] rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer text-center",
                         active
                           ? "border-petrol bg-petrol text-ivory"
                           : "border-sand bg-linen/50 text-ink hover:bg-linen",
@@ -388,7 +388,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-airport"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {direction === "private-transfer"
                     ? isPl
@@ -441,7 +441,7 @@ export function TransferEnquiryForm({
                 {errors.airport && (
                   <p
                     role="alert"
-                    className="mt-1 text-xs text-terracotta-hover"
+                    className="mt-1 text-xs text-accent"
                   >
                     {errors.airport}
                   </p>
@@ -451,7 +451,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-destination"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {direction === "hotel-to-airport"
                     ? isPl
@@ -476,7 +476,7 @@ export function TransferEnquiryForm({
                 {errors.destinationOrHotel && (
                   <p
                     role="alert"
-                    className="mt-1 text-xs text-terracotta-hover"
+                    className="mt-1 text-xs text-accent"
                   >
                     {errors.destinationOrHotel}
                   </p>
@@ -487,7 +487,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-date"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {tf.dateLabel} *
                 </label>
@@ -503,7 +503,7 @@ export function TransferEnquiryForm({
                   )}
                 />
                 {errors.date && (
-                  <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                  <p role="alert" className="mt-1 text-xs text-accent">
                     {errors.date}
                   </p>
                 )}
@@ -513,7 +513,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-time"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {tf.timeLabel} *
                 </label>
@@ -529,7 +529,7 @@ export function TransferEnquiryForm({
                   )}
                 />
                 {errors.time && (
-                  <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                  <p role="alert" className="mt-1 text-xs text-accent">
                     {errors.time}
                   </p>
                 )}
@@ -541,7 +541,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-adults"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {tf.adultsLabel} *
                 </label>
@@ -553,7 +553,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zmniejsz liczbę dorosłych" : "Decrease adults"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -569,7 +569,7 @@ export function TransferEnquiryForm({
                         Math.min(50, Math.max(1, Number(e.target.value) || 1)),
                       )
                     }
-                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-2 py-2 text-center font-mono text-base sm:text-sm font-medium text-ink"
+                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-xl border border-sand bg-ivory px-2 py-2 text-center tabular-nums text-base sm:text-sm font-medium text-ink"
                   />
                   <button
                     type="button"
@@ -578,7 +578,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zwiększ liczbę dorosłych" : "Increase adults"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -588,7 +588,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-children"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {tf.childrenLabel}
                 </label>
@@ -600,7 +600,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zmniejsz liczbę dzieci" : "Decrease children"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -616,7 +616,7 @@ export function TransferEnquiryForm({
                         Math.min(50, Math.max(0, Number(e.target.value) || 0)),
                       )
                     }
-                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-2 py-2 text-center font-mono text-base sm:text-sm font-medium text-ink"
+                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-xl border border-sand bg-ivory px-2 py-2 text-center tabular-nums text-base sm:text-sm font-medium text-ink"
                   />
                   <button
                     type="button"
@@ -625,7 +625,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zwiększ liczbę dzieci" : "Increase children"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -635,7 +635,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-luggage"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {tf.luggageLabel}
                 </label>
@@ -647,7 +647,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zmniejsz liczbę bagaży" : "Decrease luggage count"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -663,7 +663,7 @@ export function TransferEnquiryForm({
                         Math.min(50, Math.max(0, Number(e.target.value) || 0)),
                       )
                     }
-                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-2 py-2 text-center font-mono text-base sm:text-sm font-medium text-ink"
+                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-xl border border-sand bg-ivory px-2 py-2 text-center tabular-nums text-base sm:text-sm font-medium text-ink"
                   />
                   <button
                     type="button"
@@ -672,7 +672,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zwiększ liczbę bagaży" : "Increase luggage count"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -685,7 +685,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-flight"
-                  className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="flex items-center gap-1.5 tabular-nums text-[13px] text-slate"
                 >
                   <Plane className="h-3.5 w-3.5 text-petrol" />
                   <span>{tf.flightLabel}</span>
@@ -703,7 +703,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-name"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {tf.customerNameLabel} *
                 </label>
@@ -722,7 +722,7 @@ export function TransferEnquiryForm({
                 {errors.customerName && (
                   <p
                     role="alert"
-                    className="mt-1 text-xs text-terracotta-hover"
+                    className="mt-1 text-xs text-accent"
                   >
                     {errors.customerName}
                   </p>
@@ -732,7 +732,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-email"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {tf.emailLabel} *
                 </label>
@@ -750,7 +750,7 @@ export function TransferEnquiryForm({
                   )}
                 />
                 {errors.email && (
-                  <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                  <p role="alert" className="mt-1 text-xs text-accent">
                     {errors.email}
                   </p>
                 )}
@@ -759,7 +759,7 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-phone"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                  className="block tabular-nums text-[13px] text-slate"
                 >
                   {tf.phoneLabel} *
                 </label>
@@ -778,7 +778,7 @@ export function TransferEnquiryForm({
                   )}
                 />
                 {errors.phone && (
-                  <p role="alert" className="mt-1 text-xs text-terracotta-hover">
+                  <p role="alert" className="mt-1 text-xs text-accent">
                     {errors.phone}
                   </p>
                 )}
@@ -788,7 +788,7 @@ export function TransferEnquiryForm({
             <div className="min-w-0">
               <label
                 htmlFor="transfer-notes"
-                className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                className="block tabular-nums text-[13px] text-slate"
               >
                 {tf.notesLabel}
               </label>
@@ -832,10 +832,10 @@ export function TransferEnquiryForm({
 
       {/* Previously saved local transfer enquiries */}
       {savedTransfers.length > 0 && (
-        <div className="rounded-[3px] border border-sand bg-linen/60 p-4 sm:p-5 space-y-3">
+        <div className="rounded-xl border border-sand bg-linen/60 p-4 sm:p-5 space-y-3">
           <div className="flex items-center gap-2">
             <FileCheck2 className="h-4 w-4 shrink-0 text-petrol" />
-            <h3 className="font-serif text-lg text-ink">
+            <h3 className="font-display text-lg text-ink">
               {isPl
                 ? `Zapisane zapytania o Transfer VIP (${savedTransfers.length})`
                 : `Saved Local Transfer Enquiries (${savedTransfers.length})`}
@@ -845,10 +845,10 @@ export function TransferEnquiryForm({
             {savedTransfers.slice(0, 4).map((req) => (
               <li
                 key={req.id ?? req.reference}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sand bg-ivory px-3 py-2"
               >
                 <div className="min-w-0">
-                  <span className="font-mono font-semibold text-ink">
+                  <span className="tabular-nums font-semibold text-ink">
                     {req.reference}
                   </span>
                   <span className="ml-2 text-slate">

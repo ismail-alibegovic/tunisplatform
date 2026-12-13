@@ -293,19 +293,19 @@ export function QuickFacts({
     >
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-sand/80 pb-4">
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
+          <p className="tabular-nums text-[13px] font-medium text-petrol">
             {isPl
               ? `Szczegóły wycieczki · Z: ${activeOption.cityName}`
               : `Tour details · From ${activeOption.cityName}`}
           </p>
-          <h2 className="mt-1 font-serif text-[1.65rem] sm:text-[1.9rem] font-normal text-ink leading-tight">
+          <h2 className="mt-1 font-display text-[1.32rem] sm:text-[1.52rem] text-ink leading-tight">
             {td.quickFactsTitle}
           </h2>
         </div>
 
         <span
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.06em] uppercase",
+            "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 tabular-nums text-[13px] font-medium",
             statusMeta.toneClass,
           )}
           title={statusMeta.label}
@@ -331,13 +331,13 @@ export function QuickFacts({
               />
 
               <div className="min-w-0 flex-1">
-                <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
+                <dt className="tabular-nums text-[13px] font-medium text-slate">
                   {fact.label}
                 </dt>
                 <dd
                   className={
                     fact.mono
-                      ? "mt-1 font-mono text-[13px] font-medium text-ink leading-snug break-words"
+                      ? "mt-1 tabular-nums text-[13px] font-medium text-ink leading-snug break-words"
                       : "mt-1 text-sm font-medium text-ink leading-snug break-words"
                   }
                 >

@@ -60,7 +60,7 @@ const BRAND_COPY_BY_LOCALE: Record<
   en: {
     tagline: "Make more of every day.",
     workingBrandNote:
-      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared for local Tunisia excursion operator Zohajr.",
+      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
     demoDisclaimer:
       "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
@@ -70,7 +70,7 @@ const BRAND_COPY_BY_LOCALE: Record<
   pl: {
     tagline: "Wykorzystaj każdy dzień w pełni.",
     workingBrandNote:
-      "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana dla lokalnego organizatora wycieczek w Tunezji — Zohajra.",
+      "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
     demoDisclaimer:
       "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
@@ -103,7 +103,7 @@ const BRAND_PRESETS: Record<
     legalName: "adaymore Mediterranean Experiences",
     tagline: "Make more of every day.",
     workingBrandNote:
-      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared for local Tunisia excursion operator Zohajr.",
+      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
     demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
     demoContactNotice: DEFAULT_CONTACT_NOTICE,
     domain: "adaymore.com",

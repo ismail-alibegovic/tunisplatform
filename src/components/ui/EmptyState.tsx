@@ -30,14 +30,14 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-[3px] border border-sand bg-linen/50 px-6 py-12 text-center",
+        "flex flex-col items-center justify-center rounded-xl border border-sand bg-linen/50 px-6 py-12 text-center",
         className,
       )}
     >
-      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[2px] border border-sand bg-ivory text-petrol">
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg border border-sand bg-ivory text-petrol">
         {icon ?? <Compass className="h-5 w-5" strokeWidth={1.5} />}
       </div>
-      <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink">
+      <h3 className="font-display text-xl sm:text-2xl text-ink">
         {title}
       </h3>
       <p className="mt-2 max-w-md text-sm text-slate leading-relaxed">

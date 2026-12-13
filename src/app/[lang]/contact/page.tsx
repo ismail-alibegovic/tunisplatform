@@ -44,7 +44,7 @@ export default async function ContactPage({
           >
             {messages.contact.title}
           </Badge>
-          <h1 className="font-serif text-3xl sm:text-5xl leading-[1.06] text-ivory">
+          <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
             {isPl
               ? "Kontakt z zespołem w Tunezji"
               : "Contact Our Tunisia Operations Team"}
@@ -64,9 +64,9 @@ export default async function ContactPage({
 
             <aside className="lg:col-span-5 space-y-6">
               {/* Direct Contact Channels (only rendered as clickable links when configured) */}
-              <div className="overflow-hidden rounded-[3px] border border-sand bg-linen/55">
+              <div className="overflow-hidden rounded-xl border border-sand bg-linen/55">
                 <div className="bg-petrol px-5 py-4 text-ivory flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-aqua">
+                  <span className="tabular-nums text-[13px] text-aqua">
                     {messages.contact.directChannelsTitle}
                   </span>
                   <Badge
@@ -84,7 +84,7 @@ export default async function ContactPage({
                 </div>
 
                 <div className="p-5 sm:p-6 space-y-4">
-                  <h2 className="font-serif text-2xl text-ink">
+                  <h2 className="font-display text-xl text-ink">
                     {isPl
                       ? "Biuro Monastir i Sahel"
                       : "Monastir & Sahel Operations"}
@@ -105,7 +105,7 @@ export default async function ContactPage({
                           <Phone className="h-4 w-4 shrink-0 text-petrol" />
                           <a
                             href={`tel:${brandConfig.supportPhone.replace(/[^+\d]/g, "")}`}
-                            className="inline-flex min-h-[44px] items-center font-mono text-ink underline-offset-4 hover:text-terracotta-hover hover:underline"
+                            className="inline-flex min-h-[44px] items-center tabular-nums text-ink underline-offset-4 hover:text-accent hover:underline"
                           >
                             {brandConfig.supportPhone}
                           </a>
@@ -116,7 +116,7 @@ export default async function ContactPage({
                           <Mail className="h-4 w-4 shrink-0 text-petrol" />
                           <a
                             href={`mailto:${brandConfig.supportEmail}`}
-                            className="inline-flex min-h-[44px] items-center break-all text-ink underline-offset-4 hover:text-terracotta-hover hover:underline"
+                            className="inline-flex min-h-[44px] items-center break-all text-ink underline-offset-4 hover:text-accent hover:underline"
                           >
                             {brandConfig.supportEmail}
                           </a>
@@ -129,7 +129,7 @@ export default async function ContactPage({
                             href={`https://wa.me/${brandConfig.whatsappNumber.replace(/[^\d]/g, "")}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[44px] items-center font-mono text-ink underline-offset-4 hover:text-terracotta-hover hover:underline"
+                            className="inline-flex min-h-[44px] items-center tabular-nums text-ink underline-offset-4 hover:text-accent hover:underline"
                           >
                             WhatsApp: {brandConfig.whatsappNumber}
                           </a>
@@ -138,7 +138,7 @@ export default async function ContactPage({
                     </ul>
                   ) : (
                     <div
-                      className="rounded-[3px] border border-petrol/25 bg-ivory p-4 text-sm text-ink/85 leading-relaxed space-y-2"
+                      className="rounded-xl border border-petrol/25 bg-ivory p-4 text-sm text-ink/85 leading-relaxed space-y-2"
                       data-testid="contact-demo-notice"
                     >
                       <div className="flex items-start gap-2.5">
@@ -152,10 +152,10 @@ export default async function ContactPage({
 
               {/* Coverage Areas */}
               <div className="border-t border-sand pt-5 space-y-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-petrol">
+                <span className="tabular-nums text-[13px] text-petrol">
                   {isPl ? "Obszar wyjazdów" : "Departure Coverage"}
                 </span>
-                <h2 className="font-serif text-2xl text-ink">
+                <h2 className="font-display text-xl text-ink">
                   {isPl
                     ? "Sześć obsługiwanych miast wyjazdu"
                     : "Six Supported Departure Cities"}
@@ -168,7 +168,7 @@ export default async function ContactPage({
                 <div className="pt-1">
                   <LocaleLink
                     href="/build-your-trip?tab=transfer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm sm:text-xs font-semibold text-petrol hover:text-accent"
                   >
                     <Car className="h-4 w-4 shrink-0" />
                     <span>
@@ -191,7 +191,7 @@ export default async function ContactPage({
                   <li>
                     <LocaleLink
                       href="/faq"
-                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
+                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-accent"
                     >
                       {isPl
                         ? "Przeczytaj najczęstsze pytania (FAQ) →"
@@ -201,7 +201,7 @@ export default async function ContactPage({
                   <li>
                     <LocaleLink
                       href="/booking/manage"
-                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
+                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-accent"
                     >
                       {isPl
                         ? "Wyszukaj zapisaną rezerwację podglądową →"
@@ -211,7 +211,7 @@ export default async function ContactPage({
                   <li>
                     <LocaleLink
                       href="/terms"
-                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
+                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-accent"
                     >
                       {isPl
                         ? "Zobacz regulamin i zasady podglądu →"

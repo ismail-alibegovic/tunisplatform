@@ -186,7 +186,7 @@ export default async function FaqPage({
               >
                 {faqEd.badge ?? messages.faq.eyebrow}
               </Badge>
-              <h1 className="font-serif text-3xl sm:text-5xl leading-[1.06] text-ivory">
+              <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
                 {faqEd.heroTitle ?? messages.faq.title}
               </h1>
               <p className="max-w-[65ch] text-base sm:text-lg text-ivory/80 leading-[1.65]">

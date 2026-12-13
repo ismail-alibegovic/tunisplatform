@@ -158,10 +158,10 @@ export default async function VipExperiencesPage({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-[2px] border border-aqua/35 bg-petrol-deep/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                <span className="inline-flex items-center gap-2 rounded-lg border border-aqua/35 bg-petrol-deep/70 px-3 py-1 tabular-nums text-[13px] text-aqua">
                   {eyebrow}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/65">
+                <span className="tabular-nums text-[13px] text-ivory/65">
                   {messages.country.tunisia} · {vipTours.length}{" "}
                   {isPl ? "tras" : "routes"}
                 </span>
@@ -210,12 +210,12 @@ export default async function VipExperiencesPage({
 
               {/* Grounded 6-hub departure bar */}
               <div className="border-t border-aqua/20 pt-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua/85">
+                <p className="tabular-nums text-[13px] text-aqua/85">
                   {isPl
                     ? "Dostępne miasta wyjazdu"
                     : "Active Departure Hubs"}
                 </p>
-                <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ivory/80 leading-relaxed">
+                <p className="mt-1.5 tabular-nums text-[13px] text-ivory/80 leading-relaxed">
                   {destinations.map((d) => d.name).join("  ·  ")}
                 </p>
               </div>
@@ -224,7 +224,7 @@ export default async function VipExperiencesPage({
             {/* Asymmetric Borderless Dual-Frame Editorial Photography */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5 items-start">
               <figure className="space-y-2">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-petrol-deep">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-petrol-deep">
                   <Image
                     src="/images/destinations/monastir-marina.webp"
                     alt={heroPrimaryMedia?.alt ?? "Monastir Cap Marina"}
@@ -234,12 +234,12 @@ export default async function VipExperiencesPage({
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="font-mono text-[10px] uppercase tracking-[0.12em] text-ivory/65">
+                <figcaption className="tabular-nums text-[13px] text-ivory/65">
                   35.77°N · Monastir
                 </figcaption>
               </figure>
               <figure className="space-y-2 translate-y-5 sm:translate-y-7">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-petrol-deep">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-petrol-deep">
                   <Image
                     src="/images/hero/hero-sidi-bou-said.webp"
                     alt={
@@ -252,7 +252,7 @@ export default async function VipExperiencesPage({
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="font-mono text-[10px] uppercase tracking-[0.12em] text-ivory/65">
+                <figcaption className="tabular-nums text-[13px] text-ivory/65">
                   36.87°N · Sidi Bou Saïd
                 </figcaption>
               </figure>
@@ -267,7 +267,7 @@ export default async function VipExperiencesPage({
           <EditorialReveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4 space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+                <p className="tabular-nums text-[13px] text-accent">
                   {messages.terminology.vipExperience}
                 </p>
                 <h2 className="type-display-section text-ink">
@@ -287,7 +287,7 @@ export default async function VipExperiencesPage({
                       className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:items-start sm:gap-6"
                     >
                       <div className="sm:col-span-3 flex items-center gap-3">
-                        <span className="font-mono text-xs font-semibold tracking-[0.12em] text-terracotta">
+                        <span className="tabular-nums text-xs font-semibold text-accent">
                           0{idx + 1}
                         </span>
                         <Icon
@@ -296,7 +296,7 @@ export default async function VipExperiencesPage({
                         />
                       </div>
                       <div className="sm:col-span-9 space-y-1.5">
-                        <h3 className="font-serif text-xl sm:text-2xl font-normal text-ink">
+                        <h3 className="font-display text-lg sm:text-xl text-ink">
                           {pillar.title}
                         </h3>
                         <p className="text-sm text-slate leading-relaxed">
@@ -320,7 +320,7 @@ export default async function VipExperiencesPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <EditorialReveal>
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+              <p className="tabular-nums text-[13px] text-accent">
                 {messages.terminology.standardOrVip}
               </p>
               <h2 className="mt-2 type-display-section text-ink">
@@ -337,24 +337,24 @@ export default async function VipExperiencesPage({
             {comparisonRows.map((row) => (
               <div
                 key={row.feature}
-                className="overflow-hidden rounded-[2px] border border-sand bg-linen/45"
+                className="overflow-hidden rounded-lg border border-sand bg-linen/45"
               >
                 <div className="border-b border-sand px-4 py-2.5">
-                  <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate">
+                  <h3 className="tabular-nums text-[13px] font-semibold text-slate">
                     {row.feature}
                   </h3>
                 </div>
                 <div className="p-4 space-y-2.5">
                   <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink">
+                    <p className="tabular-nums text-[13px] font-semibold text-ink">
                       {standardLabel}
                     </p>
                     <p className="mt-1 text-xs text-slate leading-relaxed">
                       {row.standard}
                     </p>
                   </div>
-                  <div className="rounded-[2px] bg-petrol p-3.5 text-ivory">
-                    <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-aqua">
+                  <div className="rounded-lg bg-petrol p-3.5 text-ivory">
+                    <p className="inline-flex items-center gap-1.5 tabular-nums text-[13px] font-semibold text-aqua">
                       <Check className="h-3.5 w-3.5" strokeWidth={2} />
                       <span>{vipLabel}</span>
                     </p>
@@ -368,18 +368,18 @@ export default async function VipExperiencesPage({
           </div>
 
           {/* Desktop Comparison Spread (md+) with Deep Petrol VIP column */}
-          <div className="mt-10 hidden md:block overflow-hidden rounded-[2px] border border-sand bg-ivory">
+          <div className="mt-10 hidden md:block overflow-hidden rounded-lg border border-sand bg-ivory">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-sand">
-                  <th className="w-1/4 bg-linen/55 px-6 py-5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate">
+                  <th className="w-1/4 bg-linen/55 px-6 py-5 tabular-nums text-[13px] font-semibold text-slate">
                     {messages.vip.featureColumnTitle}
                   </th>
-                  <th className="w-[37.5%] bg-ivory px-6 py-5 font-serif text-xl font-normal text-ink">
+                  <th className="w-[37.5%] bg-ivory px-6 py-5 font-display text-lg text-ink">
                     {standardLabel}
                   </th>
-                  <th className="w-[37.5%] bg-petrol px-6 py-5 font-serif text-xl font-normal text-ivory">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-aqua mb-0.5">
+                  <th className="w-[37.5%] bg-petrol px-6 py-5 font-display text-lg text-ivory">
+                    <span className="block tabular-nums text-[13px] text-aqua mb-0.5">
                       {messages.terminology.vipOption}
                     </span>
                     {vipLabel}
@@ -423,7 +423,7 @@ export default async function VipExperiencesPage({
                     messages.terminology.priceOnRequest}
                 </Badge>
               </div>
-              <h2 className="font-serif text-2xl sm:text-4xl font-normal text-ivory">
+              <h2 className="font-display text-xl sm:text-3xl text-ivory">
                 {isPl && editorialVip.transferNote?.title
                   ? editorialVip.transferNote.title
                   : messages.vip.transferTitle}
@@ -433,7 +433,7 @@ export default async function VipExperiencesPage({
                   ? editorialVip.transferNote.description
                   : messages.vip.transferSubtitle}
               </p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-aqua">
+              <p className="tabular-nums text-[13px] text-aqua">
                 MIR (Monastir) · NBE (Enfidha) · TUN (Tunis-Carthage)
               </p>
             </div>

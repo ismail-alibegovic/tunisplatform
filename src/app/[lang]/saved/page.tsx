@@ -65,7 +65,7 @@ export default async function SavedPage({
           >
             {messages.nav.saved}
           </Badge>
-          <h1 className="font-serif text-3xl sm:text-5xl leading-[1.06] text-ivory">
+          <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
             {messages.saved.title}
           </h1>
           <p className="max-w-[65ch] text-base sm:text-[17px] text-ivory/80 leading-[1.65]">

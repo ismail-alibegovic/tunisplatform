@@ -1,27 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  Globe,
-  Heart,
-  MapPin,
-  Menu,
-  X,
-} from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, Check, ChevronDown, Heart, Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useFocusTrap } from "@/components/ui/useFocusTrap";
 import { useScrollLock } from "@/components/ui/useScrollLock";
-import {
-  getAllCountries,
-  getCountryBySlug,
-  getLocalizedCountryCopy,
-} from "@/config/countries";
+import { getAllCountries, getLocalizedCountryCopy } from "@/config/countries";
 import { ACTIVE_LOCALES, type ActiveLocale } from "@/config/locales";
 import {
   getDepartureHubMeta,
@@ -29,68 +17,57 @@ import {
 } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { getSiteCopy, type SiteCopy } from "@/lib/i18n/site";
 import { cn } from "@/lib/utils";
 
-interface NavItemConfig {
-  key: string;
-  href: string;
-  label: string;
-  isVip?: boolean;
+type PanelKey = "excursions" | "stay";
+
+const LOCALE_NAMES: Record<ActiveLocale, string> = {
+  en: "English",
+  pl: "Polski",
+};
+
+function getExcursionGroups(nav: SiteCopy["nav"]) {
+  return [
+    {
+      title: nav.byTime,
+      links: [
+        { label: nav.short, href: "/tours?duration=short-half" },
+        { label: nav.halfDay, href: "/tours?duration=half-day" },
+        { label: nav.fullDay, href: "/tours?duration=full-day" },
+        { label: nav.sahara, href: "/sahara" },
+      ],
+    },
+    {
+      title: nav.byPlace,
+      links: [
+        { label: nav.culture, href: "/experiences/cultural-historical" },
+        { label: nav.sea, href: "/experiences/mediterranean-coastal" },
+        { label: nav.adventure, href: "/experiences/adventure-outdoor" },
+        { label: nav.family, href: "/experiences/family" },
+      ],
+    },
+  ];
 }
 
 function LanguageSwitcher({
-  locale,
-  onSelect,
   testId,
-  variant = "desktop",
-  label,
+  onDark = false,
+  onSwitched,
+  className,
 }: {
-  locale: ActiveLocale;
-  onSelect: (next: ActiveLocale) => void;
   testId: string;
-  variant?: "desktop" | "mobile";
-  label: string;
+  onDark?: boolean;
+  onSwitched?: () => void;
+  className?: string;
 }) {
-  if (variant === "mobile") {
-    return (
-      <div
-        data-testid={testId}
-        role="group"
-        aria-label={label}
-        className="grid grid-cols-2 gap-2"
-      >
-        {ACTIVE_LOCALES.map((code) => {
-          const active = locale === code;
-          return (
-            <button
-              key={code}
-              type="button"
-              onClick={() => onSelect(code)}
-              aria-pressed={active}
-              className={cn(
-                "flex min-h-11 items-center justify-center gap-1.5 rounded-[2px] border px-3 py-2 text-xs font-semibold tracking-[0.04em] transition-colors cursor-pointer",
-                active
-                  ? "border-terracotta bg-terracotta text-ivory"
-                  : "border-aqua/30 bg-petrol-deep/70 text-ivory/90 hover:border-aqua/60 hover:text-ivory",
-              )}
-            >
-              <span className="font-mono uppercase">{code}</span>
-              <span className="font-normal opacity-90">
-                {code === "en" ? "English" : "Polski"}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
+  const { locale, messages, switchLocale } = useLocale();
   return (
     <div
       data-testid={testId}
       role="group"
-      aria-label={label}
-      className="hidden sm:inline-flex items-center rounded-[2px] border border-sand bg-linen/70 p-0.5"
+      aria-label={messages.nav.switchLanguageLabel}
+      className={cn("flex items-center gap-1", className)}
     >
       {ACTIVE_LOCALES.map((code) => {
         const active = locale === code;
@@ -98,17 +75,25 @@ function LanguageSwitcher({
           <button
             key={code}
             type="button"
-            onClick={() => onSelect(code)}
             aria-pressed={active}
-            aria-label={code === "en" ? "English" : "Polski"}
+            aria-label={LOCALE_NAMES[code]}
+            onClick={() => {
+              switchLocale(code);
+              onSwitched?.();
+            }}
             className={cn(
-              "inline-flex min-h-7 items-center justify-center rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer",
+              "inline-flex min-h-11 cursor-pointer items-center rounded-full text-sm font-bold transition-colors lg:min-h-9",
+              onDark ? "px-4" : "px-2",
               active
-                ? "bg-ivory text-petrol shadow-[0_1px_1px_rgba(32,37,33,0.08)]"
-                : "text-slate hover:text-ink",
+                ? onDark
+                  ? "bg-ivory text-petrol-deep"
+                  : "text-ink underline decoration-terracotta decoration-[3px] underline-offset-[6px]"
+                : onDark
+                  ? "text-ivory/80 hover:text-ivory"
+                  : "text-slate hover:text-ink",
             )}
           >
-            {code.toUpperCase()}
+            {onDark ? LOCALE_NAMES[code] : code.toUpperCase()}
           </button>
         );
       })}
@@ -116,12 +101,46 @@ function LanguageSwitcher({
   );
 }
 
+function NavTrigger({
+  open,
+  active,
+  controls,
+  onClick,
+  children,
+}: {
+  open: boolean;
+  active: boolean;
+  controls: string;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls={controls}
+      onClick={onClick}
+      className={cn(
+        "inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition-colors xl:px-3.5",
+        open ? "bg-petrol text-ivory" : "text-ink hover:bg-linen",
+        active && !open && "text-accent",
+      )}
+    >
+      {children}
+      <ChevronDown
+        className={cn("h-4 w-4 transition-transform", open && "rotate-180")}
+        strokeWidth={2}
+        aria-hidden="true"
+      />
+    </button>
+  );
+}
+
 export function Header() {
   const pathname = usePathname() ?? "";
-  const { locale, messages, switchLocale, buildLocalizedPath } = useLocale();
+  const { locale, messages, buildLocalizedPath } = useLocale();
+  const nav = getSiteCopy(locale).nav;
   const {
-    preferredCountry,
-    setPreferredCountry,
     preferredDepartureCity,
     setPreferredDepartureCity,
     savedTourSlugs,
@@ -129,489 +148,288 @@ export function Header() {
     isHydrated,
   } = useTravelPreferences();
 
-  const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
-  const [openCountryPath, setOpenCountryPath] = useState<string | null>(null);
-  const [openDrawerPath, setOpenDrawerPath] = useState<string | null>(null);
-  const [drawerEntered, setDrawerEntered] = useState(false);
-
-  const cityMenuRef = useRef<HTMLDivElement>(null);
-  const countryMenuRef = useRef<HTMLDivElement>(null);
-  const drawerPanelRef = useRef<HTMLDivElement>(null);
+  // Open state is tied to the path, so navigating always closes everything.
+  const [panel, setPanel] = useState<{ key: PanelKey; path: string } | null>(
+    null,
+  );
+  const [drawerPath, setDrawerPath] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const drawerCloseRef = useRef<HTMLButtonElement>(null);
 
-  const isCityMenuOpen = openMenuPath === pathname;
-  const isCountryMenuOpen = openCountryPath === pathname;
-  const isDrawerOpen = openDrawerPath === pathname;
+  const openPanel = panel?.path === pathname ? panel.key : null;
+  const isDrawerOpen = drawerPath === pathname;
+  const closeDrawer = () => setDrawerPath(null);
+  const closePanel = () => setPanel(null);
+  const togglePanel = (key: PanelKey) =>
+    setPanel(openPanel === key ? null : { key, path: pathname });
 
-  const setIsCityMenuOpen = (
-    next: boolean | ((prev: boolean) => boolean),
-  ) => {
-    setOpenCountryPath(null);
-    setOpenMenuPath((prev) => {
-      const currentlyOpen = prev === pathname;
-      const shouldOpen =
-        typeof next === "function" ? next(currentlyOpen) : next;
-      return shouldOpen ? pathname : null;
-    });
-  };
-
-  const setIsCountryMenuOpen = (
-    next: boolean | ((prev: boolean) => boolean),
-  ) => {
-    setOpenMenuPath(null);
-    setOpenCountryPath((prev) => {
-      const currentlyOpen = prev === pathname;
-      const shouldOpen =
-        typeof next === "function" ? next(currentlyOpen) : next;
-      return shouldOpen ? pathname : null;
-    });
-  };
-
-  const setIsDrawerOpen = (
-    next: boolean | ((prev: boolean) => boolean),
-  ) => {
-    setOpenDrawerPath((prev) => {
-      const currentlyOpen = prev === pathname;
-      const shouldOpen =
-        typeof next === "function" ? next(currentlyOpen) : next;
-      return shouldOpen ? pathname : null;
-    });
-  };
-
-  const allCountries = getAllCountries();
-  const activeCountryObj =
-    getCountryBySlug(preferredCountry) ?? allCountries[0];
-  const activeCountryName = activeCountryObj
-    ? getLocalizedCountryCopy(activeCountryObj, locale).name
-    : messages.country.tunisia;
-
-  const localizedHubs = getLocalizedDepartureHubs(locale);
-  const activeCity =
-    getDepartureHubMeta(preferredDepartureCity, locale) ?? localizedHubs[0];
+  const hubs = getLocalizedDepartureHubs(locale);
+  const city = getDepartureHubMeta(preferredDepartureCity, locale) ?? hubs[0];
+  const groups = getExcursionGroups(nav);
   const savedCount = isHydrated
     ? savedTourSlugs.length + savedCollectionSlugs.length
     : 0;
 
-  const headerNavLinks: NavItemConfig[] = [
-    { key: "explore", href: "/tours", label: messages.nav.explore },
-    {
-      key: "destinations",
-      href: "/destinations",
-      label: messages.nav.destinations,
-    },
-    {
-      key: "experiences",
-      href: "/experiences",
-      label: messages.nav.experiences,
-    },
-    { key: "sahara", href: "/sahara", label: messages.nav.sahara },
-    { key: "vip", href: "/vip", label: messages.nav.vip, isVip: true },
-    {
-      key: "collections",
-      href: "/collections",
-      label: messages.nav.collections,
-    },
-    {
-      key: "buildTrip",
-      href: "/build-your-trip",
-      label: messages.nav.buildTrip,
-    },
-  ];
-
-  const mobilePrimaryLinks = [
-    {
-      href: "/tours",
-      label: messages.nav.explore,
-      hint: messages.nav.mobileHints.tours,
-    },
-    {
-      href: "/experiences",
-      label: messages.nav.experiences,
-      hint: messages.nav.mobileHints.experiences,
-    },
-    {
-      href: "/sahara",
-      label: messages.nav.sahara,
-      hint: messages.nav.mobileHints.sahara,
-    },
-    {
-      href: "/vip",
-      label: messages.nav.vip,
-      hint: messages.nav.mobileHints.vip,
-      isVip: true,
-    },
-    {
-      href: "/collections",
-      label: messages.nav.collections,
-      hint: messages.nav.mobileHints.collections,
-    },
-    {
-      href: "/build-your-trip",
-      label: messages.nav.buildTrip,
-      hint: messages.nav.mobileHints.buildTrip,
-    },
-  ];
-
   useScrollLock(isDrawerOpen);
-  useFocusTrap(drawerPanelRef, isDrawerOpen, {
-    onEscape: () => setOpenDrawerPath(null),
+  useFocusTrap(drawerRef, isDrawerOpen, {
+    onEscape: closeDrawer,
     initialFocusRef: drawerCloseRef,
   });
 
   useEffect(() => {
-    if (!isDrawerOpen) return;
-    const raf = window.requestAnimationFrame(() => {
-      setDrawerEntered(true);
-    });
+    if (!openPanel) return;
+    const onPointer = (event: MouseEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setPanel(null);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPanel(null);
+    };
+    document.addEventListener("mousedown", onPointer);
+    window.addEventListener("keydown", onKey);
     return () => {
-      window.cancelAnimationFrame(raf);
-      setDrawerEntered(false);
+      document.removeEventListener("mousedown", onPointer);
+      window.removeEventListener("keydown", onKey);
     };
-  }, [isDrawerOpen]);
+  }, [openPanel]);
 
-  useEffect(() => {
-    if (!isCityMenuOpen && !isCountryMenuOpen) return;
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        isCityMenuOpen &&
-        cityMenuRef.current &&
-        !cityMenuRef.current.contains(event.target as Node)
-      ) {
-        setOpenMenuPath(null);
-      }
-      if (
-        isCountryMenuOpen &&
-        countryMenuRef.current &&
-        !countryMenuRef.current.contains(event.target as Node)
-      ) {
-        setOpenCountryPath(null);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpenMenuPath(null);
-        setOpenCountryPath(null);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isCityMenuOpen, isCountryMenuOpen]);
-
-  const checkIsActive = (href: string) => {
-    const localizedBase = buildLocalizedPath(href.split("?")[0]);
-    return (
-      pathname === localizedBase || pathname.startsWith(`${localizedBase}/`)
-    );
+  const isActive = (href: string) => {
+    const base = buildLocalizedPath(href.split("?")[0]);
+    return pathname === base || pathname.startsWith(`${base}/`);
   };
+
+  const plainLinks = [
+    { href: "/sahara", label: nav.saharaShort },
+    { href: "/vip", label: nav.vip },
+    { href: "/build-your-trip", label: nav.plan },
+    { href: "/about", label: nav.about },
+  ];
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-sand/80 bg-ivory/95 backdrop-blur-xs pt-safe">
-        <div className="mx-auto flex h-14 sm:h-16 lg:h-[72px] max-w-7xl items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6 xl:px-8">
-          {/* Left: Brand + Subtle Country Selector Pill */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <LocaleLink
-              href="/"
-              className="inline-flex min-h-11 items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              <span className="xl:hidden">
-                <BrandLogo
-                  variant="compact"
-                  tone="dark"
-                  className="gap-1.5 sm:gap-2 [&>svg]:h-6 [&>svg]:w-6 sm:[&>svg]:h-7 sm:[&>svg]:w-7 [&>span]:text-[1.35rem]"
-                />
-              </span>
-              <span className="hidden xl:inline-flex">
-                <BrandLogo variant="horizontal" tone="dark" />
-              </span>
-            </LocaleLink>
+      <header
+        ref={headerRef}
+        className="no-print sticky top-0 z-40 bg-ivory pt-safe"
+      >
+        <div className="page-shell flex h-[4.25rem] items-center justify-between gap-3 lg:h-[4.75rem]">
+          <LocaleLink
+            href="/"
+            className="inline-flex min-h-11 shrink-0 items-center"
+          >
+            <BrandLogo className="text-[1.65rem] xl:text-[1.85rem]" />
+          </LocaleLink>
 
-            <div className="relative hidden xl:block" ref={countryMenuRef}>
-              <button
-                type="button"
-                onClick={() => setIsCountryMenuOpen((open) => !open)}
-                aria-expanded={isCountryMenuOpen}
-                aria-haspopup="menu"
-                aria-label={`${messages.country.label}: ${activeCountryName}`}
-                className="inline-flex h-7 items-center gap-1.5 rounded-[2px] border border-sand/90 bg-linen/60 px-2 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-petrol transition-colors hover:border-petrol/40 hover:bg-linen cursor-pointer"
-              >
-                <Globe className="h-3 w-3 text-petrol shrink-0" strokeWidth={1.75} />
-                <span>{activeCountryName}</span>
-              </button>
-
-              {isCountryMenuOpen && (
-                <div
-                  role="menu"
-                  aria-label={messages.country.selectCountry}
-                  className="absolute left-0 mt-2 w-64 rounded-[3px] border border-sand bg-ivory p-2 shadow-sm"
-                >
-                  <p className="border-b border-sand px-2.5 pb-1.5 pt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
-                    {messages.country.selectCountry}
-                  </p>
-                  <div className="mt-1.5 space-y-1">
-                    {allCountries.map((country) => {
-                      const localized = getLocalizedCountryCopy(country, locale);
-                      const isActive = country.status === "active";
-                      const isSelected = country.slug === activeCountryObj?.slug;
-                      return (
-                        <button
-                          key={country.slug}
-                          type="button"
-                          role="menuitemradio"
-                          aria-checked={isSelected}
-                          disabled={!isActive}
-                          onClick={() => {
-                            if (!isActive) return;
-                            setPreferredCountry(country.slug);
-                            setIsCountryMenuOpen(false);
-                          }}
-                          className={cn(
-                            "flex w-full items-center justify-between gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs transition-colors",
-                            isActive
-                              ? "cursor-pointer bg-linen/80 font-semibold text-ink hover:bg-linen"
-                              : "cursor-not-allowed opacity-60 text-slate",
-                          )}
-                        >
-                          <span className="truncate">{localized.name}</span>
-                          <span
-                            className={cn(
-                              "font-mono text-[10px] uppercase tracking-[0.08em]",
-                              isActive ? "text-petrol" : "text-slate",
-                            )}
-                          >
-                            {isActive
-                              ? messages.country.activeBadge
-                              : messages.country.plannedBadge}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-2 border-t border-sand px-2.5 pt-2 text-[11px] leading-snug text-slate">
-                    {messages.country.comingSoon}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Center: Clean Editorial Primary Navigation */}
           <nav
             aria-label={
               locale === "pl" ? "Główna nawigacja" : "Primary navigation"
             }
-            className="hidden lg:flex items-center gap-2.5 xl:gap-4"
+            className="hidden items-center gap-0.5 lg:flex"
           >
-            {headerNavLinks.map((item) => {
-              const isActive = checkIsActive(item.href);
-
-              if (item.isVip) {
-                return (
-                  <LocaleLink
-                    key={item.key}
-                    href={item.href}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-2 py-0.5 text-[11.5px] xl:text-[12.5px] font-semibold tracking-[0.04em] transition-colors",
-                      isActive
-                        ? "border-terracotta/50 bg-terracotta/10 text-terracotta"
-                        : "border-petrol/25 bg-petrol/[0.06] text-petrol hover:border-terracotta/45 hover:text-terracotta",
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "h-1.5 w-1.5 rounded-full",
-                        isActive ? "bg-terracotta" : "bg-petrol",
-                      )}
-                    />
-                    <span>{item.label}</span>
-                  </LocaleLink>
-                );
-              }
-
-              return (
-                <LocaleLink
-                  key={item.key}
-                  href={item.href}
-                  className={cn(
-                    "whitespace-nowrap text-[11.5px] xl:text-[12.5px] font-medium tracking-[0.02em] transition-colors",
-                    isActive
-                      ? "text-terracotta underline decoration-terracotta/60 underline-offset-4"
-                      : "text-ink/85 hover:text-terracotta",
-                  )}
-                >
-                  {item.label}
-                </LocaleLink>
-              );
-            })}
+            <NavTrigger
+              open={openPanel === "excursions"}
+              active={isActive("/tours") || isActive("/experiences")}
+              controls="nav-panel-excursions"
+              onClick={() => togglePanel("excursions")}
+            >
+              {nav.excursions}
+            </NavTrigger>
+            <NavTrigger
+              open={openPanel === "stay"}
+              active={isActive("/destinations")}
+              controls="nav-panel-stay"
+              onClick={() => togglePanel("stay")}
+            >
+              {nav.stay}
+            </NavTrigger>
+            {plainLinks.map((link) => (
+              <LocaleLink
+                key={link.href}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "inline-flex h-9 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition-colors hover:bg-linen xl:px-3.5",
+                  isActive(link.href) ? "text-accent" : "text-ink",
+                )}
+              >
+                {link.label}
+              </LocaleLink>
+            ))}
           </nav>
 
-          {/* Right: Departure City, Language, Saved, Manage Booking, Book */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Departure City Quick Switcher */}
-            <div className="relative hidden sm:block" ref={cityMenuRef}>
-              <button
-                type="button"
-                onClick={() => setIsCityMenuOpen((open) => !open)}
-                aria-expanded={isCityMenuOpen}
-                aria-haspopup="menu"
-                aria-label={`${messages.nav.activeDepartureCity}: ${activeCity.name}. ${messages.nav.switchDepartureCity}.`}
-                className="inline-flex min-h-11 lg:min-h-8 items-center gap-1.5 rounded-[2px] border border-sand bg-linen/70 px-2 xl:px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-linen cursor-pointer"
-              >
-                <MapPin
-                  className="h-3.5 w-3.5 text-petrol shrink-0"
-                  strokeWidth={1.75}
-                />
-                <span className="hidden sm:inline lg:hidden xl:inline text-slate">
-                  {messages.nav.fromPrefix}
-                </span>
-                <span className="font-semibold text-ink max-w-[74px] xl:max-w-[100px] truncate">
-                  {activeCity.name}
-                </span>
-                <ChevronDown
-                  className={cn(
-                    "h-3.5 w-3.5 text-slate transition-transform shrink-0",
-                    isCityMenuOpen && "rotate-180",
-                  )}
-                  strokeWidth={1.75}
-                />
-              </button>
-
-              {isCityMenuOpen && (
-                <div
-                  role="menu"
-                  aria-label={messages.nav.switchDepartureCity}
-                  className="absolute right-0 mt-2 w-72 rounded-[3px] border border-sand bg-ivory p-2 shadow-sm"
-                >
-                  <div className="border-b border-sand px-2.5 pb-2 pt-1">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
-                      {messages.nav.preferredDepartureCity}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate">
-                      {messages.nav.preferredDepartureHint}
-                    </p>
-                  </div>
-                  <div className="mt-1.5 space-y-0.5">
-                    {localizedHubs.map((city) => {
-                      const selected = city.slug === activeCity.slug;
-                      return (
-                        <button
-                          key={city.slug}
-                          type="button"
-                          role="menuitemradio"
-                          aria-checked={selected}
-                          onClick={() => {
-                            setPreferredDepartureCity(city.slug);
-                            setIsCityMenuOpen(false);
-                          }}
-                          className={cn(
-                            "flex w-full items-center justify-between rounded-[2px] px-2.5 py-2 text-left text-xs transition-colors cursor-pointer",
-                            selected
-                              ? "bg-linen text-ink font-semibold"
-                              : "text-ink/85 hover:bg-linen/70",
-                          )}
-                        >
-                          <span>
-                            <span className="block">{city.name}</span>
-                            <span className="block text-[11px] font-normal text-slate">
-                              {city.regionLabel}
-                            </span>
-                          </span>
-                          {selected && (
-                            <Check
-                              className="h-3.5 w-3.5 text-terracotta shrink-0"
-                              strokeWidth={2}
-                            />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-2 border-t border-sand pt-2 px-2.5 pb-1">
-                    <LocaleLink
-                      href={`/destinations/${activeCity.slug}`}
-                      onClick={() => setIsCityMenuOpen(false)}
-                      className="text-xs font-semibold text-petrol hover:text-terracotta"
-                    >
-                      {messages.nav.toursFromCity} {activeCity.name} →
-                    </LocaleLink>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Desktop Language Switcher */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <LanguageSwitcher
-              locale={locale}
-              onSelect={switchLocale}
               testId="lang-switcher-desktop"
-              variant="desktop"
-              label={messages.nav.switchLanguageLabel}
+              className="hidden sm:flex"
             />
-
-            {/* Saved Wishlist Link — 44px target on mobile */}
             <LocaleLink
               href="/saved"
-              aria-label={`${messages.nav.saved} (${savedCount})`}
-              className="inline-flex h-11 min-w-11 lg:h-8 lg:min-w-0 items-center justify-center gap-1.5 rounded-[2px] border border-sand bg-ivory px-2.5 text-xs font-medium text-ink transition-colors hover:bg-linen"
+              aria-label={`${nav.saved} (${savedCount})`}
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-linen"
             >
               <Heart
                 className={cn(
-                  "h-4 w-4 lg:h-3.5 lg:w-3.5",
-                  savedCount > 0 ? "fill-terracotta text-terracotta" : "text-ink",
+                  "h-5 w-5",
+                  savedCount > 0 && "fill-terracotta text-terracotta",
                 )}
-                strokeWidth={1.75}
+                strokeWidth={2}
               />
-              <span className="font-mono text-xs lg:text-[11px]">
-                {savedCount}
-              </span>
+              {savedCount > 0 && (
+                <span className="absolute right-0 top-0.5 min-w-5 rounded-full bg-petrol px-1 text-center text-[11px] font-bold leading-5 text-ivory">
+                  {savedCount}
+                </span>
+              )}
             </LocaleLink>
-
-            {/* Manage Booking (Desktop) */}
             <LocaleLink
               href="/booking/manage"
-              className="hidden sm:inline-flex whitespace-nowrap text-xs font-semibold text-ink/85 hover:text-terracotta px-1 py-1.5"
-            >
-              <span className="xl:hidden">{messages.nav.bookingsShort}</span>
-              <span className="hidden xl:inline">
-                {messages.nav.manageBooking}
-              </span>
-            </LocaleLink>
-
-            {/* Book CTA (Desktop) */}
-            <LocaleLink
-              href="/tours"
               className={cn(
-                buttonVariants({ variant: "primary", size: "sm" }),
-                "hidden md:inline-flex px-3",
+                buttonVariants({ variant: "petrol", size: "sm" }),
+                "hidden px-4 text-sm xl:inline-flex",
               )}
             >
-              {messages.nav.book}
+              {nav.bookings}
             </LocaleLink>
-
-            {/* Mobile Drawer Trigger — guaranteed 44x44px target */}
             <button
               type="button"
-              onClick={() => setIsDrawerOpen(true)}
+              onClick={() => setDrawerPath(pathname)}
               aria-expanded={isDrawerOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={messages.nav.openMenu}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-sand bg-linen/70 text-ink transition-colors hover:bg-linen lg:hidden cursor-pointer"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-petrol text-ivory lg:hidden"
             >
-              <Menu className="h-5 w-5" strokeWidth={1.75} />
+              <Menu className="h-5 w-5" strokeWidth={2} />
             </button>
           </div>
         </div>
+
+        {openPanel && (
+          <div className="absolute inset-x-0 top-full hidden lg:block">
+            <div className="page-shell">
+              <div className="on-dark rounded-b-[2rem] rounded-t-xl bg-petrol p-8 text-ivory shadow-[0_30px_60px_-30px_rgba(4,42,48,0.7)] xl:p-10">
+                {openPanel === "excursions" ? (
+                  <div
+                    id="nav-panel-excursions"
+                    className="grid grid-cols-[1fr_1fr_1.35fr] gap-10"
+                  >
+                    {groups.map((group) => (
+                      <div key={group.title}>
+                        <p className="text-sm text-aqua">{group.title}</p>
+                        <ul className="mt-3 space-y-1">
+                          {group.links.map((link) => (
+                            <li key={link.href}>
+                              <LocaleLink
+                                href={link.href}
+                                onClick={closePanel}
+                                className="inline-block py-1 text-[1.35rem] font-bold leading-tight tracking-[-0.03em] transition-colors hover:text-accent"
+                              >
+                                {link.label}
+                              </LocaleLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    <LocaleLink
+                      href="/summer"
+                      onClick={closePanel}
+                      className="group relative block min-h-60 overflow-hidden rounded-2xl"
+                    >
+                      <Image
+                        src="/images/places/sidi-bou-said-door.webp"
+                        alt=""
+                        fill
+                        sizes="480px"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span className="absolute inset-0 bg-gradient-to-t from-petrol-deep/85 via-petrol-deep/10 to-transparent" />
+                      <span className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3 text-2xl font-extrabold leading-none tracking-[-0.04em]">
+                        {nav.summer}
+                        <ArrowRight className="h-6 w-6 shrink-0" />
+                      </span>
+                    </LocaleLink>
+                    <div className="col-span-3 flex flex-wrap gap-x-8 gap-y-2 border-t border-ivory/20 pt-5 font-semibold">
+                      <LocaleLink
+                        href="/tours"
+                        onClick={closePanel}
+                        className="inline-flex items-center gap-2 hover:text-accent"
+                      >
+                        {nav.all} <ArrowRight className="h-4 w-4" />
+                      </LocaleLink>
+                      <LocaleLink
+                        href="/collections"
+                        onClick={closePanel}
+                        className="inline-flex items-center gap-2 hover:text-accent"
+                      >
+                        {nav.collections} <ArrowRight className="h-4 w-4" />
+                      </LocaleLink>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    id="nav-panel-stay"
+                    className="grid grid-cols-[0.9fr_2fr] gap-12"
+                  >
+                    <div className="flex flex-col justify-between gap-6">
+                      <div>
+                        <p className="text-lg leading-snug">{nav.stayHint}</p>
+                        <CountryList className="mt-6" />
+                      </div>
+                      <LocaleLink
+                        href={`/destinations/${city.slug}`}
+                        onClick={closePanel}
+                        className={buttonVariants({
+                          variant: "primary",
+                          className: "self-start",
+                        })}
+                      >
+                        {nav.stayOpen} {city.name}
+                        <ArrowRight className="h-4 w-4" />
+                      </LocaleLink>
+                    </div>
+                    <div>
+                      <ul className="grid grid-cols-2 gap-x-10">
+                        {hubs.map((hub) => {
+                          const selected = hub.slug === city.slug;
+                          return (
+                            <li
+                              key={hub.slug}
+                              className="border-b border-ivory/20"
+                            >
+                              <button
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() =>
+                                  setPreferredDepartureCity(hub.slug)
+                                }
+                                className={cn(
+                                  "flex w-full cursor-pointer items-center justify-between py-3 text-left text-[1.7rem] font-extrabold leading-tight tracking-[-0.04em] transition-colors hover:text-accent",
+                                  selected && "text-accent",
+                                )}
+                              >
+                                {hub.name}
+                                {selected && (
+                                  <Check className="h-5 w-5" strokeWidth={3} />
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <LocaleLink
+                        href="/destinations"
+                        onClick={closePanel}
+                        className="mt-5 inline-flex items-center gap-2 font-semibold hover:text-accent"
+                      >
+                        {nav.stayAll} <ArrowRight className="h-4 w-4" />
+                      </LocaleLink>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
-      {/* Deep Petrol Editorial Mobile Navigation Drawer */}
       {isDrawerOpen && (
         <div
           id="mobile-nav-drawer"
@@ -619,314 +437,149 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label={locale === "pl" ? "Menu nawigacji" : "Navigation menu"}
-          className="fixed inset-0 z-50 flex justify-end lg:hidden"
+          className="fixed inset-0 z-50 lg:hidden"
         >
-          {/* Backdrop */}
           <div
-            className={cn(
-              "fixed inset-0 bg-petrol-deep/70 transition-opacity duration-200",
-              drawerEntered ? "opacity-100" : "opacity-0",
-            )}
-            aria-hidden="true"
-            onClick={() => setIsDrawerOpen(false)}
-          />
-
-          {/* Drawer Panel — Full Deep Petrol (#073D45) Editorial Stage */}
-          <div
-            ref={drawerPanelRef}
+            ref={drawerRef}
             tabIndex={-1}
-            className={cn(
-              "relative z-10 flex h-[100dvh] w-full max-w-[390px] flex-col border-l border-aqua/20 bg-petrol text-ivory focus:outline-none transition-transform duration-200 ease-out pt-safe",
-              drawerEntered ? "translate-x-0" : "translate-x-full",
-            )}
+            className="on-dark flex h-[100dvh] w-full flex-col bg-petrol pt-safe text-ivory focus:outline-none"
           >
-            {/* Top Bar */}
-            <div className="flex shrink-0 items-center justify-between border-b border-aqua/20 px-4 py-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <LocaleLink
-                  href="/"
-                  onClick={() => setIsDrawerOpen(false)}
-                  className="inline-flex min-h-11 items-center shrink-0"
-                >
-                  <BrandLogo
-                    variant="compact"
-                    tone="light"
-                    className="gap-2 [&>svg]:h-6 [&>svg]:w-6 [&>span]:text-[1.35rem]"
-                  />
-                </LocaleLink>
-                <span className="inline-flex items-center gap-1 rounded-[2px] border border-aqua/30 bg-petrol-deep/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-aqua truncate">
-                  <Globe className="h-3 w-3 shrink-0" strokeWidth={1.75} />
-                  <span>{activeCountryName}</span>
-                </span>
-              </div>
+            <div className="page-shell flex h-[4.25rem] shrink-0 items-center justify-between">
+              <LocaleLink
+                href="/"
+                onClick={closeDrawer}
+                className="inline-flex min-h-11 items-center"
+              >
+                <BrandLogo tone="light" className="text-[1.65rem]" />
+              </LocaleLink>
               <button
                 ref={drawerCloseRef}
                 type="button"
-                onClick={() => setIsDrawerOpen(false)}
+                onClick={closeDrawer}
                 aria-label={messages.nav.closeMenu}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-aqua/30 bg-petrol-deep/80 text-ivory transition-colors hover:border-aqua hover:bg-petrol-deep cursor-pointer"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-ivory text-petrol-deep"
               >
-                <X className="h-5 w-5" strokeWidth={1.75} />
+                <X className="h-5 w-5" strokeWidth={2} />
               </button>
             </div>
 
-            {/* Scrollable Editorial Body */}
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-5">
-              {/* Mobile Language Switcher */}
-              <section
-                aria-label={messages.nav.switchLanguageLabel}
-                className="rounded-[2px] border border-aqua/20 bg-petrol-deep/55 p-3.5"
-              >
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
-                    <Globe className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    {messages.nav.languageLabel}
-                  </p>
-                  <span className="font-mono text-[11px] font-semibold uppercase text-ivory">
-                    {locale.toUpperCase()}
-                  </span>
-                </div>
-                <LanguageSwitcher
-                  locale={locale}
-                  onSelect={(next) => {
-                    switchLocale(next);
-                    setIsDrawerOpen(false);
-                  }}
-                  testId="lang-switcher-mobile"
-                  variant="mobile"
-                  label={messages.nav.switchLanguageLabel}
-                />
-              </section>
-
-              {/* Departure City Switcher */}
-              <section
-                aria-label={messages.nav.preferredDepartureCity}
-                className="rounded-[2px] border border-aqua/20 bg-petrol-deep/55 p-3.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
-                    <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    {messages.common.departureHub}
-                  </p>
-                  <span className="text-xs font-semibold text-ivory truncate">
-                    {activeCity.name}
-                  </span>
-                </div>
-                <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-                  {localizedHubs.map((city) => {
-                    const selected = city.slug === activeCity.slug;
-                    return (
-                      <button
-                        key={city.slug}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => setPreferredDepartureCity(city.slug)}
-                        className={cn(
-                          "flex min-h-11 items-center justify-between gap-1.5 rounded-[2px] border px-2.5 py-2 text-left text-xs transition-colors cursor-pointer",
-                          selected
-                            ? "border-terracotta bg-terracotta/20 font-semibold text-ivory"
-                            : "border-aqua/20 bg-petrol-deep/40 text-ivory/80 hover:border-aqua/45 hover:text-ivory",
-                        )}
-                      >
-                        <span className="truncate">{city.name}</span>
-                        {selected && (
-                          <Check
-                            className="h-3.5 w-3.5 shrink-0 text-terracotta"
-                            strokeWidth={2}
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-
-              {/* Primary Editorial Navigation — Large Instrument Serif links */}
+            <div className="page-shell min-h-0 flex-1 overflow-y-auto overscroll-contain pb-8">
               <nav
                 aria-label={
                   locale === "pl" ? "Nawigacja mobilna" : "Mobile navigation"
                 }
-                className="space-y-6"
               >
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-aqua px-1 mb-2">
-                    {messages.nav.exploreTunisia}
-                  </p>
-                  <ul className="divide-y divide-aqua/15 border-y border-aqua/20">
-                    {mobilePrimaryLinks.map((item) => {
-                      const isActive = checkIsActive(item.href);
-                      return (
-                        <li key={item.href}>
-                          <LocaleLink
-                            href={item.href}
-                            onClick={() => setIsDrawerOpen(false)}
-                            className={cn(
-                              "flex min-h-13 items-center justify-between gap-3 py-2.5 px-1 transition-colors",
-                              isActive
-                                ? "text-terracotta"
-                                : item.isVip
-                                  ? "text-aqua hover:text-ivory"
-                                  : "text-ivory hover:text-aqua",
-                            )}
-                          >
-                            <span className="inline-flex items-center gap-2 font-serif text-[1.45rem] font-normal leading-tight">
-                              {item.isVip && (
-                                <span
-                                  aria-hidden="true"
-                                  className="h-2 w-2 rounded-full bg-terracotta"
-                                />
-                              )}
-                              <span>{item.label}</span>
-                            </span>
-                            <span className="inline-flex items-center gap-1.5 text-xs text-ivory/70 shrink-0">
-                              <span>{item.hint}</span>
-                              <ArrowRight
-                                className="h-3.5 w-3.5 text-aqua"
-                                strokeWidth={1.75}
-                              />
-                            </span>
-                          </LocaleLink>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
+                <ul className="pt-3">
+                  {[
+                    { href: "/tours", label: nav.all },
+                    { href: "/tours?duration=short-half", label: nav.short },
+                    { href: "/summer", label: nav.summer },
+                    { href: "/sahara", label: nav.sahara },
+                    { href: "/vip", label: nav.vip },
+                    { href: "/build-your-trip", label: nav.plan },
+                  ].map((link) => (
+                    <li key={link.href}>
+                      <LocaleLink
+                        href={link.href}
+                        onClick={closeDrawer}
+                        className="block py-1.5 text-[clamp(1.9rem,8.6vw,2.6rem)] font-extrabold leading-[1.08] tracking-[-0.05em] active:text-accent"
+                      >
+                        {link.label}
+                      </LocaleLink>
+                    </li>
+                  ))}
+                </ul>
 
-                {/* Destinations — 6 Departure Cities */}
-                <div>
-                  <div className="flex items-center justify-between px-1 mb-2">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-aqua">
-                      {messages.nav.departureCities}
-                    </p>
-                    <LocaleLink
-                      href="/destinations"
-                      onClick={() => setIsDrawerOpen(false)}
-                      className="inline-flex min-h-11 items-center text-xs font-semibold text-aqua hover:text-ivory"
-                    >
-                      {messages.nav.allCities} →
-                    </LocaleLink>
-                  </div>
-                  <ul className="grid grid-cols-2 gap-2">
-                    {localizedHubs.map((city) => {
-                      const href = `/destinations/${city.slug}`;
-                      const isActive = checkIsActive(href);
-                      return (
-                        <li key={city.slug}>
-                          <LocaleLink
-                            href={href}
-                            onClick={() => setIsDrawerOpen(false)}
-                            className={cn(
-                              "flex min-h-11 flex-col justify-center rounded-[2px] border px-3 py-2 transition-colors",
-                              isActive
-                                ? "border-terracotta bg-terracotta/20 text-ivory"
-                                : "border-aqua/20 bg-petrol-deep/40 hover:border-aqua/50 text-ivory/90",
-                            )}
-                          >
-                            <span className="text-sm font-medium leading-tight">
-                              {city.name}
-                            </span>
-                            {city.isPrimary && (
-                              <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-terracotta">
-                                {messages.nav.primaryCity}
-                              </span>
-                            )}
-                          </LocaleLink>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
+                <p className="mt-8 text-sm text-aqua">{nav.stay}</p>
+                <ul className="mt-1 grid grid-cols-2 gap-x-6">
+                  {hubs.map((hub) => (
+                    <li key={hub.slug} className="border-b border-ivory/20">
+                      <LocaleLink
+                        href={`/destinations/${hub.slug}`}
+                        onClick={() => {
+                          setPreferredDepartureCity(hub.slug);
+                          closeDrawer();
+                        }}
+                        className={cn(
+                          "flex min-h-12 items-center text-[17px] font-semibold",
+                          hub.slug === city.slug && "text-accent",
+                        )}
+                      >
+                        {hub.name}
+                      </LocaleLink>
+                    </li>
+                  ))}
+                </ul>
 
-                {/* Traveller Utilities */}
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-aqua px-1 mb-1.5">
-                    {messages.nav.yourJourney}
-                  </p>
-                  <ul className="divide-y divide-aqua/15 border-y border-aqua/20">
-                    <li>
+                <ul className="mt-6 grid grid-cols-2 gap-x-6 text-ivory/90">
+                  {[
+                    { href: "/experiences", label: messages.nav.experiences },
+                    { href: "/collections", label: nav.collections },
+                    { href: "/about", label: nav.about },
+                    { href: "/contact", label: messages.nav.contact },
+                    { href: "/booking/manage", label: nav.bookings },
+                    { href: "/saved", label: `${nav.saved} (${savedCount})` },
+                  ].map((link) => (
+                    <li key={link.href}>
                       <LocaleLink
-                        href="/saved"
-                        onClick={() => setIsDrawerOpen(false)}
-                        className="flex min-h-12 items-center justify-between py-2.5 px-1 text-sm font-medium text-ivory/95 hover:text-aqua"
+                        href={link.href}
+                        onClick={closeDrawer}
+                        className="flex min-h-11 items-center font-medium"
                       >
-                        <span className="inline-flex items-center gap-2">
-                          <Heart
-                            className={cn(
-                              "h-4 w-4",
-                              savedCount > 0
-                                ? "fill-terracotta text-terracotta"
-                                : "text-aqua",
-                            )}
-                            strokeWidth={1.75}
-                          />
-                          <span>{messages.nav.saved}</span>
-                        </span>
-                        <span className="font-mono text-xs font-semibold text-terracotta">
-                          {savedCount}
-                        </span>
+                        {link.label}
                       </LocaleLink>
                     </li>
-                    <li>
-                      <LocaleLink
-                        href="/booking/manage"
-                        onClick={() => setIsDrawerOpen(false)}
-                        className="flex min-h-12 items-center justify-between py-2.5 px-1 text-sm font-medium text-ivory/95 hover:text-aqua"
-                      >
-                        <span>{messages.nav.manageBooking}</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 text-aqua"
-                          strokeWidth={1.75}
-                        />
-                      </LocaleLink>
-                    </li>
-                    <li>
-                      <LocaleLink
-                        href="/contact"
-                        onClick={() => setIsDrawerOpen(false)}
-                        className="flex min-h-12 items-center justify-between py-2.5 px-1 text-sm font-medium text-ivory/95 hover:text-aqua"
-                      >
-                        <span>{messages.nav.contact}</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 text-aqua"
-                          strokeWidth={1.75}
-                        />
-                      </LocaleLink>
-                    </li>
-                    <li>
-                      <LocaleLink
-                        href="/about"
-                        onClick={() => setIsDrawerOpen(false)}
-                        className="flex min-h-12 items-center justify-between py-2.5 px-1 text-sm font-medium text-ivory/95 hover:text-aqua"
-                      >
-                        <span>{messages.nav.aboutOperations}</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 text-aqua"
-                          strokeWidth={1.75}
-                        />
-                      </LocaleLink>
-                    </li>
-                  </ul>
-                </div>
+                  ))}
+                </ul>
               </nav>
             </div>
 
-            {/* Sticky Bottom Terracotta CTA respecting safe-area */}
-            <div className="shrink-0 border-t border-aqua/20 bg-petrol-deep px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
-              <LocaleLink
-                href="/tours"
-                onClick={() => setIsDrawerOpen(false)}
-                className={buttonVariants({
-                  variant: "primary",
-                  size: "lg",
-                  className: "w-full",
-                })}
-              >
-                {messages.nav.bookExcursion}
-              </LocaleLink>
+            <div className="page-shell flex shrink-0 items-center justify-between gap-3 border-t border-ivory/20 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+              <LanguageSwitcher
+                testId="lang-switcher-mobile"
+                onDark
+                onSwitched={closeDrawer}
+              />
             </div>
           </div>
         </div>
       )}
     </>
+  );
+}
+
+/** Countries from the registry: the active one is selectable, others are planned. */
+function CountryList({ className }: { className?: string }) {
+  const { locale } = useLocale();
+  const { preferredCountry, setPreferredCountry } = useTravelPreferences();
+  const nav = getSiteCopy(locale).nav;
+  return (
+    <div className={className}>
+      <p className="text-sm text-aqua">{nav.country}</p>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
+        {getAllCountries().map((country) => {
+          const { name } = getLocalizedCountryCopy(country, locale);
+          if (country.status !== "active") {
+            return (
+              <li key={country.slug} className="text-ivory/65">
+                {name} <span className="text-[13px]">({nav.planned})</span>
+              </li>
+            );
+          }
+          return (
+            <li key={country.slug}>
+              <button
+                type="button"
+                aria-pressed={preferredCountry === country.slug}
+                onClick={() => setPreferredCountry(country.slug)}
+                className="cursor-pointer font-bold underline decoration-terracotta decoration-2 underline-offset-4"
+              >
+                {name}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

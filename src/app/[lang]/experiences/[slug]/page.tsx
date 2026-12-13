@@ -109,7 +109,7 @@ export default async function ExperienceCategoryPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <LocaleLink
             href="/experiences"
-            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-aqua hover:text-ivory"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 tabular-nums text-[13px] text-aqua hover:text-ivory"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>{messages.experiences.backToExperiences}</span>
@@ -118,10 +118,10 @@ export default async function ExperienceCategoryPage({
           <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center rounded-[2px] border border-aqua/35 bg-petrol-deep/75 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-aqua">
+                <span className="inline-flex items-center rounded-lg border border-aqua/35 bg-petrol-deep/75 px-2.5 py-0.5 tabular-nums text-[13px] text-aqua">
                   {guide.eyebrow}
                 </span>
-                <span className="font-mono text-xs text-ivory/80">
+                <span className="tabular-nums text-xs text-ivory/80">
                   {formatToursCount(matchingTours.length, locale)}
                 </span>
               </div>
@@ -141,7 +141,7 @@ export default async function ExperienceCategoryPage({
               {/* Hairline Pacing & Suitability Specs */}
               <div className="mt-6 grid grid-cols-1 gap-4 border-y border-aqua/20 py-4 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                  <p className="tabular-nums text-[13px] text-aqua">
                     {messages.experiences.pacingLabel}
                   </p>
                   <p className="mt-1 text-sm font-medium text-ivory">
@@ -149,7 +149,7 @@ export default async function ExperienceCategoryPage({
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                  <p className="tabular-nums text-[13px] text-aqua">
                     {messages.experiences.idealForLabel}
                   </p>
                   <p className="mt-1 text-sm font-medium text-ivory">
@@ -159,16 +159,16 @@ export default async function ExperienceCategoryPage({
               </div>
 
               {/* Seasonal Browsing Strip */}
-              <div className="mt-5 rounded-[4px] border border-aqua/20 bg-petrol-deep/70 p-4">
+              <div className="mt-5 rounded-2xl border border-aqua/20 bg-petrol-deep/70 p-4">
                 <div className="flex items-start gap-2 text-xs text-ivory/90">
                   <Sun
-                    className="mt-0.5 h-4 w-4 shrink-0 text-terracotta"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                     strokeWidth={1.75}
                   />
                   <p className="leading-relaxed">{guide.seasonalHighlight}</p>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-aqua">
+                  <span className="tabular-nums text-[13px] text-aqua">
                     {isPl ? "Przeglądaj według sezonu:" : "Browse by season:"}
                   </span>
                   {SEASONS.map((s) => {
@@ -179,7 +179,7 @@ export default async function ExperienceCategoryPage({
                         href={`/tours?category=${typedSlug}&season=${s}`}
                         className={`inline-flex min-h-[36px] items-center rounded-[2px] border px-3 py-1 text-xs font-semibold transition-colors ${
                           isRecommended
-                            ? "border-terracotta bg-terracotta text-ivory hover:bg-terracotta-hover"
+                            ? "border-terracotta bg-terracotta text-petrol-deep hover:bg-terracotta-hover"
                             : "border-aqua/30 bg-transparent text-ivory/90 hover:border-ivory hover:text-ivory"
                         }`}
                       >
@@ -188,7 +188,7 @@ export default async function ExperienceCategoryPage({
                     );
                   })}
                 </div>
-                <p className="mt-2.5 text-[11px] text-ivory/65">
+                <p className="mt-2.5 text-[13px] text-ivory/65">
                   {isPl
                     ? "Przykładowa dostępność sezonowa — do potwierdzenia u organizatora."
                     : "Illustrative seasonal availability — subject to operator confirmation."}
@@ -213,7 +213,7 @@ export default async function ExperienceCategoryPage({
                 </LocaleLink>
                 <LocaleLink
                   href={`/collections/${guide.featuredCollectionSlug}`}
-                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-aqua/40 px-4 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-aqua/40 px-4 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
                 >
                   <Layers className="h-4 w-4 text-aqua" strokeWidth={1.75} />
                   <span>
@@ -237,7 +237,7 @@ export default async function ExperienceCategoryPage({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] border border-aqua/25 bg-petrol-deep">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-aqua/25 bg-petrol-deep">
                 <Image
                   src={guide.heroImage}
                   alt={guide.heroAlt}
@@ -257,10 +257,10 @@ export default async function ExperienceCategoryPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2 border-b border-sand pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+              <p className="tabular-nums text-[13px] text-accent">
                 {categoryMeta.name}
               </p>
-              <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-normal text-ink text-balance">
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl text-ink text-balance">
                 {isPl
                   ? `Główne trasy kategorii (${formatToursCount(primaryTours.length, "pl")})`
                   : `${primaryTours.length} signature ${categoryMeta.shortName.toLowerCase()} excursions`}
@@ -297,7 +297,7 @@ export default async function ExperienceCategoryPage({
               <Badge tone="petrol">
                 {isPl ? "Trasy uzupełniające" : "Complementary Routes"}
               </Badge>
-              <h2 className="mt-2.5 font-serif text-3xl sm:text-4xl font-normal text-ink text-balance">
+              <h2 className="mt-2.5 font-display text-2xl sm:text-3xl text-ink text-balance">
                 {isPl
                   ? `Polecane również dla miłośników stylu: ${categoryMeta.shortName}`
                   : `Also recommended for ${categoryMeta.shortName.toLowerCase()} travellers`}
@@ -316,9 +316,9 @@ export default async function ExperienceCategoryPage({
       {/* Other Categories Strip */}
       <section className="overflow-x-clip bg-ivory py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-petrol">
+          <div className="flex items-center gap-2 text-xs tabular-nums text-petrol">
             <Compass
-              className="h-3.5 w-3.5 text-terracotta"
+              className="h-3.5 w-3.5 text-accent"
               strokeWidth={1.75}
             />
             <span>

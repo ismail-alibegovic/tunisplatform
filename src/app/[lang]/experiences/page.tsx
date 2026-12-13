@@ -66,9 +66,9 @@ export default async function ExperiencesIndexPage({
       <section className="border-b border-aqua/20 bg-petrol py-12 text-ivory sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-[2px] border border-aqua/35 bg-petrol-deep/75 px-3 py-1">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-aqua/35 bg-petrol-deep/75 px-3 py-1">
               <Compass className="h-3.5 w-3.5 text-aqua" strokeWidth={1.6} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+              <span className="tabular-nums text-[13px] text-aqua">
                 {isPl
                   ? "Pięć stylów podróżowania · Tunezja"
                   : "Five Travel Styles · Tunisia"}
@@ -102,7 +102,7 @@ export default async function ExperiencesIndexPage({
               </LocaleLink>
               <LocaleLink
                 href="/collections"
-                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-aqua/40 px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-aqua/40 px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
               >
                 <span>{messages.footer.links.allCollections}</span>
               </LocaleLink>
@@ -130,7 +130,7 @@ export default async function ExperiencesIndexPage({
             return (
               <article
                 key={category.slug}
-                className="grid grid-cols-1 overflow-hidden rounded-[4px] border border-sand bg-linen/60 lg:grid-cols-12"
+                className="grid grid-cols-1 overflow-hidden rounded-2xl border border-sand bg-linen/60 lg:grid-cols-12"
               >
                 <div
                   className={`relative aspect-[16/10] lg:aspect-auto lg:min-h-[360px] lg:col-span-5 overflow-hidden bg-petrol-deep ${
@@ -145,7 +145,7 @@ export default async function ExperiencesIndexPage({
                     className="object-cover"
                   />
                   <div className="absolute left-4 top-4">
-                    <span className="inline-flex items-center rounded-[2px] bg-petrol-deep/85 px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.12em] text-aqua">
+                    <span className="inline-flex items-center rounded-lg bg-petrol-deep/85 px-2.5 py-1 tabular-nums text-[13px] font-medium text-aqua">
                       {chapterNum}
                     </span>
                   </div>
@@ -159,14 +159,14 @@ export default async function ExperiencesIndexPage({
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-3">
                       <Badge tone="petrol">{guide.eyebrow}</Badge>
-                      <span className="font-mono text-xs text-slate">
+                      <span className="tabular-nums text-xs text-slate">
                         {isPl
                           ? `${primaryCount} głównych · ${matchingTours.length} łącznie`
                           : `${primaryCount} core · ${matchingTours.length} total matching`}
                       </span>
                     </div>
 
-                    <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-normal text-ink text-balance">
+                    <h2 className="mt-4 font-display text-2xl sm:text-3xl text-ink text-balance">
                       {category.name}
                     </h2>
                     <p className="mt-3 text-sm sm:text-base text-ink/80 leading-relaxed">
@@ -175,7 +175,7 @@ export default async function ExperiencesIndexPage({
 
                     <div className="mt-5 grid grid-cols-1 gap-3 border-y border-sand py-4 text-xs sm:grid-cols-2">
                       <div>
-                        <span className="font-mono uppercase tracking-[0.1em] text-slate">
+                        <span className="tabular-nums text-slate">
                           {messages.experiences.pacingLabel}:{" "}
                         </span>
                         <span className="font-medium text-ink">
@@ -183,7 +183,7 @@ export default async function ExperiencesIndexPage({
                         </span>
                       </div>
                       <div>
-                        <span className="font-mono uppercase tracking-[0.1em] text-slate">
+                        <span className="tabular-nums text-slate">
                           {messages.experiences.idealForLabel}:{" "}
                         </span>
                         <span className="font-medium text-ink">
@@ -192,7 +192,7 @@ export default async function ExperiencesIndexPage({
                       </div>
                       <div className="sm:col-span-2 flex items-start gap-2 text-slate">
                         <Sun
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-terracotta"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
                           strokeWidth={1.75}
                         />
                         <span>{guide.seasonalHighlight}</span>
@@ -204,7 +204,7 @@ export default async function ExperiencesIndexPage({
                         <li key={t.id} className="shrink-0">
                           <LocaleLink
                             href={`/tours/${t.slug}`}
-                            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 whitespace-nowrap rounded-[2px] border border-sand bg-linen/60 px-3 py-2 sm:px-2.5 sm:py-1 text-xs font-medium text-ink transition-colors hover:border-petrol hover:text-petrol"
+                            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 whitespace-nowrap rounded-lg border border-sand bg-linen/60 px-3 py-2 sm:px-2.5 sm:py-1 text-xs font-medium text-ink transition-colors hover:border-petrol hover:text-petrol"
                           >
                             <span>{t.title}</span>
                           </LocaleLink>

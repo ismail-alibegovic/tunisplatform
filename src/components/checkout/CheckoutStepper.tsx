@@ -136,7 +136,7 @@ export function CheckoutStepper({
         className="md:hidden space-y-2.5"
       >
         <div className="flex items-baseline justify-between gap-3">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-terracotta-hover">
+          <span className="tabular-nums text-xs font-semibold text-accent">
             {isPl
               ? `Krok ${currentStep} z ${steps.length}`
               : `Step ${currentStep} of ${steps.length}`}
@@ -180,8 +180,8 @@ export function CheckoutStepper({
               <div className="flex items-center justify-between gap-1.5">
                 <span
                   className={cn(
-                    "font-mono text-[11px] font-semibold tracking-[0.12em]",
-                    isCurrent && "text-terracotta-hover",
+                    "tabular-nums text-[13px] font-semibold",
+                    isCurrent && "text-accent",
                     isCompleted && "text-petrol",
                     !isCurrent && !isCompleted && "text-slate/75",
                   )}

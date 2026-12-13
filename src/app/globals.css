@@ -6,7 +6,7 @@
   --bg-linen: #EDE5D6;
   --bg-limestone: #EDE5D6;
   --bg-linen-deep: #E2D7C3;
-  --border-sand: #D9CEBC;
+  --border-sand: #DCC9AA;
 
   --accent-petrol: #073D45;
   --accent-petrol-deep: #042A30;
@@ -14,8 +14,11 @@
   --accent-mediterranean-hover: #042A30;
 
   --accent-terracotta: #E16B42;
-  --accent-terracotta-hover: #C95730;
+  --accent-terracotta-hover: #EE8058;
+  --accent-terracotta-ink: #A8431D;
   --accent-aqua: #82BFC0;
+  /* Accent used for text: darker on paper, brighter on petrol (see .bg-petrol) */
+  --accent-text: #A8431D;
   --accent-olive: #5E6D4D;
 
   --text-charcoal: #202521;
@@ -26,9 +29,9 @@
   /* Mobile layout & fluid editorial display tokens */
   --mobile-header-h: 3.5rem;
   --mobile-bar-h: 4.75rem;
-  --type-display-hero: clamp(2.65rem, 6.2vw, 5.5rem);
-  --type-display-section: clamp(2rem, 4vw, 3.5rem);
-  --type-display-card: clamp(1.2rem, 1.5vw + 0.75rem, 1.5rem);
+  --type-display-hero: clamp(2.75rem, 6.6vw, 6.25rem);
+  --type-display-section: clamp(2.1rem, 4.6vw, 4.25rem);
+  --type-display-card: clamp(1.1rem, 0.6vw + 0.95rem, 1.35rem);
 }
 
 @theme inline {
@@ -45,6 +48,8 @@
 
   --color-terracotta: var(--accent-terracotta);
   --color-terracotta-hover: var(--accent-terracotta-hover);
+  --color-accent: var(--accent-text);
+  --color-terracotta-ink: var(--accent-terracotta-ink);
   --color-mediterranean: var(--accent-mediterranean);
   --color-mediterranean-hover: var(--accent-mediterranean-hover);
   --color-olive: var(--accent-olive);
@@ -54,9 +59,8 @@
   --color-background: var(--bg-ivory);
   --color-foreground: var(--text-charcoal);
 
-  --font-serif: var(--font-instrument-serif), var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -84,10 +88,9 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    color: var(--text-charcoal);
-    letter-spacing: -0.02em;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.035em;
   }
 
   h1,
@@ -120,35 +123,80 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-petrol);
+    outline: 2px solid currentColor;
     outline-offset: 2px;
   }
 }
 
-/* Monumental editorial display scale */
-.type-display-hero {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: var(--type-display-hero);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+@layer components {
+/* One voice for headings: heavy Manrope, with the second thought in italic serif */
+.font-display {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.type-display-hero,
+.type-display-section,
+.type-display-card {
+  font-family: var(--font-sans);
+  font-weight: 800;
   text-wrap: balance;
+}
+
+.type-display-hero {
+  font-size: var(--type-display-hero);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
 }
 
 .type-display-section {
-  font-family: var(--font-serif);
-  font-weight: 400;
   font-size: var(--type-display-section);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 .type-display-card {
-  font-family: var(--font-serif);
-  font-weight: 400;
   font-size: var(--type-display-card);
-  line-height: 1.2;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+:is(h1, h2, h3, .font-display) :is(em, .italic) {
+  font-family: var(--font-serif);
+  font-size: 1.09em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+}
+
+/* Text accent flips with the surface so it stays readable on both */
+.bg-petrol,
+.bg-petrol-deep,
+.bg-ink,
+.on-dark {
+  --accent-text: #EE8058;
+}
+
+.bg-ivory,
+.bg-linen,
+.bg-linen-deep,
+.bg-white {
+  --accent-text: #A8431D;
+}
+
+/* Arched photo frame, after the doorways of the old towns */
+.arch {
+  border-radius: 999px 999px 1rem 1rem;
+  overflow: hidden;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.4vw, 3rem);
 }
 
 /* Safe-area utilities */
@@ -259,7 +307,7 @@ body.scroll-lock {
   background-color: var(--bg-ivory);
   color: var(--text-charcoal);
   border: 1px solid var(--border-sand);
-  border-radius: 3px;
+  border-radius: 10px;
   box-shadow: 0 6px 18px rgba(4, 42, 48, 0.12);
   padding: 2px;
 }
@@ -288,7 +336,7 @@ body.scroll-lock {
 
 .leaflet-control-zoom {
   border: 1px solid var(--border-sand) !important;
-  border-radius: 3px !important;
+  border-radius: 10px !important;
   box-shadow: none !important;
   overflow: hidden;
 }

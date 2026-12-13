@@ -60,8 +60,8 @@ const CHECKPOINT_TYPE_META: Record<
   },
   attraction: {
     labels: { en: "Attraction Stop", pl: "Przystanek" },
-    badgeClass: "border-terracotta/30 bg-terracotta/12 text-terracotta-hover",
-    nodeClass: "border-terracotta bg-terracotta text-ivory",
+    badgeClass: "border-terracotta/30 bg-terracotta/12 text-accent",
+    nodeClass: "border-terracotta bg-terracotta text-petrol-deep",
     Icon: MapPin,
   },
   overnight: {
@@ -134,10 +134,10 @@ export function ItineraryTimeline({
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-sand pb-4">
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
+          <p className="tabular-nums text-[13px] font-medium text-petrol">
             {isPl ? "Przystanki na trasie" : "Route Checkpoints"}
           </p>
-          <h2 className="mt-1 font-serif text-[1.65rem] sm:text-[1.95rem] font-normal text-ink leading-tight">
+          <h2 className="mt-1 font-display text-[1.32rem] sm:text-[1.56rem] text-ink leading-tight">
             {td.itineraryTitle}
           </h2>
           <p className="mt-1.5 text-xs text-slate leading-relaxed max-w-2xl">
@@ -148,7 +148,7 @@ export function ItineraryTimeline({
         </div>
 
         {!isMultiDay && (
-          <span className="inline-flex items-center rounded-[2px] border border-sand bg-limestone px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink self-start sm:self-auto shrink-0">
+          <span className="inline-flex items-center rounded-lg border border-sand bg-limestone px-3 py-1 tabular-nums text-[13px] font-medium text-ink self-start sm:self-auto shrink-0">
             {isPl
               ? "Dzień 1 · Wycieczka jednodniowa"
               : "Day 1 · Single-Day Route"}
@@ -162,7 +162,7 @@ export function ItineraryTimeline({
           <div
             role="tablist"
             aria-label={isPl ? "Dni wycieczki" : "Itinerary days"}
-            className="grid grid-cols-3 sm:inline-flex rounded-[2px] border border-sand bg-limestone p-1"
+            className="grid grid-cols-3 sm:inline-flex rounded-lg border border-sand bg-limestone p-1"
           >
             {[
               { key: 1 as const, label: isPl ? "Dzień 1" : "Day 1" },
@@ -179,7 +179,7 @@ export function ItineraryTimeline({
                   data-testid={`timeline-day-tab-${tab.key}`}
                   onClick={() => onChangeActiveDay(tab.key)}
                   className={cn(
-                    "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center rounded-[2px] px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] transition-colors cursor-pointer",
+                    "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center rounded-lg px-3.5 py-1.5 tabular-nums text-[13px] font-medium transition-colors cursor-pointer",
                     selected
                       ? "bg-petrol text-ivory"
                       : "text-ink/80 hover:text-ink hover:bg-ivory/70",
@@ -239,9 +239,9 @@ export function ItineraryTimeline({
               >
                 <span
                   className={cn(
-                    "flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-transform",
+                    "flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border tabular-nums text-xs font-semibold transition-transform",
                     isActive
-                      ? "border-terracotta bg-terracotta text-ivory ring-2 ring-terracotta/35 ring-offset-2 ring-offset-ivory scale-105"
+                      ? "border-terracotta bg-terracotta text-petrol-deep ring-2 ring-terracotta/35 ring-offset-2 ring-offset-ivory scale-105"
                       : meta.nodeClass,
                   )}
                 >
@@ -253,7 +253,7 @@ export function ItineraryTimeline({
                 className={cn(
                   "border-b border-sand pb-5 transition-colors min-w-0",
                   isActive
-                    ? "rounded-[2px] border-l-2 border-l-terracotta bg-limestone/70 px-4 pt-4"
+                    ? "rounded-lg border-l-2 border-l-terracotta bg-limestone/70 px-4 pt-4"
                     : isTransitLeg
                       ? "pt-2.5 opacity-95"
                       : "pt-2.5",
@@ -262,7 +262,7 @@ export function ItineraryTimeline({
                 <div className="flex flex-col gap-3.5 sm:gap-5 sm:flex-row">
                   {/* Representative thumbnail */}
                   {thumb && (
-                    <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full sm:w-40 sm:shrink-0 overflow-hidden rounded-[2px] bg-limestone">
+                    <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full sm:w-40 sm:shrink-0 overflow-hidden rounded-lg bg-limestone">
                       <Image
                         src={thumb.src}
                         alt={thumb.alt}
@@ -279,7 +279,7 @@ export function ItineraryTimeline({
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          "inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em]",
+                          "inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 tabular-nums text-[13px] font-medium",
                           meta.badgeClass,
                         )}
                       >
@@ -288,14 +288,14 @@ export function ItineraryTimeline({
                       </span>
 
                       {isMultiDay && (
-                        <span className="rounded-[2px] border border-sand bg-ivory px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-slate">
+                        <span className="rounded-lg border border-sand bg-ivory px-2 py-0.5 tabular-nums text-[13px] font-medium text-slate">
                           {isPl ? `Dzień ${cp.day}` : `Day ${cp.day}`}
                         </span>
                       )}
 
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink/85">
+                      <span className="inline-flex items-center gap-1 tabular-nums text-[13px] text-ink/85">
                         <Clock
-                          className="h-3 w-3 text-terracotta shrink-0"
+                          className="h-3 w-3 text-accent shrink-0"
                           strokeWidth={1.75}
                         />
                         <span>
@@ -305,11 +305,11 @@ export function ItineraryTimeline({
                       </span>
                     </div>
 
-                    <h3 className="mt-2 font-serif text-[1.35rem] sm:text-[1.5rem] font-normal text-ink leading-snug">
+                    <h3 className="mt-2 font-display text-[1.08rem] sm:text-[1.2rem] text-ink leading-snug">
                       {cp.title}
                     </h3>
 
-                    <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-petrol">
+                    <p className="mt-0.5 tabular-nums text-[13px] text-petrol">
                       {cp.locationName}
                     </p>
 
@@ -319,7 +319,7 @@ export function ItineraryTimeline({
 
                     {/* Bottom meta + 44px touch controls */}
                     <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between pt-2">
-                      <span className="font-mono text-[11px] text-slate">
+                      <span className="tabular-nums text-[13px] text-slate">
                         {formatCoordinates(cp.coordinates)}
                       </span>
 
@@ -329,7 +329,7 @@ export function ItineraryTimeline({
                           onClick={() => onToggleExpanded(cp.id)}
                           aria-expanded={isExpanded}
                           data-testid={`checkpoint-notes-toggle-${cp.id}`}
-                          className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-[2px] border border-sand bg-ivory px-3 py-2 sm:py-1 text-xs font-medium text-ink transition-colors hover:bg-limestone cursor-pointer text-center"
+                          className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-lg border border-sand bg-ivory px-3 py-2 sm:py-1 text-xs font-medium text-ink transition-colors hover:bg-limestone cursor-pointer text-center"
                         >
                           <span>
                             {isExpanded
@@ -354,9 +354,9 @@ export function ItineraryTimeline({
                           onClick={() => onFocusOnMap(cp.id)}
                           data-testid={`focus-map-${cp.id}`}
                           className={cn(
-                            "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-[2px] border px-3 py-2 sm:py-1 text-xs font-semibold transition-colors cursor-pointer text-center",
+                            "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-lg border px-3 py-2 sm:py-1 text-xs font-semibold transition-colors cursor-pointer text-center",
                             isActive
-                              ? "border-terracotta bg-terracotta text-ivory"
+                              ? "border-terracotta bg-terracotta text-petrol-deep"
                               : "border-petrol/30 bg-petrol/8 text-petrol hover:bg-petrol hover:text-ivory",
                           )}
                         >
@@ -377,7 +377,7 @@ export function ItineraryTimeline({
                 {isExpanded && (
                   <div
                     data-testid={`checkpoint-notes-${cp.id}`}
-                    className="mt-3.5 rounded-[2px] border-l-2 border-petrol bg-limestone/60 px-3.5 py-2.5 text-[14px] sm:text-sm text-ink/85 leading-[1.6]"
+                    className="mt-3.5 rounded-lg border-l-2 border-petrol bg-limestone/60 px-3.5 py-2.5 text-[14px] sm:text-sm text-ink/85 leading-[1.6]"
                   >
                     {additionalNotes}
                   </div>

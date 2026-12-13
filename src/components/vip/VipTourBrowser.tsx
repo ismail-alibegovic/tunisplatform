@@ -226,7 +226,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
         {/* Section Heading */}
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
+            <p className="tabular-nums text-[13px] text-petrol">
               {messages.terminology.vipExperience}
             </p>
             <h2 className="mt-2 type-display-section text-ink">
@@ -236,7 +236,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
               {messages.vip.toursSubtitle}
             </p>
           </div>
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-slate shrink-0">
+          <p className="tabular-nums text-xs text-slate shrink-0">
             {countLabel}
           </p>
         </div>
@@ -244,7 +244,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
         {/* Architectural Departure City + Duration Filter Strip */}
         <div className="mt-8 border-y border-sand bg-ivory/75 px-4 py-5 sm:px-6 space-y-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
+            <span className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-slate">
               <MapPin
                 className="h-3.5 w-3.5 text-petrol"
                 strokeWidth={1.75}
@@ -270,7 +270,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                   aria-pressed={active}
                   onClick={() => handleSelectCity(hub.slug)}
                   className={cn(
-                    "inline-flex min-h-11 md:min-h-9 items-center gap-1.5 rounded-[2px] border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                    "inline-flex min-h-11 md:min-h-9 items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
                     active
                       ? "border-petrol bg-petrol text-ivory"
                       : "border-sand bg-ivory text-ink hover:border-petrol/45 hover:bg-linen",
@@ -280,10 +280,10 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                   {hub.isPrimary && (
                     <span
                       className={cn(
-                        "rounded-[2px] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.06em]",
+                        "rounded-lg px-1.5 py-0.5 tabular-nums text-[13px]",
                         active
                           ? "bg-aqua/20 text-aqua"
-                          : "bg-terracotta/12 text-terracotta-hover",
+                          : "bg-terracotta/12 text-accent",
                       )}
                     >
                       {isPl ? "Główna" : "Primary"}
@@ -297,7 +297,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
               aria-pressed={activeCityFilter === "all"}
               onClick={() => handleSelectCity("all")}
               className={cn(
-                "inline-flex min-h-11 md:min-h-9 items-center rounded-[2px] border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                "inline-flex min-h-11 md:min-h-9 items-center rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
                 activeCityFilter === "all"
                   ? "border-ink bg-ink text-ivory"
                   : "border-sand bg-ivory text-slate hover:text-ink hover:bg-linen",
@@ -309,8 +309,8 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
 
           {/* Duration sub-filter */}
           <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-sand/80">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-slate mr-1">
-              <Clock className="h-3 w-3 text-terracotta" strokeWidth={1.75} />
+            <span className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-slate mr-1">
+              <Clock className="h-3 w-3 text-accent" strokeWidth={1.75} />
               {messages.catalogue.durationLabel}:
             </span>
             {durationTabs.map((tab) => {
@@ -322,9 +322,9 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                   aria-pressed={active}
                   onClick={() => setDurationFilter(tab.id)}
                   className={cn(
-                    "inline-flex min-h-9 items-center rounded-[2px] border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
+                    "inline-flex min-h-9 items-center rounded-lg border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
                     active
-                      ? "border-terracotta bg-terracotta/12 text-terracotta-hover"
+                      ? "border-terracotta bg-terracotta/12 text-accent"
                       : "border-sand bg-ivory text-slate hover:text-ink",
                   )}
                 >
@@ -385,7 +385,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                   className="group flex h-full flex-col bg-ivory border-b border-sand pb-6 transition-colors"
                 >
                   {/* Borderless Photographic Frame */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-linen">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-linen">
                     <LocaleLink
                       href={detailHref}
                       className="block h-full w-full"
@@ -404,7 +404,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                       <Badge tone="ivory" className="bg-ivory/95 border-none">
                         {categoryLabel}
                       </Badge>
-                      <span className="inline-flex items-center gap-1 rounded-[2px] bg-petrol/90 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ivory">
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-petrol/90 px-2 py-0.5 tabular-nums text-[13px] font-medium text-ivory">
                         <Clock
                           className="h-3 w-3 text-aqua"
                           strokeWidth={1.75}
@@ -425,7 +425,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                   <div className="flex flex-1 flex-col justify-between pt-4 px-1">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate">
-                        <span className="inline-flex items-center gap-1 font-mono text-[11px]">
+                        <span className="inline-flex items-center gap-1 tabular-nums text-[13px]">
                           <MapPin
                             className="h-3.5 w-3.5 text-petrol shrink-0"
                             strokeWidth={1.75}
@@ -435,7 +435,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                             {extraCitiesCount > 0 ? ` +${extraCitiesCount}` : ""}
                           </span>
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-petrol">
+                        <span className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-petrol">
                           <span
                             aria-hidden="true"
                             className="h-1.5 w-1.5 rounded-full bg-petrol"
@@ -445,7 +445,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                       </div>
 
                       <LocaleLink href={detailHref} className="mt-2.5 block">
-                        <h3 className="line-clamp-2 font-serif text-[1.35rem] sm:text-[1.45rem] font-normal leading-snug text-ink transition-colors group-hover:text-terracotta">
+                        <h3 className="line-clamp-2 font-display text-[1.08rem] sm:text-[1.16rem] leading-snug text-ink transition-colors group-hover:text-accent">
                           {tour.title}
                         </h3>
                       </LocaleLink>
@@ -471,7 +471,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                             )}
                             <span className="inline-flex items-center gap-1">
                               <Users
-                                className="h-3.5 w-3.5 text-terracotta shrink-0"
+                                className="h-3.5 w-3.5 text-accent shrink-0"
                                 strokeWidth={1.75}
                               />
                               <span>
@@ -491,10 +491,10 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                           {hasFixedVipPrice && vipInfo ? (
                             <>
                               <div className="flex items-baseline gap-1.5">
-                                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                                <span className="tabular-nums text-[13px] text-slate">
                                   {messages.tourCard.from}
                                 </span>
-                                <span className="font-serif text-2xl font-normal text-ink leading-none">
+                                <span className="font-display text-xl text-ink leading-none">
                                   {formatPriceEur(vipInfo.amount, locale)}
                                 </span>
                               </div>
@@ -511,7 +511,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                             </>
                           ) : (
                             <>
-                              <span className="font-serif text-xl font-normal text-ink">
+                              <span className="font-display text-lg text-ink">
                                 {messages.terminology.priceOnRequest}
                               </span>
                               <p className="mt-0.5 text-xs text-slate">

@@ -43,8 +43,8 @@ export function EditorialReveal({
 
   return (
     <MotionTag
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
       viewport={{ once, amount }}
       transition={{ duration, delay, ease: EDITORIAL_EASE }}
       className={cn(className)}

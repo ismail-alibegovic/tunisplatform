@@ -11,7 +11,7 @@ import type { DepartureCity, TourCheckpoint } from "@/types/domain";
 function MapLoadingFallback() {
   const { locale } = useLocale();
   return (
-    <div className="flex h-[320px] sm:h-[420px] w-full items-center justify-center rounded-[2px] border border-sand bg-limestone text-sm text-slate">
+    <div className="flex h-[320px] sm:h-[420px] w-full items-center justify-center rounded-lg border border-sand bg-limestone text-sm text-slate">
       {locale === "pl"
         ? "Ładowanie interaktywnej mapy trasy..."
         : "Loading interactive route map..."}
@@ -96,12 +96,12 @@ export function InteractiveRouteMap({
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
+          <p className="tabular-nums text-[13px] font-medium text-petrol">
             {isPl
               ? `Przebieg trasy · Z: ${departureCity.name}`
               : `Route Overview · From ${departureCity.name}`}
           </p>
-          <h2 className="mt-1 font-serif text-[1.65rem] sm:text-[1.95rem] font-normal text-ink leading-tight">
+          <h2 className="mt-1 font-display text-[1.32rem] sm:text-[1.56rem] text-ink leading-tight">
             {td.routeMapTitle}
           </h2>
         </div>
@@ -111,7 +111,7 @@ export function InteractiveRouteMap({
             type="button"
             onClick={handleResetView}
             data-testid="map-reset-view-btn"
-            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-[2px] border border-sand bg-limestone px-3 py-2 sm:py-1.5 text-xs font-medium text-ink transition-colors hover:bg-linen-deep cursor-pointer text-center"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-lg border border-sand bg-limestone px-3 py-2 sm:py-1.5 text-xs font-medium text-ink transition-colors hover:bg-linen-deep cursor-pointer text-center"
           >
             <RotateCcw className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
             <span>{isPl ? "Resetuj widok" : "Reset overview"}</span>
@@ -121,7 +121,7 @@ export function InteractiveRouteMap({
             type="button"
             onClick={() => setIsFullscreen(true)}
             data-testid="map-fullscreen-btn"
-            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-[2px] border border-petrol bg-petrol px-3 py-2 sm:py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-petrol-deep cursor-pointer text-center"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-lg border border-petrol bg-petrol px-3 py-2 sm:py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-petrol-deep cursor-pointer text-center"
           >
             <Maximize2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
             <span>{isPl ? "Mapa na pełnym ekranie" : "Fullscreen map"}</span>
@@ -140,7 +140,7 @@ export function InteractiveRouteMap({
           onSelectCheckpoint={onSelectCheckpoint}
         />
       ) : (
-        <div className="flex h-[320px] sm:h-[420px] w-full items-center justify-center rounded-[2px] border border-sand bg-limestone text-sm text-slate px-4 text-center">
+        <div className="flex h-[320px] sm:h-[420px] w-full items-center justify-center rounded-lg border border-sand bg-limestone text-sm text-slate px-4 text-center">
           {isPl
             ? "Przewiń, aby załadować interaktywną mapę..."
             : "Scroll to load interactive route map..."}
@@ -174,7 +174,7 @@ export function InteractiveRouteMap({
           )}
         </div>
 
-        <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate">
+        <p className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-slate">
           <Compass
             className="h-3.5 w-3.5 shrink-0 text-petrol"
             strokeWidth={1.75}
@@ -190,7 +190,7 @@ export function InteractiveRouteMap({
       {activeCheckpoint && (
         <div
           data-testid="map-active-checkpoint-banner"
-          className="rounded-[2px] border-l-2 border-terracotta bg-limestone/70 px-3.5 py-2.5 text-xs text-ink flex flex-wrap items-center justify-between gap-2"
+          className="rounded-lg border-l-2 border-terracotta bg-limestone/70 px-3.5 py-2.5 text-xs text-ink flex flex-wrap items-center justify-between gap-2"
         >
           <span>
             <strong className="font-semibold">
@@ -199,7 +199,7 @@ export function InteractiveRouteMap({
             </strong>{" "}
             {activeCheckpoint.title} ({activeCheckpoint.locationName})
           </span>
-          <span className="font-mono text-[11px] text-petrol">
+          <span className="tabular-nums text-[13px] text-petrol">
             {activeCheckpoint.illustrativeTime}
           </span>
         </div>
@@ -236,7 +236,7 @@ export function InteractiveRouteMap({
                   : "Schematic route overview."}
               </p>
             )}
-            <span className="font-mono text-[11px] text-slate shrink-0">
+            <span className="tabular-nums text-[13px] text-slate shrink-0">
               {formatStopsCount(checkpoints.length, locale)} ·{" "}
               {isPl ? `Z: ${departureCity.name}` : `From ${departureCity.name}`}
             </span>

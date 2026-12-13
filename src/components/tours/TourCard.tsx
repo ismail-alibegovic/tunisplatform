@@ -75,10 +75,10 @@ const AVAILABILITY_BADGE_STYLES: Record<AvailabilityStatus, string> = {
   "on-request": "border-petrol/35 bg-petrol/10 text-petrol",
   "to-be-confirmed": "border-petrol/35 bg-petrol/10 text-petrol",
   "out-of-season":
-    "border-terracotta/40 bg-terracotta/10 text-terracotta-hover",
+    "border-terracotta/40 bg-terracotta/10 text-accent",
   "no-scheduled-departure":
-    "border-terracotta/40 bg-terracotta/10 text-terracotta-hover",
-  "sold-out": "border-terracotta/50 bg-terracotta/15 text-terracotta-hover",
+    "border-terracotta/40 bg-terracotta/10 text-accent",
+  "sold-out": "border-terracotta/50 bg-terracotta/15 text-accent",
 };
 
 function getLocalizedPricingBasis(
@@ -225,7 +225,7 @@ export function TourCard({
           className,
         )}
       >
-        <div className="relative aspect-[4/3] sm:aspect-[3/2] w-full sm:w-60 sm:shrink-0 overflow-hidden rounded-[2px] border border-sand/70 bg-linen">
+        <div className="relative aspect-[4/3] sm:aspect-[3/2] w-full sm:w-60 sm:shrink-0 overflow-hidden rounded-lg border border-sand/70 bg-linen">
           <LocaleLink href={tourHref} className="block h-full w-full">
             {coverImage ? (
               <Image
@@ -238,7 +238,7 @@ export function TourCard({
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-linen font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
+              <div className="flex h-full w-full items-center justify-center bg-linen tabular-nums text-[13px] text-slate">
                 {tour.destinationRegion}
               </div>
             )}
@@ -256,7 +256,7 @@ export function TourCard({
         <div className="flex min-w-0 flex-1 flex-col justify-between">
           <div className="min-w-0">
             <div className="flex items-start justify-between gap-2 sm:gap-3">
-              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.07em] text-slate">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 tabular-nums text-[13px] text-slate">
                 <span className="text-petrol font-medium">{categoryLabel}</span>
                 <span aria-hidden="true" className="text-sand">
                   ·
@@ -266,7 +266,7 @@ export function TourCard({
                   className="inline-flex items-center gap-1 text-ink"
                 >
                   <Clock
-                    className="h-3 w-3 shrink-0 text-terracotta"
+                    className="h-3 w-3 shrink-0 text-accent"
                     strokeWidth={1.75}
                   />
                   <span className="truncate">{durationBadge}</span>
@@ -292,7 +292,7 @@ export function TourCard({
             </div>
 
             <LocaleLink href={tourHref} className="mt-2 block">
-              <h3 className="line-clamp-2 font-serif text-[1.25rem] sm:text-[1.45rem] font-normal leading-tight text-ink transition-colors group-hover:text-terracotta">
+              <h3 className="line-clamp-2 font-display text-[1rem] sm:text-[1.16rem] leading-tight text-ink transition-colors group-hover:text-accent">
                 {tour.title}
               </h3>
             </LocaleLink>
@@ -321,7 +321,7 @@ export function TourCard({
                 <span
                   data-testid="tour-card-availability-badge"
                   className={cn(
-                    "inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-[10px] sm:text-[11px] font-medium",
+                    "inline-flex items-center rounded-lg border px-1.5 py-0.5 text-[13px] sm:text-[13px] font-medium",
                     AVAILABILITY_BADGE_STYLES[availabilityBadge.status],
                   )}
                 >
@@ -336,19 +336,19 @@ export function TourCard({
               {hasValidFixedPrice ? (
                 <div>
                   <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
+                    <span className="tabular-nums text-[13px] text-slate">
                       {messages.tourCard.from}
                     </span>
-                    <span className="font-serif text-[1.35rem] sm:text-[1.5rem] font-normal text-ink leading-none">
+                    <span className="font-display text-[1.08rem] sm:text-[1.2rem] text-ink leading-none">
                       {formatPriceEur(startingPrice.amount, locale)}
                     </span>
-                    <span className="text-[11px] sm:text-xs text-slate">
+                    <span className="text-[13px] sm:text-xs text-slate">
                       {getLocalizedPricingBasis(startingPrice.basis, messages)}
                     </span>
                   </div>
                   <p
                     className={cn(
-                      "mt-0.5 text-[10px] sm:text-[11px]",
+                      "mt-0.5 text-[13px] sm:text-[13px]",
                       startingPrice.matchesRequestedCity
                         ? "text-slate"
                         : "text-petrol font-medium",
@@ -358,7 +358,7 @@ export function TourCard({
                   </p>
                 </div>
               ) : (
-                <span className="font-serif text-lg font-normal text-ink">
+                <span className="font-display text-lg text-ink">
                   {messages.tourCard.priceOnRequest}
                 </span>
               )}
@@ -375,7 +375,7 @@ export function TourCard({
 
             <LocaleLink
               href={tourHref}
-              className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol transition-colors hover:text-terracotta"
+              className="hidden sm:inline-flex items-center gap-1 tabular-nums text-[13px] font-medium text-petrol transition-colors hover:text-accent"
             >
               <span>{messages.tourCard.viewDetails}</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -394,7 +394,7 @@ export function TourCard({
       )}
     >
       {/* 1. Meridia Editorial Photography Frame */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-sand/70 bg-linen">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-sand/70 bg-linen">
         <LocaleLink href={tourHref} className="block h-full w-full">
           {coverImage ? (
             <Image
@@ -407,13 +407,13 @@ export function TourCard({
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-linen font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
+            <div className="flex h-full w-full items-center justify-center bg-linen tabular-nums text-[13px] text-slate">
               {tour.destinationRegion}
             </div>
           )}
         </LocaleLink>
         <div className="absolute left-3 bottom-3 pointer-events-none">
-          <span className="inline-flex items-center rounded-[2px] border border-sand/80 bg-ivory/95 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink">
+          <span className="inline-flex items-center rounded-lg border border-sand/80 bg-ivory/95 px-2 py-0.5 tabular-nums text-[13px] font-medium text-ink">
             {categoryLabel}
           </span>
         </div>
@@ -430,12 +430,12 @@ export function TourCard({
       {/* 2. Metadata Eyebrow + 3. Instrument Serif Title + 4. Grounded Base Price */}
       <div className="flex flex-1 flex-col justify-between pt-3.5 sm:pt-4">
         <div>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.07em] text-slate">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums text-[13px] text-slate">
             <span
               data-testid="tour-card-duration"
               className="inline-flex items-center gap-1 font-medium text-ink"
             >
-              <Clock className="h-3 w-3 text-terracotta" strokeWidth={1.75} />
+              <Clock className="h-3 w-3 text-accent" strokeWidth={1.75} />
               <span>{durationBadge}</span>
             </span>
             <span aria-hidden="true" className="text-sand">
@@ -451,7 +451,7 @@ export function TourCard({
           </div>
 
           <LocaleLink href={tourHref} className="mt-2 block">
-            <h3 className="line-clamp-2 font-serif text-[1.4rem] font-normal leading-tight text-ink transition-colors group-hover:text-terracotta">
+            <h3 className="line-clamp-2 font-display text-[1.12rem] leading-tight text-ink transition-colors group-hover:text-accent">
               {tour.title}
             </h3>
           </LocaleLink>
@@ -481,7 +481,7 @@ export function TourCard({
               <span
                 data-testid="tour-card-availability-badge"
                 className={cn(
-                  "inline-flex items-center rounded-[2px] border px-2 py-0.5 text-[11px] font-medium",
+                  "inline-flex items-center rounded-lg border px-2 py-0.5 text-[13px] font-medium",
                   AVAILABILITY_BADGE_STYLES[availabilityBadge.status],
                 )}
               >
@@ -497,10 +497,10 @@ export function TourCard({
               {hasValidFixedPrice ? (
                 <>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
+                    <span className="tabular-nums text-[13px] font-medium text-slate">
                       {messages.tourCard.from}
                     </span>
-                    <span className="font-serif text-[1.45rem] font-normal text-ink leading-none">
+                    <span className="font-display text-[1.16rem] text-ink leading-none">
                       {formatPriceEur(startingPrice.amount, locale)}
                     </span>
                   </div>
@@ -520,7 +520,7 @@ export function TourCard({
                 </>
               ) : (
                 <>
-                  <span className="font-serif text-[1.2rem] font-normal text-ink">
+                  <span className="font-display text-[0.96rem] text-ink">
                     {messages.tourCard.priceOnRequest}
                   </span>
                   <p className="mt-0.5 text-xs text-slate">
@@ -534,7 +534,7 @@ export function TourCard({
 
             <LocaleLink
               href={tourHref}
-              className="inline-flex min-h-11 md:min-h-0 shrink-0 items-center gap-1 px-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol transition-colors hover:text-terracotta"
+              className="inline-flex min-h-11 md:min-h-0 shrink-0 items-center gap-1 px-1 tabular-nums text-[13px] font-medium text-petrol transition-colors hover:text-accent"
             >
               <span>{messages.tourCard.viewDetails}</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />

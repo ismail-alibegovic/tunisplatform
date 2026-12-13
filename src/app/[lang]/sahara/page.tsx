@@ -311,12 +311,12 @@ export default async function SaharaPage({
 
         <div className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-[2px] border border-terracotta/60 bg-terracotta/25 px-3 py-1">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-terracotta/60 bg-terracotta/25 px-3 py-1">
               <SunMedium
-                className="h-3.5 w-3.5 shrink-0 text-terracotta"
+                className="h-3.5 w-3.5 shrink-0 text-accent"
                 strokeWidth={1.75}
               />
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ivory">
+              <span className="tabular-nums text-[13px] sm:text-[13px] text-ivory">
                 {copy.badge}
               </span>
             </div>
@@ -347,7 +347,7 @@ export default async function SaharaPage({
               </LocaleLink>
               <LocaleLink
                 href="/build-your-trip?collection=into-the-sahara"
-                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-aqua/40 bg-petrol-night/70 px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-night"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-aqua/40 bg-petrol-night/70 px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-night"
               >
                 <span>{copy.heroCtaSecondary}</span>
               </LocaleLink>
@@ -361,14 +361,14 @@ export default async function SaharaPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+              <p className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-accent">
                 <Sun className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{copy.seasonalGuidance.title}</span>
               </p>
               <p className="mt-2 text-sm text-ink/85 leading-relaxed">
                 {copy.seasonalGuidance.body}
               </p>
-              <p className="mt-1 font-mono text-[11px] text-slate">
+              <p className="mt-1 tabular-nums text-[13px] text-slate">
                 {copy.seasonalGuidance.disclaimer}
               </p>
             </div>
@@ -410,7 +410,7 @@ export default async function SaharaPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 border-b border-sand pb-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+              <p className="tabular-nums text-[13px] text-accent">
                 {copy.routesSection.eyebrow}
               </p>
               <h2 className="mt-2 type-display-section text-ink">
@@ -442,7 +442,7 @@ export default async function SaharaPage({
       <section className="overflow-x-clip bg-petrol py-14 text-ivory sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl border-b border-aqua/20 pb-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-aqua">
+            <p className="tabular-nums text-[13px] text-aqua">
               {copy.comparisonSection.eyebrow}
             </p>
             <h2 className="mt-2 type-display-section text-ivory">
@@ -457,7 +457,7 @@ export default async function SaharaPage({
             {copy.landmarks.map((place, idx) => (
               <article
                 key={place.name}
-                className="grid grid-cols-1 overflow-hidden rounded-[4px] bg-ivory text-ink md:grid-cols-12"
+                className="grid grid-cols-1 overflow-hidden rounded-2xl bg-ivory text-ink md:grid-cols-12"
               >
                 <div className="relative aspect-[4/3] md:aspect-auto md:col-span-5 overflow-hidden bg-petrol-deep">
                   <Image
@@ -467,27 +467,27 @@ export default async function SaharaPage({
                     sizes="(max-width: 768px) 100vw, 25vw"
                     className="object-cover"
                   />
-                  <span className="absolute left-3 top-3 rounded-[2px] bg-petrol-deep/85 px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] text-aqua">
+                  <span className="absolute left-3 top-3 rounded-lg bg-petrol-deep/85 px-2 py-0.5 tabular-nums text-[13px] text-aqua">
                     0{idx + 1}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5 md:col-span-7">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-terracotta-hover">
+                    <p className="tabular-nums text-[13px] text-accent">
                       {place.subtitle}
                     </p>
-                    <h3 className="mt-1 font-serif text-2xl font-normal text-ink">
+                    <h3 className="mt-1 font-display text-xl text-ink">
                       {place.name}
                     </h3>
                     <dl className="mt-3.5 space-y-2 text-xs">
                       <div>
-                        <dt className="font-mono uppercase tracking-[0.08em] text-slate">
+                        <dt className="tabular-nums text-slate">
                           {messages.sahara.terrainLabel}
                         </dt>
                         <dd className="mt-0.5 text-ink/85">{place.terrain}</dd>
                       </div>
                       <div>
-                        <dt className="font-mono uppercase tracking-[0.08em] text-slate">
+                        <dt className="tabular-nums text-slate">
                           {messages.sahara.highlightLabel}
                         </dt>
                         <dd className="mt-0.5 text-ink/85">
@@ -495,14 +495,14 @@ export default async function SaharaPage({
                         </dd>
                       </div>
                       <div>
-                        <dt className="font-mono uppercase tracking-[0.08em] text-slate">
+                        <dt className="tabular-nums text-slate">
                           {messages.sahara.bestForLabel}
                         </dt>
                         <dd className="mt-0.5 text-ink/85">{place.bestFor}</dd>
                       </div>
                     </dl>
                   </div>
-                  <div className="mt-4 border-t border-sand pt-3 text-[11px] text-petrol">
+                  <div className="mt-4 border-t border-sand pt-3 text-[13px] text-petrol">
                     {messages.sahara.routesLabel}:{" "}
                     <strong className="font-medium">{place.routes}</strong>
                   </div>
@@ -517,7 +517,7 @@ export default async function SaharaPage({
       <section className="overflow-x-clip border-b border-sand bg-ivory py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+            <p className="tabular-nums text-[13px] text-accent">
               {copy.mapSection.eyebrow}
             </p>
             <h2 className="mt-2 type-display-section text-ink">
@@ -536,7 +536,7 @@ export default async function SaharaPage({
       <section className="border-b border-sand bg-linen py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl border-b border-sand pb-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
+            <p className="tabular-nums text-[13px] text-petrol">
               {copy.departuresSection.eyebrow}
             </p>
             <h2 className="mt-2 type-display-section text-ink">
@@ -551,13 +551,13 @@ export default async function SaharaPage({
             {cityCoverage.map(({ city, matching }) => (
               <div
                 key={city.slug}
-                className="flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-5"
+                className="flex flex-col justify-between rounded-2xl border border-sand bg-ivory p-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-serif text-2xl font-normal text-ink">
+                    <span className="inline-flex items-center gap-1.5 font-display text-xl text-ink">
                       <MapPin
-                        className="h-4 w-4 text-terracotta"
+                        className="h-4 w-4 text-accent"
                         strokeWidth={1.75}
                       />
                       {city.name}
@@ -577,10 +577,10 @@ export default async function SaharaPage({
                             href={`/tours/${tour.slug}`}
                             className="block min-h-[44px] py-2.5 group"
                           >
-                            <span className="font-semibold text-ink group-hover:text-terracotta">
+                            <span className="font-semibold text-ink group-hover:text-accent">
                               {tour.title}
                             </span>
-                            <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-slate">
+                            <div className="mt-1 flex items-center gap-2 tabular-nums text-[13px] text-slate">
                               <Clock
                                 className="h-3 w-3 shrink-0 text-petrol"
                                 strokeWidth={1.75}
@@ -605,7 +605,7 @@ export default async function SaharaPage({
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <LocaleLink
                     href={`/destinations/${city.slug}`}
-                    className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-petrol hover:text-terracotta"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-petrol hover:text-accent"
                   >
                     {isPl
                       ? `Wyjazdy z: ${city.name} →`
@@ -627,16 +627,16 @@ export default async function SaharaPage({
       {/* Build Your Trip CTA */}
       <section className="bg-ivory py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 rounded-[4px] bg-petrol-night p-6 text-ivory sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 rounded-2xl bg-petrol-night p-6 text-ivory sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-aqua">
+              <div className="inline-flex items-center gap-2 tabular-nums text-[13px] text-aqua">
                 <Compass
-                  className="h-3.5 w-3.5 shrink-0 text-terracotta"
+                  className="h-3.5 w-3.5 shrink-0 text-accent"
                   strokeWidth={1.75}
                 />
                 <span>{copy.ctaSection.eyebrow}</span>
               </div>
-              <h2 className="mt-2.5 font-serif text-3xl sm:text-4xl font-normal text-ivory text-balance">
+              <h2 className="mt-2.5 font-display text-2xl sm:text-3xl text-ivory text-balance">
                 {copy.ctaSection.title}
               </h2>
               <p className="mt-2.5 text-sm sm:text-base text-ivory/80 leading-relaxed">
@@ -657,7 +657,7 @@ export default async function SaharaPage({
               </LocaleLink>
               <LocaleLink
                 href="/tours"
-                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-aqua/40 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-night"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-aqua/40 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-night"
               >
                 <span>
                   {isPl

@@ -16,7 +16,7 @@ const TONE_CLASSES: Record<BadgeTone, string> = {
   ivory: "bg-ivory text-ink border-sand",
   linen: "bg-linen text-ink border-sand",
   sand: "bg-sand/40 text-ink border-sand",
-  terracotta: "bg-terracotta/12 text-terracotta-hover border-terracotta/30",
+  terracotta: "bg-terracotta/12 text-accent border-terracotta/30",
   mediterranean: "bg-petrol/10 text-petrol border-petrol/25",
   petrol: "bg-petrol text-ivory border-petrol",
   aqua: "bg-aqua/15 text-petrol border-aqua/45",
@@ -38,7 +38,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] leading-snug",
+        "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 tabular-nums text-[13px] font-medium leading-snug",
         TONE_CLASSES[tone],
         className,
       )}

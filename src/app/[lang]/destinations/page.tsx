@@ -100,12 +100,12 @@ export default async function DestinationsPage({
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8 space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-aqua/35 bg-petrol-deep px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-aqua/35 bg-petrol-deep px-3 py-1 tabular-nums text-[13px] text-aqua">
                   <Globe2 className="h-3 w-3" strokeWidth={1.75} />
                   {messages.country.label}: {countryCopy.name} ·{" "}
                   {messages.country.activeBadge}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/70">
+                <span className="tabular-nums text-[13px] text-ivory/70">
                   {isPl ? "6 miast wyjazdu" : "6 Departure Regions"}
                 </span>
               </div>
@@ -154,7 +154,7 @@ export default async function DestinationsPage({
             </div>
 
             <div className="lg:col-span-4 border-t border-aqua/20 pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0 space-y-2">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+              <p className="tabular-nums text-[13px] text-aqua">
                 {messages.country.comingSoon}
               </p>
               <p className="text-xs text-ivory/70 leading-relaxed">
@@ -181,7 +181,7 @@ export default async function DestinationsPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+              <p className="tabular-nums text-[13px] text-accent">
                 {isPl ? "Sieć wyjazdów" : "Departure Network"}
               </p>
               <h2 className="mt-1.5 type-display-section text-ink">

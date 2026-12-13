@@ -53,7 +53,7 @@ export function DestinationsOverviewGrid({
       {/* Flagship Monastir Editorial Spread */}
       <article className="overflow-hidden border-b border-sand pb-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4] lg:col-span-7 overflow-hidden rounded-[2px] bg-linen">
+          <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4] lg:col-span-7 overflow-hidden rounded-lg bg-linen">
             {flagship.dossier.heroImagePath && (
               <Image
                 src={flagship.dossier.heroImagePath}
@@ -76,7 +76,7 @@ export function DestinationsOverviewGrid({
               )}
             </div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-petrol-deep/80 via-petrol-deep/20 to-transparent p-4 sm:p-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+              <span className="tabular-nums text-[13px] text-aqua">
                 {flagship.dossier.coordinates[0].toFixed(2)}°N ·{" "}
                 {flagship.dossier.coordinates[1].toFixed(2)}°E
               </span>
@@ -85,7 +85,7 @@ export function DestinationsOverviewGrid({
 
           <div className="flex flex-col justify-between lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+              <p className="tabular-nums text-[13px] text-accent">
                 01 · {flagship.dossier.region}
               </p>
               <h2 className="type-display-section text-ink">
@@ -98,26 +98,26 @@ export function DestinationsOverviewGrid({
 
             <dl className="grid grid-cols-3 gap-3 border-y border-sand py-4">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                <dt className="tabular-nums text-[13px] text-slate">
                   {isPl ? "Wycieczki" : "Excursions"}
                 </dt>
-                <dd className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-ink">
+                <dd className="mt-1 font-display text-xl sm:text-2xl text-ink">
                   {flagship.tourCount}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                <dt className="tabular-nums text-[13px] text-slate">
                   {isPl ? "Strefy odbioru" : "Pickup Areas"}
                 </dt>
-                <dd className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-ink">
+                <dd className="mt-1 font-display text-xl sm:text-2xl text-ink">
                   {flagship.dossier.pickupZones.length}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                <dt className="tabular-nums text-[13px] text-slate">
                   {messages.pricing.from}
                 </dt>
-                <dd className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-ink">
+                <dd className="mt-1 font-display text-xl sm:text-2xl text-ink">
                   {flagship.lowestStartingPriceEur
                     ? formatPriceEur(flagship.lowestStartingPriceEur, locale)
                     : messages.terminology.priceOnRequest}
@@ -161,7 +161,7 @@ export function DestinationsOverviewGrid({
       <div className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
+            <p className="tabular-nums text-[13px] text-petrol">
               {isPl ? "Pięć kolejnych miast wyjazdu" : "Five More Departure Cities"}
             </p>
             <h2 className="mt-1.5 type-display-section text-ink">
@@ -172,7 +172,7 @@ export function DestinationsOverviewGrid({
           </div>
           <LocaleLink
             href="/build-your-trip"
-            className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-petrol/40 pb-1 text-sm font-semibold text-petrol transition-colors hover:border-terracotta hover:text-terracotta"
+            className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-petrol/40 pb-1 text-sm font-semibold text-petrol transition-colors hover:border-terracotta hover:text-accent"
           >
             <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             <span>
@@ -195,7 +195,7 @@ export function DestinationsOverviewGrid({
                   isActive ? "border-olive" : "border-sand",
                 )}
               >
-                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-linen">
+                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-lg bg-linen">
                   <LocaleLink
                     href={`/destinations/${hub.dossier.slug}`}
                     className="block h-full w-full"
@@ -225,7 +225,7 @@ export function DestinationsOverviewGrid({
                 <div className="flex flex-1 flex-col justify-between pt-4">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-petrol">
+                      <span className="tabular-nums text-[13px] text-petrol">
                         0{idx + 2} · {hub.dossier.region}
                       </span>
                     </div>
@@ -233,7 +233,7 @@ export function DestinationsOverviewGrid({
                       href={`/destinations/${hub.dossier.slug}`}
                       className="mt-1.5 block"
                     >
-                      <h3 className="font-serif text-2xl sm:text-[1.7rem] font-normal text-ink group-hover:text-terracotta transition-colors">
+                      <h3 className="font-display text-xl sm:text-[1.36rem] text-ink group-hover:text-accent transition-colors">
                         {hub.dossier.name}
                       </h3>
                     </LocaleLink>
@@ -244,11 +244,11 @@ export function DestinationsOverviewGrid({
 
                   <div className="mt-5 space-y-3.5 border-t border-sand pt-4">
                     <div className="flex items-center justify-between text-xs text-slate">
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px]">
-                        <MapPin className="h-3.5 w-3.5 text-terracotta" />
+                      <span className="inline-flex items-center gap-1 tabular-nums text-[13px]">
+                        <MapPin className="h-3.5 w-3.5 text-accent" />
                         {formatPickupAreasLabel(hub.dossier.pickupZones.length)}
                       </span>
-                      <span className="font-mono text-xs text-ink">
+                      <span className="tabular-nums text-xs text-ink">
                         {hub.lowestStartingPriceEur
                           ? `${messages.pricing.from} ${formatPriceEur(hub.lowestStartingPriceEur, locale)}`
                           : messages.terminology.priceOnRequest}

@@ -79,19 +79,19 @@ export function SaveButton({
       aria-pressed={saved}
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-[2px] transition-colors cursor-pointer",
+        "inline-flex items-center justify-center gap-1.5 rounded-lg transition-colors cursor-pointer",
         showLabel
           ? "min-h-11 md:min-h-0 px-3.5 py-2 md:px-3 md:py-1.5 text-xs font-semibold"
           : "h-11 w-11 md:h-8 md:w-8",
         variantClasses,
-        saved && "text-terracotta border-terracotta/45",
+        saved && "text-accent border-terracotta/45",
         className,
       )}
     >
       <Heart
         className={cn(
           "h-4 w-4 shrink-0 transition-colors",
-          saved ? "fill-terracotta text-terracotta" : "text-ink",
+          saved ? "fill-terracotta text-accent" : "text-ink",
         )}
         strokeWidth={1.75}
       />

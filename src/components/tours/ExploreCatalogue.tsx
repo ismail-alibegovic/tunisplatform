@@ -1061,8 +1061,8 @@ export function ExploreCatalogue({
     const state = isMobile ? draft : committedFilters;
     const prefix = isMobile ? "mobile-" : "";
     const inputClass = isMobile
-      ? "min-h-[44px] h-11 w-full rounded-[2px] border border-sand bg-ivory px-3 text-base font-medium text-ink focus:border-petrol focus:outline-none"
-      : "h-10 w-full rounded-[2px] border border-sand bg-ivory px-3 text-sm font-medium text-ink focus:border-petrol focus:outline-none";
+      ? "min-h-[44px] h-11 w-full rounded-lg border border-sand bg-ivory px-3 text-base font-medium text-ink focus:border-petrol focus:outline-none"
+      : "h-10 w-full rounded-lg border border-sand bg-ivory px-3 text-sm font-medium text-ink focus:border-petrol focus:outline-none";
 
     return (
       <div className="space-y-4 sm:space-y-5">
@@ -1070,7 +1070,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-country`}
-            className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol"
+            className="mb-1.5 flex items-center gap-1.5 tabular-nums text-[13px] font-medium text-petrol"
           >
             <Globe className="h-3 w-3 shrink-0" strokeWidth={1.75} />
             <span>{messages.country.label}</span>
@@ -1105,7 +1105,7 @@ export function ExploreCatalogue({
               );
             })}
           </select>
-          <p className="mt-1 text-[11px] text-slate">
+          <p className="mt-1 text-[13px] text-slate">
             {messages.country.comingSoon}
           </p>
         </div>
@@ -1114,7 +1114,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}catalogue-q`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.catalogue.searchLabel}
           </label>
@@ -1144,7 +1144,7 @@ export function ExploreCatalogue({
               }}
               className={cn(
                 isMobile ? "min-h-[44px] h-11 text-base" : "h-10 text-sm",
-                "w-full rounded-[2px] border border-sand bg-ivory pl-9 pr-3 text-ink placeholder:text-slate/70 focus:border-petrol focus:outline-none",
+                "w-full rounded-lg border border-sand bg-ivory pl-9 pr-3 text-ink placeholder:text-slate/70 focus:border-petrol focus:outline-none",
               )}
             />
           </div>
@@ -1154,7 +1154,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-city`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.catalogue.departureCityLabel}
           </label>
@@ -1186,7 +1186,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-season`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.catalogue.seasonLabel}
           </label>
@@ -1226,7 +1226,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-date`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.catalogue.dateLabel}
           </label>
@@ -1246,7 +1246,7 @@ export function ExploreCatalogue({
             }}
             className={cn(inputClass, "min-w-0 font-normal")}
           />
-          <p className="mt-1 text-[11px] text-slate">
+          <p className="mt-1 text-[13px] text-slate">
             {isPl
               ? "Sprawdza sezonowość, dni tygodnia oraz wyjątki w kalendarzu."
               : "Checks seasonal operating months, weekdays, and date exceptions."}
@@ -1257,7 +1257,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-category`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.catalogue.categoryLabel}
           </label>
@@ -1289,7 +1289,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-duration`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.catalogue.durationLabel}
           </label>
@@ -1317,7 +1317,7 @@ export function ExploreCatalogue({
 
         {/* Experience Format (Standard vs VIP — never Private) */}
         <div>
-          <span className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate">
+          <span className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate">
             {messages.catalogue.formatLabel}
           </span>
           <div
@@ -1344,7 +1344,7 @@ export function ExploreCatalogue({
                   }
                 }}
                 className={cn(
-                  "rounded-[2px] border font-medium transition-colors cursor-pointer",
+                  "rounded-lg border font-medium transition-colors cursor-pointer",
                   isMobile ? "min-h-[44px] py-2.5 text-sm" : "py-2 text-xs",
                   state.tourType === opt.value
                     ? "border-petrol bg-petrol text-ivory"
@@ -1355,7 +1355,7 @@ export function ExploreCatalogue({
               </button>
             ))}
           </div>
-          <p className="mt-1 text-[11px] text-slate">
+          <p className="mt-1 text-[13px] text-slate">
             {messages.catalogue.allFormats}
           </p>
         </div>
@@ -1364,7 +1364,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-max-price`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.catalogue.maxPriceLabel}
           </label>
@@ -1399,7 +1399,7 @@ export function ExploreCatalogue({
           </select>
 
           {state.maxPrice && (
-            <label className="mt-2 flex min-h-[44px] sm:min-h-0 items-center justify-between gap-2 rounded-[2px] border border-sand bg-ivory px-3 py-2 text-xs cursor-pointer">
+            <label className="mt-2 flex min-h-[44px] sm:min-h-0 items-center justify-between gap-2 rounded-lg border border-sand bg-ivory px-3 py-2 text-xs cursor-pointer">
               <span className="text-ink">
                 {isPl
                   ? `Uwzględnij „${messages.terminology.priceOnRequest}”`
@@ -1431,7 +1431,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-difficulty`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.tourDetail.difficulty}
           </label>
@@ -1462,7 +1462,7 @@ export function ExploreCatalogue({
         <div>
           <label
             htmlFor={`${prefix}filter-language`}
-            className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-slate"
+            className="mb-1.5 block tabular-nums text-[13px] font-medium text-slate"
           >
             {messages.tourDetail.languages}
           </label>
@@ -1493,7 +1493,7 @@ export function ExploreCatalogue({
         </div>
 
         {/* Family-friendly toggle */}
-        <label className="flex min-h-[44px] items-center justify-between gap-3 rounded-[2px] border border-sand bg-ivory px-3.5 py-2.5 text-sm cursor-pointer">
+        <label className="flex min-h-[44px] items-center justify-between gap-3 rounded-lg border border-sand bg-ivory px-3.5 py-2.5 text-sm cursor-pointer">
           <span className="font-medium text-ink">
             {messages.catalogue.familyFriendlyOnly}
           </span>
@@ -1537,14 +1537,14 @@ export function ExploreCatalogue({
         {/* Departure Cities */}
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-petrol">
+            <span className="shrink-0 tabular-nums text-[13px] text-petrol">
               {messages.catalogue.departureCityLabel}:
             </span>
             <button
               type="button"
               onClick={() => handleCityChange("all")}
               className={cn(
-                "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-[2px] border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
+                "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-lg border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
                 city === "all"
                   ? "border-petrol bg-petrol text-ivory"
                   : "border-sand bg-ivory text-ink hover:bg-linen",
@@ -1558,9 +1558,9 @@ export function ExploreCatalogue({
                 type="button"
                 onClick={() => handleCityChange(cityMeta.slug)}
                 className={cn(
-                  "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-[2px] border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
+                  "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-lg border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
                   city === cityMeta.slug
-                    ? "border-terracotta bg-terracotta text-ivory"
+                    ? "border-terracotta bg-terracotta text-petrol-deep"
                     : "border-sand bg-ivory text-ink hover:border-petrol/40",
                 )}
               >
@@ -1573,7 +1573,7 @@ export function ExploreCatalogue({
             <button
               type="button"
               onClick={() => handleCityChange(activeContextCity)}
-              className="inline-flex min-h-[44px] lg:min-h-0 items-center self-start sm:self-auto text-xs font-semibold text-petrol hover:text-terracotta cursor-pointer"
+              className="inline-flex min-h-[44px] lg:min-h-0 items-center self-start sm:self-auto text-xs font-semibold text-petrol hover:text-accent cursor-pointer"
             >
               {isPl
                 ? `Filtruj z: ${activeContextCityName} →`
@@ -1585,8 +1585,8 @@ export function ExploreCatalogue({
         {/* Quick Duration Pills */}
         <div className="flex flex-col gap-2 border-t border-sand/60 pt-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-petrol">
-              <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+            <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-[13px] text-petrol">
+              <Clock className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
               <span>{messages.catalogue.durationLabel}:</span>
             </span>
             {quickDurationPills.map((pill) => (
@@ -1597,7 +1597,7 @@ export function ExploreCatalogue({
                 aria-pressed={duration === pill.value}
                 onClick={() => handleDurationChange(pill.value)}
                 className={cn(
-                  "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-[2px] border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
+                  "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-lg border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
                   duration === pill.value
                     ? "border-petrol bg-petrol text-ivory"
                     : "border-sand bg-ivory text-ink hover:border-petrol/40",
@@ -1612,8 +1612,8 @@ export function ExploreCatalogue({
         {/* Season Filter Strip */}
         <div className="flex flex-col gap-2 border-t border-sand/60 pt-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-petrol">
-              <Sun className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+            <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-[13px] text-petrol">
+              <Sun className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
               <span>{messages.catalogue.seasonLabel}:</span>
             </span>
             {seasonPills.map((pill) => (
@@ -1624,7 +1624,7 @@ export function ExploreCatalogue({
                 aria-pressed={season === pill.value}
                 onClick={() => handleSeasonChange(pill.value)}
                 className={cn(
-                  "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-[2px] border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
+                  "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-lg border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
                   season === pill.value
                     ? "border-olive bg-olive text-ivory"
                     : "border-sand bg-ivory text-ink hover:border-petrol/40",
@@ -1635,7 +1635,7 @@ export function ExploreCatalogue({
             ))}
           </div>
 
-          <span className="font-mono text-[11px] text-slate">
+          <span className="tabular-nums text-[13px] text-slate">
             {isPl
               ? "Przykładowa dostępność sezonowa — do potwierdzenia u organizatora."
               : "Illustrative seasonal availability — subject to operator confirmation."}
@@ -1649,11 +1649,11 @@ export function ExploreCatalogue({
           <div
             role="status"
             data-testid="date-season-contradiction"
-            className="mb-6 rounded-[4px] border border-terracotta/50 bg-terracotta/10 p-4 text-sm text-ink"
+            className="mb-6 rounded-2xl border border-terracotta/50 bg-terracotta/10 p-4 text-sm text-ink"
           >
             <div className="flex items-start gap-3">
               <AlertTriangle
-                className="mt-0.5 h-5 w-5 shrink-0 text-terracotta"
+                className="mt-0.5 h-5 w-5 shrink-0 text-accent"
                 strokeWidth={1.75}
               />
               <div className="min-w-0 flex-1">
@@ -1712,9 +1712,9 @@ export function ExploreCatalogue({
           aria-label={messages.catalogue.filtersTitle}
           className="hidden lg:block lg:col-span-3"
         >
-          <div className="sticky top-24 rounded-[4px] border border-sand bg-linen/75 p-5">
+          <div className="sticky top-24 rounded-2xl border border-sand bg-linen/75 p-5">
             <div className="mb-4 flex items-center justify-between border-b border-sand pb-3">
-              <h2 className="font-serif text-2xl font-normal text-ink">
+              <h2 className="font-display text-xl text-ink">
                 {messages.catalogue.filtersTitle}
               </h2>
               <Badge tone="petrol">{filteredTours.length}</Badge>
@@ -1741,7 +1741,7 @@ export function ExploreCatalogue({
                 <SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} />
                 <span>{messages.catalogue.showFilters}</span>
                 {activePills.length > 0 && (
-                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta px-1.5 font-mono text-[11px] font-semibold text-ivory">
+                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta px-1.5 tabular-nums text-[13px] font-semibold text-petrol-deep">
                     {activePills.length}
                   </span>
                 )}
@@ -1801,7 +1801,7 @@ export function ExploreCatalogue({
                     setSortBy(val);
                     syncUrl({ sort: val });
                   }}
-                  className="min-h-[44px] h-11 lg:min-h-0 lg:h-9 min-w-0 flex-1 max-w-[190px] lg:max-w-none lg:flex-none rounded-[2px] border border-sand bg-ivory px-2.5 lg:px-3 text-base lg:text-xs font-medium text-ink focus:border-petrol focus:outline-none"
+                  className="min-h-[44px] h-11 lg:min-h-0 lg:h-9 min-w-0 flex-1 max-w-[190px] lg:max-w-none lg:flex-none rounded-lg border border-sand bg-ivory px-2.5 lg:px-3 text-base lg:text-xs font-medium text-ink focus:border-petrol focus:outline-none"
                 >
                   <option value="recommended">
                     {messages.catalogue.sortOptions.featured}
@@ -1822,7 +1822,7 @@ export function ExploreCatalogue({
                   aria-label={
                     isPl ? "Widok katalogu" : "Catalogue view mode"
                   }
-                  className="inline-flex shrink-0 rounded-[2px] border border-sand bg-ivory p-0.5"
+                  className="inline-flex shrink-0 rounded-lg border border-sand bg-ivory p-0.5"
                 >
                   <button
                     type="button"
@@ -1834,7 +1834,7 @@ export function ExploreCatalogue({
                       syncUrl({ view: "grid" });
                     }}
                     className={cn(
-                      "inline-flex h-11 w-11 lg:h-7 lg:w-8 items-center justify-center rounded-[2px] transition-colors cursor-pointer",
+                      "inline-flex h-11 w-11 lg:h-7 lg:w-8 items-center justify-center rounded-lg transition-colors cursor-pointer",
                       viewMode === "grid"
                         ? "bg-petrol text-ivory"
                         : "text-slate hover:text-ink",
@@ -1855,7 +1855,7 @@ export function ExploreCatalogue({
                       syncUrl({ view: "list" });
                     }}
                     className={cn(
-                      "inline-flex h-11 w-11 lg:h-7 lg:w-8 items-center justify-center rounded-[2px] transition-colors cursor-pointer",
+                      "inline-flex h-11 w-11 lg:h-7 lg:w-8 items-center justify-center rounded-lg transition-colors cursor-pointer",
                       viewMode === "list"
                         ? "bg-petrol text-ivory"
                         : "text-slate hover:text-ink",
@@ -1879,7 +1879,7 @@ export function ExploreCatalogue({
                   key={pill.key}
                   type="button"
                   onClick={pill.onRemove}
-                  className="inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-sand bg-linen px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium text-ink transition-colors hover:border-terracotta hover:text-terracotta cursor-pointer"
+                  className="inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-sand bg-linen px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium text-ink transition-colors hover:border-terracotta hover:text-accent cursor-pointer"
                 >
                   <span>{pill.label}</span>
                   <X className="h-3.5 w-3.5 lg:h-3 lg:w-3" strokeWidth={2} />
@@ -1889,7 +1889,7 @@ export function ExploreCatalogue({
                 type="button"
                 data-testid="clear-filters-btn"
                 onClick={handleClearAll}
-                className="inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap px-2 text-xs font-semibold text-terracotta hover:underline cursor-pointer"
+                className="inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap px-2 text-xs font-semibold text-accent hover:underline cursor-pointer"
               >
                 {messages.catalogue.clearFilters}
               </button>
@@ -1900,7 +1900,7 @@ export function ExploreCatalogue({
           {maxPrice && hiddenOnRequestCount > 0 && !includeOnRequest && (
             <div
               data-testid="on-request-price-note"
-              className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-sand bg-linen/70 px-3.5 py-2.5 text-xs text-ink"
+              className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-sand bg-linen/70 px-3.5 py-2.5 text-xs text-ink"
             >
               <span className="inline-flex items-center gap-2 text-slate">
                 <Info
@@ -1919,7 +1919,7 @@ export function ExploreCatalogue({
                   setIncludeOnRequest(true);
                   syncUrl({ includeOnRequest: true });
                 }}
-                className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-petrol hover:text-terracotta cursor-pointer"
+                className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-petrol hover:text-accent cursor-pointer"
               >
                 {isPl
                   ? `Pokaż oferty „${messages.terminology.priceOnRequest}”`
@@ -2027,7 +2027,7 @@ export function ExploreCatalogue({
           {date && unavailableOnDate.length > 0 && (
             <section
               data-testid="unavailable-on-date-section"
-              className="mt-10 rounded-[4px] border border-sand bg-linen/70 p-4 sm:p-5"
+              className="mt-10 rounded-2xl border border-sand bg-linen/70 p-4 sm:p-5"
             >
               <button
                 type="button"
@@ -2037,11 +2037,11 @@ export function ExploreCatalogue({
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Calendar
-                    className="h-4 w-4 shrink-0 text-terracotta"
+                    className="h-4 w-4 shrink-0 text-accent"
                     strokeWidth={1.75}
                   />
                   <div>
-                    <h3 className="font-serif text-lg font-normal text-ink">
+                    <h3 className="font-display text-lg text-ink">
                       {isPl
                         ? `Niedostępne ${formatDateLocalized(date, locale)} (${formatToursCount(unavailableOnDate.length, "pl")})`
                         : `Not available on ${date} (${unavailableOnDate.length} excursion${unavailableOnDate.length === 1 ? "" : "s"})`}
@@ -2072,7 +2072,7 @@ export function ExploreCatalogue({
                           <div className="flex flex-wrap items-center gap-2">
                             <LocaleLink
                               href={`/tours/${tour.slug}`}
-                              className="font-serif text-base font-normal text-ink hover:text-terracotta"
+                              className="font-display text-base text-ink hover:text-accent"
                             >
                               {tour.title}
                             </LocaleLink>
@@ -2109,7 +2109,7 @@ export function ExploreCatalogue({
                           )}
                           <LocaleLink
                             href={`/tours/${tour.slug}`}
-                            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 px-2 text-xs font-semibold text-petrol hover:text-terracotta"
+                            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 px-2 text-xs font-semibold text-petrol hover:text-accent"
                           >
                             <span>{messages.tourCard.viewDetails}</span>
                             <ArrowUpRight

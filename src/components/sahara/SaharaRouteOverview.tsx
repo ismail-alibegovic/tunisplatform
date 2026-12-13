@@ -109,7 +109,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
               aria-selected={isSelected}
               onClick={() => handleSelectTour(tour)}
               className={cn(
-                "flex min-h-[44px] w-[72vw] max-w-[260px] shrink-0 snap-start sm:w-auto sm:max-w-none flex-col justify-between rounded-[4px] border p-4 text-left transition-colors cursor-pointer",
+                "flex min-h-[44px] w-[72vw] max-w-[260px] shrink-0 snap-start sm:w-auto sm:max-w-none flex-col justify-between rounded-2xl border p-4 text-left transition-colors cursor-pointer",
                 isSelected
                   ? "border-petrol bg-petrol text-ivory"
                   : "border-sand bg-ivory text-ink hover:border-petrol/40 hover:bg-linen",
@@ -118,19 +118,19 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
               <div>
                 <span
                   className={cn(
-                    "font-mono text-[10px] uppercase tracking-[0.12em]",
-                    isSelected ? "text-aqua" : "text-terracotta-hover",
+                    "tabular-nums text-[13px]",
+                    isSelected ? "text-aqua" : "text-accent",
                   )}
                 >
                   {tour.durationLabel}
                 </span>
-                <p className="mt-1.5 font-serif text-lg font-normal leading-snug">
+                <p className="mt-1.5 font-display text-lg leading-snug">
                   {tour.title}
                 </p>
               </div>
               <p
                 className={cn(
-                  "mt-3 font-mono text-xs",
+                  "mt-3 tabular-nums text-xs",
                   isSelected ? "text-ivory/85" : "text-slate",
                 )}
               >
@@ -145,14 +145,14 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
 
       {/* Synchronized Map & Checkpoint List */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-6 rounded-[4px] border border-sand bg-ivory p-5">
+        <div className="lg:col-span-6 rounded-2xl border border-sand bg-ivory p-5">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-4">
             <div className="min-w-0">
               <Badge tone="terracotta">
                 {formatStopsCount(activeTour.checkpoints.length, locale)} ·{" "}
                 {isPl ? "2 dni" : "2 Days"}
               </Badge>
-              <h3 className="mt-2 font-serif text-2xl font-normal text-ink">
+              <h3 className="mt-2 font-display text-xl text-ink">
                 {activeTour.title}
               </h3>
             </div>
@@ -178,15 +178,15 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                     type="button"
                     onClick={() => setActiveCheckpointId(cp.id)}
                     className={cn(
-                      "flex min-h-[44px] w-full items-start gap-3 py-3 px-2 text-left transition-colors rounded-[2px] cursor-pointer",
+                      "flex min-h-[44px] w-full items-start gap-3 py-3 px-2 text-left transition-colors rounded-lg cursor-pointer",
                       isSelected ? "bg-linen" : "hover:bg-linen/50",
                     )}
                   >
                     <span
                       className={cn(
-                        "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold",
+                        "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full tabular-nums text-[13px] font-semibold",
                         cp.type === "overnight"
-                          ? "bg-terracotta text-ivory"
+                          ? "bg-terracotta text-petrol-deep"
                           : cp.day === 1
                             ? "bg-petrol text-ivory"
                             : "bg-olive text-ivory",
@@ -195,7 +195,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                       {cp.order}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate">
+                      <div className="flex flex-wrap items-center gap-2 tabular-nums text-[13px] text-slate">
                         <span className="font-semibold text-ink">
                           {isPl ? `Dzień ${cp.day}` : `Day ${cp.day}`}
                         </span>
@@ -213,13 +213,13 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                           </>
                         )}
                         {cp.type === "overnight" && (
-                          <span className="inline-flex items-center gap-1 text-terracotta-hover">
+                          <span className="inline-flex items-center gap-1 text-accent">
                             <Moon className="h-3 w-3" strokeWidth={1.75} />
                             {isPl ? "Nocleg" : "Overnight"}
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 font-serif text-base font-normal text-ink">
+                      <p className="mt-0.5 font-display text-base text-ink">
                         {cp.title}
                       </p>
                       <p className="mt-0.5 text-xs text-slate leading-relaxed">
@@ -243,7 +243,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
             </span>
             <LocaleLink
               href={`/build-your-trip?tours=${activeTour.slug}`}
-              className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-petrol hover:text-terracotta"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-petrol hover:text-accent"
             >
               {messages.tourDetail.bookingPanel.addToTripBuilder} →
             </LocaleLink>
@@ -252,7 +252,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
 
         <div
           ref={mapSentinelRef}
-          className="lg:col-span-6 overflow-hidden rounded-[4px] border border-sand bg-linen"
+          className="lg:col-span-6 overflow-hidden rounded-2xl border border-sand bg-linen"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand bg-petrol px-4 py-2.5 text-xs text-ivory">
             <span className="inline-flex items-center gap-1.5 font-medium">
@@ -266,7 +266,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                   : "Schematic Sahara Route (Day 1 & Day 2)"}
               </span>
             </span>
-            <span className="font-mono text-[10px] text-aqua">
+            <span className="tabular-nums text-[13px] text-aqua">
               {isPl
                 ? "Petrol: Dzień 1 · Terakota: Nocleg · Oliwka: Dzień 2"
                 : "Petrol: Day 1 · Terracotta: Overnight · Olive: Day 2"}

@@ -13,7 +13,7 @@ export const plMessages: Messages = {
   brand: {
     tagline: "Wykorzystaj każdy dzień w pełni.",
     workingBrandNote:
-      "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana dla lokalnego organizatora wycieczek w Tunezji — Zohajra.",
+      "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
     demoDisclaimer:
       "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
@@ -843,7 +843,7 @@ export const plMessages: Messages = {
       },
       {
         title: "Przejrzyste wyceny na zapytanie",
-        body: "Indywidualne obozy na Saharze, nietypowe trasy oraz Transfer VIP wycenia bezpośrednio zespół Zohajra jako Cena na zapytanie.",
+        body: "Indywidualne obozy na Saharze, nietypowe trasy oraz Transfer VIP wycenia bezpośrednio lokalny zespół jako Cena na zapytanie.",
       },
     ],
     transferTitle: "Transfer VIP i odbiór z lotniska",

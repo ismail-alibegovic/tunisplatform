@@ -296,8 +296,8 @@ export function SimulatedPayment({
   if (!isHydrated) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="h-12 w-full rounded-[3px] border border-sand bg-linen/60 animate-pulse" />
-        <div className="mt-8 h-80 rounded-[3px] border border-sand bg-linen/50 animate-pulse" />
+        <div className="h-12 w-full rounded-xl border border-sand bg-linen/60 animate-pulse" />
+        <div className="mt-8 h-80 rounded-xl border border-sand bg-linen/50 animate-pulse" />
       </div>
     );
   }
@@ -353,20 +353,20 @@ export function SimulatedPayment({
         </div>
         <div className="flex justify-between gap-2">
           <dt>{messages.booking.voucher.travelDate}</dt>
-          <dd className="font-mono text-ink text-right">
+          <dd className="tabular-nums text-ink text-right">
             {formatDateLocalized(checkoutDraft.date, locale)}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt>{messages.booking.voucher.departureReturn}</dt>
-          <dd className="font-mono text-ink text-right">
+          <dd className="tabular-nums text-ink text-right">
             {departureOption.schedule.departureTime} –{" "}
             {departureOption.schedule.returnTime}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt>{messages.tourDetail.duration}</dt>
-          <dd className="font-mono text-ink text-right">
+          <dd className="tabular-nums text-ink text-right">
             {formatDurationLocalized(
               departureOption.schedule.durationHours,
               departureOption.schedule.durationDays,
@@ -414,7 +414,7 @@ export function SimulatedPayment({
           <>
             <div className="flex justify-between gap-2 text-xs text-slate">
               <span>{isPl ? "Suma częściowa" : "Subtotal"}</span>
-              <span className="font-mono text-ink shrink-0">
+              <span className="tabular-nums text-ink shrink-0">
                 {formatPriceEur(subtotalBeforeDiscount, locale)}
               </span>
             </div>
@@ -426,7 +426,7 @@ export function SimulatedPayment({
                 <Tag className="h-3.5 w-3.5 shrink-0" />
                 {mc.promo.discountLabel} ({pricing.discount.code})
               </span>
-              <span className="font-mono shrink-0">
+              <span className="tabular-nums shrink-0">
                 −{formatPriceEur(pricing.discount.amount, locale)}
               </span>
             </div>
@@ -436,7 +436,7 @@ export function SimulatedPayment({
           <span className="text-slate">
             {messages.booking.voucher.totalValue}
           </span>
-          <span className="font-mono font-semibold text-ink shrink-0">
+          <span className="tabular-nums font-semibold text-ink shrink-0">
             {totalDisplayLabel}
           </span>
         </div>
@@ -446,14 +446,14 @@ export function SimulatedPayment({
           </span>
           <span
             data-testid={withTestIds ? "payment-due-now" : undefined}
-            className="font-mono text-lg font-semibold text-terracotta-hover shrink-0"
+            className="tabular-nums text-lg font-semibold text-accent shrink-0"
           >
             {dueNowDisplayLabel}
           </span>
         </div>
         <div className="flex justify-between gap-2 text-xs text-slate">
           <span>{messages.booking.voucher.remainingBalance}</span>
-          <span className="font-mono text-ink shrink-0">
+          <span className="tabular-nums text-ink shrink-0">
             {formatPriceEur(pricing.deposit.amountRemaining, locale)}
           </span>
         </div>
@@ -470,12 +470,12 @@ export function SimulatedPayment({
             <div className="min-w-0">
               <LocaleLink
                 href="/checkout"
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-aqua hover:text-ivory transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-1.5 tabular-nums text-[13px] text-aqua hover:text-ivory transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 {mp.backToCheckoutBtn}
               </LocaleLink>
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] text-ivory">
+              <h1 className="font-display text-2xl sm:text-3xl lg:text-[2.2rem] leading-[1.08] text-ivory">
                 {mp.title}
               </h1>
             </div>
@@ -517,7 +517,7 @@ export function SimulatedPayment({
           role="region"
           aria-label={mp.title}
           data-testid="demo-payment-notice"
-          className="rounded-[3px] border border-petrol/30 bg-petrol/8 p-4 sm:p-5"
+          className="rounded-xl border border-petrol/30 bg-petrol/8 p-4 sm:p-5"
         >
           <div className="flex items-start gap-3">
             <ShieldCheck
@@ -525,7 +525,7 @@ export function SimulatedPayment({
               strokeWidth={1.75}
             />
             <div className="space-y-0.5 min-w-0">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-petrol">
+              <p className="tabular-nums text-[13px] font-semibold text-petrol">
                 {isPl
                   ? "Wyłącznie symulacja podglądowa · Brak opłat"
                   : "Demo Simulation Only · No Real Charges"}
@@ -538,7 +538,7 @@ export function SimulatedPayment({
         </div>
 
         {/* Collapsible Reservation Summary (Mobile & Tablet < lg) */}
-        <div className="mt-4 lg:hidden rounded-[3px] border border-sand bg-linen">
+        <div className="mt-4 lg:hidden rounded-xl border border-sand bg-linen">
           <button
             type="button"
             data-testid="mobile-payment-summary-toggle"
@@ -560,7 +560,7 @@ export function SimulatedPayment({
               <span className="text-slate" aria-hidden="true">
                 ·
               </span>
-              <span className="font-mono text-sm font-semibold text-terracotta-hover truncate">
+              <span className="tabular-nums text-sm font-semibold text-accent truncate">
                 {dueNowDisplayLabel} {isPl ? "teraz" : "due now"}
               </span>
             </span>
@@ -583,10 +583,10 @@ export function SimulatedPayment({
               className="border-t border-sand px-4 py-4 space-y-4"
             >
               <div className="border-b border-sand/70 pb-2.5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-petrol">
+                <p className="tabular-nums text-[13px] text-petrol">
                   {mc.summaryTitle}
                 </p>
-                <p className="mt-0.5 font-serif text-lg text-ink">
+                <p className="mt-0.5 font-display text-lg text-ink">
                   {tour.title}
                 </p>
               </div>
@@ -597,7 +597,7 @@ export function SimulatedPayment({
 
         {/* Missing Customer Info Warning */}
         {!customer && (
-          <div className="mt-5 rounded-[3px] border border-terracotta/50 bg-terracotta/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="mt-5 rounded-xl border border-terracotta/50 bg-terracotta/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="space-y-1">
               <p className="text-sm font-semibold text-ink">
                 {isPl
@@ -641,8 +641,8 @@ export function SimulatedPayment({
           <div className="lg:col-span-8 space-y-6 min-w-0">
             {/* Mode Selector */}
             {!pricing.isOnRequest && (
-              <div className="rounded-[3px] border border-sand bg-linen/45 p-5 sm:p-6 space-y-4">
-                <h2 className="font-serif text-2xl text-ink">
+              <div className="rounded-xl border border-sand bg-linen/45 p-5 sm:p-6 space-y-4">
+                <h2 className="font-display text-xl text-ink">
                   {messages.booking.voucher.paymentMode}
                 </h2>
                 <div
@@ -656,7 +656,7 @@ export function SimulatedPayment({
                     aria-checked={effectiveMode === "full"}
                     onClick={() => handleModeChange("full")}
                     className={cn(
-                      "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
+                      "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-xl border p-3.5 text-left transition-colors cursor-pointer",
                       effectiveMode === "full"
                         ? "border-petrol bg-ivory ring-1 ring-petrol/20"
                         : "border-sand bg-ivory/65 hover:bg-ivory",
@@ -666,7 +666,7 @@ export function SimulatedPayment({
                       <p className="text-sm font-semibold text-ink">
                         {messages.booking.paymentModes.full}
                       </p>
-                      <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
+                      <p className="mt-0.5 tabular-nums text-xs text-accent font-semibold">
                         {formatPriceEur(pricing.total, locale)}{" "}
                         {isPl ? "teraz" : "now"}
                       </p>
@@ -693,7 +693,7 @@ export function SimulatedPayment({
                       aria-checked={effectiveMode === "deposit"}
                       onClick={() => handleModeChange("deposit")}
                       className={cn(
-                        "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
+                        "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-xl border p-3.5 text-left transition-colors cursor-pointer",
                         effectiveMode === "deposit"
                           ? "border-petrol bg-ivory ring-1 ring-petrol/20"
                           : "border-sand bg-ivory/65 hover:bg-ivory",
@@ -704,7 +704,7 @@ export function SimulatedPayment({
                           {messages.booking.paymentModes.deposit} (
                           {variant.priceRule.depositPercentage}%)
                         </p>
-                        <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
+                        <p className="mt-0.5 tabular-nums text-xs text-accent font-semibold">
                           {formatPriceEur(
                             pricing.total !== null
                               ? Math.round(
@@ -741,7 +741,7 @@ export function SimulatedPayment({
                     aria-checked={effectiveMode === "pay-later"}
                     onClick={() => handleModeChange("pay-later")}
                     className={cn(
-                      "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
+                      "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-xl border p-3.5 text-left transition-colors cursor-pointer",
                       effectiveMode === "pay-later"
                         ? "border-petrol bg-ivory ring-1 ring-petrol/20"
                         : "border-sand bg-ivory/65 hover:bg-ivory",
@@ -751,7 +751,7 @@ export function SimulatedPayment({
                       <p className="text-sm font-semibold text-ink">
                         {messages.booking.paymentModes.payLater}
                       </p>
-                      <p className="mt-0.5 font-mono text-xs text-olive font-semibold">
+                      <p className="mt-0.5 tabular-nums text-xs text-olive font-semibold">
                         {formatPriceEur(0, locale)} {isPl ? "teraz" : "due now"}
                       </p>
                     </div>
@@ -779,15 +779,15 @@ export function SimulatedPayment({
                 ref={declinedBannerRef}
                 role="alert"
                 data-testid="payment-declined-banner"
-                className="rounded-[3px] border border-terracotta bg-terracotta/10 p-5 sm:p-6 space-y-4"
+                className="rounded-xl border border-terracotta bg-terracotta/10 p-5 sm:p-6 space-y-4"
               >
                 <div className="flex items-start gap-3">
                   <AlertTriangle
-                    className="h-5 w-5 text-terracotta-hover shrink-0 mt-0.5"
+                    className="h-5 w-5 text-accent shrink-0 mt-0.5"
                     strokeWidth={1.75}
                   />
                   <div className="space-y-1.5 min-w-0">
-                    <h2 className="font-serif text-xl text-ink">
+                    <h2 className="font-display text-lg text-ink">
                       {isPl
                         ? "Symulacja odrzucenia płatności kartą"
                         : "Simulated Card Payment Declined"}
@@ -826,7 +826,7 @@ export function SimulatedPayment({
 
             {/* Card Display vs Pay Later Panel */}
             {effectiveMode !== "pay-later" && !pricing.isOnRequest ? (
-              <div className="rounded-[3px] border border-sand bg-ivory p-5 sm:p-7 space-y-6">
+              <div className="rounded-xl border border-sand bg-ivory p-5 sm:p-7 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand pb-4">
                   <div className="flex items-start sm:items-center gap-2.5 min-w-0">
                     <CreditCard
@@ -834,7 +834,7 @@ export function SimulatedPayment({
                       strokeWidth={1.75}
                     />
                     <div className="min-w-0">
-                      <h2 className="font-serif text-xl sm:text-2xl text-ink">
+                      <h2 className="font-display text-lg sm:text-xl text-ink">
                         {isPl
                           ? "Karta płatnicza (wizualizacja testowa)"
                           : "Credit / Debit Card (Demo Visual)"}
@@ -842,7 +842,7 @@ export function SimulatedPayment({
                       <p className="text-xs text-slate">{mp.cardHint}</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-olive shrink-0">
+                  <span className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-olive shrink-0">
                     <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                     {isPl
                       ? "Podgląd tylko do odczytu"
@@ -853,10 +853,10 @@ export function SimulatedPayment({
                 {/* Deep Petrol Editorial Test Card Visual */}
                 <div
                   aria-label={mp.cardNumberLabel}
-                  className="rounded-[4px] border border-petrol-deep bg-gradient-to-br from-petrol to-petrol-deep p-5 sm:p-7 text-ivory space-y-5"
+                  className="rounded-2xl border border-petrol-deep bg-gradient-to-br from-petrol to-petrol-deep p-5 sm:p-7 text-ivory space-y-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-aqua">
+                    <span className="tabular-nums text-[13px] sm:text-[13px] text-aqua">
                       {brandConfig.name} ·{" "}
                       {isPl
                         ? "Karta testowa podglądu"
@@ -870,16 +870,16 @@ export function SimulatedPayment({
                     </Badge>
                   </div>
 
-                  <div className="font-mono text-lg sm:text-2xl tracking-[0.14em] sm:tracking-[0.18em] text-ivory whitespace-nowrap">
+                  <div className="tabular-nums text-lg sm:text-2xl sm: text-ivory whitespace-nowrap">
                     •••• &nbsp;•••• &nbsp;•••• &nbsp;4242
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 border-t border-aqua/20 pt-4 text-xs">
                     <div className="col-span-2 sm:col-span-1 min-w-0">
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-aqua/80">
+                      <span className="block tabular-nums text-[13px] text-aqua/80">
                         {mp.cardHolderLabel}
                       </span>
-                      <span className="mt-0.5 block font-mono text-sm text-ivory truncate">
+                      <span className="mt-0.5 block tabular-nums text-sm text-ivory truncate">
                         {customer
                           ? `${customer.firstName} ${customer.lastName}`.toUpperCase()
                           : isPl
@@ -888,18 +888,18 @@ export function SimulatedPayment({
                       </span>
                     </div>
                     <div>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-aqua/80">
+                      <span className="block tabular-nums text-[13px] text-aqua/80">
                         {mp.expiryLabel}
                       </span>
-                      <span className="mt-0.5 block font-mono text-sm text-ivory">
+                      <span className="mt-0.5 block tabular-nums text-sm text-ivory">
                         12/28
                       </span>
                     </div>
                     <div>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-aqua/80">
+                      <span className="block tabular-nums text-[13px] text-aqua/80">
                         {mp.cvcLabel}
                       </span>
-                      <span className="mt-0.5 block font-mono text-sm text-ivory">
+                      <span className="mt-0.5 block tabular-nums text-sm text-ivory">
                         123
                       </span>
                     </div>
@@ -909,7 +909,7 @@ export function SimulatedPayment({
                 {errorMessage && (
                   <p
                     role="alert"
-                    className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-terracotta-hover"
+                    className="flex items-center gap-2 rounded-xl border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-accent"
                   >
                     <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                     {errorMessage}
@@ -918,7 +918,7 @@ export function SimulatedPayment({
 
                 {/* Explicit Simulation Actions */}
                 <div className="space-y-3 border-t border-sand pt-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                  <p className="tabular-nums text-[13px] text-slate">
                     {isPl
                       ? "Wybierz wynik symulacji do przetestowania"
                       : "Choose a Demo Outcome to Test"}
@@ -958,12 +958,12 @@ export function SimulatedPayment({
                 </div>
               </div>
             ) : (
-              <div className="rounded-[3px] border border-sand bg-ivory p-5 sm:p-7 space-y-5">
+              <div className="rounded-xl border border-sand bg-ivory p-5 sm:p-7 space-y-5">
                 <div className="border-b border-sand pb-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-petrol">
+                  <span className="tabular-nums text-[13px] text-petrol">
                     {messages.booking.paymentModes.payLater}
                   </span>
-                  <h2 className="mt-1 font-serif text-2xl text-ink">
+                  <h2 className="mt-1 font-display text-xl text-ink">
                     {isPl
                       ? "Rezerwacja z płatnością później (podgląd)"
                       : "Demo Pay-Later Reservation"}
@@ -978,7 +978,7 @@ export function SimulatedPayment({
                 {errorMessage && (
                   <p
                     role="alert"
-                    className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-terracotta-hover"
+                    className="flex items-center gap-2 rounded-xl border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-accent"
                   >
                     <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                     {errorMessage}
@@ -1006,12 +1006,12 @@ export function SimulatedPayment({
 
           {/* Right: Reservation & Payment Summary (Desktop lg+) */}
           <aside className="hidden lg:block lg:col-span-4">
-            <div className="lg:sticky lg:top-24 rounded-[3px] border border-sand bg-linen/70 overflow-hidden">
+            <div className="lg:sticky lg:top-24 rounded-xl border border-sand bg-linen/70 overflow-hidden">
               <div className="bg-petrol px-5 py-4 text-ivory">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                <p className="tabular-nums text-[13px] text-aqua">
                   {mc.summaryTitle}
                 </p>
-                <h2 className="mt-1 font-serif text-xl text-ivory">
+                <h2 className="mt-1 font-display text-lg text-ivory">
                   {tour.title}
                 </h2>
               </div>
@@ -1030,12 +1030,12 @@ export function SimulatedPayment({
       >
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate truncate">
+            <p className="tabular-nums text-[13px] text-slate truncate">
               {effectiveMode === "pay-later" || pricing.isOnRequest
                 ? messages.booking.paymentStatuses.payOnArrival
                 : messages.booking.voucher.simulatedAmount}
             </p>
-            <p className="font-serif text-lg font-semibold text-ink leading-tight truncate">
+            <p className="font-display text-lg text-ink leading-tight truncate">
               {dueNowDisplayLabel}
             </p>
           </div>

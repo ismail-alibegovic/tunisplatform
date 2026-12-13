@@ -75,12 +75,12 @@ export default async function CollectionsPage({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div className="max-w-3xl space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center rounded-[2px] border border-aqua/35 bg-petrol-deep px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                <span className="inline-flex items-center rounded-lg border border-aqua/35 bg-petrol-deep px-3 py-1 tabular-nums text-[13px] text-aqua">
                   {isPl
                     ? `${collections.length} wyselekcjonowanych kolekcji`
                     : `${collections.length} Curated Collections`}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/70">
+                <span className="tabular-nums text-[13px] text-ivory/70">
                   {isPl
                     ? "Przewodniki tematyczne i pakiety kilkudniowe"
                     : "Editorial Guides & Compatible Packages"}

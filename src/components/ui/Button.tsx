@@ -14,7 +14,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-terracotta text-ivory border border-terracotta hover:bg-terracotta-hover hover:border-terracotta-hover",
+    "bg-terracotta text-petrol-deep border border-terracotta hover:bg-terracotta-hover hover:border-terracotta-hover",
   secondary:
     "bg-ink text-ivory border border-ink hover:bg-ink/90",
   mediterranean:
@@ -26,13 +26,13 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   ghost:
     "bg-transparent text-ink border border-transparent hover:bg-linen",
   editorial:
-    "min-h-11 md:min-h-0 bg-transparent text-ink border-b border-ink/40 hover:border-terracotta hover:text-terracotta px-0 py-2.5 md:py-1 rounded-none",
+    "min-h-11 md:min-h-0 bg-transparent text-ink border-b border-ink/40 hover:border-terracotta hover:text-accent px-0 py-2.5 md:py-1 rounded-none",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-11 md:min-h-0 px-3.5 py-2.5 md:py-2 text-xs font-semibold tracking-[0.04em]",
-  md: "min-h-11 md:min-h-0 px-5 py-2.5 text-sm font-semibold tracking-[0.02em]",
-  lg: "min-h-12 px-6 py-3.5 text-sm font-semibold tracking-[0.03em]",
+  sm: "min-h-11 md:min-h-0 px-3.5 py-2.5 md:py-2 text-sm",
+  md: "min-h-11 md:min-h-0 px-5 py-2.5 text-[15px]",
+  lg: "min-h-12 px-6 py-3.5 text-base",
 };
 
 export function buttonVariants({
@@ -45,7 +45,7 @@ export function buttonVariants({
   className?: string;
 } = {}): string {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-[2px] transition-colors duration-150 cursor-pointer select-none disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-150 cursor-pointer select-none disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
     variant !== "editorial" && SIZE_CLASSES[size],
     VARIANT_CLASSES[variant],
     className,

@@ -120,7 +120,7 @@ export function BottomSheet({
           isFullscreen
             ? "h-[100dvh] max-h-[100dvh] rounded-none border-0 pt-safe"
             : cn(
-                "max-h-[92dvh] rounded-t-[10px] border-t border-x sm:max-h-[88dvh] sm:rounded-[3px] sm:border",
+                "max-h-[92dvh] rounded-t-3xl border-t border-x sm:max-h-[88dvh] sm:rounded-xl sm:border",
                 SIZE_CLASSES[size],
               ),
           className,
@@ -139,7 +139,7 @@ export function BottomSheet({
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="font-serif text-lg sm:text-xl font-normal leading-snug text-ink"
+              className="font-display text-lg sm:text-lg leading-snug text-ink"
             >
               {title}
             </h2>
@@ -157,7 +157,7 @@ export function BottomSheet({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-[2px] border border-sand bg-linen/70 text-ink transition-colors hover:bg-linen cursor-pointer"
+            className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-sand bg-linen/70 text-ink transition-colors hover:bg-linen cursor-pointer"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>

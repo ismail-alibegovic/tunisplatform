@@ -420,7 +420,7 @@ export default function LeafletRouteCanvas({
 
   return (
     <div
-      className={`relative isolate w-full ${heightClassName} rounded-[2px] border border-sand overflow-hidden [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-control-zoom_a]:!text-base lg:[&_.leaflet-control-zoom_a]:!h-[30px] lg:[&_.leaflet-control-zoom_a]:!w-[30px] lg:[&_.leaflet-control-zoom_a]:!leading-[30px]`}
+      className={`relative isolate w-full ${heightClassName} rounded-lg border border-sand overflow-hidden [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-control-zoom_a]:!text-base lg:[&_.leaflet-control-zoom_a]:!h-[30px] lg:[&_.leaflet-control-zoom_a]:!w-[30px] lg:[&_.leaflet-control-zoom_a]:!leading-[30px]`}
     >
       <div
         ref={containerRef}
@@ -438,10 +438,10 @@ export default function LeafletRouteCanvas({
               type="button"
               data-testid="map-unlock-touch-btn"
               onClick={() => setIsTouchUnlocked(true)}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs cursor-pointer"
             >
               <Hand
-                className="h-3.5 w-3.5 text-terracotta shrink-0"
+                className="h-3.5 w-3.5 text-accent shrink-0"
                 strokeWidth={1.75}
               />
               <span>
@@ -453,7 +453,7 @@ export default function LeafletRouteCanvas({
               type="button"
               data-testid="map-lock-touch-btn"
               onClick={() => setIsTouchUnlocked(false)}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-petrol bg-petrol px-3 py-2 text-xs font-semibold text-ivory shadow-sm cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-petrol bg-petrol px-3 py-2 text-xs font-semibold text-ivory shadow-sm cursor-pointer"
             >
               <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
               <span>{isPl ? "Zablokuj mapę" : "Lock map"}</span>

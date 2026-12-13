@@ -269,7 +269,7 @@ export default function DestinationMapInner({
     <div
       ref={wrapperRef}
       onTouchStart={handleTouchStart}
-      className={`relative w-full overflow-hidden rounded-[2px] border border-sand ${heightClassName}`}
+      className={`relative w-full overflow-hidden rounded-lg border border-sand ${heightClassName}`}
     >
       <div
         ref={containerRef}
@@ -290,9 +290,9 @@ export default function DestinationMapInner({
           <button
             type="button"
             onClick={() => setIsInteractive(true)}
-            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
           >
-            <Hand className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
+            <Hand className="h-4 w-4 text-accent" strokeWidth={1.75} />
             <span>{isPl ? "Dotknij, aby przeglądać mapę" : "Tap to explore map"}</span>
           </button>
         </div>
@@ -303,7 +303,7 @@ export default function DestinationMapInner({
           <button
             type="button"
             onClick={() => setIsInteractive(false)}
-            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
           >
             <Lock className="h-3.5 w-3.5 text-petrol" strokeWidth={1.75} />
             <span>{isPl ? "Zablokuj przewijanie" : "Lock scroll"}</span>

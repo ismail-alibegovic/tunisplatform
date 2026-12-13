@@ -868,7 +868,7 @@ export const enMessages: Messages = {
   brand: {
     tagline: "Make more of every day.",
     workingBrandNote:
-      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared for local Tunisia excursion operator Zohajr.",
+      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
     demoDisclaimer:
       "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
@@ -1692,7 +1692,7 @@ export const enMessages: Messages = {
       },
       {
         title: "Transparent On-Request Quotes",
-        body: "Custom Sahara camps, multi-stop routes, and VIP transfers are quoted clearly as Price on request by Zohajr's local team.",
+        body: "Custom Sahara camps, multi-stop routes, and VIP transfers are quoted clearly as Price on request by the local team.",
       },
     ],
     transferTitle: "VIP Transfers & Airport Pickups",

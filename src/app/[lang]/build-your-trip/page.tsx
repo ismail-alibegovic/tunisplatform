@@ -66,7 +66,7 @@ export default async function BuildYourTripPage({
                   : "Schedule check (dates, seasons & weekdays)"}
               </Badge>
             </div>
-            <h1 className="font-serif text-3xl sm:text-5xl leading-[1.06] text-ivory">
+            <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
               {messages.tripBuilder.title}
             </h1>
             <p className="text-base sm:text-lg text-ivory/80 leading-relaxed max-w-[62ch]">
@@ -80,7 +80,7 @@ export default async function BuildYourTripPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Suspense
             fallback={
-              <div className="rounded-[3px] border border-sand bg-linen/60 p-8 text-center font-mono text-xs uppercase tracking-[0.1em] text-slate">
+              <div className="rounded-xl border border-sand bg-linen/60 p-8 text-center tabular-nums text-xs text-slate">
                 {messages.common.loading}
               </div>
             }

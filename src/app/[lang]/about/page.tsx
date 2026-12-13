@@ -143,7 +143,7 @@ export default async function AboutPage({
                   {aboutEd.regionBadge ?? "Monastir & Sahel Roots"}
                 </Badge>
               </div>
-              <h1 className="font-serif text-[clamp(2rem,5.5vw,3.4rem)] leading-[1.06] text-ivory">
+              <h1 className="font-display text-[clamp(2rem,5.5vw,3.4rem)] leading-[1.06] text-ivory">
                 {aboutEd.heroTitle ??
                   "Grounded in the Tunisian Sahel. Built for Clear Discovery."}
               </h1>
@@ -162,7 +162,7 @@ export default async function AboutPage({
               </p>
 
               {/* Concise Preview Notice */}
-              <div className="rounded-[3px] border border-aqua/25 bg-petrol-deep/70 p-4 text-sm sm:text-xs text-ivory/85 leading-relaxed">
+              <div className="rounded-xl border border-aqua/25 bg-petrol-deep/70 p-4 text-sm sm:text-xs text-ivory/85 leading-relaxed">
                 <div className="flex items-start gap-2.5">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-aqua" />
                   <div className="space-y-1">
@@ -178,7 +178,7 @@ export default async function AboutPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[3px] border border-aqua/25 bg-petrol-deep">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-aqua/25 bg-petrol-deep">
                 <Image
                   src="/images/hero/hero-monastir-ribat.webp"
                   alt={heroAlt}
@@ -198,10 +198,10 @@ export default async function AboutPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <EditorialReveal className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta-hover">
+              <p className="tabular-nums text-[13px] text-accent">
                 {aboutEd.storySection?.eyebrow ?? messages.about.storyEyebrow}
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl leading-[1.12] text-ink">
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl leading-[1.12] text-ink">
                 {aboutEd.storySection?.title ?? messages.about.storyTitle}
               </h2>
             </div>
@@ -238,11 +238,11 @@ export default async function AboutPage({
       <section className="border-y border-sand bg-linen/50 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
+            <p className="tabular-nums text-[13px] text-petrol">
               {aboutEd.howItWorksSection?.eyebrow ??
                 messages.home.howItWorks.eyebrow}
             </p>
-            <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-ink">
+            <h2 className="mt-1 font-display text-2xl sm:text-3xl text-ink">
               {aboutEd.howItWorksSection?.title ??
                 messages.about.principlesTitle}
             </h2>
@@ -257,12 +257,12 @@ export default async function AboutPage({
                   className="border-t border-sand pt-5 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-petrol">
+                    <span className="tabular-nums text-xs text-petrol">
                       0{idx + 1}
                     </span>
-                    <Icon className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
+                    <Icon className="h-4 w-4 text-accent" strokeWidth={1.75} />
                   </div>
-                  <h3 className="font-serif text-2xl text-ink">{item.title}</h3>
+                  <h3 className="font-display text-xl text-ink">{item.title}</h3>
                   <p className="text-sm sm:text-base text-ink/80 leading-relaxed">
                     {item.body}
                   </p>
@@ -278,10 +278,10 @@ export default async function AboutPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between mb-8">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta-hover">
+              <p className="tabular-nums text-[13px] text-accent">
                 {aboutEd.citiesSection?.eyebrow ?? messages.nav.departureCities}
               </p>
-              <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-ink">
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl text-ink">
                 {aboutEd.citiesSection?.title ?? messages.about.hubsTitle}
               </h2>
             </div>
@@ -305,10 +305,10 @@ export default async function AboutPage({
               <LocaleLink
                 key={city.slug}
                 href={`/destinations/${city.slug}`}
-                className="group rounded-[3px] border border-sand bg-linen/35 p-5 transition-colors hover:border-petrol hover:bg-linen/70"
+                className="group rounded-xl border border-sand bg-linen/35 p-5 transition-colors hover:border-petrol hover:bg-linen/70"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-petrol">
+                  <span className="tabular-nums text-[13px] text-petrol">
                     {city.regionLabel}
                   </span>
                   {city.isPrimary && (
@@ -318,7 +318,7 @@ export default async function AboutPage({
                     </Badge>
                   )}
                 </div>
-                <h3 className="mt-2 font-serif text-2xl text-ink group-hover:text-terracotta-hover">
+                <h3 className="mt-2 font-display text-xl text-ink group-hover:text-accent">
                   {city.name}
                 </h3>
                 <p className="mt-1.5 text-sm sm:text-xs text-slate leading-relaxed">
@@ -329,16 +329,16 @@ export default async function AboutPage({
           </div>
 
           {/* Deep Petrol Closing Band */}
-          <div className="mt-12 rounded-[3px] border border-petrol-deep bg-petrol p-6 sm:p-10 text-ivory flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="mt-12 rounded-xl border border-petrol-deep bg-petrol p-6 sm:p-10 text-ivory flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl space-y-2">
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-aqua">
+              <div className="inline-flex items-center gap-2 tabular-nums text-xs text-aqua">
                 <Anchor className="h-4 w-4" />
                 <span>
                   {aboutEd.ctaSection?.eyebrow ??
                     messages.home.finalCta.eyebrow}
                 </span>
               </div>
-              <h2 className="font-serif text-2xl sm:text-4xl leading-tight text-ivory">
+              <h2 className="font-display text-xl sm:text-3xl leading-tight text-ivory">
                 {aboutEd.ctaSection?.title ??
                   "Explore Excursions or Build a Custom Itinerary"}
               </h2>
@@ -357,7 +357,7 @@ export default async function AboutPage({
               </LocaleLink>
               <LocaleLink
                 href="/contact"
-                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-[2px] border border-aqua/40 px-5 py-3 text-sm font-semibold text-ivory hover:bg-petrol-deep"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-lg border border-aqua/40 px-5 py-3 text-sm font-semibold text-ivory hover:bg-petrol-deep"
               >
                 {aboutEd.ctaSection?.secondaryLabel ??
                   messages.nav.contact}

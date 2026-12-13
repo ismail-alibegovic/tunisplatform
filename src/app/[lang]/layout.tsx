@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cormorant_Garamond,
-  Instrument_Serif,
-  JetBrains_Mono,
-  Manrope,
-} from "next/font/google";
+import { Instrument_Serif, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
@@ -23,28 +18,14 @@ import "../globals.css";
 const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const cormorantGaramond = Cormorant_Garamond({
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
   subsets: ["latin", "latin-ext"],
-  variable: "--font-cormorant",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
 const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   variable: "--font-manrope",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -120,14 +101,14 @@ export default async function LocaleRootLayout({
   return (
     <html
       lang={lang}
-      className={`${instrumentSerif.variable} ${cormorantGaramond.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${instrumentSerif.variable} ${manrope.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-ink font-sans antialiased">
         <LocaleProvider locale={lang}>
           <TravelPreferencesProvider>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:border focus:border-sand focus:bg-ivory focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border focus:border-sand focus:bg-ivory focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
             >
               {messages.meta.skipToContent}
             </a>

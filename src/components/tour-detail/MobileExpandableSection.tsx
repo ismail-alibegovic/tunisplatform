@@ -61,10 +61,10 @@ export function MobileExpandableSection({
           className="group flex min-h-[60px] w-full items-center justify-between gap-4 py-4 sm:py-5 text-left cursor-pointer transition-colors"
         >
           <div className="min-w-0">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
+            <p className="tabular-nums text-[13px] font-medium text-petrol">
               {eyebrow}
             </p>
-            <h2 className="mt-1 font-serif text-[1.4rem] sm:text-[1.65rem] font-normal text-ink leading-snug break-words group-hover:text-terracotta transition-colors">
+            <h2 className="mt-1 font-display text-[1.12rem] sm:text-[1.32rem] text-ink leading-snug break-words group-hover:text-accent transition-colors">
               {title}
             </h2>
             {!isOpen && summary && (
@@ -75,7 +75,7 @@ export function MobileExpandableSection({
           </div>
           <span
             className={cn(
-              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border transition-colors",
+              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors",
               isOpen
                 ? "border-petrol bg-petrol text-ivory"
                 : "border-sand bg-limestone/70 text-ink group-hover:border-petrol/40",
@@ -117,10 +117,10 @@ export function MobileExpandableSection({
           className="flex min-h-[56px] w-full items-center justify-between gap-3 py-2.5 text-left cursor-pointer"
         >
           <div className="min-w-0">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
+            <p className="tabular-nums text-[13px] font-medium text-petrol">
               {eyebrow}
             </p>
-            <h2 className="mt-0.5 font-serif text-[1.4rem] font-normal text-ink leading-snug break-words">
+            <h2 className="mt-0.5 font-display text-[1.12rem] text-ink leading-snug break-words">
               {title}
             </h2>
             {!isOpen && summary && (
@@ -129,7 +129,7 @@ export function MobileExpandableSection({
           </div>
           <span
             className={cn(
-              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border transition-colors",
+              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-colors",
               isOpen
                 ? "border-petrol bg-petrol text-ivory"
                 : "border-sand bg-limestone/70 text-ink",
@@ -149,10 +149,10 @@ export function MobileExpandableSection({
       {/* Desktop (>=768px) editorial header */}
       <div className="hidden md:flex flex-wrap items-end justify-between gap-3 border-b border-sand pb-3.5">
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
+          <p className="tabular-nums text-[13px] font-medium text-petrol">
             {eyebrow}
           </p>
-          <h2 className="mt-1 font-serif text-[1.85rem] font-normal text-ink leading-tight">
+          <h2 className="mt-1 font-display text-[1.48rem] text-ink leading-tight">
             {title}
           </h2>
         </div>

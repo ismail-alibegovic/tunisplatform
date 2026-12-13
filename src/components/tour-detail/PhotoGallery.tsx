@@ -211,7 +211,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
           <div
             aria-live="polite"
             data-testid="gallery-mobile-counter"
-            className="pointer-events-none absolute bottom-3 right-3 rounded-[2px] border border-ivory/25 bg-petrol-deep/85 px-2.5 py-1 font-mono text-xs font-medium tracking-[0.08em] text-ivory"
+            className="pointer-events-none absolute bottom-3 right-3 rounded-lg border border-ivory/25 bg-petrol-deep/85 px-2.5 py-1 tabular-nums text-xs font-medium text-ivory"
           >
             {carouselIndex + 1} / {totalCount}
           </div>
@@ -226,9 +226,9 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 ? `Zobacz wszystkie zdjęcia (${totalCount}) na pełnym ekranie`
                 : `View all ${totalCount} photos in fullscreen`
             }
-            className="absolute bottom-2.5 left-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-ivory/35 bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-xs cursor-pointer"
+            className="absolute bottom-2.5 left-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-ivory/35 bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-xs cursor-pointer"
           >
-            <Expand className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+            <Expand className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
             <span>{isPl ? "Pełny ekran" : "Fullscreen"}</span>
           </button>
         </div>
@@ -278,7 +278,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
           {/* Primary panoramic cover */}
           <div
             className={cn(
-              "relative overflow-hidden rounded-[2px] bg-limestone",
+              "relative overflow-hidden rounded-lg bg-limestone",
               supportingImages.length > 0
                 ? "md:col-span-7 lg:col-span-7"
                 : "md:col-span-12",
@@ -304,8 +304,8 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
               <span className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-petrol-deep/55 to-transparent" />
-              <span className="pointer-events-none absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-[2px] border border-ivory/25 bg-ivory/95 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink">
-                <Expand className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+              <span className="pointer-events-none absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-lg border border-ivory/25 bg-ivory/95 px-3 py-1.5 tabular-nums text-[13px] font-medium text-ink">
+                <Expand className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
                 <span>{isPl ? "Powiększ zdjęcie" : "View full frame"}</span>
               </span>
             </button>
@@ -325,7 +325,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                   <div
                     key={img.id}
                     className={cn(
-                      "relative overflow-hidden rounded-[2px] bg-limestone",
+                      "relative overflow-hidden rounded-lg bg-limestone",
                       spanFullCol && "col-span-2",
                     )}
                   >
@@ -356,7 +356,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                       {isLastVisible && totalCount > 5 && (
-                        <span className="absolute inset-0 flex items-center justify-center bg-petrol-deep/65 font-mono text-xs font-medium tracking-[0.1em] text-ivory uppercase">
+                        <span className="absolute inset-0 flex items-center justify-center bg-petrol-deep/65 tabular-nums text-xs font-medium text-ivory">
                           +{totalCount - 5} {isPl ? "więcej" : "more"}
                         </span>
                       )}
@@ -377,9 +377,9 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
             type="button"
             onClick={() => openAt(0)}
             data-testid={isMdUp ? "gallery-view-all-btn" : undefined}
-            className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol transition-colors hover:text-terracotta cursor-pointer"
+            className="inline-flex items-center gap-2 tabular-nums text-[13px] font-medium text-petrol transition-colors hover:text-accent cursor-pointer"
           >
-            <Camera className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+            <Camera className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
             <span>
               {td.viewAllPhotos} ({totalCount})
             </span>
@@ -444,11 +444,11 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
             <div className="flex items-center gap-3 min-w-0">
               <span
                 data-testid="lightbox-counter"
-                className="shrink-0 rounded-[2px] border border-aqua/30 bg-petrol px-2.5 py-1 font-mono text-xs tracking-[0.08em] text-ivory"
+                className="shrink-0 rounded-lg border border-aqua/30 bg-petrol px-2.5 py-1 tabular-nums text-xs text-ivory"
               >
                 {activeIndex + 1} / {totalCount}
               </span>
-              <span className="truncate font-serif text-base sm:text-lg text-ivory/95">
+              <span className="truncate font-display text-base sm:text-lg text-ivory/95">
                 {tourTitle}
               </span>
             </div>
@@ -458,7 +458,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
               onClick={closeLightbox}
               data-testid="lightbox-close-btn"
               aria-label={td.closeLightbox}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-aqua/30 bg-petrol text-ivory transition-colors hover:bg-terracotta hover:border-terracotta cursor-pointer"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-aqua/30 bg-petrol text-ivory transition-colors hover:bg-terracotta hover:border-terracotta cursor-pointer"
             >
               <X className="h-5 w-5" strokeWidth={1.75} />
             </button>
@@ -475,7 +475,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 onClick={showPrevious}
                 data-testid="lightbox-prev-btn"
                 aria-label={td.previousPhoto}
-                className="absolute left-2 sm:left-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-aqua/30 bg-petrol-deep/90 text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
+                className="absolute left-2 sm:left-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-aqua/30 bg-petrol-deep/90 text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
               </button>
@@ -497,7 +497,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 onClick={showNext}
                 data-testid="lightbox-next-btn"
                 aria-label={td.nextPhoto}
-                className="absolute right-2 sm:right-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-aqua/30 bg-petrol-deep/90 text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
+                className="absolute right-2 sm:right-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-aqua/30 bg-petrol-deep/90 text-ivory transition-colors hover:bg-ivory hover:text-ink cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
               </button>
@@ -515,7 +515,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                   {currentImage.caption || currentImage.alt}
                 </p>
                 {currentImage.credit && (
-                  <p className="font-mono text-[11px] text-aqua/85 shrink-0">
+                  <p className="tabular-nums text-[13px] text-aqua/85 shrink-0">
                     {isPl ? "Zdjęcie:" : "Photo:"} {currentImage.credit}
                     {currentImage.license ? ` (${currentImage.license})` : ""}
                   </p>
@@ -533,7 +533,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                         isPl ? `Wybierz zdjęcie ${idx + 1}` : `Select photo ${idx + 1}`
                       }
                       className={cn(
-                        "relative h-11 w-16 shrink-0 overflow-hidden rounded-[2px] border transition-opacity cursor-pointer",
+                        "relative h-11 w-16 shrink-0 overflow-hidden rounded-lg border transition-opacity cursor-pointer",
                         idx === activeIndex
                           ? "border-terracotta opacity-100 ring-1 ring-terracotta"
                           : "border-aqua/30 opacity-60 hover:opacity-90",

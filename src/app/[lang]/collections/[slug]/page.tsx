@@ -115,7 +115,7 @@ export default async function CollectionDetailPage({
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <nav
             aria-label={isPl ? "Nawigacja okruszkowa" : "Breadcrumb"}
-            className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ivory/70"
+            className="flex flex-wrap items-center gap-2 tabular-nums text-[13px] text-ivory/70"
           >
             <LocaleLink href="/" className="hover:text-aqua">
               {isPl ? "Strona główna" : "Home"}
@@ -135,7 +135,7 @@ export default async function CollectionDetailPage({
                   tone={isPackage ? "terracotta" : "aqua"}
                   className={
                     isPackage
-                      ? "bg-terracotta text-ivory border-none"
+                      ? "bg-terracotta text-petrol-deep border-none"
                       : "bg-aqua/15 text-aqua border-aqua/35"
                   }
                 >
@@ -206,12 +206,12 @@ export default async function CollectionDetailPage({
               {/* Seasonal Editorial Context & Filtered /tours?season= Links */}
               {hasSeasonFocus && (
                 <div
-                  className="rounded-[2px] border border-aqua/25 bg-petrol-deep/75 p-4 space-y-3 text-xs text-ivory/85 leading-relaxed"
+                  className="rounded-lg border border-aqua/25 bg-petrol-deep/75 p-4 space-y-3 text-xs text-ivory/85 leading-relaxed"
                   data-testid="collection-seasonal-context"
                 >
                   <div className="flex items-start gap-2.5">
                     <Sun
-                      className="mt-0.5 h-4 w-4 shrink-0 text-terracotta"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                       strokeWidth={1.75}
                     />
                     <div className="space-y-1">
@@ -230,14 +230,14 @@ export default async function CollectionDetailPage({
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-aqua">
+                    <span className="tabular-nums text-[13px] text-aqua">
                       {isPl ? "Filtruj pełny katalog:" : "Filter full catalogue:"}
                     </span>
                     {seasonFocus.map((seasonKey) => (
                       <LocaleLink
                         key={seasonKey}
                         href={`/tours?season=${seasonKey}`}
-                        className="inline-flex min-h-[36px] items-center gap-1 rounded-[2px] border border-aqua/35 bg-petrol px-3 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-aqua/35 bg-petrol px-3 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
                       >
                         <span>
                           {isPl
@@ -253,7 +253,7 @@ export default async function CollectionDetailPage({
 
               {/* Explicit Editorial vs Package Distinction Callout */}
               <div
-                className="rounded-[2px] border border-aqua/25 bg-petrol-deep/75 p-4 text-xs text-ivory/85 leading-relaxed"
+                className="rounded-lg border border-aqua/25 bg-petrol-deep/75 p-4 text-xs text-ivory/85 leading-relaxed"
                 data-testid="collection-kind-callout"
               >
                 <div className="flex items-start gap-2.5">
@@ -326,7 +326,7 @@ export default async function CollectionDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[2px] bg-petrol-deep">
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-lg bg-petrol-deep">
                 {baseHeroAsset && (
                   <Image
                     src={baseHeroAsset.path}
@@ -345,7 +345,7 @@ export default async function CollectionDetailPage({
                   </strong>{" "}
                   {collection.idealFor}
                 </span>
-                <span className="font-mono text-[11px] text-aqua">
+                <span className="tabular-nums text-[13px] text-aqua">
                   {isPl
                     ? `${resolvedItems.length} ${pluralizePl(resolvedItems.length, "wyselekcjonowana wycieczka", "wyselekcjonowane wycieczki", "wyselekcjonowanych wycieczek")}`
                     : `${resolvedItems.length} curated excursions`}
@@ -379,7 +379,7 @@ export default async function CollectionDetailPage({
             </h2>
             <LocaleLink
               href="/collections"
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-petrol hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-petrol hover:text-accent"
             >
               {isPl
                 ? `Zobacz wszystkie ${collections.length} kolekcji →`
@@ -391,7 +391,7 @@ export default async function CollectionDetailPage({
               <LocaleLink
                 key={rel.id}
                 href={`/collections/${rel.slug}`}
-                className="group flex flex-col justify-between rounded-[2px] border border-sand bg-ivory p-6 transition-colors hover:border-petrol/50"
+                className="group flex flex-col justify-between rounded-lg border border-sand bg-ivory p-6 transition-colors hover:border-petrol/50"
               >
                 <div>
                   <Badge
@@ -413,14 +413,14 @@ export default async function CollectionDetailPage({
                           ? "Przewodnik tematyczny"
                           : "Editorial Guide"}
                   </Badge>
-                  <h3 className="mt-3 font-serif text-2xl font-normal text-ink group-hover:text-terracotta transition-colors">
+                  <h3 className="mt-3 font-display text-xl text-ink group-hover:text-accent transition-colors">
                     {rel.title}
                   </h3>
                   <p className="mt-1.5 text-sm text-slate line-clamp-2 leading-relaxed">
                     {rel.subtitle}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-petrol">
+                <span className="mt-4 inline-flex items-center gap-1.5 tabular-nums text-[13px] text-petrol">
                   {messages.collections.viewCollectionCta}{" "}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>

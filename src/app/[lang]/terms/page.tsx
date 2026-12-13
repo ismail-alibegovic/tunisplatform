@@ -120,7 +120,7 @@ export default async function TermsPage({
               </Badge>
             )}
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl leading-[1.06] text-ivory">
+          <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
             {termsEd.heroTitle ?? messages.terms.title}
           </h1>
           <p className="max-w-[65ch] text-base sm:text-[17px] text-ivory/80 leading-[1.65]">
@@ -133,13 +133,13 @@ export default async function TermsPage({
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Concise Honest Preview Notice */}
           <div
-            className="rounded-[3px] border border-petrol/25 bg-linen/70 p-5 sm:p-6 space-y-3"
+            className="rounded-xl border border-petrol/25 bg-linen/70 p-5 sm:p-6 space-y-3"
             data-testid="terms-demo-notice"
           >
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-petrol" />
               <div className="space-y-2 text-base sm:text-sm text-ink/90 leading-relaxed">
-                <h2 className="font-serif text-xl text-ink">
+                <h2 className="font-display text-lg text-ink">
                   {termsEd.previewNotice?.title ?? messages.terms.demoNoticeTitle}
                 </h2>
                 <p>
@@ -156,7 +156,7 @@ export default async function TermsPage({
           {/* Section 1: Cancellation Tiers */}
           <article className="space-y-4 border-b border-sand pb-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-2xl sm:text-3xl text-ink">
+              <h2 className="font-display text-xl sm:text-2xl text-ink">
                 {termsEd.cancellationSection?.title ?? messages.terms.tiersTitle}
               </h2>
               <Badge tone="petrol">
@@ -171,8 +171,8 @@ export default async function TermsPage({
             <div className="divide-y divide-sand border-y border-sand sm:hidden">
               {tiers.map((tier) => (
                 <div key={tier.type} className="py-4 space-y-1.5">
-                  <p className="font-serif text-lg text-ink">{tier.type}</p>
-                  <p className="font-mono text-xs font-medium text-olive">
+                  <p className="font-display text-lg text-ink">{tier.type}</p>
+                  <p className="tabular-nums text-xs font-medium text-olive">
                     {tier.window}
                   </p>
                   <p className="text-sm text-slate leading-relaxed">
@@ -186,7 +186,7 @@ export default async function TermsPage({
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full min-w-[500px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-sand font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                  <tr className="border-b border-sand tabular-nums text-[13px] text-slate">
                     <th className="py-2.5 pr-4">
                       {termsEd.cancellationSection?.headers?.type ??
                         messages.terms.colType}
@@ -207,7 +207,7 @@ export default async function TermsPage({
                       <td className="py-3 pr-4 font-medium text-ink">
                         {tier.type}
                       </td>
-                      <td className="py-3 pr-4 font-mono text-xs text-olive">
+                      <td className="py-3 pr-4 tabular-nums text-xs text-olive">
                         {tier.window}
                       </td>
                       <td className="py-3 text-xs text-slate">{tier.note}</td>
@@ -220,7 +220,7 @@ export default async function TermsPage({
 
           {/* Section 2: Weather & Seasonal Operations */}
           <article className="space-y-3 border-b border-sand pb-8">
-            <h2 className="font-serif text-2xl sm:text-3xl text-ink">
+            <h2 className="font-display text-xl sm:text-2xl text-ink">
               {termsEd.weatherSection?.title ??
                 "2. Seasonal Schedules & Weather Conditions"}
             </h2>
@@ -232,7 +232,7 @@ export default async function TermsPage({
 
           {/* Section 3: Pricing, Quotes & Preview Bookings */}
           <article className="space-y-3 border-b border-sand pb-8">
-            <h2 className="font-serif text-2xl sm:text-3xl text-ink">
+            <h2 className="font-display text-xl sm:text-2xl text-ink">
               {termsEd.pricingSection?.title ??
                 "3. Pricing, Quotes & Preview Bookings"}
             </h2>
@@ -271,7 +271,7 @@ export default async function TermsPage({
           <article className="space-y-3">
             <div className="flex items-start sm:items-center gap-2">
               <ShieldCheck className="mt-1 sm:mt-0 h-5 w-5 shrink-0 text-olive" />
-              <h2 className="font-serif text-2xl sm:text-3xl text-ink">
+              <h2 className="font-display text-xl sm:text-2xl text-ink">
                 {termsEd.pickupConductSection?.title ??
                   "4. Pickup Windows & Heritage Site Guidelines"}
               </h2>

@@ -108,7 +108,7 @@ export function VerificationBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 text-[11px] font-medium tracking-[0.02em]",
+        "inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[13px] font-medium",
         meta.toneClass,
         className,
       )}

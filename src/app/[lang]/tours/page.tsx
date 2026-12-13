@@ -65,9 +65,9 @@ export default async function ToursPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-[2px] border border-aqua/30 bg-petrol-deep/75 px-3 py-1">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-lg border border-aqua/30 bg-petrol-deep/75 px-3 py-1">
                 <Globe className="h-3.5 w-3.5 text-aqua" strokeWidth={1.6} />
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                <span className="tabular-nums text-[13px] text-aqua">
                   {messages.country.tunisia} ·{" "}
                   {formatToursCount(tours.length, locale)} ·{" "}
                   {isPl ? "6 miast wyjazdu" : "6 Departure Cities"}
@@ -82,7 +82,7 @@ export default async function ToursPage({
                 {messages.catalogue.subtitle}
               </p>
 
-              <p className="mt-2.5 font-mono text-[11px] text-aqua/85">
+              <p className="mt-2.5 tabular-nums text-[13px] text-aqua/85">
                 {isPl
                   ? "Przykładowa dostępność sezonowa — wymaga potwierdzenia przez lokalnego organizatora."
                   : "Illustrative seasonal availability — subject to operator confirmation."}
@@ -102,7 +102,7 @@ export default async function ToursPage({
               </LocaleLink>
               <LocaleLink
                 href="/build-your-trip"
-                className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-2 rounded-[2px] border border-aqua/40 px-4 py-2 text-xs font-semibold tracking-[0.04em] text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
+                className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-2 rounded-lg border border-aqua/40 px-4 py-2 text-xs font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
               >
                 <span>{messages.nav.buildTrip}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
