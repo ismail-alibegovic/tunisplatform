@@ -28,8 +28,6 @@ import type {
 
 export const PRICING_BASIS_DISPLAY_LABELS: Record<PricingBasis, string> = {
   "per-person": "per person",
-  "per-vehicle": "per vehicle (flat rate)",
-  "per-group": "per group (flat rate)",
   "on-request": "price on request",
 };
 

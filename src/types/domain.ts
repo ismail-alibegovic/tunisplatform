@@ -33,8 +33,6 @@ export type TourType = z.infer<typeof TourTypeSchema>;
 
 export const PricingBasisSchema = z.enum([
   "per-person",
-  "per-group",
-  "per-vehicle",
   "on-request",
 ]);
 export type PricingBasis = z.infer<typeof PricingBasisSchema>;
@@ -191,7 +189,6 @@ export const TourPriceRuleSchema = z.object({
   currency: CurrencyCodeSchema.default("EUR"),
   adultPrice: z.number().nonnegative().nullable().default(null),
   childPrice: z.number().nonnegative().nullable().default(null),
-  flatPrice: z.number().nonnegative().nullable().default(null),
   freeUnderAge: z.number().int().min(0).max(12).optional(),
   childMaxAge: z.number().int().min(1).max(17).default(11),
   minParticipants: z.number().int().min(1).default(1),

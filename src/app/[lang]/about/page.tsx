@@ -79,7 +79,7 @@ const EN_PRINCIPLES = [
   {
     icon: ShieldCheck,
     title: "Clear Pricing & Seasonal Guidance",
-    body: "Per-person shared departures, flat-rate VIP vehicle or boat charters, and on-request experiences are clearly distinguished, alongside seasonal availability guidance for summer sea trips and cooler off-season cultural or desert travel.",
+    body: "Standard and VIP prices are both per person, and on-request experiences are clearly marked, alongside seasonal availability guidance for summer sea trips and cooler off-season cultural or desert travel.",
   },
   {
     icon: Users,

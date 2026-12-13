@@ -330,12 +330,12 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await expect(vipBtn).toContainText("Wycieczka VIP");
     await expect(mod.getByTestId("booking-total-price")).toContainText("118 €");
 
-    // Switch to VIP Experience: flat vehicle rate €165 (does NOT multiply with adults)
+    // Switch to VIP Experience: €89 per person, so 2 adults = €178 and 3 = €267
     await vipBtn.click();
     await expect(vipBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(mod.getByTestId("booking-total-price")).toContainText("165 €");
+    await expect(mod.getByTestId("booking-total-price")).toContainText("178 €");
     await mod.getByTestId("adults-increment").click();
-    await expect(mod.getByTestId("booking-total-price")).toContainText("165 €");
+    await expect(mod.getByTestId("booking-total-price")).toContainText("267 €");
 
     // Switch back to Standard Experience: €59 x 3 = €177 (no EUR->PLN conversion!)
     await standardBtn.click();

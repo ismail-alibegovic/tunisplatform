@@ -372,10 +372,7 @@ export function StickyBookingModule({
     if (effectiveVipEnquiryMode || activeVariant.priceRule.basis === "on-request") {
       return null;
     }
-    const amt =
-      activeVariant.priceRule.basis === "per-person"
-        ? activeVariant.priceRule.adultPrice
-        : activeVariant.priceRule.flatPrice;
+    const amt = activeVariant.priceRule.adultPrice;
     return amt !== null && amt > 0 ? amt : null;
   }, [effectiveVipEnquiryMode, activeVariant]);
 
@@ -385,10 +382,6 @@ export function StickyBookingModule({
   const effectiveBasis = effectiveVipEnquiryMode
     ? ("on-request" as const)
     : priceResult.basis;
-
-  const isFlatRateBasis =
-    !effectiveVipEnquiryMode &&
-    (priceResult.basis === "per-vehicle" || priceResult.basis === "per-group");
 
   const activeExperienceTierLabel = effectiveVipEnquiryMode
     ? messages.terminology.vipExperience
@@ -780,10 +773,7 @@ export function StickyBookingModule({
             const tierDescription =
               variant.tourType === "private" ? vipTierDesc : standardTierDesc;
 
-            const candidateUnitAmount =
-              variant.priceRule.basis === "per-person"
-                ? variant.priceRule.adultPrice
-                : variant.priceRule.flatPrice;
+            const candidateUnitAmount = variant.priceRule.adultPrice;
 
             const unitPrice =
               variant.priceRule.basis === "on-request" ||
@@ -1434,13 +1424,9 @@ export function StickyBookingModule({
                       ? `, ${priceResult.freeChildren} free`
                       : ""
                   })`
-              : effectiveBasis === "on-request"
-                ? isPl
-                  ? "Wycena programu VIP"
-                  : "VIP itinerary quote"
-                : isPl
-                  ? `Stała stawka (${getPricingBasisLabel(effectiveBasis, "pl")})`
-                  : `Flat rate (${getPricingBasisLabel(effectiveBasis, "en")})`}
+              : isPl
+                ? "Wycena programu VIP"
+                : "VIP itinerary quote"}
           </span>
           <span
             data-testid="price-base-subtotal"
@@ -1456,13 +1442,6 @@ export function StickyBookingModule({
           </span>
         </div>
 
-        {isFlatRateBasis && (
-          <p className="text-[11px] text-slate leading-snug">
-            {isPl
-              ? `Stała stawka ${getPricingBasisLabel(effectiveBasis, "pl")} (maks. ${maxParticipants} os.) — liczba uczestników nie mnoży ceny bazowej.`
-              : `Flat rate ${getPricingBasisLabel(effectiveBasis, "en")} (up to ${maxParticipants} guests) — passenger count does not multiply base price.`}
-          </p>
-        )}
 
         {!effectiveVipEnquiryMode && priceResult.extrasTotal > 0 && (
           <div className="flex items-center justify-between gap-2 text-xs text-ink">

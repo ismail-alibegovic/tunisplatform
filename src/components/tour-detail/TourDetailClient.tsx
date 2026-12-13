@@ -79,14 +79,10 @@ export interface TourDetailClientProps {
 const SHORT_BASIS_LABELS: Record<ActiveLocale, Record<PricingBasis, string>> = {
   en: {
     "per-person": "/ person",
-    "per-vehicle": "/ vehicle",
-    "per-group": "/ group",
     "on-request": "on request",
   },
   pl: {
     "per-person": "/ os.",
-    "per-vehicle": "/ pojazd",
-    "per-group": "/ grupa",
     "on-request": "na zapytanie",
   },
 };

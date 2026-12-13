@@ -170,7 +170,7 @@ export function CheckoutFlow({
               citySlug: "hammamet",
               variantPreference: "private",
               label: "Tunis i Kartagina · Opcja VIP",
-              note: "Wyjazd z Hammametu · Stała stawka za pojazd",
+              note: "Wyjazd z Hammametu · Cena VIP za osobę",
             },
             {
               tourSlug: "two-day-private-desert-camp-starlight",
@@ -200,7 +200,7 @@ export function CheckoutFlow({
               citySlug: "hammamet",
               variantPreference: "private",
               label: "Tunis & Carthage · VIP Option",
-              note: "Hammamet departure · Per-vehicle flat rate",
+              note: "Hammamet departure · VIP price per person",
             },
             {
               tourSlug: "two-day-private-desert-camp-starlight",
@@ -1664,19 +1664,11 @@ export function CheckoutFlow({
                         const active = v.id === variant.id;
                         const rule = v.priceRule;
                         const priceSummary =
-                          rule.basis === "on-request"
-                            ? messages.terminology.priceOnRequest
-                            : rule.basis === "per-person"
-                              ? rule.adultPrice && rule.adultPrice > 0
-                                ? `${formatPriceEur(rule.adultPrice, locale)} / ${isPl ? "os." : "adult"}`
-                                : messages.terminology.priceOnRequest
-                              : rule.flatPrice && rule.flatPrice > 0
-                                ? `${formatPriceEur(rule.flatPrice, locale)} ${
-                                    rule.basis === "per-vehicle"
-                                      ? messages.terminology.flatVehicle
-                                      : messages.terminology.flatGroup
-                                  }`
-                                : messages.terminology.priceOnRequest;
+                          rule.basis === "per-person" &&
+                          rule.adultPrice &&
+                          rule.adultPrice > 0
+                            ? `${formatPriceEur(rule.adultPrice, locale)} ${messages.terminology.perPerson}`
+                            : messages.terminology.priceOnRequest;
                         return (
                           <button
                             key={v.id}
@@ -1733,14 +1725,6 @@ export function CheckoutFlow({
                               : `Children under ${variant.priceRule.freeUnderAge} travel free`}
                           </span>
                         )}
-                      {(pricing.basis === "per-vehicle" ||
-                        pricing.basis === "per-group") && (
-                        <span className="text-xs text-petrol font-medium">
-                          {isPl
-                            ? `Stała stawka ${pricing.basis === "per-vehicle" ? "za pojazd" : "za grupę"} — bez mnożenia na osobę`
-                            : `Flat ${pricing.basis === "per-vehicle" ? "vehicle" : "group"} rate — does not multiply per guest`}
-                        </span>
-                      )}
                     </div>
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

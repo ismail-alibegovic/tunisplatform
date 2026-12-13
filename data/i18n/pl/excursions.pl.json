@@ -20,7 +20,7 @@
     ],
     "excluded": [
       "Napoje do obiadu oraz podczas przerw kawowych",
-      "Opcjonalny audioprzewodnik w muzeum lub licencjonowany przewodnik w opcji VIP samego pojazdu",
+      "Opcjonalny audioprzewodnik w muzeum",
       "Napiwki dla kierowcy i przewodnika"
     ],
     "goodToKnow": [
@@ -84,13 +84,13 @@
       },
       "private-licensed-guide": {
         "title": "Dedykowany licencjonowany przewodnik po zabytkach (opcja VIP)",
-        "description": "Całodniowa opieka licencjonowanego przewodnika z wykształceniem archeologicznym przy rezerwacji pojazdu VIP."
+        "description": "Całodniowa opieka licencjonowanego przewodnika po zabytkach."
       }
     },
     "faqs": [
       {
         "question": "Czy program obejmuje wejście do wnętrza amfiteatru w El Jem i Wielkiego Meczetu?",
-        "answer": "Tak. W wariancie standardowym (grupowym) oba bilety wstępu są wliczone w cenę, natomiast goście wybierający opcję VIP samego pojazdu mogą kupić bilety bezpośrednio w kasie przy wejściu."
+        "answer": "Tak. W wycieczce standardowej oba bilety wstępu są wliczone w cenę. W opcji VIP organizator potwierdza dokładny zakres świadczeń przy rezerwacji."
       },
       {
         "question": "Ile trwa przejazd z Monastiru do Kairuanu?",
@@ -119,9 +119,9 @@
             }
           },
           "monastir-private": {
-            "title": "Opcja VIP: pojazd z kierowcą-przewodnikiem (1–4 os.)",
-            "description": "Elastyczny przejazd samochodem osobowym lub minivanem VIP spod hotelu z tempem zwiedzania dopasowanym do Państwa potrzeb.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
@@ -129,7 +129,7 @@
               "niemiecki"
             ],
             "priceRule": {
-              "priceNote": "Ryczałtowa stawka za pojazd dla maksymalnie 4 osób; licencjonowany przewodnik po zabytkach dostępny jako opcja dodatkowa."
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
             }
           }
         }
@@ -152,15 +152,18 @@
             ]
           },
           "mahdia-private": {
-            "title": "Opcja VIP: pojazd z kierowcą-przewodnikiem (1–4 os.)",
-            "description": "Przejazd VIP z Mahdii w głąb lądu – najpierw do El Jem, a następnie do Kairuanu i Monastiru.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -182,15 +185,18 @@
             ]
           },
           "sousse-private": {
-            "title": "Opcja VIP: pojazd z kierowcą-przewodnikiem (1–4 os.)",
-            "description": "Indywidualny program VIP od drzwi do drzwi z wyjazdem z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -212,15 +218,18 @@
             ]
           },
           "pek-private": {
-            "title": "Opcja VIP: pojazd z kierowcą-przewodnikiem (1–4 os.)",
-            "description": "Wyjazd pojazdem VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -242,15 +251,18 @@
             ]
           },
           "hammamet-private": {
-            "title": "Opcja VIP: pojazd z kierowcą-przewodnikiem (1–4 os.)",
-            "description": "Transfer VIP autostradą A1 z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -361,15 +373,18 @@
             ]
           },
           "monastir-ribat-private": {
-            "title": "Opcja VIP: spacer z historykiem i herbata w marinie",
-            "description": "Indywidualny 3,5-godzinny spacer z lokalnym przewodnikiem oraz herbatą miętową z orzeszkami piniowymi w Cap Marina.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -391,15 +406,18 @@
             ]
           },
           "sousse-ribat-private": {
-            "title": "Opcja VIP: transfer i spacer z historykiem",
-            "description": "Odbiór VIP z hotelu w Sousse oraz dedykowany przewodnik.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -421,15 +439,18 @@
             ]
           },
           "pek-ribat-private": {
-            "title": "Opcja VIP: transfer i spacer z historykiem",
-            "description": "Odbiór VIP z rejonu mariny w Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -451,15 +472,18 @@
             ]
           },
           "mahdia-ribat-private": {
-            "title": "Opcja VIP: transfer i spacer z historykiem",
-            "description": "Nadmorski transfer VIP z Mahdii.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -490,7 +514,7 @@
     ],
     "goodToKnow": [
       "Muzeum Archeologiczne w Sousse jest nieczynne w poniedziałki; w poniedziałki więcej czasu przeznaczamy na rzemieślnicze kwartały medyny.",
-      "Stawka za pojazd VIP obejmuje od 1 do 4 pasażerów niezależnie od wielkości grupy.",
+      "Zarówno wycieczka standardowa, jak i VIP mają cenę za osobę.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -553,8 +577,8 @@
     },
     "faqs": [
       {
-        "question": "Czy cena opcji VIP dotyczy jednej osoby, czy całego pojazdu?",
-        "answer": "Wariant VIP wyceniany jest ryczałtowo za cały pojazd dla grupy od 1 do 4 pasażerów."
+        "question": "Czy cena VIP dotyczy jednej osoby?",
+        "answer": "Tak. Cena standardowa i cena VIP są podane za osobę, a suma zmienia się wraz z liczbą uczestników."
       }
     ],
     "departureOptions": {
@@ -576,15 +600,18 @@
             ]
           },
           "mon-tri-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Klimatyzowany samochód VIP z kierowcą-przewodnikiem na trasie przez wszystkie trzy nadmorskie miejscowości.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -606,15 +633,18 @@
             ]
           },
           "sou-tri-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Elastyczny wyjazd VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -636,15 +666,18 @@
             ]
           },
           "pek-tri-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Samochód VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -666,15 +699,18 @@
             ]
           },
           "mah-tri-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Pojazd VIP z Mahdii.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -696,15 +732,18 @@
             ]
           },
           "ham-tri-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Odbiór VIP z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -822,15 +861,18 @@
             ]
           },
           "mon-tun-pvt": {
-            "title": "Opcja VIP: pojazd z przewodnikiem (1–4 os.)",
-            "description": "Dedykowany klimatyzowany pojazd VIP oraz indywidualny przewodnik z wyjazdem z Monastiru.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -852,15 +894,18 @@
             ]
           },
           "tun-tun-pvt": {
-            "title": "Opcja VIP: pojazd z przewodnikiem (1–4 os.)",
-            "description": "Elastyczny odbiór VIP z miasta lub portu wycieczkowego.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -882,9 +927,9 @@
             ]
           },
           "hammamet-private-vehicle": {
-            "title": "Opcja VIP: komfortowy pojazd z licencjonowanym przewodnikiem (do 6 os.)",
-            "description": "Wyjazd minivanem VIP z hoteli w Hammamecie i Yasmine Hammamet.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
@@ -892,7 +937,7 @@
               "niemiecki"
             ],
             "priceRule": {
-              "priceNote": "Cena obejmuje kierowcę VIP, licencjonowanego przewodnika oraz elastyczny czas pobytu w Sidi Bou Saïd."
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
             }
           }
         }
@@ -915,15 +960,18 @@
             ]
           },
           "sou-tun-pvt": {
-            "title": "Opcja VIP: pojazd z przewodnikiem (1–4 os.)",
-            "description": "Wyjazd samochodem VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -945,15 +993,18 @@
             ]
           },
           "pek-tun-pvt": {
-            "title": "Opcja VIP: pojazd z przewodnikiem (1–4 os.)",
-            "description": "Wyjazd samochodem VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -975,15 +1026,18 @@
             ]
           },
           "mah-tun-pvt": {
-            "title": "Opcja VIP: pojazd z przewodnikiem (1–4 os.)",
-            "description": "Odbiór VIP z Mahdii.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -1008,7 +1062,7 @@
     ],
     "excluded": [
       "Posiłki oraz napoje w kawiarniach",
-      "Bilet wstępu (~12 TND) przy opcji VIP samego pojazdu",
+      "Bilety wstępu w opcji VIP, o ile organizator nie potwierdzi inaczej",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -1089,15 +1143,18 @@
             ]
           },
           "mon-ej-pvt": {
-            "title": "Opcja VIP: półdniowy minivan (1–4 os.)",
-            "description": "Pojazd VIP od drzwi do drzwi z wodą butelkowaną i swobodnym czasem zwiedzania zabytku.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1119,15 +1176,18 @@
             ]
           },
           "mah-ej-pvt": {
-            "title": "Opcja VIP: półdniowy minivan (1–4 os.)",
-            "description": "Najbliżej położony wyjazd VIP na wybrzeżu do El Jem.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1149,15 +1209,18 @@
             ]
           },
           "sou-ej-pvt": {
-            "title": "Opcja VIP: półdniowy minivan (1–4 os.)",
-            "description": "Samochód VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1179,15 +1242,18 @@
             ]
           },
           "pek-ej-pvt": {
-            "title": "Opcja VIP: półdniowy minivan (1–4 os.)",
-            "description": "Samochód VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1209,15 +1275,18 @@
             ]
           },
           "ham-ej-pvt": {
-            "title": "Opcja VIP: półdniowy minivan (1–4 os.)",
-            "description": "Transfer pojazdem VIP z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -1241,7 +1310,7 @@
       "Tradycyjny tunezyjski obiad wiejski (wycieczka standardowa)"
     ],
     "excluded": [
-      "Bilety do parków archeologicznych Dougga i Bulla Regia (~9 TND każdy przy opcji VIP samego kierowcy)",
+      "Bilety do parków archeologicznych w opcji VIP, o ile organizator nie potwierdzi inaczej",
       "Napoje oraz opcjonalne rozszerzenie o Bulla Regia"
     ],
     "goodToKnow": [
@@ -1302,7 +1371,7 @@
       },
       "testour-farmhouse-lunch": {
         "title": "Wiejski obiad w posiadłości oliwnej w Teboursouk",
-        "description": "Trzydaniowy sezonowy obiad z lokalnych produktów przy rezerwacji pojazdu VIP."
+        "description": "Trzydaniowy sezonowy obiad z lokalnych produktów."
       }
     },
     "faqs": [
@@ -1330,15 +1399,18 @@
             ]
           },
           "tun-dou-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Elastyczny wyjazd VIP z Tunisu z opcją dodatkowego zwiedzania Bulla Regia.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1360,15 +1432,18 @@
             ]
           },
           "ham-dou-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Samochód VIP z kierowcą-przewodnikiem z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1390,15 +1465,18 @@
             ]
           },
           "sou-dou-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Minivan VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1420,15 +1498,18 @@
             ]
           },
           "mon-dou-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Wyjazd pojazdem VIP z Monastiru z elastycznymi postojami.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -1539,15 +1620,18 @@
             ]
           },
           "mah-med-pvt": {
-            "title": "Opcja VIP: spacer z lokalnym historykiem (1–4 os.)",
-            "description": "Spokojna wycieczka indywidualna z herbatą miętową w porcie.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1569,15 +1653,18 @@
             ]
           },
           "mon-med-pvt": {
-            "title": "Opcja VIP: pojazd z przewodnikiem (1–4 os.)",
-            "description": "Samochód VIP z Monastiru.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1599,15 +1686,18 @@
             ]
           },
           "sou-med-pvt": {
-            "title": "Opcja VIP: pojazd z przewodnikiem (1–4 os.)",
-            "description": "Pojazd VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1629,15 +1719,18 @@
             ]
           },
           "pek-med-pvt": {
-            "title": "Opcja VIP: pojazd z przewodnikiem (1–4 os.)",
-            "description": "Samochód VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -1663,7 +1756,7 @@
     ],
     "excluded": [
       "Obiad z owoców morza w okolicach portu w Kelibii",
-      "Bilety wstępu do zabytków (~9 TND) przy opcji VIP samego pojazdu",
+      "Bilety wstępu w opcji VIP, o ile organizator nie potwierdzi inaczej",
       "Opcjonalna degustacja w winnicy na Cap Bon"
     ],
     "goodToKnow": [
@@ -1750,15 +1843,18 @@
             ]
           },
           "ham-cb-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Stała stawka za pojazd na pełną pętlę po półwyspie Cap Bon.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1780,15 +1876,18 @@
             ]
           },
           "tun-cb-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Samochód VIP na półwysep Cap Bon z Tunisu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1810,15 +1909,18 @@
             ]
           },
           "sou-cb-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Samochód VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -1840,15 +1942,18 @@
             ]
           },
           "pek-cb-pvt": {
-            "title": "Opcja VIP: pojazd z kierowcą (1–4 os.)",
-            "description": "Samochód VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -1978,15 +2083,18 @@
             ]
           },
           "mon-sah-pvt": {
-            "title": "Opcja VIP: wyprawa 4x4 Land Cruiser (1–4 os.)",
-            "description": "Samochód terenowy 4x4 na wyłączność z kierowcą-przewodnikiem, podwyższonym standardem namiotu w obozie oraz pełnym wyżywieniem.",
-            "vehicleLabel": "Toyota Land Cruiser 4x4 (opcja VIP)",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2008,15 +2116,18 @@
             ]
           },
           "mah-sah-pvt": {
-            "title": "Opcja VIP: wyprawa 4x4 (1–4 os.)",
-            "description": "Samochód 4x4 VIP z wyjazdem z Mahdii.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2038,15 +2149,18 @@
             ]
           },
           "sou-sah-pvt": {
-            "title": "Opcja VIP: wyprawa 4x4 (1–4 os.)",
-            "description": "Samochód 4x4 VIP z wyjazdem z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2068,15 +2182,18 @@
             ]
           },
           "pek-sah-pvt": {
-            "title": "Opcja VIP: wyprawa 4x4 (1–4 os.)",
-            "description": "Samochód 4x4 VIP z wyjazdem z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2098,15 +2215,18 @@
             ]
           },
           "ham-sah-pvt": {
-            "title": "Opcja VIP: wyprawa 4x4 (1–4 os.)",
-            "description": "Samochód 4x4 VIP z wyjazdem z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2128,15 +2248,18 @@
             ]
           },
           "tun-sah-pvt": {
-            "title": "Opcja VIP: wyprawa 4x4 (1–4 os.)",
-            "description": "Samochód 4x4 VIP z wyjazdem z Tunisu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -2162,7 +2285,7 @@
       "Licencjonowany wielojęzyczny przewodnik pustynny"
     ],
     "excluded": [
-      "Opcjonalny przejazd quadem lub na wielbłądach do fortu Tisavar w wariancie standardowym (wliczony w opcji VIP)",
+      "Opcjonalny quad lub przejażdżka na wielbłądzie do fortu Tisavar",
       "Napoje i napiwki"
     ],
     "goodToKnow": [
@@ -2261,15 +2384,18 @@
             ]
           },
           "mon-kgm-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 All-Inclusive (1–4 os.)",
-            "description": "Obejmuje samochód 4x4 VIP, przejażdżkę na wielbłądach i quadami o zachodzie słońca do Tisavar, nocleg w obozie oraz wszystkie posiłki.",
-            "vehicleLabel": "Land Cruiser 4x4 (opcja VIP)",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2291,15 +2417,18 @@
             ]
           },
           "mah-kgm-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 All-Inclusive (1–4 os.)",
-            "description": "Samochód 4x4 VIP z Mahdii.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2321,15 +2450,18 @@
             ]
           },
           "sou-kgm-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 All-Inclusive (1–4 os.)",
-            "description": "Samochód 4x4 VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2351,15 +2483,18 @@
             ]
           },
           "pek-kgm-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 All-Inclusive (1–4 os.)",
-            "description": "Samochód 4x4 VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2381,15 +2516,18 @@
             ]
           },
           "ham-kgm-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 All-Inclusive (1–4 os.)",
-            "description": "Samochód 4x4 VIP z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -2507,15 +2645,18 @@
             ]
           },
           "mon-sw-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 szlakiem filmowym i oaz (1–4 os.)",
-            "description": "Dedykowany pojazd 4x4 z Monastiru z indywidualnymi postojami fotograficznymi w plenerach filmowych.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2537,15 +2678,18 @@
             ]
           },
           "sou-sw-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 szlakiem filmowym i oaz (1–4 os.)",
-            "description": "Samochód 4x4 VIP z wyjazdem z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2567,15 +2711,18 @@
             ]
           },
           "ham-sw-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 szlakiem filmowym i oaz (1–4 os.)",
-            "description": "Samochód 4x4 VIP z wyjazdem z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -2597,15 +2744,18 @@
             ]
           },
           "tun-sw-pvt": {
-            "title": "Opcja VIP: 2-dniowa wyprawa 4x4 szlakiem filmowym i oaz (1–4 os.)",
-            "description": "Samochód 4x4 VIP z wyjazdem z Tunisu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -3234,8 +3384,8 @@
     },
     "faqs": [
       {
-        "question": "Ile osób może wziąć udział w czarterze VIP katamaranu?",
-        "answer": "Zryczałtowana cena czarteru 180–215 € obejmuje do 12 uczestników."
+        "question": "Jak wyceniana jest opcja VIP?",
+        "answer": "Za osobę, tak jak wycieczka standardowa. Wielkość grupy i ustalenia potwierdza organizator."
       }
     ],
     "departureOptions": {
@@ -3257,15 +3407,18 @@
             ]
           },
           "pek-cat-pvt": {
-            "title": "Opcja VIP: czarter katamaranu na 2,5 godz. (do 12 os.)",
-            "description": "Czarter całego katamaranu na wyłączność ze sternikiem i poczęstunkiem.",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -3287,15 +3440,18 @@
             ]
           },
           "sou-cat-pvt": {
-            "title": "Opcja VIP: czarter katamaranu na 2,5 godz. (do 12 os.)",
-            "description": "Cena obejmuje transfer VIP z hotelu w Sousse.",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -3317,15 +3473,18 @@
             ]
           },
           "mon-cat-pvt": {
-            "title": "Opcja VIP: czarter katamaranu na 2,5 godz. (do 12 os.)",
-            "description": "Transfer VIP w obie strony z Monastiru.",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -3347,29 +3506,32 @@
             ]
           },
           "ham-cat-pvt": {
-            "title": "Opcja VIP: czarter katamaranu na 2,5 godz. (do 12 os.)",
-            "description": "Czarter VIP katamaranu z mariny Yasmine Hammamet.",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
     }
   },
   "private-mediterranean-yacht-charter": {
-    "title": "Czarter VIP łodzi ze sternikiem z mariny w Monastirze (Wyspy Kuriat)",
-    "subtitle": "Łódź na wyłączność z Cap Marina w Monastirze dla maksymalnie 7 gości — stała stawka za jednostkę ze snorkelingiem nad wrakiem i obiadem na plaży.",
+    "title": "Dzień VIP na jachcie: Wyspy Kuriat",
+    "subtitle": "Dzień na łodzi z Cap Marina w Monastirze ze snorkelingiem nad wrakiem i obiadem na plaży, wyceniany na zapytanie.",
     "destinationRegion": "Cap Marina w Monastirze i Wyspy Kuriat",
     "durationLabel": "Cały dzień · 7 godz.",
-    "summary": "Wynajmij całą łódź ze sternikiem z Cap Marina w Monastirze w jednej zryczałtowanej cenie dla grupy (do 7 gości) ze snorkelingiem przy wraku, postojem w turkusowej lagunie i obiadem w cieniu parasola na plaży.",
+    "summary": "Dzień na łodzi ze sternikiem z Cap Marina w Monastirze: snorkeling przy wraku, postój w turkusowej lagunie i obiad w cieniu na plaży. Cena VIP za osobę na zapytanie.",
     "editorialDescription": "W przeciwieństwie do dużych 50-osobowych statków wycieczkowych ten czarter VIP z mariny pozwala spędzić cały dzień według własnego rytmu. Wypłynięcie z Cap Marina w Monastirze o 10:00 z dedykowanym sternikiem, który w 20 minut pokonuje szlak delfinów, by dotrzeć na Grande i Petite Kuriat przed większymi jednostkami.\n\nZanurkuj z maską nad płytkim zatopionym wrakiem przy rafie, odpocznij w szmaragdowej lagunie między wyspami i zejdź na brzeg do przygotowanego w cieniu stołu z grillowaną doradą, sałatkami, tunezyjskim brikiem i schłodzonymi owocami — poznając też działalność stowarzyszenia Notre Grand Bleu na rzecz ochrony żółwi morskich.",
     "highlights": [
-      "Łódź ze sternikiem w 100% na wyłączność dla 1 do 7 gości w jednej przejrzystej cenie ryczałtowej",
+      "Łódź ze sternikiem dla Twojej grupy do 7 osób",
       "Wcześniejsze przypłynięcie na snorkeling przy wraku na Grande Kuriat przed większymi łodziami",
       "Kameralny stolik w cieniu na plaży z grillowaną doradą i tunezyjskimi sałatkami",
       "Wprowadzenie do prac nad ochroną lęgowisk żółwi karetta w rezerwacie Kuriat"
@@ -3385,7 +3547,7 @@
       "Napiwki dla sternika"
     ],
     "goodToKnow": [
-      "Cena jest stała za całą grupę/łódź (1–7 pasażerów) — dopisanie kolejnych osób w ramach limitu 7 nie zwiększa opłaty za czarter.",
+      "Cenę VIP podajemy za osobę. Napisz, ile osób płynie i kiedy, a organizator prześle wycenę.",
       "Na pokładzie znajdują się kamizelki ratunkowe w rozmiarach dla dzieci i dorosłych.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
@@ -3436,8 +3598,8 @@
     },
     "faqs": [
       {
-        "question": "Czy cena 590 € z Monastiru pozostaje taka sama zarówno dla 2, jak i dla 6 gości?",
-        "answer": "Tak. Czarter VIP wyceniany jest za całą łódź dla 1 do 7 gości, więc zmiana liczby pasażerów w ramach limitu nie podnosi ceny bazowej."
+        "question": "Jak wyceniany jest ten rejs?",
+        "answer": "Cenę VIP za osobę podajemy, gdy organizator zna termin i liczbę uczestników."
       }
     ],
     "departureOptions": {
@@ -3448,7 +3610,7 @@
         },
         "variants": {
           "mon-yacht-charter": {
-            "title": "Opcja VIP: czarter łodzi ze sternikiem na wyłączność (1–7 os.)",
+            "title": "Wycieczka VIP",
             "description": "Cała jednostka wyłącznie dla Państwa grupy ze sternikiem, sprzętem do snorkelingu i obiadem na plaży.",
             "vehicleLabel": "Łódź motorowa / jacht 10 m na wyłączność (opcja VIP)",
             "languages": [
@@ -3458,7 +3620,7 @@
               "niemiecki"
             ],
             "priceRule": {
-              "priceNote": "Ryczałtowa stawka czarterowa za całą łódź (od 1 do 7 pasażerów). Liczba uczestników nie zwiększa ceny."
+              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
             }
           }
         }
@@ -3470,7 +3632,7 @@
         },
         "variants": {
           "sou-yacht-charter": {
-            "title": "Opcja VIP: czarter łodzi ze sternikiem na wyłączność (1–7 os.)",
+            "title": "Wycieczka VIP",
             "description": "Obejmuje transfer VIP minivanem w obie strony z Sousse do mariny w Monastirze.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
@@ -3478,7 +3640,10 @@
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
+            }
           }
         }
       },
@@ -3489,7 +3654,7 @@
         },
         "variants": {
           "pek-yacht-charter": {
-            "title": "Opcja VIP: czarter łodzi ze sternikiem na wyłączność (1–7 os.)",
+            "title": "Wycieczka VIP",
             "description": "Obejmuje transfer VIP w obie strony z Port El Kantaoui.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
@@ -3497,7 +3662,10 @@
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
+            }
           }
         }
       },
@@ -3508,7 +3676,7 @@
         },
         "variants": {
           "mah-yacht-charter": {
-            "title": "Opcja VIP: czarter łodzi ze sternikiem na wyłączność (1–7 os.)",
+            "title": "Wycieczka VIP",
             "description": "Obejmuje transfer VIP z Mahdii na północ do Cap Marina w Monastirze.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
@@ -3516,7 +3684,10 @@
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
+            }
           }
         }
       },
@@ -3527,7 +3698,7 @@
         },
         "variants": {
           "ham-yacht-charter": {
-            "title": "Opcja VIP: czarter łodzi ze sternikiem na wyłączność (1–7 os.)",
+            "title": "Wycieczka VIP",
             "description": "Obejmuje transfer VIP autostradą A1 z Hammametu.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
@@ -3535,7 +3706,10 @@
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
+            }
           }
         }
       }
@@ -3647,15 +3821,18 @@
             }
           },
           "mah-fsh-pvt": {
-            "title": "Opcja VIP: czarter łodzi rybackiej (do 6 os.)",
-            "description": "Tradycyjna łódź z załogą wyłącznie dla Państwa grupy z portu w Mahdii.",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -3677,15 +3854,18 @@
             ]
           },
           "mon-fsh-pvt": {
-            "title": "Opcja VIP: czarter łodzi rybackiej (do 6 os.)",
-            "description": "Łódź na wyłączność z transferami hotelowymi VIP.",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -3707,15 +3887,18 @@
             ]
           },
           "sou-fsh-pvt": {
-            "title": "Opcja VIP: czarter łodzi rybackiej (do 6 os.)",
-            "description": "Czarter VIP łodzi rybackiej z Port El Kantaoui.",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -3737,15 +3920,18 @@
             ]
           },
           "pek-fsh-pvt": {
-            "title": "Opcja VIP: czarter łodzi rybackiej (do 6 os.)",
-            "description": "Łódź rybacka VIP z Port El Kantaoui.",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -3830,7 +4016,7 @@
     "faqs": [
       {
         "question": "Czy dwie osoby mogą jechać na jednym quadzie?",
-        "answer": "Tak — wystarczy wybrać wariant Quada dwuosobowego w stałej cenie 46–54 € za maszynę dla kierowcy i pasażera."
+        "answer": "Tak. Przejazd we dwoje jest możliwy, a cenę za osobę podajemy na zapytanie."
       }
     ],
     "departureOptions": {
@@ -3851,7 +4037,7 @@
               "polski"
             ],
             "priceRule": {
-              "priceNote": "Stawka za jednego quada dla 1 osoby."
+              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
             }
           },
           "mon-quad-double": {
@@ -3865,7 +4051,7 @@
               "polski"
             ],
             "priceRule": {
-              "priceNote": "Ryczałtowa stawka za jednego quada dwuosobowego (2 osoby)."
+              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
             }
           }
         }
@@ -3885,7 +4071,10 @@
               "francuski",
               "niemiecki",
               "polski"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
+            }
           },
           "pek-quad-double": {
             "title": "Quad dwuosobowy (2 osoby)",
@@ -3896,7 +4085,10 @@
               "francuski",
               "niemiecki",
               "polski"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
+            }
           }
         }
       },
@@ -3915,7 +4107,10 @@
               "francuski",
               "niemiecki",
               "polski"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
+            }
           },
           "sou-quad-double": {
             "title": "Quad dwuosobowy (2 osoby)",
@@ -3926,7 +4121,10 @@
               "francuski",
               "niemiecki",
               "polski"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
+            }
           }
         }
       },
@@ -3945,7 +4143,10 @@
               "francuski",
               "niemiecki",
               "polski"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
+            }
           },
           "mah-quad-double": {
             "title": "Quad dwuosobowy (2 osoby)",
@@ -3956,7 +4157,10 @@
               "francuski",
               "niemiecki",
               "polski"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
+            }
           }
         }
       },
@@ -3975,7 +4179,10 @@
               "francuski",
               "niemiecki",
               "polski"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
+            }
           },
           "ham-quad-double": {
             "title": "Quad dwuosobowy (2 osoby)",
@@ -3986,7 +4193,10 @@
               "francuski",
               "niemiecki",
               "polski"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
+            }
           }
         }
       }
@@ -4265,15 +4475,18 @@
             ]
           },
           "mon-hrs-pvt": {
-            "title": "Opcja VIP: galop brzegiem morza o zachodzie słońca (dla zaawansowanych)",
-            "description": "Indywidualna jazda w dynamicznym tempie dla pewnych jeźdźców wzdłuż spokojnych odcinków plaży.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4295,15 +4508,18 @@
             ]
           },
           "sou-hrs-pvt": {
-            "title": "Opcja VIP: galop brzegiem morza o zachodzie słońca",
-            "description": "Indywidualna jazda VIP w wybranym tempie.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4325,15 +4541,18 @@
             ]
           },
           "pek-hrs-pvt": {
-            "title": "Opcja VIP: galop brzegiem morza o zachodzie słońca",
-            "description": "Indywidualna jazda VIP w wybranym tempie.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4355,15 +4574,18 @@
             ]
           },
           "ham-hrs-pvt": {
-            "title": "Opcja VIP: galop brzegiem morza o zachodzie słońca",
-            "description": "Jazda VIP po plaży o zachodzie słońca w Hammamecie.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -4474,15 +4696,18 @@
             ]
           },
           "mon-zag-pvt": {
-            "title": "Opcja VIP: pojazd z opiekunem górskim (1–4 os.)",
-            "description": "Samochód VIP z Monastiru z tempem wędrówki dopasowanym do Państwa grupy.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4504,15 +4729,18 @@
             ]
           },
           "sou-zag-pvt": {
-            "title": "Opcja VIP: pojazd z opiekunem górskim (1–4 os.)",
-            "description": "Samochód VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4534,15 +4762,18 @@
             ]
           },
           "pek-zag-pvt": {
-            "title": "Opcja VIP: pojazd z opiekunem górskim (1–4 os.)",
-            "description": "Samochód VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4564,15 +4795,18 @@
             ]
           },
           "ham-zag-pvt": {
-            "title": "Opcja VIP: pojazd z opiekunem górskim (1–4 os.)",
-            "description": "Samochód VIP z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4594,15 +4828,18 @@
             ]
           },
           "tun-zag-pvt": {
-            "title": "Opcja VIP: pojazd z opiekunem górskim (1–4 os.)",
-            "description": "Samochód VIP z Tunisu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }
@@ -4791,7 +5028,7 @@
     "excluded": [
       "Opcjonalne żetony na karmienie żyraf / lemurów",
       "Opcjonalny posiłek i pokaz kulturowy Zulusów",
-      "Bilet wstępu do parku (~30 TND dorosły) przy opcji VIP samego transferu"
+      "Bilet wstępu do parku w opcji VIP, o ile organizator nie potwierdzi inaczej"
     ],
     "goodToKnow": [
       "W pełni dostępne drewniane pomosty są przystosowane do wózków dziecięcych i inwalidzkich.",
@@ -4875,15 +5112,18 @@
             ]
           },
           "mon-fri-pvt": {
-            "title": "Opcja VIP: rodzinny transfer minivanem (1–4 os.)",
-            "description": "Transfer VIP minivanem od drzwi do drzwi z Monastiru (bilety do parku płatne w kasie ok. 30 TND dorosły / ok. 20 TND dziecko).",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4905,15 +5145,18 @@
             ]
           },
           "sou-fri-pvt": {
-            "title": "Opcja VIP: rodzinny transfer minivanem (1–4 os.)",
-            "description": "Transfer VIP z Sousse.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4935,15 +5178,18 @@
             ]
           },
           "pek-fri-pvt": {
-            "title": "Opcja VIP: rodzinny transfer minivanem (1–4 os.)",
-            "description": "Transfer VIP z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4965,15 +5211,18 @@
             ]
           },
           "ham-fri-pvt": {
-            "title": "Opcja VIP: rodzinny transfer minivanem (1–4 os.)",
-            "description": "Transfer VIP z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       },
@@ -4995,15 +5244,18 @@
             ]
           },
           "mah-fri-pvt": {
-            "title": "Opcja VIP: rodzinny transfer minivanem (1–4 os.)",
-            "description": "Transfer VIP z Mahdii.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
+            "title": "Wycieczka VIP",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
               "angielski",
               "francuski",
               "włoski",
               "niemiecki"
-            ]
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
           }
         }
       }

@@ -13,7 +13,6 @@ const perPersonRule: TourPriceRule = {
   currency: "EUR",
   adultPrice: 65,
   childPrice: 40,
-  flatPrice: null,
   freeUnderAge: 4,
   childMaxAge: 11,
   minParticipants: 1,
@@ -21,30 +20,18 @@ const perPersonRule: TourPriceRule = {
   depositPercentage: 30,
 };
 
-const perGroupRule: TourPriceRule = {
-  id: "rule-per-group",
-  basis: "per-group",
-  currency: "EUR",
-  adultPrice: null,
+const standardRule: TourPriceRule = {
+  ...perPersonRule,
+  id: "rule-standard",
+  adultPrice: 59,
   childPrice: null,
-  flatPrice: 280,
-  childMaxAge: 11,
-  minParticipants: 1,
-  maxParticipants: 6,
-  depositPercentage: 30,
 };
 
-const perVehicleRule: TourPriceRule = {
-  id: "rule-per-vehicle",
-  basis: "per-vehicle",
-  currency: "EUR",
-  adultPrice: null,
-  childPrice: null,
-  flatPrice: 320,
-  childMaxAge: 11,
-  minParticipants: 1,
-  maxParticipants: 4,
-  depositPercentage: 25,
+const vipRule: TourPriceRule = {
+  ...standardRule,
+  id: "rule-vip",
+  adultPrice: 89,
+  maxParticipants: 6,
 };
 
 const onRequestRule: TourPriceRule = {
@@ -53,7 +40,6 @@ const onRequestRule: TourPriceRule = {
   currency: "EUR",
   adultPrice: null,
   childPrice: null,
-  flatPrice: null,
   childMaxAge: 11,
   minParticipants: 1,
   maxParticipants: 20,
@@ -124,40 +110,40 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(result.baseTotal).toBe(130);
   });
 
-  it("keeps per-group price flat regardless of passenger count", () => {
-    const twoGuests = calculateBookingPrice({
-      priceRule: perGroupRule,
-      adults: 2,
-      children: 0,
-    });
-    const sixGuests = calculateBookingPrice({
-      priceRule: perGroupRule,
-      adults: 4,
-      children: 2,
-    });
-
-    expect(twoGuests.baseTotal).toBe(280);
-    expect(sixGuests.baseTotal).toBe(280);
-    expect(sixGuests.capacityExceeded).toBe(false);
+  it("multiplies Standard (€59) and VIP (€89) by the number of travellers", () => {
+    const totals = [standardRule, vipRule].map((priceRule) =>
+      [2, 4].map((adults) => calculateBookingPrice({ priceRule, adults }).total),
+    );
+    expect(totals).toEqual([
+      [118, 236],
+      [178, 356],
+    ]);
   });
 
-  it("keeps per-vehicle price flat and flags capacityExceeded above maxParticipants", () => {
-    const fourGuests = calculateBookingPrice({
-      priceRule: perVehicleRule,
-      adults: 3,
+  it("exposes adult and child subtotals that add up to the base total", () => {
+    const result = calculateBookingPrice({
+      priceRule: perPersonRule,
+      adults: 2,
       children: 1,
     });
-    expect(fourGuests.baseTotal).toBe(320);
-    expect(fourGuests.capacityExceeded).toBe(false);
+    expect(result.adultSubtotal).toBe(130);
+    expect(result.childSubtotal).toBe(40);
+    expect(result.baseTotal).toBe(170);
+  });
 
-    const fiveGuests = calculateBookingPrice({
-      priceRule: perVehicleRule,
-      adults: 5,
-      children: 0,
+  it("flags party sizes above the maximum instead of capping the price", () => {
+    const result = calculateBookingPrice({ priceRule: vipRule, adults: 7 });
+    expect(result.capacityExceeded).toBe(true);
+    expect(result.capacityWarning).toContain("6");
+    expect(result.baseTotal).toBe(7 * 89);
+  });
+
+  it("stays cent-exact for decimal prices", () => {
+    const result = calculateBookingPrice({
+      priceRule: { ...perPersonRule, adultPrice: 19.99 },
+      adults: 3,
     });
-    expect(fiveGuests.baseTotal).toBe(320);
-    expect(fiveGuests.capacityExceeded).toBe(true);
-    expect(fiveGuests.capacityWarning).toContain("4");
+    expect(result.total).toBe(59.97);
   });
 
   it("returns null totals (never 0) for on-request pricing and zero-priced rules", () => {
@@ -284,17 +270,17 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(onRequestPromo.total).toBeNull();
     expect(onRequestPromo.promoValidation?.valid).toBe(false);
 
-    // Flat per-vehicle rate + DAYMORE10 still never multiplies by passengers
+    // VIP is per person too, so a discount applies to the multiplied total
     const vipDiscount = calculateBookingPrice({
-      priceRule: perVehicleRule,
+      priceRule: vipRule,
       adults: 4,
       promoCode: "DAYMORE10",
       tourDurationHours: 8,
       tourDurationDays: 1,
     });
-    expect(vipDiscount.baseTotal).toBe(320);
-    expect(vipDiscount.discount?.amount).toBe(32);
-    expect(vipDiscount.total).toBe(288);
+    expect(vipDiscount.baseTotal).toBe(356);
+    expect(vipDiscount.discount?.amount).toBe(35.6);
+    expect(vipDiscount.total).toBe(320.4);
   });
 });
 
@@ -325,10 +311,10 @@ describe("pricing engine - getStartingPriceForTour", () => {
           {
             id: "mon-private",
             tourType: "private",
-            title: "Private SUV",
-            description: "Private vehicle",
+            title: "VIP Experience",
+            description: "VIP",
             languages: ["English"],
-            priceRule: perVehicleRule,
+            priceRule: vipRule,
           },
           {
             id: "mon-group",

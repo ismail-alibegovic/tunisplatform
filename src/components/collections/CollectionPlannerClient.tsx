@@ -101,8 +101,6 @@ export function CollectionPlannerClient({
     );
 
     let perPersonSum = 0;
-    let flatCharterCount = 0;
-    let flatCharterSum = 0;
     let onRequestCount = 0;
 
     for (const item of selectedItems) {
@@ -110,11 +108,8 @@ export function CollectionPlannerClient({
 
       if (start.isOnRequest || start.amount === null) {
         onRequestCount += 1;
-      } else if (start.basis === "per-person") {
-        perPersonSum += start.amount;
       } else {
-        flatCharterCount += 1;
-        flatCharterSum += start.amount;
+        perPersonSum += start.amount;
       }
     }
 
@@ -122,8 +117,6 @@ export function CollectionPlannerClient({
       selectedItems,
       incompatibleItems,
       perPersonSum,
-      flatCharterCount,
-      flatCharterSum,
       onRequestCount,
     };
   }, [items, selectedSlugs, selectedCity, locale]);
@@ -139,10 +132,7 @@ export function CollectionPlannerClient({
   }, [selectedSlugs, collection.slug, selectedCity, locale]);
 
   const selectedCount = selectionAnalysis.selectedItems.length;
-  const hasPartialPricing =
-    selectionAnalysis.onRequestCount > 0 ||
-    (selectionAnalysis.perPersonSum > 0 &&
-      selectionAnalysis.flatCharterCount > 0);
+  const hasPartialPricing = selectionAnalysis.onRequestCount > 0;
 
   const collectionSeasons = collection.seasonFocus ?? [];
 
@@ -390,11 +380,7 @@ export function CollectionPlannerClient({
                               {formatPriceEur(start.amount, locale)}
                             </span>
                             <span className="text-[11px] text-slate sm:block">
-                              {start.basis === "per-person"
-                                ? messages.pricing.perPerson
-                                : start.basis === "per-vehicle"
-                                  ? messages.pricing.perVehicle
-                                  : messages.pricing.perGroup}
+                              {messages.pricing.perPerson}
                             </span>
                             <span
                               className={cn(
@@ -498,13 +484,6 @@ export function CollectionPlannerClient({
                     <span className="text-xs text-aqua">
                       / {isPl ? "os. dorosła" : "adult"}
                     </span>
-                  </p>
-                )}
-                {selectionAnalysis.flatCharterCount > 0 && (
-                  <p className="text-xs text-ivory/75">
-                    {isPl
-                      ? `Obejmuje ${selectionAnalysis.flatCharterCount} ${pluralizePl(selectionAnalysis.flatCharterCount, "wycieczkę VIP ze stałą stawką za pojazd/łódź", "wycieczki VIP ze stałą stawką za pojazd/łódź", "wycieczek VIP ze stałą stawką za pojazd/łódź")} od ${formatPriceEur(selectionAnalysis.flatCharterSum, locale)} łącznie za grupę lub pojazd.`
-                      : `Includes ${selectionAnalysis.flatCharterCount} flat-rate VIP vehicle/boat excursion${selectionAnalysis.flatCharterCount > 1 ? "s" : ""} starting from ${formatPriceEur(selectionAnalysis.flatCharterSum, locale)} total per group/vehicle.`}
                   </p>
                 )}
                 {selectionAnalysis.onRequestCount > 0 && (

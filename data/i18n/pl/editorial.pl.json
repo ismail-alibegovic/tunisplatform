@@ -39,16 +39,16 @@
     "mediterranean-coastal": {
       "title": "Morze Śródziemne i rejsy",
       "shortTitle": "Wybrzeże",
-      "tagline": "Wyspy Kuriat, żagle katamaranów i kameralne czartery",
+      "tagline": "Wyspy Kuriat, katamarany i kameralne rejsy",
       "eyebrow": "Wody Sahelu i morskie wyprawy",
-      "intro": "Wypłyń z mariny Monastir Cap Marina, portu Port El Kantaoui oraz przystani w Mahdii na pokładzie jachtów, katamaranów żaglowych, drewnianych statków lub w ramach czarteru VIP w stałej cenie za łódź.",
+      "intro": "Wypłyń z mariny w Monastirze, portu Port El Kantaoui lub przystani w Mahdii jachtem, katamaranem albo drewnianym statkiem.",
       "highlights": [
         "Całodniowe rejsy na chronione Wyspy Kuriat — rezerwat żółwi morskich karetta",
         "Żegluga katamaranem z Port El Kantaoui z postojami na kąpiel i obserwacją delfinów",
         "Poranne połowy przy rafach Mahdii i relaks w osłoniętych zatokach",
         "Czarter całej łodzi w opcji VIP dla małych grup do 7 osób"
       ],
-      "bestFor": "Miłośników pływania, snorkelingu, par i kameralnych grup na czarter VIP",
+      "bestFor": "Miłośników pływania i snorkelingu, par i kameralnych grup",
       "pacingNote": "Od krótkich rejsów (2,5 godz.) po całodniowe wyprawy na wyspy (6,5–7,5 godz.)",
       "seasonalHighlight": "Główny sezon żeglarski trwa od późnej wiosny przez lato do wczesnej jesieni; realizacja rejsów zależy od spokojnego stanu morza.",
       "featuredCollectionTitle": "Lato w Tunezji",
@@ -94,13 +94,13 @@
   "vip": {
     "badge": "Doświadczenia VIP · Wyjazdy szyte na miarę",
     "heroTitle": "Twoja podróż. Na Twoich zasadach.",
-    "heroSubtitle": "Wybierz Opcję VIP na jednej z naszych wycieczek, zarezerwuj jacht lub samochód na wyłączność dla swojej grupy albo poproś o indywidualną wycenę trasy po Tunezji — bez pośpiechu grupowego autokaru i z odbiorem prosto z hotelu.",
+    "heroSubtitle": "Wybierz opcję VIP jednej z naszych wycieczek albo poproś o indywidualną wycenę. Ustalenia dopasujemy do Twoich preferencji i potwierdzimy przy rezerwacji.",
     "heroCtaPrimary": "Przeglądaj Kolekcję VIP",
     "heroCtaSecondary": "Zapytaj o wyjazd lub Transfer VIP",
     "pillars": [
       {
-        "title": "Dedykowany pojazd lub łódź",
-        "description": "Wyjazdy realizowane wyłącznie dla Twojej rodziny lub grupy przyjaciół — z własnym kierowcą, autem 4x4 na Saharę albo czarterem jachtu z Monastiru."
+        "title": "Dzień dopasowany do Ciebie",
+        "description": "Powiedz nam, kto podróżuje i co jest dla Was ważne. Organizator potwierdzi, jak można zaplanować Wasz dzień."
       },
       {
         "title": "Elastyczny rytm dnia",
@@ -108,7 +108,7 @@
       },
       {
         "title": "Przejrzyste zasady wyceny",
-        "description": "Wybrane wycieczki VIP mają jasną stawkę ryczałtową za pojazd lub łódź do określonego limitu osób, a indywidualne trasy oznaczono uczciwie jako Cena na zapytanie."
+        "description": "Cena VIP jest zawsze za osobę. Trasy indywidualne oznaczamy jako Cena na zapytanie."
       }
     ],
     "comparison": {
@@ -120,7 +120,7 @@
         {
           "feature": "Transport i towarzystwo",
           "standard": "Wspólny bus, autokar lub jacht z innymi uczestnikami z hoteli w okolicy.",
-          "vip": "Dedykowany samochód, auto 4x4 lub wyłączny czarter łodzi wyłącznie dla Twojej grupy."
+          "vip": "Ustalenia dopasowane do Twojej grupy i potwierdzone przez organizatora."
         },
         {
           "feature": "Tempo zwiedzania",
@@ -135,7 +135,7 @@
         {
           "feature": "Sposób wyceny",
           "standard": "Stawka za osobę dorosłą i za dziecko (często bezpłatnie dla maluchów poniżej limitu wieku).",
-          "vip": "Jedna stawka ryczałtowa za cały pojazd/łódź (do limitu miejsc) lub wycena indywidualna — Cena na zapytanie."
+          "vip": "Cena za osobę lub wycena indywidualna (Cena na zapytanie)."
         }
       ]
     },
@@ -297,7 +297,7 @@
         },
         {
           "title": "Jasne zasady cen i pór roku",
-          "body": "Wyraźnie odróżniamy wyjazdy grupowe liczone za osobę, ryczałtowe opcje VIP za pojazd lub łódź oraz warianty z wyceną Cena na zapytanie — wraz ze wskazówkami dotyczącymi letnich rejsów oraz spokojniejszych podróży jesienią, zimą i wiosną."
+          "body": "Cena standardowa i cena VIP są zawsze za osobę, a propozycje wyceniane indywidualnie są wyraźnie oznaczone. Podajemy też wskazówki sezonowe dla rejsów, zwiedzania i wypraw na pustynię."
         },
         {
           "title": "Lokalni przewodnicy i szyprowie z Tunezji",
@@ -327,11 +327,11 @@
       {
         "id": "booking-pricing",
         "title": "Rezerwacja i ceny",
-        "description": "Jak działają stawki za osobę w grupie, ryczałtowe Opcje VIP za pojazd lub łódź oraz wyceny na zapytanie.",
+        "description": "Jak działają ceny za osobę, opcja VIP, kody promocyjne, zaliczki i wyceny na zapytanie.",
         "items": [
           {
-            "question": "Czym różni się cena za osobę, za pojazd/grupę oraz Cena na zapytanie?",
-            "answer": "Wycieczki standardowe w małych grupach rozliczane są za osobę dorosłą i za dziecko (często z bezpłatnym udziałem najmłodszych dzieci poniżej wskazanego wieku). Opcje VIP z dedykowanym samochodem lub czarterem całej łodzi mają jedną stałą stawkę do podanego limitu pasażerów — dopisanie kolejnych osób w ramach limitu nie podnosi ceny bazowej. Warianty oznaczone jako „Cena na zapytanie” wycenia indywidualnie lokalny operator."
+            "question": "Jak liczona jest cena standardowa i cena VIP?",
+            "answer": "Obie ceny są za osobę, a VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa. Wystarczy pomnożyć cenę przez liczbę uczestników; osobna cena dla dzieci obowiązuje tylko tam, gdzie ją podano. Pozycje „Cena na zapytanie” wycenia lokalny organizator."
           },
           {
             "question": "Dlaczego ceny mogą różnić się nieznacznie w zależności od miasta wyjazdowego?",
@@ -399,15 +399,15 @@
       {
         "id": "vip-options",
         "title": "Wycieczki VIP i Transfer VIP",
-        "description": "Indywidualne pojazdy, czartery łodzi i elastyczne zapytania wyceniane na zapytanie.",
+        "description": "Opcje VIP, transfery i zapytania indywidualne.",
         "items": [
           {
             "question": "Czym wyróżnia się Opcja VIP oraz Rezerwacja VIP?",
-            "answer": "Opcja VIP oznacza dedykowany samochód, auto 4x4 lub czarter całej łodzi wyłącznie dla Twojej grupy zamiast wspólnego przejazdu grupowego. Zachowujesz większą swobodę postojów i odbioru, bez dopisywania fikcyjnych usług luksusowych."
+            "answer": "Opcja VIP to bardziej osobista wersja wycieczki, z ustaleniami dopasowanymi do Twoich preferencji. Konkretny zakres usług potwierdza organizator przy rezerwacji."
           },
           {
             "question": "Jak wyceniane są indywidualne trasy i Transfer VIP?",
-            "answer": "Wycieczki z ustaloną stawką za pojazd lub czarter pokazują z góry cenę ryczałtową w EUR. Wyjazdy szyte na miarę oraz Transfer VIP z lotniska lub między miastami oznaczone są jako „Cena na zapytanie” i wyceniane bezpośrednio przez lokalnego operatora po podaniu terminu, liczby osób i trasy."
+            "answer": "Wycieczki VIP z podaną ceną pokazują stawkę za osobę w EUR. Trasy indywidualne i Transfer VIP mają oznaczenie „Cena na zapytanie” i wycenia je lokalny organizator po podaniu terminu, liczby osób i trasy."
           }
         ]
       },
@@ -433,7 +433,7 @@
           },
           {
             "question": "Jakie są przykładowe progi czasowe na bezpłatną anulację?",
-            "answer": "Strona Warunków przedstawia poglądowe progi wyprzedzenia (24 godziny dla wycieczek jednodniowych, 48 godzin dla dwudniowej Sahary oraz 72 godziny dla opcji VIP z pojazdem lub czarterem łodzi). Ostateczne warunki anulacji i zwrotów potwierdza bezpośrednio lokalny operator."
+            "answer": "Strona Warunków przedstawia poglądowe progi wyprzedzenia (24 godziny dla wycieczek jednodniowych, 48 godzin dla dwudniowej Sahary i 72 godziny dla VIP). Ostateczne warunki anulacji i zwrotów potwierdza lokalny organizator."
           }
         ]
       }
@@ -471,9 +471,9 @@
           "note": "Zasady rezerwacji miejsc noclegowych w obozie lub hotelu potwierdza operator."
         },
         {
-          "type": "Wycieczki VIP — dedykowany pojazd lub czarter łodzi",
+          "type": "Wycieczki VIP",
           "window": "Poglądowo: do 72 godzin przed wyjazdem",
-          "note": "Warunki rezerwacji wyłącznego pojazdu lub jednostki pływającej potwierdza operator."
+          "note": "Warunki rezerwacji VIP potwierdza organizator."
         }
       ]
     },
@@ -485,8 +485,8 @@
       "title": "3. Ceny w EUR, wyceny i rezerwacje w podglądzie",
       "items": [
         {
-          "label": "Czartery i pojazdy ryczałtowe (Opcja VIP):",
-          "body": "Wycieczki VIP z dedykowanym samochodem lub czarterem łodzi podają jedną łączną kwotę w EUR do wskazanego limitu pasażerów."
+          "label": "Ceny standardowe i VIP:",
+          "body": "Obie ceny są podane za osobę w EUR. VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa."
         },
         {
           "label": "Usługi z wyceną Cena na zapytanie i Transfer VIP:",

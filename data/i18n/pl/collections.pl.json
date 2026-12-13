@@ -1,73 +1,22 @@
 {
   "the-vip-collection": {
     "title": "Kolekcja VIP",
-    "subtitle": "Dedykowane samochody, jachty na wyłączność i kameralne wyprawy na Saharę — we własnym tempie.",
-    "description": "Podróżuj bez autokarów grupowych i sztywnych postojów na zdjęcia. Każda propozycja z tej kolekcji oferuje Opcję VIP z dedykowanym pojazdem i licencjonowanym przewodnikiem, czarter całej łodzi w jednej cenie za grupę lub dwudniową wyprawę samochodem 4x4 z indywidualną wyceną.",
+    "subtitle": "Bardziej osobiste wersje naszych wycieczek, dopasowane do Twojej grupy.",
+    "description": "Każda propozycja w tej kolekcji ma opcję VIP z ceną za osobę lub wyceną na zapytanie. Napisz, jak lubisz podróżować, a organizator potwierdzi ustalenia.",
     "idealFor": "Par, małych grup i osób ceniących elastyczny rytm",
     "durationBadge": "Pakiet · Opcje VIP",
     "items": {
       "private-mediterranean-yacht-charter": {
-        "editorialNote": "Czarter całego jachtu VIP na Wyspy Kuriat dla maksymalnie 7 osób w jednej stałej cenie za łódź."
+        "editorialNote": "Dzień VIP na łodzi do Wysp Kuriat, wyceniany na zapytanie."
       },
       "tunis-medina-carthage-sidi-bou-said": {
-        "editorialNote": "Samochód VIP z kierowcą i licencjonowanym przewodnikiem na trasie Tunis, Kartagina i Sidi Bou Saïd."
-      },
-      "sahel-tricity-monastir-sousse-kantaoui": {
-        "editorialNote": "Indywidualna pętla po wybrzeżu Sahelu w opcji VIP wyceniana za cały pojazd."
+        "editorialNote": "Tunis, Kartagina i Sidi Bou Saïd w bardziej osobistym wydaniu."
       },
       "two-day-private-desert-camp-starlight": {
         "editorialNote": "Indywidualnie wyceniana dwudniowa wyprawa VIP autem 4x4 z noclegiem w kameralnym obozie pod gwiazdami."
       },
       "el-jem-kairouan-monastir-heritage": {
         "editorialNote": "Pełnodniowy szlak UNESCO w El Jem, Kairuanie i Monastirze dostępny także w wariancie VIP."
-      },
-      "monastir-ribat-medina-half-day": {
-        "editorialNote": "Półdniowe zwiedzanie Ribatu, Mauzoleum i mediny w Monastirze w kameralnej opcji VIP."
-      },
-      "el-jem-roman-amphitheatre-half-day": {
-        "editorialNote": "Poranny wyjazd do koloseum w El Jem i Muzeum Mozaik z elastycznym tempem opcji VIP."
-      },
-      "dougga-testour-heritage-day": {
-        "editorialNote": "Wzgórza rzymskiej Douggi i andaluzyjskie Testour z dedykowanym pojazdem VIP z północy lub Sahelu."
-      },
-      "mahdia-fatimid-medina-cape-africa": {
-        "editorialNote": "Spacer po fatymidzkiej Mahdii i Przylądku Afrykańskim z własnym kierowcą i przewodnikiem."
-      },
-      "cap-bon-punic-coast-nabeul-kelibia": {
-        "editorialNote": "Półwysep Cap Bon, warsztaty w Nabeul i twierdza w Kelibii w wygodnym wariancie VIP."
-      },
-      "two-day-sahara-express": {
-        "editorialNote": "Klasyczna dwudniowa trasa przez Matmatę, Douz, Chott El Jerid i Chebikę również jako wyjazd VIP."
-      },
-      "two-day-ksar-ghilane-matmata": {
-        "editorialNote": "Głębokopustynna oaza Ksar Ghilane i spichlerze berberyjskie dostępne także w dedykowanej opcji VIP."
-      },
-      "two-day-star-wars-desert-oases": {
-        "editorialNote": "Tozeur, plan filmowy Mos Espa i górskie oazy Atlasu z elastycznym harmonogramem VIP."
-      },
-      "mediterranean-catamaran-sailing": {
-        "editorialNote": "Rejs katamaranem z Port El Kantaoui dostępny również jako czarter VIP na wyłączność."
-      },
-      "mahdia-traditional-fishing-cove-swim": {
-        "editorialNote": "Poranny rejs z tradycyjnym połowem i kąpielą w zatoce także w wariancie VIP."
-      },
-      "coastal-horseback-riding": {
-        "editorialNote": "Nadmorska jazda konna wzdłuż sosen i plaży z możliwością indywidualnego wyjazdu VIP."
-      },
-      "zaghouan-zriba-el-oulia-mountain-hike": {
-        "editorialNote": "Górski trekking w rejonie Zriba El Oulia i Takrouny w kameralnej opcji VIP."
-      },
-      "friguia-animal-park-family-safari": {
-        "editorialNote": "Rodzinne safari w Parku Friguia z dedykowanym transferem VIP spod hotelu."
-      },
-      "zaghouan-countryside-farm-culinary-day": {
-        "editorialNote": "Przykładowy dzień kulinarny wśród gajów oliwnych Zaghouan na zapytanie w formule VIP."
-      },
-      "sahel-family-leisure-centre-session": {
-        "editorialNote": "Rodzinne warsztaty i zajęcia rekreacyjne w Sahelu z wygodnym odbiorem VIP."
-      },
-      "hammamet-medina-nabeul-korba-wetlands": {
-        "editorialNote": "Kazba w Hammamecie, ceramika Nabeul i laguna w Korbie w elastycznej opcji VIP."
       }
     }
   },
@@ -368,27 +317,6 @@
       },
       "el-jem-roman-amphitheatre-half-day": {
         "editorialNote": "5-godzinny poranny wyjazd do rzymskiego amfiteatru w El Jem oraz Muzeum Mozaik."
-      }
-    }
-  },
-  "private-experiences": {
-    "title": "Kolekcja VIP",
-    "subtitle": "Dedykowane samochody, jachty na wyłączność i kameralne wyprawy na Saharę — we własnym tempie.",
-    "description": "Podróżuj bez autokarów grupowych i sztywnych postojów na zdjęcia. Każda propozycja z tej kolekcji oferuje Opcję VIP z dedykowanym pojazdem, czarterem całej łodzi w jednej cenie za grupę lub indywidualnie wycenianą wyprawą 4x4.",
-    "idealFor": "Par, małych grup i osób ceniących elastyczny rytm",
-    "durationBadge": "Pakiet · Opcje VIP",
-    "items": {
-      "private-mediterranean-yacht-charter": {
-        "editorialNote": "Czarter całego jachtu VIP na Wyspy Kuriat dla maksymalnie 7 osób w jednej stałej cenie za łódź."
-      },
-      "tunis-medina-carthage-sidi-bou-said": {
-        "editorialNote": "Samochód VIP z kierowcą i licencjonowanym przewodnikiem na trasie Tunis, Kartagina i Sidi Bou Saïd."
-      },
-      "sahel-tricity-monastir-sousse-kantaoui": {
-        "editorialNote": "Indywidualna pętla po wybrzeżu Sahelu w opcji VIP wyceniana za cały pojazd."
-      },
-      "two-day-private-desert-camp-starlight": {
-        "editorialNote": "Indywidualnie wyceniana dwudniowa wyprawa VIP autem 4x4 z noclegiem w kameralnym obozie pod gwiazdami."
       }
     }
   }

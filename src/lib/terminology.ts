@@ -45,10 +45,6 @@ export function getPricingBasisLabel(
   switch (basis) {
     case "per-person":
       return msg.terminology.perPerson;
-    case "per-vehicle":
-      return msg.terminology.flatVehicle;
-    case "per-group":
-      return msg.terminology.flatGroup;
     case "on-request":
       return msg.terminology.priceOnRequest;
   }

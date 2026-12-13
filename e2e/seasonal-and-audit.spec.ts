@@ -359,7 +359,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await assertNoHorizontalOverflow(page, "el-jem detail mobile");
   });
 
-  test("09. Shared per-person scales with adults; VIP Yacht flat rate does NOT multiply", async ({
+  test("09. Shared per-person scales with adults; VIP scales too; the yacht day is quoted on request", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -373,13 +373,14 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await mod.getByTestId("adults-increment").click(); // 3 adults = €177
     await expect(mod.getByTestId("booking-total-price")).toContainText("€177");
 
-    // Flat vehicle/group rate on private-mediterranean-yacht-charter (€590 flat)
+    // VIP is also per person (€89 / adult): 3 adults = €267
+    await mod.locator('[data-tour-type="private"]').first().click();
+    await expect(mod.getByTestId("booking-total-price")).toContainText("€267");
+
+    // The yacht day has no confirmed per-person rate and is never priced at zero
     await page.goto("/tours/private-mediterranean-yacht-charter");
-    await mod.getByTestId("booking-date-input").fill(SUMMER_DATE);
-    await expect(mod.getByTestId("booking-total-price")).toContainText("€590");
-    await mod.getByTestId("adults-increment").click(); // 3 adults
-    await mod.getByTestId("adults-increment").click(); // 4 adults
-    await expect(mod.getByTestId("booking-total-price")).toContainText("€590");
+    await expect(mod).toContainText("Price on request");
+    expect(await mod.innerText()).not.toMatch(/€0\b|€590/);
   });
 
   test("10. Build Your Trip: 2-day Sahara overlap conflict & partial-total honesty with on-request tour", async ({

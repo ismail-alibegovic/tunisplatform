@@ -81,6 +81,10 @@ export interface CalculateBookingPriceResult {
   belowMinimumParticipants: boolean;
   capacityWarning: string | null;
   baseTotal: number | null;
+  adultUnitPrice: number | null;
+  childUnitPrice: number | null;
+  adultSubtotal: number | null;
+  childSubtotal: number | null;
   extrasBreakdown: SelectedExtraSelection[];
   extrasTotal: number;
   discount: PromoDiscountSummary | null;
@@ -122,8 +126,17 @@ export interface TripTotalSummary {
   note: string | null;
 }
 
+/** Prices are stored in EUR but every calculation runs on integer cents. */
+export function toCents(value: number): number {
+  return Math.round(value * 100);
+}
+
+function fromCents(cents: number): number {
+  return cents / 100;
+}
+
 function roundCurrency(value: number): number {
-  return Math.round(value * 100) / 100;
+  return fromCents(toCents(value));
 }
 
 function formatCityName(
@@ -171,7 +184,7 @@ export function calculateExtrasBreakdown(
       const clampedQuantity = extra.maxQuantity
         ? Math.min(quantity, extra.maxQuantity)
         : quantity;
-      const lineTotal = roundCurrency(extra.price * clampedQuantity);
+      const lineTotal = fromCents(toCents(extra.price) * clampedQuantity);
       return {
         extraId: extra.id,
         title: extra.title,
@@ -183,8 +196,8 @@ export function calculateExtrasBreakdown(
     },
   );
 
-  const extrasTotal = roundCurrency(
-    extrasBreakdown.reduce((sum, item) => sum + item.lineTotal, 0),
+  const extrasTotal = fromCents(
+    extrasBreakdown.reduce((sum, item) => sum + toCents(item.lineTotal), 0),
   );
 
   return { extrasBreakdown, extrasTotal };
@@ -412,15 +425,8 @@ export function calculateBookingPrice(
     priceRule.basis === "per-person" &&
     priceRule.adultPrice !== null &&
     priceRule.adultPrice > 0;
-  const hasValidFlatPrice =
-    (priceRule.basis === "per-group" || priceRule.basis === "per-vehicle") &&
-    ((priceRule.flatPrice !== null && priceRule.flatPrice > 0) ||
-      (priceRule.adultPrice !== null && priceRule.adultPrice > 0));
 
-  if (
-    priceRule.basis === "on-request" ||
-    (!hasValidPerPersonPrice && !hasValidFlatPrice)
-  ) {
+  if (!hasValidPerPersonPrice) {
     const promoValidation = promoCode?.trim()
       ? validatePromoCode(promoCode, {
           isOnRequest: true,
@@ -447,6 +453,10 @@ export function calculateBookingPrice(
       belowMinimumParticipants,
       capacityWarning,
       baseTotal: null,
+      adultUnitPrice: null,
+      childUnitPrice: null,
+      adultSubtotal: null,
+      childSubtotal: null,
       extrasBreakdown,
       extrasTotal,
       discount: null,
@@ -460,25 +470,16 @@ export function calculateBookingPrice(
     };
   }
 
-  let baseTotal = 0;
-
-  if (priceRule.basis === "per-person") {
-    const adultUnit = priceRule.adultPrice!;
-    const childUnit =
-      priceRule.childPrice !== null && priceRule.childPrice > 0
-        ? priceRule.childPrice
-        : adultUnit;
-    baseTotal = roundCurrency(
-      safeAdults * adultUnit + chargeableChildren * childUnit,
-    );
-  } else {
-    // per-group and per-vehicle are fixed flat prices up to maxParticipants — never multiplied by passengers
-    const flatAmount =
-      priceRule.flatPrice !== null && priceRule.flatPrice > 0
-        ? priceRule.flatPrice
-        : priceRule.adultPrice!;
-    baseTotal = roundCurrency(flatAmount);
-  }
+  // Total = adult subtotal + child subtotal + extras - discount.
+  // Without an approved child price, children are charged the adult price.
+  const adultUnitPrice = priceRule.adultPrice!;
+  const childUnitPrice =
+    priceRule.childPrice !== null && priceRule.childPrice > 0
+      ? priceRule.childPrice
+      : adultUnitPrice;
+  const adultSubtotal = fromCents(safeAdults * toCents(adultUnitPrice));
+  const childSubtotal = fromCents(chargeableChildren * toCents(childUnitPrice));
+  const baseTotal = roundCurrency(adultSubtotal + childSubtotal);
 
   const subtotal = roundCurrency(baseTotal + extrasTotal);
   const promoValidation = promoCode?.trim()
@@ -521,6 +522,10 @@ export function calculateBookingPrice(
     belowMinimumParticipants,
     capacityWarning,
     baseTotal,
+    adultUnitPrice,
+    childUnitPrice,
+    adultSubtotal,
+    childSubtotal,
     extrasBreakdown,
     extrasTotal,
     discount,
@@ -579,8 +584,7 @@ export function getStartingPriceForTour(
         continue;
       }
 
-      const candidateAmount =
-        rule.basis === "per-person" ? rule.adultPrice : rule.flatPrice;
+      const candidateAmount = rule.adultPrice;
 
       // Never allow 0 or negative amounts to display as a fixed price
       if (

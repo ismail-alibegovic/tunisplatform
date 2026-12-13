@@ -8,7 +8,7 @@ import type {
   DepartureHubSlug,
   TransferRequest,
 } from "@/types/domain";
-import { DEPARTURE_HUB_SLUGS } from "@/types/domain";
+import { BookingSchema, DEPARTURE_HUB_SLUGS } from "@/types/domain";
 
 const STORAGE_KEYS = {
   savedTourSlugs: "adaymore_saved_tour_slugs_v1",
@@ -197,7 +197,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     tourTitle: "VIP Tunis Medina, Carthage & Sidi Bou Saïd Cultural Day",
     departureCitySlug: "hammamet",
     variantId: "hammamet-private-vehicle",
-    variantTitle: "VIP Executive Vehicle & Licensed Guide (Up to 6)",
+    variantTitle: "VIP Experience",
     tourType: "private",
     date: "2026-07-04",
     departureTime: "08:00",
@@ -223,13 +223,13 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       { firstName: "Tarik", lastName: "Begovic", type: "adult" },
     ],
     pricingSummary: {
-      basis: "per-vehicle",
+      basis: "per-person",
       currency: "EUR",
       isOnRequest: false,
-      baseTotal: 290,
+      baseTotal: 360,
       extrasTotal: 0,
       discountAmount: 0,
-      total: 290,
+      total: 360,
       adultsCount: 4,
       childrenCount: 0,
       infantsCount: 0,
@@ -240,9 +240,9 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       mode: "pay-later",
       currency: "EUR",
       depositPercentage: 0,
-      totalAmount: 290,
+      totalAmount: 360,
       amountDueNow: 0,
-      amountRemaining: 290,
+      amountRemaining: 360,
       status: "pay-on-arrival",
       transactionReference: "DEMO-TXN-VIP03",
     },
@@ -394,7 +394,23 @@ export function getStoredBookings(): Booking[] {
     writeJson(STORAGE_KEYS.bookings, DEMO_SEED_BOOKINGS);
     return DEMO_SEED_BOOKINGS;
   }
-  return existing;
+  return migrateStoredBookings(existing);
+}
+
+/**
+ * Browsers that used the earlier demo still hold bookings priced per vehicle.
+ * Sample bookings are refreshed from the seed; anything else that no longer
+ * matches the booking schema is dropped instead of showing a stale price.
+ */
+export function migrateStoredBookings(stored: unknown[]): Booking[] {
+  const seeds = new Map(DEMO_SEED_BOOKINGS.map((b) => [b.id, b]));
+  return stored.flatMap((entry) => {
+    const parsed = BookingSchema.safeParse(entry);
+    if (parsed.success) return [parsed.data];
+    const id = (entry as { id?: string } | null)?.id;
+    const seed = id ? seeds.get(id) : undefined;
+    return seed ? [seed] : [];
+  });
 }
 
 export function saveStoredBookings(bookings: Booking[]): Booking[] {

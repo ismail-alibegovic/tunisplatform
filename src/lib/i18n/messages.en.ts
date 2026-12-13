@@ -273,8 +273,6 @@ export interface Messages {
     onRequest: string;
     priceOnRequest: string;
     perPerson: string;
-    perGroup: string;
-    perVehicle: string;
     save: string;
     saved: string;
     viewDetails: string;
@@ -367,15 +365,11 @@ export interface Messages {
     standardOrVip: string;
     priceOnRequest: string;
     sharedGroup: string;
-    flatVehicle: string;
-    flatGroup: string;
     perPerson: string;
   };
   pricing: {
     from: string;
     perPerson: string;
-    perGroup: string;
-    perVehicle: string;
     onRequest: string;
     discount: string;
     depositDueNow: string;
@@ -982,7 +976,7 @@ export const enMessages: Messages = {
       primaryCta: "Explore Excursions",
       secondaryCta: "VIP Experiences",
       trustNote:
-        "Transparent EUR rates · Standard small-group or flat-rate VIP options · Hotel lobby pickups",
+        "Clear prices per person · Standard and VIP options · Hotel pickup where available",
     },
     search: {
       departureCityLabel: "Departure city",
@@ -1027,13 +1021,13 @@ export const enMessages: Messages = {
       eyebrow: "Two Ways to Travel",
       title: "Your journey. Your way.",
       subtitle:
-        "Most excursions let you choose between a shared Standard Experience priced per person or a dedicated VIP Experience priced per vehicle or boat — or request a tailored itinerary.",
+        "Choose a shared Standard Experience or a more personal VIP Experience. Both are priced per person.",
       standardTitle: "Standard Experience",
       standardBody:
         "Small-group coach or boat departures with licensed local guides, fixed pickup windows, and per-person pricing.",
       vipTitle: "VIP Experience",
       vipBody:
-        "Dedicated vehicle or whole-boat charter for your own party, flexible photo pacing, or custom-quoted Sahara crossings.",
+        "A more personal day, with arrangements shaped around your preferences and confirmed with your booking.",
       ctaExploreVip: "Explore VIP Experiences",
       ctaRequestVip: "Request a VIP Experience",
     },
@@ -1145,10 +1139,10 @@ export const enMessages: Messages = {
         {
           id: "faq-pricing",
           title:
-            "How do Standard per-person, VIP flat-rate, and on-request prices work?",
+            "How do Standard, VIP and on-request prices work?",
           meta: "Pricing",
           content:
-            "Standard Experience tours are priced per adult and child, while VIP vehicle and boat charters use a flat per-group or per-vehicle rate that does not multiply by passenger count. Bespoke VIP itineraries and sample experiences show Price on request for direct operator quoting.",
+            "Standard and VIP are both priced per person, and VIP costs more than the matching Standard Experience. Some experiences show Price on request and are quoted by the local operator.",
         },
         {
           id: "faq-preview",
@@ -1163,7 +1157,7 @@ export const enMessages: Messages = {
       eyebrow: "Ready to Plan?",
       title: "Build Your Tunisia Itinerary or Request a VIP Experience",
       subtitle:
-        "Combine half-day escapes, cultural classics, and 2-day Sahara crossings — or ask our local team for a custom VIP vehicle or transfer quote.",
+        "Combine half-day escapes, cultural classics and two-day Sahara adventures, or ask our local team for a VIP or transfer quote.",
       primaryCta: "Build Your Trip",
       secondaryCta: "Explore VIP Experiences",
     },
@@ -1220,8 +1214,6 @@ export const enMessages: Messages = {
     onRequest: "On request",
     priceOnRequest: "Price on request",
     perPerson: "per person",
-    perGroup: "per group",
-    perVehicle: "per vehicle",
     save: "Save",
     saved: "Saved",
     viewDetails: "View Itinerary",
@@ -1316,15 +1308,11 @@ export const enMessages: Messages = {
     standardOrVip: "Standard or VIP",
     priceOnRequest: "Price on request",
     sharedGroup: "Shared Small Group",
-    flatVehicle: "Flat rate per vehicle",
-    flatGroup: "Flat rate per group",
     perPerson: "per person",
   },
   pricing: {
     from: "From",
     perPerson: "per person",
-    perGroup: "per group",
-    perVehicle: "per vehicle",
     onRequest: "Price on request",
     discount: "Discount",
     depositDueNow: "Deposit due now",
@@ -1659,7 +1647,7 @@ export const enMessages: Messages = {
     eyebrow: "Tailored Tunisia Travel",
     heroTitle: "Your journey. Your way.",
     heroSubtitle:
-      "Dedicated vehicles, whole-boat charters, and bespoke 2-day Sahara crossings for guests who prefer private pacing without group coach schedules — with transparent flat rates or custom quotes on request.",
+      "A more personal way to explore, with arrangements shaped around your party. VIP is priced per person or quoted on request.",
     heroCtaBrowse: "Browse VIP Options",
     heroCtaEnquire: "Request a VIP Experience",
     comparisonTitle: "Standard Experience vs VIP Experience",
@@ -1672,12 +1660,12 @@ export const enMessages: Messages = {
       {
         feature: "Vehicle / Vessel",
         standard: "Shared air-conditioned coach, minibus, or passenger yacht",
-        vip: "Dedicated A/C sedan, minivan, 4x4 Land Cruiser, or skippered boat for your party only",
+        vip: "Arrangements tailored to your party and confirmed by the operator",
       },
       {
         feature: "Pricing Structure",
         standard: "Per adult & per child (often free for toddlers)",
-        vip: "Flat rate per vehicle/boat (up to capacity) or Price on request for bespoke routes",
+        vip: "Priced per person, or Price on request for tailor-made routes",
       },
       {
         feature: "Pickup & Pacing",
@@ -1692,11 +1680,11 @@ export const enMessages: Messages = {
     ],
     fleetTitle: "What Makes an adaymore VIP Experience",
     fleetSubtitle:
-      "Grounded in real local Tunisian logistics — no inflated promises, just dedicated transport and flexible pacing.",
+      "Honest about what is confirmed: the operator agrees the details of your VIP day with you.",
     fleetPoints: [
       {
         title: "Dedicated Vehicles & Boat Charters",
-        body: "Travel strictly with your own companions in air-conditioned vehicles or skippered Kuriat boats priced flat per party.",
+        body: "Tell us who is travelling and what matters to you. The operator confirms how your day can be arranged.",
       },
       {
         title: "Custom Departure Times",
@@ -1836,7 +1824,7 @@ export const enMessages: Messages = {
     eyebrow: "About adaymore",
     title: "Grounded in the Tunisian Sahel. Built for Clear Discovery.",
     subtitle:
-      "adaymore brings together cultural day trips, coastal sailings, family outings, VIP charters, and 2-day Sahara crossings across Tunisia — anchored in Monastir and five companion coastal and capital departure cities.",
+      "adaymore brings together short excursions, cultural days, coastal trips, family outings and two-day Sahara adventures from Monastir and five more departure cities.",
     principlesTitle: "How Our Catalogue Is Structured",
     storyEyebrow: "Why Monastir First",
     storyTitle: "From the Ribat Quayside to the Grand Erg Dunes",

@@ -11,7 +11,9 @@
     "collectionKind": "editorial",
     "heroImageId": "activity-catamaran-sailing",
     "featured": true,
-    "seasonFocus": ["summer"],
+    "seasonFocus": [
+      "summer"
+    ],
     "filteredToursHref": "/tours?season=summer",
     "items": [
       {
@@ -32,7 +34,7 @@
       },
       {
         "tourSlug": "private-mediterranean-yacht-charter",
-        "editorialNote": "VIP full-day boat charter priced per group for unhurried summer island hopping."
+        "editorialNote": "A VIP boat day for unhurried summer island hopping."
       }
     ]
   },
@@ -48,7 +50,11 @@
     "collectionKind": "editorial",
     "heroImageId": "dougga-capitol",
     "featured": true,
-    "seasonFocus": ["autumn", "winter", "spring"],
+    "seasonFocus": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
     "filteredToursHref": "/tours?season=autumn",
     "items": [
       {
@@ -131,7 +137,7 @@
       },
       {
         "tourSlug": "private-mediterranean-yacht-charter",
-        "editorialNote": "Exclusive whole-boat VIP charter for up to 7 guests at one flat rate."
+        "editorialNote": "A VIP boat day for your own party, quoted on request."
       },
       {
         "tourSlug": "mediterranean-catamaran-sailing",
@@ -275,8 +281,8 @@
     "id": "col-the-vip-collection",
     "slug": "the-vip-collection",
     "title": "The VIP Collection",
-    "subtitle": "Dedicated vehicles, flat-rate boat charters, and tailor-paced Sahara crossings on your own schedule.",
-    "description": "Travel without group buses or fixed photo stops. Every itinerary in this collection offers a VIP Experience or VIP Option — dedicated vehicles, skippered boat charters priced per group, or custom-quoted 4x4 desert routes.",
+    "subtitle": "More personal versions of our excursions, shaped around your party.",
+    "description": "Every itinerary here offers a VIP Option, priced per person or quoted on request. Tell us how you like to travel and the operator confirms the arrangements.",
     "idealFor": "Couples, small groups & travellers seeking tailored pacing",
     "recommendedHub": "monastir",
     "durationBadge": "Package · VIP Options",
@@ -288,7 +294,7 @@
       {
         "tourSlug": "private-mediterranean-yacht-charter",
         "recommendedDay": 1,
-        "editorialNote": "Whole boat to Kuriat Islands up to 7 guests at one flat rate."
+        "editorialNote": "A VIP boat day to the Kuriat Islands, quoted on request."
       },
       {
         "tourSlug": "tunis-medina-carthage-sidi-bou-said",
@@ -298,7 +304,7 @@
       {
         "tourSlug": "el-jem-kairouan-monastir-heritage",
         "recommendedDay": 3,
-        "editorialNote": "VIP vehicle & driver-guide across El Jem, Kairouan, and Monastir."
+        "editorialNote": "El Jem, Kairouan and Monastir with more personal arrangements."
       },
       {
         "tourSlug": "two-day-private-desert-camp-starlight",

@@ -167,13 +167,13 @@ export const plMessages: Messages = {
       eyebrow: "Dwa sposoby zwiedzania",
       title: "Twoja podróż. Na Twoich zasadach.",
       subtitle:
-        "Większość tras możesz zarezerwować jako kameralną wycieczkę standardową w cenie za osobę albo jako dedykowaną wycieczkę VIP ze stałą stawką za pojazd lub łódź — możesz też zapytać o plan szyty na miarę.",
+        "Wybierz wspólną wycieczkę standardową lub bardziej osobistą wycieczkę VIP. Obie mają cenę za osobę.",
       standardTitle: "Wycieczka standardowa",
       standardBody:
         "Wspólne wyjazdy w małych grupach z licencjonowanym przewodnikiem, stałym oknem odbioru z hotelu i ceną za osobę.",
       vipTitle: "Wycieczka VIP",
       vipBody:
-        "Dedykowany samochód lub wyłączny czarter łodzi tylko dla Twoich bliskich, elastyczne postoje na zdjęcia albo indywidualna wycena na Saharę.",
+        "Bardziej osobisty dzień, z ustaleniami dopasowanymi do Twoich preferencji i potwierdzonymi przy rezerwacji.",
       ctaExploreVip: "Odkryj wycieczki VIP",
       ctaRequestVip: "Zapytaj o wycieczkę VIP",
     },
@@ -288,7 +288,7 @@ export const plMessages: Messages = {
             "Czym różni się cena standardowa za osobę od stawki VIP i wyceny na zapytanie?",
           meta: "Cennik",
           content:
-            "Wycieczka standardowa rozliczana jest za osobę dorosłą i dziecko, natomiast Opcja VIP obejmuje stałą stawkę za cały pojazd lub łódź do limitu miejsc — dodanie kolejnych osób w ramach limitu nie mnoży ceny bazowej. Wybrane trasy indywidualne mają oznaczenie Cena na zapytanie.",
+            "Wycieczka standardowa i VIP mają cenę za osobę, a VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa. Wybrane propozycje mają oznaczenie Cena na zapytanie i wycenia je lokalny organizator.",
         },
         {
           id: "faq-preview",
@@ -304,7 +304,7 @@ export const plMessages: Messages = {
       eyebrow: "Gotowy na planowanie?",
       title: "Ułóż swój plan w Tunezji lub zapytaj o wycieczkę VIP",
       subtitle:
-        "Połącz krótkie wypady, klasyki historyczne i dwudniową Saharę — albo zamów indywidualny pojazd lub Transfer VIP.",
+        "Połącz krótkie wypady, klasyki historyczne i dwudniową Saharę albo zapytaj o ofertę VIP lub transfer.",
       primaryCta: "Zaplanuj podróż",
       secondaryCta: "Zobacz wycieczki VIP",
     },
@@ -361,8 +361,6 @@ export const plMessages: Messages = {
     onRequest: "Cena na zapytanie",
     priceOnRequest: "Cena na zapytanie",
     perPerson: "za osobę",
-    perGroup: "za grupę",
-    perVehicle: "za pojazd",
     save: "Zapisz",
     saved: "Zapisano",
     viewDetails: "Zobacz program",
@@ -457,15 +455,11 @@ export const plMessages: Messages = {
     standardOrVip: "Standard lub VIP",
     priceOnRequest: "Cena na zapytanie",
     sharedGroup: "Wspólna mała grupa",
-    flatVehicle: "Stała stawka za pojazd",
-    flatGroup: "Stała stawka za grupę",
     perPerson: "za osobę",
   },
   pricing: {
     from: "Od",
     perPerson: "za osobę",
-    perGroup: "za grupę",
-    perVehicle: "za pojazd",
     onRequest: "Cena na zapytanie",
     discount: "Zniżka",
     depositDueNow: "Zaliczka płatna teraz",
@@ -804,7 +798,7 @@ export const plMessages: Messages = {
     eyebrow: "Indywidualne podróżowanie po Tunezji",
     heroTitle: "Twoja podróż. Na Twoich zasadach.",
     heroSubtitle:
-      "Dedykowane samochody, wyłączne czartery łodzi oraz szyte na miarę dwudniowe wyprawy na Saharę dla gości ceniących własne tempo bez autokarowych grup — ze stałą stawką lub wyceną na zapytanie.",
+      "Bardziej osobisty sposób zwiedzania, z ustaleniami dopasowanymi do Twojej grupy. Cena VIP jest za osobę lub na zapytanie.",
     heroCtaBrowse: "Przeglądaj oferty VIP",
     heroCtaEnquire: "Zapytaj o wycieczkę VIP",
     comparisonTitle: "Wycieczka standardowa vs Wycieczka VIP",
@@ -822,7 +816,7 @@ export const plMessages: Messages = {
       {
         feature: "Zasady wyceny",
         standard: "Cena za osobę dorosłą i dziecko (często gratis dla najmłodszych)",
-        vip: "Stała stawka za pojazd/łódź (do limitu miejsc) lub Cena na zapytanie przy trasie indywidualnej",
+        vip: "Cena za osobę lub Cena na zapytanie przy trasie indywidualnej",
       },
       {
         feature: "Odbiór i tempo",
@@ -840,8 +834,8 @@ export const plMessages: Messages = {
       "Opieramy się na realnej lokalnej logistyce w Tunezji — bez nierealnych obietnic, za to z pełną swobodą trasy.",
     fleetPoints: [
       {
-        title: "Dedykowane auta i czartery łodzi",
-        body: "Podróżujesz wyłącznie ze swoimi bliskimi w klimatyzowanych pojazdach lub łodzią na Kuriat w stałej cenie za całą grupę.",
+        title: "Dzień dopasowany do Ciebie",
+        body: "Powiedz nam, kto podróżuje i co jest dla Was ważne. Organizator potwierdzi, jak można zaplanować Wasz dzień.",
       },
       {
         title: "Elastyczne godziny wyjazdu",
@@ -981,7 +975,7 @@ export const plMessages: Messages = {
     eyebrow: "O platformie adaymore",
     title: "Zakorzenieni w tunezyjskim Sahelu. Stworzeni dla przejrzystego wyboru.",
     subtitle:
-      "adaymore łączy jednodniowe wycieczki kulturowe, rejsy przybrzeżne, wypady rodzinne, czartery VIP oraz dwudniowe wyprawy na Saharę — z główną bazą w Monastirze i pięcioma miastami partnerskimi.",
+      "adaymore łączy krótkie wycieczki, dni z kulturą, wypady nad morze, atrakcje rodzinne i dwudniowe wyprawy na Saharę z Monastiru i pięciu innych miast wyjazdu.",
     principlesTitle: "Jak zorganizowany jest nasz katalog",
     storyEyebrow: "Dlaczego zaczynamy od Monastiru",
     storyTitle: "Od nabrzeża Ribatu po wydmy Wielkiego Ergu",

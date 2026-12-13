@@ -1462,7 +1462,7 @@ export default async function HomePage({
                 <p className="mt-1 text-xs text-slate leading-relaxed">
                   {isPl
                     ? "Łącz wycieczki grupowe z dedykowanymi pojazdami i łodziami VIP w stałej stawce."
-                    : "Mix small-group day trips with flat-rate VIP vehicles or boats."}
+                    : "Mix small-group day trips with VIP experiences."}
                 </p>
               </div>
               <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-5">

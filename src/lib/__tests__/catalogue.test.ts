@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -20,13 +20,13 @@ import {
   getMediaManifest,
   getTourFaqs,
 } from "@/lib/data";
-import { calculateBookingPrice, getStartingPriceForTour } from "@/lib/pricing";
+import { getStartingPriceForTour } from "@/lib/pricing";
 import { LocalBookingService } from "@/lib/services/bookingService";
 import {
   getServerCatalogService,
   loadCatalogDatasetFromDisk,
 } from "@/lib/services/catalogServer";
-import { DEMO_SEED_BOOKINGS } from "@/lib/storage";
+import { DEMO_SEED_BOOKINGS, migrateStoredBookings } from "@/lib/storage";
 import {
   CollectionSchema,
   DEPARTURE_HUB_SLUGS,
@@ -293,7 +293,7 @@ describe("catalogue data integrity & schema conformance", () => {
     }
   });
 
-  it("guarantees zero €0 prices, validates flat yacht pricing, on-request rules, winter marine seasonality, and blackoutDates", async () => {
+  it("guarantees zero €0 prices, per-person and on-request rules, winter marine seasonality, and blackoutDates", async () => {
     const catalog = await getServerCatalogService();
     const tours = catalog.getAllTours();
 
@@ -325,14 +325,12 @@ describe("catalogue data integrity & schema conformance", () => {
             onRequestCount += 1;
             expect(rule.adultPrice).toBeNull();
             expect(rule.childPrice).toBeNull();
-            expect(rule.flatPrice).toBeNull();
-          } else if (rule.basis === "per-person") {
+          } else {
+            expect(rule.basis).toBe("per-person");
             expect(rule.adultPrice).toBeGreaterThan(0);
             if (rule.childPrice !== null) {
               expect(rule.childPrice).toBeGreaterThan(0);
             }
-          } else {
-            expect(rule.flatPrice).toBeGreaterThan(0);
           }
         }
       }
@@ -341,29 +339,16 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(onRequestCount).toBeGreaterThanOrEqual(4);
     expect(blackoutCount).toBeGreaterThanOrEqual(1);
 
-    // Private Mediterranean Yacht Charter must use flat per-group/per-vehicle pricing
+    // The yacht day has no confirmed per-person rate, so it is quoted
     const yachtTour = catalog.getTourBySlug(
       "private-mediterranean-yacht-charter",
     );
     expect(yachtTour).toBeDefined();
-    const monYacht = yachtTour!.departureOptions.find(
-      (o) => o.citySlug === "monastir",
-    )!;
-    const yachtRule = monYacht.variants[0].priceRule;
-    expect(["per-group", "per-vehicle"]).toContain(yachtRule.basis);
-
-    const priceForTwo = calculateBookingPrice({
-      priceRule: yachtRule,
-      adults: 2,
-      children: 0,
-    });
-    const priceForSix = calculateBookingPrice({
-      priceRule: yachtRule,
-      adults: 4,
-      children: 2,
-    });
-    expect(priceForTwo.total).toBe(priceForSix.total);
-    expect(priceForTwo.total).toBe(590);
+    for (const option of yachtTour!.departureOptions) {
+      for (const variant of option.variants) {
+        expect(variant.priceRule.basis).toBe("on-request");
+      }
+    }
 
     // On-request tour starting price must return isOnRequest=true and null amount (never 0)
     const starlightTour = catalog.getTourBySlug(
@@ -495,5 +480,60 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(bookingSvc.getBookingByReference("TNY-2026-PVT03")?.reference).toBe(
       "ADM-2026-VIP03",
     );
+  });
+
+  it("prices every VIP variant above its Standard equivalent, per person", async () => {
+    const catalog = await getServerCatalogService();
+    let compared = 0;
+    for (const tour of catalog.getAllTours()) {
+      for (const option of tour.departureOptions) {
+        const price = (type: "group" | "private") =>
+          option.variants
+            .filter(
+              (v) => v.tourType === type && v.priceRule.adultPrice !== null,
+            )
+            .map((v) => v.priceRule.adultPrice as number);
+        const standard = price("group");
+        const vip = price("private");
+        if (standard.length === 0 || vip.length === 0) continue;
+        compared += 1;
+        expect(
+          Math.min(...vip),
+          `${tour.slug} / ${option.citySlug}`,
+        ).toBeGreaterThan(Math.max(...standard));
+      }
+    }
+    expect(compared).toBeGreaterThan(20);
+  });
+
+  it("has no flat-rate or per-vehicle price copy in customer-facing content", () => {
+    const flatPriceCopy =
+      /flat[- ]rate|per[- ](vehicle|group|boat|car)\b|stał[aąeiy]+ stawk\w*|za (pojazd|auto|łódź|grupę)\b/i;
+    const files = [
+      "data/excursions.json",
+      "data/collections.json",
+      "data/i18n/pl/excursions.pl.json",
+      "data/i18n/pl/collections.pl.json",
+      "data/i18n/pl/editorial.pl.json",
+      "src/lib/i18n/messages.en.ts",
+      "src/lib/i18n/messages.pl.ts",
+    ];
+    for (const file of files) {
+      const hit = readFileSync(path.resolve(process.cwd(), file), "utf8")
+        .split("\n")
+        .find((line) => flatPriceCopy.test(line));
+      expect(hit, file).toBeUndefined();
+    }
+  });
+
+  it("replaces stored per-vehicle sample bookings and drops unknown stale ones", () => {
+    const [seed] = DEMO_SEED_BOOKINGS;
+    const stale = {
+      ...seed,
+      pricingSummary: { ...seed.pricingSummary, basis: "per-vehicle" },
+    };
+    expect(
+      migrateStoredBookings([stale, { ...stale, id: "mine" }, null]),
+    ).toEqual([seed]);
   });
 });

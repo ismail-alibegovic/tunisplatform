@@ -88,10 +88,6 @@ function getLocalizedPricingBasis(
   switch (basis) {
     case "per-person":
       return messages.tourCard.perPerson;
-    case "per-vehicle":
-      return messages.tourCard.perVehicle;
-    case "per-group":
-      return messages.tourCard.perGroup;
     case "on-request":
       return messages.tourCard.priceOnRequest;
   }

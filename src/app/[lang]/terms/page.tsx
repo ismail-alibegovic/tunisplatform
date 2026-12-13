@@ -73,7 +73,7 @@ const EN_CANCELLATION_TIERS = [
   {
     type: "VIP Vehicles & VIP Boat Charters",
     window: "Illustrative: up to 72 hours before departure",
-    note: "Dedicated vehicle or vessel reservation terms to be confirmed by the operator.",
+    note: "VIP reservation terms to be confirmed by the operator.",
   },
 ];
 
@@ -246,9 +246,9 @@ export default async function TermsPage({
               ) : (
                 <>
                   <li>
-                    <strong>Flat-Rate VIP Charters:</strong> VIP vehicle and VIP
-                    boat excursions quote one flat total up to the listed
-                    maximum passenger capacity.
+                    <strong>Standard and VIP prices:</strong> Both are
+                    quoted per person in EUR. VIP costs more than the matching
+                    Standard Experience.
                   </li>
                   <li>
                     <strong>On-Request Experiences &amp; VIP Transfers:</strong>{" "}

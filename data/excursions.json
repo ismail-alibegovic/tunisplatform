@@ -92,7 +92,6 @@
               "currency": "EUR",
               "adultPrice": 59,
               "childPrice": 39,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -104,9 +103,9 @@
           {
             "id": "monastir-private",
             "tourType": "private",
-            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "Flexible dedicated saloon or minivan departing at your hotel with custom pacing at each monument.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -115,16 +114,15 @@
             ],
             "priceRule": {
               "id": "r-ejkm-mon-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 89,
               "childPrice": null,
-              "flatPrice": 165,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
               "depositPercentage": 30,
-              "priceNote": "Flat vehicle rate for up to 4 guests; licensed monument guide available as an extra."
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -199,7 +197,6 @@
               "currency": "EUR",
               "adultPrice": 62,
               "childPrice": 42,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -210,9 +207,9 @@
           {
             "id": "mahdia-private",
             "tourType": "private",
-            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "VIP Mahdia pickup heading inland to El Jem first, then Kairouan and Monastir.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -221,15 +218,15 @@
             ],
             "priceRule": {
               "id": "r-ejkm-mah-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 93,
               "childPrice": null,
-              "flatPrice": 175,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -304,7 +301,6 @@
               "currency": "EUR",
               "adultPrice": 59,
               "childPrice": 39,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -315,9 +311,9 @@
           {
             "id": "sousse-private",
             "tourType": "private",
-            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "VIP door-to-door itinerary from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -326,15 +322,15 @@
             ],
             "priceRule": {
               "id": "r-ejkm-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 89,
               "childPrice": null,
-              "flatPrice": 165,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -409,7 +405,6 @@
               "currency": "EUR",
               "adultPrice": 61,
               "childPrice": 41,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -420,9 +415,9 @@
           {
             "id": "pek-private",
             "tourType": "private",
-            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "VIP vehicle departure from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -431,15 +426,15 @@
             ],
             "priceRule": {
               "id": "r-ejkm-pek-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 92,
               "childPrice": null,
-              "flatPrice": 170,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -514,7 +509,6 @@
               "currency": "EUR",
               "adultPrice": 65,
               "childPrice": 44,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -525,9 +519,9 @@
           {
             "id": "hammamet-private",
             "tourType": "private",
-            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "VIP A1 motorway transfer from Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -536,15 +530,15 @@
             ],
             "priceRule": {
               "id": "r-ejkm-ham-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 98,
               "childPrice": null,
-              "flatPrice": 195,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -567,13 +561,13 @@
     ],
     "included": [
       "Round-trip air-conditioned transport from your hotel",
-      "Licensed multilingual heritage guide (group tier)",
-      "Traditional Tunisian lunch in Kairouan (group tier)",
-      "Monument entry tickets to Kairouan Great Mosque and El Jem (group tier)"
+      "Licensed multilingual heritage guide (Standard)",
+      "Traditional Tunisian lunch in Kairouan (Standard)",
+      "Monument entry tickets to Kairouan Great Mosque and El Jem (Standard)"
     ],
     "excluded": [
       "Drinks with lunch and café stops",
-      "Optional museum audio guide or VIP guide add-on on vehicle-only tier",
+      "Optional museum audio guide",
       "Gratuities for driver and guide"
     ],
     "goodToKnow": [
@@ -757,7 +751,7 @@
       {
         "id": "private-licensed-guide",
         "title": "Dedicated Licensed Heritage Guide (VIP Option)",
-        "description": "Full-day licensed archaeologist-trained guide accompanying VIP-vehicle bookings.",
+        "description": "Full-day licensed heritage guide accompanying your party.",
         "pricingBasis": "per-booking",
         "price": 55,
         "currency": "EUR"
@@ -769,7 +763,7 @@
     "faqs": [
       {
         "question": "Does the tour go inside El Jem Amphitheatre and the Great Mosque?",
-        "answer": "Yes. Both monument entrances are included on group bookings, and VIP-vehicle guests can purchase site passes directly at the gate without queues."
+        "answer": "Yes. Both monument entrances are included in the Standard Experience. For VIP, the operator confirms the exact inclusions with your booking."
       },
       {
         "question": "How long is the drive from Monastir to Kairouan?",
@@ -902,7 +896,6 @@
               "currency": "EUR",
               "adultPrice": 26,
               "childPrice": 16,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -913,9 +906,9 @@
           {
             "id": "monastir-ribat-private",
             "tourType": "private",
-            "title": "VIP Historian Walk & Marina Tea",
-            "description": "VIP 3.5-hour local guide with pine-nut mint tea overlooking Cap Marina.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -924,15 +917,15 @@
             ],
             "priceRule": {
               "id": "r-mrm-mon-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 39,
               "childPrice": null,
-              "flatPrice": 78,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -1009,7 +1002,6 @@
               "currency": "EUR",
               "adultPrice": 32,
               "childPrice": 20,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -1020,9 +1012,9 @@
           {
             "id": "sousse-ribat-private",
             "tourType": "private",
-            "title": "VIP Transfer & Historian Walk",
-            "description": "VIP Sousse hotel pickup with dedicated guide.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -1031,15 +1023,15 @@
             ],
             "priceRule": {
               "id": "r-mrm-sou-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 48,
               "childPrice": null,
-              "flatPrice": 98,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -1116,7 +1108,6 @@
               "currency": "EUR",
               "adultPrice": 34,
               "childPrice": 22,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -1127,9 +1118,9 @@
           {
             "id": "pek-ribat-private",
             "tourType": "private",
-            "title": "VIP Transfer & Historian Walk",
-            "description": "VIP pickup from Port El Kantaoui Marina.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -1138,15 +1129,15 @@
             ],
             "priceRule": {
               "id": "r-mrm-pek-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 51,
               "childPrice": null,
-              "flatPrice": 104,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -1223,7 +1214,6 @@
               "currency": "EUR",
               "adultPrice": 36,
               "childPrice": 24,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -1234,9 +1224,9 @@
           {
             "id": "mahdia-ribat-private",
             "tourType": "private",
-            "title": "VIP Transfer & Historian Walk",
-            "description": "VIP coastal transfer from Mahdia.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -1245,15 +1235,15 @@
             ],
             "priceRule": {
               "id": "r-mrm-mah-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 54,
               "childPrice": null,
-              "flatPrice": 112,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -1594,7 +1584,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 19,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -1605,9 +1594,9 @@
           {
             "id": "mon-tri-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP air-conditioned car and driver-guide across all three coastal departure cities.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -1616,15 +1605,15 @@
             ],
             "priceRule": {
               "id": "r-tri-mon-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 44,
               "childPrice": null,
-              "flatPrice": 95,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -1697,7 +1686,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 19,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -1708,9 +1696,9 @@
           {
             "id": "sou-tri-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "Flexible Sousse departure.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -1719,15 +1707,15 @@
             ],
             "priceRule": {
               "id": "r-tri-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 44,
               "childPrice": null,
-              "flatPrice": 90,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -1800,7 +1788,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 19,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -1811,9 +1798,9 @@
           {
             "id": "pek-tri-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP car from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -1822,15 +1809,15 @@
             ],
             "priceRule": {
               "id": "r-tri-pek-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 44,
               "childPrice": null,
-              "flatPrice": 90,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -1903,7 +1890,6 @@
               "currency": "EUR",
               "adultPrice": 34,
               "childPrice": 22,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -1914,9 +1900,9 @@
           {
             "id": "mah-tri-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP vehicle from Mahdia.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -1925,15 +1911,15 @@
             ],
             "priceRule": {
               "id": "r-tri-mah-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 51,
               "childPrice": null,
-              "flatPrice": 115,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -2006,7 +1992,6 @@
               "currency": "EUR",
               "adultPrice": 36,
               "childPrice": 24,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -2017,9 +2002,9 @@
           {
             "id": "ham-tri-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP Hammamet pickup.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -2028,15 +2013,15 @@
             ],
             "priceRule": {
               "id": "r-tri-ham-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 54,
               "childPrice": null,
-              "flatPrice": 120,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -2060,7 +2045,7 @@
     "included": [
       "Air-conditioned transport with hotel pickup and return",
       "Local driver-guide (private) or guided commentary (group)",
-      "Monastir Ribat entry (group tier)"
+      "Monastir Ribat entry (Standard)"
     ],
     "excluded": [
       "Lunch at Port El Kantaoui harbour",
@@ -2069,7 +2054,7 @@
     ],
     "goodToKnow": [
       "Sousse Archaeological Museum closes on Mondays; on Mondays extra time is spent inside the Medina artisan quarters.",
-      "VIP vehicle rate covers 1 to 4 passengers regardless of party size.",
+      "Standard and VIP are both priced per person.",
       "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
     ],
     "languages": [
@@ -2258,8 +2243,8 @@
     "sourceUrls": [],
     "faqs": [
       {
-        "question": "Is the VIP vehicle price per person or for the whole car?",
-        "answer": "The VIP option is priced strictly per vehicle for 1 to 4 passengers."
+        "question": "Is the VIP price per person?",
+        "answer": "Yes. Both Standard and VIP are priced per person, and the total updates as you add travellers."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -2386,7 +2371,6 @@
               "currency": "EUR",
               "adultPrice": 65,
               "childPrice": 44,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -2397,9 +2381,9 @@
           {
             "id": "mon-tun-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Guide (1–4 Guests)",
-            "description": "Dedicated A/C vehicle and VIP guide departing Monastir.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -2408,15 +2392,15 @@
             ],
             "priceRule": {
               "id": "r-tcs-mon-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 98,
               "childPrice": null,
-              "flatPrice": 195,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -2494,7 +2478,6 @@
               "currency": "EUR",
               "adultPrice": 55,
               "childPrice": 36,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -2505,9 +2488,9 @@
           {
             "id": "tun-tun-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Guide (1–4 Guests)",
-            "description": "Flexible city and cruise-port pickup.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -2516,15 +2499,15 @@
             ],
             "priceRule": {
               "id": "r-tcs-tun-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 83,
               "childPrice": null,
-              "flatPrice": 120,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -2601,7 +2584,6 @@
               "currency": "EUR",
               "adultPrice": 60,
               "childPrice": 40,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -2612,9 +2594,9 @@
           {
             "id": "hammamet-private-vehicle",
             "tourType": "private",
-            "title": "VIP Executive Vehicle & Licensed Guide (Up to 6)",
-            "description": "VIP minivan departure from Hammamet and Yasmine resorts.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -2623,16 +2605,15 @@
             ],
             "priceRule": {
               "id": "r-tcs-ham-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 90,
               "childPrice": null,
-              "flatPrice": 290,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
               "depositPercentage": 30,
-              "priceNote": "Includes private driver, licensed guide, and flexible Sidi Bou Saïd timing."
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -2705,7 +2686,6 @@
               "currency": "EUR",
               "adultPrice": 63,
               "childPrice": 42,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -2716,9 +2696,9 @@
           {
             "id": "sou-tun-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Guide (1–4 Guests)",
-            "description": "VIP car departure from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -2727,15 +2707,15 @@
             ],
             "priceRule": {
               "id": "r-tcs-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 95,
               "childPrice": null,
-              "flatPrice": 185,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -2808,7 +2788,6 @@
               "currency": "EUR",
               "adultPrice": 63,
               "childPrice": 42,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -2819,9 +2798,9 @@
           {
             "id": "pek-tun-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Guide (1–4 Guests)",
-            "description": "VIP car departure from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -2830,15 +2809,15 @@
             ],
             "priceRule": {
               "id": "r-tcs-pek-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 95,
               "childPrice": null,
-              "flatPrice": 185,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -2911,7 +2890,6 @@
               "currency": "EUR",
               "adultPrice": 69,
               "childPrice": 46,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -2922,9 +2900,9 @@
           {
             "id": "mah-tun-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Guide (1–4 Guests)",
-            "description": "VIP Mahdia pickup.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -2933,15 +2911,15 @@
             ],
             "priceRule": {
               "id": "r-tcs-mah-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 104,
               "childPrice": null,
-              "flatPrice": 215,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -2965,7 +2943,7 @@
     "included": [
       "Round-trip A/C transport from your departure city",
       "Licensed multilingual cultural guide",
-      "Carthage Archaeological Park entry pass and Tunisian lunch (group tier)"
+      "Carthage Archaeological Park entry pass and Tunisian lunch (Standard)"
     ],
     "excluded": [
       "Bardo National Museum entry (available as optional extra)",
@@ -3293,7 +3271,6 @@
               "currency": "EUR",
               "adultPrice": 36,
               "childPrice": 24,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -3304,9 +3281,9 @@
           {
             "id": "mon-ej-pvt",
             "tourType": "private",
-            "title": "VIP Half-Day Minivan (1–4 Guests)",
-            "description": "Door-to-door VIP vehicle with bottled water and unhurried monument time.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -3315,15 +3292,15 @@
             ],
             "priceRule": {
               "id": "r-ej-mon-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 54,
               "childPrice": null,
-              "flatPrice": 93,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -3396,7 +3373,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 19,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -3407,9 +3383,9 @@
           {
             "id": "mah-ej-pvt",
             "tourType": "private",
-            "title": "VIP Half-Day Minivan (1–4 Guests)",
-            "description": "Closest coastal VIP departure to El Jem.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -3418,15 +3394,15 @@
             ],
             "priceRule": {
               "id": "r-ej-mah-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 44,
               "childPrice": null,
-              "flatPrice": 84,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -3499,7 +3475,6 @@
               "currency": "EUR",
               "adultPrice": 36,
               "childPrice": 24,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -3510,9 +3485,9 @@
           {
             "id": "sou-ej-pvt",
             "tourType": "private",
-            "title": "VIP Half-Day Minivan (1–4 Guests)",
-            "description": "VIP car from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -3521,15 +3496,15 @@
             ],
             "priceRule": {
               "id": "r-ej-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 54,
               "childPrice": null,
-              "flatPrice": 101,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -3602,7 +3577,6 @@
               "currency": "EUR",
               "adultPrice": 38,
               "childPrice": 25,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -3613,9 +3587,9 @@
           {
             "id": "pek-ej-pvt",
             "tourType": "private",
-            "title": "VIP Half-Day Minivan (1–4 Guests)",
-            "description": "VIP car from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -3624,15 +3598,15 @@
             ],
             "priceRule": {
               "id": "r-ej-pek-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 57,
               "childPrice": null,
-              "flatPrice": 105,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -3705,7 +3679,6 @@
               "currency": "EUR",
               "adultPrice": 45,
               "childPrice": 30,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -3716,9 +3689,9 @@
           {
             "id": "ham-ej-pvt",
             "tourType": "private",
-            "title": "VIP Half-Day Minivan (1–4 Guests)",
-            "description": "VIP vehicle transfer from Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -3727,15 +3700,15 @@
             ],
             "priceRule": {
               "id": "r-ej-ham-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 68,
               "childPrice": null,
-              "flatPrice": 127,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -3758,11 +3731,11 @@
     "included": [
       "Round-trip A/C transport from hotel",
       "Driver-guide or licensed monument escort",
-      "Combined El Jem Amphitheatre & Archaeological Museum entry (group tier)"
+      "Combined El Jem Amphitheatre & Archaeological Museum entry (Standard)"
     ],
     "excluded": [
       "Meals and café refreshments",
-      "Monument ticket (~12 TND) on VIP vehicle-only option",
+      "Monument tickets with the VIP Option, unless confirmed by the operator",
       "Gratuities"
     ],
     "goodToKnow": [
@@ -4045,7 +4018,6 @@
               "currency": "EUR",
               "adultPrice": 89,
               "childPrice": 58,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -4056,9 +4028,9 @@
           {
             "id": "tun-dou-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "Flexible VIP departure from Tunis with optional Bulla Regia add-on.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -4067,15 +4039,15 @@
             ],
             "priceRule": {
               "id": "r-dt-tun-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 134,
               "childPrice": null,
-              "flatPrice": 140,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -4147,7 +4119,6 @@
               "currency": "EUR",
               "adultPrice": 95,
               "childPrice": 62,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -4158,9 +4129,9 @@
           {
             "id": "ham-dou-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP car and driver-guide from Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -4169,15 +4140,15 @@
             ],
             "priceRule": {
               "id": "r-dt-ham-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 143,
               "childPrice": null,
-              "flatPrice": 165,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -4249,7 +4220,6 @@
               "currency": "EUR",
               "adultPrice": 102,
               "childPrice": 68,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -4260,9 +4230,9 @@
           {
             "id": "sou-dou-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP minivan from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -4271,15 +4241,15 @@
             ],
             "priceRule": {
               "id": "r-dt-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 153,
               "childPrice": null,
-              "flatPrice": 195,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -4352,7 +4322,6 @@
               "currency": "EUR",
               "adultPrice": 106,
               "childPrice": 72,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -4363,9 +4332,9 @@
           {
             "id": "mon-dou-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP vehicle departure from Monastir with flexible stops.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -4374,15 +4343,15 @@
             ],
             "priceRule": {
               "id": "r-dt-mon-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 159,
               "childPrice": null,
-              "flatPrice": 210,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -4405,7 +4374,7 @@
     "included": [
       "Air-conditioned transport with hotel pickup and return",
       "Licensed guide (group) or English/French driver-guide (private)",
-      "Traditional Tunisian countryside lunch (group tier)"
+      "Traditional Tunisian countryside lunch (Standard)"
     ],
     "excluded": [
       "Dougga and Bulla Regia archaeological park fees (~9 TND each on private driver-only tier)",
@@ -4578,7 +4547,7 @@
       {
         "id": "testour-farmhouse-lunch",
         "title": "Farm-to-Table Teboursouk Olive Estate Lunch",
-        "description": "Three-course seasonal rural lunch on VIP-vehicle bookings.",
+        "description": "Three-course seasonal rural lunch.",
         "pricingBasis": "per-person",
         "price": 18,
         "currency": "EUR"
@@ -4714,7 +4683,6 @@
               "currency": "EUR",
               "adultPrice": 28,
               "childPrice": 18,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -4725,9 +4693,9 @@
           {
             "id": "mah-med-pvt",
             "tourType": "private",
-            "title": "VIP Local Historian Walk (1–4 Guests)",
-            "description": "Unhurried VIP experience including harbour mint tea.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -4736,15 +4704,15 @@
             ],
             "priceRule": {
               "id": "r-mfm-mah-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 42,
               "childPrice": null,
-              "flatPrice": 79,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -4819,7 +4787,6 @@
               "currency": "EUR",
               "adultPrice": 35,
               "childPrice": 22,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -4830,9 +4797,9 @@
           {
             "id": "mon-med-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Guide (1–4 Guests)",
-            "description": "VIP car from Monastir.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -4841,15 +4808,15 @@
             ],
             "priceRule": {
               "id": "r-mfm-mon-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 53,
               "childPrice": null,
-              "flatPrice": 99,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -4923,7 +4890,6 @@
               "currency": "EUR",
               "adultPrice": 38,
               "childPrice": 25,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -4934,9 +4900,9 @@
           {
             "id": "sou-med-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Guide (1–4 Guests)",
-            "description": "VIP vehicle from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -4945,15 +4911,15 @@
             ],
             "priceRule": {
               "id": "r-mfm-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 57,
               "childPrice": null,
-              "flatPrice": 115,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -5027,7 +4993,6 @@
               "currency": "EUR",
               "adultPrice": 39,
               "childPrice": 26,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -5038,9 +5003,9 @@
           {
             "id": "pek-med-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Guide (1–4 Guests)",
-            "description": "VIP car from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -5049,15 +5014,15 @@
             ],
             "priceRule": {
               "id": "r-mfm-pek-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 59,
               "childPrice": null,
-              "flatPrice": 118,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -5382,7 +5347,6 @@
               "currency": "EUR",
               "adultPrice": 45,
               "childPrice": 29,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -5393,9 +5357,9 @@
           {
             "id": "ham-cb-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "Fixed per-vehicle rate covering the full Cap Bon peninsula loop.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -5404,15 +5368,15 @@
             ],
             "priceRule": {
               "id": "r-cb-ham-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 68,
               "childPrice": null,
-              "flatPrice": 95,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -5486,7 +5450,6 @@
               "currency": "EUR",
               "adultPrice": 52,
               "childPrice": 34,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -5497,9 +5460,9 @@
           {
             "id": "tun-cb-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP Cap Bon peninsula car from Tunis.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -5508,15 +5471,15 @@
             ],
             "priceRule": {
               "id": "r-cb-tun-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 78,
               "childPrice": null,
-              "flatPrice": 115,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -5589,7 +5552,6 @@
               "currency": "EUR",
               "adultPrice": 56,
               "childPrice": 36,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -5600,9 +5562,9 @@
           {
             "id": "sou-cb-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP car from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -5611,15 +5573,15 @@
             ],
             "priceRule": {
               "id": "r-cb-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 84,
               "childPrice": null,
-              "flatPrice": 135,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -5692,7 +5654,6 @@
               "currency": "EUR",
               "adultPrice": 58,
               "childPrice": 38,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -5703,9 +5664,9 @@
           {
             "id": "pek-cb-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle (1–4 Guests)",
-            "description": "VIP car from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -5714,15 +5675,15 @@
             ],
             "priceRule": {
               "id": "r-cb-pek-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 87,
               "childPrice": null,
-              "flatPrice": 138,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -5746,11 +5707,11 @@
     "included": [
       "Round-trip A/C vehicle from selected departure city",
       "English/French driver-guide or group escort",
-      "Nabeul pottery studio visit and Kerkouane entry (group tier)"
+      "Nabeul pottery studio visit and Kerkouane entry (Standard)"
     ],
     "excluded": [
       "Seafood lunch near Kelibia harbour",
-      "Monument passes (~9 TND) on vehicle-only VIP tier",
+      "Monument passes with the VIP Option, unless confirmed by the operator",
       "Optional Cap Bon vineyard tasting"
     ],
     "goodToKnow": [
@@ -6054,7 +6015,6 @@
               "currency": "EUR",
               "adultPrice": 155,
               "childPrice": 105,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -6065,9 +6025,9 @@
           {
             "id": "mon-sah-pvt",
             "tourType": "private",
-            "title": "VIP 4x4 Land Cruiser Expedition (1–4 Guests)",
-            "description": "VIP 4x4 with driver-guide, upgraded desert camp tent, and all meals.",
-            "vehicleLabel": "VIP 4x4 Toyota Land Cruiser",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -6076,15 +6036,15 @@
             ],
             "priceRule": {
               "id": "r-2se-mon-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 233,
               "childPrice": null,
-              "flatPrice": 690,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -6156,7 +6116,6 @@
               "currency": "EUR",
               "adultPrice": 159,
               "childPrice": 108,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -6167,9 +6126,9 @@
           {
             "id": "mah-sah-pvt",
             "tourType": "private",
-            "title": "VIP 4x4 Expedition (1–4 Guests)",
-            "description": "VIP 4x4 departing Mahdia.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -6178,15 +6137,15 @@
             ],
             "priceRule": {
               "id": "r-2se-mah-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 239,
               "childPrice": null,
-              "flatPrice": 699,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -6258,7 +6217,6 @@
               "currency": "EUR",
               "adultPrice": 155,
               "childPrice": 105,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -6269,9 +6227,9 @@
           {
             "id": "sou-sah-pvt",
             "tourType": "private",
-            "title": "VIP 4x4 Expedition (1–4 Guests)",
-            "description": "VIP 4x4 departing Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -6280,15 +6238,15 @@
             ],
             "priceRule": {
               "id": "r-2se-sou-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 233,
               "childPrice": null,
-              "flatPrice": 690,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -6360,7 +6318,6 @@
               "currency": "EUR",
               "adultPrice": 159,
               "childPrice": 108,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -6371,9 +6328,9 @@
           {
             "id": "pek-sah-pvt",
             "tourType": "private",
-            "title": "VIP 4x4 Expedition (1–4 Guests)",
-            "description": "VIP 4x4 departing Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -6382,15 +6339,15 @@
             ],
             "priceRule": {
               "id": "r-2se-pek-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 239,
               "childPrice": null,
-              "flatPrice": 699,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -6462,7 +6419,6 @@
               "currency": "EUR",
               "adultPrice": 168,
               "childPrice": 114,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -6473,9 +6429,9 @@
           {
             "id": "ham-sah-pvt",
             "tourType": "private",
-            "title": "VIP 4x4 Expedition (1–4 Guests)",
-            "description": "VIP 4x4 departing Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -6484,15 +6440,15 @@
             ],
             "priceRule": {
               "id": "r-2se-ham-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 252,
               "childPrice": null,
-              "flatPrice": 730,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -6565,7 +6521,6 @@
               "currency": "EUR",
               "adultPrice": 178,
               "childPrice": 120,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -6576,9 +6531,9 @@
           {
             "id": "tun-sah-pvt",
             "tourType": "private",
-            "title": "VIP 4x4 Expedition (1–4 Guests)",
-            "description": "VIP 4x4 departing Tunis.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -6587,15 +6542,15 @@
             ],
             "priceRule": {
               "id": "r-2se-tun-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 267,
               "childPrice": null,
-              "flatPrice": 760,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -6969,7 +6924,6 @@
               "currency": "EUR",
               "adultPrice": 175,
               "childPrice": 118,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -6980,9 +6934,9 @@
           {
             "id": "mon-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
-            "description": "Includes VIP 4x4, camel & sunset quad to Tisavar, camp night, and all meals.",
-            "vehicleLabel": "VIP 4x4 Land Cruiser",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -6991,15 +6945,15 @@
             ],
             "priceRule": {
               "id": "r-kgm-mon-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 263,
               "childPrice": null,
-              "flatPrice": 790,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -7071,7 +7025,6 @@
               "currency": "EUR",
               "adultPrice": 175,
               "childPrice": 118,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -7082,9 +7035,9 @@
           {
             "id": "mah-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
-            "description": "VIP 4x4 from Mahdia.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -7093,15 +7046,15 @@
             ],
             "priceRule": {
               "id": "r-kgm-mah-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 263,
               "childPrice": null,
-              "flatPrice": 780,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -7173,7 +7126,6 @@
               "currency": "EUR",
               "adultPrice": 179,
               "childPrice": 120,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -7184,9 +7136,9 @@
           {
             "id": "sou-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
-            "description": "VIP 4x4 from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -7195,15 +7147,15 @@
             ],
             "priceRule": {
               "id": "r-kgm-sou-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 269,
               "childPrice": null,
-              "flatPrice": 795,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -7275,7 +7227,6 @@
               "currency": "EUR",
               "adultPrice": 179,
               "childPrice": 120,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -7286,9 +7237,9 @@
           {
             "id": "pek-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
-            "description": "VIP 4x4 from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -7297,15 +7248,15 @@
             ],
             "priceRule": {
               "id": "r-kgm-pek-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 269,
               "childPrice": null,
-              "flatPrice": 795,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -7377,7 +7328,6 @@
               "currency": "EUR",
               "adultPrice": 189,
               "childPrice": 128,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -7388,9 +7338,9 @@
           {
             "id": "ham-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
-            "description": "VIP 4x4 from Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -7399,15 +7349,15 @@
             ],
             "priceRule": {
               "id": "r-kgm-ham-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 284,
               "childPrice": null,
-              "flatPrice": 830,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -7435,7 +7385,7 @@
       "Licensed multilingual desert guide"
     ],
     "excluded": [
-      "Optional quad or camel trek to Fort Tisavar on base group tier (included on VIP tier)",
+      "Optional quad or camel trek to Fort Tisavar",
       "Drinks and personal gratuities"
     ],
     "goodToKnow": [
@@ -7617,7 +7567,7 @@
       {
         "id": "tisavar-sunset-quad",
         "title": "Sunset Dune Quad to Roman Fort Tisavar",
-        "description": "Guided 1-hour quad ride across the red dunes to Castellum Tisavar (group tier).",
+        "description": "Guided 1-hour quad ride across the red dunes to Castellum Tisavar (Standard).",
         "pricingBasis": "per-person",
         "price": 32,
         "currency": "EUR"
@@ -7759,7 +7709,6 @@
               "currency": "EUR",
               "adultPrice": 170,
               "childPrice": 115,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -7770,9 +7719,9 @@
           {
             "id": "mon-sw-pvt",
             "tourType": "private",
-            "title": "2-Day VIP 4x4 Film & Oases Journey (1–4 Guests)",
-            "description": "Dedicated 4x4 from Monastir with custom cinema photo stops.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -7781,15 +7730,15 @@
             ],
             "priceRule": {
               "id": "r-sw-mon-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 255,
               "childPrice": null,
-              "flatPrice": 740,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -7860,7 +7809,6 @@
               "currency": "EUR",
               "adultPrice": 170,
               "childPrice": 115,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -7871,9 +7819,9 @@
           {
             "id": "sou-sw-pvt",
             "tourType": "private",
-            "title": "2-Day VIP 4x4 Film & Oases Journey (1–4 Guests)",
-            "description": "VIP 4x4 departing Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -7882,15 +7830,15 @@
             ],
             "priceRule": {
               "id": "r-sw-sou-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 255,
               "childPrice": null,
-              "flatPrice": 740,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -7961,7 +7909,6 @@
               "currency": "EUR",
               "adultPrice": 178,
               "childPrice": 120,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -7972,9 +7919,9 @@
           {
             "id": "ham-sw-pvt",
             "tourType": "private",
-            "title": "2-Day VIP 4x4 Film & Oases Journey (1–4 Guests)",
-            "description": "VIP 4x4 departing Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -7983,15 +7930,15 @@
             ],
             "priceRule": {
               "id": "r-sw-ham-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 267,
               "childPrice": null,
-              "flatPrice": 770,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -8063,7 +8010,6 @@
               "currency": "EUR",
               "adultPrice": 184,
               "childPrice": 124,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -8074,9 +8020,9 @@
           {
             "id": "tun-sw-pvt",
             "tourType": "private",
-            "title": "2-Day VIP 4x4 Film & Oases Journey (1–4 Guests)",
-            "description": "VIP 4x4 departing Tunis.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -8085,15 +8031,15 @@
             ],
             "priceRule": {
               "id": "r-sw-tun-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 276,
               "childPrice": null,
-              "flatPrice": 790,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -8453,7 +8399,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -8537,7 +8482,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -8620,7 +8564,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -8703,7 +8646,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -9036,7 +8978,6 @@
               "currency": "EUR",
               "adultPrice": 58,
               "childPrice": 36,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9116,7 +9057,6 @@
               "currency": "EUR",
               "adultPrice": 62,
               "childPrice": 39,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9196,7 +9136,6 @@
               "currency": "EUR",
               "adultPrice": 64,
               "childPrice": 40,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9276,7 +9215,6 @@
               "currency": "EUR",
               "adultPrice": 66,
               "childPrice": 42,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9356,7 +9294,6 @@
               "currency": "EUR",
               "adultPrice": 72,
               "childPrice": 46,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9682,7 +9619,6 @@
               "currency": "EUR",
               "adultPrice": 28,
               "childPrice": 17,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9759,7 +9695,6 @@
               "currency": "EUR",
               "adultPrice": 30,
               "childPrice": 18,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9836,7 +9771,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 18,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9913,7 +9847,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 18,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -9990,7 +9923,6 @@
               "currency": "EUR",
               "adultPrice": 34,
               "childPrice": 21,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -10296,7 +10228,6 @@
               "currency": "EUR",
               "adultPrice": 32,
               "childPrice": 20,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -10307,8 +10238,8 @@
           {
             "id": "pek-cat-pvt",
             "tourType": "private",
-            "title": "VIP 2.5h Catamaran Charter (Up to 12 Guests)",
-            "description": "Exclusive catamaran charter with skipper and refreshments.",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
@@ -10318,15 +10249,15 @@
             ],
             "priceRule": {
               "id": "r-cat-pek-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 48,
               "childPrice": null,
-              "flatPrice": 180,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 12,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -10398,7 +10329,6 @@
               "currency": "EUR",
               "adultPrice": 34,
               "childPrice": 22,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -10409,8 +10339,8 @@
           {
             "id": "sou-cat-pvt",
             "tourType": "private",
-            "title": "VIP 2.5h Catamaran Charter (Up to 12 Guests)",
-            "description": "Includes VIP hotel transfer from Sousse.",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
@@ -10420,15 +10350,15 @@
             ],
             "priceRule": {
               "id": "r-cat-sou-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 51,
               "childPrice": null,
-              "flatPrice": 195,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 12,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -10501,7 +10431,6 @@
               "currency": "EUR",
               "adultPrice": 36,
               "childPrice": 24,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -10512,8 +10441,8 @@
           {
             "id": "mon-cat-pvt",
             "tourType": "private",
-            "title": "VIP 2.5h Catamaran Charter (Up to 12 Guests)",
-            "description": "VIP round-trip transfer from Monastir.",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
@@ -10523,15 +10452,15 @@
             ],
             "priceRule": {
               "id": "r-cat-mon-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 54,
               "childPrice": null,
-              "flatPrice": 215,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 12,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -10603,7 +10532,6 @@
               "currency": "EUR",
               "adultPrice": 36,
               "childPrice": 24,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -10614,8 +10542,8 @@
           {
             "id": "ham-cat-pvt",
             "tourType": "private",
-            "title": "VIP 2.5h Catamaran Charter (Up to 12 Guests)",
-            "description": "VIP catamaran charter from Yasmine Hammamet.",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
@@ -10625,15 +10553,15 @@
             ],
             "priceRule": {
               "id": "r-cat-ham-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 54,
               "childPrice": null,
-              "flatPrice": 210,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 12,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -10816,8 +10744,8 @@
     "sourceUrls": [],
     "faqs": [
       {
-        "question": "How many people can join the private catamaran charter?",
-        "answer": "The flat €180–€215 charter price covers up to 12 guests."
+        "question": "How is the VIP Option priced?",
+        "answer": "Per person, like the Standard Experience. The operator confirms group size and arrangements."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -10850,8 +10778,8 @@
     "id": "tour-private-mediterranean-yacht-charter",
     "slug": "private-mediterranean-yacht-charter",
     "countrySlug": "tunisia",
-    "title": "VIP Mediterranean Yacht & Marina Charter (Kuriat Route)",
-    "subtitle": "100% privatized vessel charter from Monastir Cap Marina for up to 7 guests — fixed boat rate with shipwreck snorkeling and private beach lunch.",
+    "title": "VIP Yacht Day to the Kuriat Islands",
+    "subtitle": "A boat day from Monastir for your own party, with shipwreck snorkelling and a beach lunch.",
     "category": "mediterranean-coastal",
     "secondaryCategories": [
       "family"
@@ -10920,7 +10848,7 @@
           {
             "id": "mon-yacht-charter",
             "tourType": "private",
-            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "title": "VIP Experience",
             "description": "Whole boat privatized exclusively for your party with skipper, snorkel gear, and dedicated beach seafood lunch.",
             "vehicleLabel": "VIP 10m Speed Cruiser / Yacht",
             "languages": [
@@ -10931,16 +10859,15 @@
             ],
             "priceRule": {
               "id": "r-ych-mon",
-              "basis": "per-group",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 590,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 7,
               "depositPercentage": 30,
-              "priceNote": "Flat charter rate for the entire vessel (1 to 7 passengers). Passenger count never multiplies price."
+              "priceNote": "VIP rate per person is quoted on request."
             }
           }
         ]
@@ -10996,7 +10923,7 @@
           {
             "id": "sou-yacht-charter",
             "tourType": "private",
-            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "title": "VIP Experience",
             "description": "Includes VIP round-trip minivan transfer from Sousse to Monastir Marina.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
@@ -11007,15 +10934,15 @@
             ],
             "priceRule": {
               "id": "r-ych-sou",
-              "basis": "per-group",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 610,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 7,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "VIP rate per person is quoted on request."
             }
           }
         ]
@@ -11071,7 +10998,7 @@
           {
             "id": "pek-yacht-charter",
             "tourType": "private",
-            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "title": "VIP Experience",
             "description": "Includes VIP round-trip transfer from Port El Kantaoui.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
@@ -11082,15 +11009,15 @@
             ],
             "priceRule": {
               "id": "r-ych-pek",
-              "basis": "per-group",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 610,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 7,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "VIP rate per person is quoted on request."
             }
           }
         ]
@@ -11146,7 +11073,7 @@
           {
             "id": "mah-yacht-charter",
             "tourType": "private",
-            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "title": "VIP Experience",
             "description": "Includes VIP transfer north from Mahdia to Monastir Cap Marina.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
@@ -11157,15 +11084,15 @@
             ],
             "priceRule": {
               "id": "r-ych-mah",
-              "basis": "per-group",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 650,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 7,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "VIP rate per person is quoted on request."
             }
           }
         ]
@@ -11221,7 +11148,7 @@
           {
             "id": "ham-yacht-charter",
             "tourType": "private",
-            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "title": "VIP Experience",
             "description": "Includes VIP A1 highway transfer from Hammamet.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
@@ -11232,15 +11159,15 @@
             ],
             "priceRule": {
               "id": "r-ych-ham",
-              "basis": "per-group",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 690,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 7,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "VIP rate per person is quoted on request."
             }
           }
         ]
@@ -11252,10 +11179,10 @@
     "tourTypes": [
       "private"
     ],
-    "summary": "Charter an entire skippered boat from Monastir Cap Marina at one flat group rate (up to 7 guests) with shipwreck snorkeling, turquoise lagoon anchorages, and a private shaded beach lunch.",
+    "summary": "A skippered boat day from Monastir's Cap Marina with shipwreck snorkelling, a turquoise lagoon stop and a shaded beach lunch. VIP rate per person on request.",
     "editorialDescription": "Unlike shared 50-guest excursion yachts, this private marina charter puts the entire day on your own schedule. Cast off from Monastir Cap Marina at 10:00 with a dedicated skipper, cruising past wild dolphin corridors in 20 minutes to reach Grande and Petite Kuriat ahead of larger vessels.\n\nSnorkel over a shallow sunken reef wreck, float in the emerald sandbar lagoon between the two islands, and step ashore for a private shaded beach table set with grilled sea bream, salads, Tunisian brik, and chilled fruit — plus an introduction to the Notre Grand Bleu sea-turtle conservation work.",
     "highlights": [
-      "100% private skippered vessel for 1 to 7 guests at one transparent flat boat price",
+      "A skippered boat arranged for your own party of up to 7 guests",
       "Early arrival at Grande Kuriat shipwreck snorkel site before shared boats",
       "Private shaded beach table lunch with grilled sea bream and Tunisian salads",
       "Introduction to loggerhead turtle sanctuary work at the Kuriat reserve"
@@ -11271,7 +11198,7 @@
       "Skipper gratuities"
     ],
     "goodToKnow": [
-      "Priced strictly per group/vessel (1–7 passengers) — adding travellers up to 7 does not increase the boat charter fee.",
+      "The VIP rate is quoted per person. Tell us your party size and date and the operator will reply with a price.",
       "Life jackets in child and adult sizes are fitted on board.",
       "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
     ],
@@ -11423,8 +11350,8 @@
     "sourceUrls": [],
     "faqs": [
       {
-        "question": "Does the price stay €590 from Monastir whether there are 2 or 6 guests?",
-        "answer": "Yes. The charter is priced per boat for 1 to 7 guests, so adding passengers within capacity does not increase the base rate."
+        "question": "How is this boat day priced?",
+        "answer": "The VIP rate is quoted per person once the operator knows your date and party size."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -11535,7 +11462,6 @@
               "currency": "EUR",
               "adultPrice": 75,
               "childPrice": 50,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -11547,8 +11473,8 @@
           {
             "id": "mah-fsh-pvt",
             "tourType": "private",
-            "title": "VIP Fisherman Charter (Up to 6 Guests)",
-            "description": "Exclusive traditional boat and crew from Mahdia port.",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
@@ -11558,15 +11484,15 @@
             ],
             "priceRule": {
               "id": "r-fsh-mah-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 113,
               "childPrice": null,
-              "flatPrice": 260,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -11636,7 +11562,6 @@
               "currency": "EUR",
               "adultPrice": 78,
               "childPrice": 52,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -11647,8 +11572,8 @@
           {
             "id": "mon-fsh-pvt",
             "tourType": "private",
-            "title": "VIP Fisherman Charter (Up to 6 Guests)",
-            "description": "VIP boat and hotel transfers.",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
@@ -11658,15 +11583,15 @@
             ],
             "priceRule": {
               "id": "r-fsh-mon-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 117,
               "childPrice": null,
-              "flatPrice": 280,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -11735,7 +11660,6 @@
               "currency": "EUR",
               "adultPrice": 78,
               "childPrice": 52,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -11746,8 +11670,8 @@
           {
             "id": "sou-fsh-pvt",
             "tourType": "private",
-            "title": "VIP Fisherman Charter (Up to 6 Guests)",
-            "description": "VIP boat charter from Port El Kantaoui.",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
@@ -11757,15 +11681,15 @@
             ],
             "priceRule": {
               "id": "r-fsh-sou-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 117,
               "childPrice": null,
-              "flatPrice": 275,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -11834,7 +11758,6 @@
               "currency": "EUR",
               "adultPrice": 76,
               "childPrice": 50,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -11845,8 +11768,8 @@
           {
             "id": "pek-fsh-pvt",
             "tourType": "private",
-            "title": "VIP Fisherman Charter (Up to 6 Guests)",
-            "description": "Private fishing boat from Port El Kantaoui.",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
             "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
@@ -11856,15 +11779,15 @@
             ],
             "priceRule": {
               "id": "r-fsh-pek-pvt",
-              "basis": "per-group",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 114,
               "childPrice": null,
-              "flatPrice": 265,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -12178,16 +12101,15 @@
             ],
             "priceRule": {
               "id": "r-qd-mon-s",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 34,
               "childPrice": null,
-              "flatPrice": 34,
               "childMaxAge": 11,
               "minParticipants": 1,
-              "maxParticipants": 1,
+              "maxParticipants": 8,
               "depositPercentage": 30,
-              "priceNote": "Rate per single-rider quad machine."
+              "priceNote": "Per rider, one rider per quad. Riders must meet the minimum driving age."
             }
           },
           {
@@ -12204,16 +12126,15 @@
             ],
             "priceRule": {
               "id": "r-qd-mon-d",
-              "basis": "per-vehicle",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 48,
               "childMaxAge": 11,
               "minParticipants": 2,
-              "maxParticipants": 2,
+              "maxParticipants": 8,
               "depositPercentage": 30,
-              "priceNote": "Flat rate per double quad machine for 2 riders."
+              "priceNote": "Shared quads, including children riding as passengers, are quoted on request."
             }
           }
         ]
@@ -12285,15 +12206,15 @@
             ],
             "priceRule": {
               "id": "r-qd-pek-s",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 32,
               "childPrice": null,
-              "flatPrice": 32,
               "childMaxAge": 11,
               "minParticipants": 1,
-              "maxParticipants": 1,
-              "depositPercentage": 30
+              "maxParticipants": 8,
+              "depositPercentage": 30,
+              "priceNote": "Per rider, one rider per quad. Riders must meet the minimum driving age."
             }
           },
           {
@@ -12310,15 +12231,15 @@
             ],
             "priceRule": {
               "id": "r-qd-pek-d",
-              "basis": "per-vehicle",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 46,
               "childMaxAge": 11,
               "minParticipants": 2,
-              "maxParticipants": 2,
-              "depositPercentage": 30
+              "maxParticipants": 8,
+              "depositPercentage": 30,
+              "priceNote": "Shared quads, including children riding as passengers, are quoted on request."
             }
           }
         ]
@@ -12390,15 +12311,15 @@
             ],
             "priceRule": {
               "id": "r-qd-sou-s",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 34,
               "childPrice": null,
-              "flatPrice": 34,
               "childMaxAge": 11,
               "minParticipants": 1,
-              "maxParticipants": 1,
-              "depositPercentage": 30
+              "maxParticipants": 8,
+              "depositPercentage": 30,
+              "priceNote": "Per rider, one rider per quad. Riders must meet the minimum driving age."
             }
           },
           {
@@ -12415,15 +12336,15 @@
             ],
             "priceRule": {
               "id": "r-qd-sou-d",
-              "basis": "per-vehicle",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 48,
               "childMaxAge": 11,
               "minParticipants": 2,
-              "maxParticipants": 2,
-              "depositPercentage": 30
+              "maxParticipants": 8,
+              "depositPercentage": 30,
+              "priceNote": "Shared quads, including children riding as passengers, are quoted on request."
             }
           }
         ]
@@ -12495,15 +12416,15 @@
             ],
             "priceRule": {
               "id": "r-qd-mah-s",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 38,
               "childPrice": null,
-              "flatPrice": 38,
               "childMaxAge": 11,
               "minParticipants": 1,
-              "maxParticipants": 1,
-              "depositPercentage": 30
+              "maxParticipants": 8,
+              "depositPercentage": 30,
+              "priceNote": "Per rider, one rider per quad. Riders must meet the minimum driving age."
             }
           },
           {
@@ -12520,15 +12441,15 @@
             ],
             "priceRule": {
               "id": "r-qd-mah-d",
-              "basis": "per-vehicle",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 52,
               "childMaxAge": 11,
               "minParticipants": 2,
-              "maxParticipants": 2,
-              "depositPercentage": 30
+              "maxParticipants": 8,
+              "depositPercentage": 30,
+              "priceNote": "Shared quads, including children riding as passengers, are quoted on request."
             }
           }
         ]
@@ -12600,15 +12521,15 @@
             ],
             "priceRule": {
               "id": "r-qd-ham-s",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 39,
               "childPrice": null,
-              "flatPrice": 39,
               "childMaxAge": 11,
               "minParticipants": 1,
-              "maxParticipants": 1,
-              "depositPercentage": 30
+              "maxParticipants": 8,
+              "depositPercentage": 30,
+              "priceNote": "Per rider, one rider per quad. Riders must meet the minimum driving age."
             }
           },
           {
@@ -12625,15 +12546,15 @@
             ],
             "priceRule": {
               "id": "r-qd-ham-d",
-              "basis": "per-vehicle",
+              "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": 54,
               "childMaxAge": 11,
               "minParticipants": 2,
-              "maxParticipants": 2,
-              "depositPercentage": 30
+              "maxParticipants": 8,
+              "depositPercentage": 30,
+              "priceNote": "Shared quads, including children riding as passengers, are quoted on request."
             }
           }
         ]
@@ -12813,7 +12734,7 @@
     "faqs": [
       {
         "question": "Can two people share one quad bike?",
-        "answer": "Yes — select the Double Rider Quad variant for a flat €46–€54 machine rate covering driver and passenger."
+        "answer": "Yes. Shared quads are possible and are quoted on request, per person."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -12941,7 +12862,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 18,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13022,7 +12942,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 18,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13103,7 +13022,6 @@
               "currency": "EUR",
               "adultPrice": 31,
               "childPrice": 19,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13184,7 +13102,6 @@
               "currency": "EUR",
               "adultPrice": 32,
               "childPrice": 20,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13265,7 +13182,6 @@
               "currency": "EUR",
               "adultPrice": 35,
               "childPrice": 22,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13567,7 +13483,6 @@
               "currency": "EUR",
               "adultPrice": 42,
               "childPrice": 32,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13578,9 +13493,9 @@
           {
             "id": "mon-hrs-pvt",
             "tourType": "private",
-            "title": "VIP Sunset Shoreline Canter (Experienced)",
-            "description": "Tailored private ride for confident riders along quiet beach flats.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -13591,14 +13506,13 @@
               "id": "r-hrs-mon-pvt",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 62,
-              "childPrice": 52,
-              "flatPrice": null,
-              "freeUnderAge": 3,
+              "adultPrice": 63,
+              "childPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -13674,7 +13588,6 @@
               "currency": "EUR",
               "adultPrice": 44,
               "childPrice": 34,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13685,9 +13598,9 @@
           {
             "id": "sou-hrs-pvt",
             "tourType": "private",
-            "title": "VIP Sunset Shoreline Canter",
-            "description": "VIP paced ride.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -13698,14 +13611,13 @@
               "id": "r-hrs-sou-pvt",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 64,
-              "childPrice": 54,
-              "flatPrice": null,
-              "freeUnderAge": 3,
+              "adultPrice": 66,
+              "childPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -13781,7 +13693,6 @@
               "currency": "EUR",
               "adultPrice": 45,
               "childPrice": 35,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13792,9 +13703,9 @@
           {
             "id": "pek-hrs-pvt",
             "tourType": "private",
-            "title": "VIP Sunset Shoreline Canter",
-            "description": "VIP paced ride.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -13805,14 +13716,13 @@
               "id": "r-hrs-pek-pvt",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 65,
-              "childPrice": 55,
-              "flatPrice": null,
-              "freeUnderAge": 3,
+              "adultPrice": 68,
+              "childPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -13888,7 +13798,6 @@
               "currency": "EUR",
               "adultPrice": 46,
               "childPrice": 36,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -13899,9 +13808,9 @@
           {
             "id": "ham-hrs-pvt",
             "tourType": "private",
-            "title": "VIP Sunset Shoreline Canter",
-            "description": "VIP sunset beach ride in Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -13912,14 +13821,13 @@
               "id": "r-hrs-ham-pvt",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 66,
-              "childPrice": 56,
-              "flatPrice": null,
-              "freeUnderAge": 3,
+              "adultPrice": 69,
+              "childPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 6,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -14217,7 +14125,6 @@
               "currency": "EUR",
               "adultPrice": 55,
               "childPrice": 38,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -14228,9 +14135,9 @@
           {
             "id": "mon-zag-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "VIP car from Monastir with flexible ridge pace.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -14239,15 +14146,15 @@
             ],
             "priceRule": {
               "id": "r-zag-mon-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 83,
               "childPrice": null,
-              "flatPrice": 135,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -14320,7 +14227,6 @@
               "currency": "EUR",
               "adultPrice": 54,
               "childPrice": 36,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -14331,9 +14237,9 @@
           {
             "id": "sou-zag-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "VIP car from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -14342,15 +14248,15 @@
             ],
             "priceRule": {
               "id": "r-zag-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 81,
               "childPrice": null,
-              "flatPrice": 125,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -14423,7 +14329,6 @@
               "currency": "EUR",
               "adultPrice": 54,
               "childPrice": 36,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -14434,9 +14339,9 @@
           {
             "id": "pek-zag-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "VIP car from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -14445,15 +14350,15 @@
             ],
             "priceRule": {
               "id": "r-zag-pek-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 81,
               "childPrice": null,
-              "flatPrice": 125,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -14526,7 +14431,6 @@
               "currency": "EUR",
               "adultPrice": 52,
               "childPrice": 35,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -14537,9 +14441,9 @@
           {
             "id": "ham-zag-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "VIP car from Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -14548,15 +14452,15 @@
             ],
             "priceRule": {
               "id": "r-zag-ham-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 78,
               "childPrice": null,
-              "flatPrice": 105,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -14630,7 +14534,6 @@
               "currency": "EUR",
               "adultPrice": 54,
               "childPrice": 36,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -14641,9 +14544,9 @@
           {
             "id": "tun-zag-pvt",
             "tourType": "private",
-            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "VIP car from Tunis.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -14652,15 +14555,15 @@
             ],
             "priceRule": {
               "id": "r-zag-tun-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 81,
               "childPrice": null,
-              "flatPrice": 115,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -14986,7 +14889,6 @@
               "currency": "EUR",
               "adultPrice": 68,
               "childPrice": 45,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15064,7 +14966,6 @@
               "currency": "EUR",
               "adultPrice": 66,
               "childPrice": 44,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15142,7 +15043,6 @@
               "currency": "EUR",
               "adultPrice": 64,
               "childPrice": 42,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15220,7 +15120,6 @@
               "currency": "EUR",
               "adultPrice": 74,
               "childPrice": 49,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15543,7 +15442,6 @@
               "currency": "EUR",
               "adultPrice": 44,
               "childPrice": 30,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15554,9 +15452,9 @@
           {
             "id": "mon-fri-pvt",
             "tourType": "private",
-            "title": "VIP Family Minivan Transfer (1–4 Guests)",
-            "description": "Door-to-door VIP minivan from Monastir (park tickets paid at gate ~30 TND adult / ~20 TND child).",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -15565,15 +15463,15 @@
             ],
             "priceRule": {
               "id": "r-fri-mon-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 66,
               "childPrice": null,
-              "flatPrice": 75,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -15646,7 +15544,6 @@
               "currency": "EUR",
               "adultPrice": 42,
               "childPrice": 28,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15657,9 +15554,9 @@
           {
             "id": "sou-fri-pvt",
             "tourType": "private",
-            "title": "VIP Family Minivan Transfer (1–4 Guests)",
-            "description": "VIP shuttle from Sousse.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -15668,15 +15565,15 @@
             ],
             "priceRule": {
               "id": "r-fri-sou-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 63,
               "childPrice": null,
-              "flatPrice": 65,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -15749,7 +15646,6 @@
               "currency": "EUR",
               "adultPrice": 42,
               "childPrice": 28,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15760,9 +15656,9 @@
           {
             "id": "pek-fri-pvt",
             "tourType": "private",
-            "title": "VIP Family Minivan Transfer (1–4 Guests)",
-            "description": "VIP shuttle from Port El Kantaoui.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -15771,15 +15667,15 @@
             ],
             "priceRule": {
               "id": "r-fri-pek-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 63,
               "childPrice": null,
-              "flatPrice": 62,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -15852,7 +15748,6 @@
               "currency": "EUR",
               "adultPrice": 39,
               "childPrice": 26,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15863,9 +15758,9 @@
           {
             "id": "ham-fri-pvt",
             "tourType": "private",
-            "title": "VIP Family Minivan Transfer (1–4 Guests)",
-            "description": "VIP transfer from Hammamet.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -15874,15 +15769,15 @@
             ],
             "priceRule": {
               "id": "r-fri-ham-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 59,
               "childPrice": null,
-              "flatPrice": 55,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -15955,7 +15850,6 @@
               "currency": "EUR",
               "adultPrice": 48,
               "childPrice": 32,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -15966,9 +15860,9 @@
           {
             "id": "mah-fri-pvt",
             "tourType": "private",
-            "title": "VIP Family Minivan Transfer (1–4 Guests)",
-            "description": "VIP transfer from Mahdia.",
-            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
+            "title": "VIP Experience",
+            "description": "A more personal version of this route, with arrangements shaped around your party. Service details are confirmed with your booking.",
+            "vehicleLabel": "Air-conditioned transport, vehicle confirmed by the operator",
             "languages": [
               "English",
               "French",
@@ -15977,15 +15871,15 @@
             ],
             "priceRule": {
               "id": "r-fri-mah-pvt",
-              "basis": "per-vehicle",
+              "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": null,
+              "adultPrice": 72,
               "childPrice": null,
-              "flatPrice": 89,
               "childMaxAge": 11,
               "minParticipants": 1,
               "maxParticipants": 4,
-              "depositPercentage": 30
+              "depositPercentage": 30,
+              "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator."
             }
           }
         ]
@@ -16008,7 +15902,7 @@
     ],
     "included": [
       "Round-trip A/C hotel transport",
-      "Friguia Park entrance ticket & show access (group tier)",
+      "Friguia Park entrance ticket & show access (Standard)",
       "Escort assistance and chilled bottled water"
     ],
     "excluded": [
@@ -16289,7 +16183,6 @@
               "currency": "EUR",
               "adultPrice": 29,
               "childPrice": 18,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -16362,7 +16255,6 @@
               "currency": "EUR",
               "adultPrice": 31,
               "childPrice": 19,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -16435,7 +16327,6 @@
               "currency": "EUR",
               "adultPrice": 31,
               "childPrice": 19,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -16508,7 +16399,6 @@
               "currency": "EUR",
               "adultPrice": 32,
               "childPrice": 20,
-              "flatPrice": null,
               "freeUnderAge": 3,
               "childMaxAge": 11,
               "minParticipants": 1,
@@ -16803,7 +16693,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -16883,7 +16772,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -16962,7 +16850,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -17041,7 +16928,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -17121,7 +17007,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -17432,7 +17317,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -17514,7 +17398,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -17596,7 +17479,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -17678,7 +17560,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -17760,7 +17641,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -18050,7 +17930,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -18130,7 +18009,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -18209,7 +18087,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -18288,7 +18165,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,
@@ -18368,7 +18244,6 @@
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
-              "flatPrice": null,
               "childMaxAge": 11,
               "minParticipants": 2,
               "maxParticipants": 8,

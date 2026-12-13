@@ -81,8 +81,7 @@ function resolveVipVariantForCity(
     for (const variant of option.variants) {
       if (variant.tourType !== "private") continue;
       const rule = variant.priceRule;
-      const amt =
-        rule.basis === "per-person" ? rule.adultPrice : rule.flatPrice;
+      const amt = rule.adultPrice;
       if (rule.basis === "on-request" || amt === null || amt <= 0) {
         if (!fallbackOnRequest) {
           fallbackOnRequest = { option, variant };

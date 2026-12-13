@@ -39,13 +39,13 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
     id: "booking-pricing",
     title: "Booking & Pricing",
     description:
-      "How Standard per-person rates, VIP per-vehicle/boat rates, promo codes, deposits, and on-request quotes work.",
+      "How per-person prices, VIP, promo codes, deposits and on-request quotes work.",
     items: [
       {
         question:
-          "What is the difference between per-person, per-vehicle/per-group, and on-request pricing?",
+          "How are Standard and VIP priced?",
         answer:
-          "Standard small-group excursions are priced per adult and per child (often with free entry for young children under the listed age). VIP Option vehicles and whole-boat charters are priced at one flat rate up to the listed passenger capacity — adding travellers within that cap does not multiply the base price. Experiences marked 'Price on request' are quoted individually by the local operator.",
+          "Both are priced per person, and VIP costs more than the matching Standard Experience. Multiply the price by the number of travellers; a separate child price applies only where one is shown. Experiences marked 'Price on request' are quoted by the local operator.",
       },
       {
         question: "Why do prices vary slightly depending on my departure city?",
@@ -153,7 +153,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
       {
         question: "What are the reference notice windows for cancellation?",
         answer:
-          "The Terms page outlines illustrative reference windows (24 hours for standard day tours, 48 hours for 2-day Sahara routes, and 72 hours for VIP vehicle or boat charters). Final cancellation and refund terms will be confirmed directly by the local operator.",
+          "The Terms page outlines illustrative reference windows (24 hours for standard day tours, 48 hours for two-day Sahara routes and 72 hours for VIP). The local operator confirms the final cancellation and refund terms.",
       },
     ],
   },
