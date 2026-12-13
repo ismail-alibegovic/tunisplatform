@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Hand, Lock } from "lucide-react";
-import type { ActiveLocale } from "@/config/locales";
 import { prefixHrefWithLocale, useLocale } from "@/context/LocaleContext";
 
 export interface DestinationMapMarker {
@@ -23,28 +22,13 @@ export interface DestinationMapInnerProps {
   heightClassName?: string;
 }
 
-const MARKER_STYLES: Record<
+const MARKER_COLOURS: Record<
   DestinationMapMarker["kind"],
-  { bg: string; border: string; text: string; tag: string }
+  { fill: string; ink: string }
 > = {
-  hub: {
-    bg: "#E16B42",
-    border: "#F5F0E6",
-    text: "#F5F0E6",
-    tag: "CITY",
-  },
-  pickup: {
-    bg: "#073D45",
-    border: "#F5F0E6",
-    text: "#F5F0E6",
-    tag: "P",
-  },
-  attraction: {
-    bg: "#5E6D4D",
-    border: "#F5F0E6",
-    text: "#F5F0E6",
-    tag: "★",
-  },
+  hub: { fill: "#E16B42", ink: "#042A30" },
+  pickup: { fill: "#073D45", ink: "#F5F0E6" },
+  attraction: { fill: "#F5F0E6", ink: "#073D45" },
 };
 
 function escapeHtml(value: string): string {
@@ -55,30 +39,20 @@ function escapeHtml(value: string): string {
     .replaceAll('"', "&quot;");
 }
 
-function createPinIcon(
-  marker: DestinationMapMarker,
-  index: number,
-  locale: ActiveLocale,
-): L.DivIcon {
-  const style = MARKER_STYLES[marker.kind];
-  const labelText =
-    marker.kind === "hub"
-      ? locale === "pl"
-        ? "BAZA"
-        : "CITY"
-      : marker.kind === "pickup"
-        ? `P${index}`
-        : `A${index}`;
-
-  const pillWidth = marker.kind === "hub" ? 44 : 30;
-  const pillHeight = 26;
-
+function createPinIcon(marker: DestinationMapMarker, index: number): L.DivIcon {
+  const { fill, ink } = MARKER_COLOURS[marker.kind];
+  const size = marker.kind === "hub" ? 24 : 28;
+  const text = marker.kind === "pickup" ? String(index) : "";
+  const dot =
+    marker.kind === "attraction"
+      ? `<span style="width:10px;height:10px;border-radius:50%;background:${ink};"></span>`
+      : text;
   return L.divIcon({
     className: "adaymore-map-pin",
     iconSize: [44, 44],
     iconAnchor: [22, 22],
     popupAnchor: [0, -14],
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;"><div style="display:flex;align-items:center;justify-content:center;width:${pillWidth}px;height:${pillHeight}px;border-radius:2px;background:${style.bg};color:${style.text};border:2px solid ${style.border};font-family:var(--font-jetbrains-mono),monospace;font-size:10px;font-weight:700;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(4,42,48,0.28);">${escapeHtml(labelText)}</div></div>`,
+    html: `<div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;"><div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:50%;background:${fill};color:${ink};border:2px solid ${marker.kind === "attraction" ? ink : "#F5F0E6"};font-size:13px;font-weight:800;">${dot}</div></div>`,
   });
 }
 
@@ -155,41 +129,41 @@ export default function DestinationMapInner({
       const idx = marker.kind === "pickup" ? pickupIdx : attractionIdx;
 
       const pin = L.marker(marker.coordinates, {
-        icon: createPinIcon(marker, idx, locale),
+        icon: createPinIcon(marker, idx),
       }).addTo(map);
 
       const kindLabel =
         marker.kind === "hub"
           ? isPl
             ? "Miasto wyjazdu"
-            : "Departure City"
+            : "Departure town"
           : marker.kind === "pickup"
             ? isPl
               ? "Strefa odbioru z hotelu"
-              : "Hotel Pickup Area"
+              : "Hotel pickup area"
             : isPl
-              ? "Atrakcja w pobliżu"
-              : "Nearby Attraction";
+              ? "Miejsce w pobliżu"
+              : "Place nearby";
 
       const localizedHref = marker.href
         ? prefixHrefWithLocale(marker.href, locale)
         : undefined;
       const viewCta = isPl
-        ? "Zobacz wycieczki z tego miasta →"
-        : "View tours from this city →";
+        ? "Wycieczki z tego miasta"
+        : "Excursions from this town";
 
       const linkHtml = localizedHref
-        ? `<div style="margin-top:8px;"><a href="${escapeHtml(localizedHref)}" style="display:inline-block;padding:4px 0;color:#073D45;font-weight:600;text-decoration:underline;font-size:13px;">${escapeHtml(viewCta)}</a></div>`
+        ? `<div style="margin-top:8px;"><a href="${escapeHtml(localizedHref)}" style="display:inline-block;padding:4px 0;color:#073D45;font-weight:600;text-decoration:underline;font-size:14px;">${escapeHtml(viewCta)}</a></div>`
         : "";
 
       const subtitleHtml = marker.subtitle
-        ? `<div style="margin-top:3px;color:#4D544E;font-size:12px;line-height:1.45;">${escapeHtml(marker.subtitle)}</div>`
+        ? `<div style="margin-top:3px;color:#4D544E;font-size:14px;line-height:1.45;">${escapeHtml(marker.subtitle)}</div>`
         : "";
 
       pin.bindPopup(
         `<div style="min-width:160px;max-width:220px;">
-          <div style="font-family:var(--font-jetbrains-mono),monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#E16B42;font-weight:600;">${escapeHtml(kindLabel)}</div>
-          <div style="margin-top:2px;font-weight:600;color:#202521;font-size:13px;">${escapeHtml(marker.label)}</div>
+          <div style="color:#4D544E;font-size:13px;">${escapeHtml(kindLabel)}</div>
+          <div style="margin-top:2px;font-weight:800;color:#202521;font-size:16px;">${escapeHtml(marker.label)}</div>
           ${subtitleHtml}
           ${linkHtml}
         </div>`,
@@ -269,7 +243,7 @@ export default function DestinationMapInner({
     <div
       ref={wrapperRef}
       onTouchStart={handleTouchStart}
-      className={`relative w-full overflow-hidden rounded-lg border border-sand ${heightClassName}`}
+      className={`relative w-full overflow-hidden rounded-[1.5rem] ${heightClassName}`}
     >
       <div
         ref={containerRef}
@@ -290,7 +264,7 @@ export default function DestinationMapInner({
           <button
             type="button"
             onClick={() => setIsInteractive(true)}
-            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ivory px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-linen cursor-pointer"
           >
             <Hand className="h-4 w-4 text-accent" strokeWidth={1.75} />
             <span>{isPl ? "Dotknij, aby przeglądać mapę" : "Tap to explore map"}</span>
@@ -303,7 +277,7 @@ export default function DestinationMapInner({
           <button
             type="button"
             onClick={() => setIsInteractive(false)}
-            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ivory px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-linen cursor-pointer"
           >
             <Lock className="h-3.5 w-3.5 text-petrol" strokeWidth={1.75} />
             <span>{isPl ? "Zablokuj przewijanie" : "Lock scroll"}</span>

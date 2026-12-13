@@ -1,371 +1,162 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  Anchor,
-  Compass,
-  Info,
-  MapPin,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
-import { EditorialReveal } from "@/components/motion";
-import { Badge } from "@/components/ui/Badge";
+import { notFound } from "next/navigation";
+import { GuideCard } from "@/components/about/GuideCard";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { brandConfig, getBrandCopy } from "@/config/brand";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { SplitTitle } from "@/components/ui/SplitTitle";
+import { isActiveLocale } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
-import { getMessages } from "@/lib/i18n";
-import { getLocalizedEditorial, getLocalizedMediaMap } from "@/lib/localizeData";
+import { getGuides } from "@/lib/data";
+import { getPlacesCopy } from "@/lib/i18n/places";
+import { getSiteCopy } from "@/lib/i18n/site";
+import { getPhotoLookup } from "@/lib/photos";
 
-interface EditorialAboutData {
-  badge?: string;
-  regionBadge?: string;
-  heroTitle?: string;
-  heroSubtitle?: string;
-  previewNotice?: string;
-  demoDisclaimer?: string;
-  storySection?: {
-    eyebrow?: string;
-    title?: string;
-    paragraphs?: string[];
-  };
-  howItWorksSection?: {
-    eyebrow?: string;
-    title?: string;
-    principles?: { title: string; body: string }[];
-  };
-  citiesSection?: {
-    eyebrow?: string;
-    title?: string;
-    ctaLabel?: string;
-    primaryBadge?: string;
-  };
-  ctaSection?: {
-    eyebrow?: string;
-    title?: string;
-    primaryLabel?: string;
-    secondaryLabel?: string;
-  };
-}
+type Params = Promise<{ lang: string }>;
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ lang: string }>;
+  params: Params;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
-  const messages = getMessages(locale);
-
+  const copy = getPlacesCopy(isActiveLocale(lang) ? lang : "en").about;
   return {
-    title: messages.about.title,
-    description: messages.about.subtitle,
+    title: copy.metaTitle,
+    description: copy.body,
     robots: { index: false, follow: false },
   };
 }
 
-const EN_PRINCIPLES = [
-  {
-    icon: MapPin,
-    title: "Six Clear Departure Cities",
-    body: "Every excursion lists its exact supported departure cities and local hotel pickup areas across Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui — so you always see realistic pickup windows for where you are staying.",
-  },
-  {
-    icon: Compass,
-    title: "Focused 1-Day & 2-Day Journeys",
-    body: "Designed around coastal holidays in Tunisia: half-day and full-day cultural, marine, countryside, and outdoor excursions alongside 2-day / 1-night Sahara routes that fit naturally into a week by the sea.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Clear Pricing & Seasonal Guidance",
-    body: "Standard and VIP prices are both per person, and on-request experiences are clearly marked, alongside seasonal availability guidance for summer sea trips and cooler off-season cultural or desert travel.",
-  },
-  {
-    icon: Users,
-    title: "Local Tunisian Guides & Skippers",
-    body: "Itineraries are structured around local Tunisian heritage guides, licensed drivers, and marina crews departing from Monastir Cap Marina, Port El Kantaoui, and neighbouring coastal towns.",
-  },
-];
-
-const PRINCIPLE_ICONS = [MapPin, Compass, ShieldCheck, Users];
-
-export default async function AboutPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function AboutPage({ params }: { params: Params }) {
   const { lang } = await params;
-  const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
-  const isPl = locale === "pl";
-  const messages = getMessages(locale);
-  const brandCopy = getBrandCopy(locale);
-
-  const [editorial, localizedMedia] = await Promise.all([
-    getLocalizedEditorial(locale),
-    getLocalizedMediaMap(locale),
+  if (!isActiveLocale(lang)) notFound();
+  const copy = getPlacesCopy(lang).about;
+  const team = getSiteCopy(lang).team;
+  const [guides, photo] = await Promise.all([
+    getGuides(),
+    getPhotoLookup(lang),
   ]);
-
-  const aboutEd = (editorial.about ?? {}) as EditorialAboutData;
-  const hubs = getLocalizedDepartureHubs(locale);
-  const heroAlt =
-    localizedMedia["hero-monastir-ribat"]?.alt ??
-    (isPl
-      ? "Ribat w Monastirze i nadmorska promenada w Tunezji"
-      : "Monastir Ribat and Mediterranean seafront in Tunisia");
-
-  const principles =
-    isPl && aboutEd.howItWorksSection?.principles?.length
-      ? aboutEd.howItWorksSection.principles.map((p, idx) => ({
-          ...p,
-          icon: PRINCIPLE_ICONS[idx % PRINCIPLE_ICONS.length],
-        }))
-      : EN_PRINCIPLES;
+  const hero = photo("monastir-from-ribat-tower");
+  const second = photo("kairouan-mosque-courtyard");
 
   return (
-    <div className="bg-ivory">
-      {/* Deep Petrol Editorial Hero */}
-      <section className="border-b border-petrol-deep bg-petrol text-ivory py-10 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge
-                  tone="aqua"
-                  className="bg-petrol-deep/70 text-aqua border-aqua/35"
-                >
-                  {aboutEd.badge ?? `About ${brandConfig.name}`}
-                </Badge>
-                <Badge
-                  tone="aqua"
-                  className="bg-ivory/10 text-ivory border-aqua/25"
-                >
-                  {aboutEd.regionBadge ?? "Monastir & Sahel Roots"}
-                </Badge>
-              </div>
-              <h1 className="font-display text-[clamp(2rem,5.5vw,3.4rem)] leading-[1.06] text-ivory">
-                {aboutEd.heroTitle ??
-                  "Grounded in the Tunisian Sahel. Built for Clear Discovery."}
-              </h1>
-              <p className="max-w-[60ch] text-base sm:text-lg text-ivory/80 leading-[1.65]">
-                {aboutEd.heroSubtitle ?? (
-                  <>
-                    {brandConfig.name} brings together cultural day trips,
-                    coastal sailings, family outings, and 2-day Sahara crossings
-                    across Tunisia — anchored in{" "}
-                    <strong className="font-semibold text-ivory">
-                      Monastir
-                    </strong>{" "}
-                    and five companion coastal and capital departure cities.
-                  </>
-                )}
-              </p>
-
-              {/* Concise Preview Notice */}
-              <div className="rounded-xl border border-aqua/25 bg-petrol-deep/70 p-4 text-sm sm:text-xs text-ivory/85 leading-relaxed">
-                <div className="flex items-start gap-2.5">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-aqua" />
-                  <div className="space-y-1">
-                    <p>
-                      {aboutEd.previewNotice ?? brandCopy.workingBrandNote}
-                    </p>
-                    <p className="text-ivory/70">
-                      {aboutEd.demoDisclaimer ?? brandCopy.demoDisclaimer}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-aqua/25 bg-petrol-deep">
-                <Image
-                  src="/images/hero/hero-monastir-ribat.webp"
-                  alt={heroAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) calc(100vw - 2rem), 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+    <>
+      <header className="page-shell pt-10 sm:pt-16">
+        <h1 className="type-display-page max-w-[62rem]">
+          <SplitTitle parts={copy.title} />
+        </h1>
+        <div className="mt-8 grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1.9fr_1fr]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-linen lg:aspect-[16/9]">
+            <Image
+              src={hero.src}
+              alt={hero.alt}
+              fill
+              priority
+              sizes="(max-width: 1023px) 100vw, 62vw"
+              className="object-cover"
+            />
           </div>
+          <p className="max-w-md text-xl leading-relaxed">{copy.body}</p>
         </div>
-      </section>
+      </header>
 
-      {/* Monastir & Sahel Heritage Story */}
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <EditorialReveal className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="tabular-nums text-[13px] text-accent">
-                {aboutEd.storySection?.eyebrow ?? messages.about.storyEyebrow}
-              </p>
-              <h2 className="mt-2 font-display text-2xl sm:text-3xl leading-[1.12] text-ink">
-                {aboutEd.storySection?.title ?? messages.about.storyTitle}
-              </h2>
-            </div>
-            <div className="lg:col-span-7 max-w-[65ch] space-y-4 text-base text-ink/85 leading-[1.68]">
-              {aboutEd.storySection?.paragraphs?.length ? (
-                aboutEd.storySection.paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))
-              ) : (
-                <>
-                  <p>
-                    {brandConfig.name} is built around Monastir&apos;s natural
-                    position on Tunisia&apos;s central Sahel coast: an
-                    8th-century fortress harbour within an hour of El Jem&apos;s
-                    Roman amphitheatre and Kairouan&apos;s Great Mosque, and a
-                    direct boarding point for warm-season sailings to the
-                    Kuriat Islands.
-                  </p>
-                  <p>
-                    From Monastir, the catalogue extends across five additional
-                    departure cities — Tunis, Hammamet, Mahdia, Sousse, and Port
-                    El Kantaoui — so travellers staying along Tunisia&apos;s
-                    northern or eastern coast can browse only excursions that
-                    genuinely depart from their city.
-                  </p>
-                </>
-              )}
-            </div>
-          </EditorialReveal>
+      <section className="page-shell grid gap-x-16 gap-y-8 py-20 sm:py-32 lg:grid-cols-[1fr_1.15fr]">
+        <div>
+          <p className="text-[clamp(6rem,17vw,15rem)] font-extrabold leading-[0.8] tracking-[-0.08em] text-terracotta">
+            {team.big}
+          </p>
+          <p className="mt-4 font-serif text-[clamp(1.9rem,3.6vw,3.2rem)] italic leading-none tracking-[-0.02em]">
+            {team.title}
+          </p>
         </div>
-      </section>
-
-      {/* How Departures Work (Architectural Hairline Grid) */}
-      <section className="border-y border-sand bg-linen/50 py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="tabular-nums text-[13px] text-petrol">
-              {aboutEd.howItWorksSection?.eyebrow ??
-                messages.home.howItWorks.eyebrow}
-            </p>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl text-ink">
-              {aboutEd.howItWorksSection?.title ??
-                messages.about.principlesTitle}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {principles.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="border-t border-sand pt-5 space-y-2.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="tabular-nums text-xs text-petrol">
-                      0{idx + 1}
-                    </span>
-                    <Icon className="h-4 w-4 text-accent" strokeWidth={1.75} />
-                  </div>
-                  <h3 className="font-display text-xl text-ink">{item.title}</h3>
-                  <p className="text-sm sm:text-base text-ink/80 leading-relaxed">
-                    {item.body}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Six Departure Cities Strip */}
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between mb-8">
-            <div>
-              <p className="tabular-nums text-[13px] text-accent">
-                {aboutEd.citiesSection?.eyebrow ?? messages.nav.departureCities}
-              </p>
-              <h2 className="mt-1 font-display text-2xl sm:text-3xl text-ink">
-                {aboutEd.citiesSection?.title ?? messages.about.hubsTitle}
-              </h2>
-            </div>
-            <LocaleLink
-              href="/destinations"
-              className={buttonVariants({
-                variant: "outline",
-                size: "md",
-                className: "min-h-[44px] w-full sm:w-auto",
-              })}
-            >
-              {aboutEd.citiesSection?.ctaLabel ??
-                (isPl
-                  ? "Zobacz przewodniki po miastach"
-                  : "View Destination Guides")}
-            </LocaleLink>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {hubs.map((city) => (
-              <LocaleLink
-                key={city.slug}
-                href={`/destinations/${city.slug}`}
-                className="group rounded-xl border border-sand bg-linen/35 p-5 transition-colors hover:border-petrol hover:bg-linen/70"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="tabular-nums text-[13px] text-petrol">
-                    {city.regionLabel}
-                  </span>
-                  {city.isPrimary && (
-                    <Badge tone="terracotta">
-                      {aboutEd.citiesSection?.primaryBadge ??
-                        messages.nav.primaryCity}
-                    </Badge>
-                  )}
-                </div>
-                <h3 className="mt-2 font-display text-xl text-ink group-hover:text-accent">
-                  {city.name}
-                </h3>
-                <p className="mt-1.5 text-sm sm:text-xs text-slate leading-relaxed">
-                  {city.shortDescription}
-                </p>
-              </LocaleLink>
+        <div className="lg:pt-4">
+          <h2 className="type-display-section">
+            <SplitTitle parts={copy.storyTitle} />
+          </h2>
+          <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed">
+            {copy.story.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Deep Petrol Closing Band */}
-          <div className="mt-12 rounded-xl border border-petrol-deep bg-petrol p-6 sm:p-10 text-ivory flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-xl space-y-2">
-              <div className="inline-flex items-center gap-2 tabular-nums text-xs text-aqua">
-                <Anchor className="h-4 w-4" />
-                <span>
-                  {aboutEd.ctaSection?.eyebrow ??
-                    messages.home.finalCta.eyebrow}
-                </span>
+      <section id="guides" className="scroll-mt-16 bg-sand/55 py-16 sm:py-28">
+        <div className="page-shell">
+          <h2 className="type-display-section">
+            <SplitTitle parts={copy.guidesTitle} />
+          </h2>
+          <h3 className="sr-only">{team.guides}</h3>
+          <div className="mt-12 grid gap-x-12 gap-y-14 xl:grid-cols-2">
+            {guides.map((guide) => (
+              <GuideCard key={guide.id} guide={guide} locale={lang} size="lg" />
+            ))}
+          </div>
+          <p className="mt-12 max-w-xl text-[15px]">{team.note}</p>
+        </div>
+      </section>
+
+      <section className="page-shell grid gap-x-16 gap-y-10 py-20 sm:py-28 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          <h2 className="type-display-section">
+            <SplitTitle parts={copy.howTitle} />
+          </h2>
+          <dl className="mt-9 border-t-2 border-ink">
+            {copy.how.map(([title, body]) => (
+              <div
+                key={title}
+                className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[14rem_1fr]"
+              >
+                <dt className="text-lg font-extrabold leading-snug tracking-[-0.02em]">
+                  {title}
+                </dt>
+                <dd className="leading-relaxed text-slate">{body}</dd>
               </div>
-              <h2 className="font-display text-xl sm:text-3xl leading-tight text-ivory">
-                {aboutEd.ctaSection?.title ??
-                  "Explore Excursions or Build a Custom Itinerary"}
-              </h2>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 shrink-0">
-              <LocaleLink
-                href="/tours"
-                className={buttonVariants({
-                  variant: "primary",
-                  size: "lg",
-                  className: "min-h-[44px] w-full sm:w-auto",
-                })}
-              >
-                {aboutEd.ctaSection?.primaryLabel ??
-                  messages.about.ctaPrimary}
-              </LocaleLink>
-              <LocaleLink
-                href="/contact"
-                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-lg border border-aqua/40 px-5 py-3 text-sm font-semibold text-ivory hover:bg-petrol-deep"
-              >
-                {aboutEd.ctaSection?.secondaryLabel ??
-                  messages.nav.contact}
-              </LocaleLink>
-            </div>
+            ))}
+          </dl>
+          <p className="mt-6 font-semibold">
+            {getLocalizedDepartureHubs(lang)
+              .map((hub) => hub.name)
+              .join(", ")}
+          </p>
+        </div>
+        <div className="arch relative hidden aspect-[4/5] bg-linen lg:block">
+          <Image
+            src={second.src}
+            alt={second.alt}
+            fill
+            sizes="40vw"
+            className="object-cover"
+          />
+        </div>
+      </section>
+
+      <section className="page-shell pb-20 sm:pb-28">
+        <div className="flex flex-wrap items-end justify-between gap-8 rounded-[1.75rem] bg-aqua p-7 sm:p-12">
+          <h2 className="type-display-section">
+            <SplitTitle parts={copy.planTitle} />
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            <LocaleLink
+              href="/contact"
+              className={buttonVariants({ variant: "petrol", size: "lg" })}
+            >
+              {copy.planCta}
+            </LocaleLink>
+            <LocaleLink
+              href="/tours"
+              className={buttonVariants({
+                variant: "outline",
+                size: "lg",
+                className: "border-ink",
+              })}
+            >
+              {copy.browse}
+            </LocaleLink>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

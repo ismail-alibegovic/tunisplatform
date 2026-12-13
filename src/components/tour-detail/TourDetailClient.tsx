@@ -13,7 +13,6 @@ import { QuickFacts } from "@/components/tour-detail/QuickFacts";
 import { StickyBookingModule } from "@/components/tour-detail/StickyBookingModule";
 import {
   formatActiveDuration,
-  formatOperatingMonths,
   getCancellationSummary,
   getEffectiveSeasonsAndMonths,
   getIllustrativeSeasonalNotice,
@@ -22,6 +21,7 @@ import {
 import { TourCard } from "@/components/tours/TourCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { MonthStrip, SEASON_MONTHS } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
@@ -46,7 +46,6 @@ import type {
   DepartureHubSlug,
   PickupLocation,
   RoadRoute,
-  Season,
   Tour,
   TourVariant,
 } from "@/types/domain";
@@ -61,13 +60,6 @@ export interface TourDetailClientProps {
   roads: Partial<Record<DepartureHubSlug, RoadRoute>>;
   attractions: Attraction[];
 }
-
-const SEASON_MONTHS: Record<Season, number[]> = {
-  spring: [3, 4, 5],
-  summer: [6, 7, 8],
-  autumn: [9, 10, 11],
-  winter: [12, 1, 2],
-};
 
 export function TourDetailClient({
   tour,
@@ -254,8 +246,7 @@ export function TourDetailClient({
   const { schedule } = activeOption;
   const twoDays = schedule.durationDays > 1;
 
-  const { operatingMonths } = getEffectiveSeasonsAndMonths(tour, activeOption);
-  const operates = new Set(operatingMonths);
+  const { operatingMonths, availableSeasons } = getEffectiveSeasonsAndMonths(tour, activeOption);
   const weatherMeta = getWeatherDependencyMeta(
     tour.weatherDependency.level,
     locale,
@@ -715,70 +706,17 @@ export function TourDetailClient({
           <h2 className="type-display-section">
             <SplitTitle parts={copy.whenTitle} />
           </h2>
-          <ol
-            className="mt-7 grid grid-cols-12 gap-1"
-            aria-label={
-              formatOperatingMonths(operatingMonths, locale) ?? undefined
-            }
-          >
-            {Array.from({ length: 12 }, (_, i) => i + 1).map((month) => {
-              const runs = operates.has(month);
-              const best =
-                runs &&
-                tour.recommendedSeasons.some((season) =>
-                  SEASON_MONTHS[season].includes(month),
-                );
-              const date = new Date(Date.UTC(2026, month - 1, 15));
-              return (
-                <li key={month} className="text-center">
-                  <span
-                    className={cn(
-                      "block h-14 rounded-md",
-                      best
-                        ? "bg-terracotta"
-                        : runs
-                          ? "bg-aqua"
-                          : "border border-ink/20",
-                    )}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "mt-1.5 block text-[13px]",
-                      runs ? "font-bold" : "text-slate",
-                    )}
-                  >
-                    {date.toLocaleDateString(locale, {
-                      month: "narrow",
-                      timeZone: "UTC",
-                    })}
-                  </span>
-                  <span className="sr-only">
-                    {date.toLocaleDateString(locale, {
-                      month: "long",
-                      timeZone: "UTC",
-                    })}
-                    : {best ? copy.best : runs ? copy.runs : copy.closed}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-          <p
-            aria-hidden="true"
-            className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[15px]"
-          >
-            {[
-              ["bg-terracotta", copy.best],
-              ["bg-aqua", copy.runs],
-              ["border border-ink/20", copy.closed],
-            ].map(([tone, label]) => (
-              <span key={label} className="flex items-center gap-2">
-                <span className={cn("h-3.5 w-3.5 rounded-[3px]", tone)} />
-                {label}
-              </span>
-            ))}
-          </p>
+          <div className="mt-7">
+            <MonthStrip
+              months={
+                operatingMonths?.length
+                  ? operatingMonths
+                  : availableSeasons.flatMap((season) => SEASON_MONTHS[season])
+              }
+              bestSeasons={tour.recommendedSeasons}
+              locale={locale}
+            />
+          </div>
           <div className="mt-5 max-w-[36rem] space-y-3 text-slate">
             {tour.seasonalNote && <p>{tour.seasonalNote}</p>}
             <p className="text-[15px]">

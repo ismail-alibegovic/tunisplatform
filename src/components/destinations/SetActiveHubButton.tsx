@@ -48,7 +48,7 @@ export function SetActiveHubButton({
       className={cn(
         "min-h-[44px] h-auto py-2.5 text-center leading-snug",
         isActive &&
-          "border-olive bg-olive/10 text-olive hover:bg-olive/15 hover:border-olive",
+          "border-transparent px-0 text-ink hover:border-transparent hover:bg-transparent",
         className,
       )}
     >
@@ -58,11 +58,11 @@ export function SetActiveHubButton({
           <span>
             {justSelected
               ? isPl
-                ? `${cityName}: ustawiono jako miasto wyjazdu`
-                : `${cityName} set as departure city`
+                ? `Ustawiono miasto wyjazdu: ${cityName}`
+                : `${cityName} is now your departure town`
               : isPl
-                ? `Wybrane miasto: ${cityName}`
-                : `Departure City: ${cityName}`}
+                ? `Twoje miasto wyjazdu: ${cityName}`
+                : `${cityName} is your departure town`}
           </span>
         </>
       ) : (
@@ -70,8 +70,8 @@ export function SetActiveHubButton({
           <MapPin className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>
             {isPl
-              ? `Ustaw ${cityName} jako miasto wyjazdu`
-              : `Set ${cityName} as Departure City`}
+              ? `Wyjeżdżam z miasta ${cityName}`
+              : `I am staying near ${cityName}`}
           </span>
         </>
       )}

@@ -33,6 +33,8 @@ export interface TourCardProps {
   /** Frame of the photo, so a grid can vary its rhythm. */
   photoClassName?: string;
   className?: string;
+  /** Replaces the cover photo. */
+  photo?: { src: string; alt: string };
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -60,6 +62,7 @@ export function TourCard({
   priority = false,
   photoClassName,
   className,
+  photo: photoOverride,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
@@ -72,7 +75,7 @@ export function TourCard({
     ) ??
     tour.departureOptions.find((o) => o.citySlug === tour.primaryDepartureCity);
 
-  const cover = tour.images.find((i) => i.isPrimary) ?? tour.images[0];
+  const cover = photoOverride ?? tour.images.find((i) => i.isPrimary) ?? tour.images[0];
   const href = `/tours/${tour.slug}`;
   const season = seasonNote(tour, locale);
   const compact = variant === "compact";

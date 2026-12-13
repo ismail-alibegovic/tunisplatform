@@ -1,20 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  Calendar,
-  Car,
-  CheckCircle2,
-  Compass,
-  FileCheck2,
-  Send,
-} from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import type { DepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { formatDateLocalized, formatPartySummary } from "@/lib/i18n/formatting";
 import { quoteService } from "@/lib/services/quoteService";
 import { addDaysToIsoDate, cn, toIsoDateString } from "@/lib/utils";
 import {
@@ -35,7 +27,7 @@ export interface VipEnquiryFormProps {
 type EnquiryMode = "vip-quote" | "vip-transfer";
 
 const INPUT_CLASS =
-  "mt-1.5 w-full min-w-0 max-w-full min-h-[44px] rounded-lg border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-ink transition-colors focus:border-petrol";
+  "h-12 w-full min-w-0 border-0 border-b-2 border-ink/25 bg-transparent text-base font-semibold text-ink transition-colors hover:border-ink focus:border-petrol";
 
 function getDefaultStartDate(): string {
   return addDaysToIsoDate(toIsoDateString(new Date()), 7) ?? "2026-06-15";
@@ -257,19 +249,16 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
   return (
     <section
       id="vip-enquiry"
-      className="bg-linen/50 py-14 sm:py-20 border-t border-sand"
+      className="scroll-mt-16 bg-sand/55 py-16 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      <div className="page-shell">
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.5fr] lg:items-start">
           {/* Left Editorial Dossier Column */}
-          <div className="lg:col-span-4 space-y-5">
-            <p className="tabular-nums text-[13px] text-accent">
-              {messages.terminology.priceOnRequest}
-            </p>
+          <div className="space-y-5 lg:sticky lg:top-28">
             <h2 className="type-display-section text-ink">
               {messages.vip.enquiryTitle}
             </h2>
-            <p className="text-sm sm:text-base text-slate leading-relaxed">
+            <p className="text-lg leading-relaxed">
               {messages.vip.enquirySubtitle}
             </p>
 
@@ -277,7 +266,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
             <div
               role="tablist"
               aria-label={messages.vip.enquiryTitle}
-              className="grid grid-cols-1 gap-2 pt-2"
+              className="flex flex-wrap gap-x-7 gap-y-1 pt-2"
             >
               <button
                 type="button"
@@ -288,13 +277,12 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                   setErrors({});
                 }}
                 className={cn(
-                  "flex min-h-11 items-center gap-2.5 rounded-lg border px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left",
+                  "min-h-11 cursor-pointer text-left text-lg tracking-[-0.02em]",
                   mode === "vip-quote"
-                    ? "border-petrol bg-petrol text-ivory"
-                    : "border-sand bg-ivory text-ink hover:bg-linen",
+                    ? "font-extrabold underline decoration-terracotta decoration-[3px] underline-offset-[7px]"
+                    : "font-semibold text-slate hover:text-ink",
                 )}
               >
-                <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{messages.terminology.requestVip}</span>
               </button>
               <button
@@ -306,50 +294,45 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                   setErrors({});
                 }}
                 className={cn(
-                  "flex min-h-11 items-center gap-2.5 rounded-lg border px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer text-left",
+                  "min-h-11 cursor-pointer text-left text-lg tracking-[-0.02em]",
                   mode === "vip-transfer"
-                    ? "border-petrol bg-petrol text-ivory"
-                    : "border-sand bg-ivory text-ink hover:bg-linen",
+                    ? "font-extrabold underline decoration-terracotta decoration-[3px] underline-offset-[7px]"
+                    : "font-semibold text-slate hover:text-ink",
                 )}
               >
-                <Car className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{messages.terminology.vipTransfer}</span>
               </button>
             </div>
 
-            <div className="border-t border-sand pt-4 text-xs text-slate leading-relaxed space-y-2">
+            <div className="text-sm leading-relaxed text-slate">
               <p>{messages.brand.demoDisclaimer}</p>
             </div>
           </div>
 
           {/* Right Form / Receipt Surface */}
-          <div className="lg:col-span-8">
+          <div>
             {(quoteReceipt || transferReceipt) && (
               <div
                 data-testid="vip-enquiry-receipt"
-                className="rounded-lg border border-olive/40 bg-ivory p-5 sm:p-8 space-y-4"
+                className="space-y-5 rounded-[1.75rem] bg-ivory p-6 sm:p-10"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-olive/12 text-olive">
-                      <CheckCircle2 className="h-5 w-5" strokeWidth={1.75} />
-                    </div>
-                    <div>
-                      <Badge tone="olive">
-                        {quoteReceipt
-                          ? messages.tripBuilder.customQuoteForm.successTitle
-                          : messages.tripBuilder.transferForm.successTitle}
-                      </Badge>
-                      <h3 className="mt-2 font-display text-lg sm:text-xl text-ink">
-                        {quoteReceipt
-                          ? `${messages.tripBuilder.customQuoteForm.referenceLabel}: ${quoteReceipt.reference}`
-                          : `${messages.tripBuilder.transferForm.referenceLabel}: ${transferReceipt?.reference}`}
-                      </h3>
-                    </div>
-                  </div>
-                </div>
+                <h3 className="text-[clamp(1.7rem,3vw,2.6rem)] leading-tight">
+                  {quoteReceipt
+                    ? messages.tripBuilder.customQuoteForm.successTitle
+                    : messages.tripBuilder.transferForm.successTitle}
+                </h3>
+                <p className="border-y border-sand py-4">
+                  <span className="block text-sm text-slate">
+                    {quoteReceipt
+                      ? messages.tripBuilder.customQuoteForm.referenceLabel
+                      : messages.tripBuilder.transferForm.referenceLabel}
+                  </span>
+                  <span className="text-2xl font-extrabold tracking-[-0.03em]">
+                    {quoteReceipt?.reference ?? transferReceipt?.reference}
+                  </span>
+                </p>
 
-                <p className="border-l-2 border-petrol bg-linen/60 px-4 py-3 text-xs sm:text-sm text-ink leading-relaxed">
+                <p className="leading-relaxed text-slate">
                   {localDemoNotice}
                 </p>
 
@@ -386,23 +369,23 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     : validateAndSubmitTransfer
                 }
                 noValidate
-                className="rounded-lg border border-sand bg-ivory p-5 sm:p-8 space-y-6"
+                className="space-y-8 rounded-[1.75rem] bg-ivory p-6 sm:p-10"
               >
                 {errors.form && (
                   <p
                     role="alert"
-                    className="rounded-lg border border-terracotta/40 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-accent"
+                    className="border-l-4 border-terracotta pl-4 font-semibold text-accent"
                   >
                     {errors.form}
                   </p>
                 )}
 
                 {mode === "vip-quote" ? (
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="vip-city"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.tripBuilder.departureCityLabel}
                       </label>
@@ -427,7 +410,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     <div>
                       <label
                         htmlFor="vip-tour"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.tripBuilder.addTourLabel}
                       </label>
@@ -453,7 +436,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     <div>
                       <label
                         htmlFor="vip-start-date"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.tripBuilder.customQuoteForm.preferredStartDate}
                       </label>
@@ -465,7 +448,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                         className={INPUT_CLASS}
                       />
                       {errors.preferredStartDate && (
-                        <p className="mt-1 text-xs text-accent">
+                        <p className="mt-1.5 text-sm font-semibold text-accent">
                           {errors.preferredStartDate}
                         </p>
                       )}
@@ -475,7 +458,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       <div>
                         <label
                           htmlFor="vip-duration"
-                          className="block tabular-nums text-[13px] font-semibold text-ink truncate"
+                          className="block truncate text-sm text-slate"
                         >
                           {isPl ? "Dni" : "Days"}
                         </label>
@@ -496,7 +479,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       <div>
                         <label
                           htmlFor="vip-adults"
-                          className="block tabular-nums text-[13px] font-semibold text-ink truncate"
+                          className="block truncate text-sm text-slate"
                         >
                           {messages.common.adults}
                         </label>
@@ -517,7 +500,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       <div>
                         <label
                           htmlFor="vip-children"
-                          className="block tabular-nums text-[13px] font-semibold text-ink truncate"
+                          className="block truncate text-sm text-slate"
                         >
                           {messages.common.children}
                         </label>
@@ -540,7 +523,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     <div>
                       <label
                         htmlFor="vip-style"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.tripBuilder.customQuoteForm.styleLabel}
                       </label>
@@ -566,7 +549,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     <div>
                       <label
                         htmlFor="vip-hotel"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.checkout.hotelLabel}
                       </label>
@@ -581,11 +564,11 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="vip-transfer-direction"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.tripBuilder.transferForm.directionLabel}
                       </label>
@@ -612,7 +595,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     <div>
                       <label
                         htmlFor="vip-transfer-airport"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.tripBuilder.transferForm.airportLabel}
                       </label>
@@ -625,7 +608,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                         className={INPUT_CLASS}
                       />
                       {errors.airport && (
-                        <p className="mt-1 text-xs text-accent">
+                        <p className="mt-1.5 text-sm font-semibold text-accent">
                           {errors.airport}
                         </p>
                       )}
@@ -634,7 +617,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     <div>
                       <label
                         htmlFor="vip-transfer-destination"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.tripBuilder.transferForm.destinationLabel}
                       </label>
@@ -649,7 +632,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                         className={INPUT_CLASS}
                       />
                       {errors.destinationOrHotel && (
-                        <p className="mt-1 text-xs text-accent">
+                        <p className="mt-1.5 text-sm font-semibold text-accent">
                           {errors.destinationOrHotel}
                         </p>
                       )}
@@ -659,7 +642,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       <div>
                         <label
                           htmlFor="vip-transfer-date"
-                          className="block tabular-nums text-[13px] font-semibold text-ink"
+                          className="block text-sm text-slate"
                         >
                           {messages.tripBuilder.transferForm.dateLabel}
                         </label>
@@ -674,7 +657,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       <div>
                         <label
                           htmlFor="vip-transfer-time"
-                          className="block tabular-nums text-[13px] font-semibold text-ink"
+                          className="block text-sm text-slate"
                         >
                           {messages.tripBuilder.transferForm.timeLabel}
                         </label>
@@ -692,7 +675,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       <div>
                         <label
                           htmlFor="vip-tr-adults"
-                          className="block tabular-nums text-[13px] font-semibold text-ink truncate"
+                          className="block truncate text-sm text-slate"
                         >
                           {messages.common.adults}
                         </label>
@@ -713,7 +696,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       <div>
                         <label
                           htmlFor="vip-tr-children"
-                          className="block tabular-nums text-[13px] font-semibold text-ink truncate"
+                          className="block truncate text-sm text-slate"
                         >
                           {messages.common.children}
                         </label>
@@ -734,7 +717,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       <div>
                         <label
                           htmlFor="vip-tr-luggage"
-                          className="block tabular-nums text-[13px] font-semibold text-ink truncate"
+                          className="block truncate text-sm text-slate"
                         >
                           {messages.tripBuilder.transferForm.luggageLabel}
                         </label>
@@ -757,7 +740,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     <div>
                       <label
                         htmlFor="vip-tr-flight"
-                        className="block tabular-nums text-[13px] font-semibold text-ink"
+                        className="block text-sm text-slate"
                       >
                         {messages.tripBuilder.transferForm.flightLabel}
                       </label>
@@ -774,11 +757,11 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                 )}
 
                 {/* Shared Traveller Contact Fields */}
-                <div className="border-t border-sand pt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="vip-first-name"
-                      className="block tabular-nums text-[13px] font-semibold text-ink"
+                      className="block text-sm text-slate"
                     >
                       {messages.checkout.firstName} *
                     </label>
@@ -791,7 +774,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       className={INPUT_CLASS}
                     />
                     {errors.firstName && (
-                      <p className="mt-1 text-xs text-accent">
+                      <p className="mt-1.5 text-sm font-semibold text-accent">
                         {errors.firstName}
                       </p>
                     )}
@@ -800,7 +783,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                   <div>
                     <label
                       htmlFor="vip-last-name"
-                      className="block tabular-nums text-[13px] font-semibold text-ink"
+                      className="block text-sm text-slate"
                     >
                       {messages.checkout.lastName} *
                     </label>
@@ -813,7 +796,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       className={INPUT_CLASS}
                     />
                     {errors.lastName && (
-                      <p className="mt-1 text-xs text-accent">
+                      <p className="mt-1.5 text-sm font-semibold text-accent">
                         {errors.lastName}
                       </p>
                     )}
@@ -822,7 +805,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                   <div>
                     <label
                       htmlFor="vip-email"
-                      className="block tabular-nums text-[13px] font-semibold text-ink"
+                      className="block text-sm text-slate"
                     >
                       {messages.checkout.email} *
                     </label>
@@ -835,7 +818,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       className={INPUT_CLASS}
                     />
                     {errors.email && (
-                      <p className="mt-1 text-xs text-accent">
+                      <p className="mt-1.5 text-sm font-semibold text-accent">
                         {errors.email}
                       </p>
                     )}
@@ -844,7 +827,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                   <div>
                     <label
                       htmlFor="vip-phone"
-                      className="block tabular-nums text-[13px] font-semibold text-ink"
+                      className="block text-sm text-slate"
                     >
                       {messages.checkout.phone} *
                     </label>
@@ -858,7 +841,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       className={INPUT_CLASS}
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-xs text-accent">
+                      <p className="mt-1.5 text-sm font-semibold text-accent">
                         {errors.phone}
                       </p>
                     )}
@@ -867,7 +850,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="vip-notes"
-                      className="block tabular-nums text-[13px] font-semibold text-ink"
+                      className="block text-sm text-slate"
                     >
                       {messages.tripBuilder.customQuoteForm.notesLabel}
                     </label>
@@ -886,14 +869,13 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-sand pt-5">
-                  <p className="text-xs text-slate max-w-md leading-relaxed">
+                <div className="flex flex-col gap-5 border-t border-sand pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-sm text-sm leading-relaxed text-slate">
                     {isPl
                       ? "Wyceny VIP przygotowywane są indywidualnie — brak automatycznego obciążenia."
                       : "VIP requests are quoted personally — zero automatic charge."}
                   </p>
                   <Button type="submit" variant="primary" size="lg">
-                    <Send className="h-4 w-4" strokeWidth={1.75} />
                     <span>
                       {mode === "vip-quote"
                         ? messages.tripBuilder.customQuoteForm.submitBtn
@@ -906,34 +888,23 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
 
             {/* Saved local quotes preview if present */}
             {recentQuotes.length > 0 && (
-              <div className="mt-6 rounded-lg border border-sand bg-ivory/90 p-4 sm:p-5">
-                <p className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-slate">
-                  <FileCheck2
-                    className="h-3.5 w-3.5 text-olive"
-                    strokeWidth={1.75}
-                  />
+              <div className="mt-8">
+                <p className="font-bold">
                   {isPl
-                    ? "Zapisane zapytania VIP w tej przeglądarce"
-                    : "Saved VIP enquiries in this browser"}
+                    ? "Zapisane zapytania w tej przeglądarce"
+                    : "Enquiries saved in this browser"}
                 </p>
-                <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <ul className="mt-2 border-t border-ink/20">
                   {recentQuotes.map((q) => (
                     <li
                       key={q.id ?? q.reference}
-                      className="rounded-lg border border-sand bg-linen/50 px-3 py-2 text-xs"
+                      className="flex flex-wrap justify-between gap-x-6 border-b border-ink/20 py-3 text-[15px]"
                     >
-                      <p className="tabular-nums font-semibold text-ink">
-                        {q.reference}
-                      </p>
-                      <p className="mt-0.5 text-slate inline-flex items-center gap-1">
-                        <Calendar className="h-3 w-3" strokeWidth={1.75} />
-                        <span>{q.preferredStartDate}</span>
-                        <span>·</span>
-                        <span>
-                          {q.adults + q.children}{" "}
-                          {isPl ? "os." : "guests"}
-                        </span>
-                      </p>
+                      <span className="font-bold">{q.reference}</span>
+                      <span>
+                        {formatDateLocalized(q.preferredStartDate, locale)},{" "}
+                        {formatPartySummary(q.adults, q.children, 0, locale)}
+                      </span>
                     </li>
                   ))}
                 </ul>

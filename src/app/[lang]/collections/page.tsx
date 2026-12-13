@@ -1,187 +1,197 @@
 import type { Metadata } from "next";
-import { Compass } from "lucide-react";
-import {
-  CollectionsIndexClient,
-  type CollectionCardEntry,
-} from "@/components/collections/CollectionsIndexClient";
-import { EditorialReveal } from "@/components/motion";
-import { buttonVariants } from "@/components/ui/Button";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
-import { getMediaManifest } from "@/lib/data";
-import { getMessages } from "@/lib/i18n";
+import { SplitTitle } from "@/components/ui/SplitTitle";
+import { isActiveLocale } from "@/config/locales";
+import { formatToursCount } from "@/lib/i18n/formatting";
+import { getPlacesCopy } from "@/lib/i18n/places";
 import {
   getLocalizedCatalogService,
   getLocalizedCollections,
-  getLocalizedMediaMap,
 } from "@/lib/localizeData";
+import { getPhotoLookup } from "@/lib/photos";
+import { cn } from "@/lib/utils";
+
+type Params = Promise<{ lang: string }>;
+
+const SEASONAL = ["summer-in-tunisia", "tunisia-beyond-summer"];
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ lang: string }>;
+  params: Params;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
-  const messages = getMessages(locale);
-
+  const copy = getPlacesCopy(isActiveLocale(lang) ? lang : "en").collections;
   return {
-    title: messages.collections.indexTitle,
-    description: messages.collections.indexSubtitle,
+    title: copy.metaTitle,
+    description: copy.body,
     robots: { index: false, follow: false },
   };
 }
 
-export default async function CollectionsPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function CollectionsPage({ params }: { params: Params }) {
   const { lang } = await params;
-  const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
-  const isPl = locale === "pl";
-  const messages = getMessages(locale);
-
-  const [collections, catalog, mediaManifest, localizedMedia] =
-    await Promise.all([
-      getLocalizedCollections(locale),
-      getLocalizedCatalogService(locale),
-      getMediaManifest(),
-      getLocalizedMediaMap(locale),
-    ]);
-
-  const entries: CollectionCardEntry[] = collections.map((collection) => {
-    const heroAsset = mediaManifest.find(
-      (m) => m.id === collection.heroImageId,
+  if (!isActiveLocale(lang)) notFound();
+  const copy = getPlacesCopy(lang).collections;
+  const [collections, catalog, photo] = await Promise.all([
+    getLocalizedCollections(lang),
+    getLocalizedCatalogService(lang),
+    getPhotoLookup(lang),
+  ]);
+  type Collection = (typeof collections)[number];
+  const seasonal = SEASONAL.flatMap(
+    (slug) => collections.find((c) => c.slug === slug) ?? [],
+  );
+  const rest = collections.filter((c) => !SEASONAL.includes(c.slug));
+  const toursOf = (collection: Collection) =>
+    collection.items.flatMap(
+      ({ tourSlug }) => catalog.getTourBySlug(tourSlug) ?? [],
     );
-    const mediaOverlay = localizedMedia[collection.heroImageId];
-    const tourTitles = collection.items
-      .map((item) => catalog.getTourBySlug(item.tourSlug)?.title)
-      .filter((title): title is string => Boolean(title));
 
-    return {
-      collection,
-      heroImageSrc: heroAsset?.path ?? null,
-      heroImageAlt: mediaOverlay?.alt || heroAsset?.alt || collection.title,
-      tourTitles,
-    };
-  });
+  const list = (title: string, body: string, items: Collection[]) => (
+    <section className="page-shell grid gap-x-14 gap-y-8 py-16 sm:py-24 lg:grid-cols-[1fr_2.6fr]">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <h2 className="text-[clamp(1.9rem,2.7vw,2.6rem)] leading-[1.02]">
+          {title}
+        </h2>
+        <p className="mt-3 max-w-xs text-lg text-slate">{body}</p>
+      </div>
+      <ul className="border-t-2 border-ink">
+        {items.map((collection) => {
+          const tours = toursOf(collection);
+          const covers = [
+            ...new Set(
+              tours.map(
+                (t) =>
+                  (t.images.find((image) => image.isPrimary) ?? t.images[0])
+                    .src,
+              ),
+            ),
+          ].slice(0, 3);
+          return (
+            <li key={collection.id} className="border-b border-sand">
+              <LocaleLink
+                href={`/collections/${collection.slug}`}
+                data-testid={`collection-card-${collection.slug}`}
+                className="group grid gap-x-8 gap-y-5 py-7 sm:grid-cols-[1fr_1.1fr] sm:items-center"
+              >
+                <span className="min-w-0">
+                  <span className="block text-[clamp(1.7rem,2.7vw,2.5rem)] font-extrabold leading-[1.02] tracking-[-0.05em] group-hover:text-accent">
+                    {collection.title}
+                  </span>
+                  <span className="mt-2 block max-w-sm text-lg leading-snug text-slate">
+                    {collection.subtitle}
+                  </span>
+                  <span className="mt-3 block font-bold">
+                    {formatToursCount(tours.length, lang)}
+                    <span className="font-medium text-slate">
+                      {" · "}
+                      {collection.durationBadge}
+                    </span>
+                  </span>
+                </span>
+                <span className="grid h-40 grid-cols-[1.7fr_1fr_1fr] gap-1.5 sm:h-48">
+                  {covers.map((src, i) => (
+                    <span
+                      key={src}
+                      className={cn(
+                        "relative overflow-hidden bg-linen",
+                        i === 0 && "rounded-l-[1.25rem]",
+                        i === covers.length - 1 && "rounded-r-[1.25rem]",
+                      )}
+                    >
+                      <Image
+                        src={src}
+                        alt=""
+                        fill
+                        sizes="(max-width: 639px) 45vw, 18vw"
+                        className="object-cover"
+                      />
+                    </span>
+                  ))}
+                </span>
+              </LocaleLink>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
 
   return (
-    <div className="bg-ivory text-ink">
-      {/* Deep Petrol Magazine Header */}
-      <section className="border-b border-aqua/20 bg-petrol text-ivory surface-paper-grain py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-            <div className="max-w-3xl space-y-5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center rounded-lg border border-aqua/35 bg-petrol-deep px-3 py-1 tabular-nums text-[13px] text-aqua">
-                  {isPl
-                    ? `${collections.length} wyselekcjonowanych kolekcji`
-                    : `${collections.length} Curated Collections`}
-                </span>
-                <span className="tabular-nums text-[13px] text-ivory/70">
-                  {isPl
-                    ? "Przewodniki tematyczne i pakiety kilkudniowe"
-                    : "Editorial Guides & Compatible Packages"}
-                </span>
-              </div>
+    <>
+      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.7fr_1fr]">
+        <h1 className="type-display-page">
+          <SplitTitle parts={copy.title} />
+        </h1>
+        <p className="max-w-md text-lg leading-relaxed text-slate">
+          {copy.body}
+        </p>
+      </header>
 
-              <h1 className="type-display-hero text-ivory">
-                {isPl ? (
-                  <>
-                    Wyselekcjonowane{" "}
-                    <em className="italic text-aqua">kolekcje Tunezji</em>
-                  </>
-                ) : (
-                  <>
-                    Curated Tunisia{" "}
-                    <em className="italic text-aqua">collections</em>
-                  </>
-                )}
-              </h1>
-
-              <p className="text-[15px] sm:text-lg text-ivory/82 leading-[1.68]">
-                {isPl ? (
-                  <>
-                    Zacznij od przewodników sezonowych —{" "}
-                    <strong className="font-semibold text-ivory">
-                      Lato w Tunezji
-                    </strong>{" "}
-                    oraz{" "}
-                    <strong className="font-semibold text-ivory">
-                      Tunezja poza latem
-                    </strong>{" "}
-                    — albo wybierz{" "}
-                    <strong className="font-semibold text-ivory">
-                      Kolekcję VIP
-                    </strong>
-                    , krótkie wypady{" "}
-                    <strong className="font-semibold text-ivory">
-                      Idealne uzupełnienie wakacji
-                    </strong>{" "}
-                    i{" "}
-                    <strong className="font-semibold text-ivory">
-                      Krótkie wycieczki
-                    </strong>
-                    . Zaznacz wybrane wycieczki, sprawdź zgodność z miastem
-                    wyjazdu i prześlij plan jednym kliknięciem do Planera
-                    podróży.
-                  </>
-                ) : (
-                  <>
-                    Start with our seasonal guides —{" "}
-                    <strong className="font-semibold text-ivory">
-                      Summer in Tunisia
-                    </strong>{" "}
-                    and{" "}
-                    <strong className="font-semibold text-ivory">
-                      Tunisia Beyond Summer
-                    </strong>{" "}
-                    — or explore{" "}
-                    <strong className="font-semibold text-ivory">
-                      The VIP Collection
-                    </strong>
-                    ,{" "}
-                    <strong className="font-semibold text-ivory">
-                      Perfect for Your Hotel Holiday
-                    </strong>
-                    , and{" "}
-                    <strong className="font-semibold text-ivory">
-                      Short Experiences
-                    </strong>
-                    . Pick any combination of excursions inside a collection to
-                    check departure city compatibility and send them straight to
-                    Build Your Trip.
-                  </>
-                )}
-              </p>
-            </div>
-
+      <section
+        data-testid="seasonal-collections-spotlight"
+        className="page-shell"
+        aria-label={copy.seasonTitle.join(" ")}
+      >
+        <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+          {seasonal.map((collection, i) => (
             <LocaleLink
-              href="/build-your-trip"
-              className={buttonVariants({
-                variant: "primary",
-                size: "lg",
-                className: "min-h-[44px] w-full sm:w-auto shrink-0",
-              })}
+              key={collection.id}
+              href={
+                collection.slug === "summer-in-tunisia"
+                  ? "/summer"
+                  : `/collections/${collection.slug}`
+              }
+              data-testid={`seasonal-collection-${collection.slug}`}
+              className="on-dark group relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-petrol p-7 text-ivory sm:min-h-[32rem] sm:p-10"
             >
-              <Compass className="h-4 w-4 shrink-0" />
-              <span>
-                {isPl ? "Otwórz planer podróży" : messages.nav.buildTrip}
+              <Image
+                src={photo(collection.heroImageId).src}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 1023px) 100vw, 55vw"
+                className="-z-20 object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              />
+              <span className="absolute inset-0 -z-10 bg-gradient-to-t from-petrol-deep/90 via-petrol-deep/25 to-transparent" />
+              <h2
+                className={cn(
+                  "leading-[0.98] tracking-[-0.05em]",
+                  i === 0
+                    ? "text-[clamp(2.4rem,5vw,5rem)]"
+                    : "text-[clamp(2.1rem,3.4vw,3.4rem)]",
+                )}
+              >
+                {collection.title}
+              </h2>
+              <p className="mt-3 max-w-md text-lg leading-snug">
+                {collection.subtitle}
+              </p>
+              <span className="mt-4 inline-flex items-center gap-2 font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]">
+                {formatToursCount(toursOf(collection).length, lang)}
+                <ArrowRight className="h-5 w-5" />
               </span>
             </LocaleLink>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <EditorialReveal>
-            <CollectionsIndexClient entries={entries} />
-          </EditorialReveal>
-        </div>
-      </section>
-    </div>
+      {list(
+        copy.sets,
+        copy.setsBody,
+        rest.filter((c) => c.collectionKind === "package"),
+      )}
+      <div className="bg-sand/55">
+        {list(
+          copy.ideas,
+          copy.ideasBody,
+          rest.filter((c) => c.collectionKind !== "package"),
+        )}
+      </div>
+    </>
   );
 }

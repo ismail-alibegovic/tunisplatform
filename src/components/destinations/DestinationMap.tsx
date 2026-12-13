@@ -8,10 +8,10 @@ import { useLocale } from "@/context/LocaleContext";
 function MapLoadingFallback() {
   const { locale } = useLocale();
   return (
-    <div className="flex h-full w-full items-center justify-center rounded-lg border border-sand bg-linen px-4 text-center text-xs tabular-nums text-slate">
+    <div className="flex h-full w-full items-center justify-center rounded-[1.5rem] bg-linen px-4 text-center text-[15px] text-slate">
       {locale === "pl"
-        ? "Ładowanie mapy wybrzeża Tunezji…"
-        : "Loading Tunisia coastal map…"}
+        ? "Ładowanie mapy…"
+        : "Loading the map…"}
     </div>
   );
 }
@@ -73,23 +73,23 @@ export function DestinationMap({
           <MapLoadingFallback />
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-lg bg-terracotta" />
-          {isPl ? "Miasto wyjazdu" : "Departure City"}
+          <span className="inline-block h-3 w-3 shrink-0 rounded-full bg-terracotta" />
+          {isPl ? "Miasto wyjazdu" : "Departure town"}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-lg bg-petrol" />
-          {isPl ? "Strefa odbioru z hotelu" : "Hotel Pickup Area"}
+          <span className="inline-block h-3 w-3 shrink-0 rounded-full bg-petrol" />
+          {isPl ? "Strefa odbioru z hotelu" : "Hotel pickup area"}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-lg bg-olive" />
-          {isPl ? "Atrakcja / przystanek w pobliżu" : "Nearby Attraction / Stop"}
+          <span className="inline-block h-3 w-3 shrink-0 rounded-full border-2 border-petrol bg-ivory" />
+          {isPl ? "Miejsce w pobliżu" : "Place nearby"}
         </span>
-        <span className="tabular-nums text-[13px] text-slate/85 leading-snug">
+        <span className="basis-full leading-snug">
           {isPl
-            ? "Współrzędne są orientacyjnymi punktami odniesienia dla odbioru."
-            : "Coordinates are approximate reference points for pickup orientation."}
+            ? "Położenie jest przybliżone."
+            : "Positions are approximate."}
         </span>
       </div>
     </div>

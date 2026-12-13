@@ -887,7 +887,7 @@ export const plMessages: Messages = {
       styleLabel: "Preferowany styl",
       styleOptions: {
         vipCustom: "Wycieczka VIP — własne tempo",
-        vipStandard: "Pojazd VIP — klasyczna trasa",
+        vipStandard: "VIP, zwykła trasa",
         smallGroup: "Wycieczki standardowe w małych grupach",
         family: "Spokojne tempo rodzinne",
       },

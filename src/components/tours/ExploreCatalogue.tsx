@@ -22,6 +22,7 @@ import {
   type SortOption,
 } from "@/components/tours/catalogueFilters";
 import { TourCard } from "@/components/tours/TourCard";
+import { getSpreadFrames } from "@/components/tours/TourSpread";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -50,20 +51,6 @@ export interface ExploreCatalogueProps {
 }
 
 const EMPTY = parseInitialCatalogueFilters({});
-
-/** Two wide, three even, then mirrored: the grid reads as a spread. */
-const RHYTHM = [
-  { item: "lg:col-span-7", photo: "aspect-[4/3] lg:aspect-auto lg:h-[27rem]" },
-  { item: "lg:col-span-5", photo: "aspect-[4/3] lg:aspect-auto lg:h-[27rem]" },
-  { item: "lg:col-span-4", photo: "aspect-[4/3]" },
-  { item: "lg:col-span-4", photo: "aspect-[4/3]" },
-  { item: "lg:col-span-4", photo: "aspect-[4/3]" },
-  { item: "lg:col-span-5", photo: "aspect-[4/3] lg:aspect-auto lg:h-[27rem]" },
-  { item: "lg:col-span-7", photo: "aspect-[4/3] lg:aspect-auto lg:h-[27rem]" },
-  { item: "lg:col-span-4", photo: "aspect-[4/3]" },
-  { item: "lg:col-span-4", photo: "aspect-[4/3]" },
-  { item: "lg:col-span-4", photo: "aspect-[4/3]" },
-];
 
 const toRecord = (params: URLSearchParams) =>
   Object.fromEntries(params.entries());
@@ -219,6 +206,7 @@ export function ExploreCatalogue({
     unavailableOnDate.length > 0 &&
     (unavailableOpen || availableTours.length === 0);
   const list = state.view === "list";
+  const frames = getSpreadFrames(availableTours.length);
 
   return (
     <div className="page-shell pb-20 sm:pb-28">
@@ -487,13 +475,13 @@ export function ExploreCatalogue({
           }
         >
           {availableTours.map(({ tour, dateAvailability }, i) => {
-            const frame = RHYTHM[i % RHYTHM.length];
+            const frame = frames[i];
             return (
               <TourCard
                 key={tour.id}
                 tour={tour}
                 variant={list ? "compact" : "editorial"}
-                size={!list && frame.photo.includes("27rem") ? "lg" : "md"}
+                size={!list && frame.large ? "lg" : "md"}
                 className={list ? undefined : frame.item}
                 photoClassName={list ? undefined : frame.photo}
                 priority={i < 2}

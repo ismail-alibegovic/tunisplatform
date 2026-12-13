@@ -1735,8 +1735,8 @@ export const enMessages: Messages = {
       durationDays: "Trip duration (days)",
       styleLabel: "Preferred style",
       styleOptions: {
-        vipCustom: "VIP Experience — Custom Pacing",
-        vipStandard: "VIP Vehicle — Classic Route",
+        vipCustom: "VIP, changed to suit us",
+        vipStandard: "VIP, the usual route",
         smallGroup: "Standard Small-Group Mix",
         family: "Family-Friendly Pacing",
       },

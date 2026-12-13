@@ -32,6 +32,7 @@ import {
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
 import { SUMMER_PHOTOS } from "@/lib/summer";
+import { TOWN_PHOTOS } from "@/lib/townPhotos";
 import { toTourView, type TourView } from "@/lib/tourView";
 import { cn } from "@/lib/utils";
 import type { ExperienceCategorySlug, Tour } from "@/types/domain";
@@ -79,7 +80,7 @@ const CATEGORY_PHOTOS: {
   {
     slug: "mediterranean-coastal",
     key: "sea",
-    photoId: "kuriat-islands-beach",
+    photoId: "activity-fishing-boat",
   },
   { slug: "sahara-desert", key: "sahara", photoId: "activity-desert-camp-stars" },
   {
@@ -89,15 +90,6 @@ const CATEGORY_PHOTOS: {
   },
   { slug: "family", key: "family", photoId: "friguia-park-giraffes" },
 ];
-
-const TOWN_PHOTOS: Record<string, string> = {
-  monastir: "monastir-ribat-walls",
-  tunis: "tunis-medina-bab-el-bhar",
-  hammamet: "hammamet-medina-rooftops",
-  mahdia: "mahdia-fishing-port",
-  sousse: "sousse-boujaffar-coast",
-  "port-el-kantaoui": "port-el-kantaoui-marina",
-};
 
 const COLLECTION_TILES: { slug: string; className: string }[] = [
   { slug: "perfect-for-your-hotel-holiday", className: "lg:col-span-5 lg:row-span-2" },
