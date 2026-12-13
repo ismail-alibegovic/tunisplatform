@@ -2,15 +2,8 @@
 
 import { useMemo } from "react";
 import Image from "next/image";
-import {
-  ArrowRight,
-  BookmarkCheck,
-  Compass,
-  Heart,
-  Trash2,
-} from "lucide-react";
+import { ArrowRight, Compass, Heart, Trash2 } from "lucide-react";
 import { TourCard } from "@/components/tours/TourCard";
-import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -18,6 +11,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type { ExtendedCollection, MediaAsset } from "@/lib/data";
 import { formatToursCount, pluralizePl } from "@/lib/i18n/formatting";
+import { fill, getPageCopy } from "@/lib/i18n/pages";
 import type { Tour } from "@/types/domain";
 
 export interface SavedWishlistClientProps {
@@ -33,6 +27,7 @@ export function SavedWishlistClient({
 }: SavedWishlistClientProps) {
   const { locale, messages } = useLocale();
   const isPl = locale === "pl";
+  const copy = getPageCopy(locale).saved;
   const {
     savedTourSlugs,
     toggleSaveTour,
@@ -79,7 +74,7 @@ export function SavedWishlistClient({
 
   if (!isHydrated) {
     return (
-      <div className="rounded-xl border border-sand bg-linen/60 p-8 text-center tabular-nums text-xs text-slate">
+      <div className="rounded-[1.75rem] border border-sand bg-linen/60 p-10 text-center tabular-nums text-sm text-slate">
         {messages.common.loading}
       </div>
     );
@@ -93,6 +88,7 @@ export function SavedWishlistClient({
         description={messages.saved.emptyBody}
         actionLabel={messages.saved.browseToursBtn}
         actionHref={`/${locale}/tours`}
+        className="rounded-[1.75rem] border-sand bg-linen/50 py-16"
         secondaryAction={
           <LocaleLink
             href="/collections"
@@ -111,21 +107,22 @@ export function SavedWishlistClient({
 
   const savedCollectionsSummary = isPl
     ? `${savedCollections.length} ${pluralizePl(savedCollections.length, "zapisana kolekcja", "zapisane kolekcje", "zapisanych kolekcji")}`
-    : `${savedCollections.length} Collection${savedCollections.length === 1 ? "" : "s"} Saved`;
+    : `${savedCollections.length} ${savedCollections.length === 1 ? "collection" : "collections"}`;
 
   return (
-    <div className="space-y-12">
-      {/* Action Toolbar */}
-      <div className="flex flex-col gap-4 border-b border-sand pb-6 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-16">
+      {/* Editorial Summary & Actions */}
+      <div className="flex flex-col gap-5 border-y border-t-2 border-t-ink border-b-sand py-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="tabular-nums text-[13px] text-petrol">
-            {isPl
-              ? "Zapisane w przeglądarce"
-              : "Browser Wishlist Summary"}
+          <p className="text-sm font-semibold text-petrol">
+            {copy.summaryLabel}
           </p>
-          <p className="mt-1 font-display text-xl text-ink">
-            {formatToursCount(savedTours.length, locale)} ·{" "}
-            {savedCollectionsSummary}
+          <p className="mt-1 text-2xl font-extrabold tracking-[-0.03em] text-ink">
+            {formatToursCount(savedTours.length, locale)}
+            <span className="font-normal text-slate">
+              {" · "}
+              {savedCollectionsSummary}
+            </span>
           </p>
         </div>
 
@@ -142,11 +139,7 @@ export function SavedWishlistClient({
               })}
             >
               <Compass className="h-4 w-4 shrink-0" />
-              <span>
-                {isPl
-                  ? "Prześlij zapisane do Planera podróży"
-                  : "Send Saved Tours to Trip Builder"}
-              </span>
+              <span>{copy.sendToBuilder}</span>
             </LocaleLink>
           )}
           <Button
@@ -165,41 +158,44 @@ export function SavedWishlistClient({
 
       {/* Saved Excursions */}
       {savedTours.length > 0 && (
-        <section className="space-y-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-sand pb-3">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">
-              {messages.saved.savedToursTitle} ({savedTours.length})
+        <section className="space-y-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-sand pb-4">
+            <h2 className="type-display-section text-ink">
+              {messages.saved.savedToursTitle}{" "}
+              <span className="font-serif italic font-normal text-slate">
+                ({savedTours.length})
+              </span>
             </h2>
             <LocaleLink
               href="/tours"
-              className="inline-flex min-h-[44px] items-center text-xs font-semibold text-petrol hover:text-accent"
+              className={buttonVariants({ variant: "editorial" })}
             >
-              {isPl ? "Dodaj więcej wycieczek →" : "Add more tours →"}
+              <span>{copy.addMoreTours}</span>
+              <ArrowRight className="h-4 w-4" />
             </LocaleLink>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {savedTours.map((tour) => (
-              <div key={tour.id} className="flex flex-col gap-2">
+              <div key={tour.id} className="flex flex-col gap-3">
                 <TourCard tour={tour} className="flex-1" />
-                <div className="flex items-center justify-between gap-2 border-t border-sand/80 px-1 pt-1">
+                <div className="flex items-center justify-between gap-2 border-t border-sand/80 pt-2">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
-                    className="inline-flex min-h-[44px] items-center text-sm sm:text-xs font-semibold text-petrol hover:text-accent"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-petrol hover:text-accent"
                   >
-                    {messages.common.bookNow} →
+                    <span>{messages.common.bookNow}</span>
+                    <ArrowRight className="h-4 w-4" />
                   </LocaleLink>
                   <button
                     type="button"
                     onClick={() => toggleSaveTour(tour.slug)}
-                    aria-label={
-                      isPl
-                        ? `Usuń ${tour.title} z zapisanych`
-                        : `Remove ${tour.title} from saved excursions`
-                    }
-                    className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm sm:text-xs text-slate hover:text-accent cursor-pointer"
+                    aria-label={fill(copy.removeTourAria, {
+                      title: tour.title,
+                    })}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm text-slate hover:text-accent cursor-pointer"
                   >
-                    <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                     <span>{messages.saved.removeBtn}</span>
                   </button>
                 </div>
@@ -211,107 +207,97 @@ export function SavedWishlistClient({
 
       {/* Saved Collections */}
       {savedCollections.length > 0 && (
-        <section className="space-y-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-sand pb-3">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">
-              {messages.saved.savedCollectionsTitle} ({savedCollections.length})
+        <section className="space-y-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-sand pb-4">
+            <h2 className="type-display-section text-ink">
+              {messages.saved.savedCollectionsTitle}{" "}
+              <span className="font-serif italic font-normal text-slate">
+                ({savedCollections.length})
+              </span>
             </h2>
             <LocaleLink
               href="/collections"
-              className="inline-flex min-h-[44px] items-center text-xs font-semibold text-petrol hover:text-accent"
+              className={buttonVariants({ variant: "editorial" })}
             >
-              {isPl ? "Zobacz wszystkie kolekcje →" : "Browse collections →"}
+              <span>{copy.browseCollections}</span>
+              <ArrowRight className="h-4 w-4" />
             </LocaleLink>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <ul className="border-t-2 border-ink">
             {savedCollections.map((col) => {
               const asset = mediaManifest.find((m) => m.id === col.heroImageId);
               return (
-                <article
+                <li
                   key={col.id}
-                  className="flex flex-col sm:flex-row overflow-hidden rounded-xl border border-sand bg-linen/35"
+                  className="grid gap-6 border-b border-sand py-7 sm:grid-cols-[14rem_1fr] sm:items-center"
                 >
-                  <div className="relative aspect-[16/10] sm:aspect-auto sm:w-48 sm:shrink-0 bg-linen">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-linen sm:aspect-[4/3]">
                     {asset && (
                       <Image
                         src={asset.path}
                         alt={asset.alt}
                         fill
                         loading="lazy"
-                        sizes="(max-width: 640px) calc(100vw - 2rem), 192px"
+                        sizes="(max-width: 640px) calc(100vw - 2.5rem), 224px"
                         className="object-cover"
                       />
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                  <div className="flex flex-col justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Badge
-                          tone={
-                            col.collectionKind === "package"
-                              ? "terracotta"
-                              : "petrol"
-                          }
-                        >
-                          <BookmarkCheck className="h-3 w-3" />
+                        <span className="text-sm font-bold text-petrol">
                           {col.collectionKind === "package"
-                            ? isPl
-                              ? "Plan kilkudniowy"
-                              : "Package Blueprint"
-                            : isPl
-                              ? "Przewodnik tematyczny"
-                              : "Editorial Guide"}
-                        </Badge>
+                            ? copy.packageKind
+                            : copy.editorialKind}
+                        </span>
                         <button
                           type="button"
                           onClick={() => toggleSaveCollection(col.slug)}
-                          aria-label={
-                            isPl
-                              ? `Usuń ${col.title} z zapisanych kolekcji`
-                              : `Remove ${col.title} from saved collections`
-                          }
-                          className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm sm:text-xs text-slate hover:text-accent cursor-pointer"
+                          aria-label={fill(copy.removeCollectionAria, {
+                            title: col.title,
+                          })}
+                          className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm text-slate hover:text-accent cursor-pointer"
                         >
-                          <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+                          <Trash2 className="h-4 w-4" />
                           <span>{messages.saved.removeBtn}</span>
                         </button>
                       </div>
                       <LocaleLink
                         href={`/collections/${col.slug}`}
-                        className="mt-1 inline-flex min-h-[44px] items-center"
+                        className="group inline-block"
                       >
-                        <h3 className="font-display text-lg text-ink hover:text-accent">
+                        <h3 className="text-2xl font-extrabold leading-tight tracking-[-0.035em] text-ink group-hover:text-accent">
                           {col.title}
                         </h3>
                       </LocaleLink>
-                      <p className="mt-1.5 text-base sm:text-sm text-slate leading-relaxed line-clamp-3 sm:line-clamp-2">
+                      <p className="mt-1.5 max-w-xl text-base leading-relaxed text-slate line-clamp-3 sm:line-clamp-2">
                         {col.subtitle}
                       </p>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-sand pt-2">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
                       <LocaleLink
                         href={`/collections/${col.slug}`}
-                        className="inline-flex min-h-[44px] items-center gap-1 text-sm sm:text-xs font-semibold text-petrol hover:text-accent"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-petrol hover:text-accent"
                       >
                         <span>{messages.collections.viewCollectionCta}</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-4 w-4" />
                       </LocaleLink>
                       <LocaleLink
                         href={`/build-your-trip?collection=${col.slug}`}
-                        className="inline-flex min-h-[44px] items-center text-sm sm:text-xs font-semibold text-accent hover:underline"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-accent hover:underline"
                       >
-                        {isPl
-                          ? "Wczytaj w Planerze podróży →"
-                          : "Load in Trip Builder →"}
+                        <span>{copy.loadInBuilder}</span>
+                        <ArrowRight className="h-4 w-4" />
                       </LocaleLink>
                     </div>
                   </div>
-                </article>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </section>
       )}
     </div>

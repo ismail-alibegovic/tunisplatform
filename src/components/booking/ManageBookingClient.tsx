@@ -22,12 +22,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getBrandCopy } from "@/config/brand";
 import { useLocale } from "@/context/LocaleContext";
 import {
   getNextAvailableDates,
   isDateAvailableForTour,
 } from "@/lib/availability";
+import { getCheckoutCopy } from "@/lib/i18n/checkoutCopy";
 import {
   formatDateLocalized,
   formatDurationLocalized,
@@ -68,6 +70,7 @@ export function ManageBookingClient({
   const { locale, messages } = useLocale();
   const m = messages.booking.manage;
   const v = messages.booking.voucher;
+  const mCopy = getCheckoutCopy(locale).manage;
   const brand = getBrandCopy(locale);
   const isPl = locale === "pl";
 
@@ -304,18 +307,18 @@ export function ManageBookingClient({
 
   return (
     <div className="bg-ivory">
-      {/* Deep Petrol Editorial Header */}
-      <section className="border-b border-petrol-deep bg-petrol text-ivory py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <p className="tabular-nums text-[13px] text-aqua">
+      {/* Editorial adaymore Header */}
+      <header className="border-b border-sand bg-ivory">
+        <div className="page-shell pb-10 pt-8 sm:pb-12 sm:pt-14">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-sm font-medium text-petrol">
                 {messages.nav.bookingsShort}
               </p>
-              <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
-                {m.title}
+              <h1 className="type-display-page text-ink">
+                <SplitTitle parts={mCopy.title} />
               </h1>
-              <p className="text-sm sm:text-base text-ivory/80 leading-relaxed">
+              <p className="max-w-2xl text-base leading-relaxed text-slate sm:text-lg">
                 {m.subtitle}
               </p>
             </div>
@@ -324,17 +327,16 @@ export function ManageBookingClient({
               className={buttonVariants({
                 variant: "outline",
                 size: "md",
-                className:
-                  "min-h-[44px] border-aqua/40 text-ivory hover:bg-petrol-deep hover:border-aqua",
+                className: "min-h-[44px]",
               })}
             >
               {v.browseToursBtn}
             </LocaleLink>
           </div>
         </div>
-      </section>
+      </header>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-8">
+      <div className="page-shell py-8 sm:py-10 space-y-8">
         {/* Lookup Form + Quick-load Demo Pills */}
         <section
           aria-labelledby="lookup-heading"
@@ -650,6 +652,19 @@ export function ManageBookingClient({
                           {activeBooking.hotelName ?? activeBooking.pickupHotel}
                         </dd>
                       </div>
+                      {activeResolved.guidingLanguageLabel && (
+                        <div
+                          data-testid="manage-guiding-language"
+                          className="flex justify-between gap-2 border-t border-sand/70 pt-1.5"
+                        >
+                          <dt className="text-slate">
+                            {mCopy.guidingLanguageLabel}
+                          </dt>
+                          <dd className="font-medium text-ink text-right">
+                            {activeResolved.guidingLanguageLabel}
+                          </dd>
+                        </div>
+                      )}
                     </dl>
                   </div>
 
@@ -683,6 +698,62 @@ export function ManageBookingClient({
                           {activeResolved.paymentModeLabel}
                         </dd>
                       </div>
+                      {!activeBooking.pricingSummary.isOnRequest &&
+                        activeResolved.adultUnitPrice !== null &&
+                        activeResolved.adultSubtotal !== null && (
+                          <div
+                            data-testid="manage-adults-subtotal"
+                            className="flex justify-between gap-2 border-t border-sand/70 pt-1.5"
+                          >
+                            <dt className="text-slate">
+                              {mCopy.adultsSubtotal} ({activeBooking.adults} ×{" "}
+                              {formatPriceEur(
+                                activeResolved.adultUnitPrice,
+                                locale,
+                              )}
+                              )
+                            </dt>
+                            <dd className="tabular-nums text-ink text-right">
+                              {formatPriceEur(
+                                activeResolved.adultSubtotal,
+                                locale,
+                              )}
+                            </dd>
+                          </div>
+                        )}
+                      {!activeBooking.pricingSummary.isOnRequest &&
+                        activeResolved.chargeableChildren > 0 &&
+                        activeResolved.childUnitPrice !== null &&
+                        activeResolved.childSubtotal !== null && (
+                          <div
+                            data-testid="manage-children-subtotal"
+                            className="flex justify-between gap-2"
+                          >
+                            <dt className="text-slate">
+                              {mCopy.childrenSubtotal} (
+                              {activeResolved.chargeableChildren} ×{" "}
+                              {formatPriceEur(
+                                activeResolved.childUnitPrice,
+                                locale,
+                              )}
+                              )
+                            </dt>
+                            <dd className="tabular-nums text-ink text-right">
+                              {formatPriceEur(
+                                activeResolved.childSubtotal,
+                                locale,
+                              )}
+                            </dd>
+                          </div>
+                        )}
+                      {activeResolved.childRateUnconfirmed && (
+                        <p
+                          data-testid="manage-child-rate-note"
+                          className="rounded-lg border border-sand bg-ivory px-2.5 py-1.5 text-[11px] leading-relaxed text-slate"
+                        >
+                          {mCopy.childRateToBeConfirmed}
+                        </p>
+                      )}
                       {!activeBooking.pricingSummary.isOnRequest &&
                         activeDiscountAmount > 0 && (
                           <div className="flex justify-between gap-2 text-olive font-semibold">

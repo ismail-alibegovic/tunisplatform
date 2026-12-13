@@ -12,6 +12,7 @@ import {
   LeadTravellerSchema,
   type Booking,
   type DepartureHubSlug,
+  type GuideLanguage,
   type LeadTraveller,
   type PaymentMode,
   type Tour,
@@ -37,6 +38,7 @@ export interface CreateBookingInput {
   promoCode?: string;
   paymentMode?: PaymentMode;
   specialRequests?: string;
+  guidingLanguage?: GuideLanguage;
   locale?: "en" | "pl";
   experienceTierLabel?: string;
 }
@@ -217,6 +219,11 @@ export class LocalBookingService implements BookingService {
       },
       status: bookingStatus,
       specialRequests: input.specialRequests?.trim() || undefined,
+      childAges:
+        input.childAges && input.childAges.length > 0
+          ? input.childAges
+          : undefined,
+      guidingLanguage: input.guidingLanguage,
       locale: input.locale,
       experienceTierLabel:
         input.experienceTierLabel ??

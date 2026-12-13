@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Tag,
 } from "lucide-react";
+import { formatGuideLanguages } from "@/components/about/GuideCard";
 import {
   clearCheckoutCustomer,
   getSavedCheckoutCustomer,
@@ -31,10 +32,12 @@ import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { brandConfig } from "@/config/brand";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { getCheckoutCopy } from "@/lib/i18n/checkoutCopy";
 import {
   formatDateLocalized,
   formatDurationLocalized,
@@ -67,6 +70,7 @@ export function SimulatedPayment({
   const isPl = locale === "pl";
   const mp = messages.checkout.paymentPage;
   const mc = messages.checkout;
+  const copy = getCheckoutCopy(locale).payment;
   const router = useRouter();
   const { checkoutDraft, setCheckoutDraft, isHydrated } =
     useTravelPreferences();
@@ -248,6 +252,7 @@ export function SimulatedPayment({
         promoCode: checkoutDraft.promoCode,
         paymentMode: modeToUse,
         specialRequests: customer.specialRequests || undefined,
+        guidingLanguage: checkoutDraft.guidingLanguage,
         locale,
         experienceTierLabel: getExperienceTierLabel(
           resolved.variant.tourType,
@@ -341,6 +346,14 @@ export function SimulatedPayment({
     ? messages.terminology.priceOnRequest
     : formatPriceEur(pricing.deposit.amountDueNow, locale);
   const experienceTierLabel = getExperienceTierLabel(variant.tourType, locale);
+  const childRateUnconfirmed =
+    pricing.chargeableChildren > 0 &&
+    !pricing.isOnRequest &&
+    (variant.priceRule.childPrice === null ||
+      variant.priceRule.childPrice === undefined);
+  const guidingLanguageLabel = checkoutDraft.guidingLanguage
+    ? formatGuideLanguages([checkoutDraft.guidingLanguage], locale)
+    : null;
 
   const renderSummaryBody = (withTestIds: boolean) => (
     <>
@@ -391,6 +404,17 @@ export function SimulatedPayment({
             )}
           </dd>
         </div>
+        {guidingLanguageLabel && (
+          <div
+            data-testid={withTestIds ? "payment-guiding-language" : undefined}
+            className="flex justify-between gap-2"
+          >
+            <dt>{copy.guidingLanguageLabel}</dt>
+            <dd className="font-medium text-ink text-right">
+              {guidingLanguageLabel}
+            </dd>
+          </div>
+        )}
         {customer && (
           <div className="flex justify-between gap-2 border-t border-sand/70 pt-2">
             <dt>{messages.booking.voucher.leadGuest}</dt>
@@ -410,6 +434,56 @@ export function SimulatedPayment({
       </dl>
 
       <div className="border-t border-sand pt-3 space-y-2 text-sm">
+        {!pricing.isOnRequest && pricing.adultUnitPrice !== null && (
+          <div className="space-y-1.5 border-b border-sand/70 pb-2.5 text-xs">
+            <div
+              data-testid={withTestIds ? "payment-adults-subtotal" : undefined}
+              className="flex justify-between gap-2 text-slate"
+            >
+              <span>
+                {copy.adultsSubtotal} ({pricing.adults} ×{" "}
+                {formatPriceEur(pricing.adultUnitPrice, locale)})
+              </span>
+              <span className="tabular-nums font-medium text-ink shrink-0">
+                {formatPriceEur(pricing.adultSubtotal, locale)}
+              </span>
+            </div>
+            {pricing.chargeableChildren > 0 && pricing.childUnitPrice !== null && (
+              <div
+                data-testid={
+                  withTestIds ? "payment-children-subtotal" : undefined
+                }
+                className="flex justify-between gap-2 text-slate"
+              >
+                <span>
+                  {copy.childrenSubtotal} ({pricing.chargeableChildren} ×{" "}
+                  {formatPriceEur(pricing.childUnitPrice, locale)})
+                </span>
+                <span className="tabular-nums font-medium text-ink shrink-0">
+                  {formatPriceEur(pricing.childSubtotal, locale)}
+                </span>
+              </div>
+            )}
+            {pricing.extrasTotal > 0 && (
+              <div className="flex justify-between gap-2 text-slate">
+                <span>{copy.extrasLabel}</span>
+                <span className="tabular-nums font-medium text-ink shrink-0">
+                  {formatPriceEur(pricing.extrasTotal, locale)}
+                </span>
+              </div>
+            )}
+            {childRateUnconfirmed && (
+              <p
+                data-testid={
+                  withTestIds ? "payment-child-rate-note" : undefined
+                }
+                className="rounded-lg border border-sand bg-ivory px-2.5 py-1.5 text-[12px] leading-relaxed text-slate"
+              >
+                {copy.childRateToBeConfirmed}
+              </p>
+            )}
+          </div>
+        )}
         {!pricing.isOnRequest && pricing.discount && (
           <>
             <div className="flex justify-between gap-2 text-xs text-slate">
@@ -463,37 +537,31 @@ export function SimulatedPayment({
 
   return (
     <div className="bg-ivory">
-      {/* Deep Petrol Editorial Header */}
-      <div className="border-b border-petrol-deep bg-petrol text-ivory">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      {/* Editorial adaymore Header */}
+      <header className="border-b border-sand bg-ivory">
+        <div className="page-shell pb-8 pt-6 sm:pb-10 sm:pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <LocaleLink
-                href="/checkout"
-                className="inline-flex min-h-[44px] items-center gap-1.5 tabular-nums text-[13px] text-aqua hover:text-ivory transition-colors"
-              >
-                <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                {mp.backToCheckoutBtn}
-              </LocaleLink>
-              <h1 className="font-display text-2xl sm:text-3xl lg:text-[2.2rem] leading-[1.08] text-ivory">
-                {mp.title}
-              </h1>
-            </div>
-            <Badge
-              tone="aqua"
-              className="bg-petrol-deep/70 text-aqua border-aqua/35"
+            <LocaleLink
+              href="/checkout"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-petrol hover:text-accent transition-colors"
             >
-              {isPl
-                ? "Krok 06 · Symulacja testowa"
-                : "Step 06 · Sandbox Simulation"}
-            </Badge>
+              <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              {mp.backToCheckoutBtn}
+            </LocaleLink>
+            <Badge tone="linen">{copy.stepBadge}</Badge>
           </div>
+          <h1 className="mt-3 type-display-page max-w-4xl text-ink">
+            <SplitTitle parts={copy.title} />
+          </h1>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate sm:text-lg">
+            {copy.subtitle}
+          </p>
         </div>
-      </div>
+      </header>
 
       {/* 7-Step Progress Strip */}
       <div className="border-b border-sand bg-linen/55">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+        <div className="page-shell py-4 sm:py-5">
           <CheckoutStepper
             currentStep={6}
             maxReachableStep={5}
@@ -511,7 +579,7 @@ export function SimulatedPayment({
         </div>
       </div>
 
-      <div className="has-mobile-bar mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 sm:pt-8 lg:px-8 lg:pb-12">
+      <div className="has-mobile-bar page-shell pt-6 pb-28 sm:pt-8 lg:pb-14">
         {/* Demo Payment Simulation Notice */}
         <div
           role="region"

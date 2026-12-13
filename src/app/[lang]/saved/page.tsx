@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { SavedWishlistClient } from "@/components/saved/SavedWishlistClient";
-import { Badge } from "@/components/ui/Badge";
-import { brandConfig } from "@/config/brand";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
 import { getMediaManifest } from "@/lib/data";
 import { getMessages } from "@/lib/i18n";
+import { getPageCopy } from "@/lib/i18n/pages";
 import {
   getLocalizedCatalogService,
   getLocalizedCollections,
@@ -33,9 +34,9 @@ export default async function SavedPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
-  const isPl = locale === "pl";
-  const messages = getMessages(locale);
+  if (!isActiveLocale(lang)) notFound();
+  const locale: ActiveLocale = lang;
+  const copy = getPageCopy(locale).saved;
 
   const [catalog, collections, mediaManifest, localizedMedia] =
     await Promise.all([
@@ -56,35 +57,23 @@ export default async function SavedPage({
   });
 
   return (
-    <div className="bg-ivory">
-      <section className="border-b border-petrol-deep bg-petrol text-ivory py-9 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3">
-          <Badge
-            tone="aqua"
-            className="bg-petrol-deep/70 text-aqua border-aqua/35"
-          >
-            {messages.nav.saved}
-          </Badge>
-          <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
-            {messages.saved.title}
-          </h1>
-          <p className="max-w-[65ch] text-base sm:text-[17px] text-ivory/80 leading-[1.65]">
-            {isPl
-              ? `Wycieczki i kolekcje zapisane w serwisie ${brandConfig.name} przechowywane są wyłącznie lokalnie w Twojej przeglądarce. Porównuj trasy, przejdź do rezerwacji pojedynczej wycieczki lub wyślij wybrane pozycje bezpośrednio do Planera podróży.`
-              : `Items saved across ${brandConfig.name} are stored locally in your browser. Compare routes, open checkout for any single tour, or send your shortlisted excursions directly into the Custom Trip Builder.`}
-          </p>
-        </div>
-      </section>
+    <>
+      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.45fr_1fr]">
+        <h1 className="type-display-page max-w-4xl">
+          <SplitTitle parts={copy.title} />
+        </h1>
+        <p className="max-w-md text-lg leading-relaxed text-slate">
+          {copy.body}
+        </p>
+      </header>
 
-      <section className="py-8 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SavedWishlistClient
-            tours={catalog.getAllTours()}
-            collections={collections}
-            mediaManifest={translatedManifest}
-          />
-        </div>
+      <section className="page-shell pb-20 sm:pb-28">
+        <SavedWishlistClient
+          tours={catalog.getAllTours()}
+          collections={collections}
+          mediaManifest={translatedManifest}
+        />
       </section>
-    </div>
+    </>
   );
 }

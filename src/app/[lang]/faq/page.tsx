@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import {
   FaqPageClient,
   type FaqCategoryGroup,
 } from "@/components/faq/FaqPageClient";
-import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
+import { getPageCopy } from "@/lib/i18n/pages";
 import { getLocalizedEditorial } from "@/lib/localizeData";
 
 interface EditorialFaqData {
@@ -42,8 +44,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
       "How per-person prices, VIP, promo codes, deposits and on-request quotes work.",
     items: [
       {
-        question:
-          "How are Standard and VIP priced?",
+        question: "How are Standard and VIP priced?",
         answer:
           "Both are priced per person, and VIP costs more than the matching Standard Experience. Multiply the price by the number of travellers; a separate child price applies only where one is shown. Experiences marked 'Price on request' are quoted by the local operator.",
       },
@@ -126,6 +127,24 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
     ],
   },
   {
+    id: "vip-options",
+    title: "VIP Experiences & Transfers",
+    description:
+      "VIP options, airport transfers, and tailor-made enquiries.",
+    items: [
+      {
+        question: "What makes a VIP Experience different from Standard?",
+        answer:
+          "A VIP Experience is a more personal version of the excursion, with arrangements tailored around your party. Exact details and vehicle arrangements are confirmed by the local operator when you book.",
+      },
+      {
+        question: "How are custom routes and VIP Transfers priced?",
+        answer:
+          "Excursions with a published VIP tier show a per-person rate in EUR. Custom itineraries and VIP Transfers are marked 'Price on request' and quoted by the local operator once you share your dates, party size, and route.",
+      },
+    ],
+  },
+  {
     id: "boat-weather",
     title: "Boat & Weather",
     description:
@@ -165,9 +184,10 @@ export default async function FaqPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
+  if (!isActiveLocale(lang)) notFound();
+  const locale: ActiveLocale = lang;
   const isPl = locale === "pl";
-  const messages = getMessages(locale);
+  const copy = getPageCopy(locale).faq;
   const editorial = await getLocalizedEditorial(locale);
   const faqEd = (editorial.faq ?? {}) as EditorialFaqData;
 
@@ -175,45 +195,52 @@ export default async function FaqPage({
     isPl && faqEd.groups?.length ? faqEd.groups : EN_FAQ_GROUPS;
 
   return (
-    <div className="bg-ivory">
-      <section className="border-b border-petrol-deep bg-petrol text-ivory py-10 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl space-y-3">
-              <Badge
-                tone="aqua"
-                className="bg-petrol-deep/70 text-aqua border-aqua/35"
-              >
-                {faqEd.badge ?? messages.faq.eyebrow}
-              </Badge>
-              <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
-                {faqEd.heroTitle ?? messages.faq.title}
-              </h1>
-              <p className="max-w-[65ch] text-base sm:text-lg text-ivory/80 leading-[1.65]">
-                {faqEd.heroSubtitle ?? messages.faq.subtitle}
-              </p>
-            </div>
+    <>
+      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.45fr_1fr]">
+        <h1 className="type-display-page max-w-4xl">
+          <SplitTitle parts={copy.title} />
+        </h1>
+        <p className="max-w-md text-lg leading-relaxed text-slate">
+          {copy.body}
+        </p>
+      </header>
+
+      <section className="page-shell pb-16 sm:pb-24">
+        <div className="max-w-4xl">
+          <FaqPageClient groups={groups} />
+        </div>
+      </section>
+
+      <section className="page-shell pb-20 sm:pb-28">
+        <div className="flex flex-wrap items-end justify-between gap-8 rounded-[1.75rem] bg-aqua p-7 sm:p-12">
+          <div className="space-y-3">
+            <h2 className="type-display-section">
+              <SplitTitle parts={copy.ctaTitle} />
+            </h2>
+            <p className="max-w-md text-lg leading-relaxed text-ink/85">
+              {copy.ctaBody}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
             <LocaleLink
               href="/contact"
+              className={buttonVariants({ variant: "petrol", size: "lg" })}
+            >
+              {copy.ctaButton}
+            </LocaleLink>
+            <LocaleLink
+              href="/tours"
               className={buttonVariants({
                 variant: "outline",
-                size: "md",
-                className:
-                  "min-h-[44px] w-full sm:w-auto lg:shrink-0 border-aqua/40 text-ivory hover:bg-petrol-deep hover:border-aqua",
+                size: "lg",
+                className: "border-ink",
               })}
             >
-              {faqEd.ctaLabel ??
-                (isPl ? "Wyślij zapytanie" : "Send an Inquiry")}
+              {copy.browseButton}
             </LocaleLink>
           </div>
         </div>
       </section>
-
-      <section className="py-10 sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <FaqPageClient groups={groups} />
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getBrandCopy } from "@/config/brand";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
+import { getPageCopy } from "@/lib/i18n/pages";
 import { getLocalizedEditorial } from "@/lib/localizeData";
 
 interface EditorialTermsData {
@@ -71,7 +73,7 @@ const EN_CANCELLATION_TIERS = [
     note: "Overnight camp or hotel allocation rules to be confirmed by the operator.",
   },
   {
-    type: "VIP Vehicles & VIP Boat Charters",
+    type: "VIP Experiences",
     window: "Illustrative: up to 72 hours before departure",
     note: "VIP reservation terms to be confirmed by the operator.",
   },
@@ -83,17 +85,14 @@ export default async function TermsPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
+  if (!isActiveLocale(lang)) notFound();
+  const locale: ActiveLocale = lang;
   const isPl = locale === "pl";
   const messages = getMessages(locale);
   const brandCopy = getBrandCopy(locale);
+  const copy = getPageCopy(locale).terms;
   const editorial = await getLocalizedEditorial(locale);
   const termsEd = (editorial.terms ?? {}) as EditorialTermsData;
-
-  const badges =
-    isPl && termsEd.badges?.length
-      ? termsEd.badges
-      : ["Policy & Preview Notice", "Operator Confirmation Pending"];
 
   const tiers =
     isPl && termsEd.cancellationSection?.tiers?.length
@@ -101,51 +100,33 @@ export default async function TermsPage({
       : EN_CANCELLATION_TIERS;
 
   return (
-    <div className="bg-ivory">
-      <section className="border-b border-petrol-deep bg-petrol text-ivory py-10 sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge
-              tone="aqua"
-              className="bg-petrol-deep/70 text-aqua border-aqua/35"
-            >
-              {badges[0]}
-            </Badge>
-            {badges[1] && (
-              <Badge
-                tone="aqua"
-                className="bg-ivory/10 text-ivory border-aqua/25"
-              >
-                {badges[1]}
-              </Badge>
-            )}
-          </div>
-          <h1 className="font-display text-2xl sm:text-4xl leading-[1.06] text-ivory">
-            {termsEd.heroTitle ?? messages.terms.title}
-          </h1>
-          <p className="max-w-[65ch] text-base sm:text-[17px] text-ivory/80 leading-[1.65]">
-            {termsEd.heroSubtitle ?? messages.terms.subtitle}
-          </p>
-        </div>
-      </section>
+    <>
+      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.45fr_1fr]">
+        <h1 className="type-display-page max-w-4xl">
+          <SplitTitle parts={copy.title} />
+        </h1>
+        <p className="max-w-md text-lg leading-relaxed text-slate">
+          {copy.body}
+        </p>
+      </header>
 
-      <section className="py-10 sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="page-shell pb-16 sm:pb-24">
+        <div className="max-w-4xl space-y-12">
           {/* Concise Honest Preview Notice */}
           <div
-            className="rounded-xl border border-petrol/25 bg-linen/70 p-5 sm:p-6 space-y-3"
+            className="rounded-[1.75rem] border border-petrol/20 bg-linen/70 p-6 sm:p-8"
             data-testid="terms-demo-notice"
           >
-            <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-petrol" />
-              <div className="space-y-2 text-base sm:text-sm text-ink/90 leading-relaxed">
-                <h2 className="font-display text-lg text-ink">
+            <div className="flex items-start gap-3.5">
+              <AlertTriangle className="mt-1 h-5 w-5 shrink-0 text-petrol" />
+              <div className="space-y-2.5 text-base leading-relaxed text-ink/90">
+                <h2 className="text-xl font-extrabold tracking-[-0.025em] text-ink">
                   {termsEd.previewNotice?.title ?? messages.terms.demoNoticeTitle}
                 </h2>
                 <p>
                   {termsEd.previewNotice?.summary ?? brandCopy.workingBrandNote}
                 </p>
-                <p>
+                <p className="text-slate">
                   {termsEd.previewNotice?.body ??
                     `${brandCopy.demoDisclaimer} All cancellation deadlines, deposit rules, and weather policies below are illustrative guidelines prepared for this preview and will be confirmed by the local operator before live commercial bookings open.`}
                 </p>
@@ -154,25 +135,27 @@ export default async function TermsPage({
           </div>
 
           {/* Section 1: Cancellation Tiers */}
-          <article className="space-y-4 border-b border-sand pb-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-xl sm:text-2xl text-ink">
+          <article className="space-y-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
                 {termsEd.cancellationSection?.title ?? messages.terms.tiersTitle}
               </h2>
-              <Badge tone="petrol">
+              <span className="text-sm font-semibold text-petrol">
                 {termsEd.cancellationSection?.badge ??
                   (isPl
                     ? "Do potwierdzenia przez operatora"
-                    : "Subject to Operator Confirmation")}
-              </Badge>
+                    : "Subject to operator confirmation")}
+              </span>
             </div>
 
             {/* Mobile stacked editorial rows */}
-            <div className="divide-y divide-sand border-y border-sand sm:hidden">
+            <div className="divide-y divide-sand border-y border-t-2 border-t-ink border-b-sand sm:hidden">
               {tiers.map((tier) => (
-                <div key={tier.type} className="py-4 space-y-1.5">
-                  <p className="font-display text-lg text-ink">{tier.type}</p>
-                  <p className="tabular-nums text-xs font-medium text-olive">
+                <div key={tier.type} className="py-5 space-y-1.5">
+                  <p className="text-lg font-extrabold tracking-[-0.02em] text-ink">
+                    {tier.type}
+                  </p>
+                  <p className="tabular-nums text-sm font-semibold text-olive">
                     {tier.window}
                   </p>
                   <p className="text-sm text-slate leading-relaxed">
@@ -183,34 +166,34 @@ export default async function TermsPage({
             </div>
 
             {/* Tablet & desktop reference table */}
-            <div className="hidden sm:block overflow-x-auto">
+            <div className="hidden sm:block overflow-x-auto border-t-2 border-ink">
               <table className="w-full min-w-[500px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-sand tabular-nums text-[13px] text-slate">
-                    <th className="py-2.5 pr-4">
+                  <tr className="border-b border-sand text-xs font-bold uppercase tracking-[0.04em] text-slate">
+                    <th className="py-3.5 pr-4">
                       {termsEd.cancellationSection?.headers?.type ??
                         messages.terms.colType}
                     </th>
-                    <th className="py-2.5 pr-4">
+                    <th className="py-3.5 pr-4">
                       {termsEd.cancellationSection?.headers?.window ??
                         messages.terms.colWindow}
                     </th>
-                    <th className="py-2.5">
+                    <th className="py-3.5">
                       {termsEd.cancellationSection?.headers?.note ??
                         messages.terms.colNote}
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-sand/70">
+                <tbody className="divide-y divide-sand">
                   {tiers.map((tier) => (
                     <tr key={tier.type}>
-                      <td className="py-3 pr-4 font-medium text-ink">
+                      <td className="py-4 pr-4 font-bold text-ink">
                         {tier.type}
                       </td>
-                      <td className="py-3 pr-4 tabular-nums text-xs text-olive">
+                      <td className="py-4 pr-4 tabular-nums font-medium text-olive">
                         {tier.window}
                       </td>
-                      <td className="py-3 text-xs text-slate">{tier.note}</td>
+                      <td className="py-4 text-slate">{tier.note}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -219,93 +202,114 @@ export default async function TermsPage({
           </article>
 
           {/* Section 2: Weather & Seasonal Operations */}
-          <article className="space-y-3 border-b border-sand pb-8">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">
+          <article className="space-y-3 border-t border-sand pt-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
               {termsEd.weatherSection?.title ??
                 "2. Seasonal Schedules & Weather Conditions"}
             </h2>
-            <p className="max-w-[65ch] text-base text-ink/85 leading-[1.68]">
+            <p className="max-w-[65ch] text-base text-slate leading-[1.72]">
               {termsEd.weatherSection?.body ??
                 "Coastal and marine excursions (such as Kuriat Islands boats, catamarans, and harbour fishing trips) operate seasonally and depend on safe sea and wind conditions. When weather prevents a departure, rescheduling or refund terms are confirmed directly by the local operator."}
             </p>
           </article>
 
           {/* Section 3: Pricing, Quotes & Preview Bookings */}
-          <article className="space-y-3 border-b border-sand pb-8">
-            <h2 className="font-display text-xl sm:text-2xl text-ink">
+          <article className="space-y-4 border-t border-sand pt-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
               {termsEd.pricingSection?.title ??
                 "3. Pricing, Quotes & Preview Bookings"}
             </h2>
-            <ul className="max-w-[65ch] list-disc pl-5 space-y-2.5 text-base text-ink/85 leading-[1.68]">
+            <dl className="border-t-2 border-ink">
               {isPl && termsEd.pricingSection?.items?.length ? (
                 termsEd.pricingSection.items.map((item) => (
-                  <li key={item.label}>
-                    <strong>{item.label}</strong> {item.body}
-                  </li>
+                  <div
+                    key={item.label}
+                    className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]"
+                  >
+                    <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
+                      {item.label.replace(/:$/, "")}
+                    </dt>
+                    <dd className="leading-relaxed text-slate">{item.body}</dd>
+                  </div>
                 ))
               ) : (
                 <>
-                  <li>
-                    <strong>Standard and VIP prices:</strong> Both are
-                    quoted per person in EUR. VIP costs more than the matching
-                    Standard Experience.
-                  </li>
-                  <li>
-                    <strong>On-Request Experiences &amp; VIP Transfers:</strong>{" "}
-                    Custom trip plans, sample itineraries, and VIP transfer
-                    enquiries are priced on request and require confirmation by
-                    the local operator.
-                  </li>
-                  <li>
-                    <strong>Local Browser Preview:</strong> Checkout, quote, and
-                    transfer forms in this preview store entries locally in your
-                    browser only — no payment is processed and no external
-                    message is sent.
-                  </li>
+                  <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">
+                    <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
+                      Standard and VIP prices
+                    </dt>
+                    <dd className="leading-relaxed text-slate">
+                      Both are quoted per person in EUR. VIP costs more than the
+                      matching Standard Experience.
+                    </dd>
+                  </div>
+                  <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">
+                    <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
+                      On-request &amp; VIP transfers
+                    </dt>
+                    <dd className="leading-relaxed text-slate">
+                      Custom trip plans, sample itineraries, and VIP transfer
+                      enquiries are priced on request and require confirmation by
+                      the local operator.
+                    </dd>
+                  </div>
+                  <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">
+                    <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
+                      Local browser preview
+                    </dt>
+                    <dd className="leading-relaxed text-slate">
+                      Checkout, quote, and transfer forms in this preview store
+                      entries locally in your browser only — no payment is
+                      processed and no external message is sent.
+                    </dd>
+                  </div>
                 </>
               )}
-            </ul>
+            </dl>
           </article>
 
           {/* Section 4: Pickup Punctuality & Conduct */}
-          <article className="space-y-3">
-            <div className="flex items-start sm:items-center gap-2">
+          <article className="space-y-3 border-t border-sand pt-8">
+            <div className="flex items-start sm:items-center gap-2.5">
               <ShieldCheck className="mt-1 sm:mt-0 h-5 w-5 shrink-0 text-olive" />
-              <h2 className="font-display text-xl sm:text-2xl text-ink">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
                 {termsEd.pickupConductSection?.title ??
                   "4. Pickup Windows & Heritage Site Guidelines"}
               </h2>
             </div>
-            <p className="max-w-[65ch] text-base text-ink/85 leading-[1.68]">
+            <p className="max-w-[65ch] text-base text-slate leading-[1.72]">
               {termsEd.pickupConductSection?.body ??
                 "Guests are generally asked to wait at their hotel reception or confirmed medina gate 10 minutes before the confirmed pickup time. Modest attire covering shoulders and knees is required when visiting active religious sites such as the Great Mosque of Kairouan or Al-Zaytuna Mosque in Tunis."}
             </p>
           </article>
+        </div>
+      </section>
 
-          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-4">
+      <section className="page-shell pb-20 sm:pb-28">
+        <div className="flex flex-wrap items-end justify-between gap-8 rounded-[1.75rem] bg-aqua p-7 sm:p-12">
+          <h2 className="type-display-section">
+            <SplitTitle parts={copy.ctaTitle} />
+          </h2>
+          <div className="flex flex-wrap gap-3">
             <LocaleLink
               href="/tours"
-              className={buttonVariants({
-                variant: "primary",
-                size: "md",
-                className: "min-h-[44px] w-full sm:w-auto",
-              })}
+              className={buttonVariants({ variant: "petrol", size: "lg" })}
             >
-              {termsEd.ctaPrimary ?? messages.checkout.browseToursBtn}
+              {termsEd.ctaPrimary ?? copy.ctaPrimary}
             </LocaleLink>
             <LocaleLink
               href="/contact"
               className={buttonVariants({
                 variant: "outline",
-                size: "md",
-                className: "min-h-[44px] w-full sm:w-auto",
+                size: "lg",
+                className: "border-ink",
               })}
             >
-              {termsEd.ctaSecondary ?? messages.nav.contact}
+              {termsEd.ctaSecondary ?? copy.ctaSecondary}
             </LocaleLink>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

@@ -63,6 +63,7 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       await page.goto("/");
       await assertNoHorizontalOverflow(page, `${profile.name} /`);
       await expect(page.getByTestId("hero-search-form")).toBeVisible();
+      await page.getByTestId("hero-duration-select").selectOption("two-day");
       await page.getByTestId("hero-city-select").selectOption("monastir");
       await page.getByTestId("hero-search-submit").click();
       await page.waitForURL(/\/tours/);
@@ -254,11 +255,11 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
     await page.goto("/");
 
     const routesToVisit = [
-      { linkName: /explore/i, expectedPath: /\/tours$/ },
+      { linkName: /all excursions|explore/i, expectedPath: /\/tours$/ },
       { linkName: /sahara/i, expectedPath: /\/sahara$/ },
       { linkName: /vip/i, expectedPath: /\/vip$/ },
       { linkName: /collections/i, expectedPath: /\/collections$/ },
-      { linkName: /build your trip/i, expectedPath: /\/build-your-trip$/ },
+      { linkName: /plan your own|build your trip/i, expectedPath: /\/build-your-trip$/ },
       { linkName: /monastir/i, expectedPath: /\/destinations\/monastir$/ },
     ];
 

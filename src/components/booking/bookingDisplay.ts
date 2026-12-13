@@ -1,13 +1,16 @@
+import { formatGuideLanguages } from "@/components/about/GuideCard";
 import type { BadgeTone } from "@/components/ui/Badge";
 import { brandConfig, getBrandCopy } from "@/config/brand";
 import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { getMessages } from "@/lib/i18n";
+import { getCheckoutCopy } from "@/lib/i18n/checkoutCopy";
 import {
   formatDateLocalized,
   formatPartySummary,
   formatPriceEur,
 } from "@/lib/i18n/formatting";
+import { calculateBookingPrice } from "@/lib/pricing";
 import {
   getBookingStatusMeta,
   getExperienceTierLabel,
@@ -86,6 +89,15 @@ export interface ResolvedBookingDisplay {
   formattedDate: string;
   partySummary: string;
   onRequestLabel: string;
+  guidingLanguageLabel: string | null;
+  adultUnitPrice: number | null;
+  childUnitPrice: number | null;
+  adultSubtotal: number | null;
+  childSubtotal: number | null;
+  chargeableChildren: number;
+  freeChildren: number;
+  freeUnderAge?: number;
+  childRateUnconfirmed: boolean;
 }
 
 export function resolveBookingDisplayData(
@@ -129,6 +141,52 @@ export function resolveBookingDisplayData(
     getDepartureHubMeta(booking.departureCitySlug, locale)?.name ??
     booking.departureCitySlug;
 
+  const guidingLanguageLabel = booking.guidingLanguage
+    ? formatGuideLanguages([booking.guidingLanguage], locale)
+    : null;
+
+  let adultUnitPrice: number | null = null;
+  let childUnitPrice: number | null = null;
+  let adultSubtotal: number | null = null;
+  let childSubtotal: number | null = null;
+  let chargeableChildren = booking.children;
+  let freeChildren = 0;
+  let freeUnderAge: number | undefined;
+  let childRateUnconfirmed = false;
+
+  if (!booking.pricingSummary.isOnRequest) {
+    if (matchedVariant) {
+      const calc = calculateBookingPrice({
+        priceRule: matchedVariant.priceRule,
+        adults: booking.adults,
+        children: booking.children,
+        infants: booking.infants,
+        childAges: booking.childAges,
+        locale,
+      });
+      adultUnitPrice = calc.adultUnitPrice;
+      childUnitPrice = calc.childUnitPrice;
+      adultSubtotal = calc.adultSubtotal;
+      childSubtotal = calc.childSubtotal;
+      chargeableChildren = calc.chargeableChildren;
+      freeChildren = calc.freeChildren;
+      freeUnderAge = matchedVariant.priceRule.freeUnderAge;
+      childRateUnconfirmed =
+        calc.chargeableChildren > 0 &&
+        (matchedVariant.priceRule.childPrice === null ||
+          matchedVariant.priceRule.childPrice === undefined);
+    } else if (
+      booking.children === 0 &&
+      booking.pricingSummary.baseTotal !== null &&
+      booking.adults > 0
+    ) {
+      adultSubtotal = booking.pricingSummary.baseTotal;
+      adultUnitPrice =
+        Math.round((booking.pricingSummary.baseTotal / booking.adults) * 100) /
+        100;
+    }
+  }
+
   return {
     cityName,
     displayTourTitle,
@@ -154,6 +212,15 @@ export function resolveBookingDisplayData(
       locale,
     ),
     onRequestLabel: messages.availability.onRequest,
+    guidingLanguageLabel,
+    adultUnitPrice,
+    childUnitPrice,
+    adultSubtotal,
+    childSubtotal,
+    chargeableChildren,
+    freeChildren,
+    freeUnderAge,
+    childRateUnconfirmed,
   };
 }
 
@@ -167,6 +234,7 @@ export function buildDownloadableVoucherHtml(
     options?.locale ?? (booking.locale === "pl" ? "pl" : "en");
   const messages = getMessages(displayLocale);
   const v = messages.booking.voucher;
+  const vCopy = getCheckoutCopy(displayLocale).voucher;
   const brand = getBrandCopy(displayLocale);
 
   const resolved = resolveBookingDisplayData(
@@ -466,6 +534,7 @@ export function buildDownloadableVoucherHtml(
           <div class="row"><span class="muted">${escapeHtml(v.departureReturn)}</span><span class="mono">${escapeHtml(booking.departureTime)} – ${escapeHtml(booking.returnTime)}${durationLabel ? ` (${escapeHtml(durationLabel)})` : ""}</span></div>
           ${pickupLocation ? `<div class="row"><span class="muted">${escapeHtml(v.pickupZone)}</span><span>${escapeHtml(pickupLocation.name)} (${escapeHtml(pickupLocation.pickupWindow)})</span></div>` : ""}
           <div class="row"><span class="muted">${escapeHtml(v.hotelAddress)}</span><span>${escapeHtml(booking.hotelName ?? booking.pickupHotel)}</span></div>
+          ${resolved.guidingLanguageLabel ? `<div class="row"><span class="muted">${escapeHtml(vCopy.guidingLanguageLabel)}</span><span>${escapeHtml(resolved.guidingLanguageLabel)}</span></div>` : ""}
         </div>
 
         <div class="panel">
@@ -487,6 +556,32 @@ export function buildDownloadableVoucherHtml(
             <td>${escapeHtml(v.excursionBase)} (${escapeHtml(resolved.pricingBasisLabel)})</td>
             <td class="mono right">${escapeHtml(baseDisplay)}</td>
           </tr>
+          ${
+            !booking.pricingSummary.isOnRequest &&
+            resolved.adultUnitPrice !== null &&
+            resolved.adultSubtotal !== null
+              ? `<tr>
+            <td class="muted">${escapeHtml(vCopy.adultsSubtotal)} (${booking.adults} × ${escapeHtml(formatPriceEur(resolved.adultUnitPrice, displayLocale))})</td>
+            <td class="mono right">${escapeHtml(formatPriceEur(resolved.adultSubtotal, displayLocale))}</td>
+          </tr>`
+              : ""
+          }
+          ${
+            !booking.pricingSummary.isOnRequest &&
+            resolved.chargeableChildren > 0 &&
+            resolved.childUnitPrice !== null &&
+            resolved.childSubtotal !== null
+              ? `<tr>
+            <td class="muted">${escapeHtml(vCopy.childrenSubtotal)} (${resolved.chargeableChildren} × ${escapeHtml(formatPriceEur(resolved.childUnitPrice, displayLocale))})</td>
+            <td class="mono right">${escapeHtml(formatPriceEur(resolved.childSubtotal, displayLocale))}</td>
+          </tr>`
+              : ""
+          }
+          ${
+            resolved.childRateUnconfirmed
+              ? `<tr><td colspan="2" class="muted" style="font-size: 11px;">${escapeHtml(vCopy.childRateToBeConfirmed)}</td></tr>`
+              : ""
+          }
           ${extrasRows}
           ${discountRowHtml}
           <tr class="total-row">

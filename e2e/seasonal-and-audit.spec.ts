@@ -474,7 +474,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
       await assertNoHorizontalOverflow(page, `/collections ${width}px`);
 
       await page.goto("/collections/summer-in-tunisia");
-      await expect(page.locator("h1")).toContainText(/Summer in Tunisia/i);
+      await expect(page.locator("h1")).toContainText(/Summer Experiences|Summer in Tunisia/i);
       await expect(
         page.getByTestId("collection-seasonal-context"),
       ).toBeVisible();
@@ -508,10 +508,10 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(`/destinations/${slug}`);
       const body = await page.locator("body").innerText();
-      expect(body).toMatch(/Departure City/i);
+      expect(body).toMatch(/Departure (City|town)/i);
       expect(body).toMatch(/Hotel Pickup Areas|Pickup Area/i);
-      expect(body).toMatch(/Activity Locations/i);
-      expect(body).toMatch(/Route.*Stops/i);
+      expect(body).toMatch(/What leaves from|Days out from/i);
+      expect(body).toMatch(/Good questions/i);
 
       // Test seasonal browsing on destination page
       await page.getByTestId("dest-season-summer").click();

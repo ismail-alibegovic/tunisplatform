@@ -8,7 +8,11 @@ import type {
   DepartureHubSlug,
   TransferRequest,
 } from "@/types/domain";
-import { BookingSchema, DEPARTURE_HUB_SLUGS } from "@/types/domain";
+import {
+  BookingSchema,
+  CheckoutDraftSchema,
+  DEPARTURE_HUB_SLUGS,
+} from "@/types/domain";
 
 const STORAGE_KEYS = {
   savedTourSlugs: "adaymore_saved_tour_slugs_v1",
@@ -113,6 +117,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     },
     status: "confirmed",
     specialRequests: "Window seats preferred if available.",
+    guidingLanguage: "en",
     createdAt: "2026-05-12T09:15:00.000Z",
     updatedAt: "2026-05-12T09:15:00.000Z",
     isDemoSeed: true,
@@ -185,6 +190,8 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     },
     status: "confirmed",
     specialRequests: "Vegetarian dinner option for one adult at the desert camp.",
+    childAges: [9],
+    guidingLanguage: "pl",
     createdAt: "2026-05-14T14:30:00.000Z",
     updatedAt: "2026-05-14T14:30:00.000Z",
     isDemoSeed: true,
@@ -248,6 +255,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     },
     status: "pending-confirmation",
     specialRequests: "Extra time at Sidi Bou Saïd Café des Nattes.",
+    guidingLanguage: "bs",
     locale: "en",
     experienceTierLabel: "VIP Experience",
     createdAt: "2026-05-18T11:05:00.000Z",
@@ -385,16 +393,23 @@ export function setPreferredCountry(countrySlug: string): void {
 
 export function getStoredBookings(): Booking[] {
   if (!isBrowser()) return DEMO_SEED_BOOKINGS;
-  const existing = readJson<Booking[] | null>(
+  const existing = readJson<unknown>(
     STORAGE_KEYS.bookings,
     null,
     LEGACY_STORAGE_KEYS.bookings,
   );
-  if (!existing) {
+  if (!Array.isArray(existing)) {
     writeJson(STORAGE_KEYS.bookings, DEMO_SEED_BOOKINGS);
     return DEMO_SEED_BOOKINGS;
   }
-  return migrateStoredBookings(existing);
+  const migrated = migrateStoredBookings(existing);
+  const needsPersist =
+    migrated.length !== existing.length ||
+    window.localStorage.getItem(STORAGE_KEYS.bookings) === null;
+  if (needsPersist) {
+    writeJson(STORAGE_KEYS.bookings, migrated);
+  }
+  return migrated;
 }
 
 /**
@@ -403,12 +418,16 @@ export function getStoredBookings(): Booking[] {
  * matches the booking schema is dropped instead of showing a stale price.
  */
 export function migrateStoredBookings(stored: unknown[]): Booking[] {
+  if (!Array.isArray(stored)) return [];
   const seeds = new Map(DEMO_SEED_BOOKINGS.map((b) => [b.id, b]));
   return stored.flatMap((entry) => {
     const parsed = BookingSchema.safeParse(entry);
     if (parsed.success) return [parsed.data];
-    const id = (entry as { id?: string } | null)?.id;
-    const seed = id ? seeds.get(id) : undefined;
+    const id =
+      entry && typeof entry === "object"
+        ? (entry as { id?: unknown }).id
+        : undefined;
+    const seed = typeof id === "string" ? seeds.get(id) : undefined;
     return seed ? [seed] : [];
   });
 }
@@ -424,11 +443,18 @@ export function resetStoredBookingsToDemo(): Booking[] {
 }
 
 export function getCheckoutDraft(): CheckoutDraft | null {
-  return readJson<CheckoutDraft | null>(
+  const raw = readJson<unknown>(
     STORAGE_KEYS.checkoutDraft,
     null,
     LEGACY_STORAGE_KEYS.checkoutDraft,
   );
+  if (!raw) return null;
+  const parsed = CheckoutDraftSchema.safeParse(raw);
+  if (!parsed.success) {
+    clearCheckoutDraft();
+    return null;
+  }
+  return parsed.data;
 }
 
 export function saveCheckoutDraft(draft: CheckoutDraft): void {

@@ -232,7 +232,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
       .getByTestId("filter-city")
       .locator("option")
       .allTextContents();
-    expect(cityOptions.join(" ")).toContain("Monastir");
+    expect(cityOptions.join(" ")).toMatch(/Monastir|Monastyr/);
     expect(cityOptions.join(" ")).not.toMatch(/Djerba|Zarzis/i);
     // All 6 hubs + "All cities" = 7 options
     expect(cityOptions.length).toBe(7);

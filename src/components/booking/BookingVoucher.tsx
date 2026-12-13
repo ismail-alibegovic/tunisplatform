@@ -27,6 +27,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { brandConfig, getBrandCopy } from "@/config/brand";
 import { useLocale } from "@/context/LocaleContext";
+import { getCheckoutCopy } from "@/lib/i18n/checkoutCopy";
 import {
   formatDateLocalized,
   formatDurationLocalized,
@@ -60,6 +61,7 @@ export function BookingVoucher({
   const { locale, messages } = useLocale();
   const isPl = locale === "pl";
   const v = messages.booking.voucher;
+  const vCopy = getCheckoutCopy(locale).voucher;
   const brand = getBrandCopy(locale);
 
   const booking = useMemo(() => {
@@ -442,6 +444,19 @@ export function BookingVoucher({
                       {booking.hotelName ?? booking.pickupHotel}
                     </dd>
                   </div>
+                  {resolved.guidingLanguageLabel && (
+                    <div
+                      data-testid="voucher-guiding-language"
+                      className="flex justify-between gap-3 border-t border-sand/70 pt-2"
+                    >
+                      <dt className="text-slate shrink-0">
+                        {vCopy.guidingLanguageLabel}
+                      </dt>
+                      <dd className="font-medium text-ink text-right">
+                        {resolved.guidingLanguageLabel}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </div>
 
@@ -529,6 +544,50 @@ export function BookingVoucher({
                         )}
                   </span>
                 </div>
+
+                {!booking.pricingSummary.isOnRequest &&
+                  resolved.adultUnitPrice !== null &&
+                  resolved.adultSubtotal !== null && (
+                    <div
+                      data-testid="voucher-adults-subtotal"
+                      className="flex justify-between gap-3 text-xs text-slate"
+                    >
+                      <span>
+                        {vCopy.adultsSubtotal} ({booking.adults} ×{" "}
+                        {formatPriceEur(resolved.adultUnitPrice, locale)})
+                      </span>
+                      <span className="tabular-nums text-ink">
+                        {formatPriceEur(resolved.adultSubtotal, locale)}
+                      </span>
+                    </div>
+                  )}
+
+                {!booking.pricingSummary.isOnRequest &&
+                  resolved.chargeableChildren > 0 &&
+                  resolved.childUnitPrice !== null &&
+                  resolved.childSubtotal !== null && (
+                    <div
+                      data-testid="voucher-children-subtotal"
+                      className="flex justify-between gap-3 text-xs text-slate"
+                    >
+                      <span>
+                        {vCopy.childrenSubtotal} ({resolved.chargeableChildren} ×{" "}
+                        {formatPriceEur(resolved.childUnitPrice, locale)})
+                      </span>
+                      <span className="tabular-nums text-ink">
+                        {formatPriceEur(resolved.childSubtotal, locale)}
+                      </span>
+                    </div>
+                  )}
+
+                {resolved.childRateUnconfirmed && (
+                  <p
+                    data-testid="voucher-child-rate-note"
+                    className="rounded-lg border border-sand bg-ivory px-3 py-2 text-xs leading-relaxed text-slate"
+                  >
+                    {vCopy.childRateToBeConfirmed}
+                  </p>
+                )}
 
                 {resolved.displayExtras.map((extra) => (
                   <div

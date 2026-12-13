@@ -6,15 +6,16 @@ import { useForm, type FieldErrors } from "react-hook-form";
 import { Car, CheckCircle2, MessageSquare, Send } from "lucide-react";
 import { z } from "zod";
 import { TransferEnquiryForm } from "@/components/trip-builder/TransferEnquiryForm";
-import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SplitTitle } from "@/components/ui/SplitTitle";
 import type { ActiveLocale } from "@/config/locales";
 import {
   getDepartureHubMeta,
   getLocalizedDepartureHubs,
 } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
+import { getPageCopy } from "@/lib/i18n/pages";
 import { cn, generateBookingReference } from "@/lib/utils";
 
 type ContactTopic =
@@ -89,6 +90,7 @@ const FIELD_BASE_CLASS =
 export function ContactFormClient() {
   const { locale, messages } = useLocale();
   const isPl = locale === "pl";
+  const copy = getPageCopy(locale).contact;
   const hubs = useMemo(() => getLocalizedDepartureHubs(locale), [locale]);
   const schema = useMemo(() => createContactSchema(locale), [locale]);
 
@@ -153,12 +155,12 @@ export function ContactFormClient() {
   };
 
   return (
-    <div className="space-y-5">
-      {/* Compact Inquiry Mode Switcher */}
+    <div className="space-y-6">
+      {/* Editorial Inquiry Mode Switcher */}
       <div
         role="tablist"
-        aria-label={isPl ? "Rodzaj formularza kontaktowego" : "Contact form type"}
-        className="flex flex-wrap gap-2"
+        aria-label={copy.formLabel}
+        className="flex flex-wrap gap-2.5"
       >
         <button
           type="button"
@@ -167,7 +169,7 @@ export function ContactFormClient() {
           onClick={() => setFormTab("general")}
           data-testid="contact-tab-general"
           className={cn(
-            "inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+            "inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer",
             formTab === "general"
               ? "border-petrol bg-petrol text-ivory"
               : "border-sand bg-linen/70 text-ink hover:bg-linen",
@@ -184,16 +186,14 @@ export function ContactFormClient() {
           onClick={() => setFormTab("transfer")}
           data-testid="contact-tab-transfer"
           className={cn(
-            "inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+            "inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold transition-colors cursor-pointer",
             formTab === "transfer"
               ? "border-petrol bg-petrol text-ivory"
               : "border-sand bg-linen/70 text-ink hover:bg-linen",
           )}
         >
           <Car className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-          <span>
-            {isPl ? "Zapytanie o Transfer VIP" : "VIP Transfer Enquiry"}
-          </span>
+          <span>{copy.transferTab}</span>
         </button>
       </div>
 
@@ -201,27 +201,25 @@ export function ContactFormClient() {
         <TransferEnquiryForm compact />
       ) : receipt ? (
         <div
-          className="rounded-xl border border-petrol/25 bg-linen/65 p-5 sm:p-8 space-y-4"
+          className="rounded-[1.75rem] border border-petrol/25 bg-linen/65 p-6 sm:p-10 space-y-5"
           data-testid="contact-receipt"
         >
           <div className="flex items-center gap-2 text-olive">
             <CheckCircle2 className="h-5 w-5 shrink-0" />
-            <span className="tabular-nums text-xs font-semibold">
+            <span className="text-sm font-bold">
               {messages.contact.form.successTitle}
             </span>
           </div>
-          <h2 className="font-display text-xl sm:text-2xl text-ink break-words">
-            {isPl ? "Numer zgłoszenia:" : "Preview Reference:"}{" "}
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink break-words">
+            {copy.receiptRef}:{" "}
             <span className="tabular-nums text-accent">
               {receipt.reference}
             </span>
           </h2>
-          <Badge tone="petrol">
-            {isPl
-              ? "Zapis lokalny w przeglądarce · Nie wysłano do organizatora"
-              : "Local Browser Preview · Not Sent to Operator"}
-          </Badge>
-          <p className="text-base sm:text-sm text-ink/85 leading-relaxed">
+          <p className="inline-flex rounded-full border border-petrol/25 bg-ivory px-3.5 py-1 text-xs font-semibold text-petrol">
+            {copy.receiptBadge}
+          </p>
+          <p className="text-base text-ink/85 leading-relaxed">
             {isPl ? (
               <>
                 Dziękujemy, <strong>{receipt.values.fullName}</strong>. Twoje
@@ -230,7 +228,7 @@ export function ContactFormClient() {
                 wyjazdu:{" "}
                 <strong>
                   {receipt.values.departureHub === "undecided"
-                    ? "jeszcze nieustalone"
+                    ? copy.undecidedCityPhrase
                     : getDepartureHubMeta(receipt.values.departureHub, "pl")
                         ?.name ?? receipt.values.departureHub}
                 </strong>
@@ -239,25 +237,20 @@ export function ContactFormClient() {
             ) : (
               <>
                 Thank you, <strong>{receipt.values.fullName}</strong>. Your
-                preview inquiry regarding{" "}
+                preview enquiry regarding{" "}
                 <strong>{topicLabels[receipt.values.topic]}</strong> for{" "}
                 <strong>
                   {receipt.values.departureHub === "undecided"
-                    ? "an undecided departure city"
+                    ? copy.undecidedCityPhrase
                     : getDepartureHubMeta(receipt.values.departureHub, "en")
                         ?.name ?? receipt.values.departureHub}
                 </strong>{" "}
-                has been recorded locally in this browser session.
+                has been saved locally in this browser session.
               </>
             )}
           </p>
-          <p className="rounded-xl border border-petrol/25 bg-ivory p-3.5 text-sm sm:text-xs text-ink/85 leading-relaxed">
-            <strong>
-              {isPl ? "Wyłącznie tryb podglądu:" : "Demo interaction only:"}
-            </strong>{" "}
-            {isPl
-              ? "Nie wysłano żadnej wiadomości e-mail ani WhatsApp do organizatora."
-              : "No email or WhatsApp message has been sent to the operator."}{" "}
+          <p className="rounded-2xl border border-petrol/20 bg-ivory p-4 text-sm text-ink/85 leading-relaxed">
+            <strong>{copy.receiptDemoStrong}</strong> {copy.receiptDemoBody}{" "}
             {messages.brand.demoDisclaimer}
           </p>
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
@@ -270,7 +263,7 @@ export function ContactFormClient() {
                 reset();
               }}
             >
-              {isPl ? "Wyślij kolejne zapytanie" : "Send Another Inquiry"}
+              {copy.sendAnother}
             </Button>
             <LocaleLink
               href="/build-your-trip"
@@ -280,29 +273,25 @@ export function ContactFormClient() {
                 className: "min-h-[44px] w-full sm:w-auto",
               })}
             >
-              {isPl ? "Otwórz Planer podróży" : "Open Trip Builder"}
+              {copy.openPlanner}
             </LocaleLink>
           </div>
         </div>
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit, onInvalid)}
-          className="rounded-xl border border-sand bg-linen/40 p-5 sm:p-8 space-y-5"
+          className="rounded-[1.75rem] border border-sand bg-linen/50 p-6 sm:p-10 space-y-6"
           noValidate
         >
-          <div className="border-b border-sand pb-4">
-            <p className="tabular-nums text-[13px] text-petrol">
-              {isPl ? "Formularz zapytania (podgląd)" : "Preview Inquiry Form"}
+          <div className="border-b border-sand pb-5 space-y-2">
+            <p className="text-sm font-semibold text-petrol">
+              {copy.previewTag}
             </p>
-            <h2 className="mt-1 font-display text-xl sm:text-2xl text-ink">
-              {isPl
-                ? "Wyślij zapytanie o wycieczkę"
-                : "Send an Excursion Inquiry"}
+            <h2 className="type-display-section text-ink">
+              <SplitTitle parts={copy.formTitle} />
             </h2>
-            <p className="mt-1 text-xs text-slate">
-              {isPl
-                ? "Tryb podglądu: wysłanie zapisuje zgłoszenie wyłącznie w Twojej przeglądarce bez wysyłania e-maila lub WhatsApp."
-                : "Preview mode: submitting records your inquiry locally in this browser without sending an email or WhatsApp message."}
+            <p className="max-w-xl text-sm leading-relaxed text-slate">
+              {copy.formNote}
             </p>
           </div>
 
@@ -310,7 +299,7 @@ export function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-name"
-                className="block tabular-nums text-[13px] text-slate"
+                className="block text-sm font-semibold text-slate"
               >
                 {messages.contact.form.nameLabel} *
               </label>
@@ -344,7 +333,7 @@ export function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-email"
-                className="block tabular-nums text-[13px] text-slate"
+                className="block text-sm font-semibold text-slate"
               >
                 {messages.contact.form.emailLabel} *
               </label>
@@ -378,7 +367,7 @@ export function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-phone"
-                className="block tabular-nums text-[13px] text-slate"
+                className="block text-sm font-semibold text-slate"
               >
                 {messages.contact.form.phoneLabel}
               </label>
@@ -413,7 +402,7 @@ export function ContactFormClient() {
             <div>
               <label
                 htmlFor="contact-hub"
-                className="block tabular-nums text-[13px] text-slate"
+                className="block text-sm font-semibold text-slate"
               >
                 {messages.contact.form.departureCityLabel}
               </label>
@@ -434,9 +423,7 @@ export function ContactFormClient() {
                     {city.name}
                   </option>
                 ))}
-                <option value="undecided">
-                  {isPl ? "Jeszcze nie zdecydowałem/am" : "Not yet decided"}
-                </option>
+                <option value="undecided">{copy.undecidedCity}</option>
               </select>
               {errors.departureHub && (
                 <p
@@ -453,7 +440,7 @@ export function ContactFormClient() {
           <div>
             <label
               htmlFor="contact-topic"
-              className="block tabular-nums text-[13px] text-slate"
+              className="block text-sm font-semibold text-slate"
             >
               {messages.contact.form.subjectLabel}
             </label>
@@ -491,7 +478,7 @@ export function ContactFormClient() {
           <div>
             <label
               htmlFor="contact-message"
-              className="block tabular-nums text-[13px] text-slate"
+              className="block text-sm font-semibold text-slate"
             >
               {messages.contact.form.messageLabel} *
             </label>
@@ -499,11 +486,7 @@ export function ContactFormClient() {
               id="contact-message"
               rows={5}
               enterKeyHint="enter"
-              placeholder={
-                isPl
-                  ? "Podaj nazwę hotelu lub strefę pobytu, planowane daty, liczbę osób oraz wybrane wycieczki…"
-                  : "Tell us your hotel or stay area, travel dates, group size, and any excursions you are considering…"
-              }
+              placeholder={copy.messagePlaceholder}
               aria-invalid={errors.message ? "true" : undefined}
               aria-describedby={
                 errors.message ? "contact-message-error" : undefined

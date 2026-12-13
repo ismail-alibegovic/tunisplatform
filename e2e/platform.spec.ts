@@ -263,18 +263,18 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await expect(page.getByTestId("price-extras-subtotal")).toContainText("€61");
     await expect(page.getByTestId("booking-total-price")).toContainText("€371");
 
-    // 14. Verify group/vehicle pricing does NOT multiply with adult count
+    // 14. Verify on-request VIP yacht charter stays "Price on request" as adult count changes
     await page.goto("/tours/private-mediterranean-yacht-charter");
     await page.getByTestId("booking-city-select").selectOption("monastir");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€590");
+    await expect(page.getByTestId("booking-total-price")).toContainText(/Price on request/i);
 
     await page.getByTestId("adults-increment").click();
     await expect(page.getByTestId("adults-count")).toHaveText("3");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€590");
+    await expect(page.getByTestId("booking-total-price")).toContainText(/Price on request/i);
 
     await page.getByTestId("adults-increment").click();
     await expect(page.getByTestId("adults-count")).toHaveText("4");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€590");
+    await expect(page.getByTestId("booking-total-price")).toContainText(/Price on request/i);
   });
 
   test("16: Validate unavailable/blackout and winter out-of-season dates on Kuriat Islands", async ({

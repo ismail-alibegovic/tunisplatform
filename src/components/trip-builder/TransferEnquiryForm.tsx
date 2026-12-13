@@ -36,7 +36,7 @@ export interface TransferEnquiryFormProps {
 const CUSTOM_PICKUP_VALUE = "__custom__";
 
 const FIELD_CLASS =
-  "mt-1.5 w-full min-w-0 max-w-full min-h-[44px] rounded-xl border bg-ivory px-3 py-2 text-base sm:text-sm text-ink transition-colors focus:border-petrol";
+  "mt-1.5 w-full min-w-0 max-w-full min-h-[44px] rounded-xl border bg-ivory px-3.5 py-2.5 text-base sm:text-sm font-medium text-ink transition-colors focus:border-petrol";
 
 function getDefaultTransferDate(): string {
   return addDaysToIsoDate(toIsoDateString(new Date()), 5) ?? "2026-06-15";
@@ -211,7 +211,7 @@ export function TransferEnquiryForm({
       {receipt ? (
         <div
           data-testid="transfer-enquiry-receipt"
-          className="rounded-xl border border-petrol/25 bg-linen/70 p-5 sm:p-6 space-y-4"
+          className="rounded-[1.5rem] border border-petrol/25 bg-linen/75 p-6 sm:p-8 space-y-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-olive">
@@ -315,21 +315,21 @@ export function TransferEnquiryForm({
           noValidate
           data-testid="transfer-enquiry-form"
           className={cn(
-            "overflow-hidden rounded-xl border border-sand bg-ivory",
+            "overflow-hidden rounded-[1.5rem] border border-sand bg-ivory",
             className,
           )}
         >
-          {/* Deep Petrol Header Strip */}
-          <div className="bg-petrol px-5 py-4 sm:px-7 sm:py-5 text-ivory flex flex-wrap items-start justify-between gap-3">
+          {/* Deep Petrol Editorial Header Strip */}
+          <div className="on-dark bg-petrol-deep px-6 py-5 sm:px-8 sm:py-6 text-ivory flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-aqua">
+              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-aqua">
                 <Car className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{messages.terminology.vipTransfer}</span>
               </p>
-              <h2 className="mt-1 font-display text-xl sm:text-[1.4rem] text-ivory">
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl tracking-[-0.03em] text-ivory">
                 {isPl ? "Zapytanie o Transfer VIP" : "VIP Transfer Enquiry"}
               </h2>
-              <p className="mt-1 text-xs text-ivory/80 leading-relaxed max-w-xl">
+              <p className="mt-1.5 text-sm text-ivory/80 leading-relaxed max-w-xl">
                 {isPl
                   ? "Zamów odbiór z lotniska, dowóz na lotnisko lub indywidualny Transfer VIP między miastami w Tunezji. Wszystkie transfery wyceniane są indywidualnie (Cena na zapytanie) i potwierdzane przez lokalnego organizatora."
                   : "Request an airport pickup, airport drop-off, or city-to-city VIP transfer in Tunisia. All transfers are priced on request and confirmed directly by the local operator."}
@@ -337,7 +337,7 @@ export function TransferEnquiryForm({
             </div>
             <Badge
               tone="aqua"
-              className="bg-petrol-deep text-aqua border-aqua/35"
+              className="bg-petrol text-aqua border-aqua/35"
             >
               {messages.terminology.priceOnRequest}
             </Badge>
@@ -370,10 +370,10 @@ export function TransferEnquiryForm({
                       onClick={() => handleDirectionChange(opt.id)}
                       data-testid={`transfer-type-${opt.id}`}
                       className={cn(
-                        "min-h-[44px] rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer text-center",
+                        "min-h-[44px] rounded-full border px-4 py-2 text-xs font-bold transition-colors cursor-pointer text-center",
                         active
                           ? "border-petrol bg-petrol text-ivory"
-                          : "border-sand bg-linen/50 text-ink hover:bg-linen",
+                          : "border-sand bg-linen/60 text-ink hover:bg-linen",
                       )}
                     >
                       {opt.label}
@@ -695,7 +695,9 @@ export function TransferEnquiryForm({
                   type="text"
                   value={flightNumber}
                   onChange={(e) => setFlightNumber(e.target.value)}
-                  placeholder="np. TU 721 / LO 531"
+                  placeholder={
+                    isPl ? "np. TU 721 / LO 531" : "e.g. TU 721 / LO 531"
+                  }
                   className={cn(FIELD_CLASS, "border-sand")}
                 />
               </div>
