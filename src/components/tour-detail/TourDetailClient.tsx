@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import {
   CalendarRange,
   Check,
@@ -19,6 +20,7 @@ import {
   Sparkles,
   Sunrise,
   Sunset,
+  Users,
 } from "lucide-react";
 import { InteractiveRouteMap } from "@/components/tour-detail/InteractiveRouteMap";
 import {
@@ -342,13 +344,39 @@ export function TourDetailClient({
     return Array.from(new Set(source.map((cp) => cp.locationName))).slice(0, 4);
   }, [sortedCheckpoints]);
 
+  // Visual Experience Highlights paired with checkpoint photos & concise descriptions
+  const photoPairedHighlights = useMemo(() => {
+    const candidates = sortedCheckpoints.filter(
+      (cp) =>
+        (cp.type === "attraction" || cp.type === "overnight") &&
+        cp.imageId &&
+        checkpointImagesById[cp.imageId],
+    );
+    const fallback =
+      candidates.length > 0
+        ? candidates
+        : sortedCheckpoints.filter(
+            (cp) => cp.imageId && checkpointImagesById[cp.imageId],
+          );
+    return fallback.slice(0, 4).map((cp) => ({
+      id: cp.id,
+      order: cp.order,
+      title: cp.title,
+      locationName: cp.locationName,
+      summary: cp.summary,
+      illustrativeTime: cp.illustrativeTime,
+      image: checkpointImagesById[cp.imageId!],
+    }));
+  }, [sortedCheckpoints, checkpointImagesById]);
+
   const faqItems = useMemo(
     () =>
       faqs.map((item, idx) => ({
         id: `faq-${idx}`,
         title: item.question,
+        meta: String(idx + 1).padStart(2, "0"),
         content: (
-          <p className="text-[15px] sm:text-sm text-charcoal/85 leading-[1.68] max-w-[65ch]">
+          <p className="text-[15px] sm:text-sm text-ink/85 leading-[1.68] max-w-[65ch]">
             {item.answer}
           </p>
         ),
@@ -372,17 +400,42 @@ export function TourDetailClient({
           "Active outdoor excursion involving uneven desert/mountain trails or extended physical activity.",
       };
 
+  const agePolicySummary = useMemo(() => {
+    const { freeUnderAge, childMaxAge } = activeVariant.priceRule;
+    if (isPl) {
+      const freePart =
+        freeUnderAge !== undefined
+          ? `Dzieci poniżej ${freeUnderAge} lat podróżują bezpłatnie (bez osobnego miejsca przy pełnym obłożeniu). `
+          : "";
+      const childPart = `Taryfa dziecięca obejmuje wiek 0–${childMaxAge} lat; od ${childMaxAge + 1} lat obowiązuje taryfa dla dorosłych. `;
+      const suitabilityPart = tour.familyFriendly
+        ? "Program przyjazny rodzinom z dziećmi."
+        : "Wycieczka zalecana dla dorosłych oraz starszej młodzieży ze względu na czas trwania lub charakter trasy.";
+      return `${freePart}${childPart}${suitabilityPart}`;
+    }
+
+    const freePart =
+      freeUnderAge !== undefined
+        ? `Children under ${freeUnderAge} join free of charge. `
+        : "";
+    const childPart = `Child pricing applies to ages 0–${childMaxAge}; travellers aged ${childMaxAge + 1}+ use the adult tier. `;
+    const suitabilityPart = tour.familyFriendly
+      ? "Family-friendly pacing and stops."
+      : "Recommended for adults and confident older youths due to route pace or terrain.";
+    return `${freePart}${childPart}${suitabilityPart}`;
+  }, [activeVariant.priceRule, tour.familyFriendly, isPl]);
+
   const shortBasis = SHORT_BASIS_LABELS[locale];
 
   return (
     <div className="bg-ivory has-mobile-bar pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] lg:pb-16">
-      {/* Top Editorial Header & Gallery */}
+      {/* Top Editorial Header & Panoramic Gallery */}
       <div className="border-b border-sand bg-ivory">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 pt-0 md:pt-6 pb-6 md:pb-10 flex flex-col">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 pt-0 md:pt-8 pb-8 md:pb-12 flex flex-col">
           {/* Breadcrumb: below gallery on mobile, top on desktop */}
           <nav
             aria-label={isPl ? "Ścieżka nawigacji" : "Breadcrumb"}
-            className="order-2 md:order-1 mt-3 md:mt-0 flex flex-wrap items-center gap-1.5 text-xs text-slate"
+            className="order-2 md:order-1 mt-3.5 md:mt-0 flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
           >
             <LocaleLink
               href="/"
@@ -390,14 +443,14 @@ export function TourDetailClient({
             >
               {isPl ? "Strona główna" : "Home"}
             </LocaleLink>
-            <ChevronRight className="h-3.5 w-3.5 text-sand" strokeWidth={1.75} />
+            <ChevronRight className="h-3 w-3 text-sand" strokeWidth={1.75} />
             <LocaleLink
               href="/experiences"
               className="hover:text-terracotta transition-colors"
             >
               {messages.nav.experiences}
             </LocaleLink>
-            <ChevronRight className="h-3.5 w-3.5 text-sand" strokeWidth={1.75} />
+            <ChevronRight className="h-3 w-3 text-sand" strokeWidth={1.75} />
             <LocaleLink
               href={`/experiences/${tour.category}`}
               className="hover:text-terracotta transition-colors"
@@ -405,26 +458,30 @@ export function TourDetailClient({
               {categoryName}
             </LocaleLink>
             <ChevronRight
-              className="hidden md:inline h-3.5 w-3.5 text-sand"
+              className="hidden md:inline h-3 w-3 text-sand"
               strokeWidth={1.75}
             />
-            <span className="hidden md:inline font-medium text-charcoal line-clamp-1">
+            <span className="hidden md:inline text-ink line-clamp-1">
               {tour.title}
             </span>
           </nav>
 
-          {/* Title & Badges */}
-          <div className="order-3 md:order-2 mt-3 md:mt-5 flex flex-col gap-3.5 lg:flex-row lg:items-end lg:justify-between">
+          {/* Title, Editorial Metadata & Starting Price */}
+          <div className="order-3 md:order-2 mt-4 md:mt-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="terracotta">{categoryName}</Badge>
                 <Badge tone="linen" className="font-mono">
-                  <Clock className="h-3 w-3 text-mediterranean" strokeWidth={1.75} />
+                  <Clock className="h-3 w-3 text-petrol" strokeWidth={1.75} />
                   <span>{durationText}</span>
+                </Badge>
+                <Badge tone="aqua" className="font-mono">
+                  <CalendarRange className="h-3 w-3 text-petrol" strokeWidth={1.75} />
+                  <span>{mobileSeasonSummary}</span>
                 </Badge>
                 <span
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 text-[11px] font-medium tracking-[0.03em]",
+                    "inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em]",
                     statusMeta.toneClass,
                   )}
                   title={statusMeta.label}
@@ -434,21 +491,21 @@ export function TourDetailClient({
                 </span>
               </div>
 
-              <h1 className="mt-2.5 md:mt-3 font-serif text-[1.75rem] sm:text-4xl lg:text-[2.65rem] font-medium leading-[1.14] tracking-[-0.02em] text-charcoal">
+              <h1 className="mt-3 md:mt-4 font-serif text-[2.15rem] sm:text-5xl lg:text-[3.25rem] font-normal leading-[1.06] tracking-[-0.025em] text-ink">
                 {tour.title}
               </h1>
 
-              <p className="mt-2.5 md:mt-3 text-[15px] sm:text-lg text-charcoal/80 leading-[1.6] max-w-[65ch]">
+              <p className="mt-3 md:mt-3.5 text-[15px] sm:text-lg text-ink/80 leading-[1.65] max-w-[62ch]">
                 {tour.subtitle}
               </p>
 
               {isSampleUnconfirmed && (
                 <p
                   data-testid="sample-unconfirmed-notice"
-                  className="mt-3 inline-flex items-start gap-2 rounded-[3px] border border-mediterranean/30 bg-mediterranean/8 px-3 py-2 text-xs text-charcoal/90 leading-relaxed"
+                  className="mt-3.5 inline-flex items-start gap-2 rounded-[2px] border-l-2 border-petrol bg-limestone/80 px-3.5 py-2.5 text-xs text-ink/90 leading-relaxed"
                 >
                   <Info
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mediterranean"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-petrol"
                     strokeWidth={1.75}
                   />
                   <span>
@@ -460,7 +517,28 @@ export function TourDetailClient({
               )}
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            {/* Desktop Starting Price + Save */}
+            <div className="flex flex-wrap items-center lg:flex-col lg:items-end gap-3 shrink-0">
+              <div className="hidden lg:block text-right">
+                <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
+                  {isPl ? "Cena orientacyjna od" : "Starting from"}
+                </span>
+                {isStartingPriceOnRequest ? (
+                  <p className="mt-0.5 font-serif text-2xl font-normal text-ink">
+                    {messages.terminology.priceOnRequest}
+                  </p>
+                ) : (
+                  <p className="mt-0.5 font-serif text-3xl font-normal text-ink leading-none">
+                    {formatPrice(startingPrice.amount, startingPrice.currency, {
+                      locale,
+                    })}{" "}
+                    <span className="font-sans text-xs text-slate">
+                      {shortBasis[startingPrice.basis]}
+                    </span>
+                  </p>
+                )}
+              </div>
+
               <SaveButton
                 slug={tour.slug}
                 itemType="tour"
@@ -474,13 +552,13 @@ export function TourDetailClient({
           {/* Mobile-only Key Facts Priority Strip (<1024px) */}
           <div
             data-testid="mobile-key-facts-strip"
-            className="order-4 lg:hidden mt-4 grid grid-cols-2 gap-2.5 rounded-[4px] border border-sand bg-linen/70 p-3.5"
+            className="order-4 lg:hidden mt-5 grid grid-cols-2 gap-3 border-y border-sand py-3.5"
           >
             <div className="min-w-0">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
+              <div className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
                 {isPl ? "Cena od" : "From Price"}
               </div>
-              <div className="mt-0.5 font-serif text-lg font-semibold text-charcoal leading-tight">
+              <div className="mt-0.5 font-serif text-xl font-normal text-ink leading-tight">
                 {isStartingPriceOnRequest ? (
                   messages.terminology.priceOnRequest
                 ) : (
@@ -497,41 +575,41 @@ export function TourDetailClient({
             </div>
 
             <div className="min-w-0">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
+              <div className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
                 {td.duration}
               </div>
-              <div className="mt-0.5 font-mono text-[13px] font-semibold text-charcoal leading-snug">
+              <div className="mt-0.5 font-mono text-[13px] font-medium text-ink leading-snug">
                 {durationText}
               </div>
             </div>
 
-            <div className="min-w-0 border-t border-sand/70 pt-2">
-              <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
-                <MapPin className="h-3 w-3 text-mediterranean shrink-0" strokeWidth={1.75} />
+            <div className="min-w-0 border-t border-sand/70 pt-2.5">
+              <div className="flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
+                <MapPin className="h-3 w-3 text-petrol shrink-0" strokeWidth={1.75} />
                 <span className="truncate">{td.departureCity}</span>
               </div>
-              <div className="mt-0.5 text-[13px] font-medium text-charcoal leading-snug break-words">
+              <div className="mt-0.5 text-[13px] font-medium text-ink leading-snug break-words">
                 {isPl ? `Z: ${activeOption.cityName}` : `From ${activeOption.cityName}`}{" "}
                 · {pickupStripSummary}
               </div>
             </div>
 
-            <div className="min-w-0 border-t border-sand/70 pt-2">
-              <div className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
+            <div className="min-w-0 border-t border-sand/70 pt-2.5">
+              <div className="flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
                 <CalendarRange className="h-3 w-3 text-olive shrink-0" strokeWidth={1.75} />
                 <span className="truncate">{td.seasonAvailability}</span>
               </div>
-              <div className="mt-0.5 text-[13px] font-medium text-charcoal leading-snug break-words">
+              <div className="mt-0.5 text-[13px] font-medium text-ink leading-snug break-words">
                 {mobileSeasonSummary}
               </div>
             </div>
           </div>
 
           {/* Synchronized Departure City Switcher Bar */}
-          <div className="order-5 md:order-3 mt-4 md:mt-6 flex flex-col gap-2.5 rounded-[4px] border border-sand bg-linen/65 px-3.5 py-3 sm:px-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="order-5 md:order-3 mt-4 md:mt-6 flex flex-col gap-2.5 border-y border-sand bg-limestone/45 px-3.5 py-3 sm:px-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-slate mr-1">
-                <MapPin className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol mr-1">
+                <MapPin className="h-3.5 w-3.5 text-petrol" strokeWidth={1.75} />
                 <span>{td.departureCity}:</span>
               </span>
               {availableOptions.map((opt) => {
@@ -544,10 +622,10 @@ export function TourDetailClient({
                     aria-pressed={isSelected}
                     onClick={() => handleCityChange(opt.citySlug)}
                     className={cn(
-                      "inline-flex min-h-[44px] sm:min-h-0 items-center rounded-[3px] border px-3.5 py-2 sm:px-3 sm:py-1 text-xs font-semibold transition-colors cursor-pointer",
+                      "inline-flex min-h-[44px] sm:min-h-0 items-center rounded-[2px] border px-3.5 py-2 sm:px-3 sm:py-1 text-xs font-semibold transition-colors cursor-pointer",
                       isSelected
-                        ? "border-mediterranean bg-mediterranean text-ivory"
-                        : "border-sand bg-ivory text-charcoal hover:border-charcoal/40",
+                        ? "border-petrol bg-petrol text-ivory"
+                        : "border-sand bg-ivory text-ink hover:border-petrol/40",
                     )}
                   >
                     {opt.cityName}
@@ -567,96 +645,96 @@ export function TourDetailClient({
             </p>
           </div>
 
-          {/* Photo Gallery: Full-bleed swipeable carousel first on mobile, Bento on md+ */}
-          <div className="order-1 md:order-4 mt-0 md:mt-6">
+          {/* Photo Gallery: Full-bleed swipeable carousel first on mobile, Asymmetric Collage on md+ */}
+          <div className="order-1 md:order-4 mt-0 md:mt-7">
             <PhotoGallery images={tour.images} tourTitle={tour.title} />
           </div>
         </div>
       </div>
 
       {/* Main Content + Sticky Booking Sidebar */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 pt-7 md:pt-10">
-        <div className="grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-12 items-start">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 pt-8 md:pt-12">
+        <div className="grid grid-cols-1 gap-10 lg:gap-12 lg:grid-cols-12 items-start">
           {/* Left Editorial & Interactive Column */}
-          <div className="lg:col-span-8 space-y-9 md:space-y-12 min-w-0">
-            {/* NEW Prominent Card: Your day at a glance / Plan wycieczki w skrócie */}
+          <div className="lg:col-span-8 space-y-10 md:space-y-14 min-w-0">
+            {/* Deep Petrol Accent Ribbon: Your day at a glance / Plan wycieczki w skrócie */}
             <section
               aria-label={td.dayAtGlance}
               data-testid="day-at-a-glance"
-              className="rounded-[4px] border border-mediterranean/30 bg-ivory p-4 sm:p-6 shadow-[0_2px_10px_rgba(23,75,99,0.05)]"
+              className="rounded-[2px] bg-petrol text-ivory p-5 sm:p-7 border-t-2 border-t-terracotta"
             >
-              <div className="flex flex-wrap items-start justify-between gap-2.5 border-b border-sand pb-3.5">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-aqua/20 pb-4">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-mediterranean">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-aqua">
                     {isPl
                       ? `Praktyczny rytm dnia · Z: ${activeOption.cityName}`
                       : `Hotel-Friendly Schedule · From ${activeOption.cityName}`}
                   </p>
-                  <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                  <h2 className="mt-1 font-serif text-[1.75rem] sm:text-[2.1rem] font-normal text-ivory leading-tight">
                     {td.dayAtGlance}
                   </h2>
                 </div>
-                <Badge tone="mediterranean" className="font-mono shrink-0">
+                <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-aqua/30 bg-petrol-deep px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-aqua shrink-0">
                   <Clock className="h-3 w-3 shrink-0" strokeWidth={1.75} />
                   <span>{durationBandBadge}</span>
-                </Badge>
+                </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-[3px] border border-sand bg-linen/60 p-3 min-w-0">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
-                    <MapPin className="h-3.5 w-3.5 text-mediterranean shrink-0" strokeWidth={1.75} />
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:divide-x sm:divide-aqua/20">
+                <div className="min-w-0 sm:pr-4">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-aqua">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                     <span>{td.departureCity}</span>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-charcoal break-words">
+                  <p className="mt-1.5 text-sm font-semibold text-ivory break-words">
                     {activeOption.cityName}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate leading-snug">
+                  <p className="mt-0.5 text-xs text-ivory/75 leading-snug">
                     {pickupStripSummary}
                   </p>
                 </div>
 
-                <div className="rounded-[3px] border border-sand bg-linen/60 p-3 min-w-0">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
+                <div className="min-w-0 border-t border-aqua/15 pt-3 sm:border-t-0 sm:pt-0 sm:px-4">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-aqua">
                     <Sunrise className="h-3.5 w-3.5 text-terracotta shrink-0" strokeWidth={1.75} />
                     <span>
                       {isPl ? "Okno odbioru / wyjazd" : "Illustrative Pickup"}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono text-sm font-semibold text-charcoal break-words">
+                  <p className="mt-1.5 font-mono text-sm font-semibold text-ivory break-words">
                     {pickupWindowDisplay}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate leading-snug">
+                  <p className="mt-0.5 text-xs text-ivory/75 leading-snug">
                     {isPl
                       ? `Wyjazd ok. ${activeOption.schedule.departureTime} (orientacyjnie)`
                       : `Departs ~${activeOption.schedule.departureTime} (illustrative)`}
                   </p>
                 </div>
 
-                <div className="rounded-[3px] border border-sand bg-linen/60 p-3 min-w-0">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
-                    <Clock className="h-3.5 w-3.5 text-olive shrink-0" strokeWidth={1.75} />
+                <div className="min-w-0 border-t border-aqua/15 pt-3 sm:border-t-0 sm:pt-0 sm:px-4">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-aqua">
+                    <Clock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                     <span>{td.duration}</span>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-charcoal break-words">
+                  <p className="mt-1.5 text-sm font-semibold text-ivory break-words">
                     {durationBandBadge}
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] text-slate leading-snug">
+                  <p className="mt-0.5 font-mono text-xs text-ivory/75 leading-snug">
                     {durationText}
                   </p>
                 </div>
 
-                <div className="rounded-[3px] border border-sand bg-linen/60 p-3 min-w-0">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
-                    <Sunset className="h-3.5 w-3.5 text-mediterranean shrink-0" strokeWidth={1.75} />
+                <div className="min-w-0 border-t border-aqua/15 pt-3 sm:border-t-0 sm:pt-0 sm:pl-4">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-aqua">
+                    <Sunset className="h-3.5 w-3.5 text-terracotta shrink-0" strokeWidth={1.75} />
                     <span>
                       {isPl ? "Szacowany powrót" : "Estimated Return"}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono text-sm font-semibold text-charcoal break-words">
+                  <p className="mt-1.5 font-mono text-sm font-semibold text-ivory break-words">
                     ~{returnTimeDisplay}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate leading-snug">
+                  <p className="mt-0.5 text-xs text-ivory/75 leading-snug">
                     {isSampleUnconfirmed
                       ? isPl
                         ? "Orientacyjnie · do potwierdzenia"
@@ -669,8 +747,8 @@ export function TourDetailClient({
               </div>
 
               {activityStops.length > 0 && (
-                <div className="mt-4 rounded-[3px] border border-sand bg-linen/40 px-3.5 py-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+                <div className="mt-5 border-t border-aqua/20 pt-4">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-aqua">
                     <Route className="h-3.5 w-3.5 text-terracotta shrink-0" strokeWidth={1.75} />
                     <span>
                       {isPl
@@ -678,11 +756,11 @@ export function TourDetailClient({
                         : "Key Itinerary Highlights"}
                     </span>
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
                     {activityStops.map((stop, idx) => (
                       <span
                         key={stop}
-                        className="inline-flex items-center gap-1.5 rounded-[2px] border border-sand bg-ivory px-2.5 py-1 text-xs font-medium text-charcoal"
+                        className="inline-flex items-center gap-1.5 rounded-[2px] border border-aqua/25 bg-petrol-deep/75 px-2.5 py-1 text-xs font-medium text-ivory"
                       >
                         <span className="font-mono text-[10px] font-semibold text-terracotta">
                           {String(idx + 1).padStart(2, "0")}
@@ -694,9 +772,9 @@ export function TourDetailClient({
                 </div>
               )}
 
-              <p className="mt-3 flex items-start gap-2 text-xs text-slate leading-relaxed">
+              <p className="mt-4 flex items-start gap-2 text-xs text-ivory/75 leading-relaxed">
                 <Info
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mediterranean"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-aqua"
                   strokeWidth={1.75}
                 />
                 <span>
@@ -707,7 +785,7 @@ export function TourDetailClient({
               </p>
             </section>
 
-            {/* Quick Facts 2-Column Grid */}
+            {/* Quick Facts Architectural Grid */}
             <QuickFacts
               tour={tour}
               activeOption={activeOption}
@@ -715,21 +793,21 @@ export function TourDetailClient({
               pickupLocations={activeCityPickups}
             />
 
-            {/* Editorial About & Highlights */}
+            {/* Editorial Overview & Photo-Paired Experience Highlights */}
             <section
               aria-label={isPl ? "Opis wycieczki" : "About this excursion"}
-              className="space-y-5 sm:space-y-6"
+              className="space-y-8"
             >
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
                   {isPl ? "Opis" : "Overview"} · {tour.destinationRegion}
                 </p>
-                <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
+                <h2 className="mt-1 font-serif text-[1.75rem] sm:text-[2.1rem] font-normal text-ink leading-tight">
                   {td.overviewTitle}
                 </h2>
                 <p
                   className={cn(
-                    "mt-3 text-[15px] sm:text-base text-charcoal/90 leading-[1.7] max-w-[65ch] whitespace-pre-line",
+                    "mt-3.5 text-[15px] sm:text-base text-ink/90 leading-[1.75] max-w-[65ch] whitespace-pre-line",
                     !aboutExpandedMobile && "line-clamp-4 md:line-clamp-none",
                   )}
                 >
@@ -740,7 +818,7 @@ export function TourDetailClient({
                     type="button"
                     aria-expanded={aboutExpandedMobile}
                     onClick={() => setAboutExpandedMobile((prev) => !prev)}
-                    className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta md:hidden cursor-pointer"
+                    className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol hover:text-terracotta md:hidden cursor-pointer"
                   >
                     <span>
                       {aboutExpandedMobile
@@ -762,19 +840,67 @@ export function TourDetailClient({
                 )}
               </div>
 
-              <div className="rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-6">
-                <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
-                  <Sparkles
-                    className="h-4 w-4 text-terracotta shrink-0"
-                    strokeWidth={1.75}
-                  />
-                  <span>{td.highlightsTitle}</span>
-                </h3>
-                <ul className="mt-3.5 sm:mt-4 grid grid-cols-1 gap-2.5 sm:gap-3 sm:grid-cols-2">
+              {/* Experience Highlights: Visual Attraction Pairings + Complete Checklist */}
+              <div className="border-t border-sand pt-7 space-y-6">
+                <div className="flex items-end justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
+                      {isPl ? "Wybrane przystanki" : "Experience Highlights"}
+                    </p>
+                    <h3 className="mt-1 flex items-center gap-2 font-serif text-[1.55rem] sm:text-[1.8rem] font-normal text-ink leading-tight">
+                      <Sparkles
+                        className="h-4 w-4 text-terracotta shrink-0"
+                        strokeWidth={1.75}
+                      />
+                      <span>{td.highlightsTitle}</span>
+                    </h3>
+                  </div>
+                </div>
+
+                {photoPairedHighlights.length > 0 && (
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    {photoPairedHighlights.map((stop) => (
+                      <article
+                        key={stop.id}
+                        className="group border-b border-sand pb-4 flex flex-col gap-3"
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-limestone">
+                          <Image
+                            src={stop.image.src}
+                            alt={stop.image.alt}
+                            fill
+                            loading="lazy"
+                            sizes="(max-width: 640px) 100vw, 360px"
+                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-petrol">
+                            <span>
+                              {String(stop.order).padStart(2, "0")} ·{" "}
+                              {stop.locationName}
+                            </span>
+                            <span className="text-slate">
+                              {stop.illustrativeTime}
+                            </span>
+                          </div>
+                          <h4 className="mt-1 font-serif text-xl font-normal text-ink leading-snug">
+                            {stop.title}
+                          </h4>
+                          <p className="mt-1 text-sm text-ink/80 leading-relaxed line-clamp-3">
+                            {stop.summary}
+                          </p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 pt-1">
                   {tour.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-[15px] sm:text-sm text-charcoal/90 leading-[1.55]"
+                      className="flex items-start gap-2.5 text-[15px] sm:text-sm text-ink/90 leading-[1.6]"
                     >
                       <Check
                         className="mt-1 h-4 w-4 shrink-0 text-olive"
@@ -795,28 +921,28 @@ export function TourDetailClient({
                   : "Seasonal availability and weather conditions"
               }
               data-testid="seasonal-weather-section"
-              className="rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-6 space-y-4"
+              className="border-y border-sand bg-limestone/45 px-4 py-6 sm:px-6 sm:py-8 space-y-5"
             >
-              <div className="border-b border-sand pb-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+              <div className="border-b border-sand pb-3.5">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
                   {isPl ? "Sezonowość i pogoda" : "Seasonality & Conditions"}
                 </p>
-                <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                <h2 className="mt-1 font-serif text-[1.65rem] sm:text-[1.95rem] font-normal text-ink leading-tight">
                   {isPl
                     ? "Kiedy jechać i warunki pogodowe"
                     : "When to Go & Weather Dependency"}
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:divide-x md:divide-sand">
                 {/* Seasons breakdown: Available vs Recommended */}
-                <div className="rounded-[3px] border border-sand bg-ivory p-4 space-y-3">
+                <div className="space-y-3.5 md:pr-6">
                   <div className="flex items-center gap-2">
                     <CalendarRange
-                      className="h-4 w-4 text-mediterranean shrink-0"
+                      className="h-4 w-4 text-petrol shrink-0"
                       strokeWidth={1.75}
                     />
-                    <h3 className="font-serif text-base font-medium text-charcoal">
+                    <h3 className="font-serif text-lg font-normal text-ink">
                       {isPl ? "Dostępność sezonowa" : "Seasonal Availability"}
                     </h3>
                   </div>
@@ -831,18 +957,23 @@ export function TourDetailClient({
                         <div
                           key={season}
                           className={cn(
-                            "rounded-[2px] border px-2 py-1.5 text-center",
+                            "rounded-[2px] border px-2 py-2 text-center",
                             !isAvailable
-                              ? "border-sand/70 bg-linen/50 text-slate/65"
+                              ? "border-sand/70 bg-ivory/40 text-slate/65"
                               : isRecommended
-                                ? "border-olive/45 bg-olive/12 text-charcoal"
-                                : "border-sand bg-linen/40 text-charcoal",
+                                ? "border-petrol bg-petrol text-ivory"
+                                : "border-sand bg-ivory text-ink",
                           )}
                         >
                           <div className="text-xs font-semibold">
                             {getSeasonShortLabel(season, locale)}
                           </div>
-                          <div className="mt-0.5 text-[10px] leading-tight">
+                          <div
+                            className={cn(
+                              "mt-0.5 font-mono text-[10px] leading-tight",
+                              isAvailable && isRecommended ? "text-aqua" : "",
+                            )}
+                          >
                             {!isAvailable
                               ? isPl
                                 ? "Nie kursuje"
@@ -850,27 +981,27 @@ export function TourDetailClient({
                               : isRecommended
                                 ? isPl
                                   ? "Polecane"
-                                  : "Recommended"
+                                  : "Best"
                                 : isPl
                                   ? "Dostępne"
-                                  : "Available"}
+                                  : "Open"}
                           </div>
                         </div>
                       );
                     })}
                   </div>
 
-                  <dl className="space-y-1.5 text-xs">
-                    <div className="flex flex-wrap justify-between gap-1 border-t border-sand/70 pt-2">
-                      <dt className="font-semibold text-slate">
+                  <dl className="space-y-2 text-xs">
+                    <div className="flex flex-wrap justify-between gap-1 border-t border-sand/70 pt-2.5">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
                         {isPl ? "Dostępne sezony" : "Available seasons"}
                       </dt>
-                      <dd className="font-medium text-charcoal text-right">
+                      <dd className="font-medium text-ink text-right">
                         {availableSeasonsLabel}
                       </dd>
                     </div>
-                    <div className="flex flex-wrap justify-between gap-1 border-t border-sand/70 pt-1.5">
-                      <dt className="font-semibold text-slate">
+                    <div className="flex flex-wrap justify-between gap-1 border-t border-sand/70 pt-2">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
                         {isPl ? "Polecane pory roku" : "Recommended seasons"}
                       </dt>
                       <dd className="font-medium text-olive text-right">
@@ -880,7 +1011,7 @@ export function TourDetailClient({
                   </dl>
 
                   {tour.seasonalNote && (
-                    <p className="text-xs text-charcoal/85 leading-relaxed">
+                    <p className="text-xs text-ink/85 leading-relaxed">
                       {tour.seasonalNote}
                     </p>
                   )}
@@ -891,22 +1022,22 @@ export function TourDetailClient({
                 </div>
 
                 {/* Weather dependency */}
-                <div className="rounded-[3px] border border-sand bg-ivory p-4 space-y-3 flex flex-col justify-between">
-                  <div className="space-y-2.5">
+                <div className="space-y-3.5 flex flex-col justify-between md:pl-6 border-t border-sand pt-5 md:border-t-0 md:pt-0">
+                  <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <CloudSun
                           className="h-4 w-4 text-terracotta shrink-0"
                           strokeWidth={1.75}
                         />
-                        <h3 className="font-serif text-base font-medium text-charcoal">
+                        <h3 className="font-serif text-lg font-normal text-ink">
                           {td.weatherDependency}
                         </h3>
                       </div>
                       <span
                         data-testid="weather-dependency-level"
                         className={cn(
-                          "inline-flex items-center rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold",
+                          "inline-flex items-center rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em]",
                           weatherMeta.toneClass,
                         )}
                       >
@@ -916,7 +1047,7 @@ export function TourDetailClient({
 
                     <p
                       data-testid="weather-dependency-note"
-                      className="text-[14px] sm:text-sm text-charcoal/85 leading-[1.6]"
+                      className="text-[14px] sm:text-sm text-ink/85 leading-[1.65]"
                     >
                       {tour.weatherDependency.note}
                     </p>
@@ -958,7 +1089,7 @@ export function TourDetailClient({
               checkpointImagesById={checkpointImagesById}
             />
 
-            {/* Included vs Excluded Services + Optional Extras */}
+            {/* Included vs Excluded Services (Hairline Split) + Optional Extras */}
             <MobileExpandableSection
               eyebrow={isPl ? "Zakres świadczeń" : "Service Breakdown"}
               title={
@@ -979,20 +1110,20 @@ export function TourDetailClient({
               defaultOpenMobile
             >
               {isSampleUnconfirmed && (
-                <p className="rounded-[3px] border border-mediterranean/30 bg-mediterranean/8 px-3.5 py-2.5 text-xs text-charcoal/90 leading-relaxed">
+                <p className="rounded-[2px] border-l-2 border-petrol bg-limestone/80 px-3.5 py-2.5 text-xs text-ink/90 leading-relaxed">
                   {isPl
                     ? "Przykładowe świadczenia — poniższa lista ma charakter poglądowy i jest potwierdzana przez organizatora przy zapytaniu o wycenę."
                     : "Sample inclusions — the items below are indicative proposals and will be confirmed by the operator when you request a quote."}
                 </p>
               )}
 
-              <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-                <div className="rounded-[4px] border border-olive/35 bg-linen/55 p-4 sm:p-5">
-                  <div className="flex items-center gap-2 border-b border-sand pb-2.5">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:divide-x md:divide-sand border-b border-sand pb-6">
+                <div className="md:pr-6">
+                  <div className="flex items-center gap-2 pb-3">
                     <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-olive/15 text-olive">
                       <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
                     </span>
-                    <h3 className="font-serif text-lg font-medium text-charcoal">
+                    <h3 className="font-serif text-xl font-normal text-ink">
                       {isSampleUnconfirmed
                         ? isPl
                           ? "Proponowane świadczenia (przykład)"
@@ -1000,11 +1131,11 @@ export function TourDetailClient({
                         : td.includedTitle}
                     </h3>
                   </div>
-                  <ul className="mt-3.5 space-y-2.5">
+                  <ul className="space-y-2.5">
                     {tour.included.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-[15px] sm:text-sm text-charcoal/90 leading-[1.55]"
+                        className="flex items-start gap-2.5 text-[15px] sm:text-sm text-ink/90 leading-[1.6]"
                       >
                         <Check
                           className="mt-1 h-4 w-4 shrink-0 text-olive"
@@ -1016,20 +1147,20 @@ export function TourDetailClient({
                   </ul>
                 </div>
 
-                <div className="rounded-[4px] border border-terracotta/30 bg-ivory p-4 sm:p-5">
-                  <div className="flex items-center gap-2 border-b border-sand pb-2.5">
+                <div className="md:pl-6 border-t border-sand pt-5 md:border-t-0 md:pt-0">
+                  <div className="flex items-center gap-2 pb-3">
                     <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-terracotta/12 text-terracotta">
                       <Minus className="h-3.5 w-3.5" strokeWidth={2.25} />
                     </span>
-                    <h3 className="font-serif text-lg font-medium text-charcoal">
+                    <h3 className="font-serif text-xl font-normal text-ink">
                       {td.excludedTitle}
                     </h3>
                   </div>
-                  <ul className="mt-3.5 space-y-2.5">
+                  <ul className="space-y-2.5">
                     {tour.excluded.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-[15px] sm:text-sm text-slate leading-[1.55]"
+                        className="flex items-start gap-2.5 text-[15px] sm:text-sm text-slate leading-[1.6]"
                       >
                         <Minus
                           className="mt-1 h-4 w-4 shrink-0 text-terracotta"
@@ -1043,16 +1174,16 @@ export function TourDetailClient({
               </div>
 
               {tour.optionalExtras.length > 0 && (
-                <div className="rounded-[4px] border border-sand bg-linen/45 p-4 sm:p-5 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-2.5">
-                    <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
+                <div className="pt-2 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="flex items-center gap-2 font-serif text-xl font-normal text-ink">
                       <PlusCircle
-                        className="h-4 w-4 text-mediterranean shrink-0"
+                        className="h-4 w-4 text-petrol shrink-0"
                         strokeWidth={1.75}
                       />
                       <span>{td.optionalExtrasTitle}</span>
                     </h3>
-                    <span className="text-xs text-slate">
+                    <span className="font-mono text-[11px] text-slate">
                       {isPl
                         ? "Do wyboru w panelu rezerwacji"
                         : "Selectable in the booking panel"}
@@ -1062,13 +1193,13 @@ export function TourDetailClient({
                     {tour.optionalExtras.map((extra) => (
                       <div
                         key={extra.id}
-                        className="rounded-[3px] border border-sand bg-ivory p-3"
+                        className="rounded-[2px] border border-sand bg-limestone/45 p-3.5"
                       >
                         <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-sm font-semibold text-charcoal">
+                          <span className="text-sm font-semibold text-ink">
                             {extra.title}
                           </span>
-                          <span className="font-mono text-xs font-semibold text-mediterranean shrink-0">
+                          <span className="font-mono text-xs font-semibold text-petrol shrink-0">
                             +{formatPrice(extra.price, extra.currency, { locale })}
                           </span>
                         </div>
@@ -1097,16 +1228,16 @@ export function TourDetailClient({
                   : "Pickup and meeting information"
               }
               data-testid="pickup-meeting-section"
-              className="rounded-[4px] border border-sand bg-linen/70 p-4 sm:p-6 space-y-4"
+              className="border-t border-sand pt-7 space-y-5"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-3.5">
+              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-sand pb-3.5">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
                     {isPl
                       ? `Wyjazd i odbiór · Z: ${activeOption.cityName}`
                       : `Departure & Pickup · From ${activeOption.cityName}`}
                   </p>
-                  <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                  <h2 className="mt-1 font-serif text-[1.65rem] sm:text-[1.95rem] font-normal text-ink leading-tight">
                     {isPl
                       ? "Informacje o odbiorze i spotkaniu"
                       : "Pickup & Meeting Information"}
@@ -1114,7 +1245,7 @@ export function TourDetailClient({
                 </div>
                 <LocaleLink
                   href={`/destinations/${activeOption.citySlug}`}
-                  className="inline-flex min-h-[44px] sm:min-h-0 items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta transition-colors"
+                  className="inline-flex min-h-[44px] sm:min-h-0 items-center font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol hover:text-terracotta transition-colors"
                 >
                   {isPl
                     ? `Wycieczki z: ${activeOption.cityName}`
@@ -1122,17 +1253,16 @@ export function TourDetailClient({
                 </LocaleLink>
               </div>
 
-              {/* Explicit distinction: Departure City vs Hotel Pickup Area vs Activity / Route Stops */}
-              <div className="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-3">
-                <div className="rounded-[3px] border border-sand bg-ivory p-3.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+              <div className="grid grid-cols-1 gap-4 sm:gap-0 sm:grid-cols-3 sm:divide-x sm:divide-sand border-b border-sand pb-5">
+                <div className="sm:pr-4">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
                     <MapPin
-                      className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                      className="h-3.5 w-3.5 text-petrol shrink-0"
                       strokeWidth={1.75}
                     />
                     <span>{td.departureCity}</span>
                   </div>
-                  <div className="mt-1 text-sm font-semibold text-charcoal">
+                  <div className="mt-1.5 text-sm font-semibold text-ink">
                     {isPl
                       ? `Z: ${activeOption.cityName}`
                       : `From ${activeOption.cityName}`}
@@ -1143,8 +1273,8 @@ export function TourDetailClient({
                   </div>
                 </div>
 
-                <div className="rounded-[3px] border border-sand bg-ivory p-3.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+                <div className="sm:px-4 border-t border-sand/60 pt-3 sm:border-t-0 sm:pt-0">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
                     <Clock
                       className="h-3.5 w-3.5 text-terracotta shrink-0"
                       strokeWidth={1.75}
@@ -1153,7 +1283,7 @@ export function TourDetailClient({
                       {isPl ? "Strefa odbioru z hotelu" : "Hotel Pickup Area"}
                     </span>
                   </div>
-                  <div className="mt-1 font-mono text-sm font-semibold text-charcoal">
+                  <div className="mt-1.5 font-mono text-sm font-semibold text-ink">
                     {activeOption.schedule.pickupWindowStart
                       ? `${activeOption.schedule.pickupWindowStart} – ${activeOption.schedule.pickupWindowEnd ?? activeOption.schedule.departureTime}`
                       : isPl
@@ -1171,8 +1301,8 @@ export function TourDetailClient({
                   </div>
                 </div>
 
-                <div className="rounded-[3px] border border-sand bg-ivory p-3.5">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+                <div className="sm:pl-4 border-t border-sand/60 pt-3 sm:border-t-0 sm:pt-0">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
                     <Route
                       className="h-3.5 w-3.5 text-olive shrink-0"
                       strokeWidth={1.75}
@@ -1181,21 +1311,21 @@ export function TourDetailClient({
                       {isPl ? "Przystanki na trasie" : "Activity & Route Stops"}
                     </span>
                   </div>
-                  <div className="mt-1 text-[13px] sm:text-xs font-medium text-charcoal leading-snug">
+                  <div className="mt-1.5 text-[13px] sm:text-xs font-medium text-ink leading-snug">
                     {activityStops.join(" · ")}
                   </div>
                 </div>
               </div>
 
               {activeOption.transferNote && (
-                <p className="text-[15px] sm:text-sm text-charcoal/85 leading-[1.65] max-w-[65ch]">
+                <p className="text-[15px] sm:text-sm text-ink/85 leading-[1.65] max-w-[65ch]">
                   {activeOption.transferNote}
                 </p>
               )}
 
               {activeCityPickups.length > 0 && (
-                <div className="space-y-2.5 pt-1">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-slate">
+                <div className="space-y-3 pt-1">
+                  <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-slate">
                     {isPl
                       ? `Strefy odbioru z hoteli — ${activeOption.cityName}`
                       : `Hotel Pickup Zones in ${activeOption.cityName}`}
@@ -1204,19 +1334,19 @@ export function TourDetailClient({
                     {activeCityPickups.map((loc) => (
                       <div
                         key={loc.id}
-                        className="rounded-[3px] border border-sand bg-ivory p-3.5"
+                        className="rounded-[2px] border border-sand bg-limestone/45 p-3.5"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="font-semibold text-sm text-charcoal">
+                          <span className="font-semibold text-sm text-ink">
                             {loc.name}
                           </span>
-                          <span className="font-mono text-[11px] text-mediterranean shrink-0">
+                          <span className="font-mono text-[11px] text-petrol shrink-0">
                             {loc.pickupWindow}
                           </span>
                         </div>
                         <p className="mt-0.5 text-xs text-slate">{loc.zone}</p>
                         {loc.notes && (
-                          <p className="mt-1.5 text-[13px] sm:text-xs text-charcoal/80 leading-snug">
+                          <p className="mt-1.5 text-[13px] sm:text-xs text-ink/80 leading-snug">
                             {loc.notes}
                           </p>
                         )}
@@ -1227,15 +1357,15 @@ export function TourDetailClient({
               )}
             </section>
 
-            {/* Progressive Disclosure: Secondary Information (expandable on both desktop & mobile) */}
-            <div className="space-y-4">
+            {/* Progressive Disclosure: Important Information (Clothing, What to bring, Accessibility, Age restrictions, Weather, Cancellation, Operational notes) */}
+            <div>
               <MobileExpandableSection
-                eyebrow={isPl ? "Przygotowanie i tempo" : "Preparation & Pace"}
+                eyebrow={isPl ? "Przygotowanie i dostępność" : "Important Information"}
                 title={td.goodToKnowTitle}
                 summary={
                   isPl
-                    ? "Co zabrać, zalecany strój i poziom aktywności"
-                    : "What to bring, clothing recommendations, and physical pace"
+                    ? "Co zabrać, strój, wiek uczestników i dostępność"
+                    : "What to bring, clothing, age rules, and accessibility"
                 }
                 ariaLabel={
                   isPl
@@ -1247,8 +1377,8 @@ export function TourDetailClient({
                 defaultOpenDesktop={false}
               >
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div className="rounded-[4px] border border-sand bg-linen/40 p-4 space-y-2.5">
-                    <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
+                  <div className="rounded-[2px] border border-sand bg-limestone/45 p-4 space-y-2.5">
+                    <h3 className="flex items-center gap-2 font-serif text-lg font-normal text-ink">
                       <Shirt className="h-4 w-4 text-terracotta shrink-0" strokeWidth={1.75} />
                       <span>
                         {isPl
@@ -1256,12 +1386,12 @@ export function TourDetailClient({
                           : "What to Bring & Clothing"}
                       </span>
                     </h3>
-                    <ul className="space-y-2 text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
+                    <ul className="space-y-2 text-[15px] sm:text-sm text-ink/85 leading-[1.6]">
                       {tour.goodToKnow.length > 0 ? (
                         tour.goodToKnow.map((note) => (
                           <li key={note} className="flex items-start gap-2">
                             <Info
-                              className="mt-1 h-3.5 w-3.5 shrink-0 text-mediterranean"
+                              className="mt-1 h-3.5 w-3.5 shrink-0 text-petrol"
                               strokeWidth={1.75}
                             />
                             <span>{note}</span>
@@ -1277,52 +1407,62 @@ export function TourDetailClient({
                     </ul>
                   </div>
 
-                  <div className="rounded-[4px] border border-sand bg-linen/40 p-4">
-                    <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
-                      <Compass
-                        className="h-4 w-4 text-mediterranean shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      <span>
-                        {isPl
-                          ? "Tempo zwiedzania i dostępność"
-                          : "Physical Pace & Accessibility"}
-                      </span>
-                    </h3>
-                    <p className="mt-2 text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
-                      {difficultyDescription[tour.difficulty]}{" "}
-                      {tour.familyFriendly
-                        ? isPl
-                          ? "Odpowiednie dla rodzin podróżujących z dziećmi."
-                          : "Suitable for families travelling with children."
-                        : isPl
-                          ? "Najlepiej sprawdzi się dla dorosłych i osób lubiących aktywny program."
-                          : "Best suited for adults and confident outdoor participants."}
-                    </p>
+                  <div className="rounded-[2px] border border-sand bg-limestone/45 p-4 space-y-3">
+                    <div>
+                      <h3 className="flex items-center gap-2 font-serif text-lg font-normal text-ink">
+                        <Compass
+                          className="h-4 w-4 text-petrol shrink-0"
+                          strokeWidth={1.75}
+                        />
+                        <span>
+                          {isPl
+                            ? "Tempo zwiedzania i dostępność"
+                            : "Physical Pace & Accessibility"}
+                        </span>
+                      </h3>
+                      <p className="mt-1.5 text-[15px] sm:text-sm text-ink/85 leading-[1.6]">
+                        {difficultyDescription[tour.difficulty]}
+                      </p>
+                    </div>
+
+                    <div className="border-t border-sand/70 pt-3">
+                      <h4 className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-petrol">
+                        <Users className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                        <span>
+                          {isPl
+                            ? "Wiek uczestników i zasady dla dzieci"
+                            : "Age Guidelines & Child Pricing"}
+                        </span>
+                      </h4>
+                      <p className="mt-1 text-xs sm:text-[13px] text-ink/85 leading-relaxed">
+                        {agePolicySummary}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </MobileExpandableSection>
 
               <MobileExpandableSection
-                eyebrow={isPl ? "Warunki i zasady" : "Conditions & Policies"}
+                eyebrow={isPl ? "Warunki i uwagi operacyjne" : "Policies & Operations"}
                 title={
                   isPl
-                    ? "Pogoda i zasady anulacji"
-                    : "Weather & Cancellation Notes"
+                    ? "Pogoda, anulacja i uwagi operacyjne"
+                    : "Weather, Cancellation & Operational Notes"
                 }
                 summary={`${weatherMeta.label} · ${cancellationSummary}`}
                 ariaLabel={
                   isPl
-                    ? "Warunki pogodowe i zasady anulacji"
-                    : "Weather and cancellation policy"
+                    ? "Warunki pogodowe, anulacja i uwagi operacyjne"
+                    : "Weather, cancellation policy, and operational notes"
                 }
                 dataTestId="weather-cancellation-section"
                 collapsibleOnDesktop
                 defaultOpenDesktop={false}
+                className="border-b border-sand"
               >
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div className="rounded-[4px] border border-sand bg-linen/40 p-4 space-y-2">
-                    <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
+                  <div className="rounded-[2px] border border-sand bg-limestone/45 p-4 space-y-2">
+                    <h3 className="flex items-center gap-2 font-serif text-lg font-normal text-ink">
                       <CloudSun
                         className="h-4 w-4 text-terracotta shrink-0"
                         strokeWidth={1.75}
@@ -1330,32 +1470,40 @@ export function TourDetailClient({
                       <span>
                         {isPl
                           ? "Pogoda i ewentualne zmiany trasy"
-                          : "Weather & Schedule Adjustments"}
+                          : "Weather & Operational Notes"}
                       </span>
                     </h3>
-                    <p className="text-xs font-semibold text-mediterranean">
+                    <p className="font-mono text-[11px] font-medium text-petrol">
                       {weatherMeta.label}
                     </p>
-                    <p className="text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
+                    <p className="text-[15px] sm:text-sm text-ink/85 leading-[1.6]">
                       {tour.weatherDependency.note}
                     </p>
                     {activeOption.schedule.scheduleNote && (
-                      <p className="text-xs text-slate leading-relaxed">
+                      <p className="text-xs text-slate leading-relaxed border-t border-sand/60 pt-2">
                         {activeOption.schedule.scheduleNote}
+                      </p>
+                    )}
+                    {activeOption.availability.availabilityNote && (
+                      <p className="text-xs text-slate leading-relaxed">
+                        {activeOption.availability.availabilityNote}
                       </p>
                     )}
                   </div>
 
-                  <div className="rounded-[4px] border border-sand bg-linen/40 p-4 space-y-2">
-                    <h3 className="flex items-center gap-2 font-serif text-lg font-medium text-charcoal">
+                  <div className="rounded-[2px] border border-sand bg-limestone/45 p-4 space-y-2">
+                    <h3 className="flex items-center gap-2 font-serif text-lg font-normal text-ink">
                       <ShieldAlert
                         className="h-4 w-4 text-olive shrink-0"
                         strokeWidth={1.75}
                       />
                       <span>{td.cancellationTitle}</span>
                     </h3>
-                    <p className="text-[15px] sm:text-sm text-charcoal/85 leading-[1.6]">
+                    <p className="text-[15px] sm:text-sm text-ink/85 leading-[1.6]">
                       {cancellationSummary}
+                    </p>
+                    <p className="text-xs text-slate leading-relaxed border-t border-sand/60 pt-2">
+                      {statusMeta.label}
                     </p>
                   </div>
                 </div>
@@ -1369,10 +1517,10 @@ export function TourDetailClient({
                 className="space-y-4"
               >
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
                     {isPl ? "Najczęstsze pytania" : "Common Questions"}
                   </p>
-                  <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
+                  <h2 className="mt-1 font-serif text-[1.75rem] sm:text-[2.1rem] font-normal text-ink leading-tight">
                     {td.faqTitle}
                   </h2>
                 </div>
@@ -1398,27 +1546,27 @@ export function TourDetailClient({
       {relatedTours.length > 0 && (
         <section
           aria-label={td.relatedTitle}
-          className="mt-12 md:mt-16 border-t border-sand bg-linen/70 py-10 md:py-14"
+          className="mt-14 md:mt-20 border-t border-sand bg-limestone/65 py-12 md:py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-sand pb-5">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
                   {isPl ? "Zobacz również" : "Continue Exploring"}
                 </p>
-                <h2 className="mt-0.5 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                <h2 className="mt-1 font-serif text-[1.85rem] sm:text-[2.4rem] font-normal text-ink leading-tight">
                   {td.relatedTitle}
                 </h2>
               </div>
               <LocaleLink
                 href="/tours"
-                className="inline-flex min-h-[44px] sm:min-h-0 items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta transition-colors"
+                className="inline-flex min-h-[44px] sm:min-h-0 items-center font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol hover:text-terracotta transition-colors"
               >
                 {isPl ? "Zobacz wszystkie wycieczki" : "Browse all excursions"}
               </LocaleLink>
             </div>
 
-            <div className="mt-6 md:mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 md:mt-9 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
               {relatedTours.map((relTour) => (
                 <TourCard
                   key={relTour.id}

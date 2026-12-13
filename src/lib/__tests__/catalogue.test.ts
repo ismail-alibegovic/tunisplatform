@@ -5,6 +5,12 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { resolveBrandConfig } from "@/config/brand";
 import {
+  getActiveCountries,
+  getAllCountries,
+  getCountryBySlug,
+  getRegionsForCountry,
+} from "@/config/countries";
+import {
   isDateAvailableForTour,
   isTourAvailableInSeason,
 } from "@/lib/availability";
@@ -15,10 +21,12 @@ import {
   getTourFaqs,
 } from "@/lib/data";
 import { calculateBookingPrice, getStartingPriceForTour } from "@/lib/pricing";
+import { LocalBookingService } from "@/lib/services/bookingService";
 import {
   getServerCatalogService,
   loadCatalogDatasetFromDisk,
 } from "@/lib/services/catalogServer";
+import { DEMO_SEED_BOOKINGS } from "@/lib/storage";
 import {
   CollectionSchema,
   DEPARTURE_HUB_SLUGS,
@@ -41,7 +49,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (27 tours), destinations.json (6 cities), and collections.json (12 collections)", async () => {
+  it("validates excursions.json (27 tours), destinations.json (6 cities), and collections.json (13 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -54,13 +62,15 @@ describe("catalogue data integrity & schema conformance", () => {
 
     expect(tours).toHaveLength(27);
     expect(destinations).toHaveLength(6);
-    expect(collections).toHaveLength(12);
+    expect(collections).toHaveLength(13);
 
     const dataset = await loadCatalogDatasetFromDisk();
     expect(dataset.tours).toHaveLength(27);
     expect(dataset.departureCities).toHaveLength(6);
-    expect(dataset.collections).toHaveLength(12);
+    expect(dataset.collections).toHaveLength(13);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
+    expect(tours.every((t) => t.countrySlug === "tunisia")).toBe(true);
+    expect(destinations.every((d) => d.countrySlug === "tunisia")).toBe(true);
   });
 
   it("enforces strictly 6 authorized departure cities with Monastir as primary (>= 19 excursions) and zero Djerba/Zarzis", async () => {
@@ -391,13 +401,14 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(isTourAvailableInSeason(kuriatTour, "summer")).toBe(true);
   });
 
-  it("validates all 12 curated collections including Summer in Tunisia, Tunisia Beyond Summer, The VIP Collection, and Perfect for Your Hotel Holiday", async () => {
+  it("validates all 13 curated collections including Short Experiences, Summer in Tunisia, Tunisia Beyond Summer, The VIP Collection, and Perfect for Your Hotel Holiday", async () => {
     const [catalog, extendedCollections] = await Promise.all([
       getServerCatalogService(),
       getExtendedCollections(),
     ]);
 
     const expectedSlugs = [
+      "short-experiences",
       "summer-in-tunisia",
       "tunisia-beyond-summer",
       "into-the-sahara",
@@ -438,13 +449,51 @@ describe("catalogue data integrity & schema conformance", () => {
     }
   });
 
-  it("removes fabricated contact channels from default brandConfig", () => {
-    const cfg = resolveBrandConfig("tunaya");
+  it("validates adaymore brandConfig, country hierarchy, and ADM-2026-* / legacy TNY-2026-* booking lookup", async () => {
+    const cfg = resolveBrandConfig("adaymore");
+    expect(cfg.name).toBe("adaymore");
+    expect(cfg.domain).toBe("adaymore.com");
+    expect(cfg.tagline).toBe("Make more of every day.");
     expect(cfg.supportPhone).toBeNull();
     expect(cfg.supportEmail).toBeNull();
     expect(cfg.whatsappNumber).toBeNull();
     expect(cfg.hasConfiguredContact).toBe(false);
     expect(cfg.demoContactNotice.length).toBeGreaterThan(10);
-    expect(cfg.workingBrandNote.toLowerCase()).not.toContain("config file");
+    expect(cfg.workingBrandNote.toLowerCase()).not.toContain("tunaya");
+
+    const activeCountries = getActiveCountries();
+    expect(activeCountries).toHaveLength(1);
+    expect(activeCountries[0].slug).toBe("tunisia");
+    expect(getAllCountries().some((c) => c.status === "planned")).toBe(true);
+    expect(getCountryBySlug("tunisia")?.regionSlugs).toEqual(
+      Array.from(DEPARTURE_HUB_SLUGS),
+    );
+    expect(getRegionsForCountry("tunisia")).toHaveLength(6);
+    expect(getRegionsForCountry("greece")).toEqual([]);
+
+    const catalog = await getServerCatalogService();
+    expect(catalog.getActiveCountries()).toHaveLength(1);
+    expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(6);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(27);
+
+    expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
+      "ADM-2026-MON01",
+      "ADM-2026-SAH02",
+      "ADM-2026-VIP03",
+    ]);
+
+    const bookingSvc = new LocalBookingService();
+    expect(bookingSvc.getBookingByReference("ADM-2026-MON01")?.reference).toBe(
+      "ADM-2026-MON01",
+    );
+    expect(bookingSvc.getBookingByReference("TNY-2026-MON01")?.reference).toBe(
+      "ADM-2026-MON01",
+    );
+    expect(bookingSvc.getBookingByReference("TNY-2026-SAH02")?.reference).toBe(
+      "ADM-2026-SAH02",
+    );
+    expect(bookingSvc.getBookingByReference("TNY-2026-PVT03")?.reference).toBe(
+      "ADM-2026-VIP03",
+    );
   });
 });

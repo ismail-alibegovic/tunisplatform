@@ -112,8 +112,27 @@ export const TourImageSchema = z.object({
 });
 export type TourImage = z.infer<typeof TourImageSchema>;
 
+export const CountryStatusSchema = z.enum(["active", "planned"]);
+export type CountryStatus = z.infer<typeof CountryStatusSchema>;
+
+export const CountryDefinitionSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().min(1),
+  name: z.string().min(1),
+  plName: z.string().min(1),
+  status: CountryStatusSchema,
+  defaultRegionSlug: z.string().nullable().default(null),
+  regionSlugs: z.array(z.string()).default([]),
+  currency: CurrencyCodeSchema.default("EUR"),
+  tagline: z.string().min(1),
+  plTagline: z.string().min(1),
+  heroImageId: z.string().min(1),
+});
+export type CountryDefinition = z.infer<typeof CountryDefinitionSchema>;
+
 export const DepartureCitySchema = z.object({
   slug: DepartureHubSlugSchema,
+  countrySlug: z.string().min(1).optional(),
   name: z.string().min(1),
   region: z.string().min(1),
   isPrimaryHub: z.boolean(),
@@ -235,6 +254,7 @@ export type OptionalExtra = z.infer<typeof OptionalExtraSchema>;
 export const TourSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
+  countrySlug: z.string().min(1).optional(),
   title: z.string().min(1),
   subtitle: z.string().min(1),
   category: ExperienceCategorySlugSchema,
@@ -306,24 +326,69 @@ export const CollectionSchema = z.object({
 });
 export type Collection = z.infer<typeof CollectionSchema>;
 
-export const TravellerSchema = z.object({
+export const TravellerSchema = z
+  .object({
+    id: z.string().optional(),
+    fullName: z.string().trim().optional(),
+    firstName: z.string().trim().optional(),
+    lastName: z.string().trim().optional(),
+    email: z.string().trim().email("Valid email address is required").optional(),
+    phone: z.string().trim().min(6, "Phone number is required").optional(),
+    whatsapp: z.string().trim().optional(),
+    nationality: z.string().trim().optional(),
+    type: z.enum(["adult", "child", "infant"]).default("adult"),
+    age: z.number().int().min(0).max(110).optional(),
+    dietaryOrAccessibilityNotes: z.string().trim().optional(),
+  })
+  .refine(
+    (val) =>
+      Boolean(val.fullName && val.fullName.length > 0) ||
+      Boolean(
+        val.firstName &&
+          val.firstName.length > 0 &&
+          val.lastName &&
+          val.lastName.length > 0,
+      ),
+    {
+      message: "Traveller must have fullName or both firstName and lastName",
+    },
+  );
+export type Traveller = z.infer<typeof TravellerSchema>;
+
+export const LeadTravellerSchema = z.object({
+  id: z.string().optional(),
+  fullName: z.string().trim().optional(),
   firstName: z.string().trim().min(1, "First name is required"),
   lastName: z.string().trim().min(1, "Last name is required"),
-  email: z.string().trim().email("Valid email address is required").optional(),
-  phone: z.string().trim().min(6, "Phone number is required").optional(),
+  email: z.string().trim().email("Valid email address is required"),
+  phone: z.string().trim().min(6, "Phone or WhatsApp number is required"),
   whatsapp: z.string().trim().optional(),
   nationality: z.string().trim().optional(),
   type: z.enum(["adult", "child", "infant"]).default("adult"),
   age: z.number().int().min(0).max(110).optional(),
   dietaryOrAccessibilityNotes: z.string().trim().optional(),
 });
-export type Traveller = z.infer<typeof TravellerSchema>;
-
-export const LeadTravellerSchema = TravellerSchema.extend({
-  email: z.string().trim().email("Valid email address is required"),
-  phone: z.string().trim().min(6, "Phone or WhatsApp number is required"),
-});
 export type LeadTraveller = z.infer<typeof LeadTravellerSchema>;
+
+export const PromoCodeValidationResultSchema = z.object({
+  valid: z.boolean(),
+  code: z.string(),
+  discountPercentage: z.number().min(0).max(100),
+  discountAmount: z.number().nonnegative(),
+  label: z.string().nullable(),
+  reason: z.string().nullable(),
+});
+export type PromoCodeValidationResult = z.infer<
+  typeof PromoCodeValidationResultSchema
+>;
+
+export const PromoDiscountSummarySchema = z.object({
+  code: z.string().min(1),
+  label: z.string().min(1),
+  percentage: z.number().min(0).max(100),
+  amount: z.number().nonnegative(),
+});
+export type PromoDiscountSummary = z.infer<typeof PromoDiscountSummarySchema>;
 
 export const PaymentModeSchema = z.enum(["full", "deposit", "pay-later"]);
 export type PaymentMode = z.infer<typeof PaymentModeSchema>;
@@ -389,6 +454,9 @@ export const BookingPricingSummarySchema = z.object({
   isOnRequest: z.boolean(),
   baseTotal: z.number().nonnegative().nullable(),
   extrasTotal: z.number().nonnegative(),
+  promoCode: z.string().optional(),
+  discountAmount: z.number().nonnegative().optional(),
+  discountLabel: z.string().optional(),
   total: z.number().nonnegative().nullable(),
   adultsCount: z.number().int().min(1),
   childrenCount: z.number().int().min(0),
@@ -399,6 +467,7 @@ export type BookingPricingSummary = z.infer<typeof BookingPricingSummarySchema>;
 export const BookingSchema = z.object({
   id: z.string().min(1),
   reference: z.string().min(1),
+  countrySlug: z.string().min(1).optional(),
   tourSlug: z.string().min(1),
   tourTitle: z.string().min(1),
   departureCitySlug: DepartureHubSlugSchema,
@@ -414,8 +483,12 @@ export const BookingSchema = z.object({
   selectedExtras: z.array(SelectedExtraSelectionSchema).default([]),
   pickupLocationId: z.string().optional(),
   pickupHotel: z.string().trim().min(1),
+  hotelName: z.string().trim().optional(),
   leadTraveller: LeadTravellerSchema,
   travellers: z.array(TravellerSchema).default([]),
+  promoCode: z.string().optional(),
+  discountAmount: z.number().nonnegative().optional(),
+  discountLabel: z.string().optional(),
   pricingSummary: BookingPricingSummarySchema,
   payment: PaymentSchema,
   status: BookingStatusSchema,
@@ -429,6 +502,7 @@ export const BookingSchema = z.object({
 export type Booking = z.infer<typeof BookingSchema>;
 
 export const CheckoutDraftSchema = z.object({
+  countrySlug: z.string().min(1).optional(),
   tourSlug: z.string().min(1),
   departureCitySlug: DepartureHubSlugSchema,
   variantId: z.string().min(1),
@@ -440,6 +514,11 @@ export const CheckoutDraftSchema = z.object({
   selectedExtraIds: z.array(z.string()).default([]),
   pickupLocationId: z.string().optional(),
   pickupHotel: z.string().default(""),
+  hotelName: z.string().optional(),
+  travellers: z.array(TravellerSchema).optional(),
+  promoCode: z.string().optional(),
+  discountAmount: z.number().nonnegative().optional(),
+  discountLabel: z.string().optional(),
   paymentMode: PaymentModeSchema.default("deposit"),
   specialRequests: z.string().default(""),
   locale: ActiveLocaleSchema.optional(),
@@ -451,6 +530,7 @@ export type CheckoutDraft = z.infer<typeof CheckoutDraftSchema>;
 export const CustomTripRequestSchema = z.object({
   id: z.string().min(1).optional(),
   reference: z.string().min(1).optional(),
+  countrySlug: z.string().min(1).optional(),
   departureCitySlug: DepartureHubSlugSchema,
   preferredStartDate: IsoDateStringSchema,
   durationDays: z.number().int().min(1).max(14),

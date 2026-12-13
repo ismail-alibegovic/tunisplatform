@@ -36,9 +36,23 @@ async function assertCleanTranslatedPage(page: Page, route: string) {
   expect(bodyText, `Customer-facing 'Private Tour' string on ${route}`).not.toMatch(
     /\bPrivate Tour\b|\bPrivate Option\b|\bPrivate Booking\b|\bPrywatna wycieczka\b|\bOpcja prywatna\b/i,
   );
+  expect(bodyText, `Legacy 'Tunaya' brand on ${route}`).not.toMatch(/tunaya/i);
 }
 
-test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experiences", () => {
+async function completeCheckoutSteps1to5(page: Page) {
+  await page.getByTestId("checkout-continue-step2").click();
+  await page.getByTestId("autofill-demo-guest").click();
+  await page.getByTestId("checkout-continue-step3").click();
+  await expect(page.getByTestId("checkout-step-3")).toBeVisible();
+  await page.getByTestId("checkout-continue-step4").click();
+  await expect(page.getByTestId("checkout-step-4")).toBeVisible();
+  await page.getByTestId("checkout-continue-step5").click();
+  await expect(page.getByTestId("checkout-step-5")).toBeVisible();
+  await page.getByTestId("terms-consent-checkbox").check();
+  await page.getByTestId("checkout-proceed-payment").click();
+}
+
+test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experiences", () => {
   test("01-02: EN and PL homepages load with exact positioning, Short Experiences, and Polish diacritics", async ({
     page,
   }) => {
@@ -47,9 +61,7 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
     // 1. English homepage (/en)
     await page.goto("/en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator("h1")).toContainText(
-      "Small adventures. Unforgettable memories.",
-    );
+    await expect(page.locator("h1")).toContainText("Make more of every day.");
     const shortSectionEn = page.getByTestId("short-experiences-section");
     await expect(shortSectionEn).toBeVisible();
     await expect(shortSectionEn).toContainText(
@@ -61,7 +73,7 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
     await page.goto("/pl");
     await expect(page.locator("html")).toHaveAttribute("lang", "pl");
     await expect(page.locator("h1")).toContainText(
-      "Małe przygody. Niezapomniane wspomnienia.",
+      "Wykorzystaj każdy dzień w pełni.",
     );
     const shortSectionPl = page.getByTestId("short-experiences-section");
     await expect(shortSectionPl).toBeVisible();
@@ -110,7 +122,7 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
     }
 
-    // 4. Persistence across page.reload() and unprefixed "/" via tunaya_locale cookie
+    // 4. Persistence across page.reload() and unprefixed "/" via adaymore_locale cookie
     await page.goto("/en/tours?city=monastir");
     await page
       .getByTestId("lang-switcher-desktop")
@@ -119,7 +131,7 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
     await page.waitForURL(/\/pl\/tours\?city=monastir/);
 
     const cookies = await context.cookies();
-    const localeCookie = cookies.find((c) => c.name === "tunaya_locale");
+    const localeCookie = cookies.find((c) => c.name === "adaymore_locale");
     expect(localeCookie?.value).toBe("pl");
 
     await page.reload();
@@ -129,7 +141,7 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
     await page.goto("/");
     await page.waitForURL(/\/pl$/);
     await expect(page.locator("h1")).toContainText(
-      "Małe przygody. Niezapomniane wspomnienia.",
+      "Wykorzystaj każdy dzień w pełni.",
     );
   });
 
@@ -376,15 +388,11 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
     await mod.getByTestId("booking-submit-btn").click();
     await page.waitForURL(/\/en\/checkout$/);
 
-    await page.getByTestId("checkout-continue-step2").click();
-    await page.getByTestId("autofill-demo-guest").click();
-    await page.getByTestId("checkout-continue-step3").click();
-    await page.getByTestId("terms-consent-checkbox").check();
-    await page.getByTestId("checkout-proceed-payment").click();
+    await completeCheckoutSteps1to5(page);
     await page.waitForURL(/\/en\/checkout\/payment$/);
 
     await page.getByTestId("simulate-payment-success").click();
-    await page.waitForURL(/\/en\/booking\/confirmation\/TNY-/);
+    await page.waitForURL(/\/en\/booking\/confirmation\/ADM-2026-/);
 
     await expect(page.getByTestId("booking-confirmation-banner")).toBeVisible();
     await expect(page.getByTestId("voucher-experience-tier")).toContainText(
@@ -403,6 +411,8 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
     }
     expect(html).toContain('<html lang="en">');
     expect(html).toContain("VIP Experience");
+    expect(html).toContain("Make more of every day.");
+    expect(html).not.toMatch(/tunaya/i);
   });
 
   test("18: Complete PL checkout (with Polish validation errors) -> simulated payment -> Polish confirmation & voucher", async ({
@@ -430,15 +440,20 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
     const step2Text = await page.getByTestId("checkout-step-2").innerText();
     expect(step2Text).toMatch(/Podaj|Wpisz|Wymagane/i);
 
-    // Autofill and complete checkout in PL
+    // Autofill and complete checkout in PL (7-step flow)
     await page.getByTestId("autofill-demo-guest").click();
     await page.getByTestId("checkout-continue-step3").click();
+    await expect(page.getByTestId("checkout-step-3")).toContainText("Uczestnicy");
+    await page.getByTestId("checkout-continue-step4").click();
+    await expect(page.getByTestId("checkout-step-4")).toBeVisible();
+    await page.getByTestId("checkout-continue-step5").click();
+    await expect(page.getByTestId("checkout-step-5")).toContainText("Podsumowanie");
     await page.getByTestId("terms-consent-checkbox").check();
     await page.getByTestId("checkout-proceed-payment").click();
     await page.waitForURL(/\/pl\/checkout\/payment$/);
 
     await page.getByTestId("simulate-payment-success").click();
-    await page.waitForURL(/\/pl\/booking\/confirmation\/TNY-/);
+    await page.waitForURL(/\/pl\/booking\/confirmation\/ADM-2026-/);
 
     await expect(page.getByTestId("booking-confirmation-banner")).toBeVisible();
     await expect(page.getByTestId("voucher-experience-tier")).toContainText(
@@ -458,6 +473,8 @@ test.describe("Tunaya Full EN/PL Localization, Short Excursions & VIP Experience
     }
     expect(html).toContain('<html lang="pl">');
     expect(html).toContain("Wycieczka standardowa");
+    expect(html).toContain("Wykorzystaj każdy dzień w pełni.");
+    expect(html).not.toMatch(/tunaya/i);
   });
 
   test("19-20: Mobile drawer, language switcher, Polish mobile booking sheet, and zero overflow across 9 widths", async ({

@@ -11,6 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
+  Building2,
   Car,
   Check,
   Clock,
@@ -19,6 +20,8 @@ import {
   Plus,
   ShieldCheck,
   Sparkles,
+  Tag,
+  X,
 } from "lucide-react";
 import {
   formatActiveDuration,
@@ -44,7 +47,7 @@ import {
   localizeAvailabilityResult,
   pluralizePl,
 } from "@/lib/i18n/formatting";
-import { calculateBookingPrice } from "@/lib/pricing";
+import { calculateBookingPrice, validatePromoCode } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
 import {
   getExperienceTierLabel,
@@ -133,6 +136,7 @@ export function StickyBookingModule({
   const { locale, messages } = useLocale();
   const isPl = locale === "pl";
   const bp = messages.tourDetail.bookingPanel;
+  const promoMessages = messages.checkout.promo;
 
   const { setCheckoutDraft } = useTravelPreferences();
   const isDesktop = useSyncExternalStore(
@@ -170,8 +174,14 @@ export function StickyBookingModule({
   const [children, setChildren] = useState<number>(0);
   const [childAges, setChildAges] = useState<number[]>([]);
   const [customPickupId, setCustomPickupId] = useState<string>("");
+  const [hotelName, setHotelName] = useState<string>("");
   const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>([]);
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
+
+  // Promotional code state
+  const [promoInput, setPromoInput] = useState<string>("");
+  const [appliedPromoCode, setAppliedPromoCode] = useState<string>("");
+  const [promoError, setPromoError] = useState<string | null>(null);
 
   // Dedicated VIP Experience Request modal state (when a tour/city has no fixed VIP variant)
   const [isVipModalOpen, setIsVipModalOpen] = useState(false);
@@ -267,9 +277,26 @@ export function StickyBookingModule({
         childAges,
         selectedExtras,
         paymentMode: "deposit",
+        promoCode:
+          !effectiveVipEnquiryMode && appliedPromoCode
+            ? appliedPromoCode
+            : undefined,
+        tourDurationHours: activeOption.schedule.durationHours,
+        tourDurationDays: activeOption.schedule.durationDays,
         locale,
       }),
-    [activeVariant.priceRule, adults, children, childAges, selectedExtras, locale],
+    [
+      activeVariant.priceRule,
+      adults,
+      children,
+      childAges,
+      selectedExtras,
+      effectiveVipEnquiryMode,
+      appliedPromoCode,
+      activeOption.schedule.durationHours,
+      activeOption.schedule.durationDays,
+      locale,
+    ],
   );
 
   const minParticipants = effectiveVipEnquiryMode
@@ -383,8 +410,51 @@ export function StickyBookingModule({
           ? "Klimatyzowany pojazd wycieczkowy"
           : "Air-conditioned tour vehicle");
 
+  const activeDiscount = !effectiveVipEnquiryMode ? priceResult.discount : null;
+
+  const displayedPromoError =
+    promoError ??
+    (!effectiveVipEnquiryMode &&
+    appliedPromoCode &&
+    priceResult.promoValidation &&
+    !priceResult.promoValidation.valid
+      ? priceResult.promoValidation.reason
+      : null);
+
+  const handleApplyPromo = () => {
+    const subtotalBeforeDiscount =
+      priceResult.baseTotal !== null
+        ? priceResult.baseTotal + priceResult.extrasTotal
+        : null;
+
+    const validation = validatePromoCode(promoInput, {
+      isOnRequest: effectiveIsOnRequest,
+      basePlusExtrasTotal: subtotalBeforeDiscount,
+      tourDurationHours: activeOption.schedule.durationHours,
+      tourDurationDays: activeOption.schedule.durationDays,
+      locale,
+    });
+
+    if (!validation.valid) {
+      setAppliedPromoCode("");
+      setPromoError(validation.reason ?? promoMessages.invalidUnknown);
+      return;
+    }
+
+    setPromoError(null);
+    setAppliedPromoCode(validation.code);
+    setPromoInput(validation.code);
+  };
+
+  const handleRemovePromo = () => {
+    setAppliedPromoCode("");
+    setPromoInput("");
+    setPromoError(null);
+  };
+
   const handleSelectVariant = (variant: TourVariant) => {
     setIsVipEnquiryMode(false);
+    setPromoError(null);
     setSelectedVariantId(variant.id);
     setSelectedVariantType(variant.tourType);
     const nextMin = variant.priceRule.minParticipants;
@@ -405,6 +475,7 @@ export function StickyBookingModule({
 
   const handleSelectVipEnquiry = () => {
     setIsVipEnquiryMode(true);
+    setPromoError(null);
     setSelectedVariantType("private");
     if (adults + children > 12) {
       setAdults(2);
@@ -459,12 +530,18 @@ export function StickyBookingModule({
     if (effectiveVipEnquiryMode) {
       setVipFormError(null);
       setVipReceiptRef(null);
+      if (!vipHotel && hotelName.trim()) {
+        setVipHotel(hotelName.trim());
+      }
       setIsMobileSheetOpen(false);
       setIsVipModalOpen(true);
       return;
     }
 
+    const trimmedHotel = hotelName.trim();
+
     const draft: CheckoutDraft = {
+      countrySlug: tour.countrySlug ?? "tunisia",
       tourSlug: tour.slug,
       departureCitySlug: activeOption.citySlug,
       variantId: activeVariant.id,
@@ -475,7 +552,11 @@ export function StickyBookingModule({
       childAges: childAges.slice(0, children),
       selectedExtraIds,
       pickupLocationId: selectedPickupId || undefined,
-      pickupHotel: "",
+      pickupHotel: trimmedHotel,
+      hotelName: trimmedHotel || undefined,
+      promoCode: activeDiscount?.code,
+      discountAmount: activeDiscount?.amount,
+      discountLabel: activeDiscount?.label,
       paymentMode: priceResult.isOnRequest ? "pay-later" : "deposit",
       specialRequests: "",
       locale,
@@ -518,6 +599,7 @@ export function StickyBookingModule({
 
     try {
       const created = quoteService.submitCustomTripRequest({
+        countrySlug: tour.countrySlug ?? "tunisia",
         departureCitySlug: activeOption.citySlug,
         preferredStartDate: selectedDate,
         durationDays: activeOption.schedule.durationDays,
@@ -527,7 +609,7 @@ export function StickyBookingModule({
         interests: [tour.category],
         selectedTourSlugs: [tour.slug],
         budgetBand: "comfort",
-        pickupHotel: vipHotel.trim() || pickupContext,
+        pickupHotel: vipHotel.trim() || hotelName.trim() || pickupContext,
         leadTraveller: {
           firstName: vipFirstName.trim(),
           lastName: vipLastName.trim(),
@@ -540,7 +622,7 @@ export function StickyBookingModule({
         }`,
         locale,
       });
-      setVipReceiptRef(created.reference ?? "TNQ-PREVIEW");
+      setVipReceiptRef(created.reference ?? "ADQ-PREVIEW");
     } catch (error) {
       setVipFormError(
         error instanceof Error
@@ -552,7 +634,6 @@ export function StickyBookingModule({
     }
   };
 
-  // Keep focused form controls visible above the mobile software keyboard
   const handleSheetFocusCapture = (event: FocusEvent<HTMLDivElement>) => {
     const target = event.target as HTMLElement | null;
     if (!target) return;
@@ -567,11 +648,12 @@ export function StickyBookingModule({
     }
   };
 
-  const primaryCtaLabel = isVipSelected && effectiveIsOnRequest
-    ? bp.requestVipQuote
-    : effectiveIsOnRequest
-      ? messages.common.requestQuote
-      : bp.reserveNow;
+  const primaryCtaLabel =
+    isVipSelected && effectiveIsOnRequest
+      ? bp.requestVipQuote
+      : effectiveIsOnRequest
+        ? messages.common.requestQuote
+        : bp.reserveNow;
 
   const standardTierDesc = isPl
     ? "Weź udział w wycieczce grupowej i odkrywaj Tunezję razem z innymi podróżnymi."
@@ -590,19 +672,19 @@ export function StickyBookingModule({
     >
       {/* Header summary (desktop sidebar; mobile sheet has its own header) */}
       {!options.inMobileSheet && (
-        <div className="border-b border-sand pb-3.5">
+        <div className="border-b border-sand pb-4">
           <div className="flex items-baseline justify-between gap-2">
             <div className="min-w-0">
               {isHeaderOnRequest ? (
-                <p className="font-serif text-2xl font-semibold text-charcoal">
+                <p className="font-serif text-[1.85rem] font-normal text-ink leading-tight">
                   {messages.terminology.priceOnRequest}
                 </p>
               ) : (
                 <div className="flex items-baseline gap-1.5 flex-wrap">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol">
                     {messages.pricing.from}
                   </span>
-                  <span className="font-serif text-2xl font-semibold text-charcoal">
+                  <span className="font-serif text-[2rem] font-normal text-ink leading-none">
                     {formatPrice(
                       activeUnitAmount,
                       activeVariant.priceRule.currency,
@@ -625,7 +707,7 @@ export function StickyBookingModule({
             />
           </div>
 
-          <p className="mt-1.5 text-xs text-slate leading-relaxed">
+          <p className="mt-2 text-xs text-slate leading-relaxed">
             {effectiveVipEnquiryMode
               ? isPl
                 ? "Indywidualna wycena Wycieczki VIP na zapytanie."
@@ -646,7 +728,7 @@ export function StickyBookingModule({
       <div>
         <label
           htmlFor="booking-city-select"
-          className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
+          className="block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol"
         >
           {bp.selectDepartureCity}
         </label>
@@ -658,7 +740,7 @@ export function StickyBookingModule({
             onChange={(event) =>
               onChangeCitySlug(event.target.value as DepartureHubSlug)
             }
-            className="w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-charcoal focus:border-mediterranean focus:outline-none"
+            className="w-full min-h-[44px] lg:min-h-0 rounded-[2px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-ink focus:border-petrol focus:outline-none"
           >
             {availableOptions.map((opt) => (
               <option key={opt.citySlug} value={opt.citySlug}>
@@ -672,11 +754,11 @@ export function StickyBookingModule({
       {/* 2. Standard vs VIP Experience Selector */}
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+          <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol">
             {messages.terminology.standardOrVip}
           </span>
           {!hasNativeVipVariant && (
-            <span className="text-[10px] font-medium text-mediterranean">
+            <span className="font-mono text-[10px] font-medium text-petrol">
               {isPl ? "VIP na zapytanie" : "VIP on request"}
             </span>
           )}
@@ -723,36 +805,59 @@ export function StickyBookingModule({
                 aria-pressed={isSelected}
                 onClick={() => handleSelectVariant(variant)}
                 className={cn(
-                  "min-h-[48px] rounded-[3px] border px-3 py-2.5 text-left transition-colors cursor-pointer",
+                  "min-h-[48px] rounded-[2px] border px-3 py-2.5 text-left transition-colors cursor-pointer",
                   isSelected
                     ? variant.tourType === "private"
-                      ? "border-mediterranean bg-mediterranean/8 text-charcoal"
-                      : "border-terracotta bg-terracotta/10 text-charcoal"
-                    : "border-sand bg-ivory text-charcoal/85 hover:border-charcoal/35",
+                      ? "border-petrol bg-petrol text-ivory"
+                      : "border-terracotta bg-ivory ring-1 ring-terracotta text-ink"
+                    : "border-sand bg-ivory text-ink/85 hover:border-petrol/40",
                 )}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal">
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1.5 text-xs font-semibold",
+                      isSelected && variant.tourType === "private"
+                        ? "text-ivory"
+                        : "text-ink",
+                    )}
+                  >
                     {variant.tourType === "private" && (
                       <Sparkles
-                        className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                        className={cn(
+                          "h-3.5 w-3.5 shrink-0",
+                          isSelected ? "text-aqua" : "text-petrol",
+                        )}
                         strokeWidth={1.75}
                       />
                     )}
                     <span>{shortLabel}</span>
                   </span>
-                  <span className="font-mono text-[11px] font-semibold text-charcoal shrink-0">
+                  <span
+                    className={cn(
+                      "font-mono text-[11px] font-semibold shrink-0",
+                      isSelected && variant.tourType === "private"
+                        ? "text-aqua"
+                        : "text-ink",
+                    )}
+                  >
                     {unitPrice}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-slate leading-snug">
+                <p
+                  className={cn(
+                    "mt-1 text-[11px] leading-snug",
+                    isSelected && variant.tourType === "private"
+                      ? "text-ivory/80"
+                      : "text-slate",
+                  )}
+                >
                   {tierDescription}
                 </p>
               </button>
             );
           })}
 
-          {/* When tour/city has no fixed VIP variant, let guests switch to VIP Enquiry */}
           {!hasNativeVipVariant && (
             <button
               type="button"
@@ -761,25 +866,43 @@ export function StickyBookingModule({
               aria-pressed={effectiveVipEnquiryMode}
               onClick={handleSelectVipEnquiry}
               className={cn(
-                "min-h-[48px] rounded-[3px] border px-3 py-2.5 text-left transition-colors cursor-pointer",
+                "min-h-[48px] rounded-[2px] border px-3 py-2.5 text-left transition-colors cursor-pointer",
                 effectiveVipEnquiryMode
-                  ? "border-mediterranean bg-mediterranean/8 text-charcoal"
-                  : "border-sand bg-ivory text-charcoal/85 hover:border-charcoal/35",
+                  ? "border-petrol bg-petrol text-ivory"
+                  : "border-sand bg-ivory text-ink/85 hover:border-petrol/40",
               )}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal">
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 text-xs font-semibold",
+                    effectiveVipEnquiryMode ? "text-ivory" : "text-ink",
+                  )}
+                >
                   <Sparkles
-                    className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                    className={cn(
+                      "h-3.5 w-3.5 shrink-0",
+                      effectiveVipEnquiryMode ? "text-aqua" : "text-petrol",
+                    )}
                     strokeWidth={1.75}
                   />
                   <span>{messages.terminology.vipExperience}</span>
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-mediterranean shrink-0">
+                <span
+                  className={cn(
+                    "font-mono text-[11px] font-semibold shrink-0",
+                    effectiveVipEnquiryMode ? "text-aqua" : "text-petrol",
+                  )}
+                >
                   {messages.terminology.priceOnRequest}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-slate leading-snug">
+              <p
+                className={cn(
+                  "mt-1 text-[11px] leading-snug",
+                  effectiveVipEnquiryMode ? "text-ivory/80" : "text-slate",
+                )}
+              >
                 {vipTierDesc}
               </p>
             </button>
@@ -787,13 +910,13 @@ export function StickyBookingModule({
         </div>
 
         {/* Dynamic transport & arrangement note for the active tier */}
-        <div className="mt-2 flex items-start gap-2 rounded-[3px] border border-sand/80 bg-ivory/80 px-2.5 py-2 text-[11px] text-slate leading-snug">
+        <div className="mt-2 flex items-start gap-2 rounded-[2px] border border-sand/80 bg-ivory/85 px-2.5 py-2 text-[11px] text-slate leading-snug">
           <Car
-            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mediterranean"
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-petrol"
             strokeWidth={1.75}
           />
           <div className="min-w-0">
-            <span className="font-semibold text-charcoal">
+            <span className="font-semibold text-ink">
               {activeExperienceTierLabel}:
             </span>{" "}
             <span>{activeTransportNote}</span>
@@ -806,12 +929,12 @@ export function StickyBookingModule({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label
             htmlFor="booking-date-input"
-            className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
+            className="block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol"
           >
             {bp.selectDate}
           </label>
           {isDemoSeasonFallback && activeOption.availability.seasonStart && (
-            <span className="font-mono text-[10px] text-mediterranean">
+            <span className="font-mono text-[10px] text-petrol">
               {isPl ? "Sezon" : "Season"} {activeOption.availability.seasonStart}{" "}
               – {activeOption.availability.seasonEnd}
             </span>
@@ -825,9 +948,9 @@ export function StickyBookingModule({
             value={selectedDate}
             onChange={(event) => setCustomDate(event.target.value)}
             className={cn(
-              "w-full min-h-[44px] lg:min-h-0 rounded-[3px] border bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-charcoal focus:outline-none",
+              "w-full min-h-[44px] lg:min-h-0 rounded-[2px] border bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-ink focus:outline-none",
               dateValidation.available
-                ? "border-sand focus:border-mediterranean"
+                ? "border-sand focus:border-petrol"
                 : "border-terracotta bg-terracotta/5",
             )}
           />
@@ -837,7 +960,7 @@ export function StickyBookingModule({
           <div
             role="alert"
             data-testid="booking-availability-error"
-            className="mt-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 p-3 text-xs text-charcoal"
+            className="mt-2 rounded-[2px] border border-terracotta/50 bg-terracotta/10 p-3 text-xs text-ink"
           >
             <div className="flex items-start gap-2 font-semibold text-terracotta-hover">
               <AlertCircle
@@ -852,7 +975,7 @@ export function StickyBookingModule({
                   {effectiveAvailabilityLabel}
                 </div>
                 {availabilityDetail && (
-                  <p className="font-normal text-[11px] text-charcoal/85">
+                  <p className="font-normal text-[11px] text-ink/85">
                     {availabilityDetail}
                   </p>
                 )}
@@ -868,7 +991,7 @@ export function StickyBookingModule({
                     key={d}
                     type="button"
                     onClick={() => setCustomDate(d)}
-                    className="inline-flex min-h-[44px] lg:min-h-0 items-center rounded-[2px] border border-sand bg-ivory px-3 py-2 lg:px-2 lg:py-0.5 font-mono text-xs lg:text-[11px] text-charcoal hover:border-mediterranean cursor-pointer"
+                    className="inline-flex min-h-[44px] lg:min-h-0 items-center rounded-[2px] border border-sand bg-ivory px-3 py-2 lg:px-2 lg:py-0.5 font-mono text-xs lg:text-[11px] text-ink hover:border-petrol cursor-pointer"
                   >
                     {d}
                   </button>
@@ -882,7 +1005,7 @@ export function StickyBookingModule({
               "mt-1.5 inline-flex items-center gap-1.5 text-xs lg:text-[11px]",
               effectiveAvailabilityStatus === "available"
                 ? "text-olive"
-                : "text-mediterranean",
+                : "text-petrol",
             )}
           >
             {effectiveAvailabilityStatus === "available" ? (
@@ -910,7 +1033,7 @@ export function StickyBookingModule({
       <div>
         <label
           htmlFor="booking-time-select"
-          className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
+          className="block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol"
         >
           {isPl ? "Godziny wyjazdu i powrotu" : "Departure Schedule"}
         </label>
@@ -924,7 +1047,7 @@ export function StickyBookingModule({
                 : activeOption.schedule.departureTime
             }
             onChange={(event) => setCustomTimeSlot(event.target.value)}
-            className="w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 font-mono text-base lg:text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+            className="w-full min-h-[44px] lg:min-h-0 rounded-[2px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 font-mono text-base lg:text-xs text-ink focus:border-petrol focus:outline-none"
           >
             <option value={activeOption.schedule.departureTime}>
               {activeOption.schedule.departureTime} → {returnTimeDisplay} (
@@ -935,10 +1058,10 @@ export function StickyBookingModule({
       </div>
 
       {/* 5. Travellers: Adults, Children + Child Ages (44x44 steppers on mobile) */}
-      <div className="space-y-3 rounded-[3px] border border-sand bg-ivory p-3.5 lg:p-3">
+      <div className="space-y-3 rounded-[2px] border border-sand bg-ivory p-3.5 lg:p-3">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-sm font-medium text-charcoal">{bp.adults}</div>
+            <div className="text-sm font-medium text-ink">{bp.adults}</div>
             <div className="text-xs lg:text-[11px] text-slate">
               {isPl
                 ? `${activeVariant.priceRule.childMaxAge + 1}+ lat`
@@ -954,13 +1077,13 @@ export function StickyBookingModule({
               }
               onClick={() => handleAdultsChange(-1)}
               disabled={adults <= 1}
-              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
+              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[2px] border border-sand bg-limestone text-ink disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
             >
               <Minus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
             </button>
             <span
               data-testid="adults-count"
-              className="w-7 text-center font-mono text-sm font-semibold text-charcoal"
+              className="w-7 text-center font-mono text-sm font-semibold text-ink"
             >
               {adults}
             </span>
@@ -970,7 +1093,7 @@ export function StickyBookingModule({
               aria-label={isPl ? "Zwiększ liczbę dorosłych" : "Increase adults"}
               onClick={() => handleAdultsChange(1)}
               disabled={totalGuests >= maxParticipants}
-              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
+              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[2px] border border-sand bg-limestone text-ink disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
             >
               <Plus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
             </button>
@@ -979,9 +1102,7 @@ export function StickyBookingModule({
 
         <div className="flex items-center justify-between gap-2 border-t border-sand/60 pt-3">
           <div className="min-w-0">
-            <div className="text-sm font-medium text-charcoal">
-              {bp.children}
-            </div>
+            <div className="text-sm font-medium text-ink">{bp.children}</div>
             <div className="text-xs lg:text-[11px] text-slate">
               {isPl
                 ? `Wiek 0–${activeVariant.priceRule.childMaxAge}`
@@ -1000,13 +1121,13 @@ export function StickyBookingModule({
               aria-label={isPl ? "Zmniejsz liczbę dzieci" : "Decrease children"}
               onClick={() => handleChildrenChange(-1)}
               disabled={children <= 0}
-              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
+              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[2px] border border-sand bg-limestone text-ink disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
             >
               <Minus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
             </button>
             <span
               data-testid="children-count"
-              className="w-7 text-center font-mono text-sm font-semibold text-charcoal"
+              className="w-7 text-center font-mono text-sm font-semibold text-ink"
             >
               {children}
             </span>
@@ -1016,7 +1137,7 @@ export function StickyBookingModule({
               aria-label={isPl ? "Zwiększ liczbę dzieci" : "Increase children"}
               onClick={() => handleChildrenChange(1)}
               disabled={totalGuests >= maxParticipants}
-              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
+              className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[2px] border border-sand bg-limestone text-ink disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
             >
               <Plus className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.75} />
             </button>
@@ -1025,7 +1146,7 @@ export function StickyBookingModule({
 
         {children > 0 && (
           <div className="border-t border-sand/60 pt-3 space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate">
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-slate">
               {isPl
                 ? "Wiek dzieci (do wyliczenia zniżek)"
                 : "Child Ages (for age-tier pricing)"}
@@ -1042,7 +1163,7 @@ export function StickyBookingModule({
                     onChange={(event) =>
                       handleChildAgeChange(idx, Number(event.target.value))
                     }
-                    className="w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-linen px-2.5 py-2 lg:px-2 lg:py-1 text-base lg:text-xs font-medium text-charcoal"
+                    className="w-full min-h-[44px] lg:min-h-0 rounded-[2px] border border-sand bg-limestone px-2.5 py-2 lg:px-2 lg:py-1 text-base lg:text-xs font-medium text-ink"
                   >
                     {Array.from(
                       { length: activeVariant.priceRule.childMaxAge + 1 },
@@ -1061,10 +1182,10 @@ export function StickyBookingModule({
           </div>
         )}
 
-        <p className="text-[11px] text-slate pt-0.5">
+        <p className="font-mono text-[11px] text-slate pt-0.5">
           {isPl
             ? `Limit miejsc (${activeExperienceTierLabel}): ${minParticipants}–${maxParticipants} osób`
-            : `Capacity (${activeExperienceTierLabel}): ${minParticipants}–${maxParticipants} participants`}
+            : `Capacity (${activeExperienceTierLabel}): ${minParticipants}–${maxParticipants} guests`}
         </p>
 
         {!effectiveVipEnquiryMode && priceResult.capacityWarning && (
@@ -1078,37 +1199,63 @@ export function StickyBookingModule({
         )}
       </div>
 
-      {/* 6. Pickup Location Selector */}
-      {pickupOptions.length > 0 && (
+      {/* 6. Hotel Name Input & Pickup Location Selector */}
+      <div className="space-y-3">
         <div>
           <label
-            htmlFor="booking-pickup-select"
-            className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
+            htmlFor="booking-hotel-input"
+            className="block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol"
           >
-            {isPl
-              ? `Strefa odbioru (${activeOption.cityName})`
-              : `Pickup Location (${activeOption.cityName})`}
+            {messages.checkout.hotelLabel}
           </label>
-          <select
-            id="booking-pickup-select"
-            data-testid="booking-pickup-select"
-            value={selectedPickupId}
-            onChange={(event) => setCustomPickupId(event.target.value)}
-            className="mt-1.5 w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-charcoal focus:border-mediterranean focus:outline-none"
-          >
-            {pickupOptions.map((loc) => (
-              <option key={loc.id} value={loc.id}>
-                {loc.name} ({loc.pickupWindow})
-              </option>
-            ))}
-          </select>
+          <div className="relative mt-1.5">
+            <Building2
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate/80"
+              strokeWidth={1.75}
+            />
+            <input
+              id="booking-hotel-input"
+              data-testid="booking-hotel-input"
+              type="text"
+              value={hotelName}
+              onChange={(event) => setHotelName(event.target.value)}
+              placeholder={messages.checkout.hotelPlaceholder}
+              className="w-full min-h-[44px] lg:min-h-0 rounded-[2px] border border-sand bg-ivory pl-9 pr-3 py-2.5 lg:py-2 text-base lg:text-sm text-ink placeholder:text-slate/60 focus:border-petrol focus:outline-none"
+            />
+          </div>
         </div>
-      )}
+
+        {pickupOptions.length > 0 && (
+          <div>
+            <label
+              htmlFor="booking-pickup-select"
+              className="block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol"
+            >
+              {isPl
+                ? `Strefa odbioru (${activeOption.cityName})`
+                : `Pickup Location (${activeOption.cityName})`}
+            </label>
+            <select
+              id="booking-pickup-select"
+              data-testid="booking-pickup-select"
+              value={selectedPickupId}
+              onChange={(event) => setCustomPickupId(event.target.value)}
+              className="mt-1.5 w-full min-h-[44px] lg:min-h-0 rounded-[2px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-base lg:text-sm font-medium text-ink focus:border-petrol focus:outline-none"
+            >
+              {pickupOptions.map((loc) => (
+                <option key={loc.id} value={loc.id}>
+                  {loc.name} ({loc.pickupWindow})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+      </div>
 
       {/* 7. Optional Extras Checkboxes */}
       {tour.optionalExtras.length > 0 && (
         <div>
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+          <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol">
             {bp.optionalExtras}
           </span>
           <div className="mt-1.5 space-y-2">
@@ -1118,10 +1265,10 @@ export function StickyBookingModule({
                 <label
                   key={extra.id}
                   className={cn(
-                    "flex min-h-[48px] items-start gap-3 rounded-[3px] border p-3 lg:p-2.5 text-xs transition-colors cursor-pointer",
+                    "flex min-h-[48px] items-start gap-3 rounded-[2px] border p-3 lg:p-2.5 text-xs transition-colors cursor-pointer",
                     checked
-                      ? "border-mediterranean bg-mediterranean/5"
-                      : "border-sand bg-ivory hover:bg-linen/50",
+                      ? "border-petrol bg-petrol/5"
+                      : "border-sand bg-ivory hover:bg-limestone/60",
                   )}
                 >
                   <input
@@ -1133,17 +1280,17 @@ export function StickyBookingModule({
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold text-charcoal text-[13px] lg:text-xs">
+                      <span className="font-semibold text-ink text-[13px] lg:text-xs">
                         {extra.title}
                       </span>
-                      <span className="font-mono font-semibold text-charcoal shrink-0">
+                      <span className="font-mono font-semibold text-ink shrink-0">
                         +{formatPrice(extra.price, extra.currency, { locale })}
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs lg:text-[11px] text-slate leading-snug">
                       {extra.description}
                     </p>
-                    <span className="mt-1 inline-block rounded-[2px] border border-sand bg-linen px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
+                    <span className="mt-1 inline-block rounded-[2px] border border-sand bg-limestone px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
                       {extra.pricingBasis === "per-person"
                         ? messages.terminology.perPerson
                         : isPl
@@ -1158,23 +1305,114 @@ export function StickyBookingModule({
         </div>
       )}
 
-      {/* 8. Itemized Price Breakdown */}
-      <div className="rounded-[3px] border border-sand bg-ivory p-3.5 space-y-2">
+      {/* 8. Promotional Code / Discount Control */}
+      <div className="rounded-[2px] border border-sand bg-ivory p-3.5 lg:p-3 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <label
+            htmlFor="booking-promo-input"
+            className="inline-flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-petrol"
+          >
+            <Tag className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+            <span>{promoMessages.label}</span>
+          </label>
+          {activeDiscount && (
+            <button
+              type="button"
+              data-testid="booking-promo-remove"
+              onClick={handleRemovePromo}
+              className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-terracotta-hover hover:text-ink cursor-pointer"
+            >
+              <X className="h-3 w-3" strokeWidth={2} />
+              <span>{promoMessages.removeBtn}</span>
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-stretch gap-2">
+          <input
+            id="booking-promo-input"
+            data-testid="booking-promo-input"
+            type="text"
+            value={promoInput}
+            onChange={(event) => {
+              setPromoInput(event.target.value);
+              if (promoError) setPromoError(null);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                handleApplyPromo();
+              }
+            }}
+            placeholder={promoMessages.placeholder}
+            aria-invalid={Boolean(displayedPromoError)}
+            className="min-w-0 flex-1 min-h-[44px] lg:min-h-[38px] rounded-[2px] border border-sand bg-ivory px-3 py-2 font-mono text-sm lg:text-xs uppercase tracking-[0.06em] text-ink placeholder:normal-case placeholder:tracking-normal placeholder:font-sans placeholder:text-slate/60 focus:border-petrol focus:outline-none"
+          />
+          <Button
+            type="button"
+            variant="petrol"
+            size="sm"
+            data-testid="booking-promo-apply"
+            onClick={handleApplyPromo}
+            className="shrink-0 min-h-[44px] lg:min-h-[38px] px-3.5"
+          >
+            {promoMessages.applyBtn}
+          </Button>
+        </div>
+
+        {activeDiscount && (
+          <div className="flex items-center justify-between gap-2 rounded-[2px] border border-olive/35 bg-olive/10 px-2.5 py-1.5 text-xs text-olive">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+              <span>
+                {promoMessages.appliedNote}:{" "}
+                <strong className="font-mono">{activeDiscount.code}</strong>
+              </span>
+            </span>
+            <span className="font-mono text-[11px] font-semibold">
+              {activeDiscount.label}
+            </span>
+          </div>
+        )}
+
+        {displayedPromoError && (
+          <p
+            role="alert"
+            data-testid="booking-promo-error"
+            className="flex items-start gap-1.5 text-xs text-terracotta-hover leading-snug"
+          >
+            <AlertCircle
+              className="mt-0.5 h-3.5 w-3.5 shrink-0"
+              strokeWidth={1.75}
+            />
+            <span>{displayedPromoError}</span>
+          </p>
+        )}
+
+        {!activeDiscount && !displayedPromoError && (
+          <p className="text-[11px] text-slate leading-snug">
+            {promoMessages.hint}
+          </p>
+        )}
+      </div>
+
+      {/* 9. Itemized Price Breakdown */}
+      <div className="rounded-[2px] border border-sand bg-ivory p-3.5 space-y-2">
         <div className="flex items-center justify-between gap-2 text-xs text-slate">
           <span>{isPl ? "Wybrany format" : "Experience tier"}</span>
-          <span className="font-medium text-charcoal text-right">
+          <span className="font-medium text-ink text-right">
             {activeExperienceTierLabel}
           </span>
         </div>
 
         <div className="flex items-center justify-between gap-2 text-xs text-slate">
           <span>{isPl ? "Sposób wyceny" : "Pricing basis"}</span>
-          <span className="font-medium text-charcoal text-right">
+          <span className="font-medium text-ink text-right">
             {getPricingBasisLabel(effectiveBasis, locale)}
           </span>
         </div>
 
-        <div className="flex items-center justify-between gap-2 text-xs text-charcoal">
+        <div className="flex items-center justify-between gap-2 text-xs text-ink">
           <span>
             {effectiveBasis === "per-person"
               ? isPl
@@ -1227,7 +1465,7 @@ export function StickyBookingModule({
         )}
 
         {!effectiveVipEnquiryMode && priceResult.extrasTotal > 0 && (
-          <div className="flex items-center justify-between gap-2 text-xs text-charcoal">
+          <div className="flex items-center justify-between gap-2 text-xs text-ink">
             <span>
               {bp.optionalExtras} ({priceResult.extrasBreakdown.length})
             </span>
@@ -1242,21 +1480,40 @@ export function StickyBookingModule({
           </div>
         )}
 
+        {activeDiscount && activeDiscount.amount > 0 && (
+          <div
+            data-testid="booking-discount-row"
+            className="flex items-center justify-between gap-2 text-xs font-medium text-olive"
+          >
+            <span>
+              {promoMessages.discountLabel} · {activeDiscount.label}
+            </span>
+            <span className="font-mono font-semibold shrink-0">
+              -
+              {formatPrice(activeDiscount.amount, priceResult.currency, {
+                showDecimals: activeDiscount.amount % 1 !== 0,
+                locale,
+              })}
+            </span>
+          </div>
+        )}
+
         {/* Total row inside body on desktop only (mobile sheet puts it in sticky footer) */}
         {!options.inMobileSheet && (
           <div className="flex items-baseline justify-between gap-2 border-t border-sand pt-2.5">
-            <span className="text-sm font-semibold text-charcoal">
+            <span className="text-sm font-semibold text-ink">
               {bp.totalLabel}
             </span>
             <span
               data-testid="booking-total-price"
-              className="font-serif text-xl font-semibold text-charcoal text-right"
+              className="font-serif text-[1.6rem] font-normal text-ink text-right leading-none"
             >
               {effectiveIsOnRequest ||
               priceResult.total === null ||
               priceResult.total <= 0
                 ? messages.terminology.priceOnRequest
                 : formatPrice(priceResult.total, priceResult.currency, {
+                    showDecimals: priceResult.total % 1 !== 0,
                     locale,
                   })}
             </span>
@@ -1264,7 +1521,7 @@ export function StickyBookingModule({
         )}
 
         {effectiveIsOnRequest ? (
-          <p className="text-xs lg:text-[11px] text-mediterranean leading-snug">
+          <p className="text-xs lg:text-[11px] text-petrol leading-snug">
             {bp.priceOnRequestNote}
           </p>
         ) : (
@@ -1274,7 +1531,7 @@ export function StickyBookingModule({
                 <>
                   Możliwość wpłaty zaliczki{" "}
                   {activeVariant.priceRule.depositPercentage}% (
-                  <span className="font-mono text-charcoal">
+                  <span className="font-mono text-ink">
                     {formatPrice(
                       priceResult.deposit.amountDueNow,
                       priceResult.currency,
@@ -1287,7 +1544,7 @@ export function StickyBookingModule({
                 <>
                   {activeVariant.priceRule.depositPercentage}% deposit option
                   available at checkout (
-                  <span className="font-mono text-charcoal">
+                  <span className="font-mono text-ink">
                     {formatPrice(
                       priceResult.deposit.amountDueNow,
                       priceResult.currency,
@@ -1302,7 +1559,7 @@ export function StickyBookingModule({
         )}
       </div>
 
-      {/* 9. Primary CTA (Desktop sidebar only; mobile sheet has sticky footer CTA) */}
+      {/* 10. Primary CTA (Desktop sidebar only; mobile sheet has sticky footer CTA) */}
       {!options.inMobileSheet && (
         <Button
           variant="primary"
@@ -1337,7 +1594,7 @@ export function StickyBookingModule({
               : "Excursion booking configurator"
           }
           data-testid="desktop-booking-module"
-          className="lg:sticky lg:top-24 rounded-[4px] border border-sand bg-linen p-5 sm:p-6"
+          className="lg:sticky lg:top-24 rounded-[2px] border border-sand border-t-2 border-t-petrol bg-limestone/85 p-5 sm:p-6"
         >
           {renderConfiguratorForm({ inMobileSheet: false })}
         </aside>
@@ -1347,21 +1604,21 @@ export function StickyBookingModule({
       {!isDesktop && (
         <div
           data-testid="mobile-booking-bar"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-sand bg-ivory/96 backdrop-blur-sm px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(36,39,35,0.06)]"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-sand bg-ivory/96 backdrop-blur-sm px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(4,42,48,0.08)]"
         >
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-baseline gap-1.5 flex-wrap">
                 {isHeaderOnRequest ? (
-                  <span className="font-serif text-lg font-semibold text-charcoal leading-tight">
+                  <span className="font-serif text-lg font-normal text-ink leading-tight">
                     {messages.terminology.priceOnRequest}
                   </span>
                 ) : (
                   <>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate">
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-petrol">
                       {messages.pricing.from}
                     </span>
-                    <span className="font-serif text-lg font-semibold text-charcoal leading-tight">
+                    <span className="font-serif text-xl font-normal text-ink leading-tight">
                       {formatPrice(
                         activeUnitAmount,
                         activeVariant.priceRule.currency,
@@ -1379,7 +1636,7 @@ export function StickyBookingModule({
               </div>
               <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate truncate">
                 <MapPin
-                  className="h-3 w-3 shrink-0 text-mediterranean"
+                  className="h-3 w-3 shrink-0 text-petrol"
                   strokeWidth={1.75}
                 />
                 <span className="truncate">
@@ -1408,7 +1665,7 @@ export function StickyBookingModule({
         </div>
       )}
 
-      {/* Accessible Mobile Bottom Sheet (auto-fullscreen on landscape / <=460px height) */}
+      {/* Accessible Mobile Bottom Sheet */}
       {!isDesktop && (
         <BottomSheet
           isOpen={isMobileSheetOpen}
@@ -1425,22 +1682,23 @@ export function StickyBookingModule({
               : "Close booking configurator"
           }
           dataTestId="mobile-booking-sheet"
-          className="bg-linen"
+          className="bg-limestone"
           footer={
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
+                <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-petrol">
                   {bp.totalLabel}
                 </div>
                 <div
                   data-testid="booking-total-price"
-                  className="font-serif text-xl font-semibold text-charcoal leading-tight truncate"
+                  className="font-serif text-2xl font-normal text-ink leading-tight truncate"
                 >
                   {effectiveIsOnRequest ||
                   priceResult.total === null ||
                   priceResult.total <= 0
                     ? messages.terminology.priceOnRequest
                     : formatPrice(priceResult.total, priceResult.currency, {
+                        showDecimals: priceResult.total % 1 !== 0,
                         locale,
                       })}
                 </div>
@@ -1453,6 +1711,7 @@ export function StickyBookingModule({
                       : ` + ${children}C`
                     : ""}{" "}
                   · {activeExperienceTierLabel}
+                  {activeDiscount ? ` · -${activeDiscount.percentage}%` : ""}
                 </div>
               </div>
 
@@ -1489,12 +1748,12 @@ export function StickyBookingModule({
         {vipReceiptRef ? (
           <div
             data-testid="vip-request-confirmation"
-            className="space-y-4 rounded-[4px] border border-olive/40 bg-linen/70 p-4"
+            className="space-y-4 rounded-[2px] border border-olive/40 bg-limestone/70 p-4"
           >
             <div className="flex items-start gap-2.5">
               <Check className="mt-0.5 h-5 w-5 shrink-0 text-olive" strokeWidth={2} />
               <div>
-                <h3 className="font-serif text-lg font-medium text-charcoal">
+                <h3 className="font-serif text-lg font-normal text-ink">
                   {isPl
                     ? "Zapisano zapytanie o wycieczkę VIP (podgląd)"
                     : "VIP Experience Request Recorded (Preview)"}
@@ -1506,11 +1765,11 @@ export function StickyBookingModule({
                 </p>
               </div>
             </div>
-            <div className="rounded-[3px] border border-sand bg-ivory px-3 py-2 text-xs">
+            <div className="rounded-[2px] border border-sand bg-ivory px-3 py-2 text-xs">
               <span className="text-slate">
                 {isPl ? "Numer zgłoszenia:" : "Reference:"}{" "}
               </span>
-              <span className="font-mono font-semibold text-charcoal">
+              <span className="font-mono font-semibold text-ink">
                 {vipReceiptRef}
               </span>
             </div>
@@ -1525,10 +1784,10 @@ export function StickyBookingModule({
           </div>
         ) : (
           <form onSubmit={handleVipEnquirySubmit} className="space-y-3.5">
-            <div className="rounded-[3px] border border-mediterranean/25 bg-linen/60 px-3 py-2.5 text-xs text-charcoal/85 space-y-1">
+            <div className="rounded-[2px] border border-petrol/25 bg-limestone/60 px-3 py-2.5 text-xs text-ink/85 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold">{activeExperienceTierLabel}</span>
-                <span className="font-mono text-mediterranean font-semibold">
+                <span className="font-mono text-petrol font-semibold">
                   {messages.terminology.priceOnRequest}
                 </span>
               </div>
@@ -1542,70 +1801,70 @@ export function StickyBookingModule({
             {vipFormError && (
               <p
                 role="alert"
-                className="rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3 py-2 text-xs font-medium text-terracotta-hover"
+                className="rounded-[2px] border border-terracotta/50 bg-terracotta/10 px-3 py-2 text-xs font-medium text-terracotta-hover"
               >
                 {vipFormError}
               </p>
             )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block text-xs font-medium text-charcoal">
+              <label className="block text-xs font-medium text-ink">
                 <span className="block mb-1">{messages.checkout.firstName}</span>
                 <input
                   type="text"
                   required
                   value={vipFirstName}
                   onChange={(e) => setVipFirstName(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                  className="w-full min-h-[44px] rounded-[2px] border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
                 />
               </label>
-              <label className="block text-xs font-medium text-charcoal">
+              <label className="block text-xs font-medium text-ink">
                 <span className="block mb-1">{messages.checkout.lastName}</span>
                 <input
                   type="text"
                   required
                   value={vipLastName}
                   onChange={(e) => setVipLastName(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                  className="w-full min-h-[44px] rounded-[2px] border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
                 />
               </label>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block text-xs font-medium text-charcoal">
+              <label className="block text-xs font-medium text-ink">
                 <span className="block mb-1">{messages.checkout.email}</span>
                 <input
                   type="email"
                   required
                   value={vipEmail}
                   onChange={(e) => setVipEmail(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                  className="w-full min-h-[44px] rounded-[2px] border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
                 />
               </label>
-              <label className="block text-xs font-medium text-charcoal">
+              <label className="block text-xs font-medium text-ink">
                 <span className="block mb-1">{messages.checkout.phone}</span>
                 <input
                   type="tel"
                   required
                   value={vipPhone}
                   onChange={(e) => setVipPhone(e.target.value)}
-                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                  className="w-full min-h-[44px] rounded-[2px] border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
                 />
               </label>
             </div>
 
-            <label className="block text-xs font-medium text-charcoal">
+            <label className="block text-xs font-medium text-ink">
               <span className="block mb-1">{messages.checkout.hotelLabel}</span>
               <input
                 type="text"
                 value={vipHotel}
                 onChange={(e) => setVipHotel(e.target.value)}
                 placeholder={messages.checkout.hotelPlaceholder}
-                className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                className="w-full min-h-[44px] rounded-[2px] border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
               />
             </label>
 
-            <label className="block text-xs font-medium text-charcoal">
+            <label className="block text-xs font-medium text-ink">
               <span className="block mb-1">
                 {messages.checkout.specialRequestsLabel}
               </span>
@@ -1618,7 +1877,7 @@ export function StickyBookingModule({
                     ? "Preferowana godzina odbioru, język obsługi lub dodatkowe oczekiwania"
                     : "Preferred pickup time, guide language, or itinerary preferences"
                 }
-                className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                className="w-full rounded-[2px] border border-sand bg-ivory px-3 py-2 text-sm text-ink focus:border-petrol focus:outline-none"
               />
             </label>
 

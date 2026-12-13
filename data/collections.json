@@ -245,7 +245,7 @@
     "slug": "adventure-seekers",
     "title": "Adventure Seekers",
     "subtitle": "Quad tracks, coastal gallops, limestone ridge hikes, and offshore reef fishing.",
-    "description": "An editorial roundup of Tunaya's active half-day and full-day routes — built to get you off asphalt roads and onto sandy olive trails, mountain footpaths, and open water.",
+    "description": "An editorial roundup of adaymore's active half-day and full-day routes — built to get you off asphalt roads and onto sandy olive trails, mountain footpaths, and open water.",
     "idealFor": "Active travellers & outdoor explorers",
     "recommendedHub": "port-el-kantaoui",
     "durationBadge": "Editorial · Active Pace",
@@ -347,7 +347,7 @@
     "id": "col-best-of-monastir",
     "slug": "best-of-monastir",
     "title": "Best of Monastir",
-    "subtitle": "Four signature departures showcasing why Monastir is Tunaya's richest Sahel base.",
+    "subtitle": "Four signature departures showcasing why Monastir is adaymore's richest Sahel base.",
     "description": "A ready-to-book four-part Monastir holiday framework: explore the Ribat on foot, sail straight from Cap Marina to the Kuriat Islands, head inland to El Jem and Kairouan, and escape overnight to the Sahara.",
     "idealFor": "Guests staying in Monastir & Skanes",
     "recommendedHub": "monastir",
@@ -410,6 +410,54 @@
         "tourSlug": "two-day-sahara-express",
         "recommendedDay": 5,
         "editorialNote": "2-day desert overnight through Matmata, Douz dunes, and Chebika."
+      }
+    ]
+  },
+  {
+    "id": "col-short-experiences",
+    "slug": "short-experiences",
+    "title": "Short Experiences",
+    "subtitle": "1–3h coastal sails, quad trails, sunset camel rides, and compact half-day escapes that leave the rest of your resort day open.",
+    "description": "Curated for hotel holidaymakers who want authentic Tunisian culture, sea breezes, and Sahel trails without spending a full day on the road — every excursion here runs 2.5 to 5 hours and returns in time for lunch, pool hours, or dinner.",
+    "idealFor": "Hotel guests, couples & families wanting 2.5–5h outings",
+    "recommendedHub": "monastir",
+    "durationBadge": "Editorial · 1–3h & Half-Day",
+    "collectionKind": "editorial",
+    "heroImageId": "activity-camel-caravan",
+    "featured": true,
+    "filteredToursHref": "/tours?duration=half-day",
+    "items": [
+      {
+        "tourSlug": "sahel-olive-groves-quad-safari",
+        "editorialNote": "2.5-hour automatic quad loop across sandy Chott Mariem olive tracks."
+      },
+      {
+        "tourSlug": "camel-caravan-sunset-experience",
+        "editorialNote": "2.5-hour late-afternoon camel caravan with warm tabouna bread tasting."
+      },
+      {
+        "tourSlug": "mediterranean-catamaran-sailing",
+        "editorialNote": "2.5-hour wind-powered sail with offshore swim pause and dolphin watch."
+      },
+      {
+        "tourSlug": "coastal-horseback-riding",
+        "editorialNote": "2.5-hour pine-track and shoreline ride suited to morning or golden-hour light."
+      },
+      {
+        "tourSlug": "monastir-ribat-medina-half-day",
+        "editorialNote": "3.5-hour guided walk through Monastir Ribat, Bourguiba Mausoleum, and Old Medina."
+      },
+      {
+        "tourSlug": "family-pirate-ship-calm-water-snorkeling",
+        "editorialNote": "3.5-hour calm-bay morning boat cruise with snorkeling and child float aids."
+      },
+      {
+        "tourSlug": "mahdia-fatimid-medina-cape-africa",
+        "editorialNote": "4-hour seaside medina stroll past Skifa El Kahla and Cape Africa Lighthouse."
+      },
+      {
+        "tourSlug": "el-jem-roman-amphitheatre-half-day",
+        "editorialNote": "5-hour morning dive into North Africa's grandest Roman arena and Mosaic Museum."
       }
     ]
   }

@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { ArrowRight, Globe2 } from "lucide-react";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
 import type { DestinationMapMarker } from "@/components/destinations/DestinationMapInner";
 import {
   DestinationsOverviewGrid,
   type DestinationHubCardData,
 } from "@/components/destinations/DestinationsOverviewGrid";
-import { Badge } from "@/components/ui/Badge";
+import { EditorialReveal } from "@/components/motion";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { brandConfig } from "@/config/brand";
+import {
+  getCountryBySlug,
+  getLocalizedCountryCopy,
+  getPlannedCountries,
+} from "@/config/countries";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
 import { pluralizePl } from "@/lib/i18n/formatting";
@@ -42,12 +48,18 @@ export default async function DestinationsPage({
   const { lang } = await params;
   const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
   const isPl = locale === "pl";
+  const messages = getMessages(locale);
 
   const [dossiers, catalog] = await Promise.all([
     getLocalizedDestinations(locale),
     getLocalizedCatalogService(locale),
   ]);
 
+  const activeCountry = getCountryBySlug("tunisia");
+  const countryCopy = activeCountry
+    ? getLocalizedCountryCopy(activeCountry, locale)
+    : { name: messages.country.tunisia, tagline: "" };
+  const plannedCountries = getPlannedCountries();
   const allToursCount = catalog.getAllTours().length;
 
   const hubs: DestinationHubCardData[] = dossiers.map((dossier) => {
@@ -81,71 +93,98 @@ export default async function DestinationsPage({
   }));
 
   return (
-    <div className="bg-ivory">
-      {/* Header Band */}
-      <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
+    <div className="bg-ivory text-ink">
+      {/* Deep Petrol Country & Regions Header */}
+      <section className="border-b border-aqua/20 bg-petrol text-ivory surface-paper-grain py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="terracotta">
-                {isPl ? "Sześć miast wyjazdu" : "Six Departure Cities"}
-              </Badge>
-              <Badge tone="mediterranean">
-                {isPl ? "Sahel i północne wybrzeże" : "Sahel & Northern Coast"}
-              </Badge>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8 space-y-5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-aqua/35 bg-petrol-deep px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                  <Globe2 className="h-3 w-3" strokeWidth={1.75} />
+                  {messages.country.label}: {countryCopy.name} ·{" "}
+                  {messages.country.activeBadge}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/70">
+                  {isPl ? "6 miast wyjazdu" : "6 Departure Regions"}
+                </span>
+              </div>
+
+              <h1 className="type-display-hero text-ivory">
+                {isPl ? (
+                  <>
+                    Skąd zaczyna się Twoja{" "}
+                    <em className="italic text-aqua">podróż po Tunezji</em>
+                  </>
+                ) : (
+                  <>
+                    Where your Tunisia journey{" "}
+                    <em className="italic text-aqua">begins</em>
+                  </>
+                )}
+              </h1>
+
+              <p className="max-w-3xl text-[15px] sm:text-lg text-ivory/82 leading-[1.68]">
+                {isPl ? (
+                  <>
+                    {brandConfig.name} organizuje wycieczki z sześciu miast
+                    wybrzeża i stolicy — z główną bazą w{" "}
+                    <strong className="font-semibold text-ivory">
+                      Monastirze
+                    </strong>{" "}
+                    oraz wyjazdami z Tunisu, Hammametu, Mahdii, Susy (Sousse) i
+                    Port El Kantaoui. Wybierz miasto poniżej, aby zobaczyć
+                    wyłącznie trasy startujące z Twojego kurortu, strefy odbioru
+                    spod hoteli oraz dostępność sezonową.
+                  </>
+                ) : (
+                  <>
+                    {brandConfig.name} organizes excursions from six coastal and
+                    capital departure cities — anchored by{" "}
+                    <strong className="font-semibold text-ivory">
+                      Monastir
+                    </strong>{" "}
+                    alongside Tunis, Hammamet, Mahdia, Sousse, and Port El
+                    Kantaoui. Choose your departure city below to see only tours
+                    departing from your stay area, along with local hotel pickup
+                    areas and seasonal availability.
+                  </>
+                )}
+              </p>
             </div>
-            <h1 className="mt-4 font-serif text-[clamp(1.85rem,7vw,3rem)] font-medium leading-[1.12] tracking-tight text-charcoal">
-              {isPl
-                ? "Skąd zaczyna się Twoja podróż po Tunezji"
-                : "Where Your Tunisia Journey Begins"}
-            </h1>
-            <p className="mt-3.5 text-[15px] sm:text-lg text-charcoal/85 leading-[1.68]">
-              {isPl ? (
-                <>
-                  {brandConfig.name} organizuje wycieczki z sześciu miast
-                  wybrzeża i stolicy — z główną bazą w{" "}
-                  <strong className="font-semibold text-charcoal">
-                    Monastirze
-                  </strong>{" "}
-                  oraz wyjazdami z Tunisu, Hammametu, Mahdii, Susy (Sousse) i
-                  Port El Kantaoui. Wybierz miasto poniżej, aby zobaczyć wyłącznie
-                  trasy startujące z Twojego kurortu, strefy odbioru spod hoteli
-                  oraz dostępność sezonową.
-                </>
-              ) : (
-                <>
-                  {brandConfig.name} organizes excursions from six coastal and
-                  capital departure cities — anchored by{" "}
-                  <strong className="font-semibold text-charcoal">
-                    Monastir
-                  </strong>{" "}
-                  alongside Tunis, Hammamet, Mahdia, Sousse, and Port El
-                  Kantaoui. Choose your departure city below to see only tours
-                  departing from your stay area, along with local hotel pickup
-                  areas and seasonal availability.
-                </>
-              )}
-            </p>
+
+            <div className="lg:col-span-4 border-t border-aqua/20 pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0 space-y-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                {messages.country.comingSoon}
+              </p>
+              <p className="text-xs text-ivory/70 leading-relaxed">
+                {plannedCountries
+                  .map((c) => getLocalizedCountryCopy(c, locale).name)
+                  .join(" · ")}
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Flagship + 5 Departure Cities Grid */}
-      <section className="py-9 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <DestinationsOverviewGrid hubs={hubs} />
+          <EditorialReveal>
+            <DestinationsOverviewGrid hubs={hubs} />
+          </EditorialReveal>
         </div>
       </section>
 
-      {/* Tunisia 6-City Map */}
-      <section className="border-t border-sand bg-linen/50 py-9 sm:py-16">
+      {/* Tunisia 6-City Interactive Map */}
+      <section className="border-t border-sand bg-linen/50 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                 {isPl ? "Sieć wyjazdów" : "Departure Network"}
               </p>
-              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+              <h2 className="mt-1.5 type-display-section text-ink">
                 {isPl
                   ? "Interaktywna mapa miast wyjazdu w Tunezji"
                   : "Interactive Tunisia Departure Map"}
@@ -164,9 +203,12 @@ export default async function DestinationsPage({
                 className: "min-h-[44px] w-full sm:w-auto",
               })}
             >
-              {isPl
-                ? `Zobacz wszystkie ${allToursCount} wycieczek`
-                : `Browse All ${allToursCount} Excursions`}
+              <span>
+                {isPl
+                  ? `Zobacz wszystkie ${allToursCount} wycieczek`
+                  : `Browse All ${allToursCount} Excursions`}
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </LocaleLink>
           </div>
 

@@ -164,17 +164,17 @@ export function CollectionPlannerClient({
   };
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-8">
       {/* Departure City Compatibility Toolbar */}
-      <div className="rounded-[4px] border border-sand bg-linen/75 p-4 sm:p-5">
+      <div className="border-y border-sand bg-linen/75 px-4 py-5 sm:px-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-mediterranean">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
               {isPl
                 ? "Sprawdzenie miasta wyjazdu"
-                : "Departure City Check"}
+                : "Departure City Compatibility"}
             </p>
-            <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-ink">
               {isPl
                 ? "Wybierz miasto wyjazdu i zaznacz wycieczki"
                 : "Select Your Departure City & Pick Excursions"}
@@ -183,7 +183,7 @@ export function CollectionPlannerClient({
               {isPl ? (
                 <>
                   Polecana baza wyjazdowa dla tej kolekcji:{" "}
-                  <strong className="text-charcoal">
+                  <strong className="text-ink">
                     {recommendedHubMeta?.name ?? collection.recommendedHub}
                   </strong>
                   . Ceny początkowe odzwierciedlają wybrane miasto, gdy wyjazd
@@ -193,7 +193,7 @@ export function CollectionPlannerClient({
               ) : (
                 <>
                   Recommended departure city for this collection:{" "}
-                  <strong className="text-charcoal">
+                  <strong className="text-ink">
                     {recommendedHubMeta?.name ?? collection.recommendedHub}
                   </strong>
                   . Starting prices reflect your selected city when supported,
@@ -207,7 +207,7 @@ export function CollectionPlannerClient({
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
             <label
               htmlFor="collection-hub-select"
-              className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+              className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate"
             >
               {messages.nav.activeDepartureCity}:
             </label>
@@ -220,7 +220,7 @@ export function CollectionPlannerClient({
                 setPreferredDepartureCity(next);
               }}
               data-testid="collection-hub-select"
-              className="min-h-[44px] w-full sm:w-auto rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm font-medium text-charcoal"
+              className="min-h-[44px] w-full sm:w-auto rounded-[2px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm font-medium text-ink focus:border-petrol"
             >
               {hubs.map((city) => (
                 <option key={city.slug} value={city.slug}>
@@ -236,12 +236,12 @@ export function CollectionPlannerClient({
           </div>
         </div>
 
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-sand pt-2.5 text-xs">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <button
               type="button"
               onClick={selectAllCompatible}
-              className="inline-flex min-h-[44px] items-center font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
+              className="inline-flex min-h-[44px] items-center font-semibold text-petrol hover:text-terracotta cursor-pointer"
             >
               {isPl
                 ? `Zaznacz wszystkie z miasta: ${selectedCityMeta?.name}`
@@ -253,12 +253,12 @@ export function CollectionPlannerClient({
             <button
               type="button"
               onClick={clearSelection}
-              className="inline-flex min-h-[44px] items-center text-slate hover:text-charcoal cursor-pointer"
+              className="inline-flex min-h-[44px] items-center text-slate hover:text-ink cursor-pointer"
             >
               {isPl ? "Wyczyść zaznaczenie" : "Clear selection"}
             </button>
           </div>
-          <span className="font-mono text-charcoal">
+          <span className="font-mono text-ink">
             {isPl
               ? `Wybrano ${selectedSlugs.length} z ${items.length}`
               : `${selectedSlugs.length} of ${items.length} selected`}
@@ -267,7 +267,7 @@ export function CollectionPlannerClient({
       </div>
 
       {/* Excursion Selection List — whole card tappable with 44px checkbox */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         {items.map(({ tour, recommendedDay, editorialNote }, index) => {
           const isChecked = selectedSlugs.includes(tour.slug);
           const isCompatible = tour.departureCitySlugs.includes(selectedCity);
@@ -284,16 +284,16 @@ export function CollectionPlannerClient({
               key={tour.id}
               onClick={() => toggleSlug(tour.slug)}
               className={cn(
-                "rounded-[4px] border bg-ivory transition-colors overflow-hidden cursor-pointer",
+                "rounded-[2px] border bg-ivory transition-colors overflow-hidden cursor-pointer",
                 isChecked
                   ? isCompatible
                     ? "border-terracotta ring-1 ring-terracotta/25"
-                    : "border-mediterranean ring-1 ring-mediterranean/25"
-                  : "border-sand hover:border-charcoal/35",
+                    : "border-petrol ring-1 ring-petrol/25"
+                  : "border-sand hover:border-petrol/45",
               )}
             >
               <div className="flex flex-col md:flex-row">
-                {/* Image */}
+                {/* Borderless Photo */}
                 <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full md:aspect-auto md:w-64 md:shrink-0 bg-linen">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
@@ -311,7 +311,7 @@ export function CollectionPlannerClient({
                     )}
                   </LocaleLink>
                   <div className="absolute left-3 top-3 pointer-events-none">
-                    <Badge tone="ivory" className="bg-ivory/95">
+                    <Badge tone="ivory" className="bg-ivory/95 border-none">
                       {recommendedDay
                         ? isPl
                           ? `Proponowany Dzień ${recommendedDay}`
@@ -324,14 +324,14 @@ export function CollectionPlannerClient({
                 </div>
 
                 {/* Details + 44px Checkbox */}
-                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
                   <div>
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex items-start gap-2.5 min-w-0">
                         {/* 44x44px dedicated checkbox tap area */}
                         <label
                           onClick={(e) => e.stopPropagation()}
-                          className="-ml-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] cursor-pointer hover:bg-linen/70"
+                          className="-ml-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] cursor-pointer hover:bg-linen/70"
                           aria-label={
                             isPl
                               ? `Wybierz ${tour.title}`
@@ -347,7 +347,7 @@ export function CollectionPlannerClient({
                           />
                         </label>
                         <div className="min-w-0">
-                          <span className="block font-serif text-xl sm:text-2xl font-medium leading-snug text-charcoal">
+                          <span className="block font-serif text-xl sm:text-2xl font-normal leading-snug text-ink">
                             {tour.title}
                           </span>
                           <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate">
@@ -359,7 +359,7 @@ export function CollectionPlannerClient({
                               ·
                             </span>
                             <span className="inline-flex items-center gap-1">
-                              <MapPin className="h-3.5 w-3.5 shrink-0 text-mediterranean" />
+                              <MapPin className="h-3.5 w-3.5 shrink-0 text-petrol" />
                               {tour.destinationRegion}
                             </span>
                             <span className="text-sand" aria-hidden="true">
@@ -386,7 +386,7 @@ export function CollectionPlannerClient({
                             <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-slate sm:block">
                               {messages.pricing.from}
                             </span>
-                            <span className="font-serif text-xl font-semibold text-charcoal">
+                            <span className="font-serif text-2xl font-normal text-ink">
                               {formatPriceEur(start.amount, locale)}
                             </span>
                             <span className="text-[11px] text-slate sm:block">
@@ -401,7 +401,7 @@ export function CollectionPlannerClient({
                                 "block text-[10px] font-mono mt-0.5",
                                 start.matchesRequestedCity
                                   ? "text-olive"
-                                  : "text-mediterranean",
+                                  : "text-petrol",
                               )}
                             >
                               {start.priceScopeLabel}
@@ -409,7 +409,7 @@ export function CollectionPlannerClient({
                           </div>
                         ) : (
                           <div>
-                            <span className="font-serif text-base font-medium text-mediterranean">
+                            <span className="font-serif text-lg font-normal text-petrol">
                               {messages.terminology.priceOnRequest}
                             </span>
                             <span className="block text-[10px] font-mono text-slate mt-0.5">
@@ -421,14 +421,14 @@ export function CollectionPlannerClient({
                     </div>
 
                     {editorialNote && (
-                      <p className="mt-3 text-sm text-charcoal/85 leading-relaxed">
+                      <p className="mt-3 text-sm text-ink/85 leading-relaxed">
                         {editorialNote}
                       </p>
                     )}
                   </div>
 
                   {/* Compatibility Status & Link */}
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand/80 pt-2.5">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand/80 pt-3">
                     {isCompatible ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-olive">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -448,7 +448,7 @@ export function CollectionPlannerClient({
                     <LocaleLink
                       href={`/tours/${tour.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+                      className="inline-flex min-h-[44px] items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-petrol hover:text-terracotta"
                     >
                       <span>{messages.tourCard.viewDetails}</span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -461,16 +461,16 @@ export function CollectionPlannerClient({
         })}
       </div>
 
-      {/* Combined Starting Estimate & Trip Builder Hand-off */}
-      <div className="rounded-[4px] border border-sand bg-linen p-5 sm:p-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-terracotta">
+      {/* Combined Starting Estimate & Direct "Send to Build Your Trip" Handoff */}
+      <div className="rounded-[2px] bg-petrol text-ivory p-6 sm:p-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-2.5 max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-aqua">
               {isPl
                 ? "Podsumowanie wybranych wycieczek"
                 : "Collection Selection Summary"}
             </p>
-            <h3 className="font-serif text-2xl font-medium text-charcoal">
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ivory">
               {selectedCount === 0
                 ? isPl
                   ? "Wybierz co najmniej jedną wycieczkę powyżej"
@@ -481,7 +481,7 @@ export function CollectionPlannerClient({
             </h3>
 
             {selectedCount > 0 && (
-              <div className="space-y-1.5 text-sm text-charcoal/85">
+              <div className="space-y-1.5 text-sm text-ivory/85">
                 {selectionAnalysis.perPersonSum > 0 && (
                   <p>
                     {hasPartialPricing
@@ -491,31 +491,31 @@ export function CollectionPlannerClient({
                       : isPl
                         ? "Orientacyjna cena wyjściowa (wspólna, za osobę): "
                         : "Illustrative starting base (shared per-person): "}
-                    <strong className="font-serif text-lg text-charcoal">
+                    <strong className="font-serif text-xl text-ivory">
                       {messages.pricing.from}{" "}
                       {formatPriceEur(selectionAnalysis.perPersonSum, locale)}
                     </strong>{" "}
-                    <span className="text-xs text-slate">
+                    <span className="text-xs text-aqua">
                       / {isPl ? "os. dorosła" : "adult"}
                     </span>
                   </p>
                 )}
                 {selectionAnalysis.flatCharterCount > 0 && (
-                  <p className="text-xs text-slate">
+                  <p className="text-xs text-ivory/75">
                     {isPl
                       ? `Obejmuje ${selectionAnalysis.flatCharterCount} ${pluralizePl(selectionAnalysis.flatCharterCount, "wycieczkę VIP ze stałą stawką za pojazd/łódź", "wycieczki VIP ze stałą stawką za pojazd/łódź", "wycieczek VIP ze stałą stawką za pojazd/łódź")} od ${formatPriceEur(selectionAnalysis.flatCharterSum, locale)} łącznie za grupę lub pojazd.`
                       : `Includes ${selectionAnalysis.flatCharterCount} flat-rate VIP vehicle/boat excursion${selectionAnalysis.flatCharterCount > 1 ? "s" : ""} starting from ${formatPriceEur(selectionAnalysis.flatCharterSum, locale)} total per group/vehicle.`}
                   </p>
                 )}
                 {selectionAnalysis.onRequestCount > 0 && (
-                  <p className="text-xs font-medium text-mediterranean">
+                  <p className="text-xs font-medium text-aqua">
                     {isPl
                       ? `Obejmuje ${selectionAnalysis.onRequestCount} ${pluralizePl(selectionAnalysis.onRequestCount, "pozycję na zapytanie", "pozycje na zapytanie", "pozycji na zapytanie")} — łączna wycena wymaga potwierdzenia organizatora.`
                       : `Includes ${selectionAnalysis.onRequestCount} on-request excursion${selectionAnalysis.onRequestCount > 1 ? "s" : ""} — final combined price requires an operator quote.`}
                   </p>
                 )}
                 {selectionAnalysis.incompatibleItems.length > 0 && (
-                  <p className="text-xs font-medium text-terracotta-hover">
+                  <p className="text-xs font-medium text-terracotta">
                     {isPl
                       ? `Uwaga: ${selectionAnalysis.incompatibleItems.length} z wybranych wycieczek nie wyrusza z miasta ${selectedCityMeta?.name}. Planer podróży wskaże niezgodność i zaproponuje kompatybilne opcje.`
                       : `Note: ${selectionAnalysis.incompatibleItems.length} selected excursion${selectionAnalysis.incompatibleItems.length > 1 ? "s do" : " does"} not depart from ${selectedCityMeta?.name}. The Trip Builder will flag departure city mismatches and suggest compatible alternatives.`}
@@ -542,8 +542,8 @@ export function CollectionPlannerClient({
               <Compass className="h-4 w-4 shrink-0" />
               <span>
                 {isPl
-                  ? "Prześlij wybrane do Planera"
-                  : "Send Selected to Trip Builder"}
+                  ? "Wyślij do Planera podróży"
+                  : "Send to Build Your Trip"}
               </span>
               <ArrowRight className="h-4 w-4 shrink-0" />
             </LocaleLink>
@@ -552,7 +552,8 @@ export function CollectionPlannerClient({
               className={buttonVariants({
                 variant: "outline",
                 size: "lg",
-                className: "min-h-[44px] w-full sm:w-auto",
+                className:
+                  "min-h-[44px] w-full sm:w-auto border-aqua/40 text-ivory hover:bg-petrol-deep hover:border-aqua hover:text-ivory",
               })}
             >
               <Check className="h-4 w-4 shrink-0" />
@@ -566,17 +567,17 @@ export function CollectionPlannerClient({
 
       {/* Mobile Sticky Bottom Selection Bar (<lg) with safe-area padding */}
       <div
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-ivory/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_18px_rgba(36,39,35,0.08)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-aqua/25 bg-petrol px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-ivory shadow-[0_-6px_22px_rgba(4,42,48,0.28)] lg:hidden"
         data-testid="mobile-collection-sticky-bar"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-mono text-xs font-semibold text-charcoal truncate">
+            <p className="font-mono text-xs font-semibold text-ivory truncate">
               {isPl
                 ? `Wybrano: ${selectedCount}`
                 : `${selectedCount} selected`}
               {selectionAnalysis.perPersonSum > 0 && (
-                <span className="font-normal text-slate">
+                <span className="font-normal text-aqua">
                   {" "}
                   · {messages.pricing.from}{" "}
                   {formatPriceEur(selectionAnalysis.perPersonSum, locale)}
@@ -589,13 +590,13 @@ export function CollectionPlannerClient({
               )}
               {selectionAnalysis.perPersonSum === 0 &&
                 selectionAnalysis.onRequestCount > 0 && (
-                  <span className="font-normal text-slate">
+                  <span className="font-normal text-aqua">
                     {" "}
                     · {messages.terminology.priceOnRequest}
                   </span>
                 )}
             </p>
-            <p className="text-[11px] text-slate truncate">
+            <p className="text-[11px] text-ivory/75 truncate">
               {selectedCount === 0
                 ? isPl
                   ? "Dotknij wycieczki powyżej, aby wybrać"
@@ -619,7 +620,7 @@ export function CollectionPlannerClient({
               ),
             })}
           >
-            <span>{isPl ? "Do Planera" : "Send to Trip Builder"}</span>
+            <span>{isPl ? "Do Planera" : "Send to Build Your Trip"}</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </LocaleLink>
         </div>

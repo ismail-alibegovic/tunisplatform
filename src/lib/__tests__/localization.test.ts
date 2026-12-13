@@ -1,8 +1,11 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import {
   ACTIVE_LOCALES,
   isActiveLocale,
+  LEGACY_LOCALE_COOKIE_NAME,
   LOCALE_COOKIE_NAME,
   LOCALE_REGISTRY,
   parseAcceptLanguageLocale,
@@ -89,8 +92,8 @@ describe("locale configuration & Accept-Language parsing", () => {
 });
 
 describe("Next.js 16 proxy routing & legacy aliases", () => {
-  it("redirects unprefixed routes using cookie first, then Accept-Language, preserving query strings", () => {
-    const reqCookiePl = new NextRequest("https://tunaya.travel/tours?city=monastir", {
+  it("redirects unprefixed routes using cookie first, then legacy cookie, then Accept-Language, preserving query strings", () => {
+    const reqCookiePl = new NextRequest("https://adaymore.com/tours?city=monastir", {
       headers: {
         cookie: `${LOCALE_COOKIE_NAME}=pl`,
         "accept-language": "en-US,en;q=0.9",
@@ -99,64 +102,76 @@ describe("Next.js 16 proxy routing & legacy aliases", () => {
     const resCookiePl = proxy(reqCookiePl);
     expect(resCookiePl.status).toBe(307);
     expect(resCookiePl.headers.get("location")).toBe(
-      "https://tunaya.travel/pl/tours?city=monastir",
+      "https://adaymore.com/pl/tours?city=monastir",
     );
 
-    const reqAcceptPl = new NextRequest("https://tunaya.travel/", {
+    const reqLegacyCookiePl = new NextRequest("https://adaymore.com/tours", {
+      headers: {
+        cookie: `${LEGACY_LOCALE_COOKIE_NAME}=pl`,
+        "accept-language": "en-US,en;q=0.9",
+      },
+    });
+    const resLegacyCookiePl = proxy(reqLegacyCookiePl);
+    expect(resLegacyCookiePl.status).toBe(307);
+    expect(resLegacyCookiePl.headers.get("location")).toBe(
+      "https://adaymore.com/pl/tours",
+    );
+
+    const reqAcceptPl = new NextRequest("https://adaymore.com/", {
       headers: {
         "accept-language": "pl-PL,pl;q=0.9,en;q=0.7",
       },
     });
     const resAcceptPl = proxy(reqAcceptPl);
     expect(resAcceptPl.status).toBe(307);
-    expect(resAcceptPl.headers.get("location")).toBe("https://tunaya.travel/pl");
+    expect(resAcceptPl.headers.get("location")).toBe("https://adaymore.com/pl");
 
     const reqDefaultEn = new NextRequest(
-      "https://tunaya.travel/tours/two-day-sahara-express?city=monastir",
+      "https://adaymore.com/tours/two-day-sahara-express?city=monastir",
     );
     const resDefaultEn = proxy(reqDefaultEn);
     expect(resDefaultEn.status).toBe(307);
     expect(resDefaultEn.headers.get("location")).toBe(
-      "https://tunaya.travel/en/tours/two-day-sahara-express?city=monastir",
+      "https://adaymore.com/en/tours/two-day-sahara-express?city=monastir",
     );
   });
 
   it("redirects legacy /private, /private-tours, and /collections/private-experiences aliases", () => {
     const unprefixedPrivate = proxy(
-      new NextRequest("https://tunaya.travel/private?city=monastir", {
+      new NextRequest("https://adaymore.com/private?city=monastir", {
         headers: { cookie: `${LOCALE_COOKIE_NAME}=pl` },
       }),
     );
     expect(unprefixedPrivate.status).toBe(307);
     expect(unprefixedPrivate.headers.get("location")).toBe(
-      "https://tunaya.travel/pl/vip?city=monastir",
+      "https://adaymore.com/pl/vip?city=monastir",
     );
 
     const localizedPrivateTours = proxy(
-      new NextRequest("https://tunaya.travel/en/private-tours?ref=home"),
+      new NextRequest("https://adaymore.com/en/private-tours?ref=home"),
     );
     expect(localizedPrivateTours.status).toBe(307);
     expect(localizedPrivateTours.headers.get("location")).toBe(
-      "https://tunaya.travel/en/vip?ref=home",
+      "https://adaymore.com/en/vip?ref=home",
     );
 
     const legacyCol = proxy(
-      new NextRequest("https://tunaya.travel/pl/collections/private-experiences"),
+      new NextRequest("https://adaymore.com/pl/collections/private-experiences"),
     );
     expect(legacyCol.status).toBe(307);
     expect(legacyCol.headers.get("location")).toBe(
-      "https://tunaya.travel/pl/collections/the-vip-collection",
+      "https://adaymore.com/pl/collections/the-vip-collection",
     );
   });
 
   it("passes through active locale prefixes and disabled prefixes cleanly", () => {
-    const activeEn = proxy(new NextRequest("https://tunaya.travel/en/vip"));
+    const activeEn = proxy(new NextRequest("https://adaymore.com/en/vip"));
     expect(activeEn.headers.get("location")).toBeNull();
 
-    const activePl = proxy(new NextRequest("https://tunaya.travel/pl/tours"));
+    const activePl = proxy(new NextRequest("https://adaymore.com/pl/tours"));
     expect(activePl.headers.get("location")).toBeNull();
 
-    const disabledFr = proxy(new NextRequest("https://tunaya.travel/fr/tours"));
+    const disabledFr = proxy(new NextRequest("https://adaymore.com/fr/tours"));
     expect(disabledFr.headers.get("location")).toBeNull();
   });
 });
@@ -170,8 +185,17 @@ describe("EN & PL dictionary parity, terminology, and copy integrity", () => {
       Array.from(plLeaves.keys()).sort(),
     );
 
+    for (const [key, val] of enLeaves.entries()) {
+      expect(val.trim().length, `Empty EN key: ${key}`).toBeGreaterThan(0);
+      expect(val, `Legacy 'Tunaya' found in EN ${key}`).not.toMatch(/tunaya/i);
+      expect(val, `Legacy 'Private Tour' found in EN ${key}`).not.toMatch(
+        /\bPrivate (Tour|Option|Experience)\b/i,
+      );
+    }
+
     for (const [key, val] of plLeaves.entries()) {
       expect(val.trim().length, `Empty PL key: ${key}`).toBeGreaterThan(0);
+      expect(val, `Legacy 'Tunaya' found in PL ${key}`).not.toMatch(/tunaya/i);
       expect(val, `Legacy 'Prywatna wycieczka' found in ${key}`).not.toMatch(
         /Prywatna wycieczka|Opcja prywatna/i,
       );
@@ -182,8 +206,14 @@ describe("EN & PL dictionary parity, terminology, and copy integrity", () => {
     const en = getMessages("en");
     const pl = getMessages("pl");
 
-    expect(en.home.hero.headline).toBe("Small adventures. Unforgettable memories.");
-    expect(pl.home.hero.headline).toBe("Małe przygody. Niezapomniane wspomnienia.");
+    expect(en.home.hero.headline).toBe("Make more of every day.");
+    expect(pl.home.hero.headline).toBe("Wykorzystaj każdy dzień w pełni.");
+    expect(en.home.hero.subheadline).toContain(
+      "with plenty of time left to relax.",
+    );
+    expect(pl.home.hero.subheadline).toContain(
+      "zachowując mnóstwo czasu na wypoczynek.",
+    );
     expect(en.home.shortExperiences.title).toBe(
       "A little adventure. Plenty of time to relax.",
     );
@@ -196,6 +226,29 @@ describe("EN & PL dictionary parity, terminology, and copy integrity", () => {
     expect(pl.terminology.vipOption).toBe("Opcja VIP");
     expect(pl.terminology.standardExperience).toBe("Wycieczka standardowa");
     expect(pl.terminology.priceOnRequest).toBe("Cena na zapytanie");
+  });
+
+  it("guarantees zero Tunaya or Private Tour strings across JSON data files", async () => {
+    const files = [
+      "data/collections.json",
+      "data/destinations.json",
+      "data/excursions.json",
+      "data/countries.json",
+      "data/i18n/pl/collections.pl.json",
+      "data/i18n/pl/destinations.pl.json",
+      "data/i18n/pl/editorial.pl.json",
+      "data/i18n/pl/excursions.pl.json",
+      "data/i18n/pl/media.pl.json",
+    ];
+    for (const relPath of files) {
+      const content = await readFile(path.join(process.cwd(), relPath), "utf8");
+      expect(content, `Legacy 'Tunaya' found in ${relPath}`).not.toMatch(
+        /tunaya/i,
+      );
+      expect(content, `Legacy 'Private Tour' found in ${relPath}`).not.toMatch(
+        /\bPrivate (Tour|Option|Experience|Transfer)\b|private excursion/i,
+      );
+    }
   });
 });
 
@@ -284,23 +337,30 @@ describe("URL locale helpers & localized data loading", () => {
   });
 
   it("loads localized tours, destinations, collections, and keeps tourType='private' intact", async () => {
-    const [toursEn, toursPl, destinations, collections, plCatalog] =
+    const [toursEn, toursPl, destinations, collectionsEn, collectionsPl, plCatalog] =
       await Promise.all([
         getLocalizedTours("en"),
         getLocalizedTours("pl"),
         getLocalizedDestinations("en"),
         getLocalizedCollections("en"),
+        getLocalizedCollections("pl"),
         getLocalizedCatalogService("pl"),
       ]);
 
     expect(toursEn).toHaveLength(27);
     expect(toursPl).toHaveLength(27);
     expect(destinations).toHaveLength(6);
-    expect(collections).toHaveLength(12);
-    expect(collections.some((c) => c.slug === "the-vip-collection")).toBe(true);
+    expect(collectionsEn).toHaveLength(13);
+    expect(collectionsEn.some((c) => c.slug === "the-vip-collection")).toBe(true);
     expect(
-      collections.some((c) => c.slug === "perfect-for-your-hotel-holiday"),
+      collectionsEn.some((c) => c.slug === "perfect-for-your-hotel-holiday"),
     ).toBe(true);
+    expect(
+      collectionsEn.find((c) => c.slug === "short-experiences")?.title,
+    ).toBe("Short Experiences");
+    expect(
+      collectionsPl.find((c) => c.slug === "short-experiences")?.title,
+    ).toBe("Krótkie wycieczki");
     expect(plCatalog.getAllTours()).toHaveLength(27);
 
     // Ensure no customer-facing Private Option / Private Tour leaked in base excursions.json

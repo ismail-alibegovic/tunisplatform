@@ -84,7 +84,7 @@ const FIELD_ORDER: (keyof ContactFormValues)[] = [
 ];
 
 const FIELD_BASE_CLASS =
-  "mt-1.5 w-full min-h-[44px] rounded-[3px] border bg-ivory px-3.5 py-2.5 text-base text-charcoal transition-colors focus:border-mediterranean";
+  "mt-1.5 w-full min-h-[44px] rounded-[3px] border bg-ivory px-3.5 py-2.5 text-base text-ink transition-colors focus:border-petrol";
 
 export function ContactFormClient() {
   const { locale, messages } = useLocale();
@@ -97,7 +97,8 @@ export function ContactFormClient() {
       isPl
         ? {
             "excursion-question": "Ogólne pytanie o wycieczki",
-            "private-charter": "Wycieczka VIP — dedykowane auto lub czarter na Kuriat",
+            "private-charter":
+              "Wycieczka VIP — dedykowane auto lub czarter na Kuriat",
             "sahara-2-day": "Dwudniowa Sahara / Obóz VIP na pustyni",
             "hotel-pickup": "Odbiór spod hotelu i okno godzinowe",
             "booking-change": "Pytanie o istniejącą rezerwację",
@@ -138,7 +139,7 @@ export function ContactFormClient() {
   });
 
   const onSubmit = (values: ContactFormValues) => {
-    const reference = generateBookingReference("TNC");
+    const reference = generateBookingReference("ADC");
     setReceipt({ reference, values });
   };
 
@@ -168,8 +169,8 @@ export function ContactFormClient() {
           className={cn(
             "inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
             formTab === "general"
-              ? "border-terracotta bg-terracotta text-ivory"
-              : "border-sand bg-linen/70 text-charcoal hover:bg-linen",
+              ? "border-petrol bg-petrol text-ivory"
+              : "border-sand bg-linen/70 text-ink hover:bg-linen",
           )}
         >
           <MessageSquare className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -185,8 +186,8 @@ export function ContactFormClient() {
           className={cn(
             "inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
             formTab === "transfer"
-              ? "border-terracotta bg-terracotta text-ivory"
-              : "border-sand bg-linen/70 text-charcoal hover:bg-linen",
+              ? "border-petrol bg-petrol text-ivory"
+              : "border-sand bg-linen/70 text-ink hover:bg-linen",
           )}
         >
           <Car className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -200,7 +201,7 @@ export function ContactFormClient() {
         <TransferEnquiryForm compact />
       ) : receipt ? (
         <div
-          className="rounded-[4px] border border-sand bg-linen/70 p-5 sm:p-8 space-y-4"
+          className="rounded-[3px] border border-petrol/25 bg-linen/65 p-5 sm:p-8 space-y-4"
           data-testid="contact-receipt"
         >
           <div className="flex items-center gap-2 text-olive">
@@ -209,18 +210,18 @@ export function ContactFormClient() {
               {messages.contact.form.successTitle}
             </span>
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal break-words">
+          <h2 className="font-serif text-2xl sm:text-3xl text-ink break-words">
             {isPl ? "Numer zgłoszenia:" : "Preview Reference:"}{" "}
-            <span className="font-mono text-terracotta">
+            <span className="font-mono text-terracotta-hover">
               {receipt.reference}
             </span>
           </h2>
-          <Badge tone="mediterranean">
+          <Badge tone="petrol">
             {isPl
               ? "Zapis lokalny w przeglądarce · Nie wysłano do organizatora"
               : "Local Browser Preview · Not Sent to Operator"}
           </Badge>
-          <p className="text-base sm:text-sm text-charcoal/85 leading-relaxed">
+          <p className="text-base sm:text-sm text-ink/85 leading-relaxed">
             {isPl ? (
               <>
                 Dziękujemy, <strong>{receipt.values.fullName}</strong>. Twoje
@@ -250,7 +251,7 @@ export function ContactFormClient() {
               </>
             )}
           </p>
-          <p className="rounded-[3px] border border-mediterranean/30 bg-ivory p-3.5 text-sm sm:text-xs text-charcoal/85 leading-relaxed">
+          <p className="rounded-[3px] border border-petrol/25 bg-ivory p-3.5 text-sm sm:text-xs text-ink/85 leading-relaxed">
             <strong>
               {isPl ? "Wyłącznie tryb podglądu:" : "Demo interaction only:"}
             </strong>{" "}
@@ -286,14 +287,14 @@ export function ContactFormClient() {
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit, onInvalid)}
-          className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-8 space-y-5"
+          className="rounded-[3px] border border-sand bg-linen/40 p-5 sm:p-8 space-y-5"
           noValidate
         >
           <div className="border-b border-sand pb-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
               {isPl ? "Formularz zapytania (podgląd)" : "Preview Inquiry Form"}
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-medium text-charcoal">
+            <h2 className="mt-1 font-serif text-2xl sm:text-3xl text-ink">
               {isPl
                 ? "Wyślij zapytanie o wycieczkę"
                 : "Send an Excursion Inquiry"}

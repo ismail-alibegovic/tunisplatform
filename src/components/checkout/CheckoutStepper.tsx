@@ -5,11 +5,11 @@ import { Check } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 
-export type CheckoutStepNumber = 1 | 2 | 3 | 4 | 5;
+export type CheckoutStepNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export interface CheckoutStepperProps {
   currentStep: CheckoutStepNumber;
-  onStepSelect?: (step: 1 | 2 | 3) => void;
+  onStepSelect?: (step: 1 | 2 | 3 | 4 | 5) => void;
   maxReachableStep?: number;
 }
 
@@ -20,30 +20,109 @@ export function CheckoutStepper({
 }: CheckoutStepperProps) {
   const { locale, messages } = useLocale();
   const isPl = locale === "pl";
-  const s = messages.checkout.stepper;
+  const s7 = messages.checkout.stepper.steps7;
 
-  const steps: { step: CheckoutStepNumber; label: string; shortLabel: string }[] =
-    useMemo(
-      () =>
-        isPl
-          ? [
-              { step: 1, label: "Przegląd wycieczki", shortLabel: s.step1 },
-              { step: 2, label: "Dane uczestnika", shortLabel: s.step2 },
-              { step: 3, label: "Podsumowanie i zgody", shortLabel: s.step3 },
-              { step: 4, label: "Symulacja płatności", shortLabel: s.step4 },
-              { step: 5, label: "Potwierdzenie i voucher", shortLabel: s.step5 },
-            ]
-          : [
-              { step: 1, label: "Booking Review", shortLabel: s.step1 },
-              { step: 2, label: "Customer Info", shortLabel: s.step2 },
-              { step: 3, label: "Review & Terms", shortLabel: s.step3 },
-              { step: 4, label: "Simulated Payment", shortLabel: s.step4 },
-              { step: 5, label: "Confirmation", shortLabel: s.step5 },
-            ],
-      [isPl, s],
-    );
+  const steps: {
+    step: CheckoutStepNumber;
+    num: string;
+    label: string;
+    fullLabel: string;
+  }[] = useMemo(
+    () =>
+      isPl
+        ? [
+            {
+              step: 1,
+              num: "01",
+              label: s7.step1.replace(/^01\s*/, ""),
+              fullLabel: "Przegląd rezerwacji",
+            },
+            {
+              step: 2,
+              num: "02",
+              label: s7.step2.replace(/^02\s*/, ""),
+              fullLabel: "Dane kontaktowe",
+            },
+            {
+              step: 3,
+              num: "03",
+              label: s7.step3.replace(/^03\s*/, ""),
+              fullLabel: "Uczestnicy podróży",
+            },
+            {
+              step: 4,
+              num: "04",
+              label: s7.step4.replace(/^04\s*/, ""),
+              fullLabel: "Odbiór i hotel",
+            },
+            {
+              step: 5,
+              num: "05",
+              label: s7.step5.replace(/^05\s*/, ""),
+              fullLabel: "Podsumowanie i warunki",
+            },
+            {
+              step: 6,
+              num: "06",
+              label: s7.step6.replace(/^06\s*/, ""),
+              fullLabel: "Symulacja płatności",
+            },
+            {
+              step: 7,
+              num: "07",
+              label: s7.step7.replace(/^07\s*/, ""),
+              fullLabel: "Potwierdzenie i voucher",
+            },
+          ]
+        : [
+            {
+              step: 1,
+              num: "01",
+              label: s7.step1.replace(/^01\s*/, ""),
+              fullLabel: "Booking Review",
+            },
+            {
+              step: 2,
+              num: "02",
+              label: s7.step2.replace(/^02\s*/, ""),
+              fullLabel: "Customer Information",
+            },
+            {
+              step: 3,
+              num: "03",
+              label: s7.step3.replace(/^03\s*/, ""),
+              fullLabel: "Traveller Information",
+            },
+            {
+              step: 4,
+              num: "04",
+              label: s7.step4.replace(/^04\s*/, ""),
+              fullLabel: "Pickup & Hotel Details",
+            },
+            {
+              step: 5,
+              num: "05",
+              label: s7.step5.replace(/^05\s*/, ""),
+              fullLabel: "Price Breakdown & Terms",
+            },
+            {
+              step: 6,
+              num: "06",
+              label: s7.step6.replace(/^06\s*/, ""),
+              fullLabel: "Simulated Payment",
+            },
+            {
+              step: 7,
+              num: "07",
+              label: s7.step7.replace(/^07\s*/, ""),
+              fullLabel: "Confirmation & Voucher",
+            },
+          ],
+    [isPl, s7],
+  );
 
-  const currentItem = steps.find((item) => item.step === currentStep) ?? steps[0];
+  const currentItem =
+    steps.find((item) => item.step === currentStep) ?? steps[0];
   const progressPercent = Math.round((currentStep / steps.length) * 100);
 
   return (
@@ -51,19 +130,19 @@ export function CheckoutStepper({
       aria-label={isPl ? "Postęp rezerwacji" : "Checkout progress"}
       className="w-full"
     >
-      {/* Compact mobile progress indicator */}
+      {/* Compact mobile progress indicator (< md) */}
       <div
         data-testid="checkout-mobile-progress"
-        className="md:hidden space-y-2"
+        className="md:hidden space-y-2.5"
       >
         <div className="flex items-baseline justify-between gap-3">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-terracotta-hover">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-terracotta-hover">
             {isPl
               ? `Krok ${currentStep} z ${steps.length}`
               : `Step ${currentStep} of ${steps.length}`}
           </span>
-          <span className="text-sm font-medium text-charcoal truncate">
-            {currentItem.label}
+          <span className="text-sm font-medium text-ink truncate">
+            {currentItem.fullLabel}
           </span>
         </div>
         <div
@@ -73,8 +152,8 @@ export function CheckoutStepper({
           aria-valuemax={steps.length}
           aria-label={
             isPl
-              ? `Krok ${currentStep} z ${steps.length}: ${currentItem.label}`
-              : `Step ${currentStep} of ${steps.length}: ${currentItem.label}`
+              ? `Krok ${currentStep} z ${steps.length}: ${currentItem.fullLabel}`
+              : `Step ${currentStep} of ${steps.length}: ${currentItem.fullLabel}`
           }
           className="h-1.5 w-full overflow-hidden rounded-full bg-sand/70"
         >
@@ -85,39 +164,44 @@ export function CheckoutStepper({
         </div>
       </div>
 
-      {/* Desktop 5-step bar */}
-      <ol className="hidden md:grid md:grid-cols-5 md:gap-3">
+      {/* Desktop 7-step architectural hairline progress bar */}
+      <ol className="hidden md:grid md:grid-cols-7 md:gap-2">
         {steps.map((item) => {
           const isCompleted = item.step < currentStep;
           const isCurrent = item.step === currentStep;
           const canNavigate =
             Boolean(onStepSelect) &&
-            item.step <= 3 &&
+            item.step <= 5 &&
             item.step <= maxReachableStep &&
             item.step !== currentStep;
 
           const content = (
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-1.5">
+                <span
+                  className={cn(
+                    "font-mono text-[11px] font-semibold tracking-[0.12em]",
+                    isCurrent && "text-terracotta-hover",
+                    isCompleted && "text-petrol",
+                    !isCurrent && !isCompleted && "text-slate/75",
+                  )}
+                >
+                  {item.num}
+                </span>
+                {isCompleted && (
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-petrol text-ivory">
+                    <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
+                  </span>
+                )}
+              </div>
               <span
                 className={cn(
-                  "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold transition-colors",
-                  isCurrent && "border-terracotta bg-terracotta text-ivory",
-                  isCompleted && "border-olive bg-olive text-ivory",
-                  !isCurrent &&
-                    !isCompleted &&
-                    "border-sand bg-ivory text-slate",
-                )}
-              >
-                {isCompleted ? (
-                  <Check className="h-3.5 w-3.5" strokeWidth={2.25} />
-                ) : (
-                  `0${item.step}`
-                )}
-              </span>
-              <span
-                className={cn(
-                  "text-xs font-medium leading-tight",
-                  isCurrent ? "text-charcoal font-semibold" : "text-slate",
+                  "text-xs leading-snug",
+                  isCurrent
+                    ? "font-semibold text-ink"
+                    : isCompleted
+                      ? "font-medium text-petrol"
+                      : "text-slate",
                 )}
               >
                 {item.label}
@@ -130,19 +214,19 @@ export function CheckoutStepper({
               key={item.step}
               aria-current={isCurrent ? "step" : undefined}
               className={cn(
-                "rounded-[3px] border px-3 py-2.5 transition-colors",
+                "border-b-2 px-1.5 pb-2.5 pt-1 transition-colors",
                 isCurrent
-                  ? "border-terracotta/50 bg-linen"
+                  ? "border-terracotta"
                   : isCompleted
-                    ? "border-sand bg-ivory"
-                    : "border-sand/70 bg-ivory/60",
+                    ? "border-petrol"
+                    : "border-sand/80",
               )}
             >
               {canNavigate ? (
                 <button
                   type="button"
-                  onClick={() => onStepSelect?.(item.step as 1 | 2 | 3)}
-                  className="w-full text-left cursor-pointer hover:opacity-85"
+                  onClick={() => onStepSelect?.(item.step as 1 | 2 | 3 | 4 | 5)}
+                  className="w-full text-left cursor-pointer hover:opacity-80"
                 >
                   {content}
                 </button>

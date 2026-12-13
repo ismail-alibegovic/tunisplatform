@@ -39,7 +39,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
     id: "booking-pricing",
     title: "Booking & Pricing",
     description:
-      "How Standard per-person rates, VIP per-vehicle/boat rates, deposits, and on-request quotes work.",
+      "How Standard per-person rates, VIP per-vehicle/boat rates, promo codes, deposits, and on-request quotes work.",
     items: [
       {
         question:
@@ -55,7 +55,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
       {
         question: "Are real payments charged on this preview platform?",
         answer:
-          "No. Tunaya is a preview platform prepared for local Tunisian operations. Booking, quote, and transfer forms save locally in your browser so you can test the full experience — no real payment is processed and no email or reservation is sent to the operator.",
+          "No. adaymore is a preview platform prepared for local Tunisian operations. Booking, quote, and transfer forms save locally in your browser so you can test the full experience — no real payment is processed and no email or reservation is sent to the operator.",
       },
     ],
   },
@@ -176,17 +176,20 @@ export default async function FaqPage({
 
   return (
     <div className="bg-ivory">
-      <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
+      <section className="border-b border-petrol-deep bg-petrol text-ivory py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <Badge tone="mediterranean">
+            <div className="max-w-3xl space-y-3">
+              <Badge
+                tone="aqua"
+                className="bg-petrol-deep/70 text-aqua border-aqua/35"
+              >
                 {faqEd.badge ?? messages.faq.eyebrow}
               </Badge>
-              <h1 className="mt-4 font-serif text-[clamp(1.875rem,6vw,3rem)] leading-[1.12] sm:text-5xl font-medium tracking-tight text-charcoal">
+              <h1 className="font-serif text-3xl sm:text-5xl leading-[1.06] text-ivory">
                 {faqEd.heroTitle ?? messages.faq.title}
               </h1>
-              <p className="mt-3 max-w-[65ch] text-base sm:text-lg text-charcoal/80 leading-[1.65]">
+              <p className="max-w-[65ch] text-base sm:text-lg text-ivory/80 leading-[1.65]">
                 {faqEd.heroSubtitle ?? messages.faq.subtitle}
               </p>
             </div>
@@ -195,7 +198,8 @@ export default async function FaqPage({
               className={buttonVariants({
                 variant: "outline",
                 size: "md",
-                className: "min-h-[44px] w-full sm:w-auto lg:shrink-0",
+                className:
+                  "min-h-[44px] w-full sm:w-auto lg:shrink-0 border-aqua/40 text-ivory hover:bg-petrol-deep hover:border-aqua",
               })}
             >
               {faqEd.ctaLabel ??
@@ -205,7 +209,7 @@ export default async function FaqPage({
         </div>
       </section>
 
-      <section className="py-9 sm:py-16">
+      <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <FaqPageClient groups={groups} />
         </div>

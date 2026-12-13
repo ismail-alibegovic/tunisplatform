@@ -1,14 +1,27 @@
 import { z } from "zod";
 import type { ActiveLocale } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
-import type { DepartureHubSlug, PickupLocation, Tour } from "@/types/domain";
+import type {
+  DepartureHubSlug,
+  PickupLocation,
+  Tour,
+  Traveller,
+} from "@/types/domain";
 
-export const CHECKOUT_CUSTOMER_STORAGE_KEY = "tunaya_checkout_customer_v1";
+export const CHECKOUT_CUSTOMER_STORAGE_KEY = "adaymore_checkout_customer_v1";
 export const CHECKOUT_CUSTOMER_DRAFT_STORAGE_KEY =
-  "tunaya_checkout_customer_draft_v1";
-export const CHECKOUT_PROGRESS_STORAGE_KEY = "tunaya_checkout_progress_v1";
+  "adaymore_checkout_customer_draft_v1";
+export const CHECKOUT_PROGRESS_STORAGE_KEY = "adaymore_checkout_progress_v1";
+export const CHECKOUT_TRAVELLERS_STORAGE_KEY =
+  "adaymore_checkout_travellers_v1";
 
-export function createCheckoutCustomerSchema(locale: ActiveLocale = "en") {
+const LEGACY_CHECKOUT_CUSTOMER_KEY = "tunaya_checkout_customer_v1";
+const LEGACY_CHECKOUT_CUSTOMER_DRAFT_KEY = "tunaya_checkout_customer_draft_v1";
+const LEGACY_CHECKOUT_PROGRESS_KEY = "tunaya_checkout_progress_v1";
+
+export type CheckoutPageStep = 1 | 2 | 3 | 4 | 5;
+
+export function createCheckoutContactSchema(locale: ActiveLocale = "en") {
   const v = getMessages(locale).checkout.validation;
   const isPl = locale === "pl";
   return z.object({
@@ -24,22 +37,52 @@ export function createCheckoutCustomerSchema(locale: ActiveLocale = "en") {
         2,
         isPl
           ? "Podaj kraj / narodowość."
-          : "Country / nationality is required",
+          : "Country / nationality is required.",
       ),
+  });
+}
+
+export function createCheckoutPickupSchema(locale: ActiveLocale = "en") {
+  const v = getMessages(locale).checkout.validation;
+  return z.object({
     pickupHotel: z.string().trim().min(2, v.hotelRequired),
     leadTravellerNotes: z.string().trim().max(500).optional(),
     specialRequests: z.string().trim().max(1000).optional(),
   });
 }
 
+export function createCheckoutCustomerSchema(locale: ActiveLocale = "en") {
+  return createCheckoutContactSchema(locale).merge(
+    createCheckoutPickupSchema(locale),
+  );
+}
+
 export const CheckoutCustomerSchema = createCheckoutCustomerSchema("en");
 
+export type CheckoutContactInfo = z.infer<
+  ReturnType<typeof createCheckoutContactSchema>
+>;
+export type CheckoutPickupInfo = z.infer<
+  ReturnType<typeof createCheckoutPickupSchema>
+>;
 export type CheckoutCustomerInfo = z.infer<typeof CheckoutCustomerSchema>;
 export type CheckoutCustomerDraft = Partial<CheckoutCustomerInfo>;
 
 const CheckoutProgressSchema = z.object({
-  step: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-  maxReachableStep: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  step: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+  ]),
+  maxReachableStep: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+    z.literal(5),
+  ]),
   tourSlug: z.string(),
 });
 
@@ -51,10 +94,25 @@ function hasBrowserStorage(): boolean {
   );
 }
 
+function readSessionItem(key: string, legacyKey?: string): string | null {
+  if (!hasBrowserStorage()) return null;
+  try {
+    return (
+      window.sessionStorage.getItem(key) ??
+      (legacyKey ? window.sessionStorage.getItem(legacyKey) : null)
+    );
+  } catch {
+    return null;
+  }
+}
+
 export function getSavedCheckoutCustomer(): CheckoutCustomerInfo | null {
   if (!hasBrowserStorage()) return null;
   try {
-    const raw = window.sessionStorage.getItem(CHECKOUT_CUSTOMER_STORAGE_KEY);
+    const raw = readSessionItem(
+      CHECKOUT_CUSTOMER_STORAGE_KEY,
+      LEGACY_CHECKOUT_CUSTOMER_KEY,
+    );
     if (!raw) return null;
     const parsed = CheckoutCustomerSchema.safeParse(JSON.parse(raw));
     return parsed.success ? parsed.data : null;
@@ -82,8 +140,9 @@ export function saveCheckoutCustomer(customer: CheckoutCustomerInfo): void {
 export function getSavedCheckoutCustomerDraft(): CheckoutCustomerDraft | null {
   if (!hasBrowserStorage()) return null;
   try {
-    const raw = window.sessionStorage.getItem(
+    const raw = readSessionItem(
       CHECKOUT_CUSTOMER_DRAFT_STORAGE_KEY,
+      LEGACY_CHECKOUT_CUSTOMER_DRAFT_KEY,
     );
     if (!raw) return getSavedCheckoutCustomer();
     const parsed = JSON.parse(raw);
@@ -106,12 +165,39 @@ export function saveCheckoutCustomerDraft(draft: CheckoutCustomerDraft): void {
   }
 }
 
+export function getSavedCheckoutTravellers(): Traveller[] {
+  if (!hasBrowserStorage()) return [];
+  try {
+    const raw = window.sessionStorage.getItem(CHECKOUT_TRAVELLERS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as Traveller[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCheckoutTravellers(travellers: Traveller[]): void {
+  if (!hasBrowserStorage()) return;
+  try {
+    window.sessionStorage.setItem(
+      CHECKOUT_TRAVELLERS_STORAGE_KEY,
+      JSON.stringify(travellers),
+    );
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
 export function getSavedCheckoutProgress(
   tourSlug: string,
-): { step: 1 | 2 | 3; maxReachableStep: 1 | 2 | 3 } | null {
+): { step: CheckoutPageStep; maxReachableStep: CheckoutPageStep } | null {
   if (!hasBrowserStorage()) return null;
   try {
-    const raw = window.sessionStorage.getItem(CHECKOUT_PROGRESS_STORAGE_KEY);
+    const raw = readSessionItem(
+      CHECKOUT_PROGRESS_STORAGE_KEY,
+      LEGACY_CHECKOUT_PROGRESS_KEY,
+    );
     if (!raw) return null;
     const parsed = CheckoutProgressSchema.safeParse(JSON.parse(raw));
     if (!parsed.success || parsed.data.tourSlug !== tourSlug) return null;
@@ -140,6 +226,7 @@ export function clearCheckoutProgress(): void {
   if (!hasBrowserStorage()) return;
   try {
     window.sessionStorage.removeItem(CHECKOUT_PROGRESS_STORAGE_KEY);
+    window.sessionStorage.removeItem(LEGACY_CHECKOUT_PROGRESS_KEY);
   } catch {
     // Ignore
   }
@@ -151,6 +238,10 @@ export function clearCheckoutCustomer(): void {
     window.sessionStorage.removeItem(CHECKOUT_CUSTOMER_STORAGE_KEY);
     window.sessionStorage.removeItem(CHECKOUT_CUSTOMER_DRAFT_STORAGE_KEY);
     window.sessionStorage.removeItem(CHECKOUT_PROGRESS_STORAGE_KEY);
+    window.sessionStorage.removeItem(CHECKOUT_TRAVELLERS_STORAGE_KEY);
+    window.sessionStorage.removeItem(LEGACY_CHECKOUT_CUSTOMER_KEY);
+    window.sessionStorage.removeItem(LEGACY_CHECKOUT_CUSTOMER_DRAFT_KEY);
+    window.sessionStorage.removeItem(LEGACY_CHECKOUT_PROGRESS_KEY);
   } catch {
     // Ignore
   }

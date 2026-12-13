@@ -135,6 +135,7 @@ function resolveVipVariantForCity(
 
 export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
   const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
   const {
     preferredDepartureCity,
     setPreferredDepartureCity,
@@ -183,7 +184,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
       activeCityFilter === "all" ? "monastir" : activeCityFilter;
     if (typeof window !== "undefined") {
       window.dispatchEvent(
-        new CustomEvent("tunaya:vip-preselect", {
+        new CustomEvent("adaymore:vip-preselect", {
           detail: { tourSlug, citySlug: cityForForm },
         }),
       );
@@ -201,37 +202,35 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
     },
     {
       id: "short-half",
-      label:
-        locale === "pl" ? "Krótkie i półdniowe" : "Short & Half-Day",
+      label: isPl ? "Krótkie i półdniowe" : "Short & Half-Day",
     },
     {
       id: "full-day",
-      label: locale === "pl" ? "Cały dzień" : "Full Day",
+      label: isPl ? "Cały dzień" : "Full Day",
     },
     {
       id: "two-day",
-      label: locale === "pl" ? "Dwudniowa Sahara" : "Two-Day Sahara",
+      label: isPl ? "Dwudniowa Sahara" : "Two-Day Sahara",
     },
   ];
 
-  const countLabel =
-    locale === "pl"
-      ? `${filteredTours.length} ${pluralizePl(filteredTours.length, "wycieczka VIP", "wycieczki VIP", "wycieczek VIP")}`
-      : `${filteredTours.length} VIP ${pluralizeEn(filteredTours.length, "experience", "experiences")}`;
+  const countLabel = isPl
+    ? `${filteredTours.length} ${pluralizePl(filteredTours.length, "wycieczka VIP", "wycieczki VIP", "wycieczek VIP")}`
+    : `${filteredTours.length} VIP ${pluralizeEn(filteredTours.length, "experience", "experiences")}`;
 
   return (
     <section
       id="vip-excursions"
-      className="py-12 sm:py-16 border-b border-sand bg-ivory"
+      className="border-b border-sand bg-linen/45 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-mediterranean">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
               {messages.terminology.vipExperience}
             </p>
-            <h2 className="mt-2 font-serif type-display-section font-medium text-charcoal">
+            <h2 className="mt-2 type-display-section text-ink">
               {messages.vip.toursTitle}
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate leading-relaxed">
@@ -243,12 +242,12 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
           </p>
         </div>
 
-        {/* Departure City Filter Strip across all 6 hubs */}
-        <div className="mt-7 rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-5 space-y-4">
+        {/* Architectural Departure City + Duration Filter Strip */}
+        <div className="mt-8 border-y border-sand bg-ivory/75 px-4 py-5 sm:px-6 space-y-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
               <MapPin
-                className="h-3.5 w-3.5 text-mediterranean"
+                className="h-3.5 w-3.5 text-petrol"
                 strokeWidth={1.75}
               />
               {messages.catalogue.departureCityLabel}
@@ -272,10 +271,10 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                   aria-pressed={active}
                   onClick={() => handleSelectCity(hub.slug)}
                   className={cn(
-                    "inline-flex min-h-11 md:min-h-9 items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                    "inline-flex min-h-11 md:min-h-9 items-center gap-1.5 rounded-[2px] border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
                     active
-                      ? "border-mediterranean bg-mediterranean text-ivory"
-                      : "border-sand bg-ivory text-charcoal hover:border-mediterranean/50 hover:bg-linen",
+                      ? "border-petrol bg-petrol text-ivory"
+                      : "border-sand bg-ivory text-ink hover:border-petrol/45 hover:bg-linen",
                   )}
                 >
                   <span>{hub.name}</span>
@@ -284,11 +283,11 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                       className={cn(
                         "rounded-[2px] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.06em]",
                         active
-                          ? "bg-ivory/20 text-ivory"
+                          ? "bg-aqua/20 text-aqua"
                           : "bg-terracotta/12 text-terracotta-hover",
                       )}
                     >
-                      {locale === "pl" ? "Główna" : "Primary"}
+                      {isPl ? "Główna" : "Primary"}
                     </span>
                   )}
                 </button>
@@ -299,10 +298,10 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
               aria-pressed={activeCityFilter === "all"}
               onClick={() => handleSelectCity("all")}
               className={cn(
-                "inline-flex min-h-11 md:min-h-9 items-center rounded-[3px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                "inline-flex min-h-11 md:min-h-9 items-center rounded-[2px] border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
                 activeCityFilter === "all"
-                  ? "border-charcoal bg-charcoal text-ivory"
-                  : "border-sand bg-ivory text-slate hover:text-charcoal hover:bg-linen",
+                  ? "border-ink bg-ink text-ivory"
+                  : "border-sand bg-ivory text-slate hover:text-ink hover:bg-linen",
               )}
             >
               {messages.nav.allCities}
@@ -310,7 +309,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
           </div>
 
           {/* Duration sub-filter */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-sand/80">
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-sand/80">
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-slate mr-1">
               <Clock className="h-3 w-3 text-terracotta" strokeWidth={1.75} />
               {messages.catalogue.durationLabel}:
@@ -324,10 +323,10 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                   aria-pressed={active}
                   onClick={() => setDurationFilter(tab.id)}
                   className={cn(
-                    "inline-flex min-h-9 items-center rounded-[2px] border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
+                    "inline-flex min-h-9 items-center rounded-[2px] border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
                     active
-                      ? "border-terracotta bg-terracotta/10 text-terracotta-hover"
-                      : "border-sand bg-ivory text-slate hover:text-charcoal",
+                      ? "border-terracotta bg-terracotta/12 text-terracotta-hover"
+                      : "border-sand bg-ivory text-slate hover:text-ink",
                   )}
                 >
                   {tab.label}
@@ -351,7 +350,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
             />
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {filteredTours.map((tour) => {
               const coverImage =
                 tour.images.find((img) => img.isPrimary) ?? tour.images[0];
@@ -384,9 +383,10 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
               return (
                 <article
                   key={tour.id}
-                  className="group flex h-full flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory transition-colors hover:border-mediterranean/50"
+                  className="group flex h-full flex-col bg-ivory border-b border-sand pb-6 transition-colors"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-linen">
+                  {/* Borderless Photographic Frame */}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-linen">
                     <LocaleLink
                       href={detailHref}
                       className="block h-full w-full"
@@ -397,17 +397,17 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                           alt={coverImage.alt}
                           fill
                           sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       )}
                     </LocaleLink>
                     <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5 pr-12 pointer-events-none">
-                      <Badge tone="ivory" className="bg-ivory/95">
+                      <Badge tone="ivory" className="bg-ivory/95 border-none">
                         {categoryLabel}
                       </Badge>
-                      <span className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-ivory/95 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-charcoal">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] bg-petrol/90 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ivory">
                         <Clock
-                          className="h-3 w-3 text-terracotta"
+                          className="h-3 w-3 text-aqua"
                           strokeWidth={1.75}
                         />
                         {durationBadge}
@@ -423,12 +423,12 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                     </div>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                  <div className="flex flex-1 flex-col justify-between pt-4 px-1">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate">
-                        <span className="inline-flex items-center gap-1">
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px]">
                           <MapPin
-                            className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                            className="h-3.5 w-3.5 text-petrol shrink-0"
                             strokeWidth={1.75}
                           />
                           <span>
@@ -436,20 +436,17 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                             {extraCitiesCount > 0 ? ` +${extraCitiesCount}` : ""}
                           </span>
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-[2px] border border-mediterranean/25 bg-mediterranean/[0.06] px-2 py-0.5 text-[11px] font-medium text-mediterranean">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-petrol">
                           <span
                             aria-hidden="true"
-                            className="h-1.5 w-1.5 rounded-full bg-mediterranean"
+                            className="h-1.5 w-1.5 rounded-full bg-petrol"
                           />
                           {messages.terminology.vipOption}
                         </span>
                       </div>
 
-                      <LocaleLink
-                        href={detailHref}
-                        className="mt-2.5 block"
-                      >
-                        <h3 className="line-clamp-2 font-serif text-[1.2rem] sm:text-[1.3rem] font-medium leading-snug text-charcoal transition-colors group-hover:text-terracotta">
+                      <LocaleLink href={detailHref} className="mt-2.5 block">
+                        <h3 className="line-clamp-2 font-serif text-[1.35rem] sm:text-[1.45rem] font-normal leading-snug text-ink transition-colors group-hover:text-terracotta">
                           {tour.title}
                         </h3>
                       </LocaleLink>
@@ -459,15 +456,15 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                       </p>
 
                       {vipInfo && (
-                        <div className="mt-3.5 rounded-[3px] border border-sand bg-linen/60 p-3 text-xs space-y-1.5">
-                          <p className="font-semibold text-charcoal">
+                        <div className="mt-4 border-l-2 border-petrol bg-linen/65 px-3.5 py-2.5 text-xs space-y-1.5">
+                          <p className="font-semibold text-ink">
                             {vipInfo.variant.title}
                           </p>
                           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate">
                             {vipInfo.variant.vehicleLabel && (
                               <span className="inline-flex items-center gap-1">
                                 <Car
-                                  className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                                  className="h-3.5 w-3.5 text-petrol shrink-0"
                                   strokeWidth={1.75}
                                 />
                                 <span>{vipInfo.variant.vehicleLabel}</span>
@@ -479,7 +476,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                                 strokeWidth={1.75}
                               />
                               <span>
-                                {locale === "pl"
+                                {isPl
                                   ? `Do ${vipInfo.variant.priceRule.maxParticipants} osób`
                                   : `Up to ${vipInfo.variant.priceRule.maxParticipants} guests`}
                               </span>
@@ -489,16 +486,16 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                       )}
                     </div>
 
-                    <div className="mt-4 border-t border-sand pt-3.5 space-y-3">
+                    <div className="mt-5 border-t border-sand pt-4 space-y-3.5">
                       <div className="flex items-end justify-between gap-2">
                         <div>
                           {hasFixedVipPrice && vipInfo ? (
                             <>
                               <div className="flex items-baseline gap-1.5">
-                                <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate">
+                                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
                                   {messages.tourCard.from}
                                 </span>
-                                <span className="font-serif text-xl font-semibold text-charcoal leading-none">
+                                <span className="font-serif text-2xl font-normal text-ink leading-none">
                                   {formatPriceEur(vipInfo.amount, locale)}
                                 </span>
                               </div>
@@ -508,18 +505,18 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                                   locale,
                                 )}
                                 {" · "}
-                                <span className="text-mediterranean font-medium">
+                                <span className="text-petrol font-medium">
                                   {vipInfo.scopeLabel}
                                 </span>
                               </p>
                             </>
                           ) : (
                             <>
-                              <span className="font-serif text-lg font-medium text-charcoal">
+                              <span className="font-serif text-xl font-normal text-ink">
                                 {messages.terminology.priceOnRequest}
                               </span>
                               <p className="mt-0.5 text-xs text-slate">
-                                {locale === "pl"
+                                {isPl
                                   ? "Indywidualna wycena organizatora"
                                   : "Quoted directly by local operator"}
                               </p>
@@ -532,15 +529,13 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                         <LocaleLink
                           href={detailHref}
                           className={buttonVariants({
-                            variant: "mediterranean",
+                            variant: "petrol",
                             size: "sm",
                             className: "flex-1 justify-center",
                           })}
                         >
                           <span>
-                            {locale === "pl"
-                              ? "Zobacz opcję VIP"
-                              : "View VIP Option"}
+                            {isPl ? "Zobacz opcję VIP" : "View VIP Option"}
                           </span>
                           <ArrowUpRight
                             className="h-3.5 w-3.5"
@@ -553,7 +548,7 @@ export function VipTourBrowser({ tours, hubs }: VipTourBrowserProps) {
                           onClick={() => handlePreselectForQuote(tour.slug)}
                           className="shrink-0"
                         >
-                          {locale === "pl" ? "Zapytaj" : "Enquire"}
+                          {isPl ? "Zapytaj" : "Enquire"}
                         </Button>
                       </div>
                     </div>

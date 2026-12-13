@@ -14,6 +14,14 @@ export interface Messages {
     demoContactNotice: string;
     operatorRegion: string;
   };
+  country: {
+    label: string;
+    selectCountry: string;
+    tunisia: string;
+    comingSoon: string;
+    activeBadge: string;
+    plannedBadge: string;
+  };
   nav: {
     explore: string;
     tours: string;
@@ -58,6 +66,8 @@ export interface Messages {
   };
   footer: {
     descriptionSuffix: string;
+    slogan: string;
+    manifesto: string;
     exploreTitle: string;
     citiesTitle: string;
     collectionsTitle: string;
@@ -127,6 +137,12 @@ export interface Messages {
       cta: string;
       viewCollectionCta: string;
     };
+    manifesto: {
+      eyebrow: string;
+      title: string;
+      body: string;
+      highlight: string;
+    };
     featured: {
       eyebrow: string;
       title: string;
@@ -169,6 +185,11 @@ export interface Messages {
       mapTitle: string;
       viewCityCta: string;
       primaryBadge: string;
+      discoveryEyebrow: string;
+      discoveryTitle: string;
+      discoveryCta: string;
+      departuresLabel: string;
+      selectCityHint: string;
     };
     saharaSpotlight: {
       eyebrow: string;
@@ -356,6 +377,7 @@ export interface Messages {
     perGroup: string;
     perVehicle: string;
     onRequest: string;
+    discount: string;
     depositDueNow: string;
     remainingBalance: string;
     payLater: string;
@@ -485,6 +507,7 @@ export interface Messages {
       excursionBase: string;
       optionalExtrasNone: string;
       totalValue: string;
+      discountLabel: string;
       paymentMode: string;
       simulatedAmount: string;
       remainingBalance: string;
@@ -509,6 +532,31 @@ export interface Messages {
       step3: string;
       step4: string;
       step5: string;
+      step6: string;
+      step7: string;
+      steps7: {
+        step1: string;
+        step2: string;
+        step3: string;
+        step4: string;
+        step5: string;
+        step6: string;
+        step7: string;
+      };
+    };
+    promo: {
+      label: string;
+      placeholder: string;
+      applyBtn: string;
+      removeBtn: string;
+      discountLabel: string;
+      appliedNote: string;
+      hint: string;
+      invalidEmpty: string;
+      invalidUnknown: string;
+      invalidOnRequest: string;
+      invalidMinTotal: string;
+      invalidHotel5: string;
     };
     title: string;
     subtitle: string;
@@ -815,23 +863,31 @@ export interface Messages {
 
 export const enMessages: Messages = {
   meta: {
-    siteTitle: "Tunaya",
-    defaultTitle: "Tunaya — Curated Tunisia Excursions & VIP Journeys",
-    titleTemplate: "%s | Tunaya",
+    siteTitle: "adaymore",
+    defaultTitle: "adaymore — Make more of every day.",
+    titleTemplate: "%s | adaymore",
     defaultDescription:
       "Curated standard small-group and VIP excursions across Tunisia departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.",
     ogLocale: "en_US",
     skipToContent: "Skip to content",
   },
   brand: {
-    tagline: "Curated Tunisia Excursions & VIP Journeys",
+    tagline: "Make more of every day.",
     workingBrandNote:
-      "Tunaya is a temporary working brand for this preview platform, designed for local Tunisia excursion operator Zohajr.",
+      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared for local Tunisia excursion operator Zohajr.",
     demoDisclaimer:
       "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
       "Direct phone, email, and WhatsApp details will be published once confirmed by our local operator in Tunisia. Please use the preview inquiry form in the meantime.",
     operatorRegion: "Tunisia",
+  },
+  country: {
+    label: "Country",
+    selectCountry: "Select country",
+    tunisia: "Tunisia",
+    comingSoon: "More Mediterranean destinations coming soon",
+    activeBadge: "Active",
+    plannedBadge: "Coming soon",
   },
   nav: {
     explore: "Explore",
@@ -879,6 +935,9 @@ export const enMessages: Messages = {
   footer: {
     descriptionSuffix:
       "Direct local departures from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.",
+    slogan: "Make more of every day.",
+    manifesto:
+      "Built for effortless hotel holidays — curated half-day escapes, coastal sails, and 2-day Sahara journeys without losing your poolside calm.",
     exploreTitle: "Explore",
     citiesTitle: "Departure Cities",
     collectionsTitle: "Collections",
@@ -916,10 +975,10 @@ export const enMessages: Messages = {
   },
   home: {
     hero: {
-      eyebrow: "Tunisia Excursions · Local Operator Preview",
-      headline: "Small adventures. Unforgettable memories.",
+      eyebrow: "adaymore Tunisia · Curated Local Excursions",
+      headline: "Make more of every day.",
       subheadline:
-        "From 2-hour sunset rides and half-day Roman ruins to 2-day Sahara crossings — discover curated departures directly from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.",
+        "Discover extraordinary places, enjoy authentic local experiences and make unforgettable memories — with plenty of time left to relax.",
       primaryCta: "Explore Excursions",
       secondaryCta: "VIP Experiences",
       trustNote:
@@ -950,6 +1009,12 @@ export const enMessages: Messages = {
         "You don't need to give up a whole resort day to experience Tunisia. Choose 2.5 to 5-hour outings — from Monastir's Ribat and Sahel olive-grove quads to afternoon catamaran sails — and be back in time for dinner.",
       cta: "Browse Half-Day Outings",
       viewCollectionCta: "Perfect for Your Hotel Holiday",
+    },
+    manifesto: {
+      eyebrow: "The Hotel Holiday Manifesto",
+      title: "Unhurried days between coastline and heritage.",
+      body: "A great holiday leaves space to breathe. Every adaymore itinerary is timed around real hotel breakfasts, coastal distances, and golden-hour returns — whether you choose a 2.5-hour catamaran sail, a half-day Roman arena walk, or a 2-day Sahara crossing.",
+      highlight: "Pickup from your resort lobby · Back in time to unwind",
     },
     featured: {
       eyebrow: "Featured Itineraries",
@@ -1002,6 +1067,12 @@ export const enMessages: Messages = {
       mapTitle: "Tunisia Departure Cities Map",
       viewCityCta: "Explore departures from",
       primaryBadge: "Primary Departure City",
+      discoveryEyebrow: "Interactive Discovery Map",
+      discoveryTitle: "Select a departure city on the map",
+      discoveryCta: "Explore Experiences",
+      departuresLabel: "Excursions available",
+      selectCityHint:
+        "Click or tap any coastal city to preview local departures",
     },
     saharaSpotlight: {
       eyebrow: "Overnight Desert Crossings",
@@ -1255,6 +1326,7 @@ export const enMessages: Messages = {
     perGroup: "per group",
     perVehicle: "per vehicle",
     onRequest: "Price on request",
+    discount: "Discount",
     depositDueNow: "Deposit due now",
     remainingBalance: "Remaining balance",
     payLater: "Pay on pickup / later",
@@ -1334,9 +1406,9 @@ export const enMessages: Messages = {
         "Look up a demo reservation by reference, inspect vouchers, reschedule dates, or test cancellation.",
       lookupTitle: "Find a Reservation",
       lookupSubtitle:
-        "Enter a reference code such as TNY-2026-MON01 or browse the local demo bookings stored in your browser.",
+        "Enter a reference code such as ADM-2026-MON01 or browse the local demo bookings stored in your browser.",
       referenceLabel: "Booking reference",
-      referencePlaceholder: "e.g. TNY-2026-MON01",
+      referencePlaceholder: "e.g. ADM-2026-MON01",
       emailOrLastNameLabel: "Email or last name (optional)",
       emailOrLastNamePlaceholder: "e.g. kowalski@example.test",
       lookupBtn: "Look Up Booking",
@@ -1392,6 +1464,7 @@ export const enMessages: Messages = {
       excursionBase: "Excursion Base",
       optionalExtrasNone: "No optional extras selected",
       totalValue: "Total Reservation Value",
+      discountLabel: "Discount",
       paymentMode: "Payment Mode",
       simulatedAmount: "Simulated Amount (Not Charged)",
       remainingBalance: "Remaining Balance",
@@ -1418,6 +1491,34 @@ export const enMessages: Messages = {
       step3: "Pickup",
       step4: "Payment",
       step5: "Voucher",
+      step6: "Payment",
+      step7: "Voucher",
+      steps7: {
+        step1: "01 Review",
+        step2: "02 Contact",
+        step3: "03 Travellers",
+        step4: "04 Pickup",
+        step5: "05 Summary & Terms",
+        step6: "06 Payment",
+        step7: "07 Voucher",
+      },
+    },
+    promo: {
+      label: "Promo code",
+      placeholder: "e.g. DAYMORE10 or HOTEL5",
+      applyBtn: "Apply",
+      removeBtn: "Remove",
+      discountLabel: "Discount",
+      appliedNote: "Promo code applied",
+      hint: "Try DAYMORE10 (10% off €30+) or HOTEL5 (5% off half-day outings).",
+      invalidEmpty: "Enter a promo code.",
+      invalidUnknown: "Promo code not recognized or expired.",
+      invalidOnRequest:
+        "Promo codes cannot be applied to on-request quoted excursions.",
+      invalidMinTotal:
+        "DAYMORE10 applies to excursions with a subtotal of at least €30.",
+      invalidHotel5:
+        "HOTEL5 is valid only on short or half-day hotel excursions (up to 5.5 hours).",
     },
     title: "Complete Your Preview Booking",
     subtitle:
@@ -1589,7 +1690,7 @@ export const enMessages: Messages = {
         vip: "Dedicated driver-guide or optional specialist historian on request",
       },
     ],
-    fleetTitle: "What Makes a Tunaya VIP Experience",
+    fleetTitle: "What Makes an adaymore VIP Experience",
     fleetSubtitle:
       "Grounded in real local Tunisian logistics — no inflated promises, just dedicated transport and flexible pacing.",
     fleetPoints: [
@@ -1732,10 +1833,10 @@ export const enMessages: Messages = {
     directChannelsTitle: "Direct Operator Channels",
   },
   about: {
-    eyebrow: "About Tunaya",
+    eyebrow: "About adaymore",
     title: "Grounded in the Tunisian Sahel. Built for Clear Discovery.",
     subtitle:
-      "Tunaya brings together cultural day trips, coastal sailings, family outings, VIP charters, and 2-day Sahara crossings across Tunisia — anchored in Monastir and five companion coastal and capital departure cities.",
+      "adaymore brings together cultural day trips, coastal sailings, family outings, VIP charters, and 2-day Sahara crossings across Tunisia — anchored in Monastir and five companion coastal and capital departure cities.",
     principlesTitle: "How Our Catalogue Is Structured",
     storyEyebrow: "Why Monastir First",
     storyTitle: "From the Ribat Quayside to the Grand Erg Dunes",
@@ -1758,7 +1859,7 @@ export const enMessages: Messages = {
     eyebrow: "Policy & Preview Notice",
     title: "Terms & Cancellation Information",
     subtitle:
-      "Illustrative booking guidelines, cancellation reference windows, and preview disclosures for Tunaya.",
+      "Illustrative booking guidelines, cancellation reference windows, and preview disclosures for adaymore.",
     demoNoticeTitle: "Preview Platform Notice",
     tiersTitle: "1. Illustrative Cancellation Windows",
     colType: "Excursion Type",

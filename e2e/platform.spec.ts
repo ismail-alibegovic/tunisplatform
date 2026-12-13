@@ -79,7 +79,32 @@ async function waitForPageSettled(page: Page) {
   await page.waitForTimeout(100);
 }
 
-test.describe("Tunaya Platform — Complete 30-Scenario E2E Suite", () => {
+/**
+ * adaymore 7-step checkout: Step 1 Review -> Step 2 Contact -> Step 3 Travellers
+ * -> Step 4 Pickup -> Step 5 Summary & Terms -> /checkout/payment (Step 6).
+ */
+async function completeCheckoutSteps1to5(page: Page) {
+  await expect(page.getByTestId("checkout-step-1")).toBeVisible();
+  await page.getByTestId("checkout-continue-step2").click();
+
+  await expect(page.getByTestId("checkout-step-2")).toBeVisible();
+  await page.getByTestId("autofill-demo-guest").click();
+  await expect(page.getByTestId("input-first-name")).not.toHaveValue("");
+  await page.getByTestId("checkout-continue-step3").click();
+
+  await expect(page.getByTestId("checkout-step-3")).toBeVisible();
+  await page.getByTestId("checkout-continue-step4").click();
+
+  await expect(page.getByTestId("checkout-step-4")).toBeVisible();
+  await expect(page.getByTestId("input-pickup-hotel")).not.toHaveValue("");
+  await page.getByTestId("checkout-continue-step5").click();
+
+  await expect(page.getByTestId("checkout-step-5")).toBeVisible();
+  await page.getByTestId("terms-consent-checkbox").check();
+  await page.getByTestId("checkout-proceed-payment").click();
+}
+
+test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
   test("01-04: Search from Monastir, switch hub to Mahdia, filter full-day & Sahara", async ({
     page,
   }) => {
@@ -355,11 +380,11 @@ test.describe("Tunaya Platform — Complete 30-Scenario E2E Suite", () => {
 
     await expect(page.getByTestId("tb-quote-confirmation")).toBeVisible();
     await expect(page.getByTestId("tb-quote-confirmation")).toContainText(
-      /TNQ-2026-/i,
+      /ADQ-2026-/i,
     );
   });
 
-  test("21-26: Checkout Steps 1-3, declined payment + retry -> success, confirmation voucher, download, and Manage Booking", async ({
+  test("21-26: Checkout Steps 1-5, declined payment + retry -> success, confirmation voucher, download, and Manage Booking", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -369,18 +394,8 @@ test.describe("Tunaya Platform — Complete 30-Scenario E2E Suite", () => {
     await page.getByTestId("booking-submit-btn").click();
     await page.waitForURL(/\/checkout$/);
 
-    // 21. Complete checkout Steps 1-3
-    await expect(page.getByTestId("checkout-step-1")).toBeVisible();
-    await page.getByTestId("checkout-continue-step2").click();
-
-    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
-    await page.getByTestId("autofill-demo-guest").click();
-    await expect(page.getByTestId("input-first-name")).not.toHaveValue("");
-    await page.getByTestId("checkout-continue-step3").click();
-
-    await expect(page.getByTestId("checkout-step-3")).toBeVisible();
-    await page.getByTestId("terms-consent-checkbox").check();
-    await page.getByTestId("checkout-proceed-payment").click();
+    // 21. Complete 7-step checkout Steps 1-5
+    await completeCheckoutSteps1to5(page);
     await page.waitForURL(/\/checkout\/payment$/);
 
     // 23. Simulate declined payment and retry -> success
@@ -392,7 +407,7 @@ test.describe("Tunaya Platform — Complete 30-Scenario E2E Suite", () => {
 
     // 22. Simulate successful payment -> /booking/confirmation/[ref]
     await page.getByTestId("simulate-payment-success").click();
-    await page.waitForURL(/\/booking\/confirmation\/TNY-/);
+    await page.waitForURL(/\/booking\/confirmation\/ADM-/);
 
     // 24. Verify booking confirmation details
     await expect(page.getByTestId("booking-confirmation-banner")).toBeVisible();
@@ -400,7 +415,7 @@ test.describe("Tunaya Platform — Complete 30-Scenario E2E Suite", () => {
     const createdRef = (
       await page.getByTestId("booking-reference-code").textContent()
     )?.trim();
-    expect(createdRef).toMatch(/^TNY-/);
+    expect(createdRef).toMatch(/^ADM-2026-/);
     await expect(page.locator("article")).toContainText("Sahara");
 
     // 25. Trigger voucher download & print view
@@ -421,12 +436,19 @@ test.describe("Tunaya Platform — Complete 30-Scenario E2E Suite", () => {
     );
     expect(printCalled).toBe(true);
 
-    // 26. Retrieve existing demo booking (TNY-2026-MON01) and newly created booking on /booking/manage
+    // 26. Retrieve existing demo booking (ADM-2026-MON01) and newly created booking on /booking/manage
     await page.goto("/booking/manage");
+    await page.getByTestId("lookup-reference-input").fill("ADM-2026-MON01");
+    await page.getByTestId("lookup-submit-btn").click();
+    await expect(page.getByTestId("manage-booking-detail")).toContainText(
+      "ADM-2026-MON01",
+    );
+
+    // Legacy TNY-2026-* links must transparently resolve to ADM-2026-*
     await page.getByTestId("lookup-reference-input").fill("TNY-2026-MON01");
     await page.getByTestId("lookup-submit-btn").click();
     await expect(page.getByTestId("manage-booking-detail")).toContainText(
-      "TNY-2026-MON01",
+      "ADM-2026-MON01",
     );
 
     await page.getByTestId("lookup-reference-input").fill(createdRef!);

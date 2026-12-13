@@ -652,7 +652,7 @@ describe("availability engine - detectTripConflicts", () => {
 });
 
 describe("quote service - transfer request schema and creation", () => {
-  it("validates and creates demo-only transfer requests with TNT reference", () => {
+  it("validates and creates demo-only transfer requests with ADT reference", () => {
     const svc = new LocalQuoteService();
     const created = svc.submitTransferRequest({
       direction: "airport-to-hotel",
@@ -670,7 +670,7 @@ describe("quote service - transfer request schema and creation", () => {
       notes: "Child booster seat requested if available.",
     });
 
-    expect(created.reference.startsWith("TNT-")).toBe(true);
+    expect(created.reference.startsWith("ADT-")).toBe(true);
     expect(created.demoOnly).toBe(true);
     expect(created.direction).toBe("airport-to-hotel");
     expect(created.adults).toBe(2);

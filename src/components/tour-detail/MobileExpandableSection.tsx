@@ -21,9 +21,9 @@ export interface MobileExpandableSectionProps {
 
 /**
  * Progressive disclosure wrapper for tour detail sections.
- * By default, renders as an always-open editorial section on >=768px (md+)
- * and an expandable disclosure on mobile (<768px). When `collapsibleOnDesktop`
- * is true, uses a clean editorial disclosure on both desktop and mobile.
+ * Renders an open architectural section on >=768px (md+) by default and an
+ * expandable disclosure on mobile (<768px), or a hairline disclosure on all
+ * viewports when `collapsibleOnDesktop` is true.
  */
 export function MobileExpandableSection({
   eyebrow,
@@ -49,7 +49,7 @@ export function MobileExpandableSection({
         aria-label={ariaLabel}
         data-testid={dataTestId}
         className={cn(
-          "rounded-[4px] border border-sand bg-ivory transition-colors",
+          "border-t border-sand bg-transparent transition-colors",
           className,
         )}
       >
@@ -58,26 +58,33 @@ export function MobileExpandableSection({
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => setIsOpen((prev) => !prev)}
-          className="flex min-h-[56px] w-full items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left cursor-pointer hover:bg-linen/50 transition-colors"
+          className="group flex min-h-[60px] w-full items-center justify-between gap-4 py-4 sm:py-5 text-left cursor-pointer transition-colors"
         >
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
               {eyebrow}
             </p>
-            <h2 className="mt-0.5 font-serif text-xl sm:text-[1.35rem] font-medium text-charcoal leading-snug break-words">
+            <h2 className="mt-1 font-serif text-[1.4rem] sm:text-[1.65rem] font-normal text-ink leading-snug break-words group-hover:text-terracotta transition-colors">
               {title}
             </h2>
             {!isOpen && summary && (
-              <p className="mt-0.5 text-xs sm:text-[13px] text-slate line-clamp-1">
+              <p className="mt-1 text-xs sm:text-[13px] text-slate line-clamp-1">
                 {summary}
               </p>
             )}
           </div>
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-linen/70 text-charcoal">
+          <span
+            className={cn(
+              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border transition-colors",
+              isOpen
+                ? "border-petrol bg-petrol text-ivory"
+                : "border-sand bg-limestone/70 text-ink group-hover:border-petrol/40",
+            )}
+          >
             <ChevronDown
               className={cn(
                 "h-4 w-4 transition-transform duration-200",
-                isOpen && "rotate-180 text-terracotta",
+                isOpen && "rotate-180",
               )}
               strokeWidth={1.75}
             />
@@ -85,10 +92,7 @@ export function MobileExpandableSection({
         </button>
 
         {isOpen && (
-          <div
-            id={panelId}
-            className="border-t border-sand px-4 py-4 sm:px-5 sm:py-5 space-y-4"
-          >
+          <div id={panelId} className="pb-6 pt-1 space-y-4">
             {headerAction && <div>{headerAction}</div>}
             {children}
           </div>
@@ -101,33 +105,40 @@ export function MobileExpandableSection({
     <section
       aria-label={ariaLabel}
       data-testid={dataTestId}
-      className={cn("space-y-4", className)}
+      className={cn("space-y-5", className)}
     >
       {/* Mobile (<768px) expandable trigger header */}
-      <div className="md:hidden border-b border-sand">
+      <div className="md:hidden border-b border-sand pb-1">
         <button
           type="button"
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => setIsOpen((prev) => !prev)}
-          className="flex min-h-[52px] w-full items-center justify-between gap-3 py-2.5 text-left cursor-pointer"
+          className="flex min-h-[56px] w-full items-center justify-between gap-3 py-2.5 text-left cursor-pointer"
         >
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
               {eyebrow}
             </p>
-            <h2 className="mt-0.5 font-serif text-xl font-medium text-charcoal leading-snug break-words">
+            <h2 className="mt-0.5 font-serif text-[1.4rem] font-normal text-ink leading-snug break-words">
               {title}
             </h2>
             {!isOpen && summary && (
               <p className="mt-0.5 text-xs text-slate line-clamp-1">{summary}</p>
             )}
           </div>
-          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-linen/70 text-charcoal">
+          <span
+            className={cn(
+              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border transition-colors",
+              isOpen
+                ? "border-petrol bg-petrol text-ivory"
+                : "border-sand bg-limestone/70 text-ink",
+            )}
+          >
             <ChevronDown
               className={cn(
                 "h-4 w-4 transition-transform duration-200",
-                isOpen && "rotate-180 text-terracotta",
+                isOpen && "rotate-180",
               )}
               strokeWidth={1.75}
             />
@@ -135,13 +146,13 @@ export function MobileExpandableSection({
         </button>
       </div>
 
-      {/* Desktop (>=768px) static editorial header */}
-      <div className="hidden md:flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-3">
+      {/* Desktop (>=768px) editorial header */}
+      <div className="hidden md:flex flex-wrap items-end justify-between gap-3 border-b border-sand pb-3.5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-petrol">
             {eyebrow}
           </p>
-          <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
+          <h2 className="mt-1 font-serif text-[1.85rem] font-normal text-ink leading-tight">
             {title}
           </h2>
         </div>

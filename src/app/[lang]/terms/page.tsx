@@ -102,32 +102,44 @@ export default async function TermsPage({
 
   return (
     <div className="bg-ivory">
-      <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
+      <section className="border-b border-petrol-deep bg-petrol text-ivory py-10 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="terracotta">{badges[0]}</Badge>
-            {badges[1] && <Badge tone="mediterranean">{badges[1]}</Badge>}
+            <Badge
+              tone="aqua"
+              className="bg-petrol-deep/70 text-aqua border-aqua/35"
+            >
+              {badges[0]}
+            </Badge>
+            {badges[1] && (
+              <Badge
+                tone="aqua"
+                className="bg-ivory/10 text-ivory border-aqua/25"
+              >
+                {badges[1]}
+              </Badge>
+            )}
           </div>
-          <h1 className="font-serif text-[clamp(1.875rem,6vw,3rem)] leading-[1.12] sm:text-5xl font-medium tracking-tight text-charcoal">
+          <h1 className="font-serif text-3xl sm:text-5xl leading-[1.06] text-ivory">
             {termsEd.heroTitle ?? messages.terms.title}
           </h1>
-          <p className="max-w-[65ch] text-base sm:text-[17px] text-charcoal/80 leading-[1.65]">
+          <p className="max-w-[65ch] text-base sm:text-[17px] text-ivory/80 leading-[1.65]">
             {termsEd.heroSubtitle ?? messages.terms.subtitle}
           </p>
         </div>
       </section>
 
-      <section className="py-9 sm:py-16">
+      <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Concise Honest Preview Notice */}
           <div
-            className="rounded-[4px] border border-mediterranean/40 bg-mediterranean/10 p-5 sm:p-6 space-y-3"
+            className="rounded-[3px] border border-petrol/25 bg-linen/70 p-5 sm:p-6 space-y-3"
             data-testid="terms-demo-notice"
           >
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-mediterranean" />
-              <div className="space-y-2 text-base sm:text-sm text-charcoal/90 leading-relaxed">
-                <h2 className="font-serif text-xl font-medium text-charcoal">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-petrol" />
+              <div className="space-y-2 text-base sm:text-sm text-ink/90 leading-relaxed">
+                <h2 className="font-serif text-xl text-ink">
                   {termsEd.previewNotice?.title ?? messages.terms.demoNoticeTitle}
                 </h2>
                 <p>
@@ -144,10 +156,10 @@ export default async function TermsPage({
           {/* Section 1: Cancellation Tiers */}
           <article className="space-y-4 border-b border-sand pb-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-[clamp(1.375rem,4vw,1.5rem)] leading-[1.25] sm:text-2xl font-medium text-charcoal">
+              <h2 className="font-serif text-2xl sm:text-3xl text-ink">
                 {termsEd.cancellationSection?.title ?? messages.terms.tiersTitle}
               </h2>
-              <Badge tone="mediterranean">
+              <Badge tone="petrol">
                 {termsEd.cancellationSection?.badge ??
                   (isPl
                     ? "Do potwierdzenia przez operatora"
@@ -159,9 +171,7 @@ export default async function TermsPage({
             <div className="divide-y divide-sand border-y border-sand sm:hidden">
               {tiers.map((tier) => (
                 <div key={tier.type} className="py-4 space-y-1.5">
-                  <p className="font-serif text-lg font-medium text-charcoal">
-                    {tier.type}
-                  </p>
+                  <p className="font-serif text-lg text-ink">{tier.type}</p>
                   <p className="font-mono text-xs font-medium text-olive">
                     {tier.window}
                   </p>
@@ -194,7 +204,7 @@ export default async function TermsPage({
                 <tbody className="divide-y divide-sand/70">
                   {tiers.map((tier) => (
                     <tr key={tier.type}>
-                      <td className="py-3 pr-4 font-medium text-charcoal">
+                      <td className="py-3 pr-4 font-medium text-ink">
                         {tier.type}
                       </td>
                       <td className="py-3 pr-4 font-mono text-xs text-olive">
@@ -210,11 +220,11 @@ export default async function TermsPage({
 
           {/* Section 2: Weather & Seasonal Operations */}
           <article className="space-y-3 border-b border-sand pb-8">
-            <h2 className="font-serif text-[clamp(1.375rem,4vw,1.5rem)] leading-[1.25] sm:text-2xl font-medium text-charcoal">
+            <h2 className="font-serif text-2xl sm:text-3xl text-ink">
               {termsEd.weatherSection?.title ??
                 "2. Seasonal Schedules & Weather Conditions"}
             </h2>
-            <p className="max-w-[65ch] text-base text-charcoal/85 leading-[1.68]">
+            <p className="max-w-[65ch] text-base text-ink/85 leading-[1.68]">
               {termsEd.weatherSection?.body ??
                 "Coastal and marine excursions (such as Kuriat Islands boats, catamarans, and harbour fishing trips) operate seasonally and depend on safe sea and wind conditions. When weather prevents a departure, rescheduling or refund terms are confirmed directly by the local operator."}
             </p>
@@ -222,11 +232,11 @@ export default async function TermsPage({
 
           {/* Section 3: Pricing, Quotes & Preview Bookings */}
           <article className="space-y-3 border-b border-sand pb-8">
-            <h2 className="font-serif text-[clamp(1.375rem,4vw,1.5rem)] leading-[1.25] sm:text-2xl font-medium text-charcoal">
+            <h2 className="font-serif text-2xl sm:text-3xl text-ink">
               {termsEd.pricingSection?.title ??
                 "3. Pricing, Quotes & Preview Bookings"}
             </h2>
-            <ul className="max-w-[65ch] list-disc pl-5 space-y-2.5 text-base text-charcoal/85 leading-[1.68]">
+            <ul className="max-w-[65ch] list-disc pl-5 space-y-2.5 text-base text-ink/85 leading-[1.68]">
               {isPl && termsEd.pricingSection?.items?.length ? (
                 termsEd.pricingSection.items.map((item) => (
                   <li key={item.label}>
@@ -261,12 +271,12 @@ export default async function TermsPage({
           <article className="space-y-3">
             <div className="flex items-start sm:items-center gap-2">
               <ShieldCheck className="mt-1 sm:mt-0 h-5 w-5 shrink-0 text-olive" />
-              <h2 className="font-serif text-[clamp(1.375rem,4vw,1.5rem)] leading-[1.25] sm:text-2xl font-medium text-charcoal">
+              <h2 className="font-serif text-2xl sm:text-3xl text-ink">
                 {termsEd.pickupConductSection?.title ??
                   "4. Pickup Windows & Heritage Site Guidelines"}
               </h2>
             </div>
-            <p className="max-w-[65ch] text-base text-charcoal/85 leading-[1.68]">
+            <p className="max-w-[65ch] text-base text-ink/85 leading-[1.68]">
               {termsEd.pickupConductSection?.body ??
                 "Guests are generally asked to wait at their hotel reception or confirmed medina gate 10 minutes before the confirmed pickup time. Modest attire covering shoulders and knees is required when visiting active religious sites such as the Great Mosque of Kairouan or Al-Zaytuna Mosque in Tunis."}
             </p>

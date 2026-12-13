@@ -18,6 +18,15 @@ export interface LeafletRouteCanvasProps {
   interactiveByDefault?: boolean;
 }
 
+const PETROL = "#073D45";
+const PETROL_NIGHT = "#042A30";
+const TERRACOTTA = "#E16B42";
+const TERRACOTTA_ACTIVE = "#C95730";
+const OLIVE = "#5E6D4D";
+const IVORY = "#F5F0E6";
+const INK = "#202521";
+const SLATE = "#4D544E";
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -39,6 +48,28 @@ function isTouchDeviceViewport(): boolean {
   return (
     window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024
   );
+}
+
+function getCheckpointPinColors(
+  cp: TourCheckpoint,
+  isSelected: boolean,
+): { bgColor: string; ringStyle: string } {
+  const isOvernight = cp.type === "overnight";
+  const bgColor = isSelected
+    ? TERRACOTTA_ACTIVE
+    : isOvernight
+      ? PETROL_NIGHT
+      : cp.type === "attraction"
+        ? TERRACOTTA
+        : cp.type === "transit"
+          ? OLIVE
+          : PETROL;
+
+  const ringStyle = isSelected
+    ? "box-shadow:0 0 0 3px rgba(225,107,66,0.38),0 3px 10px rgba(4,42,48,0.32);transform:scale(1.12);"
+    : "box-shadow:0 2px 6px rgba(4,42,48,0.25);";
+
+  return { bgColor, ringStyle };
 }
 
 export default function LeafletRouteCanvas({
@@ -107,7 +138,6 @@ export default function LeafletRouteCanvas({
     mapRef.current = map;
     layerGroupRef.current = layerGroup;
 
-    // Invalidate size on container resize, window resize, orientation change, and visibility
     let rafId: number | null = null;
     const scheduleInvalidate = () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
@@ -133,7 +163,6 @@ export default function LeafletRouteCanvas({
     window.addEventListener("orientationchange", scheduleInvalidate);
     document.addEventListener("visibilitychange", handleVisibility);
 
-    // Unlock map automatically when user starts a two-finger touch gesture
     const handleTwoFingerTouch = (event: TouchEvent) => {
       if (event.touches.length >= 2) {
         setIsTouchUnlocked(true);
@@ -143,7 +172,6 @@ export default function LeafletRouteCanvas({
       passive: true,
     });
 
-    // Initial invalidate after layout settles
     const settleTimer = window.setTimeout(scheduleInvalidate, 120);
 
     return () => {
@@ -192,15 +220,15 @@ export default function LeafletRouteCanvas({
     // Pickup zone indicator circle around selected departure city
     const pickupCircle = L.circle(departureCity.coordinates, {
       radius: 4500,
-      color: "#174B63",
+      color: PETROL,
       weight: 1.5,
       dashArray: "4 4",
-      fillColor: "#174B63",
+      fillColor: PETROL,
       fillOpacity: 0.12,
     }).bindPopup(
       `<div>
-        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#174B63;font-weight:700;">${isPl ? "Strefa odbioru z hoteli" : "Hotel Pickup Area"}</div>
-        <div style="font-weight:600;margin-top:2px;">${escapeHtml(departureCity.name)} ${isPl ? "— strefa hotelowa" : "Resort &amp; Hotel Zone"}</div>
+        <div style="font-family:var(--font-mono),monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:${PETROL};font-weight:700;">${isPl ? "Strefa odbioru z hoteli" : "Hotel Pickup Area"}</div>
+        <div style="font-weight:600;color:${INK};margin-top:2px;">${escapeHtml(departureCity.name)} ${isPl ? "— strefa hotelowa" : "Resort &amp; Hotel Zone"}</div>
       </div>`,
     );
     layerGroup.addLayer(pickupCircle);
@@ -221,9 +249,9 @@ export default function LeafletRouteCanvas({
 
     if (dedupedCoords.length >= 2) {
       const polyline = L.polyline(dedupedCoords, {
-        color: "#174B63",
+        color: PETROL,
         weight: 2.5,
-        opacity: 0.8,
+        opacity: 0.85,
         dashArray: "6 6",
       });
       layerGroup.addLayer(polyline);
@@ -236,10 +264,10 @@ export default function LeafletRouteCanvas({
 
     // Departure city pin (44x44 touch target wrapping 32x32 visual badge)
     const hubIcon = L.divIcon({
-      className: "tunaya-map-pin",
+      className: "adaymore-map-pin",
       iconSize: [44, 44],
       iconAnchor: [22, 22],
-      html: `<button type="button" data-testid="map-hub-marker" aria-label="${depAria}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:#174B63;border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(36,39,35,0.25);">${depBadge}</span></button>`,
+      html: `<button type="button" data-testid="map-hub-marker" aria-label="${depAria}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:${PETROL};border:2px solid ${IVORY};color:${IVORY};display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:10px;font-weight:700;box-shadow:0 2px 6px rgba(4,42,48,0.28);">${depBadge}</span></button>`,
     });
 
     const hubMarker = L.marker(departureCity.coordinates, {
@@ -247,10 +275,10 @@ export default function LeafletRouteCanvas({
       zIndexOffset: 200,
     }).bindPopup(
       `<div>
-        <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#174B63;font-weight:700;">${isPl ? "Wybrane miasto wyjazdu" : "Selected Departure City"}</div>
-        <div style="font-weight:600;font-size:14px;margin-top:2px;">${escapeHtml(departureCity.name)}</div>
-        <div style="font-size:12px;color:#5A5D56;margin-top:2px;">${escapeHtml(departureCity.region)}</div>
-        <div style="font-size:11px;font-family:monospace;color:#5A5D56;margin-top:4px;">${formatGps(departureCity.coordinates)}</div>
+        <div style="font-family:var(--font-mono),monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:${PETROL};font-weight:700;">${isPl ? "Wybrane miasto wyjazdu" : "Selected Departure City"}</div>
+        <div style="font-weight:600;font-size:14px;color:${INK};margin-top:2px;">${escapeHtml(departureCity.name)}</div>
+        <div style="font-size:12px;color:${SLATE};margin-top:2px;">${escapeHtml(departureCity.region)}</div>
+        <div style="font-size:11px;font-family:var(--font-mono),monospace;color:${SLATE};margin-top:4px;">${formatGps(departureCity.coordinates)}</div>
       </div>`,
     );
     layerGroup.addLayer(hubMarker);
@@ -259,16 +287,7 @@ export default function LeafletRouteCanvas({
     for (const cp of sortedCheckpoints) {
       const isSelected = cp.id === activeCheckpointId;
       const isOvernight = cp.type === "overnight";
-      const bgColor = isSelected
-        ? "#9F4F34"
-        : isOvernight
-          ? "#242723"
-          : cp.type === "attraction"
-            ? "#B85F41"
-            : "#65704D";
-      const ringStyle = isSelected
-        ? "box-shadow:0 0 0 3px rgba(184,95,65,0.35),0 2px 8px rgba(36,39,35,0.3);transform:scale(1.12);"
-        : "box-shadow:0 2px 6px rgba(36,39,35,0.24);";
+      const { bgColor, ringStyle } = getCheckpointPinColors(cp, isSelected);
       const labelText = isOvernight
         ? `C${cp.order}`
         : String(cp.order).padStart(2, "0");
@@ -278,10 +297,10 @@ export default function LeafletRouteCanvas({
         : `Checkpoint ${cp.order}: ${escapeHtml(cp.title)}`;
 
       const icon = L.divIcon({
-        className: "tunaya-map-pin",
+        className: "adaymore-map-pin",
         iconSize: [44, 44],
         iconAnchor: [22, 22],
-        html: `<button type="button" data-testid="map-marker-${escapeHtml(cp.id)}" aria-label="${cpAria}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:${bgColor};border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;${ringStyle}">${labelText}</span></button>`,
+        html: `<button type="button" data-testid="map-marker-${escapeHtml(cp.id)}" aria-label="${cpAria}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:${bgColor};border:2px solid ${IVORY};color:${IVORY};display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;${ringStyle}">${labelText}</span></button>`,
       });
 
       const legTypeLabels: Record<string, string> = isPl
@@ -316,11 +335,11 @@ export default function LeafletRouteCanvas({
         zIndexOffset: isSelected ? 400 : 300,
       }).bindPopup(
         `<div style="min-width:190px;">
-          <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#B85F41;font-weight:700;">${escapeHtml(typeLabel)} · ${escapeHtml(dayLabel)}</div>
-          <div style="font-weight:600;font-size:14px;color:#242723;margin-top:2px;">${escapeHtml(cp.title)}</div>
-          <div style="font-size:12px;color:#174B63;margin-top:2px;">${escapeHtml(cp.locationName)}</div>
-          <div style="font-size:11px;color:#5A5D56;margin-top:4px;">${illustrativePrefix} ${escapeHtml(cp.illustrativeTime)}</div>
-          <div style="font-size:11px;font-family:monospace;color:#5A5D56;margin-top:2px;">${formatGps(cp.coordinates)}</div>
+          <div style="font-family:var(--font-mono),monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:${TERRACOTTA_ACTIVE};font-weight:700;">${escapeHtml(typeLabel)} · ${escapeHtml(dayLabel)}</div>
+          <div style="font-weight:600;font-size:14px;color:${INK};margin-top:2px;">${escapeHtml(cp.title)}</div>
+          <div style="font-size:12px;color:${PETROL};margin-top:2px;">${escapeHtml(cp.locationName)}</div>
+          <div style="font-size:11px;color:${SLATE};margin-top:4px;">${illustrativePrefix} ${escapeHtml(cp.illustrativeTime)}</div>
+          <div style="font-size:11px;font-family:var(--font-mono),monospace;color:${SLATE};margin-top:2px;">${formatGps(cp.coordinates)}</div>
         </div>`,
       );
 
@@ -333,7 +352,6 @@ export default function LeafletRouteCanvas({
       markersByIdRef.current.set(cp.id, marker);
     }
 
-    // Fit bounds to all points when city or checkpoints load
     const allBoundsPoints = [
       departureCity.coordinates,
       ...sortedCheckpoints.map((cp) => cp.coordinates),
@@ -362,16 +380,7 @@ export default function LeafletRouteCanvas({
       if (!cp) continue;
       const isSelected = id === activeCheckpointId;
       const isOvernight = cp.type === "overnight";
-      const bgColor = isSelected
-        ? "#9F4F34"
-        : isOvernight
-          ? "#242723"
-          : cp.type === "attraction"
-            ? "#B85F41"
-            : "#65704D";
-      const ringStyle = isSelected
-        ? "box-shadow:0 0 0 3px rgba(184,95,65,0.35),0 2px 8px rgba(36,39,35,0.3);transform:scale(1.12);"
-        : "box-shadow:0 2px 6px rgba(36,39,35,0.24);";
+      const { bgColor, ringStyle } = getCheckpointPinColors(cp, isSelected);
       const labelText = isOvernight
         ? `C${cp.order}`
         : String(cp.order).padStart(2, "0");
@@ -382,10 +391,10 @@ export default function LeafletRouteCanvas({
 
       marker.setIcon(
         L.divIcon({
-          className: "tunaya-map-pin",
+          className: "adaymore-map-pin",
           iconSize: [44, 44],
           iconAnchor: [22, 22],
-          html: `<button type="button" data-testid="map-marker-${escapeHtml(cp.id)}" aria-label="${cpAria}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:${bgColor};border:2px solid #F7F3EB;color:#F7F3EB;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;${ringStyle}">${labelText}</span></button>`,
+          html: `<button type="button" data-testid="map-marker-${escapeHtml(cp.id)}" aria-label="${cpAria}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:9999px;background:${bgColor};border:2px solid ${IVORY};color:${IVORY};display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),monospace;font-size:11px;font-weight:700;${ringStyle}">${labelText}</span></button>`,
         }),
       );
       marker.setZIndexOffset(isSelected ? 400 : 300);
@@ -411,7 +420,7 @@ export default function LeafletRouteCanvas({
 
   return (
     <div
-      className={`relative isolate w-full ${heightClassName} rounded-[3px] border border-sand overflow-hidden [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-control-zoom_a]:!text-base lg:[&_.leaflet-control-zoom_a]:!h-[30px] lg:[&_.leaflet-control-zoom_a]:!w-[30px] lg:[&_.leaflet-control-zoom_a]:!leading-[30px]`}
+      className={`relative isolate w-full ${heightClassName} rounded-[2px] border border-sand overflow-hidden [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-control-zoom_a]:!text-base lg:[&_.leaflet-control-zoom_a]:!h-[30px] lg:[&_.leaflet-control-zoom_a]:!w-[30px] lg:[&_.leaflet-control-zoom_a]:!leading-[30px]`}
     >
       <div
         ref={containerRef}
@@ -429,9 +438,12 @@ export default function LeafletRouteCanvas({
               type="button"
               data-testid="map-unlock-touch-btn"
               onClick={() => setIsTouchUnlocked(true)}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs cursor-pointer"
             >
-              <Hand className="h-3.5 w-3.5 text-terracotta shrink-0" strokeWidth={1.75} />
+              <Hand
+                className="h-3.5 w-3.5 text-terracotta shrink-0"
+                strokeWidth={1.75}
+              />
               <span>
                 {isPl ? "Dotknij, aby przesuwać mapę" : "Tap to pan & zoom"}
               </span>
@@ -441,7 +453,7 @@ export default function LeafletRouteCanvas({
               type="button"
               data-testid="map-lock-touch-btn"
               onClick={() => setIsTouchUnlocked(false)}
-              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-mediterranean/40 bg-mediterranean px-3 py-2 text-xs font-semibold text-ivory shadow-sm cursor-pointer"
+              className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-petrol bg-petrol px-3 py-2 text-xs font-semibold text-ivory shadow-sm cursor-pointer"
             >
               <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
               <span>{isPl ? "Zablokuj mapę" : "Lock map"}</span>

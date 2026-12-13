@@ -79,7 +79,7 @@ export function SavedWishlistClient({
 
   if (!isHydrated) {
     return (
-      <div className="rounded-[4px] border border-sand bg-linen/60 p-8 text-center font-mono text-xs uppercase tracking-[0.1em] text-slate">
+      <div className="rounded-[3px] border border-sand bg-linen/60 p-8 text-center font-mono text-xs uppercase tracking-[0.1em] text-slate">
         {messages.common.loading}
       </div>
     );
@@ -116,14 +116,14 @@ export function SavedWishlistClient({
   return (
     <div className="space-y-12">
       {/* Action Toolbar */}
-      <div className="flex flex-col gap-4 rounded-[4px] border border-sand bg-linen/70 p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-sand pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-mediterranean">
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-petrol">
             {isPl
               ? "Zapisane w przeglądarce"
               : "Browser Wishlist Summary"}
           </p>
-          <p className="mt-1 font-serif text-xl font-medium text-charcoal">
+          <p className="mt-1 font-serif text-2xl text-ink">
             {formatToursCount(savedTours.length, locale)} ·{" "}
             {savedCollectionsSummary}
           </p>
@@ -167,12 +167,12 @@ export function SavedWishlistClient({
       {savedTours.length > 0 && (
         <section className="space-y-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-sand pb-3">
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+            <h2 className="font-serif text-2xl sm:text-3xl text-ink">
               {messages.saved.savedToursTitle} ({savedTours.length})
             </h2>
             <LocaleLink
               href="/tours"
-              className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-petrol hover:text-terracotta-hover"
             >
               {isPl ? "Dodaj więcej wycieczek →" : "Add more tours →"}
             </LocaleLink>
@@ -182,10 +182,10 @@ export function SavedWishlistClient({
             {savedTours.map((tour) => (
               <div key={tour.id} className="flex flex-col gap-2">
                 <TourCard tour={tour} className="flex-1" />
-                <div className="flex items-center justify-between gap-2 rounded-[3px] border border-sand bg-linen/60 px-3 py-1">
+                <div className="flex items-center justify-between gap-2 border-t border-sand/80 px-1 pt-1">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
-                    className="inline-flex min-h-[44px] items-center text-sm sm:text-xs font-semibold text-mediterranean hover:text-terracotta"
+                    className="inline-flex min-h-[44px] items-center text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
                   >
                     {messages.common.bookNow} →
                   </LocaleLink>
@@ -197,7 +197,7 @@ export function SavedWishlistClient({
                         ? `Usuń ${tour.title} z zapisanych`
                         : `Remove ${tour.title} from saved excursions`
                     }
-                    className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm sm:text-xs text-slate hover:text-terracotta cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm sm:text-xs text-slate hover:text-terracotta-hover cursor-pointer"
                   >
                     <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                     <span>{messages.saved.removeBtn}</span>
@@ -213,12 +213,12 @@ export function SavedWishlistClient({
       {savedCollections.length > 0 && (
         <section className="space-y-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-sand pb-3">
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+            <h2 className="font-serif text-2xl sm:text-3xl text-ink">
               {messages.saved.savedCollectionsTitle} ({savedCollections.length})
             </h2>
             <LocaleLink
               href="/collections"
-              className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-petrol hover:text-terracotta-hover"
             >
               {isPl ? "Zobacz wszystkie kolekcje →" : "Browse collections →"}
             </LocaleLink>
@@ -230,7 +230,7 @@ export function SavedWishlistClient({
               return (
                 <article
                   key={col.id}
-                  className="flex flex-col sm:flex-row overflow-hidden rounded-[4px] border border-sand bg-ivory"
+                  className="flex flex-col sm:flex-row overflow-hidden rounded-[3px] border border-sand bg-linen/35"
                 >
                   <div className="relative aspect-[16/10] sm:aspect-auto sm:w-48 sm:shrink-0 bg-linen">
                     {asset && (
@@ -251,7 +251,7 @@ export function SavedWishlistClient({
                           tone={
                             col.collectionKind === "package"
                               ? "terracotta"
-                              : "mediterranean"
+                              : "petrol"
                           }
                         >
                           <BookmarkCheck className="h-3 w-3" />
@@ -271,7 +271,7 @@ export function SavedWishlistClient({
                               ? `Usuń ${col.title} z zapisanych kolekcji`
                               : `Remove ${col.title} from saved collections`
                           }
-                          className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm sm:text-xs text-slate hover:text-terracotta cursor-pointer"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm sm:text-xs text-slate hover:text-terracotta-hover cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                           <span>{messages.saved.removeBtn}</span>
@@ -281,7 +281,7 @@ export function SavedWishlistClient({
                         href={`/collections/${col.slug}`}
                         className="mt-1 inline-flex min-h-[44px] items-center"
                       >
-                        <h3 className="font-serif text-xl font-medium text-charcoal hover:text-terracotta">
+                        <h3 className="font-serif text-xl text-ink hover:text-terracotta-hover">
                           {col.title}
                         </h3>
                       </LocaleLink>
@@ -293,14 +293,14 @@ export function SavedWishlistClient({
                     <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-sand pt-2">
                       <LocaleLink
                         href={`/collections/${col.slug}`}
-                        className="inline-flex min-h-[44px] items-center gap-1 text-sm sm:text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+                        className="inline-flex min-h-[44px] items-center gap-1 text-sm sm:text-xs font-semibold uppercase tracking-[0.08em] text-petrol hover:text-terracotta-hover"
                       >
                         <span>{messages.collections.viewCollectionCta}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </LocaleLink>
                       <LocaleLink
                         href={`/build-your-trip?collection=${col.slug}`}
-                        className="inline-flex min-h-[44px] items-center text-sm sm:text-xs font-semibold text-terracotta hover:text-terracotta-hover"
+                        className="inline-flex min-h-[44px] items-center text-sm sm:text-xs font-semibold text-terracotta-hover hover:underline"
                       >
                         {isPl
                           ? "Wczytaj w Planerze podróży →"

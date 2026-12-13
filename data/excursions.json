@@ -2,6 +2,7 @@
   {
     "id": "tour-el-jem-kairouan-monastir",
     "slug": "el-jem-kairouan-monastir-heritage",
+    "countrySlug": "tunisia",
     "title": "El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",
     "subtitle": "Three UNESCO-calibre monuments across the Tunisian Sahel in one structured full-day heritage route.",
     "category": "cultural-historical",
@@ -810,6 +811,7 @@
   {
     "id": "tour-monastir-ribat-medina-half-day",
     "slug": "monastir-ribat-medina-half-day",
+    "countrySlug": "tunisia",
     "title": "Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",
     "subtitle": "An unhurried morning exploring Monastir's Aghlabid fortress, historic gates, and seafront promenade.",
     "category": "cultural-historical",
@@ -1503,6 +1505,7 @@
   {
     "id": "tour-sahel-tricity-heritage",
     "slug": "sahel-tricity-monastir-sousse-kantaoui",
+    "countrySlug": "tunisia",
     "title": "Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",
     "subtitle": "Connect two coastal medinas and Tunisia's signature Andalusian yacht harbour in one balanced coastal loop.",
     "category": "cultural-historical",
@@ -2294,6 +2297,7 @@
   {
     "id": "tour-tunis-carthage-sidi-bou-said",
     "slug": "tunis-medina-carthage-sidi-bou-said",
+    "countrySlug": "tunisia",
     "title": "Tunis Medina, Carthage Ruins & Sidi Bou Saïd (+ Bardo Option)",
     "subtitle": "Walk the capital's UNESCO souks, Punic and Roman Carthage, and the blue-and-white cliffs of Sidi Bou Saïd.",
     "category": "cultural-historical",
@@ -3199,6 +3203,7 @@
   {
     "id": "tour-el-jem-half-day",
     "slug": "el-jem-roman-amphitheatre-half-day",
+    "countrySlug": "tunisia",
     "title": "El Jem Roman Amphitheatre & Mosaic Museum Half-Day",
     "subtitle": "Direct morning focus on North Africa's largest Roman Colosseum and the villa mosaics of ancient Thysdrus.",
     "category": "cultural-historical",
@@ -3955,6 +3960,7 @@
   {
     "id": "tour-dougga-testour-heritage",
     "slug": "dougga-testour-heritage-day",
+    "countrySlug": "tunisia",
     "title": "Dougga UNESCO Roman City & Testour Andalusian Heritage",
     "subtitle": "Ascend to Tunisia's best-preserved hillside Roman city via Testour's Morisco mosque, with an optional Bulla Regia extension.",
     "category": "cultural-historical",
@@ -4622,6 +4628,7 @@
   {
     "id": "tour-mahdia-fatimid-medina-cape-africa",
     "slug": "mahdia-fatimid-medina-cape-africa",
+    "countrySlug": "tunisia",
     "title": "Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",
     "subtitle": "Discover Tunisia's quiet Fatimid peninsula capital, silk-weaving lanes, working blue-and-white harbour, and sea cliffs.",
     "category": "cultural-historical",
@@ -5290,6 +5297,7 @@
   {
     "id": "tour-cap-bon-peninsula",
     "slug": "cap-bon-punic-coast-nabeul-kelibia",
+    "countrySlug": "tunisia",
     "title": "Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",
     "subtitle": "Trace the fertile northeastern peninsula from ceramic kilns to UNESCO Punic ruins and a cliffside Byzantine citadel.",
     "category": "cultural-historical",
@@ -5956,6 +5964,7 @@
   {
     "id": "tour-two-day-sahara-express",
     "slug": "two-day-sahara-express",
+    "countrySlug": "tunisia",
     "title": "2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",
     "subtitle": "Tunisia's iconic overnight desert circuit linking Roman stone, Berber caves, golden Sahara dunes, salt flats, and Chebika's mountain oasis.",
     "category": "sahara-desert",
@@ -6874,6 +6883,7 @@
   {
     "id": "tour-two-day-ksar-ghilane-matmata",
     "slug": "two-day-ksar-ghilane-matmata",
+    "countrySlug": "tunisia",
     "title": "2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",
     "subtitle": "Swim in a palm-ringed Saharan thermal spring, ride to Roman Fort Tisavar, and explore Tataouine's fortified granaries.",
     "category": "sahara-desert",
@@ -7665,6 +7675,7 @@
   {
     "id": "tour-two-day-star-wars-desert-oases",
     "slug": "two-day-star-wars-desert-oases",
+    "countrySlug": "tunisia",
     "title": "2-Day Star Wars Filming Locations, Tozeur & Mountain Oases",
     "subtitle": "Follow film history from Tozeur's brick medina and Mos Espa dunes to Chott El Jerid, Chebika, and Tamerza canyon.",
     "category": "sahara-desert",
@@ -8350,6 +8361,7 @@
   {
     "id": "tour-two-day-private-desert-camp-starlight",
     "slug": "two-day-private-desert-camp-starlight",
+    "countrySlug": "tunisia",
     "title": "2-Day VIP Desert Camp & Starlight Experience",
     "subtitle": "Tailored VIP 4x4 journey into the Sabria dunes with private astronomer camp setup, tailored meal pacing, and custom departure city logistics.",
     "category": "sahara-desert",
@@ -8931,6 +8943,7 @@
   {
     "id": "tour-kuriat-islands-sea-escape",
     "slug": "kuriat-islands-sea-escape",
+    "countrySlug": "tunisia",
     "title": "Kuriat Islands Marine Reserve Boat & Snorkeling Day",
     "subtitle": "Sail directly from Monastir Cap Marina to Tunisia's protected dual-island turtle sanctuary for open-water swimming and onboard grilled lunch.",
     "category": "mediterranean-coastal",
@@ -9583,6 +9596,7 @@
   {
     "id": "tour-sahel-pirate-boat-cruise",
     "slug": "sahel-pirate-boat-coastal-cruise",
+    "countrySlug": "tunisia",
     "title": "Sahel Coast Wooden Pirate Boat Cruise & Open-Sea Swim",
     "subtitle": "Board a rigged wooden schooner from your nearest Sahel harbour for coastal panoramas, crew entertainment, and an open-sea swim.",
     "category": "mediterranean-coastal",
@@ -10198,6 +10212,7 @@
   {
     "id": "tour-mediterranean-catamaran-sailing",
     "slug": "mediterranean-catamaran-sailing",
+    "countrySlug": "tunisia",
     "title": "Mediterranean Catamaran Sailing & Dolphin Watch",
     "subtitle": "A crisp 2.5-hour sailing escape over open Sahel waters with trampoline deck lounging, swim pause, and VIP-charter option.",
     "category": "mediterranean-coastal",
@@ -10834,6 +10849,7 @@
   {
     "id": "tour-private-mediterranean-yacht-charter",
     "slug": "private-mediterranean-yacht-charter",
+    "countrySlug": "tunisia",
     "title": "VIP Mediterranean Yacht & Marina Charter (Kuriat Route)",
     "subtitle": "100% privatized vessel charter from Monastir Cap Marina for up to 7 guests — fixed boat rate with shipwreck snorkeling and private beach lunch.",
     "category": "mediterranean-coastal",
@@ -11328,7 +11344,7 @@
         "order": 1,
         "day": 1,
         "type": "departure",
-        "title": "Private Transfer & Monastir Marina Boarding",
+        "title": "VIP Transfer & Monastir Marina Boarding",
         "locationName": "Monastir Cap Marina",
         "coordinates": [
           35.7814,
@@ -11438,6 +11454,7 @@
   {
     "id": "tour-mahdia-fishing-cove-swim",
     "slug": "mahdia-traditional-fishing-cove-swim",
+    "countrySlug": "tunisia",
     "title": "Mahdia Traditional Sea Fishing & Cove Swim",
     "subtitle": "Head offshore from Mahdia or Port El Kantaoui with local fishermen for traditional hand-line fishing, a sheltered swim, and a harbour catch lunch.",
     "category": "mediterranean-coastal",
@@ -12077,6 +12094,7 @@
   {
     "id": "tour-sahel-olive-groves-quad-safari",
     "slug": "sahel-olive-groves-quad-safari",
+    "countrySlug": "tunisia",
     "title": "Sahel Olive Groves & Chott Mariem Quad Bike Safari",
     "subtitle": "Ride guided 2-hour off-road quad trails through centuries-old Sahel olive orchards, sandy tracks, and coastal hills.",
     "category": "adventure-outdoor",
@@ -12833,6 +12851,7 @@
   {
     "id": "tour-camel-caravan-sunset-experience",
     "slug": "camel-caravan-sunset-experience",
+    "countrySlug": "tunisia",
     "title": "Camel Caravan Sunset Experience & Tabouna Bread Tasting",
     "subtitle": "An atmospheric late-afternoon dromedary trek through Sahel palm and olive groves ending with warm clay-oven bread and mint tea.",
     "category": "adventure-outdoor",
@@ -13461,6 +13480,7 @@
   {
     "id": "tour-coastal-horseback-riding",
     "slug": "coastal-horseback-riding",
+    "countrySlug": "tunisia",
     "title": "Coastal Horseback Riding Along Sahel Pines & Shoreline",
     "subtitle": "Ride purebred Barb and Arabian horses through coastal pine paths and quiet Mediterranean sand beaches with ability-matched pacing.",
     "category": "adventure-outdoor",
@@ -14110,6 +14130,7 @@
   {
     "id": "tour-zaghouan-zriba-el-oulia-hike",
     "slug": "zaghouan-zriba-el-oulia-mountain-hike",
+    "countrySlug": "tunisia",
     "title": "Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",
     "subtitle": "Hike mountain stone villages beneath Djebel Zaghouan, visit Hadrian's Roman Water Temple, and pause at cliffside Takrouna.",
     "category": "adventure-outdoor",
@@ -14879,6 +14900,7 @@
   {
     "id": "tour-quad-camel-coastal-combo",
     "slug": "quad-camel-coastal-hergla-combo",
+    "countrySlug": "tunisia",
     "title": "Port El Kantaoui, Hergla Cliff, Camel & Quad Coastal Combo",
     "subtitle": "Combine a Port El Kantaoui marina stroll, Hergla's clifftop fishing village, camel ride, quad trail, and warm tabouna tasting in one active half-day.",
     "category": "adventure-outdoor",
@@ -15433,6 +15455,7 @@
   {
     "id": "tour-friguia-animal-park-family-safari",
     "slug": "friguia-animal-park-family-safari",
+    "countrySlug": "tunisia",
     "title": "Friguia Animal Park Family Safari & Marine Presentations",
     "subtitle": "Stroller-friendly half-day wildlife walk across 36 hectares of semi-open African habitats with optional Zulu cultural dinner and show.",
     "category": "family",
@@ -16185,6 +16208,7 @@
   {
     "id": "tour-family-pirate-ship-snorkeling",
     "slug": "family-pirate-ship-calm-water-snorkeling",
+    "countrySlug": "tunisia",
     "title": "Family Pirate Ship & Calm-Water Snorkeling Morning",
     "subtitle": "Gentle 3.5-hour coastal wooden-boat outing tailored for families with child life vests, shallow-bay snorkeling, and kid-friendly lunch.",
     "category": "family",
@@ -16693,6 +16717,7 @@
   {
     "id": "tour-zaghouan-countryside-farm-culinary-day",
     "slug": "zaghouan-countryside-farm-culinary-day",
+    "countrySlug": "tunisia",
     "title": "Zaghouan Countryside Eco-Farm, Olive Groves & Culinary Heritage",
     "subtitle": "An unhurried rural day among Zaghouan's olive groves, traditional flatbread ovens, Andalusian pastry craft, and mountain spring heritage.",
     "category": "cultural-historical",
@@ -17317,6 +17342,7 @@
   {
     "id": "tour-sahel-family-leisure-centre-session",
     "slug": "sahel-family-leisure-centre-session",
+    "countrySlug": "tunisia",
     "title": "Sahel Family Outdoor Leisure Centre & Tunisian Craft Session",
     "subtitle": "A relaxed half-day near the Sahel resorts combining supervised outdoor leisure-centre activities with a hands-on Tunisian mint-tea and culinary discovery.",
     "category": "family",
@@ -17938,6 +17964,7 @@
   {
     "id": "tour-hammamet-medina-nabeul-korba-wetlands",
     "slug": "hammamet-medina-nabeul-korba-wetlands",
+    "countrySlug": "tunisia",
     "title": "Hammamet Kasbah, Nabeul Ceramics & Korba Flamingo Wetlands",
     "subtitle": "Pair Hammamet's seaside Kasbah and Nabeul's artisan pottery quarter with seasonal birdwatching along the coastal lagoons of Korba on the Cap Bon shore.",
     "category": "mediterranean-coastal",

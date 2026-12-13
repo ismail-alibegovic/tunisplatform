@@ -1,0 +1,74 @@
+[
+  {
+    "id": "country-tunisia",
+    "slug": "tunisia",
+    "name": "Tunisia",
+    "plName": "Tunezja",
+    "status": "active",
+    "defaultRegionSlug": "monastir",
+    "regionSlugs": [
+      "monastir",
+      "tunis",
+      "hammamet",
+      "mahdia",
+      "sousse",
+      "port-el-kantaoui"
+    ],
+    "currency": "EUR",
+    "tagline": "Mediterranean coast, Roman heritage & 2-day Sahara crossings",
+    "plTagline": "Śródziemnomorskie wybrzeże, rzymskie zabytki i dwudniowa Sahara",
+    "heroImageId": "hero-monastir-ribat"
+  },
+  {
+    "id": "country-greece",
+    "slug": "greece",
+    "name": "Greece",
+    "plName": "Grecja",
+    "status": "planned",
+    "defaultRegionSlug": null,
+    "regionSlugs": [],
+    "currency": "EUR",
+    "tagline": "Aegean islands and coastal heritage — coming soon",
+    "plTagline": "Wyspy Morza Egejskiego i dziedzictwo wybrzeża — wkrótce",
+    "heroImageId": "hero-kuriat"
+  },
+  {
+    "id": "country-turkiye",
+    "slug": "turkiye",
+    "name": "Türkiye",
+    "plName": "Turcja",
+    "status": "planned",
+    "defaultRegionSlug": null,
+    "regionSlugs": [],
+    "currency": "EUR",
+    "tagline": "Turquoise coast sails and Anatolian ruins — coming soon",
+    "plTagline": "Rejsy po Turkusowym Wybrzeżu i zabytki Anatolii — wkrótce",
+    "heroImageId": "activity-catamaran-sailing"
+  },
+  {
+    "id": "country-egypt",
+    "slug": "egypt",
+    "name": "Egypt",
+    "plName": "Egipt",
+    "status": "planned",
+    "defaultRegionSlug": null,
+    "regionSlugs": [],
+    "currency": "EUR",
+    "tagline": "Red Sea bays and Nile heritage — coming soon",
+    "plTagline": "Zatoki Morza Czerwonego i dziedzictwo Nilu — wkrótce",
+    "heroImageId": "hero-sahara-dunes"
+  },
+  {
+    "id": "country-morocco",
+    "slug": "morocco",
+    "name": "Morocco",
+    "plName": "Maroko",
+    "status": "planned",
+    "defaultRegionSlug": null,
+    "regionSlugs": [],
+    "currency": "EUR",
+    "tagline": "Atlantic medinas and Atlas foothill escapes — coming soon",
+    "plTagline": "Atlantyckie medyny i wypady u stóp Atlasu — wkrótce",
+    "heroImageId": "hero-el-jem"
+  }
+]

@@ -12,14 +12,15 @@ import {
   MapPin,
   Printer,
   ShieldCheck,
+  Tag,
   Users,
 } from "lucide-react";
 import {
   buildDownloadableVoucherHtml,
   resolveBookingDisplayData,
 } from "@/components/booking/bookingDisplay";
-import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -57,6 +58,7 @@ export function BookingVoucher({
 }: BookingVoucherProps) {
   const isHydrated = useIsClientHydrated();
   const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
   const v = messages.booking.voucher;
   const brand = getBrandCopy(locale);
 
@@ -111,7 +113,7 @@ export function BookingVoucher({
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `tunaya-voucher-${booking.reference}-${locale}.html`;
+    link.download = `adaymore-voucher-${booking.reference}-${locale}.html`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -121,8 +123,8 @@ export function BookingVoucher({
   if (!isHydrated) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="h-24 rounded-[4px] border border-sand bg-linen/60 animate-pulse" />
-        <div className="mt-6 h-96 rounded-[4px] border border-sand bg-linen/50 animate-pulse" />
+        <div className="h-24 rounded-[3px] border border-sand bg-linen/60 animate-pulse" />
+        <div className="mt-6 h-96 rounded-[3px] border border-sand bg-linen/50 animate-pulse" />
       </div>
     );
   }
@@ -152,20 +154,38 @@ export function BookingVoucher({
     tour?.images.find((img) => img.isPrimary) ?? tour?.images[0] ?? null;
 
   const isCancelled = booking.status === "cancelled";
+  const discountAmount =
+    booking.discountAmount ?? booking.pricingSummary.discountAmount ?? 0;
+  const promoCode = booking.promoCode ?? booking.pricingSummary.promoCode;
+  const companionNames =
+    booking.travellers.length > 1
+      ? booking.travellers
+          .map((t) =>
+            t.fullName
+              ? t.fullName
+              : `${t.firstName ?? ""} ${t.lastName ?? ""}`.trim(),
+          )
+          .filter(Boolean)
+          .join(", ")
+      : null;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-6">
-      {/* Stepper (hidden in print) */}
-      <div className="no-print space-y-5">
-        <CheckoutStepper currentStep={5} maxReachableStep={1} />
+    <div className="bg-ivory">
+      {/* 7-Step Completed Strip (hidden in print) */}
+      <div className="no-print border-b border-sand bg-linen/55">
+        <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 lg:px-8">
+          <CheckoutStepper currentStep={7} maxReachableStep={1} />
+        </div>
+      </div>
 
-        {/* Confirmation Banner */}
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-6">
+        {/* Confirmation Banner (hidden in print) */}
         <div
           data-testid="booking-confirmation-banner"
           className={
             isCancelled
-              ? "rounded-[4px] border border-terracotta/50 bg-terracotta/10 p-5 sm:p-6"
-              : "rounded-[4px] border border-olive/40 bg-olive/10 p-5 sm:p-6"
+              ? "no-print rounded-[3px] border border-terracotta/50 bg-terracotta/10 p-5 sm:p-6"
+              : "no-print rounded-[3px] border border-petrol/30 bg-linen/70 p-5 sm:p-6"
           }
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -182,7 +202,7 @@ export function BookingVoucher({
                 />
               )}
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
                   {booking.status === "on-request"
                     ? v.bannerOnRequest
                     : booking.status === "pending-confirmation"
@@ -191,7 +211,7 @@ export function BookingVoucher({
                         ? v.bannerCancelled
                         : v.bannerConfirmed}
                 </p>
-                <h1 className="mt-1 font-serif text-xl sm:text-3xl font-medium text-charcoal">
+                <h1 className="mt-1 font-serif text-2xl sm:text-3xl text-ink">
                   {v.referenceLabel}:{" "}
                   <span
                     data-testid="booking-reference-code"
@@ -200,7 +220,7 @@ export function BookingVoucher({
                     {booking.reference}
                   </span>
                 </h1>
-                <p className="mt-1.5 text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-ink/85 leading-relaxed">
                   {booking.status === "on-request"
                     ? v.descOnRequest
                     : isCancelled
@@ -210,7 +230,7 @@ export function BookingVoucher({
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
               <Button
                 variant="outline"
                 size="md"
@@ -234,353 +254,414 @@ export function BookingVoucher({
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Printable Demo Voucher */}
-      <article
-        aria-label={`${v.htmlTitlePrefix} ${booking.reference}`}
-        className="print-voucher rounded-[4px] border border-sand bg-ivory p-4 sm:p-8 space-y-6"
-      >
-        {/* Demo Watermark Banner */}
-        <div
-          data-testid="voucher-demo-watermark"
-          className="rounded-[3px] border border-mediterranean/35 bg-mediterranean/10 px-4 py-2.5 text-xs text-mediterranean flex flex-wrap items-center justify-between gap-2"
+        {/* Printable adaymore Demo Voucher */}
+        <article
+          aria-label={`${v.htmlTitlePrefix} ${booking.reference}`}
+          className="print-voucher overflow-hidden rounded-[3px] border border-sand bg-ivory"
         >
-          <span className="font-mono font-semibold uppercase tracking-[0.1em]">
-            {v.demoBannerTitle}
-          </span>
-          <span>{v.demoBannerSubtitle}</span>
-        </div>
-
-        {/* Voucher Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-sand pb-5">
-          <div className="space-y-2">
-            <BrandLogo variant="horizontal" tone="dark" />
-            <p className="text-xs text-slate">
-              {brandConfig.legalName}
-              {brandConfig.hasConfiguredContact ? (
-                <>
-                  {brandConfig.supportEmail
-                    ? ` · ${brandConfig.supportEmail}`
-                    : ""}
-                  {brandConfig.supportPhone ? (
+          {/* Deep Petrol Editorial Voucher Banner */}
+          <div className="bg-petrol px-5 py-6 sm:px-8 sm:py-7 text-ivory">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div className="space-y-2">
+                <BrandLogo
+                  variant="horizontal"
+                  tone="light"
+                  showSubtitle
+                />
+                <p className="font-serif italic text-sm text-aqua">
+                  {brand.tagline}
+                </p>
+                <p className="text-xs text-ivory/75">
+                  {brandConfig.legalName}
+                  {brandConfig.hasConfiguredContact ? (
                     <>
-                      {" · "}
-                      <span className="font-mono">
-                        {brandConfig.supportPhone}
-                      </span>
+                      {brandConfig.supportEmail
+                        ? ` · ${brandConfig.supportEmail}`
+                        : ""}
+                      {brandConfig.supportPhone ? (
+                        <>
+                          {" · "}
+                          <span className="font-mono">
+                            {brandConfig.supportPhone}
+                          </span>
+                        </>
+                      ) : null}
                     </>
-                  ) : null}
-                </>
-              ) : (
-                ` · ${v.previewNotice}`
-              )}
-            </p>
-          </div>
+                  ) : (
+                    ` · ${v.previewNotice}`
+                  )}
+                </p>
+              </div>
 
-          <div className="sm:text-right space-y-1.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
-              {v.voucherRefLabel}
-            </p>
-            <p className="font-mono text-xl font-semibold text-charcoal">
-              {booking.reference}
-            </p>
-            <div className="flex flex-wrap sm:justify-end gap-2">
-              <Badge tone={resolved.statusMeta.tone}>
-                {resolved.statusMeta.label}
-              </Badge>
-              <Badge tone={resolved.paymentStatusMeta.tone}>
-                {resolved.paymentStatusMeta.label}
-              </Badge>
+              <div className="sm:text-right space-y-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                  {v.voucherRefLabel}
+                </p>
+                <p className="font-mono text-xl sm:text-2xl font-semibold text-ivory">
+                  {booking.reference}
+                </p>
+                <div className="flex flex-wrap sm:justify-end gap-2">
+                  <Badge
+                    tone="aqua"
+                    className="bg-petrol-deep text-ivory border-aqua/40"
+                  >
+                    {resolved.statusMeta.label}
+                  </Badge>
+                  <Badge
+                    tone="aqua"
+                    className="bg-ivory/10 text-aqua border-aqua/35"
+                  >
+                    {resolved.paymentStatusMeta.label}
+                  </Badge>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Excursion Headline & Thumbnail */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-[3px] border border-sand bg-linen/55 p-4 sm:p-5">
-          {coverImage && (
-            <div className="relative aspect-[16/10] sm:col-span-4 overflow-hidden rounded-[3px] border border-sand bg-linen no-print">
-              <Image
-                src={coverImage.src}
-                alt={coverImage.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, 240px"
-                className="object-cover"
-              />
-            </div>
-          )}
-          <div
-            className={
-              coverImage ? "sm:col-span-8 space-y-2" : "sm:col-span-12 space-y-2"
-            }
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge
-                tone={booking.tourType === "private" ? "olive" : "ivory"}
-                data-testid="voucher-experience-tier"
-              >
-                {resolved.displayExperienceTier}
-              </Badge>
-              {booking.isDemoSeed && (
-                <Badge tone="sand">{messages.booking.manage.demoSeedBadge}</Badge>
-              )}
-            </div>
-            <h2 className="font-serif text-xl sm:text-2xl font-medium text-charcoal">
-              {resolved.displayTourTitle}
-            </h2>
-            <p className="text-sm text-slate">{resolved.displayVariantTitle}</p>
-            {tour && (
-              <div className="no-print pt-1">
-                <LocaleLink
-                  href={`/tours/${tour.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-mediterranean hover:text-terracotta"
-                >
-                  {v.viewItinerary}
-                  <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
-                </LocaleLink>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Two-column Details: Schedule/Pickup & Customer */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {/* Departure & Pickup */}
-          <div className="rounded-[3px] border border-sand bg-linen/40 p-4 sm:p-5 space-y-3">
-            <h3 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-              <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
-              {v.schedulePickupTitle}
-            </h3>
-            <dl className="space-y-2 text-sm">
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate inline-flex items-center gap-1.5">
-                  <Calendar
-                    className="h-3.5 w-3.5 text-terracotta"
-                    strokeWidth={1.75}
-                  />
-                  {v.travelDate}
-                </dt>
-                <dd className="font-mono font-medium text-charcoal text-right">
-                  {resolved.formattedDate}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate inline-flex items-center gap-1.5">
-                  <Clock
-                    className="h-3.5 w-3.5 text-terracotta"
-                    strokeWidth={1.75}
-                  />
-                  {v.departureReturn}
-                </dt>
-                <dd className="font-mono text-charcoal text-right">
-                  {booking.departureTime} – {booking.returnTime}
-                  {durationText ? ` (${durationText})` : ""}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate">{v.departureCity}</dt>
-                <dd className="font-medium text-charcoal text-right">
-                  {resolved.cityName}
-                </dd>
-              </div>
-              {pickupLocation && (
-                <div className="flex justify-between gap-3">
-                  <dt className="text-slate">{v.pickupZone}</dt>
-                  <dd className="text-charcoal text-right">
-                    {pickupLocation.name} (
-                    <span className="font-mono">
-                      {pickupLocation.pickupWindow}
-                    </span>
-                    )
-                  </dd>
-                </div>
-              )}
-              <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
-                <dt className="text-slate shrink-0">{v.hotelAddress}</dt>
-                <dd className="font-medium text-charcoal text-right min-w-0 break-words">
-                  {booking.pickupHotel}
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Customer & Travellers */}
-          <div className="rounded-[3px] border border-sand bg-linen/40 p-4 sm:p-5 space-y-3">
-            <h3 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-              <Users className="h-3.5 w-3.5" strokeWidth={1.75} />
-              {v.leadTravellerTitle}
-            </h3>
-            <dl className="space-y-2 text-sm">
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate">{v.leadGuest}</dt>
-                <dd className="font-medium text-charcoal text-right">
-                  {booking.leadTraveller.firstName}{" "}
-                  {booking.leadTraveller.lastName}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate">{v.email}</dt>
-                <dd className="text-charcoal text-right break-all">
-                  {booking.leadTraveller.email}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate">{v.phone}</dt>
-                <dd className="font-mono text-charcoal text-right">
-                  {booking.leadTraveller.phone}
-                </dd>
-              </div>
-              {booking.leadTraveller.nationality && (
-                <div className="flex justify-between gap-3">
-                  <dt className="text-slate">{v.nationality}</dt>
-                  <dd className="text-charcoal text-right">
-                    {booking.leadTraveller.nationality}
-                  </dd>
-                </div>
-              )}
-              <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
-                <dt className="text-slate">{v.participants}</dt>
-                <dd className="font-medium text-charcoal text-right">
-                  {resolved.partySummary}
-                </dd>
-              </div>
-              {booking.specialRequests && (
-                <div className="border-t border-sand/70 pt-2">
-                  <dt className="text-xs text-slate">{v.specialRequests}</dt>
-                  <dd className="mt-0.5 text-xs text-charcoal">
-                    {booking.specialRequests}
-                  </dd>
-                </div>
-              )}
-            </dl>
-          </div>
-        </div>
-
-        {/* Extras & Payment Breakdown */}
-        <div className="rounded-[3px] border border-sand bg-linen/40 p-4 sm:p-5 space-y-4">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-            {v.paymentBreakdownTitle}
-          </h3>
-
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between gap-3">
-              <span className="text-slate">
-                {v.excursionBase} ({resolved.pricingBasisLabel})
+          <div className="p-4 sm:p-8 space-y-6">
+            {/* Demo Watermark Banner */}
+            <div
+              data-testid="voucher-demo-watermark"
+              className="rounded-[3px] border border-petrol/25 bg-linen px-4 py-2.5 text-xs text-petrol flex flex-wrap items-center justify-between gap-2"
+            >
+              <span className="font-mono font-semibold uppercase tracking-[0.1em]">
+                {v.demoBannerTitle}
               </span>
-              <span className="font-mono text-charcoal">
-                {booking.pricingSummary.isOnRequest
-                  ? resolved.onRequestLabel
-                  : formatPriceEur(booking.pricingSummary.baseTotal, locale)}
-              </span>
+              <span>{v.demoBannerSubtitle}</span>
             </div>
 
-            {resolved.displayExtras.map((extra) => (
+            {/* Excursion Headline & Thumbnail */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-[3px] border border-sand bg-linen/45 p-4 sm:p-5">
+              {coverImage && (
+                <div className="relative aspect-[16/10] sm:col-span-4 overflow-hidden rounded-[3px] border border-sand bg-linen no-print">
+                  <Image
+                    src={coverImage.src}
+                    alt={coverImage.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 240px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
               <div
-                key={extra.extraId}
-                className="flex justify-between gap-3 text-xs"
+                className={
+                  coverImage
+                    ? "sm:col-span-8 space-y-2"
+                    : "sm:col-span-12 space-y-2"
+                }
               >
-                <span className="text-slate">
-                  {extra.title} ({extra.quantity} ×{" "}
-                  {formatPriceEur(extra.unitPrice, locale)})
-                </span>
-                <span className="font-mono text-charcoal">
-                  {formatPriceEur(extra.lineTotal, locale)}
-                </span>
-              </div>
-            ))}
-
-            <div className="flex justify-between gap-3 border-t border-sand pt-2.5 font-semibold">
-              <span className="text-charcoal">{v.totalValue}</span>
-              <span className="font-mono text-base text-charcoal">
-                {booking.pricingSummary.isOnRequest
-                  ? resolved.onRequestLabel
-                  : formatPriceEur(booking.pricingSummary.total, locale)}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-sand/60 gap-3 rounded-[3px] border border-sand bg-ivory p-3.5 text-xs">
-              <div className="pt-0">
-                <span className="block text-slate">{v.paymentMode}</span>
-                <span className="font-semibold text-charcoal">
-                  {resolved.paymentModeLabel}
-                </span>
-              </div>
-              <div className="pt-2.5 sm:pt-0">
-                <span className="block text-slate">{v.simulatedAmount}</span>
-                <span className="font-mono font-semibold text-olive">
-                  {booking.pricingSummary.isOnRequest
-                    ? resolved.onRequestLabel
-                    : formatPriceEur(booking.payment.amountDueNow, locale)}
-                </span>
-              </div>
-              <div className="pt-2.5 sm:pt-0">
-                <span className="block text-slate">{v.remainingBalance}</span>
-                <span className="font-mono font-semibold text-charcoal">
-                  {booking.pricingSummary.isOnRequest
-                    ? resolved.onRequestLabel
-                    : formatPriceEur(booking.payment.amountRemaining, locale)}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge
+                    tone={booking.tourType === "private" ? "petrol" : "ivory"}
+                    data-testid="voucher-experience-tier"
+                  >
+                    {resolved.displayExperienceTier}
+                  </Badge>
+                  {booking.isDemoSeed && (
+                    <Badge tone="sand">
+                      {messages.booking.manage.demoSeedBadge}
+                    </Badge>
+                  )}
+                </div>
+                <h2 className="font-serif text-2xl sm:text-[1.65rem] leading-tight text-ink">
+                  {resolved.displayTourTitle}
+                </h2>
+                <p className="text-sm text-slate">
+                  {resolved.displayVariantTitle}
+                </p>
+                {tour && (
+                  <div className="no-print pt-1">
+                    <LocaleLink
+                      href={`/tours/${tour.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-petrol hover:text-terracotta-hover"
+                    >
+                      {v.viewItinerary}
+                      <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
+                    </LocaleLink>
+                  </div>
+                )}
               </div>
             </div>
 
-            {booking.payment.transactionReference && (
-              <p className="font-mono text-[11px] text-slate">
-                {v.demoTxnId}: {booking.payment.transactionReference} ·{" "}
-                {v.issuedOn}:{" "}
-                {formatDateLocalized(booking.createdAt.slice(0, 10), locale)}
-              </p>
-            )}
+            {/* Two-column Details: Schedule/Pickup & Customer */}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {/* Departure & Pickup */}
+              <div className="rounded-[3px] border border-sand bg-linen/35 p-4 sm:p-5 space-y-3">
+                <h3 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
+                  <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  {v.schedulePickupTitle}
+                </h3>
+                <dl className="space-y-2 text-sm">
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-slate inline-flex items-center gap-1.5">
+                      <Calendar
+                        className="h-3.5 w-3.5 text-terracotta"
+                        strokeWidth={1.75}
+                      />
+                      {v.travelDate}
+                    </dt>
+                    <dd className="font-mono font-medium text-ink text-right">
+                      {resolved.formattedDate}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-slate inline-flex items-center gap-1.5">
+                      <Clock
+                        className="h-3.5 w-3.5 text-terracotta"
+                        strokeWidth={1.75}
+                      />
+                      {v.departureReturn}
+                    </dt>
+                    <dd className="font-mono text-ink text-right">
+                      {booking.departureTime} – {booking.returnTime}
+                      {durationText ? ` (${durationText})` : ""}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-slate">{v.departureCity}</dt>
+                    <dd className="font-medium text-ink text-right">
+                      {resolved.cityName}
+                    </dd>
+                  </div>
+                  {pickupLocation && (
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-slate">{v.pickupZone}</dt>
+                      <dd className="text-ink text-right">
+                        {pickupLocation.name} (
+                        <span className="font-mono">
+                          {pickupLocation.pickupWindow}
+                        </span>
+                        )
+                      </dd>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
+                    <dt className="text-slate shrink-0">{v.hotelAddress}</dt>
+                    <dd className="font-medium text-ink text-right min-w-0 break-words">
+                      {booking.hotelName ?? booking.pickupHotel}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Customer & Travellers */}
+              <div className="rounded-[3px] border border-sand bg-linen/35 p-4 sm:p-5 space-y-3">
+                <h3 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
+                  <Users className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  {v.leadTravellerTitle}
+                </h3>
+                <dl className="space-y-2 text-sm">
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-slate">{v.leadGuest}</dt>
+                    <dd className="font-medium text-ink text-right">
+                      {booking.leadTraveller.firstName}{" "}
+                      {booking.leadTraveller.lastName}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-slate">{v.email}</dt>
+                    <dd className="text-ink text-right break-all">
+                      {booking.leadTraveller.email}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-slate">{v.phone}</dt>
+                    <dd className="font-mono text-ink text-right">
+                      {booking.leadTraveller.phone}
+                    </dd>
+                  </div>
+                  {booking.leadTraveller.nationality && (
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-slate">{v.nationality}</dt>
+                      <dd className="text-ink text-right">
+                        {booking.leadTraveller.nationality}
+                      </dd>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
+                    <dt className="text-slate">{v.participants}</dt>
+                    <dd className="font-medium text-ink text-right">
+                      {resolved.partySummary}
+                    </dd>
+                  </div>
+                  {companionNames && (
+                    <div className="flex justify-between gap-3 text-xs">
+                      <dt className="text-slate shrink-0">
+                        {isPl ? "Uczestnicy" : "Travellers"}
+                      </dt>
+                      <dd className="text-ink text-right min-w-0 break-words">
+                        {companionNames}
+                      </dd>
+                    </div>
+                  )}
+                  {booking.specialRequests && (
+                    <div className="border-t border-sand/70 pt-2">
+                      <dt className="text-xs text-slate">
+                        {v.specialRequests}
+                      </dt>
+                      <dd className="mt-0.5 text-xs text-ink">
+                        {booking.specialRequests}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            </div>
+
+            {/* Extras, Promo Discount & Payment Breakdown */}
+            <div className="rounded-[3px] border border-sand bg-linen/35 p-4 sm:p-5 space-y-4">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
+                {v.paymentBreakdownTitle}
+              </h3>
+
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between gap-3">
+                  <span className="text-slate">
+                    {v.excursionBase} ({resolved.pricingBasisLabel})
+                  </span>
+                  <span className="font-mono text-ink">
+                    {booking.pricingSummary.isOnRequest
+                      ? resolved.onRequestLabel
+                      : formatPriceEur(
+                          booking.pricingSummary.baseTotal,
+                          locale,
+                        )}
+                  </span>
+                </div>
+
+                {resolved.displayExtras.map((extra) => (
+                  <div
+                    key={extra.extraId}
+                    className="flex justify-between gap-3 text-xs"
+                  >
+                    <span className="text-slate">
+                      {extra.title} ({extra.quantity} ×{" "}
+                      {formatPriceEur(extra.unitPrice, locale)})
+                    </span>
+                    <span className="font-mono text-ink">
+                      {formatPriceEur(extra.lineTotal, locale)}
+                    </span>
+                  </div>
+                ))}
+
+                {!booking.pricingSummary.isOnRequest && discountAmount > 0 && (
+                  <div
+                    data-testid="voucher-discount-row"
+                    className="flex justify-between gap-3 text-xs font-semibold text-olive"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Tag className="h-3.5 w-3.5 shrink-0" />
+                      {v.discountLabel}
+                      {promoCode ? ` (${promoCode})` : ""}
+                    </span>
+                    <span className="font-mono">
+                      −{formatPriceEur(discountAmount, locale)}
+                    </span>
+                  </div>
+                )}
+
+                <div className="flex justify-between gap-3 border-t border-sand pt-2.5 font-semibold">
+                  <span className="text-ink">{v.totalValue}</span>
+                  <span className="font-mono text-base text-ink">
+                    {booking.pricingSummary.isOnRequest
+                      ? resolved.onRequestLabel
+                      : formatPriceEur(booking.pricingSummary.total, locale)}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-sand/60 gap-3 rounded-[3px] border border-sand bg-ivory p-3.5 text-xs">
+                  <div className="pt-0">
+                    <span className="block text-slate">{v.paymentMode}</span>
+                    <span className="font-semibold text-ink">
+                      {resolved.paymentModeLabel}
+                    </span>
+                  </div>
+                  <div className="pt-2.5 sm:pt-0">
+                    <span className="block text-slate">
+                      {v.simulatedAmount}
+                    </span>
+                    <span className="font-mono font-semibold text-olive">
+                      {booking.pricingSummary.isOnRequest
+                        ? resolved.onRequestLabel
+                        : formatPriceEur(booking.payment.amountDueNow, locale)}
+                    </span>
+                  </div>
+                  <div className="pt-2.5 sm:pt-0">
+                    <span className="block text-slate">
+                      {v.remainingBalance}
+                    </span>
+                    <span className="font-mono font-semibold text-ink">
+                      {booking.pricingSummary.isOnRequest
+                        ? resolved.onRequestLabel
+                        : formatPriceEur(
+                            booking.payment.amountRemaining,
+                            locale,
+                          )}
+                    </span>
+                  </div>
+                </div>
+
+                {booking.payment.transactionReference && (
+                  <p className="font-mono text-[11px] text-slate">
+                    {v.demoTxnId}: {booking.payment.transactionReference} ·{" "}
+                    {v.issuedOn}:{" "}
+                    {formatDateLocalized(booking.createdAt.slice(0, 10), locale)}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Policy & Disclaimer Footer */}
+            <div className="border-t border-sand pt-4 text-xs text-slate space-y-2">
+              {tour?.cancellationPolicy && (
+                <p className="flex items-start gap-2">
+                  <ShieldCheck
+                    className="h-4 w-4 text-olive shrink-0 mt-0.5"
+                    strokeWidth={1.75}
+                  />
+                  <span>
+                    <strong className="text-ink">
+                      {v.cancellationPolicyLabel}
+                    </strong>{" "}
+                    {tour.cancellationPolicy}
+                  </span>
+                </p>
+              )}
+              <p>{brand.demoContactNotice}</p>
+              <p>{brand.demoDisclaimer}</p>
+            </div>
           </div>
-        </div>
+        </article>
 
-        {/* Policy & Disclaimer Footer */}
-        <div className="border-t border-sand pt-4 text-xs text-slate space-y-2">
-          {tour?.cancellationPolicy && (
-            <p className="flex items-start gap-2">
-              <ShieldCheck
-                className="h-4 w-4 text-olive shrink-0 mt-0.5"
-                strokeWidth={1.75}
-              />
-              <span>
-                <strong className="text-charcoal">
-                  {v.cancellationPolicyLabel}
-                </strong>{" "}
-                {tour.cancellationPolicy}
-              </span>
-            </p>
-          )}
-          <p>{brand.demoContactNotice}</p>
-          <p>{brand.demoDisclaimer}</p>
-        </div>
-      </article>
-
-      {/* Bottom Action Links (hidden in print) */}
-      <div className="no-print flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-5">
-        <p className="text-xs sm:text-sm text-slate">{v.needChangesText}</p>
-        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
-          <LocaleLink
-            href={`/booking/manage?ref=${encodeURIComponent(booking.reference)}`}
-            data-testid="manage-booking-link"
-            className={buttonVariants({
-              variant: "mediterranean",
-              size: "md",
-              className:
-                "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
-            })}
-          >
-            {v.manageBtn} ({booking.reference})
-          </LocaleLink>
-          <LocaleLink
-            href="/tours"
-            className={buttonVariants({
-              variant: "outline",
-              size: "md",
-              className:
-                "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
-            })}
-          >
-            {v.exploreMoreBtn}
-          </LocaleLink>
+        {/* Bottom Action Links (hidden in print) */}
+        <div className="no-print flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 rounded-[3px] border border-sand bg-linen/50 p-4 sm:p-5">
+          <p className="text-xs sm:text-sm text-slate">{v.needChangesText}</p>
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+            <LocaleLink
+              href={`/booking/manage?ref=${encodeURIComponent(booking.reference)}`}
+              data-testid="manage-booking-link"
+              className={buttonVariants({
+                variant: "petrol",
+                size: "md",
+                className:
+                  "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
+              })}
+            >
+              {v.manageBtn} ({booking.reference})
+            </LocaleLink>
+            <LocaleLink
+              href="/tours"
+              className={buttonVariants({
+                variant: "outline",
+                size: "md",
+                className:
+                  "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
+              })}
+            >
+              {v.exploreMoreBtn}
+            </LocaleLink>
+          </div>
         </div>
       </div>
     </div>

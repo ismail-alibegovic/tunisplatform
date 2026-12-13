@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { ArrowUpRight, Calendar, Clock, MapPin } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
@@ -73,9 +72,8 @@ const SHORT_MONTHS_BY_LOCALE: Record<ActiveLocale, readonly string[]> = {
 
 const AVAILABILITY_BADGE_STYLES: Record<AvailabilityStatus, string> = {
   available: "border-olive/35 bg-olive/10 text-olive",
-  "on-request": "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
-  "to-be-confirmed":
-    "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+  "on-request": "border-petrol/35 bg-petrol/10 text-petrol",
+  "to-be-confirmed": "border-petrol/35 bg-petrol/10 text-petrol",
   "out-of-season":
     "border-terracotta/40 bg-terracotta/10 text-terracotta-hover",
   "no-scheduled-departure":
@@ -227,11 +225,11 @@ export function TourCard({
     return (
       <article
         className={cn(
-          "group relative flex h-full flex-col sm:flex-row overflow-hidden rounded-[4px] border border-sand bg-ivory transition-colors hover:border-charcoal/35",
+          "group relative flex h-full flex-col sm:flex-row gap-4 sm:gap-5 border-b border-sand/80 pb-5 sm:pb-6 transition-colors",
           className,
         )}
       >
-        <div className="relative aspect-[4/3] sm:aspect-[3/2] w-full sm:w-60 sm:shrink-0 overflow-hidden bg-linen">
+        <div className="relative aspect-[4/3] sm:aspect-[3/2] w-full sm:w-60 sm:shrink-0 overflow-hidden rounded-[2px] border border-sand/70 bg-linen">
           <LocaleLink href={tourHref} className="block h-full w-full">
             {coverImage ? (
               <Image
@@ -240,24 +238,16 @@ export function TourCard({
                 fill
                 priority={priority}
                 loading={priority ? "eager" : "lazy"}
-                sizes="(max-width: 639px) 50vw, 240px"
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                sizes="(max-width: 639px) 100vw, 240px"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-linen text-xs uppercase tracking-[0.1em] text-slate">
+              <div className="flex h-full w-full items-center justify-center bg-linen font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
                 {tour.destinationRegion}
               </div>
             )}
           </LocaleLink>
-          <div className="absolute left-2 top-2 sm:left-3 sm:top-3 pointer-events-none">
-            <Badge
-              tone="ivory"
-              className="bg-ivory/95 px-2 py-0.5 text-[10px] sm:text-[11px]"
-            >
-              {categoryLabel}
-            </Badge>
-          </div>
-          <div className="absolute right-1.5 top-1.5 z-10 sm:hidden">
+          <div className="absolute right-2 top-2 z-10 sm:hidden">
             <SaveButton
               slug={tour.slug}
               itemType="tour"
@@ -267,23 +257,30 @@ export function TourCard({
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col justify-between p-3 sm:p-5">
+        <div className="flex min-w-0 flex-1 flex-col justify-between">
           <div className="min-w-0">
             <div className="flex items-start justify-between gap-2 sm:gap-3">
-              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.07em] text-slate">
+                <span className="text-petrol font-medium">{categoryLabel}</span>
+                <span aria-hidden="true" className="text-sand">
+                  ·
+                </span>
                 <span
                   data-testid="tour-card-duration"
-                  className="inline-flex items-center gap-1 rounded-[2px] border border-terracotta/25 bg-terracotta/[0.07] px-1.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.05em] text-charcoal"
+                  className="inline-flex items-center gap-1 text-ink"
                 >
                   <Clock
-                    className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-terracotta"
+                    className="h-3 w-3 shrink-0 text-terracotta"
                     strokeWidth={1.75}
                   />
                   <span className="truncate">{durationBadge}</span>
                 </span>
-                <span className="inline-flex min-w-0 items-center gap-1 truncate">
+                <span aria-hidden="true" className="text-sand">
+                  ·
+                </span>
+                <span className="inline-flex min-w-0 items-center gap-1 truncate normal-case tracking-normal font-sans text-xs">
                   <MapPin
-                    className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-mediterranean"
+                    className="h-3 w-3 shrink-0 text-petrol"
                     strokeWidth={1.75}
                   />
                   <span className="truncate">{departureSummary}</span>
@@ -298,8 +295,8 @@ export function TourCard({
               />
             </div>
 
-            <LocaleLink href={tourHref} className="mt-1.5 sm:mt-2 block">
-              <h3 className="line-clamp-2 font-serif text-[0.95rem] sm:text-xl font-medium leading-snug text-charcoal transition-colors group-hover:text-terracotta">
+            <LocaleLink href={tourHref} className="mt-2 block">
+              <h3 className="line-clamp-2 font-serif text-[1.25rem] sm:text-[1.45rem] font-normal leading-tight text-ink transition-colors group-hover:text-terracotta">
                 {tour.title}
               </h3>
             </LocaleLink>
@@ -307,19 +304,19 @@ export function TourCard({
               {tour.subtitle || tour.summary}
             </p>
 
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-[2px] border border-sand/80 bg-linen/70 px-1.5 py-0.5 text-[10px] sm:text-[11px] text-slate">
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+              <span className="inline-flex items-center gap-1.5 text-slate">
                 <Calendar
-                  className="h-3 w-3 shrink-0 text-mediterranean"
+                  className="h-3 w-3 shrink-0 text-petrol"
                   strokeWidth={1.75}
                 />
                 <span>{seasonalLabel}</span>
               </span>
               {hasVipOption && (
-                <span className="inline-flex items-center gap-1 rounded-[2px] border border-mediterranean/25 bg-mediterranean/[0.06] px-1.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-mediterranean">
+                <span className="inline-flex items-center gap-1.5 font-medium text-petrol">
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-mediterranean"
+                    className="h-1.5 w-1.5 rounded-full bg-aqua ring-1 ring-petrol/40"
                   />
                   <span>{vipAvailableLabel}</span>
                 </span>
@@ -338,15 +335,15 @@ export function TourCard({
             </div>
           </div>
 
-          <div className="mt-3 sm:mt-4 flex flex-wrap items-end justify-between gap-2 sm:gap-3 border-t border-sand pt-2.5 sm:pt-3">
+          <div className="mt-3 sm:mt-4 flex flex-wrap items-end justify-between gap-2 sm:gap-3 border-t border-sand/70 pt-3">
             <div className="min-w-0">
               {hasValidFixedPrice ? (
                 <div>
-                  <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
-                    <span className="text-[10px] sm:text-xs uppercase tracking-[0.06em] text-slate">
+                  <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
                       {messages.tourCard.from}
                     </span>
-                    <span className="font-serif text-base sm:text-xl font-semibold text-charcoal leading-none">
+                    <span className="font-serif text-[1.35rem] sm:text-[1.5rem] font-normal text-ink leading-none">
                       {formatPriceEur(startingPrice.amount, locale)}
                     </span>
                     <span className="text-[11px] sm:text-xs text-slate">
@@ -358,14 +355,14 @@ export function TourCard({
                       "mt-0.5 text-[10px] sm:text-[11px]",
                       startingPrice.matchesRequestedCity
                         ? "text-slate"
-                        : "text-mediterranean font-medium",
+                        : "text-petrol font-medium",
                     )}
                   >
                     {startingPrice.priceScopeLabel}
                   </p>
                 </div>
               ) : (
-                <span className="font-serif text-sm sm:text-lg font-medium text-charcoal">
+                <span className="font-serif text-lg font-normal text-ink">
                   {messages.tourCard.priceOnRequest}
                 </span>
               )}
@@ -382,7 +379,7 @@ export function TourCard({
 
             <LocaleLink
               href={tourHref}
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean transition-colors hover:text-terracotta"
+              className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol transition-colors hover:text-terracotta"
             >
               <span>{messages.tourCard.viewDetails}</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -396,12 +393,12 @@ export function TourCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory transition-colors hover:border-charcoal/35",
+        "group relative flex h-full flex-col bg-transparent",
         className,
       )}
     >
-      {/* 1. Image + Category Pill + Duration Pill + SaveButton */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-linen">
+      {/* 1. Meridia Editorial Photography Frame */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-sand/70 bg-linen">
         <LocaleLink href={tourHref} className="block h-full w-full">
           {coverImage ? (
             <Image
@@ -411,24 +408,17 @@ export function TourCard({
               priority={priority}
               loading={priority ? "eager" : "lazy"}
               sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-linen text-xs uppercase tracking-[0.1em] text-slate">
+            <div className="flex h-full w-full items-center justify-center bg-linen font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
               {tour.destinationRegion}
             </div>
           )}
         </LocaleLink>
-        <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5 pointer-events-none pr-12">
-          <Badge tone="ivory" className="bg-ivory/95">
+        <div className="absolute left-3 bottom-3 pointer-events-none">
+          <span className="inline-flex items-center rounded-[2px] border border-sand/80 bg-ivory/95 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-ink">
             {categoryLabel}
-          </Badge>
-          <span
-            data-testid="tour-card-duration"
-            className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-ivory/95 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-charcoal"
-          >
-            <Clock className="h-3 w-3 text-terracotta" strokeWidth={1.75} />
-            <span>{durationBadge}</span>
           </span>
         </div>
         <div className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3 z-10">
@@ -441,28 +431,31 @@ export function TourCard({
         </div>
       </div>
 
-      {/* 2. Title + Hook + 3. City, Season & VIP Meta + 4. Price */}
-      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+      {/* 2. Metadata Eyebrow + 3. Instrument Serif Title + 4. Grounded Base Price */}
+      <div className="flex flex-1 flex-col justify-between pt-3.5 sm:pt-4">
         <div>
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate">
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-charcoal">
-              <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-              {durationBadge}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.07em] text-slate">
+            <span
+              data-testid="tour-card-duration"
+              className="inline-flex items-center gap-1 font-medium text-ink"
+            >
+              <Clock className="h-3 w-3 text-terracotta" strokeWidth={1.75} />
+              <span>{durationBadge}</span>
             </span>
             <span aria-hidden="true" className="text-sand">
               ·
             </span>
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex min-w-0 items-center gap-1 font-sans text-xs normal-case tracking-normal text-slate">
               <MapPin
-                className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                className="h-3.5 w-3.5 text-petrol shrink-0"
                 strokeWidth={1.75}
               />
-              {departureSummary}
+              <span className="truncate">{departureSummary}</span>
             </span>
           </div>
 
-          <LocaleLink href={tourHref} className="mt-2 sm:mt-2.5 block">
-            <h3 className="line-clamp-2 font-serif text-[1.2rem] sm:text-[1.35rem] font-medium leading-snug text-charcoal transition-colors group-hover:text-terracotta">
+          <LocaleLink href={tourHref} className="mt-2 block">
+            <h3 className="line-clamp-2 font-serif text-[1.4rem] font-normal leading-tight text-ink transition-colors group-hover:text-terracotta">
               {tour.title}
             </h3>
           </LocaleLink>
@@ -471,19 +464,19 @@ export function TourCard({
             {tour.subtitle || tour.summary}
           </p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-[2px] border border-sand/80 bg-linen/70 px-2 py-0.5 text-[11px] text-slate">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+            <span className="inline-flex items-center gap-1.5 text-slate">
               <Calendar
-                className="h-3 w-3 shrink-0 text-mediterranean"
+                className="h-3.5 w-3.5 shrink-0 text-petrol"
                 strokeWidth={1.75}
               />
               <span>{seasonalLabel}</span>
             </span>
             {hasVipOption && (
-              <span className="inline-flex items-center gap-1 rounded-[2px] border border-mediterranean/25 bg-mediterranean/[0.06] px-2 py-0.5 text-[11px] font-medium text-mediterranean">
+              <span className="inline-flex items-center gap-1.5 font-medium text-petrol">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-mediterranean"
+                  className="h-1.5 w-1.5 rounded-full bg-aqua ring-1 ring-petrol/40"
                 />
                 <span>{vipAvailableLabel}</span>
               </span>
@@ -502,16 +495,16 @@ export function TourCard({
           </div>
         </div>
 
-        <div className="mt-4 sm:mt-5 border-t border-sand pt-3.5">
+        <div className="mt-4 sm:mt-5 border-t border-sand/80 pt-3">
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
               {hasValidFixedPrice ? (
                 <>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate">
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate">
                       {messages.tourCard.from}
                     </span>
-                    <span className="font-serif text-xl font-semibold text-charcoal leading-none">
+                    <span className="font-serif text-[1.45rem] font-normal text-ink leading-none">
                       {formatPriceEur(startingPrice.amount, locale)}
                     </span>
                   </div>
@@ -522,7 +515,7 @@ export function TourCard({
                       className={
                         startingPrice.matchesRequestedCity
                           ? undefined
-                          : "text-mediterranean font-medium"
+                          : "text-petrol font-medium"
                       }
                     >
                       {startingPrice.priceScopeLabel}
@@ -531,7 +524,7 @@ export function TourCard({
                 </>
               ) : (
                 <>
-                  <span className="font-serif text-lg font-medium text-charcoal">
+                  <span className="font-serif text-[1.2rem] font-normal text-ink">
                     {messages.tourCard.priceOnRequest}
                   </span>
                   <p className="mt-0.5 text-xs text-slate">
@@ -545,7 +538,7 @@ export function TourCard({
 
             <LocaleLink
               href={tourHref}
-              className="inline-flex min-h-11 md:min-h-0 shrink-0 items-center gap-1 px-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean transition-colors hover:text-terracotta"
+              className="inline-flex min-h-11 md:min-h-0 shrink-0 items-center gap-1 px-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-petrol transition-colors hover:text-terracotta"
             >
               <span>{messages.tourCard.viewDetails}</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />

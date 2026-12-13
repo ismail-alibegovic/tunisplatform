@@ -210,7 +210,7 @@ export function DestinationToursExplorer({
       <div>
         <label
           htmlFor={`${idPrefix}-cat-${citySlug}`}
-          className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+          className="block font-mono text-[10px] uppercase tracking-[0.1em] text-slate"
         >
           {messages.catalogue.categoryLabel}
         </label>
@@ -220,7 +220,7 @@ export function DestinationToursExplorer({
           onChange={(e) =>
             setCategory(e.target.value as ExperienceCategorySlug | "all")
           }
-          className="mt-1.5 min-h-[44px] w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base md:text-sm text-charcoal"
+          className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-sand bg-ivory px-3 py-2 text-base md:text-sm text-ink focus:border-petrol"
         >
           <option value="all">{messages.catalogue.allCategories}</option>
           {categories.map((cat) => (
@@ -235,7 +235,7 @@ export function DestinationToursExplorer({
       <div>
         <label
           htmlFor={`${idPrefix}-dur-${citySlug}`}
-          className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+          className="block font-mono text-[10px] uppercase tracking-[0.1em] text-slate"
         >
           {messages.catalogue.durationLabel}
         </label>
@@ -243,7 +243,7 @@ export function DestinationToursExplorer({
           id={`${idPrefix}-dur-${citySlug}`}
           value={duration}
           onChange={(e) => setDuration(e.target.value as DurationFilter)}
-          className="mt-1.5 min-h-[44px] w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base md:text-sm text-charcoal"
+          className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-sand bg-ivory px-3 py-2 text-base md:text-sm text-ink focus:border-petrol"
         >
           {DURATION_FILTERS.map((d) => (
             <option key={d} value={d}>
@@ -257,7 +257,7 @@ export function DestinationToursExplorer({
       <div>
         <label
           htmlFor={`${idPrefix}-price-${citySlug}`}
-          className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+          className="block font-mono text-[10px] uppercase tracking-[0.1em] text-slate"
         >
           {messages.catalogue.maxPriceLabel}
         </label>
@@ -269,7 +269,7 @@ export function DestinationToursExplorer({
               e.target.value === "all" ? "all" : Number(e.target.value),
             )
           }
-          className="mt-1.5 min-h-[44px] w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base md:text-sm text-charcoal"
+          className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-sand bg-ivory px-3 py-2 text-base md:text-sm text-ink focus:border-petrol"
         >
           <option value="all">{messages.catalogue.anyPrice}</option>
           <option value="50">
@@ -291,9 +291,9 @@ export function DestinationToursExplorer({
       <div>
         <label
           htmlFor={`${idPrefix}-date-${citySlug}`}
-          className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+          className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate"
         >
-          <Calendar className="h-3.5 w-3.5 text-mediterranean" />
+          <Calendar className="h-3.5 w-3.5 text-petrol" />
           <span>{messages.catalogue.dateLabel}</span>
         </label>
         <input
@@ -301,30 +301,30 @@ export function DestinationToursExplorer({
           type="date"
           value={checkDate}
           onChange={(e) => setCheckDate(e.target.value)}
-          className="mt-1.5 min-h-[44px] w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base md:text-sm text-charcoal"
+          className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-sand bg-ivory px-3 py-2 text-base md:text-sm text-ink focus:border-petrol"
         />
       </div>
     </div>
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Interactive Seasonal + Quick Duration + Attribute Filter Strip */}
-      <div className="rounded-[4px] border border-sand bg-linen/70 p-4 sm:p-5 space-y-4">
+      <div className="border-y border-sand bg-ivory/85 px-4 py-5 sm:px-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand pb-3.5">
           <div className="flex items-center gap-2 min-w-0">
             <SlidersHorizontal
               className="h-4 w-4 shrink-0 text-terracotta"
               strokeWidth={1.75}
             />
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-charcoal truncate">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink truncate">
               {isPl
                 ? `Filtruj wycieczki z miasta: ${cityName}`
                 : `Filter Excursions from ${cityName}`}
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 ml-auto">
+          <div className="flex items-center gap-3 ml-auto">
             <span
               className="font-mono text-xs text-slate"
               data-testid="dest-tours-count"
@@ -335,7 +335,7 @@ export function DestinationToursExplorer({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="hidden md:inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
+                className="hidden md:inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-petrol hover:text-terracotta cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>{isPl ? "Resetuj" : "Reset"}</span>
@@ -347,7 +347,7 @@ export function DestinationToursExplorer({
         {/* Seasonal Browsing Pills */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
               <Sun className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
               <span>{isPl ? "Przeglądaj według sezonu" : "Browse by Season"}</span>
             </span>
@@ -377,10 +377,10 @@ export function DestinationToursExplorer({
                   onClick={() => setSeason(s)}
                   data-testid={`dest-season-${s}`}
                   className={cn(
-                    "inline-flex min-h-[44px] sm:min-h-[38px] shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    "inline-flex min-h-[44px] sm:min-h-[38px] shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
                     active
                       ? "border-terracotta bg-terracotta text-ivory"
-                      : "border-sand bg-ivory text-charcoal hover:bg-linen",
+                      : "border-sand bg-ivory text-ink hover:bg-linen",
                   )}
                 >
                   <span>{getSeasonShortLabel(s, locale)}</span>
@@ -401,8 +401,8 @@ export function DestinationToursExplorer({
         {/* Quick Duration Filter Pills */}
         <div className="space-y-2 border-t border-sand/60 pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-              <Clock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
+              <Clock className="h-3.5 w-3.5 text-petrol" strokeWidth={1.75} />
               <span>{messages.home.search.quickDurationLabel}</span>
             </span>
           </div>
@@ -426,17 +426,17 @@ export function DestinationToursExplorer({
                   onClick={() => setDuration(d)}
                   data-testid={`dest-duration-${d}`}
                   className={cn(
-                    "inline-flex min-h-[44px] sm:min-h-[38px] shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    "inline-flex min-h-[44px] sm:min-h-[38px] shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
                     active
-                      ? "border-mediterranean bg-mediterranean text-ivory"
-                      : "border-sand bg-ivory text-charcoal hover:bg-linen",
+                      ? "border-petrol bg-petrol text-ivory"
+                      : "border-sand bg-ivory text-ink hover:bg-linen",
                   )}
                 >
                   <span>{durationLabels[d]}</span>
                   <span
                     className={cn(
                       "font-mono text-[10px]",
-                      active ? "text-ivory/85" : "text-slate",
+                      active ? "text-aqua" : "text-slate",
                     )}
                   >
                     ({durationCounts[d]})
@@ -453,7 +453,7 @@ export function DestinationToursExplorer({
             type="button"
             onClick={() => setSheetOpen(true)}
             data-testid="dest-mobile-filter-trigger"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[3px] border border-sand bg-ivory px-4 py-2 text-sm font-semibold text-charcoal transition-colors hover:border-charcoal/40 cursor-pointer"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[2px] border border-sand bg-ivory px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-petrol/40 cursor-pointer"
           >
             <SlidersHorizontal
               className="h-4 w-4 text-terracotta"
@@ -469,7 +469,7 @@ export function DestinationToursExplorer({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-3.5 py-2 text-xs font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[2px] border border-sand bg-ivory px-3.5 py-2 text-xs font-semibold text-petrol hover:text-terracotta cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
               <span>{isPl ? "Resetuj" : "Reset"}</span>
@@ -489,7 +489,7 @@ export function DestinationToursExplorer({
               </Badge>
             )}
             {duration !== "all" && (
-              <Badge tone="mediterranean">{durationLabels[duration]}</Badge>
+              <Badge tone="petrol">{durationLabels[duration]}</Badge>
             )}
             {maxPriceEur !== "all" && (
               <Badge tone="linen">
@@ -513,7 +513,7 @@ export function DestinationToursExplorer({
         {dateSeasonContradiction.hasContradiction && (
           <div
             role="status"
-            className="flex items-start gap-2.5 rounded-[3px] border border-terracotta/40 bg-terracotta/10 px-3.5 py-2.5 text-xs text-charcoal leading-relaxed"
+            className="flex items-start gap-2.5 rounded-[2px] border border-terracotta/40 bg-terracotta/10 px-3.5 py-2.5 text-xs text-ink leading-relaxed"
           >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-terracotta-hover" />
             <span>{dateSeasonContradiction.message}</span>
@@ -521,7 +521,7 @@ export function DestinationToursExplorer({
         )}
 
         {checkDate && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-mediterranean/25 bg-ivory px-3.5 py-2.5 text-xs text-charcoal">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-petrol/25 bg-ivory px-3.5 py-2.5 text-xs text-ink">
             <span>
               {isPl ? (
                 <>
@@ -545,7 +545,7 @@ export function DestinationToursExplorer({
                 </>
               )}
             </span>
-            <Badge tone="mediterranean">
+            <Badge tone="petrol">
               {isPl
                 ? `${filteredTours.length} dostępnych`
                 : `${filteredTours.length} available`}
@@ -597,7 +597,7 @@ export function DestinationToursExplorer({
           <div>
             <label
               htmlFor={`dest-sheet-season-${citySlug}`}
-              className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+              className="block font-mono text-[10px] uppercase tracking-[0.1em] text-slate"
             >
               {messages.catalogue.seasonLabel}
             </label>
@@ -605,7 +605,7 @@ export function DestinationToursExplorer({
               id={`dest-sheet-season-${citySlug}`}
               value={season}
               onChange={(e) => setSeason(e.target.value as SeasonFilter)}
-              className="mt-1.5 min-h-[44px] w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base text-charcoal"
+              className="mt-1.5 min-h-[44px] w-full rounded-[2px] border border-sand bg-ivory px-3 py-2 text-base text-ink"
             >
               {SEASON_FILTERS.map((s) => (
                 <option key={s} value={s}>
@@ -620,7 +620,7 @@ export function DestinationToursExplorer({
 
       {/* Results Grid */}
       {filteredTours.length > 0 ? (
-        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {filteredTours.map((tour) => (
             <TourCard
               key={tour.id}

@@ -8,7 +8,7 @@ export type BrandLogoVariant =
   | "compact"
   | "monochrome";
 
-export type BrandLogoTone = "dark" | "light";
+export type BrandLogoTone = "dark" | "light" | "petrol";
 
 export interface BrandLogoProps {
   variant?: BrandLogoVariant;
@@ -18,7 +18,44 @@ export interface BrandLogoProps {
   label?: string;
 }
 
-function RibatMeridianMark({
+const TONE_PALETTE: Record<
+  BrandLogoTone,
+  {
+    strokeMain: string;
+    meridianAccent: string;
+    sunFill: string;
+    textClass: string;
+    subTextClass: string;
+    ruleClass: string;
+  }
+> = {
+  dark: {
+    strokeMain: "#202521",
+    meridianAccent: "#073D45",
+    sunFill: "#E16B42",
+    textClass: "text-ink",
+    subTextClass: "text-slate",
+    ruleClass: "bg-terracotta",
+  },
+  light: {
+    strokeMain: "#F5F0E6",
+    meridianAccent: "#82BFC0",
+    sunFill: "#E16B42",
+    textClass: "text-ivory",
+    subTextClass: "text-aqua/85",
+    ruleClass: "bg-terracotta",
+  },
+  petrol: {
+    strokeMain: "#073D45",
+    meridianAccent: "#82BFC0",
+    sunFill: "#E16B42",
+    textClass: "text-petrol",
+    subTextClass: "text-petrol/75",
+    ruleClass: "bg-terracotta",
+  },
+};
+
+function MeridianHorizonMark({
   tone,
   monochrome = false,
   className,
@@ -27,13 +64,10 @@ function RibatMeridianMark({
   monochrome?: boolean;
   className?: string;
 }) {
-  const strokeMain = tone === "light" ? "#F7F3EB" : "#242723";
-  const accentColor = monochrome
-    ? strokeMain
-    : tone === "light"
-      ? "#DCC9AA"
-      : "#B85F41";
-  const diamondFill = monochrome ? strokeMain : "#B85F41";
+  const palette = TONE_PALETTE[tone];
+  const strokeMain = palette.strokeMain;
+  const meridianAccent = monochrome ? strokeMain : palette.meridianAccent;
+  const sunFill = monochrome ? strokeMain : palette.sunFill;
 
   return (
     <svg
@@ -42,44 +76,43 @@ function RibatMeridianMark({
       aria-hidden="true"
       className={cn("shrink-0", className)}
     >
+      {/* Zenith meridian axis */}
       <path
-        d="M7.5 29.5V16.5C7.5 10.9 12.1 6.7 18 4.8C23.9 6.7 28.5 10.9 28.5 16.5V29.5"
-        stroke={strokeMain}
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M5 29.5H31"
-        stroke={strokeMain}
-        strokeWidth="1.75"
+        d="M18 4.5V8.5"
+        stroke={meridianAccent}
+        strokeWidth="1.4"
         strokeLinecap="round"
       />
+      {/* Horizon arch */}
       <path
-        d="M18 4.8V31.5"
-        stroke={accentColor}
+        d="M6.5 23.5C6.5 17.15 11.65 12 18 12C24.35 12 29.5 17.15 29.5 23.5"
+        stroke={strokeMain}
+        strokeWidth="1.65"
+        strokeLinecap="round"
+      />
+      {/* Meridian sun orb */}
+      <circle cx="18" cy="18" r="2.8" fill={sunFill} />
+      {/* Coastal horizon line */}
+      <path
+        d="M4.5 23.5H31.5"
+        stroke={strokeMain}
         strokeWidth="1.5"
         strokeLinecap="round"
       />
+      {/* Quiet sea reflection line */}
       <path
-        d="M10.5 18.5H25.5"
-        stroke={strokeMain}
-        strokeWidth="1.3"
+        d="M11 27.75H25"
+        stroke={meridianAccent}
+        strokeWidth="1.25"
         strokeLinecap="round"
-      />
-      <path
-        d="M18 15L20.6 18.5L18 22L15.4 18.5Z"
-        fill={diamondFill}
-        stroke={strokeMain}
-        strokeWidth="1.1"
-        strokeLinejoin="round"
       />
     </svg>
   );
 }
 
 /**
- * Architectural Ribat-arch & compass meridian brand logo driven by brandConfig.
+ * Editorial adaymore brand mark: Meridian Sun & Horizon Arch paired with
+ * lowercase Instrument Serif wordmark.
  */
 export function BrandLogo({
   variant = "horizontal",
@@ -89,9 +122,7 @@ export function BrandLogo({
   label,
 }: BrandLogoProps) {
   const brandName = brandConfig.name;
-  const textColor = tone === "light" ? "text-ivory" : "text-charcoal";
-  const subTextColor = tone === "light" ? "text-sand/80" : "text-slate";
-  const ruleColor = tone === "light" ? "bg-sand/60" : "bg-terracotta";
+  const palette = TONE_PALETTE[tone];
   const isMonochrome = variant === "monochrome";
 
   if (variant === "symbol") {
@@ -101,7 +132,7 @@ export function BrandLogo({
         role="img"
         aria-label={label ?? brandName}
       >
-        <RibatMeridianMark tone={tone} className="h-8 w-8" />
+        <MeridianHorizonMark tone={tone} className="h-8 w-8" />
       </span>
     );
   }
@@ -114,13 +145,13 @@ export function BrandLogo({
       >
         <span
           className={cn(
-            "font-serif text-xl font-medium uppercase tracking-[0.14em] leading-none",
-            textColor,
+            "font-serif text-[1.65rem] font-normal lowercase tracking-[-0.025em] leading-none",
+            palette.textClass,
           )}
         >
           {brandName}
         </span>
-        <span className={cn("mt-1.5 h-[1.5px] w-7", ruleColor)} />
+        <span className={cn("mt-1.5 h-[1.5px] w-7", palette.ruleClass)} />
       </span>
     );
   }
@@ -131,11 +162,11 @@ export function BrandLogo({
         className={cn("inline-flex items-center gap-2", className)}
         aria-label={label ?? brandName}
       >
-        <RibatMeridianMark tone={tone} className="h-7 w-7" />
+        <MeridianHorizonMark tone={tone} className="h-7 w-7" />
         <span
           className={cn(
-            "font-serif text-lg font-medium uppercase tracking-[0.12em] leading-none",
-            textColor,
+            "font-serif text-[1.4rem] font-normal lowercase tracking-[-0.02em] leading-none",
+            palette.textClass,
           )}
         >
           {brandName}
@@ -149,7 +180,7 @@ export function BrandLogo({
       className={cn("inline-flex items-center gap-2.5", className)}
       aria-label={label ?? `${brandName} — ${brandConfig.operatorRegion}`}
     >
-      <RibatMeridianMark
+      <MeridianHorizonMark
         tone={tone}
         monochrome={isMonochrome}
         className="h-8 w-8"
@@ -157,20 +188,20 @@ export function BrandLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-serif text-[1.25rem] font-medium uppercase tracking-[0.14em] leading-none",
-            textColor,
+            "font-serif text-[1.65rem] font-normal lowercase tracking-[-0.025em] leading-none",
+            palette.textClass,
           )}
         >
           {brandName}
         </span>
-        {(showSubtitle || variant === "horizontal") && (
+        {showSubtitle && (
           <span
             className={cn(
-              "mt-1 font-sans text-[10px] font-medium uppercase tracking-[0.18em] leading-none",
-              subTextColor,
+              "mt-1 font-mono text-[9px] font-medium uppercase tracking-[0.2em] leading-none",
+              palette.subTextClass,
             )}
           >
-            {brandConfig.operatorRegion} Excursions
+            {brandConfig.operatorRegion}
           </span>
         )}
       </span>

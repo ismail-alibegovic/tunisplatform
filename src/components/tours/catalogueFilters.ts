@@ -1,3 +1,4 @@
+import { DEFAULT_COUNTRY_SLUG, getActiveCountries } from "@/config/countries";
 import {
   DEPARTURE_HUB_SLUGS,
   EXPERIENCE_CATEGORY_SLUGS,
@@ -26,6 +27,7 @@ export type SortOption =
   | "duration";
 
 export interface InitialCatalogueFilters {
+  country: string;
   city: DepartureHubSlug | "all";
   date: string;
   season: CatalogueSeasonFilter;
@@ -50,6 +52,12 @@ export function parseInitialCatalogueFilters(
     const val = rawParams[key];
     return Array.isArray(val) ? (val[0] ?? "") : (val ?? "");
   };
+
+  const activeCountrySlugs = getActiveCountries().map((c) => c.slug);
+  const rawCountry = first("country").trim().toLowerCase();
+  const country = activeCountrySlugs.includes(rawCountry)
+    ? rawCountry
+    : DEFAULT_COUNTRY_SLUG;
 
   const rawCity = first("city");
   const city = (DEPARTURE_HUB_SLUGS as readonly string[]).includes(rawCity)
@@ -81,10 +89,14 @@ export function parseInitialCatalogueFilters(
       ? rawDuration
       : "all";
 
-  // Accept canonical "format" param as well as legacy "tourType"
-  const rawFormat = first("format") || first("tourType");
+  // Accept canonical "format=standard|vip" as well as "group|private" and legacy "tourType"
+  const rawFormat = (first("format") || first("tourType")).toLowerCase();
   const tourType: TourType | "all" =
-    rawFormat === "group" || rawFormat === "private" ? rawFormat : "all";
+    rawFormat === "group" || rawFormat === "standard"
+      ? "group"
+      : rawFormat === "private" || rawFormat === "vip"
+        ? "private"
+        : "all";
 
   const rawDifficulty = first("difficulty");
   const difficulty: DifficultyFilter =
@@ -105,6 +117,7 @@ export function parseInitialCatalogueFilters(
   const view: "grid" | "list" = first("view") === "list" ? "list" : "grid";
 
   return {
+    country,
     city,
     date: /^\d{4}-\d{2}-\d{2}$/.test(first("date")) ? first("date") : "",
     season,
@@ -129,13 +142,18 @@ export function serializeCatalogueFilters(
   filters: InitialCatalogueFilters,
 ): URLSearchParams {
   const params = new URLSearchParams();
+  if (filters.country && filters.country !== DEFAULT_COUNTRY_SLUG) {
+    params.set("country", filters.country);
+  }
   if (filters.city !== "all") params.set("city", filters.city);
   if (filters.date) params.set("date", filters.date);
   if (filters.season !== "all") params.set("season", filters.season);
   if (filters.category !== "all") params.set("category", filters.category);
   if (filters.duration !== "all") params.set("duration", filters.duration);
   if (filters.q.trim()) params.set("q", filters.q.trim());
-  if (filters.tourType !== "all") params.set("format", filters.tourType);
+  if (filters.tourType !== "all") {
+    params.set("format", filters.tourType === "private" ? "vip" : "standard");
+  }
   if (filters.maxPrice) params.set("maxPrice", filters.maxPrice);
   if (filters.maxPrice && filters.includeOnRequest) {
     params.set("includeOnRequest", "true");

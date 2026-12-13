@@ -3,6 +3,7 @@ import {
   calculateBookingPrice,
   calculateTripSummaryTotal,
   getStartingPriceForTour,
+  validatePromoCode,
 } from "@/lib/pricing";
 import type { OptionalExtra, Tour, TourPriceRule } from "@/types/domain";
 
@@ -200,6 +201,100 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(result.deposit.mode).toBe("pay-later");
     expect(result.deposit.amountDueNow).toBe(0);
     expect(result.deposit.amountRemaining).toBe(269);
+  });
+
+  it("applies DAYMORE10 (10%) and HOTEL5 (5%) promo codes before deposit computation and enforces guards", () => {
+    // DAYMORE10 on €210 subtotal -> €21 discount -> €189 total -> 30% deposit €56.70
+    const daymore = calculateBookingPrice({
+      priceRule: perPersonRule,
+      adults: 2,
+      children: 2,
+      promoCode: " daymore10 ",
+      paymentMode: "deposit",
+      tourDurationHours: 8,
+      tourDurationDays: 1,
+      locale: "en",
+    });
+
+    expect(daymore.discount).toEqual({
+      code: "DAYMORE10",
+      label: "10% off (DAYMORE10)",
+      percentage: 10,
+      amount: 21,
+    });
+    expect(daymore.total).toBe(189);
+    expect(daymore.deposit.amountDueNow).toBe(56.7);
+    expect(daymore.deposit.amountRemaining).toBe(132.3);
+
+    // HOTEL5 qualifies on 1-day <= 5.5h excursions
+    const hotel5Valid = calculateBookingPrice({
+      priceRule: perPersonRule,
+      adults: 2,
+      promoCode: "HOTEL5",
+      tourDurationHours: 3.5,
+      tourDurationDays: 1,
+      paymentMode: "full",
+      locale: "pl",
+    });
+    expect(hotel5Valid.discount?.code).toBe("HOTEL5");
+    expect(hotel5Valid.discount?.label).toBe("5% zniżki (HOTEL5)");
+    expect(hotel5Valid.discount?.amount).toBe(6.5);
+    expect(hotel5Valid.total).toBe(123.5);
+
+    // HOTEL5 rejected on full-day (>5.5h) or 2-day excursions
+    const hotel5FullDay = calculateBookingPrice({
+      priceRule: perPersonRule,
+      adults: 2,
+      promoCode: "HOTEL5",
+      tourDurationHours: 9.5,
+      tourDurationDays: 1,
+      locale: "en",
+    });
+    expect(hotel5FullDay.discount).toBeNull();
+    expect(hotel5FullDay.promoValidation?.valid).toBe(false);
+    expect(hotel5FullDay.total).toBe(130);
+
+    // DAYMORE10 requires minTotal €30
+    const belowMin = validatePromoCode("DAYMORE10", {
+      isOnRequest: false,
+      basePlusExtrasTotal: 25,
+      locale: "en",
+    });
+    expect(belowMin.valid).toBe(false);
+    expect(belowMin.reason).toContain("€30");
+
+    // Invalid promo code
+    const unknown = validatePromoCode("NOPE99", {
+      isOnRequest: false,
+      basePlusExtrasTotal: 100,
+      locale: "pl",
+    });
+    expect(unknown.valid).toBe(false);
+    expect(unknown.reason).toContain("Nieznany");
+
+    // Strict guard: never apply promo codes to on-request excursions
+    const onRequestPromo = calculateBookingPrice({
+      priceRule: onRequestRule,
+      adults: 2,
+      promoCode: "DAYMORE10",
+      locale: "en",
+    });
+    expect(onRequestPromo.isOnRequest).toBe(true);
+    expect(onRequestPromo.discount).toBeNull();
+    expect(onRequestPromo.total).toBeNull();
+    expect(onRequestPromo.promoValidation?.valid).toBe(false);
+
+    // Flat per-vehicle rate + DAYMORE10 still never multiplies by passengers
+    const vipDiscount = calculateBookingPrice({
+      priceRule: perVehicleRule,
+      adults: 4,
+      promoCode: "DAYMORE10",
+      tourDurationHours: 8,
+      tourDurationDays: 1,
+    });
+    expect(vipDiscount.baseTotal).toBe(320);
+    expect(vipDiscount.discount?.amount).toBe(32);
+    expect(vipDiscount.total).toBe(288);
   });
 });
 

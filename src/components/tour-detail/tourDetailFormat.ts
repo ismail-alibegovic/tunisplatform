@@ -251,7 +251,7 @@ export function getWeatherDependencyMeta(
           label: "Umiarkowana zależność od pogody",
           shortLabel: "Umiarkowana",
           toneClass:
-            "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+            "border-petrol/30 bg-petrol/8 text-petrol",
         };
       case "low":
       default:
@@ -275,7 +275,7 @@ export function getWeatherDependencyMeta(
         label: "Moderate weather dependency",
         shortLabel: "Moderate",
         toneClass:
-          "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+          "border-petrol/30 bg-petrol/8 text-petrol",
       };
     case "low":
     default:
@@ -315,7 +315,7 @@ export function getConfirmationBadgeMeta(
           label: "Program przykładowy · Wymaga potwierdzenia organizatora",
           shortLabel: "Przykładowy · Do potwierdzenia",
           toneClass:
-            "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+            "border-petrol/30 bg-petrol/8 text-petrol",
         };
       case "operator-confirmed":
         return {
@@ -328,7 +328,7 @@ export function getConfirmationBadgeMeta(
         return {
           label: "Orientacyjny harmonogram i cennik",
           shortLabel: "Podgląd orientacyjny",
-          toneClass: "border-sand bg-linen text-slate",
+          toneClass: "border-sand bg-limestone text-slate",
         };
     }
   }
@@ -339,7 +339,7 @@ export function getConfirmationBadgeMeta(
         label: "Sample itinerary · Operator confirmation required",
         shortLabel: "Sample · To be confirmed",
         toneClass:
-          "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+          "border-petrol/30 bg-petrol/8 text-petrol",
       };
     case "operator-confirmed":
       return {
@@ -352,7 +352,7 @@ export function getConfirmationBadgeMeta(
       return {
         label: "Illustrative schedule & pricing",
         shortLabel: "Illustrative preview",
-        toneClass: "border-sand bg-linen text-slate",
+        toneClass: "border-sand bg-limestone text-slate",
       };
   }
 }

@@ -15,6 +15,7 @@ import { DestinationMap } from "@/components/destinations/DestinationMap";
 import type { DestinationMapMarker } from "@/components/destinations/DestinationMapInner";
 import { DestinationToursExplorer } from "@/components/destinations/DestinationToursExplorer";
 import { SetActiveHubButton } from "@/components/destinations/SetActiveHubButton";
+import { EditorialReveal } from "@/components/motion";
 import { TourCard } from "@/components/tours/TourCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
@@ -31,6 +32,7 @@ import { getMessages } from "@/lib/i18n";
 import { pluralizePl } from "@/lib/i18n/formatting";
 import {
   getLocalizedCatalogService,
+  getLocalizedCollections,
   getLocalizedDestinationBySlug,
   getLocalizedDestinations,
   getLocalizedMediaMap,
@@ -198,6 +200,7 @@ export default async function DestinationDetailPage({
     baseDossier,
     allDossiers,
     catalog,
+    collections,
     mediaManifest,
     localizedMedia,
   ] = await Promise.all([
@@ -205,6 +208,7 @@ export default async function DestinationDetailPage({
     getDestinationDossierBySlug(slug),
     getLocalizedDestinations(locale),
     getLocalizedCatalogService(locale),
+    getLocalizedCollections(locale),
     getMediaManifest(),
     getLocalizedMediaMap(locale),
   ]);
@@ -217,6 +221,22 @@ export default async function DestinationDetailPage({
     dossier.slug as DepartureHubSlug,
   );
   const recommendedTours = cityTours.filter((t) => t.featured).slice(0, 3);
+  const cityTourSlugs = new Set(cityTours.map((t) => t.slug));
+
+  // Grounded related collections: matching recommendedHub or containing tours from this city
+  const relatedCollections = collections
+    .filter(
+      (c) =>
+        c.recommendedHub === dossier.slug ||
+        c.items.some((item) => cityTourSlugs.has(item.tourSlug)),
+    )
+    .sort((a, b) => {
+      const aHub = a.recommendedHub === dossier.slug ? 0 : 1;
+      const bHub = b.recommendedHub === dossier.slug ? 0 : 1;
+      return aHub - bHub;
+    })
+    .slice(0, 3);
+
   const galleryImages = dossier.galleryImageIds
     .map((id) => {
       const base = mediaManifest.find((m) => m.id === id);
@@ -295,45 +315,63 @@ export default async function DestinationDetailPage({
   const monastirRows = MONASTIR_LOGISTICS_ROWS_BY_LOCALE[locale];
 
   return (
-    <div className="bg-ivory">
-      {/* Breadcrumb & Hero */}
-      <section className="border-b border-sand bg-linen/50">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="bg-ivory text-ink">
+      {/* 1. Deep Petrol Editorial Hero */}
+      <section className="border-b border-aqua/20 bg-petrol text-ivory surface-paper-grain">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <nav
             aria-label={isPl ? "Nawigacja okruszkowa" : "Breadcrumb"}
-            className="flex flex-wrap items-center gap-2 text-xs text-slate"
+            className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ivory/70"
           >
-            <LocaleLink href="/" className="hover:text-terracotta">
+            <LocaleLink href="/" className="hover:text-aqua">
               {isPl ? "Strona główna" : "Home"}
             </LocaleLink>
             <span aria-hidden="true">/</span>
-            <LocaleLink href="/destinations" className="hover:text-terracotta">
+            <LocaleLink href="/destinations" className="hover:text-aqua">
               {messages.nav.departureCities}
             </LocaleLink>
             <span aria-hidden="true">/</span>
-            <span className="font-medium text-charcoal">{dossier.name}</span>
+            <span className="text-ivory">{dossier.name}</span>
           </nav>
 
-          <div className="mt-5 grid grid-cols-1 gap-6 lg:mt-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="lg:col-span-5 space-y-4">
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-5 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone={isMonastir ? "terracotta" : "mediterranean"}>
+                <Badge
+                  tone={isMonastir ? "terracotta" : "aqua"}
+                  className={
+                    isMonastir
+                      ? "bg-terracotta text-ivory border-none"
+                      : "bg-aqua/15 text-aqua border-aqua/35"
+                  }
+                >
                   {dossier.region}
                 </Badge>
                 {isMonastir && (
-                  <Badge tone="olive">
+                  <Badge
+                    tone="aqua"
+                    className="bg-petrol-deep text-aqua border-aqua/30"
+                  >
                     {messages.destinations.primaryHubBadge}
                   </Badge>
                 )}
               </div>
 
-              <h1 className="font-serif text-[clamp(1.85rem,7.2vw,3rem)] font-medium leading-[1.1] tracking-tight text-charcoal">
-                {isPl
-                  ? `Wycieczki z miasta ${dossier.name}`
-                  : `Tours from ${dossier.name}`}
+              <h1 className="type-display-hero text-ivory">
+                {isPl ? (
+                  <>
+                    Wycieczki z miasta{" "}
+                    <em className="italic text-aqua">{dossier.name}</em>
+                  </>
+                ) : (
+                  <>
+                    Tours from{" "}
+                    <em className="italic text-aqua">{dossier.name}</em>
+                  </>
+                )}
               </h1>
 
-              <p className="text-[15px] sm:text-base text-charcoal/85 leading-[1.68]">
+              <p className="text-[15px] sm:text-base text-ivory/82 leading-[1.68]">
                 {dossier.description}
               </p>
 
@@ -350,7 +388,8 @@ export default async function DestinationDetailPage({
                   className={buttonVariants({
                     variant: "outline",
                     size: "md",
-                    className: "min-h-[44px] w-full sm:w-auto",
+                    className:
+                      "min-h-[44px] w-full sm:w-auto border-aqua/40 text-ivory hover:bg-petrol-deep hover:border-aqua hover:text-ivory",
                   })}
                 >
                   <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -358,36 +397,36 @@ export default async function DestinationDetailPage({
                 </LocaleLink>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3 border-t border-sand pt-4">
+              <dl className="grid grid-cols-3 gap-3 border-t border-aqua/20 pt-5">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-aqua/85">
                     {isPl ? "Wyjazdy" : "Departing Tours"}
-                  </p>
-                  <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                  </dt>
+                  <dd className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-ivory">
                     {cityTours.length}
-                  </p>
+                  </dd>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-aqua/85">
                     {isPl ? "Strefy odbioru" : "Pickup Areas"}
-                  </p>
-                  <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                  </dt>
+                  <dd className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-ivory">
                     {dossier.pickupZones.length}
-                  </p>
+                  </dd>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-aqua/85">
                     {isPl ? "Kategorie" : "Categories"}
-                  </p>
-                  <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                  </dt>
+                  <dd className="mt-1 font-serif text-2xl sm:text-3xl font-normal text-ivory">
                     {availableCategories.length}
-                  </p>
+                  </dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-sand bg-linen">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-petrol-deep">
                 {dossier.heroImagePath && (
                   <Image
                     src={dossier.heroImagePath}
@@ -398,9 +437,10 @@ export default async function DestinationDetailPage({
                     className="object-cover"
                   />
                 )}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/65 via-charcoal/20 to-transparent p-4 sm:p-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ivory/90">
-                    {dossier.name} · {dossier.region}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-petrol-deep/85 via-petrol-deep/20 to-transparent p-4 sm:p-6">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-aqua">
+                    {dossier.coordinates[0].toFixed(2)}°N ·{" "}
+                    {dossier.coordinates[1].toFixed(2)}°E · {dossier.name}
                   </p>
                 </div>
               </div>
@@ -409,16 +449,16 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Clear 4-Part Geographic & Logistics Distinction */}
-      <section className="border-b border-sand bg-ivory py-8 sm:py-10">
+      {/* 2. Architectural 4-Part Geographic & Logistics Index */}
+      <section className="border-b border-sand bg-ivory py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-[4px] border border-sand bg-linen/55 p-4 space-y-1.5">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-terracotta">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-sand">
+            <div className="pt-4 first:pt-0 lg:pt-0 lg:pr-6 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-terracotta">
                 <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{isPl ? "Miasto wyjazdu" : "Departure City"}</span>
               </div>
-              <p className="font-serif text-lg font-medium text-charcoal">
+              <p className="font-serif text-xl font-normal text-ink">
                 {dossier.name}
               </p>
               <p className="text-xs text-slate leading-relaxed">
@@ -428,14 +468,14 @@ export default async function DestinationDetailPage({
               </p>
             </div>
 
-            <div className="rounded-[4px] border border-sand bg-linen/55 p-4 space-y-1.5">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-mediterranean">
+            <div className="pt-4 sm:pt-0 lg:px-6 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-petrol">
                 <Building2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>
                   {isPl ? "Strefy odbioru z hoteli" : "Hotel Pickup Areas"}
                 </span>
               </div>
-              <p className="font-serif text-lg font-medium text-charcoal">
+              <p className="font-serif text-xl font-normal text-ink">
                 {isPl
                   ? `${dossier.pickupZones.length} ${pluralizePl(dossier.pickupZones.length, "lokalna strefa", "lokalne strefy", "lokalnych stref")} odbioru`
                   : `${dossier.pickupZones.length} local pickup corridors`}
@@ -445,14 +485,14 @@ export default async function DestinationDetailPage({
               </p>
             </div>
 
-            <div className="rounded-[4px] border border-sand bg-linen/55 p-4 space-y-1.5">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-olive">
+            <div className="pt-4 sm:pt-0 lg:px-6 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-olive">
                 <Navigation className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>
                   {isPl ? "Miejsca realizacji" : "Activity Locations"}
                 </span>
               </div>
-              <p className="font-serif text-lg font-medium text-charcoal">
+              <p className="font-serif text-xl font-normal text-ink">
                 {isPl
                   ? "Miejsca lokalne i regionalne"
                   : "Local & regional sites"}
@@ -464,8 +504,8 @@ export default async function DestinationDetailPage({
               </p>
             </div>
 
-            <div className="rounded-[4px] border border-sand bg-linen/55 p-4 space-y-1.5">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal">
+            <div className="pt-4 sm:pt-0 lg:pl-6 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink">
                 <Route
                   className="h-3.5 w-3.5 shrink-0 text-terracotta"
                   strokeWidth={1.75}
@@ -476,7 +516,7 @@ export default async function DestinationDetailPage({
                     : "Route Destinations & Stops"}
                 </span>
               </div>
-              <p className="font-serif text-lg font-medium text-charcoal">
+              <p className="font-serif text-xl font-normal text-ink">
                 {isPl
                   ? `${routeRegions.length} ${pluralizePl(routeRegions.length, "region Tunezji", "regiony Tunezji", "regionów Tunezji")}`
                   : `${routeRegions.length} Tunisia regions reached`}
@@ -493,9 +533,9 @@ export default async function DestinationDetailPage({
           </div>
 
           {/* Available Excursion Categories from This City */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-sand bg-linen/35 px-4 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sand pt-5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate mr-1">
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate mr-1">
                 {isPl
                   ? `Dostępne kategorie z miasta ${dossier.name}:`
                   : `Available categories from ${dossier.name}:`}
@@ -504,7 +544,7 @@ export default async function DestinationDetailPage({
                 <a
                   key={cat.slug}
                   href="#excursions"
-                  className="inline-flex items-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-2.5 py-1 text-xs font-medium text-charcoal transition-colors hover:border-terracotta hover:text-terracotta"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-sand bg-linen/60 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-terracotta hover:text-terracotta"
                 >
                   <span>{cat.name}</span>
                   <span className="font-mono text-[10px] text-slate">
@@ -515,7 +555,7 @@ export default async function DestinationDetailPage({
             </div>
             <a
               href="#excursions"
-              className="text-xs font-semibold text-mediterranean hover:text-terracotta"
+              className="text-xs font-semibold text-petrol hover:text-terracotta"
             >
               {isPl
                 ? "Przeglądaj wycieczki sezonowe ↓"
@@ -525,7 +565,7 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Interactive Excursions Explorer from This City */}
+      {/* 3. Interactive Excursions Explorer from This City */}
       <section
         id="excursions"
         className="border-b border-sand bg-linen/45 py-12 sm:py-16"
@@ -533,26 +573,26 @@ export default async function DestinationDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                 {isPl
                   ? `Wyjazdy z: ${dossier.name}`
                   : `Tours from ${dossier.name}`}
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-medium text-charcoal">
+              <h2 className="mt-1.5 type-display-section text-ink">
                 {messages.destinations.departuresFromTitle} {dossier.name}
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate leading-relaxed">
                 {isPl ? (
                   <>
                     Każda poniższa wycieczka wyrusza z miasta{" "}
-                    <strong className="text-charcoal">{dossier.name}</strong>.
+                    <strong className="text-ink">{dossier.name}</strong>.
                     Użyj filtrów sezonu, czasu trwania, kategorii lub daty, aby
                     sprawdzić programy dostępne podczas Twojego pobytu.
                   </>
                 ) : (
                   <>
                     Every excursion listed below departs from{" "}
-                    <strong className="text-charcoal">{dossier.name}</strong>.
+                    <strong className="text-ink">{dossier.name}</strong>.
                     Use the season pills, duration chips, category filter, or
                     date checker to explore what operates during your stay.
                   </>
@@ -562,7 +602,7 @@ export default async function DestinationDetailPage({
             <LocaleLink
               href={`/build-your-trip?city=${dossier.slug}`}
               className={buttonVariants({
-                variant: "mediterranean",
+                variant: "petrol",
                 size: "sm",
                 className: "min-h-[44px] w-full sm:w-auto",
               })}
@@ -579,75 +619,77 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Destination Guide & Visual Gallery */}
-      <section className="py-10 sm:py-16">
+      {/* 4. Destination Guide & Visual Gallery */}
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                {isPl ? "Przewodnik po mieście" : "Destination Guide"}
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-                {isPl
-                  ? `Dlaczego warto wyruszyć z: ${dossier.name}`
-                  : `Why Depart from ${dossier.name}`}
-              </h2>
-              <div className="max-w-[65ch] space-y-4 text-[15px] sm:text-base text-charcoal/85 leading-[1.72]">
-                {introParagraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-[4px] border border-sand bg-linen/70 p-5 sm:p-6 space-y-4">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck
-                    className="h-4 w-4 shrink-0 text-olive"
-                    strokeWidth={1.75}
-                  />
-                  <h3 className="font-serif text-xl font-medium text-charcoal">
-                    {isPl
-                      ? "Podsumowanie stref odbioru"
-                      : "Hotel Pickup Area Summary"}
-                  </h3>
-                </div>
-                <p className="text-sm sm:text-[15px] text-charcoal/85 leading-relaxed">
-                  {dossier.pickupNotes}
+          <EditorialReveal>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+                  {isPl ? "Przewodnik po mieście" : "Destination Guide"}
                 </p>
-                {isMonastir && (
-                  <div className="rounded-[3px] border border-sand bg-ivory p-3.5 text-xs sm:text-[13px] text-slate leading-relaxed">
-                    <strong className="text-charcoal">
-                      {isPl ? "Zasięg z Monastiru:" : "Monastir Coastal Reach:"}
-                    </strong>{" "}
-                    {isPl
-                      ? "Bezpośrednie zaokrętowanie w porcie Cap Marina na rejsy na Wyspy Kuriat w sezonie letnim oraz dogodny dojazd do El Jem (~55 min) i Kairuanu (~65 min)."
-                      : "Direct Cap Marina quay boarding for Kuriat Islands boats during the warm sailing season, plus central Sahel proximity to El Jem (~55 min) and Kairouan (~65 min)."}
+                <h2 className="type-display-section text-ink">
+                  {isPl
+                    ? `Dlaczego warto wyruszyć z: ${dossier.name}`
+                    : `Why Depart from ${dossier.name}`}
+                </h2>
+                <div className="max-w-[65ch] space-y-4 text-[15px] sm:text-base text-ink/85 leading-[1.72]">
+                  {introParagraphs.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="rounded-[2px] border border-sand bg-linen/70 p-6 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck
+                      className="h-4 w-4 shrink-0 text-olive"
+                      strokeWidth={1.75}
+                    />
+                    <h3 className="font-serif text-xl font-normal text-ink">
+                      {isPl
+                        ? "Podsumowanie stref odbioru"
+                        : "Hotel Pickup Area Summary"}
+                    </h3>
                   </div>
-                )}
-                <div className="border-t border-sand pt-2 flex flex-wrap gap-x-4 gap-y-1">
-                  <a
-                    href="#pickup-zones"
-                    className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
-                  >
-                    {isPl ? "Sprawdź strefy odbioru ↓" : "Inspect Pickup Areas ↓"}
-                  </a>
-                  <a
-                    href="#city-map"
-                    className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
-                  >
-                    {isPl ? "Zobacz mapę interaktywną ↓" : "View Interactive Map ↓"}
-                  </a>
+                  <p className="text-sm sm:text-[15px] text-ink/85 leading-relaxed">
+                    {dossier.pickupNotes}
+                  </p>
+                  {isMonastir && (
+                    <div className="rounded-[2px] bg-petrol p-4 text-xs sm:text-[13px] text-ivory/90 leading-relaxed">
+                      <strong className="text-aqua">
+                        {isPl ? "Zasięg z Monastiru:" : "Monastir Coastal Reach:"}
+                      </strong>{" "}
+                      {isPl
+                        ? "Bezpośrednie zaokrętowanie w porcie Cap Marina na rejsy na Wyspy Kuriat w sezonie letnim oraz dogodny dojazd do El Jem (~55 min) i Kairuanu (~65 min)."
+                        : "Direct Cap Marina quay boarding for Kuriat Islands boats during the warm sailing season, plus central Sahel proximity to El Jem (~55 min) and Kairouan (~65 min)."}
+                    </div>
+                  )}
+                  <div className="border-t border-sand pt-2 flex flex-wrap gap-x-5 gap-y-1">
+                    <a
+                      href="#pickup-zones"
+                      className="inline-flex min-h-[44px] items-center font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-petrol hover:text-terracotta"
+                    >
+                      {isPl ? "Sprawdź strefy odbioru ↓" : "Inspect Pickup Areas ↓"}
+                    </a>
+                    <a
+                      href="#city-map"
+                      className="inline-flex min-h-[44px] items-center font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-petrol hover:text-terracotta"
+                    >
+                      {isPl ? "Zobacz mapę interaktywną ↓" : "View Interactive Map ↓"}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </EditorialReveal>
 
           {/* Gallery Strip */}
           {galleryImages.length > 1 && (
-            <div className="mt-10">
-              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-serif text-xl font-medium text-charcoal">
+            <div className="mt-12">
+              <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-serif text-2xl font-normal text-ink">
                   {isMonastir
                     ? isPl
                       ? "Monastir w obiektywie — Ribat, Marina i Medina"
@@ -665,16 +707,16 @@ export default async function DestinationDetailPage({
               <div
                 className={
                   isMonastir
-                    ? "flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-4"
-                    : "flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 lg:grid-cols-5"
+                    ? "flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-4"
+                    : "flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 lg:grid-cols-5"
                 }
               >
                 {galleryImages.map((img) => (
                   <figure
                     key={img.id}
-                    className="w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-[4px] border border-sand bg-linen sm:w-auto sm:max-w-none"
+                    className="w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden sm:w-auto sm:max-w-none"
                   >
-                    <div className="relative aspect-[4/3] w-full">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-linen">
                       <Image
                         src={img.path}
                         alt={img.alt}
@@ -683,7 +725,7 @@ export default async function DestinationDetailPage({
                         className="object-cover"
                       />
                     </div>
-                    <figcaption className="p-2.5 text-xs text-slate leading-snug">
+                    <figcaption className="pt-2 text-xs text-slate leading-snug">
                       {img.caption}
                     </figcaption>
                   </figure>
@@ -694,12 +736,12 @@ export default async function DestinationDetailPage({
 
           {/* Monastir-exclusive Sahel Logistics & Reach Matrix */}
           {isMonastir && (
-            <div className="mt-10 sm:mt-12 rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-8">
+            <div className="mt-12 sm:mt-14 border-y border-sand bg-linen/50 px-4 py-8 sm:px-8">
               <div className="max-w-2xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                   {isPl ? "Zasięg podróży z Monastiru" : "Monastir Travel Reach"}
                 </p>
-                <h3 className="mt-1 font-serif text-2xl font-medium text-charcoal">
+                <h3 className="mt-1.5 font-serif text-2xl sm:text-3xl font-normal text-ink">
                   {isPl
                     ? "Połączenia drogowe i morskie z Monastiru"
                     : "Road & Maritime Reach from Monastir"}
@@ -716,20 +758,20 @@ export default async function DestinationDetailPage({
                 {monastirRows.map((row) => (
                   <div
                     key={row.destination}
-                    className="rounded-[3px] border border-sand bg-ivory p-3.5"
+                    className="rounded-[2px] border border-sand bg-ivory p-3.5"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <p className="font-medium text-sm text-charcoal">
+                      <p className="font-medium text-sm text-ink">
                         {row.destination}
                       </p>
-                      <span className="font-mono text-xs font-semibold text-mediterranean">
+                      <span className="font-mono text-xs font-semibold text-petrol">
                         {row.driveTime}
                       </span>
                     </div>
                     <p className="mt-1 font-mono text-[11px] text-slate">
                       {row.distance}
                     </p>
-                    <p className="mt-1.5 text-xs text-charcoal/80 leading-relaxed">
+                    <p className="mt-1.5 text-xs text-ink/80 leading-relaxed">
                       {row.note}
                     </p>
                   </div>
@@ -740,7 +782,7 @@ export default async function DestinationDetailPage({
               <div className="mt-6 hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-sand font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                    <tr className="border-b border-sand font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
                       <th className="py-2.5 pr-4">
                         {isPl ? "Kierunek / przystanek" : "Route Destination / Stop"}
                       </th>
@@ -758,13 +800,13 @@ export default async function DestinationDetailPage({
                   <tbody className="divide-y divide-sand/70">
                     {monastirRows.map((row) => (
                       <tr key={row.destination}>
-                        <td className="py-3 pr-4 font-medium text-charcoal">
+                        <td className="py-3 pr-4 font-medium text-ink">
                           {row.destination}
                         </td>
                         <td className="py-3 pr-4 font-mono text-xs text-slate">
                           {row.distance}
                         </td>
-                        <td className="py-3 pr-4 font-mono text-xs text-mediterranean">
+                        <td className="py-3 pr-4 font-mono text-xs text-petrol">
                           {row.driveTime}
                         </td>
                         <td className="py-3 text-xs text-slate">{row.note}</td>
@@ -778,16 +820,16 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Recommended Experiences */}
+      {/* 5. Recommended Experiences */}
       {recommendedTours.length > 0 && (
         <section className="border-t border-sand py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
                   {isPl ? "Polecane trasy" : "Featured Highlights"}
                 </p>
-                <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                <h2 className="mt-1.5 type-display-section text-ink">
                   {isPl
                     ? `Popularne wycieczki z: ${dossier.name}`
                     : `Popular Excursions from ${dossier.name}`}
@@ -795,7 +837,7 @@ export default async function DestinationDetailPage({
               </div>
               <LocaleLink
                 href="/collections"
-                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-mediterranean hover:text-terracotta"
+                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-petrol hover:text-terracotta"
               >
                 {isPl
                   ? "Odkryj wyselekcjonowane kolekcje →"
@@ -803,7 +845,7 @@ export default async function DestinationDetailPage({
               </LocaleLink>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-3">
               {recommendedTours.map((tour) => (
                 <TourCard
                   key={tour.id}
@@ -816,7 +858,7 @@ export default async function DestinationDetailPage({
         </section>
       )}
 
-      {/* Nearby Attractions & Interactive Map */}
+      {/* 6. Nearby Attractions & Interactive Map */}
       <section
         id="city-map"
         className="border-t border-sand bg-linen/50 py-12 sm:py-16"
@@ -825,25 +867,22 @@ export default async function DestinationDetailPage({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                   {isPl ? `Okolice: ${dossier.name}` : `Around ${dossier.name}`}
                 </p>
-                <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                <h2 className="mt-1.5 type-display-section text-ink">
                   {messages.destinations.nearbyAttractionsTitle}
                 </h2>
               </div>
 
-              <div className="space-y-4">
+              <div className="divide-y divide-sand border-y border-sand">
                 {dossier.nearbyAttractions.map((attr) => (
-                  <div
-                    key={attr.name}
-                    className="rounded-[4px] border border-sand bg-ivory p-4"
-                  >
+                  <div key={attr.name} className="py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-serif text-lg font-medium text-charcoal">
+                      <h3 className="font-serif text-lg font-normal text-ink">
                         {attr.name}
                       </h3>
-                      <span className="font-mono text-[11px] text-mediterranean">
+                      <span className="font-mono text-[11px] text-petrol">
                         {attr.distanceLabel}
                       </span>
                     </div>
@@ -857,10 +896,10 @@ export default async function DestinationDetailPage({
 
             <div className="lg:col-span-7 space-y-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
                   {isPl ? "Interaktywna mapa" : "Interactive Map"}
                 </p>
-                <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+                <h2 className="mt-1.5 type-display-section text-ink">
                   {isPl
                     ? `${dossier.name} — strefy odbioru i atrakcje`
                     : `${dossier.name} Pickup Areas & Landmarks`}
@@ -877,14 +916,14 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Hotel Pickup Area Guide */}
+      {/* 7. Hotel Pickup Area Guide */}
       <section id="pickup-zones" className="border-t border-sand py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
               {isPl ? "Informacje o odbiorze" : "Hotel Pickup Information"}
             </p>
-            <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+            <h2 className="mt-1.5 type-display-section text-ink">
               {messages.destinations.pickupZonesTitle} — {dossier.name}
             </h2>
             <p className="mt-2 text-sm text-slate leading-relaxed">
@@ -892,20 +931,18 @@ export default async function DestinationDetailPage({
             </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {dossier.pickupZones.map((zone) => (
               <div
                 key={zone.id}
-                className="flex flex-col justify-between rounded-[4px] border border-sand bg-linen/60 p-5"
+                className="flex flex-col justify-between border-t-2 border-petrol bg-linen/50 p-5"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-mediterranean">
-                      <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      {zone.zone}
-                    </span>
-                  </div>
-                  <h3 className="mt-2 font-serif text-xl font-medium text-charcoal">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-petrol">
+                    <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    {zone.zone}
+                  </span>
+                  <h3 className="mt-2 font-serif text-xl font-normal text-ink">
                     {zone.name}
                   </h3>
                   {zone.notes && (
@@ -916,7 +953,7 @@ export default async function DestinationDetailPage({
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand pt-3 text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-charcoal">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-ink">
                     <Clock
                       className="h-3.5 w-3.5 shrink-0 text-terracotta"
                       strokeWidth={1.75}
@@ -930,15 +967,68 @@ export default async function DestinationDetailPage({
         </div>
       </section>
 
-      {/* Destination FAQs & Other Departure Cities */}
+      {/* 8. Related Collections */}
+      {relatedCollections.length > 0 && (
+        <section className="border-t border-sand bg-petrol text-ivory py-12 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-aqua">
+                  {messages.nav.collections}
+                </p>
+                <h2 className="mt-1.5 type-display-section text-ivory">
+                  {isPl
+                    ? `Kolekcje dopasowane do wyjazdów z: ${dossier.name}`
+                    : `Curated Collections for ${dossier.name} Stays`}
+                </h2>
+              </div>
+              <LocaleLink
+                href="/collections"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-aqua hover:text-ivory"
+              >
+                <span>{messages.collections.backToCollections}</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </LocaleLink>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {relatedCollections.map((col) => (
+                <LocaleLink
+                  key={col.id}
+                  href={`/collections/${col.slug}`}
+                  className="group flex flex-col justify-between rounded-[2px] border border-aqua/25 bg-petrol-deep/60 p-6 transition-colors hover:border-aqua"
+                >
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-aqua">
+                      {col.durationBadge}
+                    </span>
+                    <h3 className="mt-2 font-serif text-2xl font-normal text-ivory group-hover:text-aqua transition-colors">
+                      {col.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-ivory/78 line-clamp-2 leading-relaxed">
+                      {col.subtitle}
+                    </p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-terracotta">
+                    {messages.collections.viewCollectionCta}
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  </span>
+                </LocaleLink>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 9. Destination FAQs & Other Departure Cities */}
       <section className="border-t border-sand bg-linen/45 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                 {isPl ? "Pytania podróżnych" : "Traveller Questions"}
               </p>
-              <h2 className="mt-1 mb-6 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+              <h2 className="mt-1.5 mb-6 type-display-section text-ink">
                 {messages.destinations.faqTitle} ({dossier.name})
               </h2>
 
@@ -954,18 +1044,18 @@ export default async function DestinationDetailPage({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-[4px] border border-sand bg-ivory p-6">
-                <h3 className="font-serif text-xl font-medium text-charcoal">
+              <div className="rounded-[2px] border border-sand bg-ivory p-6">
+                <h3 className="font-serif text-2xl font-normal text-ink">
                   {isPl
                     ? "Przełącz na inne miasto wyjazdu"
                     : "Switch to Another Departure City"}
                 </h3>
-                <p className="mt-1.5 text-sm text-slate">
+                <p className="mt-1.5 text-sm text-slate leading-relaxed">
                   {isPl
                     ? "Zatrzymujesz się w innej części wybrzeża? Zobacz wycieczki i strefy odbioru z pozostałych pięciu miast w Tunezji."
                     : "Staying elsewhere on the coast? Browse tours and hotel pickup areas from our other five Tunisian departure cities."}
                 </p>
-                <ul className="mt-4 divide-y divide-sand border-y border-sand">
+                <ul className="mt-5 divide-y divide-sand border-y border-sand">
                   {otherCities.map((city) => (
                     <li key={city.slug}>
                       <LocaleLink
@@ -973,7 +1063,7 @@ export default async function DestinationDetailPage({
                         className="flex min-h-[48px] items-center justify-between py-3 text-sm transition-colors hover:text-terracotta"
                       >
                         <span>
-                          <span className="font-medium text-charcoal">
+                          <span className="font-medium text-ink">
                             {city.name}
                           </span>
                           <span className="block text-xs text-slate">

@@ -2,7 +2,7 @@ import type { DepartureHubSlug } from "@/types/domain";
 import type { SupportedCurrency } from "@/lib/currency";
 import type { ActiveLocale, SupportedLocale } from "@/config/locales";
 
-export type BrandKey = "tunaya" | "tuniway" | "zayra";
+export type BrandKey = "adaymore" | "tuniway" | "zayra";
 
 export interface BrandConfig {
   key: BrandKey;
@@ -58,9 +58,9 @@ const BRAND_COPY_BY_LOCALE: Record<
   }
 > = {
   en: {
-    tagline: "Curated Tunisia Excursions & VIP Journeys",
+    tagline: "Make more of every day.",
     workingBrandNote:
-      "Tunaya is a temporary working brand for this preview platform, designed for local Tunisia excursion operator Zohajr.",
+      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared for local Tunisia excursion operator Zohajr.",
     demoDisclaimer:
       "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
@@ -68,9 +68,9 @@ const BRAND_COPY_BY_LOCALE: Record<
     operatorRegion: "Tunisia",
   },
   pl: {
-    tagline: "Wyselekcjonowane wycieczki po Tunezji i doświadczenia VIP",
+    tagline: "Wykorzystaj każdy dzień w pełni.",
     workingBrandNote:
-      "Tunaya to robocza marka tej platformy podglądowej, przygotowanej dla lokalnego organizatora wycieczek w Tunezji — Zohajra.",
+      "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana dla lokalnego organizatora wycieczek w Tunezji — Zohajra.",
     demoDisclaimer:
       "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
@@ -98,15 +98,15 @@ const BRAND_PRESETS: Record<
     | "hasConfiguredContact"
   >
 > = {
-  tunaya: {
-    name: "Tunaya",
-    legalName: "Tunaya Mediterranean Experiences",
-    tagline: "Curated Tunisia Excursions & VIP Journeys",
+  adaymore: {
+    name: "adaymore",
+    legalName: "adaymore Mediterranean Experiences",
+    tagline: "Make more of every day.",
     workingBrandNote:
-      "Tunaya is a temporary working brand for this preview platform, designed for local Tunisia excursion operator Zohajr.",
+      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared for local Tunisia excursion operator Zohajr.",
     demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
     demoContactNotice: DEFAULT_CONTACT_NOTICE,
-    domain: "tunaya.travel",
+    domain: "adaymore.com",
     primaryHubSlug: "monastir",
     defaultLocale: "en",
     defaultCurrency: "EUR",
@@ -142,8 +142,8 @@ const BRAND_PRESETS: Record<
   },
 };
 
-export function resolveBrandConfig(key: BrandKey = "tunaya"): BrandConfig {
-  const preset = BRAND_PRESETS[key] ?? BRAND_PRESETS.tunaya;
+export function resolveBrandConfig(key: BrandKey = "adaymore"): BrandConfig {
+  const preset = BRAND_PRESETS[key] ?? BRAND_PRESETS.adaymore;
   const contacts = resolveContactChannels();
   return {
     key,
@@ -153,5 +153,5 @@ export function resolveBrandConfig(key: BrandKey = "tunaya"): BrandConfig {
 }
 
 export const brandConfig: BrandConfig = resolveBrandConfig(
-  (process.env.NEXT_PUBLIC_BRAND_KEY as BrandKey | undefined) ?? "tunaya",
+  (process.env.NEXT_PUBLIC_BRAND_KEY as BrandKey | undefined) ?? "adaymore",
 );

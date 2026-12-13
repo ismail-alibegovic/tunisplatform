@@ -1,10 +1,14 @@
 [
   {
     "slug": "monastir",
+    "countrySlug": "tunisia",
     "name": "Monastir",
     "region": "Sahel Coast · Primary departure city",
     "isPrimaryHub": true,
-    "coordinates": [35.7643, 10.8113],
+    "coordinates": [
+      35.7643,
+      10.8113
+    ],
     "description": "Our primary Sahel departure city anchored by the 8th-century Ribat, Cap Marina, and Habib Bourguiba International Airport — offering Tunisia's widest schedule of heritage, Kuriat marine, and 2-day Sahara excursions.",
     "heroImageId": "hero-monastir-ribat",
     "heroImagePath": "/images/hero/hero-monastir-ribat.webp",
@@ -27,7 +31,10 @@
         "name": "Skanes Resort Corridor",
         "zone": "Skanes & Dkhila Beachfront",
         "pickupWindow": "06:15 – 09:15 (tour dependent)",
-        "coordinates": [35.7712, 10.7618],
+        "coordinates": [
+          35.7712,
+          10.7618
+        ],
         "notes": "Main hotel lobby reception pickup along Route Touristique de Skanes (including Iberostar, Royal Thalassa, Hilton Skanes, and nearby resorts)."
       },
       {
@@ -36,7 +43,10 @@
         "name": "Monastir Cap Marina & Corniche",
         "zone": "Marina & Falaise Seafront",
         "pickupWindow": "06:30 – 09:30 (tour dependent)",
-        "coordinates": [35.7814, 10.8364],
+        "coordinates": [
+          35.7814,
+          10.8364
+        ],
         "notes": "Direct quay boarding for Kuriat Islands boats or roadside pickup opposite Cap Marina entrance and Marina hotel residences."
       },
       {
@@ -45,7 +55,10 @@
         "name": "Monastir Medina & Bab El Gharbi",
         "zone": "Historic Centre",
         "pickupWindow": "06:25 – 09:15 (tour dependent)",
-        "coordinates": [35.7749, 10.8257],
+        "coordinates": [
+          35.7749,
+          10.8257
+        ],
         "notes": "Meeting point beside Bab El Gharbi gate or Place du 3 Août for guests staying in central guesthouses and medina apartments."
       }
     ],
@@ -73,7 +86,7 @@
     ],
     "faqs": [
       {
-        "question": "Why does Monastir offer the widest selection of excursions on Tunaya?",
+        "question": "Why does Monastir offer the widest selection of excursions on adaymore?",
         "answer": "Monastir sits centrally on the Sahel coast, placing El Jem, Kairouan, Sousse, Mahdia, and Monastir Cap Marina within easy reach while keeping southern road times to Matmata and Douz shorter than from Tunis or Hammamet."
       },
       {
@@ -88,10 +101,14 @@
   },
   {
     "slug": "tunis",
+    "countrySlug": "tunisia",
     "name": "Tunis",
     "region": "Northern Capital & Carthage Coast",
     "isPrimaryHub": false,
-    "coordinates": [36.8065, 10.1815],
+    "coordinates": [
+      36.8065,
+      10.1815
+    ],
     "description": "Tunisia's capital departure city linking the UNESCO Medina of Tunis, Bardo National Museum mosaics, Carthage archaeological park, cliffside Sidi Bou Saïd, Dougga's Roman hills, and the Cap Bon coast.",
     "heroImageId": "hero-sidi-bou-said",
     "heroImagePath": "/images/hero/hero-sidi-bou-said.webp",
@@ -113,7 +130,10 @@
         "name": "Tunis City Centre & Medina Gate",
         "zone": "Avenue Habib Bourguiba / Bab El Bhar",
         "pickupWindow": "06:00 – 08:30 (tour dependent)",
-        "coordinates": [36.7992, 10.1758],
+        "coordinates": [
+          36.7992,
+          10.1758
+        ],
         "notes": "Convenient pickup outside central hotels along Avenue Habib Bourguiba, Avenue Mohamed V, or Place de la Victoire (Bab El Bhar)."
       },
       {
@@ -122,7 +142,10 @@
         "name": "La Marsa, Gammarth & Sidi Bou Saïd",
         "zone": "Northern Coastal Suburbs",
         "pickupWindow": "06:15 – 08:45 (tour dependent)",
-        "coordinates": [36.8891, 10.3264],
+        "coordinates": [
+          36.8891,
+          10.3264
+        ],
         "notes": "Direct lobby pickup at Gammarth beachfront resorts, La Marsa boutique hotels, and Sidi Bou Saïd access squares."
       },
       {
@@ -131,7 +154,10 @@
         "name": "Les Berges du Lac & La Goulette Port",
         "zone": "Lac 1–2 & Cruise Terminal",
         "pickupWindow": "06:15 – 08:45 (tour dependent)",
-        "coordinates": [36.8352, 10.2584],
+        "coordinates": [
+          36.8352,
+          10.2584
+        ],
         "notes": "Covers Lac 1/Lac 2 hotels and La Goulette maritime port gate for shore-excursion arrivals."
       }
     ],
@@ -154,8 +180,8 @@
     ],
     "faqs": [
       {
-        "question": "Can I book a private excursion from Tunis Airport or La Goulette Cruise Port?",
-        "answer": "Yes. Private Tunis, Carthage, and Sidi Bou Saïd options support pickup at La Goulette port gates and Les Berges du Lac hotels near Tunis-Carthage Airport."
+        "question": "Can I book a VIP excursion from Tunis Airport or La Goulette Cruise Port?",
+        "answer": "Yes. VIP Tunis, Carthage, and Sidi Bou Saïd options support pickup at La Goulette port gates and Les Berges du Lac hotels near Tunis-Carthage Airport."
       },
       {
         "question": "Is the Bardo National Museum always open on Tunis city tours?",
@@ -165,10 +191,14 @@
   },
   {
     "slug": "hammamet",
+    "countrySlug": "tunisia",
     "name": "Hammamet",
     "region": "Cap Bon & Gulf of Hammamet",
     "isPrimaryHub": false,
-    "coordinates": [36.4, 10.6167],
+    "coordinates": [
+      36.4,
+      10.6167
+    ],
     "description": "Sun-washed resort town linking Cap Bon's pottery and Punic ruins, northern Carthage day trips, Zaghouan's mountain springs, and Sahel coastal adventures.",
     "heroImageId": "hammamet-kasbah-medina",
     "heroImagePath": "/images/destinations/hammamet-kasbah-medina.webp",
@@ -189,7 +219,10 @@
         "name": "Yasmine Hammamet & Marina",
         "zone": "Yasmine Resort Quarter",
         "pickupWindow": "06:15 – 09:00 (tour dependent)",
-        "coordinates": [36.3698, 10.5387],
+        "coordinates": [
+          36.3698,
+          10.5387
+        ],
         "notes": "Hotel reception pickups across Yasmine Hammamet esplanade, Marina promenade, and Medina Mediterranea."
       },
       {
@@ -198,7 +231,10 @@
         "name": "Hammamet Kasbah, Centre & North Bay",
         "zone": "Old Medina & Avenue des Nations Unies",
         "pickupWindow": "06:30 – 09:15 (tour dependent)",
-        "coordinates": [36.4018, 10.6254],
+        "coordinates": [
+          36.4018,
+          10.6254
+        ],
         "notes": "Covers beachfront hotels in Hammamet North, Sultan / Radisson zone, and central medina pickup bays."
       }
     ],
@@ -232,10 +268,14 @@
   },
   {
     "slug": "mahdia",
+    "countrySlug": "tunisia",
     "name": "Mahdia",
     "region": "Southern Sahel Peninsula",
     "isPrimaryHub": false,
-    "coordinates": [35.5047, 11.0622],
+    "coordinates": [
+      35.5047,
+      11.0622
+    ],
     "description": "Fatimid maritime peninsula prized for unhurried medina alleys, Skifa El Kahla gate, traditional fishing boats, and the Sahel's closest coastal access to El Jem.",
     "heroImageId": "mahdia-skifa-el-kahla",
     "heroImagePath": "/images/destinations/mahdia-skifa-el-kahla.webp",
@@ -255,7 +295,10 @@
         "name": "Mahdia Zone Touristique & Corniche",
         "zone": "Northern Beachfront Resorts",
         "pickupWindow": "06:00 – 08:45 (tour dependent)",
-        "coordinates": [35.5342, 11.0456],
+        "coordinates": [
+          35.5342,
+          11.0456
+        ],
         "notes": "Main reception pickups along Mahdia's northern sandy bay (El Mouradi, Iberostar, Mahdia Palace, Thalassa)."
       },
       {
@@ -264,7 +307,10 @@
         "name": "Mahdia Medina & Traditional Port",
         "zone": "Skifa El Kahla & Cap Afrique",
         "pickupWindow": "06:15 – 09:00 (tour dependent)",
-        "coordinates": [35.5041, 11.0672],
+        "coordinates": [
+          35.5041,
+          11.0672
+        ],
         "notes": "Central meeting point beside Skifa El Kahla archway or the harbour quay for local boat departures."
       }
     ],
@@ -298,10 +344,14 @@
   },
   {
     "slug": "sousse",
+    "countrySlug": "tunisia",
     "name": "Sousse",
     "region": "Central Sahel Medina & Coast",
     "isPrimaryHub": false,
-    "coordinates": [35.8256, 10.6369],
+    "coordinates": [
+      35.8256,
+      10.6369
+    ],
     "description": "UNESCO-listed medina city combining an 8th-century Ribat, world-class Roman mosaics, Boujaffar seafront resorts, and daily connections across every Tunisian region.",
     "heroImageId": "sousse-ribat-medina",
     "heroImagePath": "/images/destinations/sousse-ribat-medina.webp",
@@ -321,7 +371,10 @@
         "name": "Boujaffar Beachfront & Corniche",
         "zone": "Boulevard du 14 Janvier",
         "pickupWindow": "06:15 – 09:00 (tour dependent)",
-        "coordinates": [35.8388, 10.6258],
+        "coordinates": [
+          35.8388,
+          10.6258
+        ],
         "notes": "Direct lobby pickup at beachfront hotels stretching from central Boujaffar north toward Hammam Sousse."
       },
       {
@@ -330,7 +383,10 @@
         "name": "Sousse Medina & Port Gate",
         "zone": "Place Farhat Hached / Medina Ramparts",
         "pickupWindow": "06:25 – 09:00 (tour dependent)",
-        "coordinates": [35.8277, 10.6409],
+        "coordinates": [
+          35.8277,
+          10.6409
+        ],
         "notes": "Accessible meeting point just outside the northeast medina walls for riad and city-centre guests."
       }
     ],
@@ -364,10 +420,14 @@
   },
   {
     "slug": "port-el-kantaoui",
+    "countrySlug": "tunisia",
     "name": "Port El Kantaoui",
     "region": "Sousse Marina Resort",
     "isPrimaryHub": false,
-    "coordinates": [35.8931, 10.5942],
+    "coordinates": [
+      35.8931,
+      10.5942
+    ],
     "description": "Tunisia's purpose-built Andalusian yacht harbour specializing in catamaran sails, open-sea fishing, private charters, Chott Mariem quad trails, and seamless Sahel excursions.",
     "heroImageId": "port-el-kantaoui-marina",
     "heroImagePath": "/images/destinations/port-el-kantaoui-marina.webp",
@@ -387,7 +447,10 @@
         "name": "Port El Kantaoui Marina & Golf Quarter",
         "zone": "Harbour & Central Resort Ring",
         "pickupWindow": "06:15 – 09:30 (tour dependent)",
-        "coordinates": [35.8939, 10.5944],
+        "coordinates": [
+          35.8939,
+          10.5944
+        ],
         "notes": "Lobby pickup at all Port El Kantaoui marina and golf resorts, or direct quay boarding 15 minutes before maritime departures."
       },
       {
@@ -396,7 +459,10 @@
         "name": "Tantana & Chott Mariem Coast",
         "zone": "Northern Resort Strip",
         "pickupWindow": "06:10 – 09:20 (tour dependent)",
-        "coordinates": [35.9185, 10.5762],
+        "coordinates": [
+          35.9185,
+          10.5762
+        ],
         "notes": "Hotel reception pickups north of the marina toward Chott Mariem and Hergla road."
       }
     ],

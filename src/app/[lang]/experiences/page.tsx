@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Sun } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, Sun } from "lucide-react";
 import { getCategoryEditorialMap } from "@/app/[lang]/experiences/categoryEditorial";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
@@ -61,22 +61,30 @@ export default async function ExperiencesIndexPage({
   const editorialMap = getCategoryEditorialMap(locale, editorial);
 
   return (
-    <div className="bg-ivory">
-      {/* Header */}
-      <section className="border-b border-sand bg-linen py-8 sm:py-14 lg:py-16">
+    <div className="bg-ivory text-ink">
+      {/* Deep Petrol Editorial Masthead */}
+      <section className="border-b border-aqua/20 bg-petrol py-12 text-ivory sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <Badge tone="terracotta">
-              {isPl ? "Pięć stylów podróżowania" : "Five Travel Styles"}
-            </Badge>
-            <h1 className="mt-3 font-serif text-[clamp(1.75rem,6.5vw,3rem)] font-medium leading-[1.08] text-charcoal text-balance">
+            <div className="inline-flex items-center gap-2 rounded-[2px] border border-aqua/35 bg-petrol-deep/75 px-3 py-1">
+              <Compass className="h-3.5 w-3.5 text-aqua" strokeWidth={1.6} />
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                {isPl
+                  ? "Pięć stylów podróżowania · Tunezja"
+                  : "Five Travel Styles · Tunisia"}
+              </span>
+            </div>
+
+            <h1 className="mt-4 type-display-section text-ivory">
               {messages.experiences.indexTitle}
             </h1>
-            <p className="mt-3 sm:mt-4 text-[15px] sm:text-base text-charcoal/80 leading-relaxed">
+
+            <p className="mt-3.5 text-[15px] sm:text-lg text-ivory/85 leading-relaxed">
               {messages.experiences.indexSubtitle} (
               {formatToursCount(allTours.length, locale)})
             </p>
-            <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <LocaleLink
                 href="/tours"
                 className={buttonVariants({
@@ -94,11 +102,7 @@ export default async function ExperiencesIndexPage({
               </LocaleLink>
               <LocaleLink
                 href="/collections"
-                className={buttonVariants({
-                  variant: "outline",
-                  size: "md",
-                  className: "min-h-[44px] w-full sm:w-auto",
-                })}
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-aqua/40 px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
               >
                 <span>{messages.footer.links.allCollections}</span>
               </LocaleLink>
@@ -107,9 +111,9 @@ export default async function ExperiencesIndexPage({
         </div>
       </section>
 
-      {/* 5 Category Sections */}
-      <section className="py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8 px-4 sm:px-6 lg:px-8">
+      {/* 01–05 Asymmetric Category Chapters */}
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-10 sm:space-y-14 px-4 sm:px-6 lg:px-8">
           {categories.map((category, index) => {
             const guide = editorialMap[category.slug];
             const matchingTours = allTours.filter(
@@ -121,14 +125,15 @@ export default async function ExperiencesIndexPage({
               (t) => t.category === category.slug,
             ).length;
             const imageFirst = index % 2 === 0;
+            const chapterNum = String(index + 1).padStart(2, "0");
 
             return (
               <article
                 key={category.slug}
-                className="grid grid-cols-1 overflow-hidden rounded-[4px] border border-sand bg-linen lg:grid-cols-12"
+                className="grid grid-cols-1 overflow-hidden rounded-[4px] border border-sand bg-linen/60 lg:grid-cols-12"
               >
                 <div
-                  className={`relative aspect-[16/10] lg:aspect-auto lg:col-span-5 overflow-hidden bg-charcoal ${
+                  className={`relative aspect-[16/10] lg:aspect-auto lg:min-h-[360px] lg:col-span-5 overflow-hidden bg-petrol-deep ${
                     imageFirst ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
@@ -139,48 +144,53 @@ export default async function ExperiencesIndexPage({
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
                   />
+                  <div className="absolute left-4 top-4">
+                    <span className="inline-flex items-center rounded-[2px] bg-petrol-deep/85 px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.12em] text-aqua">
+                      {chapterNum}
+                    </span>
+                  </div>
                 </div>
 
                 <div
-                  className={`flex flex-col justify-between p-4 sm:p-8 lg:col-span-7 ${
+                  className={`flex flex-col justify-between bg-ivory p-5 sm:p-8 lg:col-span-7 lg:p-10 ${
                     imageFirst ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
                   <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <Badge tone="ivory">{guide.eyebrow}</Badge>
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-3">
+                      <Badge tone="petrol">{guide.eyebrow}</Badge>
                       <span className="font-mono text-xs text-slate">
                         {isPl
-                          ? `${primaryCount} głównych · ${matchingTours.length} łącznie w kategorii`
+                          ? `${primaryCount} głównych · ${matchingTours.length} łącznie`
                           : `${primaryCount} core · ${matchingTours.length} total matching`}
                       </span>
                     </div>
 
-                    <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
+                    <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-normal text-ink text-balance">
                       {category.name}
                     </h2>
-                    <p className="mt-2.5 text-sm sm:text-base text-charcoal/85 leading-relaxed">
+                    <p className="mt-3 text-sm sm:text-base text-ink/80 leading-relaxed">
                       {guide.editorialLead}
                     </p>
 
-                    <div className="mt-4 grid grid-cols-1 gap-2 border-y border-sand py-3 text-xs sm:grid-cols-2">
+                    <div className="mt-5 grid grid-cols-1 gap-3 border-y border-sand py-4 text-xs sm:grid-cols-2">
                       <div>
-                        <span className="font-mono uppercase tracking-[0.08em] text-slate">
+                        <span className="font-mono uppercase tracking-[0.1em] text-slate">
                           {messages.experiences.pacingLabel}:{" "}
                         </span>
-                        <span className="font-medium text-charcoal">
+                        <span className="font-medium text-ink">
                           {guide.pacingNote}
                         </span>
                       </div>
                       <div>
-                        <span className="font-mono uppercase tracking-[0.08em] text-slate">
+                        <span className="font-mono uppercase tracking-[0.1em] text-slate">
                           {messages.experiences.idealForLabel}:{" "}
                         </span>
-                        <span className="font-medium text-charcoal">
+                        <span className="font-medium text-ink">
                           {guide.idealFor}
                         </span>
                       </div>
-                      <div className="sm:col-span-2 flex items-start gap-1.5 text-slate">
+                      <div className="sm:col-span-2 flex items-start gap-2 text-slate">
                         <Sun
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-terracotta"
                           strokeWidth={1.75}
@@ -194,7 +204,7 @@ export default async function ExperiencesIndexPage({
                         <li key={t.id} className="shrink-0">
                           <LocaleLink
                             href={`/tours/${t.slug}`}
-                            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 whitespace-nowrap rounded-[2px] border border-sand bg-ivory px-3 py-2 sm:px-2.5 sm:py-1 text-xs font-medium text-charcoal transition-colors hover:border-terracotta hover:text-terracotta"
+                            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 whitespace-nowrap rounded-[2px] border border-sand bg-linen/60 px-3 py-2 sm:px-2.5 sm:py-1 text-xs font-medium text-ink transition-colors hover:border-petrol hover:text-petrol"
                           >
                             <span>{t.title}</span>
                           </LocaleLink>
@@ -203,7 +213,7 @@ export default async function ExperiencesIndexPage({
                     </ul>
                   </div>
 
-                  <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 pt-2">
+                  <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-2">
                     <LocaleLink
                       href={`/experiences/${category.slug}`}
                       className={buttonVariants({
@@ -236,7 +246,7 @@ export default async function ExperiencesIndexPage({
                       <LocaleLink
                         href="/sahara"
                         className={buttonVariants({
-                          variant: "secondary",
+                          variant: "petrol",
                           size: "md",
                           className: "min-h-[44px] w-full sm:w-auto",
                         })}

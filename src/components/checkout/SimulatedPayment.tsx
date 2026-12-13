@@ -14,13 +14,16 @@ import {
   Lock,
   RefreshCw,
   ShieldCheck,
+  Tag,
 } from "lucide-react";
 import {
   clearCheckoutCustomer,
   getSavedCheckoutCustomer,
+  getSavedCheckoutTravellers,
   resolvePickupLocationsForOption,
   resolveTourAndSelection,
   saveCheckoutCustomer,
+  saveCheckoutProgress,
   type CheckoutCustomerInfo,
 } from "@/components/checkout/checkoutSession";
 import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
@@ -123,6 +126,9 @@ export function SimulatedPayment({
       childAges: checkoutDraft.childAges,
       selectedExtras,
       paymentMode: effectiveMode,
+      promoCode: checkoutDraft.promoCode,
+      tourDurationHours: resolved.departureOption.schedule.durationHours,
+      tourDurationDays: resolved.departureOption.schedule.durationDays,
       locale,
     });
   }, [resolved, checkoutDraft, selectedExtras, effectiveMode, locale]);
@@ -161,6 +167,7 @@ export function SimulatedPayment({
           whatsapp: "+48 500 120 340",
           nationality: "Polska",
           pickupHotel:
+            checkoutDraft?.hotelName?.trim() ||
             checkoutDraft?.pickupHotel.trim() ||
             "Iberostar Selection Kuriat Palace, Skanes",
           leadTravellerNotes: "",
@@ -174,6 +181,7 @@ export function SimulatedPayment({
           whatsapp: "+44 7700 900112",
           nationality: "United Kingdom",
           pickupHotel:
+            checkoutDraft?.hotelName?.trim() ||
             checkoutDraft?.pickupHotel.trim() ||
             "Iberostar Selection Kuriat Palace, Skanes",
           leadTravellerNotes: "",
@@ -192,8 +200,26 @@ export function SimulatedPayment({
       ? "pay-later"
       : (overrideMode ?? effectiveMode);
 
+    const storedTravellers =
+      checkoutDraft.travellers && checkoutDraft.travellers.length > 0
+        ? checkoutDraft.travellers
+        : getSavedCheckoutTravellers();
+
+    const travellersPayload =
+      storedTravellers.length > 0
+        ? storedTravellers
+        : [
+            {
+              firstName: customer.firstName,
+              lastName: customer.lastName,
+              type: "adult" as const,
+            },
+          ];
+
     try {
       const booking = bookingService.createBooking({
+        countrySlug:
+          checkoutDraft.countrySlug ?? resolved.tour.countrySlug ?? "tunisia",
         tour: resolved.tour,
         departureCitySlug: resolved.departureOption.citySlug,
         variantId: resolved.variant.id,
@@ -206,6 +232,7 @@ export function SimulatedPayment({
         pickupLocationId:
           checkoutDraft.pickupLocationId ?? pickupLocation?.id,
         pickupHotel: customer.pickupHotel,
+        hotelName: customer.pickupHotel,
         leadTraveller: {
           firstName: customer.firstName,
           lastName: customer.lastName,
@@ -217,13 +244,8 @@ export function SimulatedPayment({
           dietaryOrAccessibilityNotes:
             customer.leadTravellerNotes || undefined,
         },
-        travellers: [
-          {
-            firstName: customer.firstName,
-            lastName: customer.lastName,
-            type: "adult",
-          },
-        ],
+        travellers: travellersPayload,
+        promoCode: checkoutDraft.promoCode,
         paymentMode: modeToUse,
         specialRequests: customer.specialRequests || undefined,
         locale,
@@ -274,8 +296,8 @@ export function SimulatedPayment({
   if (!isHydrated) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="h-12 w-full rounded-[4px] border border-sand bg-linen/60 animate-pulse" />
-        <div className="mt-8 h-80 rounded-[4px] border border-sand bg-linen/50 animate-pulse" />
+        <div className="h-12 w-full rounded-[3px] border border-sand bg-linen/60 animate-pulse" />
+        <div className="mt-8 h-80 rounded-[3px] border border-sand bg-linen/50 animate-pulse" />
       </div>
     );
   }
@@ -310,6 +332,8 @@ export function SimulatedPayment({
     variant.priceRule.depositPercentage > 0 &&
     variant.priceRule.depositPercentage < 100;
 
+  const subtotalBeforeDiscount =
+    pricing.baseTotal !== null ? pricing.baseTotal + pricing.extrasTotal : null;
   const totalDisplayLabel = pricing.isOnRequest
     ? messages.terminology.priceOnRequest
     : formatPriceEur(pricing.total, locale);
@@ -323,26 +347,26 @@ export function SimulatedPayment({
       <dl className="space-y-2 text-xs text-slate">
         <div className="flex justify-between gap-2">
           <dt>{messages.booking.voucher.departureCity}</dt>
-          <dd className="font-medium text-charcoal text-right">
+          <dd className="font-medium text-ink text-right">
             {hubMeta?.name ?? departureOption.cityName}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt>{messages.booking.voucher.travelDate}</dt>
-          <dd className="font-mono text-charcoal text-right">
+          <dd className="font-mono text-ink text-right">
             {formatDateLocalized(checkoutDraft.date, locale)}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt>{messages.booking.voucher.departureReturn}</dt>
-          <dd className="font-mono text-charcoal text-right">
+          <dd className="font-mono text-ink text-right">
             {departureOption.schedule.departureTime} –{" "}
             {departureOption.schedule.returnTime}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt>{messages.tourDetail.duration}</dt>
-          <dd className="font-mono text-charcoal text-right">
+          <dd className="font-mono text-ink text-right">
             {formatDurationLocalized(
               departureOption.schedule.durationHours,
               departureOption.schedule.durationDays,
@@ -352,13 +376,13 @@ export function SimulatedPayment({
         </div>
         <div className="flex justify-between gap-2">
           <dt>{messages.tourDetail.groupType}</dt>
-          <dd className="text-charcoal text-right min-w-0 break-words">
+          <dd className="text-ink text-right min-w-0 break-words">
             {experienceTierLabel} · {variant.title}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt>{messages.booking.voucher.participants}</dt>
-          <dd className="text-charcoal text-right">
+          <dd className="text-ink text-right">
             {formatPartySummary(
               pricing.adults,
               pricing.children,
@@ -370,7 +394,7 @@ export function SimulatedPayment({
         {customer && (
           <div className="flex justify-between gap-2 border-t border-sand/70 pt-2">
             <dt>{messages.booking.voucher.leadGuest}</dt>
-            <dd className="font-medium text-charcoal text-right">
+            <dd className="font-medium text-ink text-right">
               {customer.firstName} {customer.lastName}
             </dd>
           </div>
@@ -378,7 +402,7 @@ export function SimulatedPayment({
         {customer && (
           <div className="flex justify-between gap-2">
             <dt>{messages.booking.voucher.hotelAddress}</dt>
-            <dd className="text-charcoal text-right min-w-0 break-words">
+            <dd className="text-ink text-right min-w-0 break-words">
               {customer.pickupHotel}
             </dd>
           </div>
@@ -386,11 +410,33 @@ export function SimulatedPayment({
       </dl>
 
       <div className="border-t border-sand pt-3 space-y-2 text-sm">
+        {!pricing.isOnRequest && pricing.discount && (
+          <>
+            <div className="flex justify-between gap-2 text-xs text-slate">
+              <span>{isPl ? "Suma częściowa" : "Subtotal"}</span>
+              <span className="font-mono text-ink shrink-0">
+                {formatPriceEur(subtotalBeforeDiscount, locale)}
+              </span>
+            </div>
+            <div
+              data-testid={withTestIds ? "payment-discount-row" : undefined}
+              className="flex justify-between gap-2 text-xs font-semibold text-olive"
+            >
+              <span className="inline-flex items-center gap-1">
+                <Tag className="h-3.5 w-3.5 shrink-0" />
+                {mc.promo.discountLabel} ({pricing.discount.code})
+              </span>
+              <span className="font-mono shrink-0">
+                −{formatPriceEur(pricing.discount.amount, locale)}
+              </span>
+            </div>
+          </>
+        )}
         <div className="flex justify-between gap-2">
           <span className="text-slate">
             {messages.booking.voucher.totalValue}
           </span>
-          <span className="font-mono font-semibold text-charcoal shrink-0">
+          <span className="font-mono font-semibold text-ink shrink-0">
             {totalDisplayLabel}
           </span>
         </div>
@@ -407,7 +453,7 @@ export function SimulatedPayment({
         </div>
         <div className="flex justify-between gap-2 text-xs text-slate">
           <span>{messages.booking.voucher.remainingBalance}</span>
-          <span className="font-mono text-charcoal shrink-0">
+          <span className="font-mono text-ink shrink-0">
             {formatPriceEur(pricing.deposit.amountRemaining, locale)}
           </span>
         </div>
@@ -416,235 +462,212 @@ export function SimulatedPayment({
   );
 
   return (
-    <div className="has-mobile-bar mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 sm:pt-10 lg:px-8 lg:pb-10">
-      {/* Header & Stepper */}
-      <div className="space-y-4 sm:space-y-5 border-b border-sand pb-5 sm:pb-6">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="min-w-0">
-            <LocaleLink
-              href="/checkout"
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
+    <div className="bg-ivory">
+      {/* Deep Petrol Editorial Header */}
+      <div className="border-b border-petrol-deep bg-petrol text-ivory">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <LocaleLink
+                href="/checkout"
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-aqua hover:text-ivory transition-colors"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                {mp.backToCheckoutBtn}
+              </LocaleLink>
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] text-ivory">
+                {mp.title}
+              </h1>
+            </div>
+            <Badge
+              tone="aqua"
+              className="bg-petrol-deep/70 text-aqua border-aqua/35"
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-              {mp.backToCheckoutBtn}
-            </LocaleLink>
-            <h1 className="font-serif text-2xl sm:text-4xl font-medium text-charcoal">
-              {mp.title}
-            </h1>
-          </div>
-          <Badge tone="mediterranean">
-            {isPl
-              ? "Krok 4 · Symulacja testowa"
-              : "Step 4 · Sandbox Simulation"}
-          </Badge>
-        </div>
-
-        <CheckoutStepper currentStep={4} maxReachableStep={3} />
-      </div>
-
-      {/* Compact Demo Payment Simulation Notice */}
-      <div
-        role="region"
-        aria-label={mp.title}
-        data-testid="demo-payment-notice"
-        className="mt-4 sm:mt-6 rounded-[4px] border border-mediterranean/45 bg-mediterranean/10 p-3.5 sm:p-4"
-      >
-        <div className="flex items-start gap-2.5 sm:gap-3">
-          <ShieldCheck
-            className="h-5 w-5 text-mediterranean shrink-0 mt-0.5"
-            strokeWidth={1.75}
-          />
-          <div className="space-y-0.5 min-w-0">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-mediterranean">
               {isPl
-                ? "Wyłącznie symulacja podglądowa · Brak opłat"
-                : "Demo Simulation Only · No Real Charges"}
-            </p>
-            <p className="text-xs sm:text-sm text-charcoal leading-relaxed">
-              {mp.demoNotice}
-            </p>
+                ? "Krok 06 · Symulacja testowa"
+                : "Step 06 · Sandbox Simulation"}
+            </Badge>
           </div>
         </div>
       </div>
 
-      {/* Collapsible Reservation Summary (Mobile & Tablet < lg) */}
-      <div className="mt-4 lg:hidden rounded-[4px] border border-sand bg-linen">
-        <button
-          type="button"
-          data-testid="mobile-payment-summary-toggle"
-          aria-expanded={mobileSummaryOpen}
-          aria-controls="mobile-payment-summary-panel"
-          onClick={() => setMobileSummaryOpen((open) => !open)}
-          className="flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
-        >
-          <span className="flex items-center gap-2 min-w-0">
-            <span className="text-sm font-semibold text-charcoal">
-              {mobileSummaryOpen
-                ? isPl
-                  ? "Ukryj podsumowanie"
-                  : "Hide summary"
-                : isPl
-                  ? "Pokaż podsumowanie"
-                  : "Show summary"}
-            </span>
-            <span className="text-slate" aria-hidden="true">
-              ·
-            </span>
-            <span className="font-mono text-sm font-semibold text-terracotta-hover truncate">
-              {dueNowDisplayLabel} {isPl ? "teraz" : "due now"}
-            </span>
-          </span>
-          {mobileSummaryOpen ? (
-            <ChevronUp
-              className="h-4 w-4 text-slate shrink-0"
-              strokeWidth={1.75}
-            />
-          ) : (
-            <ChevronDown
-              className="h-4 w-4 text-slate shrink-0"
-              strokeWidth={1.75}
-            />
-          )}
-        </button>
+      {/* 7-Step Progress Strip */}
+      <div className="border-b border-sand bg-linen/55">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+          <CheckoutStepper
+            currentStep={6}
+            maxReachableStep={5}
+            onStepSelect={(target) => {
+              if (checkoutDraft) {
+                saveCheckoutProgress({
+                  step: target,
+                  maxReachableStep: 5,
+                  tourSlug: checkoutDraft.tourSlug,
+                });
+              }
+              router.push(`/${locale}/checkout`);
+            }}
+          />
+        </div>
+      </div>
 
-        {mobileSummaryOpen && (
-          <div
-            id="mobile-payment-summary-panel"
-            className="border-t border-sand px-4 py-4 space-y-4"
-          >
-            <div className="border-b border-sand/70 pb-2.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                {mc.summaryTitle}
+      <div className="has-mobile-bar mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 sm:pt-8 lg:px-8 lg:pb-12">
+        {/* Demo Payment Simulation Notice */}
+        <div
+          role="region"
+          aria-label={mp.title}
+          data-testid="demo-payment-notice"
+          className="rounded-[3px] border border-petrol/30 bg-petrol/8 p-4 sm:p-5"
+        >
+          <div className="flex items-start gap-3">
+            <ShieldCheck
+              className="h-5 w-5 text-petrol shrink-0 mt-0.5"
+              strokeWidth={1.75}
+            />
+            <div className="space-y-0.5 min-w-0">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-petrol">
+                {isPl
+                  ? "Wyłącznie symulacja podglądowa · Brak opłat"
+                  : "Demo Simulation Only · No Real Charges"}
               </p>
-              <p className="mt-0.5 font-serif text-lg font-medium text-charcoal">
-                {tour.title}
+              <p className="text-xs sm:text-sm text-ink leading-relaxed">
+                {mp.demoNotice}
               </p>
             </div>
-            {renderSummaryBody(false)}
-          </div>
-        )}
-      </div>
-
-      {/* Missing Customer Info Warning */}
-      {!customer && (
-        <div className="mt-5 rounded-[4px] border border-terracotta/50 bg-terracotta/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-sm font-semibold text-charcoal">
-              {isPl
-                ? "Brak zapisanych danych uczestnika w tej sesji"
-                : "Lead traveller details not found in current session"}
-            </p>
-            <p className="text-xs text-slate">
-              {isPl
-                ? "Wypełnij Krok 2 na stronie rezerwacji lub użyj przykładowych danych gościa, aby przetestować symulację."
-                : "Complete Step 2 on the Checkout page, or populate a demo guest record for quick simulation."}
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 shrink-0">
-            <LocaleLink
-              href="/checkout"
-              className={buttonVariants({
-                variant: "outline",
-                size: "sm",
-                className: "min-h-[44px] sm:min-h-[36px] w-full sm:w-auto",
-              })}
-            >
-              {mp.backToCheckoutBtn}
-            </LocaleLink>
-            <Button
-              variant="primary"
-              size="sm"
-              data-testid="load-demo-guest-payment"
-              onClick={handleLoadFallbackGuest}
-              className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto whitespace-normal text-center"
-            >
-              {isPl
-                ? "Użyj danych przykładowych"
-                : "Use Demo Guest & Continue"}
-            </Button>
           </div>
         </div>
-      )}
 
-      <div className="mt-6 lg:mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Left: Simulation Panel */}
-        <div className="lg:col-span-8 space-y-6 min-w-0">
-          {/* Mode Selector */}
-          {!pricing.isOnRequest && (
-            <div className="rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-6 space-y-3.5">
-              <h2 className="font-serif text-xl font-medium text-charcoal">
-                {messages.booking.voucher.paymentMode}
-              </h2>
-              <div
-                role="radiogroup"
-                aria-label={messages.booking.voucher.paymentMode}
-                className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3"
+        {/* Collapsible Reservation Summary (Mobile & Tablet < lg) */}
+        <div className="mt-4 lg:hidden rounded-[3px] border border-sand bg-linen">
+          <button
+            type="button"
+            data-testid="mobile-payment-summary-toggle"
+            aria-expanded={mobileSummaryOpen}
+            aria-controls="mobile-payment-summary-panel"
+            onClick={() => setMobileSummaryOpen((open) => !open)}
+            className="flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <span className="text-sm font-semibold text-ink">
+                {mobileSummaryOpen
+                  ? isPl
+                    ? "Ukryj podsumowanie"
+                    : "Hide summary"
+                  : isPl
+                    ? "Pokaż podsumowanie"
+                    : "Show summary"}
+              </span>
+              <span className="text-slate" aria-hidden="true">
+                ·
+              </span>
+              <span className="font-mono text-sm font-semibold text-terracotta-hover truncate">
+                {dueNowDisplayLabel} {isPl ? "teraz" : "due now"}
+              </span>
+            </span>
+            {mobileSummaryOpen ? (
+              <ChevronUp
+                className="h-4 w-4 text-slate shrink-0"
+                strokeWidth={1.75}
+              />
+            ) : (
+              <ChevronDown
+                className="h-4 w-4 text-slate shrink-0"
+                strokeWidth={1.75}
+              />
+            )}
+          </button>
+
+          {mobileSummaryOpen && (
+            <div
+              id="mobile-payment-summary-panel"
+              className="border-t border-sand px-4 py-4 space-y-4"
+            >
+              <div className="border-b border-sand/70 pb-2.5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-petrol">
+                  {mc.summaryTitle}
+                </p>
+                <p className="mt-0.5 font-serif text-lg text-ink">
+                  {tour.title}
+                </p>
+              </div>
+              {renderSummaryBody(false)}
+            </div>
+          )}
+        </div>
+
+        {/* Missing Customer Info Warning */}
+        {!customer && (
+          <div className="mt-5 rounded-[3px] border border-terracotta/50 bg-terracotta/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-ink">
+                {isPl
+                  ? "Brak zapisanych danych uczestnika w tej sesji"
+                  : "Lead traveller details not found in current session"}
+              </p>
+              <p className="text-xs text-slate">
+                {isPl
+                  ? "Wróć do formularza rezerwacji lub użyj przykładowych danych gościa, aby przetestować symulację."
+                  : "Return to Checkout to enter guest details, or populate a demo guest record for quick simulation."}
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 shrink-0">
+              <LocaleLink
+                href="/checkout"
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "sm",
+                  className: "min-h-[44px] sm:min-h-[36px] w-full sm:w-auto",
+                })}
               >
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={effectiveMode === "full"}
-                  onClick={() => handleModeChange("full")}
-                  className={cn(
-                    "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
-                    effectiveMode === "full"
-                      ? "border-terracotta bg-ivory ring-1 ring-terracotta/30"
-                      : "border-sand bg-ivory/60 hover:bg-ivory",
-                  )}
-                >
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-charcoal">
-                      {messages.booking.paymentModes.full}
-                    </p>
-                    <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
-                      {formatPriceEur(pricing.total, locale)}{" "}
-                      {isPl ? "teraz" : "now"}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                      effectiveMode === "full"
-                        ? "border-terracotta bg-terracotta text-ivory"
-                        : "border-sand bg-ivory",
-                    )}
-                  >
-                    {effectiveMode === "full" && (
-                      <Check className="h-3 w-3" strokeWidth={2.5} />
-                    )}
-                  </span>
-                </button>
+                {mp.backToCheckoutBtn}
+              </LocaleLink>
+              <Button
+                variant="primary"
+                size="sm"
+                data-testid="load-demo-guest-payment"
+                onClick={handleLoadFallbackGuest}
+                className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto whitespace-normal text-center"
+              >
+                {isPl
+                  ? "Użyj danych przykładowych"
+                  : "Use Demo Guest & Continue"}
+              </Button>
+            </div>
+          </div>
+        )}
 
-                {depositEligible && (
+        <div className="mt-6 lg:mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left: Simulation Panel */}
+          <div className="lg:col-span-8 space-y-6 min-w-0">
+            {/* Mode Selector */}
+            {!pricing.isOnRequest && (
+              <div className="rounded-[3px] border border-sand bg-linen/45 p-5 sm:p-6 space-y-4">
+                <h2 className="font-serif text-2xl text-ink">
+                  {messages.booking.voucher.paymentMode}
+                </h2>
+                <div
+                  role="radiogroup"
+                  aria-label={messages.booking.voucher.paymentMode}
+                  className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3"
+                >
                   <button
                     type="button"
                     role="radio"
-                    aria-checked={effectiveMode === "deposit"}
-                    onClick={() => handleModeChange("deposit")}
+                    aria-checked={effectiveMode === "full"}
+                    onClick={() => handleModeChange("full")}
                     className={cn(
                       "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
-                      effectiveMode === "deposit"
-                        ? "border-terracotta bg-ivory ring-1 ring-terracotta/30"
-                        : "border-sand bg-ivory/60 hover:bg-ivory",
+                      effectiveMode === "full"
+                        ? "border-petrol bg-ivory ring-1 ring-petrol/20"
+                        : "border-sand bg-ivory/65 hover:bg-ivory",
                     )}
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-charcoal">
-                        {messages.booking.paymentModes.deposit} (
-                        {variant.priceRule.depositPercentage}%)
+                      <p className="text-sm font-semibold text-ink">
+                        {messages.booking.paymentModes.full}
                       </p>
                       <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
-                        {formatPriceEur(
-                          pricing.total !== null
-                            ? Math.round(
-                                pricing.total *
-                                  (variant.priceRule.depositPercentage / 100) *
-                                  100,
-                              ) / 100
-                            : null,
-                          locale,
-                        )}{" "}
+                        {formatPriceEur(pricing.total, locale)}{" "}
                         {isPl ? "teraz" : "now"}
                       </p>
                     </div>
@@ -652,307 +675,358 @@ export function SimulatedPayment({
                       aria-hidden="true"
                       className={cn(
                         "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                        effectiveMode === "deposit"
-                          ? "border-terracotta bg-terracotta text-ivory"
+                        effectiveMode === "full"
+                          ? "border-petrol bg-petrol text-ivory"
                           : "border-sand bg-ivory",
                       )}
                     >
-                      {effectiveMode === "deposit" && (
+                      {effectiveMode === "full" && (
                         <Check className="h-3 w-3" strokeWidth={2.5} />
                       )}
                     </span>
                   </button>
-                )}
 
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={effectiveMode === "pay-later"}
-                  onClick={() => handleModeChange("pay-later")}
-                  className={cn(
-                    "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
-                    effectiveMode === "pay-later"
-                      ? "border-terracotta bg-ivory ring-1 ring-terracotta/30"
-                      : "border-sand bg-ivory/60 hover:bg-ivory",
+                  {depositEligible && (
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={effectiveMode === "deposit"}
+                      onClick={() => handleModeChange("deposit")}
+                      className={cn(
+                        "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
+                        effectiveMode === "deposit"
+                          ? "border-petrol bg-ivory ring-1 ring-petrol/20"
+                          : "border-sand bg-ivory/65 hover:bg-ivory",
+                      )}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-ink">
+                          {messages.booking.paymentModes.deposit} (
+                          {variant.priceRule.depositPercentage}%)
+                        </p>
+                        <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
+                          {formatPriceEur(
+                            pricing.total !== null
+                              ? Math.round(
+                                  pricing.total *
+                                    (variant.priceRule.depositPercentage /
+                                      100) *
+                                    100,
+                                ) / 100
+                              : null,
+                            locale,
+                          )}{" "}
+                          {isPl ? "teraz" : "now"}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                          effectiveMode === "deposit"
+                            ? "border-petrol bg-petrol text-ivory"
+                            : "border-sand bg-ivory",
+                        )}
+                      >
+                        {effectiveMode === "deposit" && (
+                          <Check className="h-3 w-3" strokeWidth={2.5} />
+                        )}
+                      </span>
+                    </button>
                   )}
-                >
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-charcoal">
-                      {messages.booking.paymentModes.payLater}
-                    </p>
-                    <p className="mt-0.5 font-mono text-xs text-olive font-semibold">
-                      {formatPriceEur(0, locale)} {isPl ? "teraz" : "due now"}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
+
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={effectiveMode === "pay-later"}
+                    onClick={() => handleModeChange("pay-later")}
                     className={cn(
-                      "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                      "flex min-h-[60px] items-center justify-between gap-3 sm:flex-col sm:items-start sm:justify-between rounded-[3px] border p-3.5 text-left transition-colors cursor-pointer",
                       effectiveMode === "pay-later"
-                        ? "border-terracotta bg-terracotta text-ivory"
-                        : "border-sand bg-ivory",
+                        ? "border-petrol bg-ivory ring-1 ring-petrol/20"
+                        : "border-sand bg-ivory/65 hover:bg-ivory",
                     )}
                   >
-                    {effectiveMode === "pay-later" && (
-                      <Check className="h-3 w-3" strokeWidth={2.5} />
-                    )}
-                  </span>
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Declined State */}
-          {paymentStatus === "declined" && (
-            <div
-              ref={declinedBannerRef}
-              role="alert"
-              data-testid="payment-declined-banner"
-              className="rounded-[4px] border border-terracotta bg-terracotta/10 p-4 sm:p-6 space-y-4"
-            >
-              <div className="flex items-start gap-3">
-                <AlertTriangle
-                  className="h-5 w-5 text-terracotta-hover shrink-0 mt-0.5"
-                  strokeWidth={1.75}
-                />
-                <div className="space-y-1.5 min-w-0">
-                  <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal">
-                    {isPl
-                      ? "Symulacja odrzucenia płatności kartą"
-                      : "Simulated Card Payment Declined"}
-                  </h2>
-                  <p className="text-sm text-charcoal/90 leading-relaxed">
-                    {mp.failedNotice}
-                  </p>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink">
+                        {messages.booking.paymentModes.payLater}
+                      </p>
+                      <p className="mt-0.5 font-mono text-xs text-olive font-semibold">
+                        {formatPriceEur(0, locale)} {isPl ? "teraz" : "due now"}
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                        effectiveMode === "pay-later"
+                          ? "border-petrol bg-petrol text-ivory"
+                          : "border-sand bg-ivory",
+                      )}
+                    >
+                      {effectiveMode === "pay-later" && (
+                        <Check className="h-3 w-3" strokeWidth={2.5} />
+                      )}
+                    </span>
+                  </button>
                 </div>
               </div>
+            )}
 
-              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-                <Button
-                  variant="primary"
-                  size="md"
-                  data-testid="retry-payment-btn"
-                  onClick={handleRetryPayment}
-                  className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                >
-                  <RefreshCw className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  {mp.retryBtn}
-                </Button>
-                <Button
-                  variant="mediterranean"
-                  size="md"
-                  data-testid="switch-pay-later-btn"
-                  onClick={handleSwitchToPayLater}
-                  className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                >
-                  {isPl
-                    ? "Przełącz na płatność później"
-                    : "Switch to Pay Later / Request Confirmation"}
-                </Button>
-              </div>
-            </div>
-          )}
-
-          {/* Card Display vs Pay Later Panel */}
-          {effectiveMode !== "pay-later" && !pricing.isOnRequest ? (
-            <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5 sm:space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand pb-4">
-                <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-                  <CreditCard
-                    className="h-5 w-5 text-mediterranean shrink-0 mt-0.5 sm:mt-0"
+            {/* Declined State */}
+            {paymentStatus === "declined" && (
+              <div
+                ref={declinedBannerRef}
+                role="alert"
+                data-testid="payment-declined-banner"
+                className="rounded-[3px] border border-terracotta bg-terracotta/10 p-5 sm:p-6 space-y-4"
+              >
+                <div className="flex items-start gap-3">
+                  <AlertTriangle
+                    className="h-5 w-5 text-terracotta-hover shrink-0 mt-0.5"
                     strokeWidth={1.75}
                   />
-                  <div className="min-w-0">
-                    <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal">
+                  <div className="space-y-1.5 min-w-0">
+                    <h2 className="font-serif text-xl text-ink">
                       {isPl
-                        ? "Karta płatnicza (wizualizacja testowa)"
-                        : "Credit / Debit Card (Demo Visual)"}
+                        ? "Symulacja odrzucenia płatności kartą"
+                        : "Simulated Card Payment Declined"}
                     </h2>
-                    <p className="text-xs text-slate">{mp.cardHint}</p>
+                    <p className="text-sm text-ink/90 leading-relaxed">
+                      {mp.failedNotice}
+                    </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-olive shrink-0">
-                  <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                  {isPl
-                    ? "Podgląd tylko do odczytu"
-                    : "Read-Only Test Display"}
-                </span>
-              </div>
 
-              {/* Visual Safe Pre-filled Card Display */}
-              <div
-                aria-label={mp.cardNumberLabel}
-                className="rounded-[4px] border border-sand bg-charcoal p-4 sm:p-6 text-ivory space-y-4 sm:space-y-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-sand">
-                    {brandConfig.name}{" "}
-                    {isPl
-                      ? "Karta testowa podglądu"
-                      : "Sandbox Test Instrument"}
-                  </span>
-                  <Badge
-                    tone="sand"
-                    className="bg-ivory/15 text-ivory border-sand/40"
-                  >
-                    TEST VISA · 4242
-                  </Badge>
-                </div>
-
-                <div className="font-mono text-base sm:text-2xl tracking-[0.12em] sm:tracking-[0.16em] text-ivory whitespace-nowrap">
-                  •••• &nbsp;•••• &nbsp;•••• &nbsp;4242
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 border-t border-sand/25 pt-3.5 sm:pt-4 text-xs">
-                  <div className="col-span-2 sm:col-span-1 min-w-0">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-sand/80">
-                      {mp.cardHolderLabel}
-                    </span>
-                    <span className="mt-0.5 block font-mono text-sm text-ivory truncate">
-                      {customer
-                        ? `${customer.firstName} ${customer.lastName}`.toUpperCase()
-                        : isPl
-                          ? "PODRÓŻNY TESTOWY"
-                          : "DEMO TRAVELLER"}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-sand/80">
-                      {mp.expiryLabel}
-                    </span>
-                    <span className="mt-0.5 block font-mono text-sm text-ivory">
-                      12/28
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-sand/80">
-                      {mp.cvcLabel}
-                    </span>
-                    <span className="mt-0.5 block font-mono text-sm text-ivory">
-                      123
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {errorMessage && (
-                <p
-                  role="alert"
-                  className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-terracotta-hover"
-                >
-                  <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  {errorMessage}
-                </p>
-              )}
-
-              {/* Explicit Simulation Actions */}
-              <div className="space-y-3 border-t border-sand pt-4 sm:pt-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                  {isPl
-                    ? "Wybierz wynik symulacji do przetestowania"
-                    : "Choose a Demo Outcome to Test"}
-                </p>
-                <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                   <Button
                     variant="primary"
-                    size="lg"
-                    data-testid="simulate-payment-success"
-                    disabled={!customer || isProcessing}
-                    onClick={() => handleCompleteBooking()}
-                    className="flex-1 min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
+                    size="md"
+                    data-testid="retry-payment-btn"
+                    onClick={handleRetryPayment}
+                    className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    <CheckCircle2
-                      className="h-4 w-4 shrink-0"
-                      strokeWidth={1.75}
-                    />
-                    {isProcessing
-                      ? mp.processing
-                      : `${mp.simulateSuccessBtn} (${formatPriceEur(
-                          pricing.deposit.amountDueNow,
-                          locale,
-                        )})`}
+                    <RefreshCw className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    {mp.retryBtn}
                   </Button>
-
                   <Button
-                    variant="outline"
-                    size="lg"
-                    data-testid="simulate-payment-decline"
-                    disabled={!customer || isProcessing}
-                    onClick={handleSimulateDecline}
-                    className="min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
+                    variant="petrol"
+                    size="md"
+                    data-testid="switch-pay-later-btn"
+                    onClick={handleSwitchToPayLater}
+                    className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    {mp.simulateFailureBtn}
+                    {isPl
+                      ? "Przełącz na płatność później"
+                      : "Switch to Pay Later / Request Confirmation"}
                   </Button>
                 </div>
               </div>
-            </div>
-          ) : (
-            <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5">
-              <div className="border-b border-sand pb-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                  {messages.booking.paymentModes.payLater}
-                </span>
-                <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                  {isPl
-                    ? "Rezerwacja z płatnością później (podgląd)"
-                    : "Demo Pay-Later Reservation"}
-                </h2>
-                <p className="mt-1 text-xs sm:text-sm text-slate leading-relaxed">
-                  {isPl
-                    ? "Nie wymaga symulacji karty. Rezerwacja zostanie zapisana wyłącznie lokalnie w tej przeglądarce — bez płatności i bez wysyłki do organizatora."
-                    : "No card simulation required. Your demo reservation will be saved locally in this browser — no payment is charged and no seat, email, or message is sent to the operator."}
-                </p>
-              </div>
+            )}
 
-              {errorMessage && (
-                <p
-                  role="alert"
-                  className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-terracotta-hover"
+            {/* Card Display vs Pay Later Panel */}
+            {effectiveMode !== "pay-later" && !pricing.isOnRequest ? (
+              <div className="rounded-[3px] border border-sand bg-ivory p-5 sm:p-7 space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand pb-4">
+                  <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+                    <CreditCard
+                      className="h-5 w-5 text-petrol shrink-0 mt-0.5 sm:mt-0"
+                      strokeWidth={1.75}
+                    />
+                    <div className="min-w-0">
+                      <h2 className="font-serif text-xl sm:text-2xl text-ink">
+                        {isPl
+                          ? "Karta płatnicza (wizualizacja testowa)"
+                          : "Credit / Debit Card (Demo Visual)"}
+                      </h2>
+                      <p className="text-xs text-slate">{mp.cardHint}</p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-olive shrink-0">
+                    <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                    {isPl
+                      ? "Podgląd tylko do odczytu"
+                      : "Read-Only Test Display"}
+                  </span>
+                </div>
+
+                {/* Deep Petrol Editorial Test Card Visual */}
+                <div
+                  aria-label={mp.cardNumberLabel}
+                  className="rounded-[4px] border border-petrol-deep bg-gradient-to-br from-petrol to-petrol-deep p-5 sm:p-7 text-ivory space-y-5"
                 >
-                  <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  {errorMessage}
-                </p>
-              )}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-aqua">
+                      {brandConfig.name} ·{" "}
+                      {isPl
+                        ? "Karta testowa podglądu"
+                        : "Sandbox Test Instrument"}
+                    </span>
+                    <Badge
+                      tone="aqua"
+                      className="bg-ivory/10 text-ivory border-aqua/40"
+                    >
+                      TEST VISA · 4242
+                    </Badge>
+                  </div>
 
-              <Button
-                variant="primary"
-                size="lg"
-                data-testid="confirm-pay-later-btn"
-                disabled={!customer || isProcessing}
-                onClick={() => handleCompleteBooking("pay-later")}
-                className="min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
-              >
-                <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                {isProcessing
-                  ? mp.processing
-                  : isPl
-                    ? "Zapisz rezerwację z płatnością później"
-                    : "Save Demo Pay-Later Reservation"}
-              </Button>
-            </div>
-          )}
-        </div>
+                  <div className="font-mono text-lg sm:text-2xl tracking-[0.14em] sm:tracking-[0.18em] text-ivory whitespace-nowrap">
+                    •••• &nbsp;•••• &nbsp;•••• &nbsp;4242
+                  </div>
 
-        {/* Right: Reservation & Payment Summary (Desktop lg+) */}
-        <aside className="hidden lg:block lg:col-span-4">
-          <div className="lg:sticky lg:top-24 rounded-[4px] border border-sand bg-linen p-5 sm:p-6 space-y-4">
-            <div className="border-b border-sand pb-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                {mc.summaryTitle}
-              </p>
-              <h2 className="mt-1 font-serif text-xl font-medium text-charcoal">
-                {tour.title}
-              </h2>
-            </div>
-            {renderSummaryBody(true)}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 border-t border-aqua/20 pt-4 text-xs">
+                    <div className="col-span-2 sm:col-span-1 min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-aqua/80">
+                        {mp.cardHolderLabel}
+                      </span>
+                      <span className="mt-0.5 block font-mono text-sm text-ivory truncate">
+                        {customer
+                          ? `${customer.firstName} ${customer.lastName}`.toUpperCase()
+                          : isPl
+                            ? "PODRÓŻNY TESTOWY"
+                            : "DEMO TRAVELLER"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-aqua/80">
+                        {mp.expiryLabel}
+                      </span>
+                      <span className="mt-0.5 block font-mono text-sm text-ivory">
+                        12/28
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-aqua/80">
+                        {mp.cvcLabel}
+                      </span>
+                      <span className="mt-0.5 block font-mono text-sm text-ivory">
+                        123
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {errorMessage && (
+                  <p
+                    role="alert"
+                    className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-terracotta-hover"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    {errorMessage}
+                  </p>
+                )}
+
+                {/* Explicit Simulation Actions */}
+                <div className="space-y-3 border-t border-sand pt-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                    {isPl
+                      ? "Wybierz wynik symulacji do przetestowania"
+                      : "Choose a Demo Outcome to Test"}
+                  </p>
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      data-testid="simulate-payment-success"
+                      disabled={!customer || isProcessing}
+                      onClick={() => handleCompleteBooking()}
+                      className="flex-1 min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
+                    >
+                      <CheckCircle2
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={1.75}
+                      />
+                      {isProcessing
+                        ? mp.processing
+                        : `${mp.simulateSuccessBtn} (${formatPriceEur(
+                            pricing.deposit.amountDueNow,
+                            locale,
+                          )})`}
+                    </Button>
+
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      data-testid="simulate-payment-decline"
+                      disabled={!customer || isProcessing}
+                      onClick={handleSimulateDecline}
+                      className="min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
+                    >
+                      {mp.simulateFailureBtn}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-[3px] border border-sand bg-ivory p-5 sm:p-7 space-y-5">
+                <div className="border-b border-sand pb-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-petrol">
+                    {messages.booking.paymentModes.payLater}
+                  </span>
+                  <h2 className="mt-1 font-serif text-2xl text-ink">
+                    {isPl
+                      ? "Rezerwacja z płatnością później (podgląd)"
+                      : "Demo Pay-Later Reservation"}
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm text-slate leading-relaxed">
+                    {isPl
+                      ? "Nie wymaga symulacji karty. Rezerwacja zostanie zapisana wyłącznie lokalnie w tej przeglądarce — bez płatności i bez wysyłki do organizatora."
+                      : "No card simulation required. Your demo reservation will be saved locally in this browser — no payment is charged and no seat, email, or message is sent to the operator."}
+                  </p>
+                </div>
+
+                {errorMessage && (
+                  <p
+                    role="alert"
+                    className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-terracotta-hover"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    {errorMessage}
+                  </p>
+                )}
+
+                <Button
+                  variant="primary"
+                  size="lg"
+                  data-testid="confirm-pay-later-btn"
+                  disabled={!customer || isProcessing}
+                  onClick={() => handleCompleteBooking("pay-later")}
+                  className="min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
+                >
+                  <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                  {isProcessing
+                    ? mp.processing
+                    : isPl
+                      ? "Zapisz rezerwację z płatnością później"
+                      : "Save Demo Pay-Later Reservation"}
+                </Button>
+              </div>
+            )}
           </div>
-        </aside>
+
+          {/* Right: Reservation & Payment Summary (Desktop lg+) */}
+          <aside className="hidden lg:block lg:col-span-4">
+            <div className="lg:sticky lg:top-24 rounded-[3px] border border-sand bg-linen/70 overflow-hidden">
+              <div className="bg-petrol px-5 py-4 text-ivory">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                  {mc.summaryTitle}
+                </p>
+                <h2 className="mt-1 font-serif text-xl text-ivory">
+                  {tour.title}
+                </h2>
+              </div>
+              <div className="p-5 sm:p-6 space-y-4">
+                {renderSummaryBody(true)}
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
 
       {/* Mobile Sticky Bottom Action Bar */}
       <div
         data-testid="mobile-payment-bar"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-ivory/95 backdrop-blur-sm px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden shadow-[0_-4px_16px_rgba(36,39,35,0.06)]"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-ivory/95 backdrop-blur-sm px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden shadow-[0_-4px_16px_rgba(32,37,33,0.06)]"
       >
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
           <div className="min-w-0">
@@ -961,7 +1035,7 @@ export function SimulatedPayment({
                 ? messages.booking.paymentStatuses.payOnArrival
                 : messages.booking.voucher.simulatedAmount}
             </p>
-            <p className="font-serif text-lg font-semibold text-charcoal leading-tight truncate">
+            <p className="font-serif text-lg font-semibold text-ink leading-tight truncate">
               {dueNowDisplayLabel}
             </p>
           </div>

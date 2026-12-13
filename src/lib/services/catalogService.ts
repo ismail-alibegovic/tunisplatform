@@ -1,10 +1,18 @@
 import {
+  getActiveCountries,
+  getAllCountries,
+  getCountryBySlug,
+  getRegionsForCountry,
+} from "@/config/countries";
+import type { DepartureHubMeta } from "@/config/navigation";
+import {
   isDateAvailableForTour,
   isTourAvailableInSeason,
 } from "@/lib/availability";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import type {
   Collection,
+  CountryDefinition,
   DepartureCity,
   DepartureHubSlug,
   ExperienceCategorySlug,
@@ -13,6 +21,8 @@ import type {
   Tour,
   TourType,
 } from "@/types/domain";
+
+export { getActiveCountries, getAllCountries, getCountryBySlug, getRegionsForCountry };
 
 export type TourSortOption =
   | "featured"
@@ -23,6 +33,7 @@ export type TourSortOption =
 
 export interface TourFilterCriteria {
   query?: string;
+  countrySlug?: string;
   departureCity?: DepartureHubSlug | "all";
   category?: ExperienceCategorySlug | "all";
   season?: SeasonFilter;
@@ -35,6 +46,7 @@ export interface TourFilterCriteria {
 }
 
 export interface CatalogDataset {
+  countries?: CountryDefinition[];
   tours: Tour[];
   collections: Collection[];
   departureCities: DepartureCity[];
@@ -42,6 +54,9 @@ export interface CatalogDataset {
 }
 
 export interface CatalogService {
+  getActiveCountries(): CountryDefinition[];
+  getCountryBySlug(slug: string): CountryDefinition | undefined;
+  getRegionsForCountry(countrySlug: string): DepartureHubMeta[];
   getAllTours(): Tour[];
   getFeaturedTours(limit?: number): Tour[];
   getTourBySlug(slug: string): Tour | undefined;
@@ -79,6 +94,13 @@ export function filterAndSortTours(
       : undefined;
 
   const filtered = tours.filter((tour) => {
+    if (
+      criteria.countrySlug &&
+      (tour.countrySlug ?? "tunisia") !== criteria.countrySlug
+    ) {
+      return false;
+    }
+
     if (cityFilter && !tour.departureCitySlugs.includes(cityFilter)) {
       return false;
     }
@@ -186,6 +208,18 @@ export function filterAndSortTours(
 
 export function createCatalogService(dataset: CatalogDataset): CatalogService {
   return {
+    getActiveCountries: () =>
+      (dataset.countries ?? getAllCountries()).filter(
+        (c) => c.status === "active",
+      ),
+
+    getCountryBySlug: (slug) =>
+      (dataset.countries ?? getAllCountries()).find(
+        (c) => c.slug === slug.trim().toLowerCase(),
+      ),
+
+    getRegionsForCountry: (countrySlug) => getRegionsForCountry(countrySlug),
+
     getAllTours: () => dataset.tours,
 
     getFeaturedTours: (limit = 6) =>

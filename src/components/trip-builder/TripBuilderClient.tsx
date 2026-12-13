@@ -30,6 +30,11 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Modal } from "@/components/ui/Modal";
 import type { ActiveLocale } from "@/config/locales";
 import {
+  DEFAULT_COUNTRY_SLUG,
+  getAllCountries,
+  getLocalizedCountryCopy,
+} from "@/config/countries";
+import {
   getDepartureHubMeta,
   getLocalizedDepartureHubs,
   getLocalizedExperienceCategories,
@@ -280,10 +285,12 @@ export function TripBuilderClient({
   const isPl = locale === "pl";
   const tb = messages.tripBuilder;
   const hubs = useMemo(() => getLocalizedDepartureHubs(locale), [locale]);
+  const countries = useMemo(() => getAllCountries(), []);
   const categories = useMemo(
     () => getLocalizedExperienceCategories(locale),
     [locale],
   );
+  const [countrySlug, setCountrySlug] = useState<string>(DEFAULT_COUNTRY_SLUG);
 
   const searchParams = useSearchParams();
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
@@ -881,6 +888,7 @@ export function TripBuilderClient({
       .join("\n");
 
     const payload = {
+      countrySlug,
       departureCitySlug,
       preferredStartDate: startDate,
       durationDays: Math.min(14, Math.max(1, tripDays.length)),
@@ -1168,23 +1176,67 @@ export function TripBuilderClient({
             {/* Left Column: Step 1 Parameters + Step 2 Excursion Lineup + Catalogue Picker */}
             <div className="lg:col-span-7 space-y-8">
               {/* Panel 1: Trip Parameters */}
-              <section className="rounded-[4px] border border-sand bg-linen/65 p-4 sm:p-6 space-y-6">
+              <section className="rounded-[3px] border border-sand bg-linen/50 p-4 sm:p-6 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-4">
                   <div>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-petrol">
                       {isPl ? "Krok 01 · Parametry" : "Step 01 · Parameters"}
                     </span>
-                    <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                    <h2 className="mt-0.5 font-serif text-xl sm:text-2xl text-ink">
                       {isPl
-                        ? "Miasto wyjazdu, terminy, uczestnicy i styl"
-                        : "Departure City, Dates, Travellers & Style"}
+                        ? "Kraj, miasto wyjazdu, terminy i styl"
+                        : "Country, Departure City, Dates & Style"}
                     </h2>
                   </div>
-                  <Badge tone="ivory">
+                  <Badge tone="petrol">
                     {isPl
                       ? `Okno: ${formatDaysCount(tripDays.length, "pl")}`
                       : `${tripDays.length}-Day Window`}
                   </Badge>
+                </div>
+
+                {/* Country Selector (Tunisia active, extensible preview) */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-b border-sand/70 pb-4">
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-country-select"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {messages.country.label}
+                    </label>
+                    <select
+                      id="tb-country-select"
+                      value={countrySlug}
+                      onChange={(e) => setCountrySlug(e.target.value)}
+                      data-testid="tb-country-select"
+                      className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-ink"
+                    >
+                      {countries.map((country) => {
+                        const localized = getLocalizedCountryCopy(
+                          country,
+                          locale,
+                        );
+                        const isPlanned = country.status !== "active";
+                        return (
+                          <option
+                            key={country.slug}
+                            value={country.slug}
+                            disabled={isPlanned}
+                          >
+                            {localized.name}
+                            {isPlanned
+                              ? ` (${messages.country.plannedBadge})`
+                              : ` (${messages.country.activeBadge})`}
+                          </option>
+                        );
+                      })}
+                    </select>
+                  </div>
+                  <div className="flex items-end">
+                    <p className="text-xs text-slate leading-relaxed pb-1">
+                      {messages.country.comingSoon}
+                    </p>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1971,23 +2023,25 @@ export function TripBuilderClient({
             {/* Right Column: Visual Day-by-Day Summary, Conditional Estimate & Quote Request */}
             <aside className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
               {/* Day-by-Day Itinerary Summary */}
-              <div className="rounded-[4px] border border-sand bg-linen p-4 sm:p-6 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-3.5">
+              <div className="overflow-hidden rounded-[3px] border border-sand bg-linen/70">
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-petrol px-4 py-4 sm:px-6 text-ivory">
                   <div>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-aqua">
                       {isPl ? "Krok 03 · Plan dzień po dniu" : "Step 03 · Day-by-Day Plan"}
                     </span>
-                    <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                    <h2 className="mt-0.5 font-serif text-xl sm:text-2xl text-ivory">
                       {isPl ? "Przegląd planu" : "Itinerary Overview"}
                     </h2>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-mono text-xs text-slate">
-                    <Users className="h-3.5 w-3.5 text-mediterranean" />
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-aqua">
+                    <Users className="h-3.5 w-3.5" />
                     {isPl
                       ? `${adults}D${children > 0 ? ` · ${children}Dz` : ""}`
                       : `${adults}A${children > 0 ? ` · ${children}C` : ""}`}
                   </span>
                 </div>
+
+                <div className="p-4 sm:p-6 space-y-5">
 
                 <div className="space-y-3 lg:max-h-[380px] lg:overflow-y-auto lg:pr-1">
                   {timelineByDate.map((day) => (
@@ -2182,6 +2236,7 @@ export function TripBuilderClient({
                       </div>
                     </>
                   )}
+                </div>
                 </div>
               </div>
 

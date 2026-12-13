@@ -211,6 +211,17 @@ export function buildDownloadableVoucherHtml(
           .join("")
       : `<tr><td colspan="2" class="muted">${escapeHtml(v.optionalExtrasNone)}</td></tr>`;
 
+  const discountAmount =
+    booking.discountAmount ?? booking.pricingSummary.discountAmount ?? 0;
+  const promoCode = booking.promoCode ?? booking.pricingSummary.promoCode;
+  const discountRowHtml =
+    !booking.pricingSummary.isOnRequest && discountAmount > 0
+      ? `<tr class="discount-row">
+          <td>${escapeHtml(v.discountLabel)}${promoCode ? ` (${escapeHtml(promoCode)})` : ""}</td>
+          <td class="mono right">−${escapeHtml(formatPriceEur(discountAmount, displayLocale))}</td>
+        </tr>`
+      : "";
+
   const amountDueDisplay = booking.pricingSummary.isOnRequest
     ? resolved.onRequestLabel
     : formatPriceEur(booking.payment.amountDueNow, displayLocale);
@@ -224,6 +235,18 @@ export function buildDownloadableVoucherHtml(
     ? resolved.onRequestLabel
     : formatPriceEur(booking.pricingSummary.baseTotal, displayLocale);
 
+  const companionsText =
+    booking.travellers.length > 1
+      ? booking.travellers
+          .map((t) =>
+            t.fullName
+              ? t.fullName
+              : `${t.firstName ?? ""} ${t.lastName ?? ""}`.trim(),
+          )
+          .filter(Boolean)
+          .join(", ")
+      : "";
+
   return `<!DOCTYPE html>
 <html lang="${displayLocale}">
 <head>
@@ -233,8 +256,8 @@ export function buildDownloadableVoucherHtml(
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #F7F3EB;
-      color: #242723;
+      background: #F5F0E6;
+      color: #202521;
       margin: 0;
       padding: 32px 16px;
       line-height: 1.55;
@@ -243,43 +266,39 @@ export function buildDownloadableVoucherHtml(
       max-width: 780px;
       margin: 0 auto;
       background: #FFFFFF;
-      border: 1px solid #DCC9AA;
+      border: 1px solid #D9CEBC;
       border-radius: 4px;
-      padding: 32px;
+      overflow: hidden;
     }
-    .watermark {
-      border: 1px solid #174B63;
-      background: #EEF4F6;
-      color: #174B63;
-      padding: 10px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-    .header {
+    .petrol-banner {
+      background: #073D45;
+      color: #F5F0E6;
+      padding: 26px 32px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      border-bottom: 1px solid #DCC9AA;
-      padding-bottom: 18px;
-      margin-bottom: 22px;
     }
     .brand {
       font-family: Georgia, serif;
-      font-size: 24px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-size: 28px;
+      letter-spacing: -0.02em;
       margin: 0;
+      color: #F5F0E6;
+    }
+    .slogan {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: #82BFC0;
+      margin-top: 2px;
     }
     .subbrand {
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: #5A5D56;
-      margin-top: 4px;
+      letter-spacing: 0.14em;
+      color: rgba(245, 240, 230, 0.75);
+      margin-top: 8px;
     }
     .ref-box {
       text-align: right;
@@ -288,29 +307,53 @@ export function buildDownloadableVoucherHtml(
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #5A5D56;
+      color: #82BFC0;
     }
     .ref-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 18px;
       font-weight: 700;
-      color: #B85F41;
+      color: #F5F0E6;
+      margin-top: 2px;
+    }
+    .content {
+      padding: 28px 32px 32px;
+    }
+    .watermark {
+      border: 1px solid rgba(7, 61, 69, 0.25);
+      background: #EDE5D6;
+      color: #073D45;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      border-radius: 3px;
     }
     h1 {
       font-family: Georgia, serif;
-      font-size: 22px;
+      font-size: 24px;
+      font-weight: 400;
       margin: 0 0 6px 0;
+      color: #202521;
     }
     .badge {
       display: inline-block;
-      border: 1px solid #DCC9AA;
-      background: #EFE9DC;
+      border: 1px solid #D9CEBC;
+      background: #EDE5D6;
+      color: #202521;
       padding: 3px 9px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       border-radius: 2px;
+    }
+    .badge-petrol {
+      background: rgba(130, 191, 192, 0.16);
+      border-color: rgba(130, 191, 192, 0.45);
+      color: #F5F0E6;
     }
     .grid {
       display: grid;
@@ -319,16 +362,16 @@ export function buildDownloadableVoucherHtml(
       margin: 22px 0;
     }
     .panel {
-      background: #F7F3EB;
-      border: 1px solid #DCC9AA;
-      padding: 14px 16px;
+      background: #F5F0E6;
+      border: 1px solid #D9CEBC;
+      padding: 16px;
       border-radius: 3px;
     }
     .panel h2 {
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #174B63;
+      color: #073D45;
       margin: 0 0 10px 0;
     }
     .row {
@@ -342,7 +385,7 @@ export function buildDownloadableVoucherHtml(
       text-align: right;
       overflow-wrap: anywhere;
     }
-    .muted { color: #5A5D56; }
+    .muted { color: #4D544E; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .right { text-align: right; }
     table {
@@ -353,7 +396,7 @@ export function buildDownloadableVoucherHtml(
     }
     td {
       padding: 7px 0;
-      border-bottom: 1px solid #EFE9DC;
+      border-bottom: 1px solid #EDE5D6;
       vertical-align: top;
       overflow-wrap: anywhere;
     }
@@ -361,8 +404,12 @@ export function buildDownloadableVoucherHtml(
       padding-left: 12px;
       white-space: nowrap;
     }
+    .discount-row td {
+      color: #5E6D4D;
+      font-weight: 600;
+    }
     .total-row td {
-      border-top: 1px solid #DCC9AA;
+      border-top: 1px solid #D9CEBC;
       border-bottom: none;
       font-weight: 700;
       font-size: 15px;
@@ -371,122 +418,103 @@ export function buildDownloadableVoucherHtml(
     .footer {
       margin-top: 24px;
       padding-top: 14px;
-      border-top: 1px solid #DCC9AA;
+      border-top: 1px solid #D9CEBC;
       font-size: 11px;
-      color: #5A5D56;
+      color: #4D544E;
     }
     @media (max-width: 600px) {
-      body {
-        padding: 12px;
-      }
-      .voucher {
-        padding: 18px 16px;
-      }
-      .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-      .ref-box {
-        text-align: left;
-      }
-      .brand {
-        font-size: 20px;
-      }
-      h1 {
-        font-size: 19px;
-      }
-      .grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .row {
-        flex-wrap: wrap;
-        gap: 4px 12px;
-      }
-      td.right {
-        white-space: normal;
-      }
+      body { padding: 12px; }
+      .petrol-banner { flex-direction: column; padding: 20px; }
+      .content { padding: 20px; }
+      .ref-box { text-align: left; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .row { flex-wrap: wrap; gap: 4px 12px; }
+      td.right { white-space: normal; }
     }
     @media print {
       body { background: #FFFFFF; padding: 0; }
-      .voucher { border: 1px solid #DCC9AA; }
+      .voucher { border: 1px solid #D9CEBC; }
     }
   </style>
 </head>
 <body>
   <div class="voucher">
-    <div class="watermark">
-      ${escapeHtml(v.htmlWatermark)}
-    </div>
-
-    <div class="header">
+    <div class="petrol-banner">
       <div>
         <p class="brand">${escapeHtml(brandConfig.name)}</p>
+        <div class="slogan">${escapeHtml(brand.tagline)}</div>
         <div class="subbrand">${escapeHtml(brand.operatorRegion)} ${escapeHtml(v.htmlSubbrandExcursions)} · ${escapeHtml(brandConfig.legalName)}</div>
       </div>
       <div class="ref-box">
         <div class="ref-label">${escapeHtml(v.referenceLabel)}</div>
         <div class="ref-code">${escapeHtml(booking.reference)}</div>
-        <div style="margin-top: 6px;"><span class="badge">${escapeHtml(resolved.statusMeta.label)}</span></div>
+        <div style="margin-top: 8px;"><span class="badge badge-petrol">${escapeHtml(resolved.statusMeta.label)}</span></div>
       </div>
     </div>
 
-    <h1>${escapeHtml(resolved.displayTourTitle)}</h1>
-    <div class="muted" style="font-size: 13px;">${escapeHtml(resolved.displayVariantTitle)} · ${escapeHtml(resolved.displayExperienceTier)}</div>
+    <div class="content">
+      <div class="watermark">
+        ${escapeHtml(v.htmlWatermark)}
+      </div>
 
-    <div class="grid">
+      <h1>${escapeHtml(resolved.displayTourTitle)}</h1>
+      <div class="muted" style="font-size: 13px;">${escapeHtml(resolved.displayVariantTitle)} · ${escapeHtml(resolved.displayExperienceTier)}</div>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>${escapeHtml(v.schedulePickupTitle)}</h2>
+          <div class="row"><span class="muted">${escapeHtml(v.travelDate)}</span><span class="mono">${escapeHtml(resolved.formattedDate)}</span></div>
+          <div class="row"><span class="muted">${escapeHtml(v.departureCity)}</span><span>${escapeHtml(resolved.cityName)}</span></div>
+          <div class="row"><span class="muted">${escapeHtml(v.departureReturn)}</span><span class="mono">${escapeHtml(booking.departureTime)} – ${escapeHtml(booking.returnTime)}${durationLabel ? ` (${escapeHtml(durationLabel)})` : ""}</span></div>
+          ${pickupLocation ? `<div class="row"><span class="muted">${escapeHtml(v.pickupZone)}</span><span>${escapeHtml(pickupLocation.name)} (${escapeHtml(pickupLocation.pickupWindow)})</span></div>` : ""}
+          <div class="row"><span class="muted">${escapeHtml(v.hotelAddress)}</span><span>${escapeHtml(booking.hotelName ?? booking.pickupHotel)}</span></div>
+        </div>
+
+        <div class="panel">
+          <h2>${escapeHtml(v.leadTravellerTitle)}</h2>
+          <div class="row"><span class="muted">${escapeHtml(v.leadGuest)}</span><span>${escapeHtml(booking.leadTraveller.firstName)} ${escapeHtml(booking.leadTraveller.lastName)}</span></div>
+          <div class="row"><span class="muted">${escapeHtml(v.email)}</span><span>${escapeHtml(booking.leadTraveller.email)}</span></div>
+          <div class="row"><span class="muted">${escapeHtml(v.phone)}</span><span class="mono">${escapeHtml(booking.leadTraveller.phone)}</span></div>
+          ${booking.leadTraveller.nationality ? `<div class="row"><span class="muted">${escapeHtml(v.nationality)}</span><span>${escapeHtml(booking.leadTraveller.nationality)}</span></div>` : ""}
+          <div class="row"><span class="muted">${escapeHtml(v.participants)}</span><span>${escapeHtml(resolved.partySummary)}</span></div>
+          ${companionsText ? `<div class="row"><span class="muted">${displayLocale === "pl" ? "Lista osób" : "Travellers"}</span><span>${escapeHtml(companionsText)}</span></div>` : ""}
+          ${booking.specialRequests ? `<div class="row"><span class="muted">${escapeHtml(v.specialRequests)}</span><span>${escapeHtml(booking.specialRequests)}</span></div>` : ""}
+        </div>
+      </div>
+
       <div class="panel">
-        <h2>${escapeHtml(v.schedulePickupTitle)}</h2>
-        <div class="row"><span class="muted">${escapeHtml(v.travelDate)}</span><span class="mono">${escapeHtml(resolved.formattedDate)}</span></div>
-        <div class="row"><span class="muted">${escapeHtml(v.departureCity)}</span><span>${escapeHtml(resolved.cityName)}</span></div>
-        <div class="row"><span class="muted">${escapeHtml(v.departureReturn)}</span><span class="mono">${escapeHtml(booking.departureTime)} – ${escapeHtml(booking.returnTime)}${durationLabel ? ` (${escapeHtml(durationLabel)})` : ""}</span></div>
-        ${pickupLocation ? `<div class="row"><span class="muted">${escapeHtml(v.pickupZone)}</span><span>${escapeHtml(pickupLocation.name)} (${escapeHtml(pickupLocation.pickupWindow)})</span></div>` : ""}
-        <div class="row"><span class="muted">${escapeHtml(v.hotelAddress)}</span><span>${escapeHtml(booking.pickupHotel)}</span></div>
+        <h2>${escapeHtml(v.paymentBreakdownTitle)}</h2>
+        <table>
+          <tr>
+            <td>${escapeHtml(v.excursionBase)} (${escapeHtml(resolved.pricingBasisLabel)})</td>
+            <td class="mono right">${escapeHtml(baseDisplay)}</td>
+          </tr>
+          ${extrasRows}
+          ${discountRowHtml}
+          <tr class="total-row">
+            <td>${escapeHtml(v.totalValue)}</td>
+            <td class="mono right">${escapeHtml(totalDisplay)}</td>
+          </tr>
+          <tr>
+            <td>${escapeHtml(v.paymentMode)} · ${escapeHtml(resolved.paymentModeLabel)}</td>
+            <td class="right"><span class="badge">${escapeHtml(resolved.paymentStatusMeta.label)}</span></td>
+          </tr>
+          <tr>
+            <td>${escapeHtml(v.simulatedAmount)}</td>
+            <td class="mono right">${escapeHtml(amountDueDisplay)}</td>
+          </tr>
+          <tr>
+            <td>${escapeHtml(v.remainingBalance)}</td>
+            <td class="mono right">${escapeHtml(amountRemainingDisplay)}</td>
+          </tr>
+          ${booking.payment.transactionReference ? `<tr><td class="muted">${escapeHtml(v.demoTxnId)} · ${escapeHtml(v.issuedOn)}: ${escapeHtml(formatDateLocalized(booking.createdAt.slice(0, 10), displayLocale))}</td><td class="mono right muted">${escapeHtml(booking.payment.transactionReference)}</td></tr>` : ""}
+        </table>
       </div>
 
-      <div class="panel">
-        <h2>${escapeHtml(v.leadTravellerTitle)}</h2>
-        <div class="row"><span class="muted">${escapeHtml(v.leadGuest)}</span><span>${escapeHtml(booking.leadTraveller.firstName)} ${escapeHtml(booking.leadTraveller.lastName)}</span></div>
-        <div class="row"><span class="muted">${escapeHtml(v.email)}</span><span>${escapeHtml(booking.leadTraveller.email)}</span></div>
-        <div class="row"><span class="muted">${escapeHtml(v.phone)}</span><span class="mono">${escapeHtml(booking.leadTraveller.phone)}</span></div>
-        ${booking.leadTraveller.nationality ? `<div class="row"><span class="muted">${escapeHtml(v.nationality)}</span><span>${escapeHtml(booking.leadTraveller.nationality)}</span></div>` : ""}
-        <div class="row"><span class="muted">${escapeHtml(v.participants)}</span><span>${escapeHtml(resolved.partySummary)}</span></div>
-        ${booking.specialRequests ? `<div class="row"><span class="muted">${escapeHtml(v.specialRequests)}</span><span>${escapeHtml(booking.specialRequests)}</span></div>` : ""}
+      <div class="footer">
+        ${supportFooterHtml}
+        <p>${escapeHtml(brand.demoDisclaimer)}</p>
       </div>
-    </div>
-
-    <div class="panel">
-      <h2>${escapeHtml(v.paymentBreakdownTitle)}</h2>
-      <table>
-        <tr>
-          <td>${escapeHtml(v.excursionBase)} (${escapeHtml(resolved.pricingBasisLabel)})</td>
-          <td class="mono right">${escapeHtml(baseDisplay)}</td>
-        </tr>
-        ${extrasRows}
-        <tr class="total-row">
-          <td>${escapeHtml(v.totalValue)}</td>
-          <td class="mono right">${escapeHtml(totalDisplay)}</td>
-        </tr>
-        <tr>
-          <td>${escapeHtml(v.paymentMode)} · ${escapeHtml(resolved.paymentModeLabel)}</td>
-          <td class="right"><span class="badge">${escapeHtml(resolved.paymentStatusMeta.label)}</span></td>
-        </tr>
-        <tr>
-          <td>${escapeHtml(v.simulatedAmount)}</td>
-          <td class="mono right">${escapeHtml(amountDueDisplay)}</td>
-        </tr>
-        <tr>
-          <td>${escapeHtml(v.remainingBalance)}</td>
-          <td class="mono right">${escapeHtml(amountRemainingDisplay)}</td>
-        </tr>
-        ${booking.payment.transactionReference ? `<tr><td class="muted">${escapeHtml(v.demoTxnId)} · ${escapeHtml(v.issuedOn)}: ${escapeHtml(formatDateLocalized(booking.createdAt.slice(0, 10), displayLocale))}</td><td class="mono right muted">${escapeHtml(booking.payment.transactionReference)}</td></tr>` : ""}
-      </table>
-    </div>
-
-    <div class="footer">
-      ${supportFooterHtml}
-      <p>${escapeHtml(brand.demoDisclaimer)}</p>
     </div>
   </div>
 </body>

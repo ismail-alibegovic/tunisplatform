@@ -36,8 +36,7 @@ const CONFIRMATION_META_BY_LOCALE: Record<
     "sample-unconfirmed": {
       label: "Sample · On request (operator confirmation)",
       shortLabel: "Sample · On request",
-      toneClass:
-        "border-mediterranean/30 bg-mediterranean/10 text-mediterranean",
+      toneClass: "border-petrol/30 bg-petrol/10 text-petrol",
       Icon: Clock,
     },
     "demo-illustrative": {
@@ -57,8 +56,7 @@ const CONFIRMATION_META_BY_LOCALE: Record<
     "sample-unconfirmed": {
       label: "Przykład · Na zapytanie (potwierdzenie organizatora)",
       shortLabel: "Przykład · Na zapytanie",
-      toneClass:
-        "border-mediterranean/30 bg-mediterranean/10 text-mediterranean",
+      toneClass: "border-petrol/30 bg-petrol/10 text-petrol",
       Icon: Clock,
     },
     "demo-illustrative": {

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { COUNTRIES } from "@/config/countries";
 import {
   createCatalogService,
   type CatalogDataset,
@@ -8,6 +9,7 @@ import {
 } from "@/lib/services/catalogService";
 import {
   CollectionSchema,
+  CountryDefinitionSchema,
   DepartureCitySchema,
   PickupLocationSchema,
   TourSchema,
@@ -59,14 +61,26 @@ function extractPickupLocationsFromDestinations(
 }
 
 export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
-  const [tours, collections, rawDepartures, rawDestinations, rawPickups] =
-    await Promise.all([
-      readJsonArray("excursions.json", TourSchema),
-      readJsonArray("collections.json", CollectionSchema),
-      readRawJsonArray("departures.json"),
-      readRawJsonArray("destinations.json"),
-      readRawJsonArray("pickup-locations.json"),
-    ]);
+  const [
+    rawCountries,
+    tours,
+    collections,
+    rawDepartures,
+    rawDestinations,
+    rawPickups,
+  ] = await Promise.all([
+    readRawJsonArray("countries.json"),
+    readJsonArray("excursions.json", TourSchema),
+    readJsonArray("collections.json", CollectionSchema),
+    readRawJsonArray("departures.json"),
+    readRawJsonArray("destinations.json"),
+    readRawJsonArray("pickup-locations.json"),
+  ]);
+
+  const countries =
+    rawCountries !== null
+      ? z.array(CountryDefinitionSchema).parse(rawCountries)
+      : COUNTRIES;
 
   const departureSource = rawDepartures ?? rawDestinations ?? [];
   const departureCities = z.array(DepartureCitySchema).parse(departureSource);
@@ -77,6 +91,7 @@ export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
       : extractPickupLocationsFromDestinations(rawDestinations ?? []);
 
   return {
+    countries,
     tours,
     collections,
     departureCities,

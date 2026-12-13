@@ -5,8 +5,8 @@ import Image from "next/image";
 import {
   ArrowRight,
   BookOpen,
+  Clock,
   Compass,
-  Crown,
   Hotel,
   Layers,
   MapPin,
@@ -33,8 +33,10 @@ export interface CollectionCardEntry {
 type CollectionTab = "all" | "seasonal" | CollectionKind;
 
 const FEATURED_PILLAR_ORDER: Record<string, number> = {
-  "the-vip-collection": 0,
-  "perfect-for-your-hotel-holiday": 1,
+  "perfect-for-your-hotel-holiday": 0,
+  "short-experiences": 1,
+  "the-vip-collection": 2,
+  "best-of-monastir": 3,
 };
 
 export function CollectionsIndexClient({
@@ -99,9 +101,9 @@ export function CollectionsIndexClient({
       : `${count} excursions`;
 
   return (
-    <div className="space-y-10">
-      {/* Kind & Seasonal Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-5">
+    <div className="space-y-12">
+      {/* Format Filter Tabs + Editorial vs Compatible Package Distinction */}
+      <div className="flex flex-col gap-5 border-b border-sand pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div
           role="tablist"
           aria-label={
@@ -140,10 +142,10 @@ export function CollectionsIndexClient({
                 aria-selected={active}
                 onClick={() => setTabFilter(tab.id)}
                 className={cn(
-                  "min-h-[44px] rounded-[3px] border px-3.5 py-2 text-xs font-semibold tracking-[0.04em] transition-colors cursor-pointer",
+                  "min-h-[44px] rounded-[2px] border px-4 py-2 text-xs font-semibold tracking-[0.04em] transition-colors cursor-pointer",
                   active
-                    ? "border-terracotta bg-terracotta text-ivory"
-                    : "border-sand bg-linen/70 text-charcoal hover:bg-linen",
+                    ? "border-petrol bg-petrol text-ivory"
+                    : "border-sand bg-ivory text-ink hover:bg-linen",
                 )}
               >
                 {tab.label}
@@ -152,40 +154,44 @@ export function CollectionsIndexClient({
           })}
         </div>
 
-        <p className="text-xs text-slate max-w-md">
-          {isPl ? (
-            <>
-              <strong>Przewodniki sezonowe i tematyczne</strong> porządkują
-              inspiracje według pory roku i stylu zwiedzania;{" "}
-              <strong>Zestawy kilkudniowe</strong> proponują układ dni, który
-              otworzysz w Planerze podróży.
-            </>
-          ) : (
-            <>
-              <strong>Seasonal &amp; Editorial Guides</strong> highlight ideas
-              by theme or time of year; <strong>Package Blueprints</strong>{" "}
-              propose a day-by-day sequence you can open in the Trip Builder.
-            </>
-          )}
-        </p>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 max-w-xl text-xs text-slate">
+          <div className="border-l-2 border-petrol pl-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-petrol font-semibold">
+              {messages.collections.filterEditorial}
+            </p>
+            <p className="mt-0.5 leading-relaxed">
+              {isPl
+                ? "Inspiracje według pory roku, tematu i krótkich wypadów hotelowych."
+                : "Curated thematic & seasonal reading — pick any excursion individually."}
+            </p>
+          </div>
+          <div className="border-l-2 border-terracotta pl-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-terracotta font-semibold">
+              {messages.collections.filterPackage}
+            </p>
+            <p className="mt-0.5 leading-relaxed">
+              {isPl
+                ? "Kompatybilne zestawy wycieczek gotowe do przesłania do Planera."
+                : "Compatible multi-excursion plans ready to send to Build Your Trip."}
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Seasonal Collections Spotlight (Summer in Tunisia & Tunisia Beyond Summer) */}
       {showSeasonalSpotlight && (
         <section
-          aria-label={
-            isPl ? "Kolekcje sezonowe" : "Seasonal collections"
-          }
+          aria-label={isPl ? "Kolekcje sezonowe" : "Seasonal collections"}
           data-testid="seasonal-collections-spotlight"
-          className="space-y-5"
+          className="space-y-6"
         >
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                 <Sun className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>{messages.home.seasonal.title}</span>
               </p>
-              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+              <h2 className="mt-1.5 type-display-section text-ink">
                 {isPl ? "Kolekcje sezonowe" : "Seasonal Collections"}
               </h2>
             </div>
@@ -196,7 +202,7 @@ export function CollectionsIndexClient({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             {seasonalEntries.map(
               ({ collection, heroImageSrc, heroImageAlt }) => {
                 const seasons = collection.seasonFocus ?? [];
@@ -207,9 +213,9 @@ export function CollectionsIndexClient({
                   <article
                     key={collection.id}
                     data-testid={`seasonal-collection-${collection.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory transition-colors hover:border-charcoal/40"
+                    className="group flex flex-col border-b border-sand pb-6 transition-colors"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-linen">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-linen">
                       <LocaleLink
                         href={`/collections/${collection.slug}`}
                         className="block h-full w-full"
@@ -221,19 +227,19 @@ export function CollectionsIndexClient({
                             fill
                             priority
                             sizes="(max-width: 1024px) 100vw, 50vw"
-                            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
                         )}
                       </LocaleLink>
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent p-4 sm:p-5">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ivory/90">
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-petrol-deep/80 via-petrol-deep/20 to-transparent p-4 sm:p-5">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-aqua">
                           {collection.durationBadge}
                         </span>
                       </div>
                       <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 pointer-events-none">
                         <Badge
-                          tone={isSummer ? "terracotta" : "mediterranean"}
-                          className="bg-ivory/95"
+                          tone={isSummer ? "terracotta" : "petrol"}
+                          className={isSummer ? "bg-ivory/95 border-none" : "border-none"}
                         >
                           <Sun className="h-3 w-3" />
                           {isPl ? "Kolekcja sezonowa" : "Seasonal Collection"}
@@ -249,17 +255,17 @@ export function CollectionsIndexClient({
                       </div>
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 space-y-4">
+                    <div className="flex flex-1 flex-col justify-between pt-5 space-y-4">
                       <div>
                         <LocaleLink
                           href={`/collections/${collection.slug}`}
                           className="block"
                         >
-                          <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal transition-colors group-hover:text-terracotta">
+                          <h3 className="font-serif text-2xl sm:text-3xl font-normal text-ink transition-colors group-hover:text-terracotta">
                             {collection.title}
                           </h3>
                         </LocaleLink>
-                        <p className="mt-2 text-sm sm:text-[15px] text-charcoal/85 leading-relaxed">
+                        <p className="mt-2 text-sm sm:text-[15px] text-ink/85 leading-relaxed">
                           {collection.subtitle}
                         </p>
                         <p className="mt-2 text-xs text-slate leading-relaxed">
@@ -278,7 +284,7 @@ export function CollectionsIndexClient({
                             <LocaleLink
                               key={seasonKey}
                               href={`/tours?season=${seasonKey}`}
-                              className="inline-flex min-h-[36px] items-center gap-1 rounded-[3px] border border-mediterranean/35 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean transition-colors hover:border-terracotta hover:bg-ivory hover:text-terracotta"
+                              className="inline-flex min-h-[36px] items-center gap-1 rounded-[2px] border border-petrol/25 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-petrol transition-colors hover:border-terracotta hover:bg-ivory hover:text-terracotta"
                             >
                               <span>
                                 {isPl
@@ -326,7 +332,7 @@ export function CollectionsIndexClient({
         </section>
       )}
 
-      {/* Thematic, VIP, Hotel Holiday & Package Collections Grid */}
+      {/* Thematic, Hotel Holiday, VIP & Compatible Multi-Excursion Collections Grid */}
       {gridEntries.length > 0 && (
         <section
           aria-label={
@@ -334,30 +340,32 @@ export function CollectionsIndexClient({
               ? "Kolekcje tematyczne, VIP i zestawy kilkudniowe"
               : "Curated thematic and package collections"
           }
-          className="space-y-5"
+          className="space-y-7"
         >
           {tabFilter === "all" && (
-            <div className="border-t border-sand pt-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
+            <div className="border-t border-sand pt-10">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
                 {isPl
-                  ? "VIP, wypoczynek w hotelu i tematy"
-                  : "VIP, Hotel Holiday & By Theme"}
+                  ? "Wypoczynek w hotelu, VIP i tematy"
+                  : "Hotel Holidays, VIP & Editorial Themes"}
               </p>
-              <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+              <h2 className="mt-1.5 type-display-section text-ink">
                 {isPl
-                  ? "Kolekcja VIP, krótkie wypady i zestawy kilkudniowe"
-                  : "VIP, Hotel-Friendly & Multi-Excursion Blueprints"}
+                  ? "Krótkie wypady, Kolekcja VIP i zestawy kilkudniowe"
+                  : "Hotel-Friendly Edits, VIP & Compatible Packages"}
               </h2>
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-11 md:grid-cols-2 lg:grid-cols-3">
             {gridEntries.map(
               ({ collection, heroImageSrc, heroImageAlt, tourTitles }) => {
                 const isPackage = collection.collectionKind === "package";
                 const isVipCollection = collection.slug === "the-vip-collection";
                 const isHotelHoliday =
                   collection.slug === "perfect-for-your-hotel-holiday";
+                const isShortExperiences =
+                  collection.slug === "short-experiences";
                 const hubMeta = getDepartureHubMeta(
                   collection.recommendedHub,
                   locale,
@@ -371,13 +379,13 @@ export function CollectionsIndexClient({
                     key={collection.id}
                     data-testid={`collection-card-${collection.slug}`}
                     className={cn(
-                      "group flex flex-col overflow-hidden rounded-[4px] border bg-ivory transition-colors hover:border-charcoal/35",
-                      isVipCollection || isHotelHoliday
-                        ? "border-terracotta/45"
+                      "group flex flex-col border-b pb-6 transition-colors",
+                      isVipCollection || isHotelHoliday || isShortExperiences
+                        ? "border-petrol/45"
                         : "border-sand",
                     )}
                   >
-                    <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-linen">
+                    <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-linen">
                       <LocaleLink
                         href={`/collections/${collection.slug}`}
                         className="block h-full w-full"
@@ -388,7 +396,7 @@ export function CollectionsIndexClient({
                             alt={heroImageAlt}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
                         )}
                       </LocaleLink>
@@ -396,36 +404,48 @@ export function CollectionsIndexClient({
                         <Badge
                           tone={
                             isVipCollection
-                              ? "charcoal"
+                              ? "petrol"
                               : isPackage
                                 ? "terracotta"
-                                : "mediterranean"
+                                : "ivory"
                           }
-                          className={isVipCollection ? undefined : "bg-ivory/95"}
+                          className={
+                            isVipCollection
+                              ? "border-none"
+                              : "bg-ivory/95 border-none"
+                          }
                         >
                           {isVipCollection ? (
                             <>
-                              <Crown className="h-3 w-3" />
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 rounded-full bg-aqua"
+                              />
                               {messages.terminology.vipExperience}
                             </>
                           ) : isHotelHoliday ? (
                             <>
-                              <Hotel className="h-3 w-3" />
+                              <Hotel className="h-3 w-3 text-petrol" />
                               {isPl ? "2–5 godz. · Hotel" : "2.5–5h · Hotel Stay"}
+                            </>
+                          ) : isShortExperiences ? (
+                            <>
+                              <Clock className="h-3 w-3 text-terracotta" />
+                              {isPl ? "1–3,5 godz." : "1–3.5 Hours"}
                             </>
                           ) : isPackage ? (
                             <>
-                              <Layers className="h-3 w-3" />
-                              {isPl ? "Plan kilkudniowy" : "Package Blueprint"}
+                              <Layers className="h-3 w-3 text-terracotta" />
+                              {isPl ? "Pakiet kilkudniowy" : "Compatible Package"}
                             </>
                           ) : hasSeasons ? (
                             <>
-                              <Sun className="h-3 w-3" />
+                              <Sun className="h-3 w-3 text-terracotta" />
                               {isPl ? "Przewodnik sezonowy" : "Seasonal Guide"}
                             </>
                           ) : (
                             <>
-                              <BookOpen className="h-3 w-3" />
+                              <BookOpen className="h-3 w-3 text-petrol" />
                               {isPl ? "Przewodnik tematyczny" : "Editorial Guide"}
                             </>
                           )}
@@ -441,15 +461,15 @@ export function CollectionsIndexClient({
                       </div>
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                    <div className="flex flex-1 flex-col justify-between pt-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 text-xs text-slate">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-charcoal/80">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink/80">
                             {formatExcursionCount(collection.items.length)}
                           </span>
                           <span className="text-sand">·</span>
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3.5 w-3.5 text-mediterranean" />
+                            <MapPin className="h-3.5 w-3.5 text-petrol" />
                             {isPl ? "Najlepiej z:" : "Best from"}{" "}
                             {hubMeta?.name ?? collection.recommendedHub}
                           </span>
@@ -459,15 +479,15 @@ export function CollectionsIndexClient({
                           href={`/collections/${collection.slug}`}
                           className="mt-2 block"
                         >
-                          <h3 className="font-serif text-2xl font-medium text-charcoal group-hover:text-terracotta transition-colors">
+                          <h3 className="font-serif text-2xl sm:text-[1.65rem] font-normal text-ink group-hover:text-terracotta transition-colors">
                             {collection.title}
                           </h3>
                         </LocaleLink>
-                        <p className="mt-1.5 text-sm text-charcoal/85 leading-relaxed">
+                        <p className="mt-1.5 text-sm text-ink/85 leading-relaxed">
                           {collection.subtitle}
                         </p>
                         <p className="mt-2 text-xs text-slate">
-                          <strong className="text-charcoal">
+                          <strong className="text-ink">
                             {messages.collections.idealForLabel}:
                           </strong>{" "}
                           {collection.idealFor}
@@ -481,7 +501,7 @@ export function CollectionsIndexClient({
                               </li>
                             ))}
                             {tourTitles.length > 3 && (
-                              <li className="text-mediterranean font-medium">
+                              <li className="text-petrol font-medium">
                                 {isPl
                                   ? `+ ${tourTitles.length - 3} więcej w środku`
                                   : `+ ${tourTitles.length - 3} more inside`}
@@ -498,7 +518,7 @@ export function CollectionsIndexClient({
                               <LocaleLink
                                 key={s}
                                 href={`/tours?season=${s}`}
-                                className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-linen/70 px-2 py-1 text-[11px] font-semibold text-mediterranean hover:text-terracotta"
+                                className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-linen/70 px-2.5 py-1 text-[11px] font-semibold text-petrol hover:text-terracotta"
                               >
                                 {isPl
                                   ? `${getSeasonShortLabel(s, locale)} →`
@@ -511,7 +531,7 @@ export function CollectionsIndexClient({
                           <div className="flex flex-wrap gap-1.5">
                             <LocaleLink
                               href={collection.filteredToursHref}
-                              className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-linen/70 px-2 py-1 text-[11px] font-semibold text-mediterranean hover:text-terracotta"
+                              className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-linen/70 px-2.5 py-1 text-[11px] font-semibold text-petrol hover:text-terracotta"
                             >
                               {isVipCollection
                                 ? isPl
@@ -519,7 +539,7 @@ export function CollectionsIndexClient({
                                   : "Filter VIP options in catalogue →"
                                 : isPl
                                   ? "Filtruj krótkie wycieczki w katalogu →"
-                                  : "Filter half-day outings in catalogue →"}
+                                  : "Filter short outings in catalogue →"}
                             </LocaleLink>
                           </div>
                         )}
@@ -527,7 +547,7 @@ export function CollectionsIndexClient({
                           <LocaleLink
                             href={`/collections/${collection.slug}`}
                             className={buttonVariants({
-                              variant: "primary",
+                              variant: "petrol",
                               size: "sm",
                               className: "min-h-[44px] flex-1",
                             })}

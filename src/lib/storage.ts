@@ -1,4 +1,5 @@
 import { brandConfig } from "@/config/brand";
+import { DEFAULT_COUNTRY_SLUG, getCountryBySlug } from "@/config/countries";
 import type { PlannedTripItem } from "@/lib/availability";
 import type {
   Booking,
@@ -10,6 +11,18 @@ import type {
 import { DEPARTURE_HUB_SLUGS } from "@/types/domain";
 
 const STORAGE_KEYS = {
+  savedTourSlugs: "adaymore_saved_tour_slugs_v1",
+  savedCollectionSlugs: "adaymore_saved_collection_slugs_v1",
+  preferredDepartureCity: "adaymore_preferred_departure_city_v1",
+  preferredCountry: "adaymore_preferred_country_v1",
+  bookings: "adaymore_bookings_v1",
+  checkoutDraft: "adaymore_checkout_draft_v1",
+  customTripQuotes: "adaymore_custom_trip_quotes_v1",
+  plannedTripItems: "adaymore_planned_trip_items_v1",
+  transferRequests: "adaymore_transfer_requests_v1",
+} as const;
+
+const LEGACY_STORAGE_KEYS = {
   savedTourSlugs: "tunaya_saved_tour_slugs_v1",
   savedCollectionSlugs: "tunaya_saved_collection_slugs_v1",
   preferredDepartureCity: "tunaya_preferred_departure_city_v1",
@@ -20,10 +33,22 @@ const STORAGE_KEYS = {
   transferRequests: "tunaya_transfer_requests_v1",
 } as const;
 
+export const LEGACY_BOOKING_REFERENCE_MAP: Record<string, string> = {
+  "TNY-2026-MON01": "ADM-2026-MON01",
+  "TNY-2026-SAH02": "ADM-2026-SAH02",
+  "TNY-2026-PVT03": "ADM-2026-VIP03",
+};
+
+export function resolveBookingReferenceAlias(reference: string): string {
+  const normalized = reference.trim().toUpperCase();
+  return LEGACY_BOOKING_REFERENCE_MAP[normalized] ?? normalized;
+}
+
 export const DEMO_SEED_BOOKINGS: Booking[] = [
   {
     id: "booking-demo-mon01",
-    reference: "TNY-2026-MON01",
+    reference: "ADM-2026-MON01",
+    countrySlug: "tunisia",
     tourSlug: "el-jem-kairouan-monastir-heritage",
     tourTitle: "El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",
     departureCitySlug: "monastir",
@@ -67,6 +92,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       isOnRequest: false,
       baseTotal: 118,
       extrasTotal: 16,
+      discountAmount: 0,
       total: 134,
       adultsCount: 2,
       childrenCount: 0,
@@ -93,7 +119,8 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
   },
   {
     id: "booking-demo-sah02",
-    reference: "TNY-2026-SAH02",
+    reference: "ADM-2026-SAH02",
+    countrySlug: "tunisia",
     tourSlug: "two-day-sahara-express",
     tourTitle: "2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",
     departureCitySlug: "monastir",
@@ -137,6 +164,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       isOnRequest: false,
       baseTotal: 415,
       extrasTotal: 54,
+      discountAmount: 0,
       total: 469,
       adultsCount: 2,
       childrenCount: 1,
@@ -162,8 +190,9 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     isDemoSeed: true,
   },
   {
-    id: "booking-demo-pvt03",
-    reference: "TNY-2026-PVT03",
+    id: "booking-demo-vip03",
+    reference: "ADM-2026-VIP03",
+    countrySlug: "tunisia",
     tourSlug: "tunis-medina-carthage-sidi-bou-said",
     tourTitle: "VIP Tunis Medina, Carthage & Sidi Bou Saïd Cultural Day",
     departureCitySlug: "hammamet",
@@ -199,13 +228,14 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       isOnRequest: false,
       baseTotal: 290,
       extrasTotal: 0,
+      discountAmount: 0,
       total: 290,
       adultsCount: 4,
       childrenCount: 0,
       infantsCount: 0,
     },
     payment: {
-      id: "pay-demo-pvt03",
+      id: "pay-demo-vip03",
       method: "pay-later",
       mode: "pay-later",
       currency: "EUR",
@@ -214,7 +244,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       amountDueNow: 0,
       amountRemaining: 290,
       status: "pay-on-arrival",
-      transactionReference: "DEMO-TXN-PVT03",
+      transactionReference: "DEMO-TXN-VIP03",
     },
     status: "pending-confirmation",
     specialRequests: "Extra time at Sidi Bou Saïd Café des Nattes.",
@@ -230,10 +260,12 @@ function isBrowser(): boolean {
   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
 }
 
-function readJson<T>(key: string, fallback: T): T {
+function readJson<T>(key: string, fallback: T, legacyKey?: string): T {
   if (!isBrowser()) return fallback;
   try {
-    const raw = window.localStorage.getItem(key);
+    const raw =
+      window.localStorage.getItem(key) ??
+      (legacyKey ? window.localStorage.getItem(legacyKey) : null);
     if (!raw) return fallback;
     return JSON.parse(raw) as T;
   } catch {
@@ -251,7 +283,11 @@ function writeJson<T>(key: string, value: T): void {
 }
 
 export function getSavedTourSlugs(): string[] {
-  return readJson<string[]>(STORAGE_KEYS.savedTourSlugs, []);
+  return readJson<string[]>(
+    STORAGE_KEYS.savedTourSlugs,
+    [],
+    LEGACY_STORAGE_KEYS.savedTourSlugs,
+  );
 }
 
 export function setSavedTourSlugs(slugs: string[]): string[] {
@@ -274,7 +310,11 @@ export function toggleSavedTourSlug(slug: string): {
 }
 
 export function getSavedCollectionSlugs(): string[] {
-  return readJson<string[]>(STORAGE_KEYS.savedCollectionSlugs, []);
+  return readJson<string[]>(
+    STORAGE_KEYS.savedCollectionSlugs,
+    [],
+    LEGACY_STORAGE_KEYS.savedCollectionSlugs,
+  );
 }
 
 export function toggleSavedCollectionSlug(slug: string): {
@@ -293,9 +333,9 @@ export function toggleSavedCollectionSlug(slug: string): {
 export function getPreferredDepartureCity(): DepartureHubSlug {
   if (!isBrowser()) return brandConfig.primaryHubSlug;
   try {
-    const stored = window.localStorage.getItem(
-      STORAGE_KEYS.preferredDepartureCity,
-    );
+    const stored =
+      window.localStorage.getItem(STORAGE_KEYS.preferredDepartureCity) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEYS.preferredDepartureCity);
     if (
       stored &&
       (DEPARTURE_HUB_SLUGS as readonly string[]).includes(stored)
@@ -317,9 +357,39 @@ export function setPreferredDepartureCity(citySlug: DepartureHubSlug): void {
   }
 }
 
+export function getPreferredCountry(): string {
+  if (!isBrowser()) return DEFAULT_COUNTRY_SLUG;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEYS.preferredCountry);
+    const country = getCountryBySlug(stored);
+    if (country && country.status === "active") {
+      return country.slug;
+    }
+  } catch {
+    // ignore
+  }
+  return DEFAULT_COUNTRY_SLUG;
+}
+
+export function setPreferredCountry(countrySlug: string): void {
+  if (!isBrowser()) return;
+  try {
+    const country = getCountryBySlug(countrySlug);
+    if (country && country.status === "active") {
+      window.localStorage.setItem(STORAGE_KEYS.preferredCountry, country.slug);
+    }
+  } catch {
+    // ignore
+  }
+}
+
 export function getStoredBookings(): Booking[] {
   if (!isBrowser()) return DEMO_SEED_BOOKINGS;
-  const existing = readJson<Booking[] | null>(STORAGE_KEYS.bookings, null);
+  const existing = readJson<Booking[] | null>(
+    STORAGE_KEYS.bookings,
+    null,
+    LEGACY_STORAGE_KEYS.bookings,
+  );
   if (!existing) {
     writeJson(STORAGE_KEYS.bookings, DEMO_SEED_BOOKINGS);
     return DEMO_SEED_BOOKINGS;
@@ -338,7 +408,11 @@ export function resetStoredBookingsToDemo(): Booking[] {
 }
 
 export function getCheckoutDraft(): CheckoutDraft | null {
-  return readJson<CheckoutDraft | null>(STORAGE_KEYS.checkoutDraft, null);
+  return readJson<CheckoutDraft | null>(
+    STORAGE_KEYS.checkoutDraft,
+    null,
+    LEGACY_STORAGE_KEYS.checkoutDraft,
+  );
 }
 
 export function saveCheckoutDraft(draft: CheckoutDraft): void {
@@ -349,13 +423,18 @@ export function clearCheckoutDraft(): void {
   if (!isBrowser()) return;
   try {
     window.localStorage.removeItem(STORAGE_KEYS.checkoutDraft);
+    window.localStorage.removeItem(LEGACY_STORAGE_KEYS.checkoutDraft);
   } catch {
     // ignore
   }
 }
 
 export function getStoredCustomTripQuotes(): CustomTripRequest[] {
-  return readJson<CustomTripRequest[]>(STORAGE_KEYS.customTripQuotes, []);
+  return readJson<CustomTripRequest[]>(
+    STORAGE_KEYS.customTripQuotes,
+    [],
+    LEGACY_STORAGE_KEYS.customTripQuotes,
+  );
 }
 
 export function saveCustomTripQuote(
@@ -368,7 +447,11 @@ export function saveCustomTripQuote(
 }
 
 export function getPlannedTripItems(): PlannedTripItem[] {
-  return readJson<PlannedTripItem[]>(STORAGE_KEYS.plannedTripItems, []);
+  return readJson<PlannedTripItem[]>(
+    STORAGE_KEYS.plannedTripItems,
+    [],
+    LEGACY_STORAGE_KEYS.plannedTripItems,
+  );
 }
 
 export function savePlannedTripItems(
@@ -379,7 +462,11 @@ export function savePlannedTripItems(
 }
 
 export function getTransferRequests(): TransferRequest[] {
-  return readJson<TransferRequest[]>(STORAGE_KEYS.transferRequests, []);
+  return readJson<TransferRequest[]>(
+    STORAGE_KEYS.transferRequests,
+    [],
+    LEGACY_STORAGE_KEYS.transferRequests,
+  );
 }
 
 export function saveTransferRequest(

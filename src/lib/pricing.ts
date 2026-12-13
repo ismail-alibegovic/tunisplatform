@@ -6,10 +6,42 @@ import type {
   OptionalExtra,
   PaymentMode,
   PricingBasis,
+  PromoCodeValidationResult,
+  PromoDiscountSummary,
   SelectedExtraSelection,
   Tour,
   TourPriceRule,
 } from "@/types/domain";
+
+export interface PromoCodeRule {
+  code: "DAYMORE10" | "HOTEL5";
+  percentage: number;
+  minTotal?: number;
+  maxDurationDays?: number;
+  maxDurationHours?: number;
+}
+
+export const PROMO_CODES: Record<string, PromoCodeRule> = {
+  DAYMORE10: {
+    code: "DAYMORE10",
+    percentage: 10,
+    minTotal: 30,
+  },
+  HOTEL5: {
+    code: "HOTEL5",
+    percentage: 5,
+    maxDurationDays: 1,
+    maxDurationHours: 5.5,
+  },
+};
+
+export interface ValidatePromoCodeContext {
+  isOnRequest: boolean;
+  basePlusExtrasTotal: number | null;
+  tourDurationHours?: number;
+  tourDurationDays?: number;
+  locale?: ActiveLocale;
+}
 
 export interface CalculateBookingPriceInput {
   priceRule: TourPriceRule;
@@ -20,6 +52,9 @@ export interface CalculateBookingPriceInput {
   selectedExtras?: OptionalExtra[];
   paymentMode?: PaymentMode;
   depositPercentageOverride?: number;
+  promoCode?: string;
+  tourDurationHours?: number;
+  tourDurationDays?: number;
   locale?: ActiveLocale;
 }
 
@@ -48,6 +83,8 @@ export interface CalculateBookingPriceResult {
   baseTotal: number | null;
   extrasBreakdown: SelectedExtraSelection[];
   extrasTotal: number;
+  discount: PromoDiscountSummary | null;
+  promoValidation: PromoCodeValidationResult | null;
   total: number | null;
   deposit: DepositBreakdown;
 }
@@ -198,6 +235,124 @@ export function calculateDepositBreakdown(
   };
 }
 
+export function validatePromoCode(
+  rawCode: string | undefined | null,
+  context: ValidatePromoCodeContext,
+): PromoCodeValidationResult {
+  const locale = context.locale ?? "en";
+  const normalizedCode = (rawCode ?? "").trim().toUpperCase();
+
+  if (!normalizedCode) {
+    return {
+      valid: false,
+      code: "",
+      discountPercentage: 0,
+      discountAmount: 0,
+      label: null,
+      reason:
+        locale === "pl" ? "Wpisz kod promocyjny." : "Enter a promo code.",
+    };
+  }
+
+  if (
+    context.isOnRequest ||
+    context.basePlusExtrasTotal === null ||
+    context.basePlusExtrasTotal <= 0
+  ) {
+    return {
+      valid: false,
+      code: normalizedCode,
+      discountPercentage: 0,
+      discountAmount: 0,
+      label: null,
+      reason:
+        locale === "pl"
+          ? "Kody promocyjne nie dotyczą wycieczek wycenianych indywidualnie (na zapytanie)."
+          : "Promo codes cannot be applied to on-request quoted excursions.",
+    };
+  }
+
+  const rule = PROMO_CODES[normalizedCode];
+  if (!rule) {
+    return {
+      valid: false,
+      code: normalizedCode,
+      discountPercentage: 0,
+      discountAmount: 0,
+      label: null,
+      reason:
+        locale === "pl"
+          ? "Nieznany lub wygasły kod promocyjny."
+          : "Promo code not recognized or expired.",
+    };
+  }
+
+  if (
+    rule.minTotal !== undefined &&
+    context.basePlusExtrasTotal < rule.minTotal
+  ) {
+    return {
+      valid: false,
+      code: normalizedCode,
+      discountPercentage: 0,
+      discountAmount: 0,
+      label: null,
+      reason:
+        locale === "pl"
+          ? `Kod ${rule.code} obowiązuje przy wartości zamówienia od ${rule.minTotal} €.`
+          : `${rule.code} applies to excursions with a subtotal of at least €${rule.minTotal}.`,
+    };
+  }
+
+  if (
+    rule.maxDurationDays !== undefined &&
+    rule.maxDurationHours !== undefined
+  ) {
+    const days = context.tourDurationDays;
+    const hours = context.tourDurationHours;
+    const qualifies =
+      days === rule.maxDurationDays &&
+      typeof hours === "number" &&
+      hours > 0 &&
+      hours <= rule.maxDurationHours;
+
+    if (!qualifies) {
+      return {
+        valid: false,
+        code: normalizedCode,
+        discountPercentage: 0,
+        discountAmount: 0,
+        label: null,
+        reason:
+          locale === "pl"
+            ? `Kod ${rule.code} dotyczy wyłącznie krótkich wycieczek półdniowych (do ${rule.maxDurationHours.toString().replace(".", ",")} godz.).`
+            : `${rule.code} is valid only on short or half-day hotel excursions (up to ${rule.maxDurationHours} hours).`,
+      };
+    }
+  }
+
+  const rawDiscount = roundCurrency(
+    context.basePlusExtrasTotal * (rule.percentage / 100),
+  );
+  const discountAmount = Math.min(
+    rawDiscount,
+    Math.max(0, roundCurrency(context.basePlusExtrasTotal - 0.01)),
+  );
+  const label =
+    locale === "pl"
+      ? `${rule.percentage}% zniżki (${rule.code})`
+      : `${rule.percentage}% off (${rule.code})`;
+
+  return {
+    valid: true,
+    code: rule.code,
+    discountPercentage: rule.percentage,
+    discountAmount,
+    label,
+    reason: null,
+  };
+}
+
 export function calculateBookingPrice(
   input: CalculateBookingPriceInput,
 ): CalculateBookingPriceResult {
@@ -210,6 +365,9 @@ export function calculateBookingPrice(
     selectedExtras = [],
     paymentMode = "deposit",
     depositPercentageOverride,
+    promoCode,
+    tourDurationHours,
+    tourDurationDays,
     locale = "en",
   } = input;
 
@@ -263,6 +421,16 @@ export function calculateBookingPrice(
     priceRule.basis === "on-request" ||
     (!hasValidPerPersonPrice && !hasValidFlatPrice)
   ) {
+    const promoValidation = promoCode?.trim()
+      ? validatePromoCode(promoCode, {
+          isOnRequest: true,
+          basePlusExtrasTotal: null,
+          tourDurationHours,
+          tourDurationDays,
+          locale,
+        })
+      : null;
+
     return {
       basis: "on-request",
       currency: priceRule.currency,
@@ -281,6 +449,8 @@ export function calculateBookingPrice(
       baseTotal: null,
       extrasBreakdown,
       extrasTotal,
+      discount: null,
+      promoValidation,
       total: null,
       deposit: calculateDepositBreakdown(
         null,
@@ -310,7 +480,30 @@ export function calculateBookingPrice(
     baseTotal = roundCurrency(flatAmount);
   }
 
-  const total = roundCurrency(baseTotal + extrasTotal);
+  const subtotal = roundCurrency(baseTotal + extrasTotal);
+  const promoValidation = promoCode?.trim()
+    ? validatePromoCode(promoCode, {
+        isOnRequest: false,
+        basePlusExtrasTotal: subtotal,
+        tourDurationHours,
+        tourDurationDays,
+        locale,
+      })
+    : null;
+
+  const discount: PromoDiscountSummary | null =
+    promoValidation && promoValidation.valid && promoValidation.label
+      ? {
+          code: promoValidation.code,
+          label: promoValidation.label,
+          percentage: promoValidation.discountPercentage,
+          amount: promoValidation.discountAmount,
+        }
+      : null;
+
+  const total = roundCurrency(
+    Math.max(0, subtotal - (discount?.amount ?? 0)),
+  );
 
   return {
     basis: priceRule.basis,
@@ -330,6 +523,8 @@ export function calculateBookingPrice(
     baseTotal,
     extrasBreakdown,
     extrasTotal,
+    discount,
+    promoValidation,
     total,
     deposit: calculateDepositBreakdown(total, paymentMode, effectiveDepositPct),
   };

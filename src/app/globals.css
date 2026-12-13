@@ -1,32 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ivory: #F7F3EB;
-  --bg-linen: #EFE9DC;
-  --bg-linen-deep: #E6DEC9;
-  --border-sand: #DCC9AA;
-  --accent-terracotta: #B85F41;
-  --accent-terracotta-hover: #9F4F34;
-  --accent-mediterranean: #174B63;
-  --accent-mediterranean-hover: #11394B;
-  --accent-olive: #65704D;
-  --text-charcoal: #242723;
-  --text-slate: #5A5D56;
-  --text-muted: rgba(36, 39, 35, 0.72);
+  /* adaymore editorial palette */
+  --bg-ivory: #F5F0E6;
+  --bg-linen: #EDE5D6;
+  --bg-limestone: #EDE5D6;
+  --bg-linen-deep: #E2D7C3;
+  --border-sand: #D9CEBC;
 
-  /* Mobile layout & fluid type tokens */
+  --accent-petrol: #073D45;
+  --accent-petrol-deep: #042A30;
+  --accent-mediterranean: #073D45;
+  --accent-mediterranean-hover: #042A30;
+
+  --accent-terracotta: #E16B42;
+  --accent-terracotta-hover: #C95730;
+  --accent-aqua: #82BFC0;
+  --accent-olive: #5E6D4D;
+
+  --text-charcoal: #202521;
+  --text-ink: #202521;
+  --text-slate: #4D544E;
+  --text-muted: rgba(32, 37, 33, 0.72);
+
+  /* Mobile layout & fluid editorial display tokens */
   --mobile-header-h: 3.5rem;
   --mobile-bar-h: 4.75rem;
-  --type-display-hero: clamp(2rem, 6.2vw + 0.75rem, 3.75rem);
-  --type-display-section: clamp(1.5rem, 3.4vw + 0.65rem, 2.5rem);
-  --type-display-card: clamp(1.125rem, 1.5vw + 0.75rem, 1.375rem);
+  --type-display-hero: clamp(2.65rem, 6.2vw, 5.5rem);
+  --type-display-section: clamp(2rem, 4vw, 3.5rem);
+  --type-display-card: clamp(1.2rem, 1.5vw + 0.75rem, 1.5rem);
 }
 
 @theme inline {
   --color-ivory: var(--bg-ivory);
   --color-linen: var(--bg-linen);
+  --color-limestone: var(--bg-linen);
   --color-linen-deep: var(--bg-linen-deep);
   --color-sand: var(--border-sand);
+
+  --color-petrol: var(--accent-petrol);
+  --color-petrol-deep: var(--accent-petrol-deep);
+  --color-aqua: var(--accent-aqua);
+  --color-ink: var(--text-charcoal);
+
   --color-terracotta: var(--accent-terracotta);
   --color-terracotta-hover: var(--accent-terracotta-hover);
   --color-mediterranean: var(--accent-mediterranean);
@@ -34,10 +50,12 @@
   --color-olive: var(--accent-olive);
   --color-charcoal: var(--text-charcoal);
   --color-slate: var(--text-slate);
+
   --color-background: var(--bg-ivory);
   --color-foreground: var(--text-charcoal);
-  --font-serif: var(--font-fraunces), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+
+  --font-serif: var(--font-instrument-serif), var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -55,11 +73,11 @@
     background-color: var(--bg-ivory);
     color: var(--text-charcoal);
     font-family: var(--font-sans);
-    line-height: 1.6;
+    line-height: 1.62;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
-    -webkit-tap-highlight-color: rgba(184, 95, 65, 0.14);
+    -webkit-tap-highlight-color: rgba(225, 107, 66, 0.16);
   }
 
   h1,
@@ -67,6 +85,7 @@
   h3,
   h4 {
     font-family: var(--font-serif);
+    font-weight: 400;
     color: var(--text-charcoal);
     letter-spacing: -0.02em;
   }
@@ -96,34 +115,40 @@
   }
 
   ::selection {
-    background-color: rgba(184, 95, 65, 0.18);
+    background-color: rgba(225, 107, 66, 0.22);
     color: var(--text-charcoal);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-mediterranean);
+    outline: 2px solid var(--accent-petrol);
     outline-offset: 2px;
   }
 }
 
-/* Fluid editorial display scale */
+/* Monumental editorial display scale */
 .type-display-hero {
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-size: var(--type-display-hero);
-  line-height: 1.08;
+  line-height: 1.02;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .type-display-section {
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-size: var(--type-display-section);
-  line-height: 1.15;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .type-display-card {
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-size: var(--type-display-card);
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 /* Safe-area utilities */
@@ -183,12 +208,28 @@ body.scroll-lock {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.028;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .hairline-rule {
   border-color: var(--border-sand);
+}
+
+.hairline-rule-petrol {
+  border-color: rgba(130, 191, 192, 0.24);
+}
+
+.editorial-divider {
+  height: 1px;
+  width: 100%;
+  background-color: var(--border-sand);
+}
+
+.editorial-divider-petrol {
+  height: 1px;
+  width: 100%;
+  background-color: rgba(130, 191, 192, 0.22);
 }
 
 /* Reduced motion support */
@@ -218,8 +259,8 @@ body.scroll-lock {
   background-color: var(--bg-ivory);
   color: var(--text-charcoal);
   border: 1px solid var(--border-sand);
-  border-radius: 4px;
-  box-shadow: 0 4px 14px rgba(36, 39, 35, 0.08);
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(4, 42, 48, 0.12);
   padding: 2px;
 }
 
@@ -247,7 +288,7 @@ body.scroll-lock {
 
 .leaflet-control-zoom {
   border: 1px solid var(--border-sand) !important;
-  border-radius: 4px !important;
+  border-radius: 3px !important;
   box-shadow: none !important;
   overflow: hidden;
 }
@@ -263,16 +304,17 @@ body.scroll-lock {
 }
 
 .leaflet-control-attribution {
-  background-color: rgba(247, 243, 235, 0.88) !important;
+  background-color: rgba(245, 240, 230, 0.9) !important;
   color: var(--text-slate) !important;
   font-size: 11px !important;
 }
 
 .leaflet-control-attribution a {
-  color: var(--accent-mediterranean) !important;
+  color: var(--accent-petrol) !important;
 }
 
-.tunaya-map-pin {
+.tunaya-map-pin,
+.adaymore-map-pin {
   background: transparent;
   border: none;
 }
@@ -286,7 +328,7 @@ body.scroll-lock {
   html,
   body {
     background: #ffffff !important;
-    color: #242723 !important;
+    color: #202521 !important;
     font-size: 11pt;
   }
 
@@ -304,7 +346,7 @@ body.scroll-lock {
 
   .print-voucher {
     background: #ffffff !important;
-    border: 1px solid #dcc9aa !important;
+    border: 1px solid #d9cebc !important;
     box-shadow: none !important;
     break-inside: avoid;
     page-break-inside: avoid;

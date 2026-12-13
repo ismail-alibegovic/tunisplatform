@@ -33,7 +33,7 @@ const MAJOR_ROUTES = [
   "/collections/into-the-sahara",
   "/build-your-trip",
   "/checkout",
-  "/booking/confirmation/TNY-2026-MON01",
+  "/booking/confirmation/ADM-2026-MON01",
   "/booking/manage",
   "/saved",
   "/about",
@@ -53,7 +53,7 @@ async function assertNoHorizontalOverflow(page: Page, contextLabel: string) {
   ).toBeLessThanOrEqual(innerWidth);
 }
 
-test.describe("Tunaya Mobile UX — End-to-End Mobile Journeys & Viewport Sweep", () => {
+test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Sweep", () => {
   for (const profile of MOBILE_PROFILES) {
     test(`Full mobile booking journey on ${profile.name}`, async ({ page }) => {
       test.setTimeout(90_000);
@@ -152,7 +152,7 @@ test.describe("Tunaya Mobile UX — End-to-End Mobile Journeys & Viewport Sweep"
       await page.waitForURL(/\/checkout$/);
       await assertNoHorizontalOverflow(page, `${profile.name} /checkout`);
 
-      // 8. Checkout mobile flow: collapsible summary + Step 1 -> Step 2 -> Step 3 -> Payment
+      // 8. Checkout mobile flow: collapsible summary + 7-step flow (Steps 1-5 -> Payment)
       await expect(page.getByTestId("mobile-summary-toggle")).toBeVisible();
       await page.getByTestId("mobile-summary-toggle").click();
       await expect(page.getByTestId("mobile-summary-panel")).toBeVisible();
@@ -164,6 +164,15 @@ test.describe("Tunaya Mobile UX — End-to-End Mobile Journeys & Viewport Sweep"
       await page.getByTestId("checkout-continue-step3").click();
 
       await expect(page.getByTestId("checkout-step-3")).toBeVisible();
+      await assertNoHorizontalOverflow(page, `${profile.name} /checkout step 3`);
+      await page.getByTestId("checkout-continue-step4").click();
+
+      await expect(page.getByTestId("checkout-step-4")).toBeVisible();
+      await expect(page.getByTestId("input-pickup-hotel")).not.toHaveValue("");
+      await page.getByTestId("checkout-continue-step5").click();
+
+      await expect(page.getByTestId("checkout-step-5")).toBeVisible();
+      await assertNoHorizontalOverflow(page, `${profile.name} /checkout step 5`);
       await page.getByTestId("terms-consent-checkbox").check();
       await page.getByTestId("checkout-proceed-payment").click();
       await page.waitForURL(/\/checkout\/payment/);
@@ -184,7 +193,7 @@ test.describe("Tunaya Mobile UX — End-to-End Mobile Journeys & Viewport Sweep"
       const downloadPromise = page.waitForEvent("download");
       await page.getByTestId("download-voucher-btn").click();
       const download = await downloadPromise;
-      expect(download.suggestedFilename()).toMatch(/tunaya-(?:demo-)?voucher-.*\.html$/i);
+      expect(download.suggestedFilename()).toMatch(/^adaymore-(?:demo-)?voucher-ADM-2026-.*\.html$/i);
       const stream = await download.createReadStream();
       let htmlContent = "";
       if (stream) {
@@ -194,6 +203,8 @@ test.describe("Tunaya Mobile UX — End-to-End Mobile Journeys & Viewport Sweep"
       }
       expect(htmlContent).toContain('name="viewport"');
       expect(htmlContent).toContain("@media (max-width: 600px)");
+      expect(htmlContent).toContain("adaymore");
+      expect(htmlContent).not.toMatch(/tunaya/i);
     });
   }
 

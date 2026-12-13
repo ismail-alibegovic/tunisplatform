@@ -7,18 +7,21 @@ export type BadgeTone =
   | "sand"
   | "terracotta"
   | "mediterranean"
+  | "petrol"
+  | "aqua"
   | "olive"
   | "charcoal";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  ivory: "bg-ivory text-charcoal border-sand",
-  linen: "bg-linen text-charcoal border-sand",
-  sand: "bg-sand/40 text-charcoal border-sand",
+  ivory: "bg-ivory text-ink border-sand",
+  linen: "bg-linen text-ink border-sand",
+  sand: "bg-sand/40 text-ink border-sand",
   terracotta: "bg-terracotta/12 text-terracotta-hover border-terracotta/30",
-  mediterranean:
-    "bg-mediterranean/10 text-mediterranean border-mediterranean/25",
+  mediterranean: "bg-petrol/10 text-petrol border-petrol/25",
+  petrol: "bg-petrol text-ivory border-petrol",
+  aqua: "bg-aqua/15 text-petrol border-aqua/45",
   olive: "bg-olive/12 text-olive border-olive/30",
-  charcoal: "bg-charcoal text-ivory border-charcoal",
+  charcoal: "bg-ink text-ivory border-ink",
 };
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -35,7 +38,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] leading-snug",
+        "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] leading-snug",
         TONE_CLASSES[tone],
         className,
       )}

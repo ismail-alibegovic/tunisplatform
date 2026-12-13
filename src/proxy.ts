@@ -3,6 +3,7 @@ import {
   type ActiveLocale,
   isActiveLocale,
   isSupportedLocale,
+  LEGACY_LOCALE_COOKIE_NAME,
   LOCALE_COOKIE_NAME,
   parseAcceptLanguageLocale,
 } from "@/config/locales";
@@ -11,6 +12,12 @@ function resolveRequestLocale(request: NextRequest): ActiveLocale {
   const cookieLocale = request.cookies.get(LOCALE_COOKIE_NAME)?.value;
   if (isActiveLocale(cookieLocale)) {
     return cookieLocale;
+  }
+  const legacyCookieLocale = request.cookies.get(
+    LEGACY_LOCALE_COOKIE_NAME,
+  )?.value;
+  if (isActiveLocale(legacyCookieLocale)) {
+    return legacyCookieLocale;
   }
   return parseAcceptLanguageLocale(request.headers.get("accept-language"));
 }

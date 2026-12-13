@@ -6,6 +6,7 @@ import {
   CollectionPlannerClient,
   type CollectionResolvedItem,
 } from "@/components/collections/CollectionPlannerClient";
+import { EditorialReveal } from "@/components/motion";
 import { Badge } from "@/components/ui/Badge";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
@@ -82,8 +83,7 @@ export default async function CollectionDetailPage({
     (m) => m.id === collection.heroImageId,
   );
   const heroOverlay = localizedMedia[collection.heroImageId];
-  const heroAlt =
-    heroOverlay?.alt || baseHeroAsset?.alt || collection.title;
+  const heroAlt = heroOverlay?.alt || baseHeroAsset?.alt || collection.title;
 
   const resolvedItems: CollectionResolvedItem[] = collection.items
     .map((item) => {
@@ -109,37 +109,42 @@ export default async function CollectionDetailPage({
     .slice(0, 3);
 
   return (
-    <div className="bg-ivory pb-24 lg:pb-0">
-      {/* Breadcrumb & Hero */}
-      <section className="border-b border-sand bg-linen/50">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="bg-ivory text-ink pb-24 lg:pb-0">
+      {/* Deep Petrol Editorial Hero */}
+      <section className="border-b border-aqua/20 bg-petrol text-ivory surface-paper-grain">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <nav
             aria-label={isPl ? "Nawigacja okruszkowa" : "Breadcrumb"}
-            className="flex flex-wrap items-center gap-2 text-xs text-slate"
+            className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ivory/70"
           >
-            <LocaleLink href="/" className="hover:text-terracotta">
+            <LocaleLink href="/" className="hover:text-aqua">
               {isPl ? "Strona główna" : "Home"}
             </LocaleLink>
             <span aria-hidden="true">/</span>
-            <LocaleLink href="/collections" className="hover:text-terracotta">
+            <LocaleLink href="/collections" className="hover:text-aqua">
               {messages.nav.collections}
             </LocaleLink>
             <span aria-hidden="true">/</span>
-            <span className="font-medium text-charcoal">
-              {collection.title}
-            </span>
+            <span className="text-ivory">{collection.title}</span>
           </nav>
 
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 space-y-4">
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-6 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone={isPackage ? "terracotta" : "mediterranean"}>
+                <Badge
+                  tone={isPackage ? "terracotta" : "aqua"}
+                  className={
+                    isPackage
+                      ? "bg-terracotta text-ivory border-none"
+                      : "bg-aqua/15 text-aqua border-aqua/35"
+                  }
+                >
                   {isPackage ? (
                     <>
                       <Layers className="h-3 w-3" />
                       {isPl
-                        ? "Konfigurowalny plan kilkudniowy"
-                        : "Customizable Package Blueprint"}
+                        ? "Konfigurowalny pakiet kilkudniowy"
+                        : "Compatible Multi-Excursion Package"}
                     </>
                   ) : hasSeasonFocus ? (
                     <>
@@ -157,18 +162,23 @@ export default async function CollectionDetailPage({
                     </>
                   )}
                 </Badge>
-                <Badge tone="linen">{collection.durationBadge}</Badge>
+                <Badge
+                  tone="petrol"
+                  className="bg-petrol-deep text-ivory/90 border-aqua/25"
+                >
+                  {collection.durationBadge}
+                </Badge>
               </div>
 
-              <h1 className="font-serif text-[clamp(1.85rem,7vw,3rem)] font-medium leading-[1.12] tracking-tight text-charcoal">
+              <h1 className="type-display-hero text-ivory">
                 {collection.title}
               </h1>
 
-              <p className="text-base sm:text-lg text-charcoal/90 leading-relaxed">
+              <p className="text-base sm:text-lg text-ivory/90 leading-relaxed">
                 {collection.subtitle}
               </p>
 
-              <p className="text-[15px] sm:text-base text-slate leading-[1.68]">
+              <p className="text-[15px] sm:text-base text-ivory/78 leading-[1.68]">
                 {collection.description}
               </p>
 
@@ -179,13 +189,14 @@ export default async function CollectionDetailPage({
                   itemTitle={collection.title}
                   showLabel
                   variant="outline"
+                  className="border-aqua/40 text-ivory hover:bg-petrol-deep hover:text-ivory"
                 />
-                <span className="inline-flex items-center gap-1.5 text-xs text-slate">
-                  <MapPin className="h-3.5 w-3.5 text-mediterranean" />
+                <span className="inline-flex items-center gap-1.5 text-xs text-ivory/80">
+                  <MapPin className="h-3.5 w-3.5 text-aqua" />
                   {messages.collections.recommendedHubLabel}:{" "}
                   <LocaleLink
                     href={`/destinations/${collection.recommendedHub}`}
-                    className="font-semibold text-charcoal underline decoration-sand underline-offset-4 hover:text-terracotta"
+                    className="font-semibold text-aqua underline decoration-aqua/45 underline-offset-4 hover:text-ivory"
                   >
                     {recommendedHubMeta?.name ?? collection.recommendedHub}
                   </LocaleLink>
@@ -195,7 +206,7 @@ export default async function CollectionDetailPage({
               {/* Seasonal Editorial Context & Filtered /tours?season= Links */}
               {hasSeasonFocus && (
                 <div
-                  className="rounded-[4px] border border-terracotta/30 bg-ivory p-4 space-y-3 text-xs text-charcoal/85 leading-relaxed"
+                  className="rounded-[2px] border border-aqua/25 bg-petrol-deep/75 p-4 space-y-3 text-xs text-ivory/85 leading-relaxed"
                   data-testid="collection-seasonal-context"
                 >
                   <div className="flex items-start gap-2.5">
@@ -205,7 +216,7 @@ export default async function CollectionDetailPage({
                     />
                     <div className="space-y-1">
                       <p>
-                        <strong className="text-charcoal">
+                        <strong className="text-ivory">
                           {isPl ? "Kontekst sezonowy" : "Seasonal Editorial Focus"} (
                           {seasonFocus
                             .map((s) => getSeasonLabel(s, locale))
@@ -219,14 +230,14 @@ export default async function CollectionDetailPage({
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-aqua">
                       {isPl ? "Filtruj pełny katalog:" : "Filter full catalogue:"}
                     </span>
                     {seasonFocus.map((seasonKey) => (
                       <LocaleLink
                         key={seasonKey}
                         href={`/tours?season=${seasonKey}`}
-                        className="inline-flex min-h-[36px] items-center gap-1 rounded-[3px] border border-mediterranean/35 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean transition-colors hover:border-terracotta hover:bg-linen hover:text-terracotta"
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded-[2px] border border-aqua/35 bg-petrol px-3 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
                       >
                         <span>
                           {isPl
@@ -242,28 +253,28 @@ export default async function CollectionDetailPage({
 
               {/* Explicit Editorial vs Package Distinction Callout */}
               <div
-                className="rounded-[4px] border border-sand bg-ivory p-4 text-xs text-charcoal/85 leading-relaxed"
+                className="rounded-[2px] border border-aqua/25 bg-petrol-deep/75 p-4 text-xs text-ivory/85 leading-relaxed"
                 data-testid="collection-kind-callout"
               >
                 <div className="flex items-start gap-2.5">
                   <Info
-                    className="mt-0.5 h-4 w-4 shrink-0 text-mediterranean"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-aqua"
                     strokeWidth={1.75}
                   />
                   <div>
                     {isPackage ? (
                       isPl ? (
                         <>
-                          <strong className="text-charcoal">
-                            Informacja o planie kilkudniowym:
+                          <strong className="text-ivory">
+                            Informacja o pakiecie kilkudniowym:
                           </strong>{" "}
-                          Ta kolekcja proponuje kolejność wycieczek na kilka
-                          dni. Poniżej możesz włączać i wyłączać wybrane
+                          Ta kolekcja proponuje kolejność kompatybilnych wycieczek
+                          na kilka dni. Poniżej możesz włączać i wyłączać wybrane
                           pozycje, sprawdzić zgodność z miastem wyjazdu oraz
                           przesłać zestaw do{" "}
                           <LocaleLink
                             href={`/build-your-trip?collection=${collection.slug}`}
-                            className="font-semibold text-mediterranean underline"
+                            className="font-semibold text-aqua underline"
                           >
                             Planera podróży
                           </LocaleLink>
@@ -272,26 +283,25 @@ export default async function CollectionDetailPage({
                         </>
                       ) : (
                         <>
-                          <strong className="text-charcoal">
-                            Package Framework Notice:
+                          <strong className="text-ivory">
+                            Compatible Package Notice:
                           </strong>{" "}
-                          This collection proposes a suggested multi-day
-                          excursion sequence. You can toggle individual
-                          excursions below, check departure city compatibility,
-                          and transfer them into{" "}
+                          This collection proposes a suggested multi-excursion
+                          sequence. Toggle individual excursions below, check
+                          departure city compatibility, and send them into{" "}
                           <LocaleLink
                             href={`/build-your-trip?collection=${collection.slug}`}
-                            className="font-semibold text-mediterranean underline"
+                            className="font-semibold text-aqua underline"
                           >
                             Build Your Trip
                           </LocaleLink>{" "}
                           to schedule dates and prepare a custom{" "}
-                          {brandConfig.name} trip quote request.
+                          {brandConfig.name} booking or quote.
                         </>
                       )
                     ) : isPl ? (
                       <>
-                        <strong className="text-charcoal">
+                        <strong className="text-ivory">
                           Informacja o kolekcji tematycznej:
                         </strong>{" "}
                         Jest to zestawienie inspiracji tematycznych, a nie
@@ -301,7 +311,7 @@ export default async function CollectionDetailPage({
                       </>
                     ) : (
                       <>
-                        <strong className="text-charcoal">
+                        <strong className="text-ivory">
                           Editorial Collection Notice:
                         </strong>{" "}
                         This is a thematic showcase rather than a fixed bundle.
@@ -316,7 +326,7 @@ export default async function CollectionDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[4px] border border-sand bg-linen">
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[2px] bg-petrol-deep">
                 {baseHeroAsset && (
                   <Image
                     src={baseHeroAsset.path}
@@ -328,14 +338,14 @@ export default async function CollectionDetailPage({
                   />
                 )}
               </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-ivory/75">
                 <span>
-                  <strong className="text-charcoal">
+                  <strong className="text-ivory">
                     {messages.collections.idealForLabel}:
                   </strong>{" "}
                   {collection.idealFor}
                 </span>
-                <span className="font-mono text-[11px]">
+                <span className="font-mono text-[11px] text-aqua">
                   {isPl
                     ? `${resolvedItems.length} ${pluralizePl(resolvedItems.length, "wyselekcjonowana wycieczka", "wyselekcjonowane wycieczki", "wyselekcjonowanych wycieczek")}`
                     : `${resolvedItems.length} curated excursions`}
@@ -347,66 +357,70 @@ export default async function CollectionDetailPage({
       </section>
 
       {/* Interactive Collection Selector & Trip Builder Hand-off */}
-      <section className="py-9 sm:py-16">
+      <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <CollectionPlannerClient
-            collection={collection}
-            items={resolvedItems}
-          />
+          <EditorialReveal>
+            <CollectionPlannerClient
+              collection={collection}
+              items={resolvedItems}
+            />
+          </EditorialReveal>
         </div>
       </section>
 
       {/* Sibling Collections */}
-      <section className="border-t border-sand bg-linen/50 py-10 sm:py-14">
+      <section className="border-t border-sand bg-linen/50 py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-serif text-2xl font-medium text-charcoal">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="type-display-section text-ink">
               {isPl
                 ? "Pozostałe wyselekcjonowane kolekcje"
                 : "More Curated Collections"}
             </h2>
             <LocaleLink
               href="/collections"
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-mediterranean hover:text-terracotta"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-petrol hover:text-terracotta"
             >
               {isPl
                 ? `Zobacz wszystkie ${collections.length} kolekcji →`
                 : `View all ${collections.length} collections →`}
             </LocaleLink>
           </div>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {relatedCollections.map((rel) => (
               <LocaleLink
                 key={rel.id}
                 href={`/collections/${rel.slug}`}
-                className="group rounded-[4px] border border-sand bg-ivory p-5 transition-colors hover:border-charcoal/40"
+                className="group flex flex-col justify-between rounded-[2px] border border-sand bg-ivory p-6 transition-colors hover:border-petrol/50"
               >
-                <Badge
-                  tone={
-                    rel.collectionKind === "package"
-                      ? "terracotta"
-                      : "mediterranean"
-                  }
-                >
-                  {rel.collectionKind === "package"
-                    ? isPl
-                      ? "Plan kilkudniowy"
-                      : "Package Blueprint"
-                    : rel.seasonFocus?.length
+                <div>
+                  <Badge
+                    tone={
+                      rel.collectionKind === "package"
+                        ? "terracotta"
+                        : "petrol"
+                    }
+                  >
+                    {rel.collectionKind === "package"
                       ? isPl
-                        ? "Przewodnik sezonowy"
-                        : "Seasonal Guide"
-                      : isPl
-                        ? "Przewodnik tematyczny"
-                        : "Editorial Guide"}
-                </Badge>
-                <h3 className="mt-3 font-serif text-xl font-medium text-charcoal group-hover:text-terracotta">
-                  {rel.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-slate line-clamp-2">
-                  {rel.subtitle}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean">
+                        ? "Pakiet kilkudniowy"
+                        : "Compatible Package"
+                      : rel.seasonFocus?.length
+                        ? isPl
+                          ? "Przewodnik sezonowy"
+                          : "Seasonal Guide"
+                        : isPl
+                          ? "Przewodnik tematyczny"
+                          : "Editorial Guide"}
+                  </Badge>
+                  <h3 className="mt-3 font-serif text-2xl font-normal text-ink group-hover:text-terracotta transition-colors">
+                    {rel.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-slate line-clamp-2 leading-relaxed">
+                    {rel.subtitle}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-petrol">
                   {messages.collections.viewCollectionCta}{" "}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>

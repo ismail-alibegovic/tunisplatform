@@ -10,8 +10,10 @@ export const DEFAULT_LOCALE: ActiveLocale = "en";
 
 export const ACTIVE_LOCALE: ActiveLocale = "en";
 
-export const LOCALE_COOKIE_NAME = "tunaya_locale";
-export const LOCALE_STORAGE_KEY = "tunaya_locale_v1";
+export const LOCALE_COOKIE_NAME = "adaymore_locale";
+export const LEGACY_LOCALE_COOKIE_NAME = "tunaya_locale";
+export const LOCALE_STORAGE_KEY = "adaymore_locale_v1";
+export const LEGACY_LOCALE_STORAGE_KEY = "tunaya_locale_v1";
 
 export interface LocaleDefinition {
   code: SupportedLocale;

@@ -36,21 +36,26 @@ export default async function ContactPage({
 
   return (
     <div className="bg-ivory">
-      <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Badge tone="terracotta">{messages.contact.title}</Badge>
-          <h1 className="mt-4 font-serif text-[clamp(1.875rem,6vw,3rem)] leading-[1.12] sm:text-5xl font-medium tracking-tight text-charcoal">
+      <section className="border-b border-petrol-deep bg-petrol text-ivory py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3">
+          <Badge
+            tone="aqua"
+            className="bg-petrol-deep/70 text-aqua border-aqua/35"
+          >
+            {messages.contact.title}
+          </Badge>
+          <h1 className="font-serif text-3xl sm:text-5xl leading-[1.06] text-ivory">
             {isPl
               ? "Kontakt z zespołem w Tunezji"
               : "Contact Our Tunisia Operations Team"}
           </h1>
-          <p className="mt-3 max-w-[65ch] text-base sm:text-lg text-charcoal/80 leading-[1.65]">
+          <p className="max-w-[65ch] text-base sm:text-lg text-ivory/80 leading-[1.65]">
             {messages.contact.subtitle}
           </p>
         </div>
       </section>
 
-      <section className="py-9 sm:py-16">
+      <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -59,17 +64,14 @@ export default async function ContactPage({
 
             <aside className="lg:col-span-5 space-y-6">
               {/* Direct Contact Channels (only rendered as clickable links when configured) */}
-              <div className="rounded-[4px] border border-sand bg-linen/70 p-5 sm:p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-terracotta">
+              <div className="overflow-hidden rounded-[3px] border border-sand bg-linen/55">
+                <div className="bg-petrol px-5 py-4 text-ivory flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-aqua">
                     {messages.contact.directChannelsTitle}
                   </span>
                   <Badge
-                    tone={
-                      brandConfig.hasConfiguredContact
-                        ? "olive"
-                        : "mediterranean"
-                    }
+                    tone="aqua"
+                    className="bg-petrol-deep text-ivory border-aqua/35"
                   >
                     {brandConfig.hasConfiguredContact
                       ? isPl
@@ -81,77 +83,79 @@ export default async function ContactPage({
                   </Badge>
                 </div>
 
-                <h2 className="font-serif text-2xl font-medium text-charcoal">
-                  {isPl
-                    ? "Biuro Monastir i Sahel"
-                    : "Monastir & Sahel Operations"}
-                </h2>
+                <div className="p-5 sm:p-6 space-y-4">
+                  <h2 className="font-serif text-2xl text-ink">
+                    {isPl
+                      ? "Biuro Monastir i Sahel"
+                      : "Monastir & Sahel Operations"}
+                  </h2>
 
-                {brandConfig.hasConfiguredContact ? (
-                  <ul className="space-y-2 text-base sm:text-sm text-charcoal/85">
-                    <li className="flex items-start gap-2.5 py-1">
-                      <MapPin className="mt-1 h-4 w-4 shrink-0 text-mediterranean" />
-                      <span>
-                        {isPl
-                          ? "Główna baza wyjazdowa: Monastir i wybrzeże Sahelu, Tunezja"
-                          : "Primary departure city: Monastir & Sahel Coast, Tunisia"}
-                      </span>
-                    </li>
-                    {brandConfig.supportPhone && (
-                      <li className="flex items-center gap-2.5">
-                        <Phone className="h-4 w-4 shrink-0 text-mediterranean" />
-                        <a
-                          href={`tel:${brandConfig.supportPhone.replace(/[^+\d]/g, "")}`}
-                          className="inline-flex min-h-[44px] items-center font-mono text-charcoal underline-offset-4 hover:text-terracotta hover:underline"
-                        >
-                          {brandConfig.supportPhone}
-                        </a>
+                  {brandConfig.hasConfiguredContact ? (
+                    <ul className="space-y-2 text-base sm:text-sm text-ink/85">
+                      <li className="flex items-start gap-2.5 py-1">
+                        <MapPin className="mt-1 h-4 w-4 shrink-0 text-petrol" />
+                        <span>
+                          {isPl
+                            ? "Główna baza wyjazdowa: Monastir i wybrzeże Sahelu, Tunezja"
+                            : "Primary departure city: Monastir & Sahel Coast, Tunisia"}
+                        </span>
                       </li>
-                    )}
-                    {brandConfig.supportEmail && (
-                      <li className="flex items-center gap-2.5">
-                        <Mail className="h-4 w-4 shrink-0 text-mediterranean" />
-                        <a
-                          href={`mailto:${brandConfig.supportEmail}`}
-                          className="inline-flex min-h-[44px] items-center break-all text-charcoal underline-offset-4 hover:text-terracotta hover:underline"
-                        >
-                          {brandConfig.supportEmail}
-                        </a>
-                      </li>
-                    )}
-                    {brandConfig.whatsappNumber && (
-                      <li className="flex items-center gap-2.5">
-                        <MessageCircle className="h-4 w-4 shrink-0 text-mediterranean" />
-                        <a
-                          href={`https://wa.me/${brandConfig.whatsappNumber.replace(/[^\d]/g, "")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center font-mono text-charcoal underline-offset-4 hover:text-terracotta hover:underline"
-                        >
-                          WhatsApp: {brandConfig.whatsappNumber}
-                        </a>
-                      </li>
-                    )}
-                  </ul>
-                ) : (
-                  <div
-                    className="rounded-[3px] border border-mediterranean/30 bg-ivory p-4 text-sm text-charcoal/85 leading-relaxed space-y-2"
-                    data-testid="contact-demo-notice"
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-mediterranean" />
-                      <p>{brandCopy.demoContactNotice}</p>
+                      {brandConfig.supportPhone && (
+                        <li className="flex items-center gap-2.5">
+                          <Phone className="h-4 w-4 shrink-0 text-petrol" />
+                          <a
+                            href={`tel:${brandConfig.supportPhone.replace(/[^+\d]/g, "")}`}
+                            className="inline-flex min-h-[44px] items-center font-mono text-ink underline-offset-4 hover:text-terracotta-hover hover:underline"
+                          >
+                            {brandConfig.supportPhone}
+                          </a>
+                        </li>
+                      )}
+                      {brandConfig.supportEmail && (
+                        <li className="flex items-center gap-2.5">
+                          <Mail className="h-4 w-4 shrink-0 text-petrol" />
+                          <a
+                            href={`mailto:${brandConfig.supportEmail}`}
+                            className="inline-flex min-h-[44px] items-center break-all text-ink underline-offset-4 hover:text-terracotta-hover hover:underline"
+                          >
+                            {brandConfig.supportEmail}
+                          </a>
+                        </li>
+                      )}
+                      {brandConfig.whatsappNumber && (
+                        <li className="flex items-center gap-2.5">
+                          <MessageCircle className="h-4 w-4 shrink-0 text-petrol" />
+                          <a
+                            href={`https://wa.me/${brandConfig.whatsappNumber.replace(/[^\d]/g, "")}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center font-mono text-ink underline-offset-4 hover:text-terracotta-hover hover:underline"
+                          >
+                            WhatsApp: {brandConfig.whatsappNumber}
+                          </a>
+                        </li>
+                      )}
+                    </ul>
+                  ) : (
+                    <div
+                      className="rounded-[3px] border border-petrol/25 bg-ivory p-4 text-sm text-ink/85 leading-relaxed space-y-2"
+                      data-testid="contact-demo-notice"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <Info className="mt-0.5 h-4 w-4 shrink-0 text-petrol" />
+                        <p>{brandCopy.demoContactNotice}</p>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
               {/* Coverage Areas */}
-              <div className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-6 space-y-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-mediterranean">
+              <div className="border-t border-sand pt-5 space-y-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-petrol">
                   {isPl ? "Obszar wyjazdów" : "Departure Coverage"}
                 </span>
-                <h2 className="font-serif text-xl font-medium text-charcoal">
+                <h2 className="font-serif text-2xl text-ink">
                   {isPl
                     ? "Sześć obsługiwanych miast wyjazdu"
                     : "Six Supported Departure Cities"}
@@ -164,7 +168,7 @@ export default async function ContactPage({
                 <div className="pt-1">
                   <LocaleLink
                     href="/build-your-trip?tab=transfer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm sm:text-xs font-semibold text-mediterranean hover:text-terracotta"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
                   >
                     <Car className="h-4 w-4 shrink-0" />
                     <span>
@@ -177,8 +181,8 @@ export default async function ContactPage({
               </div>
 
               {/* Helpful Quick Links */}
-              <div className="rounded-[4px] border border-sand bg-linen/50 p-5 space-y-1 text-sm">
-                <p className="pb-1 font-semibold text-charcoal">
+              <div className="border-t border-sand pt-5 space-y-1 text-sm">
+                <p className="pb-1 font-semibold text-ink">
                   {isPl
                     ? "Szukasz szybkiej odpowiedzi?"
                     : "Looking for quick answers?"}
@@ -187,7 +191,7 @@ export default async function ContactPage({
                   <li>
                     <LocaleLink
                       href="/faq"
-                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-mediterranean hover:text-terracotta"
+                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
                     >
                       {isPl
                         ? "Przeczytaj najczęstsze pytania (FAQ) →"
@@ -197,7 +201,7 @@ export default async function ContactPage({
                   <li>
                     <LocaleLink
                       href="/booking/manage"
-                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-mediterranean hover:text-terracotta"
+                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
                     >
                       {isPl
                         ? "Wyszukaj zapisaną rezerwację podglądową →"
@@ -207,7 +211,7 @@ export default async function ContactPage({
                   <li>
                     <LocaleLink
                       href="/terms"
-                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-mediterranean hover:text-terracotta"
+                      className="inline-flex min-h-[44px] w-full items-center text-sm sm:text-xs font-semibold text-petrol hover:text-terracotta-hover"
                     >
                       {isPl
                         ? "Zobacz regulamin i zasady podglądu →"

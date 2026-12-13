@@ -3,6 +3,7 @@ import { calculateBookingPrice } from "@/lib/pricing";
 import {
   getStoredBookings,
   resetStoredBookingsToDemo,
+  resolveBookingReferenceAlias,
   saveStoredBookings,
 } from "@/lib/storage";
 import { generateBookingReference } from "@/lib/utils";
@@ -18,6 +19,7 @@ import {
 } from "@/types/domain";
 
 export interface CreateBookingInput {
+  countrySlug?: string;
   tour: Tour;
   departureCitySlug: DepartureHubSlug;
   variantId: string;
@@ -29,8 +31,10 @@ export interface CreateBookingInput {
   selectedExtraIds?: string[];
   pickupLocationId?: string;
   pickupHotel: string;
+  hotelName?: string;
   leadTraveller: LeadTraveller;
   travellers?: Traveller[];
+  promoCode?: string;
   paymentMode?: PaymentMode;
   specialRequests?: string;
   locale?: "en" | "pl";
@@ -62,10 +66,12 @@ export class LocalBookingService implements BookingService {
     reference: string,
     emailOrLastName?: string,
   ): Booking | undefined {
-    const normalizedRef = reference.trim().toUpperCase();
-    const booking = getStoredBookings().find(
-      (b) => b.reference.toUpperCase() === normalizedRef,
-    );
+    const rawNormalized = reference.trim().toUpperCase();
+    const resolvedRef = resolveBookingReferenceAlias(rawNormalized);
+    const bookings = getStoredBookings();
+    const booking =
+      bookings.find((b) => b.reference.toUpperCase() === resolvedRef) ??
+      bookings.find((b) => b.reference.toUpperCase() === rawNormalized);
     if (!booking) return undefined;
     if (!emailOrLastName?.trim()) return booking;
 
@@ -120,6 +126,10 @@ export class LocalBookingService implements BookingService {
       childAges: input.childAges,
       selectedExtras,
       paymentMode,
+      promoCode: input.promoCode,
+      tourDurationHours: departureOption.schedule.durationHours,
+      tourDurationDays: departureOption.schedule.durationDays,
+      locale: input.locale ?? "en",
     });
 
     if (pricing.capacityExceeded || pricing.belowMinimumParticipants) {
@@ -129,7 +139,7 @@ export class LocalBookingService implements BookingService {
     }
 
     const now = new Date().toISOString();
-    const reference = generateBookingReference("TNY");
+    const reference = generateBookingReference("ADM");
 
     const paymentStatus = pricing.isOnRequest
       ? "on-request-quote"
@@ -148,6 +158,7 @@ export class LocalBookingService implements BookingService {
     const booking: Booking = BookingSchema.parse({
       id: `booking-${Date.now()}`,
       reference,
+      countrySlug: input.countrySlug ?? input.tour.countrySlug ?? "tunisia",
       tourSlug: input.tour.slug,
       tourTitle: input.tour.title,
       departureCitySlug: input.departureCitySlug,
@@ -163,14 +174,21 @@ export class LocalBookingService implements BookingService {
       selectedExtras: pricing.extrasBreakdown,
       pickupLocationId: input.pickupLocationId,
       pickupHotel: input.pickupHotel.trim(),
+      hotelName: input.hotelName?.trim() || input.pickupHotel.trim(),
       leadTraveller: validatedLead,
       travellers: input.travellers ?? [],
+      promoCode: pricing.discount?.code,
+      discountAmount: pricing.discount?.amount,
+      discountLabel: pricing.discount?.label,
       pricingSummary: {
         basis: pricing.basis,
         currency: pricing.currency,
         isOnRequest: pricing.isOnRequest,
         baseTotal: pricing.baseTotal,
         extrasTotal: pricing.extrasTotal,
+        promoCode: pricing.discount?.code,
+        discountAmount: pricing.discount?.amount ?? 0,
+        discountLabel: pricing.discount?.label,
         total: pricing.total,
         adultsCount: pricing.adults,
         childrenCount: pricing.children,
@@ -221,9 +239,16 @@ export class LocalBookingService implements BookingService {
 
   cancelBooking(reference: string): Booking | undefined {
     const bookings = getStoredBookings();
-    const index = bookings.findIndex(
-      (b) => b.reference.toUpperCase() === reference.trim().toUpperCase(),
+    const rawNormalized = reference.trim().toUpperCase();
+    const resolvedRef = resolveBookingReferenceAlias(rawNormalized);
+    let index = bookings.findIndex(
+      (b) => b.reference.toUpperCase() === resolvedRef,
     );
+    if (index === -1) {
+      index = bookings.findIndex(
+        (b) => b.reference.toUpperCase() === rawNormalized,
+      );
+    }
     if (index === -1) return undefined;
 
     const current = bookings[index];
@@ -253,9 +278,16 @@ export class LocalBookingService implements BookingService {
     tour?: Tour,
   ): Booking | undefined {
     const bookings = getStoredBookings();
-    const index = bookings.findIndex(
-      (b) => b.reference.toUpperCase() === reference.trim().toUpperCase(),
+    const rawNormalized = reference.trim().toUpperCase();
+    const resolvedRef = resolveBookingReferenceAlias(rawNormalized);
+    let index = bookings.findIndex(
+      (b) => b.reference.toUpperCase() === resolvedRef,
     );
+    if (index === -1) {
+      index = bookings.findIndex(
+        (b) => b.reference.toUpperCase() === rawNormalized,
+      );
+    }
     if (index === -1) return undefined;
 
     const current = bookings[index];

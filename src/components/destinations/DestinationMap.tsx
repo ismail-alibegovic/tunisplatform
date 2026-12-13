@@ -8,7 +8,7 @@ import { useLocale } from "@/context/LocaleContext";
 function MapLoadingFallback() {
   const { locale } = useLocale();
   return (
-    <div className="flex h-full w-full items-center justify-center rounded-[4px] border border-sand bg-linen px-4 text-center text-xs font-mono uppercase tracking-[0.1em] text-slate">
+    <div className="flex h-full w-full items-center justify-center rounded-[2px] border border-sand bg-linen px-4 text-center text-xs font-mono uppercase tracking-[0.1em] text-slate">
       {locale === "pl"
         ? "Ładowanie mapy wybrzeża Tunezji…"
         : "Loading Tunisia coastal map…"}
@@ -73,13 +73,13 @@ export function DestinationMap({
           <MapLoadingFallback />
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-terracotta" />
           {isPl ? "Miasto wyjazdu" : "Departure City"}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-mediterranean" />
+          <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-[2px] bg-petrol" />
           {isPl ? "Strefa odbioru z hotelu" : "Hotel Pickup Area"}
         </span>
         <span className="inline-flex items-center gap-1.5">

@@ -8,6 +8,7 @@ import {
   Car,
   Clock,
   Compass,
+  Globe,
   Mail,
   Phone,
   Sparkles,
@@ -17,9 +18,14 @@ import {
 } from "lucide-react";
 import { getCategoryEditorialMap } from "@/app/[lang]/experiences/categoryEditorial";
 import { DepartureHubsExplorer } from "@/components/home/DepartureHubsExplorer";
+import {
+  ExperienceCategoriesIndex,
+  type ExperienceCategoryIndexItem,
+} from "@/components/home/ExperienceCategoriesIndex";
 import { HeroSearchWidget } from "@/components/home/HeroSearchWidget";
-import { HomeDiscoveryMap } from "@/components/home/HomeDiscoveryMap";
 import { HomePopularExcursions } from "@/components/home/HomePopularExcursions";
+import { TunisiaDiscoveryMap } from "@/components/home/TunisiaDiscoveryMap";
+import { EditorialReveal } from "@/components/motion";
 import { TourCard } from "@/components/tours/TourCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
@@ -85,6 +91,7 @@ export default async function HomePage({
     notFound();
   }
   const locale: ActiveLocale = lang;
+  const isPl = locale === "pl";
 
   const [catalog, extendedCollections, mediaManifest, mediaMap, editorial] =
     await Promise.all([
@@ -104,7 +111,7 @@ export default async function HomePage({
   const allTours = catalog.getAllTours();
   const cities = catalog.getAllDepartureCities();
 
-  // Short (1-3h) & half-day excursions curated for hotel guests
+  // 1-3h & half-day excursions tailored for hotel stays
   const hotelFriendlySlugs = [
     "mediterranean-catamaran-sailing",
     "sahel-olive-groves-quad-safari",
@@ -117,15 +124,20 @@ export default async function HomePage({
     .filter((t): t is Tour => Boolean(t))
     .slice(0, 4);
 
-  // Featured non-Sahara showcase
+  const leadShortTour = shortAndHalfDayTours[0];
+  const stackedShortTours = shortAndHalfDayTours.slice(1, 4);
+
+  // Handpicked featured non-Sahara showcase
   const featuredNonSahara = allTours
     .filter((t) => t.featured && t.category !== "sahara-desert")
     .sort((a, b) => (a.featuredPriority ?? 50) - (b.featuredPriority ?? 50))
-    .slice(0, 6);
+    .slice(0, 5);
 
   const leadFeatured = featuredNonSahara[0] ?? allTours[0];
   const secondaryFeatured = featuredNonSahara.slice(1, 3);
-  const gridFeatured = featuredNonSahara.slice(3, 6);
+  const coastalRibbonTour =
+    allTours.find((t) => t.slug === "kuriat-islands-sea-escape") ??
+    featuredNonSahara[3];
 
   const saharaTours = allTours
     .filter((t) => t.category === "sahara-desert" && t.durationDays <= 2)
@@ -137,12 +149,19 @@ export default async function HomePage({
   const beyondSummerCollection = extendedCollections.find(
     (c) => c.slug === "tunisia-beyond-summer",
   );
-  const hotelHolidayCollection = extendedCollections.find(
-    (c) => c.slug === "perfect-for-your-hotel-holiday",
-  );
-  const vipCollection = extendedCollections.find(
-    (c) => c.slug === "the-vip-collection",
-  );
+
+  // 6 signature curated collections for Section 12
+  const curatedCollectionSlugs = [
+    "perfect-for-your-hotel-holiday",
+    "short-experiences",
+    "the-vip-collection",
+    "best-of-monastir",
+    "mediterranean-escapes",
+    "into-the-sahara",
+  ];
+  const showcaseCollections = curatedCollectionSlugs
+    .map((slug) => extendedCollections.find((c) => c.slug === slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   const tourCountsByCity: Record<string, number> = {};
   for (const city of cities) {
@@ -157,60 +176,53 @@ export default async function HomePage({
     ? getStartingPriceForTour(leadFeatured, "monastir", locale)
     : null;
 
-  const isPl = locale === "pl";
+  const coastalRibbonCover = coastalRibbonTour
+    ? getCoverImage(coastalRibbonTour)
+    : undefined;
+  const coastalRibbonPrice = coastalRibbonTour
+    ? getStartingPriceForTour(coastalRibbonTour, "monastir", locale)
+    : null;
 
-  // Exact required Hero & Short Experiences copy
-  const heroCopy = isPl
-    ? {
-        eyebrow: "Monastir i 5 miast wyjazdu w Tunezji",
-        headline: "Małe przygody. Niezapomniane wspomnienia.",
-        subheadline:
-          "Odkryj piękno Tunezji, nie rezygnując z wypoczynku. Nasze starannie wybrane wycieczki pozwolą Ci poznać niezwykłe miejsca, pozostawiając mnóstwo czasu na relaks i korzystanie z atrakcji hotelu.",
-        primaryCta: "Odkryj wycieczki",
-        secondaryCta: "Znajdź krótkie wycieczki",
-        heroAlt:
-          mediaMap["hero-monastir-ribat"]?.alt ||
-          "Kamienne mury VIII-wiecznego Ribatu w Monastirze nad brzegiem Morza Śródziemnego",
-      }
-    : {
-        eyebrow: "Monastir & 5 Coastal & Capital Departure Cities",
-        headline: "Small adventures. Unforgettable memories.",
-        subheadline:
-          "Discover the beauty of Tunisia without missing a moment of your holiday. Our carefully selected excursions let you explore incredible places while leaving plenty of time to relax and enjoy your hotel.",
-        primaryCta: "Explore excursions",
-        secondaryCta: "Find short experiences",
-        heroAlt:
-          mediaMap["hero-monastir-ribat"]?.alt ||
-          "Stone battlements of the 8th-century Ribat of Monastir overlooking the Mediterranean seafront",
+  const categoryIndexItems: ExperienceCategoryIndexItem[] =
+    localizedCategories.map((category) => {
+      const catEditorial = categoryEditorialMap[category.slug];
+      const count = allTours.filter(
+        (t) =>
+          t.category === category.slug ||
+          t.secondaryCategories.includes(category.slug),
+      ).length;
+      return {
+        slug: category.slug,
+        name: category.name,
+        shortName: category.shortName,
+        description: category.description,
+        eyebrow: catEditorial.eyebrow,
+        heroImage: catEditorial.heroImage,
+        heroAlt: catEditorial.heroAlt,
+        count,
       };
+    });
 
-  const shortExperiencesCopy = isPl
-    ? {
-        eyebrow: "Wycieczki dopasowane do rytmu urlopu w hotelu",
-        title: "Odrobina przygody. Mnóstwo czasu na relaks.",
-        subtitle:
-          "Odkrywaj piękne miejsca, poznawaj autentyczną kulturę Tunezji i przeżywaj niezapomniane chwile, nie rezygnując z całego dnia wypoczynku.",
-        notes: [
-          "Wyjazdy trwające 2–5 godzin: poranne zwiedzanie mediny lub popołudniowy rejs o zachodzie słońca.",
-          "Dogodne godziny startu z Monastiru, Susy, Port El Kantaoui, Hammametu, Mahdii i Tunisu — z odbiorem spod hotelu tam, gdzie jest dostępny.",
-          "Powrót na obiad, relaks przy basenie lub kolację w hotelu bez pośpiechu.",
-        ],
-        shortFilterCta: "Wycieczki 1–3 godziny",
-        collectionCta: "Idealne uzupełnienie wakacji",
-      }
-    : {
-        eyebrow: "Short & Half-Day Hotel Escapes",
-        title: "A little adventure. Plenty of time to relax.",
-        subtitle:
-          "Discover beautiful places, experience authentic Tunisian culture and enjoy memorable moments without giving up an entire day of your holiday.",
-        notes: [
-          "Focused 2 to 5-hour outings: morning heritage walks, olive-grove quad trails, or afternoon sea sails.",
-          "Convenient departures from Monastir, Sousse, Port El Kantaoui, Hammamet, Mahdia, and Tunis — with hotel pickup where available.",
-          "Planned so you return in comfortable time for the pool, afternoon rest, or hotel dinner.",
-        ],
-        shortFilterCta: "Browse 1–3h experiences",
-        collectionCta: "Perfect for Your Hotel Holiday",
-      };
+  const heroBadge = isPl
+    ? "Tunezja · 6 miast wyjazdu na wybrzeżu i w stolicy"
+    : "Tunisia · 6 Coastal & Capital Departures";
+  const heroAlt =
+    mediaMap["hero-monastir-ribat"]?.alt ||
+    (isPl
+      ? "Kamienne mury VIII-wiecznego Ribatu w Monastirze nad brzegiem Morza Śródziemnego"
+      : "Stone battlements of the 8th-century Ribat of Monastir overlooking the Mediterranean seafront");
+
+  const shortExperiencesBenefits = isPl
+    ? [
+        "Wypady 1–3 godziny i półdniowe: poranne zwiedzanie mediny, quady wśród gajów oliwnych lub rejs o zachodzie słońca.",
+        "Odbiór spod hoteli w Monastirze, Susy, Port El Kantaoui, Hammamecie, Mahdii i Tunisie.",
+        "Zaplanowane tak, by wrócić z zapasem czasu na obiad, relaks przy basenie lub kolację w hotelu.",
+      ]
+    : [
+        "Focused 1–3 hour and half-day outings: morning heritage walks, olive-grove quad trails, or sunset sails.",
+        "Convenient hotel pickups across Monastir, Sousse, Port El Kantaoui, Hammamet, Mahdia, and Tunis.",
+        "Timed so you return comfortably for the pool, afternoon rest, or evening dinner at your hotel.",
+      ];
 
   const quickDurationLinks = [
     {
@@ -236,41 +248,51 @@ export default async function HomePage({
   ];
 
   return (
-    <div className="bg-ivory text-charcoal">
-      {/* 1. HERO WITH EXACT COPY, CTAs, SEARCH WIDGET & QUICK DURATION FILTERS */}
-      <section className="relative flex min-h-[76svh] sm:min-h-0 flex-col justify-end overflow-hidden border-b border-sand bg-charcoal text-ivory">
+    <div className="bg-ivory text-ink">
+      {/* SECTION 2: FULL-BLEED PANORAMIC HERO (NEVER opacity:0 for instant LCP) */}
+      <section className="relative flex min-h-[82svh] sm:min-h-[88svh] flex-col justify-end overflow-hidden bg-petrol-deep text-ivory">
         <div className="absolute inset-0">
           <Image
             src="/images/hero/hero-monastir-ribat.webp"
-            alt={heroCopy.heroAlt}
+            alt={heroAlt}
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[60%_38%] sm:object-center opacity-65"
+            className="object-cover object-[62%_38%] sm:object-center opacity-75"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/30"
+            className="absolute inset-0 bg-gradient-to-t from-petrol-deep via-petrol/65 to-petrol-deep/35"
           />
         </div>
 
-        <div className="relative mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-16 sm:pt-20 lg:px-8 lg:pb-20 lg:pt-24">
-          <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-[2px] border border-sand/40 bg-charcoal/75 px-3 py-1">
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-sand">
-                {heroCopy.eyebrow}
+        <div className="relative mx-auto w-full max-w-7xl px-4 pb-12 pt-16 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8 lg:pb-24">
+          <div className="max-w-4xl">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-[2px] border border-aqua/35 bg-petrol-deep/80 px-3 py-1.5 backdrop-blur-xs">
+              <Globe className="h-3.5 w-3.5 text-aqua" strokeWidth={1.6} />
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ivory/95">
+                {heroBadge}
               </span>
             </div>
 
-            <h1 className="mt-4 sm:mt-5 font-serif text-[clamp(2rem,8.4vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.02em] text-ivory text-balance">
-              {heroCopy.headline}
+            <h1 className="mt-5 sm:mt-6 type-display-hero text-ivory">
+              {isPl ? (
+                <>
+                  Wykorzystaj{" "}
+                  <em className="italic text-aqua">każdy dzień</em> w pełni.
+                </>
+              ) : (
+                <>
+                  Make <em className="italic text-aqua">more</em> of every day.
+                </>
+              )}
             </h1>
 
-            <p className="mt-3 sm:mt-4 max-w-2xl text-[15px] sm:text-lg text-ivory/90 leading-relaxed">
-              {heroCopy.subheadline}
+            <p className="mt-4 sm:mt-5 max-w-2xl text-[15px] sm:text-lg text-ivory/90 leading-relaxed">
+              {messages.home.hero.subheadline}
             </p>
 
-            <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <LocaleLink
                 href="/tours"
                 className={buttonVariants({
@@ -279,34 +301,41 @@ export default async function HomePage({
                   className: "min-h-[44px] w-full sm:w-auto",
                 })}
               >
-                <span>{heroCopy.primaryCta}</span>
+                <span>
+                  {isPl ? "Odkryj wycieczki" : "Explore excursions"}
+                </span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </LocaleLink>
               <LocaleLink
                 href="/tours?duration=short-half"
-                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[3px] border border-sand/50 bg-charcoal/75 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-ivory/45 bg-petrol-deep/65 px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:border-ivory hover:bg-ivory hover:text-petrol-deep"
               >
-                <span>{heroCopy.secondaryCta}</span>
+                <span>
+                  {isPl ? "Znajdź krótkie wycieczki" : "Find short experiences"}
+                </span>
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
               </LocaleLink>
             </div>
 
-            <p className="mt-4 text-xs text-sand/90">
+            <p className="mt-5 font-mono text-[11px] tracking-[0.06em] text-aqua/90">
               {messages.home.hero.trustNote}
             </p>
           </div>
+        </div>
+      </section>
 
-          {/* Integrated Functional Search Widget */}
-          <div className="mt-6 sm:mt-9">
+      {/* SECTION 3: ANCHORED FUNCTIONAL SEARCH BAR + QUICK DURATION FILTER */}
+      <section className="relative z-10 border-b border-sand bg-linen pb-8 pt-4 sm:pb-10 sm:pt-0">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="sm:-mt-10">
             <HeroSearchWidget />
           </div>
 
-          {/* Prominent Quick Duration Filters Strip */}
           <div
             data-testid="quick-duration-filters"
-            className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between rounded-[4px] border border-sand/25 bg-charcoal/75 px-3.5 py-3 backdrop-blur-xs"
+            className="mt-4 flex flex-col gap-3 border-t border-sand/80 pt-4 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-sand shrink-0">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-petrol shrink-0">
               <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
               <span>{messages.home.search.quickDurationLabel}:</span>
             </div>
@@ -315,10 +344,10 @@ export default async function HomePage({
                 <LocaleLink
                   key={item.href}
                   href={item.href}
-                  className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-2 whitespace-nowrap rounded-[3px] border border-sand/40 bg-ivory/10 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-terracotta hover:bg-terracotta"
+                  className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] border border-sand bg-ivory px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-ink transition-colors hover:border-petrol hover:bg-petrol hover:text-ivory"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-[10px] font-normal text-sand/90">
+                  <span className="font-mono text-[10px] font-normal opacity-75">
                     {item.hint}
                   </span>
                 </LocaleLink>
@@ -328,107 +357,178 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 2. SHORT EXPERIENCES FOR HOTEL GUESTS */}
+      {/* SECTION 4: PROMINENT SHORT EXCURSION DISCOVERY (DEEP PETROL + IVORY SPREAD) */}
       <section
         data-testid="short-experiences-section"
-        className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20"
+        className="overflow-x-clip bg-petrol py-14 text-ivory sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <EditorialReveal className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end border-b border-aqua/20 pb-8 sm:pb-10">
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
-                <Clock className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>{shortExperiencesCopy.eyebrow}</span>
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-aqua">
+                <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
+                <span>{messages.home.shortExperiences.eyebrow}</span>
               </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.5rem)] font-medium leading-[1.12] text-charcoal text-balance">
-                {shortExperiencesCopy.title}
+              <h2 className="mt-3 type-display-section text-ivory">
+                {isPl ? (
+                  <>
+                    Odrobina przygody.{" "}
+                    <em className="italic text-aqua">
+                      Mnóstwo czasu na relaks.
+                    </em>
+                  </>
+                ) : (
+                  <>
+                    A little adventure.{" "}
+                    <em className="italic text-aqua">
+                      Plenty of time to relax.
+                    </em>
+                  </>
+                )}
               </h2>
-              <p className="mt-3 max-w-2xl text-sm sm:text-base text-charcoal/85 leading-relaxed">
-                {shortExperiencesCopy.subtitle}
+              <p className="mt-3.5 max-w-2xl text-sm sm:text-base text-ivory/85 leading-relaxed">
+                {messages.home.shortExperiences.subtitle}
               </p>
             </div>
 
             <div className="lg:col-span-5">
-              <ul className="space-y-2 rounded-[4px] border border-sand bg-ivory p-4 text-xs sm:text-sm text-charcoal/85">
-                {shortExperiencesCopy.notes.map((note) => (
-                  <li key={note} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta" />
-                    <span className="leading-relaxed">{note}</span>
+              <ul className="space-y-2.5 border-l-2 border-terracotta pl-4 text-xs sm:text-sm text-ivory/90">
+                {shortExperiencesBenefits.map((note) => (
+                  <li key={note} className="leading-relaxed">
+                    {note}
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          </EditorialReveal>
 
-          <div className="mt-7 sm:mt-9 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0">
-            {shortAndHalfDayTours.map((tour) => {
-              const cover = getCoverImage(tour);
-              const sp = getStartingPriceForTour(tour, "monastir", locale);
-              const durationBadge = formatDurationBadge(tour, locale);
-              return (
-                <article
-                  key={tour.id}
-                  className="group flex w-[80vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory transition-colors hover:border-charcoal/35"
+          {/* Asymmetric 1 Lead + 3 Compact Editorial Spread */}
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {leadShortTour && (
+              <article className="group flex flex-col overflow-hidden rounded-[4px] bg-ivory text-ink lg:col-span-7">
+                <LocaleLink
+                  href={`/tours/${leadShortTour.slug}`}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-petrol-deep"
                 >
-                  <LocaleLink
-                    href={`/tours/${tour.slug}`}
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal"
+                  {getCoverImage(leadShortTour) && (
+                    <Image
+                      src={getCoverImage(leadShortTour)!.src}
+                      alt={getCoverImage(leadShortTour)!.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
+                  <div className="absolute left-4 top-4">
+                    <Badge tone="ivory" className="bg-ivory/95">
+                      {formatDurationBadge(leadShortTour, locale)}
+                    </Badge>
+                  </div>
+                </LocaleLink>
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-8">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-petrol">
+                      {leadShortTour.durationLabel} ·{" "}
+                      {leadShortTour.destinationRegion}
+                    </p>
+                    <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-normal text-ink group-hover:text-terracotta transition-colors">
+                      <LocaleLink href={`/tours/${leadShortTour.slug}`}>
+                        {leadShortTour.title}
+                      </LocaleLink>
+                    </h3>
+                    <p className="mt-2 text-sm text-ink/80 leading-relaxed">
+                      {leadShortTour.summary}
+                    </p>
+                  </div>
+                  <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-sand pt-4">
+                    {(() => {
+                      const sp = getStartingPriceForTour(
+                        leadShortTour,
+                        "monastir",
+                        locale,
+                      );
+                      return (
+                        <div>
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                            {sp.priceScopeLabel}
+                          </span>
+                          <span className="font-serif text-2xl text-ink">
+                            {!sp.isOnRequest && sp.amount !== null
+                              ? `${messages.pricing.from} ${formatPriceEur(sp.amount, locale)}`
+                              : messages.terminology.priceOnRequest}
+                          </span>
+                        </div>
+                      );
+                    })()}
+                    <LocaleLink
+                      href={`/tours/${leadShortTour.slug}`}
+                      className={buttonVariants({ variant: "primary", size: "md" })}
+                    >
+                      <span>{messages.tourCard.viewDetails}</span>
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                    </LocaleLink>
+                  </div>
+                </div>
+              </article>
+            )}
+
+            <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+              {stackedShortTours.map((tour) => {
+                const cover = getCoverImage(tour);
+                const sp = getStartingPriceForTour(tour, "monastir", locale);
+                return (
+                  <article
+                    key={tour.id}
+                    className="group flex flex-1 gap-4 overflow-hidden rounded-[4px] bg-ivory p-3.5 text-ink transition-colors hover:bg-linen"
                   >
-                    {cover && (
-                      <Image
-                        src={cover.src}
-                        alt={cover.alt}
-                        fill
-                        sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    )}
-                    <div className="absolute left-3 top-3">
-                      <Badge tone="ivory" className="bg-ivory/95">
-                        {durationBadge}
-                      </Badge>
-                    </div>
-                  </LocaleLink>
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-mediterranean">
-                        {tour.durationLabel}
-                      </p>
-                      <h3 className="mt-1.5 font-serif text-lg font-medium leading-snug text-charcoal group-hover:text-terracotta">
-                        <LocaleLink href={`/tours/${tour.slug}`}>
-                          {tour.title}
-                        </LocaleLink>
-                      </h3>
-                      <p className="mt-1.5 line-clamp-2 text-xs text-slate leading-relaxed">
-                        {tour.subtitle || tour.summary}
-                      </p>
-                    </div>
-                    <div className="mt-4 flex items-end justify-between gap-2 border-t border-sand pt-3">
+                    <LocaleLink
+                      href={`/tours/${tour.slug}`}
+                      className="relative aspect-[4/3] w-28 sm:w-32 shrink-0 overflow-hidden rounded-[2px] bg-petrol-deep"
+                    >
+                      {cover && (
+                        <Image
+                          src={cover.src}
+                          alt={cover.alt}
+                          fill
+                          sizes="128px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                        />
+                      )}
+                    </LocaleLink>
+                    <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div>
-                        <span className="block text-[10px] uppercase tracking-[0.06em] text-slate">
-                          {sp.priceScopeLabel}
-                        </span>
-                        <span className="font-serif text-lg font-semibold text-charcoal">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-terracotta-hover">
+                          {formatDurationBadge(tour, locale)} ·{" "}
+                          {tour.durationLabel}
+                        </p>
+                        <h3 className="mt-1 font-serif text-lg sm:text-xl font-normal leading-snug text-ink group-hover:text-terracotta">
+                          <LocaleLink href={`/tours/${tour.slug}`}>
+                            {tour.title}
+                          </LocaleLink>
+                        </h3>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between gap-2 border-t border-sand pt-2">
+                        <span className="font-serif text-base font-medium text-ink">
                           {!sp.isOnRequest && sp.amount !== null
                             ? `${messages.pricing.from} ${formatPriceEur(sp.amount, locale)}`
                             : messages.terminology.priceOnRequest}
                         </span>
+                        <LocaleLink
+                          href={`/tours/${tour.slug}`}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-petrol hover:text-terracotta"
+                        >
+                          <span>{messages.tourCard.viewDetails}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </LocaleLink>
                       </div>
-                      <LocaleLink
-                        href={`/tours/${tour.slug}`}
-                        className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 text-xs font-semibold text-mediterranean hover:text-terracotta"
-                      >
-                        <span>{messages.tourCard.viewDetails}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </LocaleLink>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
+                  </article>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+          <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             <LocaleLink
               href="/tours?duration=short"
               className={buttonVariants({
@@ -437,36 +537,41 @@ export default async function HomePage({
                 className: "min-h-[44px] w-full sm:w-auto",
               })}
             >
-              <span>{shortExperiencesCopy.shortFilterCta}</span>
+              <span>
+                {isPl ? "Wycieczki 1–3 godziny" : "Browse 1–3h experiences"}
+              </span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </LocaleLink>
             <LocaleLink
-              href="/collections/perfect-for-your-hotel-holiday"
-              className={buttonVariants({
-                variant: "outline",
-                size: "md",
-                className: "min-h-[44px] w-full sm:w-auto bg-ivory",
-              })}
+              href="/collections/short-experiences"
+              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-aqua/40 px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
             >
-              <span>{shortExperiencesCopy.collectionCta}</span>
+              <span>{messages.home.shortExperiences.cta}</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+            </LocaleLink>
+            <LocaleLink
+              href="/collections/perfect-for-your-hotel-holiday"
+              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 px-3 py-2.5 text-sm font-semibold text-aqua hover:text-ivory"
+            >
+              <span>{messages.home.shortExperiences.viewCollectionCta}</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </LocaleLink>
           </div>
         </div>
       </section>
 
-      {/* 3. FEATURED EXCURSIONS — CURATED ASYMMETRIC SHOWCASE */}
-      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
+      {/* SECTION 5: HANDPICKED EXPERIENCES (ASYMMETRIC MAGAZINE + PANORAMIC RIBBON + HUB SWITCHER) */}
+      <section className="overflow-x-clip border-b border-sand bg-ivory py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-4 border-b border-sand pb-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                 {messages.home.featured.eyebrow}
               </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
+              <h2 className="mt-2 type-display-section text-ink">
                 {messages.home.featured.title}
               </h2>
-              <p className="mt-1.5 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
                 {messages.home.featured.subtitle}
               </p>
             </div>
@@ -475,7 +580,7 @@ export default async function HomePage({
               className={buttonVariants({
                 variant: "editorial",
                 size: "md",
-                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
+                className: "self-start md:self-auto",
               })}
             >
               <span>
@@ -486,11 +591,11 @@ export default async function HomePage({
           </div>
 
           {leadFeatured && (
-            <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
-              <article className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-linen lg:col-span-7">
+            <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <article className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-linen/50 lg:col-span-7">
                 <LocaleLink
                   href={`/tours/${leadFeatured.slug}`}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal"
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-petrol-deep"
                 >
                   {leadCover && (
                     <Image
@@ -498,7 +603,7 @@ export default async function HomePage({
                       alt={leadCover.alt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   )}
                   <div className="absolute left-4 top-4">
@@ -509,9 +614,9 @@ export default async function HomePage({
                   </div>
                 </LocaleLink>
 
-                <div className="flex flex-1 flex-col justify-between p-4 sm:p-8">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-8">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs uppercase tracking-[0.08em] text-slate">
+                    <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-slate">
                       <span>{leadFeatured.durationLabel}</span>
                       <span aria-hidden="true">·</span>
                       <span>{leadFeatured.destinationRegion}</span>
@@ -519,18 +624,18 @@ export default async function HomePage({
 
                     <LocaleLink
                       href={`/tours/${leadFeatured.slug}`}
-                      className="mt-2.5 sm:mt-3 block"
+                      className="mt-3 block"
                     >
-                      <h3 className="font-serif text-2xl sm:text-3xl font-medium leading-tight text-charcoal transition-colors group-hover:text-terracotta text-balance">
+                      <h3 className="font-serif text-2xl sm:text-4xl font-normal leading-tight text-ink transition-colors group-hover:text-terracotta text-balance">
                         {leadFeatured.title}
                       </h3>
                     </LocaleLink>
 
-                    <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                    <p className="mt-3 text-sm sm:text-base text-ink/80 leading-relaxed">
                       {leadFeatured.summary}
                     </p>
 
-                    <ul className="mt-4 grid grid-cols-1 gap-1.5 sm:grid-cols-2 text-xs sm:text-sm text-charcoal/85">
+                    <ul className="mt-5 grid grid-cols-1 gap-2 border-t border-sand pt-4 sm:grid-cols-2 text-xs sm:text-sm text-ink/85">
                       {leadFeatured.highlights.slice(0, 4).map((hl) => (
                         <li key={hl} className="flex items-start gap-2">
                           <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-terracotta shrink-0" />
@@ -540,13 +645,13 @@ export default async function HomePage({
                     </ul>
                   </div>
 
-                  <div className="mt-5 sm:mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-sand pt-4">
+                  <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-sand pt-4">
                     <div>
-                      <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-slate">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
                         {leadStartPrice?.priceScopeLabel ??
                           messages.pricing.lowestAcrossCities}
                       </span>
-                      <span className="font-serif text-2xl font-semibold text-charcoal">
+                      <span className="font-serif text-2xl text-ink">
                         {leadStartPrice &&
                         !leadStartPrice.isOnRequest &&
                         leadStartPrice.amount !== null
@@ -577,7 +682,7 @@ export default async function HomePage({
                 </div>
               </article>
 
-              {/* Stacked Compact Pair */}
+              {/* Stacked Compact Editorial Pair */}
               <div className="flex flex-col gap-5 sm:gap-6 lg:col-span-5">
                 {secondaryFeatured.map((tour) => (
                   <TourCard
@@ -591,475 +696,80 @@ export default async function HomePage({
             </div>
           )}
 
-          {gridFeatured.length > 0 && (
-            <div className="mt-5 sm:mt-6 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-              {gridFeatured.map((tour) => (
-                <div
-                  key={tour.id}
-                  className="w-[80vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none"
-                >
-                  <TourCard tour={tour} />
+          {/* Panoramic Coastal Feature Ribbon */}
+          {coastalRibbonTour && coastalRibbonCover && (
+            <article className="mt-6 grid grid-cols-1 overflow-hidden rounded-[4px] border border-sand bg-linen lg:grid-cols-12">
+              <LocaleLink
+                href={`/tours/${coastalRibbonTour.slug}`}
+                className="relative aspect-[16/9] lg:aspect-auto lg:min-h-[240px] lg:col-span-5 overflow-hidden bg-petrol-deep"
+              >
+                <Image
+                  src={coastalRibbonCover.src}
+                  alt={coastalRibbonCover.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </LocaleLink>
+              <div className="flex flex-col justify-between gap-4 p-5 sm:p-8 lg:col-span-7 lg:flex-row lg:items-center">
+                <div className="max-w-xl">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-petrol">
+                    {coastalRibbonTour.durationLabel} ·{" "}
+                    {coastalRibbonTour.destinationRegion}
+                  </p>
+                  <h3 className="mt-1.5 font-serif text-2xl sm:text-3xl font-normal text-ink">
+                    <LocaleLink
+                      href={`/tours/${coastalRibbonTour.slug}`}
+                      className="hover:text-terracotta transition-colors"
+                    >
+                      {coastalRibbonTour.title}
+                    </LocaleLink>
+                  </h3>
+                  <p className="mt-2 text-sm text-ink/80 leading-relaxed">
+                    {coastalRibbonTour.summary}
+                  </p>
                 </div>
-              ))}
-            </div>
+                <div className="flex shrink-0 flex-col items-start lg:items-end gap-2.5">
+                  <div className="lg:text-right">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
+                      {coastalRibbonPrice?.priceScopeLabel}
+                    </span>
+                    <span className="font-serif text-2xl text-ink">
+                      {coastalRibbonPrice &&
+                      !coastalRibbonPrice.isOnRequest &&
+                      coastalRibbonPrice.amount !== null
+                        ? `${messages.pricing.from} ${formatPriceEur(coastalRibbonPrice.amount, locale)}`
+                        : messages.terminology.priceOnRequest}
+                    </span>
+                  </div>
+                  <LocaleLink
+                    href={`/tours/${coastalRibbonTour.slug}`}
+                    className={buttonVariants({ variant: "petrol", size: "md" })}
+                  >
+                    <span>{messages.tourCard.viewDetails}</span>
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                  </LocaleLink>
+                </div>
+              </div>
+            </article>
           )}
-        </div>
-      </section>
 
-      {/* 4. POPULAR EXCURSIONS BY ACTIVE DEPARTURE CITY */}
-      <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <HomePopularExcursions tours={allTours} />
-        </div>
-      </section>
-
-      {/* 5. STANDARD & VIP EXPERIENCES + CURATED COLLECTIONS */}
-      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
-                <Sparkles className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-                <span>{messages.home.vipSection.eyebrow}</span>
-              </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                {messages.home.vipSection.title}
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate leading-relaxed">
-                {messages.home.vipSection.subtitle}
-              </p>
-
-              <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-                <LocaleLink
-                  href="/vip"
-                  className={buttonVariants({
-                    variant: "primary",
-                    size: "md",
-                    className: "min-h-[44px] w-full sm:w-auto",
-                  })}
-                >
-                  <span>{messages.home.vipSection.ctaExploreVip}</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-                </LocaleLink>
-                <LocaleLink
-                  href="/build-your-trip?tab=quote"
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "md",
-                    className: "min-h-[44px] w-full sm:w-auto",
-                  })}
-                >
-                  <span>{messages.home.vipSection.ctaRequestVip}</span>
-                </LocaleLink>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-              <div className="rounded-[4px] border border-sand bg-linen p-5 sm:p-6">
-                <Badge tone="mediterranean">
-                  {messages.terminology.standardOption}
-                </Badge>
-                <h3 className="mt-3 font-serif text-xl font-medium text-charcoal">
-                  {messages.home.vipSection.standardTitle}
-                </h3>
-                <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
-                  {messages.home.vipSection.standardBody}
-                </p>
-                <div className="mt-4 pt-3 border-t border-sand">
-                  <LocaleLink
-                    href="/tours?format=group"
-                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 text-xs font-semibold text-mediterranean hover:text-terracotta"
-                  >
-                    <span>
-                      {isPl
-                        ? "Zobacz wycieczki standardowe"
-                        : "Browse Standard Experiences"}
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </LocaleLink>
-                </div>
-              </div>
-
-              <div className="rounded-[4px] border border-terracotta/40 bg-linen p-5 sm:p-6">
-                <Badge tone="terracotta">
-                  {messages.terminology.vipOption}
-                </Badge>
-                <h3 className="mt-3 font-serif text-xl font-medium text-charcoal">
-                  {messages.home.vipSection.vipTitle}
-                </h3>
-                <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
-                  {messages.home.vipSection.vipBody}
-                </p>
-                <div className="mt-4 pt-3 border-t border-sand">
-                  <LocaleLink
-                    href="/collections/the-vip-collection"
-                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 text-xs font-semibold text-terracotta hover:underline"
-                  >
-                    <span>
-                      {vipCollection?.title ??
-                        messages.footer.links.vipCollection}
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </LocaleLink>
-                </div>
-              </div>
-            </div>
+          {/* Live Departure-City Switcher Strip */}
+          <div className="mt-12 sm:mt-16">
+            <HomePopularExcursions tours={allTours} />
           </div>
         </div>
       </section>
 
-      {/* 6. SEASONAL & HOTEL COLLECTIONS SPOTLIGHT */}
-      <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
+      {/* SECTION 6: EXPERIENCE CATEGORIES (01–05 NUMBERED EDITORIAL INDEX + HOVER PREVIEW) */}
+      <section className="overflow-x-clip border-b border-sand bg-linen py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="mb-8 sm:mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
-                <Sun className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-                <span>{messages.home.seasonal.eyebrow}</span>
-              </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                {messages.home.seasonal.title}
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
-                {messages.home.seasonal.subtitle}
-              </p>
-            </div>
-            <LocaleLink
-              href="/collections"
-              className={buttonVariants({
-                variant: "editorial",
-                size: "md",
-                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
-              })}
-            >
-              <span>
-                {messages.home.collections.viewAllCta} (
-                {extendedCollections.length})
-              </span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-            </LocaleLink>
-          </div>
-
-          <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Summer in Tunisia */}
-            {summerCollection && (
-              <article className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory">
-                <LocaleLink
-                  href={`/collections/${summerCollection.slug}`}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal"
-                >
-                  {mediaPathMap.get(summerCollection.heroImageId) && (
-                    <Image
-                      src={mediaPathMap.get(summerCollection.heroImageId)!}
-                      alt={
-                        mediaMap[summerCollection.heroImageId]?.alt ||
-                        summerCollection.title
-                      }
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  )}
-                  <div className="absolute left-4 top-4">
-                    <Badge tone="terracotta">
-                      {summerCollection.durationBadge}
-                    </Badge>
-                  </div>
-                </LocaleLink>
-
-                <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
-                  <div>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-                      <LocaleLink
-                        href={`/collections/${summerCollection.slug}`}
-                        className="transition-colors hover:text-terracotta"
-                      >
-                        {summerCollection.title}
-                      </LocaleLink>
-                    </h3>
-                    <p className="mt-2.5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                      {summerCollection.subtitle}
-                    </p>
-                    <p className="mt-2 text-xs text-slate">
-                      {formatToursCount(summerCollection.items.length, locale)}{" "}
-                      · {summerCollection.idealFor}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-sand pt-4">
-                    <LocaleLink
-                      href={`/collections/${summerCollection.slug}`}
-                      className={buttonVariants({
-                        variant: "primary",
-                        size: "sm",
-                        className: "min-h-[44px] sm:min-h-0",
-                      })}
-                    >
-                      <span>{messages.home.collections.viewCollectionCta}</span>
-                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    </LocaleLink>
-                    <LocaleLink
-                      href="/tours?season=summer"
-                      className={buttonVariants({
-                        variant: "outline",
-                        size: "sm",
-                        className: "min-h-[44px] sm:min-h-0",
-                      })}
-                    >
-                      <span>{messages.home.seasonal.exploreSummer}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    </LocaleLink>
-                  </div>
-                </div>
-              </article>
-            )}
-
-            {/* Tunisia Beyond Summer */}
-            {beyondSummerCollection && (
-              <article className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory">
-                <LocaleLink
-                  href={`/collections/${beyondSummerCollection.slug}`}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal"
-                >
-                  {mediaPathMap.get(beyondSummerCollection.heroImageId) && (
-                    <Image
-                      src={mediaPathMap.get(beyondSummerCollection.heroImageId)!}
-                      alt={
-                        mediaMap[beyondSummerCollection.heroImageId]?.alt ||
-                        beyondSummerCollection.title
-                      }
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  )}
-                  <div className="absolute left-4 top-4">
-                    <Badge tone="olive">
-                      {beyondSummerCollection.durationBadge}
-                    </Badge>
-                  </div>
-                </LocaleLink>
-
-                <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
-                  <div>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-                      <LocaleLink
-                        href={`/collections/${beyondSummerCollection.slug}`}
-                        className="transition-colors hover:text-terracotta"
-                      >
-                        {beyondSummerCollection.title}
-                      </LocaleLink>
-                    </h3>
-                    <p className="mt-2.5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                      {beyondSummerCollection.subtitle}
-                    </p>
-                    <p className="mt-2 text-xs text-slate">
-                      {formatToursCount(
-                        beyondSummerCollection.items.length,
-                        locale,
-                      )}{" "}
-                      · {beyondSummerCollection.idealFor}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-sand pt-4">
-                    <LocaleLink
-                      href={`/collections/${beyondSummerCollection.slug}`}
-                      className={buttonVariants({
-                        variant: "primary",
-                        size: "sm",
-                        className: "min-h-[44px] sm:min-h-0",
-                      })}
-                    >
-                      <span>{messages.home.collections.viewCollectionCta}</span>
-                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    </LocaleLink>
-                    <LocaleLink
-                      href="/tours?season=autumn"
-                      className={buttonVariants({
-                        variant: "outline",
-                        size: "sm",
-                        className: "min-h-[44px] sm:min-h-0",
-                      })}
-                    >
-                      <span>{messages.availability.seasonShort.autumn}</span>
-                    </LocaleLink>
-                    <LocaleLink
-                      href="/tours?season=winter"
-                      className={buttonVariants({
-                        variant: "outline",
-                        size: "sm",
-                        className: "min-h-[44px] sm:min-h-0",
-                      })}
-                    >
-                      <span>{messages.availability.seasonShort.winter}</span>
-                    </LocaleLink>
-                    <LocaleLink
-                      href="/tours?season=spring"
-                      className={buttonVariants({
-                        variant: "outline",
-                        size: "sm",
-                        className: "min-h-[44px] sm:min-h-0",
-                      })}
-                    >
-                      <span>{messages.availability.seasonShort.spring}</span>
-                    </LocaleLink>
-                  </div>
-                </div>
-              </article>
-            )}
-
-            {/* Perfect for Your Hotel Holiday */}
-            {hotelHolidayCollection && (
-              <article className="group flex flex-col justify-between rounded-[4px] border border-sand bg-ivory p-5 sm:p-7">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge tone="mediterranean">
-                      {hotelHolidayCollection.durationBadge}
-                    </Badge>
-                    <span className="font-mono text-xs text-slate">
-                      {formatToursCount(
-                        hotelHolidayCollection.items.length,
-                        locale,
-                      )}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-serif text-2xl font-medium text-charcoal">
-                    <LocaleLink
-                      href={`/collections/${hotelHolidayCollection.slug}`}
-                      className="transition-colors hover:text-terracotta"
-                    >
-                      {hotelHolidayCollection.title}
-                    </LocaleLink>
-                  </h3>
-                  <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
-                    {hotelHolidayCollection.subtitle}
-                  </p>
-                </div>
-                <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-sand pt-4">
-                  <LocaleLink
-                    href={`/collections/${hotelHolidayCollection.slug}`}
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "sm",
-                      className: "min-h-[44px] sm:min-h-0",
-                    })}
-                  >
-                    <span>{messages.home.collections.viewCollectionCta}</span>
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </LocaleLink>
-                </div>
-              </article>
-            )}
-
-            {/* The VIP Collection */}
-            {vipCollection && (
-              <article className="group flex flex-col justify-between rounded-[4px] border border-terracotta/35 bg-ivory p-5 sm:p-7">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge tone="terracotta">
-                      {vipCollection.durationBadge}
-                    </Badge>
-                    <span className="font-mono text-xs text-slate">
-                      {formatToursCount(vipCollection.items.length, locale)}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-serif text-2xl font-medium text-charcoal">
-                    <LocaleLink
-                      href={`/collections/${vipCollection.slug}`}
-                      className="transition-colors hover:text-terracotta"
-                    >
-                      {vipCollection.title}
-                    </LocaleLink>
-                  </h3>
-                  <p className="mt-2 text-sm text-charcoal/80 leading-relaxed">
-                    {vipCollection.subtitle}
-                  </p>
-                </div>
-                <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-sand pt-4">
-                  <LocaleLink
-                    href={`/collections/${vipCollection.slug}`}
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "sm",
-                      className: "min-h-[44px] sm:min-h-0",
-                    })}
-                  >
-                    <span>{messages.home.collections.viewCollectionCta}</span>
-                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </LocaleLink>
-                  <LocaleLink
-                    href="/vip"
-                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 text-xs font-semibold text-terracotta hover:underline"
-                  >
-                    <span>{messages.home.vipSection.ctaExploreVip}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </LocaleLink>
-                </div>
-              </article>
-            )}
-          </div>
-
-          <p className="mt-4 text-xs text-slate">
-            {isPl
-              ? "Przykładowa dostępność sezonowa — ostateczne potwierdzenie należy do lokalnego organizatora."
-              : "Illustrative seasonal availability — subject to operator confirmation."}
-          </p>
-        </div>
-      </section>
-
-      {/* 7. EXPLORE BY DEPARTURE CITY + INTERACTIVE DISCOVERY MAP */}
-      <section className="overflow-x-clip border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
-                {messages.home.destinations.eyebrow}
-              </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
-                {messages.home.destinations.title}
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
-                {isPl
-                  ? `Monastir jest naszą główną bazą w Sahelu (${formatToursCount(monastirCount, locale)}), obok regularnych wyjazdów z Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.`
-                  : `Monastir anchors our Sahel routes with ${monastirCount} excursions, alongside dedicated departures from Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.`}
-              </p>
-            </div>
-            <LocaleLink
-              href="/destinations"
-              className={buttonVariants({
-                variant: "editorial",
-                size: "md",
-                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
-              })}
-            >
-              <span>{messages.footer.links.allDepartureCities}</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-            </LocaleLink>
-          </div>
-
-          <div className="mt-6 sm:mt-8">
-            <DepartureHubsExplorer cities={cities} tours={allTours} />
-          </div>
-
-          <div className="mt-8 sm:mt-10">
-            <HomeDiscoveryMap
-              cities={cities}
-              tourCountsByCity={tourCountsByCity}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 8. EXPERIENCE CATEGORIES */}
-      <section className="overflow-x-clip border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                 {messages.home.categories.eyebrow}
               </p>
-              <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
+              <h2 className="mt-2 type-display-section text-ink">
                 {messages.home.categories.title}
               </h2>
               <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
@@ -1071,7 +781,7 @@ export default async function HomePage({
               className={buttonVariants({
                 variant: "editorial",
                 size: "md",
-                className: "min-h-[44px] sm:min-h-0 self-start md:self-auto",
+                className: "self-start md:self-auto",
               })}
             >
               <span>
@@ -1083,93 +793,104 @@ export default async function HomePage({
             </LocaleLink>
           </div>
 
-          <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {localizedCategories.map((category) => {
-              const catEditorial = categoryEditorialMap[category.slug];
-              const count = allTours.filter(
-                (t) =>
-                  t.category === category.slug ||
-                  t.secondaryCategories.includes(category.slug),
-              ).length;
-
-              return (
-                <article
-                  key={category.slug}
-                  className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory transition-colors hover:border-charcoal/40"
-                >
-                  <LocaleLink
-                    href={`/experiences/${category.slug}`}
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal"
-                  >
-                    <Image
-                      src={catEditorial.heroImage}
-                      alt={catEditorial.heroAlt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  </LocaleLink>
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
-                        {formatToursCount(count, locale)}
-                      </p>
-                      <h3 className="mt-1 font-serif text-lg font-medium text-charcoal group-hover:text-terracotta">
-                        <LocaleLink href={`/experiences/${category.slug}`}>
-                          {category.name}
-                        </LocaleLink>
-                      </h3>
-                      <p className="mt-1.5 line-clamp-2 text-xs text-slate leading-relaxed">
-                        {category.description}
-                      </p>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-sand pt-3 text-xs">
-                      <LocaleLink
-                        href={`/experiences/${category.slug}`}
-                        className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 font-semibold text-mediterranean hover:text-terracotta"
-                      >
-                        <span>{messages.home.categories.exploreCategory}</span>
-                        <ArrowRight className="h-3 w-3" strokeWidth={1.75} />
-                      </LocaleLink>
-                      <LocaleLink
-                        href={`/tours?category=${category.slug}`}
-                        className="inline-flex min-h-[44px] sm:min-h-0 items-center text-slate hover:text-charcoal"
-                      >
-                        {isPl ? "Filtruj →" : "Filter →"}
-                      </LocaleLink>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <ExperienceCategoriesIndex
+            items={categoryIndexItems}
+            locale={locale}
+            exploreLabel={messages.home.categories.exploreCategory}
+          />
         </div>
       </section>
 
-      {/* 9. SAHARA FEATURE (<= 2 DAYS / 1 NIGHT) */}
-      <section className="overflow-x-clip border-b border-sand bg-charcoal py-12 text-ivory sm:py-20 lg:py-24">
+      {/* SECTION 7: INTERACTIVE BRANDED TUNISIA DEPARTURE MAP (DEEP PETROL STAGE) */}
+      <section className="overflow-x-clip bg-petrol-deep py-14 text-ivory sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-aqua">
+                {messages.home.destinations.discoveryEyebrow}
+              </p>
+              <h2 className="mt-2 type-display-section text-ivory">
+                {messages.home.destinations.discoveryTitle}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-ivory/80 leading-relaxed">
+                {isPl
+                  ? `Monastir jest naszą główną bazą w Sahelu (${formatToursCount(monastirCount, locale)}), obok regularnych wyjazdów z Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.`
+                  : `Monastir anchors our Sahel routes with ${monastirCount} excursions, alongside departures from Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.`}
+              </p>
+            </div>
+            <LocaleLink
+              href="/destinations"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 border-b border-aqua/40 pb-1 text-sm font-semibold text-aqua transition-colors hover:border-ivory hover:text-ivory self-start md:self-auto"
+            >
+              <span>{messages.footer.links.allDepartureCities}</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+            </LocaleLink>
+          </div>
+
+          <TunisiaDiscoveryMap
+            cities={cities}
+            tourCountsByCity={tourCountsByCity}
+            tours={allTours}
+          />
+        </div>
+      </section>
+
+      {/* SECTION 8: ALL SIX DEPARTURE REGIONS (MONASTIR FLAGSHIP + 5-CITY STRIP) */}
+      <section className="overflow-x-clip border-b border-sand bg-ivory py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 sm:mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
+                {messages.home.destinations.eyebrow}
+              </p>
+              <h2 className="mt-2 type-display-section text-ink">
+                {messages.home.destinations.title}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
+                {messages.home.destinations.subtitle}
+              </p>
+            </div>
+            <LocaleLink
+              href="/destinations"
+              className={buttonVariants({
+                variant: "editorial",
+                size: "md",
+                className: "self-start md:self-auto",
+              })}
+            >
+              <span>{messages.footer.links.allDepartureCities}</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+            </LocaleLink>
+          </div>
+
+          <DepartureHubsExplorer cities={cities} tours={allTours} />
+        </div>
+      </section>
+
+      {/* SECTION 9: DEDICATED SAHARA STORYTELLING (FULL-BLEED PETROL NIGHT <=2 DAYS) */}
+      <section className="relative overflow-x-clip bg-petrol-night py-16 text-ivory sm:py-24 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-[2px] border border-terracotta/50 bg-terracotta/20 px-3 py-1">
                 <SunMedium
-                  className="h-3.5 w-3.5 shrink-0 text-sand"
+                  className="h-3.5 w-3.5 shrink-0 text-terracotta"
                   strokeWidth={1.75}
                 />
-                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-sand">
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ivory">
                   {messages.home.saharaSpotlight.eyebrow}
                 </span>
               </div>
 
-              <h2 className="mt-4 font-serif text-[clamp(1.75rem,6vw,3rem)] font-medium leading-[1.1] text-ivory text-balance">
+              <h2 className="mt-5 type-display-section text-ivory">
                 {messages.home.saharaSpotlight.title}
               </h2>
 
-              <p className="mt-3 sm:mt-4 text-[15px] sm:text-base text-ivory/85 leading-relaxed">
+              <p className="mt-4 text-[15px] sm:text-base text-ivory/85 leading-relaxed">
                 {messages.home.saharaSpotlight.subtitle}
               </p>
 
-              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <LocaleLink
                   href="/sahara"
                   className={buttonVariants({
@@ -1183,7 +904,7 @@ export default async function HomePage({
                 </LocaleLink>
                 <LocaleLink
                   href="/tours?category=sahara-desert"
-                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[3px] border border-sand/40 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-charcoal"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[2px] border border-aqua/40 px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-ivory hover:text-petrol-deep"
                 >
                   <span>
                     {isPl
@@ -1194,8 +915,8 @@ export default async function HomePage({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] border border-sand/25">
+            <div className="grid grid-cols-12 gap-3 sm:gap-4 lg:col-span-6">
+              <div className="relative col-span-7 aspect-[4/3] overflow-hidden rounded-[4px] border border-aqua/20">
                 <Image
                   src="/images/hero/hero-sahara-dunes.webp"
                   alt={
@@ -1203,42 +924,56 @@ export default async function HomePage({
                     "Golden sand dunes of the Grand Erg Oriental near Douz in southern Tunisia"
                   }
                   fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 1024px) 60vw, 30vw"
                   className="object-cover"
                 />
               </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] border border-sand/25">
-                <Image
-                  src="/images/destinations/matmata-troglodyte-pit.webp"
-                  alt={
-                    mediaMap["matmata-troglodyte-pit"]?.alt ||
-                    "Traditional sunken courtyard of a troglodyte cave dwelling in Matmata"
-                  }
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover"
-                />
+              <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
+                <div className="relative flex-1 overflow-hidden rounded-[4px] border border-aqua/20">
+                  <Image
+                    src="/images/destinations/matmata-troglodyte-pit.webp"
+                    alt={
+                      mediaMap["matmata-troglodyte-pit"]?.alt ||
+                      "Traditional sunken courtyard of a troglodyte cave dwelling in Matmata"
+                    }
+                    fill
+                    sizes="(max-width: 1024px) 40vw, 20vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="relative flex-1 overflow-hidden rounded-[4px] border border-aqua/20">
+                  <Image
+                    src="/images/destinations/ksar-ghilane-oasis.webp"
+                    alt={
+                      mediaMap["ksar-ghilane-oasis"]?.alt ||
+                      "Warm palm oasis lagoon at Ksar Ghilane in the Tunisian Sahara"
+                    }
+                    fill
+                    sizes="(max-width: 1024px) 40vw, 20vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 sm:mt-10 -mx-4 flex gap-3.5 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {saharaTours.map((tour) => {
               const sp = getStartingPriceForTour(tour, "monastir", locale);
               return (
                 <LocaleLink
                   key={tour.id}
                   href={`/tours/${tour.slug}`}
-                  className="group flex w-[78vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none flex-col justify-between rounded-[4px] border border-sand/25 bg-ivory/5 p-4 sm:p-5 transition-colors hover:border-terracotta hover:bg-ivory/10"
+                  className="group flex flex-col justify-between rounded-[4px] border border-aqua/20 bg-petrol/45 p-5 transition-colors hover:border-terracotta hover:bg-petrol/80"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-sand">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-aqua">
                       <span>{tour.durationLabel}</span>
                       <span>
                         {formatStopsCount(tour.checkpoints.length, locale)}
                       </span>
                     </div>
-                    <h3 className="mt-2.5 font-serif text-xl font-medium text-ivory group-hover:text-sand">
+                    <h3 className="mt-2.5 font-serif text-xl font-normal text-ivory group-hover:text-aqua transition-colors">
                       {tour.title}
                     </h3>
                     <p className="mt-2 line-clamp-2 text-xs text-ivory/75 leading-relaxed">
@@ -1246,19 +981,19 @@ export default async function HomePage({
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-end justify-between gap-2 border-t border-sand/20 pt-3">
+                  <div className="mt-5 flex items-end justify-between gap-2 border-t border-aqua/15 pt-3">
                     <div>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-sand/80">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-aqua/80">
                         {sp.priceScopeLabel}
                       </span>
-                      <span className="font-serif text-lg font-semibold text-ivory">
+                      <span className="font-serif text-lg text-ivory">
                         {!sp.isOnRequest && sp.amount !== null
                           ? `${messages.pricing.from} ${formatPriceEur(sp.amount, locale)}`
                           : messages.terminology.priceOnRequest}
                       </span>
                     </div>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-sand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="h-4 w-4 shrink-0 text-aqua transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.75}
                     />
                   </div>
@@ -1269,21 +1004,427 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 10. BUILD YOUR TRIP & VIP TRANSFERS CTA */}
-      <section className="border-b border-sand bg-ivory py-10 sm:py-16 lg:py-20">
+      {/* SECTION 10: VIP EXPERIENCES (HIGH-CONTRAST LIMESTONE & DEEP PETROL DIPTYCH) */}
+      <section className="overflow-x-clip border-b border-sand bg-linen py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 sm:gap-8 rounded-[4px] border border-sand bg-linen p-5 sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
+                <Sparkles
+                  className="h-3.5 w-3.5 text-terracotta"
+                  strokeWidth={1.75}
+                />
+                <span>{messages.home.vipSection.eyebrow}</span>
+              </p>
+              <h2 className="mt-3 type-display-section text-ink">
+                {isPl ? (
+                  <>
+                    Twoja podróż.{" "}
+                    <em className="italic text-petrol">Na Twoich zasadach.</em>
+                  </>
+                ) : (
+                  <>
+                    Your journey.{" "}
+                    <em className="italic text-petrol">Your way.</em>
+                  </>
+                )}
+              </h2>
+              <p className="mt-3.5 text-sm sm:text-base text-ink/80 leading-relaxed">
+                {messages.home.vipSection.subtitle}
+              </p>
+
+              <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                <LocaleLink
+                  href="/vip"
+                  className={buttonVariants({
+                    variant: "primary",
+                    size: "md",
+                    className: "min-h-[44px] w-full sm:w-auto",
+                  })}
+                >
+                  <span>{messages.home.vipSection.ctaExploreVip}</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                </LocaleLink>
+                <LocaleLink
+                  href="/collections/the-vip-collection"
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "md",
+                    className: "min-h-[44px] w-full sm:w-auto bg-ivory",
+                  })}
+                >
+                  <span>{messages.footer.links.vipCollection}</span>
+                </LocaleLink>
+              </div>
+            </div>
+
+            {/* Limestone vs Deep Petrol Diptych */}
+            <div className="grid grid-cols-1 overflow-hidden rounded-[4px] border border-sand sm:grid-cols-2 lg:col-span-7">
+              <div className="flex flex-col justify-between bg-ivory p-6 sm:p-8">
+                <div>
+                  <Badge tone="mediterranean">
+                    {messages.terminology.standardOption}
+                  </Badge>
+                  <h3 className="mt-4 font-serif text-2xl font-normal text-ink">
+                    {messages.home.vipSection.standardTitle}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-ink/80 leading-relaxed">
+                    {messages.home.vipSection.standardBody}
+                  </p>
+                </div>
+                <div className="mt-6 border-t border-sand pt-4">
+                  <LocaleLink
+                    href="/tours?format=group"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-semibold text-petrol hover:text-terracotta"
+                  >
+                    <span>
+                      {isPl
+                        ? "Zobacz wycieczki standardowe"
+                        : "Browse Standard Experiences"}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  </LocaleLink>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between bg-petrol p-6 text-ivory sm:p-8">
+                <div>
+                  <span className="inline-flex items-center rounded-[2px] border border-aqua/40 bg-petrol-deep/70 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-aqua">
+                    {messages.terminology.vipOption}
+                  </span>
+                  <h3 className="mt-4 font-serif text-2xl font-normal text-ivory">
+                    {messages.home.vipSection.vipTitle}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-ivory/85 leading-relaxed">
+                    {messages.home.vipSection.vipBody}
+                  </p>
+                </div>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-aqua/20 pt-4">
+                  <LocaleLink
+                    href="/vip"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-semibold text-aqua hover:text-ivory"
+                  >
+                    <span>{messages.home.vipSection.ctaExploreVip}</span>
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  </LocaleLink>
+                  <LocaleLink
+                    href="/build-your-trip?tab=quote"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-terracotta hover:underline"
+                  >
+                    <span>{messages.home.vipSection.ctaRequestVip}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  </LocaleLink>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 11: SEASONAL EXPERIENCES (50/50 EDITORIAL SPLIT) */}
+      <section className="overflow-x-clip border-b border-sand bg-ivory py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-3 border-b border-sand pb-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
+                <Sun
+                  className="h-3.5 w-3.5 text-terracotta"
+                  strokeWidth={1.75}
+                />
+                <span>{messages.home.seasonal.eyebrow}</span>
+              </p>
+              <h2 className="mt-2 type-display-section text-ink">
+                {messages.home.seasonal.title}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
+                {messages.home.seasonal.subtitle}
+              </p>
+            </div>
+            <p className="font-mono text-[11px] text-slate">
+              {isPl
+                ? "Orientacyjna dostępność sezonowa · Jun–Aug vs Sep–May"
+                : "Illustrative seasonal calendar · Jun–Aug vs Sep–May"}
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
+            {/* Summer in Tunisia */}
+            {summerCollection && (
+              <article className="group flex flex-col">
+                <LocaleLink
+                  href={`/tours?season=summer`}
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-petrol-deep"
+                >
+                  {mediaPathMap.get(summerCollection.heroImageId) && (
+                    <Image
+                      src={mediaPathMap.get(summerCollection.heroImageId)!}
+                      alt={
+                        mediaMap[summerCollection.heroImageId]?.alt ||
+                        summerCollection.title
+                      }
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
+                </LocaleLink>
+                <div className="mt-5 flex flex-1 flex-col justify-between border-t border-sand pt-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge tone="terracotta">
+                        {summerCollection.durationBadge}
+                      </Badge>
+                      <span className="font-mono text-xs text-slate">
+                        {formatToursCount(summerCollection.items.length, locale)}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-serif text-3xl font-normal text-ink">
+                      {summerCollection.title}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-base text-ink/80 leading-relaxed">
+                      {messages.home.seasonal.summerSubtitle}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <LocaleLink
+                      href="/tours?season=summer"
+                      className={buttonVariants({
+                        variant: "primary",
+                        size: "md",
+                      })}
+                    >
+                      <span>{messages.home.seasonal.exploreSummer}</span>
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                    </LocaleLink>
+                    <LocaleLink
+                      href={`/collections/${summerCollection.slug}`}
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "md",
+                      })}
+                    >
+                      <span>{messages.home.collections.viewCollectionCta}</span>
+                    </LocaleLink>
+                  </div>
+                </div>
+              </article>
+            )}
+
+            {/* Tunisia Beyond Summer */}
+            {beyondSummerCollection && (
+              <article className="group flex flex-col">
+                <LocaleLink
+                  href="/tours?season=autumn"
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-petrol-deep"
+                >
+                  {mediaPathMap.get(beyondSummerCollection.heroImageId) && (
+                    <Image
+                      src={mediaPathMap.get(beyondSummerCollection.heroImageId)!}
+                      alt={
+                        mediaMap[beyondSummerCollection.heroImageId]?.alt ||
+                        beyondSummerCollection.title
+                      }
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
+                </LocaleLink>
+                <div className="mt-5 flex flex-1 flex-col justify-between border-t border-sand pt-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge tone="olive">
+                        {beyondSummerCollection.durationBadge}
+                      </Badge>
+                      <span className="font-mono text-xs text-slate">
+                        {formatToursCount(
+                          beyondSummerCollection.items.length,
+                          locale,
+                        )}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-serif text-3xl font-normal text-ink">
+                      {beyondSummerCollection.title}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-base text-ink/80 leading-relaxed">
+                      {messages.home.seasonal.offSeasonSubtitle}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                    <LocaleLink
+                      href="/tours?season=autumn"
+                      className={buttonVariants({
+                        variant: "petrol",
+                        size: "md",
+                      })}
+                    >
+                      <span>{messages.availability.seasonShort.autumn}</span>
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                    </LocaleLink>
+                    <LocaleLink
+                      href="/tours?season=winter"
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "md",
+                      })}
+                    >
+                      <span>{messages.availability.seasonShort.winter}</span>
+                    </LocaleLink>
+                    <LocaleLink
+                      href="/tours?season=spring"
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "md",
+                      })}
+                    >
+                      <span>{messages.availability.seasonShort.spring}</span>
+                    </LocaleLink>
+                    <LocaleLink
+                      href={`/collections/${beyondSummerCollection.slug}`}
+                      className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 px-2 text-xs font-semibold text-petrol hover:text-terracotta"
+                    >
+                      <span>{messages.home.collections.viewCollectionCta}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </LocaleLink>
+                  </div>
+                </div>
+              </article>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 12: CURATED COLLECTIONS (MAGAZINE COVER SHOWCASE) */}
+      <section className="overflow-x-clip border-b border-sand bg-linen py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-3 border-b border-sand pb-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
+                {messages.home.collections.eyebrow}
+              </p>
+              <h2 className="mt-2 type-display-section text-ink">
+                {messages.home.collections.title}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
+                {messages.home.collections.subtitle}
+              </p>
+            </div>
+            <LocaleLink
+              href="/collections"
+              className={buttonVariants({
+                variant: "editorial",
+                size: "md",
+                className: "self-start md:self-auto",
+              })}
+            >
+              <span>
+                {messages.home.collections.viewAllCta} (
+                {extendedCollections.length})
+              </span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+            </LocaleLink>
+          </div>
+
+          {/* Asymmetric Magazine Covers: 2 Large Lead Covers + 4 Architectural Covers */}
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-12">
+            {showcaseCollections.slice(0, 2).map((col, idx) => {
+              const imgSrc = mediaPathMap.get(col.heroImageId);
+              const imgAlt = mediaMap[col.heroImageId]?.alt || col.title;
+              return (
+                <LocaleLink
+                  key={col.slug}
+                  href={`/collections/${col.slug}`}
+                  className="group relative flex min-h-[300px] sm:min-h-[340px] flex-col justify-end overflow-hidden rounded-[4px] bg-petrol-deep p-6 text-ivory md:col-span-6"
+                >
+                  {imgSrc && (
+                    <Image
+                      src={imgSrc}
+                      alt={imgAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover opacity-75 transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-petrol-deep via-petrol-deep/55 to-transparent" />
+                  <div className="relative z-10">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
+                      0{idx + 1} · {col.durationBadge} ·{" "}
+                      {formatToursCount(col.items.length, locale)}
+                    </p>
+                    <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-ivory">
+                      {col.title}
+                    </h3>
+                    <p className="mt-2 max-w-md text-sm text-ivory/85 leading-relaxed">
+                      {col.subtitle}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-aqua group-hover:text-ivory">
+                      <span>{messages.home.collections.viewCollectionCta}</span>
+                      <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </span>
+                  </div>
+                </LocaleLink>
+              );
+            })}
+
+            {showcaseCollections.slice(2, 6).map((col, idx) => {
+              const imgSrc = mediaPathMap.get(col.heroImageId);
+              const imgAlt = mediaMap[col.heroImageId]?.alt || col.title;
+              return (
+                <LocaleLink
+                  key={col.slug}
+                  href={`/collections/${col.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-[4px] border border-sand bg-ivory md:col-span-6 lg:col-span-3"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-petrol-deep">
+                    {imgSrc && (
+                      <Image
+                        src={imgSrc}
+                        alt={imgAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-petrol">
+                        0{idx + 3} · {formatToursCount(col.items.length, locale)}
+                      </p>
+                      <h3 className="mt-1.5 font-serif text-xl font-normal text-ink group-hover:text-terracotta transition-colors">
+                        {col.title}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs text-slate leading-relaxed">
+                        {col.subtitle}
+                      </p>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1 border-t border-sand pt-3 text-xs font-semibold text-petrol group-hover:text-terracotta">
+                      <span>{messages.home.collections.viewCollectionCta}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </span>
+                  </div>
+                </LocaleLink>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 13: PERSONALIZED TRIP BUILDER & VIP TRANSFERS */}
+      <section className="border-b border-sand bg-ivory py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 rounded-[4px] border border-sand bg-linen p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <Badge tone="mediterranean">
-                {messages.home.finalCta.eyebrow}
-              </Badge>
-              <h2 className="mt-3 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
+              <Badge tone="petrol">{messages.home.finalCta.eyebrow}</Badge>
+              <h2 className="mt-3 type-display-section text-ink">
                 {messages.home.finalCta.title}
               </h2>
-              <p className="mt-3 max-w-2xl text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              <p className="mt-3 max-w-2xl text-sm sm:text-base text-ink/80 leading-relaxed">
                 {messages.home.finalCta.subtitle}
               </p>
-              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <LocaleLink
                   href="/build-your-trip"
                   className={buttonVariants({
@@ -1300,7 +1441,7 @@ export default async function HomePage({
                   className={buttonVariants({
                     variant: "outline",
                     size: "lg",
-                    className: "min-h-[44px] w-full sm:w-auto",
+                    className: "min-h-[44px] w-full sm:w-auto bg-ivory",
                   })}
                 >
                   <span>
@@ -1312,10 +1453,10 @@ export default async function HomePage({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 lg:col-span-5">
-              <div className="rounded-[4px] border border-sand bg-ivory p-4">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3.5 lg:col-span-5">
+              <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-5">
                 <Users className="h-5 w-5 text-terracotta" strokeWidth={1.5} />
-                <p className="mt-2.5 font-serif text-lg font-medium text-charcoal">
+                <p className="mt-2.5 font-serif text-xl text-ink">
                   {messages.terminology.standardOrVip}
                 </p>
                 <p className="mt-1 text-xs text-slate leading-relaxed">
@@ -1324,12 +1465,12 @@ export default async function HomePage({
                     : "Mix small-group day trips with flat-rate VIP vehicles or boats."}
                 </p>
               </div>
-              <div className="rounded-[4px] border border-sand bg-ivory p-4">
+              <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-5">
                 <CalendarCheck
-                  className="h-5 w-5 text-mediterranean"
+                  className="h-5 w-5 text-petrol"
                   strokeWidth={1.5}
                 />
-                <p className="mt-2.5 font-serif text-lg font-medium text-charcoal">
+                <p className="mt-2.5 font-serif text-xl text-ink">
                   {isPl
                     ? "Kontrola terminów i sezonów"
                     : "Schedule & Season Checks"}
@@ -1340,12 +1481,12 @@ export default async function HomePage({
                     : "Flags overlapping days, seasonal closures, and weekday schedules as you plan."}
                 </p>
               </div>
-              <div className="min-[360px]:col-span-2 rounded-[4px] border border-sand bg-ivory p-4">
-                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-olive">
+              <div className="min-[360px]:col-span-2 rounded-[4px] border border-sand bg-ivory p-4 sm:p-5">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-petrol">
                   <Car className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                   <span>{messages.terminology.vipTransfer}</span>
                 </div>
-                <p className="mt-1.5 text-sm text-charcoal">
+                <p className="mt-1.5 text-sm text-ink">
                   {isPl
                     ? `Zapytaj o Transfer VIP z lotniska do hotelu, powrotny na lotnisko lub między miastami (${messages.terminology.priceOnRequest}).`
                     : `Enquire for VIP airport-to-hotel, hotel-to-airport, or city-to-city transfers (${messages.terminology.priceOnRequest}).`}
@@ -1356,43 +1497,61 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 11. 4-STEP PLANNING GUIDE */}
-      <section className="border-b border-sand bg-linen py-10 sm:py-16 lg:py-20">
+      {/* SECTION 14: HOTEL HOLIDAY POSITIONING (EXPRESSIVE EDITORIAL MANIFESTO) */}
+      <section className="bg-petrol py-16 text-ivory sm:py-24">
+        <EditorialReveal className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-aqua">
+            {messages.home.manifesto.eyebrow}
+          </p>
+          <h2 className="mt-4 font-serif text-[clamp(2rem,5vw,3.75rem)] font-normal leading-[1.08] text-ivory">
+            {messages.home.manifesto.title}
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-ivory/85 leading-relaxed">
+            {messages.home.manifesto.body}
+          </p>
+          <p className="mt-7 inline-block border-y border-aqua/30 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-aqua">
+            {messages.home.manifesto.highlight}
+          </p>
+        </EditorialReveal>
+      </section>
+
+      {/* SECTION 15: BOOKING GUIDANCE (01–04 HAIRLINE PROGRESSION) */}
+      <section className="border-b border-sand bg-ivory py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-mediterranean">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol">
               {messages.home.howItWorks.eyebrow}
             </p>
-            <h2 className="mt-2 font-serif text-[clamp(1.65rem,5.5vw,2.25rem)] font-medium text-charcoal text-balance">
+            <h2 className="mt-2 type-display-section text-ink">
               {messages.home.howItWorks.title}
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate leading-relaxed">
+            <p className="mt-2.5 text-sm sm:text-base text-slate leading-relaxed">
               {isPl
                 ? "Każda wycieczka jasno określa miasto wyjazdu, sezonowe okno kursowania oraz zasady wyceny przed wysłaniem zgłoszenia."
                 : "Every excursion clearly states its departure city, seasonal operating window, and pricing basis before you submit a request."}
             </p>
           </div>
 
-          <ol className="mt-6 sm:mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {messages.home.howItWorks.steps.map((item) => (
               <li
                 key={item.step}
-                className="flex flex-col rounded-[4px] border border-sand bg-ivory p-5"
+                className="flex flex-col border-t-2 border-sand pt-5"
               >
-                <span className="font-mono text-sm font-semibold text-terracotta">
+                <span className="font-mono text-sm font-medium tracking-[0.1em] text-terracotta">
                   {item.step}
                 </span>
-                <h3 className="mt-2.5 font-serif text-lg font-medium text-charcoal">
+                <h3 className="mt-3 font-serif text-xl sm:text-2xl font-normal text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-slate leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-slate leading-relaxed">
                   {item.body}
                 </p>
               </li>
             ))}
           </ol>
 
-          <p className="mt-5 flex items-start gap-2 rounded-[3px] border border-sand bg-ivory/80 px-4 py-3 text-xs text-slate leading-relaxed">
+          <p className="mt-10 flex items-start gap-2.5 border-t border-sand pt-5 text-xs text-slate leading-relaxed">
             <Compass
               className="mt-0.5 h-4 w-4 shrink-0 text-terracotta"
               strokeWidth={1.75}
@@ -1402,17 +1561,17 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 12. FAQ & HONEST DEMO CONTACT STRIP */}
-      <section className="bg-ivory py-10 sm:py-16 lg:py-20">
+      {/* SECTION 16: FAQ & HONEST SUPPORT (SPLIT EDITORIAL ACCORDION + PREVIEW NOTICE) */}
+      <section className="bg-linen py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
                     {messages.home.faq.eyebrow}
                   </p>
-                  <h2 className="mt-2 font-serif text-[clamp(1.5rem,5vw,1.875rem)] font-medium text-charcoal text-balance">
+                  <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-ink text-balance">
                     {messages.home.faq.title}
                   </h2>
                 </div>
@@ -1421,14 +1580,13 @@ export default async function HomePage({
                   className={buttonVariants({
                     variant: "editorial",
                     size: "sm",
-                    className: "min-h-[44px] sm:min-h-0",
                   })}
                 >
                   <span>{messages.home.faq.viewAllCta}</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </LocaleLink>
               </div>
-              <div className="mt-5 sm:mt-6">
+              <div className="mt-6">
                 <Accordion
                   items={messages.home.faq.items}
                   defaultOpenIds={["faq-cities"]}
@@ -1437,31 +1595,31 @@ export default async function HomePage({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="flex h-full flex-col justify-between rounded-[4px] border border-sand bg-linen p-5 sm:p-8">
+              <div className="flex h-full flex-col justify-between rounded-[4px] border border-sand bg-ivory p-6 sm:p-8">
                 <div>
                   <Badge tone="olive">
                     {isPl
                       ? "Lokalny organizator w Tunezji"
                       : "Local Tunisia Operator"}
                   </Badge>
-                  <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
+                  <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-normal text-ink text-balance">
                     {isPl
                       ? "Pytania o odbiór z hotelu, sezony lub wyceny VIP?"
                       : "Questions about hotel pickup, seasons, or VIP quotes?"}
                   </h2>
-                  <p className="mt-2.5 text-sm text-charcoal/80 leading-relaxed">
+                  <p className="mt-2.5 text-sm text-ink/80 leading-relaxed">
                     {isPl
                       ? "Zapytaj o indywidualne programy rodzinne, Transfer VIP lub wyjazdy grupowe z Monastiru oraz pięciu innych miast w Tunezji."
                       : "Ask about custom family itineraries, VIP transfers, or group arrangements departing from Monastir and five other Tunisia cities."}
                   </p>
 
-                  <div className="mt-5 sm:mt-6 space-y-2 border-t border-sand pt-4 text-sm">
+                  <div className="mt-6 space-y-2 border-t border-sand pt-4 text-sm">
                     {brandConfig.hasConfiguredContact ? (
                       <>
                         {brandConfig.supportPhone && (
                           <a
                             href={`tel:${brandConfig.supportPhone.replace(/\s+/g, "")}`}
-                            className="flex min-h-[44px] items-center gap-3 text-charcoal hover:text-terracotta"
+                            className="flex min-h-[44px] items-center gap-3 text-ink hover:text-terracotta"
                           >
                             <Phone
                               className="h-4 w-4 text-terracotta shrink-0"
@@ -1475,10 +1633,10 @@ export default async function HomePage({
                         {brandConfig.supportEmail && (
                           <a
                             href={`mailto:${brandConfig.supportEmail}`}
-                            className="flex min-h-[44px] items-center gap-3 text-charcoal hover:text-terracotta break-all sm:break-normal"
+                            className="flex min-h-[44px] items-center gap-3 text-ink hover:text-terracotta break-all sm:break-normal"
                           >
                             <Mail
-                              className="h-4 w-4 text-mediterranean shrink-0"
+                              className="h-4 w-4 text-petrol shrink-0"
                               strokeWidth={1.75}
                             />
                             <span>{brandConfig.supportEmail}</span>
@@ -1488,7 +1646,7 @@ export default async function HomePage({
                     ) : (
                       <p
                         data-testid="home-demo-contact-notice"
-                        className="rounded-[3px] border border-sand bg-ivory p-3.5 text-xs text-slate leading-relaxed"
+                        className="rounded-[2px] border border-sand bg-linen/60 p-3.5 text-xs text-slate leading-relaxed"
                       >
                         {brandCopy.demoContactNotice}
                       </p>
@@ -1496,17 +1654,19 @@ export default async function HomePage({
                   </div>
                 </div>
 
-                <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <LocaleLink
                     href="/contact"
                     className={buttonVariants({
-                      variant: "secondary",
+                      variant: "petrol",
                       size: "md",
                       className: "min-h-[44px] w-full sm:w-auto",
                     })}
                   >
                     <span>
-                      {isPl ? "Wyślij zapytanie (podgląd)" : "Send Preview Inquiry"}
+                      {isPl
+                        ? "Wyślij zapytanie (podgląd)"
+                        : "Send Preview Inquiry"}
                     </span>
                     <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                   </LocaleLink>

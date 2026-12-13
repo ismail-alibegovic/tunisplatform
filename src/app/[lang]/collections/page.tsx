@@ -4,17 +4,17 @@ import {
   CollectionsIndexClient,
   type CollectionCardEntry,
 } from "@/components/collections/CollectionsIndexClient";
-import { Badge } from "@/components/ui/Badge";
+import { EditorialReveal } from "@/components/motion";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { getMediaManifest } from "@/lib/data";
 import { getMessages } from "@/lib/i18n";
 import {
   getLocalizedCatalogService,
   getLocalizedCollections,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
-import { getMediaManifest } from "@/lib/data";
 
 export async function generateMetadata({
   params,
@@ -68,66 +68,87 @@ export default async function CollectionsPage({
   });
 
   return (
-    <div className="bg-ivory">
-      <section className="border-b border-sand bg-linen/65 py-9 sm:py-16">
+    <div className="bg-ivory text-ink">
+      {/* Deep Petrol Magazine Header */}
+      <section className="border-b border-aqua/20 bg-petrol text-ivory surface-paper-grain py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
-            <div className="max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="terracotta">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div className="max-w-3xl space-y-5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center rounded-[2px] border border-aqua/35 bg-petrol-deep px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-aqua">
                   {isPl
                     ? `${collections.length} wyselekcjonowanych kolekcji`
                     : `${collections.length} Curated Collections`}
-                </Badge>
-                <Badge tone="mediterranean">
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/70">
                   {isPl
-                    ? "Przewodniki sezonowe, pakiety i VIP"
-                    : "Seasonal, Hotel & VIP Formats"}
-                </Badge>
+                    ? "Przewodniki tematyczne i pakiety kilkudniowe"
+                    : "Editorial Guides & Compatible Packages"}
+                </span>
               </div>
-              <h1 className="mt-4 font-serif text-[clamp(1.85rem,7vw,3rem)] font-medium leading-[1.12] tracking-tight text-charcoal">
-                {messages.collections.indexTitle}
+
+              <h1 className="type-display-hero text-ivory">
+                {isPl ? (
+                  <>
+                    Wyselekcjonowane{" "}
+                    <em className="italic text-aqua">kolekcje Tunezji</em>
+                  </>
+                ) : (
+                  <>
+                    Curated Tunisia{" "}
+                    <em className="italic text-aqua">collections</em>
+                  </>
+                )}
               </h1>
-              <p className="mt-3.5 text-[15px] sm:text-lg text-charcoal/85 leading-[1.68]">
+
+              <p className="text-[15px] sm:text-lg text-ivory/82 leading-[1.68]">
                 {isPl ? (
                   <>
                     Zacznij od przewodników sezonowych —{" "}
-                    <strong className="font-semibold text-charcoal">
+                    <strong className="font-semibold text-ivory">
                       Lato w Tunezji
                     </strong>{" "}
                     oraz{" "}
-                    <strong className="font-semibold text-charcoal">
+                    <strong className="font-semibold text-ivory">
                       Tunezja poza latem
                     </strong>{" "}
                     — albo wybierz{" "}
-                    <strong className="font-semibold text-charcoal">
+                    <strong className="font-semibold text-ivory">
                       Kolekcję VIP
-                    </strong>{" "}
-                    i krótkie wypady{" "}
-                    <strong className="font-semibold text-charcoal">
+                    </strong>
+                    , krótkie wypady{" "}
+                    <strong className="font-semibold text-ivory">
                       Idealne uzupełnienie wakacji
+                    </strong>{" "}
+                    i{" "}
+                    <strong className="font-semibold text-ivory">
+                      Krótkie wycieczki
                     </strong>
                     . Zaznacz wybrane wycieczki, sprawdź zgodność z miastem
-                    wyjazdu i prześlij plan jednym kliknięciem do planera
+                    wyjazdu i prześlij plan jednym kliknięciem do Planera
                     podróży.
                   </>
                 ) : (
                   <>
                     Start with our seasonal guides —{" "}
-                    <strong className="font-semibold text-charcoal">
+                    <strong className="font-semibold text-ivory">
                       Summer in Tunisia
                     </strong>{" "}
                     and{" "}
-                    <strong className="font-semibold text-charcoal">
+                    <strong className="font-semibold text-ivory">
                       Tunisia Beyond Summer
                     </strong>{" "}
                     — or explore{" "}
-                    <strong className="font-semibold text-charcoal">
+                    <strong className="font-semibold text-ivory">
                       The VIP Collection
-                    </strong>{" "}
-                    and{" "}
-                    <strong className="font-semibold text-charcoal">
+                    </strong>
+                    ,{" "}
+                    <strong className="font-semibold text-ivory">
                       Perfect for Your Hotel Holiday
+                    </strong>
+                    , and{" "}
+                    <strong className="font-semibold text-ivory">
+                      Short Experiences
                     </strong>
                     . Pick any combination of excursions inside a collection to
                     check departure city compatibility and send them straight to
@@ -140,23 +161,25 @@ export default async function CollectionsPage({
             <LocaleLink
               href="/build-your-trip"
               className={buttonVariants({
-                variant: "mediterranean",
+                variant: "primary",
                 size: "lg",
-                className: "min-h-[44px] w-full sm:w-auto",
+                className: "min-h-[44px] w-full sm:w-auto shrink-0",
               })}
             >
               <Compass className="h-4 w-4 shrink-0" />
               <span>
-                {isPl ? "Otwórz planer podróży" : "Open Trip Builder"}
+                {isPl ? "Otwórz planer podróży" : messages.nav.buildTrip}
               </span>
             </LocaleLink>
           </div>
         </div>
       </section>
 
-      <section className="py-9 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <CollectionsIndexClient entries={entries} />
+          <EditorialReveal>
+            <CollectionsIndexClient entries={entries} />
+          </EditorialReveal>
         </div>
       </section>
     </div>

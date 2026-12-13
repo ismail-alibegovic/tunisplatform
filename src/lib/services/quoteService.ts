@@ -41,9 +41,10 @@ export class LocalQuoteService implements QuoteService {
     input: Omit<CustomTripRequest, "id" | "reference" | "status" | "createdAt">,
   ): CustomTripRequest {
     const validated = CustomTripRequestSchema.parse(input);
-    const reference = generateBookingReference("TNQ");
+    const reference = generateBookingReference("ADQ");
     const created: CustomTripRequest = {
       ...validated,
+      countrySlug: validated.countrySlug ?? "tunisia",
       id: `quote-${Date.now()}`,
       reference,
       status: "submitted",
@@ -68,7 +69,7 @@ export class LocalQuoteService implements QuoteService {
 
   submitTransferRequest(input: TransferRequestInput): TransferRequest {
     const validated = TransferRequestInputSchema.parse(input);
-    const reference = generateBookingReference("TNT");
+    const reference = generateBookingReference("ADT");
     const created = TransferRequestSchema.parse({
       ...validated,
       id: `transfer-${Date.now()}`,

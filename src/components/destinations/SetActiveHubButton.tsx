@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export interface SetActiveHubButtonProps {
   citySlug: DepartureHubSlug;
   cityName: string;
-  variant?: "primary" | "outline" | "mediterranean";
+  variant?: "primary" | "outline" | "mediterranean" | "petrol";
   size?: "sm" | "md" | "lg";
   className?: string;
 }
@@ -19,7 +19,7 @@ export interface SetActiveHubButtonProps {
 export function SetActiveHubButton({
   citySlug,
   cityName,
-  variant = "mediterranean",
+  variant = "petrol",
   size = "md",
   className,
 }: SetActiveHubButtonProps) {

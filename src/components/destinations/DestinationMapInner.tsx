@@ -28,21 +28,21 @@ const MARKER_STYLES: Record<
   { bg: string; border: string; text: string; tag: string }
 > = {
   hub: {
-    bg: "#B85F41",
-    border: "#F7F3EB",
-    text: "#F7F3EB",
+    bg: "#E16B42",
+    border: "#F5F0E6",
+    text: "#F5F0E6",
     tag: "CITY",
   },
   pickup: {
-    bg: "#174B63",
-    border: "#F7F3EB",
-    text: "#F7F3EB",
+    bg: "#073D45",
+    border: "#F5F0E6",
+    text: "#F5F0E6",
     tag: "P",
   },
   attraction: {
-    bg: "#65704D",
-    border: "#F7F3EB",
-    text: "#F7F3EB",
+    bg: "#5E6D4D",
+    border: "#F5F0E6",
+    text: "#F5F0E6",
     tag: "★",
   },
 };
@@ -74,11 +74,11 @@ function createPinIcon(
   const pillHeight = 26;
 
   return L.divIcon({
-    className: "tunaya-map-pin",
+    className: "adaymore-map-pin",
     iconSize: [44, 44],
     iconAnchor: [22, 22],
     popupAnchor: [0, -14],
-    html: `<div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;"><div style="display:flex;align-items:center;justify-content:center;width:${pillWidth}px;height:${pillHeight}px;border-radius:3px;background:${style.bg};color:${style.text};border:2px solid ${style.border};font-family:var(--font-jetbrains-mono),monospace;font-size:10px;font-weight:700;letter-spacing:0.04em;box-shadow:0 2px 6px rgba(36,39,35,0.22);">${escapeHtml(labelText)}</div></div>`,
+    html: `<div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;"><div style="display:flex;align-items:center;justify-content:center;width:${pillWidth}px;height:${pillHeight}px;border-radius:2px;background:${style.bg};color:${style.text};border:2px solid ${style.border};font-family:var(--font-jetbrains-mono),monospace;font-size:10px;font-weight:700;letter-spacing:0.04em;box-shadow:0 2px 8px rgba(4,42,48,0.28);">${escapeHtml(labelText)}</div></div>`,
   });
 }
 
@@ -179,17 +179,17 @@ export default function DestinationMapInner({
         : "View tours from this city →";
 
       const linkHtml = localizedHref
-        ? `<div style="margin-top:8px;"><a href="${escapeHtml(localizedHref)}" style="display:inline-block;padding:4px 0;color:#174B63;font-weight:600;text-decoration:underline;font-size:13px;">${escapeHtml(viewCta)}</a></div>`
+        ? `<div style="margin-top:8px;"><a href="${escapeHtml(localizedHref)}" style="display:inline-block;padding:4px 0;color:#073D45;font-weight:600;text-decoration:underline;font-size:13px;">${escapeHtml(viewCta)}</a></div>`
         : "";
 
       const subtitleHtml = marker.subtitle
-        ? `<div style="margin-top:3px;color:#5A5D56;font-size:12px;line-height:1.45;">${escapeHtml(marker.subtitle)}</div>`
+        ? `<div style="margin-top:3px;color:#4D544E;font-size:12px;line-height:1.45;">${escapeHtml(marker.subtitle)}</div>`
         : "";
 
       pin.bindPopup(
         `<div style="min-width:160px;max-width:220px;">
-          <div style="font-family:var(--font-jetbrains-mono),monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#B85F41;font-weight:600;">${escapeHtml(kindLabel)}</div>
-          <div style="margin-top:2px;font-weight:600;color:#242723;font-size:13px;">${escapeHtml(marker.label)}</div>
+          <div style="font-family:var(--font-jetbrains-mono),monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#E16B42;font-weight:600;">${escapeHtml(kindLabel)}</div>
+          <div style="margin-top:2px;font-weight:600;color:#202521;font-size:13px;">${escapeHtml(marker.label)}</div>
           ${subtitleHtml}
           ${linkHtml}
         </div>`,
@@ -269,7 +269,7 @@ export default function DestinationMapInner({
     <div
       ref={wrapperRef}
       onTouchStart={handleTouchStart}
-      className={`relative w-full overflow-hidden rounded-[4px] border border-sand ${heightClassName}`}
+      className={`relative w-full overflow-hidden rounded-[2px] border border-sand ${heightClassName}`}
     >
       <div
         ref={containerRef}
@@ -290,7 +290,7 @@ export default function DestinationMapInner({
           <button
             type="button"
             onClick={() => setIsInteractive(true)}
-            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
           >
             <Hand className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
             <span>{isPl ? "Dotknij, aby przeglądać mapę" : "Tap to explore map"}</span>
@@ -303,9 +303,9 @@ export default function DestinationMapInner({
           <button
             type="button"
             onClick={() => setIsInteractive(false)}
-            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
+            className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
           >
-            <Lock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+            <Lock className="h-3.5 w-3.5 text-petrol" strokeWidth={1.75} />
             <span>{isPl ? "Zablokuj przewijanie" : "Lock scroll"}</span>
           </button>
         </div>

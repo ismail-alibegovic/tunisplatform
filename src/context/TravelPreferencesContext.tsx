@@ -9,13 +9,16 @@ import {
   type ReactNode,
 } from "react";
 import { brandConfig } from "@/config/brand";
+import { DEFAULT_COUNTRY_SLUG } from "@/config/countries";
 import {
   clearCheckoutDraft,
   getCheckoutDraft,
+  getPreferredCountry,
   getPreferredDepartureCity,
   getSavedCollectionSlugs,
   getSavedTourSlugs,
   saveCheckoutDraft,
+  setPreferredCountry as persistCountry,
   setPreferredDepartureCity as persistDepartureCity,
   toggleSavedCollectionSlug,
   toggleSavedTourSlug,
@@ -23,6 +26,8 @@ import {
 import type { CheckoutDraft, DepartureHubSlug } from "@/types/domain";
 
 export interface TravelPreferencesContextValue {
+  preferredCountry: string;
+  setPreferredCountry: (countrySlug: string) => void;
   preferredDepartureCity: DepartureHubSlug;
   setPreferredDepartureCity: (citySlug: DepartureHubSlug) => void;
   savedTourSlugs: string[];
@@ -37,6 +42,7 @@ export interface TravelPreferencesContextValue {
 }
 
 interface PreferencesSnapshot {
+  preferredCountry: string;
   preferredDepartureCity: DepartureHubSlug;
   savedTourSlugs: string[];
   savedCollectionSlugs: string[];
@@ -45,6 +51,7 @@ interface PreferencesSnapshot {
 }
 
 const SERVER_SNAPSHOT: PreferencesSnapshot = {
+  preferredCountry: DEFAULT_COUNTRY_SLUG,
   preferredDepartureCity: brandConfig.primaryHubSlug,
   savedTourSlugs: [],
   savedCollectionSlugs: [],
@@ -57,6 +64,7 @@ const listeners = new Set<() => void>();
 
 function readClientSnapshot(): PreferencesSnapshot {
   return {
+    preferredCountry: getPreferredCountry(),
     preferredDepartureCity: getPreferredDepartureCity(),
     savedTourSlugs: getSavedTourSlugs(),
     savedCollectionSlugs: getSavedCollectionSlugs(),
@@ -117,6 +125,11 @@ export function TravelPreferencesProvider({
     getServerSnapshot,
   );
 
+  const setPreferredCountry = useCallback((countrySlug: string) => {
+    persistCountry(countrySlug);
+    notifyPreferencesChanged();
+  }, []);
+
   const setPreferredDepartureCity = useCallback(
     (citySlug: DepartureHubSlug) => {
       persistDepartureCity(citySlug);
@@ -158,6 +171,8 @@ export function TravelPreferencesProvider({
 
   const value = useMemo<TravelPreferencesContextValue>(
     () => ({
+      preferredCountry: snapshot.preferredCountry,
+      setPreferredCountry,
       preferredDepartureCity: snapshot.preferredDepartureCity,
       setPreferredDepartureCity,
       savedTourSlugs: snapshot.savedTourSlugs,
@@ -172,6 +187,7 @@ export function TravelPreferencesProvider({
     }),
     [
       snapshot,
+      setPreferredCountry,
       setPreferredDepartureCity,
       toggleSaveTour,
       isTourSaved,

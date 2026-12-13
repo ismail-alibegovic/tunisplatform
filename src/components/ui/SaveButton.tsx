@@ -63,10 +63,10 @@ export function SaveButton({
 
   const variantClasses =
     variant === "overlay"
-      ? "border border-sand/90 bg-ivory/95 text-charcoal hover:bg-ivory"
+      ? "border border-sand/90 bg-ivory/95 text-ink hover:bg-ivory"
       : variant === "outline"
-        ? "border border-sand bg-ivory text-charcoal hover:bg-linen"
-        : "border border-transparent bg-transparent text-charcoal hover:bg-linen";
+        ? "border border-sand bg-ivory text-ink hover:bg-linen"
+        : "border border-transparent bg-transparent text-ink hover:bg-linen";
 
   return (
     <button
@@ -79,19 +79,19 @@ export function SaveButton({
       aria-pressed={saved}
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-[3px] transition-colors cursor-pointer",
+        "inline-flex items-center justify-center gap-1.5 rounded-[2px] transition-colors cursor-pointer",
         showLabel
           ? "min-h-11 md:min-h-0 px-3.5 py-2 md:px-3 md:py-1.5 text-xs font-semibold"
           : "h-11 w-11 md:h-8 md:w-8",
         variantClasses,
-        saved && "text-terracotta border-terracotta/40",
+        saved && "text-terracotta border-terracotta/45",
         className,
       )}
     >
       <Heart
         className={cn(
           "h-4 w-4 shrink-0 transition-colors",
-          saved ? "fill-terracotta text-terracotta" : "text-charcoal",
+          saved ? "fill-terracotta text-terracotta" : "text-ink",
         )}
         strokeWidth={1.75}
       />

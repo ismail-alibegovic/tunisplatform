@@ -278,7 +278,7 @@
   "adventure-seekers": {
     "title": "Dla spragnionych przygody",
     "subtitle": "Szlaki quadami, galop wzdłuż wybrzeża, górskie grzbiety i połowy przy morskich rafach.",
-    "description": "Zestawienie aktywnych półdniowych i całodniowych tras Tunaya — stworzonych, by zjechać z asfaltowych dróg na piaszczyste ścieżki wśród drzew oliwnych, górskie szlaki i otwarte wody.",
+    "description": "Zestawienie aktywnych półdniowych i całodniowych tras adaymore — stworzonych, by zjechać z asfaltowych dróg na piaszczyste ścieżki wśród drzew oliwnych, górskie szlaki i otwarte wody.",
     "idealFor": "Aktywnych podróżników i miłośników przyrody w ruchu",
     "durationBadge": "Kolekcja · Aktywne tempo",
     "items": {
@@ -335,6 +335,39 @@
       },
       "two-day-sahara-express": {
         "editorialNote": "Dwudniowy wyjazd z noclegiem na pustyni przez Matmatę, wydmy Douz i Chebikę."
+      }
+    }
+  },
+  "short-experiences": {
+    "title": "Krótkie wycieczki",
+    "subtitle": "Rejsy i trasy na 1–3 godziny oraz półdniowe wypady, po których zostaje mnóstwo czasu na hotelową plażę i basen.",
+    "description": "Kolekcja stworzona dla gości hotelowych, którzy chcą poczuć tunezyjską kulturę, morską bryzę i szlaki Sahelu bez całodniowych przejazdów — każda propozycja trwa od 2,5 do 5 godzin i wraca przed lunchem lub kolacją.",
+    "idealFor": "Gości hotelowych, par i rodzin szukających wypadów na 2,5–5 godz.",
+    "durationBadge": "Kolekcja · 1–3 godz. i pół dnia",
+    "items": {
+      "sahel-olive-groves-quad-safari": {
+        "editorialNote": "2,5-godzinna pętla na automatycznych quadach przez piaszczyste ścieżki wśród gajów oliwnych Chott Mariem."
+      },
+      "camel-caravan-sunset-experience": {
+        "editorialNote": "2,5-godzinna popołudniowa karawana na wielbłądach o złotej godzinie z degustacją ciepłego chleba tabouna."
+      },
+      "mediterranean-catamaran-sailing": {
+        "editorialNote": "2,5-godzinny rejs katamaranem pod żaglami z kąpielą na otwartym morzu i wypatrywaniem delfinów."
+      },
+      "coastal-horseback-riding": {
+        "editorialNote": "2,5-godzinna przejażdżka konna ścieżkami sosnowymi i pustą plażą — rano lub przed zachodem słońca."
+      },
+      "monastir-ribat-medina-half-day": {
+        "editorialNote": "3,5 godziny z przewodnikiem: Ribat w Monastirze, Mauzoleum Habiba Burgiby i stara medina."
+      },
+      "family-pirate-ship-calm-water-snorkeling": {
+        "editorialNote": "3,5-godzinny poranny rejs po spokojnej zatoce ze snorkelingiem i sprzętem asekuracyjnym dla dzieci."
+      },
+      "mahdia-fatimid-medina-cape-africa": {
+        "editorialNote": "4-godzinny spacer przez nadmorską medinę Mahdii, bramę Skifa El Kahla i latarnię na Przylądku Afrykańskim."
+      },
+      "el-jem-roman-amphitheatre-half-day": {
+        "editorialNote": "5-godzinny poranny wyjazd do rzymskiego amfiteatru w El Jem oraz Muzeum Mozaik."
       }
     }
   },

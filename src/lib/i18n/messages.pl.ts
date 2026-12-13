@@ -2,23 +2,31 @@ import type { Messages } from "./messages.en";
 
 export const plMessages: Messages = {
   meta: {
-    siteTitle: "Tunaya",
-    defaultTitle: "Tunaya — Wyselekcjonowane wycieczki po Tunezji i oferty VIP",
-    titleTemplate: "%s | Tunaya",
+    siteTitle: "adaymore",
+    defaultTitle: "adaymore — Wykorzystaj każdy dzień w pełni.",
+    titleTemplate: "%s | adaymore",
     defaultDescription:
       "Wycieczki standardowe w małych grupach i wycieczki VIP po Tunezji z wyjazdami z Monastiru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.",
     ogLocale: "pl_PL",
     skipToContent: "Przejdź do treści",
   },
   brand: {
-    tagline: "Wyselekcjonowane wycieczki po Tunezji i doświadczenia VIP",
+    tagline: "Wykorzystaj każdy dzień w pełni.",
     workingBrandNote:
-      "Tunaya to robocza marka tej platformy podglądowej, przygotowanej dla lokalnego organizatora wycieczek w Tunezji — Zohajra.",
+      "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana dla lokalnego organizatora wycieczek w Tunezji — Zohajra.",
     demoDisclaimer:
       "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
       "Bezpośredni numer telefonu, adres e-mail oraz WhatsApp zostaną opublikowane po potwierdzeniu przez lokalnego organizatora w Tunezji. W międzyczasie skorzystaj z formularza zapytania.",
     operatorRegion: "Tunezja",
+  },
+  country: {
+    label: "Kraj",
+    selectCountry: "Wybierz kraj",
+    tunisia: "Tunezja",
+    comingSoon: "Kolejne kierunki śródziemnomorskie wkrótce",
+    activeBadge: "Aktywny",
+    plannedBadge: "Wkrótce",
   },
   nav: {
     explore: "Odkrywaj",
@@ -66,6 +74,9 @@ export const plMessages: Messages = {
   footer: {
     descriptionSuffix:
       "Lokalne wyjazdy z Monastiru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.",
+    slogan: "Wykorzystaj każdy dzień w pełni.",
+    manifesto:
+      "Stworzone z myślą o spokojnym urlopie w hotelu — krótkie wypady, rejsy wzdłuż wybrzeża i dwudniowa Sahara bez rezygnacji z wypoczynku.",
     exploreTitle: "Odkrywaj",
     citiesTitle: "Miasta wyjazdu",
     collectionsTitle: "Kolekcje",
@@ -104,10 +115,10 @@ export const plMessages: Messages = {
   },
   home: {
     hero: {
-      eyebrow: "Wycieczki po Tunezji · Podgląd lokalnego organizatora",
-      headline: "Małe przygody. Niezapomniane wspomnienia.",
+      eyebrow: "adaymore Tunezja · Wyselekcjonowane wycieczki",
+      headline: "Wykorzystaj każdy dzień w pełni.",
       subheadline:
-        "Od dwugodzinnych przejażdżek o zachodzie słońca i półdniowego zwiedzania rzymskich ruin po dwudniowe wyprawy na Saharę — odkrywaj wyselekcjonowane wyjazdy bezpośrednio z Monastiru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.",
+        "Odkrywaj niezwykłe miejsca, poznawaj lokalną kulturę i twórz niezapomniane wspomnienia, zachowując mnóstwo czasu na wypoczynek.",
       primaryCta: "Zobacz wycieczki",
       secondaryCta: "Wycieczki VIP",
       trustNote:
@@ -138,6 +149,12 @@ export const plMessages: Messages = {
         "Nie musisz rezygnować z całego dnia na plaży czy przy basenie, aby poznać Tunezję. Wybierz 2,5–5-godzinne wypady — od Ribatu w Monastirze i quadów wśród gajów oliwnych po popołudniowy rejs katamaranem — i wróć przed kolacją.",
       cta: "Zobacz krótkie wycieczki",
       viewCollectionCta: "Idealne uzupełnienie wakacji",
+    },
+    manifesto: {
+      eyebrow: "Manifest hotelowych wakacji",
+      title: "Niespieszne dni między wybrzeżem a historią.",
+      body: "Udany urlop zostawia przestrzeń na oddech. Każdy program adaymore układamy pod hotelowe śniadania, realne odległości na wybrzeżu i spokojne powroty przed wieczorem — niezależnie od tego, czy wybierzesz 2,5-godzinny rejs katamaranem, półdniowe El Jem, czy dwudniową Saharę.",
+      highlight: "Odbiór spod recepcji hotelu · Powrót z zapasem czasu na relaks",
     },
     featured: {
       eyebrow: "Polecane trasy",
@@ -190,6 +207,12 @@ export const plMessages: Messages = {
       mapTitle: "Mapa miast wyjazdu w Tunezji",
       viewCityCta: "Wyjazdy z:",
       primaryBadge: "Główne miasto wyjazdu",
+      discoveryEyebrow: "Interaktywna mapa Tunezji",
+      discoveryTitle: "Wybierz miasto wyjazdu na mapie",
+      discoveryCta: "Odkryj wycieczki",
+      departuresLabel: "Dostępne wycieczki",
+      selectCityHint:
+        "Kliknij wybrane miasto na mapie, aby zobaczyć lokalne wyjazdy",
     },
     saharaSpotlight: {
       eyebrow: "Wyprawy z noclegiem na pustyni",
@@ -444,6 +467,7 @@ export const plMessages: Messages = {
     perGroup: "za grupę",
     perVehicle: "za pojazd",
     onRequest: "Cena na zapytanie",
+    discount: "Zniżka",
     depositDueNow: "Zaliczka płatna teraz",
     remainingBalance: "Pozostała kwota",
     payLater: "Płatność przy odbiorze / później",
@@ -525,9 +549,9 @@ export const plMessages: Messages = {
         "Wyszukaj rezerwację podglądową po numerze referencyjnym, pobierz voucher, zmień termin lub przetestuj anulację.",
       lookupTitle: "Znajdź rezerwację",
       lookupSubtitle:
-        "Wpisz kod referencyjny (np. TNY-2026-MON01) lub przejrzyj przykładowe rezerwacje zapisane w Twojej przeglądarce.",
+        "Wpisz kod referencyjny (np. ADM-2026-MON01) lub przejrzyj przykładowe rezerwacje zapisane w Twojej przeglądarce.",
       referenceLabel: "Numer rezerwacji",
-      referencePlaceholder: "np. TNY-2026-MON01",
+      referencePlaceholder: "np. ADM-2026-MON01",
       emailOrLastNameLabel: "E-mail lub nazwisko (opcjonalnie)",
       emailOrLastNamePlaceholder: "np. kowalski@example.test",
       lookupBtn: "Wyszukaj rezerwację",
@@ -584,6 +608,7 @@ export const plMessages: Messages = {
       excursionBase: "Cena bazowa wycieczki",
       optionalExtrasNone: "Brak wybranych dodatków opcjonalnych",
       totalValue: "Łączna wartość rezerwacji",
+      discountLabel: "Zniżka",
       paymentMode: "Forma płatności",
       simulatedAmount: "Kwota symulowana (niepobrana)",
       remainingBalance: "Pozostała kwota",
@@ -610,6 +635,34 @@ export const plMessages: Messages = {
       step3: "Odbiór",
       step4: "Płatność",
       step5: "Voucher",
+      step6: "Płatność",
+      step7: "Voucher",
+      steps7: {
+        step1: "01 Przegląd",
+        step2: "02 Dane kontaktowe",
+        step3: "03 Uczestnicy",
+        step4: "04 Odbiór i hotel",
+        step5: "05 Podsumowanie i warunki",
+        step6: "06 Płatność",
+        step7: "07 Voucher",
+      },
+    },
+    promo: {
+      label: "Kod promocyjny",
+      placeholder: "np. DAYMORE10 lub HOTEL5",
+      applyBtn: "Zastosuj",
+      removeBtn: "Usuń",
+      discountLabel: "Zniżka",
+      appliedNote: "Kod promocyjny aktywny",
+      hint: "Wypróbuj DAYMORE10 (10% od 30 €) lub HOTEL5 (5% na krótkie wycieczki półdniowe).",
+      invalidEmpty: "Wpisz kod promocyjny.",
+      invalidUnknown: "Nieznany lub wygasły kod promocyjny.",
+      invalidOnRequest:
+        "Kody promocyjne nie dotyczą wycieczek wycenianych indywidualnie (na zapytanie).",
+      invalidMinTotal:
+        "Kod DAYMORE10 obowiązuje przy wartości zamówienia od 30 €.",
+      invalidHotel5:
+        "Kod HOTEL5 dotyczy wyłącznie krótkich wycieczek półdniowych (do 5,5 godz.).",
     },
     title: "Dokończ rezerwację podglądową",
     subtitle:
@@ -782,7 +835,7 @@ export const plMessages: Messages = {
         vip: "Dedykowany kierowca-przewodnik lub opcjonalnie przewodnik historyczny na życzenie",
       },
     ],
-    fleetTitle: "Na czym polega Wycieczka VIP w Tunaya",
+    fleetTitle: "Na czym polega Wycieczka VIP w adaymore",
     fleetSubtitle:
       "Opieramy się na realnej lokalnej logistyce w Tunezji — bez nierealnych obietnic, za to z pełną swobodą trasy.",
     fleetPoints: [
@@ -925,10 +978,10 @@ export const plMessages: Messages = {
     directChannelsTitle: "Bezpośrednie kanały kontaktu",
   },
   about: {
-    eyebrow: "O platformie Tunaya",
+    eyebrow: "O platformie adaymore",
     title: "Zakorzenieni w tunezyjskim Sahelu. Stworzeni dla przejrzystego wyboru.",
     subtitle:
-      "Tunaya łączy jednodniowe wycieczki kulturowe, rejsy przybrzeżne, wypady rodzinne, czartery VIP oraz dwudniowe wyprawy na Saharę — z główną bazą w Monastirze i pięcioma miastami partnerskimi.",
+      "adaymore łączy jednodniowe wycieczki kulturowe, rejsy przybrzeżne, wypady rodzinne, czartery VIP oraz dwudniowe wyprawy na Saharę — z główną bazą w Monastirze i pięcioma miastami partnerskimi.",
     principlesTitle: "Jak zorganizowany jest nasz katalog",
     storyEyebrow: "Dlaczego zaczynamy od Monastiru",
     storyTitle: "Od nabrzeża Ribatu po wydmy Wielkiego Ergu",
@@ -951,7 +1004,7 @@ export const plMessages: Messages = {
     eyebrow: "Zasady i informacja o trybie podglądu",
     title: "Regulamin i zasady anulacji",
     subtitle:
-      "Orientacyjne wytyczne rezerwacyjne, terminy anulacji oraz informacje o trybie podglądu platformy Tunaya.",
+      "Orientacyjne wytyczne rezerwacyjne, terminy anulacji oraz informacje o trybie podglądu platformy adaymore.",
     demoNoticeTitle: "Informacja o platformie podglądowej",
     tiersTitle: "1. Orientacyjne terminy anulacji",
     colType: "Rodzaj wycieczki",

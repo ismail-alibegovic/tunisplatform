@@ -39,13 +39,14 @@ export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-4 border-b border-sand pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta">
             {locale === "pl" ? "Lokalne wyjazdy" : "Local Departures"}
           </p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
-            {toursFromPrefix} {activeCityMeta.name}
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal text-ink">
+            {toursFromPrefix}{" "}
+            <span className="italic">{activeCityMeta.name}</span>
           </h2>
           <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
             {locale === "pl"
@@ -54,10 +55,10 @@ export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm sm:text-xs">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-[2px] border border-sand bg-ivory px-3 py-2 text-sm sm:text-xs">
             <MapPin
-              className="h-3.5 w-3.5 shrink-0 text-mediterranean"
+              className="h-3.5 w-3.5 shrink-0 text-petrol"
               strokeWidth={1.75}
             />
             <label htmlFor="popular-city-switch" className="text-slate">
@@ -71,7 +72,7 @@ export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
                   e.target.value as typeof activeCitySlug,
                 )
               }
-              className="bg-transparent text-base sm:text-xs font-semibold text-charcoal focus:outline-none cursor-pointer"
+              className="bg-transparent text-base sm:text-xs font-semibold text-ink focus:outline-none cursor-pointer"
             >
               {localizedHubs.map((city) => (
                 <option key={city.slug} value={city.slug}>
@@ -97,7 +98,7 @@ export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
         </div>
       </div>
 
-      <div className="mt-6 sm:mt-8 -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
+      <div className="mt-7 -mx-4 flex gap-5 overflow-x-auto px-4 pb-2 snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
         {matchingTours.map((tour) => (
           <div
             key={tour.id}

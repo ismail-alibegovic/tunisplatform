@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Instrument_Serif,
+  JetBrains_Mono,
+  Manrope,
+} from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
@@ -15,20 +20,30 @@ import { TravelPreferencesProvider } from "@/context/TravelPreferencesContext";
 import { getMessages } from "@/lib/i18n";
 import "../globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-fraunces",
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const cormorantGaramond = Cormorant_Garamond({
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   subsets: ["latin", "latin-ext"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
@@ -37,7 +52,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F7F3EB",
+  themeColor: "#F5F0E6",
 };
 
 export async function generateStaticParams() {
@@ -105,14 +120,14 @@ export default async function LocaleRootLayout({
   return (
     <html
       lang={lang}
-      className={`${fraunces.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${instrumentSerif.variable} ${cormorantGaramond.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-ivory text-charcoal font-sans antialiased">
+      <body className="min-h-full flex flex-col bg-ivory text-ink font-sans antialiased">
         <LocaleProvider locale={lang}>
           <TravelPreferencesProvider>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[3px] focus:border focus:border-sand focus:bg-ivory focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-charcoal"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:border focus:border-sand focus:bg-ivory focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
             >
               {messages.meta.skipToContent}
             </a>
