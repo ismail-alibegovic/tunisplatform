@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertOctagon,
@@ -27,23 +26,34 @@ import { TransferEnquiryForm } from "@/components/trip-builder/TransferEnquiryFo
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Modal } from "@/components/ui/Modal";
-import { brandConfig } from "@/config/brand";
+import type { ActiveLocale } from "@/config/locales";
 import {
-  DEPARTURE_HUBS,
-  EXPERIENCE_CATEGORIES,
   getDepartureHubMeta,
+  getLocalizedDepartureHubs,
+  getLocalizedExperienceCategories,
 } from "@/config/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   detectTripConflicts,
   getNextAvailableDates,
   isDateAvailableForTour,
   type PlannedTripItem,
+  type TripConflict,
   type TripConflictSuggestion,
 } from "@/lib/availability";
-import { formatPrice } from "@/lib/currency";
 import type { ExtendedCollection } from "@/lib/data";
+import {
+  formatAdultsCount,
+  formatChildrenCount,
+  formatDateLocalized,
+  formatDaysCount,
+  formatPriceEur,
+  formatToursCount,
+  localizeAvailabilityResult,
+} from "@/lib/i18n/formatting";
 import {
   calculateBookingPrice,
   calculateTripSummaryTotal,
@@ -54,7 +64,6 @@ import { quoteService } from "@/lib/services/quoteService";
 import {
   addDaysToIsoDate,
   cn,
-  formatDisplayDate,
   parseIsoDate,
   toIsoDateString,
 } from "@/lib/utils";
@@ -145,12 +154,137 @@ function findMatchingVariant(
   return { option, variant };
 }
 
+function localizeTripConflict(
+  conflict: TripConflict,
+  locale: ActiveLocale,
+  plannedById: Map<string, PlannedTripItem>,
+  tourBySlug: Map<string, Tour>,
+): TripConflict {
+  if (locale === "en") return conflict;
+
+  const firstItem = plannedById.get(conflict.itemIds[0]);
+  const secondItem = conflict.itemIds[1]
+    ? plannedById.get(conflict.itemIds[1])
+    : undefined;
+
+  const localizedSuggestions = conflict.suggestions?.map((sug) => {
+    const targetItem = plannedById.get(sug.itemId);
+    if (sug.type === "reschedule-date" && sug.date) {
+      return {
+        ...sug,
+        label: `Przenieś „${targetItem?.tourTitle ?? ""}” na ${formatDateLocalized(sug.date, "pl")}`,
+      };
+    }
+    if (sug.type === "switch-departure-city" && sug.citySlug) {
+      const cityName =
+        getDepartureHubMeta(sug.citySlug, "pl")?.name ?? sug.citySlug;
+      return {
+        ...sug,
+        label: `Zmień wyjazd na: ${cityName}`,
+      };
+    }
+    if (sug.type === "alternative-tour" && sug.tourSlug) {
+      const altTour = tourBySlug.get(sug.tourSlug);
+      return {
+        ...sug,
+        label: `Wypróbuj „${altTour?.title ?? sug.tourSlug}” (${targetItem ? formatDateLocalized(targetItem.date, "pl") : ""})`,
+      };
+    }
+    return sug;
+  });
+
+  let message = conflict.message;
+  const dateStr = conflict.affectedDates[0]
+    ? formatDateLocalized(conflict.affectedDates[0], "pl")
+    : "";
+
+  switch (conflict.code) {
+    case "CITY_NOT_SUPPORTED":
+      if (firstItem) {
+        const cityName =
+          getDepartureHubMeta(firstItem.departureCitySlug, "pl")?.name ??
+          firstItem.departureCitySlug;
+        message = `„${firstItem.tourTitle}” nie wyrusza z miasta ${cityName}.`;
+      }
+      break;
+    case "OUT_OF_SEASON":
+      if (firstItem) {
+        message = `„${firstItem.tourTitle}” nie kursuje w tym sezonie w dniu ${dateStr}.`;
+      }
+      break;
+    case "BLACKOUT_DATE":
+      if (firstItem) {
+        message = `„${firstItem.tourTitle}” nie ma zaplanowanego wyjazdu w dniu ${dateStr} (wyjątek w kalendarzu).`;
+      }
+      break;
+    case "DAY_OF_WEEK_UNAVAILABLE":
+      if (firstItem) {
+        message = `„${firstItem.tourTitle}” nie kursuje w wybrany dzień tygodnia (${dateStr}).`;
+      }
+      break;
+    case "DUPLICATE_TOUR_SAME_DAY":
+      if (firstItem) {
+        message = `Wycieczka „${firstItem.tourTitle}” została zaplanowana dwukrotnie na dzień ${dateStr}.`;
+      }
+      break;
+    case "MULTI_DAY_OVERLAP":
+      if (firstItem && secondItem) {
+        const multi = firstItem.durationDays > 1 ? firstItem : secondItem;
+        const other = firstItem.durationDays > 1 ? secondItem : firstItem;
+        const overlapFormatted = conflict.affectedDates
+          .map((d) => formatDateLocalized(d, "pl"))
+          .join(", ");
+        message = `„${multi.tourTitle}” (program ${multi.durationDays}-dniowy) zajmuje zarówno Dzień 1, jak i Dzień 2, nakładając się na „${other.tourTitle}” (${overlapFormatted}).`;
+      }
+      break;
+    case "INCOMPATIBLE_DEPARTURE_CITY":
+      if (firstItem && secondItem) {
+        const cityA =
+          getDepartureHubMeta(firstItem.departureCitySlug, "pl")?.name ??
+          firstItem.departureCitySlug;
+        const cityB =
+          getDepartureHubMeta(secondItem.departureCitySlug, "pl")?.name ??
+          secondItem.departureCitySlug;
+        message =
+          conflict.severity === "error"
+            ? `Nie można wyruszyć jednocześnie z miasta ${cityA} i ${cityB} tego samego dnia (${dateStr}).`
+            : `Wybrane miasta wyjazdu obejmują dwa różne regiony (${cityA} i ${cityB}) — potwierdź lokalizację swojego hotelu.`;
+      }
+      break;
+    case "SAME_DAY_OVERLAP":
+      if (firstItem && secondItem) {
+        message = `Godziny wycieczek „${firstItem.tourTitle}” oraz „${secondItem.tourTitle}” w dniu ${dateStr} nakładają się na siebie lub mają zbyt krótką przerwę.`;
+      }
+      break;
+    case "TIGHT_TRANSFER_WINDOW":
+      if (firstItem && secondItem) {
+        message = `„${firstItem.tourTitle}” wraca późnym wieczorem (${firstItem.returnTime ?? ""}), co zostawia mało czasu przed porannym wyjazdem „${secondItem.tourTitle}” (${secondItem.departureTime ?? ""}) następnego dnia.`;
+      }
+      break;
+  }
+
+  return {
+    ...conflict,
+    message,
+    suggestions: localizedSuggestions,
+  };
+}
+
 export function TripBuilderClient({
   tours,
   collections,
   departureCities,
   pickupLocations,
 }: TripBuilderClientProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const tb = messages.tripBuilder;
+  const hubs = useMemo(() => getLocalizedDepartureHubs(locale), [locale]);
+  const categories = useMemo(
+    () => getLocalizedExperienceCategories(locale),
+    [locale],
+  );
+
   const searchParams = useSearchParams();
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
@@ -160,7 +294,6 @@ export function TripBuilderClient({
     [tours],
   );
 
-  // Determine initial parameters from URL query params
   const urlCityParam = searchParams.get("city");
   const urlToursParam = searchParams.get("tours");
   const urlCollectionParam = searchParams.get("collection");
@@ -184,7 +317,7 @@ export function TripBuilderClient({
   }, [urlCollectionParam, collections]);
 
   const urlValidCity =
-    urlCityParam && DEPARTURE_HUBS.some((h) => h.slug === urlCityParam)
+    urlCityParam && hubs.some((h) => h.slug === urlCityParam)
       ? (urlCityParam as DepartureHubSlug)
       : null;
 
@@ -213,7 +346,6 @@ export function TripBuilderClient({
   const [targetBudgetEur, setTargetBudgetEur] = useState<number>(450);
   const [specialRequests, setSpecialRequests] = useState<string>("");
 
-  // Initial excursion items from ?tours= or ?collection=
   const [items, setItems] = useState<BuilderLineItem[]>(() => {
     const baseDate = getDefaultStartDate();
     const initialSlugs: { slug: string; dayHint?: number }[] = [];
@@ -269,14 +401,12 @@ export function TripBuilderClient({
     });
   });
 
-  // Catalogue picker & swap modal state
   const [catalogSearch, setCatalogSearch] = useState<string>("");
   const [catalogCategory, setCatalogCategory] = useState<
     ExperienceCategorySlug | "all"
   >("all");
   const [replaceTargetId, setReplaceTargetId] = useState<string | null>(null);
 
-  // Lead traveller & submission state
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -459,7 +589,6 @@ export function TripBuilderClient({
     }
   };
 
-  // Build PlannedTripItems and run detectTripConflicts + calculateTripSummaryTotal
   const {
     conflicts,
     availabilityWarnings,
@@ -468,6 +597,7 @@ export function TripBuilderClient({
     itemPriceRows,
   } = useMemo(() => {
     const planned: PlannedTripItem[] = [];
+    const plannedById = new Map<string, PlannedTripItem>();
     const availWarnings: AvailabilityWarning[] = [];
     const mismatches: {
       itemId: string;
@@ -484,7 +614,6 @@ export function TripBuilderClient({
       currency: "EUR" | "PLN" | "TND";
     }[] = [];
 
-    // Codes already surfaced with rich suggestions by detectTripConflicts({ tours, referenceDate })
     const conflictHandledCodes = new Set([
       "CITY_NOT_SUPPORTED",
       "OUT_OF_SEASON",
@@ -502,7 +631,7 @@ export function TripBuilderClient({
         transportPreference,
       );
 
-      planned.push({
+      const plannedItem: PlannedTripItem = {
         id: item.id,
         tourSlug: tour.slug,
         tourTitle: tour.title,
@@ -512,7 +641,9 @@ export function TripBuilderClient({
         departureCitySlug: item.departureCitySlug,
         departureTime: option?.schedule.departureTime,
         returnTime: option?.schedule.returnTime,
-      });
+      };
+      planned.push(plannedItem);
+      plannedById.set(item.id, plannedItem);
 
       if (item.departureCitySlug !== departureCitySlug) {
         mismatches.push({
@@ -522,12 +653,18 @@ export function TripBuilderClient({
         });
       }
 
-      const avail = isDateAvailableForTour(
+      const rawAvail = isDateAvailableForTour(
         tour,
         item.assignedDate,
         item.departureCitySlug,
         referenceDate,
       );
+      const avail = localizeAvailabilityResult(
+        rawAvail,
+        locale,
+        item.assignedDate,
+      );
+
       if (
         !avail.available &&
         (!avail.code || !conflictHandledCodes.has(avail.code))
@@ -543,7 +680,11 @@ export function TripBuilderClient({
           tourSlug: tour.slug,
           tourTitle: tour.title,
           date: item.assignedDate,
-          reason: avail.reason ?? "Unavailable on selected date.",
+          reason:
+            avail.reason ??
+            (isPl
+              ? "Brak dostępności w wybranym terminie."
+              : "Unavailable on selected date."),
           nextAvailableDate: nextDates[0] ?? null,
         });
       }
@@ -556,6 +697,7 @@ export function TripBuilderClient({
           priceRule: variant.priceRule,
           adults,
           children,
+          locale,
         });
         const isOnRequest = priceCalc.isOnRequest || priceCalc.total === null;
         pricedItems.push({
@@ -597,8 +739,9 @@ export function TripBuilderClient({
     const detectedConflicts = detectTripConflicts(planned, {
       tours,
       referenceDate,
-    });
-    const totalSummary = calculateTripSummaryTotal(pricedItems);
+    }).map((c) => localizeTripConflict(c, locale, plannedById, tourBySlug));
+
+    const totalSummary = calculateTripSummaryTotal(pricedItems, locale);
 
     return {
       conflicts: detectedConflicts,
@@ -616,6 +759,8 @@ export function TripBuilderClient({
     adults,
     children,
     referenceDate,
+    locale,
+    isPl,
   ]);
 
   const hasBlockingIssues =
@@ -626,7 +771,6 @@ export function TripBuilderClient({
     availabilityWarnings.length > 0 ||
     cityMismatches.length > 0;
 
-  // Build Day-by-Day timeline rows across tripDays + any item dates outside window
   const timelineByDate = useMemo(() => {
     const dateSet = new Set<string>(tripDays);
     for (const item of items) {
@@ -647,8 +791,14 @@ export function TripBuilderClient({
           tour: tourBySlug.get(item.tourSlug),
           isDayTwoContinuation: false,
         }))
-        .filter((entry): entry is { item: BuilderLineItem; tour: Tour; isDayTwoContinuation: boolean } =>
-          Boolean(entry.tour),
+        .filter(
+          (
+            entry,
+          ): entry is {
+            item: BuilderLineItem;
+            tour: Tour;
+            isDayTwoContinuation: boolean;
+          } => Boolean(entry.tour),
         );
 
       const continuingHere = items
@@ -690,6 +840,22 @@ export function TripBuilderClient({
     });
   }, [tours, catalogSearch, catalogCategory]);
 
+  const getQuoteErrorMessage = (key: string, fallback: string) => {
+    if (!isPl) return fallback;
+    switch (key) {
+      case "leadTraveller.firstName":
+        return messages.checkout.validation.firstNameRequired;
+      case "leadTraveller.lastName":
+        return messages.checkout.validation.lastNameRequired;
+      case "leadTraveller.email":
+        return messages.checkout.validation.emailInvalid;
+      case "leadTraveller.phone":
+        return messages.checkout.validation.phoneRequired;
+      default:
+        return fallback;
+    }
+  };
+
   const handleSubmitQuote = (event: React.FormEvent) => {
     event.preventDefault();
     setFormErrors({});
@@ -700,7 +866,7 @@ export function TripBuilderClient({
       .join(" — ");
 
     const summaryLines = [
-      `Transport preference: ${transportPreference === "private" ? "Private vehicle / boat" : "Shared small-group"}`,
+      `Transport preference: ${transportPreference === "private" ? "VIP vehicle / boat" : "Shared small-group"}`,
       `Target budget: €${targetBudgetEur}`,
       `Date range: ${startDate} to ${endDate}`,
       `Schedule: ${items
@@ -738,6 +904,7 @@ export function TripBuilderClient({
         type: "adult" as const,
       },
       notes: summaryLines.slice(0, 2000),
+      locale,
     };
 
     const parsed = CustomTripRequestSchema.safeParse(payload);
@@ -745,7 +912,7 @@ export function TripBuilderClient({
       const errs: Record<string, string> = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path.join(".");
-        errs[key] = issue.message;
+        errs[key] = getQuoteErrorMessage(key, issue.message);
       }
       setFormErrors(errs);
       return;
@@ -758,14 +925,14 @@ export function TripBuilderClient({
 
   const activeCityMeta =
     departureCities.find((c) => c.slug === departureCitySlug) ??
-    getDepartureHubMeta(departureCitySlug);
+    getDepartureHubMeta(departureCitySlug, locale);
 
   return (
     <div className="space-y-8">
-      {/* Mode Switcher: Multi-Day Excursions vs Optional Private Transfer Enquiry */}
+      {/* Mode Switcher: Multi-Day Excursions vs Optional VIP Transfer Enquiry */}
       <div
         role="tablist"
-        aria-label="Trip planning mode"
+        aria-label={isPl ? "Tryb planowania podróży" : "Trip planning mode"}
         className="flex flex-wrap items-center gap-2 border-b border-sand pb-4"
       >
         <button
@@ -782,7 +949,7 @@ export function TripBuilderClient({
           )}
         >
           <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-          <span>Plan Multi-Day Excursions</span>
+          <span>{tb.tabs.itinerary}</span>
         </button>
 
         <button
@@ -799,7 +966,9 @@ export function TripBuilderClient({
           )}
         >
           <Car className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-          <span>Private Transfer Enquiry</span>
+          <span>
+            {isPl ? "Zapytanie o Transfer VIP" : "VIP Transfer Enquiry"}
+          </span>
           <span
             className={cn(
               "rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] uppercase",
@@ -808,7 +977,7 @@ export function TripBuilderClient({
                 : "bg-ivory text-mediterranean",
             )}
           >
-            On request
+            {messages.tourCard.onRequest}
           </span>
         </button>
       </div>
@@ -819,1359 +988,1621 @@ export function TripBuilderClient({
         </div>
       ) : (
         <div className="space-y-10">
-      {/* Schedule Check Alert Banner (dates, seasons, weekdays & conflicts) */}
-      {hasAnyWarning && (
-        <div
-          role="alert"
-          data-testid="trip-conflicts-banner"
-          className={cn(
-            "rounded-[4px] border p-4 sm:p-5",
-            hasBlockingIssues
-              ? "border-terracotta bg-terracotta/10"
-              : "border-mediterranean/40 bg-mediterranean/10",
+          {/* Schedule Check Alert Banner (dates, seasons, weekdays & conflicts) */}
+          {hasAnyWarning && (
+            <div
+              role="alert"
+              data-testid="trip-conflicts-banner"
+              className={cn(
+                "rounded-[4px] border p-4 sm:p-5",
+                hasBlockingIssues
+                  ? "border-terracotta bg-terracotta/10"
+                  : "border-mediterranean/40 bg-mediterranean/10",
+              )}
+            >
+              <div className="flex items-start gap-3">
+                {hasBlockingIssues ? (
+                  <AlertOctagon
+                    className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-hover"
+                    strokeWidth={1.75}
+                  />
+                ) : (
+                  <AlertTriangle
+                    className="mt-0.5 h-5 w-5 shrink-0 text-mediterranean"
+                    strokeWidth={1.75}
+                  />
+                )}
+                <div className="min-w-0 flex-1 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                        {tb.conflictsTitle}
+                      </p>
+                      <h2 className="font-serif text-lg font-medium text-charcoal">
+                        {hasBlockingIssues
+                          ? isPl
+                            ? "Wykryto kolizje lub brak dostępności"
+                            : "Schedule or Availability Issues Found"
+                          : isPl
+                            ? "Uwagi o mieście wyjazdu i czasie przejazdu"
+                            : "Departure City & Turnaround Notices"}
+                      </h2>
+                    </div>
+                    {cityMismatches.length > 0 && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={syncAllItemsToTripCity}
+                        className="min-h-[44px] lg:min-h-0 whitespace-normal text-left"
+                      >
+                        {isPl
+                          ? `Ujednolić wyjazd wszystkich pozycji na: ${activeCityMeta?.name}`
+                          : `Sync all excursions to ${activeCityMeta?.name}`}
+                      </Button>
+                    )}
+                  </div>
+
+                  <ul className="space-y-3 text-sm text-charcoal/90">
+                    {conflicts.map((conflict) => (
+                      <li
+                        key={conflict.id}
+                        className="rounded-[3px] border border-sand/80 bg-ivory/85 p-3 space-y-2"
+                      >
+                        <p className="min-w-0 break-words leading-relaxed">
+                          <span
+                            className={cn(
+                              "mr-2 inline-block rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em]",
+                              conflict.severity === "error"
+                                ? "bg-terracotta/15 text-terracotta-hover"
+                                : "bg-mediterranean/15 text-mediterranean",
+                            )}
+                          >
+                            {conflict.severity === "error"
+                              ? isPl
+                                ? "Wymaga korekty"
+                                : "Action needed"
+                              : isPl
+                                ? "Uwaga"
+                                : "Notice"}
+                          </span>
+                          {conflict.message}
+                        </p>
+                        {conflict.suggestions &&
+                          conflict.suggestions.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                              <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
+                                {tb.conflictSuggestionsLabel}:
+                              </span>
+                              {conflict.suggestions.map((suggestion, sIdx) => (
+                                <button
+                                  key={`${conflict.id}-sug-${sIdx}`}
+                                  type="button"
+                                  onClick={() =>
+                                    applyConflictSuggestion(suggestion)
+                                  }
+                                  data-testid={`tb-fix-${conflict.code.toLowerCase()}-${sIdx}`}
+                                  className="inline-flex min-h-[40px] sm:min-h-[32px] items-center justify-center rounded-[3px] border border-mediterranean/45 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean transition-colors hover:border-terracotta hover:bg-ivory hover:text-terracotta cursor-pointer"
+                                >
+                                  {suggestion.label}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                      </li>
+                    ))}
+                    {availabilityWarnings.map((warn) => (
+                      <li
+                        key={`avail-${warn.itemId}`}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-sand/80 bg-ivory/85 p-3"
+                      >
+                        <span className="min-w-0 break-words">
+                          <strong className="text-charcoal">
+                            {warn.tourTitle}
+                          </strong>{" "}
+                          ({formatDateLocalized(warn.date, locale)}):{" "}
+                          {warn.reason}
+                        </span>
+                        {warn.nextAvailableDate && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateItemDate(
+                                warn.itemId,
+                                warn.nextAvailableDate!,
+                              )
+                            }
+                            className="inline-flex min-h-[40px] sm:min-h-[32px] items-center justify-center rounded-[3px] border border-mediterranean/45 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean hover:bg-ivory hover:text-terracotta cursor-pointer"
+                          >
+                            {isPl
+                              ? `Przenieś na ${formatDateLocalized(warn.nextAvailableDate, "pl")}`
+                              : `Move to ${warn.nextAvailableDate}`}
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                    {cityMismatches.map((mm) => (
+                      <li
+                        key={`mm-${mm.itemId}`}
+                        className="rounded-[3px] border border-sand/80 bg-ivory/85 p-3 break-words"
+                      >
+                        {isPl ? (
+                          <>
+                            <strong>{mm.tourTitle}</strong> ma obecnie ustawiony
+                            wyjazd z miasta{" "}
+                            <span className="font-semibold">
+                              {getDepartureHubMeta(mm.itemCity, locale)?.name ??
+                                mm.itemCity}
+                            </span>
+                            , podczas gdy wybrana baza główna to{" "}
+                            <span className="font-semibold">
+                              {activeCityMeta?.name}
+                            </span>
+                            .
+                          </>
+                        ) : (
+                          <>
+                            <strong>{mm.tourTitle}</strong> is currently set to
+                            depart from{" "}
+                            <span className="font-semibold">
+                              {getDepartureHubMeta(mm.itemCity, locale)?.name ??
+                                mm.itemCity}
+                            </span>{" "}
+                            while your selected departure city is{" "}
+                            <span className="font-semibold">
+                              {activeCityMeta?.name}
+                            </span>
+                            .
+                          </>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
           )}
-        >
-          <div className="flex items-start gap-3">
-            {hasBlockingIssues ? (
-              <AlertOctagon
-                className="mt-0.5 h-5 w-5 shrink-0 text-terracotta-hover"
-                strokeWidth={1.75}
-              />
-            ) : (
-              <AlertTriangle
-                className="mt-0.5 h-5 w-5 shrink-0 text-mediterranean"
-                strokeWidth={1.75}
-              />
-            )}
-            <div className="min-w-0 flex-1 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
-                    Schedule check (dates, seasons &amp; weekdays)
-                  </p>
-                  <h2 className="font-serif text-lg font-medium text-charcoal">
-                    {hasBlockingIssues
-                      ? "Schedule or Availability Issues Found"
-                      : "Departure City & Turnaround Notices"}
+
+          {/* Main 12-Column Workspace */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+            {/* Left Column: Step 1 Parameters + Step 2 Excursion Lineup + Catalogue Picker */}
+            <div className="lg:col-span-7 space-y-8">
+              {/* Panel 1: Trip Parameters */}
+              <section className="rounded-[4px] border border-sand bg-linen/65 p-4 sm:p-6 space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-4">
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                      {isPl ? "Krok 01 · Parametry" : "Step 01 · Parameters"}
+                    </span>
+                    <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                      {isPl
+                        ? "Miasto wyjazdu, terminy, uczestnicy i styl"
+                        : "Departure City, Dates, Travellers & Style"}
+                    </h2>
+                  </div>
+                  <Badge tone="ivory">
+                    {isPl
+                      ? `Okno: ${formatDaysCount(tripDays.length, "pl")}`
+                      : `${tripDays.length}-Day Window`}
+                  </Badge>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {/* Departure City */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-departure-city"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {tb.departureCityLabel}
+                    </label>
+                    <select
+                      id="tb-departure-city"
+                      value={departureCitySlug}
+                      onChange={(e) =>
+                        handleCityChange(e.target.value as DepartureHubSlug)
+                      }
+                      data-testid="tb-departure-city"
+                      className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                    >
+                      {hubs.map((city) => (
+                        <option key={city.slug} value={city.slug}>
+                          {city.name}
+                          {city.isPrimary
+                            ? ` (${messages.destinations.primaryHubBadge})`
+                            : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Transport Preference (Standard Shared Group vs VIP Transport) */}
+                  <div className="min-w-0">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                      {isPl
+                        ? "Transport i tempo podróży"
+                        : "Transport & Pacing"}
+                    </span>
+                    <div className="mt-1.5 grid grid-cols-2 gap-2">
+                      {(
+                        [
+                          {
+                            id: "shared",
+                            label: messages.terminology.sharedGroup,
+                          },
+                          {
+                            id: "private",
+                            label: isPl ? "Transport VIP" : "VIP Transport",
+                          },
+                        ] as const
+                      ).map((opt) => {
+                        const active = transportPreference === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setTransportPreference(opt.id)}
+                            data-testid={`tb-transport-${opt.id}`}
+                            className={cn(
+                              "min-h-[44px] lg:min-h-0 rounded-[3px] border px-2.5 sm:px-3 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                              active
+                                ? "border-terracotta bg-terracotta text-ivory"
+                                : "border-sand bg-ivory text-charcoal hover:bg-linen",
+                            )}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Travel Start Date */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-start-date"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {isPl
+                        ? "Data przyjazdu / początku"
+                        : "Arrival / Start Date"}
+                    </label>
+                    <input
+                      id="tb-start-date"
+                      type="date"
+                      value={startDate}
+                      onChange={(e) => handleStartDateChange(e.target.value)}
+                      data-testid="tb-start-date"
+                      className="mt-1.5 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                    />
+                  </div>
+
+                  {/* Travel End Date */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-end-date"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {isPl
+                        ? "Data wyjazdu / powrotu"
+                        : "Departure / End Date"}
+                    </label>
+                    <input
+                      id="tb-end-date"
+                      type="date"
+                      min={startDate}
+                      value={endDate}
+                      onChange={(e) => setEndDate(e.target.value)}
+                      data-testid="tb-end-date"
+                      className="mt-1.5 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                    />
+                  </div>
+
+                  {/* Adults & Children 44px Steppers */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-adults"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {isPl ? "Dorośli (12+ lat)" : "Adults (12+ yrs)"}
+                    </label>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setAdults((a) => Math.max(1, a - 1))}
+                        disabled={adults <= 1}
+                        aria-label={
+                          isPl
+                            ? "Zmniejsz liczbę dorosłych"
+                            : "Decrease adults"
+                        }
+                        data-testid="tb-adults-decrement"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+                      >
+                        <Minus className="h-4 w-4" />
+                      </button>
+                      <input
+                        id="tb-adults"
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        max={30}
+                        value={adults}
+                        onChange={(e) =>
+                          setAdults(
+                            Math.min(
+                              30,
+                              Math.max(1, Number(e.target.value) || 1),
+                            ),
+                          )
+                        }
+                        className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-center font-mono text-base sm:text-sm font-medium text-charcoal"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setAdults((a) => Math.min(30, a + 1))}
+                        disabled={adults >= 30}
+                        aria-label={
+                          isPl
+                            ? "Zwiększ liczbę dorosłych"
+                            : "Increase adults"
+                        }
+                        data-testid="tb-adults-increment"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-children"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {isPl ? "Dzieci (3–11 lat)" : "Children (3–11 yrs)"}
+                    </label>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setChildren((c) => Math.max(0, c - 1))}
+                        disabled={children <= 0}
+                        aria-label={
+                          isPl
+                            ? "Zmniejsz liczbę dzieci"
+                            : "Decrease children"
+                        }
+                        data-testid="tb-children-decrement"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+                      >
+                        <Minus className="h-4 w-4" />
+                      </button>
+                      <input
+                        id="tb-children"
+                        type="number"
+                        inputMode="numeric"
+                        min={0}
+                        max={20}
+                        value={children}
+                        onChange={(e) =>
+                          setChildren(
+                            Math.min(
+                              20,
+                              Math.max(0, Number(e.target.value) || 0),
+                            ),
+                          )
+                        }
+                        className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-center font-mono text-base sm:text-sm font-medium text-charcoal"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setChildren((c) => Math.min(20, c + 1))}
+                        disabled={children >= 20}
+                        aria-label={
+                          isPl
+                            ? "Zwiększ liczbę dzieci"
+                            : "Increase children"
+                        }
+                        data-testid="tb-children-increment"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Pickup Zone */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-pickup-zone"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {messages.checkout.pickupZoneLabel} (
+                      {activeCityMeta?.name})
+                    </label>
+                    <select
+                      id="tb-pickup-zone"
+                      value={selectedPickupId}
+                      onChange={(e) => setSelectedPickupId(e.target.value)}
+                      className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                    >
+                      <option value="">
+                        {isPl
+                          ? `Dowolna strefa w: ${activeCityMeta?.name}`
+                          : `Any zone in ${activeCityMeta?.name}`}
+                      </option>
+                      {cityPickups.map((loc) => (
+                        <option key={loc.id} value={loc.id}>
+                          {loc.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Hotel / Riad Name */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-hotel"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {isPl
+                        ? "Hotel / riad / marina"
+                        : "Hotel / Riad / Marina Berth"}
+                    </label>
+                    <input
+                      id="tb-hotel"
+                      type="text"
+                      placeholder={messages.checkout.hotelPlaceholder}
+                      value={hotelName}
+                      onChange={(e) => setHotelName(e.target.value)}
+                      className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                    />
+                  </div>
+
+                  {/* Target Budget */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-budget"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {isPl
+                        ? "Orientacyjny budżet łączny (EUR)"
+                        : "Target Total Budget (EUR)"}
+                    </label>
+                    <input
+                      id="tb-budget"
+                      type="number"
+                      inputMode="numeric"
+                      min={50}
+                      step={25}
+                      value={targetBudgetEur}
+                      onChange={(e) =>
+                        setTargetBudgetEur(
+                          Math.max(50, Number(e.target.value) || 50),
+                        )
+                      }
+                      className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                    />
+                  </div>
+
+                  {/* Special Requests */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="tb-requests"
+                      className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
+                    >
+                      {messages.checkout.specialRequestsLabel}
+                    </label>
+                    <input
+                      id="tb-requests"
+                      type="text"
+                      placeholder={
+                        messages.checkout.specialRequestsPlaceholder
+                      }
+                      value={specialRequests}
+                      onChange={(e) => setSpecialRequests(e.target.value)}
+                      className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                    />
+                  </div>
+                </div>
+
+                {/* Interests Tags */}
+                <div className="border-t border-sand pt-4">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                    {tb.customQuoteForm.interestsLabel}
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {categories.map((cat) => {
+                      const selected = interests.includes(cat.slug);
+                      return (
+                        <button
+                          key={cat.slug}
+                          type="button"
+                          onClick={() => toggleInterest(cat.slug)}
+                          aria-pressed={selected}
+                          className={cn(
+                            "inline-flex min-h-[44px] lg:min-h-0 items-center rounded-[3px] border px-3 py-2 lg:py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                            selected
+                              ? "border-mediterranean bg-mediterranean text-ivory"
+                              : "border-sand bg-ivory text-charcoal hover:bg-linen",
+                          )}
+                        >
+                          {cat.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+
+              {/* Panel 2: Scheduled Excursions Lineup */}
+              <section className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand pb-4">
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                      {isPl
+                        ? "Krok 02 · Wybrane wycieczki"
+                        : "Step 02 · Scheduled Excursions"}
+                    </span>
+                    <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                      {tb.itineraryTitle} ({items.length})
+                    </h2>
+                  </div>
+                  {items.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setItems([])}
+                      className="inline-flex min-h-[44px] lg:min-h-0 items-center px-2 text-xs font-medium text-slate hover:text-terracotta cursor-pointer"
+                    >
+                      {isPl ? "Wyczyść plan" : "Clear all"}
+                    </button>
+                  )}
+                </div>
+
+                {items.length === 0 ? (
+                  <EmptyState
+                    icon={<Compass className="h-5 w-5" />}
+                    title={tb.emptyItineraryTitle}
+                    description={tb.emptyItineraryBody}
+                  />
+                ) : (
+                  <div className="space-y-4">
+                    {items.map((item, idx) => {
+                      const tour = tourBySlug.get(item.tourSlug);
+                      if (!tour) return null;
+
+                      const { option, variant } = findMatchingVariant(
+                        tour,
+                        item.departureCitySlug,
+                        transportPreference,
+                      );
+
+                      const rawAvail = isDateAvailableForTour(
+                        tour,
+                        item.assignedDate,
+                        item.departureCitySlug,
+                        referenceDate,
+                      );
+                      const avail = localizeAvailabilityResult(
+                        rawAvail,
+                        locale,
+                        item.assignedDate,
+                      );
+
+                      const itemHasConflict = conflicts.some((c) =>
+                        c.itemIds.includes(item.id),
+                      );
+
+                      const departsFromItemCity =
+                        tour.departureCitySlugs.includes(
+                          item.departureCitySlug,
+                        );
+                      const priceCalc =
+                        variant && departsFromItemCity
+                          ? calculateBookingPrice({
+                              priceRule: variant.priceRule,
+                              adults,
+                              children,
+                              locale,
+                            })
+                          : null;
+
+                      return (
+                        <div
+                          key={item.id}
+                          data-testid={`tb-item-${item.tourSlug}`}
+                          className={cn(
+                            "rounded-[4px] border p-4 space-y-3 transition-colors",
+                            !avail.available || itemHasConflict
+                              ? "border-terracotta/70 bg-terracotta/5"
+                              : "border-sand bg-linen/50",
+                          )}
+                        >
+                          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-mediterranean">
+                                  #{idx + 1}
+                                </span>
+                                {tour.durationDays >= 2 && (
+                                  <Badge tone="terracotta">
+                                    {isPl ? "Dwudniowa Sahara" : "2-Day Sahara"}
+                                  </Badge>
+                                )}
+                                {!avail.available && (
+                                  <Badge tone="terracotta">
+                                    {avail.statusLabel}
+                                  </Badge>
+                                )}
+                                {avail.available &&
+                                  !itemHasConflict &&
+                                  avail.status === "on-request" && (
+                                    <Badge tone="mediterranean">
+                                      {messages.availability.onRequest}
+                                    </Badge>
+                                  )}
+                                {avail.available &&
+                                  !itemHasConflict &&
+                                  avail.status === "to-be-confirmed" && (
+                                    <Badge tone="linen">
+                                      {messages.availability.toBeConfirmed}
+                                    </Badge>
+                                  )}
+                                {avail.available &&
+                                  !itemHasConflict &&
+                                  avail.status === "available" && (
+                                    <Badge tone="olive">
+                                      {isPl
+                                        ? "Termin dostępny"
+                                        : "Schedule check passed"}
+                                    </Badge>
+                                  )}
+                              </div>
+                              <LocaleLink
+                                href={`/tours/${tour.slug}`}
+                                className="block font-serif text-lg sm:text-xl font-medium text-charcoal hover:text-terracotta break-words"
+                              >
+                                {tour.title}
+                              </LocaleLink>
+                              <p className="text-xs text-slate">
+                                {tour.durationLabel}
+                                {option
+                                  ? isPl
+                                    ? ` · Wyjazd ${option.schedule.departureTime} · Powrót ${option.schedule.returnTime}`
+                                    : ` · Departs ${option.schedule.departureTime} · Returns ${option.schedule.returnTime}`
+                                  : ""}
+                              </p>
+                            </div>
+
+                            <div className="sm:text-right shrink-0">
+                              {priceCalc &&
+                              !priceCalc.isOnRequest &&
+                              priceCalc.total !== null ? (
+                                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:block">
+                                  <span className="font-serif text-lg font-semibold text-charcoal">
+                                    {formatPriceEur(priceCalc.total, locale)}
+                                  </span>
+                                  <span className="text-[11px] text-slate sm:block">
+                                    {variant?.title}
+                                  </span>
+                                </div>
+                              ) : (
+                                <span className="text-xs font-semibold text-mediterranean">
+                                  {messages.tourCard.onRequest}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Controls: Move to Day, Date, Hub, Reorder, Replace, Remove */}
+                          <div className="space-y-3 border-t border-sand/80 pt-3">
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end">
+                              <div className="sm:col-span-4 min-w-0">
+                                <label
+                                  htmlFor={`item-day-${item.id}`}
+                                  className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                                >
+                                  {isPl ? "Przenieś na dzień" : "Move to Day"}
+                                </label>
+                                <select
+                                  id={`item-day-${item.id}`}
+                                  value={item.assignedDate}
+                                  onChange={(e) =>
+                                    updateItemDate(item.id, e.target.value)
+                                  }
+                                  aria-label={
+                                    isPl
+                                      ? `Przenieś ${tour.title} na dzień`
+                                      : `Move ${tour.title} to day`
+                                  }
+                                  data-testid={`tb-item-move-day-${item.tourSlug}`}
+                                  className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
+                                >
+                                  {timelineByDate.map((day) => (
+                                    <option
+                                      key={day.dateIso}
+                                      value={day.dateIso}
+                                    >
+                                      {isPl ? "Dzień" : "Day"}{" "}
+                                      {String(day.dayNumber).padStart(2, "0")} ·{" "}
+                                      {formatDateLocalized(day.dateIso, locale)}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+
+                              <div className="sm:col-span-4 min-w-0">
+                                <label
+                                  htmlFor={`item-date-${item.id}`}
+                                  className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                                >
+                                  {isPl ? "Wybrana data" : "Assigned Date"}
+                                </label>
+                                <input
+                                  id={`item-date-${item.id}`}
+                                  type="date"
+                                  value={item.assignedDate}
+                                  onChange={(e) =>
+                                    updateItemDate(item.id, e.target.value)
+                                  }
+                                  data-testid={`tb-item-date-${item.tourSlug}`}
+                                  className="mt-1 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
+                                />
+                              </div>
+
+                              <div className="sm:col-span-4 min-w-0">
+                                <label
+                                  htmlFor={`item-city-${item.id}`}
+                                  className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                                >
+                                  {tb.departureCityLabel}
+                                </label>
+                                <select
+                                  id={`item-city-${item.id}`}
+                                  value={item.departureCitySlug}
+                                  onChange={(e) =>
+                                    updateItemCity(
+                                      item.id,
+                                      e.target.value as DepartureHubSlug,
+                                    )
+                                  }
+                                  className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
+                                >
+                                  {hubs.map((h) => (
+                                    <option key={h.slug} value={h.slug}>
+                                      {h.name}
+                                      {!tour.departureCitySlugs.includes(
+                                        h.slug,
+                                      )
+                                        ? isPl
+                                          ? " (Brak wyjazdu)"
+                                          : " (Not supported)"
+                                        : ""}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => moveTourItem(idx, -1)}
+                                  disabled={idx === 0}
+                                  aria-label={
+                                    isPl
+                                      ? "Przesuń wycieczkę wyżej"
+                                      : "Move excursion up"
+                                  }
+                                  title={isPl ? "W górę" : "Move up"}
+                                  data-testid={`tb-item-move-up-${item.tourSlug}`}
+                                  className="inline-flex h-11 min-w-[44px] lg:h-8 lg:min-w-[32px] items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 lg:px-2 text-xs font-medium text-charcoal disabled:opacity-40 hover:bg-linen cursor-pointer"
+                                >
+                                  <ArrowUp className="h-3.5 w-3.5" />
+                                  <span className="lg:hidden">
+                                    {isPl ? "W górę" : "Up"}
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => moveTourItem(idx, 1)}
+                                  disabled={idx === items.length - 1}
+                                  aria-label={
+                                    isPl
+                                      ? "Przesuń wycieczkę niżej"
+                                      : "Move excursion down"
+                                  }
+                                  title={isPl ? "W dół" : "Move down"}
+                                  data-testid={`tb-item-move-down-${item.tourSlug}`}
+                                  className="inline-flex h-11 min-w-[44px] lg:h-8 lg:min-w-[32px] items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 lg:px-2 text-xs font-medium text-charcoal disabled:opacity-40 hover:bg-linen cursor-pointer"
+                                >
+                                  <ArrowDown className="h-3.5 w-3.5" />
+                                  <span className="lg:hidden">
+                                    {isPl ? "W dół" : "Down"}
+                                  </span>
+                                </button>
+                              </div>
+
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => setReplaceTargetId(item.id)}
+                                  aria-label={
+                                    isPl
+                                      ? `Zamień ${tour.title}`
+                                      : `Replace ${tour.title}`
+                                  }
+                                  title={
+                                    isPl
+                                      ? "Zamień wycieczkę"
+                                      : "Replace excursion"
+                                  }
+                                  data-testid={`tb-item-replace-${item.tourSlug}`}
+                                  className="inline-flex h-11 lg:h-8 items-center justify-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-3 lg:px-2.5 text-xs font-medium text-charcoal hover:bg-linen cursor-pointer"
+                                >
+                                  <RefreshCw className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
+                                  <span>{isPl ? "Zamień" : "Swap"}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => removeTourItem(item.id)}
+                                  aria-label={
+                                    isPl
+                                      ? `Usuń ${tour.title}`
+                                      : `Remove ${tour.title}`
+                                  }
+                                  title={tb.removeBtn}
+                                  data-testid={`tb-item-remove-${item.tourSlug}`}
+                                  className="inline-flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-ivory text-terracotta hover:bg-terracotta/10 cursor-pointer"
+                                >
+                                  <Trash2 className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+
+              {/* Excursion Picker */}
+              <section className="rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-6 space-y-5">
+                <div className="border-b border-sand pb-4">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
+                    {tb.addItemBtn}
+                  </span>
+                  <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                    {isPl
+                      ? `Dostępne wycieczki po Tunezji (${filteredCatalogTours.length})`
+                      : `Available Tunisia Excursions (${filteredCatalogTours.length})`}
                   </h2>
                 </div>
-                {cityMismatches.length > 0 && (
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    onClick={syncAllItemsToTripCity}
-                    className="min-h-[44px] lg:min-h-0 whitespace-normal text-left"
-                  >
-                    Sync all excursions to {activeCityMeta?.name}
-                  </Button>
-                )}
-              </div>
 
-              <ul className="space-y-3 text-sm text-charcoal/90">
-                {conflicts.map((conflict) => (
-                  <li
-                    key={conflict.id}
-                    className="rounded-[3px] border border-sand/80 bg-ivory/85 p-3 space-y-2"
-                  >
-                    <p className="min-w-0 break-words leading-relaxed">
-                      <span
-                        className={cn(
-                          "mr-2 inline-block rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em]",
-                          conflict.severity === "error"
-                            ? "bg-terracotta/15 text-terracotta-hover"
-                            : "bg-mediterranean/15 text-mediterranean",
-                        )}
-                      >
-                        {conflict.severity === "error" ? "Action needed" : "Notice"}
-                      </span>
-                      {conflict.message}
-                    </p>
-                    {conflict.suggestions && conflict.suggestions.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
-                          One-click fix:
-                        </span>
-                        {conflict.suggestions.map((suggestion, sIdx) => (
-                          <button
-                            key={`${conflict.id}-sug-${sIdx}`}
-                            type="button"
-                            onClick={() => applyConflictSuggestion(suggestion)}
-                            data-testid={`tb-fix-${conflict.code.toLowerCase()}-${sIdx}`}
-                            className="inline-flex min-h-[40px] sm:min-h-[32px] items-center justify-center rounded-[3px] border border-mediterranean/45 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean transition-colors hover:border-terracotta hover:bg-ivory hover:text-terracotta cursor-pointer"
-                          >
-                            {suggestion.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </li>
-                ))}
-                {availabilityWarnings.map((warn) => (
-                  <li
-                    key={`avail-${warn.itemId}`}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-sand/80 bg-ivory/85 p-3"
-                  >
-                    <span className="min-w-0 break-words">
-                      <strong className="text-charcoal">
-                        {warn.tourTitle}
-                      </strong>{" "}
-                      on <span className="font-mono">{warn.date}</span>:{" "}
-                      {warn.reason}
-                    </span>
-                    {warn.nextAvailableDate && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateItemDate(warn.itemId, warn.nextAvailableDate!)
-                        }
-                        className="inline-flex min-h-[40px] sm:min-h-[32px] items-center justify-center rounded-[3px] border border-mediterranean/45 bg-linen/70 px-3 py-1.5 text-xs font-semibold text-mediterranean hover:bg-ivory hover:text-terracotta cursor-pointer"
-                      >
-                        Move to {warn.nextAvailableDate}
-                      </button>
-                    )}
-                  </li>
-                ))}
-                {cityMismatches.map((mm) => (
-                  <li
-                    key={`mm-${mm.itemId}`}
-                    className="rounded-[3px] border border-sand/80 bg-ivory/85 p-3 break-words"
-                  >
-                    <strong>{mm.tourTitle}</strong> is currently set to depart
-                    from{" "}
-                    <span className="font-semibold">
-                      {getDepartureHubMeta(mm.itemCity)?.name ?? mm.itemCity}
-                    </span>{" "}
-                    while your selected departure city is{" "}
-                    <span className="font-semibold">
-                      {activeCityMeta?.name}
-                    </span>
-                    .
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+                  <div className="relative sm:col-span-7 min-w-0">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate" />
+                    <input
+                      type="search"
+                      value={catalogSearch}
+                      onChange={(e) => setCatalogSearch(e.target.value)}
+                      placeholder={messages.catalogue.searchPlaceholder}
+                      aria-label={messages.catalogue.searchLabel}
+                      className="w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory pl-9 pr-3 py-2 text-base sm:text-sm text-charcoal"
+                    />
+                  </div>
+                  <div className="sm:col-span-5 min-w-0">
+                    <select
+                      value={catalogCategory}
+                      onChange={(e) =>
+                        setCatalogCategory(
+                          e.target.value as ExperienceCategorySlug | "all",
+                        )
+                      }
+                      aria-label={messages.catalogue.categoryLabel}
+                      className="w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                    >
+                      <option value="all">
+                        {messages.catalogue.allCategories}
+                      </option>
+                      {categories.map((c) => (
+                        <option key={c.slug} value={c.slug}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
 
-      {/* Main 12-Column Workspace */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left Column: Step 1 Parameters + Step 2 Excursion Lineup + Catalogue Picker */}
-        <div className="lg:col-span-7 space-y-8">
-          {/* Panel 1: Trip Parameters */}
-          <section className="rounded-[4px] border border-sand bg-linen/65 p-4 sm:p-6 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-4">
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                  Step 01 · Parameters
-                </span>
-                <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                  Departure City, Dates, Travellers &amp; Style
-                </h2>
-              </div>
-              <Badge tone="ivory">{tripDays.length}-Day Window</Badge>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {/* Departure City */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-departure-city"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Departure City
-                </label>
-                <select
-                  id="tb-departure-city"
-                  value={departureCitySlug}
-                  onChange={(e) =>
-                    handleCityChange(e.target.value as DepartureHubSlug)
-                  }
-                  data-testid="tb-departure-city"
-                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                >
-                  {DEPARTURE_HUBS.map((city) => (
-                    <option key={city.slug} value={city.slug}>
-                      {city.name}
-                      {city.isPrimary ? " (Primary Departure City)" : ""}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Transport Preference */}
-              <div className="min-w-0">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                  Transport &amp; Pacing
-                </span>
-                <div className="mt-1.5 grid grid-cols-2 gap-2">
-                  {(
-                    [
-                      { id: "shared", label: "Shared Group" },
-                      { id: "private", label: "Private Vehicle" },
-                    ] as const
-                  ).map((opt) => {
-                    const active = transportPreference === opt.id;
+                <div className="max-h-[440px] lg:max-h-[420px] space-y-2.5 overflow-y-auto pr-1">
+                  {filteredCatalogTours.map((tour) => {
+                    const departsFromHub =
+                      tour.departureCitySlugs.includes(departureCitySlug);
+                    const start = getStartingPriceForTour(
+                      tour,
+                      departsFromHub ? departureCitySlug : undefined,
+                      locale,
+                    );
                     return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setTransportPreference(opt.id)}
-                        data-testid={`tb-transport-${opt.id}`}
-                        className={cn(
-                          "min-h-[44px] lg:min-h-0 rounded-[3px] border px-2.5 sm:px-3 py-2 text-xs font-semibold transition-colors cursor-pointer",
-                          active
-                            ? "border-terracotta bg-terracotta text-ivory"
-                            : "border-sand bg-ivory text-charcoal hover:bg-linen",
-                        )}
+                      <div
+                        key={tour.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-sand bg-ivory p-3.5"
                       >
-                        {opt.label}
-                      </button>
+                        <div className="min-w-[160px] flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-serif text-base font-medium text-charcoal break-words">
+                              {tour.title}
+                            </span>
+                            {!departsFromHub && (
+                              <Badge tone="sand">
+                                {isPl
+                                  ? "Tylko z innego miasta"
+                                  : "Other city only"}
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-xs text-slate">
+                            {tour.durationLabel} ·{" "}
+                            {!start.isOnRequest && start.amount !== null
+                              ? `${messages.pricing.from} ${formatPriceEur(start.amount, locale)}`
+                              : messages.terminology.priceOnRequest}
+                          </p>
+                        </div>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant={departsFromHub ? "mediterranean" : "outline"}
+                          onClick={() => addTourToTrip(tour)}
+                          data-testid={`tb-add-${tour.slug}`}
+                          className="min-h-[44px] min-w-[76px] lg:min-h-0 lg:min-w-0 shrink-0"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>{isPl ? "Dodaj" : "Add"}</span>
+                        </Button>
+                      </div>
                     );
                   })}
                 </div>
-              </div>
+              </section>
+            </div>
 
-              {/* Travel Start Date */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-start-date"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Arrival / Start Date
-                </label>
-                <input
-                  id="tb-start-date"
-                  type="date"
-                  value={startDate}
-                  onChange={(e) => handleStartDateChange(e.target.value)}
-                  data-testid="tb-start-date"
-                  className="mt-1.5 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                />
-              </div>
-
-              {/* Travel End Date */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-end-date"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Departure / End Date
-                </label>
-                <input
-                  id="tb-end-date"
-                  type="date"
-                  min={startDate}
-                  value={endDate}
-                  onChange={(e) => setEndDate(e.target.value)}
-                  data-testid="tb-end-date"
-                  className="mt-1.5 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                />
-              </div>
-
-              {/* Adults & Children Steppers */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-adults"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Adults (12+ yrs)
-                </label>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setAdults((a) => Math.max(1, a - 1))}
-                    disabled={adults <= 1}
-                    aria-label="Decrease adults"
-                    data-testid="tb-adults-decrement"
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <input
-                    id="tb-adults"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={30}
-                    value={adults}
-                    onChange={(e) =>
-                      setAdults(
-                        Math.min(30, Math.max(1, Number(e.target.value) || 1)),
-                      )
-                    }
-                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-center font-mono text-base sm:text-sm font-medium text-charcoal"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setAdults((a) => Math.min(30, a + 1))}
-                    disabled={adults >= 30}
-                    aria-label="Increase adults"
-                    data-testid="tb-adults-increment"
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
+            {/* Right Column: Visual Day-by-Day Summary, Conditional Estimate & Quote Request */}
+            <aside className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+              {/* Day-by-Day Itinerary Summary */}
+              <div className="rounded-[4px] border border-sand bg-linen p-4 sm:p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-3.5">
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                      {isPl ? "Krok 03 · Plan dzień po dniu" : "Step 03 · Day-by-Day Plan"}
+                    </span>
+                    <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                      {isPl ? "Przegląd planu" : "Itinerary Overview"}
+                    </h2>
+                  </div>
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-slate">
+                    <Users className="h-3.5 w-3.5 text-mediterranean" />
+                    {isPl
+                      ? `${adults}D${children > 0 ? ` · ${children}Dz` : ""}`
+                      : `${adults}A${children > 0 ? ` · ${children}C` : ""}`}
+                  </span>
                 </div>
-              </div>
 
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-children"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Children (3–11 yrs)
-                </label>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setChildren((c) => Math.max(0, c - 1))}
-                    disabled={children <= 0}
-                    aria-label="Decrease children"
-                    data-testid="tb-children-decrement"
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <input
-                    id="tb-children"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    max={20}
-                    value={children}
-                    onChange={(e) =>
-                      setChildren(
-                        Math.min(20, Math.max(0, Number(e.target.value) || 0)),
-                      )
-                    }
-                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-center font-mono text-base sm:text-sm font-medium text-charcoal"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setChildren((c) => Math.min(20, c + 1))}
-                    disabled={children >= 20}
-                    aria-label="Increase children"
-                    data-testid="tb-children-increment"
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Pickup Zone */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-pickup-zone"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Pickup Zone ({activeCityMeta?.name})
-                </label>
-                <select
-                  id="tb-pickup-zone"
-                  value={selectedPickupId}
-                  onChange={(e) => setSelectedPickupId(e.target.value)}
-                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                >
-                  <option value="">Any zone in {activeCityMeta?.name}</option>
-                  {cityPickups.map((loc) => (
-                    <option key={loc.id} value={loc.id}>
-                      {loc.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Hotel / Riad Name */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-hotel"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Hotel / Riad / Marina Berth
-                </label>
-                <input
-                  id="tb-hotel"
-                  type="text"
-                  placeholder="e.g. Iberostar Selection Kuriat Palace"
-                  value={hotelName}
-                  onChange={(e) => setHotelName(e.target.value)}
-                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                />
-              </div>
-
-              {/* Target Budget */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-budget"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Target Total Budget (EUR)
-                </label>
-                <input
-                  id="tb-budget"
-                  type="number"
-                  inputMode="numeric"
-                  min={50}
-                  step={25}
-                  value={targetBudgetEur}
-                  onChange={(e) =>
-                    setTargetBudgetEur(Math.max(50, Number(e.target.value) || 50))
-                  }
-                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                />
-              </div>
-
-              {/* Special Requests */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="tb-requests"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
-                >
-                  Special Requests / Accessibility
-                </label>
-                <input
-                  id="tb-requests"
-                  type="text"
-                  placeholder="Child seat, language guide, dietary needs…"
-                  value={specialRequests}
-                  onChange={(e) => setSpecialRequests(e.target.value)}
-                  className="mt-1.5 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                />
-              </div>
-            </div>
-
-            {/* Interests Tags */}
-            <div className="border-t border-sand pt-4">
-              <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                Experience Interests
-              </span>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {EXPERIENCE_CATEGORIES.map((cat) => {
-                  const selected = interests.includes(cat.slug);
-                  return (
-                    <button
-                      key={cat.slug}
-                      type="button"
-                      onClick={() => toggleInterest(cat.slug)}
-                      aria-pressed={selected}
-                      className={cn(
-                        "inline-flex min-h-[44px] lg:min-h-0 items-center rounded-[3px] border px-3 py-2 lg:py-1.5 text-xs font-medium transition-colors cursor-pointer",
-                        selected
-                          ? "border-mediterranean bg-mediterranean text-ivory"
-                          : "border-sand bg-ivory text-charcoal hover:bg-linen",
-                      )}
-                    >
-                      {cat.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          {/* Panel 2: Scheduled Excursions Lineup */}
-          <section className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand pb-4">
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                  Step 02 · Scheduled Excursions
-                </span>
-                <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                  Your Excursion Lineup ({items.length})
-                </h2>
-              </div>
-              {items.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setItems([])}
-                  className="inline-flex min-h-[44px] lg:min-h-0 items-center px-2 text-xs font-medium text-slate hover:text-terracotta cursor-pointer"
-                >
-                  Clear all
-                </button>
-              )}
-            </div>
-
-            {items.length === 0 ? (
-              <EmptyState
-                icon={<Compass className="h-5 w-5" />}
-                title="No excursions added yet"
-                description="Pick excursions from the catalogue below to assign travel dates and run our schedule check (dates, seasons & weekdays)."
-              />
-            ) : (
-              <div className="space-y-4">
-                {items.map((item, idx) => {
-                  const tour = tourBySlug.get(item.tourSlug);
-                  if (!tour) return null;
-
-                  const { option, variant } = findMatchingVariant(
-                    tour,
-                    item.departureCitySlug,
-                    transportPreference,
-                  );
-
-                  const avail = isDateAvailableForTour(
-                    tour,
-                    item.assignedDate,
-                    item.departureCitySlug,
-                    referenceDate,
-                  );
-
-                  const itemHasConflict = conflicts.some((c) =>
-                    c.itemIds.includes(item.id),
-                  );
-
-                  const departsFromItemCity = tour.departureCitySlugs.includes(
-                    item.departureCitySlug,
-                  );
-                  const priceCalc =
-                    variant && departsFromItemCity
-                      ? calculateBookingPrice({
-                          priceRule: variant.priceRule,
-                          adults,
-                          children,
-                        })
-                      : null;
-
-                  return (
+                <div className="space-y-3 lg:max-h-[380px] lg:overflow-y-auto lg:pr-1">
+                  {timelineByDate.map((day) => (
                     <div
-                      key={item.id}
-                      data-testid={`tb-item-${item.tourSlug}`}
-                      className={cn(
-                        "rounded-[4px] border p-4 space-y-3 transition-colors",
-                        !avail.available || itemHasConflict
-                          ? "border-terracotta/70 bg-terracotta/5"
-                          : "border-sand bg-linen/50",
-                      )}
+                      key={day.dateIso}
+                      className="rounded-[3px] border border-sand bg-ivory p-3.5"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
-                        <div className="min-w-0 flex-1 space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-mediterranean">
-                              #{idx + 1}
-                            </span>
-                            {tour.durationDays >= 2 && (
-                              <Badge tone="terracotta">2-Day Sahara</Badge>
-                            )}
-                            {!avail.available && (
-                              <Badge tone="terracotta">
-                                {avail.statusLabel}
-                              </Badge>
-                            )}
-                            {avail.available &&
-                              !itemHasConflict &&
-                              avail.status === "on-request" && (
-                                <Badge tone="mediterranean">On request</Badge>
-                              )}
-                            {avail.available &&
-                              !itemHasConflict &&
-                              avail.status === "to-be-confirmed" && (
-                                <Badge tone="linen">
-                                  Availability to be confirmed
-                                </Badge>
-                              )}
-                            {avail.available &&
-                              !itemHasConflict &&
-                              avail.status === "available" && (
-                                <Badge tone="olive">
-                                  Schedule check passed
-                                </Badge>
-                              )}
-                          </div>
-                          <Link
-                            href={`/tours/${tour.slug}`}
-                            className="block font-serif text-lg sm:text-xl font-medium text-charcoal hover:text-terracotta break-words"
-                          >
-                            {tour.title}
-                          </Link>
-                          <p className="text-xs text-slate">
-                            {tour.durationLabel}
-                            {option
-                              ? ` · Departs ${option.schedule.departureTime} · Returns ${option.schedule.returnTime}`
-                              : ""}
-                          </p>
-                        </div>
-
-                        <div className="sm:text-right shrink-0">
-                          {priceCalc &&
-                          !priceCalc.isOnRequest &&
-                          priceCalc.total !== null ? (
-                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:block">
-                              <span className="font-serif text-lg font-semibold text-charcoal">
-                                {formatPrice(
-                                  priceCalc.total,
-                                  priceCalc.currency,
-                                )}
-                              </span>
-                              <span className="text-[11px] text-slate sm:block">
-                                {variant?.title}
-                              </span>
-                            </div>
-                          ) : (
-                            <span className="text-xs font-semibold text-mediterranean">
-                              On request
-                            </span>
-                          )}
-                        </div>
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean">
+                          {isPl ? "Dzień" : "Day"}{" "}
+                          {String(day.dayNumber).padStart(2, "0")}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate">
+                          <Calendar className="h-3 w-3 shrink-0" />
+                          {formatDateLocalized(day.dateIso, locale)}
+                        </span>
                       </div>
 
-                      {/* Controls: Move to Day, Date, Hub, Reorder, Replace, Remove */}
-                      <div className="space-y-3 border-t border-sand/80 pt-3">
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end">
-                          <div className="sm:col-span-4 min-w-0">
-                            <label
-                              htmlFor={`item-day-${item.id}`}
-                              className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                            >
-                              Move to Day
-                            </label>
-                            <select
-                              id={`item-day-${item.id}`}
-                              value={item.assignedDate}
-                              onChange={(e) =>
-                                updateItemDate(item.id, e.target.value)
-                              }
-                              aria-label={`Move ${tour.title} to day`}
-                              data-testid={`tb-item-move-day-${item.tourSlug}`}
-                              className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
-                            >
-                              {timelineByDate.map((day) => (
-                                <option key={day.dateIso} value={day.dateIso}>
-                                  Day {String(day.dayNumber).padStart(2, "0")} ·{" "}
-                                  {formatDisplayDate(day.dateIso)}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
+                      {day.entries.length === 0 ? (
+                        <p className="mt-1.5 text-xs italic text-slate">
+                          {isPl
+                            ? `Wolny dzień wypoczynkowy w: ${activeCityMeta?.name}`
+                            : `Free coastal / leisure day in ${activeCityMeta?.name}`}
+                        </p>
+                      ) : (
+                        <ul className="mt-2 space-y-2">
+                          {day.entries.map(
+                            ({ item, tour, isDayTwoContinuation }) => (
+                              <li
+                                key={`${item.id}-${isDayTwoContinuation ? "d2" : "d1"}`}
+                                className="border-l-2 border-terracotta pl-2.5 text-xs"
+                              >
+                                <p className="font-semibold text-charcoal break-words">
+                                  {tour.title}
+                                </p>
+                                <p className="text-slate">
+                                  {isDayTwoContinuation
+                                    ? isPl
+                                      ? "Dzień 2 kontynuacja i wieczorny powrót nad morze"
+                                      : "Day 2 continuation & evening return to coast"
+                                    : `${tour.durationLabel} · ${messages.pricing.fromCityPrefix} ${
+                                        getDepartureHubMeta(
+                                          item.departureCitySlug,
+                                          locale,
+                                        )?.name ?? item.departureCitySlug
+                                      }`}
+                                </p>
+                              </li>
+                            ),
+                          )}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
 
-                          <div className="sm:col-span-4 min-w-0">
-                            <label
-                              htmlFor={`item-date-${item.id}`}
-                              className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                            >
-                              Assigned Date
-                            </label>
-                            <input
-                              id={`item-date-${item.id}`}
-                              type="date"
-                              value={item.assignedDate}
-                              onChange={(e) =>
-                                updateItemDate(item.id, e.target.value)
-                              }
-                              data-testid={`tb-item-date-${item.tourSlug}`}
-                              className="mt-1 block w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
-                            />
-                          </div>
+                {/* Honest Trip Pricing Summary (powered by calculateTripSummaryTotal) */}
+                <div
+                  className="rounded-[3px] border border-sand bg-ivory p-4 space-y-3"
+                  data-testid="tb-price-estimate"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
+                      {tripTotal.hasOnRequestItems &&
+                      tripTotal.pricedSubtotal !== null
+                        ? messages.pricing.partialEstimateLabel
+                        : tb.tripSummaryTitle}
+                    </span>
+                    <Badge
+                      tone={
+                        hasBlockingIssues || tripTotal.hasOnRequestItems
+                          ? "mediterranean"
+                          : "olive"
+                      }
+                    >
+                      {hasBlockingIssues
+                        ? isPl
+                          ? "Sprawdź terminy"
+                          : "Check Schedule First"
+                        : tripTotal.hasOnRequestItems
+                          ? isPl
+                            ? "Wymaga wyceny"
+                            : "Operator Quote Required"
+                          : isPl
+                            ? "Szacunek orientacyjny"
+                            : "Illustrative Subtotal"}
+                    </Badge>
+                  </div>
 
-                          <div className="sm:col-span-4 min-w-0">
-                            <label
-                              htmlFor={`item-city-${item.id}`}
-                              className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                            >
-                              Departure City
-                            </label>
-                            <select
-                              id={`item-city-${item.id}`}
-                              value={item.departureCitySlug}
-                              onChange={(e) =>
-                                updateItemCity(
-                                  item.id,
-                                  e.target.value as DepartureHubSlug,
-                                )
-                              }
-                              className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 lg:py-1.5 text-base sm:text-xs text-charcoal"
-                            >
-                              {DEPARTURE_HUBS.map((h) => (
-                                <option key={h.slug} value={h.slug}>
-                                  {h.name}
-                                  {!tour.departureCitySlugs.includes(h.slug)
-                                    ? " (Not supported)"
-                                    : ""}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        </div>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate border-b border-sand/70 pb-2.5">
+                    <span>
+                      <strong className="text-charcoal">
+                        {tb.departureCityLabel}:
+                      </strong>{" "}
+                      {activeCityMeta?.name}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      <strong className="text-charcoal">
+                        {tb.travellersLabel}:
+                      </strong>{" "}
+                      {formatAdultsCount(adults, locale)}
+                      {children > 0
+                        ? `, ${formatChildrenCount(children, locale)}`
+                        : ""}
+                    </span>
+                  </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => moveTourItem(idx, -1)}
-                              disabled={idx === 0}
-                              aria-label="Move excursion up"
-                              title="Move up"
-                              data-testid={`tb-item-move-up-${item.tourSlug}`}
-                              className="inline-flex h-11 min-w-[44px] lg:h-8 lg:min-w-[32px] items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 lg:px-2 text-xs font-medium text-charcoal disabled:opacity-40 hover:bg-linen cursor-pointer"
-                            >
-                              <ArrowUp className="h-3.5 w-3.5" />
-                              <span className="lg:hidden">Up</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => moveTourItem(idx, 1)}
-                              disabled={idx === items.length - 1}
-                              aria-label="Move excursion down"
-                              title="Move down"
-                              data-testid={`tb-item-move-down-${item.tourSlug}`}
-                              className="inline-flex h-11 min-w-[44px] lg:h-8 lg:min-w-[32px] items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 lg:px-2 text-xs font-medium text-charcoal disabled:opacity-40 hover:bg-linen cursor-pointer"
-                            >
-                              <ArrowDown className="h-3.5 w-3.5" />
-                              <span className="lg:hidden">Down</span>
-                            </button>
-                          </div>
+                  {items.length === 0 ? (
+                    <p className="text-sm text-slate">
+                      {isPl
+                        ? "Dodaj wycieczki, aby zobaczyć zestawienie cen i orientacyjną sumę w EUR."
+                        : "Add excursions to see itemised prices and calculate an illustrative subtotal where rates are published."}
+                    </p>
+                  ) : (
+                    <>
+                      {/* Itemised line summary */}
+                      <ul className="space-y-1.5 text-xs">
+                        {itemPriceRows.map((row) => (
+                          <li
+                            key={row.id}
+                            className="flex items-baseline justify-between gap-2"
+                          >
+                            <span className="min-w-0 truncate text-charcoal/85">
+                              <span className="font-mono text-[11px] text-slate mr-1.5">
+                                {row.date}
+                              </span>
+                              {row.tourTitle}
+                            </span>
+                            <span className="shrink-0 font-mono font-medium text-charcoal">
+                              {row.isOnRequest || row.amount === null ? (
+                                <span className="text-mediterranean">
+                                  {messages.tourCard.onRequest}
+                                </span>
+                              ) : (
+                                formatPriceEur(row.amount, locale)
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
 
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => setReplaceTargetId(item.id)}
-                              aria-label={`Replace ${tour.title}`}
-                              title="Replace excursion"
-                              data-testid={`tb-item-replace-${item.tourSlug}`}
-                              className="inline-flex h-11 lg:h-8 items-center justify-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-3 lg:px-2.5 text-xs font-medium text-charcoal hover:bg-linen cursor-pointer"
-                            >
-                              <RefreshCw className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
-                              <span>Swap</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => removeTourItem(item.id)}
-                              aria-label={`Remove ${tour.title}`}
-                              title="Remove excursion"
-                              data-testid={`tb-item-remove-${item.tourSlug}`}
-                              className="inline-flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-ivory text-terracotta hover:bg-terracotta/10 cursor-pointer"
-                            >
-                              <Trash2 className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
-                            </button>
-                          </div>
-                        </div>
+                      <div className="border-t border-sand pt-2.5 space-y-1.5">
+                        {tripTotal.pricedItemCount > 0 &&
+                        tripTotal.onRequestCount > 0 &&
+                        tripTotal.pricedSubtotal !== null ? (
+                          <>
+                            <p className="font-serif text-xl sm:text-2xl font-semibold text-charcoal break-words">
+                              {formatPriceEur(
+                                tripTotal.pricedSubtotal,
+                                locale,
+                              )}{" "}
+                              <span className="text-sm font-sans font-normal text-slate">
+                                {isPl
+                                  ? `(wycenione) + ${tripTotal.onRequestCount} na zapytanie`
+                                  : `(priced items) + ${tripTotal.onRequestCount} ${tripTotal.onRequestCount === 1 ? "item" : "items"} on request`}
+                              </span>
+                            </p>
+                            <p className="text-xs font-medium text-mediterranean leading-relaxed">
+                              {messages.pricing.partialEstimateNote}
+                            </p>
+                          </>
+                        ) : tripTotal.isCompleteTotal &&
+                          tripTotal.pricedSubtotal !== null ? (
+                          <p className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal break-words">
+                            {formatPriceEur(tripTotal.pricedSubtotal, locale)}
+                          </p>
+                        ) : (
+                          <p className="font-serif text-2xl font-semibold text-mediterranean">
+                            {messages.terminology.priceOnRequest}
+                          </p>
+                        )}
+
+                        <p className="text-xs text-slate leading-relaxed">
+                          {hasBlockingIssues
+                            ? isPl
+                              ? "Rozwiąż powyższe uwagi dotyczące dat lub miast wyjazdu przed wysłaniem planu."
+                              : "Resolve the schedule or availability notices above before relying on this summary."
+                            : tripTotal.note ??
+                              (isPl
+                                ? `Orientacyjna suma dla: ${formatAdultsCount(adults, "pl")}${
+                                    children > 0
+                                      ? ` i ${formatChildrenCount(children, "pl")}`
+                                      : ""
+                                  } (${transportPreference === "private" ? "Transport VIP" : messages.terminology.sharedGroup}). Ostateczny harmonogram i ceny potwierdza lokalny organizator.`
+                                : `Illustrative subtotal for ${adults} adult${adults > 1 ? "s" : ""}${
+                                    children > 0
+                                      ? ` & ${children} child${children > 1 ? "ren" : ""}`
+                                      : ""
+                                  } (${transportPreference === "private" ? "VIP Transport" : "Shared Group"}). Final schedule and pricing are confirmed by our local operator.`)}
+                        </p>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Quote Submission Card */}
+              <div
+                ref={quoteSectionRef}
+                id="tb-quote-section"
+                className="scroll-mt-24 rounded-[4px] border border-sand bg-ivory p-4 sm:p-6"
+              >
+                {submittedQuote ? (
+                  <div
+                    className="space-y-4"
+                    data-testid="tb-quote-confirmation"
+                  >
+                    <div className="flex items-center gap-2.5 text-olive">
+                      <CheckCircle2 className="h-5 w-5 shrink-0" />
+                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em]">
+                        {tb.customQuoteForm.successTitle}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-charcoal break-words">
+                      {tb.customQuoteForm.referenceLabel}:{" "}
+                      <span className="font-mono text-terracotta break-all">
+                        {submittedQuote.reference}
+                      </span>
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge tone="mediterranean">
+                        {messages.booking.statuses.pendingConfirmation}
+                      </Badge>
+                      <Badge tone="linen">
+                        {formatToursCount(
+                          submittedQuote.selectedTourSlugs.length,
+                          locale,
+                        )}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-charcoal/85 leading-relaxed">
+                      {isPl ? (
+                        <>
+                          Dziękujemy,{" "}
+                          <strong>
+                            {submittedQuote.leadTraveller.firstName}{" "}
+                            {submittedQuote.leadTraveller.lastName}
+                          </strong>
+                          . Twoje zapytanie dotyczące wyjazdu z miasta{" "}
+                          <strong>
+                            {
+                              getDepartureHubMeta(
+                                submittedQuote.departureCitySlug,
+                                "pl",
+                              )?.name
+                            }
+                          </strong>{" "}
+                          od dnia{" "}
+                          <span className="font-mono">
+                            {formatDateLocalized(
+                              submittedQuote.preferredStartDate,
+                              "pl",
+                            )}
+                          </span>{" "}
+                          zostało zapisane lokalnie w tej przeglądarce jako
+                          podgląd.
+                        </>
+                      ) : (
+                        <>
+                          Thank you,{" "}
+                          <strong>
+                            {submittedQuote.leadTraveller.firstName}{" "}
+                            {submittedQuote.leadTraveller.lastName}
+                          </strong>
+                          . Your custom trip specification from{" "}
+                          <strong>
+                            {
+                              getDepartureHubMeta(
+                                submittedQuote.departureCitySlug,
+                                "en",
+                              )?.name
+                            }
+                          </strong>{" "}
+                          starting{" "}
+                          <span className="font-mono">
+                            {formatDateLocalized(
+                              submittedQuote.preferredStartDate,
+                              "en",
+                            )}
+                          </span>{" "}
+                          has been saved locally in this browser as a demo
+                          preview.
+                        </>
+                      )}
+                    </p>
+                    <p className="rounded-[3px] border border-mediterranean/30 bg-linen/70 p-3 text-xs text-charcoal/85 leading-relaxed">
+                      {tb.customQuoteForm.successBody}{" "}
+                      {messages.brand.demoDisclaimer}
+                    </p>
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setSubmittedQuote(null)}
+                        className="min-h-[44px] lg:min-h-0 w-full sm:w-auto"
+                      >
+                        {isPl
+                          ? "Zmień i wyślij ponownie"
+                          : "Modify & Submit Another"}
+                      </Button>
+                      <LocaleLink
+                        href="/tours"
+                        className={buttonVariants({
+                          variant: "mediterranean",
+                          size: "sm",
+                          className: "min-h-[44px] lg:min-h-0 w-full sm:w-auto",
+                        })}
+                      >
+                        {messages.checkout.browseToursBtn}
+                      </LocaleLink>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmitQuote} className="space-y-4">
+                    <div className="border-b border-sand pb-3">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
+                        {isPl
+                          ? "Krok 04 · Wycena indywidualna"
+                          : "Step 04 · Concierge Quote"}
+                      </span>
+                      <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
+                        {tb.requestCustomQuoteBtn}
+                      </h2>
+                      <p className="mt-1 text-xs text-slate">
+                        {isPl
+                          ? "Zapisz zaplanowany program jako lokalne zapytanie w tej przeglądarce (żaden e-mail nie jest wysyłany do organizatora)."
+                          : "Save your planned itinerary as a local demo quote preview in this browser (no email is sent to the operator)."}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="min-w-0">
+                        <label
+                          htmlFor="tb-first-name"
+                          className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                        >
+                          {messages.checkout.firstName} *
+                        </label>
+                        <input
+                          id="tb-first-name"
+                          type="text"
+                          autoComplete="given-name"
+                          value={firstName}
+                          onChange={(e) => setFirstName(e.target.value)}
+                          className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                        />
+                        {formErrors["leadTraveller.firstName"] && (
+                          <p className="mt-1 text-xs text-terracotta-hover">
+                            {formErrors["leadTraveller.firstName"]}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="min-w-0">
+                        <label
+                          htmlFor="tb-last-name"
+                          className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                        >
+                          {messages.checkout.lastName} *
+                        </label>
+                        <input
+                          id="tb-last-name"
+                          type="text"
+                          autoComplete="family-name"
+                          value={lastName}
+                          onChange={(e) => setLastName(e.target.value)}
+                          className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                        />
+                        {formErrors["leadTraveller.lastName"] && (
+                          <p className="mt-1 text-xs text-terracotta-hover">
+                            {formErrors["leadTraveller.lastName"]}
+                          </p>
+                        )}
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            )}
-          </section>
 
-          {/* Excursion Picker */}
-          <section className="rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-6 space-y-5">
-            <div className="border-b border-sand pb-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-                Add to Itinerary
-              </span>
-              <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                Available Tunisia Excursions ({filteredCatalogTours.length})
-              </h2>
-            </div>
+                    <div className="min-w-0">
+                      <label
+                        htmlFor="tb-email"
+                        className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                      >
+                        {messages.checkout.email} *
+                      </label>
+                      <input
+                        id="tb-email"
+                        type="email"
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                      />
+                      {formErrors["leadTraveller.email"] && (
+                        <p className="mt-1 text-xs text-terracotta-hover">
+                          {formErrors["leadTraveller.email"]}
+                        </p>
+                      )}
+                    </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-              <div className="relative sm:col-span-7 min-w-0">
-                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate" />
-                <input
-                  type="search"
-                  value={catalogSearch}
-                  onChange={(e) => setCatalogSearch(e.target.value)}
-                  placeholder="Search El Jem, Kuriat, Sahara, quad…"
-                  aria-label="Search excursions to add"
-                  className="w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory pl-9 pr-3 py-2 text-base sm:text-sm text-charcoal"
-                />
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="min-w-0">
+                        <label
+                          htmlFor="tb-phone"
+                          className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                        >
+                          {messages.checkout.phone} *
+                        </label>
+                        <input
+                          id="tb-phone"
+                          type="tel"
+                          autoComplete="tel"
+                          placeholder="+48 / +44…"
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                        />
+                        {formErrors["leadTraveller.phone"] && (
+                          <p className="mt-1 text-xs text-terracotta-hover">
+                            {formErrors["leadTraveller.phone"]}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="min-w-0">
+                        <label
+                          htmlFor="tb-whatsapp"
+                          className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
+                        >
+                          {messages.checkout.whatsapp}
+                        </label>
+                        <input
+                          id="tb-whatsapp"
+                          type="tel"
+                          value={whatsapp}
+                          onChange={(e) => setWhatsapp(e.target.value)}
+                          className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+                        />
+                      </div>
+                    </div>
+
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="lg"
+                      className="min-h-[48px] w-full"
+                      data-testid="tb-submit-quote"
+                    >
+                      <Sparkles className="h-4 w-4" />
+                      <span>{tb.customQuoteForm.submitBtn}</span>
+                    </Button>
+                  </form>
+                )}
               </div>
-              <div className="sm:col-span-5 min-w-0">
-                <select
-                  value={catalogCategory}
-                  onChange={(e) =>
-                    setCatalogCategory(
-                      e.target.value as ExperienceCategorySlug | "all",
-                    )
-                  }
-                  aria-label="Filter excursions by category"
-                  className="w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
+
+              {/* Previously Saved Browser Quotes */}
+              {savedQuotes.length > 0 && (
+                <div className="rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <FileCheck2 className="h-4 w-4 shrink-0 text-mediterranean" />
+                    <h3 className="font-serif text-lg font-medium text-charcoal">
+                      {isPl
+                        ? `Zapisane zapytania o wycenę (${savedQuotes.length})`
+                        : `Your Saved Quote Requests (${savedQuotes.length})`}
+                    </h3>
+                  </div>
+                  <ul className="space-y-2 text-xs">
+                    {savedQuotes.slice(0, 4).map((q) => (
+                      <li
+                        key={q.id ?? q.reference}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3 py-2"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-mono font-semibold text-charcoal break-all">
+                            {q.reference}
+                          </span>
+                          <span className="ml-2 text-slate">
+                            {messages.pricing.fromCityPrefix}{" "}
+                            {
+                              getDepartureHubMeta(q.departureCitySlug, locale)
+                                ?.name
+                            }{" "}
+                            · {formatToursCount(q.selectedTourSlugs.length, locale)}
+                          </span>
+                        </div>
+                        <Badge tone="mediterranean">
+                          {isPl ? "Oczekuje" : "Pending"}
+                        </Badge>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </aside>
+          </div>
+
+          {/* Mobile & Tablet Sticky Bottom Bar (<1024px) */}
+          {!isQuoteSectionVisible && (
+            <div
+              data-testid="tb-mobile-sticky-bar"
+              className="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-ivory/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(26,24,22,0.08)] backdrop-blur-sm lg:hidden"
+            >
+              <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="block truncate font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
+                    {items.length === 0
+                      ? isPl
+                        ? "Własny plan podróży"
+                        : "Custom Itinerary"
+                      : `${formatToursCount(items.length, locale)} · ${
+                          tripTotal.hasOnRequestItems
+                            ? isPl
+                              ? "Część."
+                              : "Partial est."
+                            : isPl
+                              ? "Szac."
+                              : "Est."
+                        }`}
+                  </span>
+                  <span className="block truncate font-serif text-lg font-semibold leading-tight text-charcoal">
+                    {items.length === 0
+                      ? isPl
+                        ? "Dodaj wycieczki"
+                        : "Add excursions"
+                      : tripTotal.pricedSubtotal !== null
+                        ? `${formatPriceEur(tripTotal.pricedSubtotal, locale)}${
+                            tripTotal.onRequestCount > 0
+                              ? ` + ${tripTotal.onRequestCount} ${isPl ? "wyc." : "quote"}`
+                              : ""
+                          }`
+                        : messages.terminology.priceOnRequest}
+                  </span>
+                </div>
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="md"
+                  onClick={scrollToQuoteForm}
+                  data-testid="tb-mobile-sticky-submit"
+                  className="min-h-[44px] shrink-0 px-3.5 sm:px-5 text-xs sm:text-sm"
                 >
-                  <option value="all">All categories</option>
-                  {EXPERIENCE_CATEGORIES.map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
+                  <span>
+                    {submittedQuote
+                      ? isPl
+                        ? "Zobacz wycenę"
+                        : "View quote"
+                      : isPl
+                        ? "Zapisz zapytanie"
+                        : "Save quote request"}
+                  </span>
+                </Button>
               </div>
             </div>
+          )}
 
-            <div className="max-h-[440px] lg:max-h-[420px] space-y-2.5 overflow-y-auto pr-1">
-              {filteredCatalogTours.map((tour) => {
-                const departsFromHub =
+          {/* Replace Excursion Modal */}
+          <Modal
+            isOpen={replaceTargetId !== null}
+            onClose={() => setReplaceTargetId(null)}
+            title={isPl ? "Zamień wycieczkę" : "Replace Excursion"}
+            description={
+              isPl
+                ? "Wybierz inną wycieczkę dla tego dnia w planie."
+                : "Choose a replacement excursion for this day slot."
+            }
+            size="lg"
+          >
+            <div className="max-h-[420px] space-y-2.5 overflow-y-auto">
+              {tours.map((tour) => {
+                const compatible =
                   tour.departureCitySlugs.includes(departureCitySlug);
-                const start = getStartingPriceForTour(
-                  tour,
-                  departsFromHub ? departureCitySlug : undefined,
-                );
                 return (
                   <div
                     key={tour.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-sand bg-ivory p-3.5"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[3px] border border-sand bg-linen/50 p-3"
                   >
-                    <div className="min-w-[160px] flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-serif text-base font-medium text-charcoal break-words">
-                          {tour.title}
+                    <div className="min-w-0">
+                      <p className="font-serif text-base font-medium text-charcoal break-words">
+                        {tour.title}
+                      </p>
+                      <p className="text-xs text-slate flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3 w-3 shrink-0" />{" "}
+                          {tour.durationLabel}
                         </span>
-                        {!departsFromHub && (
-                          <Badge tone="sand">Other city only</Badge>
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate">
-                        {tour.durationLabel} ·{" "}
-                        {!start.isOnRequest && start.amount !== null
-                          ? `From ${formatPrice(start.amount, start.currency)}`
-                          : "Price on request"}
+                        <span>·</span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3 w-3 shrink-0" />{" "}
+                          {compatible
+                            ? isPl
+                              ? `Wyjazd z: ${activeCityMeta?.name}`
+                              : `Departs ${activeCityMeta?.name}`
+                            : isPl
+                              ? "Inne miasta"
+                              : "Other cities"}
+                        </span>
                       </p>
                     </div>
                     <Button
                       type="button"
                       size="sm"
-                      variant={departsFromHub ? "mediterranean" : "outline"}
-                      onClick={() => addTourToTrip(tour)}
-                      data-testid={`tb-add-${tour.slug}`}
-                      className="min-h-[44px] min-w-[76px] lg:min-h-0 lg:min-w-0 shrink-0"
+                      variant={compatible ? "primary" : "outline"}
+                      onClick={() =>
+                        replaceTargetId &&
+                        replaceTourItem(replaceTargetId, tour)
+                      }
+                      className="min-h-[44px] lg:min-h-0 w-full sm:w-auto shrink-0"
                     >
-                      <Plus className="h-3.5 w-3.5" />
-                      <span>Add</span>
+                      {isPl ? "Wybierz" : "Select"}
                     </Button>
                   </div>
                 );
               })}
             </div>
-          </section>
-        </div>
-
-        {/* Right Column: Visual Day-by-Day Summary, Conditional Estimate & Quote Request */}
-        <aside className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-          {/* Day-by-Day Itinerary Summary */}
-          <div className="rounded-[4px] border border-sand bg-linen p-4 sm:p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-3.5">
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                  Step 03 · Day-by-Day Plan
-                </span>
-                <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                  Itinerary Overview
-                </h2>
-              </div>
-              <span className="inline-flex items-center gap-1 font-mono text-xs text-slate">
-                <Users className="h-3.5 w-3.5 text-mediterranean" />
-                {adults}A{children > 0 ? ` · ${children}C` : ""}
-              </span>
-            </div>
-
-            <div className="space-y-3 lg:max-h-[380px] lg:overflow-y-auto lg:pr-1">
-              {timelineByDate.map((day) => (
-                <div
-                  key={day.dateIso}
-                  className="rounded-[3px] border border-sand bg-ivory p-3.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean">
-                      Day {String(day.dayNumber).padStart(2, "0")}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate">
-                      <Calendar className="h-3 w-3 shrink-0" />
-                      {formatDisplayDate(day.dateIso)}
-                    </span>
-                  </div>
-
-                  {day.entries.length === 0 ? (
-                    <p className="mt-1.5 text-xs italic text-slate">
-                      Free coastal / leisure day in {activeCityMeta?.name}
-                    </p>
-                  ) : (
-                    <ul className="mt-2 space-y-2">
-                      {day.entries.map(({ item, tour, isDayTwoContinuation }) => (
-                        <li
-                          key={`${item.id}-${isDayTwoContinuation ? "d2" : "d1"}`}
-                          className="border-l-2 border-terracotta pl-2.5 text-xs"
-                        >
-                          <p className="font-semibold text-charcoal break-words">
-                            {tour.title}
-                          </p>
-                          <p className="text-slate">
-                            {isDayTwoContinuation
-                              ? "Day 2 continuation & evening return to coast"
-                              : `${tour.durationLabel} · From ${
-                                  getDepartureHubMeta(item.departureCitySlug)
-                                    ?.name ?? item.departureCitySlug
-                                }`}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {/* Honest Trip Pricing Summary (powered by calculateTripSummaryTotal) */}
-            <div
-              className="rounded-[3px] border border-sand bg-ivory p-4 space-y-3"
-              data-testid="tb-price-estimate"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                  {tripTotal.hasOnRequestItems && tripTotal.pricedSubtotal !== null
-                    ? "Partial Estimate"
-                    : "Trip Price Summary"}
-                </span>
-                <Badge
-                  tone={
-                    hasBlockingIssues || tripTotal.hasOnRequestItems
-                      ? "mediterranean"
-                      : "olive"
-                  }
-                >
-                  {hasBlockingIssues
-                    ? "Check Schedule First"
-                    : tripTotal.hasOnRequestItems
-                      ? "Operator Quote Required"
-                      : "Illustrative Subtotal"}
-                </Badge>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate border-b border-sand/70 pb-2.5">
-                <span>
-                  <strong className="text-charcoal">Departure city:</strong>{" "}
-                  {activeCityMeta?.name}
-                </span>
-                <span>·</span>
-                <span>
-                  <strong className="text-charcoal">Travellers:</strong>{" "}
-                  {adults} adult{adults === 1 ? "" : "s"}
-                  {children > 0
-                    ? `, ${children} child${children === 1 ? "" : "ren"}`
-                    : ""}
-                </span>
-              </div>
-
-              {items.length === 0 ? (
-                <p className="text-sm text-slate">
-                  Add excursions to see itemised prices and calculate an
-                  illustrative subtotal where rates are published.
-                </p>
-              ) : (
-                <>
-                  {/* Itemised line summary */}
-                  <ul className="space-y-1.5 text-xs">
-                    {itemPriceRows.map((row) => (
-                      <li
-                        key={row.id}
-                        className="flex items-baseline justify-between gap-2"
-                      >
-                        <span className="min-w-0 truncate text-charcoal/85">
-                          <span className="font-mono text-[11px] text-slate mr-1.5">
-                            {row.date}
-                          </span>
-                          {row.tourTitle}
-                        </span>
-                        <span className="shrink-0 font-mono font-medium text-charcoal">
-                          {row.isOnRequest || row.amount === null ? (
-                            <span className="text-mediterranean">
-                              On request
-                            </span>
-                          ) : (
-                            formatPrice(row.amount, row.currency)
-                          )}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="border-t border-sand pt-2.5 space-y-1.5">
-                    {tripTotal.pricedItemCount > 0 &&
-                    tripTotal.onRequestCount > 0 &&
-                    tripTotal.pricedSubtotal !== null ? (
-                      <>
-                        <p className="font-serif text-xl sm:text-2xl font-semibold text-charcoal break-words">
-                          {formatPrice(
-                            tripTotal.pricedSubtotal,
-                            tripTotal.currency,
-                          )}{" "}
-                          <span className="text-sm font-sans font-normal text-slate">
-                            (priced items) + {tripTotal.onRequestCount}{" "}
-                            {tripTotal.onRequestCount === 1 ? "item" : "items"}{" "}
-                            on request
-                          </span>
-                        </p>
-                        <p className="text-xs font-medium text-mediterranean leading-relaxed">
-                          Partial estimate — final total requires operator
-                          quote.
-                        </p>
-                      </>
-                    ) : tripTotal.isCompleteTotal &&
-                      tripTotal.pricedSubtotal !== null ? (
-                      <p className="font-serif text-2xl sm:text-3xl font-semibold text-charcoal break-words">
-                        {formatPrice(
-                          tripTotal.pricedSubtotal,
-                          tripTotal.currency,
-                        )}
-                      </p>
-                    ) : (
-                      <p className="font-serif text-2xl font-semibold text-mediterranean">
-                        Price on request
-                      </p>
-                    )}
-
-                    <p className="text-xs text-slate leading-relaxed">
-                      {hasBlockingIssues
-                        ? "Resolve the schedule or availability notices above before relying on this summary."
-                        : tripTotal.note ??
-                          `Illustrative subtotal for ${adults} adult${adults > 1 ? "s" : ""}${
-                            children > 0
-                              ? ` & ${children} child${children > 1 ? "ren" : ""}`
-                              : ""
-                          } (${transportPreference}). Final schedule and pricing are confirmed by our local operator.`}
-                    </p>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Quote Submission Card */}
-          <div
-            ref={quoteSectionRef}
-            id="tb-quote-section"
-            className="scroll-mt-24 rounded-[4px] border border-sand bg-ivory p-4 sm:p-6"
-          >
-            {submittedQuote ? (
-              <div
-                className="space-y-4"
-                data-testid="tb-quote-confirmation"
-              >
-                <div className="flex items-center gap-2.5 text-olive">
-                  <CheckCircle2 className="h-5 w-5 shrink-0" />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em]">
-                    Demo Quote Request Saved
-                  </span>
-                </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-medium text-charcoal break-words">
-                  Reference:{" "}
-                  <span className="font-mono text-terracotta break-all">
-                    {submittedQuote.reference}
-                  </span>
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  <Badge tone="mediterranean">
-                    Pending Operator Confirmation
-                  </Badge>
-                  <Badge tone="linen">
-                    {submittedQuote.selectedTourSlugs.length} Excursions
-                  </Badge>
-                </div>
-                <p className="text-sm text-charcoal/85 leading-relaxed">
-                  Thank you,{" "}
-                  <strong>
-                    {submittedQuote.leadTraveller.firstName}{" "}
-                    {submittedQuote.leadTraveller.lastName}
-                  </strong>
-                  . Your custom trip specification from{" "}
-                  <strong>
-                    {getDepartureHubMeta(submittedQuote.departureCitySlug)?.name}
-                  </strong>{" "}
-                  starting{" "}
-                  <span className="font-mono">
-                    {submittedQuote.preferredStartDate}
-                  </span>{" "}
-                  has been saved locally in this browser as a demo preview.
-                </p>
-                <p className="rounded-[3px] border border-mediterranean/30 bg-linen/70 p-3 text-xs text-charcoal/85 leading-relaxed">
-                  <strong>Local demo preview only:</strong> No email or message
-                  has been sent, and no excursion has been reserved with our
-                  local operator. {brandConfig.demoDisclaimer}
-                </p>
-                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSubmittedQuote(null)}
-                    className="min-h-[44px] lg:min-h-0 w-full sm:w-auto"
-                  >
-                    Modify &amp; Submit Another
-                  </Button>
-                  <Link
-                    href="/tours"
-                    className={buttonVariants({
-                      variant: "mediterranean",
-                      size: "sm",
-                      className: "min-h-[44px] lg:min-h-0 w-full sm:w-auto",
-                    })}
-                  >
-                    Browse Individual Tours
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmitQuote} className="space-y-4">
-                <div className="border-b border-sand pb-3">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-terracotta">
-                    Step 04 · Concierge Quote
-                  </span>
-                  <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                    Request Operator Quote
-                  </h2>
-                  <p className="mt-1 text-xs text-slate">
-                    Save your planned itinerary as a local demo quote preview in
-                    this browser (no email is sent to the operator).
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="tb-first-name"
-                      className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                    >
-                      First Name *
-                    </label>
-                    <input
-                      id="tb-first-name"
-                      type="text"
-                      autoComplete="given-name"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                    />
-                    {formErrors["leadTraveller.firstName"] && (
-                      <p className="mt-1 text-xs text-terracotta-hover">
-                        {formErrors["leadTraveller.firstName"]}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="tb-last-name"
-                      className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                    >
-                      Last Name *
-                    </label>
-                    <input
-                      id="tb-last-name"
-                      type="text"
-                      autoComplete="family-name"
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                    />
-                    {formErrors["leadTraveller.lastName"] && (
-                      <p className="mt-1 text-xs text-terracotta-hover">
-                        {formErrors["leadTraveller.lastName"]}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="min-w-0">
-                  <label
-                    htmlFor="tb-email"
-                    className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                  >
-                    Email Address *
-                  </label>
-                  <input
-                    id="tb-email"
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                  />
-                  {formErrors["leadTraveller.email"] && (
-                    <p className="mt-1 text-xs text-terracotta-hover">
-                      {formErrors["leadTraveller.email"]}
-                    </p>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="tb-phone"
-                      className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                    >
-                      Phone / Mobile *
-                    </label>
-                    <input
-                      id="tb-phone"
-                      type="tel"
-                      autoComplete="tel"
-                      placeholder="+44 7700 900112"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                    />
-                    {formErrors["leadTraveller.phone"] && (
-                      <p className="mt-1 text-xs text-terracotta-hover">
-                        {formErrors["leadTraveller.phone"]}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="min-w-0">
-                    <label
-                      htmlFor="tb-whatsapp"
-                      className="block font-mono text-[10px] uppercase tracking-[0.08em] text-slate"
-                    >
-                      WhatsApp (Optional)
-                    </label>
-                    <input
-                      id="tb-whatsapp"
-                      type="tel"
-                      value={whatsapp}
-                      onChange={(e) => setWhatsapp(e.target.value)}
-                      className="mt-1 w-full min-w-0 max-w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm text-charcoal"
-                    />
-                  </div>
-                </div>
-
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  className="min-h-[48px] w-full"
-                  data-testid="tb-submit-quote"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Request Custom Trip Quote</span>
-                </Button>
-              </form>
-            )}
-          </div>
-
-          {/* Previously Saved Browser Quotes */}
-          {savedQuotes.length > 0 && (
-            <div className="rounded-[4px] border border-sand bg-linen/60 p-4 sm:p-5 space-y-3">
-              <div className="flex items-center gap-2">
-                <FileCheck2 className="h-4 w-4 shrink-0 text-mediterranean" />
-                <h3 className="font-serif text-lg font-medium text-charcoal">
-                  Your Saved Quote Requests ({savedQuotes.length})
-                </h3>
-              </div>
-              <ul className="space-y-2 text-xs">
-                {savedQuotes.slice(0, 4).map((q) => (
-                  <li
-                    key={q.id ?? q.reference}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3 py-2"
-                  >
-                    <div className="min-w-0">
-                      <span className="font-mono font-semibold text-charcoal break-all">
-                        {q.reference}
-                      </span>
-                      <span className="ml-2 text-slate">
-                        From {getDepartureHubMeta(q.departureCitySlug)?.name} ·{" "}
-                        {q.selectedTourSlugs.length} tours
-                      </span>
-                    </div>
-                    <Badge tone="mediterranean">Pending</Badge>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </aside>
-      </div>
-
-      {/* Mobile & Tablet Sticky Bottom Bar (<1024px) */}
-      {!isQuoteSectionVisible && (
-        <div
-          data-testid="tb-mobile-sticky-bar"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-ivory/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(26,24,22,0.08)] backdrop-blur-sm lg:hidden"
-        >
-          <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
-            <div className="min-w-0">
-              <span className="block truncate font-mono text-[10px] uppercase tracking-[0.08em] text-slate">
-                {items.length === 0
-                  ? "Custom Itinerary"
-                  : `${items.length} Excursion${items.length === 1 ? "" : "s"} · ${
-                      tripTotal.hasOnRequestItems ? "Partial est." : "Est."
-                    }`}
-              </span>
-              <span className="block truncate font-serif text-lg font-semibold leading-tight text-charcoal">
-                {items.length === 0
-                  ? "Add excursions"
-                  : tripTotal.pricedSubtotal !== null
-                    ? `${formatPrice(tripTotal.pricedSubtotal, tripTotal.currency)}${
-                        tripTotal.onRequestCount > 0
-                          ? ` + ${tripTotal.onRequestCount} quote`
-                          : ""
-                      }`
-                    : "Price on request"}
-              </span>
-            </div>
-            <Button
-              type="button"
-              variant="primary"
-              size="md"
-              onClick={scrollToQuoteForm}
-              data-testid="tb-mobile-sticky-submit"
-              className="min-h-[44px] shrink-0 px-3.5 sm:px-5 text-xs sm:text-sm"
-            >
-              <span>{submittedQuote ? "View quote" : "Save quote request"}</span>
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* Replace Excursion Modal */}
-      <Modal
-        isOpen={replaceTargetId !== null}
-        onClose={() => setReplaceTargetId(null)}
-        title="Replace Excursion"
-        description="Choose a replacement excursion for this day slot."
-        size="lg"
-      >
-        <div className="max-h-[420px] space-y-2.5 overflow-y-auto">
-          {tours.map((tour) => {
-            const compatible =
-              tour.departureCitySlugs.includes(departureCitySlug);
-            return (
-              <div
-                key={tour.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[3px] border border-sand bg-linen/50 p-3"
-              >
-                <div className="min-w-0">
-                  <p className="font-serif text-base font-medium text-charcoal break-words">
-                    {tour.title}
-                  </p>
-                  <p className="text-xs text-slate flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3 shrink-0" /> {tour.durationLabel}
-                    </span>
-                    <span>·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3 w-3 shrink-0" />{" "}
-                      {compatible
-                        ? `Departs ${activeCityMeta?.name}`
-                        : "Other cities"}
-                    </span>
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={compatible ? "primary" : "outline"}
-                  onClick={() =>
-                    replaceTargetId && replaceTourItem(replaceTargetId, tour)
-                  }
-                  className="min-h-[44px] lg:min-h-0 w-full sm:w-auto shrink-0"
-                >
-                  Select
-                </Button>
-              </div>
-            );
-          })}
-        </div>
-      </Modal>
+          </Modal>
         </div>
       )}
     </div>

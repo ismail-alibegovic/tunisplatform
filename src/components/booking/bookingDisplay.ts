@@ -1,8 +1,21 @@
 import type { BadgeTone } from "@/components/ui/Badge";
-import { brandConfig } from "@/config/brand";
+import { brandConfig, getBrandCopy } from "@/config/brand";
+import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
-import { formatPrice } from "@/lib/currency";
-import { formatDisplayDate } from "@/lib/utils";
+import { getMessages } from "@/lib/i18n";
+import {
+  formatDateLocalized,
+  formatPartySummary,
+  formatPriceEur,
+} from "@/lib/i18n/formatting";
+import {
+  getBookingStatusMeta,
+  getExperienceTierLabel,
+  getPaymentModeLabel,
+  getPaymentStatusMeta,
+  getPricingBasisLabel,
+  normalizeVipDisplayCopy,
+} from "@/lib/terminology";
 import type {
   Booking,
   BookingStatus,
@@ -10,6 +23,7 @@ import type {
   PaymentStatus,
   PickupLocation,
   PricingBasis,
+  Tour,
 } from "@/types/domain";
 
 export const PRICING_BASIS_DISPLAY_LABELS: Record<PricingBasis, string> = {
@@ -61,22 +75,107 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+export interface ResolvedBookingDisplay {
+  cityName: string;
+  displayTourTitle: string;
+  displayVariantTitle: string;
+  displayExperienceTier: string;
+  displayExtras: Booking["selectedExtras"];
+  statusMeta: { label: string; tone: BadgeTone };
+  paymentStatusMeta: { label: string; tone: BadgeTone };
+  paymentModeLabel: string;
+  pricingBasisLabel: string;
+  formattedDate: string;
+  partySummary: string;
+  onRequestLabel: string;
+}
+
+export function resolveBookingDisplayData(
+  booking: Booking,
+  locale: ActiveLocale,
+  localizedTour?: Tour,
+): ResolvedBookingDisplay {
+  const messages = getMessages(locale);
+  const depOption = localizedTour?.departureOptions.find(
+    (opt) => opt.citySlug === booking.departureCitySlug,
+  );
+  const matchedVariant =
+    depOption?.variants.find((variant) => variant.id === booking.variantId) ??
+    depOption?.variants.find(
+      (variant) => variant.tourType === booking.tourType,
+    );
+
+  const displayTourTitle =
+    localizedTour?.title ?? normalizeVipDisplayCopy(booking.tourTitle, locale);
+  const displayVariantTitle =
+    matchedVariant?.title ??
+    normalizeVipDisplayCopy(booking.variantTitle, locale);
+
+  const displayExperienceTier =
+    booking.locale === locale && booking.experienceTierLabel
+      ? normalizeVipDisplayCopy(booking.experienceTierLabel, locale)
+      : getExperienceTierLabel(booking.tourType, locale);
+
+  const displayExtras = booking.selectedExtras.map((extra) => {
+    const localizedExtra = localizedTour?.optionalExtras.find(
+      (item) => item.id === extra.extraId,
+    );
+    return {
+      ...extra,
+      title:
+        localizedExtra?.title ?? normalizeVipDisplayCopy(extra.title, locale),
+    };
+  });
+
+  const cityName =
+    getDepartureHubMeta(booking.departureCitySlug, locale)?.name ??
+    booking.departureCitySlug;
+
+  return {
+    cityName,
+    displayTourTitle,
+    displayVariantTitle,
+    displayExperienceTier,
+    displayExtras,
+    statusMeta: getBookingStatusMeta(booking.status, locale),
+    paymentStatusMeta: getPaymentStatusMeta(booking.payment.status, locale),
+    paymentModeLabel: getPaymentModeLabel(
+      booking.payment.mode,
+      locale,
+      booking.payment.depositPercentage,
+    ),
+    pricingBasisLabel: getPricingBasisLabel(
+      booking.pricingSummary.basis,
+      locale,
+    ),
+    formattedDate: formatDateLocalized(booking.date, locale),
+    partySummary: formatPartySummary(
+      booking.adults,
+      booking.children,
+      booking.infants,
+      locale,
+    ),
+    onRequestLabel: messages.availability.onRequest,
+  };
+}
+
 export function buildDownloadableVoucherHtml(
   booking: Booking,
   pickupLocation?: PickupLocation,
   durationLabel?: string,
+  options?: { locale?: ActiveLocale; localizedTour?: Tour },
 ): string {
-  const cityName =
-    getDepartureHubMeta(booking.departureCitySlug)?.name ??
-    booking.departureCitySlug;
-  const statusLabel = BOOKING_STATUS_META[booking.status].label;
-  const paymentStatusLabel = PAYMENT_STATUS_META[booking.payment.status].label;
-  const paymentModeLabel =
-    booking.payment.mode === "deposit"
-      ? `Deposit (${booking.payment.depositPercentage}%)`
-      : PAYMENT_MODE_LABELS[booking.payment.mode];
-  const pricingBasisLabel =
-    PRICING_BASIS_DISPLAY_LABELS[booking.pricingSummary.basis];
+  const displayLocale: ActiveLocale =
+    options?.locale ?? (booking.locale === "pl" ? "pl" : "en");
+  const messages = getMessages(displayLocale);
+  const v = messages.booking.voucher;
+  const brand = getBrandCopy(displayLocale);
+
+  const resolved = resolveBookingDisplayData(
+    booking,
+    displayLocale,
+    options?.localizedTour,
+  );
 
   const configuredContacts = [
     brandConfig.supportEmail,
@@ -88,52 +187,49 @@ export function buildDownloadableVoucherHtml(
 
   const supportFooterHtml =
     brandConfig.hasConfiguredContact && configuredContacts.length > 0
-      ? `<p><strong>Operator Contact:</strong> ${configuredContacts
+      ? `<p><strong>${escapeHtml(v.htmlOperatorContact)}:</strong> ${configuredContacts
           .map(escapeHtml)
           .join(" · ")}</p>`
-      : `<p><strong>Operator Contact:</strong> ${escapeHtml(
-          brandConfig.demoContactNotice,
+      : `<p><strong>${escapeHtml(v.htmlOperatorContact)}:</strong> ${escapeHtml(
+          brand.demoContactNotice,
         )}</p>`;
 
   const extrasRows =
-    booking.selectedExtras.length > 0
-      ? booking.selectedExtras
+    resolved.displayExtras.length > 0
+      ? resolved.displayExtras
           .map(
             (ex) => `
           <tr>
             <td>${escapeHtml(ex.title)} (${ex.quantity} × ${escapeHtml(
-              formatPrice(ex.unitPrice, booking.pricingSummary.currency),
+              formatPriceEur(ex.unitPrice, displayLocale),
             )})</td>
             <td class="mono right">${escapeHtml(
-              formatPrice(ex.lineTotal, booking.pricingSummary.currency),
+              formatPriceEur(ex.lineTotal, displayLocale),
             )}</td>
           </tr>`,
           )
           .join("")
-      : `<tr><td colspan="2" class="muted">No optional extras selected</td></tr>`;
+      : `<tr><td colspan="2" class="muted">${escapeHtml(v.optionalExtrasNone)}</td></tr>`;
 
   const amountDueDisplay = booking.pricingSummary.isOnRequest
-    ? "On request"
-    : formatPrice(booking.payment.amountDueNow, booking.payment.currency);
+    ? resolved.onRequestLabel
+    : formatPriceEur(booking.payment.amountDueNow, displayLocale);
   const amountRemainingDisplay = booking.pricingSummary.isOnRequest
-    ? "On request"
-    : formatPrice(booking.payment.amountRemaining, booking.payment.currency);
+    ? resolved.onRequestLabel
+    : formatPriceEur(booking.payment.amountRemaining, displayLocale);
   const totalDisplay = booking.pricingSummary.isOnRequest
-    ? "On request"
-    : formatPrice(booking.pricingSummary.total, booking.pricingSummary.currency);
+    ? resolved.onRequestLabel
+    : formatPriceEur(booking.pricingSummary.total, displayLocale);
   const baseDisplay = booking.pricingSummary.isOnRequest
-    ? "On request"
-    : formatPrice(
-        booking.pricingSummary.baseTotal,
-        booking.pricingSummary.currency,
-      );
+    ? resolved.onRequestLabel
+    : formatPriceEur(booking.pricingSummary.baseTotal, displayLocale);
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${displayLocale}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${escapeHtml(brandConfig.name)} Demo Voucher — ${escapeHtml(booking.reference)}</title>
+  <title>${escapeHtml(brandConfig.name)} ${escapeHtml(v.htmlTitlePrefix)} — ${escapeHtml(booking.reference)}</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -321,75 +417,76 @@ export function buildDownloadableVoucherHtml(
 <body>
   <div class="voucher">
     <div class="watermark">
-      DEMO VOUCHER · SAVED IN THIS BROWSER ONLY — NO PAYMENT CHARGED &amp; NO BOOKING SENT TO THE OPERATOR
+      ${escapeHtml(v.htmlWatermark)}
     </div>
 
     <div class="header">
       <div>
         <p class="brand">${escapeHtml(brandConfig.name)}</p>
-        <div class="subbrand">${escapeHtml(brandConfig.operatorRegion)} Excursions · ${escapeHtml(brandConfig.legalName)}</div>
+        <div class="subbrand">${escapeHtml(brand.operatorRegion)} ${escapeHtml(v.htmlSubbrandExcursions)} · ${escapeHtml(brandConfig.legalName)}</div>
       </div>
       <div class="ref-box">
-        <div class="ref-label">Booking Reference</div>
+        <div class="ref-label">${escapeHtml(v.referenceLabel)}</div>
         <div class="ref-code">${escapeHtml(booking.reference)}</div>
-        <div style="margin-top: 6px;"><span class="badge">${escapeHtml(statusLabel)}</span></div>
+        <div style="margin-top: 6px;"><span class="badge">${escapeHtml(resolved.statusMeta.label)}</span></div>
       </div>
     </div>
 
-    <h1>${escapeHtml(booking.tourTitle)}</h1>
-    <div class="muted" style="font-size: 13px;">${escapeHtml(booking.variantTitle)} · ${booking.tourType === "private" ? "Private Tier" : "Shared Group"}</div>
+    <h1>${escapeHtml(resolved.displayTourTitle)}</h1>
+    <div class="muted" style="font-size: 13px;">${escapeHtml(resolved.displayVariantTitle)} · ${escapeHtml(resolved.displayExperienceTier)}</div>
 
     <div class="grid">
       <div class="panel">
-        <h2>Departure & Pickup</h2>
-        <div class="row"><span class="muted">Date</span><span class="mono">${escapeHtml(formatDisplayDate(booking.date))}</span></div>
-        <div class="row"><span class="muted">Departure City</span><span>${escapeHtml(cityName)}</span></div>
-        <div class="row"><span class="muted">Schedule</span><span class="mono">${escapeHtml(booking.departureTime)} – ${escapeHtml(booking.returnTime)}${durationLabel ? ` (${escapeHtml(durationLabel)})` : ""}</span></div>
-        ${pickupLocation ? `<div class="row"><span class="muted">Pickup Zone</span><span>${escapeHtml(pickupLocation.name)} (${escapeHtml(pickupLocation.pickupWindow)})</span></div>` : ""}
-        <div class="row"><span class="muted">Hotel / Address</span><span>${escapeHtml(booking.pickupHotel)}</span></div>
+        <h2>${escapeHtml(v.schedulePickupTitle)}</h2>
+        <div class="row"><span class="muted">${escapeHtml(v.travelDate)}</span><span class="mono">${escapeHtml(resolved.formattedDate)}</span></div>
+        <div class="row"><span class="muted">${escapeHtml(v.departureCity)}</span><span>${escapeHtml(resolved.cityName)}</span></div>
+        <div class="row"><span class="muted">${escapeHtml(v.departureReturn)}</span><span class="mono">${escapeHtml(booking.departureTime)} – ${escapeHtml(booking.returnTime)}${durationLabel ? ` (${escapeHtml(durationLabel)})` : ""}</span></div>
+        ${pickupLocation ? `<div class="row"><span class="muted">${escapeHtml(v.pickupZone)}</span><span>${escapeHtml(pickupLocation.name)} (${escapeHtml(pickupLocation.pickupWindow)})</span></div>` : ""}
+        <div class="row"><span class="muted">${escapeHtml(v.hotelAddress)}</span><span>${escapeHtml(booking.pickupHotel)}</span></div>
       </div>
 
       <div class="panel">
-        <h2>Lead Traveller</h2>
-        <div class="row"><span class="muted">Name</span><span>${escapeHtml(booking.leadTraveller.firstName)} ${escapeHtml(booking.leadTraveller.lastName)}</span></div>
-        <div class="row"><span class="muted">Email</span><span>${escapeHtml(booking.leadTraveller.email)}</span></div>
-        <div class="row"><span class="muted">Phone</span><span class="mono">${escapeHtml(booking.leadTraveller.phone)}</span></div>
-        <div class="row"><span class="muted">Party Size</span><span>${booking.adults} Adults${booking.children > 0 ? `, ${booking.children} Children` : ""}${booking.infants > 0 ? `, ${booking.infants} Infants` : ""}</span></div>
-        ${booking.specialRequests ? `<div class="row"><span class="muted">Notes</span><span>${escapeHtml(booking.specialRequests)}</span></div>` : ""}
+        <h2>${escapeHtml(v.leadTravellerTitle)}</h2>
+        <div class="row"><span class="muted">${escapeHtml(v.leadGuest)}</span><span>${escapeHtml(booking.leadTraveller.firstName)} ${escapeHtml(booking.leadTraveller.lastName)}</span></div>
+        <div class="row"><span class="muted">${escapeHtml(v.email)}</span><span>${escapeHtml(booking.leadTraveller.email)}</span></div>
+        <div class="row"><span class="muted">${escapeHtml(v.phone)}</span><span class="mono">${escapeHtml(booking.leadTraveller.phone)}</span></div>
+        ${booking.leadTraveller.nationality ? `<div class="row"><span class="muted">${escapeHtml(v.nationality)}</span><span>${escapeHtml(booking.leadTraveller.nationality)}</span></div>` : ""}
+        <div class="row"><span class="muted">${escapeHtml(v.participants)}</span><span>${escapeHtml(resolved.partySummary)}</span></div>
+        ${booking.specialRequests ? `<div class="row"><span class="muted">${escapeHtml(v.specialRequests)}</span><span>${escapeHtml(booking.specialRequests)}</span></div>` : ""}
       </div>
     </div>
 
     <div class="panel">
-      <h2>Pricing & Payment Summary</h2>
+      <h2>${escapeHtml(v.paymentBreakdownTitle)}</h2>
       <table>
         <tr>
-          <td>Excursion Base (${escapeHtml(pricingBasisLabel)})</td>
+          <td>${escapeHtml(v.excursionBase)} (${escapeHtml(resolved.pricingBasisLabel)})</td>
           <td class="mono right">${escapeHtml(baseDisplay)}</td>
         </tr>
         ${extrasRows}
         <tr class="total-row">
-          <td>Total Reservation Value</td>
+          <td>${escapeHtml(v.totalValue)}</td>
           <td class="mono right">${escapeHtml(totalDisplay)}</td>
         </tr>
         <tr>
-          <td>Payment Mode · ${escapeHtml(paymentModeLabel)}</td>
-          <td class="right"><span class="badge">${escapeHtml(paymentStatusLabel)}</span></td>
+          <td>${escapeHtml(v.paymentMode)} · ${escapeHtml(resolved.paymentModeLabel)}</td>
+          <td class="right"><span class="badge">${escapeHtml(resolved.paymentStatusMeta.label)}</span></td>
         </tr>
         <tr>
-          <td>Simulated Amount (Not Charged)</td>
+          <td>${escapeHtml(v.simulatedAmount)}</td>
           <td class="mono right">${escapeHtml(amountDueDisplay)}</td>
         </tr>
         <tr>
-          <td>Balance Remaining</td>
+          <td>${escapeHtml(v.remainingBalance)}</td>
           <td class="mono right">${escapeHtml(amountRemainingDisplay)}</td>
         </tr>
-        ${booking.payment.transactionReference ? `<tr><td class="muted">Demo Transaction Ref</td><td class="mono right muted">${escapeHtml(booking.payment.transactionReference)}</td></tr>` : ""}
+        ${booking.payment.transactionReference ? `<tr><td class="muted">${escapeHtml(v.demoTxnId)} · ${escapeHtml(v.issuedOn)}: ${escapeHtml(formatDateLocalized(booking.createdAt.slice(0, 10), displayLocale))}</td><td class="mono right muted">${escapeHtml(booking.payment.transactionReference)}</td></tr>` : ""}
       </table>
     </div>
 
     <div class="footer">
       ${supportFooterHtml}
-      <p>${escapeHtml(brandConfig.demoDisclaimer)}</p>
+      <p>${escapeHtml(brand.demoDisclaimer)}</p>
     </div>
   </div>
 </body>

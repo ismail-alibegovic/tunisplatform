@@ -28,6 +28,7 @@ const MAJOR_ROUTES = [
   "/destinations/monastir",
   "/experiences",
   "/sahara",
+  "/vip",
   "/collections",
   "/collections/into-the-sahara",
   "/build-your-trip",
@@ -242,8 +243,9 @@ test.describe("Tunaya Mobile UX — End-to-End Mobile Journeys & Viewport Sweep"
     await page.goto("/");
 
     const routesToVisit = [
-      { linkName: /explore tours/i, expectedPath: /\/tours$/ },
+      { linkName: /explore/i, expectedPath: /\/tours$/ },
       { linkName: /sahara/i, expectedPath: /\/sahara$/ },
+      { linkName: /vip/i, expectedPath: /\/vip$/ },
       { linkName: /collections/i, expectedPath: /\/collections$/ },
       { linkName: /build your trip/i, expectedPath: /\/build-your-trip$/ },
       { linkName: /monastir/i, expectedPath: /\/destinations\/monastir$/ },

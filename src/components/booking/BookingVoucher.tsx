@@ -2,7 +2,6 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   AlertCircle,
   Calendar,
@@ -16,22 +15,23 @@ import {
   Users,
 } from "lucide-react";
 import {
-  BOOKING_STATUS_META,
-  PAYMENT_MODE_LABELS,
-  PAYMENT_STATUS_META,
-  PRICING_BASIS_DISPLAY_LABELS,
   buildDownloadableVoucherHtml,
+  resolveBookingDisplayData,
 } from "@/components/booking/bookingDisplay";
 import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { brandConfig } from "@/config/brand";
-import { getDepartureHubMeta } from "@/config/navigation";
-import { formatPrice } from "@/lib/currency";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { brandConfig, getBrandCopy } from "@/config/brand";
+import { useLocale } from "@/context/LocaleContext";
+import {
+  formatDateLocalized,
+  formatDurationLocalized,
+  formatPriceEur,
+} from "@/lib/i18n/formatting";
 import { bookingService } from "@/lib/services/bookingService";
-import { formatDisplayDate, formatDuration } from "@/lib/utils";
 import type { PickupLocation, Tour } from "@/types/domain";
 
 export interface BookingVoucherProps {
@@ -56,6 +56,9 @@ export function BookingVoucher({
   pickupLocations,
 }: BookingVoucherProps) {
   const isHydrated = useIsClientHydrated();
+  const { locale, messages } = useLocale();
+  const v = messages.booking.voucher;
+  const brand = getBrandCopy(locale);
 
   const booking = useMemo(() => {
     if (!isHydrated) return undefined;
@@ -80,11 +83,17 @@ export function BookingVoucher({
   }, [tour, booking]);
 
   const durationText = departureOption
-    ? formatDuration(
+    ? formatDurationLocalized(
         departureOption.schedule.durationHours,
         departureOption.schedule.durationDays,
+        locale,
       )
     : undefined;
+
+  const resolved = useMemo(() => {
+    if (!booking) return undefined;
+    return resolveBookingDisplayData(booking, locale, tour);
+  }, [booking, locale, tour]);
 
   const handlePrint = () => {
     window.print();
@@ -96,12 +105,13 @@ export function BookingVoucher({
       booking,
       pickupLocation,
       durationText,
+      { locale, localizedTour: tour },
     );
     const blob = new Blob([html], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `tunaya-voucher-${booking.reference}.html`;
+    link.download = `tunaya-voucher-${booking.reference}-${locale}.html`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -117,30 +127,27 @@ export function BookingVoucher({
     );
   }
 
-  if (!booking) {
+  if (!booking || !resolved) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <EmptyState
-          title={`Booking "${reference}" not found`}
-          description="We could not locate a demo reservation with that reference in this browser session. You can look up the pre-seeded demo bookings or manage your reservations below."
-          actionLabel="Manage & Lookup Bookings"
+          title={`${v.notFoundTitle} (${reference})`}
+          description={v.notFoundDesc}
+          actionLabel={v.manageLookupBtn}
           actionHref="/booking/manage"
           secondaryAction={
-            <Link
+            <LocaleLink
               href="/tours"
               className={buttonVariants({ variant: "outline", size: "md" })}
             >
-              Browse Excursions
-            </Link>
+              {v.browseToursBtn}
+            </LocaleLink>
           }
         />
       </div>
     );
   }
 
-  const hubMeta = getDepartureHubMeta(booking.departureCitySlug);
-  const statusMeta = BOOKING_STATUS_META[booking.status];
-  const paymentMeta = PAYMENT_STATUS_META[booking.payment.status];
   const coverImage =
     tour?.images.find((img) => img.isPrimary) ?? tour?.images[0] ?? null;
 
@@ -177,28 +184,28 @@ export function BookingVoucher({
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate">
                   {booking.status === "on-request"
-                    ? "Demo Quote Request Recorded"
+                    ? v.bannerOnRequest
                     : booking.status === "pending-confirmation"
-                      ? "Demo Reservation Pending Confirmation"
+                      ? v.bannerPending
                       : isCancelled
-                        ? "Demo Reservation Cancelled"
-                        : "Demo Reservation Confirmed"}
+                        ? v.bannerCancelled
+                        : v.bannerConfirmed}
                 </p>
-                <h1 className="mt-1 font-serif text-xl sm:text-3xl font-medium text-charcoal break-words">
-                  Reference:{" "}
+                <h1 className="mt-1 font-serif text-xl sm:text-3xl font-medium text-charcoal">
+                  {v.referenceLabel}:{" "}
                   <span
                     data-testid="booking-reference-code"
-                    className="font-mono text-terracotta-hover break-all"
+                    className="inline-block whitespace-nowrap font-mono text-terracotta-hover"
                   >
                     {booking.reference}
                   </span>
                 </h1>
                 <p className="mt-1.5 text-xs sm:text-sm text-charcoal/85 leading-relaxed">
                   {booking.status === "on-request"
-                    ? "Demo quote request saved in this browser — no payment was charged and no request or email was sent to the operator."
+                    ? v.descOnRequest
                     : isCancelled
-                      ? "Demo cancellation saved in this browser — no operator booking or email was affected."
-                      : "Demo reservation saved in this browser — no payment was charged and no booking or email was sent to the operator."}
+                      ? v.descCancelled
+                      : v.descConfirmed}
                 </p>
               </div>
             </div>
@@ -212,7 +219,7 @@ export function BookingVoucher({
                 className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
               >
                 <Printer className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                Print Voucher
+                {v.printBtn}
               </Button>
               <Button
                 variant="primary"
@@ -222,7 +229,7 @@ export function BookingVoucher({
                 className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
               >
                 <Download className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                Download Demo Voucher
+                {v.downloadBtn}
               </Button>
             </div>
           </div>
@@ -231,7 +238,7 @@ export function BookingVoucher({
 
       {/* Printable Demo Voucher */}
       <article
-        aria-label={`Excursion voucher ${booking.reference}`}
+        aria-label={`${v.htmlTitlePrefix} ${booking.reference}`}
         className="print-voucher rounded-[4px] border border-sand bg-ivory p-4 sm:p-8 space-y-6"
       >
         {/* Demo Watermark Banner */}
@@ -240,9 +247,9 @@ export function BookingVoucher({
           className="rounded-[3px] border border-mediterranean/35 bg-mediterranean/10 px-4 py-2.5 text-xs text-mediterranean flex flex-wrap items-center justify-between gap-2"
         >
           <span className="font-mono font-semibold uppercase tracking-[0.1em]">
-            Demo Voucher · Saved in This Browser Only
+            {v.demoBannerTitle}
           </span>
-          <span>No payment charged · Not sent to operator</span>
+          <span>{v.demoBannerSubtitle}</span>
         </div>
 
         {/* Voucher Top Header */}
@@ -266,21 +273,25 @@ export function BookingVoucher({
                   ) : null}
                 </>
               ) : (
-                " · Preview mode — operator contact details pending confirmation"
+                ` · ${v.previewNotice}`
               )}
             </p>
           </div>
 
           <div className="sm:text-right space-y-1.5">
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate">
-              Demo Voucher Reference
+              {v.voucherRefLabel}
             </p>
             <p className="font-mono text-xl font-semibold text-charcoal">
               {booking.reference}
             </p>
             <div className="flex flex-wrap sm:justify-end gap-2">
-              <Badge tone={statusMeta.tone}>{statusMeta.label}</Badge>
-              <Badge tone={paymentMeta.tone}>{paymentMeta.label}</Badge>
+              <Badge tone={resolved.statusMeta.tone}>
+                {resolved.statusMeta.label}
+              </Badge>
+              <Badge tone={resolved.paymentStatusMeta.tone}>
+                {resolved.paymentStatusMeta.label}
+              </Badge>
             </div>
           </div>
         </div>
@@ -298,30 +309,35 @@ export function BookingVoucher({
               />
             </div>
           )}
-          <div className={coverImage ? "sm:col-span-8 space-y-2" : "sm:col-span-12 space-y-2"}>
+          <div
+            className={
+              coverImage ? "sm:col-span-8 space-y-2" : "sm:col-span-12 space-y-2"
+            }
+          >
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="ivory">
-                {booking.tourType === "private"
-                  ? "Private Excursion"
-                  : "Shared Group"}
+              <Badge
+                tone={booking.tourType === "private" ? "olive" : "ivory"}
+                data-testid="voucher-experience-tier"
+              >
+                {resolved.displayExperienceTier}
               </Badge>
               {booking.isDemoSeed && (
-                <Badge tone="sand">Pre-Seeded Demo Sample</Badge>
+                <Badge tone="sand">{messages.booking.manage.demoSeedBadge}</Badge>
               )}
             </div>
             <h2 className="font-serif text-xl sm:text-2xl font-medium text-charcoal">
-              {booking.tourTitle}
+              {resolved.displayTourTitle}
             </h2>
-            <p className="text-sm text-slate">{booking.variantTitle}</p>
+            <p className="text-sm text-slate">{resolved.displayVariantTitle}</p>
             {tour && (
               <div className="no-print pt-1">
-                <Link
+                <LocaleLink
                   href={`/tours/${tour.slug}`}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-mediterranean hover:text-terracotta"
                 >
-                  View full excursion itinerary
+                  {v.viewItinerary}
                   <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
-                </Link>
+                </LocaleLink>
               </div>
             )}
           </div>
@@ -333,22 +349,28 @@ export function BookingVoucher({
           <div className="rounded-[3px] border border-sand bg-linen/40 p-4 sm:p-5 space-y-3">
             <h3 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
               <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
-              Schedule & Pickup Details
+              {v.schedulePickupTitle}
             </h3>
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between gap-3">
                 <dt className="text-slate inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-                  Travel Date
+                  <Calendar
+                    className="h-3.5 w-3.5 text-terracotta"
+                    strokeWidth={1.75}
+                  />
+                  {v.travelDate}
                 </dt>
                 <dd className="font-mono font-medium text-charcoal text-right">
-                  {formatDisplayDate(booking.date)}
+                  {resolved.formattedDate}
                 </dd>
               </div>
               <div className="flex justify-between gap-3">
                 <dt className="text-slate inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-                  Departure / Return
+                  <Clock
+                    className="h-3.5 w-3.5 text-terracotta"
+                    strokeWidth={1.75}
+                  />
+                  {v.departureReturn}
                 </dt>
                 <dd className="font-mono text-charcoal text-right">
                   {booking.departureTime} – {booking.returnTime}
@@ -356,14 +378,14 @@ export function BookingVoucher({
                 </dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-slate">Departure City</dt>
+                <dt className="text-slate">{v.departureCity}</dt>
                 <dd className="font-medium text-charcoal text-right">
-                  {hubMeta?.name ?? booking.departureCitySlug}
+                  {resolved.cityName}
                 </dd>
               </div>
               {pickupLocation && (
                 <div className="flex justify-between gap-3">
-                  <dt className="text-slate">Pickup Zone</dt>
+                  <dt className="text-slate">{v.pickupZone}</dt>
                   <dd className="text-charcoal text-right">
                     {pickupLocation.name} (
                     <span className="font-mono">
@@ -374,7 +396,7 @@ export function BookingVoucher({
                 </div>
               )}
               <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
-                <dt className="text-slate shrink-0">Hotel / Address</dt>
+                <dt className="text-slate shrink-0">{v.hotelAddress}</dt>
                 <dd className="font-medium text-charcoal text-right min-w-0 break-words">
                   {booking.pickupHotel}
                 </dd>
@@ -386,55 +408,45 @@ export function BookingVoucher({
           <div className="rounded-[3px] border border-sand bg-linen/40 p-4 sm:p-5 space-y-3">
             <h3 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
               <Users className="h-3.5 w-3.5" strokeWidth={1.75} />
-              Lead Traveller & Party
+              {v.leadTravellerTitle}
             </h3>
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between gap-3">
-                <dt className="text-slate">Lead Guest</dt>
+                <dt className="text-slate">{v.leadGuest}</dt>
                 <dd className="font-medium text-charcoal text-right">
                   {booking.leadTraveller.firstName}{" "}
                   {booking.leadTraveller.lastName}
                 </dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-slate">Email</dt>
+                <dt className="text-slate">{v.email}</dt>
                 <dd className="text-charcoal text-right break-all">
                   {booking.leadTraveller.email}
                 </dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-slate">Phone</dt>
+                <dt className="text-slate">{v.phone}</dt>
                 <dd className="font-mono text-charcoal text-right">
                   {booking.leadTraveller.phone}
                 </dd>
               </div>
               {booking.leadTraveller.nationality && (
                 <div className="flex justify-between gap-3">
-                  <dt className="text-slate">Nationality</dt>
+                  <dt className="text-slate">{v.nationality}</dt>
                   <dd className="text-charcoal text-right">
                     {booking.leadTraveller.nationality}
                   </dd>
                 </div>
               )}
               <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
-                <dt className="text-slate">Participants</dt>
+                <dt className="text-slate">{v.participants}</dt>
                 <dd className="font-medium text-charcoal text-right">
-                  {booking.adults} Adult{booking.adults > 1 ? "s" : ""}
-                  {booking.children > 0
-                    ? `, ${booking.children} Child${
-                        booking.children > 1 ? "ren" : ""
-                      }`
-                    : ""}
-                  {booking.infants > 0
-                    ? `, ${booking.infants} Infant${
-                        booking.infants > 1 ? "s" : ""
-                      }`
-                    : ""}
+                  {resolved.partySummary}
                 </dd>
               </div>
               {booking.specialRequests && (
                 <div className="border-t border-sand/70 pt-2">
-                  <dt className="text-xs text-slate">Special Requests</dt>
+                  <dt className="text-xs text-slate">{v.specialRequests}</dt>
                   <dd className="mt-0.5 text-xs text-charcoal">
                     {booking.specialRequests}
                   </dd>
@@ -447,98 +459,75 @@ export function BookingVoucher({
         {/* Extras & Payment Breakdown */}
         <div className="rounded-[3px] border border-sand bg-linen/40 p-4 sm:p-5 space-y-4">
           <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-            Payment & Extras Breakdown
+            {v.paymentBreakdownTitle}
           </h3>
 
           <div className="space-y-2 text-sm">
             <div className="flex justify-between gap-3">
               <span className="text-slate">
-                Excursion Base (
-                {PRICING_BASIS_DISPLAY_LABELS[booking.pricingSummary.basis]})
+                {v.excursionBase} ({resolved.pricingBasisLabel})
               </span>
               <span className="font-mono text-charcoal">
                 {booking.pricingSummary.isOnRequest
-                  ? "On request"
-                  : formatPrice(
-                      booking.pricingSummary.baseTotal,
-                      booking.pricingSummary.currency,
-                    )}
+                  ? resolved.onRequestLabel
+                  : formatPriceEur(booking.pricingSummary.baseTotal, locale)}
               </span>
             </div>
 
-            {booking.selectedExtras.map((extra) => (
+            {resolved.displayExtras.map((extra) => (
               <div
                 key={extra.extraId}
                 className="flex justify-between gap-3 text-xs"
               >
                 <span className="text-slate">
                   {extra.title} ({extra.quantity} ×{" "}
-                  {formatPrice(
-                    extra.unitPrice,
-                    booking.pricingSummary.currency,
-                  )}
-                  )
+                  {formatPriceEur(extra.unitPrice, locale)})
                 </span>
                 <span className="font-mono text-charcoal">
-                  {formatPrice(
-                    extra.lineTotal,
-                    booking.pricingSummary.currency,
-                  )}
+                  {formatPriceEur(extra.lineTotal, locale)}
                 </span>
               </div>
             ))}
 
             <div className="flex justify-between gap-3 border-t border-sand pt-2.5 font-semibold">
-              <span className="text-charcoal">Total Reservation Value</span>
+              <span className="text-charcoal">{v.totalValue}</span>
               <span className="font-mono text-base text-charcoal">
                 {booking.pricingSummary.isOnRequest
-                  ? "On request"
-                  : formatPrice(
-                      booking.pricingSummary.total,
-                      booking.pricingSummary.currency,
-                    )}
+                  ? resolved.onRequestLabel
+                  : formatPriceEur(booking.pricingSummary.total, locale)}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-sand/60 gap-3 rounded-[3px] border border-sand bg-ivory p-3.5 text-xs">
               <div className="pt-0">
-                <span className="block text-slate">Payment Mode</span>
+                <span className="block text-slate">{v.paymentMode}</span>
                 <span className="font-semibold text-charcoal">
-                  {booking.payment.mode === "deposit"
-                    ? `Deposit (${booking.payment.depositPercentage}%)`
-                    : PAYMENT_MODE_LABELS[booking.payment.mode]}
+                  {resolved.paymentModeLabel}
                 </span>
               </div>
               <div className="pt-2.5 sm:pt-0">
-                <span className="block text-slate">
-                  Simulated Amount (Not Charged)
-                </span>
+                <span className="block text-slate">{v.simulatedAmount}</span>
                 <span className="font-mono font-semibold text-olive">
                   {booking.pricingSummary.isOnRequest
-                    ? "On request"
-                    : formatPrice(
-                        booking.payment.amountDueNow,
-                        booking.payment.currency,
-                      )}
+                    ? resolved.onRequestLabel
+                    : formatPriceEur(booking.payment.amountDueNow, locale)}
                 </span>
               </div>
               <div className="pt-2.5 sm:pt-0">
-                <span className="block text-slate">Remaining Balance</span>
+                <span className="block text-slate">{v.remainingBalance}</span>
                 <span className="font-mono font-semibold text-charcoal">
                   {booking.pricingSummary.isOnRequest
-                    ? "On request"
-                    : formatPrice(
-                        booking.payment.amountRemaining,
-                        booking.payment.currency,
-                      )}
+                    ? resolved.onRequestLabel
+                    : formatPriceEur(booking.payment.amountRemaining, locale)}
                 </span>
               </div>
             </div>
 
             {booking.payment.transactionReference && (
               <p className="font-mono text-[11px] text-slate">
-                Demo Transaction ID: {booking.payment.transactionReference} ·
-                Issued: {booking.createdAt.slice(0, 10)}
+                {v.demoTxnId}: {booking.payment.transactionReference} ·{" "}
+                {v.issuedOn}:{" "}
+                {formatDateLocalized(booking.createdAt.slice(0, 10), locale)}
               </p>
             )}
           </div>
@@ -554,43 +543,44 @@ export function BookingVoucher({
               />
               <span>
                 <strong className="text-charcoal">
-                  Illustrative cancellation policy:
+                  {v.cancellationPolicyLabel}
                 </strong>{" "}
                 {tour.cancellationPolicy}
               </span>
             </p>
           )}
-          <p>{brandConfig.demoDisclaimer}</p>
+          <p>{brand.demoContactNotice}</p>
+          <p>{brand.demoDisclaimer}</p>
         </div>
       </article>
 
       {/* Bottom Action Links (hidden in print) */}
       <div className="no-print flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-5">
-        <p className="text-xs sm:text-sm text-slate">
-          Need to review, reschedule, or cancel this demo reservation?
-        </p>
+        <p className="text-xs sm:text-sm text-slate">{v.needChangesText}</p>
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
-          <Link
+          <LocaleLink
             href={`/booking/manage?ref=${encodeURIComponent(booking.reference)}`}
             data-testid="manage-booking-link"
             className={buttonVariants({
               variant: "mediterranean",
               size: "md",
-              className: "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
+              className:
+                "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
             })}
           >
-            Manage Booking ({booking.reference})
-          </Link>
-          <Link
+            {v.manageBtn} ({booking.reference})
+          </LocaleLink>
+          <LocaleLink
             href="/tours"
             className={buttonVariants({
               variant: "outline",
               size: "md",
-              className: "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
+              className:
+                "min-h-[44px] w-full sm:w-auto whitespace-normal text-center",
             })}
           >
-            Explore More Excursions
-          </Link>
+            {v.exploreMoreBtn}
+          </LocaleLink>
         </div>
       </div>
     </div>

@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type FieldErrors } from "react-hook-form";
@@ -23,9 +22,9 @@ import {
   Users,
 } from "lucide-react";
 import {
-  CheckoutCustomerSchema,
   clearCheckoutCustomer,
   clearCheckoutProgress,
+  createCheckoutCustomerSchema,
   getSavedCheckoutCustomer,
   getSavedCheckoutCustomerDraft,
   getSavedCheckoutProgress,
@@ -40,18 +39,31 @@ import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { LocaleLink } from "@/components/ui/LocaleLink";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
-import { brandConfig } from "@/config/brand";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   getNextAvailableDates,
   isDateAvailableForTour,
 } from "@/lib/availability";
-import { formatPrice } from "@/lib/currency";
+import {
+  formatDateLocalized,
+  formatDurationLocalized,
+  formatPartySummary,
+  formatPriceEur,
+  localizeAvailabilityResult,
+} from "@/lib/i18n/formatting";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { bookingService } from "@/lib/services/bookingService";
-import { cn, formatDisplayDate, formatDuration } from "@/lib/utils";
+import {
+  getExperienceTierLabel,
+  getOptionTierBadgeLabel,
+  getPaymentModeLabel,
+  getPricingBasisLabel,
+} from "@/lib/terminology";
+import { cn } from "@/lib/utils";
 import type {
   CheckoutDraft,
   DepartureCity,
@@ -73,44 +85,6 @@ interface QuickDemoPreset {
   label: string;
   note: string;
 }
-
-const QUICK_DEMO_PRESETS: QuickDemoPreset[] = [
-  {
-    tourSlug: "el-jem-kairouan-monastir-heritage",
-    citySlug: "monastir",
-    variantPreference: "group",
-    label: "Sahel Heritage · Shared",
-    note: "Monastir departure · Per-person pricing · 30% deposit eligible",
-  },
-  {
-    tourSlug: "two-day-sahara-express",
-    citySlug: "monastir",
-    variantPreference: "group",
-    label: "2-Day Sahara Express",
-    note: "Monastir departure · Overnight desert camp · Optional extras",
-  },
-  {
-    tourSlug: "tunis-medina-carthage-sidi-bou-said",
-    citySlug: "hammamet",
-    variantPreference: "private",
-    label: "Tunis & Carthage · Private",
-    note: "Hammamet departure · Per-vehicle flat rate",
-  },
-  {
-    tourSlug: "two-day-private-desert-camp-starlight",
-    citySlug: "monastir",
-    variantPreference: "private",
-    label: "Private Desert Camp · On Request",
-    note: "Tailored confirmation request · Zero card charge",
-  },
-];
-
-const PRICING_BASIS_LABELS = {
-  "per-person": "per person",
-  "per-vehicle": "per vehicle (flat rate)",
-  "per-group": "per private group",
-  "on-request": "on request",
-} as const;
 
 const CUSTOMER_FIELD_ORDER: (keyof CheckoutCustomerInfo)[] = [
   "firstName",
@@ -142,9 +116,82 @@ export function CheckoutFlow({
   departureCities,
   pickupLocations,
 }: CheckoutFlowProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const mc = messages.checkout;
   const router = useRouter();
-  const { checkoutDraft, setCheckoutDraft, setPreferredDepartureCity, isHydrated } =
-    useTravelPreferences();
+  const {
+    checkoutDraft,
+    setCheckoutDraft,
+    setPreferredDepartureCity,
+    isHydrated,
+  } = useTravelPreferences();
+
+  const quickDemoPresets: QuickDemoPreset[] = useMemo(
+    () =>
+      isPl
+        ? [
+            {
+              tourSlug: "el-jem-kairouan-monastir-heritage",
+              citySlug: "monastir",
+              variantPreference: "group",
+              label: "Dziedzictwo Sahelu · Standard",
+              note: "Wyjazd z Monastiru · Cena za osobę · Zaliczka 30%",
+            },
+            {
+              tourSlug: "two-day-sahara-express",
+              citySlug: "monastir",
+              variantPreference: "group",
+              label: "2-dniowy Sahara Express",
+              note: "Wyjazd z Monastiru · Nocleg na pustyni · Dodatki opcjonalne",
+            },
+            {
+              tourSlug: "tunis-medina-carthage-sidi-bou-said",
+              citySlug: "hammamet",
+              variantPreference: "private",
+              label: "Tunis i Kartagina · Opcja VIP",
+              note: "Wyjazd z Hammametu · Stała stawka za pojazd",
+            },
+            {
+              tourSlug: "two-day-private-desert-camp-starlight",
+              citySlug: "monastir",
+              variantPreference: "private",
+              label: "Obóz VIP na pustyni · Na zapytanie",
+              note: "Zapytanie o wycenę indywidualną · Bez opłat",
+            },
+          ]
+        : [
+            {
+              tourSlug: "el-jem-kairouan-monastir-heritage",
+              citySlug: "monastir",
+              variantPreference: "group",
+              label: "Sahel Heritage · Standard",
+              note: "Monastir departure · Per-person pricing · 30% deposit eligible",
+            },
+            {
+              tourSlug: "two-day-sahara-express",
+              citySlug: "monastir",
+              variantPreference: "group",
+              label: "2-Day Sahara Express",
+              note: "Monastir departure · Overnight desert camp · Optional extras",
+            },
+            {
+              tourSlug: "tunis-medina-carthage-sidi-bou-said",
+              citySlug: "hammamet",
+              variantPreference: "private",
+              label: "Tunis & Carthage · VIP Option",
+              note: "Hammamet departure · Per-vehicle flat rate",
+            },
+            {
+              tourSlug: "two-day-private-desert-camp-starlight",
+              citySlug: "monastir",
+              variantPreference: "private",
+              label: "VIP Desert Camp · On Request",
+              note: "Tailored confirmation request · Zero card charge",
+            },
+          ],
+    [isPl],
+  );
 
   const [stepOverride, setStepOverride] = useState<1 | 2 | 3 | null>(null);
   const [maxReachableOverride, setMaxReachableOverride] = useState<
@@ -162,6 +209,11 @@ export function CheckoutFlow({
   const customerFormRef = useRef<HTMLFormElement | null>(null);
   const termsCheckboxRef = useRef<HTMLInputElement | null>(null);
   const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
+
+  const customerSchema = useMemo(
+    () => createCheckoutCustomerSchema(locale),
+    [locale],
+  );
 
   const savedCustomer = useMemo(() => {
     if (savedCustomerOverride) return savedCustomerOverride;
@@ -231,14 +283,18 @@ export function CheckoutFlow({
 
   const dateValidation = useMemo(() => {
     if (!resolved || !checkoutDraft) {
-      return { available: false, reason: "Select a valid excursion date." };
+      return {
+        available: false,
+        reason: mc.validation.dateRequired,
+      };
     }
-    return isDateAvailableForTour(
+    const raw = isDateAvailableForTour(
       resolved.tour,
       checkoutDraft.date,
       resolved.departureOption.citySlug,
     );
-  }, [resolved, checkoutDraft]);
+    return localizeAvailabilityResult(raw, locale, checkoutDraft.date);
+  }, [resolved, checkoutDraft, locale, mc.validation.dateRequired]);
 
   const nextAvailableDates = useMemo(() => {
     if (!resolved) return [];
@@ -266,8 +322,9 @@ export function CheckoutFlow({
       childAges: checkoutDraft.childAges,
       selectedExtras,
       paymentMode: checkoutDraft.paymentMode,
+      locale,
     });
-  }, [resolved, checkoutDraft, selectedExtras]);
+  }, [resolved, checkoutDraft, selectedExtras, locale]);
 
   const {
     register,
@@ -277,7 +334,7 @@ export function CheckoutFlow({
     getValues: getCustomerFormValues,
     formState: { errors: customerErrors },
   } = useForm<CheckoutCustomerInfo>({
-    resolver: zodResolver(CheckoutCustomerSchema),
+    resolver: zodResolver(customerSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -291,7 +348,6 @@ export function CheckoutFlow({
     },
   });
 
-  // Restore saved customer draft fields into react-hook-form once hydrated
   useEffect(() => {
     if (!isHydrated || !checkoutDraft) return;
     if (restoredForSlugRef.current === checkoutDraft.tourSlug) return;
@@ -317,7 +373,6 @@ export function CheckoutFlow({
     }
   }, [isHydrated, checkoutDraft, resetCustomerForm]);
 
-  // Persist step progress across refreshes and back navigation
   useEffect(() => {
     if (!isHydrated || !checkoutDraft) return;
     saveCheckoutProgress({
@@ -342,6 +397,7 @@ export function CheckoutFlow({
     setCheckoutDraft({
       ...checkoutDraft,
       ...patch,
+      locale,
       updatedAt: new Date().toISOString(),
     });
   };
@@ -389,6 +445,8 @@ export function CheckoutFlow({
             ? "deposit"
             : "full",
       specialRequests: "",
+      locale,
+      experienceTierLabel: getExperienceTierLabel(variant.tourType, locale),
       updatedAt: new Date().toISOString(),
     };
 
@@ -431,6 +489,10 @@ export function CheckoutFlow({
     updateDraft({
       departureCitySlug: citySlug,
       variantId: matchingVariant.id,
+      experienceTierLabel: getExperienceTierLabel(
+        matchingVariant.tourType,
+        locale,
+      ),
       pickupLocationId: nextPickups[0]?.id,
       date: nextValidDate,
       paymentMode:
@@ -449,6 +511,7 @@ export function CheckoutFlow({
 
     updateDraft({
       variantId,
+      experienceTierLabel: getExperienceTierLabel(nextVariant.tourType, locale),
       paymentMode:
         nextVariant.priceRule.basis === "on-request"
           ? "pay-later"
@@ -535,21 +598,37 @@ export function CheckoutFlow({
   };
 
   const handleAutofillDemoCustomer = () => {
-    const sample: CheckoutCustomerInfo = {
-      firstName: "Claire",
-      lastName: "Bennett",
-      email: "claire.bennett@example.test",
-      phone: "+44 7700 900112",
-      whatsapp: "+44 7700 900112",
-      nationality: "United Kingdom",
-      pickupHotel:
-        checkoutDraft?.pickupHotel.trim() ||
-        "Iberostar Selection Kuriat Palace, Skanes",
-      leadTravellerNotes: "No mobility restrictions.",
-      specialRequests:
-        checkoutDraft?.specialRequests.trim() ||
-        "Prefer English-speaking guide.",
-    };
+    const sample: CheckoutCustomerInfo = isPl
+      ? {
+          firstName: "Marek",
+          lastName: "Kowalski",
+          email: "marek.kowalski@example.test",
+          phone: "+48 500 120 340",
+          whatsapp: "+48 500 120 340",
+          nationality: "Polska",
+          pickupHotel:
+            checkoutDraft?.pickupHotel.trim() ||
+            "Iberostar Selection Kuriat Palace, Skanes",
+          leadTravellerNotes: "Brak ograniczeń ruchowych.",
+          specialRequests:
+            checkoutDraft?.specialRequests.trim() ||
+            "Preferowany przewodnik mówiący po polsku lub angielsku.",
+        }
+      : {
+          firstName: "Claire",
+          lastName: "Bennett",
+          email: "claire.bennett@example.test",
+          phone: "+44 7700 900112",
+          whatsapp: "+44 7700 900112",
+          nationality: "United Kingdom",
+          pickupHotel:
+            checkoutDraft?.pickupHotel.trim() ||
+            "Iberostar Selection Kuriat Palace, Skanes",
+          leadTravellerNotes: "No mobility restrictions.",
+          specialRequests:
+            checkoutDraft?.specialRequests.trim() ||
+            "Prefer English-speaking guide.",
+        };
     resetCustomerForm(sample);
     saveCheckoutCustomerDraft(sample);
   };
@@ -593,7 +672,9 @@ export function CheckoutFlow({
 
     if (!termsAccepted) {
       setTermsError(
-        "Please confirm that you have reviewed the booking summary and demo terms before continuing.",
+        isPl
+          ? "Potwierdź zapoznanie się z podsumowaniem rezerwacji i warunkami trybu podglądu przed przejściem dalej."
+          : "Please confirm that you have reviewed the booking summary and demo terms before continuing.",
       );
       if (termsCheckboxRef.current) {
         termsCheckboxRef.current.scrollIntoView({
@@ -649,23 +730,30 @@ export function CheckoutFlow({
           ],
           paymentMode: "pay-later",
           specialRequests: customer.specialRequests || undefined,
+          locale,
+          experienceTierLabel: getExperienceTierLabel(
+            resolved.variant.tourType,
+            locale,
+          ),
         });
 
         setCheckoutDraft(null);
         clearCheckoutCustomer();
-        router.push(`/booking/confirmation/${booking.reference}`);
+        router.push(`/${locale}/booking/confirmation/${booking.reference}`);
       } catch (err) {
         setSubmitError(
           err instanceof Error
             ? err.message
-            : "Unable to create your confirmation request.",
+            : isPl
+              ? "Nie udało się zapisać zapytania o potwierdzenie."
+              : "Unable to create your confirmation request.",
         );
         setIsSubmitting(false);
       }
       return;
     }
 
-    router.push("/checkout/payment");
+    router.push(`/${locale}/checkout/payment`);
   };
 
   if (!isHydrated) {
@@ -684,17 +772,17 @@ export function CheckoutFlow({
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
         <EmptyState
-          title="No excursion selected for checkout yet"
-          description="Choose a shared or private excursion from the catalogue first, or load one of the quick demo reservations below to explore the full checkout and voucher flow."
-          actionLabel="Browse Excursions"
-          actionHref="/tours"
+          title={mc.noDraftTitle}
+          description={mc.noDraftBody}
+          actionLabel={mc.browseToursBtn}
+          actionHref={`/${locale}/tours`}
           secondaryAction={
-            <Link
+            <LocaleLink
               href="/booking/manage"
               className={buttonVariants({ variant: "outline", size: "md" })}
             >
-              Lookup Existing Booking
-            </Link>
+              {messages.booking.manage.lookupBtn}
+            </LocaleLink>
           }
         />
 
@@ -704,22 +792,25 @@ export function CheckoutFlow({
         >
           <div className="border-b border-sand pb-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-              Preview Helper
+              {isPl ? "Pomocnik podglądu" : "Preview Helper"}
             </p>
             <h2
               id="quick-demo-drafts-heading"
               className="mt-1 font-serif text-2xl font-medium text-charcoal"
             >
-              Start Checkout with a Sample Excursion
+              {isPl
+                ? "Rozpocznij rezerwację od przykładowej wycieczki"
+                : "Start Checkout with a Sample Excursion"}
             </h2>
             <p className="mt-1 text-sm text-slate">
-              Select any preset to populate your booking draft with the next
-              valid departure date and inspect illustrative pricing rules.
+              {isPl
+                ? "Wybierz dowolny przykład, aby wypełnić szkic rezerwacji najbliższym dostępnym terminem i przetestować kalkulację cen."
+                : "Select any preset to populate your booking draft with the next valid departure date and inspect illustrative pricing rules."}
             </p>
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {QUICK_DEMO_PRESETS.map((preset) => (
+            {quickDemoPresets.map((preset) => (
               <button
                 key={`${preset.tourSlug}-${preset.variantPreference}`}
                 type="button"
@@ -740,7 +831,7 @@ export function CheckoutFlow({
                   </p>
                 </div>
                 <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-mediterranean">
-                  Load into Checkout
+                  {isPl ? "Wczytaj do rezerwacji" : "Load into Checkout"}
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </span>
               </button>
@@ -755,9 +846,9 @@ export function CheckoutFlow({
   const coverImage =
     tour.images.find((img) => img.isPrimary) ?? tour.images[0] ?? null;
   const hubMeta =
-    getDepartureHubMeta(departureOption.citySlug) ??
+    getDepartureHubMeta(departureOption.citySlug, locale) ??
     departureCities.find((c) => c.slug === departureOption.citySlug);
-  const categoryMeta = getCategoryMeta(tour.category);
+  const categoryMeta = getCategoryMeta(tour.category, locale);
   const depositEligible =
     !pricing.isOnRequest &&
     variant.priceRule.depositPercentage > 0 &&
@@ -769,11 +860,13 @@ export function CheckoutFlow({
     pricing.belowMinimumParticipants;
 
   const totalDisplayLabel = pricing.isOnRequest
-    ? "On request"
-    : formatPrice(pricing.total, pricing.currency);
+    ? messages.terminology.priceOnRequest
+    : formatPriceEur(pricing.total, locale);
   const dueNowDisplayLabel = pricing.isOnRequest
-    ? "On request"
-    : formatPrice(pricing.deposit.amountDueNow, pricing.currency);
+    ? messages.terminology.priceOnRequest
+    : formatPriceEur(pricing.deposit.amountDueNow, locale);
+
+  const experienceTierLabel = getExperienceTierLabel(variant.tourType, locale);
 
   const renderPriceBreakdown = (withTestIds: boolean) => (
     <>
@@ -783,14 +876,17 @@ export function CheckoutFlow({
             <span className="block font-medium text-charcoal">
               {variant.title}
             </span>
+            <span className="block text-[11px] font-mono uppercase tracking-[0.06em] text-mediterranean">
+              {experienceTierLabel}
+            </span>
             <span className="text-xs text-slate">
-              {PRICING_BASIS_LABELS[pricing.basis]} · {pricing.adults} adult
-              {pricing.adults > 1 ? "s" : ""}
-              {pricing.children > 0
-                ? `, ${pricing.children} child${
-                    pricing.children > 1 ? "ren" : ""
-                  }`
-                : ""}
+              {getPricingBasisLabel(pricing.basis, locale)} ·{" "}
+              {formatPartySummary(
+                pricing.adults,
+                pricing.children,
+                pricing.infants,
+                locale,
+              )}
             </span>
           </dt>
           <dd
@@ -798,24 +894,30 @@ export function CheckoutFlow({
             className="font-mono font-semibold text-charcoal shrink-0"
           >
             {pricing.isOnRequest
-              ? "On request"
-              : formatPrice(pricing.baseTotal, pricing.currency)}
+              ? messages.tourCard.onRequest
+              : formatPriceEur(pricing.baseTotal, locale)}
           </dd>
         </div>
 
         {pricing.freeChildren > 0 && (
           <div className="flex items-center justify-between gap-2 text-xs text-olive">
             <dt>
-              Free child allowance (under {variant.priceRule.freeUnderAge} yrs)
+              {isPl
+                ? `Bezpłatny udział dzieci (poniżej ${variant.priceRule.freeUnderAge} lat)`
+                : `Free child allowance (under ${variant.priceRule.freeUnderAge} yrs)`}
             </dt>
-            <dd className="font-mono shrink-0">{pricing.freeChildren} free</dd>
+            <dd className="font-mono shrink-0">
+              {isPl
+                ? `${pricing.freeChildren} gratis`
+                : `${pricing.freeChildren} free`}
+            </dd>
           </div>
         )}
 
         {pricing.extrasBreakdown.length > 0 && (
           <div className="border-t border-sand/70 pt-2.5 space-y-2">
             <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate">
-              Optional Extras
+              {messages.tourDetail.optionalExtrasTitle}
             </dt>
             {pricing.extrasBreakdown.map((extra) => (
               <div
@@ -825,12 +927,11 @@ export function CheckoutFlow({
                 <span className="text-charcoal min-w-0">
                   {extra.title}{" "}
                   <span className="text-slate">
-                    ({extra.quantity} ×{" "}
-                    {formatPrice(extra.unitPrice, pricing.currency)})
+                    ({extra.quantity} × {formatPriceEur(extra.unitPrice, locale)})
                   </span>
                 </span>
                 <span className="font-mono font-medium text-charcoal shrink-0">
-                  {formatPrice(extra.lineTotal, pricing.currency)}
+                  {formatPriceEur(extra.lineTotal, locale)}
                 </span>
               </div>
             ))}
@@ -839,7 +940,7 @@ export function CheckoutFlow({
 
         <div className="border-t border-sand pt-3 flex items-baseline justify-between gap-3">
           <dt className="font-serif text-lg font-medium text-charcoal">
-            Total Estimate
+            {messages.tourDetail.bookingPanel.totalLabel}
           </dt>
           <dd
             data-testid={withTestIds ? "checkout-total-price" : undefined}
@@ -852,17 +953,21 @@ export function CheckoutFlow({
         {!pricing.isOnRequest && (
           <div className="rounded-[3px] border border-sand bg-ivory p-3 space-y-1.5 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate">Selected mode</span>
-              <span className="font-semibold text-charcoal capitalize text-right">
-                {pricing.deposit.mode === "full"
-                  ? "Full Payment (100%)"
-                  : pricing.deposit.mode === "deposit"
-                    ? `Deposit (${pricing.deposit.depositPercentage}%)`
-                    : "Pay Later / Request"}
+              <span className="text-slate">
+                {messages.booking.voucher.paymentMode}
+              </span>
+              <span className="font-semibold text-charcoal text-right">
+                {getPaymentModeLabel(
+                  pricing.deposit.mode,
+                  locale,
+                  pricing.deposit.depositPercentage,
+                )}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate">Simulated due now</span>
+              <span className="text-slate">
+                {messages.booking.voucher.simulatedAmount}
+              </span>
               <span
                 data-testid={withTestIds ? "checkout-due-now" : undefined}
                 className="font-mono font-semibold text-terracotta-hover shrink-0"
@@ -871,12 +976,11 @@ export function CheckoutFlow({
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate">Balance on arrival / later</span>
+              <span className="text-slate">
+                {messages.pricing.remainingBalance}
+              </span>
               <span className="font-mono text-charcoal shrink-0">
-                {formatPrice(
-                  pricing.deposit.amountRemaining,
-                  pricing.currency,
-                )}
+                {formatPriceEur(pricing.deposit.amountRemaining, locale)}
               </span>
             </div>
           </div>
@@ -885,23 +989,34 @@ export function CheckoutFlow({
 
       <div className="border-t border-sand pt-3 text-xs text-slate space-y-1.5">
         <p className="flex items-center gap-1.5 text-charcoal font-medium">
-          <Users className="h-3.5 w-3.5 text-mediterranean shrink-0" strokeWidth={1.75} />
+          <Users
+            className="h-3.5 w-3.5 text-mediterranean shrink-0"
+            strokeWidth={1.75}
+          />
           {pricing.isOnRequest
-            ? "Demo quote request (on request)"
+            ? isPl
+              ? "Zapytanie o wycenę (na zapytanie)"
+              : "Demo quote request (on request)"
             : departureOption.availability.instantConfirmation
-              ? "Demo confirmation preview"
-              : "Demo confirmation request"}
+              ? isPl
+                ? "Podgląd potwierdzenia rezerwacji"
+                : "Demo confirmation preview"
+              : isPl
+                ? "Zgłoszenie do potwierdzenia organizatora"
+                : "Demo confirmation request"}
         </p>
         <p className="flex items-start gap-1.5 leading-relaxed">
-          <Info className="h-3.5 w-3.5 text-mediterranean shrink-0 mt-0.5" strokeWidth={1.75} />
-          <span>
-            Demo reservation saved only in this browser — no payment is charged
-            and no booking or email is sent to the operator.
-          </span>
+          <Info
+            className="h-3.5 w-3.5 text-mediterranean shrink-0 mt-0.5"
+            strokeWidth={1.75}
+          />
+          <span>{messages.booking.voucher.descConfirmed}</span>
         </p>
         <p className="flex items-center gap-1.5 text-olive">
           <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          Printable demo voucher preview included.
+          {isPl
+            ? "W komplecie podgląd vouchera do wydruku i pobrania."
+            : "Printable demo voucher preview included."}
         </p>
       </div>
     </>
@@ -913,18 +1028,22 @@ export function CheckoutFlow({
       <div className="space-y-4 sm:space-y-5 border-b border-sand pb-5 sm:pb-6">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="min-w-0">
-            <Link
+            <LocaleLink
               href={`/tours/${tour.slug}`}
               className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-              Back to Excursion
-            </Link>
+              {isPl ? "Wróć do wycieczki" : "Back to Excursion"}
+            </LocaleLink>
             <h1 className="font-serif text-2xl sm:text-4xl font-medium text-charcoal">
-              Reservation Checkout
+              {mc.title}
             </h1>
           </div>
-          <Badge tone="mediterranean">Demo Flow · No Real Charges</Badge>
+          <Badge tone="mediterranean">
+            {isPl
+              ? "Tryb podglądu · Bez opłat"
+              : "Demo Flow · No Real Charges"}
+          </Badge>
         </div>
 
         <CheckoutStepper
@@ -949,7 +1068,13 @@ export function CheckoutFlow({
         >
           <span className="flex items-center gap-2 min-w-0">
             <span className="text-sm font-semibold text-charcoal">
-              {mobileSummaryOpen ? "Hide summary" : "Show summary"}
+              {mobileSummaryOpen
+                ? isPl
+                  ? "Ukryj podsumowanie"
+                  : "Hide summary"
+                : isPl
+                  ? "Pokaż podsumowanie"
+                  : "Show summary"}
             </span>
             <span className="text-slate" aria-hidden="true">
               ·
@@ -959,9 +1084,15 @@ export function CheckoutFlow({
             </span>
           </span>
           {mobileSummaryOpen ? (
-            <ChevronUp className="h-4 w-4 text-slate shrink-0" strokeWidth={1.75} />
+            <ChevronUp
+              className="h-4 w-4 text-slate shrink-0"
+              strokeWidth={1.75}
+            />
           ) : (
-            <ChevronDown className="h-4 w-4 text-slate shrink-0" strokeWidth={1.75} />
+            <ChevronDown
+              className="h-4 w-4 text-slate shrink-0"
+              strokeWidth={1.75}
+            />
           )}
         </button>
 
@@ -973,7 +1104,7 @@ export function CheckoutFlow({
           >
             <div className="border-b border-sand/70 pb-2.5">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                Itemized Price Breakdown
+                {mc.summaryTitle}
               </p>
               <p className="mt-0.5 font-serif text-lg font-medium text-charcoal">
                 {tour.title}
@@ -1017,6 +1148,15 @@ export function CheckoutFlow({
                       <Badge tone="linen">
                         {categoryMeta?.shortName ?? tour.category}
                       </Badge>
+                      <Badge
+                        tone={
+                          variant.tourType === "private"
+                            ? "charcoal"
+                            : "mediterranean"
+                        }
+                      >
+                        {experienceTierLabel}
+                      </Badge>
                       <VerificationBadge
                         confirmationStatus={tour.confirmationStatus}
                         status={tour.verificationStatus}
@@ -1031,19 +1171,29 @@ export function CheckoutFlow({
                     </h2>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate">
                       <span className="inline-flex items-center gap-1.5 font-mono text-charcoal">
-                        <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-                        {formatDuration(
+                        <Clock
+                          className="h-3.5 w-3.5 text-terracotta"
+                          strokeWidth={1.75}
+                        />
+                        {formatDurationLocalized(
                           departureOption.schedule.durationHours,
                           departureOption.schedule.durationDays,
+                          locale,
                         )}
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-mono text-charcoal">
-                        <Calendar className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+                        <Calendar
+                          className="h-3.5 w-3.5 text-mediterranean"
+                          strokeWidth={1.75}
+                        />
                         {departureOption.schedule.departureTime} –{" "}
                         {departureOption.schedule.returnTime}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+                        <MapPin
+                          className="h-3.5 w-3.5 text-mediterranean"
+                          strokeWidth={1.75}
+                        />
                         {hubMeta?.name ?? departureOption.cityName}
                       </span>
                     </div>
@@ -1055,23 +1205,25 @@ export function CheckoutFlow({
               <div className="rounded-[4px] border border-sand bg-linen/50 p-5 sm:p-6 space-y-6">
                 <div className="border-b border-sand pb-3">
                   <h3 className="font-serif text-xl font-medium text-charcoal">
-                    1. Review & Adjust Excursion Details
+                    {isPl
+                      ? "1. Sprawdź i dostosuj szczegóły wycieczki"
+                      : "1. Review & Adjust Excursion Details"}
                   </h3>
                   <p className="mt-0.5 text-xs text-slate">
-                    Modify departure city, date, format, participant count, pickup
-                    point, or optional extras inline before entering traveller
-                    details.
+                    {isPl
+                      ? "Zmień miasto wyjazdu, datę, wariant, liczbę uczestników, punkt odbioru lub dodatki opcjonalne przed podaniem danych."
+                      : "Modify departure city, date, format, participant count, pickup point, or optional extras inline before entering traveller details."}
                   </p>
                 </div>
 
-                {/* Departure City & Format */}
+                {/* Departure City & Date */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="min-w-0">
                     <label
                       htmlFor="checkout-city"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
                     >
-                      Departure City
+                      {messages.tourDetail.bookingPanel.selectDepartureCity}
                     </label>
                     <select
                       id="checkout-city"
@@ -1088,7 +1240,9 @@ export function CheckoutFlow({
                         .filter((opt) => opt.isAvailable)
                         .map((opt) => (
                           <option key={opt.citySlug} value={opt.citySlug}>
-                            {opt.cityName} ({opt.schedule.departureTime})
+                            {getDepartureHubMeta(opt.citySlug, locale)?.name ??
+                              opt.cityName}{" "}
+                            ({opt.schedule.departureTime})
                           </option>
                         ))}
                     </select>
@@ -1099,7 +1253,7 @@ export function CheckoutFlow({
                       htmlFor="checkout-date"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
                     >
-                      Travel Date
+                      {messages.tourDetail.bookingPanel.selectDate}
                     </label>
                     <input
                       id="checkout-date"
@@ -1134,7 +1288,7 @@ export function CheckoutFlow({
                       />
                       <div>
                         <p className="font-semibold text-terracotta-hover">
-                          Selected date unavailable
+                          {messages.availability.unavailable}
                         </p>
                         <p className="mt-0.5 text-charcoal/85">
                           {dateValidation.reason}
@@ -1144,7 +1298,7 @@ export function CheckoutFlow({
                     {nextAvailableDates.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2 pt-1">
                         <span className="text-xs font-medium text-slate">
-                          Next open dates:
+                          {messages.tourDetail.bookingPanel.nextAvailableDates}:
                         </span>
                         {nextAvailableDates.map((d) => (
                           <button
@@ -1153,7 +1307,7 @@ export function CheckoutFlow({
                             onClick={() => updateDraft({ date: d })}
                             className="inline-flex min-h-[44px] sm:min-h-[32px] items-center rounded-[2px] border border-sand bg-ivory px-3 py-2 sm:px-2.5 sm:py-1 font-mono text-xs text-charcoal hover:border-terracotta cursor-pointer"
                           >
-                            {d}
+                            {formatDateLocalized(d, locale)}
                           </button>
                         ))}
                       </div>
@@ -1164,7 +1318,7 @@ export function CheckoutFlow({
                 {/* Tour Variant */}
                 <div>
                   <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-2">
-                    Tour Format & Tier
+                    {messages.tourDetail.bookingPanel.selectOption}
                   </span>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {departureOption.variants.map((v) => {
@@ -1172,18 +1326,18 @@ export function CheckoutFlow({
                       const rule = v.priceRule;
                       const priceSummary =
                         rule.basis === "on-request"
-                          ? "Price on request"
+                          ? messages.terminology.priceOnRequest
                           : rule.basis === "per-person"
                             ? rule.adultPrice && rule.adultPrice > 0
-                              ? `${formatPrice(rule.adultPrice, rule.currency)} / adult`
-                              : "Price on request"
+                              ? `${formatPriceEur(rule.adultPrice, locale)} / ${isPl ? "os." : "adult"}`
+                              : messages.terminology.priceOnRequest
                             : rule.flatPrice && rule.flatPrice > 0
-                              ? `${formatPrice(rule.flatPrice, rule.currency)} ${
+                              ? `${formatPriceEur(rule.flatPrice, locale)} ${
                                   rule.basis === "per-vehicle"
-                                    ? "per vehicle (flat)"
-                                    : "per group (flat)"
+                                    ? messages.terminology.flatVehicle
+                                    : messages.terminology.flatGroup
                                 }`
-                              : "Price on request";
+                              : messages.terminology.priceOnRequest;
                       return (
                         <button
                           key={v.id}
@@ -1199,9 +1353,7 @@ export function CheckoutFlow({
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-mediterranean">
-                              {v.tourType === "private"
-                                ? "Private"
-                                : "Shared Group"}
+                              {getOptionTierBadgeLabel(v.tourType, locale)}
                             </span>
                             <span className="text-xs font-semibold text-charcoal">
                               {priceSummary}
@@ -1212,7 +1364,10 @@ export function CheckoutFlow({
                           </p>
                           {v.vehicleLabel && (
                             <p className="mt-0.5 text-xs text-slate">
-                              {v.vehicleLabel} · Up to {rule.maxParticipants} guests
+                              {v.vehicleLabel} ·{" "}
+                              {isPl
+                                ? `Do ${rule.maxParticipants} os.`
+                                : `Up to ${rule.maxParticipants} guests`}
                             </p>
                           )}
                         </button>
@@ -1225,23 +1380,25 @@ export function CheckoutFlow({
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                      Travellers ({pricing.totalParticipants} of{" "}
-                      {variant.priceRule.minParticipants}–
-                      {variant.priceRule.maxParticipants} allowed)
+                      {mc.travellersSectionTitle} ({pricing.totalParticipants}{" "}
+                      {isPl ? "z" : "of"} {variant.priceRule.minParticipants}–
+                      {variant.priceRule.maxParticipants}{" "}
+                      {isPl ? "miejsc" : "allowed"})
                     </span>
                     {variant.priceRule.freeUnderAge !== undefined &&
                       pricing.basis === "per-person" && (
                         <span className="text-xs text-olive font-medium">
-                          Children under {variant.priceRule.freeUnderAge} travel
-                          free
+                          {isPl
+                            ? `Dzieci poniżej ${variant.priceRule.freeUnderAge} lat bezpłatnie`
+                            : `Children under ${variant.priceRule.freeUnderAge} travel free`}
                         </span>
                       )}
                     {(pricing.basis === "per-vehicle" ||
                       pricing.basis === "per-group") && (
                       <span className="text-xs text-mediterranean font-medium">
-                        Flat{" "}
-                        {pricing.basis === "per-vehicle" ? "vehicle" : "group"}{" "}
-                        rate — does not multiply per guest
+                        {isPl
+                          ? `Stała stawka ${pricing.basis === "per-vehicle" ? "za pojazd" : "za grupę"} — bez mnożenia na osobę`
+                          : `Flat ${pricing.basis === "per-vehicle" ? "vehicle" : "group"} rate — does not multiply per guest`}
                       </span>
                     )}
                   </div>
@@ -1251,16 +1408,22 @@ export function CheckoutFlow({
                     <div className="flex items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-charcoal">
-                          Adults
+                          {mc.adultLabel}
                         </p>
                         <p className="text-xs text-slate">
-                          Age {variant.priceRule.childMaxAge + 1}+
+                          {isPl
+                            ? `Wiek ${variant.priceRule.childMaxAge + 1}+`
+                            : `Age ${variant.priceRule.childMaxAge + 1}+`}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
-                          aria-label="Decrease adults"
+                          aria-label={
+                            isPl
+                              ? "Zmniejsz liczbę dorosłych"
+                              : "Decrease adults"
+                          }
                           onClick={() => handleAdultsChange(-1)}
                           disabled={checkoutDraft.adults <= 1}
                           className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
@@ -1275,7 +1438,11 @@ export function CheckoutFlow({
                         </span>
                         <button
                           type="button"
-                          aria-label="Increase adults"
+                          aria-label={
+                            isPl
+                              ? "Zwiększ liczbę dorosłych"
+                              : "Increase adults"
+                          }
                           data-testid="checkout-adults-plus"
                           onClick={() => handleAdultsChange(1)}
                           disabled={
@@ -1293,16 +1460,22 @@ export function CheckoutFlow({
                     <div className="flex items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-charcoal">
-                          Children
+                          {mc.childLabel}
                         </p>
                         <p className="text-xs text-slate">
-                          Ages 0–{variant.priceRule.childMaxAge}
+                          {isPl
+                            ? `Wiek 0–${variant.priceRule.childMaxAge}`
+                            : `Ages 0–${variant.priceRule.childMaxAge}`}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
-                          aria-label="Decrease children"
+                          aria-label={
+                            isPl
+                              ? "Zmniejsz liczbę dzieci"
+                              : "Decrease children"
+                          }
                           onClick={() => handleChildrenChange(-1)}
                           disabled={checkoutDraft.children <= 0}
                           className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
@@ -1317,7 +1490,11 @@ export function CheckoutFlow({
                         </span>
                         <button
                           type="button"
-                          aria-label="Increase children"
+                          aria-label={
+                            isPl
+                              ? "Zwiększ liczbę dzieci"
+                              : "Increase children"
+                          }
                           data-testid="checkout-children-plus"
                           onClick={() => handleChildrenChange(1)}
                           disabled={
@@ -1335,16 +1512,20 @@ export function CheckoutFlow({
                     <div className="flex items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5">
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-charcoal">
-                          Infants
+                          {mc.infantLabel}
                         </p>
                         <p className="text-xs text-slate">
-                          Under 2 (lap/seat)
+                          {isPl ? "Poniżej 2 lat" : "Under 2 (lap/seat)"}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
-                          aria-label="Decrease infants"
+                          aria-label={
+                            isPl
+                              ? "Zmniejsz liczbę niemowląt"
+                              : "Decrease infants"
+                          }
                           onClick={() => handleInfantsChange(-1)}
                           disabled={checkoutDraft.infants <= 0}
                           className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-sand bg-linen text-charcoal disabled:opacity-40 cursor-pointer touch-manipulation"
@@ -1356,7 +1537,11 @@ export function CheckoutFlow({
                         </span>
                         <button
                           type="button"
-                          aria-label="Increase infants"
+                          aria-label={
+                            isPl
+                              ? "Zwiększ liczbę niemowląt"
+                              : "Increase infants"
+                          }
                           onClick={() => handleInfantsChange(1)}
                           disabled={
                             pricing.totalParticipants >=
@@ -1374,7 +1559,9 @@ export function CheckoutFlow({
                   {checkoutDraft.children > 0 && (
                     <div className="rounded-[3px] border border-sand bg-ivory p-3.5">
                       <p className="text-xs font-medium text-charcoal mb-2">
-                        Specify child age(s) for accurate pricing:
+                        {isPl
+                          ? "Podaj wiek dzieci do poprawnej kalkulacji ceny:"
+                          : "Specify child age(s) for accurate pricing:"}
                       </p>
                       <div className="flex flex-wrap gap-3">
                         {Array.from({ length: checkoutDraft.children }).map(
@@ -1385,7 +1572,11 @@ export function CheckoutFlow({
                                 key={idx}
                                 className="flex items-center gap-2 text-xs text-slate"
                               >
-                                <span>Child {idx + 1}:</span>
+                                <span>
+                                  {isPl
+                                    ? `Dziecko ${idx + 1}:`
+                                    : `Child ${idx + 1}:`}
+                                </span>
                                 <select
                                   value={age}
                                   onChange={(e) =>
@@ -1403,7 +1594,7 @@ export function CheckoutFlow({
                                     },
                                     (__, a) => (
                                       <option key={a} value={a}>
-                                        {a} yrs
+                                        {isPl ? `${a} lat` : `${a} yrs`}
                                       </option>
                                     ),
                                   )}
@@ -1421,7 +1612,10 @@ export function CheckoutFlow({
                       role="alert"
                       className="flex items-center gap-2 rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3 py-2 text-xs font-medium text-terracotta-hover"
                     >
-                      <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                      <AlertCircle
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={1.75}
+                      />
                       {pricing.capacityWarning}
                     </p>
                   )}
@@ -1434,7 +1628,8 @@ export function CheckoutFlow({
                       htmlFor="checkout-pickup-zone"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
                     >
-                      Pickup Zone ({hubMeta?.name ?? departureOption.cityName})
+                      {mc.pickupZoneLabel} (
+                      {hubMeta?.name ?? departureOption.cityName})
                     </label>
                     <select
                       id="checkout-pickup-zone"
@@ -1462,7 +1657,11 @@ export function CheckoutFlow({
                       htmlFor="checkout-pickup-hotel"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
                     >
-                      Hotel / Pickup Address (Optional here, required Step 2)
+                      {mc.hotelLabel} (
+                      {isPl
+                        ? "opcjonalnie tutaj, wymagane w kroku 2"
+                        : "optional here, required Step 2"}
+                      )
                     </label>
                     <input
                       id="checkout-pickup-hotel"
@@ -1474,7 +1673,7 @@ export function CheckoutFlow({
                       onChange={(e) =>
                         updateDraft({ pickupHotel: e.target.value })
                       }
-                      placeholder="e.g. Iberostar Kuriat Palace, Skanes"
+                      placeholder={mc.hotelPlaceholder}
                       className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal placeholder:text-slate/60 focus:border-mediterranean"
                     />
                   </div>
@@ -1484,7 +1683,7 @@ export function CheckoutFlow({
                 {tour.optionalExtras.length > 0 && (
                   <div>
                     <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-2">
-                      Optional Add-Ons & Upgrades
+                      {messages.tourDetail.optionalExtrasTitle}
                     </span>
                     <div className="space-y-2.5">
                       {tour.optionalExtras.map((extra) => {
@@ -1519,12 +1718,14 @@ export function CheckoutFlow({
                             </div>
                             <div className="shrink-0 text-right">
                               <span className="font-mono text-sm font-semibold text-charcoal">
-                                +{formatPrice(extra.price, extra.currency)}
+                                +{formatPriceEur(extra.price, locale)}
                               </span>
                               <span className="block text-[11px] text-slate">
                                 {extra.pricingBasis === "per-person"
-                                  ? "per person"
-                                  : "per booking"}
+                                  ? messages.pricing.perPerson
+                                  : isPl
+                                    ? "za rezerwację"
+                                    : "per booking"}
                               </span>
                             </div>
                           </label>
@@ -1543,8 +1744,13 @@ export function CheckoutFlow({
                     onClick={handleContinueFromStep1}
                     className="w-full sm:w-auto min-h-[44px] whitespace-normal text-center"
                   >
-                    Continue to Customer Information
-                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    {isPl
+                      ? "Przejdź do danych uczestnika"
+                      : "Continue to Customer Information"}
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.75}
+                    />
                   </Button>
                 </div>
               </div>
@@ -1563,11 +1769,12 @@ export function CheckoutFlow({
                     id="step2-heading"
                     className="font-serif text-2xl font-medium text-charcoal"
                   >
-                    2. Lead Traveller & Pickup Information
+                    2. {mc.contactSectionTitle} &amp; {mc.pickupSectionTitle}
                   </h2>
                   <p className="mt-1 text-xs text-slate">
-                    Used to prepare your demo booking voucher and hotel pickup
-                    coordination. No real personal data is transmitted externally.
+                    {isPl
+                      ? "Dane posłużą wyłącznie do przygotowania podglądu vouchera i organizacji odbioru z hotelu. Nic nie jest wysyłane na zewnątrz."
+                      : "Used to prepare your demo booking voucher and hotel pickup coordination. No real personal data is transmitted externally."}
                   </p>
                 </div>
                 <Button
@@ -1577,7 +1784,9 @@ export function CheckoutFlow({
                   onClick={handleAutofillDemoCustomer}
                   className="min-h-[44px] sm:min-h-[36px]"
                 >
-                  Autofill demo guest
+                  {isPl
+                    ? "Wypełnij przykładowe dane"
+                    : "Autofill demo guest"}
                 </Button>
               </div>
 
@@ -1594,7 +1803,7 @@ export function CheckoutFlow({
                       htmlFor="firstName"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                     >
-                      First Name *
+                      {mc.firstName} *
                     </label>
                     <input
                       id="firstName"
@@ -1631,7 +1840,7 @@ export function CheckoutFlow({
                       htmlFor="lastName"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                     >
-                      Last Name *
+                      {mc.lastName} *
                     </label>
                     <input
                       id="lastName"
@@ -1670,7 +1879,7 @@ export function CheckoutFlow({
                       htmlFor="email"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                     >
-                      Email Address *
+                      {mc.email} *
                     </label>
                     <input
                       id="email"
@@ -1679,7 +1888,9 @@ export function CheckoutFlow({
                       inputMode="email"
                       autoComplete="email"
                       enterKeyHint="next"
-                      placeholder="traveller@example.test"
+                      placeholder={
+                        isPl ? "podrozny@example.test" : "traveller@example.test"
+                      }
                       aria-invalid={Boolean(customerErrors.email)}
                       aria-describedby={
                         customerErrors.email ? "email-error" : undefined
@@ -1706,7 +1917,7 @@ export function CheckoutFlow({
                       htmlFor="phone"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                     >
-                      Phone Number *
+                      {mc.phone} *
                     </label>
                     <input
                       id="phone"
@@ -1715,7 +1926,7 @@ export function CheckoutFlow({
                       inputMode="tel"
                       autoComplete="tel"
                       enterKeyHint="next"
-                      placeholder="+44 7700 900112"
+                      placeholder={isPl ? "+48 500 120 340" : "+44 7700 900112"}
                       aria-invalid={Boolean(customerErrors.phone)}
                       aria-describedby={
                         customerErrors.phone ? "phone-error" : undefined
@@ -1744,7 +1955,7 @@ export function CheckoutFlow({
                       htmlFor="whatsapp"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                     >
-                      WhatsApp Number (Optional)
+                      {mc.whatsapp}
                     </label>
                     <input
                       id="whatsapp"
@@ -1752,7 +1963,11 @@ export function CheckoutFlow({
                       inputMode="tel"
                       autoComplete="tel"
                       enterKeyHint="next"
-                      placeholder="Optional (demo only — no WhatsApp messages sent)"
+                      placeholder={
+                        isPl
+                          ? "Opcjonalnie (tryb podglądu — bez wysyłania wiadomości)"
+                          : "Optional (demo only — no WhatsApp messages sent)"
+                      }
                       {...register("whatsapp")}
                       className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-charcoal"
                     />
@@ -1763,7 +1978,7 @@ export function CheckoutFlow({
                       htmlFor="nationality"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                     >
-                      Country / Nationality *
+                      {mc.nationality} *
                     </label>
                     <input
                       id="nationality"
@@ -1772,7 +1987,11 @@ export function CheckoutFlow({
                       inputMode="text"
                       autoComplete="country-name"
                       enterKeyHint="next"
-                      placeholder="e.g. United Kingdom, Poland, France"
+                      placeholder={
+                        isPl
+                          ? "np. Polska, Wielka Brytania, Francja"
+                          : "e.g. United Kingdom, Poland, France"
+                      }
                       aria-invalid={Boolean(customerErrors.nationality)}
                       aria-describedby={
                         customerErrors.nationality
@@ -1804,7 +2023,8 @@ export function CheckoutFlow({
                     htmlFor="pickupHotel"
                     className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                   >
-                    Hotel Name or Pickup Address ({hubMeta?.name ?? departureOption.cityName}) *
+                    {mc.hotelLabel} ({hubMeta?.name ?? departureOption.cityName})
+                    *
                   </label>
                   <input
                     id="pickupHotel"
@@ -1813,7 +2033,7 @@ export function CheckoutFlow({
                     inputMode="text"
                     autoComplete="street-address"
                     enterKeyHint="next"
-                    placeholder="e.g. Iberostar Selection Kuriat Palace, Skanes"
+                    placeholder={mc.hotelPlaceholder}
                     aria-invalid={Boolean(customerErrors.pickupHotel)}
                     aria-describedby={
                       [
@@ -1836,7 +2056,8 @@ export function CheckoutFlow({
                       id="pickupHotel-hint"
                       className="mt-1 text-xs text-slate"
                     >
-                      Selected zone: {selectedPickupLocation.name} (
+                      {isPl ? "Wybrana strefa:" : "Selected zone:"}{" "}
+                      {selectedPickupLocation.name} (
                       <span className="font-mono">
                         {selectedPickupLocation.pickupWindow}
                       </span>
@@ -1860,13 +2081,19 @@ export function CheckoutFlow({
                       htmlFor="leadTravellerNotes"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                     >
-                      Lead Traveller Notes (Dietary / Mobility)
+                      {isPl
+                        ? "Uwagi o uczestnikach (dieta / mobilność)"
+                        : "Lead Traveller Notes (Dietary / Mobility)"}
                     </label>
                     <textarea
                       id="leadTravellerNotes"
                       rows={3}
                       enterKeyHint="next"
-                      placeholder="Optional dietary, child seat, or accessibility notes"
+                      placeholder={
+                        isPl
+                          ? "Opcjonalne informacje o diecie, foteliku lub dostępności"
+                          : "Optional dietary, child seat, or accessibility notes"
+                      }
                       aria-invalid={Boolean(customerErrors.leadTravellerNotes)}
                       aria-describedby={
                         customerErrors.leadTravellerNotes
@@ -1892,13 +2119,13 @@ export function CheckoutFlow({
                       htmlFor="specialRequests"
                       className="block font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal mb-1.5"
                     >
-                      Special Requests
+                      {mc.specialRequestsLabel}
                     </label>
                     <textarea
                       id="specialRequests"
                       rows={3}
                       enterKeyHint="done"
-                      placeholder="Language preference, hotel reception note, etc."
+                      placeholder={mc.specialRequestsPlaceholder}
                       aria-invalid={Boolean(customerErrors.specialRequests)}
                       aria-describedby={
                         customerErrors.specialRequests
@@ -1930,8 +2157,13 @@ export function CheckoutFlow({
                     }}
                     className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                    Back to Booking Review
+                    <ArrowLeft
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.75}
+                    />
+                    {isPl
+                      ? "Wróć do przeglądu wycieczki"
+                      : "Back to Booking Review"}
                   </Button>
                   <Button
                     type="submit"
@@ -1940,8 +2172,13 @@ export function CheckoutFlow({
                     data-testid="checkout-continue-step3"
                     className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    Continue to Review & Terms
-                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    {isPl
+                      ? "Przejdź do podsumowania i zgód"
+                      : "Continue to Review & Terms"}
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.75}
+                    />
                   </Button>
                 </div>
               </form>
@@ -1960,11 +2197,14 @@ export function CheckoutFlow({
                     id="step3-heading"
                     className="font-serif text-2xl font-medium text-charcoal"
                   >
-                    3. Final Review, Payment Option & Conditions
+                    {isPl
+                      ? "3. Końcowe podsumowanie, płatność i warunki"
+                      : "3. Final Review, Payment Option & Conditions"}
                   </h2>
                   <p className="mt-1 text-xs text-slate">
-                    Verify your reservation details and choose how you would like
-                    to proceed in this demonstration environment.
+                    {isPl
+                      ? "Sprawdź dane rezerwacji i wybierz sposób przejścia dalej w trybie podglądu."
+                      : "Verify your reservation details and choose how you would like to proceed in this demonstration environment."}
                   </p>
                 </div>
 
@@ -1973,7 +2213,7 @@ export function CheckoutFlow({
                   <div className="rounded-[3px] border border-sand bg-ivory p-4 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-mediterranean">
-                        Excursion Summary
+                        {mc.summaryTitle}
                       </span>
                       <button
                         type="button"
@@ -1983,7 +2223,7 @@ export function CheckoutFlow({
                         }}
                         className="inline-flex min-h-[44px] min-w-[44px] items-center justify-end text-xs font-semibold text-terracotta hover:underline cursor-pointer"
                       >
-                        Edit
+                        {messages.common.edit}
                       </button>
                     </div>
                     <p className="font-serif text-lg font-medium text-charcoal">
@@ -1991,48 +2231,45 @@ export function CheckoutFlow({
                     </p>
                     <dl className="space-y-1 text-xs text-slate">
                       <div className="flex justify-between gap-2">
-                        <dt>Date</dt>
+                        <dt>{messages.booking.voucher.travelDate}</dt>
                         <dd className="font-mono text-charcoal">
-                          {formatDisplayDate(checkoutDraft.date)}
+                          {formatDateLocalized(checkoutDraft.date, locale)}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt>Departure City</dt>
+                        <dt>{messages.booking.voucher.departureCity}</dt>
                         <dd className="text-charcoal text-right">
                           {hubMeta?.name ?? departureOption.cityName}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt>Schedule</dt>
+                        <dt>{messages.booking.voucher.departureReturn}</dt>
                         <dd className="font-mono text-charcoal text-right">
                           {departureOption.schedule.departureTime} –{" "}
                           {departureOption.schedule.returnTime} (
-                          {formatDuration(
+                          {formatDurationLocalized(
                             departureOption.schedule.durationHours,
                             departureOption.schedule.durationDays,
+                            locale,
                           )}
                           )
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt>Format</dt>
-                        <dd className="text-charcoal">{variant.title}</dd>
+                        <dt>{messages.tourDetail.groupType}</dt>
+                        <dd className="text-charcoal text-right">
+                          {experienceTierLabel} · {variant.title}
+                        </dd>
                       </div>
                       <div className="flex justify-between gap-2">
-                        <dt>Travellers</dt>
-                        <dd className="text-charcoal">
-                          {checkoutDraft.adults} Adult
-                          {checkoutDraft.adults > 1 ? "s" : ""}
-                          {checkoutDraft.children > 0
-                            ? `, ${checkoutDraft.children} Child${
-                                checkoutDraft.children > 1 ? "ren" : ""
-                              }`
-                            : ""}
-                          {checkoutDraft.infants > 0
-                            ? `, ${checkoutDraft.infants} Infant${
-                                checkoutDraft.infants > 1 ? "s" : ""
-                              }`
-                            : ""}
+                        <dt>{messages.booking.voucher.participants}</dt>
+                        <dd className="text-charcoal text-right">
+                          {formatPartySummary(
+                            checkoutDraft.adults,
+                            checkoutDraft.children,
+                            checkoutDraft.infants,
+                            locale,
+                          )}
                         </dd>
                       </div>
                     </dl>
@@ -2041,7 +2278,7 @@ export function CheckoutFlow({
                   <div className="rounded-[3px] border border-sand bg-ivory p-4 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-mediterranean">
-                        Lead Traveller & Pickup
+                        {messages.booking.voucher.leadTravellerTitle}
                       </span>
                       <button
                         type="button"
@@ -2051,37 +2288,37 @@ export function CheckoutFlow({
                         }}
                         className="inline-flex min-h-[44px] min-w-[44px] items-center justify-end text-xs font-semibold text-terracotta hover:underline cursor-pointer"
                       >
-                        Edit
+                        {messages.common.edit}
                       </button>
                     </div>
                     {savedCustomer ? (
                       <dl className="space-y-1 text-xs text-slate">
                         <div className="flex justify-between gap-2">
-                          <dt>Guest</dt>
+                          <dt>{messages.booking.voucher.leadGuest}</dt>
                           <dd className="font-medium text-charcoal">
                             {savedCustomer.firstName} {savedCustomer.lastName}
                           </dd>
                         </div>
                         <div className="flex justify-between gap-2">
-                          <dt>Email</dt>
+                          <dt>{messages.booking.voucher.email}</dt>
                           <dd className="text-charcoal break-all text-right">
                             {savedCustomer.email}
                           </dd>
                         </div>
                         <div className="flex justify-between gap-2">
-                          <dt>Phone</dt>
+                          <dt>{messages.booking.voucher.phone}</dt>
                           <dd className="font-mono text-charcoal">
                             {savedCustomer.phone}
                           </dd>
                         </div>
                         <div className="flex justify-between gap-2">
-                          <dt>Country</dt>
+                          <dt>{messages.booking.voucher.nationality}</dt>
                           <dd className="text-charcoal">
                             {savedCustomer.nationality}
                           </dd>
                         </div>
                         <div className="flex justify-between gap-2">
-                          <dt>Pickup</dt>
+                          <dt>{messages.booking.voucher.hotelAddress}</dt>
                           <dd className="text-charcoal text-right">
                             {savedCustomer.pickupHotel}
                           </dd>
@@ -2089,7 +2326,9 @@ export function CheckoutFlow({
                       </dl>
                     ) : (
                       <p className="text-xs text-slate">
-                        Please complete lead traveller details in Step 2.
+                        {isPl
+                          ? "Uzupełnij dane osoby rezerwującej w Kroku 2."
+                          : "Please complete lead traveller details in Step 2."}
                       </p>
                     )}
                   </div>
@@ -2098,7 +2337,7 @@ export function CheckoutFlow({
                 {/* Payment Mode Selector */}
                 <div className="space-y-3">
                   <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                    Payment & Confirmation Mode
+                    {mc.paymentSectionTitle}
                   </span>
 
                   {pricing.isOnRequest ? (
@@ -2107,14 +2346,14 @@ export function CheckoutFlow({
                       className="rounded-[3px] border border-mediterranean/40 bg-mediterranean/10 p-4 text-xs text-charcoal space-y-1.5"
                     >
                       <p className="font-semibold text-mediterranean">
-                        Quote Request Preview (No Payment Charged)
+                        {isPl
+                          ? "Zapytanie o wycenę (bez płatności)"
+                          : "Quote Request Preview (No Payment Charged)"}
                       </p>
                       <p className="leading-relaxed">
-                        Because this option is priced on request, submitting
-                        will save a demo quote request in this browser with
-                        reference <span className="font-mono">TNY-2026-...</span>{" "}
-                        — no payment is charged and no booking or email is sent
-                        to the operator.
+                        {mc.onRequestSubmitDesc} (
+                        <span className="font-mono">TNY-2026-...</span>) —{" "}
+                        {messages.booking.voucher.descOnRequest}
                       </p>
                     </div>
                   ) : (
@@ -2131,10 +2370,10 @@ export function CheckoutFlow({
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <p className="text-sm font-semibold text-charcoal">
-                              Full Payment (100%)
+                              {mc.payFullTitle}
                             </p>
                             <p className="mt-0.5 text-xs text-slate">
-                              Preview full amount (no real charge)
+                              {mc.payFullDesc}
                             </p>
                           </div>
                           <input
@@ -2150,11 +2389,12 @@ export function CheckoutFlow({
                           />
                         </div>
                         <p className="mt-3 font-mono text-sm font-semibold text-charcoal">
-                          {formatPrice(pricing.total, pricing.currency)} due now
+                          {formatPriceEur(pricing.total, locale)}{" "}
+                          {isPl ? "teraz" : "due now"}
                         </p>
                       </label>
 
-                      {/* 30% Deposit */}
+                      {/* Deposit */}
                       {depositEligible && (
                         <label
                           className={cn(
@@ -2167,10 +2407,11 @@ export function CheckoutFlow({
                           <div className="flex items-start justify-between gap-2">
                             <div>
                               <p className="text-sm font-semibold text-charcoal">
-                                Deposit ({variant.priceRule.depositPercentage}%)
+                                {mc.payDepositTitle} (
+                                {variant.priceRule.depositPercentage}%)
                               </p>
                               <p className="mt-0.5 text-xs text-slate">
-                                Preview deposit split (no real charge)
+                                {mc.payDepositDesc}
                               </p>
                             </div>
                             <input
@@ -2186,7 +2427,7 @@ export function CheckoutFlow({
                             />
                           </div>
                           <p className="mt-3 font-mono text-sm font-semibold text-charcoal">
-                            {formatPrice(
+                            {formatPriceEur(
                               pricing.total !== null
                                 ? Math.round(
                                     pricing.total *
@@ -2195,9 +2436,9 @@ export function CheckoutFlow({
                                       100,
                                   ) / 100
                                 : null,
-                              pricing.currency,
+                              locale,
                             )}{" "}
-                            due now
+                            {isPl ? "teraz" : "due now"}
                           </p>
                         </label>
                       )}
@@ -2214,10 +2455,10 @@ export function CheckoutFlow({
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <p className="text-sm font-semibold text-charcoal">
-                              Pay Later / Request
+                              {mc.payLaterTitle}
                             </p>
                             <p className="mt-0.5 text-xs text-slate">
-                              Preview pay-later flow (no seat reserved)
+                              {mc.payLaterDesc}
                             </p>
                           </div>
                           <input
@@ -2233,7 +2474,8 @@ export function CheckoutFlow({
                           />
                         </div>
                         <p className="mt-3 font-mono text-sm font-semibold text-charcoal">
-                          {formatPrice(0, pricing.currency)} due now
+                          {formatPriceEur(0, locale)}{" "}
+                          {isPl ? "teraz" : "due now"}
                         </p>
                       </label>
                     </div>
@@ -2248,23 +2490,28 @@ export function CheckoutFlow({
                       strokeWidth={1.75}
                     />
                     <h3 className="text-sm font-semibold text-charcoal">
-                      Cancellation & Pickup Conditions (Illustrative)
+                      {isPl
+                        ? "Warunki anulacji i odbioru (orientacyjne)"
+                        : "Cancellation & Pickup Conditions (Illustrative)"}
                     </h3>
                   </div>
                   <p className="text-xs text-slate leading-relaxed">
                     {tour.cancellationPolicy}
                   </p>
                   <p className="text-xs text-slate leading-relaxed">
-                    Illustrative pickup window:{" "}
+                    {isPl
+                      ? "Orientacyjne okno odbioru: "
+                      : "Illustrative pickup window: "}
                     <span className="font-mono text-charcoal">
                       {selectedPickupLocation?.pickupWindow ??
                         departureOption.schedule.departureTime}
                     </span>
-                    . Final pickup time and cancellation terms are confirmed by
-                    the local operator.
+                    {isPl
+                      ? ". Dokładną godzinę odbioru oraz zasady anulacji potwierdza lokalny organizator."
+                      : ". Final pickup time and cancellation terms are confirmed by the local operator."}
                   </p>
                   <p className="text-[11px] text-slate border-t border-sand/70 pt-2">
-                    {brandConfig.demoDisclaimer}
+                    {messages.brand.demoDisclaimer}
                   </p>
                 </div>
 
@@ -2287,16 +2534,35 @@ export function CheckoutFlow({
                       className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
                     />
                     <span className="text-xs sm:text-xs text-charcoal leading-relaxed">
-                      I acknowledge the illustrative cancellation conditions and{" "}
-                      <Link
-                        href="/terms"
-                        className="font-semibold text-mediterranean underline underline-offset-2 hover:text-terracotta"
-                      >
-                        Booking Terms & Conditions
-                      </Link>
-                      , and understand that this demo reservation is saved only
-                      in this browser — no payment will be charged and no
-                      booking or email will be sent to the operator.
+                      {isPl ? (
+                        <>
+                          Zapoznałem/am się z orientacyjnymi zasadami anulacji
+                          oraz{" "}
+                          <LocaleLink
+                            href="/terms"
+                            className="font-semibold text-mediterranean underline underline-offset-2 hover:text-terracotta"
+                          >
+                            Regulaminem rezerwacji
+                          </LocaleLink>{" "}
+                          i rozumiem, że ta rezerwacja podglądowa zapisywana
+                          jest wyłącznie w mojej przeglądarce — żadna płatność
+                          nie zostanie pobrana ani wysłana do organizatora.
+                        </>
+                      ) : (
+                        <>
+                          I acknowledge the illustrative cancellation conditions
+                          and{" "}
+                          <LocaleLink
+                            href="/terms"
+                            className="font-semibold text-mediterranean underline underline-offset-2 hover:text-terracotta"
+                          >
+                            Booking Terms &amp; Conditions
+                          </LocaleLink>
+                          , and understand that this demo reservation is saved
+                          only in this browser — no payment will be charged and
+                          no booking or email will be sent to the operator.
+                        </>
+                      )}
                     </span>
                   </label>
                   {termsError && (
@@ -2329,8 +2595,13 @@ export function CheckoutFlow({
                     }}
                     className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                    Back to Customer Info
+                    <ArrowLeft
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.75}
+                    />
+                    {isPl
+                      ? "Wróć do danych uczestnika"
+                      : "Back to Customer Info"}
                   </Button>
                   <Button
                     variant="primary"
@@ -2342,10 +2613,15 @@ export function CheckoutFlow({
                   >
                     {pricing.isOnRequest
                       ? isSubmitting
-                        ? "Saving Demo Quote Request..."
-                        : "Submit Demo Quote Request"
-                      : "Proceed to Simulated Payment"}
-                    <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                        ? isPl
+                          ? "Zapisywanie zapytania..."
+                          : "Saving Demo Quote Request..."
+                        : mc.submitQuoteRequest
+                      : mc.continueToPayment}
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.75}
+                    />
                   </Button>
                 </div>
               </div>
@@ -2358,7 +2634,7 @@ export function CheckoutFlow({
           <div className="lg:sticky lg:top-24 rounded-[4px] border border-sand bg-linen p-5 sm:p-6 space-y-5">
             <div className="border-b border-sand pb-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                Itemized Price Breakdown
+                {mc.summaryTitle}
               </p>
               <h2 className="mt-1 font-serif text-xl font-medium text-charcoal">
                 {tour.title}
@@ -2378,10 +2654,12 @@ export function CheckoutFlow({
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate truncate">
               {pricing.isOnRequest
-                ? "Quote Request"
+                ? messages.tourCard.onRequest
                 : step === 3
-                  ? "Due now"
-                  : "Estimated total"}
+                  ? isPl
+                    ? "Płatne teraz (symulacja)"
+                    : "Due now"
+                  : messages.tourDetail.bookingPanel.totalLabel}
             </p>
             <p className="font-serif text-lg font-semibold text-charcoal leading-tight truncate">
               {step === 3 ? dueNowDisplayLabel : totalDisplayLabel}
@@ -2397,7 +2675,7 @@ export function CheckoutFlow({
               onClick={handleContinueFromStep1}
               className="min-h-[44px] shrink-0"
             >
-              Continue
+              {isPl ? "Dalej" : "Continue"}
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </Button>
           )}
@@ -2409,7 +2687,7 @@ export function CheckoutFlow({
               onClick={() => customerFormRef.current?.requestSubmit()}
               className="min-h-[44px] shrink-0"
             >
-              Review & Terms
+              {isPl ? "Podsumowanie" : "Review & Terms"}
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </Button>
           )}
@@ -2424,9 +2702,15 @@ export function CheckoutFlow({
             >
               {pricing.isOnRequest
                 ? isSubmitting
-                  ? "Submitting..."
-                  : "Submit Request"
-                : "Continue to Pay"}
+                  ? isPl
+                    ? "Zapisywanie..."
+                    : "Submitting..."
+                  : isPl
+                    ? "Wyślij zapytanie"
+                    : "Submit Request"
+                : isPl
+                  ? "Do płatności"
+                  : "Continue to Pay"}
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </Button>
           )}

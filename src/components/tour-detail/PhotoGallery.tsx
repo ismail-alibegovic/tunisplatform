@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { useScrollLock } from "@/components/ui/useScrollLock";
+import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import type { TourImage } from "@/types/domain";
 
@@ -42,6 +43,10 @@ function getMdServerSnapshot(): boolean {
 }
 
 export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const td = messages.tourDetail;
+
   const orderedImages = useMemo(
     () =>
       [...images].sort((a, b) =>
@@ -101,20 +106,23 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
     setCarouselIndex(clamped);
   }, [totalCount]);
 
-  const scrollCarouselTo = useCallback((index: number) => {
-    const el = carouselRef.current;
-    if (!el) return;
-    const clamped = Math.max(0, Math.min(totalCount - 1, index));
-    el.scrollTo({
-      left: clamped * el.clientWidth,
-      behavior:
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-    });
-    setCarouselIndex(clamped);
-  }, [totalCount]);
+  const scrollCarouselTo = useCallback(
+    (index: number) => {
+      const el = carouselRef.current;
+      if (!el) return;
+      const clamped = Math.max(0, Math.min(totalCount - 1, index));
+      el.scrollTo({
+        left: clamped * el.clientWidth,
+        behavior:
+          typeof window !== "undefined" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+      });
+      setCarouselIndex(clamped);
+    },
+    [totalCount],
+  );
 
   useEffect(() => {
     if (!isLightboxOpen) return;
@@ -149,7 +157,9 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
   }
 
   return (
-    <section aria-label="Excursion photography">
+    <section
+      aria-label={isPl ? "Zdjęcia z wycieczki" : "Excursion photography"}
+    >
       {/* Mobile (<768px): Full-bleed swipeable scroll-snap carousel */}
       <div className="md:hidden -mx-4 sm:-mx-6">
         <div className="relative bg-linen border-y border-sand">
@@ -159,7 +169,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
             data-testid="gallery-mobile-carousel"
             role="region"
             aria-roledescription="carousel"
-            aria-label={`${tourTitle} photos`}
+            aria-label={isPl ? `${tourTitle} — zdjęcia` : `${tourTitle} photos`}
             className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-x"
           >
             {orderedImages.map((img, idx) => (
@@ -175,7 +185,11 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                       ? "gallery-primary-btn"
                       : `gallery-mobile-slide-${idx}`
                   }
-                  aria-label={`Open photo ${idx + 1} of ${totalCount} in fullscreen: ${img.alt}`}
+                  aria-label={
+                    isPl
+                      ? `Otwórz zdjęcie ${idx + 1} z ${totalCount} na pełnym ekranie: ${img.alt}`
+                      : `Open photo ${idx + 1} of ${totalCount} in fullscreen: ${img.alt}`
+                  }
                   className="relative block aspect-[4/3] sm:aspect-[3/2] w-full overflow-hidden text-left cursor-pointer"
                 >
                   <Image
@@ -207,11 +221,15 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
             type="button"
             onClick={() => openAt(carouselIndex)}
             data-testid={!isMdUp ? "gallery-view-all-btn" : undefined}
-            aria-label={`View all ${totalCount} photos in fullscreen`}
+            aria-label={
+              isPl
+                ? `Zobacz wszystkie zdjęcia (${totalCount}) na pełnym ekranie`
+                : `View all ${totalCount} photos in fullscreen`
+            }
             className="absolute bottom-2.5 left-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-sand/85 bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-xs cursor-pointer"
           >
             <Expand className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-            <span>Fullscreen</span>
+            <span>{isPl ? "Pełny ekran" : "Fullscreen"}</span>
           </button>
         </div>
 
@@ -224,7 +242,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
             <div
               className="flex items-center gap-1.5 shrink-0"
               role="tablist"
-              aria-label="Photo slides"
+              aria-label={isPl ? "Slajdy zdjęć" : "Photo slides"}
             >
               {orderedImages.map((img, idx) => {
                 const isCurrent = idx === carouselIndex;
@@ -234,7 +252,9 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                     type="button"
                     role="tab"
                     aria-selected={isCurrent}
-                    aria-label={`Go to photo ${idx + 1}`}
+                    aria-label={
+                      isPl ? `Przejdź do zdjęcia ${idx + 1}` : `Go to photo ${idx + 1}`
+                    }
                     onClick={() => scrollCarouselTo(idx)}
                     className="inline-flex h-6 w-4 items-center justify-center cursor-pointer"
                   >
@@ -252,7 +272,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
         </div>
       </div>
 
-      {/* Desktop (>=768px): Editorial Bento Grid (unchanged) */}
+      {/* Desktop (>=768px): Editorial Bento Grid */}
       <div className="hidden md:block">
         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
           {/* Primary editorial image */}
@@ -268,7 +288,11 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
               type="button"
               onClick={() => openAt(0)}
               data-testid={isMdUp ? "gallery-primary-btn" : undefined}
-              aria-label={`Open photo gallery: ${primaryImage.alt}`}
+              aria-label={
+                isPl
+                  ? `Otwórz galerię zdjęć: ${primaryImage.alt}`
+                  : `Open photo gallery: ${primaryImage.alt}`
+              }
               className="group relative block aspect-[16/10] w-full overflow-hidden text-left cursor-pointer"
             >
               <Image
@@ -282,7 +306,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
               <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-charcoal/45 to-transparent" />
               <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-[3px] border border-sand/80 bg-ivory/92 px-2.5 py-1 text-xs font-medium text-charcoal">
                 <Expand className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-                <span>View full frame</span>
+                <span>{isPl ? "Powiększ zdjęcie" : "View full frame"}</span>
               </span>
             </button>
           </div>
@@ -302,7 +326,11 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                       type="button"
                       onClick={() => openAt(globalIdx)}
                       data-testid={`gallery-thumb-${globalIdx}`}
-                      aria-label={`View photo ${globalIdx + 1}: ${img.alt}`}
+                      aria-label={
+                        isPl
+                          ? `Zobacz zdjęcie ${globalIdx + 1}: ${img.alt}`
+                          : `View photo ${globalIdx + 1}: ${img.alt}`
+                      }
                       className="group relative block aspect-[4/3] h-full w-full overflow-hidden cursor-pointer"
                     >
                       <Image
@@ -315,7 +343,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                       />
                       {isLastVisible && totalCount > 5 && (
                         <span className="absolute inset-0 flex items-center justify-center bg-charcoal/50 text-xs font-semibold tracking-[0.06em] text-ivory uppercase">
-                          +{totalCount - 5} more
+                          +{totalCount - 5} {isPl ? "więcej" : "more"}
                         </span>
                       )}
                     </button>
@@ -338,7 +366,9 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
             className="inline-flex items-center gap-2 rounded-[3px] border border-sand bg-linen px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-charcoal transition-colors hover:border-charcoal/35 hover:bg-linen-deep cursor-pointer"
           >
             <Camera className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-            <span>View all photos ({totalCount})</span>
+            <span>
+              {td.viewAllPhotos} ({totalCount})
+            </span>
           </button>
         </div>
       </div>
@@ -348,7 +378,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${tourTitle} photo gallery`}
+          aria-label={`${tourTitle} — ${td.galleryTitle}`}
           data-testid="gallery-lightbox"
           className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-charcoal/96 text-ivory"
           onTouchStart={(event) => {
@@ -414,7 +444,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
               type="button"
               onClick={closeLightbox}
               data-testid="lightbox-close-btn"
-              aria-label="Close photo gallery"
+              aria-label={td.closeLightbox}
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-ivory/25 bg-ivory/10 text-ivory transition-colors hover:bg-ivory/20 cursor-pointer"
             >
               <X className="h-5 w-5" strokeWidth={1.75} />
@@ -431,7 +461,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 type="button"
                 onClick={showPrevious}
                 data-testid="lightbox-prev-btn"
-                aria-label="Previous photo"
+                aria-label={td.previousPhoto}
                 className="absolute left-2 sm:left-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-ivory/25 bg-charcoal/80 text-ivory transition-colors hover:bg-ivory hover:text-charcoal cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.75} />
@@ -453,7 +483,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 type="button"
                 onClick={showNext}
                 data-testid="lightbox-next-btn"
-                aria-label="Next photo"
+                aria-label={td.nextPhoto}
                 className="absolute right-2 sm:right-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-ivory/25 bg-charcoal/80 text-ivory transition-colors hover:bg-ivory hover:text-charcoal cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
@@ -473,7 +503,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 </p>
                 {currentImage.credit && (
                   <p className="text-xs text-ivory/65 shrink-0">
-                    Photo: {currentImage.credit}
+                    {isPl ? "Zdjęcie:" : "Photo:"} {currentImage.credit}
                     {currentImage.license ? ` (${currentImage.license})` : ""}
                   </p>
                 )}
@@ -486,7 +516,9 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                       key={img.id}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
-                      aria-label={`Select photo ${idx + 1}`}
+                      aria-label={
+                        isPl ? `Wybierz zdjęcie ${idx + 1}` : `Select photo ${idx + 1}`
+                      }
                       className={cn(
                         "relative h-11 w-16 shrink-0 overflow-hidden rounded-[2px] border transition-opacity cursor-pointer",
                         idx === activeIndex

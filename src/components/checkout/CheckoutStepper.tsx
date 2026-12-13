@@ -1,17 +1,11 @@
 "use client";
 
+import { useMemo } from "react";
 import { Check } from "lucide-react";
+import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 
 export type CheckoutStepNumber = 1 | 2 | 3 | 4 | 5;
-
-const CHECKOUT_STEPS: { step: CheckoutStepNumber; label: string; shortLabel: string }[] = [
-  { step: 1, label: "Booking Review", shortLabel: "Review" },
-  { step: 2, label: "Customer Info", shortLabel: "Details" },
-  { step: 3, label: "Review & Terms", shortLabel: "Terms" },
-  { step: 4, label: "Simulated Payment", shortLabel: "Payment" },
-  { step: 5, label: "Confirmation", shortLabel: "Voucher" },
-];
 
 export interface CheckoutStepperProps {
   currentStep: CheckoutStepNumber;
@@ -24,15 +18,39 @@ export function CheckoutStepper({
   onStepSelect,
   maxReachableStep = currentStep,
 }: CheckoutStepperProps) {
-  const currentItem =
-    CHECKOUT_STEPS.find((item) => item.step === currentStep) ??
-    CHECKOUT_STEPS[0];
-  const progressPercent = Math.round(
-    (currentStep / CHECKOUT_STEPS.length) * 100,
-  );
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const s = messages.checkout.stepper;
+
+  const steps: { step: CheckoutStepNumber; label: string; shortLabel: string }[] =
+    useMemo(
+      () =>
+        isPl
+          ? [
+              { step: 1, label: "Przegląd wycieczki", shortLabel: s.step1 },
+              { step: 2, label: "Dane uczestnika", shortLabel: s.step2 },
+              { step: 3, label: "Podsumowanie i zgody", shortLabel: s.step3 },
+              { step: 4, label: "Symulacja płatności", shortLabel: s.step4 },
+              { step: 5, label: "Potwierdzenie i voucher", shortLabel: s.step5 },
+            ]
+          : [
+              { step: 1, label: "Booking Review", shortLabel: s.step1 },
+              { step: 2, label: "Customer Info", shortLabel: s.step2 },
+              { step: 3, label: "Review & Terms", shortLabel: s.step3 },
+              { step: 4, label: "Simulated Payment", shortLabel: s.step4 },
+              { step: 5, label: "Confirmation", shortLabel: s.step5 },
+            ],
+      [isPl, s],
+    );
+
+  const currentItem = steps.find((item) => item.step === currentStep) ?? steps[0];
+  const progressPercent = Math.round((currentStep / steps.length) * 100);
 
   return (
-    <nav aria-label="Checkout progress" className="w-full">
+    <nav
+      aria-label={isPl ? "Postęp rezerwacji" : "Checkout progress"}
+      className="w-full"
+    >
       {/* Compact mobile progress indicator */}
       <div
         data-testid="checkout-mobile-progress"
@@ -40,7 +58,9 @@ export function CheckoutStepper({
       >
         <div className="flex items-baseline justify-between gap-3">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-terracotta-hover">
-            Step {currentStep} of {CHECKOUT_STEPS.length}
+            {isPl
+              ? `Krok ${currentStep} z ${steps.length}`
+              : `Step ${currentStep} of ${steps.length}`}
           </span>
           <span className="text-sm font-medium text-charcoal truncate">
             {currentItem.label}
@@ -50,8 +70,12 @@ export function CheckoutStepper({
           role="progressbar"
           aria-valuenow={currentStep}
           aria-valuemin={1}
-          aria-valuemax={CHECKOUT_STEPS.length}
-          aria-label={`Step ${currentStep} of ${CHECKOUT_STEPS.length}: ${currentItem.label}`}
+          aria-valuemax={steps.length}
+          aria-label={
+            isPl
+              ? `Krok ${currentStep} z ${steps.length}: ${currentItem.label}`
+              : `Step ${currentStep} of ${steps.length}: ${currentItem.label}`
+          }
           className="h-1.5 w-full overflow-hidden rounded-full bg-sand/70"
         >
           <div
@@ -63,7 +87,7 @@ export function CheckoutStepper({
 
       {/* Desktop 5-step bar */}
       <ol className="hidden md:grid md:grid-cols-5 md:gap-3">
-        {CHECKOUT_STEPS.map((item) => {
+        {steps.map((item) => {
           const isCompleted = item.step < currentStep;
           const isCurrent = item.step === currentStep;
           const canNavigate =
@@ -77,10 +101,8 @@ export function CheckoutStepper({
               <span
                 className={cn(
                   "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold transition-colors",
-                  isCurrent &&
-                    "border-terracotta bg-terracotta text-ivory",
-                  isCompleted &&
-                    "border-olive bg-olive text-ivory",
+                  isCurrent && "border-terracotta bg-terracotta text-ivory",
+                  isCompleted && "border-olive bg-olive text-ivory",
                   !isCurrent &&
                     !isCompleted &&
                     "border-sand bg-ivory text-slate",

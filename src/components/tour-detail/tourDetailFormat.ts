@@ -1,4 +1,6 @@
+import type { ActiveLocale } from "@/config/locales";
 import { getSeasonShortLabel } from "@/lib/availability";
+import { formatDaysCount, formatNightsCount } from "@/lib/i18n/formatting";
 import type {
   ConfirmationStatus,
   Season,
@@ -14,26 +16,71 @@ const CANONICAL_SEASON_ORDER: readonly Season[] = [
   "winter",
 ];
 
-const SHORT_MONTH_NAMES = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-] as const;
+const SHORT_MONTH_NAMES_BY_LOCALE: Record<ActiveLocale, readonly string[]> = {
+  en: [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ],
+  pl: [
+    "sty",
+    "lut",
+    "mar",
+    "kwi",
+    "maj",
+    "cze",
+    "lip",
+    "sie",
+    "wrz",
+    "paź",
+    "lis",
+    "gru",
+  ],
+};
 
 export const ILLUSTRATIVE_SEASONAL_NOTICE =
   "Illustrative seasonal availability — subject to operator confirmation.";
 
 export const UNCONFIRMED_CANCELLATION_NOTICE =
   "Cancellation terms are confirmed by the operator prior to booking.";
+
+export function getIllustrativeSeasonalNotice(
+  locale: ActiveLocale = "en",
+): string {
+  return locale === "pl"
+    ? "Orientacyjna dostępność sezonowa — wymaga potwierdzenia przez lokalnego organizatora."
+    : ILLUSTRATIVE_SEASONAL_NOTICE;
+}
+
+export function getUnconfirmedCancellationNotice(
+  locale: ActiveLocale = "en",
+): string {
+  return locale === "pl"
+    ? "Warunki anulacji są potwierdzane przez organizatora przed dokonaniem rezerwacji."
+    : UNCONFIRMED_CANCELLATION_NOTICE;
+}
+
+/**
+ * Normalizes "+1 day" / "+2 days" suffixes inside returnTime strings for Polish views.
+ */
+export function formatReturnTime(
+  returnTime: string,
+  locale: ActiveLocale = "en",
+): string {
+  if (locale !== "pl") return returnTime;
+  return returnTime
+    .replace(/\(\+1 day\)/gi, "(+1 dzień)")
+    .replace(/\(\+2 days\)/gi, "(+2 dni)");
+}
 
 /**
  * Computes a duration label strictly aligned with the active departure option's
@@ -43,12 +90,13 @@ export const UNCONFIRMED_CANCELLATION_NOTICE =
 export function formatActiveDuration(
   tour: Pick<Tour, "durationLabel" | "durationHours" | "durationDays">,
   activeOption: Pick<TourDepartureOption, "schedule">,
+  locale: ActiveLocale = "en",
 ): string {
   const { durationDays, durationHours } = activeOption.schedule;
 
   if (durationDays >= 2) {
     const nights = durationDays - 1;
-    return `${durationDays} Days / ${nights} Night${nights > 1 ? "s" : ""}`;
+    return `${formatDaysCount(durationDays, locale)} / ${formatNightsCount(nights, locale)}`;
   }
 
   if (
@@ -62,6 +110,20 @@ export function formatActiveDuration(
   const mins = Math.round((durationHours - wholeHours) * 60);
   const adjustedHours = mins === 60 ? wholeHours + 1 : wholeHours;
   const adjustedMins = mins === 60 ? 0 : mins;
+
+  if (locale === "pl") {
+    const timePart =
+      adjustedMins > 0
+        ? `${adjustedHours} godz. ${adjustedMins} min`
+        : `${adjustedHours} godz.`;
+    const band =
+      durationHours >= 6.5
+        ? "Cały dzień"
+        : durationHours >= 3.5
+          ? "Pół dnia"
+          : "Krótka wycieczka";
+    return `${band} · ${timePart}`;
+  }
 
   const timePart =
     adjustedMins > 0 ? `${adjustedHours}h ${adjustedMins}m` : `${adjustedHours}h`;
@@ -78,17 +140,23 @@ export function formatActiveDuration(
 
 /**
  * Formats a list of operating months (1–12) into a concise human-readable range
- * such as "May–Oct" or "Jan–Dec".
+ * such as "May–Oct" / "maj–paź" or "Jan–Dec" / "sty–gru".
  */
-export function formatOperatingMonths(months?: number[]): string | null {
+export function formatOperatingMonths(
+  months?: number[],
+  locale: ActiveLocale = "en",
+): string | null {
   if (!months || months.length === 0) return null;
 
+  const shortMonthNames = SHORT_MONTH_NAMES_BY_LOCALE[locale];
   const uniqueSorted = Array.from(
     new Set(months.filter((m) => Number.isInteger(m) && m >= 1 && m <= 12)),
   ).sort((a, b) => a - b);
 
   if (uniqueSorted.length === 0) return null;
-  if (uniqueSorted.length === 12) return "Jan–Dec";
+  if (uniqueSorted.length === 12) {
+    return `${shortMonthNames[0]}–${shortMonthNames[11]}`;
+  }
 
   const ranges: string[] = [];
   let start = uniqueSorted[0];
@@ -101,8 +169,8 @@ export function formatOperatingMonths(months?: number[]): string | null {
     } else {
       ranges.push(
         start === prev
-          ? SHORT_MONTH_NAMES[start - 1]
-          : `${SHORT_MONTH_NAMES[start - 1]}–${SHORT_MONTH_NAMES[prev - 1]}`,
+          ? shortMonthNames[start - 1]
+          : `${shortMonthNames[start - 1]}–${shortMonthNames[prev - 1]}`,
       );
       start = curr;
       prev = curr;
@@ -111,8 +179,8 @@ export function formatOperatingMonths(months?: number[]): string | null {
 
   ranges.push(
     start === prev
-      ? SHORT_MONTH_NAMES[start - 1]
-      : `${SHORT_MONTH_NAMES[start - 1]}–${SHORT_MONTH_NAMES[prev - 1]}`,
+      ? shortMonthNames[start - 1]
+      : `${shortMonthNames[start - 1]}–${shortMonthNames[prev - 1]}`,
   );
 
   return ranges.join(", ");
@@ -123,14 +191,19 @@ export function formatOperatingMonths(months?: number[]): string | null {
  */
 export function formatSeasonList(
   seasons: Season[],
-  options: { condenseAll?: boolean } = {},
+  options: { condenseAll?: boolean; locale?: ActiveLocale } = {},
 ): string {
+  const locale = options.locale ?? "en";
   const unique = CANONICAL_SEASON_ORDER.filter((s) => seasons.includes(s));
-  if (unique.length === 0) return "Seasonal";
-  if (unique.length === 4 && options.condenseAll) {
-    return "Year-round (all 4 seasons)";
+  if (unique.length === 0) {
+    return locale === "pl" ? "Sezonowo" : "Seasonal";
   }
-  return unique.map((s) => getSeasonShortLabel(s)).join(", ");
+  if (unique.length === 4 && options.condenseAll) {
+    return locale === "pl"
+      ? "Cały rok (wszystkie 4 pory roku)"
+      : "Year-round (all 4 seasons)";
+  }
+  return unique.map((s) => getSeasonShortLabel(s, locale)).join(", ");
 }
 
 export function getEffectiveSeasonsAndMonths(
@@ -156,11 +229,40 @@ export function getEffectiveSeasonsAndMonths(
   };
 }
 
-export function getWeatherDependencyMeta(level: WeatherDependencyLevel): {
+export function getWeatherDependencyMeta(
+  level: WeatherDependencyLevel,
+  locale: ActiveLocale = "en",
+): {
   label: string;
   shortLabel: string;
   toneClass: string;
 } {
+  if (locale === "pl") {
+    switch (level) {
+      case "high":
+        return {
+          label: "Wysoka zależność od pogody",
+          shortLabel: "Wysoka (pogoda i warunki morskie)",
+          toneClass:
+            "border-terracotta/40 bg-terracotta/10 text-terracotta-hover",
+        };
+      case "moderate":
+        return {
+          label: "Umiarkowana zależność od pogody",
+          shortLabel: "Umiarkowana",
+          toneClass:
+            "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+        };
+      case "low":
+      default:
+        return {
+          label: "Niska zależność od pogody",
+          shortLabel: "Niska",
+          toneClass: "border-olive/35 bg-olive/10 text-olive",
+        };
+    }
+  }
+
   switch (level) {
     case "high":
       return {
@@ -172,7 +274,8 @@ export function getWeatherDependencyMeta(level: WeatherDependencyLevel): {
       return {
         label: "Moderate weather dependency",
         shortLabel: "Moderate",
-        toneClass: "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+        toneClass:
+          "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
       };
     case "low":
     default:
@@ -186,27 +289,57 @@ export function getWeatherDependencyMeta(level: WeatherDependencyLevel): {
 
 export function getCancellationSummary(
   tour: Pick<Tour, "confirmationStatus" | "cancellationPolicy">,
+  locale: ActiveLocale = "en",
 ): string {
   if (tour.confirmationStatus === "sample-unconfirmed") {
-    return UNCONFIRMED_CANCELLATION_NOTICE;
+    return getUnconfirmedCancellationNotice(locale);
   }
   const trimmed = tour.cancellationPolicy?.trim();
   return trimmed && trimmed.length > 0
     ? trimmed
-    : UNCONFIRMED_CANCELLATION_NOTICE;
+    : getUnconfirmedCancellationNotice(locale);
 }
 
-export function getConfirmationBadgeMeta(status: ConfirmationStatus): {
+export function getConfirmationBadgeMeta(
+  status: ConfirmationStatus,
+  locale: ActiveLocale = "en",
+): {
   label: string;
   shortLabel: string;
   toneClass: string;
 } {
+  if (locale === "pl") {
+    switch (status) {
+      case "sample-unconfirmed":
+        return {
+          label: "Program przykładowy · Wymaga potwierdzenia organizatora",
+          shortLabel: "Przykładowy · Do potwierdzenia",
+          toneClass:
+            "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+        };
+      case "operator-confirmed":
+        return {
+          label: "Potwierdzone przez organizatora",
+          shortLabel: "Potwierdzona trasa",
+          toneClass: "border-olive/35 bg-olive/10 text-olive",
+        };
+      case "demo-illustrative":
+      default:
+        return {
+          label: "Orientacyjny harmonogram i cennik",
+          shortLabel: "Podgląd orientacyjny",
+          toneClass: "border-sand bg-linen text-slate",
+        };
+    }
+  }
+
   switch (status) {
     case "sample-unconfirmed":
       return {
         label: "Sample itinerary · Operator confirmation required",
         shortLabel: "Sample · To be confirmed",
-        toneClass: "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
+        toneClass:
+          "border-mediterranean/35 bg-mediterranean/10 text-mediterranean",
       };
     case "operator-confirmed":
       return {
@@ -222,4 +355,46 @@ export function getConfirmationBadgeMeta(status: ConfirmationStatus): {
         toneClass: "border-sand bg-linen text-slate",
       };
   }
+}
+
+const LANGUAGE_MAP: Record<string, { en: string; pl: string }> = {
+  english: { en: "English", pl: "angielski" },
+  angielski: { en: "English", pl: "angielski" },
+  french: { en: "French", pl: "francuski" },
+  francuski: { en: "French", pl: "francuski" },
+  german: { en: "German", pl: "niemiecki" },
+  niemiecki: { en: "German", pl: "niemiecki" },
+  polish: { en: "Polish", pl: "polski" },
+  polski: { en: "Polish", pl: "polski" },
+  italian: { en: "Italian", pl: "włoski" },
+  włoski: { en: "Italian", pl: "włoski" },
+  spanish: { en: "Spanish", pl: "hiszpański" },
+  hiszpański: { en: "Spanish", pl: "hiszpański" },
+  arabic: { en: "Arabic", pl: "arabski" },
+  arabski: { en: "Arabic", pl: "arabski" },
+};
+
+/**
+ * Localizes and deduplicates guide language names across EN/PL overlays.
+ */
+export function localizeGuideLanguages(
+  languages: string[],
+  locale: ActiveLocale = "en",
+): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const raw of languages) {
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    const mapped = LANGUAGE_MAP[trimmed.toLowerCase()];
+    const display = mapped ? mapped[locale] : trimmed;
+    const dedupeKey = display.toLowerCase();
+    if (!seen.has(dedupeKey)) {
+      seen.add(dedupeKey);
+      result.push(display);
+    }
+  }
+
+  return result;
 }

@@ -64,7 +64,7 @@ export function MobileExpandableSection({
             <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
               {eyebrow}
             </p>
-            <h2 className="mt-0.5 font-serif text-xl sm:text-[1.35rem] font-medium text-charcoal leading-snug">
+            <h2 className="mt-0.5 font-serif text-xl sm:text-[1.35rem] font-medium text-charcoal leading-snug break-words">
               {title}
             </h2>
             {!isOpen && summary && (
@@ -116,7 +116,7 @@ export function MobileExpandableSection({
             <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
               {eyebrow}
             </p>
-            <h2 className="mt-0.5 font-serif text-xl font-medium text-charcoal leading-snug">
+            <h2 className="mt-0.5 font-serif text-xl font-medium text-charcoal leading-snug break-words">
               {title}
             </h2>
             {!isOpen && summary && (

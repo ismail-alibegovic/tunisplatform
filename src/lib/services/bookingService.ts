@@ -33,6 +33,8 @@ export interface CreateBookingInput {
   travellers?: Traveller[];
   paymentMode?: PaymentMode;
   specialRequests?: string;
+  locale?: "en" | "pl";
+  experienceTierLabel?: string;
 }
 
 export interface BookingService {
@@ -197,6 +199,16 @@ export class LocalBookingService implements BookingService {
       },
       status: bookingStatus,
       specialRequests: input.specialRequests?.trim() || undefined,
+      locale: input.locale,
+      experienceTierLabel:
+        input.experienceTierLabel ??
+        (variant.tourType === "private"
+          ? input.locale === "pl"
+            ? "Wycieczka VIP"
+            : "VIP Experience"
+          : input.locale === "pl"
+            ? "Wycieczka standardowa"
+            : "Standard Experience"),
       createdAt: now,
       updatedAt: now,
       isDemoSeed: false,

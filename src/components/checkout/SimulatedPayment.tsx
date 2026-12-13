@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -28,13 +27,21 @@ import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { LocaleLink } from "@/components/ui/LocaleLink";
 import { brandConfig } from "@/config/brand";
 import { getDepartureHubMeta } from "@/config/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
-import { formatPrice } from "@/lib/currency";
+import {
+  formatDateLocalized,
+  formatDurationLocalized,
+  formatPartySummary,
+  formatPriceEur,
+} from "@/lib/i18n/formatting";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { bookingService } from "@/lib/services/bookingService";
-import { cn, formatDisplayDate, formatDuration } from "@/lib/utils";
+import { getExperienceTierLabel } from "@/lib/terminology";
+import { cn } from "@/lib/utils";
 import type {
   DepartureCity,
   PaymentMode,
@@ -53,6 +60,10 @@ export function SimulatedPayment({
   departureCities,
   pickupLocations,
 }: SimulatedPaymentProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const mp = messages.checkout.paymentPage;
+  const mc = messages.checkout;
   const router = useRouter();
   const { checkoutDraft, setCheckoutDraft, isHydrated } =
     useTravelPreferences();
@@ -112,8 +123,9 @@ export function SimulatedPayment({
       childAges: checkoutDraft.childAges,
       selectedExtras,
       paymentMode: effectiveMode,
+      locale,
     });
-  }, [resolved, checkoutDraft, selectedExtras, effectiveMode]);
+  }, [resolved, checkoutDraft, selectedExtras, effectiveMode, locale]);
 
   const pickupLocation = useMemo(() => {
     if (!resolved || !checkoutDraft) return undefined;
@@ -134,24 +146,39 @@ export function SimulatedPayment({
     setCheckoutDraft({
       ...checkoutDraft,
       paymentMode: mode,
+      locale,
       updatedAt: new Date().toISOString(),
     });
   };
 
   const handleLoadFallbackGuest = () => {
-    const fallbackGuest: CheckoutCustomerInfo = {
-      firstName: "Claire",
-      lastName: "Bennett",
-      email: "claire.bennett@example.test",
-      phone: "+44 7700 900112",
-      whatsapp: "+44 7700 900112",
-      nationality: "United Kingdom",
-      pickupHotel:
-        checkoutDraft?.pickupHotel.trim() ||
-        "Iberostar Selection Kuriat Palace, Skanes",
-      leadTravellerNotes: "",
-      specialRequests: checkoutDraft?.specialRequests ?? "",
-    };
+    const fallbackGuest: CheckoutCustomerInfo = isPl
+      ? {
+          firstName: "Marek",
+          lastName: "Kowalski",
+          email: "marek.kowalski@example.test",
+          phone: "+48 500 120 340",
+          whatsapp: "+48 500 120 340",
+          nationality: "Polska",
+          pickupHotel:
+            checkoutDraft?.pickupHotel.trim() ||
+            "Iberostar Selection Kuriat Palace, Skanes",
+          leadTravellerNotes: "",
+          specialRequests: checkoutDraft?.specialRequests ?? "",
+        }
+      : {
+          firstName: "Claire",
+          lastName: "Bennett",
+          email: "claire.bennett@example.test",
+          phone: "+44 7700 900112",
+          whatsapp: "+44 7700 900112",
+          nationality: "United Kingdom",
+          pickupHotel:
+            checkoutDraft?.pickupHotel.trim() ||
+            "Iberostar Selection Kuriat Palace, Skanes",
+          leadTravellerNotes: "",
+          specialRequests: checkoutDraft?.specialRequests ?? "",
+        };
     saveCheckoutCustomer(fallbackGuest);
     setCustomerOverride(fallbackGuest);
   };
@@ -199,16 +226,23 @@ export function SimulatedPayment({
         ],
         paymentMode: modeToUse,
         specialRequests: customer.specialRequests || undefined,
+        locale,
+        experienceTierLabel: getExperienceTierLabel(
+          resolved.variant.tourType,
+          locale,
+        ),
       });
 
       setCheckoutDraft(null);
       clearCheckoutCustomer();
-      router.push(`/booking/confirmation/${booking.reference}`);
+      router.push(`/${locale}/booking/confirmation/${booking.reference}`);
     } catch (err) {
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Unable to complete simulated booking.",
+          : isPl
+            ? "Nie udało się zapisać rezerwacji podglądowej."
+            : "Unable to complete simulated booking.",
       );
       setIsProcessing(false);
     }
@@ -250,17 +284,17 @@ export function SimulatedPayment({
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <EmptyState
-          title="No active reservation draft found"
-          description="Start from an excursion page or load a sample excursion in Checkout before proceeding to simulated payment."
-          actionLabel="Go to Checkout"
-          actionHref="/checkout"
+          title={mc.noDraftTitle}
+          description={mc.noDraftBody}
+          actionLabel={mp.backToCheckoutBtn}
+          actionHref={`/${locale}/checkout`}
           secondaryAction={
-            <Link
+            <LocaleLink
               href="/tours"
               className={buttonVariants({ variant: "outline", size: "md" })}
             >
-              Browse Excursions
-            </Link>
+              {mc.browseToursBtn}
+            </LocaleLink>
           }
         />
       </div>
@@ -269,7 +303,7 @@ export function SimulatedPayment({
 
   const { tour, departureOption, variant } = resolved;
   const hubMeta =
-    getDepartureHubMeta(departureOption.citySlug) ??
+    getDepartureHubMeta(departureOption.citySlug, locale) ??
     departureCities.find((c) => c.slug === departureOption.citySlug);
   const depositEligible =
     !pricing.isOnRequest &&
@@ -277,66 +311,65 @@ export function SimulatedPayment({
     variant.priceRule.depositPercentage < 100;
 
   const totalDisplayLabel = pricing.isOnRequest
-    ? "On request"
-    : formatPrice(pricing.total, pricing.currency);
+    ? messages.terminology.priceOnRequest
+    : formatPriceEur(pricing.total, locale);
   const dueNowDisplayLabel = pricing.isOnRequest
-    ? "On request"
-    : formatPrice(pricing.deposit.amountDueNow, pricing.currency);
+    ? messages.terminology.priceOnRequest
+    : formatPriceEur(pricing.deposit.amountDueNow, locale);
+  const experienceTierLabel = getExperienceTierLabel(variant.tourType, locale);
 
   const renderSummaryBody = (withTestIds: boolean) => (
     <>
       <dl className="space-y-2 text-xs text-slate">
         <div className="flex justify-between gap-2">
-          <dt>Departure City</dt>
+          <dt>{messages.booking.voucher.departureCity}</dt>
           <dd className="font-medium text-charcoal text-right">
             {hubMeta?.name ?? departureOption.cityName}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt>Date</dt>
+          <dt>{messages.booking.voucher.travelDate}</dt>
           <dd className="font-mono text-charcoal text-right">
-            {formatDisplayDate(checkoutDraft.date)}
+            {formatDateLocalized(checkoutDraft.date, locale)}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt>Schedule</dt>
+          <dt>{messages.booking.voucher.departureReturn}</dt>
           <dd className="font-mono text-charcoal text-right">
             {departureOption.schedule.departureTime} –{" "}
             {departureOption.schedule.returnTime}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt>Duration</dt>
+          <dt>{messages.tourDetail.duration}</dt>
           <dd className="font-mono text-charcoal text-right">
-            {formatDuration(
+            {formatDurationLocalized(
               departureOption.schedule.durationHours,
               departureOption.schedule.durationDays,
+              locale,
             )}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt>Format</dt>
+          <dt>{messages.tourDetail.groupType}</dt>
           <dd className="text-charcoal text-right min-w-0 break-words">
-            {variant.title}
+            {experienceTierLabel} · {variant.title}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt>Travellers</dt>
+          <dt>{messages.booking.voucher.participants}</dt>
           <dd className="text-charcoal text-right">
-            {pricing.adults} Adult{pricing.adults > 1 ? "s" : ""}
-            {pricing.children > 0
-              ? `, ${pricing.children} Child${
-                  pricing.children > 1 ? "ren" : ""
-                }`
-              : ""}
-            {pricing.infants > 0
-              ? `, ${pricing.infants} Infant${pricing.infants > 1 ? "s" : ""}`
-              : ""}
+            {formatPartySummary(
+              pricing.adults,
+              pricing.children,
+              pricing.infants,
+              locale,
+            )}
           </dd>
         </div>
         {customer && (
           <div className="flex justify-between gap-2 border-t border-sand/70 pt-2">
-            <dt>Lead Guest</dt>
+            <dt>{messages.booking.voucher.leadGuest}</dt>
             <dd className="font-medium text-charcoal text-right">
               {customer.firstName} {customer.lastName}
             </dd>
@@ -344,7 +377,7 @@ export function SimulatedPayment({
         )}
         {customer && (
           <div className="flex justify-between gap-2">
-            <dt>Pickup</dt>
+            <dt>{messages.booking.voucher.hotelAddress}</dt>
             <dd className="text-charcoal text-right min-w-0 break-words">
               {customer.pickupHotel}
             </dd>
@@ -354,13 +387,17 @@ export function SimulatedPayment({
 
       <div className="border-t border-sand pt-3 space-y-2 text-sm">
         <div className="flex justify-between gap-2">
-          <span className="text-slate">Total Reservation Value</span>
+          <span className="text-slate">
+            {messages.booking.voucher.totalValue}
+          </span>
           <span className="font-mono font-semibold text-charcoal shrink-0">
             {totalDisplayLabel}
           </span>
         </div>
         <div className="flex justify-between gap-2">
-          <span className="text-slate">Simulated Amount Due Now</span>
+          <span className="text-slate">
+            {messages.booking.voucher.simulatedAmount}
+          </span>
           <span
             data-testid={withTestIds ? "payment-due-now" : undefined}
             className="font-mono text-lg font-semibold text-terracotta-hover shrink-0"
@@ -369,9 +406,9 @@ export function SimulatedPayment({
           </span>
         </div>
         <div className="flex justify-between gap-2 text-xs text-slate">
-          <span>Remaining Balance</span>
+          <span>{messages.booking.voucher.remainingBalance}</span>
           <span className="font-mono text-charcoal shrink-0">
-            {formatPrice(pricing.deposit.amountRemaining, pricing.currency)}
+            {formatPriceEur(pricing.deposit.amountRemaining, locale)}
           </span>
         </div>
       </div>
@@ -384,18 +421,22 @@ export function SimulatedPayment({
       <div className="space-y-4 sm:space-y-5 border-b border-sand pb-5 sm:pb-6">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="min-w-0">
-            <Link
+            <LocaleLink
               href="/checkout"
               className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-              Back to Checkout
-            </Link>
+              {mp.backToCheckoutBtn}
+            </LocaleLink>
             <h1 className="font-serif text-2xl sm:text-4xl font-medium text-charcoal">
-              Simulated Payment Gateway
+              {mp.title}
             </h1>
           </div>
-          <Badge tone="mediterranean">Step 4 · Sandbox Simulation</Badge>
+          <Badge tone="mediterranean">
+            {isPl
+              ? "Krok 4 · Symulacja testowa"
+              : "Step 4 · Sandbox Simulation"}
+          </Badge>
         </div>
 
         <CheckoutStepper currentStep={4} maxReachableStep={3} />
@@ -404,7 +445,7 @@ export function SimulatedPayment({
       {/* Compact Demo Payment Simulation Notice */}
       <div
         role="region"
-        aria-label="Demo Payment Simulation Notice"
+        aria-label={mp.title}
         data-testid="demo-payment-notice"
         className="mt-4 sm:mt-6 rounded-[4px] border border-mediterranean/45 bg-mediterranean/10 p-3.5 sm:p-4"
       >
@@ -415,12 +456,12 @@ export function SimulatedPayment({
           />
           <div className="space-y-0.5 min-w-0">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-mediterranean">
-              Demo Simulation Only · No Real Charges
+              {isPl
+                ? "Wyłącznie symulacja podglądowa · Brak opłat"
+                : "Demo Simulation Only · No Real Charges"}
             </p>
             <p className="text-xs sm:text-sm text-charcoal leading-relaxed">
-              No payment is processed, no card details are collected, and no
-              booking, email, or WhatsApp message is sent to the operator. Demo
-              reservations are saved only in this browser.
+              {mp.demoNotice}
             </p>
           </div>
         </div>
@@ -438,19 +479,31 @@ export function SimulatedPayment({
         >
           <span className="flex items-center gap-2 min-w-0">
             <span className="text-sm font-semibold text-charcoal">
-              {mobileSummaryOpen ? "Hide summary" : "Show summary"}
+              {mobileSummaryOpen
+                ? isPl
+                  ? "Ukryj podsumowanie"
+                  : "Hide summary"
+                : isPl
+                  ? "Pokaż podsumowanie"
+                  : "Show summary"}
             </span>
             <span className="text-slate" aria-hidden="true">
               ·
             </span>
             <span className="font-mono text-sm font-semibold text-terracotta-hover truncate">
-              {dueNowDisplayLabel} due now
+              {dueNowDisplayLabel} {isPl ? "teraz" : "due now"}
             </span>
           </span>
           {mobileSummaryOpen ? (
-            <ChevronUp className="h-4 w-4 text-slate shrink-0" strokeWidth={1.75} />
+            <ChevronUp
+              className="h-4 w-4 text-slate shrink-0"
+              strokeWidth={1.75}
+            />
           ) : (
-            <ChevronDown className="h-4 w-4 text-slate shrink-0" strokeWidth={1.75} />
+            <ChevronDown
+              className="h-4 w-4 text-slate shrink-0"
+              strokeWidth={1.75}
+            />
           )}
         </button>
 
@@ -461,7 +514,7 @@ export function SimulatedPayment({
           >
             <div className="border-b border-sand/70 pb-2.5">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                Reservation Summary
+                {mc.summaryTitle}
               </p>
               <p className="mt-0.5 font-serif text-lg font-medium text-charcoal">
                 {tour.title}
@@ -477,15 +530,18 @@ export function SimulatedPayment({
         <div className="mt-5 rounded-[4px] border border-terracotta/50 bg-terracotta/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <p className="text-sm font-semibold text-charcoal">
-              Lead traveller details not found in current session
+              {isPl
+                ? "Brak zapisanych danych uczestnika w tej sesji"
+                : "Lead traveller details not found in current session"}
             </p>
             <p className="text-xs text-slate">
-              Complete Step 2 on the Checkout page, or populate a demo guest
-              record for quick simulation.
+              {isPl
+                ? "Wypełnij Krok 2 na stronie rezerwacji lub użyj przykładowych danych gościa, aby przetestować symulację."
+                : "Complete Step 2 on the Checkout page, or populate a demo guest record for quick simulation."}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 shrink-0">
-            <Link
+            <LocaleLink
               href="/checkout"
               className={buttonVariants({
                 variant: "outline",
@@ -493,8 +549,8 @@ export function SimulatedPayment({
                 className: "min-h-[44px] sm:min-h-[36px] w-full sm:w-auto",
               })}
             >
-              Return to Checkout
-            </Link>
+              {mp.backToCheckoutBtn}
+            </LocaleLink>
             <Button
               variant="primary"
               size="sm"
@@ -502,7 +558,9 @@ export function SimulatedPayment({
               onClick={handleLoadFallbackGuest}
               className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto whitespace-normal text-center"
             >
-              Use Demo Guest & Continue
+              {isPl
+                ? "Użyj danych przykładowych"
+                : "Use Demo Guest & Continue"}
             </Button>
           </div>
         </div>
@@ -515,11 +573,11 @@ export function SimulatedPayment({
           {!pricing.isOnRequest && (
             <div className="rounded-[4px] border border-sand bg-linen/50 p-4 sm:p-6 space-y-3.5">
               <h2 className="font-serif text-xl font-medium text-charcoal">
-                Payment Option
+                {messages.booking.voucher.paymentMode}
               </h2>
               <div
                 role="radiogroup"
-                aria-label="Payment option"
+                aria-label={messages.booking.voucher.paymentMode}
                 className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3"
               >
                 <button
@@ -536,10 +594,11 @@ export function SimulatedPayment({
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-charcoal">
-                      Full Payment (100%)
+                      {messages.booking.paymentModes.full}
                     </p>
                     <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
-                      {formatPrice(pricing.total, pricing.currency)} now
+                      {formatPriceEur(pricing.total, locale)}{" "}
+                      {isPl ? "teraz" : "now"}
                     </p>
                   </div>
                   <span
@@ -572,10 +631,11 @@ export function SimulatedPayment({
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-charcoal">
-                        Deposit ({variant.priceRule.depositPercentage}%)
+                        {messages.booking.paymentModes.deposit} (
+                        {variant.priceRule.depositPercentage}%)
                       </p>
                       <p className="mt-0.5 font-mono text-xs text-terracotta-hover font-semibold">
-                        {formatPrice(
+                        {formatPriceEur(
                           pricing.total !== null
                             ? Math.round(
                                 pricing.total *
@@ -583,9 +643,9 @@ export function SimulatedPayment({
                                   100,
                               ) / 100
                             : null,
-                          pricing.currency,
+                          locale,
                         )}{" "}
-                        now
+                        {isPl ? "teraz" : "now"}
                       </p>
                     </div>
                     <span
@@ -618,10 +678,10 @@ export function SimulatedPayment({
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-charcoal">
-                      Pay Later / Request
+                      {messages.booking.paymentModes.payLater}
                     </p>
                     <p className="mt-0.5 font-mono text-xs text-olive font-semibold">
-                      {formatPrice(0, pricing.currency)} due now
+                      {formatPriceEur(0, locale)} {isPl ? "teraz" : "due now"}
                     </p>
                   </div>
                   <span
@@ -657,12 +717,12 @@ export function SimulatedPayment({
                 />
                 <div className="space-y-1.5 min-w-0">
                   <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal">
-                    Simulated Card Payment Declined
+                    {isPl
+                      ? "Symulacja odrzucenia płatności kartą"
+                      : "Simulated Card Payment Declined"}
                   </h2>
                   <p className="text-sm text-charcoal/90 leading-relaxed">
-                    Simulated Card Issuer Response (Code 51 / Do Not Honor): The
-                    demo payment gateway simulated a declined authorization. No
-                    booking has been created and no card has been charged.
+                    {mp.failedNotice}
                   </p>
                 </div>
               </div>
@@ -676,7 +736,7 @@ export function SimulatedPayment({
                   className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                 >
                   <RefreshCw className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  Retry Payment
+                  {mp.retryBtn}
                 </Button>
                 <Button
                   variant="mediterranean"
@@ -685,7 +745,9 @@ export function SimulatedPayment({
                   onClick={handleSwitchToPayLater}
                   className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                 >
-                  Switch to Pay Later / Request Confirmation
+                  {isPl
+                    ? "Przełącz na płatność później"
+                    : "Switch to Pay Later / Request Confirmation"}
                 </Button>
               </div>
             </div>
@@ -702,28 +764,32 @@ export function SimulatedPayment({
                   />
                   <div className="min-w-0">
                     <h2 className="font-serif text-lg sm:text-xl font-medium text-charcoal">
-                      Credit / Debit Card (Demo Visual)
+                      {isPl
+                        ? "Karta płatnicza (wizualizacja testowa)"
+                        : "Credit / Debit Card (Demo Visual)"}
                     </h2>
-                    <p className="text-xs text-slate">
-                      Pre-filled read-only test instrument — no real card input
-                      fields.
-                    </p>
+                    <p className="text-xs text-slate">{mp.cardHint}</p>
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-olive shrink-0">
                   <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                  Read-Only Test Display
+                  {isPl
+                    ? "Podgląd tylko do odczytu"
+                    : "Read-Only Test Display"}
                 </span>
               </div>
 
               {/* Visual Safe Pre-filled Card Display */}
               <div
-                aria-label="Simulated test card details"
+                aria-label={mp.cardNumberLabel}
                 className="rounded-[4px] border border-sand bg-charcoal p-4 sm:p-6 text-ivory space-y-4 sm:space-y-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-sand">
-                    {brandConfig.name} Sandbox Test Instrument
+                    {brandConfig.name}{" "}
+                    {isPl
+                      ? "Karta testowa podglądu"
+                      : "Sandbox Test Instrument"}
                   </span>
                   <Badge
                     tone="sand"
@@ -740,17 +806,19 @@ export function SimulatedPayment({
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 border-t border-sand/25 pt-3.5 sm:pt-4 text-xs">
                   <div className="col-span-2 sm:col-span-1 min-w-0">
                     <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-sand/80">
-                      Demo Cardholder
+                      {mp.cardHolderLabel}
                     </span>
                     <span className="mt-0.5 block font-mono text-sm text-ivory truncate">
                       {customer
                         ? `${customer.firstName} ${customer.lastName}`.toUpperCase()
-                        : "DEMO TRAVELLER"}
+                        : isPl
+                          ? "PODRÓŻNY TESTOWY"
+                          : "DEMO TRAVELLER"}
                     </span>
                   </div>
                   <div>
                     <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-sand/80">
-                      Expiry
+                      {mp.expiryLabel}
                     </span>
                     <span className="mt-0.5 block font-mono text-sm text-ivory">
                       12/28
@@ -758,7 +826,7 @@ export function SimulatedPayment({
                   </div>
                   <div>
                     <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-sand/80">
-                      Security Code
+                      {mp.cvcLabel}
                     </span>
                     <span className="mt-0.5 block font-mono text-sm text-ivory">
                       123
@@ -780,7 +848,9 @@ export function SimulatedPayment({
               {/* Explicit Simulation Actions */}
               <div className="space-y-3 border-t border-sand pt-4 sm:pt-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-                  Choose a Demo Outcome to Test
+                  {isPl
+                    ? "Wybierz wynik symulacji do przetestowania"
+                    : "Choose a Demo Outcome to Test"}
                 </p>
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                   <Button
@@ -791,12 +861,15 @@ export function SimulatedPayment({
                     onClick={() => handleCompleteBooking()}
                     className="flex-1 min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    <CheckCircle2
+                      className="h-4 w-4 shrink-0"
+                      strokeWidth={1.75}
+                    />
                     {isProcessing
-                      ? "Generating Demo Voucher..."
-                      : `Simulate Successful Payment (${formatPrice(
+                      ? mp.processing
+                      : `${mp.simulateSuccessBtn} (${formatPriceEur(
                           pricing.deposit.amountDueNow,
-                          pricing.currency,
+                          locale,
                         )})`}
                   </Button>
 
@@ -808,7 +881,7 @@ export function SimulatedPayment({
                     onClick={handleSimulateDecline}
                     className="min-h-[48px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    Simulate Declined Payment
+                    {mp.simulateFailureBtn}
                   </Button>
                 </div>
               </div>
@@ -817,15 +890,17 @@ export function SimulatedPayment({
             <div className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-6 space-y-5">
               <div className="border-b border-sand pb-4">
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                  Pay Later / Quote Preview
+                  {messages.booking.paymentModes.payLater}
                 </span>
                 <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                  Demo Pay-Later Reservation
+                  {isPl
+                    ? "Rezerwacja z płatnością później (podgląd)"
+                    : "Demo Pay-Later Reservation"}
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-slate leading-relaxed">
-                  No card simulation required. Your demo reservation will be
-                  saved locally in this browser — no payment is charged and no
-                  seat, email, or message is sent to the operator.
+                  {isPl
+                    ? "Nie wymaga symulacji karty. Rezerwacja zostanie zapisana wyłącznie lokalnie w tej przeglądarce — bez płatności i bez wysyłki do organizatora."
+                    : "No card simulation required. Your demo reservation will be saved locally in this browser — no payment is charged and no seat, email, or message is sent to the operator."}
                 </p>
               </div>
 
@@ -849,8 +924,10 @@ export function SimulatedPayment({
               >
                 <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 {isProcessing
-                  ? "Saving Demo Reservation..."
-                  : "Save Demo Pay-Later Reservation"}
+                  ? mp.processing
+                  : isPl
+                    ? "Zapisz rezerwację z płatnością później"
+                    : "Save Demo Pay-Later Reservation"}
               </Button>
             </div>
           )}
@@ -861,7 +938,7 @@ export function SimulatedPayment({
           <div className="lg:sticky lg:top-24 rounded-[4px] border border-sand bg-linen p-5 sm:p-6 space-y-4">
             <div className="border-b border-sand pb-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                Reservation Summary
+                {mc.summaryTitle}
               </p>
               <h2 className="mt-1 font-serif text-xl font-medium text-charcoal">
                 {tour.title}
@@ -881,8 +958,8 @@ export function SimulatedPayment({
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate truncate">
               {effectiveMode === "pay-later" || pricing.isOnRequest
-                ? "Pay on arrival"
-                : "Simulated due now"}
+                ? messages.booking.paymentStatuses.payOnArrival
+                : messages.booking.voucher.simulatedAmount}
             </p>
             <p className="font-serif text-lg font-semibold text-charcoal leading-tight truncate">
               {dueNowDisplayLabel}
@@ -899,7 +976,13 @@ export function SimulatedPayment({
               className="min-h-[44px] shrink-0"
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-              {isProcessing ? "Processing..." : "Pay (Demo)"}
+              {isProcessing
+                ? isPl
+                  ? "Zapisywanie..."
+                  : "Processing..."
+                : isPl
+                  ? "Potwierdź (podgląd)"
+                  : "Pay (Demo)"}
             </Button>
           ) : (
             <Button
@@ -911,7 +994,13 @@ export function SimulatedPayment({
               className="min-h-[44px] shrink-0"
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-              {isProcessing ? "Saving..." : "Save Demo Booking"}
+              {isProcessing
+                ? isPl
+                  ? "Zapisywanie..."
+                  : "Saving..."
+                : isPl
+                  ? "Zapisz rezerwację"
+                  : "Save Demo Booking"}
             </Button>
           )}
         </div>

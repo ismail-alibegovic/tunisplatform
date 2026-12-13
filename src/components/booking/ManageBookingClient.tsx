@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
 import {
   AlertCircle,
   Calendar,
@@ -17,21 +16,30 @@ import {
   Users,
   XCircle,
 } from "lucide-react";
-import {
-  BOOKING_STATUS_META,
-  PAYMENT_MODE_LABELS,
-  PAYMENT_STATUS_META,
-} from "@/components/booking/bookingDisplay";
+import { resolveBookingDisplayData } from "@/components/booking/bookingDisplay";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { brandConfig } from "@/config/brand";
-import { getDepartureHubMeta } from "@/config/navigation";
-import { getNextAvailableDates } from "@/lib/availability";
-import { formatPrice } from "@/lib/currency";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { getBrandCopy } from "@/config/brand";
+import { useLocale } from "@/context/LocaleContext";
+import {
+  getNextAvailableDates,
+  isDateAvailableForTour,
+} from "@/lib/availability";
+import {
+  formatDateLocalized,
+  formatDurationLocalized,
+  formatPriceEur,
+  localizeAvailabilityResult,
+} from "@/lib/i18n/formatting";
 import { bookingService } from "@/lib/services/bookingService";
 import { DEMO_SEED_BOOKINGS } from "@/lib/storage";
-import { cn, formatDisplayDate, formatDuration } from "@/lib/utils";
+import {
+  getBookingStatusMeta,
+  getPaymentStatusMeta,
+} from "@/lib/terminology";
+import { cn } from "@/lib/utils";
 import type { Booking, PickupLocation, Tour } from "@/types/domain";
 
 export interface ManageBookingClientProps {
@@ -56,6 +64,11 @@ export function ManageBookingClient({
   pickupLocations,
 }: ManageBookingClientProps) {
   const isHydrated = useIsClientHydrated();
+  const { locale, messages } = useLocale();
+  const m = messages.booking.manage;
+  const v = messages.booking.voucher;
+  const brand = getBrandCopy(locale);
+  const isPl = locale === "pl";
 
   const [referenceInput, setReferenceInput] = useState(
     initialReference?.trim().toUpperCase() ?? "",
@@ -120,6 +133,11 @@ export function ManageBookingClient({
     );
   }, [activeTour, activeBooking]);
 
+  const activeResolved = useMemo(() => {
+    if (!activeBooking) return undefined;
+    return resolveBookingDisplayData(activeBooking, locale, activeTour);
+  }, [activeBooking, locale, activeTour]);
+
   const suggestedDates = useMemo(() => {
     if (!activeTour || !activeBooking) return [];
     return getNextAvailableDates(
@@ -147,13 +165,19 @@ export function ManageBookingClient({
 
     const normalized = referenceInput.trim().toUpperCase();
     if (!normalized) {
-      setLookupError("Please enter a booking reference (e.g. TNY-2026-MON01).");
+      setLookupError(
+        isPl
+          ? "Wpisz numer rezerwacji (np. TNY-2026-MON01)."
+          : "Please enter a booking reference (e.g. TNY-2026-MON01).",
+      );
       return;
     }
 
     if (requireEmailVerification && !verificationQuery.trim()) {
       setLookupError(
-        "Please enter the lead traveller email or last name to verify.",
+        isPl
+          ? "Wpisz adres e-mail lub nazwisko głównego uczestnika, aby zweryfikować rezerwację."
+          : "Please enter the lead traveller email or last name to verify.",
       );
       return;
     }
@@ -167,8 +191,10 @@ export function ManageBookingClient({
       setActiveRef(null);
       setLookupError(
         requireEmailVerification
-          ? `No booking matched reference "${normalized}" with that email or last name.`
-          : `No booking found with reference "${normalized}". Try one of the pre-seeded demo references below.`,
+          ? isPl
+            ? `Nie znaleziono rezerwacji „${normalized}” pasującej do podanego adresu e-mail lub nazwiska.`
+            : `No booking matched reference "${normalized}" with that email or last name.`
+          : m.notFoundMsg,
       );
       return;
     }
@@ -182,9 +208,19 @@ export function ManageBookingClient({
     if (updated) {
       setRefreshTick((t) => t + 1);
       setConfirmingCancel(false);
+      const updatedStatusLabel = getBookingStatusMeta(
+        updated.status,
+        locale,
+      ).label;
+      const updatedPaymentLabel = getPaymentStatusMeta(
+        updated.payment.status,
+        locale,
+      ).label;
       setActionMessage({
         type: "success",
-        text: `Demo cancellation saved in this browser for ${updated.reference}. Status is now ${BOOKING_STATUS_META[updated.status].label} and simulated payment status is ${PAYMENT_STATUS_META[updated.payment.status].label}. No real refund or operator email was sent.`,
+        text: isPl
+          ? `Anulacja podglądowa zapisana w tej przeglądarce dla ${updated.reference}. Status rezerwacji: ${updatedStatusLabel}; status płatności: ${updatedPaymentLabel}. Nie dokonano prawdziwego zwrotu ani nie wysłano wiadomości.`
+          : `Demo cancellation saved in this browser for ${updated.reference}. Status is now ${updatedStatusLabel} and simulated payment status is ${updatedPaymentLabel}. No real refund or operator email was sent.`,
       });
     }
   };
@@ -193,6 +229,30 @@ export function ManageBookingClient({
     event.preventDefault();
     if (!activeBooking || !rescheduleDate) return;
     setActionMessage(null);
+
+    if (activeTour) {
+      const check = isDateAvailableForTour(
+        activeTour,
+        rescheduleDate,
+        activeBooking.departureCitySlug,
+      );
+      if (!check.available) {
+        const localized = localizeAvailabilityResult(
+          check,
+          locale,
+          rescheduleDate,
+        );
+        setActionMessage({
+          type: "error",
+          text:
+            localized.reason ??
+            (isPl
+              ? "Wybrana data nie jest dostępna dla tej wycieczki."
+              : "Selected date is not available for this excursion."),
+        });
+        return;
+      }
+    }
 
     try {
       const updated = bookingService.rescheduleBooking(
@@ -203,18 +263,20 @@ export function ManageBookingClient({
       if (updated) {
         setRefreshTick((t) => t + 1);
         setRescheduleDate("");
+        const formattedNewDate = formatDateLocalized(updated.date, locale);
         setActionMessage({
           type: "success",
-          text: `Demo departure date updated to ${formatDisplayDate(updated.date)} in this browser only — no operator schedule or email was updated.`,
+          text: isPl
+            ? `Data wyjazdu w podglądzie została zmieniona na ${formattedNewDate} wyłącznie w tej przeglądarce — nie zaktualizowano harmonogramu organizatora ani nie wysłano e-maila.`
+            : `Demo departure date updated to ${formattedNewDate} in this browser only — no operator schedule or email was updated.`,
         });
       }
-    } catch (err) {
+    } catch {
       setActionMessage({
         type: "error",
-        text:
-          err instanceof Error
-            ? err.message
-            : "Selected date is not available for this excursion.",
+        text: isPl
+          ? "Wybrana data nie jest dostępna dla tej wycieczki."
+          : "Selected date is not available for this excursion.",
       });
     }
   };
@@ -224,7 +286,9 @@ export function ManageBookingClient({
     setRefreshTick((t) => t + 1);
     setActionMessage({
       type: "success",
-      text: "Restored the 3 pre-seeded fictional demo bookings.",
+      text: isPl
+        ? "Przywrócono 3 przykładowe rezerwacje podglądowe."
+        : "Restored the 3 pre-seeded fictional demo bookings.",
     });
   };
 
@@ -235,13 +299,13 @@ export function ManageBookingClient({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-              Reservations & Vouchers
+              {messages.nav.bookingsShort}
             </p>
             <h1 className="mt-1 font-serif text-2xl sm:text-4xl font-medium text-charcoal">
-              Manage & Lookup Demo Bookings
+              {m.title}
             </h1>
           </div>
-          <Link
+          <LocaleLink
             href="/tours"
             className={buttonVariants({
               variant: "outline",
@@ -249,13 +313,11 @@ export function ManageBookingClient({
               className: "min-h-[44px] sm:min-h-[36px]",
             })}
           >
-            Explore Excursions
-          </Link>
+            {v.browseToursBtn}
+          </LocaleLink>
         </div>
         <p className="max-w-2xl text-sm text-slate leading-relaxed">
-          Look up any demo reservation saved in this browser session or inspect
-          the pre-seeded samples to view vouchers, reschedule dates, or simulate
-          cancellation. No bookings, payments, or emails are sent externally.
+          {m.subtitle}
         </p>
       </div>
 
@@ -264,12 +326,15 @@ export function ManageBookingClient({
         aria-labelledby="lookup-heading"
         className="rounded-[4px] border border-sand bg-linen/60 p-5 sm:p-6 space-y-5"
       >
-        <h2
-          id="lookup-heading"
-          className="font-serif text-xl font-medium text-charcoal"
-        >
-          Find Reservation by Reference
-        </h2>
+        <div className="space-y-1">
+          <h2
+            id="lookup-heading"
+            className="font-serif text-xl font-medium text-charcoal"
+          >
+            {m.lookupTitle}
+          </h2>
+          <p className="text-xs text-slate">{m.lookupSubtitle}</p>
+        </div>
 
         <form onSubmit={handleLookupSubmit} noValidate className="space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 items-end">
@@ -282,7 +347,7 @@ export function ManageBookingClient({
                 htmlFor="lookup-reference"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
               >
-                Booking Reference
+                {m.referenceLabel}
               </label>
               <input
                 id="lookup-reference"
@@ -296,7 +361,7 @@ export function ManageBookingClient({
                 aria-describedby={lookupError ? "lookup-error-msg" : undefined}
                 value={referenceInput}
                 onChange={(e) => setReferenceInput(e.target.value)}
-                placeholder="e.g. TNY-2026-MON01"
+                placeholder={m.referencePlaceholder}
                 className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 font-mono text-base sm:text-sm text-charcoal placeholder:text-slate/60"
               />
             </div>
@@ -307,7 +372,7 @@ export function ManageBookingClient({
                   htmlFor="lookup-verification"
                   className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate mb-1.5"
                 >
-                  Lead Email or Last Name
+                  {m.emailOrLastNameLabel}
                 </label>
                 <input
                   id="lookup-verification"
@@ -320,7 +385,7 @@ export function ManageBookingClient({
                   aria-describedby={lookupError ? "lookup-error-msg" : undefined}
                   value={verificationQuery}
                   onChange={(e) => setVerificationQuery(e.target.value)}
-                  placeholder="e.g. claire.bennett@example.test"
+                  placeholder={m.emailOrLastNamePlaceholder}
                   className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 text-base sm:text-sm text-charcoal placeholder:text-slate/60"
                 />
               </div>
@@ -335,7 +400,7 @@ export function ManageBookingClient({
                 className="min-h-[44px] w-full"
               >
                 <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                Find Booking
+                {m.lookupBtn}
               </Button>
             </div>
           </div>
@@ -348,7 +413,11 @@ export function ManageBookingClient({
               onChange={(e) => setRequireEmailVerification(e.target.checked)}
               className="h-5 w-5 shrink-0 accent-mediterranean"
             />
-            <span>Require email or last name verification</span>
+            <span>
+              {isPl
+                ? "Wymagaj weryfikacji e-mailem lub nazwiskiem"
+                : "Require email or last name verification"}
+            </span>
           </label>
         </form>
 
@@ -368,7 +437,7 @@ export function ManageBookingClient({
         <div className="border-t border-sand pt-4 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-              Quick-Load Pre-Seeded Demo Bookings
+              {m.demoSeedBadge}
             </span>
             <button
               type="button"
@@ -376,12 +445,18 @@ export function ManageBookingClient({
               className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 text-xs font-medium text-mediterranean hover:text-terracotta cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-              Reset Demo Samples
+              {m.resetDemoBtn}
             </button>
           </div>
           <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
             {demoSeedBookings.map((seed) => {
               const selected = activeBooking?.reference === seed.reference;
+              const seedTour = tours.find((t) => t.slug === seed.tourSlug);
+              const seedResolved = resolveBookingDisplayData(
+                seed,
+                locale,
+                seedTour,
+              );
               return (
                 <button
                   key={seed.reference}
@@ -402,9 +477,12 @@ export function ManageBookingClient({
                     <span className="text-slate">
                       {seed.leadTraveller.firstName} {seed.leadTraveller.lastName}
                     </span>
+                    <span className="text-[11px] text-slate/85">
+                      · {seedResolved.displayExperienceTier}
+                    </span>
                   </span>
-                  <Badge tone={PAYMENT_STATUS_META[seed.payment.status].tone}>
-                    {PAYMENT_STATUS_META[seed.payment.status].label}
+                  <Badge tone={seedResolved.paymentStatusMeta.tone}>
+                    {seedResolved.paymentStatusMeta.label}
                   </Badge>
                 </button>
               );
@@ -419,10 +497,10 @@ export function ManageBookingClient({
         <div className="lg:col-span-8 space-y-5 min-w-0">
           {!isHydrated ? (
             <div className="h-80 rounded-[4px] border border-sand bg-linen/50 animate-pulse" />
-          ) : activeBooking ? (
+          ) : activeBooking && activeResolved ? (
             <section
               data-testid="manage-booking-detail"
-              aria-label={`Details for ${activeBooking.reference}`}
+              aria-label={`${activeBooking.reference}`}
               className="rounded-[4px] border border-sand bg-ivory p-5 sm:p-7 space-y-6"
             >
               {/* Top Summary Bar */}
@@ -432,29 +510,23 @@ export function ManageBookingClient({
                     <span className="font-mono text-sm font-semibold text-terracotta-hover">
                       {activeBooking.reference}
                     </span>
-                    <Badge tone={BOOKING_STATUS_META[activeBooking.status].tone}>
-                      {BOOKING_STATUS_META[activeBooking.status].label}
+                    <Badge tone={activeResolved.statusMeta.tone}>
+                      {activeResolved.statusMeta.label}
                     </Badge>
-                    <Badge
-                      tone={
-                        PAYMENT_STATUS_META[activeBooking.payment.status].tone
-                      }
-                    >
-                      {PAYMENT_STATUS_META[activeBooking.payment.status].label}
+                    <Badge tone={activeResolved.paymentStatusMeta.tone}>
+                      {activeResolved.paymentStatusMeta.label}
                     </Badge>
                   </div>
                   <h2 className="font-serif text-2xl font-medium text-charcoal">
-                    {activeBooking.tourTitle}
+                    {activeResolved.displayTourTitle}
                   </h2>
                   <p className="text-sm text-slate">
-                    {activeBooking.variantTitle} ·{" "}
-                    {activeBooking.tourType === "private"
-                      ? "Private Tier"
-                      : "Shared Group"}
+                    {activeResolved.displayVariantTitle} ·{" "}
+                    {activeResolved.displayExperienceTier}
                   </p>
                 </div>
 
-                <Link
+                <LocaleLink
                   href={`/booking/confirmation/${encodeURIComponent(activeBooking.reference)}`}
                   data-testid="open-voucher-link"
                   className={buttonVariants({
@@ -465,8 +537,8 @@ export function ManageBookingClient({
                   })}
                 >
                   <Printer className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                  Open & Print Voucher
-                </Link>
+                  {m.viewVoucherBtn}
+                </LocaleLink>
               </div>
 
               {actionMessage && (
@@ -498,54 +570,63 @@ export function ManageBookingClient({
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-[3px] border border-sand bg-linen/45 p-4 space-y-2.5 text-xs">
                   <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                    Schedule & Pickup
+                    {v.schedulePickupTitle}
                   </p>
                   <dl className="space-y-1.5">
                     <div className="flex justify-between gap-2">
                       <dt className="text-slate inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-                        Date
+                        <Calendar
+                          className="h-3.5 w-3.5 text-terracotta"
+                          strokeWidth={1.75}
+                        />
+                        {v.travelDate}
                       </dt>
                       <dd className="font-mono font-semibold text-charcoal">
-                        {formatDisplayDate(activeBooking.date)}
+                        {activeResolved.formattedDate}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
                       <dt className="text-slate inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-                        Time
+                        <Clock
+                          className="h-3.5 w-3.5 text-terracotta"
+                          strokeWidth={1.75}
+                        />
+                        {v.departureReturn}
                       </dt>
                       <dd className="font-mono text-charcoal text-right">
                         {activeBooking.departureTime} –{" "}
                         {activeBooking.returnTime}
                         {activeDepartureOption
-                          ? ` (${formatDuration(
+                          ? ` (${formatDurationLocalized(
                               activeDepartureOption.schedule.durationHours,
                               activeDepartureOption.schedule.durationDays,
+                              locale,
                             )})`
                           : ""}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
                       <dt className="text-slate inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
-                        Departure City
+                        <MapPin
+                          className="h-3.5 w-3.5 text-mediterranean"
+                          strokeWidth={1.75}
+                        />
+                        {v.departureCity}
                       </dt>
                       <dd className="font-medium text-charcoal">
-                        {getDepartureHubMeta(activeBooking.departureCitySlug)
-                          ?.name ?? activeBooking.departureCitySlug}
+                        {activeResolved.cityName}
                       </dd>
                     </div>
                     {activePickup && (
                       <div className="flex justify-between gap-2">
-                        <dt className="text-slate">Pickup Zone</dt>
+                        <dt className="text-slate">{v.pickupZone}</dt>
                         <dd className="text-charcoal text-right">
                           {activePickup.name} ({activePickup.pickupWindow})
                         </dd>
                       </div>
                     )}
                     <div className="flex justify-between gap-2 border-t border-sand/70 pt-1.5">
-                      <dt className="text-slate">Hotel / Address</dt>
+                      <dt className="text-slate">{v.hotelAddress}</dt>
                       <dd className="font-medium text-charcoal text-right">
                         {activeBooking.pickupHotel}
                       </dd>
@@ -555,13 +636,16 @@ export function ManageBookingClient({
 
                 <div className="rounded-[3px] border border-sand bg-linen/45 p-4 space-y-2.5 text-xs">
                   <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                    Traveller & Payment
+                    {v.leadTravellerTitle}
                   </p>
                   <dl className="space-y-1.5">
                     <div className="flex justify-between gap-2">
                       <dt className="text-slate inline-flex items-center gap-1">
-                        <Users className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
-                        Lead Traveller
+                        <Users
+                          className="h-3.5 w-3.5 text-mediterranean"
+                          strokeWidth={1.75}
+                        />
+                        {v.leadGuest}
                       </dt>
                       <dd className="font-medium text-charcoal text-right">
                         {activeBooking.leadTraveller.firstName}{" "}
@@ -569,54 +653,49 @@ export function ManageBookingClient({
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-slate">Party</dt>
-                      <dd className="text-charcoal">
-                        {activeBooking.adults} Adult
-                        {activeBooking.adults > 1 ? "s" : ""}
-                        {activeBooking.children > 0
-                          ? `, ${activeBooking.children} Child${
-                              activeBooking.children > 1 ? "ren" : ""
-                            }`
-                          : ""}
-                        {activeBooking.infants > 0
-                          ? `, ${activeBooking.infants} Infant${
-                              activeBooking.infants > 1 ? "s" : ""
-                            }`
-                          : ""}
+                      <dt className="text-slate">{v.participants}</dt>
+                      <dd className="text-charcoal text-right">
+                        {activeResolved.partySummary}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-slate">Payment Mode</dt>
+                      <dt className="text-slate">{v.paymentMode}</dt>
                       <dd className="text-charcoal text-right">
-                        {activeBooking.payment.mode === "deposit"
-                          ? `Deposit (${activeBooking.payment.depositPercentage}%)`
-                          : PAYMENT_MODE_LABELS[activeBooking.payment.mode]}
+                        {activeResolved.paymentModeLabel}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2 border-t border-sand/70 pt-1.5">
-                      <dt className="text-slate">Total / Simulated</dt>
+                      <dt className="text-slate">{v.totalValue}</dt>
                       <dd className="font-mono font-semibold text-charcoal text-right">
                         {activeBooking.pricingSummary.isOnRequest
-                          ? "On request"
-                          : `${formatPrice(
+                          ? activeResolved.onRequestLabel
+                          : formatPriceEur(
                               activeBooking.pricingSummary.total,
-                              activeBooking.pricingSummary.currency,
-                            )} (${formatPrice(
-                              activeBooking.payment.amountDueNow,
-                              activeBooking.payment.currency,
-                            )} simulated, not charged)`}
+                              locale,
+                            )}
                       </dd>
                     </div>
                     {!activeBooking.pricingSummary.isOnRequest && (
-                      <div className="flex justify-between gap-2">
-                        <dt className="text-slate">Remaining Balance</dt>
-                        <dd className="font-mono text-charcoal">
-                          {formatPrice(
-                            activeBooking.payment.amountRemaining,
-                            activeBooking.payment.currency,
-                          )}
-                        </dd>
-                      </div>
+                      <>
+                        <div className="flex justify-between gap-2">
+                          <dt className="text-slate">{v.simulatedAmount}</dt>
+                          <dd className="font-mono text-olive text-right">
+                            {formatPriceEur(
+                              activeBooking.payment.amountDueNow,
+                              locale,
+                            )}
+                          </dd>
+                        </div>
+                        <div className="flex justify-between gap-2">
+                          <dt className="text-slate">{v.remainingBalance}</dt>
+                          <dd className="font-mono text-charcoal text-right">
+                            {formatPriceEur(
+                              activeBooking.payment.amountRemaining,
+                              locale,
+                            )}
+                          </dd>
+                        </div>
+                      </>
                     )}
                   </dl>
                 </div>
@@ -626,16 +705,18 @@ export function ManageBookingClient({
               <div className="rounded-[3px] border border-sand bg-linen/50 p-4 sm:p-5 space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-charcoal">
-                    Simulated Management Actions
+                    {isPl
+                      ? "Symulowane akcje zarządzania"
+                      : "Simulated Management Actions"}
                   </h3>
                   {activeTour && (
-                    <Link
+                    <LocaleLink
                       href={`/tours/${activeTour.slug}`}
                       className="inline-flex items-center gap-1 text-xs font-medium text-mediterranean hover:text-terracotta"
                     >
-                      View Tour Page
+                      {v.viewItinerary}
                       <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
-                    </Link>
+                    </LocaleLink>
                   )}
                 </div>
 
@@ -649,7 +730,7 @@ export function ManageBookingClient({
                       htmlFor="reschedule-date-input"
                       className="block text-xs font-semibold text-charcoal"
                     >
-                      Demo Reschedule Date
+                      {m.rescheduleTitle} — {m.rescheduleDateLabel}
                     </label>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <input
@@ -666,8 +747,11 @@ export function ManageBookingClient({
                         disabled={!rescheduleDate}
                         className="min-h-[44px] w-full sm:w-auto"
                       >
-                        <RefreshCw className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                        Update
+                        <RefreshCw
+                          className="h-3.5 w-3.5 shrink-0"
+                          strokeWidth={1.75}
+                        />
+                        {m.confirmRescheduleBtn}
                       </Button>
                     </div>
                     {suggestedDates.length > 0 && (
@@ -690,17 +774,23 @@ export function ManageBookingClient({
                   <div className="rounded-[3px] border border-sand bg-ivory p-3.5 flex flex-col justify-between gap-2.5">
                     <div>
                       <p className="text-xs font-semibold text-charcoal">
-                        Demo Cancellation Request
+                        {m.cancelBookingBtn}
                       </p>
                       <p className="mt-0.5 text-xs text-slate">
-                        Simulates cancelling this reservation locally in your
-                        browser.
+                        {isPl
+                          ? "Symuluje anulację tej rezerwacji lokalnie w Twojej przeglądarce."
+                          : "Simulates cancelling this reservation locally in your browser."}
                       </p>
                     </div>
                     {activeBooking.status === "cancelled" ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-terracotta-hover">
-                        <XCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-                        Already cancelled in demo session
+                        <XCircle
+                          className="h-4 w-4 shrink-0"
+                          strokeWidth={1.75}
+                        />
+                        {isPl
+                          ? "Już anulowano w sesji podglądowej"
+                          : "Already cancelled in demo session"}
                       </span>
                     ) : confirmingCancel ? (
                       <div className="flex flex-col sm:flex-row flex-wrap gap-2">
@@ -711,7 +801,7 @@ export function ManageBookingClient({
                           onClick={handleConfirmCancel}
                           className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto"
                         >
-                          Confirm Cancellation
+                          {m.confirmCancelBtn}
                         </Button>
                         <Button
                           variant="outline"
@@ -719,7 +809,7 @@ export function ManageBookingClient({
                           onClick={() => setConfirmingCancel(false)}
                           className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto"
                         >
-                          Keep Booking
+                          {isPl ? "Zachowaj rezerwację" : "Keep Booking"}
                         </Button>
                       </div>
                     ) : (
@@ -730,34 +820,43 @@ export function ManageBookingClient({
                         onClick={() => setConfirmingCancel(true)}
                         className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto"
                       >
-                        Request Demo Cancellation
+                        {m.cancelBookingBtn}
                       </Button>
                     )}
                   </div>
                 </div>
               </div>
 
-              <p className="flex items-start gap-2 border-t border-sand pt-4 text-xs text-slate">
-                <ShieldCheck
-                  className="h-4 w-4 text-olive shrink-0 mt-0.5"
-                  strokeWidth={1.75}
-                />
-                <span>{brandConfig.demoDisclaimer}</span>
-              </p>
+              <div className="space-y-1.5 border-t border-sand pt-4 text-xs text-slate">
+                <p className="flex items-start gap-2">
+                  <ShieldCheck
+                    className="h-4 w-4 text-olive shrink-0 mt-0.5"
+                    strokeWidth={1.75}
+                  />
+                  <span>{brand.demoDisclaimer}</span>
+                </p>
+                <p className="pl-6">{brand.demoContactNotice}</p>
+              </div>
             </section>
           ) : (
             <EmptyState
-              title="Select or search a reservation"
-              description="Enter a booking reference above or click one of the pre-seeded demo bookings (or any booking created in this session) to inspect its voucher and status."
-              actionLabel="Load TNY-2026-MON01"
+              title={
+                isPl
+                  ? "Wybierz lub wyszukaj rezerwację"
+                  : "Select or search a reservation"
+              }
+              description={m.lookupSubtitle}
+              actionLabel={
+                isPl ? "Wczytaj TNY-2026-MON01" : "Load TNY-2026-MON01"
+              }
               onAction={() => selectBooking("TNY-2026-MON01")}
               secondaryAction={
-                <Link
+                <LocaleLink
                   href="/checkout"
                   className={buttonVariants({ variant: "outline", size: "md" })}
                 >
-                  Start New Demo Checkout
-                </Link>
+                  {isPl ? "Nowa rezerwacja podglądowa" : "Start New Demo Checkout"}
+                </LocaleLink>
               }
             />
           )}
@@ -768,21 +867,21 @@ export function ManageBookingClient({
           <div className="rounded-[4px] border border-sand bg-linen/60 p-5 space-y-4">
             <div className="border-b border-sand pb-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-mediterranean">
-                Your Browser Session
+                {isPl ? "Twoja sesja przeglądarki" : "Your Browser Session"}
               </p>
               <h2 className="mt-1 font-serif text-xl font-medium text-charcoal">
-                Created Bookings ({sessionBookings.length})
+                {m.bookingsListTitle} ({sessionBookings.length})
               </h2>
             </div>
 
             {sessionBookings.length === 0 ? (
               <div className="space-y-3 text-xs text-slate">
                 <p className="leading-relaxed">
-                  No new reservations have been created in this browser session
-                  yet. Complete a simulated booking in Checkout to see it listed
-                  here.
+                  {isPl
+                    ? "W tej sesji przeglądarki nie utworzono jeszcze żadnych nowych rezerwacji. Dokończ symulowaną rezerwację w formularzu, aby pojawiła się na liście."
+                    : "No new reservations have been created in this browser session yet. Complete a simulated booking in Checkout to see it listed here."}
                 </p>
-                <Link
+                <LocaleLink
                   href="/checkout"
                   className={buttonVariants({
                     variant: "outline",
@@ -790,14 +889,22 @@ export function ManageBookingClient({
                     className: "w-full",
                   })}
                 >
-                  Open Checkout
-                </Link>
+                  {isPl ? "Przejdź do rezerwacji" : "Open Checkout"}
+                </LocaleLink>
               </div>
             ) : (
               <ul className="space-y-2.5" data-testid="session-bookings-list">
                 {sessionBookings.map((booking) => {
                   const selected =
                     activeBooking?.reference === booking.reference;
+                  const itemTour = tours.find(
+                    (t) => t.slug === booking.tourSlug,
+                  );
+                  const itemResolved = resolveBookingDisplayData(
+                    booking,
+                    locale,
+                    itemTour,
+                  );
                   return (
                     <li key={booking.id}>
                       <button
@@ -814,15 +921,19 @@ export function ManageBookingClient({
                           <span className="font-mono text-xs font-semibold text-terracotta-hover">
                             {booking.reference}
                           </span>
-                          <Badge tone={BOOKING_STATUS_META[booking.status].tone}>
-                            {BOOKING_STATUS_META[booking.status].label}
+                          <Badge tone={itemResolved.statusMeta.tone}>
+                            {itemResolved.statusMeta.label}
                           </Badge>
                         </div>
                         <p className="mt-1 text-xs font-medium text-charcoal line-clamp-1">
-                          {booking.tourTitle}
+                          {itemResolved.displayTourTitle}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-slate">
+                          {itemResolved.displayExperienceTier}
                         </p>
                         <p className="mt-0.5 font-mono text-[11px] text-slate">
-                          {booking.date} · {booking.leadTraveller.firstName}{" "}
+                          {itemResolved.formattedDate} ·{" "}
+                          {booking.leadTraveller.firstName}{" "}
                           {booking.leadTraveller.lastName}
                         </p>
                       </button>

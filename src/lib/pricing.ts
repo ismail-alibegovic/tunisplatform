@@ -1,3 +1,4 @@
+import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import type {
   CurrencyCode,
@@ -19,6 +20,7 @@ export interface CalculateBookingPriceInput {
   selectedExtras?: OptionalExtra[];
   paymentMode?: PaymentMode;
   depositPercentageOverride?: number;
+  locale?: ActiveLocale;
 }
 
 export interface DepositBreakdown {
@@ -87,9 +89,12 @@ function roundCurrency(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-function formatCityName(citySlug?: DepartureHubSlug): string | null {
+function formatCityName(
+  citySlug?: DepartureHubSlug,
+  locale: ActiveLocale = "en",
+): string | null {
   if (!citySlug) return null;
-  return getDepartureHubMeta(citySlug)?.name ?? citySlug;
+  return getDepartureHubMeta(citySlug, locale)?.name ?? citySlug;
 }
 
 function resolveChargeableChildren(
@@ -205,6 +210,7 @@ export function calculateBookingPrice(
     selectedExtras = [],
     paymentMode = "deposit",
     depositPercentageOverride,
+    locale = "en",
   } = input;
 
   const safeAdults = Math.max(0, Math.floor(adults));
@@ -225,9 +231,15 @@ export function calculateBookingPrice(
 
   let capacityWarning: string | null = null;
   if (capacityExceeded) {
-    capacityWarning = `Maximum capacity for this option is ${priceRule.maxParticipants} participants.`;
+    capacityWarning =
+      locale === "pl"
+        ? `Maksymalna liczba uczestników dla tego wariantu to ${priceRule.maxParticipants}.`
+        : `Maximum capacity for this option is ${priceRule.maxParticipants} participants.`;
   } else if (belowMinimumParticipants) {
-    capacityWarning = `Minimum ${priceRule.minParticipants} participants required.`;
+    capacityWarning =
+      locale === "pl"
+        ? `Minimalna wymagana liczba uczestników: ${priceRule.minParticipants}.`
+        : `Minimum ${priceRule.minParticipants} participants required.`;
   }
 
   const { extrasBreakdown, extrasTotal } = calculateExtrasBreakdown(
@@ -326,6 +338,7 @@ export function calculateBookingPrice(
 export function getStartingPriceForTour(
   tour: Pick<Tour, "departureOptions">,
   citySlug?: DepartureHubSlug,
+  locale: ActiveLocale = "en",
 ): StartingPriceResult {
   const cityOptions = citySlug
     ? tour.departureOptions.filter(
@@ -411,11 +424,15 @@ export function getStartingPriceForTour(
   }
 
   if (bestFixed) {
-    const cityLabel = formatCityName(bestFixed.citySlug);
+    const cityLabel = formatCityName(bestFixed.citySlug, locale);
     const priceScopeLabel =
       citySlug && matchesRequestedCity && cityLabel
-        ? `From ${cityLabel}`
-        : "Lowest across departure cities";
+        ? locale === "pl"
+          ? `Z: ${cityLabel}`
+          : `From ${cityLabel}`
+        : locale === "pl"
+          ? "Najniższa cena spośród miast wyjazdu"
+          : "Lowest across departure cities";
     return {
       ...bestFixed,
       priceScopeLabel,
@@ -425,7 +442,8 @@ export function getStartingPriceForTour(
   if (fallbackOnRequest) {
     return {
       ...fallbackOnRequest,
-      priceScopeLabel: "Price on request",
+      priceScopeLabel:
+        locale === "pl" ? "Cena na zapytanie" : "Price on request",
     };
   }
 
@@ -437,7 +455,7 @@ export function getStartingPriceForTour(
     citySlug,
     requestedCitySlug: citySlug,
     matchesRequestedCity,
-    priceScopeLabel: "Price on request",
+    priceScopeLabel: locale === "pl" ? "Cena na zapytanie" : "Price on request",
   };
 }
 
@@ -448,6 +466,7 @@ export function getStartingPriceForTour(
  */
 export function calculateTripSummaryTotal(
   items: TripPricedItemInput[],
+  locale: ActiveLocale = "en",
 ): TripTotalSummary {
   const currency: CurrencyCode = items[0]?.currency ?? "EUR";
   const totalItemCount = items.length;
@@ -478,7 +497,10 @@ export function calculateTripSummaryTotal(
       pricedSubtotal: null,
       isCompleteTotal: true,
       hasOnRequestItems: false,
-      displayLabel: "No excursions selected",
+      displayLabel:
+        locale === "pl"
+          ? "Nie wybrano jeszcze wycieczek"
+          : "No excursions selected",
       note: null,
     };
   }
@@ -492,8 +514,12 @@ export function calculateTripSummaryTotal(
       pricedSubtotal: null,
       isCompleteTotal: false,
       hasOnRequestItems: true,
-      displayLabel: "Price on request",
-      note: `All ${onRequestCount} selected ${onRequestCount === 1 ? "experience requires" : "experiences require"} an operator quote.`,
+      displayLabel:
+        locale === "pl" ? "Cena na zapytanie" : "Price on request",
+      note:
+        locale === "pl"
+          ? `Wszystkie wybrane wycieczki (${onRequestCount}) wymagają indywidualnej wyceny organizatora.`
+          : `All ${onRequestCount} selected ${onRequestCount === 1 ? "experience requires" : "experiences require"} an operator quote.`,
     };
   }
 
@@ -506,8 +532,14 @@ export function calculateTripSummaryTotal(
       pricedSubtotal: subtotal,
       isCompleteTotal: false,
       hasOnRequestItems: true,
-      displayLabel: "Partial estimate (excludes on-request experiences)",
-      note: `Subtotal covers ${pricedItemCount} priced ${pricedItemCount === 1 ? "excursion" : "excursions"}; ${onRequestCount} on-request ${onRequestCount === 1 ? "experience is" : "experiences are"} quoted separately by the operator.`,
+      displayLabel:
+        locale === "pl"
+          ? "Częściowa wycena (bez pozycji na zapytanie)"
+          : "Partial estimate (excludes on-request experiences)",
+      note:
+        locale === "pl"
+          ? `Suma obejmuje ${pricedItemCount} wycenione wycieczki; ${onRequestCount} pozycje na zapytanie wycenia indywidualnie organizator.`
+          : `Subtotal covers ${pricedItemCount} priced ${pricedItemCount === 1 ? "excursion" : "excursions"}; ${onRequestCount} on-request ${onRequestCount === 1 ? "experience is" : "experiences are"} quoted separately by the operator.`,
     };
   }
 
@@ -519,7 +551,10 @@ export function calculateTripSummaryTotal(
     pricedSubtotal: subtotal,
     isCompleteTotal: true,
     hasOnRequestItems: false,
-    displayLabel: "Illustrative trip subtotal",
+    displayLabel:
+      locale === "pl"
+        ? "Orientacyjna suma planu podróży"
+        : "Illustrative trip subtotal",
     note: null,
   };
 }

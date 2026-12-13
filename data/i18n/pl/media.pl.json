@@ -1,0 +1,322 @@
+{
+  "hero-monastir-ribat": {
+    "alt": "Kamienne mury obronne VIII-wiecznego ribatu w Monastirze z widokiem na wybrzeże Morza Śródziemnego",
+    "caption": "Ufortyfikowany ribat w Monastirze wznoszący się tuż nad brzegiem Morza Śródziemnego."
+  },
+  "hero-sahara-dunes": {
+    "alt": "Rozległe złociste wydmy Wielkiego Ergu Wschodniego w okolicach Douz na południu Tunezji",
+    "caption": "Ukształtowane przez wiatr wydmy na skraju tunezyjskiej Sahary w pobliżu Douz."
+  },
+  "hero-sidi-bou-said": {
+    "alt": "Bielone wille z niebieskimi okiennicami schodzące kaskadowo po klifie Sidi Bou Saïd nad Zatoką Tuniską",
+    "caption": "Sidi Bou Saïd położone malowniczo nad turkusową Zatoką Tuniską."
+  },
+  "hero-el-jem": {
+    "alt": "Panoramiczna fasada monumentalnego III-wiecznego rzymskiego amfiteatru w El Jem w Tunezji",
+    "caption": "Wpisany na listę UNESCO rzymski amfiteatr w El Jem w tunezyjskim Sahelu."
+  },
+  "monastir-ribat-exterior": {
+    "alt": "Zewnętrzne kamienne mury w kolorze ochry i cylindryczna wieża obserwacyjna ribatu w Monastirze",
+    "caption": "Mury obronne i wieża strażnicza ribatu w Monastirze."
+  },
+  "monastir-ribat-courtyard": {
+    "alt": "Skąpany w słońcu kamienny dziedziniec i arkadowe galerie wewnątrz ribatu w Monastirze",
+    "caption": "Wnętrze wielopoziomowego dziedzińca ribatu w Monastirze."
+  },
+  "monastir-bourguiba-mausoleum": {
+    "alt": "Marmurowy dziedziniec, bliźniacze minarety i złocona kopuła Mauzoleum Habiba Burgiby w Monastirze",
+    "caption": "Marmurowa promenada i złocona kopuła Mauzoleum Habiba Burgiby."
+  },
+  "monastir-marina": {
+    "alt": "Łodzie rekreacyjne i jachty zacumowane w marinie Cap Marina w Monastirze z ribatem w tle",
+    "caption": "Jachty w marinie w Monastirze na tle sylwetki dawnej twierdzy."
+  },
+  "monastir-medina": {
+    "alt": "Tętniący życiem targ pod arkadami w zabytkowej medynie w Monastirze",
+    "caption": "Codzienne życie i stoiska rzemieślników wewnątrz medyny w Monastirze."
+  },
+  "monastir-bab-el-gharbi": {
+    "alt": "Odrestaurowana brama z piaskowca Bab El Gharbi na zachodnim skraju medyny w Monastirze",
+    "caption": "Bab El Gharbi – historyczna zachodnia brama medyny w Monastirze."
+  },
+  "monastir-coast": {
+    "alt": "Krystalicznie czysta, płytka woda wzdłuż piaszczystego wybrzeża Morza Śródziemnego w Monastirze",
+    "caption": "Spokojne przybrzeżne wody wzdłuż śródziemnomorskiego brzegu Monastiru."
+  },
+  "tunis-medina-bab-el-bhar": {
+    "alt": "Kamienna brama łukowa Bab El Bhar wyznaczająca wejście do zabytkowej medyny w Tunisie",
+    "caption": "Bab El Bhar (Brama Francuska) – wejście do medyny w Tunisie wpisanej na listę UNESCO."
+  },
+  "tunis-medina-souks": {
+    "alt": "Ceglane sklepienia i tradycyjne kramy na suku El Berka w medynie w Tunisie",
+    "caption": "Kryte sklepione pasaże w historycznych sukach Tunisu."
+  },
+  "tunis-zitouna-mosque": {
+    "alt": "Kwadratowy minaret Wielkiego Meczetu Al-Zaytuna wznoszący się nad białymi dachami medyny w Tunisie",
+    "caption": "Minaret Wielkiego Meczetu Al-Zaytuna górujący nad medyną w Tunisie."
+  },
+  "tunis-bardo-mosaics": {
+    "alt": "Misterna rzymska mozaika morska przedstawiająca ryby i życie Morza Śródziemnego w Muzeum Bardo w Tunisie",
+    "caption": "Rzymska mozaika o tematyce morskiej ze zbiorów Muzeum Narodowego Bardo."
+  },
+  "tunis-bardo-gallery": {
+    "alt": "Arkadowa sala pałacowa prezentująca monumentalne rzymskie mozaiki w Muzeum Bardo w Tunisie",
+    "caption": "Wielka sala mozaik w dawnym pałacu bejów – siedzibie Muzeum Bardo."
+  },
+  "carthage-antonine-baths": {
+    "alt": "Monumentalne rzymskie kolumny i wapienne ruiny Term Antoninusa nad brzegiem morza w Kartaginie",
+    "caption": "Nadmorskie rzymskie ruiny Term Antoninusa w starożytnej Kartaginie."
+  },
+  "carthage-punic-ports": {
+    "alt": "Okrągła laguna i Wyspa Admiralicji dawnych portów punickich w Kartaginie",
+    "caption": "Historyczny kolisty port wojenny starożytnej Kartaginy."
+  },
+  "sidi-bou-said-streets": {
+    "alt": "Brukowana uliczka z bielonymi fasadami, bugenwillą i kobaltowymi drzwiami w Sidi Bou Saïd",
+    "caption": "Charakterystyczna biało-niebieska architektura andaluzyjska w Sidi Bou Saïd."
+  },
+  "sidi-bou-said-cafe-nattes": {
+    "alt": "Zabytkowe tarasowe schody i turkusowa fasada kawiarni Café des Nattes w sercu Sidi Bou Saïd",
+    "caption": "Kultowy taras kawiarni Café des Nattes w Sidi Bou Saïd."
+  },
+  "hammamet-kasbah-medina": {
+    "alt": "Skąpane w słońcu kamienne mury i nadmorski bastion XV-wiecznej kasby w Hammamecie",
+    "caption": "Nadmorska twierdza kasba strzegąca medyny w Hammamecie."
+  },
+  "hammamet-yasmine-marina": {
+    "alt": "Wysadzana palmami promenada i zacumowane jachty w marinie Yasmine Hammamet",
+    "caption": "Jachty i nadbrzeżne alejki spacerowe w marinie Yasmine Hammamet."
+  },
+  "hammamet-beach": {
+    "alt": "Łuk złotego piasku i spokojne turkusowe wody wzdłuż zatoki Hammamet",
+    "caption": "Szeroka piaszczysta linia brzegowa rozciągająca się wzdłuż Zatoki Hammamet."
+  },
+  "mahdia-skifa-el-kahla": {
+    "alt": "Potężna X-wieczna fatymidzka brama kamienna Skifa El Kahla prowadząca do medyny w Mahdii",
+    "caption": "Skifa El Kahla – monumentalna fatymidzka brama do starego miasta w Mahdii."
+  },
+  "mahdia-medina": {
+    "alt": "Spokojny bielony zaułek z tradycyjnymi niebieskimi okiennicami w historycznej medynie w Mahdii",
+    "caption": "Słoneczna uliczka w półwyspowej medynie w Mahdii."
+  },
+  "mahdia-marine-cemetery-lighthouse": {
+    "alt": "Bielone grobowce nad skalistym przylądkiem i latarnia morska Cap Afrique w Mahdii",
+    "caption": "Klifowy cmentarz morski i latarnia na przylądku Cap Afrique w Mahdii."
+  },
+  "mahdia-fishing-port": {
+    "alt": "Tradycyjne biało-niebieskie drewniane kutry rybackie zacumowane w zabytkowym porcie w Mahdii",
+    "caption": "Łodzie rybackie zakotwiczone w śródziemnomorskim porcie w Mahdii."
+  },
+  "sousse-ribat-medina": {
+    "alt": "Zwieńczone blankami kamienne wieże i mury obronne ribatu w wpisanej na listę UNESCO medynie w Sousse",
+    "caption": "VIII-wieczna twierdza ribat w medynie w Sousse."
+  },
+  "sousse-great-mosque": {
+    "alt": "Aghlabidzkie kamienne mury i narożne wieże z kopułami Wielkiego Meczetu w Sousse",
+    "caption": "Ufortyfikowana fasada dziedzińca Wielkiego Meczetu w Sousse."
+  },
+  "sousse-museum-mosaics": {
+    "alt": "Misterna polichromowana mozaika rzymska prezentowana w Muzeum Archeologicznym w Sousse",
+    "caption": "Starożytny rzymski kunszt mozaikowy w Muzeum Archeologicznym w Sousse."
+  },
+  "sousse-boujaffar-coast": {
+    "alt": "Łukowata piaszczysta plaża i obsadzona palmami promenada Boujaffar w Sousse",
+    "caption": "Nadmorska promenada Boujaffar ciągnąca się wzdłuż zatoki w Sousse."
+  },
+  "port-el-kantaoui-marina": {
+    "alt": "Bielone łuki w stylu andaluzyjskim i jachty spacerowe zacumowane w marinie Port El Kantaoui",
+    "caption": "Śródziemnomorska marina jachtowa Port El Kantaoui."
+  },
+  "port-el-kantaoui-harbour": {
+    "alt": "Nabrzeżne alejki, zacumowane jednostki i architektura kurortu w Port El Kantaoui",
+    "caption": "Widok na port w Port El Kantaoui na północ od Sousse."
+  },
+  "el-jem-exterior": {
+    "alt": "Trzypoziomowe kamienne arkady rzymskiego amfiteatru w El Jem wznoszące się nad miastem",
+    "caption": "Monumentalne trójkondygnacyjne rzymskie arkady amfiteatru w El Jem."
+  },
+  "el-jem-arena": {
+    "alt": "Wewnętrzne rzędy widowni oraz odkryte podziemne korytarze hypogeum w amfiteatrze w El Jem",
+    "caption": "Wnętrze areny i podziemne korytarze amfiteatru w El Jem."
+  },
+  "el-jem-arches": {
+    "alt": "Powtarzające się rzymskie łuki z piaskowca i sklepione krużganki wewnątrz amfiteatru w El Jem",
+    "caption": "Sklepione kamienne galerie otaczające arenę w El Jem."
+  },
+  "el-jem-museum-mosaics": {
+    "alt": "Dziedziniec i galeria rzymskich mozaik w Muzeum Archeologicznym w El Jem",
+    "caption": "Mozaiki z rzymskich willi zachowane w Muzeum Archeologicznym w El Jem."
+  },
+  "kairouan-great-mosque": {
+    "alt": "Wyłożony marmurem dziedziniec, kolumnadowe portyki i trójkondygnacyjny minaret Wielkiego Meczetu w Kairuanie",
+    "caption": "Marmurowy dziedziniec i aghlabidzki minaret Wielkiego Meczetu w Kairuanie."
+  },
+  "kairouan-aghlabid-basins": {
+    "alt": "IX-wieczne koliste kamienne zbiorniki wodne dynastii Aghlabidów w Kairuanie",
+    "caption": "Zabytkowe IX-wieczne baseny hydrotechniczne Aghlabidów w Kairuanie."
+  },
+  "kairouan-medina": {
+    "alt": "Tradycyjne ściany w odcieniu ochry, rzeźbione drewniane drzwi i spokojne uliczki w medynie w Kairuanie",
+    "caption": "Historyczne zaułki wewnątrz wpisanej na listę UNESCO medyny w Kairuanie."
+  },
+  "kairouan-carpets": {
+    "alt": "Ręcznie tkane wełniane dywany o geometrycznych wzorach wyeksponowane przy ścianie w medynie w Kairuanie",
+    "caption": "Ręcznie wiązane dywany z Kairuanu ukazujące wielowiekowe tradycje tkackie."
+  },
+  "dougga-capitol": {
+    "alt": "Korynckie kolumny portyku II-wiecznej świątyni Kapitolu rzymskiego w Dougga",
+    "caption": "Świątynia Kapitolu w porządku korynckim górująca nad starożytną Douggą."
+  },
+  "dougga-theatre": {
+    "alt": "Półkoliste kamienne rzędy widowni i kolumny sceny rzymskiego teatru w Dougga",
+    "caption": "Położony na wzgórzu rzymski teatr w Dougga z 168 r. n.e."
+  },
+  "testour-great-mosque": {
+    "alt": "Ośmiokątny minaret w stylu andaluzyjskim ze słynnym zegarem biegnącym wspak w Testour",
+    "caption": "Morysko-andaluzyjski minaret i zegar odwrotny Wielkiego Meczetu w Testour."
+  },
+  "bulla-regia-villas": {
+    "alt": "Kolumny i podziemna rzymska architektura mieszkalna na stanowisku Bulla Regia",
+    "caption": "Unikatowe dwukondygnacyjne podziemne wille rzymskie w Bulla Regia."
+  },
+  "cap-bon-kelibia-fort": {
+    "alt": "Kamienne mury obronne VI-wiecznej bizantyjsko-osmańskiej cytadeli wzniesionej nad zatoką Kelibia",
+    "caption": "Twierdza w Kelibii z rozległym widokiem na wschodni skraj półwyspu Cap Bon."
+  },
+  "cap-bon-nabeul-pottery": {
+    "alt": "Ręcznie malowane szkliwione talerze ceramiczne i amfory wystawione w Nabeul",
+    "caption": "Barwna ręcznie zdobiona ceramika wytwarzana w Nabeul."
+  },
+  "cap-bon-kerkouane-ruins": {
+    "alt": "Odkopane fundamenty domostw kartagińskich z widokiem na morze w Kerkouane",
+    "caption": "Wyjątkowo dobrze zachowane ruiny punickiego miasta nad wybrzeżem Cap Bon w Kerkouane."
+  },
+  "zaghouan-water-temple": {
+    "alt": "Półkolista kamienna kolumnada rzymskiego nimfeum – Świątyni Wody z czasów Hadriana w Zaghouan",
+    "caption": "Rzymska Świątynia Wody u źródeł akweduktu do Kartaginy w Zaghouan."
+  },
+  "zaghouan-zriba-el-oulia": {
+    "alt": "Kamienne ruiny opuszczonej berberyjskiej osady Zriba El Oulia w górach Zaghouan",
+    "caption": "Tarasowa kamienna zabudowa Zriba El Oulia u podnóża masywu Djebel Zaghouan."
+  },
+  "takrouna-berber-village": {
+    "alt": "Dawna kamienna wioska na szczycie skalistego wzgórza z widokiem na równinę Sahelu w Takrounie",
+    "caption": "Położona na skale berberyjska wioska Takrouna między Hammametem a Sousse."
+  },
+  "matmata-troglodyte-pit": {
+    "alt": "Wkopany w ziemię kolisty dziedziniec wykuty w piaskowcowych wzgórzach Matmaty",
+    "caption": "Tradycyjne podziemne domostwa troglodytów wykute w skale w Matmacie."
+  },
+  "matmata-berber-interior": {
+    "alt": "Bielone łuki i ziemne groty hotelu Sidi Driss w Matmacie",
+    "caption": "Podziemny berberyjski dziedziniec i plener filmowy w Matmacie."
+  },
+  "douz-desert-dunes": {
+    "alt": "Pofalowane złociste wydmy ciągnące się przez Saharę na południe od Douz",
+    "caption": "Piaszczyste grzbiety wydm wznoszące się za oazą w Douz."
+  },
+  "douz-desert-gateway": {
+    "alt": "Dromadery i saharyjscy przewodnicy czekający na słonecznych piaskach w okolicach Douz",
+    "caption": "Wielbłądy jednogarbne na progu pustyni w Douz."
+  },
+  "ksar-ghilane-oasis": {
+    "alt": "Palmy daktylowe otaczające pustynną oazę Ksar Ghilane pośród pomarańczowych wydm Sahary",
+    "caption": "Gaje palmowe wokół ciepłego źródła w saharyjskiej oazie Ksar Ghilane."
+  },
+  "ksar-ghilane-fort": {
+    "alt": "Ruiny starożytnego rzymskiego fortu granicznego Castellum Tisavar wyłaniające się z wydm Sahary",
+    "caption": "Rzymski posterunek pustynny Tisavar w pobliżu Ksar Ghilane."
+  },
+  "chott-el-jerid-salt-lake": {
+    "alt": "Krystaliczna skorupa solna ciągnąca się ku odległym górom pustynnym na równinie Chott El Jerid",
+    "caption": "Błyszcząca mineralna tafla słonego jeziora Chott El Jerid."
+  },
+  "chott-el-jerid-horizon": {
+    "alt": "Lustrzana tafla sezonowej wody i soli na rozległym słonym jeziorze Chott El Jerid",
+    "caption": "Mieniący się pustynny horyzont nad równiną solną Chott El Jerid."
+  },
+  "chebika-mountain-oasis": {
+    "alt": "Zasilany źródłem wodospad spadający do szmaragdowych oczek wodnych wśród palm w wąwozie Chebika",
+    "caption": "Górski wodospad ukryty w palmowej oazie Chebika."
+  },
+  "tamerza-canyon": {
+    "alt": "Warstwowe ściany kanionu w kolorze ochry górujące nad bujną doliną palmową Tamerzy",
+    "caption": "Surowe przedgórze Atlasu i kanion oazy górskiej w Tamerzie."
+  },
+  "ong-jemel-mos-espa": {
+    "alt": "Kopułowe pustynne budowle scenografii filmowej Mos Espa na wietrznej równinie pod Neftą",
+    "caption": "Pustynna scenografia filmowa Mos Espa obok skały Ong Jemel na południu Tunezji."
+  },
+  "tozeur-oasis-palms": {
+    "alt": "Ciepłe światło zachodu słońca przenikające przez gęste gaje palm daktylowych w oazie Tozeur",
+    "caption": "Złota godzina nad historyczną oazą palm daktylowych w Tozeur."
+  },
+  "tozeur-medina-bricks": {
+    "alt": "Geometryczna fasada z wypalanej cegły w kolorze ochry typowa dla dzielnicy Ouled El Hadef w Tozeur",
+    "caption": "Charakterystyczne geometryczne zdobienia z cegły w historycznej medynie Tozeur."
+  },
+  "tataouine-ksar-ouled-soltane": {
+    "alt": "Wielokondygnacyjne sklepione berberyjskie spichlerze ghorfa wokół dziedzińca Ksar Ouled Soltane",
+    "caption": "Piętrowe sklepione spichlerze ghorfa w Ksar Ouled Soltane w regionie Tataouine."
+  },
+  "kuriat-islands-beach": {
+    "alt": "Przejrzyste turkusowe wody Morza Śródziemnego obmywające piaszczystą mierzeję Wysp Kuriat pod Monastirem",
+    "caption": "Chronione, krystalicznie czyste wody rezerwatu przyrody Wysp Kuriat."
+  },
+  "kuriat-islands-lighthouse": {
+    "alt": "Biała latarnia morska wznosząca się nad brzegiem wyspy Grande Kuriat",
+    "caption": "Zabytkowa latarnia morska na wyspie Grande Kuriat u wybrzeży Monastiru."
+  },
+  "friguia-park-lions": {
+    "alt": "Dorosły samiec lwa afrykańskiego odpoczywający w słonecznej trawie sawanny",
+    "caption": "Obserwacja lwów afrykańskich podczas rodzinnych wycieczek do parku przyrodniczego."
+  },
+  "friguia-park-giraffes": {
+    "alt": "Żyrafy idące razem przez otwarty wybieg rezerwatu",
+    "caption": "Żyrafy obserwowane podczas rodzinnej wycieczki do Parku Friguia."
+  },
+  "friguia-park-flamingos": {
+    "alt": "Stado różowych flamingów brodzących w płytkiej wodzie przybrzeżnej laguny w Tunezji",
+    "caption": "Dzikie flamingi różowe na tunezyjskich przybrzeżnych mokradłach."
+  },
+  "activity-catamaran-sailing": {
+    "alt": "Biały katamaran żaglowy sunący po jasnoniebieskich wodach Morza Śródziemnego",
+    "caption": "Rejs katamaranem żaglowym po otwartych turkusowych wodach Morza Śródziemnego."
+  },
+  "activity-pirate-ship": {
+    "alt": "Ożaglowany drewniany galeon turystyczny płynący wzdłuż wybrzeża tunezyjskiego Sahelu",
+    "caption": "Drewniany statek wycieczkowy w stylu pirackim wypływający z wybrzeża Sahelu."
+  },
+  "activity-private-yacht": {
+    "alt": "Nowoczesne łodzie motorowe i jachty żaglowe zacumowane wzdłuż słonecznego nabrzeża tunezyjskiej mariny",
+    "caption": "Łodzie i jachty zacumowane wzdłuż wysadzanej palmami promenady w marinie."
+  },
+  "activity-fishing-boat": {
+    "alt": "Tunezyjski rybak prowadzący tradycyjną drewnianą łódź po spokojnej, płytkiej wodzie przybrzeżnej",
+    "caption": "Tradycyjna drewniana łódź rybacka na spokojnych przybrzeżnych wodach Tunezji."
+  },
+  "activity-quad-safari": {
+    "alt": "Terenowe quady ustawione w rzędzie na złotych piaszczystych szlakach pustynnych",
+    "caption": "Wyprawa quadami z przewodnikiem po pofalowanych piaskach północnoafrykańskiej pustyni."
+  },
+  "activity-camel-caravan": {
+    "alt": "Karawana dromaderów przemierzająca złociste wydmy Sahary pod Douz w ciepłym popołudniowym świetle",
+    "caption": "Karawana wielbłądów wędrująca przez pustynne wydmy południowej Tunezji."
+  },
+  "activity-horseback-riding": {
+    "alt": "Jeźdźcy prowadzący konie wzdłuż szerokiej piaszczystej plaży przy łagodnych falach morza",
+    "caption": "Przejażdżka konna z instruktorem wzdłuż nadmorskiej linii brzegowej."
+  },
+  "activity-tunisian-mint-tea": {
+    "alt": "Tradycyjna szklanka bursztynowej tunezyjskiej herbaty miętowej z prażonymi orzeszkami piniowymi na srebrnej tacy",
+    "caption": "Tradycyjna tunezyjska zielona herbata miętowa serwowana z orzeszkami piniowymi."
+  },
+  "activity-desert-camp-stars": {
+    "alt": "Tkane namioty berberyjskiego obozu pustynnego ukryte pośród złotych wydm Sahary o zmierzchu",
+    "caption": "Nocleg w obozie saharyjskim pośród cichych piaszczystych wydm."
+  },
+  "activity-olive-groves": {
+    "alt": "Srebrzystozielone drzewa oliwne rosnące na słonecznych wiejskich wzgórzach w Tunezji",
+    "caption": "Wielowiekowe tunezyjskie gaje oliwne rozciągające się pośród wiejskiego krajobrazu."
+  }
+}

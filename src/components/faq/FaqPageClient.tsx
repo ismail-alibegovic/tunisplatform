@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Accordion } from "@/components/ui/Accordion";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 
 export interface FaqCategoryGroup {
@@ -14,6 +15,8 @@ export interface FaqCategoryGroup {
 }
 
 export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
   const [activeGroupId, setActiveGroupId] = useState<string>("all");
   const [query, setQuery] = useState<string>("");
 
@@ -47,15 +50,15 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
             autoComplete="off"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search FAQs (e.g. Kuriat weather, Skanes pickup, Sahara luggage)…"
-            aria-label="Search frequently asked questions"
+            placeholder={messages.faq.searchPlaceholder}
+            aria-label={messages.faq.searchPlaceholder}
             className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory pl-10 pr-11 py-2.5 text-base sm:text-sm text-charcoal focus:border-mediterranean"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              aria-label="Clear search query"
+              aria-label={isPl ? "Wyczyść wyszukiwanie" : "Clear search query"}
               className="absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-[44px] w-[44px] items-center justify-center text-slate hover:text-charcoal cursor-pointer"
             >
               <X className="h-4 w-4" />
@@ -66,7 +69,9 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
         <div
           className="flex flex-nowrap gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0"
           role="group"
-          aria-label="Filter FAQ by topic"
+          aria-label={
+            isPl ? "Filtruj pytania według tematu" : "Filter FAQ by topic"
+          }
         >
           <button
             type="button"
@@ -79,7 +84,7 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
                 : "border-sand bg-ivory text-charcoal hover:bg-linen",
             )}
           >
-            All Topics
+            {messages.faq.allCategories}
           </button>
           {groups.map((g) => (
             <button
@@ -103,9 +108,13 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
       {/* FAQ Sections */}
       {visibleGroups.length === 0 ? (
         <EmptyState
-          title="No matching questions found"
-          description="Try clearing your search term or switching back to All Topics."
-          actionLabel="Reset FAQ Filter"
+          title={messages.faq.noMatches}
+          description={
+            isPl
+              ? "Spróbuj wyczyścić wyszukiwane słowo lub wrócić do wszystkich tematów."
+              : "Try clearing your search term or switching back to All Topics."
+          }
+          actionLabel={isPl ? "Wyczyść filtr FAQ" : "Reset FAQ Filter"}
           onAction={() => {
             setQuery("");
             setActiveGroupId("all");

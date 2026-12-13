@@ -1,0 +1,402 @@
+{
+  "monastir": {
+    "name": "Monastir",
+    "region": "Wybrzeże Sahelu · Główne miasto wyjazdowe",
+    "regionLabel": "Wybrzeże Sahelu · Główne miasto wyjazdowe",
+    "tagline": "Nadmorski Sahel, VIII-wieczny Ribat, marina Cap Marina i najszerszy wybór wycieczek w Tunezji",
+    "description": "Nasze główne miasto wyjazdowe na wybrzeżu Sahelu, skupione wokół VIII-wiecznego Ribatu, portu Cap Marina oraz międzynarodowego lotniska im. Habiba Burgiby — oferujące najszerszy w Tunezji wybór wycieczek kulturowych, morskich rejsów na Wyspy Kuriat oraz dwudniowych wypraw na Saharę.",
+    "shortIntro": "Nasze główne miasto wyjazdowe na wybrzeżu Sahelu, skupione wokół VIII-wiecznego Ribatu, portu Cap Marina oraz międzynarodowego lotniska im. Habiba Burgiby — oferujące najszerszy w Tunezji wybór wycieczek kulturowych, morskich rejsów na Wyspy Kuriat oraz dwudniowych wypraw na Saharę.",
+    "editorialIntro": "Położony na wapiennym cyplu wcinającym się w Zatokę Hammamet, Monastir łączy stulecia nadmorskiej architektury obronnej z wyjątkową wygodą logistyczną podróży po całej Tunezji. Jego VIII-wieczny Ribat Harthemy — najstarsza zachowana twierdza morska Aghlabidów w Tunezji — wznosi się tuż obok portu Cap Marina, skąd w cieplejszym sezonie żeglarskim jachty i drewniane szkunery wypływają w stronę chronionych Wysp Kuriat.\n\nW przeciwieństwie do miast położonych dalej na północy, skąd dojazd na południe kraju trwa znacznie dłużej, Monastir leży w samym centrum geograficznym Sahelu. W promieniu 45–75 minut jazdy znajdują się monumentalny rzymski amfiteatr w El Jem, święte meczety Aghlabidów w Kairuanie oraz wpisana na listę UNESCO medina w Susie, a dwudniowe wyprawy na Saharę opuszczają pas wybrzeża jeszcze przed południem. Niezależnie od tego, czy wypoczywasz w hotelach nadmorskiego pasa Skanes, czy w pobliżu bramy Bab El Gharbi, Monastir stanowi najbardziej wszechstronną i najlepiej skomunikowaną bazę wyjazdową.",
+    "pickupNotes": "Odbiory z hoteli, riadów i mariny obejmują pas kurortowy Skanes, promenadę Corniche w Monastirze, port Cap Marina oraz bramy historycznej mediny. Dokładna godzina odbioru potwierdzana jest przez lokalnego operatora przed wyjazdem.",
+    "pickupOverview": "Odbiory z hoteli, riadów i mariny obejmują pas kurortowy Skanes, promenadę Corniche w Monastirze, port Cap Marina oraz bramy historycznej mediny. Dokładna godzina odbioru potwierdzana jest przez lokalnego operatora przed wyjazdem.",
+    "airportTransferNote": "Międzynarodowe lotnisko Monastir im. Habiba Burgiby (MIR) leży zaledwie 10–15 minut jazdy od strefy hotelowej Skanes i centrum miasta. Transfer VIP z lotniska do hotelu lub z portu lotniczego w Enfidhi (NBE) realizowany jest na indywidualne zapytanie (cena na zapytanie).",
+    "pickupZones": [
+      {
+        "id": "monastir-skanes-hotels",
+        "name": "Pas kurortowy Skanes i Dkhila",
+        "zone": "Nadmorski pas Skanes i Dkhila",
+        "pickupWindow": "06:15 – 09:15 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:15 – 09:15 (zależnie od wycieczki)",
+        "notes": "Odbiór bezpośrednio z recepcji głównej hoteli wzdłuż Route Touristique de Skanes (m.in. Iberostar, Royal Thalassa, Hilton Skanes i sąsiednie obiekty).",
+        "description": "Odbiór bezpośrednio z recepcji głównej hoteli wzdłuż Route Touristique de Skanes (m.in. Iberostar, Royal Thalassa, Hilton Skanes i sąsiednie obiekty)."
+      },
+      {
+        "id": "monastir-marina-zone",
+        "name": "Monastir Cap Marina i Corniche",
+        "zone": "Marina i nadbrzeże Falaise",
+        "pickupWindow": "06:30 – 09:30 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:30 – 09:30 (zależnie od wycieczki)",
+        "notes": "Bezpośrednie zaokrętowanie na nabrzeżu przy rejsach na Wyspy Kuriat lub odbiór przy wjeździe do Cap Marina i apartamentach hotelowych w porcie.",
+        "description": "Bezpośrednie zaokrętowanie na nabrzeżu przy rejsach na Wyspy Kuriat lub odbiór przy wjeździe do Cap Marina i apartamentach hotelowych w porcie."
+      },
+      {
+        "id": "monastir-medina-bab-el-gharbi",
+        "name": "Medina w Monastirze i Bab El Gharbi",
+        "zone": "Historyczne centrum",
+        "pickupWindow": "06:25 – 09:15 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:25 – 09:15 (zależnie od wycieczki)",
+        "notes": "Punkt zbiórki przy bramie Bab El Gharbi lub na placu Place du 3 Août dla gości zatrzymujących się w centrum oraz w pensjonatach w medinie.",
+        "description": "Punkt zbiórki przy bramie Bab El Gharbi lub na placu Place du 3 Août dla gości zatrzymujących się w centrum oraz w pensjonatach w medinie."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Ribat w Monastirze",
+        "distanceLabel": "Nadmorskie centrum",
+        "summary": "VIII-wieczna twierdza nadmorska z czasów dynastii Aghlabidów z panoramą z wieży strażniczej i muzeum sztuki islamskiej.",
+        "description": "VIII-wieczna twierdza nadmorska z czasów dynastii Aghlabidów z panoramą z wieży strażniczej i muzeum sztuki islamskiej."
+      },
+      {
+        "name": "Mauzoleum Habiba Burgiby",
+        "distanceLabel": "5 min pieszo od Ribatu",
+        "summary": "Marmurowa promenada, bliźniacze minarety i złocona kopuła upamiętniająca pierwszego prezydenta współczesnej Tunezji.",
+        "description": "Marmurowa promenada, bliźniacze minarety i złocona kopuła upamiętniająca pierwszego prezydenta współczesnej Tunezji."
+      },
+      {
+        "name": "Rezerwat Morski Wysp Kuriat",
+        "distanceLabel": "18 km od brzegu (~1 godz. rejsu)",
+        "summary": "Chroniony archipelag dwóch wysp słynący z turkusowych płycizn i plaż lęgowych żółwi morskich karetta.",
+        "description": "Chroniony archipelag dwóch wysp słynący z turkusowych płycizn i plaż lęgowych żółwi morskich karetta."
+      },
+      {
+        "name": "Rzymski amfiteatr w El Jem",
+        "distanceLabel": "58 km na południe (~55 min jazdy)",
+        "summary": "Monumentalna III-wieczna arena rzymska z listy UNESCO — najlepiej zachowane koloseum w Afryce Północnej.",
+        "description": "Monumentalna III-wieczna arena rzymska z listy UNESCO — najlepiej zachowane koloseum w Afryce Północnej."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Dlaczego Monastir oferuje najszerszy wybór wycieczek na platformie Tunaya?",
+        "answer": "Monastir leży w centralnym punkcie wybrzeża Sahelu, dzięki czemu El Jem, Kairuan, Susa, Mahdia i marina Cap Marina znajdują się w zasięgu krótkiego przejazdu, a droga na południe do Matmaty i Douz jest krótsza niż z Tunisu czy Hammametu."
+      },
+      {
+        "question": "Czy statki na Wyspy Kuriat wypływają bezpośrednio z mariny w Monastirze?",
+        "answer": "Tak. Zarówno 25-metrowe jachty w rejsach grupowych, jak i jednostki czarterowane w ramach opcji VIP wypływają bezpośrednio z portu Monastir Cap Marina, z zapewnionym transportem powrotnym ze Skanes, Susy, Mahdii i Hammametu."
+      },
+      {
+        "question": "Czy odbiór z hoteli w Skanes i w pobliżu lotniska w Monastirze jest wliczony w cenę?",
+        "answer": "Tak. Każda wycieczka wyruszająca z Monastiru obejmuje odbiór i powrót pod recepcję wszystkich hoteli plażowych w Skanes, rezydencji przy marinie oraz wyznaczonych punktów przy medinie."
+      }
+    ]
+  },
+  "tunis": {
+    "name": "Tunis",
+    "region": "Północna stolica i Wybrzeże Kartaginy",
+    "regionLabel": "Północna stolica i Wybrzeże Kartaginy",
+    "tagline": "Stolica Tunezji, medina UNESCO, mozaiki Muzeum Bardo, Kartagina i błękitno-białe Sidi Bou Saïd",
+    "description": "Stołeczne miasto wyjazdowe łączące wpisaną na listę UNESCO medinę Tunisu, kolekcję mozaik w Muzeum Narodowym Bardo, park archeologiczny Kartaginy, nadmorskie klify Sidi Bou Saïd, rzymską Douggę i półwysep Cap Bon.",
+    "shortIntro": "Stołeczne miasto wyjazdowe łączące wpisaną na listę UNESCO medinę Tunisu, kolekcję mozaik w Muzeum Narodowym Bardo, park archeologiczny Kartaginy, nadmorskie klify Sidi Bou Saïd, rzymską Douggę i półwysep Cap Bon.",
+    "editorialIntro": "Rozciągający się od sklepionych uliczek suków mediny z listy UNESCO po sosnowe wzgórza Kartaginy i Sidi Bou Saïd, Tunis skupia najbogatsze dziedzictwo punickie, rzymskie i hafsydzkie w całym kraju. Stąd bez trudu wyruszysz na całodniowe wyprawy do położonych na wzgórzach rzymskich świątyń Douggi, andaluzyjskiego miasteczka Testour i zatok półwyspu Cap Bon, a także o poranku rozpoczniesz dwudniową podróż na Saharę i do górskich oaz w rejonie Tozeur.",
+    "pickupNotes": "Odbiory spod adresu obejmują centrum Tunisu (Aleja Habiba Burgiby), dzielnice biznesowe Lac 1 i Lac 2, La Marsę, kurorty Gammarth, Sidi Bou Saïd oraz terminal wycieczkowców w porcie La Goulette.",
+    "pickupOverview": "Odbiory spod adresu obejmują centrum Tunisu (Aleja Habiba Burgiby), dzielnice biznesowe Lac 1 i Lac 2, La Marsę, kurorty Gammarth, Sidi Bou Saïd oraz terminal wycieczkowców w porcie La Goulette.",
+    "airportTransferNote": "Lotnisko Tunis-Kartagina (TUN) znajduje się 15–25 minut od centrum, dzielnic Les Berges du Lac oraz wybrzeża Gammarth. Indywidualny Transfer VIP na lotnisko, do hotelu lub portu La Goulette wyceniany jest indywidualnie (cena na zapytanie).",
+    "pickupZones": [
+      {
+        "id": "tunis-centre-bourguiba",
+        "name": "Centrum Tunisu i Brama Mediny",
+        "zone": "Aleja Habiba Burgiby / Bab El Bhar",
+        "pickupWindow": "06:00 – 08:30 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:00 – 08:30 (zależnie od wycieczki)",
+        "notes": "Wygodny odbiór sprzed centralnych hoteli wzdłuż Alei Habiba Burgiby, Alei Mohameda V lub przy Place de la Victoire (Bab El Bhar).",
+        "description": "Wygodny odbiór sprzed centralnych hoteli wzdłuż Alei Habiba Burgiby, Alei Mohameda V lub przy Place de la Victoire (Bab El Bhar)."
+      },
+      {
+        "id": "tunis-marsa-gammarth",
+        "name": "La Marsa, Gammarth i Sidi Bou Saïd",
+        "zone": "Północne przedmieścia nadmorskie",
+        "pickupWindow": "06:15 – 08:45 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:15 – 08:45 (zależnie od wycieczki)",
+        "notes": "Bezpośredni odbiór z recepcji hoteli plażowych w Gammarth, kameralnych hoteli w La Marsie oraz placów dojazdowych w Sidi Bou Saïd.",
+        "description": "Bezpośredni odbiór z recepcji hoteli plażowych w Gammarth, kameralnych hoteli w La Marsie oraz placów dojazdowych w Sidi Bou Saïd."
+      },
+      {
+        "id": "tunis-lac-goulette",
+        "name": "Les Berges du Lac i Port La Goulette",
+        "zone": "Lac 1–2 i terminal wycieczkowców",
+        "pickupWindow": "06:15 – 08:45 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:15 – 08:45 (zależnie od wycieczki)",
+        "notes": "Obejmuje hotele w strefach Lac 1 i Lac 2 oraz bramę portu morskiego La Goulette dla pasażerów statków wycieczkowych.",
+        "description": "Obejmuje hotele w strefach Lac 1 i Lac 2 oraz bramę portu morskiego La Goulette dla pasażerów statków wycieczkowych."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Medina w Tunisie i Wielki Meczet Al-Zajtuna",
+        "distanceLabel": "Centrum miasta",
+        "summary": "Wpisany na listę UNESCO labirynt 700 zabytków, targów perfum, warsztatów mosiężnych i historycznych medres.",
+        "description": "Wpisany na listę UNESCO labirynt 700 zabytków, targów perfum, warsztatów mosiężnych i historycznych medres."
+      },
+      {
+        "name": "Muzeum Narodowe Bardo",
+        "distanceLabel": "15 min na zachód od centrum",
+        "summary": "Dawny pałac bejów mieszczący jedną z najcenniejszych na świecie kolekcji rzymskich mozaik polichromowanych.",
+        "description": "Dawny pałac bejów mieszczący jedną z najcenniejszych na świecie kolekcji rzymskich mozaik polichromowanych."
+      },
+      {
+        "name": "Kartagina i Sidi Bou Saïd",
+        "distanceLabel": "25 min na północny wschód",
+        "summary": "Nadmorskie Termy Antoninusa, porty punickie oraz błękitno-białe miasteczko zawieszone na klifie nad zatoką.",
+        "description": "Nadmorskie Termy Antoninusa, porty punickie oraz błękitno-białe miasteczko zawieszone na klifie nad zatoką."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Czy mogę zamówić wycieczkę VIP z odbiorem z lotniska w Tunisie lub portu La Goulette?",
+        "answer": "Tak. Opcje VIP zwiedzania Tunisu, Kartaginy i Sidi Bou Saïd umożliwiają odbiór przy bramie portu La Goulette oraz w hotelach dzielnicy Les Berges du Lac w pobliżu lotniska Tunis-Kartagina."
+      },
+      {
+        "question": "Czy Muzeum Narodowe Bardo jest zawsze otwarte podczas zwiedzania Tunisu?",
+        "answer": "Muzeum Bardo jest zazwyczaj nieczynne w poniedziałki oraz podczas okazjonalnych zmian ekspozycji państwowych; w takie dni przewodnicy rozszerzają program o muzea w Kartaginie i pałace mediny w Tunisie."
+      }
+    ]
+  },
+  "hammamet": {
+    "name": "Hammamet",
+    "region": "Półwysep Cap Bon i Zatoka Hammamet",
+    "regionLabel": "Półwysep Cap Bon i Zatoka Hammamet",
+    "tagline": "Skąpany w słońcu kurort łączący ceramikę półwyspu Cap Bon, Kartaginę i górskie źródła Zaghouan",
+    "description": "Słoneczne miasto wypoczynkowe łączące warsztaty garncarskie i punickie ruiny półwyspu Cap Bon, jednodniowe wyjazdy do Kartaginy na północy, górskie źródła Zaghouan oraz przygody na wybrzeżu Sahelu.",
+    "shortIntro": "Słoneczne miasto wypoczynkowe łączące warsztaty garncarskie i punickie ruiny półwyspu Cap Bon, jednodniowe wyjazdy do Kartaginy na północy, górskie źródła Zaghouan oraz przygody na wybrzeżu Sahelu.",
+    "editorialIntro": "Położony nad spokojną piaszczystą zatoką u nasady półwyspu Cap Bon, Hammamet łączy swobodną nadmorską gościnność z doskonałym dostępem do autostrady północ–południe. Z mariny Yasmine Hammamet oraz spod XV-wiecznych murów kazby poranne wycieczki ruszają na północ do pracowni ceramicznych w Nabeul, punickiego Kerkouane i Tunisu-Kartaginy, w głąb lądu do rzymskiej Świątyni Wody w Zaghouan i parku Friguia lub autostradą A1 na południe do El Jem, Kairuanu i na Saharę.",
+    "pickupNotes": "Odbiory obejmują północny Hammamet (Mrezga / granica z Nabeul), okolice starej mediny i kazby, południowy Hammamet oraz kompleksy hotelowe przy marinie Yasmine Hammamet.",
+    "pickupOverview": "Odbiory obejmują północny Hammamet (Mrezga / granica z Nabeul), okolice starej mediny i kazby, południowy Hammamet oraz kompleksy hotelowe przy marinie Yasmine Hammamet.",
+    "airportTransferNote": "Najbliższe lotnisko Enfidha-Hammamet (NBE) znajduje się około 35–45 minut drogi, a lotnisko Tunis-Kartagina (TUN) około 60–75 minut jazdy autostradą. Transfer VIP lotnisko–hotel można zamówić przez formularz zapytań (cena na zapytanie).",
+    "pickupZones": [
+      {
+        "id": "hammamet-yasmine-marina",
+        "name": "Yasmine Hammamet i Marina",
+        "zone": "Dzielnica kurortowa Yasmine",
+        "pickupWindow": "06:15 – 09:00 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:15 – 09:00 (zależnie od wycieczki)",
+        "notes": "Odbiory spod recepcji hoteli wzdłuż promenady Yasmine Hammamet, mariny oraz kompleksu Medina Mediterranea.",
+        "description": "Odbiory spod recepcji hoteli wzdłuż promenady Yasmine Hammamet, mariny oraz kompleksu Medina Mediterranea."
+      },
+      {
+        "id": "hammamet-centre-north",
+        "name": "Kazba w Hammamecie, centrum i Zatoka Północna",
+        "zone": "Stara Medina i Avenue des Nations Unies",
+        "pickupWindow": "06:30 – 09:15 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:30 – 09:15 (zależnie od wycieczki)",
+        "notes": "Obejmuje hotele plażowe w północnym Hammamecie, strefę Sultan / Radisson oraz centralne zatoki odbioru przy medinie.",
+        "description": "Obejmuje hotele plażowe w północnym Hammamecie, strefę Sultan / Radisson oraz centralne zatoki odbioru przy medinie."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Kazba i medina w Hammamecie",
+        "distanceLabel": "Nadmorskie centrum",
+        "summary": "XV-wieczne mury obronne i bielone uliczki schodzące wprost na spokojną śródziemnomorską plażę.",
+        "description": "XV-wieczne mury obronne i bielone uliczki schodzące wprost na spokojną śródziemnomorską plażę."
+      },
+      {
+        "name": "Park Zoologiczny Friguia",
+        "distanceLabel": "25 min na południe (Bouficha)",
+        "summary": "36-hektarowy półotwarty rezerwat zamieszkiwany przez ponad 60 gatunków zwierząt afrykańskich oraz pokazy morskie dla rodzin.",
+        "description": "36-hektarowy półotwarty rezerwat zamieszkiwany przez ponad 60 gatunków zwierząt afrykańskich oraz pokazy morskie dla rodzin."
+      },
+      {
+        "name": "Ceramika w Nabeul i wybrzeże Cap Bon",
+        "distanceLabel": "20 min na północny wschód",
+        "summary": "Historyczna stolica tunezyjskiej ceramiki prowadząca dalej ku punickim ruinom w Kerkouane i twierdzy w Kelibii.",
+        "description": "Historyczna stolica tunezyjskiej ceramiki prowadząca dalej ku punickim ruinom w Kerkouane i twierdzy w Kelibii."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Czy Hammamet jest dobrą bazą zarówno na wycieczki do Tunisu i Kartaginy, jak i do El Jem i Kairuanu?",
+        "answer": "Tak. Położony w połowie drogi między Tunisem a Susą przy autostradzie A1 Hammamet dzieli około godziny jazdy od Tunisu i Kartaginy oraz około 1,5 godziny od El Jem."
+      },
+      {
+        "question": "Czy odbiór obejmuje zarówno hotele w Yasmine Hammamet, jak i w północnym Hammamecie?",
+        "answer": "Tak. Wszystkie wyjazdy z Hammametu obejmują odbiór i powrót do hoteli zarówno w Yasmine Hammamet, jak i w północnej oraz centralnej części miasta."
+      }
+    ]
+  },
+  "mahdia": {
+    "name": "Mahdia",
+    "region": "Południowy półwysep Sahelu",
+    "regionLabel": "Południowy półwysep Sahelu",
+    "tagline": "Fatymidzki półwysep ze spokojną mediną, bramą Skifa El Kahla i najkrótszą drogą z wybrzeża do El Jem",
+    "description": "Fatymidzki półwysep ceniony za niespieszne uliczki mediny, monumentalną bramę Skifa El Kahla, tradycyjne łodzie rybackie i najbliższy nadmorski dojazd do amfiteatru w El Jem.",
+    "shortIntro": "Fatymidzki półwysep ceniony za niespieszne uliczki mediny, monumentalną bramę Skifa El Kahla, tradycyjne łodzie rybackie i najbliższy nadmorski dojazd do amfiteatru w El Jem.",
+    "editorialIntro": "Założona w 916 roku jako pierwsza stolica Fatymidów na wąskim skalistym cyplu wysuniętym w Morze Śródziemne, Mahdia płynie spokojniejszym, bardziej tradycyjnym rytmem niż większe kurorty Tunezji. Jej warowna brama Skifa El Kahla prowadzi do warsztatów tkaczy jedwabiu, na bielony cmentarz morski z widokiem na latarnię na Przylądku Afrykańskim oraz do czynnego biało-błękitnego portu rybackiego. Mahdia to najbliższa nadmorska baza wyjazdowa do rzymskiego amfiteatru w El Jem — zaledwie 40 minut w głąb lądu — z bezpośrednimi połączeniami w stronę Monastiru, rejsów na Kuriat, połowów morskich oraz dwudniowych tras na Saharę.",
+    "pickupNotes": "Odbiory odbywają się wzdłuż nadmorskiej strefy turystycznej Mahdii (Zone Touristique), promenady Corniche oraz przy fatymidzkiej medinie i placu przed bramą Skifa El Kahla.",
+    "pickupOverview": "Odbiory odbywają się wzdłuż nadmorskiej strefy turystycznej Mahdii (Zone Touristique), promenady Corniche oraz przy fatymidzkiej medinie i placu przed bramą Skifa El Kahla.",
+    "airportTransferNote": "Lotnisko w Monastirze (MIR) oddalone jest o około 50–60 minut jazdy wybrzeżem, a lotnisko w Enfidhi (NBE) o około 95–110 minut. Transfer VIP na zamówienie dostępny jest przez zakładkę zapytań o transfer (cena na zapytanie).",
+    "pickupZones": [
+      {
+        "id": "mahdia-zone-touristique",
+        "name": "Mahdia Zone Touristique i Corniche",
+        "zone": "Północne hotele plażowe",
+        "pickupWindow": "06:00 – 08:45 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:00 – 08:45 (zależnie od wycieczki)",
+        "notes": "Odbiory spod recepcji głównej hoteli wzdłuż północnej piaszczystej zatoki Mahdii (El Mouradi, Iberostar, Mahdia Palace, Thalassa).",
+        "description": "Odbiory spod recepcji głównej hoteli wzdłuż północnej piaszczystej zatoki Mahdii (El Mouradi, Iberostar, Mahdia Palace, Thalassa)."
+      },
+      {
+        "id": "mahdia-medina-harbour",
+        "name": "Medina w Mahdii i tradycyjny port",
+        "zone": "Skifa El Kahla i Cap Afrique",
+        "pickupWindow": "06:15 – 09:00 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:15 – 09:00 (zależnie od wycieczki)",
+        "notes": "Centralny punkt spotkań przy łuku bramy Skifa El Kahla lub na nabrzeżu portowym dla lokalnych rejsów.",
+        "description": "Centralny punkt spotkań przy łuku bramy Skifa El Kahla lub na nabrzeżu portowym dla lokalnych rejsów."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Skifa El Kahla i fatymidzka medina",
+        "distanceLabel": "Serce półwyspu",
+        "summary": "Monumentalna X-wieczna brama obronna strzegąca uliczek tkaczy jedwabiu i zabytkowych meczetów.",
+        "description": "Monumentalna X-wieczna brama obronna strzegąca uliczek tkaczy jedwabiu i zabytkowych meczetów."
+      },
+      {
+        "name": "Latarnia Przylądka Afrykańskiego i cmentarz morski",
+        "distanceLabel": "Kraniec półwyspu",
+        "summary": "Malowniczy cypel z bielonymi nagrobkami, osmańskim fortem Borj El Kebir i szeroką panoramą Morza Śródziemnego.",
+        "description": "Malowniczy cypel z bielonymi nagrobkami, osmańskim fortem Borj El Kebir i szeroką panoramą Morza Śródziemnego."
+      },
+      {
+        "name": "Rzymski amfiteatr w El Jem",
+        "distanceLabel": "42 km na zachód (~40 min jazdy)",
+        "summary": "Najbliższy duży kurort nadmorski w Tunezji względem koloseum UNESCO i Muzeum Mozaik w El Jem.",
+        "description": "Najbliższy duży kurort nadmorski w Tunezji względem koloseum UNESCO i Muzeum Mozaik w El Jem."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Ile trwa dojazd z Mahdii do El Jem?",
+        "answer": "Mahdia jest położona najbliżej El Jem spośród nadmorskich kurortów — przejazd przez gaje oliwne zajmuje jedynie 40–45 minut, co czyni półdniową poranną wizytę niezwykle wygodną."
+      },
+      {
+        "question": "Czy wycieczki na Wyspy Kuriat i na Saharę również odbierają gości z Mahdii?",
+        "answer": "Tak. Planowe transfery zabierają gości ze strefy hotelowej Mahdia Zone Touristique na jachty płynące z mariny w Monastirze na Wyspy Kuriat oraz na dwudniowe wyprawy na Saharę."
+      }
+    ]
+  },
+  "sousse": {
+    "name": "Susa (Sousse)",
+    "region": "Środkowy Sahel · Medina UNESCO i wybrzeże",
+    "regionLabel": "Środkowy Sahel · Medina UNESCO i wybrzeże",
+    "tagline": "Wpisana na listę UNESCO medina z VIII-wiecznym Ribatem, bezcennymi mozaikami rzymskimi i plażą Boujaffar",
+    "description": "Miasto z mediną wpisaną na listę UNESCO łączące VIII-wieczny Ribat, światowej klasy rzymskie mozaiki, nadmorskie hotele przy Boujaffar oraz codzienne wyjazdy w każdy region Tunezji.",
+    "shortIntro": "Miasto z mediną wpisaną na listę UNESCO łączące VIII-wieczny Ribat, światowej klasy rzymskie mozaiki, nadmorskie hotele przy Boujaffar oraz codzienne wyjazdy w każdy region Tunezji.",
+    "editorialIntro": "Historyczna „Perła Sahelu” łączy jedną z najlepiej zachowanych w Afryce Północnej medin z listy UNESCO z rozległą półksiężycowatą plażą. Za IX-wiecznymi murami miejskimi kryją się Wielki Meczet w Susie, warowny Ribat z wieżą obserwacyjną oraz Muzeum Archeologiczne w Kazbie — ustępujące w kraju jedynie Muzeum Bardo pod względem bogactwa rzymskich mozaik. Położona centralnie między Hammametem a Monastirem Susa oferuje niemal codzienne wyjazdy kulturowe, rejsy morskie, trasy na quadach i wielbłądach, wyjazdy rodzinne oraz dwudniowe wyprawy na Saharę.",
+    "pickupNotes": "Odbiory obejmują aleję Boulevard du 14 Janvier (nadmorską strefę Boujaffar), plac przy bramie Bab Bhar mediny w Susie oraz korytarze Sahloul i Hammam Sousse.",
+    "pickupOverview": "Odbiory obejmują aleję Boulevard du 14 Janvier (nadmorską strefę Boujaffar), plac przy bramie Bab Bhar mediny w Susie oraz korytarze Sahloul i Hammam Sousse.",
+    "airportTransferNote": "Lotnisko Monastir (MIR) leży zaledwie 20–25 minut na południe, a lotnisko Enfidha-Hammamet (NBE) około 35–45 minut na północ. Transfer VIP można zamówić indywidualnie w sekcji zapytań o transfer (cena na zapytanie).",
+    "pickupZones": [
+      {
+        "id": "sousse-boujaffar-corniche",
+        "name": "Wybrzeże Boujaffar i Corniche",
+        "zone": "Boulevard du 14 Janvier",
+        "pickupWindow": "06:15 – 09:00 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:15 – 09:00 (zależnie od wycieczki)",
+        "notes": "Bezpośredni odbiór z recepcji hoteli plażowych ciągnących się od centrum Boujaffar na północ w stronę Hammam Sousse.",
+        "description": "Bezpośredni odbiór z recepcji hoteli plażowych ciągnących się od centrum Boujaffar na północ w stronę Hammam Sousse."
+      },
+      {
+        "id": "sousse-medina-bab-bhar",
+        "name": "Medina w Susie i Brama Portowa",
+        "zone": "Place Farhat Hached / mury mediny",
+        "pickupWindow": "06:25 – 09:00 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:25 – 09:00 (zależnie od wycieczki)",
+        "notes": "Dogodny punkt zbiórki tuż za północno-wschodnimi murami mediny (Place Farhat Hached) dla gości riadów i centrum miasta.",
+        "description": "Dogodny punkt zbiórki tuż za północno-wschodnimi murami mediny (Place Farhat Hached) dla gości riadów i centrum miasta."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Medina i Ribat w Susie",
+        "distanceLabel": "Historyczne centrum",
+        "summary": "Otoczone murami stare miasto UNESCO zwieńczone VIII-wieczną kamienną wieżą Ribatu i Wielkim Meczetem Aghlabidów.",
+        "description": "Otoczone murami stare miasto UNESCO zwieńczone VIII-wieczną kamienną wieżą Ribatu i Wielkim Meczetem Aghlabidów."
+      },
+      {
+        "name": "Muzeum Archeologiczne w Susie",
+        "distanceLabel": "Górna Kazba mediny",
+        "summary": "Muzeum na terenie fortecy na wzgórzu prezentujące monumentalne rzymskie mozaiki Neptuna, Dionizosa i Meduzy.",
+        "description": "Muzeum na terenie fortecy na wzgórzu prezentujące monumentalne rzymskie mozaiki Neptuna, Dionizosa i Meduzy."
+      },
+      {
+        "name": "Port El Kantaoui",
+        "distanceLabel": "10 km na północ (~15 min)",
+        "summary": "Marina w stylu andaluzyjskim będąca bazą dla katamaranów żaglowych, rejsów wędkarskich i nadmorskich restauracji.",
+        "description": "Marina w stylu andaluzyjskim będąca bazą dla katamaranów żaglowych, rejsów wędkarskich i nadmorskich restauracji."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Czy trasy wyjazdowe z Susy łączą się z odbiorami z Port El Kantaoui?",
+        "answer": "Większość regionalnych tras kulturowych i wyjazdów na Saharę zabiera gości kolejno z Susy i sąsiedniego Port El Kantaoui w ramach krótkiego, 15-minutowego okna odbiorów."
+      },
+      {
+        "question": "Czy można połączyć zwiedzanie Susy i Monastiru w jednej półdniowej lub całodniowej wycieczce?",
+        "answer": "Tak. Wycieczka dziedzictwa trzech miast Sahelu łączy Ribat i Mauzoleum w Monastirze z mediną UNESCO w Susie oraz portem Port El Kantaoui."
+      }
+    ]
+  },
+  "port-el-kantaoui": {
+    "name": "Port El Kantaoui",
+    "region": "Kurort portowy przy Susie",
+    "regionLabel": "Kurort portowy przy Susie",
+    "tagline": "Andaluzyjski port jachtowy stworzony dla rejsów katamaranem, połowów morskich i tras po gajach oliwnych",
+    "description": "Zbudowany w andaluzyjskim stylu port jachtowy w Tunezji specjalizujący się w rejsach katamaranem, połowach na otwartym morzu, czarterach jachtów VIP, trasach quadami w Chott Mariem i wygodnych wyjazdach po Sahelu.",
+    "shortIntro": "Zbudowany w andaluzyjskim stylu port jachtowy w Tunezji specjalizujący się w rejsach katamaranem, połowach na otwartym morzu, czarterach jachtów VIP, trasach quadami w Chott Mariem i wygodnych wyjazdach po Sahelu.",
+    "editorialIntro": "Zaprojektowany w klasycznej bieli stylu andaluzyjskiego wokół przystani na 340 miejsc tuż na północ od Susy, Port El Kantaoui jest wyspecjalizowaną nadmorską bazą Sahelu dla rekreacji morskiej i aktywnego wypoczynku w okolicy. Katamarany żaglowe, drewniane galeony i tradycyjne łodzie wędkarskie odbijają wprost z głównego basenu portowego, a zaledwie pięć minut w głąb lądu rozciągają się stare gaje oliwne Chott Mariem oraz klifowa wioska rybacka Hergla — idealny teren na quady, jazdę konną i wyprawy łączone.",
+    "pickupNotes": "Odbiory obejmują wszystkie hotele przy marinie Port El Kantaoui, nadmorskie kurorty w Tantanie i Chott Mariem oraz główne nabrzeże kapitanatu portu.",
+    "pickupOverview": "Odbiory obejmują wszystkie hotele przy marinie Port El Kantaoui, nadmorskie kurorty w Tantanie i Chott Mariem oraz główne nabrzeże kapitanatu portu.",
+    "airportTransferNote": "Lotnisko w Monastirze (MIR) oddalone jest o około 30–35 minut, a lotnisko Enfidha-Hammamet (NBE) o około 30–35 minut drogi na północ. Transfer VIP wyceniany jest indywidualnie na zapytanie.",
+    "pickupZones": [
+      {
+        "id": "pek-marina-hotels",
+        "name": "Port El Kantaoui — Marina i Strefa Golfowa",
+        "zone": "Port i pierścień centralnych hoteli",
+        "pickupWindow": "06:15 – 09:30 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:15 – 09:30 (zależnie od wycieczki)",
+        "notes": "Odbiór spod recepcji hoteli wokół mariny i pola golfowego lub bezpośrednie wejście na pokład przy nabrzeżu 15 minut przed rejsem.",
+        "description": "Odbiór spod recepcji hoteli wokół mariny i pola golfowego lub bezpośrednie wejście na pokład przy nabrzeżu 15 minut przed rejsem."
+      },
+      {
+        "id": "pek-tantana-chott-mariem",
+        "name": "Wybrzeże Tantana i Chott Mariem",
+        "zone": "Północny pas kurortów",
+        "pickupWindow": "06:10 – 09:20 (zależnie od wycieczki)",
+        "pickupWindowNote": "06:10 – 09:20 (zależnie od wycieczki)",
+        "notes": "Odbiory spod recepcji hoteli położonych na północ od mariny w kierunku Chott Mariem i drogi na Herglę.",
+        "description": "Odbiory spod recepcji hoteli położonych na północ od mariny w kierunku Chott Mariem i drogi na Herglę."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Port jachtowy Port El Kantaoui",
+        "distanceLabel": "Centrum mariny",
+        "summary": "Arkadowe bielone nabrzeże goszczące katamarany żaglowe, stylizowane statki wycieczkowe i restauracje serwujące świeże ryby.",
+        "description": "Arkadowe bielone nabrzeże goszczące katamarany żaglowe, stylizowane statki wycieczkowe i restauracje serwujące świeże ryby."
+      },
+      {
+        "name": "Oliwne szlaki w Chott Mariem",
+        "distanceLabel": "10 min na północ",
+        "summary": "Wiejskie gaje oliwne i piaszczyste ścieżki popularne wśród uczestników dwugodzinnych wypraw na quadach i wielbłądach.",
+        "description": "Wiejskie gaje oliwne i piaszczyste ścieżki popularne wśród uczestników dwugodzinnych wypraw na quadach i wielbłądach."
+      },
+      {
+        "name": "Klifowa wioska Hergla",
+        "distanceLabel": "20 min na północ",
+        "summary": "Tradycyjna bielona osada rybacka wznosząca się nad śródziemnomorskimi klifami i warsztatami plecionkarstwa.",
+        "description": "Tradycyjna bielona osada rybacka wznosząca się nad śródziemnomorskimi klifami i warsztatami plecionkarstwa."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Które wycieczki morskie wypływają bezpośrednio z portu Port El Kantaoui?",
+        "answer": "Dwugodzinny rejs katamaranem po Morzu Śródziemnym, tradycyjny połów ryb na pełnym morzu oraz przybrzeżny rejs stylizowanym statkiem wypływają wprost z mariny Port El Kantaoui, natomiast rejsy na Wyspy Kuriat obejmują transfer do mariny w Monastirze."
+      },
+      {
+        "question": "Czy trasy quadami w Chott Mariem znajdują się blisko hoteli w Port El Kantaoui?",
+        "answer": "Tak — baza quadów i karawany wielbłądów w Chott Mariem znajduje się zaledwie 10–15 minut przejazdu od hoteli w Port El Kantaoui."
+      }
+    ]
+  }
+}

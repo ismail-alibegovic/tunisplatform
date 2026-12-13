@@ -1,17 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, Calendar, Clock, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
+import type { ActiveLocale } from "@/config/locales";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type { AvailabilityStatus } from "@/lib/availability";
-import { formatPrice } from "@/lib/currency";
+import {
+  formatDurationBadge,
+  formatPriceEur,
+  formatSeasonLabel,
+  pluralizeEn,
+  pluralizePl,
+} from "@/lib/i18n/formatting";
+import type { Messages } from "@/lib/i18n/messages.en";
 import { getStartingPriceForTour } from "@/lib/pricing";
-import { cn, formatDuration } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, PricingBasis, Tour } from "@/types/domain";
 
 export interface TourCardAvailabilityBadge {
@@ -29,28 +38,38 @@ export interface TourCardProps {
   className?: string;
 }
 
-const PRICING_BASIS_LABELS: Record<PricingBasis, string> = {
-  "per-person": "per person",
-  "per-vehicle": "per vehicle",
-  "per-group": "per group",
-  "on-request": "Price on request",
+const SHORT_MONTHS_BY_LOCALE: Record<ActiveLocale, readonly string[]> = {
+  en: [
+    "",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ],
+  pl: [
+    "",
+    "sty",
+    "lut",
+    "mar",
+    "kwi",
+    "maj",
+    "cze",
+    "lip",
+    "sie",
+    "wrz",
+    "paź",
+    "lis",
+    "gru",
+  ],
 };
-
-const SHORT_MONTHS = [
-  "",
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-] as const;
 
 const AVAILABILITY_BADGE_STYLES: Record<AvailabilityStatus, string> = {
   available: "border-olive/35 bg-olive/10 text-olive",
@@ -64,39 +83,50 @@ const AVAILABILITY_BADGE_STYLES: Record<AvailabilityStatus, string> = {
   "sold-out": "border-terracotta/50 bg-terracotta/15 text-terracotta-hover",
 };
 
-function formatCardDuration(tour: Tour): string {
-  if (tour.durationLabel && tour.durationLabel.trim().length > 0) {
-    return tour.durationLabel;
+function getLocalizedPricingBasis(
+  basis: PricingBasis,
+  messages: Messages,
+): string {
+  switch (basis) {
+    case "per-person":
+      return messages.tourCard.perPerson;
+    case "per-vehicle":
+      return messages.tourCard.perVehicle;
+    case "per-group":
+      return messages.tourCard.perGroup;
+    case "on-request":
+      return messages.tourCard.priceOnRequest;
   }
-  if (tour.durationDays >= 2) {
-    return `${tour.durationDays} Days`;
-  }
-  if (tour.durationHours <= 3) {
-    return `Short (${formatDuration(tour.durationHours)})`;
-  }
-  if (tour.durationHours <= 5.5) {
-    return "Half-Day";
-  }
-  return "Full-Day";
 }
 
-function formatSeasonalIndicator(tour: Tour): string {
+function formatSeasonalIndicator(
+  tour: Tour,
+  locale: ActiveLocale,
+  messages: Messages,
+): string {
   const seasons = tour.availableSeasons ?? [];
   const recommended = tour.recommendedSeasons ?? [];
   const months = tour.operatingMonths ?? [];
+  const shortMonths = SHORT_MONTHS_BY_LOCALE[locale];
 
   if (seasons.length > 0 && seasons.length < 4) {
+    const primarySeason = recommended.includes("summer")
+      ? formatSeasonLabel("summer", locale, true)
+      : formatSeasonLabel(seasons[0], locale, true);
+
     if (months.length > 0 && months.length < 12) {
       const sorted = [...months].sort((a, b) => a - b);
-      const start = SHORT_MONTHS[sorted[0]];
-      const end = SHORT_MONTHS[sorted[sorted.length - 1]];
+      const start = shortMonths[sorted[0]];
+      const end = shortMonths[sorted[sorted.length - 1]];
       if (start && end) {
-        return recommended.includes("summer")
-          ? `Summer · ${start}–${end}`
-          : `Seasonal · ${start}–${end}`;
+        return `${primarySeason} · ${start}–${end}`;
       }
     }
-    return recommended.includes("summer") ? "Summer & warm months" : "Seasonal";
+    return recommended.includes("summer")
+      ? locale === "pl"
+        ? "Lato i ciepłe miesiące"
+        : "Summer & warm months"
+      : primarySeason;
   }
 
   if (
@@ -106,36 +136,50 @@ function formatSeasonalIndicator(tour: Tour): string {
       recommended.includes("winter") ||
       recommended.includes("spring"))
   ) {
-    return "Year-round · Best Autumn–Spring";
+    return locale === "pl"
+      ? `Cały rok · Najlepiej ${messages.tourCard.offSeasonBadge}`
+      : `Year-round · Best ${messages.tourCard.offSeasonBadge}`;
   }
 
-  return "Year-round";
+  return messages.tourCard.allYearBadge;
 }
 
 function formatDepartureSummary(
   tour: Tour,
   activeCity: DepartureHubSlug,
+  locale: ActiveLocale,
+  messages: Messages,
 ): { summary: string; departsFromActive: boolean } {
   const departsFromActive = tour.departureCitySlugs.includes(activeCity);
-  const activeMeta = getDepartureHubMeta(activeCity);
+  const activeMeta = getDepartureHubMeta(activeCity, locale);
+  const prefix = messages.nav.fromPrefix;
 
   if (departsFromActive && activeMeta) {
     const otherCount = tour.departureCitySlugs.length - 1;
-    const summary =
-      otherCount > 0
-        ? `From ${activeMeta.name} · +${otherCount} ${otherCount === 1 ? "city" : "cities"}`
-        : `From ${activeMeta.name}`;
-    return { summary, departsFromActive: true };
+    if (otherCount > 0) {
+      const cityWord =
+        locale === "pl"
+          ? pluralizePl(otherCount, "miasto", "miasta", "miast")
+          : pluralizeEn(otherCount, "city", "cities");
+      return {
+        summary: `${prefix} ${activeMeta.name} · +${otherCount} ${cityWord}`,
+        departsFromActive: true,
+      };
+    }
+    return {
+      summary: `${prefix} ${activeMeta.name}`,
+      departsFromActive: true,
+    };
   }
 
   const cityNames = tour.departureCitySlugs
     .slice(0, 2)
-    .map((slug) => getDepartureHubMeta(slug)?.name ?? slug);
+    .map((slug) => getDepartureHubMeta(slug, locale)?.name ?? slug);
   const remaining = tour.departureCitySlugs.length - cityNames.length;
   const summary =
     remaining > 0
-      ? `From ${cityNames.join(", ")} +${remaining}`
-      : `From ${cityNames.join(", ")}`;
+      ? `${prefix} ${cityNames.join(", ")} +${remaining}`
+      : `${prefix} ${cityNames.join(", ")}`;
 
   return { summary, departsFromActive: false };
 }
@@ -149,22 +193,28 @@ export function TourCard({
   priority = false,
   className,
 }: TourCardProps) {
+  const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
   const activeCity =
     preferredCitySlug ?? (isHydrated ? preferredDepartureCity : "monastir");
 
   const coverImage =
     tour.images.find((img) => img.isPrimary) ?? tour.images[0] ?? null;
-  const categoryMeta = getCategoryMeta(tour.category);
+  const categoryMeta = getCategoryMeta(tour.category, locale);
   const categoryLabel = categoryMeta?.shortName ?? tour.category;
-  const durationLabel = formatCardDuration(tour);
-  const seasonalLabel = formatSeasonalIndicator(tour);
+  const durationBadge = formatDurationBadge(tour, locale);
+  const seasonalLabel = formatSeasonalIndicator(tour, locale, messages);
   const { summary: departureSummary } = formatDepartureSummary(
     tour,
     activeCity,
+    locale,
+    messages,
   );
+  const hasVipOption = tour.tourTypes.includes("private");
+  const vipAvailableLabel =
+    locale === "pl" ? "Dostępna opcja VIP" : "VIP available";
 
-  const startingPrice = getStartingPriceForTour(tour, activeCity);
+  const startingPrice = getStartingPriceForTour(tour, activeCity, locale);
 
   const hasValidFixedPrice =
     !startingPrice.isOnRequest &&
@@ -182,7 +232,7 @@ export function TourCard({
         )}
       >
         <div className="relative aspect-[4/3] sm:aspect-[3/2] w-full sm:w-60 sm:shrink-0 overflow-hidden bg-linen">
-          <Link href={tourHref} className="block h-full w-full">
+          <LocaleLink href={tourHref} className="block h-full w-full">
             {coverImage ? (
               <Image
                 src={coverImage.src}
@@ -198,7 +248,7 @@ export function TourCard({
                 {tour.destinationRegion}
               </div>
             )}
-          </Link>
+          </LocaleLink>
           <div className="absolute left-2 top-2 sm:left-3 sm:top-3 pointer-events-none">
             <Badge
               tone="ivory"
@@ -220,16 +270,16 @@ export function TourCard({
         <div className="flex min-w-0 flex-1 flex-col justify-between p-3 sm:p-5">
           <div className="min-w-0">
             <div className="flex items-start justify-between gap-2 sm:gap-3">
-              <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 text-[11px] sm:text-xs text-slate">
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-charcoal/85 truncate">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-slate">
+                <span
+                  data-testid="tour-card-duration"
+                  className="inline-flex items-center gap-1 rounded-[2px] border border-terracotta/25 bg-terracotta/[0.07] px-1.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.05em] text-charcoal"
+                >
                   <Clock
                     className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 text-terracotta"
                     strokeWidth={1.75}
                   />
-                  <span className="truncate">{durationLabel}</span>
-                </span>
-                <span aria-hidden="true" className="hidden sm:inline text-sand">
-                  ·
+                  <span className="truncate">{durationBadge}</span>
                 </span>
                 <span className="inline-flex min-w-0 items-center gap-1 truncate">
                   <MapPin
@@ -248,11 +298,11 @@ export function TourCard({
               />
             </div>
 
-            <Link href={tourHref} className="mt-1.5 sm:mt-2 block">
+            <LocaleLink href={tourHref} className="mt-1.5 sm:mt-2 block">
               <h3 className="line-clamp-2 font-serif text-[0.95rem] sm:text-xl font-medium leading-snug text-charcoal transition-colors group-hover:text-terracotta">
                 {tour.title}
               </h3>
-            </Link>
+            </LocaleLink>
             <p className="hidden sm:line-clamp-2 sm:block mt-1.5 text-sm text-slate leading-relaxed">
               {tour.subtitle || tour.summary}
             </p>
@@ -265,6 +315,15 @@ export function TourCard({
                 />
                 <span>{seasonalLabel}</span>
               </span>
+              {hasVipOption && (
+                <span className="inline-flex items-center gap-1 rounded-[2px] border border-mediterranean/25 bg-mediterranean/[0.06] px-1.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-mediterranean">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-mediterranean"
+                  />
+                  <span>{vipAvailableLabel}</span>
+                </span>
+              )}
               {availabilityBadge && (
                 <span
                   data-testid="tour-card-availability-badge"
@@ -285,13 +344,13 @@ export function TourCard({
                 <div>
                   <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
                     <span className="text-[10px] sm:text-xs uppercase tracking-[0.06em] text-slate">
-                      From
+                      {messages.tourCard.from}
                     </span>
                     <span className="font-serif text-base sm:text-xl font-semibold text-charcoal leading-none">
-                      {formatPrice(startingPrice.amount, startingPrice.currency)}
+                      {formatPriceEur(startingPrice.amount, locale)}
                     </span>
                     <span className="text-[11px] sm:text-xs text-slate">
-                      {PRICING_BASIS_LABELS[startingPrice.basis]}
+                      {getLocalizedPricingBasis(startingPrice.basis, messages)}
                     </span>
                   </div>
                   <p
@@ -307,7 +366,7 @@ export function TourCard({
                 </div>
               ) : (
                 <span className="font-serif text-sm sm:text-lg font-medium text-charcoal">
-                  Price on request
+                  {messages.tourCard.priceOnRequest}
                 </span>
               )}
               {showVerification && (
@@ -321,13 +380,13 @@ export function TourCard({
               )}
             </div>
 
-            <Link
+            <LocaleLink
               href={tourHref}
               className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean transition-colors hover:text-terracotta"
             >
-              <span>View itinerary</span>
+              <span>{messages.tourCard.viewDetails}</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </Link>
+            </LocaleLink>
           </div>
         </div>
       </article>
@@ -341,9 +400,9 @@ export function TourCard({
         className,
       )}
     >
-      {/* 1. Image + Category Pill + SaveButton */}
+      {/* 1. Image + Category Pill + Duration Pill + SaveButton */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-linen">
-        <Link href={tourHref} className="block h-full w-full">
+        <LocaleLink href={tourHref} className="block h-full w-full">
           {coverImage ? (
             <Image
               src={coverImage.src}
@@ -359,11 +418,18 @@ export function TourCard({
               {tour.destinationRegion}
             </div>
           )}
-        </Link>
-        <div className="absolute left-3 top-3 pointer-events-none">
+        </LocaleLink>
+        <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5 pointer-events-none pr-12">
           <Badge tone="ivory" className="bg-ivory/95">
             {categoryLabel}
           </Badge>
+          <span
+            data-testid="tour-card-duration"
+            className="inline-flex items-center gap-1 rounded-[2px] border border-sand bg-ivory/95 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-charcoal"
+          >
+            <Clock className="h-3 w-3 text-terracotta" strokeWidth={1.75} />
+            <span>{durationBadge}</span>
+          </span>
         </div>
         <div className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3 z-10">
           <SaveButton
@@ -375,31 +441,31 @@ export function TourCard({
         </div>
       </div>
 
-      {/* 2. Title + Hook + 3. City, Duration & Season Meta + 4. Price & Format */}
+      {/* 2. Title + Hook + 3. City, Season & VIP Meta + 4. Price */}
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate">
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.06em] text-charcoal/85">
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-charcoal">
               <Clock className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-              {durationLabel}
+              {durationBadge}
             </span>
             <span aria-hidden="true" className="text-sand">
               ·
             </span>
             <span className="inline-flex items-center gap-1">
               <MapPin
-                className="h-3.5 w-3.5 text-mediterranean"
+                className="h-3.5 w-3.5 text-mediterranean shrink-0"
                 strokeWidth={1.75}
               />
               {departureSummary}
             </span>
           </div>
 
-          <Link href={tourHref} className="mt-2 sm:mt-2.5 block">
+          <LocaleLink href={tourHref} className="mt-2 sm:mt-2.5 block">
             <h3 className="line-clamp-2 font-serif text-[1.2rem] sm:text-[1.35rem] font-medium leading-snug text-charcoal transition-colors group-hover:text-terracotta">
               {tour.title}
             </h3>
-          </Link>
+          </LocaleLink>
 
           <p className="mt-2 line-clamp-2 text-sm text-slate leading-relaxed">
             {tour.subtitle || tour.summary}
@@ -413,6 +479,15 @@ export function TourCard({
               />
               <span>{seasonalLabel}</span>
             </span>
+            {hasVipOption && (
+              <span className="inline-flex items-center gap-1 rounded-[2px] border border-mediterranean/25 bg-mediterranean/[0.06] px-2 py-0.5 text-[11px] font-medium text-mediterranean">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-mediterranean"
+                />
+                <span>{vipAvailableLabel}</span>
+              </span>
+            )}
             {availabilityBadge && (
               <span
                 data-testid="tour-card-availability-badge"
@@ -434,14 +509,14 @@ export function TourCard({
                 <>
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate">
-                      From
+                      {messages.tourCard.from}
                     </span>
                     <span className="font-serif text-xl font-semibold text-charcoal leading-none">
-                      {formatPrice(startingPrice.amount, startingPrice.currency)}
+                      {formatPriceEur(startingPrice.amount, locale)}
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-slate">
-                    {PRICING_BASIS_LABELS[startingPrice.basis]}
+                    {getLocalizedPricingBasis(startingPrice.basis, messages)}
                     {" · "}
                     <span
                       className={
@@ -457,22 +532,24 @@ export function TourCard({
               ) : (
                 <>
                   <span className="font-serif text-lg font-medium text-charcoal">
-                    Price on request
+                    {messages.tourCard.priceOnRequest}
                   </span>
                   <p className="mt-0.5 text-xs text-slate">
-                    Tailored operator quote
+                    {locale === "pl"
+                      ? "Indywidualna wycena organizatora"
+                      : "Tailored operator quote"}
                   </p>
                 </>
               )}
             </div>
 
-            <Link
+            <LocaleLink
               href={tourHref}
               className="inline-flex min-h-11 md:min-h-0 shrink-0 items-center gap-1 px-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean transition-colors hover:text-terracotta"
             >
-              <span>Explore</span>
+              <span>{messages.tourCard.viewDetails}</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </Link>
+            </LocaleLink>
           </div>
 
           {showVerification && (

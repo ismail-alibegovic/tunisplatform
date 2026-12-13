@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type { DepartureHubSlug } from "@/types/domain";
 import { cn } from "@/lib/utils";
@@ -22,11 +23,13 @@ export function SetActiveHubButton({
   size = "md",
   className,
 }: SetActiveHubButtonProps) {
+  const { locale } = useLocale();
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
   const [justSelected, setJustSelected] = useState(false);
 
   const isActive = isHydrated && preferredDepartureCity === citySlug;
+  const isPl = locale === "pl";
 
   const handleSelect = () => {
     setPreferredDepartureCity(citySlug);
@@ -54,14 +57,22 @@ export function SetActiveHubButton({
           <Check className="h-4 w-4 shrink-0" strokeWidth={2} />
           <span>
             {justSelected
-              ? `${cityName} set as departure city`
-              : `Departure City: ${cityName}`}
+              ? isPl
+                ? `${cityName}: ustawiono jako miasto wyjazdu`
+                : `${cityName} set as departure city`
+              : isPl
+                ? `Wybrane miasto: ${cityName}`
+                : `Departure City: ${cityName}`}
           </span>
         </>
       ) : (
         <>
           <MapPin className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-          <span>Set {cityName} as Departure City</span>
+          <span>
+            {isPl
+              ? `Ustaw ${cityName} jako miasto wyjazdu`
+              : `Set ${cityName} as Departure City`}
+          </span>
         </>
       )}
     </Button>

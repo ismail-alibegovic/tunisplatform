@@ -1,6 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ export function SaveButton({
   variant = "overlay",
   className,
 }: SaveButtonProps) {
+  const { locale, messages } = useLocale();
   const {
     isTourSaved,
     toggleSaveTour,
@@ -43,10 +45,21 @@ export function SaveButton({
     }
   };
 
-  const targetName = itemTitle ? ` ${itemTitle}` : ` this ${itemType}`;
-  const ariaLabel = saved
-    ? `Remove${targetName} from saved list`
-    : `Save${targetName} to wishlist`;
+  const fallbackTarget =
+    locale === "pl"
+      ? itemType === "collection"
+        ? "tę kolekcję"
+        : "tę wycieczkę"
+      : `this ${itemType}`;
+  const targetName = itemTitle ? itemTitle : fallbackTarget;
+  const ariaLabel =
+    locale === "pl"
+      ? saved
+        ? `Usuń ${targetName} z zapisanych`
+        : `Zapisz ${targetName} na liście`
+      : saved
+        ? `Remove ${targetName} from saved list`
+        : `Save ${targetName} to wishlist`;
 
   const variantClasses =
     variant === "overlay"
@@ -82,7 +95,9 @@ export function SaveButton({
         )}
         strokeWidth={1.75}
       />
-      {showLabel && <span>{saved ? "Saved" : "Save"}</span>}
+      {showLabel && (
+        <span>{saved ? messages.common.saved : messages.common.save}</span>
+      )}
     </button>
   );
 }

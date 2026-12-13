@@ -12,7 +12,14 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import {
+  formatAdultsCount,
+  formatChildrenCount,
+  formatDateLocalized,
+  pluralizePl,
+} from "@/lib/i18n/formatting";
 import { quoteService } from "@/lib/services/quoteService";
 import { addDaysToIsoDate, cn, toIsoDateString } from "@/lib/utils";
 import {
@@ -25,34 +32,6 @@ export interface TransferEnquiryFormProps {
   compact?: boolean;
   className?: string;
 }
-
-const DIRECTION_OPTIONS: {
-  id: TransferDirection;
-  label: string;
-  shortLabel: string;
-}[] = [
-  {
-    id: "airport-to-hotel",
-    label: "Airport to hotel",
-    shortLabel: "Airport → Hotel",
-  },
-  {
-    id: "hotel-to-airport",
-    label: "Hotel to airport",
-    shortLabel: "Hotel → Airport",
-  },
-  {
-    id: "private-transfer",
-    label: "Private transfer enquiry",
-    shortLabel: "Private transfer",
-  },
-];
-
-const AIRPORT_PRESETS = [
-  "Monastir Habib Bourguiba (MIR)",
-  "Enfidha-Hammamet (NBE)",
-  "Tunis-Carthage (TUN)",
-] as const;
 
 const CUSTOM_PICKUP_VALUE = "__custom__";
 
@@ -67,13 +46,42 @@ export function TransferEnquiryForm({
   compact = false,
   className,
 }: TransferEnquiryFormProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const tf = messages.tripBuilder.transferForm;
   const { isHydrated } = useTravelPreferences();
+
+  const directionOptions: {
+    id: TransferDirection;
+    label: string;
+  }[] = useMemo(
+    () => [
+      { id: "airport-to-hotel", label: tf.directions.airportToHotel },
+      { id: "hotel-to-airport", label: tf.directions.hotelToAirport },
+      { id: "private-transfer", label: tf.directions.vipTransfer },
+    ],
+    [tf],
+  );
+
+  const airportPresets = useMemo(
+    () =>
+      isPl
+        ? [
+            "Lotnisko Monastir Habib Bourguiba (MIR)",
+            "Lotnisko Enfidha-Hammamet (NBE)",
+            "Lotnisko Tunis-Kartagina (TUN)",
+          ]
+        : [
+            "Monastir Habib Bourguiba (MIR)",
+            "Enfidha-Hammamet (NBE)",
+            "Tunis-Carthage (TUN)",
+          ],
+    [isPl],
+  );
 
   const [direction, setDirection] =
     useState<TransferDirection>("airport-to-hotel");
-  const [airportSelect, setAirportSelect] = useState<string>(
-    AIRPORT_PRESETS[0],
-  );
+  const [airportSelect, setAirportSelect] = useState<string>(airportPresets[0]);
   const [customPickup, setCustomPickup] = useState<string>("");
   const [destinationOrHotel, setDestinationOrHotel] = useState<string>("");
   const [date, setDate] = useState<string>(() => getDefaultTransferDate());
@@ -97,15 +105,44 @@ export function TransferEnquiryForm({
     return quoteService.listTransferRequests();
   }, [isHydrated, listVersion]);
 
+  const resolvedAirportSelect = airportPresets.includes(airportSelect)
+    ? airportSelect
+    : airportSelect === CUSTOM_PICKUP_VALUE
+      ? CUSTOM_PICKUP_VALUE
+      : airportPresets[0];
+
   const usesCustomPickup =
-    direction === "private-transfer" || airportSelect === CUSTOM_PICKUP_VALUE;
+    direction === "private-transfer" ||
+    resolvedAirportSelect === CUSTOM_PICKUP_VALUE;
 
   const handleDirectionChange = (next: TransferDirection) => {
     setDirection(next);
     if (next === "private-transfer") {
       setAirportSelect(CUSTOM_PICKUP_VALUE);
     } else if (airportSelect === CUSTOM_PICKUP_VALUE) {
-      setAirportSelect(AIRPORT_PRESETS[0]);
+      setAirportSelect(airportPresets[0]);
+    }
+  };
+
+  const getLocalizedError = (key: string, fallback: string): string => {
+    if (!isPl) return fallback;
+    switch (key) {
+      case "airport":
+        return "Podaj lotnisko lub miejsce odbioru.";
+      case "destinationOrHotel":
+        return "Podaj miasto docelowe lub nazwę hotelu.";
+      case "date":
+        return "Wybierz prawidłową datę (RRRR-MM-DD).";
+      case "time":
+        return "Podaj godzinę lotu lub odbioru.";
+      case "customerName":
+        return "Podaj imię i nazwisko.";
+      case "email":
+        return "Podaj poprawny adres e-mail.";
+      case "phone":
+        return "Podaj numer telefonu lub WhatsApp (min. 6 znaków).";
+      default:
+        return fallback;
     }
   };
 
@@ -115,7 +152,7 @@ export function TransferEnquiryForm({
 
     const resolvedAirport = usesCustomPickup
       ? customPickup.trim()
-      : airportSelect;
+      : resolvedAirportSelect;
 
     const payload = {
       direction,
@@ -131,6 +168,7 @@ export function TransferEnquiryForm({
       email: email.trim(),
       phone: phone.trim(),
       notes: notes.trim() || undefined,
+      locale,
     };
 
     const parsed = TransferRequestInputSchema.safeParse(payload);
@@ -139,7 +177,7 @@ export function TransferEnquiryForm({
       for (const issue of parsed.error.issues) {
         const key = String(issue.path[0] ?? "form");
         if (!nextErrors[key]) {
-          nextErrors[key] = issue.message;
+          nextErrors[key] = getLocalizedError(key, issue.message);
         }
       }
       setErrors(nextErrors);
@@ -160,8 +198,13 @@ export function TransferEnquiryForm({
   };
 
   const directionLabel =
-    DIRECTION_OPTIONS.find((d) => d.id === (receipt?.direction ?? direction))
-      ?.label ?? "Private transfer enquiry";
+    directionOptions.find((d) => d.id === (receipt?.direction ?? direction))
+      ?.label ?? tf.directions.vipTransfer;
+
+  const formatLuggageCount = (count: number) =>
+    isPl
+      ? `${count} ${pluralizePl(count, "sztuka bagażu", "sztuki bagażu", "sztuk bagażu")}`
+      : `${count} bag${count === 1 ? "" : "s"}`;
 
   return (
     <div className={cn("space-y-6", className)}>
@@ -174,14 +217,16 @@ export function TransferEnquiryForm({
             <div className="flex items-center gap-2 text-olive">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em]">
-                Local Demo Transfer Enquiry Saved
+                {tf.successTitle}
               </span>
             </div>
-            <Badge tone="mediterranean">Price on request</Badge>
+            <Badge tone="mediterranean">
+              {messages.terminology.priceOnRequest}
+            </Badge>
           </div>
 
           <h3 className="font-serif text-2xl font-medium text-charcoal break-words">
-            Reference:{" "}
+            {tf.referenceLabel}:{" "}
             <span className="font-mono text-terracotta">
               {receipt.reference}
             </span>
@@ -190,7 +235,7 @@ export function TransferEnquiryForm({
           <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 rounded-[3px] border border-sand bg-ivory p-4 text-xs">
             <div>
               <dt className="font-mono uppercase tracking-[0.06em] text-slate">
-                Transfer Type
+                {tf.directionLabel}
               </dt>
               <dd className="mt-0.5 font-medium text-charcoal">
                 {directionLabel}
@@ -198,17 +243,21 @@ export function TransferEnquiryForm({
             </div>
             <div>
               <dt className="font-mono uppercase tracking-[0.06em] text-slate">
-                Date &amp; Time
+                {isPl ? "Data i godzina" : "Date & Time"}
               </dt>
               <dd className="mt-0.5 font-mono font-medium text-charcoal">
-                {receipt.date} · {receipt.time}
+                {formatDateLocalized(receipt.date, locale)} · {receipt.time}
               </dd>
             </div>
             <div>
               <dt className="font-mono uppercase tracking-[0.06em] text-slate">
                 {receipt.direction === "private-transfer"
-                  ? "Pickup Point"
-                  : "Airport"}
+                  ? isPl
+                    ? "Miejsce odbioru"
+                    : "Pickup Point"
+                  : isPl
+                    ? "Lotnisko"
+                    : "Airport"}
               </dt>
               <dd className="mt-0.5 font-medium text-charcoal">
                 {receipt.airport}
@@ -216,7 +265,7 @@ export function TransferEnquiryForm({
             </div>
             <div>
               <dt className="font-mono uppercase tracking-[0.06em] text-slate">
-                Destination / Hotel
+                {tf.destinationLabel}
               </dt>
               <dd className="mt-0.5 font-medium text-charcoal">
                 {receipt.destinationOrHotel}
@@ -224,20 +273,20 @@ export function TransferEnquiryForm({
             </div>
             <div>
               <dt className="font-mono uppercase tracking-[0.06em] text-slate">
-                Travellers &amp; Luggage
+                {isPl ? "Pasażerowie i bagaż" : "Travellers & Luggage"}
               </dt>
               <dd className="mt-0.5 font-medium text-charcoal">
-                {receipt.adults} adult{receipt.adults === 1 ? "" : "s"}
+                {formatAdultsCount(receipt.adults, locale)}
                 {receipt.children > 0
-                  ? `, ${receipt.children} child${receipt.children === 1 ? "" : "ren"}`
+                  ? `, ${formatChildrenCount(receipt.children, locale)}`
                   : ""}{" "}
-                · {receipt.luggage} bag{receipt.luggage === 1 ? "" : "s"}
+                · {formatLuggageCount(receipt.luggage)}
               </dd>
             </div>
             {receipt.flightNumber && (
               <div>
                 <dt className="font-mono uppercase tracking-[0.06em] text-slate">
-                  Flight Number
+                  {isPl ? "Numer lotu" : "Flight Number"}
                 </dt>
                 <dd className="mt-0.5 font-mono font-medium text-charcoal">
                   {receipt.flightNumber}
@@ -247,10 +296,7 @@ export function TransferEnquiryForm({
           </dl>
 
           <p className="rounded-[3px] border border-mediterranean/30 bg-ivory p-3.5 text-xs text-charcoal/85 leading-relaxed">
-            <strong>Demo enquiry saved locally in this browser</strong> — no
-            email or message has been sent to the operator. Private transfer
-            pricing and availability are always quoted on request by the local
-            operator.
+            <strong>{tf.successTitle}:</strong> {tf.successBody}
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -261,7 +307,9 @@ export function TransferEnquiryForm({
               onClick={resetForm}
               className="min-h-[44px]"
             >
-              Submit Another Transfer Enquiry
+              {isPl
+                ? "Wyślij kolejne zapytanie o transfer"
+                : "Submit Another Transfer Enquiry"}
             </Button>
           </div>
         </div>
@@ -279,31 +327,33 @@ export function TransferEnquiryForm({
             <div>
               <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
                 <Car className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                <span>Private Transfers</span>
+                <span>{messages.terminology.vipTransfer}</span>
               </p>
               <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-                Private Transfer Enquiry
+                {isPl ? "Zapytanie o Transfer VIP" : "VIP Transfer Enquiry"}
               </h2>
               <p className="mt-1 text-xs text-slate leading-relaxed max-w-xl">
-                Request an airport pickup, airport drop-off, or city-to-city
-                private transfer in Tunisia. All transfers are priced on request
-                and confirmed directly by the local operator.
+                {isPl
+                  ? "Zamów odbiór z lotniska, dowóz na lotnisko lub indywidualny Transfer VIP między miastami w Tunezji. Wszystkie transfery wyceniane są indywidualnie (Cena na zapytanie) i potwierdzane przez lokalnego organizatora."
+                  : "Request an airport pickup, airport drop-off, or city-to-city VIP transfer in Tunisia. All transfers are priced on request and confirmed directly by the local operator."}
               </p>
             </div>
-            <Badge tone="mediterranean">Price on request</Badge>
+            <Badge tone="mediterranean">
+              {messages.terminology.priceOnRequest}
+            </Badge>
           </div>
 
           {/* Transfer Type Selector */}
           <div>
             <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
-              Transfer Type *
+              {tf.directionLabel} *
             </span>
             <div
               role="radiogroup"
-              aria-label="Transfer type"
+              aria-label={tf.directionLabel}
               className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-3"
             >
-              {DIRECTION_OPTIONS.map((opt) => {
+              {directionOptions.map((opt) => {
                 const active = direction === opt.id;
                 return (
                   <button
@@ -335,26 +385,30 @@ export function TransferEnquiryForm({
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
                 {direction === "private-transfer"
-                  ? "Pickup City or Airport *"
-                  : "Airport *"}
+                  ? isPl
+                    ? "Miasto odbioru lub lotnisko *"
+                    : "Pickup City or Airport *"
+                  : `${tf.airportLabel} *`}
               </label>
               {direction !== "private-transfer" && (
                 <select
                   id="transfer-airport"
-                  value={airportSelect}
+                  value={resolvedAirportSelect}
                   onChange={(e) => setAirportSelect(e.target.value)}
                   className={cn(
                     FIELD_CLASS,
                     errors.airport ? "border-terracotta" : "border-sand",
                   )}
                 >
-                  {AIRPORT_PRESETS.map((ap) => (
+                  {airportPresets.map((ap) => (
                     <option key={ap} value={ap}>
                       {ap}
                     </option>
                   ))}
                   <option value={CUSTOM_PICKUP_VALUE}>
-                    Other airport / custom pickup point
+                    {isPl
+                      ? "Inne lotnisko / własne miejsce odbioru"
+                      : "Other airport / custom pickup point"}
                   </option>
                 </select>
               )}
@@ -369,8 +423,8 @@ export function TransferEnquiryForm({
                   type="text"
                   value={customPickup}
                   onChange={(e) => setCustomPickup(e.target.value)}
-                  placeholder="e.g. Monastir hotel, Tunis city centre, or port"
-                  aria-label="Pickup city, hotel, or airport"
+                  placeholder={tf.airportPlaceholder}
+                  aria-label={tf.airportLabel}
                   className={cn(
                     FIELD_CLASS,
                     direction !== "private-transfer" && "mt-2",
@@ -394,15 +448,17 @@ export function TransferEnquiryForm({
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
                 {direction === "hotel-to-airport"
-                  ? "Pickup Hotel or Resort *"
-                  : "Destination or Hotel *"}
+                  ? isPl
+                    ? "Hotel lub kurort odbioru *"
+                    : "Pickup Hotel or Resort *"
+                  : `${tf.destinationLabel} *`}
               </label>
               <input
                 id="transfer-destination"
                 type="text"
                 value={destinationOrHotel}
                 onChange={(e) => setDestinationOrHotel(e.target.value)}
-                placeholder="e.g. Skanes hotel, Yasmine Hammamet, Sousse"
+                placeholder={tf.destinationPlaceholder}
                 aria-invalid={errors.destinationOrHotel ? "true" : undefined}
                 className={cn(
                   FIELD_CLASS,
@@ -427,7 +483,7 @@ export function TransferEnquiryForm({
                 htmlFor="transfer-date"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
-                Transfer Date *
+                {tf.dateLabel} *
               </label>
               <input
                 id="transfer-date"
@@ -453,7 +509,7 @@ export function TransferEnquiryForm({
                 htmlFor="transfer-time"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
-                Pickup / Flight Time *
+                {tf.timeLabel} *
               </label>
               <input
                 id="transfer-time"
@@ -482,14 +538,14 @@ export function TransferEnquiryForm({
                 htmlFor="transfer-adults"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
-                Adults *
+                {tf.adultsLabel} *
               </label>
               <div className="mt-1.5 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setAdults((a) => Math.max(1, a - 1))}
                   disabled={adults <= 1}
-                  aria-label="Decrease adults"
+                  aria-label={isPl ? "Zmniejsz liczbę dorosłych" : "Decrease adults"}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal hover:bg-linen disabled:opacity-40 cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
@@ -512,7 +568,7 @@ export function TransferEnquiryForm({
                   type="button"
                   onClick={() => setAdults((a) => Math.min(50, a + 1))}
                   disabled={adults >= 50}
-                  aria-label="Increase adults"
+                  aria-label={isPl ? "Zwiększ liczbę dorosłych" : "Increase adults"}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal hover:bg-linen disabled:opacity-40 cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
@@ -526,14 +582,14 @@ export function TransferEnquiryForm({
                 htmlFor="transfer-children"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
-                Children
+                {tf.childrenLabel}
               </label>
               <div className="mt-1.5 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setChildren((c) => Math.max(0, c - 1))}
                   disabled={children <= 0}
-                  aria-label="Decrease children"
+                  aria-label={isPl ? "Zmniejsz liczbę dzieci" : "Decrease children"}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal hover:bg-linen disabled:opacity-40 cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
@@ -556,7 +612,7 @@ export function TransferEnquiryForm({
                   type="button"
                   onClick={() => setChildren((c) => Math.min(50, c + 1))}
                   disabled={children >= 50}
-                  aria-label="Increase children"
+                  aria-label={isPl ? "Zwiększ liczbę dzieci" : "Increase children"}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal hover:bg-linen disabled:opacity-40 cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
@@ -570,14 +626,14 @@ export function TransferEnquiryForm({
                 htmlFor="transfer-luggage"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
-                Luggage Pieces
+                {tf.luggageLabel}
               </label>
               <div className="mt-1.5 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setLuggage((l) => Math.max(0, l - 1))}
                   disabled={luggage <= 0}
-                  aria-label="Decrease luggage count"
+                  aria-label={isPl ? "Zmniejsz liczbę bagaży" : "Decrease luggage count"}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal hover:bg-linen disabled:opacity-40 cursor-pointer"
                 >
                   <Minus className="h-4 w-4" />
@@ -600,7 +656,7 @@ export function TransferEnquiryForm({
                   type="button"
                   onClick={() => setLuggage((l) => Math.min(50, l + 1))}
                   disabled={luggage >= 50}
-                  aria-label="Increase luggage count"
+                  aria-label={isPl ? "Zwiększ liczbę bagaży" : "Increase luggage count"}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-sand bg-ivory text-charcoal hover:bg-linen disabled:opacity-40 cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
@@ -617,14 +673,14 @@ export function TransferEnquiryForm({
                 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
                 <Plane className="h-3.5 w-3.5 text-mediterranean" />
-                <span>Flight Number (Optional)</span>
+                <span>{tf.flightLabel}</span>
               </label>
               <input
                 id="transfer-flight"
                 type="text"
                 value={flightNumber}
                 onChange={(e) => setFlightNumber(e.target.value)}
-                placeholder="e.g. TU 721 or LH 1322"
+                placeholder="np. TU 721 / LO 531"
                 className={cn(FIELD_CLASS, "border-sand")}
               />
             </div>
@@ -634,7 +690,7 @@ export function TransferEnquiryForm({
                 htmlFor="transfer-name"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
-                Full Name *
+                {tf.customerNameLabel} *
               </label>
               <input
                 id="transfer-name"
@@ -663,7 +719,7 @@ export function TransferEnquiryForm({
                 htmlFor="transfer-email"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
-                Email Address *
+                {tf.emailLabel} *
               </label>
               <input
                 id="transfer-email"
@@ -690,14 +746,14 @@ export function TransferEnquiryForm({
                 htmlFor="transfer-phone"
                 className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
               >
-                Phone / WhatsApp *
+                {tf.phoneLabel} *
               </label>
               <input
                 id="transfer-phone"
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
-                placeholder="+44 / +49 / +216…"
+                placeholder="+48 / +44 / +216…"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 aria-invalid={errors.phone ? "true" : undefined}
@@ -719,23 +775,30 @@ export function TransferEnquiryForm({
               htmlFor="transfer-notes"
               className="block font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
             >
-              Notes (Optional — child seat, extra bags, accessibility)
+              {tf.notesLabel}
             </label>
             <textarea
               id="transfer-notes"
               rows={compact ? 2 : 3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Share any child seat requests, oversized luggage, or pickup instructions…"
+              placeholder={
+                isPl
+                  ? "Wpisz np. zapotrzebowanie na fotelik dziecięcy, większy bagaż lub wskazówki odbioru…"
+                  : "Share any child seat requests, oversized luggage, or pickup instructions…"
+              }
               className={cn(FIELD_CLASS, "min-h-[84px] border-sand")}
             />
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-sand pt-4">
             <p className="text-xs text-slate max-w-md leading-relaxed">
-              <strong className="text-charcoal">Price on request.</strong>{" "}
-              Submitting saves a local preview enquiry in your browser — no
-              email is sent to the operator.
+              <strong className="text-charcoal">
+                {messages.terminology.priceOnRequest}.
+              </strong>{" "}
+              {isPl
+                ? "Wysłanie formularza zapisuje zgłoszenie wyłącznie lokalnie w tej przeglądarce — żadna wiadomość nie jest wysyłana do organizatora."
+                : "Submitting saves a local preview enquiry in your browser — no email is sent to the operator."}
             </p>
             <Button
               type="submit"
@@ -745,7 +808,7 @@ export function TransferEnquiryForm({
               className="min-h-[48px] w-full sm:w-auto shrink-0"
             >
               <Send className="h-4 w-4 shrink-0" />
-              <span>Save Transfer Enquiry</span>
+              <span>{tf.submitBtn}</span>
             </Button>
           </div>
         </form>
@@ -757,7 +820,9 @@ export function TransferEnquiryForm({
           <div className="flex items-center gap-2">
             <FileCheck2 className="h-4 w-4 shrink-0 text-mediterranean" />
             <h3 className="font-serif text-lg font-medium text-charcoal">
-              Saved Local Transfer Enquiries ({savedTransfers.length})
+              {isPl
+                ? `Zapisane zapytania o Transfer VIP (${savedTransfers.length})`
+                : `Saved Local Transfer Enquiries (${savedTransfers.length})`}
             </h3>
           </div>
           <ul className="space-y-2 text-xs">
@@ -771,10 +836,13 @@ export function TransferEnquiryForm({
                     {req.reference}
                   </span>
                   <span className="ml-2 text-slate">
-                    {req.airport} → {req.destinationOrHotel} · {req.date}
+                    {req.airport} → {req.destinationOrHotel} ·{" "}
+                    {formatDateLocalized(req.date, locale)}
                   </span>
                 </div>
-                <Badge tone="mediterranean">Price on request</Badge>
+                <Badge tone="mediterranean">
+                  {messages.terminology.priceOnRequest}
+                </Badge>
               </li>
             ))}
           </ul>

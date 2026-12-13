@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, Check, Compass, MapPin } from "lucide-react";
 import { SetActiveHubButton } from "@/components/destinations/SetActiveHubButton";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type { DestinationDossier } from "@/lib/data";
+import { formatPriceEur, pluralizePl } from "@/lib/i18n/formatting";
 import type { DepartureHubSlug } from "@/types/domain";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +26,8 @@ export function DestinationsOverviewGrid({
 }: {
   hubs: DestinationHubCardData[];
 }) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
   const activeSlug: DepartureHubSlug = isHydrated
     ? preferredDepartureCity
@@ -33,6 +37,16 @@ export function DestinationsOverviewGrid({
   const secondaryHubs = hubs.filter(
     (h) => h.dossier.slug !== flagship.dossier.slug,
   );
+
+  const formatPickupAreasLabel = (count: number) =>
+    isPl
+      ? `${count} ${pluralizePl(count, "strefa odbioru", "strefy odbioru", "stref odbioru")}`
+      : `${count} pickup ${count === 1 ? "area" : "areas"}`;
+
+  const formatExcursionsBadge = (count: number) =>
+    isPl
+      ? `${count} ${pluralizePl(count, "wycieczka", "wycieczki", "wycieczek")}`
+      : `${count} Excursions`;
 
   return (
     <div className="space-y-12">
@@ -51,11 +65,11 @@ export function DestinationsOverviewGrid({
               />
             )}
             <div className="absolute left-3 top-3 sm:left-4 sm:top-4 flex flex-wrap gap-2">
-              <Badge tone="charcoal">Primary Departure City</Badge>
+              <Badge tone="charcoal">{messages.destinations.primaryHubBadge}</Badge>
               {activeSlug === flagship.dossier.slug && (
                 <Badge tone="olive" className="bg-ivory text-olive">
                   <Check className="h-3 w-3" />
-                  Selected Departure City
+                  {messages.destinations.activeHubConfirmed}
                 </Badge>
               )}
             </div>
@@ -76,7 +90,7 @@ export function DestinationsOverviewGrid({
               <dl className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3 border-y border-sand py-3.5 sm:py-4">
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
-                    Excursions
+                    {isPl ? "Wycieczki" : "Excursions"}
                   </dt>
                   <dd className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {flagship.tourCount}
@@ -84,7 +98,7 @@ export function DestinationsOverviewGrid({
                 </div>
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
-                    Pickup Areas
+                    {isPl ? "Strefy odbioru" : "Pickup Areas"}
                   </dt>
                   <dd className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {flagship.dossier.pickupZones.length}
@@ -92,12 +106,12 @@ export function DestinationsOverviewGrid({
                 </div>
                 <div>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
-                    From
+                    {messages.pricing.from}
                   </dt>
                   <dd className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                     {flagship.lowestStartingPriceEur
-                      ? `€${flagship.lowestStartingPriceEur}`
-                      : "Quote"}
+                      ? formatPriceEur(flagship.lowestStartingPriceEur, locale)
+                      : messages.terminology.priceOnRequest}
                   </dd>
                 </div>
               </dl>
@@ -108,7 +122,7 @@ export function DestinationsOverviewGrid({
             </div>
 
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-              <Link
+              <LocaleLink
                 href={`/destinations/${flagship.dossier.slug}`}
                 className={buttonVariants({
                   variant: "primary",
@@ -116,9 +130,13 @@ export function DestinationsOverviewGrid({
                   className: "min-h-[44px] w-full sm:w-auto",
                 })}
               >
-                <span>Tours from Monastir</span>
+                <span>
+                  {isPl
+                    ? `Wycieczki z: ${flagship.dossier.name}`
+                    : `Tours from ${flagship.dossier.name}`}
+                </span>
                 <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-              </Link>
+              </LocaleLink>
               <SetActiveHubButton
                 citySlug={flagship.dossier.slug}
                 cityName={flagship.dossier.name}
@@ -136,19 +154,25 @@ export function DestinationsOverviewGrid({
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mediterranean">
-              Five More Departure Cities
+              {isPl ? "Pięć kolejnych miast wyjazdu" : "Five More Departure Cities"}
             </p>
             <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-charcoal">
-              Tunis, Hammamet, Mahdia, Sousse &amp; Port El Kantaoui
+              {isPl
+                ? "Tunis, Hammamet, Mahdia, Susa (Sousse) i Port El Kantaoui"
+                : "Tunis, Hammamet, Mahdia, Sousse & Port El Kantaoui"}
             </h2>
           </div>
-          <Link
+          <LocaleLink
             href="/build-your-trip"
             className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-mediterranean hover:text-terracotta"
           >
             <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-            <span>Plan a multi-day trip from any city →</span>
-          </Link>
+            <span>
+              {isPl
+                ? "Zaplanuj wyjazd z dowolnego miasta →"
+                : "Plan a multi-day trip from any city →"}
+            </span>
+          </LocaleLink>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -165,7 +189,7 @@ export function DestinationsOverviewGrid({
                 )}
               >
                 <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-linen">
-                  <Link
+                  <LocaleLink
                     href={`/destinations/${hub.dossier.slug}`}
                     className="block h-full w-full"
                   >
@@ -178,14 +202,14 @@ export function DestinationsOverviewGrid({
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     )}
-                  </Link>
+                  </LocaleLink>
                   <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 pointer-events-none">
                     <Badge tone="ivory" className="bg-ivory/95">
-                      {hub.tourCount} Excursions
+                      {formatExcursionsBadge(hub.tourCount)}
                     </Badge>
                     {isActive && (
                       <Badge tone="olive" className="bg-ivory/95">
-                        Selected City
+                        {isPl ? "Wybrane miasto" : "Selected City"}
                       </Badge>
                     )}
                   </div>
@@ -198,14 +222,14 @@ export function DestinationsOverviewGrid({
                         {hub.dossier.region}
                       </span>
                     </div>
-                    <Link
+                    <LocaleLink
                       href={`/destinations/${hub.dossier.slug}`}
                       className="mt-1.5 block"
                     >
                       <h3 className="font-serif text-2xl font-medium text-charcoal group-hover:text-terracotta transition-colors">
                         {hub.dossier.name}
                       </h3>
-                    </Link>
+                    </LocaleLink>
                     <p className="mt-2 line-clamp-3 text-sm text-slate leading-relaxed">
                       {hub.dossier.description}
                     </p>
@@ -215,17 +239,17 @@ export function DestinationsOverviewGrid({
                     <div className="flex items-center justify-between text-xs text-slate">
                       <span className="inline-flex items-center gap-1 font-mono">
                         <MapPin className="h-3.5 w-3.5 text-terracotta" />
-                        {hub.dossier.pickupZones.length} pickup areas
+                        {formatPickupAreasLabel(hub.dossier.pickupZones.length)}
                       </span>
                       <span>
                         {hub.lowestStartingPriceEur
-                          ? `From €${hub.lowestStartingPriceEur}`
-                          : "Tailored quote"}
+                          ? `${messages.pricing.from} ${formatPriceEur(hub.lowestStartingPriceEur, locale)}`
+                          : messages.terminology.priceOnRequest}
                       </span>
                     </div>
 
                     <div className="flex flex-col gap-2 min-[380px]:flex-row min-[380px]:flex-wrap min-[380px]:items-center">
-                      <Link
+                      <LocaleLink
                         href={`/destinations/${hub.dossier.slug}`}
                         className={buttonVariants({
                           variant: "primary",
@@ -233,8 +257,10 @@ export function DestinationsOverviewGrid({
                           className: "min-h-[44px] w-full min-[380px]:flex-1",
                         })}
                       >
-                        Tours from {hub.dossier.name}
-                      </Link>
+                        {isPl
+                          ? `Wycieczki: ${hub.dossier.name}`
+                          : `Tours from ${hub.dossier.name}`}
+                      </LocaleLink>
                       <SetActiveHubButton
                         citySlug={hub.dossier.slug}
                         cityName={hub.dossier.name}

@@ -41,7 +41,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (27 tours), destinations.json (6 cities), and collections.json (11 collections)", async () => {
+  it("validates excursions.json (27 tours), destinations.json (6 cities), and collections.json (12 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -54,12 +54,12 @@ describe("catalogue data integrity & schema conformance", () => {
 
     expect(tours).toHaveLength(27);
     expect(destinations).toHaveLength(6);
-    expect(collections).toHaveLength(11);
+    expect(collections).toHaveLength(12);
 
     const dataset = await loadCatalogDatasetFromDisk();
     expect(dataset.tours).toHaveLength(27);
     expect(dataset.departureCities).toHaveLength(6);
-    expect(dataset.collections).toHaveLength(11);
+    expect(dataset.collections).toHaveLength(12);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
   });
 
@@ -391,7 +391,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(isTourAvailableInSeason(kuriatTour, "summer")).toBe(true);
   });
 
-  it("validates all 11 curated collections including Summer in Tunisia and Tunisia Beyond Summer", async () => {
+  it("validates all 12 curated collections including Summer in Tunisia, Tunisia Beyond Summer, The VIP Collection, and Perfect for Your Hotel Holiday", async () => {
     const [catalog, extendedCollections] = await Promise.all([
       getServerCatalogService(),
       getExtendedCollections(),
@@ -406,7 +406,8 @@ describe("catalogue data integrity & schema conformance", () => {
       "authentic-tunisia",
       "family-adventures",
       "adventure-seekers",
-      "private-experiences",
+      "the-vip-collection",
+      "perfect-for-your-hotel-holiday",
       "best-of-monastir",
       "tunisia-essentials",
     ];

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Hand, Lock } from "lucide-react";
+import type { ActiveLocale } from "@/config/locales";
+import { prefixHrefWithLocale, useLocale } from "@/context/LocaleContext";
 
 export interface DestinationMapMarker {
   id: string;
@@ -53,11 +55,17 @@ function escapeHtml(value: string): string {
     .replaceAll('"', "&quot;");
 }
 
-function createPinIcon(marker: DestinationMapMarker, index: number): L.DivIcon {
+function createPinIcon(
+  marker: DestinationMapMarker,
+  index: number,
+  locale: ActiveLocale,
+): L.DivIcon {
   const style = MARKER_STYLES[marker.kind];
   const labelText =
     marker.kind === "hub"
-      ? "CITY"
+      ? locale === "pl"
+        ? "BAZA"
+        : "CITY"
       : marker.kind === "pickup"
         ? `P${index}`
         : `A${index}`;
@@ -87,6 +95,8 @@ export default function DestinationMapInner({
   markers,
   heightClassName = "h-[300px] sm:h-[420px]",
 }: DestinationMapInnerProps) {
+  const { locale } = useLocale();
+  const isPl = locale === "pl";
   const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -145,18 +155,31 @@ export default function DestinationMapInner({
       const idx = marker.kind === "pickup" ? pickupIdx : attractionIdx;
 
       const pin = L.marker(marker.coordinates, {
-        icon: createPinIcon(marker, idx),
+        icon: createPinIcon(marker, idx, locale),
       }).addTo(map);
 
       const kindLabel =
         marker.kind === "hub"
-          ? "Departure City"
+          ? isPl
+            ? "Miasto wyjazdu"
+            : "Departure City"
           : marker.kind === "pickup"
-            ? "Hotel Pickup Area"
-            : "Nearby Attraction";
+            ? isPl
+              ? "Strefa odbioru z hotelu"
+              : "Hotel Pickup Area"
+            : isPl
+              ? "Atrakcja w pobliżu"
+              : "Nearby Attraction";
 
-      const linkHtml = marker.href
-        ? `<div style="margin-top:8px;"><a href="${escapeHtml(marker.href)}" style="display:inline-block;padding:4px 0;color:#174B63;font-weight:600;text-decoration:underline;font-size:13px;">View tours from this city →</a></div>`
+      const localizedHref = marker.href
+        ? prefixHrefWithLocale(marker.href, locale)
+        : undefined;
+      const viewCta = isPl
+        ? "Zobacz wycieczki z tego miasta →"
+        : "View tours from this city →";
+
+      const linkHtml = localizedHref
+        ? `<div style="margin-top:8px;"><a href="${escapeHtml(localizedHref)}" style="display:inline-block;padding:4px 0;color:#174B63;font-weight:600;text-decoration:underline;font-size:13px;">${escapeHtml(viewCta)}</a></div>`
         : "";
 
       const subtitleHtml = marker.subtitle
@@ -234,7 +257,7 @@ export default function DestinationMapInner({
       map.remove();
       mapRef.current = null;
     };
-  }, [center, zoom, markers]);
+  }, [center, zoom, markers, locale, isPl]);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (isTouchGuardActive && !isInteractive && e.touches.length >= 2) {
@@ -255,7 +278,11 @@ export default function DestinationMapInner({
           touchAction:
             isTouchGuardActive && !isInteractive ? "pan-y" : "none",
         }}
-        aria-label="Interactive departure city and hotel pickup area map"
+        aria-label={
+          isPl
+            ? "Interaktywna mapa miast wyjazdu i stref odbioru z hoteli"
+            : "Interactive departure city and hotel pickup area map"
+        }
       />
 
       {isTouchGuardActive && !isInteractive && (
@@ -266,7 +293,7 @@ export default function DestinationMapInner({
             className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
           >
             <Hand className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
-            <span>Tap to explore map</span>
+            <span>{isPl ? "Dotknij, aby przeglądać mapę" : "Tap to explore map"}</span>
           </button>
         </div>
       )}
@@ -279,7 +306,7 @@ export default function DestinationMapInner({
             className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs transition-colors hover:bg-linen cursor-pointer"
           >
             <Lock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
-            <span>Lock scroll</span>
+            <span>{isPl ? "Zablokuj przewijanie" : "Lock scroll"}</span>
           </button>
         </div>
       )}

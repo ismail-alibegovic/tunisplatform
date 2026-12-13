@@ -2,10 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
+  Calendar,
   Check,
   CheckCircle2,
   Clock,
@@ -14,10 +14,13 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
-import { DEPARTURE_HUBS, getDepartureHubMeta } from "@/config/navigation";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { getDepartureHubMeta, getLocalizedDepartureHubs } from "@/config/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
-import { formatPrice } from "@/lib/currency";
+import { getSeasonShortLabel } from "@/lib/availability";
 import type { ExtendedCollection } from "@/lib/data";
+import { formatPriceEur, pluralizePl } from "@/lib/i18n/formatting";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
 import { cn } from "@/lib/utils";
@@ -37,6 +40,10 @@ export function CollectionPlannerClient({
   collection,
   items,
 }: CollectionPlannerClientProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const hubs = useMemo(() => getLocalizedDepartureHubs(locale), [locale]);
+
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
 
@@ -51,12 +58,18 @@ export function CollectionPlannerClient({
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(() =>
     items
       .filter((item) =>
-        item.tour.departureCitySlugs.includes(collection.recommendedHub),
+        item.tour.departureCitySlugs.includes(
+          isHydrated ? preferredDepartureCity : collection.recommendedHub,
+        ),
       )
       .map((item) => item.tour.slug),
   );
 
-  const selectedCityMeta = getDepartureHubMeta(selectedCity);
+  const selectedCityMeta = getDepartureHubMeta(selectedCity, locale);
+  const recommendedHubMeta = getDepartureHubMeta(
+    collection.recommendedHub,
+    locale,
+  );
 
   const toggleSlug = (slug: string) => {
     setSelectedSlugs((current) =>
@@ -93,7 +106,7 @@ export function CollectionPlannerClient({
     let onRequestCount = 0;
 
     for (const item of selectedItems) {
-      const start = getStartingPriceForTour(item.tour, selectedCity);
+      const start = getStartingPriceForTour(item.tour, selectedCity, locale);
 
       if (start.isOnRequest || start.amount === null) {
         onRequestCount += 1;
@@ -113,7 +126,7 @@ export function CollectionPlannerClient({
       flatCharterSum,
       onRequestCount,
     };
-  }, [items, selectedSlugs, selectedCity]);
+  }, [items, selectedSlugs, selectedCity, locale]);
 
   const tripBuilderHref = useMemo(() => {
     const params = new URLSearchParams();
@@ -122,14 +135,33 @@ export function CollectionPlannerClient({
     }
     params.set("collection", collection.slug);
     params.set("city", selectedCity);
-    return `/build-your-trip?${params.toString()}`;
-  }, [selectedSlugs, collection.slug, selectedCity]);
+    return `/${locale}/build-your-trip?${params.toString()}`;
+  }, [selectedSlugs, collection.slug, selectedCity, locale]);
 
   const selectedCount = selectionAnalysis.selectedItems.length;
   const hasPartialPricing =
     selectionAnalysis.onRequestCount > 0 ||
     (selectionAnalysis.perPersonSum > 0 &&
       selectionAnalysis.flatCharterCount > 0);
+
+  const collectionSeasons = collection.seasonFocus ?? [];
+
+  const getSeasonBadgeForTour = (tour: Tour) => {
+    const seasons = tour.availableSeasons ?? [];
+    if (seasons.length === 0 || seasons.length >= 4) {
+      return messages.tourCard.allYearBadge;
+    }
+    return seasons
+      .map((s) => getSeasonShortLabel(s, locale))
+      .join(" · ");
+  };
+
+  const isTourSeasonallyAligned = (tour: Tour) => {
+    if (collectionSeasons.length === 0) return true;
+    const seasons = tour.availableSeasons ?? [];
+    if (seasons.length === 0 || seasons.length >= 4) return true;
+    return collectionSeasons.some((s) => seasons.includes(s));
+  };
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -138,19 +170,37 @@ export function CollectionPlannerClient({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-mediterranean">
-              Departure City Check
+              {isPl
+                ? "Sprawdzenie miasta wyjazdu"
+                : "Departure City Check"}
             </p>
             <h2 className="mt-1 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-              Select Your Departure City &amp; Pick Excursions
+              {isPl
+                ? "Wybierz miasto wyjazdu i zaznacz wycieczki"
+                : "Select Your Departure City & Pick Excursions"}
             </h2>
             <p className="mt-1 text-xs sm:text-[13px] text-slate leading-relaxed">
-              Recommended departure city for this collection:{" "}
-              <strong className="text-charcoal">
-                {getDepartureHubMeta(collection.recommendedHub)?.name ??
-                  collection.recommendedHub}
-              </strong>
-              . Starting prices reflect your selected city when supported, or
-              clearly show the lowest starting rate across departure cities.
+              {isPl ? (
+                <>
+                  Polecana baza wyjazdowa dla tej kolekcji:{" "}
+                  <strong className="text-charcoal">
+                    {recommendedHubMeta?.name ?? collection.recommendedHub}
+                  </strong>
+                  . Ceny początkowe odzwierciedlają wybrane miasto, gdy wyjazd
+                  jest z niego dostępny, lub pokazują najniższą stawkę z
+                  pozostałych miast.
+                </>
+              ) : (
+                <>
+                  Recommended departure city for this collection:{" "}
+                  <strong className="text-charcoal">
+                    {recommendedHubMeta?.name ?? collection.recommendedHub}
+                  </strong>
+                  . Starting prices reflect your selected city when supported,
+                  or clearly show the lowest starting rate across departure
+                  cities.
+                </>
+              )}
             </p>
           </div>
 
@@ -159,7 +209,7 @@ export function CollectionPlannerClient({
               htmlFor="collection-hub-select"
               className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate"
             >
-              Departure city:
+              {messages.nav.activeDepartureCity}:
             </label>
             <select
               id="collection-hub-select"
@@ -172,11 +222,13 @@ export function CollectionPlannerClient({
               data-testid="collection-hub-select"
               className="min-h-[44px] w-full sm:w-auto rounded-[3px] border border-sand bg-ivory px-3 py-2 text-base sm:text-sm font-medium text-charcoal"
             >
-              {DEPARTURE_HUBS.map((city) => (
+              {hubs.map((city) => (
                 <option key={city.slug} value={city.slug}>
                   {city.name}
                   {city.slug === collection.recommendedHub
-                    ? " (Recommended)"
+                    ? isPl
+                      ? " (Polecana)"
+                      : " (Recommended)"
                     : ""}
                 </option>
               ))}
@@ -191,7 +243,9 @@ export function CollectionPlannerClient({
               onClick={selectAllCompatible}
               className="inline-flex min-h-[44px] items-center font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
             >
-              Select all departing from {selectedCityMeta?.name}
+              {isPl
+                ? `Zaznacz wszystkie z miasta: ${selectedCityMeta?.name}`
+                : `Select all departing from ${selectedCityMeta?.name}`}
             </button>
             <span className="text-sand" aria-hidden="true">
               ·
@@ -201,11 +255,13 @@ export function CollectionPlannerClient({
               onClick={clearSelection}
               className="inline-flex min-h-[44px] items-center text-slate hover:text-charcoal cursor-pointer"
             >
-              Clear selection
+              {isPl ? "Wyczyść zaznaczenie" : "Clear selection"}
             </button>
           </div>
           <span className="font-mono text-charcoal">
-            {selectedSlugs.length} of {items.length} selected
+            {isPl
+              ? `Wybrano ${selectedSlugs.length} z ${items.length}`
+              : `${selectedSlugs.length} of ${items.length} selected`}
           </span>
         </div>
       </div>
@@ -215,11 +271,12 @@ export function CollectionPlannerClient({
         {items.map(({ tour, recommendedDay, editorialNote }, index) => {
           const isChecked = selectedSlugs.includes(tour.slug);
           const isCompatible = tour.departureCitySlugs.includes(selectedCity);
+          const seasonAligned = isTourSeasonallyAligned(tour);
           const cover =
             tour.images.find((i) => i.isPrimary) ?? tour.images[0] ?? null;
-          const start = getStartingPriceForTour(tour, selectedCity);
+          const start = getStartingPriceForTour(tour, selectedCity, locale);
           const compatibleCityNames = tour.departureCitySlugs
-            .map((s) => getDepartureHubMeta(s)?.name ?? s)
+            .map((s) => getDepartureHubMeta(s, locale)?.name ?? s)
             .join(", ");
 
           return (
@@ -238,7 +295,7 @@ export function CollectionPlannerClient({
               <div className="flex flex-col md:flex-row">
                 {/* Image */}
                 <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full md:aspect-auto md:w-64 md:shrink-0 bg-linen">
-                  <Link
+                  <LocaleLink
                     href={`/tours/${tour.slug}`}
                     onClick={(e) => e.stopPropagation()}
                     className="block h-full w-full"
@@ -252,12 +309,16 @@ export function CollectionPlannerClient({
                         className="object-cover"
                       />
                     )}
-                  </Link>
+                  </LocaleLink>
                   <div className="absolute left-3 top-3 pointer-events-none">
                     <Badge tone="ivory" className="bg-ivory/95">
                       {recommendedDay
-                        ? `Suggested Day ${recommendedDay}`
-                        : `Option 0${index + 1}`}
+                        ? isPl
+                          ? `Proponowany Dzień ${recommendedDay}`
+                          : `Suggested Day ${recommendedDay}`
+                        : isPl
+                          ? `Propozycja 0${index + 1}`
+                          : `Option 0${index + 1}`}
                     </Badge>
                   </div>
                 </div>
@@ -271,7 +332,11 @@ export function CollectionPlannerClient({
                         <label
                           onClick={(e) => e.stopPropagation()}
                           className="-ml-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] cursor-pointer hover:bg-linen/70"
-                          aria-label={`Select ${tour.title}`}
+                          aria-label={
+                            isPl
+                              ? `Wybierz ${tour.title}`
+                              : `Select ${tour.title}`
+                          }
                         >
                           <input
                             type="checkbox"
@@ -297,6 +362,20 @@ export function CollectionPlannerClient({
                               <MapPin className="h-3.5 w-3.5 shrink-0 text-mediterranean" />
                               {tour.destinationRegion}
                             </span>
+                            <span className="text-sand" aria-hidden="true">
+                              ·
+                            </span>
+                            <span
+                              className={cn(
+                                "inline-flex items-center gap-1 font-mono text-[11px]",
+                                seasonAligned
+                                  ? "text-olive"
+                                  : "text-terracotta-hover",
+                              )}
+                            >
+                              <Calendar className="h-3 w-3 shrink-0" />
+                              {getSeasonBadgeForTour(tour)}
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -305,17 +384,17 @@ export function CollectionPlannerClient({
                         {!start.isOnRequest && start.amount !== null ? (
                           <div className="flex flex-wrap items-baseline gap-x-1.5 sm:block">
                             <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-slate sm:block">
-                              From
+                              {messages.pricing.from}
                             </span>
                             <span className="font-serif text-xl font-semibold text-charcoal">
-                              {formatPrice(start.amount, start.currency)}
+                              {formatPriceEur(start.amount, locale)}
                             </span>
                             <span className="text-[11px] text-slate sm:block">
                               {start.basis === "per-person"
-                                ? "per person"
+                                ? messages.pricing.perPerson
                                 : start.basis === "per-vehicle"
-                                  ? "per vehicle"
-                                  : "per group"}
+                                  ? messages.pricing.perVehicle
+                                  : messages.pricing.perGroup}
                             </span>
                             <span
                               className={cn(
@@ -331,7 +410,7 @@ export function CollectionPlannerClient({
                         ) : (
                           <div>
                             <span className="font-serif text-base font-medium text-mediterranean">
-                              Price on request
+                              {messages.terminology.priceOnRequest}
                             </span>
                             <span className="block text-[10px] font-mono text-slate mt-0.5">
                               {start.priceScopeLabel}
@@ -353,24 +432,27 @@ export function CollectionPlannerClient({
                     {isCompatible ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-olive">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
-                        Departs from {selectedCityMeta?.name}
+                        {isPl
+                          ? `Wyjazd z miasta: ${selectedCityMeta?.name}`
+                          : `Departs from ${selectedCityMeta?.name}`}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-terracotta-hover">
                         <AlertTriangle className="h-4 w-4 shrink-0" />
-                        Does not depart from {selectedCityMeta?.name} (available
-                        from: {compatibleCityNames})
+                        {isPl
+                          ? `Brak wyjazdu z: ${selectedCityMeta?.name} (dostępne z: ${compatibleCityNames})`
+                          : `Does not depart from ${selectedCityMeta?.name} (available from: ${compatibleCityNames})`}
                       </span>
                     )}
 
-                    <Link
+                    <LocaleLink
                       href={`/tours/${tour.slug}`}
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-mediterranean hover:text-terracotta"
                     >
-                      <span>Tour details</span>
+                      <span>{messages.tourCard.viewDetails}</span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                    </Link>
+                    </LocaleLink>
                   </div>
                 </div>
               </div>
@@ -384,12 +466,18 @@ export function CollectionPlannerClient({
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
           <div className="space-y-2 max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-terracotta">
-              Collection Selection Summary
+              {isPl
+                ? "Podsumowanie wybranych wycieczek"
+                : "Collection Selection Summary"}
             </p>
             <h3 className="font-serif text-2xl font-medium text-charcoal">
               {selectedCount === 0
-                ? "Select at least one excursion above"
-                : `${selectedCount} excursion${selectedCount > 1 ? "s" : ""} selected for ${selectedCityMeta?.name}`}
+                ? isPl
+                  ? "Wybierz co najmniej jedną wycieczkę powyżej"
+                  : "Select at least one excursion above"
+                : isPl
+                  ? `Wybrano ${selectedCount} ${pluralizePl(selectedCount, "wycieczkę", "wycieczki", "wycieczek")} dla miasta: ${selectedCityMeta?.name}`
+                  : `${selectedCount} excursion${selectedCount > 1 ? "s" : ""} selected for ${selectedCityMeta?.name}`}
             </h3>
 
             {selectedCount > 0 && (
@@ -397,41 +485,40 @@ export function CollectionPlannerClient({
                 {selectionAnalysis.perPersonSum > 0 && (
                   <p>
                     {hasPartialPricing
-                      ? "Partial starting estimate (per-person items only): "
-                      : "Illustrative starting base (shared per-person): "}
+                      ? isPl
+                        ? "Częściowa wycena startowa (tylko wycieczki liczone za osobę): "
+                        : "Partial starting estimate (per-person items only): "
+                      : isPl
+                        ? "Orientacyjna cena wyjściowa (wspólna, za osobę): "
+                        : "Illustrative starting base (shared per-person): "}
                     <strong className="font-serif text-lg text-charcoal">
-                      From {formatPrice(selectionAnalysis.perPersonSum, "EUR")}
+                      {messages.pricing.from}{" "}
+                      {formatPriceEur(selectionAnalysis.perPersonSum, locale)}
                     </strong>{" "}
-                    <span className="text-xs text-slate">/ adult</span>
+                    <span className="text-xs text-slate">
+                      / {isPl ? "os. dorosła" : "adult"}
+                    </span>
                   </p>
                 )}
                 {selectionAnalysis.flatCharterCount > 0 && (
                   <p className="text-xs text-slate">
-                    Includes {selectionAnalysis.flatCharterCount} flat-rate
-                    private vehicle/boat excursion
-                    {selectionAnalysis.flatCharterCount > 1 ? "s" : ""} starting
-                    from {formatPrice(selectionAnalysis.flatCharterSum, "EUR")}{" "}
-                    total per group/vehicle.
+                    {isPl
+                      ? `Obejmuje ${selectionAnalysis.flatCharterCount} ${pluralizePl(selectionAnalysis.flatCharterCount, "wycieczkę VIP ze stałą stawką za pojazd/łódź", "wycieczki VIP ze stałą stawką za pojazd/łódź", "wycieczek VIP ze stałą stawką za pojazd/łódź")} od ${formatPriceEur(selectionAnalysis.flatCharterSum, locale)} łącznie za grupę lub pojazd.`
+                      : `Includes ${selectionAnalysis.flatCharterCount} flat-rate VIP vehicle/boat excursion${selectionAnalysis.flatCharterCount > 1 ? "s" : ""} starting from ${formatPriceEur(selectionAnalysis.flatCharterSum, locale)} total per group/vehicle.`}
                   </p>
                 )}
                 {selectionAnalysis.onRequestCount > 0 && (
                   <p className="text-xs font-medium text-mediterranean">
-                    Includes {selectionAnalysis.onRequestCount} on-request
-                    excursion
-                    {selectionAnalysis.onRequestCount > 1 ? "s" : ""} — final
-                    combined price requires an operator quote.
+                    {isPl
+                      ? `Obejmuje ${selectionAnalysis.onRequestCount} ${pluralizePl(selectionAnalysis.onRequestCount, "pozycję na zapytanie", "pozycje na zapytanie", "pozycji na zapytanie")} — łączna wycena wymaga potwierdzenia organizatora.`
+                      : `Includes ${selectionAnalysis.onRequestCount} on-request excursion${selectionAnalysis.onRequestCount > 1 ? "s" : ""} — final combined price requires an operator quote.`}
                   </p>
                 )}
                 {selectionAnalysis.incompatibleItems.length > 0 && (
                   <p className="text-xs font-medium text-terracotta-hover">
-                    Note: {selectionAnalysis.incompatibleItems.length} selected
-                    excursion
-                    {selectionAnalysis.incompatibleItems.length > 1
-                      ? "s do"
-                      : " does"}{" "}
-                    not depart from {selectedCityMeta?.name}. The Trip Builder
-                    will flag departure city mismatches and suggest compatible
-                    alternatives.
+                    {isPl
+                      ? `Uwaga: ${selectionAnalysis.incompatibleItems.length} z wybranych wycieczek nie wyrusza z miasta ${selectedCityMeta?.name}. Planer podróży wskaże niezgodność i zaproponuje kompatybilne opcje.`
+                      : `Note: ${selectionAnalysis.incompatibleItems.length} selected excursion${selectionAnalysis.incompatibleItems.length > 1 ? "s do" : " does"} not depart from ${selectedCityMeta?.name}. The Trip Builder will flag departure city mismatches and suggest compatible alternatives.`}
                   </p>
                 )}
               </div>
@@ -439,7 +526,7 @@ export function CollectionPlannerClient({
           </div>
 
           <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 shrink-0">
-            <Link
+            <LocaleLink
               href={tripBuilderHref}
               data-testid="send-collection-to-builder"
               className={buttonVariants({
@@ -453,10 +540,14 @@ export function CollectionPlannerClient({
               aria-disabled={selectedCount === 0}
             >
               <Compass className="h-4 w-4 shrink-0" />
-              <span>Send Selected to Trip Builder</span>
+              <span>
+                {isPl
+                  ? "Prześlij wybrane do Planera"
+                  : "Send Selected to Trip Builder"}
+              </span>
               <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
-            <Link
+            </LocaleLink>
+            <LocaleLink
               href={`/build-your-trip?collection=${collection.slug}`}
               className={buttonVariants({
                 variant: "outline",
@@ -465,8 +556,10 @@ export function CollectionPlannerClient({
               })}
             >
               <Check className="h-4 w-4 shrink-0" />
-              <span>Load Full Collection</span>
-            </Link>
+              <span>
+                {isPl ? "Wczytaj całą kolekcję" : "Load Full Collection"}
+              </span>
+            </LocaleLink>
           </div>
         </div>
       </div>
@@ -479,30 +572,41 @@ export function CollectionPlannerClient({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="font-mono text-xs font-semibold text-charcoal truncate">
-              {selectedCount} selected
+              {isPl
+                ? `Wybrano: ${selectedCount}`
+                : `${selectedCount} selected`}
               {selectionAnalysis.perPersonSum > 0 && (
                 <span className="font-normal text-slate">
                   {" "}
-                  · From {formatPrice(selectionAnalysis.perPersonSum, "EUR")}
-                  {selectionAnalysis.onRequestCount > 0 ? " + quote" : ""}
+                  · {messages.pricing.from}{" "}
+                  {formatPriceEur(selectionAnalysis.perPersonSum, locale)}
+                  {selectionAnalysis.onRequestCount > 0
+                    ? isPl
+                      ? " + wycena"
+                      : " + quote"
+                    : ""}
                 </span>
               )}
               {selectionAnalysis.perPersonSum === 0 &&
                 selectionAnalysis.onRequestCount > 0 && (
                   <span className="font-normal text-slate">
                     {" "}
-                    · On request
+                    · {messages.terminology.priceOnRequest}
                   </span>
                 )}
             </p>
             <p className="text-[11px] text-slate truncate">
               {selectedCount === 0
-                ? "Tap excursions above to pick"
-                : `From ${selectedCityMeta?.name ?? selectedCity}`}
+                ? isPl
+                  ? "Dotknij wycieczki powyżej, aby wybrać"
+                  : "Tap excursions above to pick"
+                : isPl
+                  ? `Wyjazd: ${selectedCityMeta?.name ?? selectedCity}`
+                  : `From ${selectedCityMeta?.name ?? selectedCity}`}
             </p>
           </div>
 
-          <Link
+          <LocaleLink
             href={tripBuilderHref}
             data-testid="mobile-send-collection-to-builder"
             aria-disabled={selectedCount === 0}
@@ -515,9 +619,9 @@ export function CollectionPlannerClient({
               ),
             })}
           >
-            <span>Send to Trip Builder</span>
+            <span>{isPl ? "Do Planera" : "Send to Trip Builder"}</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-          </Link>
+          </LocaleLink>
         </div>
       </div>
     </div>

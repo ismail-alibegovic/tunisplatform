@@ -2,13 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { ArrowUpRight, Compass, Moon } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
-import { formatPrice } from "@/lib/currency";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { useLocale } from "@/context/LocaleContext";
+import {
+  formatMinutesLocalized,
+  formatPriceEur,
+  formatStopsCount,
+} from "@/lib/i18n/formatting";
 import { getStartingPriceForTour } from "@/lib/pricing";
-import { cn, formatMinutes } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type { Tour } from "@/types/domain";
 
 const SaharaRouteMapInner = dynamic(
@@ -29,6 +34,9 @@ export interface SaharaRouteOverviewProps {
 }
 
 export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+
   const [selectedSlug, setSelectedSlug] = useState<string>(
     saharaTours[0]?.slug ?? "",
   );
@@ -69,7 +77,7 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
 
   if (!activeTour) return null;
 
-  const startingPrice = getStartingPriceForTour(activeTour, "monastir");
+  const startingPrice = getStartingPriceForTour(activeTour, "monastir", locale);
 
   const handleSelectTour = (tour: Tour) => {
     setSelectedSlug(tour.slug);
@@ -83,12 +91,16 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
       {/* Route Switcher Tabs — horizontal scroll-snap on mobile */}
       <div
         role="tablist"
-        aria-label="Select 2-day Sahara route"
+        aria-label={
+          isPl
+            ? "Wybierz dwudniową trasę na Saharę"
+            : "Select 2-day Sahara route"
+        }
         className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0"
       >
         {saharaTours.map((tour) => {
           const isSelected = tour.slug === activeTour.slug;
-          const sp = getStartingPriceForTour(tour, "monastir");
+          const sp = getStartingPriceForTour(tour, "monastir", locale);
           return (
             <button
               key={tour.id}
@@ -123,8 +135,8 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                 )}
               >
                 {!sp.isOnRequest && sp.amount !== null
-                  ? `From ${formatPrice(sp.amount, sp.currency)}`
-                  : "Private · On request"}
+                  ? `${messages.pricing.from} ${formatPriceEur(sp.amount, locale)}`
+                  : `VIP · ${messages.terminology.priceOnRequest}`}
               </p>
             </button>
           );
@@ -137,13 +149,14 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-4">
             <div className="min-w-0">
               <Badge tone="terracotta">
-                {activeTour.checkpoints.length} Checkpoints · 2 Days
+                {formatStopsCount(activeTour.checkpoints.length, locale)} ·{" "}
+                {isPl ? "2 dni" : "2 Days"}
               </Badge>
               <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-charcoal">
                 {activeTour.title}
               </h3>
             </div>
-            <Link
+            <LocaleLink
               href={`/tours/${activeTour.slug}`}
               className={buttonVariants({
                 variant: "primary",
@@ -151,9 +164,9 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                 className: "min-h-[44px] sm:min-h-0",
               })}
             >
-              <span>Open Tour</span>
+              <span>{messages.tourCard.viewDetails}</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </Link>
+            </LocaleLink>
           </div>
 
           <ol className="mt-4 divide-y divide-sand">
@@ -184,20 +197,25 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate">
                         <span className="font-semibold text-charcoal">
-                          Day {cp.day}
+                          {isPl ? `Dzień ${cp.day}` : `Day ${cp.day}`}
                         </span>
                         <span>·</span>
                         <span>{cp.illustrativeTime}</span>
                         {cp.durationMinutes > 0 && (
                           <>
                             <span>·</span>
-                            <span>{formatMinutes(cp.durationMinutes)}</span>
+                            <span>
+                              {formatMinutesLocalized(
+                                cp.durationMinutes,
+                                locale,
+                              )}
+                            </span>
                           </>
                         )}
                         {cp.type === "overnight" && (
                           <span className="inline-flex items-center gap-1 text-terracotta">
                             <Moon className="h-3 w-3" strokeWidth={1.75} />
-                            Overnight
+                            {isPl ? "Nocleg" : "Overnight"}
                           </span>
                         )}
                       </div>
@@ -219,16 +237,16 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
               {startingPrice.priceScopeLabel}:{" "}
               <strong className="text-charcoal">
                 {!startingPrice.isOnRequest && startingPrice.amount !== null
-                  ? `From ${formatPrice(startingPrice.amount, startingPrice.currency)}`
-                  : "Price on request"}
+                  ? `${messages.pricing.from} ${formatPriceEur(startingPrice.amount, locale)}`
+                  : messages.terminology.priceOnRequest}
               </strong>
             </span>
-            <Link
+            <LocaleLink
               href={`/build-your-trip?tours=${activeTour.slug}`}
               className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-mediterranean hover:text-terracotta"
             >
-              Add to Build Your Trip →
-            </Link>
+              {messages.tourDetail.bookingPanel.addToTripBuilder} →
+            </LocaleLink>
           </div>
         </div>
 
@@ -238,11 +256,20 @@ export function SaharaRouteOverview({ saharaTours }: SaharaRouteOverviewProps) {
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand bg-ivory px-4 py-2.5 text-xs text-slate">
             <span className="inline-flex items-center gap-1.5 font-medium text-charcoal">
-              <Compass className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-              <span>Schematic Sahara Route (Day 1 & Day 2)</span>
+              <Compass
+                className="h-3.5 w-3.5 text-terracotta"
+                strokeWidth={1.75}
+              />
+              <span>
+                {isPl
+                  ? "Schemat trasy na Saharę (Dzień 1 i Dzień 2)"
+                  : "Schematic Sahara Route (Day 1 & Day 2)"}
+              </span>
             </span>
             <span className="font-mono text-[11px]">
-              Blue: Day 1 · Terracotta: Overnight · Olive: Day 2
+              {isPl
+                ? "Niebieski: Dzień 1 · Terakota: Nocleg · Oliwka: Dzień 2"
+                : "Blue: Day 1 · Terracotta: Overnight · Olive: Day 2"}
             </span>
           </div>
           {shouldMountMap ? (

@@ -32,7 +32,7 @@
       },
       {
         "tourSlug": "private-mediterranean-yacht-charter",
-        "editorialNote": "Private full-day boat charter priced per group for unhurried summer island hopping."
+        "editorialNote": "VIP full-day boat charter priced per group for unhurried summer island hopping."
       }
     ]
   },
@@ -108,7 +108,7 @@
       {
         "tourSlug": "two-day-private-desert-camp-starlight",
         "recommendedDay": 1,
-        "editorialNote": "Private-only 4x4 stargazing camp quoted to order."
+        "editorialNote": "VIP-only 4x4 stargazing camp quoted to order."
       }
     ]
   },
@@ -131,7 +131,7 @@
       },
       {
         "tourSlug": "private-mediterranean-yacht-charter",
-        "editorialNote": "Exclusive whole-boat charter for up to 7 guests at one flat rate."
+        "editorialNote": "Exclusive whole-boat VIP charter for up to 7 guests at one flat rate."
       },
       {
         "tourSlug": "mediterranean-catamaran-sailing",
@@ -272,17 +272,18 @@
     ]
   },
   {
-    "id": "col-private-experiences",
-    "slug": "private-experiences",
-    "title": "Private Experiences",
-    "subtitle": "Fixed-rate private yachts, dedicated cars, and bespoke Sahara camps on your own clock.",
-    "description": "Travel without group buses or rigid photo stops. Every itinerary in this package collection offers dedicated private vehicles, whole-boat charters priced per group, or custom-quoted 4x4 expeditions.",
-    "idealFor": "Couples, small groups & bespoke travellers",
+    "id": "col-the-vip-collection",
+    "slug": "the-vip-collection",
+    "title": "The VIP Collection",
+    "subtitle": "Dedicated vehicles, flat-rate boat charters, and tailor-paced Sahara crossings on your own schedule.",
+    "description": "Travel without group buses or fixed photo stops. Every itinerary in this collection offers a VIP Experience or VIP Option — dedicated vehicles, skippered boat charters priced per group, or custom-quoted 4x4 desert routes.",
+    "idealFor": "Couples, small groups & travellers seeking tailored pacing",
     "recommendedHub": "monastir",
-    "durationBadge": "Package · Private Fleet",
+    "durationBadge": "Package · VIP Options",
     "collectionKind": "package",
     "heroImageId": "activity-private-yacht",
     "featured": true,
+    "filteredToursHref": "/tours?tourType=private",
     "items": [
       {
         "tourSlug": "private-mediterranean-yacht-charter",
@@ -292,17 +293,53 @@
       {
         "tourSlug": "tunis-medina-carthage-sidi-bou-said",
         "recommendedDay": 2,
-        "editorialNote": "Private car & licensed guide for Tunis, Carthage, and Sidi Bou Saïd."
+        "editorialNote": "VIP dedicated car & licensed guide for Tunis, Carthage, and Sidi Bou Saïd."
       },
       {
-        "tourSlug": "sahel-tricity-monastir-sousse-kantaoui",
+        "tourSlug": "el-jem-kairouan-monastir-heritage",
         "recommendedDay": 3,
-        "editorialNote": "Private coastal loop priced per vehicle."
+        "editorialNote": "VIP vehicle & driver-guide across El Jem, Kairouan, and Monastir."
       },
       {
         "tourSlug": "two-day-private-desert-camp-starlight",
         "recommendedDay": 4,
-        "editorialNote": "Custom-quoted 2-day Land Cruiser & boutique starlight desert camp."
+        "editorialNote": "Custom-quoted 2-day 4x4 crossing & starlight desert camp (Price on request)."
+      }
+    ]
+  },
+  {
+    "id": "col-perfect-for-your-hotel-holiday",
+    "slug": "perfect-for-your-hotel-holiday",
+    "title": "Perfect for Your Hotel Holiday",
+    "subtitle": "Short 2.5 to 5-hour experiences that leave plenty of time for the beach, pool, and hotel dinner.",
+    "description": "Ideal for guests staying at Tunisian coastal hotels who want memorable morning or late-afternoon outings without giving up a full resort day — with clear departure city pickups and transparent seasonal calendars.",
+    "idealFor": "Hotel holidaymakers, couples & families seeking half-day outings",
+    "recommendedHub": "monastir",
+    "durationBadge": "Editorial · 2.5–5h Escapes",
+    "collectionKind": "editorial",
+    "heroImageId": "hero-monastir-ribat",
+    "featured": true,
+    "filteredToursHref": "/tours?duration=half-day",
+    "items": [
+      {
+        "tourSlug": "monastir-ribat-medina-half-day",
+        "editorialNote": "3.5-hour coastal fortress and medina walk close to Skanes and Marina hotels."
+      },
+      {
+        "tourSlug": "sahel-olive-groves-quad-safari",
+        "editorialNote": "2.5-hour morning or afternoon quad loop through Sahel olive groves."
+      },
+      {
+        "tourSlug": "camel-caravan-sunset-experience",
+        "editorialNote": "2.5-hour late-afternoon olive-grove ride returning in time for dinner."
+      },
+      {
+        "tourSlug": "mediterranean-catamaran-sailing",
+        "editorialNote": "2.5-hour warm-season sail with swim pause from Port El Kantaoui or Monastir."
+      },
+      {
+        "tourSlug": "el-jem-roman-amphitheatre-half-day",
+        "editorialNote": "5-hour morning excursion to Tunisia's monumental Roman arena."
       }
     ]
   },

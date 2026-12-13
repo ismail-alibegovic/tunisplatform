@@ -1,10 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { TourCard } from "@/components/tours/TourCard";
 import { buttonVariants } from "@/components/ui/Button";
-import { DEPARTURE_HUBS, getDepartureHubMeta } from "@/config/navigation";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import {
+  getDepartureHubMeta,
+  getLocalizedDepartureHubs,
+} from "@/config/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type { Tour } from "@/types/domain";
 
@@ -13,12 +17,14 @@ export interface HomePopularExcursionsProps {
 }
 
 export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
+  const { locale, messages } = useLocale();
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
 
   const activeCitySlug = isHydrated ? preferredDepartureCity : "monastir";
+  const localizedHubs = getLocalizedDepartureHubs(locale);
   const activeCityMeta =
-    getDepartureHubMeta(activeCitySlug) ?? DEPARTURE_HUBS[0];
+    getDepartureHubMeta(activeCitySlug, locale) ?? localizedHubs[0];
 
   const matchingTours = tours
     .filter((t) => t.departureCitySlugs.includes(activeCitySlug))
@@ -29,27 +35,33 @@ export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
     })
     .slice(0, 4);
 
+  const toursFromPrefix = locale === "pl" ? "Wycieczki z:" : "Tours from";
+
   return (
     <div>
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-terracotta">
-            Local Departures
+            {locale === "pl" ? "Lokalne wyjazdy" : "Local Departures"}
           </p>
           <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-charcoal">
-            Tours from {activeCityMeta.name}
+            {toursFromPrefix} {activeCityMeta.name}
           </h2>
           <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate leading-relaxed">
-            Starting prices, pickup windows, and schedules below reflect your
-            chosen departure city. Switch cities anytime to compare local routes.
+            {locale === "pl"
+              ? "Ceny początkowe, godziny odbioru z hoteli oraz harmonogramy poniżej odpowiadają wybranemu miastu wyjazdu. Możesz zmienić miasto w dowolnej chwili."
+              : "Starting prices, pickup windows, and schedules below reflect your chosen departure city. Switch cities anytime to compare local routes."}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm sm:text-xs">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-mediterranean" strokeWidth={1.75} />
+            <MapPin
+              className="h-3.5 w-3.5 shrink-0 text-mediterranean"
+              strokeWidth={1.75}
+            />
             <label htmlFor="popular-city-switch" className="text-slate">
-              Departure city:
+              {messages.home.search.departureCityLabel}:
             </label>
             <select
               id="popular-city-switch"
@@ -61,7 +73,7 @@ export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
               }
               className="bg-transparent text-base sm:text-xs font-semibold text-charcoal focus:outline-none cursor-pointer"
             >
-              {DEPARTURE_HUBS.map((city) => (
+              {localizedHubs.map((city) => (
                 <option key={city.slug} value={city.slug}>
                   {city.name}
                 </option>
@@ -69,7 +81,7 @@ export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
             </select>
           </div>
 
-          <Link
+          <LocaleLink
             href={`/tours?city=${activeCitySlug}`}
             className={buttonVariants({
               variant: "outline",
@@ -77,9 +89,11 @@ export function HomePopularExcursions({ tours }: HomePopularExcursionsProps) {
               className: "min-h-[44px] sm:min-h-0",
             })}
           >
-            <span>Tours from {activeCityMeta.name}</span>
+            <span>
+              {toursFromPrefix} {activeCityMeta.name}
+            </span>
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-          </Link>
+          </LocaleLink>
         </div>
       </div>
 

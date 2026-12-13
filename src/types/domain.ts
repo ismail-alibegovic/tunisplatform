@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+export const ActiveLocaleSchema = z.enum(["en", "pl"]);
+export type DomainActiveLocale = z.infer<typeof ActiveLocaleSchema>;
+
 export const DEPARTURE_HUB_SLUGS = [
   "monastir",
   "tunis",
@@ -417,6 +420,8 @@ export const BookingSchema = z.object({
   payment: PaymentSchema,
   status: BookingStatusSchema,
   specialRequests: z.string().optional(),
+  locale: ActiveLocaleSchema.optional(),
+  experienceTierLabel: z.string().optional(),
   createdAt: z.string().min(1),
   updatedAt: z.string().min(1),
   isDemoSeed: z.boolean().default(false),
@@ -437,6 +442,8 @@ export const CheckoutDraftSchema = z.object({
   pickupHotel: z.string().default(""),
   paymentMode: PaymentModeSchema.default("deposit"),
   specialRequests: z.string().default(""),
+  locale: ActiveLocaleSchema.optional(),
+  experienceTierLabel: z.string().optional(),
   updatedAt: z.string().min(1),
 });
 export type CheckoutDraft = z.infer<typeof CheckoutDraftSchema>;
@@ -463,6 +470,7 @@ export const CustomTripRequestSchema = z.object({
   status: z
     .enum(["submitted", "reviewing", "quoted", "archived"])
     .default("submitted"),
+  locale: ActiveLocaleSchema.optional(),
   createdAt: z.string().optional(),
 });
 export type CustomTripRequest = z.infer<typeof CustomTripRequestSchema>;
@@ -492,6 +500,7 @@ export const TransferRequestInputSchema = z.object({
   email: z.string().trim().email("Valid email address is required"),
   phone: z.string().trim().min(6, "Phone or WhatsApp number is required"),
   notes: z.string().trim().max(2000).optional(),
+  locale: ActiveLocaleSchema.optional(),
 });
 export type TransferRequestInput = z.infer<typeof TransferRequestInputSchema>;
 

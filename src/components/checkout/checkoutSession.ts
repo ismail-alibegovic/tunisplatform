@@ -1,4 +1,6 @@
 import { z } from "zod";
+import type { ActiveLocale } from "@/config/locales";
+import { getMessages } from "@/lib/i18n";
 import type { DepartureHubSlug, PickupLocation, Tour } from "@/types/domain";
 
 export const CHECKOUT_CUSTOMER_STORAGE_KEY = "tunaya_checkout_customer_v1";
@@ -6,23 +8,31 @@ export const CHECKOUT_CUSTOMER_DRAFT_STORAGE_KEY =
   "tunaya_checkout_customer_draft_v1";
 export const CHECKOUT_PROGRESS_STORAGE_KEY = "tunaya_checkout_progress_v1";
 
-export const CheckoutCustomerSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required"),
-  lastName: z.string().trim().min(1, "Last name is required"),
-  email: z.string().trim().email("Please enter a valid email address"),
-  phone: z
-    .string()
-    .trim()
-    .min(6, "Phone number is required (at least 6 characters)"),
-  whatsapp: z.string().trim().optional(),
-  nationality: z.string().trim().min(2, "Country / nationality is required"),
-  pickupHotel: z
-    .string()
-    .trim()
-    .min(2, "Hotel name or pickup address is required"),
-  leadTravellerNotes: z.string().trim().max(500).optional(),
-  specialRequests: z.string().trim().max(1000).optional(),
-});
+export function createCheckoutCustomerSchema(locale: ActiveLocale = "en") {
+  const v = getMessages(locale).checkout.validation;
+  const isPl = locale === "pl";
+  return z.object({
+    firstName: z.string().trim().min(1, v.firstNameRequired),
+    lastName: z.string().trim().min(1, v.lastNameRequired),
+    email: z.string().trim().email(v.emailInvalid),
+    phone: z.string().trim().min(6, v.phoneRequired),
+    whatsapp: z.string().trim().optional(),
+    nationality: z
+      .string()
+      .trim()
+      .min(
+        2,
+        isPl
+          ? "Podaj kraj / narodowość."
+          : "Country / nationality is required",
+      ),
+    pickupHotel: z.string().trim().min(2, v.hotelRequired),
+    leadTravellerNotes: z.string().trim().max(500).optional(),
+    specialRequests: z.string().trim().max(1000).optional(),
+  });
+}
+
+export const CheckoutCustomerSchema = createCheckoutCustomerSchema("en");
 
 export type CheckoutCustomerInfo = z.infer<typeof CheckoutCustomerSchema>;
 export type CheckoutCustomerDraft = Partial<CheckoutCustomerInfo>;

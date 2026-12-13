@@ -13,9 +13,14 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { DEPARTURE_HUBS, EXPERIENCE_CATEGORIES } from "@/config/navigation";
+import {
+  getLocalizedDepartureHubs,
+  getLocalizedExperienceCategories,
+} from "@/config/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
-import { SEASON_SHORT_LABELS } from "@/lib/availability";
+import { getSeasonShortLabel } from "@/lib/availability";
+import { pluralizePl } from "@/lib/i18n/formatting";
 import { toIsoDateString } from "@/lib/utils";
 import {
   SEASONS,
@@ -29,6 +34,7 @@ const MAX_TRAVELLERS = 12;
 
 export function HeroSearchWidget() {
   const router = useRouter();
+  const { locale, messages } = useLocale();
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
 
@@ -37,12 +43,17 @@ export function HeroSearchWidget() {
   );
   const [date, setDate] = useState<string>("");
   const [season, setSeason] = useState<SeasonFilter>("all");
-  const [category, setCategory] = useState<ExperienceCategorySlug | "all">("all");
+  const [category, setCategory] = useState<ExperienceCategorySlug | "all">(
+    "all",
+  );
   const [travellers, setTravellers] = useState<number>(2);
 
   const city: DepartureHubSlug =
     cityOverride ?? (isHydrated ? preferredDepartureCity : "monastir");
   const minDate = toIsoDateString(new Date());
+
+  const localizedHubs = getLocalizedDepartureHubs(locale);
+  const localizedCategories = getLocalizedExperienceCategories(locale);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -63,7 +74,7 @@ export function HeroSearchWidget() {
       params.set("travellers", String(travellers));
     }
 
-    router.push(`/tours?${params.toString()}`);
+    router.push(`/${locale}/tours?${params.toString()}`);
   };
 
   const decrementTravellers = () => {
@@ -74,11 +85,25 @@ export function HeroSearchWidget() {
     setTravellers((prev) => Math.min(MAX_TRAVELLERS, prev + 1));
   };
 
+  const guestsLabel = locale === "pl" ? "Osoby" : "Guests";
+  const guestWord =
+    locale === "pl"
+      ? pluralizePl(travellers, "osoba", "osoby", "osób")
+      : travellers === 1
+        ? "guest"
+        : "guests";
+  const primarySuffix =
+    locale === "pl" ? ` (${messages.nav.primaryCity})` : " (Primary)";
+
   return (
     <form
       onSubmit={handleSubmit}
       data-testid="hero-search-form"
-      aria-label="Search Tunisia excursions by departure city, date, season, and experience type"
+      aria-label={
+        locale === "pl"
+          ? "Wyszukaj wycieczki po Tunezji według miasta wyjazdu, daty, sezonu i kategorii"
+          : "Search Tunisia excursions by departure city, date, season, and experience type"
+      }
       className="rounded-[4px] border border-sand bg-ivory p-3.5 sm:p-4"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1.25fr_1.15fr_1fr_1.25fr_0.7fr_auto] lg:items-end lg:gap-3">
@@ -88,8 +113,11 @@ export function HeroSearchWidget() {
             htmlFor="hero-city"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-terracotta" strokeWidth={1.75} />
-            <span>Departure City</span>
+            <MapPin
+              className="h-3.5 w-3.5 shrink-0 text-terracotta"
+              strokeWidth={1.75}
+            />
+            <span>{messages.home.search.departureCityLabel}</span>
           </label>
           <select
             id="hero-city"
@@ -100,10 +128,10 @@ export function HeroSearchWidget() {
             }
             className="min-h-[44px] h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           >
-            {DEPARTURE_HUBS.map((cityMeta) => (
+            {localizedHubs.map((cityMeta) => (
               <option key={cityMeta.slug} value={cityMeta.slug}>
                 {cityMeta.name}
-                {cityMeta.isPrimary ? " (Primary)" : ""}
+                {cityMeta.isPrimary ? primarySuffix : ""}
               </option>
             ))}
           </select>
@@ -115,8 +143,11 @@ export function HeroSearchWidget() {
             htmlFor="hero-date"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <Calendar className="h-3.5 w-3.5 shrink-0 text-mediterranean" strokeWidth={1.75} />
-            <span>Travel Date</span>
+            <Calendar
+              className="h-3.5 w-3.5 shrink-0 text-mediterranean"
+              strokeWidth={1.75}
+            />
+            <span>{messages.home.search.dateLabel}</span>
           </label>
           <input
             id="hero-date"
@@ -135,8 +166,11 @@ export function HeroSearchWidget() {
             htmlFor="hero-season"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <Sun className="h-3.5 w-3.5 shrink-0 text-terracotta" strokeWidth={1.75} />
-            <span>Season</span>
+            <Sun
+              className="h-3.5 w-3.5 shrink-0 text-terracotta"
+              strokeWidth={1.75}
+            />
+            <span>{messages.home.search.seasonLabel}</span>
           </label>
           <select
             id="hero-season"
@@ -145,10 +179,10 @@ export function HeroSearchWidget() {
             onChange={(e) => setSeason(e.target.value as SeasonFilter)}
             className="min-h-[44px] h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           >
-            <option value="all">{SEASON_SHORT_LABELS.all}</option>
+            <option value="all">{getSeasonShortLabel("all", locale)}</option>
             {SEASONS.map((s) => (
               <option key={s} value={s}>
-                {SEASON_SHORT_LABELS[s]}
+                {getSeasonShortLabel(s, locale)}
               </option>
             ))}
           </select>
@@ -160,8 +194,11 @@ export function HeroSearchWidget() {
             htmlFor="hero-category"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <Compass className="h-3.5 w-3.5 shrink-0 text-olive" strokeWidth={1.75} />
-            <span>Experience</span>
+            <Compass
+              className="h-3.5 w-3.5 shrink-0 text-olive"
+              strokeWidth={1.75}
+            />
+            <span>{messages.home.search.categoryLabel}</span>
           </label>
           <select
             id="hero-category"
@@ -172,8 +209,8 @@ export function HeroSearchWidget() {
             }
             className="min-h-[44px] h-11 w-full rounded-[3px] border border-sand bg-linen/60 px-3 text-base sm:text-sm font-medium text-charcoal transition-colors hover:border-charcoal/40 focus:border-mediterranean focus:bg-ivory"
           >
-            <option value="all">All experiences</option>
-            {EXPERIENCE_CATEGORIES.map((cat) => (
+            <option value="all">{messages.home.search.anyCategory}</option>
+            {localizedCategories.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
                 {cat.name}
               </option>
@@ -187,8 +224,11 @@ export function HeroSearchWidget() {
             htmlFor="hero-travellers"
             className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            <Users className="h-3.5 w-3.5 shrink-0 text-charcoal/70" strokeWidth={1.75} />
-            <span>Guests</span>
+            <Users
+              className="h-3.5 w-3.5 shrink-0 text-charcoal/70"
+              strokeWidth={1.75}
+            />
+            <span>{guestsLabel}</span>
           </label>
 
           {/* Touch-friendly stepper (< lg) */}
@@ -196,7 +236,11 @@ export function HeroSearchWidget() {
             <button
               type="button"
               data-testid="hero-travellers-decrement"
-              aria-label="Decrease guests"
+              aria-label={
+                locale === "pl"
+                  ? "Zmniejsz liczbę osób"
+                  : "Decrease guests"
+              }
               onClick={decrementTravellers}
               disabled={travellers <= MIN_TRAVELLERS}
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
@@ -208,12 +252,16 @@ export function HeroSearchWidget() {
               aria-live="polite"
               className="px-2 text-base sm:text-sm font-semibold text-charcoal tabular-nums"
             >
-              {travellers} {travellers === 1 ? "guest" : "guests"}
+              {travellers} {guestWord}
             </span>
             <button
               type="button"
               data-testid="hero-travellers-increment"
-              aria-label="Increase guests"
+              aria-label={
+                locale === "pl"
+                  ? "Zwiększ liczbę osób"
+                  : "Increase guests"
+              }
               onClick={incrementTravellers}
               disabled={travellers >= MAX_TRAVELLERS}
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-charcoal transition-colors hover:bg-linen disabled:opacity-40 cursor-pointer"
@@ -248,7 +296,7 @@ export function HeroSearchWidget() {
             className="min-h-[44px] h-12 sm:h-11 w-full lg:px-6 text-base sm:text-sm"
           >
             <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-            <span>Search</span>
+            <span>{locale === "pl" ? "Szukaj" : "Search"}</span>
           </Button>
         </div>
       </div>

@@ -1,0 +1,508 @@
+{
+  "categories": {
+    "cultural-historical": {
+      "title": "Kultura i historia",
+      "shortTitle": "Kultura",
+      "tagline": "Zabytki UNESCO, rzymskie amfiteatry i żywe mediny",
+      "eyebrow": "Obiekty UNESCO i żywe mediny",
+      "intro": "Odkrywaj punickie porty, rzymskie amfiteatry, meczety Aghlabidów oraz andaluzyjsko-berberyjskie miasteczka na wzgórzach — z licencjonowanymi lokalnymi przewodnikami i spokojnym czasem na zwiedzanie każdego zabytku.",
+      "highlights": [
+        "Rzymski amfiteatr w El Jem oraz Muzeum Mozaik w dawnej willi",
+        "Wielki Meczet w Kairuanie, medyny Tunisu, Susy i Mahdii",
+        "Kartagina, błękitno-białe Sidi Bou Saïd oraz kolekcja Muzeum Bardo",
+        "Górska Dougga, andaluzyjskie Testour i półwysep Cap Bon"
+      ],
+      "bestFor": "Pasjonatów historii, osób odwiedzających Tunezję po raz pierwszy i miłośników architektury",
+      "pacingNote": "Wyjazdy półdniowe (3,5–5 godz.) oraz całodniowe (6–9,5 godz.)",
+      "seasonalHighlight": "Wycieczki odbywają się przez cały rok; jesień, zima i wiosna zapewniają łagodną temperaturę idealną do zwiedzania stanowisk archeologicznych i medin.",
+      "featuredCollectionTitle": "Śladami wielkich cywilizacji",
+      "heroAlt": "Monumentalna fasada III-wiecznego rzymskiego amfiteatru w El Jem w Tunezji"
+    },
+    "sahara-desert": {
+      "title": "Sahara i pustynia",
+      "shortTitle": "Sahara",
+      "tagline": "Dwudniowe przeprawy na południe Tunezji wokół pobytu nad morzem",
+      "eyebrow": "Wyprawy 2 dni / 1 noc na pustynię",
+      "intro": "Dotrzyj do podziemnych domów troglodytów w Matmacie, wydm Douz, ciepłych źródeł w oazie Ksar Ghilane oraz słonego jeziora Chott El Jerid w ramach realistycznych tras z jednym noclegiem, dopasowanych do urlopu na wybrzeżu.",
+      "highlights": [
+        "Podziemne osady Amazighów w Matmacie i berberyjskie spichlerze ksour",
+        "Zachód słońca na wydmach Wielkiego Ergu Wschodniego w Douz lub Ksar Ghilane",
+        "Wschód słońca nad krystaliczną taflą Chott El Jerid i górskie oazy Chebiki",
+        "Gaje palmowe Tozeur oraz filmowa sceneria Mos Espa na pustyni"
+      ],
+      "bestFor": "Gości hoteli nadmorskich marzących o noclegu na pustyni bez wielodniowej objazdówki",
+      "pacingNote": "Trasy z jednym noclegiem: 2 dni / 1 noc",
+      "seasonalHighlight": "Szczególnie polecane jesienią, zimą i wiosną ze względu na komfortowe temperatury w ciągu dnia oraz rześkie, gwiaździste noce.",
+      "featuredCollectionTitle": "Wyprawa na Saharę",
+      "heroAlt": "Rozległe złote wydmy Wielkiego Ergu Wschodniego w rejonie Douz na południu Tunezji"
+    },
+    "mediterranean-coastal": {
+      "title": "Morze Śródziemne i rejsy",
+      "shortTitle": "Wybrzeże",
+      "tagline": "Wyspy Kuriat, żagle katamaranów i kameralne czartery",
+      "eyebrow": "Wody Sahelu i morskie wyprawy",
+      "intro": "Wypłyń z mariny Monastir Cap Marina, portu Port El Kantaoui oraz przystani w Mahdii na pokładzie jachtów, katamaranów żaglowych, drewnianych statków lub w ramach czarteru VIP w stałej cenie za łódź.",
+      "highlights": [
+        "Całodniowe rejsy na chronione Wyspy Kuriat — rezerwat żółwi morskich karetta",
+        "Żegluga katamaranem z Port El Kantaoui z postojami na kąpiel i obserwacją delfinów",
+        "Poranne połowy przy rafach Mahdii i relaks w osłoniętych zatokach",
+        "Czarter całej łodzi w opcji VIP dla małych grup do 7 osób"
+      ],
+      "bestFor": "Miłośników pływania, snorkelingu, par i kameralnych grup na czarter VIP",
+      "pacingNote": "Od krótkich rejsów (2,5 godz.) po całodniowe wyprawy na wyspy (6,5–7,5 godz.)",
+      "seasonalHighlight": "Główny sezon żeglarski trwa od późnej wiosny przez lato do wczesnej jesieni; realizacja rejsów zależy od spokojnego stanu morza.",
+      "featuredCollectionTitle": "Lato w Tunezji",
+      "heroAlt": "Przejrzyste turkusowe płycizny i piaszczysty brzeg chronionych Wysp Kuriat u wybrzeży Monastiru"
+    },
+    "adventure-outdoor": {
+      "title": "Przygoda i aktywny wypoczynek",
+      "shortTitle": "Przygoda",
+      "tagline": "Gaje oliwne na quadach, jazda konna i górskie grzbiety",
+      "eyebrow": "Oliwne szlaki, grzbiety górskie i przejażdżki wybrzeżem",
+      "intro": "Zamień główne drogi na piaszczyste ścieżki wśród drzew oliwnych Chott Mariem, nadmorskie trasy konne, karawany wielbłądów o zachodzie słońca oraz górskie szlaki masywu Djebel Zaghouan.",
+      "highlights": [
+        "Dwugodzinne przejazdy quadami jedno- i dwuosobowymi w okolicach Chott Mariem",
+        "Nadmorska jazda konna na koniach berberyjskich i arabskich wzdłuż sosen i plaży",
+        "Górski trekking do opuszczonej wioski Zriba El Oulia i berberyjskiej Takrouny",
+        "Wyprawy łączone łączące quady, wielbłądy, marinę oraz klify Hergli"
+      ],
+      "bestFor": "Aktywnych podróżników, miłośników przyrody i fotografii w terenie",
+      "pacingNote": "Od 2-godzinnych sesji w terenie po całodniowe wędrówki górskie (7,5 godz.)",
+      "seasonalHighlight": "Nadmorskie przejażdżki odbywają się przez cały rok, natomiast jesień, zima i wiosna są idealne na całodniowe wędrówki górskie.",
+      "featuredCollectionTitle": "Dla spragnionych przygody",
+      "heroAlt": "Quady jadące piaszczystym szlakiem wśród gajów oliwnych na tunezyjskim wybrzeżu Sahelu"
+    },
+    "family": {
+      "title": "Dla rodzin",
+      "shortTitle": "Rodzinne",
+      "tagline": "Łagodne tempo, park zwierząt i rejsy po spokojnych zatokach",
+      "eyebrow": "Niespieszne tempo dla całych pokoleń",
+      "intro": "Programy dopasowane do rodzinnej energii: zacienione poranne kładki w parku zwierząt, spokojne rejsy ze snorkelingiem w płytkich zatokach ze sprzętem asekuracyjnym dla dzieci oraz łagodne trasy półdniowe.",
+      "highlights": [
+        "Park Zoologiczny Friguia z bezpłatnym wstępem dla dzieci poniżej 3. roku życia",
+        "Poranny rejs rodzinnym statkiem po spokojnej, płytkiej zatoce",
+        "Popołudniowa karawana na wielbłądach z ciepłym chlebem tabouna i jazdą z rodzicem",
+        "Rodzinne zajęcia plenerowe i warsztaty rzemiosła na wybrzeżu Sahelu"
+      ],
+      "bestFor": "Rodzin podróżujących z dziećmi w wieku 3–15 lat",
+      "pacingNote": "Wypady półdniowe (3,5–5 godz.) rano lub późnym popołudniem",
+      "seasonalHighlight": "Wycieczki do parku zwierząt, na wieś i do medin działają przez cały rok; rejsy kąpielowe koncentrują się w cieplejszych miesiącach.",
+      "featuredCollectionTitle": "Rodzinne przygody",
+      "heroAlt": "Żyrafy widziane z drewnianej kładki spacerowej w Parku Zoologicznym Friguia w Tunezji"
+    }
+  },
+  "vip": {
+    "badge": "Doświadczenia VIP · Wyjazdy szyte na miarę",
+    "heroTitle": "Twoja podróż. Na Twoich zasadach.",
+    "heroSubtitle": "Wybierz Opcję VIP na jednej z naszych wycieczek, zarezerwuj jacht lub samochód na wyłączność dla swojej grupy albo poproś o indywidualną wycenę trasy po Tunezji — bez pośpiechu grupowego autokaru i z odbiorem prosto z hotelu.",
+    "heroCtaPrimary": "Przeglądaj Kolekcję VIP",
+    "heroCtaSecondary": "Zapytaj o wyjazd lub Transfer VIP",
+    "pillars": [
+      {
+        "title": "Dedykowany pojazd lub łódź",
+        "description": "Wyjazdy realizowane wyłącznie dla Twojej rodziny lub grupy przyjaciół — z własnym kierowcą, autem 4x4 na Saharę albo czarterem jachtu z Monastiru."
+      },
+      {
+        "title": "Elastyczny rytm dnia",
+        "description": "Dłuższe postoje przy zabytkach, które najbardziej Cię ciekawią, swobodne przerwy na zdjęcia i możliwość dopasowania godziny wyjazdu z operatorem."
+      },
+      {
+        "title": "Przejrzyste zasady wyceny",
+        "description": "Wybrane wycieczki VIP mają jasną stawkę ryczałtową za pojazd lub łódź do określonego limitu osób, a indywidualne trasy oznaczono uczciwie jako Cena na zapytanie."
+      }
+    ],
+    "comparison": {
+      "title": "Wycieczka standardowa czy Wycieczka VIP",
+      "subtitle": "Obie formy korzystają ze sprawdzonych lokalnych tras i licencjonowanych przewodników — różni je organizacja przejazdu, elastyczność postojów oraz model rozliczenia.",
+      "standardLabel": "Wycieczka standardowa",
+      "vipLabel": "Wycieczka VIP",
+      "points": [
+        {
+          "feature": "Transport i towarzystwo",
+          "standard": "Wspólny bus, autokar lub jacht z innymi uczestnikami z hoteli w okolicy.",
+          "vip": "Dedykowany samochód, auto 4x4 lub wyłączny czarter łodzi wyłącznie dla Twojej grupy."
+        },
+        {
+          "feature": "Tempo zwiedzania",
+          "standard": "Ustalony harmonogram grupowy i wspólne okna czasowe na każdym przystanku.",
+          "vip": "Swobodny rytm zwiedzania — dostosowujesz czas na zabytkach, obiad i zdjęcia."
+        },
+        {
+          "feature": "Odbiór i logistyka",
+          "standard": "Odbiór w ramach porannej pętli hotelowej w Twoim mieście wyjazdowym.",
+          "vip": "Bezpośredni odbiór spod recepcji hotelu, portu lub wybranego punktu o potwierdzonej godzinie."
+        },
+        {
+          "feature": "Sposób wyceny",
+          "standard": "Stawka za osobę dorosłą i za dziecko (często bezpłatnie dla maluchów poniżej limitu wieku).",
+          "vip": "Jedna stawka ryczałtowa za cały pojazd/łódź (do limitu miejsc) lub wycena indywidualna — Cena na zapytanie."
+        }
+      ]
+    },
+    "transferNote": {
+      "title": "Transfer VIP z lotniska i pomiędzy miastami",
+      "description": "Planujesz bezpośredni przejazd z lotniska Monastir (MIR), Enfidha-Hammamet (NBE) lub Tunis-Kartagina (TUN) do hotelu w Skanes, Susie, Port El Kantaoui, Mahdii albo Hammamecie? Wyślij zapytanie o Transfer VIP w planerze podróży.",
+      "pricingLabel": "Cena na zapytanie",
+      "ctaLabel": "Zamów Transfer VIP"
+    },
+    "quoteEnquiry": {
+      "title": "Zapytaj o wyjazd VIP lub trasę indywidualną",
+      "subtitle": "W trybie podglądu formularze zapytań zapisują się lokalnie w Twojej przeglądarce — dzięki temu możesz przetestować cały proces planowania bez opłat i bez wysyłania wiążącej rezerwacji.",
+      "note": "Wszystkie trasy VIP, godziny odbioru i warianty oznaczone jako Cena na zapytanie wymagają końcowego potwierdzenia przez lokalnego operatora w Tunezji.",
+      "ctaLabel": "Otwórz planer wyjazdu VIP",
+      "secondaryCtaLabel": "Skontaktuj się z zespołem"
+    }
+  },
+  "sahara": {
+    "badge": "2 dni / 1 noc · Dopasowane do pobytu na wybrzeżu",
+    "heroTitle": "Dwudniowe wyprawy na Saharę",
+    "heroSubtitle": "Zobacz podziemne wzgórza Matmaty, słone jeziora, ciepłe źródła oazy i złote wydmy Wielkiego Ergu podczas jednej wyprawy z noclegiem — i wróć do swojego hotelu nad morzem już drugiego wieczoru.",
+    "heroCtaPrimary": "Zobacz wszystkie trasy na Saharę",
+    "heroCtaSecondary": "Połącz z wycieczkami nad morzem",
+    "seasonalGuidance": {
+      "title": "Najlepsze pory roku na Saharę",
+      "body": "Wyprawy na Saharę są szczególnie polecane jesienią, zimą i wiosną ze względu na łagodne temperatury w ciągu dnia i przejrzyste, gwiaździste noce. Wyjazdy letnie realizowane są w trybie wcześniejszych porannych przejazdów.",
+      "disclaimer": "Przykładowa dostępność sezonowa — wymaga ostatecznego potwierdzenia przez lokalnego operatora.",
+      "collectionLabel": "Tunezja poza latem"
+    },
+    "routesSection": {
+      "eyebrow": "Cztery dopracowane trasy z noclegiem",
+      "title": "Wybierz swój dwudniowy program na Saharze",
+      "collectionLinkLabel": "Zobacz kolekcję Wyprawa na Saharę"
+    },
+    "comparisonSection": {
+      "eyebrow": "Porównanie regionów i przystanków",
+      "title": "Matmata vs Douz vs Ksar Ghilane vs Chott El Jerid",
+      "subtitle": "Każdy region południa Tunezji wyróżnia się innym krajobrazem i klimatem wieczornego postoju. Porównaj je obok siebie przed wyborem trasy."
+    },
+    "landmarks": [
+      {
+        "name": "Matmata",
+        "subtitle": "Podziemne wzgórza troglodytów",
+        "alt": "Wykuty w wapieniu dziedziniec tradycyjnego podziemnego domu troglodytów w Matmacie",
+        "terrain": "Ochrowy płaskowyż skalny i wkopane w ziemię dziedzińce",
+        "highlight": "Ręcznie drążone podziemne domy Amazighów i gościnna herbata berberyjska",
+        "bestFor": "Poznanie architektury ludowej i łagodne przejście na południe w 1. dniu",
+        "routes": "Sahara Express, Ksar Ghilane i Matmata, Obóz pod gwiazdami VIP"
+      },
+      {
+        "name": "Douz (wydmy Sabria)",
+        "subtitle": "Brama Wielkiego Ergu Wschodniego",
+        "alt": "Pofałdowane złote wydmy Sahary rozciągające się w rejonie Douz",
+        "terrain": "Miękkie, drobnoziarniste złote wydmy na skraju Wielkiego Ergu",
+        "highlight": "Karawana wielbłądów o zachodzie słońca lub przejazd 4x4 do obozu namiotowego",
+        "bestFor": "Klasycznych krajobrazów piaszczystych wydm i nocy pod gwiazdami",
+        "routes": "Sahara Express, Obóz pod gwiazdami VIP"
+      },
+      {
+        "name": "Ksar Ghilane",
+        "subtitle": "Termalna oaza pustynna i rzymski fort",
+        "alt": "Ciepła naturalna laguna źródlana otoczona palmami w oazie Ksar Ghilane",
+        "terrain": "Czerwono-ochrowe wysokie wydmy otaczające naturalne gorące źródło",
+        "highlight": "Kąpiel w ciepłym źródle (ok. 32°C) oraz pustynne ruiny rzymskiego fortu Tisavar",
+        "bestFor": "Głębszej pustynnej ciszy i opcjonalnych przejazdów quadami po czerwonym piasku",
+        "routes": "2 dni: Oaza Ksar Ghilane, Matmata i berberyjskie spichlerze"
+      },
+      {
+        "name": "Chott El Jerid",
+        "subtitle": "Rozległe słone jezioro pustynne",
+        "alt": "Mineralna skorupa i szeroki horyzont słonego jeziora Chott El Jerid o świcie",
+        "terrain": "Krystaliczna równina solna o powierzchni ok. 5000 km² między Kebili a Tozeur",
+        "highlight": "Świt nad taflą soli, poranne miraże i droga w stronę górskich oaz Chebiki",
+        "bestFor": "Fotografii o wschodzie słońca w 2. dniu między wydmami a oazami Atlasu",
+        "routes": "Sahara Express, Śladami Gwiezdnych Wojen i Oazy, Obóz pod gwiazdami VIP"
+      }
+    ],
+    "campVsOasisTable": {
+      "title": "Obóz na wydmach vs hotel i oaza górska — co wybrać?",
+      "subtitle": "Dwudniowe trasy łączą różne typy noclegu i krajobrazu w zależności od wybranej opcji i pory roku.",
+      "columns": {
+        "aspect": "Kryterium",
+        "desertCamp": "Obóz namiotowy na wydmach (Douz / Ksar Ghilane)",
+        "oasisStay": "Trasa oazowa i hotel na południu (Tozeur / Douz)"
+      },
+      "rows": [
+        {
+          "aspect": "Atmosfera wieczoru",
+          "desertCamp": "Cisza pustyni z dala od świateł miast, kolacja przy obozowisku i noc pod gwiazdami.",
+          "oasisStay": "Komfort klasycznego pokoju hotelowego lub oazy palmowej po dniu pełnym zwiedzania."
+        },
+        {
+          "aspect": "Krajobraz dookoła",
+          "desertCamp": "Złote wydmy Sabria lub czerwone piaski wokół termalnego źródła Ksar Ghilane.",
+          "oasisStay": "Gaje daktylowe Tozeur, górskie kaniony Chebika i Tamerza oraz słone jezioro Chott El Jerid."
+        },
+        {
+          "aspect": "Komfort i sezonowość",
+          "desertCamp": "Najprzyjemniej od września do maja; w chłodne zimowe noce przyda się cieplejsza warstwa ubrania.",
+          "oasisStay": "Wygodne przez cały rok, szczególnie doceniane latem oraz przez rodziny z młodszymi dziećmi."
+        },
+        {
+          "aspect": "Polecane trasy",
+          "desertCamp": "2 dni: Oaza Ksar Ghilane i Matmata lub 2 dni: Pustynny Obóz VIP pod Gwiazdami.",
+          "oasisStay": "2-dniowy Sahara Express lub 2 dni: Śladami Gwiezdnych Wojen i Górskie Oazy."
+        }
+      ]
+    },
+    "mapSection": {
+      "eyebrow": "Interaktywna mapa tras i przystanków",
+      "title": "Porównaj etapy 1. i 2. dnia na mapie",
+      "subtitle": "Wybierz dowolną dwudniową trasę na Saharę poniżej, aby sprawdzić miasto wyjazdu, przystanek z noclegiem oraz drogę powrotną."
+    },
+    "departuresSection": {
+      "eyebrow": "Miasta wyjazdowe i godziny",
+      "title": "Wyjazdy na Saharę według miasta wyjazdowego",
+      "subtitle": "Każda dwudniowa wyprawa podaje orientacyjną godzinę porannego wyjazdu oraz wieczornego powrotu drugiego dnia dla wybranego kurortu.",
+      "logisticsNotes": [
+        "Główny bagaż urlopowy może bezpiecznie pozostać w hotelu na wybrzeżu — na 2 dni na Saharę wystarczy lekki plecak podręczny.",
+        "Powrót do hoteli w Monastirze, Susie, Port El Kantaoui, Mahdii, Hammamecie i Tunisie następuje wieczorem 2. dnia.",
+        "Planer podróży automatycznie rezerwuje Dzień 1 i Dzień 2 przy dodaniu wyprawy na Saharę, zapobiegając kolizjom terminów."
+      ],
+      "customRequestNote": "Goście z miast bez stałej linii grupowej dla danej trasy mogą złożyć zapytanie o indywidualny wyjazd VIP samochodem 4x4 w Planerze podróży."
+    },
+    "ctaSection": {
+      "eyebrow": "Połącz Saharę z dniami nad morzem",
+      "title": "Planujesz dwudniową Saharę obok wycieczek nadmorskich?",
+      "body": "Użyj Planera podróży, aby ułożyć jednodniowe wyjazdy nadmorskie oraz dwudniową przeprawę na Saharę w terminie Twojego urlopu — z kontrolą powrotu 2. dnia i wskazówkami sezonowymi.",
+      "primaryLabel": "Otwórz Planer podróży",
+      "secondaryLabel": "Wszystkie wycieczki"
+    }
+  },
+  "about": {
+    "badge": "O marce Tunaya",
+    "regionBadge": "Korzenie w Monastirze i Sahelu",
+    "heroTitle": "Zakorzenieni w tunezyjskim Sahelu. Stworzeni z myślą o jasnym wyborze.",
+    "heroSubtitle": "Tunaya gromadzi jednodniowe wycieczki kulturowe, rejsy morskie, wypady rodzinne oraz dwudniowe wyprawy na Saharę w Tunezji — z główną bazą w Monastirze oraz pięcioma pozostałymi miastami wyjazdowymi.",
+    "previewNotice": "Tunaya to robocza nazwa tej platformy podglądowej, przygotowanej we współpracy z lokalnym tunezyjskim organizatorem wycieczek Zohajrem.",
+    "demoDisclaimer": "Tryb podglądu: przykładowe rozkłady, dostępność sezonowa oraz ceny mają charakter poglądowy i podlegają potwierdzeniu przez lokalnego operatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie lokalnie w Twojej przeglądarce.",
+    "storySection": {
+      "eyebrow": "Dlaczego najpierw Monastir",
+      "title": "Od nabrzeża Ribatu po wydmy Wielkiego Ergu",
+      "paragraphs": [
+        "Tunaya powstała wokół naturalnego położenia Monastiru na środkowym wybrzeżu Sahelu: VIII-wiecznej twierdzy portowej oddalonej o niecałą godzinę drogi od rzymskiego amfiteatru w El Jem i Wielkiego Meczetu w Kairuanie oraz bezpośredniej przystani dla rejsów na Wyspy Kuriat w cieplejszej części roku.",
+        "Z Monastiru oferta obejmuje pięć kolejnych miast wyjazdowych — Tunis, Hammamet, Mahdię, Susę (Sousse) oraz Port El Kantaoui — tak aby podróżni wypoczywający na północy lub wschodnim wybrzeżu Tunezji widzieli wyłącznie wycieczki faktycznie wyruszające z ich kurortu."
+      ]
+    },
+    "howItWorksSection": {
+      "eyebrow": "Jak działamy",
+      "title": "Jak Tunaya porządkuje każdą wycieczkę",
+      "principles": [
+        {
+          "title": "Sześć przejrzystych miast wyjazdowych",
+          "body": "Każda wycieczka jasno określa obsługiwane miasta wyjazdowe i lokalne strefy odbiorów hotelowych w Monastirze, Tunisie, Hammamecie, Mahdii, Susie i Port El Kantaoui — dzięki czemu od razu widzisz realistyczne okna godzinowe dla miejsca swojego pobytu."
+        },
+        {
+          "title": "Przemyślane wyprawy 1- i 2-dniowe",
+          "body": "Programy ułożone pod wakacje nad morzem w Tunezji: półdniowe i całodniowe wyjazdy kulturowe, morskie, wiejskie i aktywne oraz dwudniowe trasy na Saharę z jednym noclegiem, które bez trudu mieszczą się w tygodniowym urlopie."
+        },
+        {
+          "title": "Jasne zasady cen i pór roku",
+          "body": "Wyraźnie odróżniamy wyjazdy grupowe liczone za osobę, ryczałtowe opcje VIP za pojazd lub łódź oraz warianty z wyceną Cena na zapytanie — wraz ze wskazówkami dotyczącymi letnich rejsów oraz spokojniejszych podróży jesienią, zimą i wiosną."
+        },
+        {
+          "title": "Lokalni przewodnicy i szyprowie z Tunezji",
+          "body": "Współpraca opiera się na zespołach lokalnych przewodników dziedzictwa, licencjonowanych kierowców oraz załóg jednostek pływających z Monastiru Cap Marina, Port El Kantaoui i sąsiednich miast wybrzeża."
+        }
+      ]
+    },
+    "citiesSection": {
+      "eyebrow": "Miasta wyjazdowe",
+      "title": "Odbiory w sześciu tunezyjskich miastach",
+      "ctaLabel": "Zobacz przewodniki po miastach",
+      "primaryBadge": "Główna baza"
+    },
+    "ctaSection": {
+      "eyebrow": "Gotowy do planowania?",
+      "title": "Przeglądaj wycieczki lub ułóż własny plan wyjazdu",
+      "primaryLabel": "Przeglądaj wycieczki",
+      "secondaryLabel": "Kontakt i zapytania"
+    }
+  },
+  "faq": {
+    "badge": "Centrum pomocy podróżnych",
+    "heroTitle": "Najczęściej zadawane pytania",
+    "heroSubtitle": "Praktyczne odpowiedzi dotyczące rezerwacji i cen w EUR, dostępności sezonowej, odbiorów spod hoteli w sześciu miastach wyjazdowych, dwudniowych wypraw na Saharę, opcji VIP oraz zasad podglądu.",
+    "ctaLabel": "Wyślij zapytanie",
+    "groups": [
+      {
+        "id": "booking-pricing",
+        "title": "Rezerwacja i ceny",
+        "description": "Jak działają stawki za osobę w grupie, ryczałtowe Opcje VIP za pojazd lub łódź oraz wyceny na zapytanie.",
+        "items": [
+          {
+            "question": "Czym różni się cena za osobę, za pojazd/grupę oraz Cena na zapytanie?",
+            "answer": "Wycieczki standardowe w małych grupach rozliczane są za osobę dorosłą i za dziecko (często z bezpłatnym udziałem najmłodszych dzieci poniżej wskazanego wieku). Opcje VIP z dedykowanym samochodem lub czarterem całej łodzi mają jedną stałą stawkę do podanego limitu pasażerów — dopisanie kolejnych osób w ramach limitu nie podnosi ceny bazowej. Warianty oznaczone jako „Cena na zapytanie” wycenia indywidualnie lokalny operator."
+          },
+          {
+            "question": "Dlaczego ceny mogą różnić się nieznacznie w zależności od miasta wyjazdowego?",
+            "answer": "Odległość przejazdu i opłaty autostradowe różnią się między sześcioma miastami wyjazdowymi. Przykładowo dojazd do El Jem z Mahdii lub Monastiru trwa poniżej godziny, natomiast wyjazd z Hammametu czy Tunisu wiąże się z dłuższym przejazdem autostradą A1. Wybór miasta wyjazdowego automatycznie dopasowuje cenę startową."
+          },
+          {
+            "question": "Czy w tej wersji podglądowej pobierane są prawdziwe płatności?",
+            "answer": "Nie. Tunaya jest platformą podglądową przygotowaną dla lokalnej działalności w Tunezji. Formularze rezerwacji, zapytań VIP i transferów zapisują dane wyłącznie lokalnie w Twojej przeglądarce — żadna płatność nie jest przetwarzana, a zgłoszenia nie są wysyłane na zewnątrz."
+          }
+        ]
+      },
+      {
+        "id": "seasons-availability",
+        "title": "Pory roku i dostępność",
+        "description": "Letni harmonogram rejsów, wyjazdy od jesieni do wiosny i przykładowe kalendarze sezonowe.",
+        "items": [
+          {
+            "question": "Które wycieczki odbywają się jesienią, zimą i wiosną?",
+            "answer": "Wycieczki kulturowe (El Jem, Kairuan, Tunis, Kartagina, Dougga), wędrówki w rejonie Zaghouan, parki rodzinne oraz dwudniowe wyprawy na Saharę działają przez cały rok i są szczególnie wygodne przy łagodnych temperaturach od jesieni do wiosny."
+          },
+          {
+            "question": "Czy rejsy na Wyspy Kuriat i wyprawy morskie działają przez cały rok?",
+            "answer": "Większość rejsów kąpielowych i morskich — w tym jachty na Wyspy Kuriat, katamarany oraz rodzinne rejsy po spokojnych zatokach — planowana jest na ciepły sezon żeglarski (zazwyczaj od kwietnia/maja do października) i nie odbywa się zimą. Kalendarze prezentowane w serwisie mają charakter poglądowy i podlegają potwierdzeniu przez operatora."
+          }
+        ]
+      },
+      {
+        "id": "pickups-departures",
+        "title": "Odbiory i wyjazdy",
+        "description": "Odbiory z hoteli, riadów, marin i portu wycieczkowców w sześciu miastach wyjazdowych w Tunezji.",
+        "items": [
+          {
+            "question": "Z których tunezyjskich miast wyruszają wycieczki?",
+            "answer": "Wycieczki zorganizowane są wokół sześciu miast wyjazdowych: Monastir (nasza główna baza w Sahelu wraz ze strefą Skanes i Cap Marina), Tunis, Hammamet (w tym Yasmine Hammamet), Mahdia, Susa (Sousse) oraz Port El Kantaoui."
+          },
+          {
+            "question": "Kiedy potwierdzana jest dokładna godzina odbioru spod hotelu?",
+            "answer": "Każda wycieczka pokazuje orientacyjne okno odbioru dla wybranego miasta wyjazdowego. Dokładna godzina spotkania w recepcji hotelu lub przy wyznaczonym punkcie potwierdzana jest bezpośrednio przez lokalnego operatora przed wyjazdem."
+          },
+          {
+            "question": "Gdzie spotykają się goście mieszkający wewnątrz historycznej mediny?",
+            "answer": "Ponieważ wąskie uliczki historycznych medin w Monastirze, Susie, Tunisie i Mahdii są strefami pieszymi, odbiór następuje przy najbliższej dostępnej bramie miejskiej (np. Bab El Gharbi w Monastirze, Bab El Bhar w Tunisie lub Skifa El Kahla w Mahdii)."
+          }
+        ]
+      },
+      {
+        "id": "sahara-2-day",
+        "title": "Dwudniowe wyprawy na Saharę",
+        "description": "Praktyczne informacje o trasach 2 dni / 1 noc przez Matmatę, Douz, Ksar Ghilane i Tozeur.",
+        "items": [
+          {
+            "question": "Dlaczego wyprawy na Saharę trwają 2 dni / 1 noc?",
+            "answer": "Z wybrzeża Sahelu i północy Tunezji przejazd do Matmaty, Douz czy Tozeur zajmuje około 4,5–6 godzin w jedną stronę. Rytm 2 dni / 1 noc pozwala spokojnie zobaczyć El Jem, domy troglodytów, wydmy o zachodzie słońca, Chott El Jerid i górskie oazy bez wyczerpującego powrotu tego samego dnia."
+          },
+          {
+            "question": "Co warto spakować na nocleg w obozie na Saharze lub w hotelu na południu?",
+            "answer": "Wystarczy mały plecak na jedną noc (główny bagaż może zostać w hotelu nad morzem lub w bagażniku pojazdu), cieplejsza warstwa odzieży na pustynne wieczory od października do kwietnia, ochrona przed słońcem, zakryte buty do chodzenia oraz strój kąpielowy na wizytę przy termalnym źródle w Ksar Ghilane."
+          },
+          {
+            "question": "Czy mogę zaplanować inną wycieczkę na dzień bezpośrednio po starcie 2-dniowej Sahary?",
+            "answer": "Nie — dwudniowa wycieczka na Saharę wraca na wybrzeże wieczorem drugiego dnia. Planer podróży automatycznie zajmuje zarówno Dzień 1, jak i Dzień 2, i ostrzega przed nałożeniem się terminów."
+          }
+        ]
+      },
+      {
+        "id": "vip-options",
+        "title": "Wycieczki VIP i Transfer VIP",
+        "description": "Indywidualne pojazdy, czartery łodzi i elastyczne zapytania wyceniane na zapytanie.",
+        "items": [
+          {
+            "question": "Czym wyróżnia się Opcja VIP oraz Rezerwacja VIP?",
+            "answer": "Opcja VIP oznacza dedykowany samochód, auto 4x4 lub czarter całej łodzi wyłącznie dla Twojej grupy zamiast wspólnego przejazdu grupowego. Zachowujesz większą swobodę postojów i odbioru, bez dopisywania fikcyjnych usług luksusowych."
+          },
+          {
+            "question": "Jak wyceniane są indywidualne trasy i Transfer VIP?",
+            "answer": "Wycieczki z ustaloną stawką za pojazd lub czarter pokazują z góry cenę ryczałtową w EUR. Wyjazdy szyte na miarę oraz Transfer VIP z lotniska lub między miastami oznaczone są jako „Cena na zapytanie” i wyceniane bezpośrednio przez lokalnego operatora po podaniu terminu, liczby osób i trasy."
+          }
+        ]
+      },
+      {
+        "id": "boat-weather",
+        "title": "Rejsy i pogoda",
+        "description": "Żegluga na Wyspy Kuriat, katamarany z Port El Kantaoui i warunki na morzu.",
+        "items": [
+          {
+            "question": "Co się dzieje, gdy silniejszy wiatr lub fala uniemożliwią rejs?",
+            "answer": "Wypłynięcia morskie zależą od bezpiecznych warunków wiatrowych i falowych ocenianych przez tunezyjskie władze morskie oraz lokalnych szyprów. Warunki zmiany terminu lub zwrotu w razie odwołania z przyczyn pogodowych potwierdza operator przy rezerwacji."
+          }
+        ]
+      },
+      {
+        "id": "cancellations",
+        "title": "Anulacje i zmiany",
+        "description": "Przykładowe terminy zgłoszenia zmian wymagające końcowego potwierdzenia operatora.",
+        "items": [
+          {
+            "question": "Czy mogę przetestować zmianę terminu lub anulację w tej wersji podglądowej?",
+            "answer": "Tak — otwórz zakładkę Moje rezerwacje, wpisując zapisany numer referencyjny z podglądu, aby obejrzeć demo vouchera i przetestować symulację zmiany terminu lub anulacji."
+          },
+          {
+            "question": "Jakie są przykładowe progi czasowe na bezpłatną anulację?",
+            "answer": "Strona Warunków przedstawia poglądowe progi wyprzedzenia (24 godziny dla wycieczek jednodniowych, 48 godzin dla dwudniowej Sahary oraz 72 godziny dla opcji VIP z pojazdem lub czarterem łodzi). Ostateczne warunki anulacji i zwrotów potwierdza bezpośrednio lokalny operator."
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "badges": [
+      "Zasady i informacja o podglądzie",
+      "Wymaga potwierdzenia operatora"
+    ],
+    "heroTitle": "Warunki rezerwacji i zasady anulacji",
+    "heroSubtitle": "Poglądowe wytyczne rezerwacyjne, orientacyjne terminy anulacji oraz informacje o trybie podglądu platformy Tunaya.",
+    "previewNotice": {
+      "title": "Informacja o trybie podglądu platformy",
+      "summary": "Tunaya to robocza nazwa tej platformy podglądowej przygotowanej dla lokalnego tunezyjskiego operatora wycieczek Zohajra.",
+      "body": "Wszystkie progi anulacji, zasady zaliczek i wytyczne pogodowe poniżej mają charakter poglądowy na potrzeby tej wersji podglądowej i zostaną ostatecznie potwierdzone przez lokalnego operatora przed uruchomieniem komercyjnych rezerwacji na żywo. Serwis nie przetwarza płatności i nie wysyła prawdziwych rezerwacji."
+    },
+    "cancellationSection": {
+      "title": "1. Poglądowe okna anulacji",
+      "badge": "Do potwierdzenia przez operatora",
+      "headers": {
+        "type": "Rodzaj wycieczki",
+        "window": "Orientacyjny termin zgłoszenia",
+        "note": "Uwaga dotycząca potwierdzenia"
+      },
+      "tiers": [
+        {
+          "type": "Wycieczki standardowe półdniowe i całodniowe",
+          "window": "Poglądowo: do 24 godzin przed wyjazdem",
+          "note": "Ostateczne zasady anulacji i niepojawienia się na miejscu potwierdza operator."
+        },
+        {
+          "type": "Wyprawy na Saharę 2 dni / 1 noc",
+          "window": "Poglądowo: do 48 godzin przed wyjazdem",
+          "note": "Zasady rezerwacji miejsc noclegowych w obozie lub hotelu potwierdza operator."
+        },
+        {
+          "type": "Wycieczki VIP — dedykowany pojazd lub czarter łodzi",
+          "window": "Poglądowo: do 72 godzin przed wyjazdem",
+          "note": "Warunki rezerwacji wyłącznego pojazdu lub jednostki pływającej potwierdza operator."
+        }
+      ]
+    },
+    "weatherSection": {
+      "title": "2. Harmonogramy sezonowe i warunki pogodowe",
+      "body": "Wycieczki nadmorskie i morskie (takie jak rejsy na Wyspy Kuriat, wyprawy katamaranem czy poranne połowy z przystani) odbywają się sezonowo i zależą od bezpiecznych warunków wiatrowych oraz stanu morza. Gdy pogoda uniemożliwia wypłynięcie, zasady przełożenia terminu lub zwrotu ustalane są bezpośrednio przez lokalnego operatora."
+    },
+    "pricingSection": {
+      "title": "3. Ceny w EUR, wyceny i rezerwacje w podglądzie",
+      "items": [
+        {
+          "label": "Czartery i pojazdy ryczałtowe (Opcja VIP):",
+          "body": "Wycieczki VIP z dedykowanym samochodem lub czarterem łodzi podają jedną łączną kwotę w EUR do wskazanego limitu pasażerów."
+        },
+        {
+          "label": "Usługi z wyceną Cena na zapytanie i Transfer VIP:",
+          "body": "Indywidualne plany podróży, przykładowe wyjazdy sezonowe oraz zapytania o Transfer VIP podlegają wycenie na zapytanie i wymagają potwierdzenia lokalnego operatora."
+        },
+        {
+          "label": "Zapis lokalny w przeglądarce:",
+          "body": "Formularze rezerwacji, zapytań o wycenę i transfer w tym podglądzie zapisują wpisy wyłącznie lokalnie w Twojej przeglądarce — nie są pobierane żadne płatności ani wysyłane wiadomości zewnętrzne."
+        }
+      ]
+    },
+    "pickupConductSection": {
+      "title": "4. Punktualność odbioru i zasady w obiektach zabytkowych",
+      "body": "Prosimy gości o oczekiwanie przy recepcji hotelu lub potwierdzonej bramie mediny na 10 minut przed potwierdzoną godziną odbioru. Podczas zwiedzania czynnych obiektów sakralnych, takich jak Wielki Meczet w Kairuanie czy Meczet Al-Zajtuna w Tunisie, wymagany jest skromny strój zakrywający ramiona i kolana."
+    },
+    "ctaPrimary": "Przeglądaj wycieczki",
+    "ctaSecondary": "Kontakt i zapytania"
+  }
+}

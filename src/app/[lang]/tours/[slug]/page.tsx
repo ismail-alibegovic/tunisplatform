@@ -1,0 +1,226 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { TourDetailClient } from "@/components/tour-detail/TourDetailClient";
+import type { CheckpointThumbnail } from "@/components/tour-detail/ItineraryTimeline";
+import { brandConfig } from "@/config/brand";
+import {
+  ACTIVE_LOCALES,
+  isActiveLocale,
+  LOCALE_REGISTRY,
+  type ActiveLocale,
+} from "@/config/locales";
+import { getCategoryMeta } from "@/config/navigation";
+import { getMediaManifest } from "@/lib/data";
+import {
+  getLocalizedCatalogService,
+  getLocalizedMediaMap,
+  getLocalizedTourBySlug,
+  getLocalizedTourFaqs,
+  getLocalizedTours,
+} from "@/lib/localizeData";
+import { getStartingPriceForTour } from "@/lib/pricing";
+import type { PickupLocation } from "@/types/domain";
+
+export async function generateStaticParams(): Promise<
+  { lang: ActiveLocale; slug: string }[]
+> {
+  const tours = await getLocalizedTours("en");
+  return ACTIVE_LOCALES.flatMap((lang) =>
+    tours.map((tour) => ({
+      lang,
+      slug: tour.slug,
+    })),
+  );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const activeLocale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
+  const tour = await getLocalizedTourBySlug(slug, activeLocale);
+
+  if (!tour) {
+    return {
+      title:
+        activeLocale === "pl"
+          ? "Nie znaleziono wycieczki"
+          : "Excursion Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const primaryImage =
+    tour.images.find((img) => img.isPrimary) ?? tour.images[0];
+  const localeDef = LOCALE_REGISTRY[activeLocale];
+
+  return {
+    title: tour.title,
+    description: tour.subtitle || tour.summary,
+    alternates: {
+      canonical: `/${activeLocale}/tours/${tour.slug}`,
+      languages: {
+        en: `/en/tours/${tour.slug}`,
+        pl: `/pl/tours/${tour.slug}`,
+      },
+    },
+    robots: {
+      index: false,
+      follow: false,
+      nocache: true,
+      googleBot: {
+        index: false,
+        follow: false,
+        noimageindex: true,
+      },
+    },
+    openGraph: {
+      title: `${tour.title} | ${brandConfig.name}`,
+      description: tour.subtitle || tour.summary,
+      locale: localeDef.ogLocale,
+      type: "article",
+      images: primaryImage
+        ? [
+            {
+              url: primaryImage.src,
+              width: primaryImage.width,
+              height: primaryImage.height,
+              alt: primaryImage.alt,
+            },
+          ]
+        : undefined,
+    },
+  };
+}
+
+export default async function TourDetailPage({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}) {
+  const { lang, slug } = await params;
+  if (!isActiveLocale(lang)) {
+    notFound();
+  }
+
+  const [catalog, faqs, mediaMap, mediaManifest] = await Promise.all([
+    getLocalizedCatalogService(lang),
+    getLocalizedTourFaqs(slug, lang),
+    getLocalizedMediaMap(lang),
+    getMediaManifest(),
+  ]);
+
+  const tour = catalog.getTourBySlug(slug);
+
+  if (!tour) {
+    notFound();
+  }
+
+  const relatedTours = catalog.getRelatedTours(slug, 3);
+  const departureCities = catalog.getAllDepartureCities();
+
+  const pickupLocationsByCity: Record<string, PickupLocation[]> = {};
+  for (const option of tour.departureOptions) {
+    pickupLocationsByCity[option.citySlug] = catalog.getPickupLocationsForCity(
+      option.citySlug,
+    );
+  }
+
+  // Build localized thumbnail map covering tour images + media manifest IDs used by checkpoints
+  const checkpointImagesById: Record<string, CheckpointThumbnail> = {};
+  for (const img of tour.images) {
+    const localized = mediaMap[img.id];
+    checkpointImagesById[img.id] = {
+      src: img.src,
+      alt: localized?.alt || img.alt,
+      caption: localized?.caption || img.caption,
+    };
+  }
+  for (const asset of mediaManifest) {
+    if (!checkpointImagesById[asset.id]) {
+      const localized = mediaMap[asset.id];
+      checkpointImagesById[asset.id] = {
+        src: asset.path,
+        alt: localized?.alt || asset.alt,
+        caption: localized?.caption || asset.caption,
+      };
+    }
+  }
+
+  const startingPrice = getStartingPriceForTour(tour, undefined, lang);
+  const categoryName =
+    getCategoryMeta(tour.category, lang)?.name ?? tour.category;
+  const primaryImage =
+    tour.images.find((img) => img.isPrimary) ?? tour.images[0];
+
+  // Accurate TouristTrip JSON-LD (no fake AggregateRating or fake Review schema)
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: tour.title,
+    description: tour.editorialDescription || tour.summary,
+    touristType: categoryName,
+    url: `https://${brandConfig.domain}/${lang}/tours/${tour.slug}`,
+    image: primaryImage
+      ? `https://${brandConfig.domain}${primaryImage.src}`
+      : undefined,
+    provider: {
+      "@type": "Organization",
+      name: brandConfig.legalName,
+      url: `https://${brandConfig.domain}`,
+    },
+    itinerary: {
+      "@type": "ItemList",
+      numberOfItems: tour.checkpoints.length,
+      itemListElement: tour.checkpoints.map((cp, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Place",
+          name: cp.title,
+          address: cp.locationName,
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: cp.coordinates[0],
+            longitude: cp.coordinates[1],
+          },
+        },
+      })),
+    },
+    offers:
+      !startingPrice.isOnRequest &&
+      startingPrice.amount !== null &&
+      startingPrice.amount > 0 &&
+      tour.confirmationStatus !== "sample-unconfirmed"
+        ? {
+            "@type": "Offer",
+            price: startingPrice.amount,
+            priceCurrency: startingPrice.currency,
+            availability: "https://schema.org/InStock",
+          }
+        : {
+            "@type": "Offer",
+            priceCurrency: startingPrice.currency,
+            availability: "https://schema.org/PreOrder",
+          },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <TourDetailClient
+        tour={tour}
+        relatedTours={relatedTours}
+        departureCities={departureCities}
+        pickupLocationsByCity={pickupLocationsByCity}
+        faqs={faqs}
+        checkpointImagesById={checkpointImagesById}
+      />
+    </>
+  );
+}

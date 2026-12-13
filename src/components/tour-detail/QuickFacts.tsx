@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BedDouble,
   CalendarRange,
@@ -16,11 +18,16 @@ import {
 import {
   formatActiveDuration,
   formatOperatingMonths,
+  formatReturnTime,
   formatSeasonList,
   getConfirmationBadgeMeta,
   getEffectiveSeasonsAndMonths,
   getWeatherDependencyMeta,
+  localizeGuideLanguages,
 } from "@/components/tour-detail/tourDetailFormat";
+import type { ActiveLocale } from "@/config/locales";
+import { useLocale } from "@/context/LocaleContext";
+import { pluralizePl } from "@/lib/i18n/formatting";
 import { cn } from "@/lib/utils";
 import type {
   PickupLocation,
@@ -36,45 +43,75 @@ export interface QuickFactsProps {
   pickupLocations: PickupLocation[];
 }
 
-function inferMealsLabel(tour: Tour): string {
+function inferMealsLabel(tour: Tour, locale: ActiveLocale): string {
+  const isPl = locale === "pl";
   if (tour.confirmationStatus === "sample-unconfirmed") {
-    return "Confirmed by operator on inquiry";
+    return isPl
+      ? "Potwierdzane przez organizatora przy zapytaniu"
+      : "Confirmed by operator on inquiry";
   }
 
   const includedText = tour.included.join(" ").toLowerCase();
-  const hasBreakfast = includedText.includes("breakfast");
-  const hasLunch = includedText.includes("lunch") || includedText.includes("bbq");
-  const hasDinner = includedText.includes("dinner");
+  const hasBreakfast =
+    includedText.includes("breakfast") || includedText.includes("śniadani");
+  const hasLunch =
+    includedText.includes("lunch") ||
+    includedText.includes("obiad") ||
+    includedText.includes("bbq") ||
+    includedText.includes("grilla");
+  const hasDinner =
+    includedText.includes("dinner") || includedText.includes("kolacj");
 
   if (hasBreakfast && hasLunch && hasDinner) {
-    return "Breakfast, lunch & dinner included";
+    return isPl
+      ? "Śniadanie, obiad i kolacja w cenie"
+      : "Breakfast, lunch & dinner included";
   }
   if (hasLunch && hasDinner) {
-    return "Lunch & camp dinner included";
+    return isPl
+      ? "Obiad i kolacja w obozie w cenie"
+      : "Lunch & camp dinner included";
   }
   if (hasLunch) {
-    return "Lunch included (see Inclusions)";
+    return isPl
+      ? "Obiad w cenie (zobacz zakładkę W cenie)"
+      : "Lunch included (see Inclusions)";
   }
   if (
     includedText.includes("tea") ||
+    includedText.includes("herbat") ||
     includedText.includes("refreshment") ||
-    includedText.includes("water")
+    includedText.includes("poczęstun") ||
+    includedText.includes("water") ||
+    includedText.includes("woda")
   ) {
-    return "Light refreshments / mint tea included";
+    return isPl
+      ? "Lekki poczęstunek / herbata miętowa w cenie"
+      : "Light refreshments / mint tea included";
   }
-  return "Meals not included (free time stops)";
+  return isPl
+    ? "Posiłki we własnym zakresie (przystanki na trasie)"
+    : "Meals not included (free time stops)";
 }
 
-function inferTourTypeLabel(tour: Tour): string {
+function inferTourTypeLabel(tour: Tour, locale: ActiveLocale): string {
   const hasGroup = tour.tourTypes.includes("group");
   const hasPrivate = tour.tourTypes.includes("private");
+  const isPl = locale === "pl";
   if (hasGroup && hasPrivate) {
-    return "Shared Group or Private Option";
+    return isPl ? "Wycieczka standardowa lub VIP" : "Standard or VIP Experience";
   }
   if (hasPrivate) {
-    return "Private Excursion";
+    return isPl ? "Wycieczka VIP" : "VIP Experience";
   }
-  return "Shared Small-Group Excursion";
+  return isPl ? "Wycieczka standardowa" : "Standard Experience";
+}
+
+function formatPickupZonesCount(count: number, locale: ActiveLocale): string {
+  if (locale === "pl") {
+    return `${count} ${pluralizePl(count, "strefa", "strefy", "stref")}`;
+  }
+  return `${count} zone${count > 1 ? "s" : ""}`;
 }
 
 export function QuickFacts({
@@ -83,114 +120,147 @@ export function QuickFacts({
   activeVariant,
   pickupLocations,
 }: QuickFactsProps) {
-  const languagesList = Array.from(
-    new Set([...activeVariant.languages, ...tour.languages]),
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const td = messages.tourDetail;
+
+  const languagesList = localizeGuideLanguages(
+    [...activeVariant.languages, ...tour.languages],
+    locale,
   ).join(", ");
 
   const pickupSummary =
     pickupLocations.length > 0
-      ? `Hotel pickup area in ${activeOption.cityName} (${pickupLocations.length} zone${pickupLocations.length > 1 ? "s" : ""})`
-      : `Hotel & central pickup in ${activeOption.cityName}`;
+      ? isPl
+        ? `Odbiór z hoteli w: ${activeOption.cityName} (${formatPickupZonesCount(pickupLocations.length, "pl")})`
+        : `Hotel pickup area in ${activeOption.cityName} (${formatPickupZonesCount(pickupLocations.length, "en")})`
+      : isPl
+        ? `Odbiór z hotelu lub centrum w: ${activeOption.cityName}`
+        : `Hotel & central pickup in ${activeOption.cityName}`;
 
   const transportLabel =
     activeVariant.vehicleLabel ??
     (tour.category === "mediterranean-coastal"
-      ? "Marine vessel + hotel transfer"
-      : "Air-conditioned tour vehicle");
+      ? isPl
+        ? "Łódź wycieczkowa + transfer z hotelu"
+        : "Marine vessel + hotel transfer"
+      : isPl
+        ? "Klimatyzowany pojazd wycieczkowy"
+        : "Air-conditioned tour vehicle");
 
-  const durationText = formatActiveDuration(tour, activeOption);
-  const mealsLabel = inferMealsLabel(tour);
-  const tourTypeLabel = inferTourTypeLabel(tour);
+  const durationText = formatActiveDuration(tour, activeOption, locale);
+  const mealsLabel = inferMealsLabel(tour, locale);
+  const tourTypeLabel = inferTourTypeLabel(tour, locale);
   const suitableLabel = tour.familyFriendly
-    ? "Families, couples & cultural travellers"
-    : "Adults & active outdoor travellers";
+    ? isPl
+      ? "Rodziny, pary i miłośnicy kultury"
+      : "Families, couples & cultural travellers"
+    : isPl
+      ? "Dorośli i osoby aktywne"
+      : "Adults & active outdoor travellers";
 
   const { availableSeasons, operatingMonths, isYearRound } =
     getEffectiveSeasonsAndMonths(tour, activeOption);
-  const monthsLabel = formatOperatingMonths(operatingMonths);
+  const monthsLabel = formatOperatingMonths(operatingMonths, locale);
   const availableSeasonsSummary = isYearRound
-    ? `Year-round${monthsLabel ? ` (${monthsLabel})` : ""}`
-    : `${formatSeasonList(availableSeasons)}${monthsLabel ? ` (${monthsLabel})` : ""}`;
+    ? isPl
+      ? `Cały rok${monthsLabel ? ` (${monthsLabel})` : ""}`
+      : `Year-round${monthsLabel ? ` (${monthsLabel})` : ""}`
+    : `${formatSeasonList(availableSeasons, { locale })}${monthsLabel ? ` (${monthsLabel})` : ""}`;
 
-  const recommendedSeasonsSummary = formatSeasonList(tour.recommendedSeasons);
-  const weatherMeta = getWeatherDependencyMeta(tour.weatherDependency.level);
-  const statusMeta = getConfirmationBadgeMeta(tour.confirmationStatus);
+  const recommendedSeasonsSummary = formatSeasonList(tour.recommendedSeasons, {
+    locale,
+  });
+  const weatherMeta = getWeatherDependencyMeta(
+    tour.weatherDependency.level,
+    locale,
+  );
+  const statusMeta = getConfirmationBadgeMeta(tour.confirmationStatus, locale);
 
   const isTwoDay =
     activeOption.schedule.durationDays >= 2 ||
     activeOption.schedule.overnightIncluded;
 
+  const returnDisplay = formatReturnTime(
+    activeOption.schedule.returnTime,
+    locale,
+  );
+
+  const departureTimeDisplay = activeOption.schedule.pickupWindowStart
+    ? isPl
+      ? `${activeOption.schedule.departureTime} (odbiór ${activeOption.schedule.pickupWindowStart}–${activeOption.schedule.pickupWindowEnd ?? activeOption.schedule.departureTime})`
+      : `${activeOption.schedule.departureTime} (Pickup ${activeOption.schedule.pickupWindowStart}–${activeOption.schedule.pickupWindowEnd ?? activeOption.schedule.departureTime})`
+    : activeOption.schedule.departureTime;
+
   const facts = [
     {
-      label: "Duration",
+      label: td.duration,
       value: durationText,
       Icon: Clock,
       mono: true,
     },
     {
-      label: "Departure City",
-      value: `From ${activeOption.cityName}`,
+      label: td.departureCity,
+      value: isPl ? `Z: ${activeOption.cityName}` : `From ${activeOption.cityName}`,
       Icon: MapPin,
       mono: false,
     },
     {
-      label: "Departure Time",
-      value: activeOption.schedule.pickupWindowStart
-        ? `${activeOption.schedule.departureTime} (Pickup ${activeOption.schedule.pickupWindowStart}–${activeOption.schedule.pickupWindowEnd ?? activeOption.schedule.departureTime})`
-        : activeOption.schedule.departureTime,
+      label: isPl ? "Godzina wyjazdu" : "Departure Time",
+      value: departureTimeDisplay,
       Icon: Sunrise,
       mono: true,
     },
     {
-      label: "Estimated Return",
-      value: activeOption.schedule.returnTime,
+      label: isPl ? "Szacowany powrót" : "Estimated Return",
+      value: returnDisplay,
       Icon: Sunset,
       mono: true,
     },
     {
-      label: "Available Seasons",
+      label: td.seasonAvailability,
       value: availableSeasonsSummary,
       Icon: CalendarRange,
       mono: false,
     },
     {
-      label: "Recommended Seasons",
+      label: isPl ? "Polecane pory roku" : "Recommended Seasons",
       value: recommendedSeasonsSummary,
       Icon: CalendarRange,
       mono: false,
     },
     {
-      label: "Weather Dependency",
+      label: td.weatherDependency,
       value: weatherMeta.shortLabel,
       Icon: CloudSun,
       mono: false,
     },
     {
-      label: "Hotel Pickup Area",
+      label: isPl ? "Strefa odbioru z hotelu" : "Hotel Pickup Area",
       value: pickupSummary,
       Icon: MapPin,
       mono: false,
     },
     {
-      label: "Format",
+      label: td.groupType,
       value: tourTypeLabel,
       Icon: Compass,
       mono: false,
     },
     {
-      label: "Transport",
+      label: isPl ? "Transport" : "Transport",
       value: transportLabel,
       Icon: Car,
       mono: false,
     },
     {
-      label: "Guide Languages",
+      label: td.languages,
       value: languagesList,
       Icon: Globe,
       mono: false,
     },
     {
-      label: "Meals",
+      label: isPl ? "Wyżywienie" : "Meals",
       value: mealsLabel,
       Icon: Utensils,
       mono: false,
@@ -198,15 +268,17 @@ export function QuickFacts({
     ...(isTwoDay
       ? [
           {
-            label: "Overnight Stay",
-            value: "1 night Sahara desert camp / oasis lodge (2-day route)",
+            label: isPl ? "Nocleg" : "Overnight Stay",
+            value: isPl
+              ? "1 nocleg w obozie na Saharze lub w oazie (trasa 2-dniowa)"
+              : "1 night Sahara desert camp / oasis lodge (2-day route)",
             Icon: BedDouble,
             mono: false,
           },
         ]
       : []),
     {
-      label: "Suitable Travellers",
+      label: isPl ? "Dla kogo" : "Suitable Travellers",
       value: suitableLabel,
       Icon: Users,
       mono: false,
@@ -215,17 +287,19 @@ export function QuickFacts({
 
   return (
     <section
-      aria-label="Tour details"
+      aria-label={isPl ? "Szczegóły wycieczki" : "Tour details"}
       data-testid="quick-facts"
       className="rounded-[4px] border border-sand bg-linen/70 p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand pb-3.5 sm:pb-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
-            Tour details · From {activeOption.cityName}
+            {isPl
+              ? `Szczegóły wycieczki · Z: ${activeOption.cityName}`
+              : `Tour details · From ${activeOption.cityName}`}
           </p>
           <h2 className="mt-0.5 font-serif text-xl font-medium text-charcoal">
-            Key Excursion Facts
+            {td.quickFactsTitle}
           </h2>
         </div>
 
@@ -262,7 +336,7 @@ export function QuickFacts({
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                  <span className="truncate">{fact.label}</span>
+                  <span className="break-words leading-snug">{fact.label}</span>
                 </dt>
                 <dd
                   className={

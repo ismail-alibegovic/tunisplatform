@@ -103,9 +103,9 @@
           {
             "id": "monastir-private",
             "tourType": "private",
-            "title": "Private Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "Flexible private saloon or minivan departing at your hotel with custom pacing at each monument.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
+            "description": "Flexible dedicated saloon or minivan departing at your hotel with custom pacing at each monument.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -209,9 +209,9 @@
           {
             "id": "mahdia-private",
             "tourType": "private",
-            "title": "Private Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "Private Mahdia pickup heading inland to El Jem first, then Kairouan and Monastir.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
+            "description": "VIP Mahdia pickup heading inland to El Jem first, then Kairouan and Monastir.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -314,9 +314,9 @@
           {
             "id": "sousse-private",
             "tourType": "private",
-            "title": "Private Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "Private door-to-door itinerary from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
+            "description": "VIP door-to-door itinerary from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -419,9 +419,9 @@
           {
             "id": "pek-private",
             "tourType": "private",
-            "title": "Private Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "Private vehicle departure from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
+            "description": "VIP vehicle departure from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -524,9 +524,9 @@
           {
             "id": "hammamet-private",
             "tourType": "private",
-            "title": "Private Vehicle & Driver-Guide (1–4 Guests)",
-            "description": "Private A1 motorway transfer from Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Driver-Guide (1–4 Guests)",
+            "description": "VIP A1 motorway transfer from Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -572,7 +572,7 @@
     ],
     "excluded": [
       "Drinks with lunch and café stops",
-      "Optional museum audio guide or private guide add-on on vehicle-only tier",
+      "Optional museum audio guide or VIP guide add-on on vehicle-only tier",
       "Gratuities for driver and guide"
     ],
     "goodToKnow": [
@@ -755,8 +755,8 @@
       },
       {
         "id": "private-licensed-guide",
-        "title": "Dedicated Licensed Heritage Guide (Private Tier)",
-        "description": "Full-day licensed archaeologist-trained guide accompanying private-vehicle bookings.",
+        "title": "Dedicated Licensed Heritage Guide (VIP Option)",
+        "description": "Full-day licensed archaeologist-trained guide accompanying VIP-vehicle bookings.",
         "pricingBasis": "per-booking",
         "price": 55,
         "currency": "EUR"
@@ -768,7 +768,7 @@
     "faqs": [
       {
         "question": "Does the tour go inside El Jem Amphitheatre and the Great Mosque?",
-        "answer": "Yes. Both monument entrances are included on group bookings, and private-vehicle guests can purchase site passes directly at the gate without queues."
+        "answer": "Yes. Both monument entrances are included on group bookings, and VIP-vehicle guests can purchase site passes directly at the gate without queues."
       },
       {
         "question": "How long is the drive from Monastir to Kairouan?",
@@ -911,9 +911,9 @@
           {
             "id": "monastir-ribat-private",
             "tourType": "private",
-            "title": "Private Historian Walk & Marina Tea",
-            "description": "Private 3.5-hour local guide with pine-nut mint tea overlooking Cap Marina.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Historian Walk & Marina Tea",
+            "description": "VIP 3.5-hour local guide with pine-nut mint tea overlooking Cap Marina.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -1018,9 +1018,9 @@
           {
             "id": "sousse-ribat-private",
             "tourType": "private",
-            "title": "Private Transfer & Historian Walk",
-            "description": "Private Sousse hotel pickup with dedicated guide.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Transfer & Historian Walk",
+            "description": "VIP Sousse hotel pickup with dedicated guide.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -1125,9 +1125,9 @@
           {
             "id": "pek-ribat-private",
             "tourType": "private",
-            "title": "Private Transfer & Historian Walk",
-            "description": "Private pickup from Port El Kantaoui Marina.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Transfer & Historian Walk",
+            "description": "VIP pickup from Port El Kantaoui Marina.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -1232,9 +1232,9 @@
           {
             "id": "mahdia-ribat-private",
             "tourType": "private",
-            "title": "Private Transfer & Historian Walk",
-            "description": "Private coastal transfer from Mahdia.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Transfer & Historian Walk",
+            "description": "VIP coastal transfer from Mahdia.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -1602,9 +1602,9 @@
           {
             "id": "mon-tri-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private air-conditioned car and driver-guide across all three coastal departure cities.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP air-conditioned car and driver-guide across all three coastal departure cities.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -1705,9 +1705,9 @@
           {
             "id": "sou-tri-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
+            "title": "VIP Vehicle (1–4 Guests)",
             "description": "Flexible Sousse departure.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -1808,9 +1808,9 @@
           {
             "id": "pek-tri-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private car from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP car from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -1911,9 +1911,9 @@
           {
             "id": "mah-tri-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private vehicle from Mahdia.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP vehicle from Mahdia.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -2014,9 +2014,9 @@
           {
             "id": "ham-tri-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private Hammamet pickup.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP Hammamet pickup.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -2066,7 +2066,7 @@
     ],
     "goodToKnow": [
       "Sousse Archaeological Museum closes on Mondays; on Mondays extra time is spent inside the Medina artisan quarters.",
-      "Private vehicle rate covers 1 to 4 passengers regardless of party size.",
+      "VIP vehicle rate covers 1 to 4 passengers regardless of party size.",
       "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
     ],
     "languages": [
@@ -2255,8 +2255,8 @@
     "sourceUrls": [],
     "faqs": [
       {
-        "question": "Is the private vehicle price per person or for the whole car?",
-        "answer": "The private variant is priced strictly per vehicle for 1 to 4 passengers."
+        "question": "Is the VIP vehicle price per person or for the whole car?",
+        "answer": "The VIP option is priced strictly per vehicle for 1 to 4 passengers."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -2393,9 +2393,9 @@
           {
             "id": "mon-tun-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Guide (1–4 Guests)",
-            "description": "Dedicated A/C vehicle and private guide departing Monastir.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Guide (1–4 Guests)",
+            "description": "Dedicated A/C vehicle and VIP guide departing Monastir.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -2501,9 +2501,9 @@
           {
             "id": "tun-tun-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Guide (1–4 Guests)",
+            "title": "VIP Vehicle & Guide (1–4 Guests)",
             "description": "Flexible city and cruise-port pickup.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -2608,9 +2608,9 @@
           {
             "id": "hammamet-private-vehicle",
             "tourType": "private",
-            "title": "Private Executive Vehicle & Licensed Guide (Up to 6)",
-            "description": "Private minivan departure from Hammamet and Yasmine resorts.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Executive Vehicle & Licensed Guide (Up to 6)",
+            "description": "VIP minivan departure from Hammamet and Yasmine resorts.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -2712,9 +2712,9 @@
           {
             "id": "sou-tun-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Guide (1–4 Guests)",
-            "description": "Private car departure from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Guide (1–4 Guests)",
+            "description": "VIP car departure from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -2815,9 +2815,9 @@
           {
             "id": "pek-tun-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Guide (1–4 Guests)",
-            "description": "Private car departure from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Guide (1–4 Guests)",
+            "description": "VIP car departure from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -2918,9 +2918,9 @@
           {
             "id": "mah-tun-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Guide (1–4 Guests)",
-            "description": "Private Mahdia pickup.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Guide (1–4 Guests)",
+            "description": "VIP Mahdia pickup.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -3299,9 +3299,9 @@
           {
             "id": "mon-ej-pvt",
             "tourType": "private",
-            "title": "Private Half-Day Minivan (1–4 Guests)",
-            "description": "Door-to-door private vehicle with bottled water and unhurried monument time.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Half-Day Minivan (1–4 Guests)",
+            "description": "Door-to-door VIP vehicle with bottled water and unhurried monument time.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -3402,9 +3402,9 @@
           {
             "id": "mah-ej-pvt",
             "tourType": "private",
-            "title": "Private Half-Day Minivan (1–4 Guests)",
-            "description": "Closest coastal private departure to El Jem.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Half-Day Minivan (1–4 Guests)",
+            "description": "Closest coastal VIP departure to El Jem.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -3505,9 +3505,9 @@
           {
             "id": "sou-ej-pvt",
             "tourType": "private",
-            "title": "Private Half-Day Minivan (1–4 Guests)",
-            "description": "Private car from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Half-Day Minivan (1–4 Guests)",
+            "description": "VIP car from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -3608,9 +3608,9 @@
           {
             "id": "pek-ej-pvt",
             "tourType": "private",
-            "title": "Private Half-Day Minivan (1–4 Guests)",
-            "description": "Private car from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Half-Day Minivan (1–4 Guests)",
+            "description": "VIP car from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -3711,9 +3711,9 @@
           {
             "id": "ham-ej-pvt",
             "tourType": "private",
-            "title": "Private Half-Day Minivan (1–4 Guests)",
-            "description": "Private vehicle transfer from Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Half-Day Minivan (1–4 Guests)",
+            "description": "VIP vehicle transfer from Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -3757,7 +3757,7 @@
     ],
     "excluded": [
       "Meals and café refreshments",
-      "Monument ticket (~12 TND) on private vehicle-only option",
+      "Monument ticket (~12 TND) on VIP vehicle-only option",
       "Gratuities"
     ],
     "goodToKnow": [
@@ -4050,9 +4050,9 @@
           {
             "id": "tun-dou-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Flexible private departure from Tunis with optional Bulla Regia add-on.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "Flexible VIP departure from Tunis with optional Bulla Regia add-on.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -4152,9 +4152,9 @@
           {
             "id": "ham-dou-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private car and driver-guide from Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP car and driver-guide from Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -4254,9 +4254,9 @@
           {
             "id": "sou-dou-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private minivan from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP minivan from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -4357,9 +4357,9 @@
           {
             "id": "mon-dou-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private vehicle departure from Monastir with flexible stops.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP vehicle departure from Monastir with flexible stops.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -4572,7 +4572,7 @@
       {
         "id": "testour-farmhouse-lunch",
         "title": "Farm-to-Table Teboursouk Olive Estate Lunch",
-        "description": "Three-course seasonal rural lunch on private-vehicle bookings.",
+        "description": "Three-course seasonal rural lunch on VIP-vehicle bookings.",
         "pricingBasis": "per-person",
         "price": 18,
         "currency": "EUR"
@@ -4718,9 +4718,9 @@
           {
             "id": "mah-med-pvt",
             "tourType": "private",
-            "title": "Private Local Historian Walk (1–4 Guests)",
-            "description": "Unhurried private tour including harbour mint tea.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Local Historian Walk (1–4 Guests)",
+            "description": "Unhurried VIP experience including harbour mint tea.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -4823,9 +4823,9 @@
           {
             "id": "mon-med-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Guide (1–4 Guests)",
-            "description": "Private car from Monastir.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Guide (1–4 Guests)",
+            "description": "VIP car from Monastir.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -4927,9 +4927,9 @@
           {
             "id": "sou-med-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Guide (1–4 Guests)",
-            "description": "Private vehicle from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Guide (1–4 Guests)",
+            "description": "VIP vehicle from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -5031,9 +5031,9 @@
           {
             "id": "pek-med-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Guide (1–4 Guests)",
-            "description": "Private car from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Guide (1–4 Guests)",
+            "description": "VIP car from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -5385,9 +5385,9 @@
           {
             "id": "ham-cb-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
+            "title": "VIP Vehicle (1–4 Guests)",
             "description": "Fixed per-vehicle rate covering the full Cap Bon peninsula loop.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -5489,9 +5489,9 @@
           {
             "id": "tun-cb-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private Cap Bon peninsula car from Tunis.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP Cap Bon peninsula car from Tunis.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -5592,9 +5592,9 @@
           {
             "id": "sou-cb-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private car from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP car from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -5695,9 +5695,9 @@
           {
             "id": "pek-cb-pvt",
             "tourType": "private",
-            "title": "Private Vehicle (1–4 Guests)",
-            "description": "Private car from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle (1–4 Guests)",
+            "description": "VIP car from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -5742,7 +5742,7 @@
     ],
     "excluded": [
       "Seafood lunch near Kelibia harbour",
-      "Monument passes (~9 TND) on vehicle-only private tier",
+      "Monument passes (~9 TND) on vehicle-only VIP tier",
       "Optional Cap Bon vineyard tasting"
     ],
     "goodToKnow": [
@@ -6056,9 +6056,9 @@
           {
             "id": "mon-sah-pvt",
             "tourType": "private",
-            "title": "Private 4x4 Land Cruiser Expedition (1–4 Guests)",
-            "description": "Private 4x4 with driver-guide, upgraded desert camp tent, and all meals.",
-            "vehicleLabel": "Private 4x4 Toyota Land Cruiser",
+            "title": "VIP 4x4 Land Cruiser Expedition (1–4 Guests)",
+            "description": "VIP 4x4 with driver-guide, upgraded desert camp tent, and all meals.",
+            "vehicleLabel": "VIP 4x4 Toyota Land Cruiser",
             "languages": [
               "English",
               "French",
@@ -6158,9 +6158,9 @@
           {
             "id": "mah-sah-pvt",
             "tourType": "private",
-            "title": "Private 4x4 Expedition (1–4 Guests)",
-            "description": "Private 4x4 departing Mahdia.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 4x4 Expedition (1–4 Guests)",
+            "description": "VIP 4x4 departing Mahdia.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -6260,9 +6260,9 @@
           {
             "id": "sou-sah-pvt",
             "tourType": "private",
-            "title": "Private 4x4 Expedition (1–4 Guests)",
-            "description": "Private 4x4 departing Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 4x4 Expedition (1–4 Guests)",
+            "description": "VIP 4x4 departing Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -6362,9 +6362,9 @@
           {
             "id": "pek-sah-pvt",
             "tourType": "private",
-            "title": "Private 4x4 Expedition (1–4 Guests)",
-            "description": "Private 4x4 departing Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 4x4 Expedition (1–4 Guests)",
+            "description": "VIP 4x4 departing Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -6464,9 +6464,9 @@
           {
             "id": "ham-sah-pvt",
             "tourType": "private",
-            "title": "Private 4x4 Expedition (1–4 Guests)",
-            "description": "Private 4x4 departing Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 4x4 Expedition (1–4 Guests)",
+            "description": "VIP 4x4 departing Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -6567,9 +6567,9 @@
           {
             "id": "tun-sah-pvt",
             "tourType": "private",
-            "title": "Private 4x4 Expedition (1–4 Guests)",
-            "description": "Private 4x4 departing Tunis.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 4x4 Expedition (1–4 Guests)",
+            "description": "VIP 4x4 departing Tunis.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -6970,9 +6970,9 @@
           {
             "id": "mon-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive Private 4x4 (1–4 Guests)",
-            "description": "Includes private 4x4, camel & sunset quad to Tisavar, camp night, and all meals.",
-            "vehicleLabel": "Private 4x4 Land Cruiser",
+            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
+            "description": "Includes VIP 4x4, camel & sunset quad to Tisavar, camp night, and all meals.",
+            "vehicleLabel": "VIP 4x4 Land Cruiser",
             "languages": [
               "English",
               "French",
@@ -7072,9 +7072,9 @@
           {
             "id": "mah-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive Private 4x4 (1–4 Guests)",
-            "description": "Private 4x4 from Mahdia.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
+            "description": "VIP 4x4 from Mahdia.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -7174,9 +7174,9 @@
           {
             "id": "sou-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive Private 4x4 (1–4 Guests)",
-            "description": "Private 4x4 from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
+            "description": "VIP 4x4 from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -7276,9 +7276,9 @@
           {
             "id": "pek-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive Private 4x4 (1–4 Guests)",
-            "description": "Private 4x4 from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
+            "description": "VIP 4x4 from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -7378,9 +7378,9 @@
           {
             "id": "ham-kgm-pvt",
             "tourType": "private",
-            "title": "2-Day All-Inclusive Private 4x4 (1–4 Guests)",
-            "description": "Private 4x4 from Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "2-Day All-Inclusive VIP 4x4 (1–4 Guests)",
+            "description": "VIP 4x4 from Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -7425,7 +7425,7 @@
       "Licensed multilingual desert guide"
     ],
     "excluded": [
-      "Optional quad or camel trek to Fort Tisavar on base group tier (included on private tier)",
+      "Optional quad or camel trek to Fort Tisavar on base group tier (included on VIP tier)",
       "Drinks and personal gratuities"
     ],
     "goodToKnow": [
@@ -7759,9 +7759,9 @@
           {
             "id": "mon-sw-pvt",
             "tourType": "private",
-            "title": "2-Day Private 4x4 Film & Oases Journey (1–4 Guests)",
+            "title": "2-Day VIP 4x4 Film & Oases Journey (1–4 Guests)",
             "description": "Dedicated 4x4 from Monastir with custom cinema photo stops.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -7860,9 +7860,9 @@
           {
             "id": "sou-sw-pvt",
             "tourType": "private",
-            "title": "2-Day Private 4x4 Film & Oases Journey (1–4 Guests)",
-            "description": "Private 4x4 departing Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "2-Day VIP 4x4 Film & Oases Journey (1–4 Guests)",
+            "description": "VIP 4x4 departing Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -7961,9 +7961,9 @@
           {
             "id": "ham-sw-pvt",
             "tourType": "private",
-            "title": "2-Day Private 4x4 Film & Oases Journey (1–4 Guests)",
-            "description": "Private 4x4 departing Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "2-Day VIP 4x4 Film & Oases Journey (1–4 Guests)",
+            "description": "VIP 4x4 departing Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -8063,9 +8063,9 @@
           {
             "id": "tun-sw-pvt",
             "tourType": "private",
-            "title": "2-Day Private 4x4 Film & Oases Journey (1–4 Guests)",
-            "description": "Private 4x4 departing Tunis.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "2-Day VIP 4x4 Film & Oases Journey (1–4 Guests)",
+            "description": "VIP 4x4 departing Tunis.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -8350,8 +8350,8 @@
   {
     "id": "tour-two-day-private-desert-camp-starlight",
     "slug": "two-day-private-desert-camp-starlight",
-    "title": "2-Day Private Desert Camp & Starlight Experience",
-    "subtitle": "Bespoke private 4x4 journey into the Sabria dunes with private astronomer camp setup, tailored meal pacing, and custom departure city logistics.",
+    "title": "2-Day VIP Desert Camp & Starlight Experience",
+    "subtitle": "Tailored VIP 4x4 journey into the Sabria dunes with private astronomer camp setup, tailored meal pacing, and custom departure city logistics.",
     "category": "sahara-desert",
     "secondaryCategories": [
       "adventure-outdoor"
@@ -8426,9 +8426,9 @@
           {
             "id": "mon-starlight-onreq",
             "tourType": "private",
-            "title": "Bespoke Private 4x4 & Luxury Camp (Custom Quote)",
-            "description": "Tailored private expedition with boutique en-suite desert tent, astronomer guide, and flexible Sahel pickup.",
-            "vehicleLabel": "Private 4x4 Land Cruiser Fleet",
+            "title": "VIP 4x4 & Desert Camp Experience (Price on Request)",
+            "description": "Tailored VIP expedition with boutique en-suite desert tent, astronomer guide, and flexible Sahel pickup.",
+            "vehicleLabel": "VIP 4x4 Land Cruiser",
             "languages": [
               "English",
               "French",
@@ -8510,9 +8510,9 @@
           {
             "id": "tun-starlight-onreq",
             "tourType": "private",
-            "title": "Bespoke Private 4x4 & Luxury Camp (Custom Quote)",
-            "description": "Private Tunis pickup with custom desert camp configuration.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 4x4 & Desert Camp Experience (Price on Request)",
+            "description": "VIP Tunis pickup with custom desert camp configuration.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -8593,9 +8593,9 @@
           {
             "id": "ham-starlight-onreq",
             "tourType": "private",
-            "title": "Bespoke Private 4x4 & Luxury Camp (Custom Quote)",
-            "description": "Private Hammamet pickup with tailored camp dinner.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 4x4 & Desert Camp Experience (Price on Request)",
+            "description": "VIP Hammamet pickup with tailored camp dinner.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -8676,9 +8676,9 @@
           {
             "id": "sou-starlight-onreq",
             "tourType": "private",
-            "title": "Bespoke Private 4x4 & Luxury Camp (Custom Quote)",
-            "description": "Private Sousse pickup with bespoke Sahara camp setup.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 4x4 & Desert Camp Experience (Price on Request)",
+            "description": "VIP Sousse pickup with bespoke Sahara camp setup.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -8708,16 +8708,16 @@
     "tourTypes": [
       "private"
     ],
-    "summary": "A private-only two-day desert camp journey featuring en-suite Saharan tents, sunset sand-dune dining, and guided desert stargazing — quoted transparently on request.",
-    "editorialDescription": "Created for couples, small families, and photography groups seeking quiet Saharan stillness away from large bus convoys. Depart at a civilised 07:00 in a private Toyota Land Cruiser, pausing in Matmata's troglodyte hills before crossing beyond Sabria to a small boutique dune camp.\n\nAs evening settles, enjoy freshly baked sand bread and grilled lamb or vegetarian tagine beneath lanterns, followed by naked-eye constellation viewing away from coastal light pollution. Because tent categories, astronomer availability, and private vehicle pairings vary by season and party size, pricing is issued as a tailored quote with zero hidden surcharges.",
+    "summary": "A VIP-only two-day desert camp journey featuring en-suite Saharan tents, sunset sand-dune dining, and guided desert stargazing — quoted transparently on request.",
+    "editorialDescription": "Created for couples, small families, and photography groups seeking quiet Saharan stillness away from large bus convoys. Depart at a civilised 07:00 in a private Toyota Land Cruiser, pausing in Matmata's troglodyte hills before crossing beyond Sabria to a small boutique dune camp.\n\nAs evening settles, enjoy freshly baked sand bread and grilled lamb or vegetarian tagine beneath lanterns, followed by naked-eye constellation viewing away from coastal light pollution. Because tent categories, astronomer availability, and VIP vehicle pairings vary by season and party size, pricing is issued as a tailored quote with zero hidden surcharges.",
     "highlights": [
-      "Private 4x4 Land Cruiser throughout with flexible rest and photo stops",
+      "VIP 4x4 Land Cruiser throughout with flexible rest and photo stops",
       "Boutique Saharan desert camp with private en-suite tent and lantern dinner",
       "Guided desert night-sky viewing far from town light pollution",
       "Return via Chott El Jerid sunrise and Kairouan artisan quarter"
     ],
     "included": [
-      "Private 4x4 vehicle, fuel, and experienced desert driver-guide",
+      "VIP 4x4 vehicle, fuel, and experienced desert driver-guide",
       "1 night en-suite boutique camp tent",
       "Private campfire dinner, sand-bread demonstration, and breakfast"
     ],
@@ -8898,7 +8898,7 @@
     "faqs": [
       {
         "question": "Why does this experience show 'Price on request'?",
-        "answer": "Boutique camp tent availability and private 4x4 fleet rates vary by season and group size, so we provide a confirmed custom quote within 24 hours."
+        "answer": "Boutique camp tent availability and VIP 4x4 fleet rates vary by season and group size, so we provide a confirmed custom quote within 24 hours."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -10199,7 +10199,7 @@
     "id": "tour-mediterranean-catamaran-sailing",
     "slug": "mediterranean-catamaran-sailing",
     "title": "Mediterranean Catamaran Sailing & Dolphin Watch",
-    "subtitle": "A crisp 2.5-hour sailing escape over open Sahel waters with trampoline deck lounging, swim pause, and private-charter option.",
+    "subtitle": "A crisp 2.5-hour sailing escape over open Sahel waters with trampoline deck lounging, swim pause, and VIP-charter option.",
     "category": "mediterranean-coastal",
     "secondaryCategories": [
       "adventure-outdoor"
@@ -10292,9 +10292,9 @@
           {
             "id": "pek-cat-pvt",
             "tourType": "private",
-            "title": "Private 2.5h Catamaran Charter (Up to 12 Guests)",
+            "title": "VIP 2.5h Catamaran Charter (Up to 12 Guests)",
             "description": "Exclusive catamaran charter with skipper and refreshments.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -10394,9 +10394,9 @@
           {
             "id": "sou-cat-pvt",
             "tourType": "private",
-            "title": "Private 2.5h Catamaran Charter (Up to 12 Guests)",
-            "description": "Includes private hotel transfer from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 2.5h Catamaran Charter (Up to 12 Guests)",
+            "description": "Includes VIP hotel transfer from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -10497,9 +10497,9 @@
           {
             "id": "mon-cat-pvt",
             "tourType": "private",
-            "title": "Private 2.5h Catamaran Charter (Up to 12 Guests)",
-            "description": "Private round-trip transfer from Monastir.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 2.5h Catamaran Charter (Up to 12 Guests)",
+            "description": "VIP round-trip transfer from Monastir.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -10599,9 +10599,9 @@
           {
             "id": "ham-cat-pvt",
             "tourType": "private",
-            "title": "Private 2.5h Catamaran Charter (Up to 12 Guests)",
-            "description": "Private catamaran charter from Yasmine Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP 2.5h Catamaran Charter (Up to 12 Guests)",
+            "description": "VIP catamaran charter from Yasmine Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -10790,7 +10790,7 @@
       {
         "id": "catamaran-sunset-tea",
         "title": "Sunset Mint Tea & Pastry Platter",
-        "description": "Upgrade afternoon or private charters with chilled hibiscus and mint-tea pastry tray.",
+        "description": "Upgrade afternoon or VIP charters with chilled hibiscus and mint-tea pastry tray.",
         "pricingBasis": "per-booking",
         "price": 25,
         "currency": "EUR"
@@ -10834,7 +10834,7 @@
   {
     "id": "tour-private-mediterranean-yacht-charter",
     "slug": "private-mediterranean-yacht-charter",
-    "title": "Private Mediterranean Yacht & Marina Charter (Kuriat Route)",
+    "title": "VIP Mediterranean Yacht & Marina Charter (Kuriat Route)",
     "subtitle": "100% privatized vessel charter from Monastir Cap Marina for up to 7 guests — fixed boat rate with shipwreck snorkeling and private beach lunch.",
     "category": "mediterranean-coastal",
     "secondaryCategories": [
@@ -10904,9 +10904,9 @@
           {
             "id": "mon-yacht-charter",
             "tourType": "private",
-            "title": "Private Skippered Boat Charter (1–7 Guests)",
-            "description": "Whole boat privatized exclusively for your party with skipper, snorkel gear, and private beach seafood lunch.",
-            "vehicleLabel": "Private 10m Speed Cruiser / Yacht",
+            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "description": "Whole boat privatized exclusively for your party with skipper, snorkel gear, and dedicated beach seafood lunch.",
+            "vehicleLabel": "VIP 10m Speed Cruiser / Yacht",
             "languages": [
               "English",
               "French",
@@ -10980,9 +10980,9 @@
           {
             "id": "sou-yacht-charter",
             "tourType": "private",
-            "title": "Private Skippered Boat Charter (1–7 Guests)",
-            "description": "Includes private round-trip minivan transfer from Sousse to Monastir Marina.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "description": "Includes VIP round-trip minivan transfer from Sousse to Monastir Marina.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -11055,9 +11055,9 @@
           {
             "id": "pek-yacht-charter",
             "tourType": "private",
-            "title": "Private Skippered Boat Charter (1–7 Guests)",
-            "description": "Includes private round-trip transfer from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "description": "Includes VIP round-trip transfer from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -11130,9 +11130,9 @@
           {
             "id": "mah-yacht-charter",
             "tourType": "private",
-            "title": "Private Skippered Boat Charter (1–7 Guests)",
-            "description": "Includes private transfer north from Mahdia to Monastir Cap Marina.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "description": "Includes VIP transfer north from Mahdia to Monastir Cap Marina.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -11205,9 +11205,9 @@
           {
             "id": "ham-yacht-charter",
             "tourType": "private",
-            "title": "Private Skippered Boat Charter (1–7 Guests)",
-            "description": "Includes private A1 highway transfer from Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Skippered Boat Charter (1–7 Guests)",
+            "description": "Includes VIP A1 highway transfer from Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -11245,8 +11245,8 @@
       "Introduction to loggerhead turtle sanctuary work at the Kuriat reserve"
     ],
     "included": [
-      "Private round-trip hotel transfer to Monastir Cap Marina",
-      "Private yacht charter, skipper, and fuel",
+      "VIP round-trip hotel transfer to Monastir Cap Marina",
+      "VIP yacht charter, skipper, and fuel",
       "Snorkeling masks & snorkels, beach parasol/table setup",
       "Illustrative grilled seafood lunch, soft drinks, and mineral water (confirmed by operator)"
     ],
@@ -11402,7 +11402,7 @@
         "currency": "EUR"
       }
     ],
-    "cancellationPolicy": "Private yacht charters depend on sea conditions; final cancellation and weather-reschedule terms are confirmed by the operator prior to booking.",
+    "cancellationPolicy": "VIP yacht charters depend on sea conditions; final cancellation and weather-reschedule terms are confirmed by the operator prior to booking.",
     "verificationStatus": "inferred-demo",
     "sourceUrls": [],
     "faqs": [
@@ -11530,9 +11530,9 @@
           {
             "id": "mah-fsh-pvt",
             "tourType": "private",
-            "title": "Private Fisherman Charter (Up to 6 Guests)",
+            "title": "VIP Fisherman Charter (Up to 6 Guests)",
             "description": "Exclusive traditional boat and crew from Mahdia port.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -11630,9 +11630,9 @@
           {
             "id": "mon-fsh-pvt",
             "tourType": "private",
-            "title": "Private Fisherman Charter (Up to 6 Guests)",
-            "description": "Private boat and hotel transfers.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Fisherman Charter (Up to 6 Guests)",
+            "description": "VIP boat and hotel transfers.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -11729,9 +11729,9 @@
           {
             "id": "sou-fsh-pvt",
             "tourType": "private",
-            "title": "Private Fisherman Charter (Up to 6 Guests)",
-            "description": "Private boat charter from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Fisherman Charter (Up to 6 Guests)",
+            "description": "VIP boat charter from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -11828,9 +11828,9 @@
           {
             "id": "pek-fsh-pvt",
             "tourType": "private",
-            "title": "Private Fisherman Charter (Up to 6 Guests)",
+            "title": "VIP Fisherman Charter (Up to 6 Guests)",
             "description": "Private fishing boat from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -13558,9 +13558,9 @@
           {
             "id": "mon-hrs-pvt",
             "tourType": "private",
-            "title": "Private Sunset Shoreline Canter (Experienced)",
+            "title": "VIP Sunset Shoreline Canter (Experienced)",
             "description": "Tailored private ride for confident riders along quiet beach flats.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -13665,9 +13665,9 @@
           {
             "id": "sou-hrs-pvt",
             "tourType": "private",
-            "title": "Private Sunset Shoreline Canter",
-            "description": "Private paced ride.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Sunset Shoreline Canter",
+            "description": "VIP paced ride.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -13772,9 +13772,9 @@
           {
             "id": "pek-hrs-pvt",
             "tourType": "private",
-            "title": "Private Sunset Shoreline Canter",
-            "description": "Private paced ride.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Sunset Shoreline Canter",
+            "description": "VIP paced ride.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -13879,9 +13879,9 @@
           {
             "id": "ham-hrs-pvt",
             "tourType": "private",
-            "title": "Private Sunset Shoreline Canter",
-            "description": "Private sunset beach ride in Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Sunset Shoreline Canter",
+            "description": "VIP sunset beach ride in Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -13913,7 +13913,7 @@
       "private"
     ],
     "summary": "Pair Tunisian Barb and Arabian horses with quiet pine tracks and uncrowded shoreline stretches — matched carefully to beginner or experienced riders.",
-    "editorialDescription": "Tunisia's native Barb horses are prized across North Africa for surefooted stamina and calm temperament. Departing from coastal stables near Skanes (or Hammamet South), riders are matched individually by height and experience before setting out along shaded Aleppo-pine trails toward quiet stretches of sandy coastline.\n\nFirst-time riders stay at a relaxed walk with an equestrian escort beside them, while experienced guests selecting the private variant can trot and canter along firmer waterside sand during quieter early-morning or golden-hour tides.",
+    "editorialDescription": "Tunisia's native Barb horses are prized across North Africa for surefooted stamina and calm temperament. Departing from coastal stables near Skanes (or Hammamet South), riders are matched individually by height and experience before setting out along shaded Aleppo-pine trails toward quiet stretches of sandy coastline.\n\nFirst-time riders stay at a relaxed walk with an equestrian escort beside them, while experienced guests selecting the VIP option can trot and canter along firmer waterside sand during quieter early-morning or golden-hour tides.",
     "highlights": [
       "Ride surefooted Tunisian Barb and Arabian horses",
       "Ability-matched pacing separating beginners from experienced canter groups",
@@ -14207,9 +14207,9 @@
           {
             "id": "mon-zag-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "Private car from Monastir with flexible ridge pace.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
+            "description": "VIP car from Monastir with flexible ridge pace.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -14310,9 +14310,9 @@
           {
             "id": "sou-zag-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "Private car from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
+            "description": "VIP car from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -14413,9 +14413,9 @@
           {
             "id": "pek-zag-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "Private car from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
+            "description": "VIP car from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -14516,9 +14516,9 @@
           {
             "id": "ham-zag-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "Private car from Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
+            "description": "VIP car from Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -14620,9 +14620,9 @@
           {
             "id": "tun-zag-pvt",
             "tourType": "private",
-            "title": "Private Vehicle & Mountain Escort (1–4 Guests)",
-            "description": "Private car from Tunis.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Vehicle & Mountain Escort (1–4 Guests)",
+            "description": "VIP car from Tunis.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -15531,9 +15531,9 @@
           {
             "id": "mon-fri-pvt",
             "tourType": "private",
-            "title": "Private Family Minivan Transfer (1–4 Guests)",
-            "description": "Door-to-door private minivan from Monastir (park tickets paid at gate ~30 TND adult / ~20 TND child).",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Family Minivan Transfer (1–4 Guests)",
+            "description": "Door-to-door VIP minivan from Monastir (park tickets paid at gate ~30 TND adult / ~20 TND child).",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -15634,9 +15634,9 @@
           {
             "id": "sou-fri-pvt",
             "tourType": "private",
-            "title": "Private Family Minivan Transfer (1–4 Guests)",
-            "description": "Private shuttle from Sousse.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Family Minivan Transfer (1–4 Guests)",
+            "description": "VIP shuttle from Sousse.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -15737,9 +15737,9 @@
           {
             "id": "pek-fri-pvt",
             "tourType": "private",
-            "title": "Private Family Minivan Transfer (1–4 Guests)",
-            "description": "Private shuttle from Port El Kantaoui.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Family Minivan Transfer (1–4 Guests)",
+            "description": "VIP shuttle from Port El Kantaoui.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -15840,9 +15840,9 @@
           {
             "id": "ham-fri-pvt",
             "tourType": "private",
-            "title": "Private Family Minivan Transfer (1–4 Guests)",
-            "description": "Private transfer from Hammamet.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Family Minivan Transfer (1–4 Guests)",
+            "description": "VIP transfer from Hammamet.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -15943,9 +15943,9 @@
           {
             "id": "mah-fri-pvt",
             "tourType": "private",
-            "title": "Private Family Minivan Transfer (1–4 Guests)",
-            "description": "Private transfer from Mahdia.",
-            "vehicleLabel": "Private A/C sedan or minivan",
+            "title": "VIP Family Minivan Transfer (1–4 Guests)",
+            "description": "VIP transfer from Mahdia.",
+            "vehicleLabel": "VIP dedicated A/C sedan or minivan",
             "languages": [
               "English",
               "French",
@@ -15991,7 +15991,7 @@
     "excluded": [
       "Optional giraffe/lemur feeding tokens",
       "Optional Zulu-style restaurant meal & show extra",
-      "Park entrance (~30 TND adult) on private transfer-only option"
+      "Park entrance (~30 TND adult) on VIP transfer-only option"
     ],
     "goodToKnow": [
       "Fully accessible wooden boardwalks accommodate strollers and wheelchairs.",
@@ -16765,9 +16765,9 @@
           {
             "id": "zagfarm-ham-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -16845,9 +16845,9 @@
           {
             "id": "zagfarm-tun-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -16924,9 +16924,9 @@
           {
             "id": "zagfarm-sou-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -17003,9 +17003,9 @@
           {
             "id": "zagfarm-pek-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -17083,9 +17083,9 @@
           {
             "id": "zagfarm-mon-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -17123,7 +17123,7 @@
       "Easy, family-friendly pace suited to autumn, winter, and spring travel"
     ],
     "included": [
-      "Proposed private return air-conditioned transport from your departure city (confirmed on inquiry)",
+      "Proposed VIP return air-conditioned transport from your departure city (confirmed on inquiry)",
       "Proposed rural farm visit and regional hospitality outline (final host and activities confirmed by operator)",
       "Proposed stop at Zaghouan Water Temple and old town (confirmed on inquiry)"
     ],
@@ -17393,9 +17393,9 @@
           {
             "id": "sahelfam-mon-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -17475,9 +17475,9 @@
           {
             "id": "sahelfam-sou-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -17557,9 +17557,9 @@
           {
             "id": "sahelfam-pek-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -17639,9 +17639,9 @@
           {
             "id": "sahelfam-mah-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -17721,9 +17721,9 @@
           {
             "id": "sahelfam-ham-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -18010,9 +18010,9 @@
           {
             "id": "hamkor-ham-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -18090,9 +18090,9 @@
           {
             "id": "hamkor-tun-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -18169,9 +18169,9 @@
           {
             "id": "hamkor-sou-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -18248,9 +18248,9 @@
           {
             "id": "hamkor-pek-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"
@@ -18328,9 +18328,9 @@
           {
             "id": "hamkor-mon-private-onreq",
             "tourType": "private",
-            "title": "Private Experience (Price on Request)",
-            "description": "Sample private itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
-            "vehicleLabel": "Air-conditioned private vehicle (confirmed on inquiry)",
+            "title": "VIP Experience (Price on Request)",
+            "description": "Sample VIP itinerary tailored to your party size and departure city; final tariff and inclusions are confirmed directly by the operator.",
+            "vehicleLabel": "VIP air-conditioned vehicle (confirmed on inquiry)",
             "languages": [
               "English",
               "French"

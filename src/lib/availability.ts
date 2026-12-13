@@ -1,3 +1,4 @@
+import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import {
   calculateTripSummaryTotal,
@@ -63,12 +64,36 @@ export function getSeasonForDate(isoDate: string): Season | null {
   return getSeasonForMonth(parsed.getMonth() + 1);
 }
 
-export function getSeasonLabel(season: Season | SeasonFilter): string {
-  return SEASON_LABELS[season];
+const PL_SEASON_LABELS: Record<SeasonFilter, string> = {
+  all: "Wszystkie sezony",
+  summer: "Lato (cze–sie)",
+  autumn: "Jesień (wrz–lis)",
+  winter: "Zima (gru–lut)",
+  spring: "Wiosna (mar–maj)",
+};
+
+const PL_SEASON_SHORT_LABELS: Record<SeasonFilter, string> = {
+  all: "Wszystkie sezony",
+  summer: "Lato",
+  autumn: "Jesień",
+  winter: "Zima",
+  spring: "Wiosna",
+};
+
+export function getSeasonLabel(
+  season: Season | SeasonFilter,
+  locale: ActiveLocale = "en",
+): string {
+  return locale === "pl" ? PL_SEASON_LABELS[season] : SEASON_LABELS[season];
 }
 
-export function getSeasonShortLabel(season: Season | SeasonFilter): string {
-  return SEASON_SHORT_LABELS[season];
+export function getSeasonShortLabel(
+  season: Season | SeasonFilter,
+  locale: ActiveLocale = "en",
+): string {
+  return locale === "pl"
+    ? PL_SEASON_SHORT_LABELS[season]
+    : SEASON_SHORT_LABELS[season];
 }
 
 export interface DateSeasonContradictionResult {
@@ -86,6 +111,7 @@ export interface DateSeasonContradictionResult {
 export function checkDateSeasonContradiction(
   date?: string,
   seasonFilter?: SeasonFilter,
+  locale: ActiveLocale = "en",
 ): DateSeasonContradictionResult {
   const selectedSeason: Season | null =
     seasonFilter && seasonFilter !== "all" ? seasonFilter : null;
@@ -100,11 +126,16 @@ export function checkDateSeasonContradiction(
     };
   }
 
+  const message =
+    locale === "pl"
+      ? `Wybrana data (${date}) przypada na porę roku: ${getSeasonShortLabel(dateSeason, "pl")}, natomiast filtr sezonu ustawiono na: ${getSeasonShortLabel(selectedSeason, "pl")}. Dostępność sprawdzana jest dokładnie dla wybranej daty bez jej zmiany.`
+      : `Your selected date (${date}) is in ${getSeasonShortLabel(dateSeason)}, while your season filter is set to ${getSeasonShortLabel(selectedSeason)}. Availability is checked for your exact date without changing it.`;
+
   return {
     hasContradiction: true,
     dateSeason,
     selectedSeason,
-    message: `Your selected date (${date}) is in ${getSeasonShortLabel(dateSeason)}, while your season filter is set to ${getSeasonShortLabel(selectedSeason)}. Availability is checked for your exact date without changing it.`,
+    message,
   };
 }
 

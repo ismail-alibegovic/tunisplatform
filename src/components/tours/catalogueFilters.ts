@@ -8,9 +8,12 @@ import {
   type TourType,
 } from "@/types/domain";
 
+export type CatalogueSeasonFilter = SeasonFilter | "off-season" | "year-round";
+
 export type DurationFilter =
   | "all"
   | "short"
+  | "short-half"
   | "half-day"
   | "full-day"
   | "two-day";
@@ -25,7 +28,7 @@ export type SortOption =
 export interface InitialCatalogueFilters {
   city: DepartureHubSlug | "all";
   date: string;
-  season: SeasonFilter;
+  season: CatalogueSeasonFilter;
   category: ExperienceCategorySlug | "all";
   duration: DurationFilter;
   q: string;
@@ -54,11 +57,12 @@ export function parseInitialCatalogueFilters(
     : "all";
 
   const rawSeason = first("season").toLowerCase();
-  const season: SeasonFilter = (SEASON_FILTERS as readonly string[]).includes(
-    rawSeason,
-  )
-    ? (rawSeason as SeasonFilter)
-    : "all";
+  const season: CatalogueSeasonFilter =
+    rawSeason === "off-season" || rawSeason === "year-round"
+      ? rawSeason
+      : (SEASON_FILTERS as readonly string[]).includes(rawSeason)
+        ? (rawSeason as SeasonFilter)
+        : "all";
 
   const rawCategory = first("category");
   const category = (EXPERIENCE_CATEGORY_SLUGS as readonly string[]).includes(
@@ -70,6 +74,7 @@ export function parseInitialCatalogueFilters(
   const rawDuration = first("duration");
   const duration: DurationFilter =
     rawDuration === "short" ||
+    rawDuration === "short-half" ||
     rawDuration === "half-day" ||
     rawDuration === "full-day" ||
     rawDuration === "two-day"

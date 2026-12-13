@@ -1,3 +1,5 @@
+import type { ActiveLocale } from "@/config/locales";
+
 export const SUPPORTED_CURRENCIES = ["EUR", "PLN", "TND"] as const;
 
 export type SupportedCurrency = (typeof SUPPORTED_CURRENCIES)[number];
@@ -55,12 +57,14 @@ export function formatPrice(
     convertFromBaseEur?: boolean;
     showDecimals?: boolean;
     onRequestLabel?: string;
+    locale?: ActiveLocale;
   } = {},
 ): string {
   const {
     convertFromBaseEur = false,
     showDecimals,
-    onRequestLabel = "On request",
+    locale = "en",
+    onRequestLabel = locale === "pl" ? "Cena na zapytanie" : "On request",
   } = options;
 
   if (amount === null || amount === undefined || Number.isNaN(amount)) {
@@ -72,8 +76,9 @@ export function formatPrice(
     : amount;
   const hasFraction = Math.abs(converted % 1) > 0.001;
   const useDecimals = showDecimals ?? hasFraction;
+  const intlLocale = locale === "pl" ? "pl-PL" : "en-IE";
 
-  return new Intl.NumberFormat("en-IE", {
+  return new Intl.NumberFormat(intlLocale, {
     style: "currency",
     currency,
     minimumFractionDigits: useDecimals ? 2 : 0,

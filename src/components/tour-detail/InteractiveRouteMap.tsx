@@ -4,15 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Compass, Maximize2, RotateCcw } from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { useLocale } from "@/context/LocaleContext";
+import { formatStopsCount } from "@/lib/i18n/formatting";
 import type { DepartureCity, TourCheckpoint } from "@/types/domain";
+
+function MapLoadingFallback() {
+  const { locale } = useLocale();
+  return (
+    <div className="flex h-[320px] sm:h-[420px] w-full items-center justify-center rounded-[3px] border border-sand bg-linen text-sm text-slate">
+      {locale === "pl"
+        ? "Ładowanie interaktywnej mapy trasy..."
+        : "Loading interactive route map..."}
+    </div>
+  );
+}
 
 const LeafletRouteCanvas = dynamic(() => import("./LeafletRouteCanvas"), {
   ssr: false,
-  loading: () => (
-    <div className="flex h-[320px] sm:h-[420px] w-full items-center justify-center rounded-[3px] border border-sand bg-linen text-sm text-slate">
-      Loading interactive route map...
-    </div>
-  ),
+  loading: () => <MapLoadingFallback />,
 });
 
 export interface InteractiveRouteMapProps {
@@ -34,6 +43,10 @@ export function InteractiveRouteMap({
   onSelectCheckpoint,
   onResetOverview,
 }: InteractiveRouteMapProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const td = messages.tourDetail;
+
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [localResetKey, setLocalResetKey] = useState(0);
   const [isNearViewport, setIsNearViewport] = useState(false);
@@ -77,17 +90,19 @@ export function InteractiveRouteMap({
   return (
     <section
       ref={sectionRef}
-      aria-label="Interactive route map"
+      aria-label={td.routeMapTitle}
       data-testid="interactive-route-map"
       className="rounded-[4px] border border-sand bg-ivory p-4 sm:p-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-3.5">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
-            Route Overview · From {departureCity.name}
+            {isPl
+              ? `Przebieg trasy · Z: ${departureCity.name}`
+              : `Route Overview · From ${departureCity.name}`}
           </p>
           <h2 className="mt-0.5 font-serif text-xl sm:text-2xl font-medium text-charcoal">
-            Interactive Route Map
+            {td.routeMapTitle}
           </h2>
         </div>
 
@@ -96,20 +111,20 @@ export function InteractiveRouteMap({
             type="button"
             onClick={handleResetView}
             data-testid="map-reset-view-btn"
-            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-[3px] border border-sand bg-linen px-3 py-2 sm:py-1.5 text-xs font-medium text-charcoal transition-colors hover:bg-linen-deep cursor-pointer"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-[3px] border border-sand bg-linen px-3 py-2 sm:py-1.5 text-xs font-medium text-charcoal transition-colors hover:bg-linen-deep cursor-pointer text-center"
           >
             <RotateCcw className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-            <span>Reset overview</span>
+            <span>{isPl ? "Resetuj widok" : "Reset overview"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsFullscreen(true)}
             data-testid="map-fullscreen-btn"
-            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-[3px] border border-mediterranean/35 bg-mediterranean/10 px-3 py-2 sm:py-1.5 text-xs font-semibold text-mediterranean transition-colors hover:bg-mediterranean hover:text-ivory cursor-pointer"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 rounded-[3px] border border-mediterranean/35 bg-mediterranean/10 px-3 py-2 sm:py-1.5 text-xs font-semibold text-mediterranean transition-colors hover:bg-mediterranean hover:text-ivory cursor-pointer text-center"
           >
             <Maximize2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-            <span>Fullscreen map</span>
+            <span>{isPl ? "Mapa na pełnym ekranie" : "Fullscreen map"}</span>
           </button>
         </div>
       </div>
@@ -125,8 +140,10 @@ export function InteractiveRouteMap({
           onSelectCheckpoint={onSelectCheckpoint}
         />
       ) : (
-        <div className="flex h-[320px] sm:h-[420px] w-full items-center justify-center rounded-[3px] border border-sand bg-linen text-sm text-slate">
-          Scroll to load interactive route map...
+        <div className="flex h-[320px] sm:h-[420px] w-full items-center justify-center rounded-[3px] border border-sand bg-linen text-sm text-slate px-4 text-center">
+          {isPl
+            ? "Przewiń, aby załadować interaktywną mapę..."
+            : "Scroll to load interactive route map..."}
         </div>
       )}
 
@@ -134,17 +151,25 @@ export function InteractiveRouteMap({
       <div className="mt-3.5 flex flex-col gap-2.5 border-t border-sand pt-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-charcoal/85">
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-mediterranean" />
-            <span>Departure city &amp; hotel pickup area</span>
+            <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-mediterranean" />
+            <span>
+              {isPl
+                ? "Miasto wyjazdu i strefa odbioru z hoteli"
+                : "Departure city & hotel pickup area"}
+            </span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-terracotta" />
-            <span>Activity &amp; route stops</span>
+            <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-terracotta" />
+            <span>
+              {isPl
+                ? "Przystanki i atrakcje na trasie"
+                : "Activity & route stops"}
+            </span>
           </span>
           {hasOvernight && (
             <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-charcoal" />
-              <span>Overnight camp</span>
+              <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-charcoal" />
+              <span>{isPl ? "Obóz noclegowy" : "Overnight camp"}</span>
             </span>
           )}
         </div>
@@ -154,7 +179,9 @@ export function InteractiveRouteMap({
             className="h-3.5 w-3.5 shrink-0 text-mediterranean"
             strokeWidth={1.75}
           />
-          <span>Schematic route overview</span>
+          <span>
+            {isPl ? "Schematyczna trasa orientacyjna" : "Schematic route overview"}
+          </span>
         </p>
       </div>
 
@@ -165,7 +192,8 @@ export function InteractiveRouteMap({
         >
           <span>
             <strong className="font-semibold">
-              Selected stop {String(activeCheckpoint.order).padStart(2, "0")}:
+              {isPl ? "Wybrany przystanek" : "Selected stop"}{" "}
+              {String(activeCheckpoint.order).padStart(2, "0")}:
             </strong>{" "}
             {activeCheckpoint.title} ({activeCheckpoint.locationName})
           </span>
@@ -179,10 +207,14 @@ export function InteractiveRouteMap({
       <BottomSheet
         isOpen={isFullscreen}
         onClose={() => setIsFullscreen(false)}
-        title={`${tourTitle} — Route Map`}
-        description={`Schematic route from ${departureCity.name}. Tap any checkpoint pin to sync with the itinerary.`}
+        title={isPl ? `${tourTitle} — Mapa trasy` : `${tourTitle} — Route Map`}
+        description={
+          isPl
+            ? `Schematyczna trasa orientacyjna z miasta ${departureCity.name}. Wybierz punkt na mapie, aby zsynchronizować go z harmonogramem.`
+            : `Schematic route from ${departureCity.name}. Tap any checkpoint pin to sync with the itinerary.`
+        }
         variant="fullscreen"
-        closeLabel="Close fullscreen map"
+        closeLabel={isPl ? "Zamknij mapę" : "Close fullscreen map"}
         dataTestId="map-fullscreen-sheet"
         contentClassName="flex flex-col p-3 sm:p-5 overflow-hidden"
         footer={
@@ -190,17 +222,21 @@ export function InteractiveRouteMap({
             {activeCheckpoint ? (
               <p className="font-medium text-charcoal">
                 <strong className="font-semibold">
-                  Stop {String(activeCheckpoint.order).padStart(2, "0")}:
+                  {isPl ? "Przystanek" : "Stop"}{" "}
+                  {String(activeCheckpoint.order).padStart(2, "0")}:
                 </strong>{" "}
                 {activeCheckpoint.title} ({activeCheckpoint.locationName})
               </p>
             ) : (
               <p className="text-slate">
-                Schematic route overview.
+                {isPl
+                  ? "Schematyczna trasa orientacyjna."
+                  : "Schematic route overview."}
               </p>
             )}
             <span className="font-mono text-[11px] text-slate shrink-0">
-              {checkpoints.length} stops · From {departureCity.name}
+              {formatStopsCount(checkpoints.length, locale)} ·{" "}
+              {isPl ? `Z: ${departureCity.name}` : `From ${departureCity.name}`}
             </span>
           </div>
         }

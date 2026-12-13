@@ -11,7 +11,10 @@ import {
   Moon,
   Navigation,
 } from "lucide-react";
-import { cn, formatMinutes } from "@/lib/utils";
+import type { ActiveLocale } from "@/config/locales";
+import { useLocale } from "@/context/LocaleContext";
+import { formatMinutesLocalized } from "@/lib/i18n/formatting";
+import { cn } from "@/lib/utils";
 import type { CheckpointType, TourCheckpoint } from "@/types/domain";
 
 export interface CheckpointThumbnail {
@@ -37,39 +40,39 @@ export interface ItineraryTimelineProps {
 const CHECKPOINT_TYPE_META: Record<
   CheckpointType,
   {
-    label: string;
+    labels: Record<ActiveLocale, string>;
     badgeClass: string;
     nodeClass: string;
     Icon: typeof MapPin;
   }
 > = {
   departure: {
-    label: "Departure",
+    labels: { en: "Departure", pl: "Wyjazd" },
     badgeClass:
       "border-mediterranean/30 bg-mediterranean/10 text-mediterranean",
     nodeClass: "border-mediterranean bg-mediterranean text-ivory",
     Icon: Navigation,
   },
   transit: {
-    label: "Scenic Transit",
+    labels: { en: "Scenic Transit", pl: "Przejazd trasą" },
     badgeClass: "border-sand bg-linen text-slate",
     nodeClass: "border-sand bg-linen text-charcoal",
     Icon: Navigation,
   },
   attraction: {
-    label: "Attraction Stop",
+    labels: { en: "Attraction Stop", pl: "Przystanek" },
     badgeClass: "border-terracotta/30 bg-terracotta/12 text-terracotta-hover",
     nodeClass: "border-terracotta bg-terracotta text-ivory",
     Icon: MapPin,
   },
   overnight: {
-    label: "Overnight Camp",
+    labels: { en: "Overnight Camp", pl: "Nocleg na pustyni" },
     badgeClass: "border-charcoal bg-charcoal text-ivory",
     nodeClass: "border-charcoal bg-charcoal text-ivory",
     Icon: Moon,
   },
   return: {
-    label: "Return",
+    labels: { en: "Return", pl: "Powrót" },
     badgeClass:
       "border-mediterranean/30 bg-mediterranean/10 text-mediterranean",
     nodeClass: "border-mediterranean bg-ivory text-mediterranean",
@@ -97,6 +100,10 @@ export function ItineraryTimeline({
   onFocusOnMap,
   checkpointImagesById,
 }: ItineraryTimelineProps) {
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const td = messages.tourDetail;
+
   const sortedCheckpoints = [...checkpoints].sort((a, b) => a.order - b.order);
   const isMultiDay =
     durationDays >= 2 || sortedCheckpoints.some((cp) => cp.day >= 2);
@@ -122,27 +129,32 @@ export function ItineraryTimeline({
 
   return (
     <section
-      aria-label="Interactive itinerary timeline"
+      aria-label={
+        isPl ? "Interaktywny harmonogram trasy" : "Interactive itinerary timeline"
+      }
       data-testid="itinerary-timeline"
       className="space-y-4 sm:space-y-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-sand pb-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate">
-            Route Checkpoints
+            {isPl ? "Przystanki na trasie" : "Route Checkpoints"}
           </p>
           <h2 className="mt-0.5 font-serif text-2xl font-medium text-charcoal">
-            Itinerary &amp; Checkpoints
+            {td.itineraryTitle}
           </h2>
           <p className="mt-1 text-xs text-slate leading-relaxed">
-            Times shown are illustrative estimates and may shift slightly with
-            hotel pickup sequence and seasonal traffic.
+            {isPl
+              ? "Podane godziny są orientacyjne i mogą nieznacznie ulec zmianie w zależności od kolejności odbioru z hoteli oraz natężenia ruchu."
+              : "Times shown are illustrative estimates and may shift slightly with hotel pickup sequence and seasonal traffic."}
           </p>
         </div>
 
         {!isMultiDay && (
           <span className="inline-flex items-center rounded-[2px] border border-sand bg-linen px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-charcoal self-start sm:self-auto">
-            Day 1 · Single-Day Route
+            {isPl
+              ? "Dzień 1 · Wycieczka jednodniowa"
+              : "Day 1 · Single-Day Route"}
           </span>
         )}
       </div>
@@ -152,13 +164,13 @@ export function ItineraryTimeline({
         <div className="sticky top-[60px] z-20 -mx-4 px-4 py-2 bg-ivory/95 backdrop-blur-xs border-b border-sand/70 sm:static sm:mx-0 sm:p-0 sm:bg-transparent sm:border-b-0">
           <div
             role="tablist"
-            aria-label="Itinerary days"
+            aria-label={isPl ? "Dni wycieczki" : "Itinerary days"}
             className="grid grid-cols-3 sm:inline-flex rounded-[3px] border border-sand bg-linen p-1"
           >
             {[
-              { key: 1 as const, label: "Day 1" },
-              { key: 2 as const, label: "Day 2" },
-              { key: "all" as const, label: "All Days" },
+              { key: 1 as const, label: isPl ? "Dzień 1" : "Day 1" },
+              { key: 2 as const, label: isPl ? "Dzień 2" : "Day 2" },
+              { key: "all" as const, label: isPl ? "Wszystkie dni" : "All Days" },
             ].map((tab) => {
               const selected = activeDay === tab.key;
               return (
@@ -187,6 +199,7 @@ export function ItineraryTimeline({
       <ol className="relative space-y-4 before:absolute before:left-[15px] sm:before:left-[17px] before:top-4 before:bottom-4 before:w-px before:bg-sand">
         {visibleCheckpoints.map((cp) => {
           const meta = CHECKPOINT_TYPE_META[cp.type];
+          const typeLabel = meta.labels[locale];
           const TypeIcon = meta.Icon;
           const isActive = activeCheckpointId === cp.id;
           const isExpanded = expandedIds.includes(cp.id);
@@ -199,8 +212,12 @@ export function ItineraryTimeline({
           const additionalNotes =
             cp.expandableNotes ??
             (cp.type === "attraction"
-              ? `Coordinated stop at ${cp.locationName}. Illustrative timing (${cp.illustrativeTime}) for approximately ${formatMinutes(cp.durationMinutes)}.`
-              : `Scheduled ${meta.label.toLowerCase()} segment along the ${cp.locationName} route.`);
+              ? isPl
+                ? `Zaplanowany przystanek: ${cp.locationName}. Orientacyjna godzina (${cp.illustrativeTime}), czas trwania ok. ${formatMinutesLocalized(cp.durationMinutes, "pl")}.`
+                : `Coordinated stop at ${cp.locationName}. Illustrative timing (${cp.illustrativeTime}) for approximately ${formatMinutesLocalized(cp.durationMinutes, "en")}.`
+              : isPl
+                ? `Odcinek trasy (${typeLabel.toLowerCase()}) w rejonie: ${cp.locationName}.`
+                : `Scheduled ${typeLabel.toLowerCase()} segment along the ${cp.locationName} route.`);
 
           return (
             <li
@@ -216,7 +233,11 @@ export function ItineraryTimeline({
               <button
                 type="button"
                 onClick={() => onSelectCheckpoint(cp.id)}
-                aria-label={`Select checkpoint ${cp.order}: ${cp.title}`}
+                aria-label={
+                  isPl
+                    ? `Wybierz przystanek ${cp.order}: ${cp.title}`
+                    : `Select checkpoint ${cp.order}: ${cp.title}`
+                }
                 className="absolute -left-1.5 sm:-left-1 top-2.5 sm:top-3 z-10 flex h-11 w-11 items-center justify-center cursor-pointer"
               >
                 <span
@@ -267,12 +288,12 @@ export function ItineraryTimeline({
                           )}
                         >
                           <TypeIcon className="h-3 w-3" strokeWidth={1.75} />
-                          <span>{meta.label}</span>
+                          <span>{typeLabel}</span>
                         </span>
 
                         {isMultiDay && (
                           <span className="rounded-[2px] border border-sand bg-ivory px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-slate">
-                            Day {cp.day}
+                            {isPl ? `Dzień ${cp.day}` : `Day ${cp.day}`}
                           </span>
                         )}
 
@@ -283,7 +304,7 @@ export function ItineraryTimeline({
                           />
                           <span>
                             {cp.illustrativeTime} ·{" "}
-                            {formatMinutes(cp.durationMinutes)}
+                            {formatMinutesLocalized(cp.durationMinutes, locale)}
                           </span>
                         </span>
                       </div>
@@ -312,14 +333,20 @@ export function ItineraryTimeline({
                             onClick={() => onToggleExpanded(cp.id)}
                             aria-expanded={isExpanded}
                             data-testid={`checkpoint-notes-toggle-${cp.id}`}
-                            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 sm:py-1 text-xs font-medium text-charcoal transition-colors hover:bg-linen cursor-pointer"
+                            className="inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-[3px] border border-sand bg-ivory px-2.5 py-2 sm:py-1 text-xs font-medium text-charcoal transition-colors hover:bg-linen cursor-pointer text-center"
                           >
                             <span>
-                              {isExpanded ? "Hide notes" : "Visit notes"}
+                              {isExpanded
+                                ? isPl
+                                  ? "Ukryj szczegóły"
+                                  : "Hide notes"
+                                : isPl
+                                  ? "Szczegóły przystanku"
+                                  : "Visit notes"}
                             </span>
                             <ChevronDown
                               className={cn(
-                                "h-3.5 w-3.5 transition-transform",
+                                "h-3.5 w-3.5 shrink-0 transition-transform",
                                 isExpanded && "rotate-180",
                               )}
                               strokeWidth={1.75}
@@ -331,7 +358,7 @@ export function ItineraryTimeline({
                             onClick={() => onFocusOnMap(cp.id)}
                             data-testid={`focus-map-${cp.id}`}
                             className={cn(
-                              "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-[3px] border px-2.5 py-2 sm:py-1 text-xs font-semibold transition-colors cursor-pointer",
+                              "inline-flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1 rounded-[3px] border px-2.5 py-2 sm:py-1 text-xs font-semibold transition-colors cursor-pointer text-center",
                               isActive
                                 ? "border-terracotta bg-terracotta text-ivory"
                                 : "border-mediterranean/35 bg-mediterranean/10 text-mediterranean hover:bg-mediterranean hover:text-ivory",
@@ -341,7 +368,9 @@ export function ItineraryTimeline({
                               className="h-3.5 w-3.5 shrink-0"
                               strokeWidth={1.75}
                             />
-                            <span>Focus on map</span>
+                            <span>
+                              {isPl ? "Pokaż na mapie" : "Focus on map"}
+                            </span>
                           </button>
                         </div>
                       </div>

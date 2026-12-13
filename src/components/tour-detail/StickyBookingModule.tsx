@@ -1,46 +1,60 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore, type FocusEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type FocusEvent,
+  type FormEvent,
+} from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
+  Car,
   Check,
   Clock,
   MapPin,
   Minus,
   Plus,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import {
   formatActiveDuration,
+  formatReturnTime,
   getCancellationSummary,
 } from "@/components/tour-detail/tourDetailFormat";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
+import { Modal } from "@/components/ui/Modal";
 import { SaveButton } from "@/components/ui/SaveButton";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
-  AVAILABILITY_STATUS_MESSAGES,
   getNextAvailableDates,
   isDateAvailableForTour,
   type AvailabilityStatus,
 } from "@/lib/availability";
 import { formatPrice } from "@/lib/currency";
 import {
-  calculateBookingPrice,
-  getStartingPriceForTour,
-} from "@/lib/pricing";
+  formatAdultsCount,
+  formatChildrenCount,
+  formatDateLocalized,
+  localizeAvailabilityResult,
+  pluralizePl,
+} from "@/lib/i18n/formatting";
+import { calculateBookingPrice } from "@/lib/pricing";
+import { quoteService } from "@/lib/services/quoteService";
 import {
-  cn,
-  formatDisplayDate,
-  parseIsoDate,
-  toIsoDateString,
-} from "@/lib/utils";
+  getExperienceTierLabel,
+  getPricingBasisLabel,
+} from "@/lib/terminology";
+import { cn, parseIsoDate, toIsoDateString } from "@/lib/utils";
 import type {
   CheckoutDraft,
   DepartureHubSlug,
   PickupLocation,
-  PricingBasis,
   Tour,
   TourDepartureOption,
   TourVariant,
@@ -51,14 +65,8 @@ export interface StickyBookingModuleProps {
   activeCitySlug: DepartureHubSlug;
   onChangeCitySlug: (citySlug: DepartureHubSlug) => void;
   pickupLocationsByCity: Record<string, PickupLocation[]>;
+  onVariantChange?: (variant: TourVariant) => void;
 }
-
-const PRICING_BASIS_LABEL: Record<PricingBasis, string> = {
-  "per-person": "per person",
-  "per-vehicle": "per vehicle",
-  "per-group": "per group",
-  "on-request": "Price on request",
-};
 
 function subscribeDesktopQuery(listener: () => void): () => void {
   if (typeof window === "undefined") return () => {};
@@ -119,8 +127,13 @@ export function StickyBookingModule({
   activeCitySlug,
   onChangeCitySlug,
   pickupLocationsByCity,
+  onVariantChange,
 }: StickyBookingModuleProps) {
   const router = useRouter();
+  const { locale, messages } = useLocale();
+  const isPl = locale === "pl";
+  const bp = messages.tourDetail.bookingPanel;
+
   const { setCheckoutDraft } = useTravelPreferences();
   const isDesktop = useSyncExternalStore(
     subscribeDesktopQuery,
@@ -147,6 +160,8 @@ export function StickyBookingModule({
   const [selectedVariantType, setSelectedVariantType] = useState<
     TourVariant["tourType"]
   >(() => activeOption.variants[0]?.tourType ?? "group");
+  const [isVipEnquiryMode, setIsVipEnquiryMode] = useState(false);
+
   const [customDate, setCustomDate] = useState<string | null>(null);
   const [customTimeSlot, setCustomTimeSlot] = useState<string | null>(null);
   const [adults, setAdults] = useState<number>(() =>
@@ -158,6 +173,24 @@ export function StickyBookingModule({
   const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>([]);
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
 
+  // Dedicated VIP Experience Request modal state (when a tour/city has no fixed VIP variant)
+  const [isVipModalOpen, setIsVipModalOpen] = useState(false);
+  const [vipFirstName, setVipFirstName] = useState("");
+  const [vipLastName, setVipLastName] = useState("");
+  const [vipEmail, setVipEmail] = useState("");
+  const [vipPhone, setVipPhone] = useState("");
+  const [vipHotel, setVipHotel] = useState("");
+  const [vipNotes, setVipNotes] = useState("");
+  const [vipFormError, setVipFormError] = useState<string | null>(null);
+  const [vipReceiptRef, setVipReceiptRef] = useState<string | null>(null);
+
+  const hasNativeVipVariant = useMemo(
+    () => activeOption.variants.some((v) => v.tourType === "private"),
+    [activeOption.variants],
+  );
+
+  const effectiveVipEnquiryMode = isVipEnquiryMode && !hasNativeVipVariant;
+
   const activeVariant: TourVariant = useMemo(
     () =>
       activeOption.variants.find((v) => v.id === selectedVariantId) ??
@@ -165,6 +198,10 @@ export function StickyBookingModule({
       activeOption.variants[0],
     [activeOption.variants, selectedVariantId, selectedVariantType],
   );
+
+  useEffect(() => {
+    onVariantChange?.(activeVariant);
+  }, [activeVariant, onVariantChange]);
 
   const selectedDate = useMemo(
     () => customDate ?? getDefaultDateForOption(tour, activeOption),
@@ -197,16 +234,15 @@ export function StickyBookingModule({
     [activeOption],
   );
 
-  const dateValidation = useMemo(
-    () =>
-      isDateAvailableForTour(
-        tour,
-        selectedDate,
-        activeOption.citySlug,
-        referenceDate,
-      ),
-    [tour, selectedDate, activeOption.citySlug, referenceDate],
-  );
+  const dateValidation = useMemo(() => {
+    const raw = isDateAvailableForTour(
+      tour,
+      selectedDate,
+      activeOption.citySlug,
+      referenceDate,
+    );
+    return localizeAvailabilityResult(raw, locale, selectedDate);
+  }, [tour, selectedDate, activeOption.citySlug, referenceDate, locale]);
 
   const suggestedDates = useMemo(
     () =>
@@ -231,33 +267,46 @@ export function StickyBookingModule({
         childAges,
         selectedExtras,
         paymentMode: "deposit",
+        locale,
       }),
-    [activeVariant.priceRule, adults, children, childAges, selectedExtras],
+    [activeVariant.priceRule, adults, children, childAges, selectedExtras, locale],
   );
 
-  const startingPrice = useMemo(
-    () => getStartingPriceForTour(tour, activeOption.citySlug),
-    [tour, activeOption.citySlug],
-  );
-
-  const minParticipants = activeVariant.priceRule.minParticipants;
-  const maxParticipants = activeVariant.priceRule.maxParticipants;
+  const minParticipants = effectiveVipEnquiryMode
+    ? 1
+    : activeVariant.priceRule.minParticipants;
+  const maxParticipants = effectiveVipEnquiryMode
+    ? 12
+    : activeVariant.priceRule.maxParticipants;
   const totalGuests = adults + children;
 
-  const canSubmitBooking =
-    dateValidation.available &&
-    !priceResult.capacityExceeded &&
-    !priceResult.belowMinimumParticipants;
+  const effectiveIsOnRequest =
+    effectiveVipEnquiryMode || priceResult.isOnRequest;
+
+  const canSubmitBooking = effectiveVipEnquiryMode
+    ? dateValidation.available && totalGuests >= 1 && totalGuests <= 12
+    : dateValidation.available &&
+      !priceResult.capacityExceeded &&
+      !priceResult.belowMinimumParticipants;
 
   const effectiveAvailabilityStatus: AvailabilityStatus =
     !dateValidation.available
       ? dateValidation.status
-      : priceResult.isOnRequest
+      : effectiveIsOnRequest
         ? "on-request"
         : dateValidation.status;
 
+  const availabilityStatusMap: Record<AvailabilityStatus, string> = {
+    available: messages.availability.available,
+    "out-of-season": messages.availability.outOfSeason,
+    "no-scheduled-departure": messages.availability.dayNotOperated,
+    "on-request": messages.availability.onRequest,
+    "to-be-confirmed": messages.availability.toBeConfirmed,
+    "sold-out": messages.availability.soldOut,
+  };
+
   const effectiveAvailabilityLabel =
-    AVAILABILITY_STATUS_MESSAGES[effectiveAvailabilityStatus];
+    availabilityStatusMap[effectiveAvailabilityStatus];
 
   const availabilityDetail = useMemo(() => {
     const raw = dateValidation.reason?.trim();
@@ -277,27 +326,65 @@ export function StickyBookingModule({
   }, [dateValidation.reason, effectiveAvailabilityLabel]);
 
   const activeDurationLabel = useMemo(
-    () => formatActiveDuration(tour, activeOption),
-    [tour, activeOption],
+    () => formatActiveDuration(tour, activeOption, locale),
+    [tour, activeOption, locale],
+  );
+
+  const returnTimeDisplay = useMemo(
+    () => formatReturnTime(activeOption.schedule.returnTime, locale),
+    [activeOption.schedule.returnTime, locale],
   );
 
   const cancellationSummary = useMemo(
-    () => getCancellationSummary(tour),
-    [tour],
+    () => getCancellationSummary(tour, locale),
+    [tour, locale],
   );
 
+  // Header unit price strictly reflects the currently selected Standard or VIP tier
+  const activeUnitAmount = useMemo(() => {
+    if (effectiveVipEnquiryMode || activeVariant.priceRule.basis === "on-request") {
+      return null;
+    }
+    const amt =
+      activeVariant.priceRule.basis === "per-person"
+        ? activeVariant.priceRule.adultPrice
+        : activeVariant.priceRule.flatPrice;
+    return amt !== null && amt > 0 ? amt : null;
+  }, [effectiveVipEnquiryMode, activeVariant]);
+
   const isHeaderOnRequest =
-    priceResult.isOnRequest ||
-    startingPrice.isOnRequest ||
-    startingPrice.amount === null ||
-    startingPrice.amount <= 0;
+    effectiveIsOnRequest || activeUnitAmount === null || activeUnitAmount <= 0;
+
+  const effectiveBasis = effectiveVipEnquiryMode
+    ? ("on-request" as const)
+    : priceResult.basis;
 
   const isFlatRateBasis =
-    priceResult.basis === "per-vehicle" || priceResult.basis === "per-group";
+    !effectiveVipEnquiryMode &&
+    (priceResult.basis === "per-vehicle" || priceResult.basis === "per-group");
 
-  const availabilityHint = effectiveAvailabilityLabel;
+  const activeExperienceTierLabel = effectiveVipEnquiryMode
+    ? messages.terminology.vipExperience
+    : getExperienceTierLabel(activeVariant.tourType, locale);
+
+  const isVipSelected =
+    effectiveVipEnquiryMode || activeVariant.tourType === "private";
+
+  const activeTransportNote = effectiveVipEnquiryMode
+    ? isPl
+      ? "Dedykowany pojazd i elastyczne godziny odbioru ustalane indywidualnie na zapytanie."
+      : "Dedicated vehicle and tailored pickup timing confirmed by our operator on request."
+    : activeVariant.vehicleLabel ??
+      (tour.category === "mediterranean-coastal"
+        ? isPl
+          ? "Łódź wycieczkowa + transfer z hotelu"
+          : "Marine vessel + hotel transfer"
+        : isPl
+          ? "Klimatyzowany pojazd wycieczkowy"
+          : "Air-conditioned tour vehicle");
 
   const handleSelectVariant = (variant: TourVariant) => {
+    setIsVipEnquiryMode(false);
     setSelectedVariantId(variant.id);
     setSelectedVariantType(variant.tourType);
     const nextMin = variant.priceRule.minParticipants;
@@ -313,6 +400,16 @@ export function StickyBookingModule({
       );
     } else if (nextTotal < nextMin) {
       setAdults(nextMin - children);
+    }
+  };
+
+  const handleSelectVipEnquiry = () => {
+    setIsVipEnquiryMode(true);
+    setSelectedVariantType("private");
+    if (adults + children > 12) {
+      setAdults(2);
+      setChildren(0);
+      setChildAges([]);
     }
   };
 
@@ -359,6 +456,14 @@ export function StickyBookingModule({
   const handleProceedToCheckout = () => {
     if (!canSubmitBooking) return;
 
+    if (effectiveVipEnquiryMode) {
+      setVipFormError(null);
+      setVipReceiptRef(null);
+      setIsMobileSheetOpen(false);
+      setIsVipModalOpen(true);
+      return;
+    }
+
     const draft: CheckoutDraft = {
       tourSlug: tour.slug,
       departureCitySlug: activeOption.citySlug,
@@ -373,12 +478,78 @@ export function StickyBookingModule({
       pickupHotel: "",
       paymentMode: priceResult.isOnRequest ? "pay-later" : "deposit",
       specialRequests: "",
+      locale,
+      experienceTierLabel: getExperienceTierLabel(activeVariant.tourType, locale),
       updatedAt: new Date().toISOString(),
     };
 
     setCheckoutDraft(draft);
     setIsMobileSheetOpen(false);
-    router.push("/checkout");
+    router.push(`/${locale}/checkout`);
+  };
+
+  const handleVipEnquirySubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setVipFormError(null);
+
+    if (!vipFirstName.trim() || !vipLastName.trim()) {
+      setVipFormError(
+        isPl
+          ? "Podaj imię i nazwisko osoby kontaktowej."
+          : "Please enter your first and last name.",
+      );
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vipEmail.trim())) {
+      setVipFormError(messages.checkout.validation.emailInvalid);
+      return;
+    }
+    if (vipPhone.trim().length < 6) {
+      setVipFormError(messages.checkout.validation.phoneRequired);
+      return;
+    }
+
+    const selectedPickupLoc = pickupOptions.find(
+      (loc) => loc.id === selectedPickupId,
+    );
+    const pickupContext = selectedPickupLoc
+      ? `${selectedPickupLoc.name} (${selectedPickupLoc.pickupWindow})`
+      : activeOption.cityName;
+
+    try {
+      const created = quoteService.submitCustomTripRequest({
+        departureCitySlug: activeOption.citySlug,
+        preferredStartDate: selectedDate,
+        durationDays: activeOption.schedule.durationDays,
+        adults,
+        children,
+        preferredStyle: "private-standard",
+        interests: [tour.category],
+        selectedTourSlugs: [tour.slug],
+        budgetBand: "comfort",
+        pickupHotel: vipHotel.trim() || pickupContext,
+        leadTraveller: {
+          firstName: vipFirstName.trim(),
+          lastName: vipLastName.trim(),
+          email: vipEmail.trim(),
+          phone: vipPhone.trim(),
+          type: "adult",
+        },
+        notes: `[${activeExperienceTierLabel}] ${tour.title} · ${activeOption.cityName} · ${selectedDate}${
+          vipNotes.trim() ? ` · ${vipNotes.trim()}` : ""
+        }`,
+        locale,
+      });
+      setVipReceiptRef(created.reference ?? "TNQ-PREVIEW");
+    } catch (error) {
+      setVipFormError(
+        error instanceof Error
+          ? error.message
+          : isPl
+            ? "Nie udało się zapisać zapytania. Sprawdź dane i spróbuj ponownie."
+            : "Could not save your VIP request. Please check your details and try again.",
+      );
+    }
   };
 
   // Keep focused form controls visible above the mobile software keyboard
@@ -396,6 +567,20 @@ export function StickyBookingModule({
     }
   };
 
+  const primaryCtaLabel = isVipSelected && effectiveIsOnRequest
+    ? bp.requestVipQuote
+    : effectiveIsOnRequest
+      ? messages.common.requestQuote
+      : bp.reserveNow;
+
+  const standardTierDesc = isPl
+    ? "Weź udział w wycieczce grupowej i odkrywaj Tunezję razem z innymi podróżnymi."
+    : "Join a shared excursion and discover Tunisia together with other travellers.";
+
+  const vipTierDesc = isPl
+    ? "Skorzystaj z bardziej indywidualnej formy zwiedzania, dopasowanej do Twoich oczekiwań."
+    : "Enjoy a more personal experience with arrangements tailored to your preferences.";
+
   const renderConfiguratorForm = (options: { inMobileSheet: boolean }) => (
     <div
       className="space-y-4"
@@ -407,21 +592,25 @@ export function StickyBookingModule({
       {!options.inMobileSheet && (
         <div className="border-b border-sand pb-3.5">
           <div className="flex items-baseline justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               {isHeaderOnRequest ? (
                 <p className="font-serif text-2xl font-semibold text-charcoal">
-                  Price on request
+                  {messages.terminology.priceOnRequest}
                 </p>
               ) : (
                 <div className="flex items-baseline gap-1.5 flex-wrap">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-                    From
+                    {messages.pricing.from}
                   </span>
                   <span className="font-serif text-2xl font-semibold text-charcoal">
-                    {formatPrice(startingPrice.amount, startingPrice.currency)}
+                    {formatPrice(
+                      activeUnitAmount,
+                      activeVariant.priceRule.currency,
+                      { locale },
+                    )}
                   </span>
                   <span className="text-xs text-slate">
-                    {PRICING_BASIS_LABEL[startingPrice.basis]}
+                    {getPricingBasisLabel(activeVariant.priceRule.basis, locale)}
                   </span>
                 </div>
               )}
@@ -436,11 +625,19 @@ export function StickyBookingModule({
             />
           </div>
 
-          <p className="mt-1.5 text-xs text-slate">
-            {activeVariant.priceRule.priceNote ||
-              (priceResult.isOnRequest
-                ? "Quote confirmed by our local Tunisia operator."
-                : "Illustrative pricing · Final schedule confirmed by operator.")}
+          <p className="mt-1.5 text-xs text-slate leading-relaxed">
+            {effectiveVipEnquiryMode
+              ? isPl
+                ? "Indywidualna wycena Wycieczki VIP na zapytanie."
+                : "Tailored VIP Experience quote confirmed by our local operator."
+              : activeVariant.priceRule.priceNote ||
+                (priceResult.isOnRequest
+                  ? isPl
+                    ? "Wycena potwierdzana przez lokalnego organizatora w Tunezji."
+                    : "Quote confirmed by our local Tunisia operator."
+                  : isPl
+                    ? "Ceny orientacyjne · Ostateczny harmonogram potwierdza organizator."
+                    : "Illustrative pricing · Final schedule confirmed by operator.")}
           </p>
         </div>
       )}
@@ -451,7 +648,7 @@ export function StickyBookingModule({
           htmlFor="booking-city-select"
           className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
         >
-          Departure City
+          {bp.selectDepartureCity}
         </label>
         <div className="relative mt-1.5">
           <select
@@ -472,69 +669,136 @@ export function StickyBookingModule({
         </div>
       </div>
 
-      {/* 2. Tour Variant / Group vs Private Toggle */}
+      {/* 2. Standard vs VIP Experience Selector */}
       <div>
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-          Experience Format
-        </span>
-        {activeOption.variants.length > 1 ? (
-          <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {activeOption.variants.map((variant) => {
-              const isSelected = variant.id === activeVariant.id;
-              const shortLabel =
-                activeOption.variants.filter(
-                  (v) => v.tourType === variant.tourType,
-                ).length === 1
-                  ? variant.tourType === "group"
-                    ? "Shared Group"
-                    : "Private Option"
-                  : variant.title.split("(")[0].trim();
+        <div className="flex items-center justify-between gap-2">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
+            {messages.terminology.standardOrVip}
+          </span>
+          {!hasNativeVipVariant && (
+            <span className="text-[10px] font-medium text-mediterranean">
+              {isPl ? "VIP na zapytanie" : "VIP on request"}
+            </span>
+          )}
+        </div>
 
-              const candidateUnitAmount =
-                variant.priceRule.basis === "per-person"
-                  ? variant.priceRule.adultPrice
-                  : variant.priceRule.flatPrice;
+        <div className="mt-1.5 grid grid-cols-1 gap-2">
+          {activeOption.variants.map((variant) => {
+            const isSelected =
+              !effectiveVipEnquiryMode && variant.id === activeVariant.id;
+            const sameTypeCount = activeOption.variants.filter(
+              (v) => v.tourType === variant.tourType,
+            ).length;
+            const tierTitle = getExperienceTierLabel(variant.tourType, locale);
+            const shortLabel =
+              sameTypeCount === 1
+                ? tierTitle
+                : `${tierTitle} · ${variant.title.split("(")[0].trim()}`;
 
-              const unitPrice =
-                variant.priceRule.basis === "on-request" ||
-                candidateUnitAmount === null ||
-                candidateUnitAmount <= 0
-                  ? "Price on request"
-                  : variant.priceRule.basis === "per-person"
-                    ? `${formatPrice(candidateUnitAmount, variant.priceRule.currency)} / person`
-                    : `${formatPrice(candidateUnitAmount, variant.priceRule.currency)} ${PRICING_BASIS_LABEL[variant.priceRule.basis]}`;
+            const tierDescription =
+              variant.tourType === "private" ? vipTierDesc : standardTierDesc;
 
-              return (
-                <button
-                  key={variant.id}
-                  type="button"
-                  data-testid={`booking-variant-${variant.id}`}
-                  data-tour-type={variant.tourType}
-                  aria-pressed={isSelected}
-                  onClick={() => handleSelectVariant(variant)}
-                  className={cn(
-                    "min-h-[48px] lg:min-h-0 rounded-[3px] border px-3 py-2.5 lg:py-2 text-left transition-colors cursor-pointer",
-                    isSelected
-                      ? "border-terracotta bg-terracotta/10 text-charcoal"
-                      : "border-sand bg-ivory text-charcoal/80 hover:border-charcoal/35",
-                  )}
-                >
-                  <div className="text-xs font-semibold">{shortLabel}</div>
-                  <div className="mt-0.5 font-mono text-[11px] text-slate">
+            const candidateUnitAmount =
+              variant.priceRule.basis === "per-person"
+                ? variant.priceRule.adultPrice
+                : variant.priceRule.flatPrice;
+
+            const unitPrice =
+              variant.priceRule.basis === "on-request" ||
+              candidateUnitAmount === null ||
+              candidateUnitAmount <= 0
+                ? messages.terminology.priceOnRequest
+                : `${formatPrice(
+                    candidateUnitAmount,
+                    variant.priceRule.currency,
+                    { locale },
+                  )} ${getPricingBasisLabel(variant.priceRule.basis, locale)}`;
+
+            return (
+              <button
+                key={variant.id}
+                type="button"
+                data-testid={`booking-variant-${variant.id}`}
+                data-tour-type={variant.tourType}
+                aria-pressed={isSelected}
+                onClick={() => handleSelectVariant(variant)}
+                className={cn(
+                  "min-h-[48px] rounded-[3px] border px-3 py-2.5 text-left transition-colors cursor-pointer",
+                  isSelected
+                    ? variant.tourType === "private"
+                      ? "border-mediterranean bg-mediterranean/8 text-charcoal"
+                      : "border-terracotta bg-terracotta/10 text-charcoal"
+                    : "border-sand bg-ivory text-charcoal/85 hover:border-charcoal/35",
+                )}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal">
+                    {variant.tourType === "private" && (
+                      <Sparkles
+                        className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                        strokeWidth={1.75}
+                      />
+                    )}
+                    <span>{shortLabel}</span>
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold text-charcoal shrink-0">
                     {unitPrice}
-                  </div>
-                </button>
-              );
-            })}
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] text-slate leading-snug">
+                  {tierDescription}
+                </p>
+              </button>
+            );
+          })}
+
+          {/* When tour/city has no fixed VIP variant, let guests switch to VIP Enquiry */}
+          {!hasNativeVipVariant && (
+            <button
+              type="button"
+              data-testid="booking-variant-vip-enquiry"
+              data-tour-type="private"
+              aria-pressed={effectiveVipEnquiryMode}
+              onClick={handleSelectVipEnquiry}
+              className={cn(
+                "min-h-[48px] rounded-[3px] border px-3 py-2.5 text-left transition-colors cursor-pointer",
+                effectiveVipEnquiryMode
+                  ? "border-mediterranean bg-mediterranean/8 text-charcoal"
+                  : "border-sand bg-ivory text-charcoal/85 hover:border-charcoal/35",
+              )}
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal">
+                  <Sparkles
+                    className="h-3.5 w-3.5 text-mediterranean shrink-0"
+                    strokeWidth={1.75}
+                  />
+                  <span>{messages.terminology.vipExperience}</span>
+                </span>
+                <span className="font-mono text-[11px] font-semibold text-mediterranean shrink-0">
+                  {messages.terminology.priceOnRequest}
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] text-slate leading-snug">
+                {vipTierDesc}
+              </p>
+            </button>
+          )}
+        </div>
+
+        {/* Dynamic transport & arrangement note for the active tier */}
+        <div className="mt-2 flex items-start gap-2 rounded-[3px] border border-sand/80 bg-ivory/80 px-2.5 py-2 text-[11px] text-slate leading-snug">
+          <Car
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mediterranean"
+            strokeWidth={1.75}
+          />
+          <div className="min-w-0">
+            <span className="font-semibold text-charcoal">
+              {activeExperienceTierLabel}:
+            </span>{" "}
+            <span>{activeTransportNote}</span>
           </div>
-        ) : (
-          <div
-            data-testid={`booking-variant-${activeVariant.id}`}
-            className="mt-1.5 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 text-xs font-medium text-charcoal"
-          >
-            {activeVariant.title}
-          </div>
-        )}
+        </div>
       </div>
 
       {/* 3. Travel Date + Canonical Availability Status */}
@@ -544,12 +808,12 @@ export function StickyBookingModule({
             htmlFor="booking-date-input"
             className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
           >
-            Travel Date
+            {bp.selectDate}
           </label>
           {isDemoSeasonFallback && activeOption.availability.seasonStart && (
             <span className="font-mono text-[10px] text-mediterranean">
-              Season {activeOption.availability.seasonStart} to{" "}
-              {activeOption.availability.seasonEnd}
+              {isPl ? "Sezon" : "Season"} {activeOption.availability.seasonStart}{" "}
+              – {activeOption.availability.seasonEnd}
             </span>
           )}
         </div>
@@ -596,7 +860,9 @@ export function StickyBookingModule({
             </div>
             {suggestedDates.length > 0 && (
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] text-slate">Next available:</span>
+                <span className="text-[11px] text-slate">
+                  {bp.nextAvailableDates}:
+                </span>
                 {suggestedDates.map((d) => (
                   <button
                     key={d}
@@ -633,7 +899,7 @@ export function StickyBookingModule({
                 {effectiveAvailabilityLabel}
               </span>{" "}
               <span className="text-slate">
-                · {formatDisplayDate(selectedDate)}
+                · {formatDateLocalized(selectedDate, locale)}
               </span>
             </span>
           </p>
@@ -646,7 +912,7 @@ export function StickyBookingModule({
           htmlFor="booking-time-select"
           className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
         >
-          Departure Schedule
+          {isPl ? "Godziny wyjazdu i powrotu" : "Departure Schedule"}
         </label>
         <div className="mt-1.5">
           <select
@@ -661,8 +927,8 @@ export function StickyBookingModule({
             className="w-full min-h-[44px] lg:min-h-0 rounded-[3px] border border-sand bg-ivory px-3 py-2.5 lg:py-2 font-mono text-base lg:text-sm text-charcoal focus:border-mediterranean focus:outline-none"
           >
             <option value={activeOption.schedule.departureTime}>
-              {activeOption.schedule.departureTime} →{" "}
-              {activeOption.schedule.returnTime} ({activeDurationLabel})
+              {activeOption.schedule.departureTime} → {returnTimeDisplay} (
+              {activeDurationLabel})
             </option>
           </select>
         </div>
@@ -672,16 +938,20 @@ export function StickyBookingModule({
       <div className="space-y-3 rounded-[3px] border border-sand bg-ivory p-3.5 lg:p-3">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-sm font-medium text-charcoal">Adults</div>
+            <div className="text-sm font-medium text-charcoal">{bp.adults}</div>
             <div className="text-xs lg:text-[11px] text-slate">
-              Age {activeVariant.priceRule.childMaxAge + 1}+
+              {isPl
+                ? `${activeVariant.priceRule.childMaxAge + 1}+ lat`
+                : `Age ${activeVariant.priceRule.childMaxAge + 1}+`}
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               data-testid="adults-decrement"
-              aria-label="Decrease adults"
+              aria-label={
+                isPl ? "Zmniejsz liczbę dorosłych" : "Decrease adults"
+              }
               onClick={() => handleAdultsChange(-1)}
               disabled={adults <= 1}
               className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
@@ -697,7 +967,7 @@ export function StickyBookingModule({
             <button
               type="button"
               data-testid="adults-increment"
-              aria-label="Increase adults"
+              aria-label={isPl ? "Zwiększ liczbę dorosłych" : "Increase adults"}
               onClick={() => handleAdultsChange(1)}
               disabled={totalGuests >= maxParticipants}
               className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
@@ -709,11 +979,17 @@ export function StickyBookingModule({
 
         <div className="flex items-center justify-between gap-2 border-t border-sand/60 pt-3">
           <div className="min-w-0">
-            <div className="text-sm font-medium text-charcoal">Children</div>
+            <div className="text-sm font-medium text-charcoal">
+              {bp.children}
+            </div>
             <div className="text-xs lg:text-[11px] text-slate">
-              Ages 0–{activeVariant.priceRule.childMaxAge}
+              {isPl
+                ? `Wiek 0–${activeVariant.priceRule.childMaxAge}`
+                : `Ages 0–${activeVariant.priceRule.childMaxAge}`}
               {activeVariant.priceRule.freeUnderAge !== undefined
-                ? ` · Free under ${activeVariant.priceRule.freeUnderAge}`
+                ? isPl
+                  ? ` · Gratis poniżej ${activeVariant.priceRule.freeUnderAge} lat`
+                  : ` · Free under ${activeVariant.priceRule.freeUnderAge}`
                 : ""}
             </div>
           </div>
@@ -721,7 +997,7 @@ export function StickyBookingModule({
             <button
               type="button"
               data-testid="children-decrement"
-              aria-label="Decrease children"
+              aria-label={isPl ? "Zmniejsz liczbę dzieci" : "Decrease children"}
               onClick={() => handleChildrenChange(-1)}
               disabled={children <= 0}
               className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
@@ -737,7 +1013,7 @@ export function StickyBookingModule({
             <button
               type="button"
               data-testid="children-increment"
-              aria-label="Increase children"
+              aria-label={isPl ? "Zwiększ liczbę dzieci" : "Increase children"}
               onClick={() => handleChildrenChange(1)}
               disabled={totalGuests >= maxParticipants}
               className="flex h-11 w-11 lg:h-8 lg:w-8 items-center justify-center rounded-[3px] border border-sand bg-linen text-charcoal disabled:opacity-40 hover:bg-linen-deep cursor-pointer"
@@ -750,12 +1026,16 @@ export function StickyBookingModule({
         {children > 0 && (
           <div className="border-t border-sand/60 pt-3 space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate">
-              Child Ages (for age-tier pricing)
+              {isPl
+                ? "Wiek dzieci (do wyliczenia zniżek)"
+                : "Child Ages (for age-tier pricing)"}
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               {Array.from({ length: children }).map((_, idx) => (
                 <label key={idx} className="block text-xs text-slate">
-                  <span className="block mb-1">Child {idx + 1}</span>
+                  <span className="block mb-1">
+                    {isPl ? `Dziecko ${idx + 1}` : `Child ${idx + 1}`}
+                  </span>
                   <select
                     data-testid={`child-age-${idx}`}
                     value={childAges[idx] ?? 8}
@@ -768,7 +1048,9 @@ export function StickyBookingModule({
                       { length: activeVariant.priceRule.childMaxAge + 1 },
                       (__, age) => (
                         <option key={age} value={age}>
-                          {age} yrs
+                          {isPl
+                            ? `${age} ${pluralizePl(age, "rok", "lata", "lat")}`
+                            : `${age} yrs`}
                         </option>
                       ),
                     )}
@@ -780,10 +1062,12 @@ export function StickyBookingModule({
         )}
 
         <p className="text-[11px] text-slate pt-0.5">
-          Capacity: {minParticipants}–{maxParticipants} participants
+          {isPl
+            ? `Limit miejsc (${activeExperienceTierLabel}): ${minParticipants}–${maxParticipants} osób`
+            : `Capacity (${activeExperienceTierLabel}): ${minParticipants}–${maxParticipants} participants`}
         </p>
 
-        {priceResult.capacityWarning && (
+        {!effectiveVipEnquiryMode && priceResult.capacityWarning && (
           <p
             role="alert"
             data-testid="booking-capacity-warning"
@@ -801,7 +1085,9 @@ export function StickyBookingModule({
             htmlFor="booking-pickup-select"
             className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate"
           >
-            Pickup Location ({activeOption.cityName})
+            {isPl
+              ? `Strefa odbioru (${activeOption.cityName})`
+              : `Pickup Location (${activeOption.cityName})`}
           </label>
           <select
             id="booking-pickup-select"
@@ -823,7 +1109,7 @@ export function StickyBookingModule({
       {tour.optionalExtras.length > 0 && (
         <div>
           <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate">
-            Optional Extras
+            {bp.optionalExtras}
           </span>
           <div className="mt-1.5 space-y-2">
             {tour.optionalExtras.map((extra) => {
@@ -851,7 +1137,7 @@ export function StickyBookingModule({
                         {extra.title}
                       </span>
                       <span className="font-mono font-semibold text-charcoal shrink-0">
-                        +{formatPrice(extra.price, extra.currency)}
+                        +{formatPrice(extra.price, extra.currency, { locale })}
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs lg:text-[11px] text-slate leading-snug">
@@ -859,8 +1145,10 @@ export function StickyBookingModule({
                     </p>
                     <span className="mt-1 inline-block rounded-[2px] border border-sand bg-linen px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-slate">
                       {extra.pricingBasis === "per-person"
-                        ? "Per person"
-                        : "Per booking"}
+                        ? messages.terminology.perPerson
+                        : isPl
+                          ? "za rezerwację"
+                          : "Per booking"}
                     </span>
                   </div>
                 </label>
@@ -872,90 +1160,143 @@ export function StickyBookingModule({
 
       {/* 8. Itemized Price Breakdown */}
       <div className="rounded-[3px] border border-sand bg-ivory p-3.5 space-y-2">
-        <div className="flex items-center justify-between text-xs text-slate">
-          <span>Pricing basis</span>
-          <span className="font-medium text-charcoal">
-            {PRICING_BASIS_LABEL[priceResult.basis]}
+        <div className="flex items-center justify-between gap-2 text-xs text-slate">
+          <span>{isPl ? "Wybrany format" : "Experience tier"}</span>
+          <span className="font-medium text-charcoal text-right">
+            {activeExperienceTierLabel}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 text-xs text-slate">
+          <span>{isPl ? "Sposób wyceny" : "Pricing basis"}</span>
+          <span className="font-medium text-charcoal text-right">
+            {getPricingBasisLabel(effectiveBasis, locale)}
           </span>
         </div>
 
         <div className="flex items-center justify-between gap-2 text-xs text-charcoal">
           <span>
-            {priceResult.basis === "per-person"
-              ? `Base (${adults} adult${adults > 1 ? "s" : ""}${children > 0 ? `, ${priceResult.chargeableChildren} child` : ""}${priceResult.freeChildren > 0 ? `, ${priceResult.freeChildren} free` : ""})`
-              : priceResult.basis === "on-request"
-                ? "Base itinerary quote"
-                : `Flat rate (${PRICING_BASIS_LABEL[priceResult.basis]})`}
+            {effectiveBasis === "per-person"
+              ? isPl
+                ? `Cena bazowa (${formatAdultsCount(adults, "pl")}${
+                    children > 0
+                      ? `, ${formatChildrenCount(priceResult.chargeableChildren, "pl")}`
+                      : ""
+                  }${
+                    priceResult.freeChildren > 0
+                      ? `, ${priceResult.freeChildren} gratis`
+                      : ""
+                  })`
+                : `Base (${formatAdultsCount(adults, "en")}${
+                    children > 0
+                      ? `, ${priceResult.chargeableChildren} child`
+                      : ""
+                  }${
+                    priceResult.freeChildren > 0
+                      ? `, ${priceResult.freeChildren} free`
+                      : ""
+                  })`
+              : effectiveBasis === "on-request"
+                ? isPl
+                  ? "Wycena programu VIP"
+                  : "VIP itinerary quote"
+                : isPl
+                  ? `Stała stawka (${getPricingBasisLabel(effectiveBasis, "pl")})`
+                  : `Flat rate (${getPricingBasisLabel(effectiveBasis, "en")})`}
           </span>
           <span
             data-testid="price-base-subtotal"
             className="font-mono font-medium shrink-0"
           >
-            {priceResult.isOnRequest ||
+            {effectiveIsOnRequest ||
             priceResult.baseTotal === null ||
             priceResult.baseTotal <= 0
-              ? "Price on request"
-              : formatPrice(priceResult.baseTotal, priceResult.currency)}
+              ? messages.terminology.priceOnRequest
+              : formatPrice(priceResult.baseTotal, priceResult.currency, {
+                  locale,
+                })}
           </span>
         </div>
 
         {isFlatRateBasis && (
           <p className="text-[11px] text-slate leading-snug">
-            Flat rate {PRICING_BASIS_LABEL[priceResult.basis]} (up to{" "}
-            {maxParticipants} guests) — passenger count does not multiply base
-            price.
+            {isPl
+              ? `Stała stawka ${getPricingBasisLabel(effectiveBasis, "pl")} (maks. ${maxParticipants} os.) — liczba uczestników nie mnoży ceny bazowej.`
+              : `Flat rate ${getPricingBasisLabel(effectiveBasis, "en")} (up to ${maxParticipants} guests) — passenger count does not multiply base price.`}
           </p>
         )}
 
-        {priceResult.extrasTotal > 0 && (
+        {!effectiveVipEnquiryMode && priceResult.extrasTotal > 0 && (
           <div className="flex items-center justify-between gap-2 text-xs text-charcoal">
-            <span>Optional extras ({priceResult.extrasBreakdown.length})</span>
+            <span>
+              {bp.optionalExtras} ({priceResult.extrasBreakdown.length})
+            </span>
             <span
               data-testid="price-extras-subtotal"
               className="font-mono font-medium shrink-0"
             >
-              {formatPrice(priceResult.extrasTotal, priceResult.currency)}
+              {formatPrice(priceResult.extrasTotal, priceResult.currency, {
+                locale,
+              })}
             </span>
           </div>
         )}
 
         {/* Total row inside body on desktop only (mobile sheet puts it in sticky footer) */}
         {!options.inMobileSheet && (
-          <div className="flex items-baseline justify-between border-t border-sand pt-2.5">
+          <div className="flex items-baseline justify-between gap-2 border-t border-sand pt-2.5">
             <span className="text-sm font-semibold text-charcoal">
-              Estimated Total
+              {bp.totalLabel}
             </span>
             <span
               data-testid="booking-total-price"
-              className="font-serif text-xl font-semibold text-charcoal"
+              className="font-serif text-xl font-semibold text-charcoal text-right"
             >
-              {priceResult.isOnRequest ||
+              {effectiveIsOnRequest ||
               priceResult.total === null ||
               priceResult.total <= 0
-                ? "Price on request"
-                : formatPrice(priceResult.total, priceResult.currency)}
+                ? messages.terminology.priceOnRequest
+                : formatPrice(priceResult.total, priceResult.currency, {
+                    locale,
+                  })}
             </span>
           </div>
         )}
 
-        {priceResult.isOnRequest ? (
+        {effectiveIsOnRequest ? (
           <p className="text-xs lg:text-[11px] text-mediterranean leading-snug">
-            No upfront payment. Submit a quote request in this preview and our
-            local Tunisia operator confirms availability and final pricing.
+            {bp.priceOnRequestNote}
           </p>
         ) : (
           priceResult.deposit.amountDueNow !== null && (
             <p className="text-xs lg:text-[11px] text-slate leading-snug">
-              {activeVariant.priceRule.depositPercentage}% deposit option
-              available at checkout (
-              <span className="font-mono text-charcoal">
-                {formatPrice(
-                  priceResult.deposit.amountDueNow,
-                  priceResult.currency,
-                  { showDecimals: true },
-                )}
-              </span>{" "}
-              due now).
+              {isPl ? (
+                <>
+                  Możliwość wpłaty zaliczki{" "}
+                  {activeVariant.priceRule.depositPercentage}% (
+                  <span className="font-mono text-charcoal">
+                    {formatPrice(
+                      priceResult.deposit.amountDueNow,
+                      priceResult.currency,
+                      { showDecimals: true, locale },
+                    )}
+                  </span>{" "}
+                  teraz).
+                </>
+              ) : (
+                <>
+                  {activeVariant.priceRule.depositPercentage}% deposit option
+                  available at checkout (
+                  <span className="font-mono text-charcoal">
+                    {formatPrice(
+                      priceResult.deposit.amountDueNow,
+                      priceResult.currency,
+                      { showDecimals: true, locale },
+                    )}
+                  </span>{" "}
+                  due now).
+                </>
+              )}
             </p>
           )
         )}
@@ -971,7 +1312,7 @@ export function StickyBookingModule({
           onClick={handleProceedToCheckout}
           className="w-full"
         >
-          {priceResult.isOnRequest ? "Request Quote" : "Book Now"}
+          {primaryCtaLabel}
         </Button>
       )}
 
@@ -990,7 +1331,11 @@ export function StickyBookingModule({
       {/* Desktop Sticky Configurator (>= 1024px) */}
       {isDesktop && (
         <aside
-          aria-label="Excursion booking configurator"
+          aria-label={
+            isPl
+              ? "Konfigurator rezerwacji wycieczki"
+              : "Excursion booking configurator"
+          }
           data-testid="desktop-booking-module"
           className="lg:sticky lg:top-24 rounded-[4px] border border-sand bg-linen p-5 sm:p-6"
         >
@@ -1009,18 +1354,25 @@ export function StickyBookingModule({
               <div className="flex items-baseline gap-1.5 flex-wrap">
                 {isHeaderOnRequest ? (
                   <span className="font-serif text-lg font-semibold text-charcoal leading-tight">
-                    Price on request
+                    {messages.terminology.priceOnRequest}
                   </span>
                 ) : (
                   <>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate">
-                      From
+                      {messages.pricing.from}
                     </span>
                     <span className="font-serif text-lg font-semibold text-charcoal leading-tight">
-                      {formatPrice(startingPrice.amount, startingPrice.currency)}
+                      {formatPrice(
+                        activeUnitAmount,
+                        activeVariant.priceRule.currency,
+                        { locale },
+                      )}
                     </span>
                     <span className="text-xs text-slate">
-                      {PRICING_BASIS_LABEL[startingPrice.basis]}
+                      {getPricingBasisLabel(
+                        activeVariant.priceRule.basis,
+                        locale,
+                      )}
                     </span>
                   </>
                 )}
@@ -1031,7 +1383,10 @@ export function StickyBookingModule({
                   strokeWidth={1.75}
                 />
                 <span className="truncate">
-                  From {activeOption.cityName} · {availabilityHint}
+                  {isPl
+                    ? `Z: ${activeOption.cityName}`
+                    : `From ${activeOption.cityName}`}{" "}
+                  · {effectiveAvailabilityLabel}
                 </span>
               </div>
             </div>
@@ -1043,7 +1398,11 @@ export function StickyBookingModule({
               onClick={() => setIsMobileSheetOpen(true)}
               className="shrink-0 min-h-[44px] px-4 text-xs sm:text-sm"
             >
-              {priceResult.isOnRequest ? "Request Quote" : "Check availability"}
+              {effectiveIsOnRequest
+                ? isVipSelected
+                  ? bp.requestVipQuote
+                  : messages.common.requestQuote
+                : bp.checkAvailability}
             </Button>
           </div>
         </div>
@@ -1055,31 +1414,45 @@ export function StickyBookingModule({
           isOpen={isMobileSheetOpen}
           onClose={() => setIsMobileSheetOpen(false)}
           title={tour.title}
-          description={`Configure departure from ${activeOption.cityName}`}
-          closeLabel="Close booking configurator"
+          description={
+            isPl
+              ? `Skonfiguruj wyjazd z: ${activeOption.cityName}`
+              : `Configure departure from ${activeOption.cityName}`
+          }
+          closeLabel={
+            isPl
+              ? "Zamknij konfigurator rezerwacji"
+              : "Close booking configurator"
+          }
           dataTestId="mobile-booking-sheet"
           className="bg-linen"
           footer={
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.07em] text-slate">
-                  Estimated Total
+                  {bp.totalLabel}
                 </div>
                 <div
                   data-testid="booking-total-price"
                   className="font-serif text-xl font-semibold text-charcoal leading-tight truncate"
                 >
-                  {priceResult.isOnRequest ||
+                  {effectiveIsOnRequest ||
                   priceResult.total === null ||
                   priceResult.total <= 0
-                    ? "Price on request"
-                    : formatPrice(priceResult.total, priceResult.currency)}
+                    ? messages.terminology.priceOnRequest
+                    : formatPrice(priceResult.total, priceResult.currency, {
+                        locale,
+                      })}
                 </div>
                 <div className="text-[11px] text-slate truncate">
-                  {adults}A{children > 0 ? ` + ${children}C` : ""} ·{" "}
-                  {isFlatRateBasis
-                    ? `Flat rate ${PRICING_BASIS_LABEL[priceResult.basis]}`
-                    : PRICING_BASIS_LABEL[priceResult.basis]}
+                  {adults}
+                  {isPl ? " dor." : "A"}
+                  {children > 0
+                    ? isPl
+                      ? ` + ${children} dz.`
+                      : ` + ${children}C`
+                    : ""}{" "}
+                  · {activeExperienceTierLabel}
                 </div>
               </div>
 
@@ -1089,9 +1462,9 @@ export function StickyBookingModule({
                 data-testid="booking-submit-btn"
                 disabled={!canSubmitBooking}
                 onClick={handleProceedToCheckout}
-                className="shrink-0 min-h-[44px] px-5"
+                className="shrink-0 min-h-[44px] px-4 sm:px-5"
               >
-                {priceResult.isOnRequest ? "Request Quote" : "Book Now"}
+                {primaryCtaLabel}
               </Button>
             </div>
           }
@@ -1099,6 +1472,162 @@ export function StickyBookingModule({
           {renderConfiguratorForm({ inMobileSheet: true })}
         </BottomSheet>
       )}
+
+      {/* Dedicated VIP Experience Request Modal (for tours/cities without fixed VIP pricing) */}
+      <Modal
+        isOpen={isVipModalOpen}
+        onClose={() => setIsVipModalOpen(false)}
+        title={bp.requestVipQuote}
+        description={
+          isPl
+            ? `${tour.title} · Z: ${activeOption.cityName} · ${formatDateLocalized(selectedDate, "pl")}`
+            : `${tour.title} · From ${activeOption.cityName} · ${formatDateLocalized(selectedDate, "en")}`
+        }
+        dataTestId="vip-request-modal"
+        size="md"
+      >
+        {vipReceiptRef ? (
+          <div
+            data-testid="vip-request-confirmation"
+            className="space-y-4 rounded-[4px] border border-olive/40 bg-linen/70 p-4"
+          >
+            <div className="flex items-start gap-2.5">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-olive" strokeWidth={2} />
+              <div>
+                <h3 className="font-serif text-lg font-medium text-charcoal">
+                  {isPl
+                    ? "Zapisano zapytanie o wycieczkę VIP (podgląd)"
+                    : "VIP Experience Request Recorded (Preview)"}
+                </h3>
+                <p className="mt-1 text-xs text-slate leading-relaxed">
+                  {isPl
+                    ? "Twoje zgłoszenie zostało zapisane lokalnie w tej przeglądarce z oznaczeniem Wycieczka VIP. Żadna płatność nie została pobrana."
+                    : "Your enquiry has been saved locally in this browser with VIP Experience selected. No payment has been charged."}
+                </p>
+              </div>
+            </div>
+            <div className="rounded-[3px] border border-sand bg-ivory px-3 py-2 text-xs">
+              <span className="text-slate">
+                {isPl ? "Numer zgłoszenia:" : "Reference:"}{" "}
+              </span>
+              <span className="font-mono font-semibold text-charcoal">
+                {vipReceiptRef}
+              </span>
+            </div>
+            <Button
+              type="button"
+              variant="primary"
+              onClick={() => setIsVipModalOpen(false)}
+              className="w-full"
+            >
+              {messages.common.close}
+            </Button>
+          </div>
+        ) : (
+          <form onSubmit={handleVipEnquirySubmit} className="space-y-3.5">
+            <div className="rounded-[3px] border border-mediterranean/25 bg-linen/60 px-3 py-2.5 text-xs text-charcoal/85 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold">{activeExperienceTierLabel}</span>
+                <span className="font-mono text-mediterranean font-semibold">
+                  {messages.terminology.priceOnRequest}
+                </span>
+              </div>
+              <p className="text-slate">
+                {formatAdultsCount(adults, locale)}
+                {children > 0 ? `, ${formatChildrenCount(children, locale)}` : ""}{" "}
+                · {activeOption.cityName}
+              </p>
+            </div>
+
+            {vipFormError && (
+              <p
+                role="alert"
+                className="rounded-[3px] border border-terracotta/50 bg-terracotta/10 px-3 py-2 text-xs font-medium text-terracotta-hover"
+              >
+                {vipFormError}
+              </p>
+            )}
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block text-xs font-medium text-charcoal">
+                <span className="block mb-1">{messages.checkout.firstName}</span>
+                <input
+                  type="text"
+                  required
+                  value={vipFirstName}
+                  onChange={(e) => setVipFirstName(e.target.value)}
+                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                />
+              </label>
+              <label className="block text-xs font-medium text-charcoal">
+                <span className="block mb-1">{messages.checkout.lastName}</span>
+                <input
+                  type="text"
+                  required
+                  value={vipLastName}
+                  onChange={(e) => setVipLastName(e.target.value)}
+                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block text-xs font-medium text-charcoal">
+                <span className="block mb-1">{messages.checkout.email}</span>
+                <input
+                  type="email"
+                  required
+                  value={vipEmail}
+                  onChange={(e) => setVipEmail(e.target.value)}
+                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                />
+              </label>
+              <label className="block text-xs font-medium text-charcoal">
+                <span className="block mb-1">{messages.checkout.phone}</span>
+                <input
+                  type="tel"
+                  required
+                  value={vipPhone}
+                  onChange={(e) => setVipPhone(e.target.value)}
+                  className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <label className="block text-xs font-medium text-charcoal">
+              <span className="block mb-1">{messages.checkout.hotelLabel}</span>
+              <input
+                type="text"
+                value={vipHotel}
+                onChange={(e) => setVipHotel(e.target.value)}
+                placeholder={messages.checkout.hotelPlaceholder}
+                className="w-full min-h-[44px] rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+              />
+            </label>
+
+            <label className="block text-xs font-medium text-charcoal">
+              <span className="block mb-1">
+                {messages.checkout.specialRequestsLabel}
+              </span>
+              <textarea
+                rows={3}
+                value={vipNotes}
+                onChange={(e) => setVipNotes(e.target.value)}
+                placeholder={
+                  isPl
+                    ? "Preferowana godzina odbioru, język obsługi lub dodatkowe oczekiwania"
+                    : "Preferred pickup time, guide language, or itinerary preferences"
+                }
+                className="w-full rounded-[3px] border border-sand bg-ivory px-3 py-2 text-sm text-charcoal focus:border-mediterranean focus:outline-none"
+              />
+            </label>
+
+            <Button type="submit" variant="primary" size="lg" className="w-full">
+              {bp.requestVipQuote}
+            </Button>
+          </form>
+        )}
+      </Modal>
     </>
   );
 }

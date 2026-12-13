@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
@@ -9,6 +8,7 @@ import {
   Calendar,
   ChevronDown,
   ChevronUp,
+  Clock,
   Info,
   LayoutGrid,
   List,
@@ -22,6 +22,7 @@ import { TourCard } from "@/components/tours/TourCard";
 import {
   parseInitialCatalogueFilters,
   serializeCatalogueFilters,
+  type CatalogueSeasonFilter,
   type DifficultyFilter,
   type DurationFilter,
   type InitialCatalogueFilters,
@@ -31,24 +32,33 @@ import { Badge } from "@/components/ui/Badge";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import type { ActiveLocale } from "@/config/locales";
 import {
-  DEPARTURE_HUBS,
-  EXPERIENCE_CATEGORIES,
   getCategoryMeta,
   getDepartureHubMeta,
+  getLocalizedDepartureHubs,
+  getLocalizedExperienceCategories,
 } from "@/config/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
-  SEASON_LABELS,
-  SEASON_SHORT_LABELS,
   checkDateSeasonContradiction,
   getNextAvailableDates,
+  getSeasonForDate,
+  getSeasonLabel,
   getSeasonShortLabel,
   isDateAvailableForTour,
   isTourAvailableInSeason,
   type AvailabilityResult,
   type AvailabilityStatus,
 } from "@/lib/availability";
+import {
+  formatDateLocalized,
+  formatToursCount,
+  localizeAvailabilityResult,
+  pluralizePl,
+} from "@/lib/i18n/formatting";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { cn, toIsoDateString } from "@/lib/utils";
 import {
@@ -62,6 +72,7 @@ import {
 } from "@/types/domain";
 
 export type {
+  CatalogueSeasonFilter,
   DifficultyFilter,
   DurationFilter,
   InitialCatalogueFilters,
@@ -77,7 +88,7 @@ export interface ExploreCatalogueProps {
 interface FilterDraftState {
   city: DepartureHubSlug | "all";
   date: string;
-  season: SeasonFilter;
+  season: CatalogueSeasonFilter;
   category: ExperienceCategorySlug | "all";
   duration: DurationFilter;
   q: string;
@@ -106,40 +117,30 @@ const EMPTY_DRAFT: FilterDraftState = {
   travellers: "",
 };
 
-const DURATION_OPTIONS: { value: DurationFilter; label: string }[] = [
-  { value: "all", label: "All durations" },
-  { value: "short", label: "Short (1 – 3 hours)" },
-  { value: "half-day", label: "Half-Day (3.5 – 5.5 hours)" },
-  { value: "full-day", label: "Full-Day (6 – 9.5 hours)" },
-  { value: "two-day", label: "2-Day Sahara (2 days / 1 night)" },
-];
+const GUIDE_LANGUAGE_LABELS_PL: Record<string, string> = {
+  English: "Angielski",
+  French: "Francuski",
+  German: "Niemiecki",
+  Polish: "Polski",
+  Italian: "Włoski",
+  Spanish: "Hiszpański",
+};
 
-const MAX_PRICE_OPTIONS: { value: string; label: string }[] = [
-  { value: "", label: "Any budget" },
-  { value: "50", label: "Up to €50" },
-  { value: "100", label: "Up to €100" },
-  { value: "180", label: "Up to €180" },
-  { value: "300", label: "Up to €300" },
-  { value: "600", label: "Up to €600" },
-];
-
-const DIFFICULTY_OPTIONS: { value: DifficultyFilter; label: string }[] = [
-  { value: "all", label: "All activity levels" },
-  { value: "easy", label: "Easy · Relaxed pace" },
-  { value: "moderate", label: "Moderate · Light walking / riding" },
-  { value: "active", label: "Active · Mountain / full outdoor" },
-];
-
-const SEASON_PILLS: { value: SeasonFilter; label: string }[] = [
-  { value: "all", label: SEASON_SHORT_LABELS.all },
-  ...SEASONS.map((s) => ({ value: s, label: SEASON_SHORT_LABELS[s] })),
-];
+function formatGuideLanguageLabel(lang: string, locale: ActiveLocale): string {
+  if (locale === "pl") {
+    return GUIDE_LANGUAGE_LABELS_PL[lang] ?? lang;
+  }
+  return lang;
+}
 
 function matchesDuration(tour: Tour, duration: DurationFilter): boolean {
   if (duration === "all") return true;
   if (duration === "two-day") return tour.durationDays === 2;
   if (duration === "short") {
     return tour.durationDays === 1 && tour.durationHours <= 3;
+  }
+  if (duration === "short-half") {
+    return tour.durationDays === 1 && tour.durationHours <= 5.5;
   }
   if (duration === "half-day") {
     return (
@@ -151,33 +152,62 @@ function matchesDuration(tour: Tour, duration: DurationFilter): boolean {
   return tour.durationDays === 1 && tour.durationHours > 5.5;
 }
 
+function matchesCatalogueSeason(
+  tour: Tour,
+  season: CatalogueSeasonFilter,
+  activeCityFilter: DepartureHubSlug | undefined,
+): boolean {
+  if (season === "all") return true;
+  if (season === "year-round") {
+    return SEASONS.every((s) =>
+      isTourAvailableInSeason(tour, s, activeCityFilter),
+    );
+  }
+  if (season === "off-season") {
+    return (["autumn", "winter", "spring"] as const).some((s) =>
+      isTourAvailableInSeason(tour, s, activeCityFilter),
+    );
+  }
+  return isTourAvailableInSeason(tour, season, activeCityFilter);
+}
+
 function evaluateTourDateAvailability(
   tour: Tour,
   isoDate: string,
   city: DepartureHubSlug | "all",
+  locale: ActiveLocale,
 ): AvailabilityResult {
+  let rawResult: AvailabilityResult;
   if (city !== "all") {
-    return isDateAvailableForTour(tour, isoDate, city);
-  }
-  const activeOptions = tour.departureOptions.filter((opt) => opt.isAvailable);
-  if (activeOptions.length === 0) {
-    return isDateAvailableForTour(tour, isoDate);
-  }
-  let bestUnavailable: AvailabilityResult | null = null;
-  for (const opt of activeOptions) {
-    const res = isDateAvailableForTour(tour, isoDate, opt.citySlug);
-    if (res.available) {
-      return res;
+    rawResult = isDateAvailableForTour(tour, isoDate, city);
+  } else {
+    const activeOptions = tour.departureOptions.filter((opt) => opt.isAvailable);
+    if (activeOptions.length === 0) {
+      rawResult = isDateAvailableForTour(tour, isoDate);
+    } else {
+      let bestUnavailable: AvailabilityResult | null = null;
+      let foundAvailable: AvailabilityResult | null = null;
+      for (const opt of activeOptions) {
+        const res = isDateAvailableForTour(tour, isoDate, opt.citySlug);
+        if (res.available) {
+          foundAvailable = res;
+          break;
+        }
+        if (
+          !bestUnavailable ||
+          res.status === "out-of-season" ||
+          res.status === "sold-out"
+        ) {
+          bestUnavailable = res;
+        }
+      }
+      rawResult =
+        foundAvailable ??
+        bestUnavailable ??
+        isDateAvailableForTour(tour, isoDate);
     }
-    if (
-      !bestUnavailable ||
-      res.status === "out-of-season" ||
-      res.status === "sold-out"
-    ) {
-      bestUnavailable = res;
-    }
   }
-  return bestUnavailable ?? isDateAvailableForTour(tour, isoDate);
+  return localizeAvailabilityResult(rawResult, locale, isoDate);
 }
 
 interface CatalogueEvaluation {
@@ -194,6 +224,7 @@ function sortToursList<T extends { tour: Tour }>(
   entries: T[],
   sortBy: SortOption,
   activeCityFilter: DepartureHubSlug | undefined,
+  locale: ActiveLocale,
 ): T[] {
   return [...entries].sort((aEntry, bEntry) => {
     const a = aEntry.tour;
@@ -207,8 +238,10 @@ function sortToursList<T extends { tour: Tour }>(
       );
     }
     if (sortBy === "price-asc" || sortBy === "price-desc") {
-      const pa = getStartingPriceForTour(a, activeCityFilter).amount ?? 999999;
-      const pb = getStartingPriceForTour(b, activeCityFilter).amount ?? 999999;
+      const pa =
+        getStartingPriceForTour(a, activeCityFilter, locale).amount ?? 999999;
+      const pb =
+        getStartingPriceForTour(b, activeCityFilter, locale).amount ?? 999999;
       return sortBy === "price-asc" ? pa - pb : pb - pa;
     }
 
@@ -223,6 +256,7 @@ function evaluateCatalogue(
   tours: Tour[],
   filters: FilterDraftState,
   sortBy: SortOption,
+  locale: ActiveLocale,
 ): CatalogueEvaluation {
   const qLower = filters.q.trim().toLowerCase();
   const maxPriceNum = filters.maxPrice ? Number(filters.maxPrice) : null;
@@ -258,10 +292,7 @@ function evaluateCatalogue(
       continue;
     }
 
-    if (
-      filters.season !== "all" &&
-      !isTourAvailableInSeason(tour, filters.season, activeCityFilter)
-    ) {
+    if (!matchesCatalogueSeason(tour, filters.season, activeCityFilter)) {
       continue;
     }
 
@@ -327,7 +358,7 @@ function evaluateCatalogue(
     }
 
     if (maxPriceNum !== null && !Number.isNaN(maxPriceNum)) {
-      const sp = getStartingPriceForTour(tour, activeCityFilter);
+      const sp = getStartingPriceForTour(tour, activeCityFilter, locale);
       if (sp.isOnRequest || sp.amount === null) {
         if (!filters.includeOnRequest) {
           hiddenOnRequestCount += 1;
@@ -343,6 +374,7 @@ function evaluateCatalogue(
         tour,
         filters.date,
         filters.city,
+        locale,
       );
       if (check.available) {
         availableEntries.push({ tour, dateAvailability: check });
@@ -360,11 +392,17 @@ function evaluateCatalogue(
   }
 
   return {
-    availableTours: sortToursList(availableEntries, sortBy, activeCityFilter),
+    availableTours: sortToursList(
+      availableEntries,
+      sortBy,
+      activeCityFilter,
+      locale,
+    ),
     unavailableOnDate: sortToursList(
       unavailableEntries,
       sortBy,
       activeCityFilter,
+      locale,
     ),
     hiddenOnRequestCount,
   };
@@ -393,14 +431,27 @@ export function ExploreCatalogue({
 }: ExploreCatalogueProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { locale, messages } = useLocale();
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
+
+  const isPl = locale === "pl";
+  const localizedHubs = useMemo(
+    () => getLocalizedDepartureHubs(locale),
+    [locale],
+  );
+  const localizedCategories = useMemo(
+    () => getLocalizedExperienceCategories(locale),
+    [locale],
+  );
 
   const [city, setCity] = useState<DepartureHubSlug | "all">(
     initialFilters.city,
   );
   const [date, setDate] = useState<string>(initialFilters.date);
-  const [season, setSeason] = useState<SeasonFilter>(initialFilters.season);
+  const [season, setSeason] = useState<CatalogueSeasonFilter>(
+    initialFilters.season,
+  );
   const [category, setCategory] = useState<ExperienceCategorySlug | "all">(
     initialFilters.category,
   );
@@ -523,6 +574,126 @@ export function ExploreCatalogue({
     return Array.from(langSet).sort();
   }, [tours]);
 
+  const durationSelectOptions: { value: DurationFilter; label: string }[] =
+    useMemo(
+      () => [
+        { value: "all", label: messages.catalogue.allDurations },
+        { value: "short", label: messages.catalogue.durationOptions.short },
+        {
+          value: "short-half",
+          label: isPl
+            ? "Krótkie i półdniowe (do 5,5 godz.)"
+            : "Short & Half Day (up to 5.5h)",
+        },
+        { value: "half-day", label: messages.catalogue.durationOptions.halfDay },
+        { value: "full-day", label: messages.catalogue.durationOptions.fullDay },
+        {
+          value: "two-day",
+          label: messages.catalogue.durationOptions.multiDay,
+        },
+      ],
+      [isPl, messages.catalogue],
+    );
+
+  const quickDurationPills: { value: DurationFilter; label: string }[] =
+    useMemo(
+      () => [
+        { value: "all", label: messages.catalogue.allDurations },
+        {
+          value: "short",
+          label: messages.home.search.quickDurations.short,
+        },
+        {
+          value: "half-day",
+          label: messages.home.search.quickDurations.halfDay,
+        },
+        {
+          value: "full-day",
+          label: messages.home.search.quickDurations.fullDay,
+        },
+        {
+          value: "two-day",
+          label: messages.home.search.quickDurations.sahara,
+        },
+      ],
+      [messages.catalogue.allDurations, messages.home.search.quickDurations],
+    );
+
+  const maxPriceOptions: { value: string; label: string }[] = useMemo(
+    () => [
+      { value: "", label: messages.catalogue.anyPrice },
+      { value: "50", label: isPl ? "Do 50 €" : "Up to €50" },
+      { value: "100", label: isPl ? "Do 100 €" : "Up to €100" },
+      { value: "180", label: isPl ? "Do 180 €" : "Up to €180" },
+      { value: "300", label: isPl ? "Do 300 €" : "Up to €300" },
+      { value: "600", label: isPl ? "Do 600 €" : "Up to €600" },
+    ],
+    [isPl, messages.catalogue.anyPrice],
+  );
+
+  const difficultyOptions: { value: DifficultyFilter; label: string }[] =
+    useMemo(
+      () => [
+        {
+          value: "all",
+          label: isPl ? "Wszystkie poziomy" : "All activity levels",
+        },
+        {
+          value: "easy",
+          label: isPl
+            ? `${messages.tourDetail.difficultyLevels.easy} · Spokojne tempo`
+            : `${messages.tourDetail.difficultyLevels.easy} · Relaxed pace`,
+        },
+        {
+          value: "moderate",
+          label: isPl
+            ? `${messages.tourDetail.difficultyLevels.moderate} · Lekkie spacery`
+            : `${messages.tourDetail.difficultyLevels.moderate} · Light walking / riding`,
+        },
+        {
+          value: "active",
+          label: isPl
+            ? `${messages.tourDetail.difficultyLevels.active} · Szlaki i teren`
+            : `${messages.tourDetail.difficultyLevels.active} · Mountain / full outdoor`,
+        },
+      ],
+      [isPl, messages.tourDetail.difficultyLevels],
+    );
+
+  const seasonPills: { value: CatalogueSeasonFilter; label: string }[] =
+    useMemo(
+      () => [
+        { value: "all", label: messages.catalogue.allSeasons },
+        {
+          value: "summer",
+          label: messages.availability.seasonalBadges.summer,
+        },
+        {
+          value: "off-season",
+          label: messages.availability.seasonalBadges.offSeason,
+        },
+        {
+          value: "year-round",
+          label: messages.availability.seasonalBadges.allYear,
+        },
+        { value: "autumn", label: getSeasonShortLabel("autumn", locale) },
+        { value: "winter", label: getSeasonShortLabel("winter", locale) },
+        { value: "spring", label: getSeasonShortLabel("spring", locale) },
+      ],
+      [locale, messages.availability.seasonalBadges, messages.catalogue.allSeasons],
+    );
+
+  const getCatalogueSeasonLabel = (s: CatalogueSeasonFilter): string => {
+    if (s === "off-season") return messages.availability.seasonalBadges.offSeason;
+    if (s === "year-round") return messages.availability.seasonalBadges.allYear;
+    if (s === "summer") return messages.availability.seasonalBadges.summer;
+    return getSeasonShortLabel(s, locale);
+  };
+
+  const getDurationDisplayLabel = (d: DurationFilter): string => {
+    return durationSelectOptions.find((o) => o.value === d)?.label ?? d;
+  };
+
   const syncUrl = (nextState: Partial<InitialCatalogueFilters>) => {
     const merged: InitialCatalogueFilters = {
       city,
@@ -545,7 +716,9 @@ export function ExploreCatalogue({
 
     const qs = serializeCatalogueFilters(merged).toString();
     setRecentPushedQs((prev) => [...prev.slice(-8), qs]);
-    router.replace(qs ? `/tours?${qs}` : "/tours", { scroll: false });
+    router.replace(qs ? `/${locale}/tours?${qs}` : `/${locale}/tours`, {
+      scroll: false,
+    });
   };
 
   const handleCityChange = (nextCity: DepartureHubSlug | "all") => {
@@ -556,9 +729,14 @@ export function ExploreCatalogue({
     syncUrl({ city: nextCity });
   };
 
-  const handleSeasonChange = (nextSeason: SeasonFilter) => {
+  const handleSeasonChange = (nextSeason: CatalogueSeasonFilter) => {
     setSeason(nextSeason);
     syncUrl({ season: nextSeason });
+  };
+
+  const handleDurationChange = (nextDuration: DurationFilter) => {
+    setDuration(nextDuration);
+    syncUrl({ duration: nextDuration });
   };
 
   const handleDateChange = (nextDate: string) => {
@@ -583,7 +761,9 @@ export function ExploreCatalogue({
     setSortBy("recommended");
     const qs = viewMode === "list" ? "view=list" : "";
     setRecentPushedQs((prev) => [...prev.slice(-8), qs]);
-    router.replace(qs ? `/tours?${qs}` : "/tours", { scroll: false });
+    router.replace(qs ? `/${locale}/tours?${qs}` : `/${locale}/tours`, {
+      scroll: false,
+    });
   };
 
   const openMobileFilters = () => {
@@ -681,8 +861,8 @@ export function ExploreCatalogue({
   );
 
   const evaluation = useMemo(
-    () => evaluateCatalogue(tours, committedFilters, sortBy),
-    [tours, committedFilters, sortBy],
+    () => evaluateCatalogue(tours, committedFilters, sortBy, locale),
+    [tours, committedFilters, sortBy, locale],
   );
 
   const filteredTours = evaluation.availableTours;
@@ -692,43 +872,67 @@ export function ExploreCatalogue({
   const draftFilteredCount = useMemo(
     () =>
       mobileFiltersOpen
-        ? evaluateCatalogue(tours, draft, sortBy).availableTours.length
+        ? evaluateCatalogue(tours, draft, sortBy, locale).availableTours.length
         : filteredTours.length,
-    [tours, draft, sortBy, mobileFiltersOpen, filteredTours.length],
+    [tours, draft, sortBy, mobileFiltersOpen, filteredTours.length, locale],
   );
 
-  const dateSeasonContradiction = useMemo(
-    () => checkDateSeasonContradiction(date || undefined, season),
-    [date, season],
-  );
+  const dateSeasonContradiction = useMemo(() => {
+    if (season === "off-season" && date) {
+      const ds = getSeasonForDate(date);
+      if (ds === "summer") {
+        return {
+          hasContradiction: true,
+          dateSeason: ds,
+          selectedSeason: null,
+          message: isPl
+            ? `Wybrana data (${date}) przypada na lato, podczas gdy filtr sezonu ustawiono na Wycieczki jesienne, zimowe i wiosenne. Dostępność sprawdzana jest dokładnie dla wybranej daty.`
+            : `Your selected date (${date}) falls in Summer, while your season filter is set to Autumn, Winter & Spring Experiences. Availability is checked for your exact date.`,
+        };
+      }
+      return {
+        hasContradiction: false,
+        dateSeason: ds,
+        selectedSeason: null,
+        message: null,
+      };
+    }
+    const baseSeasonFilter: SeasonFilter =
+      season === "year-round" ? "all" : (season as SeasonFilter);
+    return checkDateSeasonContradiction(
+      date || undefined,
+      baseSeasonFilter,
+      locale,
+    );
+  }, [date, season, locale, isPl]);
 
   const activePills: { key: string; label: string; onRemove: () => void }[] =
     [];
   if (city !== "all") {
     activePills.push({
       key: "city",
-      label: `City: ${getDepartureHubMeta(city)?.name ?? city}`,
+      label: `${messages.catalogue.departureCityLabel}: ${getDepartureHubMeta(city, locale)?.name ?? city}`,
       onRemove: () => handleCityChange("all"),
     });
   }
   if (season !== "all") {
     activePills.push({
       key: "season",
-      label: `Season: ${getSeasonShortLabel(season)}`,
+      label: `${messages.catalogue.seasonLabel}: ${getCatalogueSeasonLabel(season)}`,
       onRemove: () => handleSeasonChange("all"),
     });
   }
   if (date) {
     activePills.push({
       key: "date",
-      label: `Date: ${date}`,
+      label: `${messages.catalogue.dateLabel}: ${formatDateLocalized(date, locale)}`,
       onRemove: () => handleDateChange(""),
     });
   }
   if (category !== "all") {
     activePills.push({
       key: "category",
-      label: `Category: ${getCategoryMeta(category)?.shortName ?? category}`,
+      label: `${messages.catalogue.categoryLabel}: ${getCategoryMeta(category, locale)?.shortName ?? category}`,
       onRemove: () => {
         setCategory("all");
         syncUrl({ category: "all" });
@@ -738,17 +942,14 @@ export function ExploreCatalogue({
   if (duration !== "all") {
     activePills.push({
       key: "duration",
-      label: `Duration: ${duration}`,
-      onRemove: () => {
-        setDuration("all");
-        syncUrl({ duration: "all" });
-      },
+      label: `${messages.catalogue.durationLabel}: ${getDurationDisplayLabel(duration)}`,
+      onRemove: () => handleDurationChange("all"),
     });
   }
   if (tourType !== "all") {
     activePills.push({
       key: "tourType",
-      label: `Format: ${tourType === "private" ? "Private" : "Shared Group"}`,
+      label: `${messages.catalogue.formatLabel}: ${tourType === "private" ? messages.catalogue.vipOption : messages.catalogue.standardOption}`,
       onRemove: () => {
         setTourType("all");
         syncUrl({ tourType: "all" });
@@ -758,7 +959,7 @@ export function ExploreCatalogue({
   if (maxPrice) {
     activePills.push({
       key: "maxPrice",
-      label: `Max: €${maxPrice}`,
+      label: isPl ? `Maks.: ${maxPrice} €` : `Max: €${maxPrice}`,
       onRemove: () => {
         setMaxPrice("");
         setIncludeOnRequest(false);
@@ -769,7 +970,7 @@ export function ExploreCatalogue({
   if (familyOnly) {
     activePills.push({
       key: "family",
-      label: "Family-friendly",
+      label: messages.catalogue.familyFriendlyOnly,
       onRemove: () => {
         setFamilyOnly(false);
         syncUrl({ family: false });
@@ -779,7 +980,7 @@ export function ExploreCatalogue({
   if (difficulty !== "all") {
     activePills.push({
       key: "difficulty",
-      label: `Level: ${difficulty}`,
+      label: `${messages.tourDetail.difficulty}: ${messages.tourDetail.difficultyLevels[difficulty]}`,
       onRemove: () => {
         setDifficulty("all");
         syncUrl({ difficulty: "all" });
@@ -789,7 +990,7 @@ export function ExploreCatalogue({
   if (language !== "all") {
     activePills.push({
       key: "language",
-      label: `Guide: ${language}`,
+      label: `${messages.tourDetail.languages}: ${formatGuideLanguageLabel(language, locale)}`,
       onRemove: () => {
         setLanguage("all");
         syncUrl({ language: "all" });
@@ -799,7 +1000,7 @@ export function ExploreCatalogue({
   if (travellers) {
     activePills.push({
       key: "travellers",
-      label: `Guests: ${travellers}+`,
+      label: isPl ? `Osoby: ${travellers}+` : `Guests: ${travellers}+`,
       onRemove: () => {
         setTravellers("");
         syncUrl({ travellers: "" });
@@ -809,7 +1010,7 @@ export function ExploreCatalogue({
   if (query.trim()) {
     activePills.push({
       key: "q",
-      label: `Search: "${query.trim()}"`,
+      label: `${isPl ? "Szukaj" : "Search"}: "${query.trim()}"`,
       onRemove: () => {
         setQuery("");
         syncUrl({ q: "" });
@@ -819,11 +1020,13 @@ export function ExploreCatalogue({
 
   const activeContextCity = isHydrated ? preferredDepartureCity : "monastir";
   const activeContextCityName =
-    getDepartureHubMeta(activeContextCity)?.name ?? "Monastir";
+    getDepartureHubMeta(activeContextCity, locale)?.name ?? "Monastir";
 
   const showUnavailablePanel =
     unavailableOnDate.length > 0 &&
     (unavailableExpanded || filteredTours.length === 0);
+
+  const primarySuffix = isPl ? ` (${messages.nav.primaryCity})` : " (Primary)";
 
   const renderFilterFields = (mode: "desktop" | "mobile") => {
     const isMobile = mode === "mobile";
@@ -841,7 +1044,7 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}catalogue-q`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Keyword Search
+            {messages.catalogue.searchLabel}
           </label>
           <div className="relative">
             <Search
@@ -856,7 +1059,7 @@ export function ExploreCatalogue({
                   ? "mobile-catalogue-search-input"
                   : "catalogue-search-input"
               }
-              placeholder="El Jem, Kuriat, Matmata..."
+              placeholder={messages.catalogue.searchPlaceholder}
               value={state.q}
               onChange={(e) => {
                 const val = e.target.value;
@@ -881,7 +1084,7 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}filter-city`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Departure City
+            {messages.catalogue.departureCityLabel}
           </label>
           <select
             id={`${prefix}filter-city`}
@@ -897,11 +1100,11 @@ export function ExploreCatalogue({
             }}
             className={inputClass}
           >
-            <option value="all">All 6 Departure Cities</option>
+            <option value="all">{messages.catalogue.allCities}</option>
             {cities.map((c) => (
               <option key={c.slug} value={c.slug}>
                 {c.name}
-                {c.isPrimaryHub ? " (Primary)" : ""}
+                {c.isPrimaryHub ? primarySuffix : ""}
               </option>
             ))}
           </select>
@@ -913,14 +1116,14 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}filter-season`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Season
+            {messages.catalogue.seasonLabel}
           </label>
           <select
             id={`${prefix}filter-season`}
             data-testid={`${prefix}filter-season`}
             value={state.season}
             onChange={(e) => {
-              const val = e.target.value as SeasonFilter;
+              const val = e.target.value as CatalogueSeasonFilter;
               if (isMobile) {
                 setDraft((prev) => ({ ...prev, season: val }));
               } else {
@@ -929,10 +1132,19 @@ export function ExploreCatalogue({
             }}
             className={inputClass}
           >
-            <option value="all">{SEASON_LABELS.all}</option>
+            <option value="all">{getSeasonLabel("all", locale)}</option>
+            <option value="summer">
+              {messages.availability.seasonalBadges.summer}
+            </option>
+            <option value="off-season">
+              {messages.availability.seasonalBadges.offSeason}
+            </option>
+            <option value="year-round">
+              {messages.availability.seasonalBadges.allYear}
+            </option>
             {SEASONS.map((s) => (
               <option key={s} value={s}>
-                {SEASON_LABELS[s]}
+                {getSeasonLabel(s, locale)}
               </option>
             ))}
           </select>
@@ -944,7 +1156,7 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}filter-date`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Travel Date
+            {messages.catalogue.dateLabel}
           </label>
           <input
             id={`${prefix}filter-date`}
@@ -963,7 +1175,9 @@ export function ExploreCatalogue({
             className={cn(inputClass, "min-w-0 font-normal")}
           />
           <p className="mt-1 text-[11px] text-slate">
-            Checks seasonal operating months, weekdays, and date exceptions.
+            {isPl
+              ? "Sprawdza sezonowość, dni tygodnia oraz wyjątki w kalendarzu."
+              : "Checks seasonal operating months, weekdays, and date exceptions."}
           </p>
         </div>
 
@@ -973,7 +1187,7 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}filter-category`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Experience Category
+            {messages.catalogue.categoryLabel}
           </label>
           <select
             id={`${prefix}filter-category`}
@@ -990,8 +1204,8 @@ export function ExploreCatalogue({
             }}
             className={inputClass}
           >
-            <option value="all">All 5 Categories</option>
-            {EXPERIENCE_CATEGORIES.map((cat) => (
+            <option value="all">{messages.catalogue.allCategories}</option>
+            {localizedCategories.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
                 {cat.name}
               </option>
@@ -1005,7 +1219,7 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}filter-duration`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Duration
+            {messages.catalogue.durationLabel}
           </label>
           <select
             id={`${prefix}filter-duration`}
@@ -1016,13 +1230,12 @@ export function ExploreCatalogue({
               if (isMobile) {
                 setDraft((prev) => ({ ...prev, duration: val }));
               } else {
-                setDuration(val);
-                syncUrl({ duration: val });
+                handleDurationChange(val);
               }
             }}
             className={inputClass}
           >
-            {DURATION_OPTIONS.map((opt) => (
+            {durationSelectOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -1030,10 +1243,10 @@ export function ExploreCatalogue({
           </select>
         </div>
 
-        {/* Tour Format */}
+        {/* Experience Format (Standard vs VIP — never Private) */}
         <div>
           <span className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate">
-            Tour Format
+            {messages.catalogue.formatLabel}
           </span>
           <div
             className="grid grid-cols-3 gap-1.5"
@@ -1041,9 +1254,9 @@ export function ExploreCatalogue({
           >
             {(
               [
-                { value: "all", label: "All" },
-                { value: "group", label: "Group" },
-                { value: "private", label: "Private" },
+                { value: "all", label: isPl ? "Wszystkie" : "All" },
+                { value: "group", label: "Standard" },
+                { value: "private", label: "VIP" },
               ] as const
             ).map((opt) => (
               <button
@@ -1070,6 +1283,9 @@ export function ExploreCatalogue({
               </button>
             ))}
           </div>
+          <p className="mt-1 text-[11px] text-slate">
+            {messages.catalogue.allFormats}
+          </p>
         </div>
 
         {/* Max Price */}
@@ -1078,7 +1294,7 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}filter-max-price`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Max Starting Price (EUR)
+            {messages.catalogue.maxPriceLabel}
           </label>
           <select
             id={`${prefix}filter-max-price`}
@@ -1103,7 +1319,7 @@ export function ExploreCatalogue({
             }}
             className={inputClass}
           >
-            {MAX_PRICE_OPTIONS.map((opt) => (
+            {maxPriceOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -1113,7 +1329,9 @@ export function ExploreCatalogue({
           {state.maxPrice && (
             <label className="mt-2 flex min-h-[44px] sm:min-h-0 items-center justify-between gap-2 rounded-[3px] border border-sand bg-ivory px-3 py-2 text-xs cursor-pointer">
               <span className="text-charcoal">
-                Include &ldquo;Price on request&rdquo;
+                {isPl
+                  ? `Uwzględnij „${messages.terminology.priceOnRequest}”`
+                  : `Include “${messages.terminology.priceOnRequest}”`}
               </span>
               <input
                 type="checkbox"
@@ -1143,7 +1361,7 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}filter-difficulty`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Activity Level
+            {messages.tourDetail.difficulty}
           </label>
           <select
             id={`${prefix}filter-difficulty`}
@@ -1160,7 +1378,7 @@ export function ExploreCatalogue({
             }}
             className={inputClass}
           >
-            {DIFFICULTY_OPTIONS.map((opt) => (
+            {difficultyOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -1174,7 +1392,7 @@ export function ExploreCatalogue({
             htmlFor={`${prefix}filter-language`}
             className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate"
           >
-            Guide Language
+            {messages.tourDetail.languages}
           </label>
           <select
             id={`${prefix}filter-language`}
@@ -1191,10 +1409,12 @@ export function ExploreCatalogue({
             }}
             className={inputClass}
           >
-            <option value="all">Any guide language</option>
+            <option value="all">
+              {isPl ? "Dowolny język przewodnika" : "Any guide language"}
+            </option>
             {availableLanguages.map((lang) => (
               <option key={lang} value={lang}>
-                {lang}
+                {formatGuideLanguageLabel(lang, locale)}
               </option>
             ))}
           </select>
@@ -1203,7 +1423,7 @@ export function ExploreCatalogue({
         {/* Family-friendly toggle */}
         <label className="flex min-h-[44px] items-center justify-between gap-3 rounded-[3px] border border-sand bg-ivory px-3.5 py-2.5 text-sm cursor-pointer">
           <span className="font-medium text-charcoal">
-            Family-friendly only
+            {messages.catalogue.familyFriendlyOnly}
           </span>
           <input
             type="checkbox"
@@ -1231,7 +1451,7 @@ export function ExploreCatalogue({
             className="w-full"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Reset filters</span>
+            <span>{messages.catalogue.clearFilters}</span>
           </Button>
         )}
       </div>
@@ -1240,13 +1460,13 @@ export function ExploreCatalogue({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-      {/* Quick Departure City & Season Strips */}
+      {/* Quick Departure City, Duration & Season Strips */}
       <div className="mb-4 sm:mb-6 space-y-2.5 rounded-[4px] border border-sand bg-linen/70 px-3 py-3 sm:px-4 sm:py-3.5">
         {/* Departure Cities */}
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-slate">
-              Departure city:
+              {messages.catalogue.departureCityLabel}:
             </span>
             <button
               type="button"
@@ -1258,9 +1478,9 @@ export function ExploreCatalogue({
                   : "border-sand bg-ivory text-charcoal hover:bg-linen",
               )}
             >
-              All ({tours.length})
+              {isPl ? `Wszystkie (${tours.length})` : `All (${tours.length})`}
             </button>
-            {DEPARTURE_HUBS.map((cityMeta) => (
+            {localizedHubs.map((cityMeta) => (
               <button
                 key={cityMeta.slug}
                 type="button"
@@ -1283,9 +1503,38 @@ export function ExploreCatalogue({
               onClick={() => handleCityChange(activeContextCity)}
               className="inline-flex min-h-[44px] lg:min-h-0 items-center self-start sm:self-auto text-xs font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
             >
-              Filter to {activeContextCityName} →
+              {isPl
+                ? `Filtruj z: ${activeContextCityName} →`
+                : `Filter to ${activeContextCityName} →`}
             </button>
           )}
+        </div>
+
+        {/* Quick Duration Pills */}
+        <div className="flex flex-col gap-2 border-t border-sand/70 pt-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.1em] text-slate">
+              <Clock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
+              <span>{messages.catalogue.durationLabel}:</span>
+            </span>
+            {quickDurationPills.map((pill) => (
+              <button
+                key={pill.value}
+                type="button"
+                data-testid={`duration-filter-${pill.value}`}
+                aria-pressed={duration === pill.value}
+                onClick={() => handleDurationChange(pill.value)}
+                className={cn(
+                  "inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap rounded-[2px] border px-3 py-2 lg:px-2.5 lg:py-1 text-xs font-medium transition-colors cursor-pointer",
+                  duration === pill.value
+                    ? "border-mediterranean bg-mediterranean text-ivory"
+                    : "border-sand bg-ivory text-charcoal hover:border-charcoal/40",
+                )}
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Season Filter Strip */}
@@ -1293,9 +1542,9 @@ export function ExploreCatalogue({
           <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.1em] text-slate">
               <Sun className="h-3.5 w-3.5 text-terracotta" strokeWidth={1.75} />
-              <span>Season:</span>
+              <span>{messages.catalogue.seasonLabel}:</span>
             </span>
-            {SEASON_PILLS.map((pill) => (
+            {seasonPills.map((pill) => (
               <button
                 key={pill.value}
                 type="button"
@@ -1315,8 +1564,9 @@ export function ExploreCatalogue({
           </div>
 
           <span className="text-[11px] text-slate">
-            Illustrative seasonal availability — subject to operator
-            confirmation.
+            {isPl
+              ? "Przykładowa dostępność sezonowa — do potwierdzenia u organizatora."
+              : "Illustrative seasonal availability — subject to operator confirmation."}
           </span>
         </div>
       </div>
@@ -1336,7 +1586,7 @@ export function ExploreCatalogue({
               />
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-charcoal">
-                  Travel date and season filter do not match
+                  {messages.catalogue.contradictionNoticeTitle}
                 </p>
                 <p className="mt-1 text-xs sm:text-sm text-charcoal/85 leading-relaxed">
                   {dateSeasonContradiction.message}
@@ -1352,8 +1602,9 @@ export function ExploreCatalogue({
                     }
                     className="min-h-[44px] sm:min-h-0"
                   >
-                    Switch season to{" "}
-                    {getSeasonShortLabel(dateSeasonContradiction.dateSeason)}
+                    {isPl
+                      ? `Zmień sezon na: ${getSeasonShortLabel(dateSeasonContradiction.dateSeason, locale)}`
+                      : `Switch season to ${getSeasonShortLabel(dateSeasonContradiction.dateSeason, locale)}`}
                   </Button>
                   <Button
                     type="button"
@@ -1363,7 +1614,9 @@ export function ExploreCatalogue({
                     onClick={() => handleSeasonChange("all")}
                     className="min-h-[44px] sm:min-h-0 bg-ivory"
                   >
-                    Show all seasons for {date}
+                    {isPl
+                      ? `Wszystkie sezony dla ${formatDateLocalized(date, locale)}`
+                      : `Show all seasons for ${date}`}
                   </Button>
                   <Button
                     type="button"
@@ -1373,7 +1626,7 @@ export function ExploreCatalogue({
                     onClick={() => handleDateChange("")}
                     className="min-h-[44px] sm:min-h-0 bg-ivory"
                   >
-                    Clear travel date
+                    {isPl ? "Wyczyść datę wyjazdu" : "Clear travel date"}
                   </Button>
                 </div>
               </div>
@@ -1384,13 +1637,13 @@ export function ExploreCatalogue({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Desktop Sticky Sidebar */}
         <aside
-          aria-label="Catalogue filters"
+          aria-label={messages.catalogue.filtersTitle}
           className="hidden lg:block lg:col-span-3"
         >
           <div className="sticky top-24 rounded-[4px] border border-sand bg-linen p-5">
             <div className="mb-4 flex items-center justify-between border-b border-sand pb-3">
               <h2 className="font-serif text-xl font-medium text-charcoal">
-                Refine Excursions
+                {messages.catalogue.filtersTitle}
               </h2>
               <Badge tone="ivory">{filteredTours.length}</Badge>
             </div>
@@ -1414,7 +1667,7 @@ export function ExploreCatalogue({
                 className="min-h-[44px] px-3.5 lg:hidden"
               >
                 <SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} />
-                <span>Filters</span>
+                <span>{messages.catalogue.showFilters}</span>
                 {activePills.length > 0 && (
                   <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta px-1.5 font-mono text-[11px] font-semibold text-ivory">
                     {activePills.length}
@@ -1429,32 +1682,34 @@ export function ExploreCatalogue({
               >
                 <span className="font-semibold">{filteredTours.length}</span>{" "}
                 <span className="text-slate">
-                  excursion{filteredTours.length === 1 ? "" : "s"} found
+                  {isPl
+                    ? `${pluralizePl(filteredTours.length, "wycieczka", "wycieczki", "wycieczek")} w wynikach`
+                    : `excursion${filteredTours.length === 1 ? "" : "s"} found`}
                 </span>
                 {city !== "all" && (
                   <span className="text-slate">
                     {" "}
-                    from{" "}
+                    {isPl ? "z miasta" : "from"}{" "}
                     <strong className="font-medium text-charcoal">
-                      {getDepartureHubMeta(city)?.name ?? city}
+                      {getDepartureHubMeta(city, locale)?.name ?? city}
                     </strong>
                   </span>
                 )}
                 {season !== "all" && (
                   <span className="text-slate">
                     {" "}
-                    in{" "}
+                    ·{" "}
                     <strong className="font-medium text-charcoal">
-                      {getSeasonShortLabel(season)}
+                      {getCatalogueSeasonLabel(season)}
                     </strong>
                   </span>
                 )}
                 {date && (
                   <span className="text-slate">
                     {" "}
-                    for{" "}
+                    {isPl ? "na dzień" : "for"}{" "}
                     <strong className="font-medium text-charcoal">
-                      {date}
+                      {formatDateLocalized(date, locale)}
                     </strong>
                   </span>
                 )}
@@ -1463,7 +1718,7 @@ export function ExploreCatalogue({
               {/* Sort + View Toggle */}
               <div className="flex min-w-0 flex-1 items-center justify-end gap-2 lg:flex-none">
                 <label htmlFor="sort-select" className="sr-only">
-                  Sort excursions
+                  {messages.catalogue.sortLabel}
                 </label>
                 <select
                   id="sort-select"
@@ -1476,21 +1731,31 @@ export function ExploreCatalogue({
                   }}
                   className="min-h-[44px] h-11 lg:min-h-0 lg:h-9 min-w-0 flex-1 max-w-[190px] lg:max-w-none lg:flex-none rounded-[3px] border border-sand bg-ivory px-2.5 lg:px-3 text-base lg:text-xs font-medium text-charcoal focus:border-mediterranean"
                 >
-                  <option value="recommended">Sort: Recommended</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="duration">Duration: Shortest</option>
+                  <option value="recommended">
+                    {messages.catalogue.sortOptions.featured}
+                  </option>
+                  <option value="price-asc">
+                    {messages.catalogue.sortOptions.priceAsc}
+                  </option>
+                  <option value="price-desc">
+                    {messages.catalogue.sortOptions.priceDesc}
+                  </option>
+                  <option value="duration">
+                    {messages.catalogue.sortOptions.durationAsc}
+                  </option>
                 </select>
 
                 <div
                   role="group"
-                  aria-label="Catalogue view mode"
+                  aria-label={
+                    isPl ? "Widok katalogu" : "Catalogue view mode"
+                  }
                   className="inline-flex shrink-0 rounded-[3px] border border-sand bg-ivory p-0.5"
                 >
                   <button
                     type="button"
                     data-testid="view-grid-btn"
-                    aria-label="Editorial grid view"
+                    aria-label={isPl ? "Widok siatki" : "Editorial grid view"}
                     aria-pressed={viewMode === "grid"}
                     onClick={() => {
                       setViewMode("grid");
@@ -1511,7 +1776,7 @@ export function ExploreCatalogue({
                   <button
                     type="button"
                     data-testid="view-list-btn"
-                    aria-label="Compact list view"
+                    aria-label={isPl ? "Widok listy" : "Compact list view"}
                     aria-pressed={viewMode === "list"}
                     onClick={() => {
                       setViewMode("list");
@@ -1554,7 +1819,7 @@ export function ExploreCatalogue({
                 onClick={handleClearAll}
                 className="inline-flex min-h-[44px] lg:min-h-0 shrink-0 items-center whitespace-nowrap px-2 text-xs font-semibold text-terracotta hover:underline cursor-pointer"
               >
-                Reset filters
+                {messages.catalogue.clearFilters}
               </button>
             </div>
           )}
@@ -1571,11 +1836,9 @@ export function ExploreCatalogue({
                   strokeWidth={1.75}
                 />
                 <span>
-                  {hiddenOnRequestCount}{" "}
-                  {hiddenOnRequestCount === 1
-                    ? "excursion priced on request is"
-                    : "excursions priced on request are"}{" "}
-                  hidden while filtering up to €{maxPrice}.
+                  {isPl
+                    ? `Ukryto ${formatToursCount(hiddenOnRequestCount, "pl")} z oznaczeniem „${messages.terminology.priceOnRequest}” przy limicie do ${maxPrice} €.`
+                    : `${hiddenOnRequestCount} ${hiddenOnRequestCount === 1 ? "excursion priced on request is" : "excursions priced on request are"} hidden while filtering up to €${maxPrice}.`}
                 </span>
               </span>
               <button
@@ -1586,7 +1849,9 @@ export function ExploreCatalogue({
                 }}
                 className="inline-flex min-h-[44px] sm:min-h-0 items-center font-semibold text-mediterranean hover:text-terracotta cursor-pointer"
               >
-                Show Price on request tours
+                {isPl
+                  ? `Pokaż oferty „${messages.terminology.priceOnRequest}”`
+                  : "Show Price on request tours"}
               </button>
             </div>
           )}
@@ -1595,9 +1860,9 @@ export function ExploreCatalogue({
           {filteredTours.length === 0 ? (
             <div className="mt-8 space-y-4">
               <EmptyState
-                title="No excursions are available for those exact filters"
-                description="Your selected travel date and departure city have not been changed. Try one of the options below or review why matching excursions are not operating on your date."
-                actionLabel="Reset filters"
+                title={messages.catalogue.noResultsTitle}
+                description={messages.catalogue.noResultsBody}
+                actionLabel={messages.catalogue.clearFilters}
                 onAction={handleClearAll}
               />
               <div className="flex flex-wrap justify-center gap-2">
@@ -1609,7 +1874,9 @@ export function ExploreCatalogue({
                     onClick={() => handleDateChange("")}
                     className="min-h-[44px] sm:min-h-0"
                   >
-                    Clear travel date ({date})
+                    {isPl
+                      ? `Wyczyść datę (${formatDateLocalized(date, locale)})`
+                      : `Clear travel date (${date})`}
                   </Button>
                 )}
                 {season !== "all" && (
@@ -1620,7 +1887,7 @@ export function ExploreCatalogue({
                     onClick={() => handleSeasonChange("all")}
                     className="min-h-[44px] sm:min-h-0"
                   >
-                    Show all seasons
+                    {messages.catalogue.allSeasons}
                   </Button>
                 )}
                 {city !== "all" && (
@@ -1631,7 +1898,7 @@ export function ExploreCatalogue({
                     onClick={() => handleCityChange("all")}
                     className="min-h-[44px] sm:min-h-0"
                   >
-                    Show all departure cities
+                    {messages.catalogue.allCities}
                   </Button>
                 )}
               </div>
@@ -1652,7 +1919,7 @@ export function ExploreCatalogue({
                     date && dateAvailability
                       ? {
                           status: dateAvailability.status,
-                          message: `${dateAvailability.statusLabel} · ${date}`,
+                          message: `${dateAvailability.statusLabel} · ${formatDateLocalized(date, locale)}`,
                         }
                       : undefined
                   }
@@ -1675,7 +1942,7 @@ export function ExploreCatalogue({
                     date && dateAvailability
                       ? {
                           status: dateAvailability.status,
-                          message: `${dateAvailability.statusLabel} · ${date}`,
+                          message: `${dateAvailability.statusLabel} · ${formatDateLocalized(date, locale)}`,
                         }
                       : undefined
                   }
@@ -1703,12 +1970,14 @@ export function ExploreCatalogue({
                   />
                   <div>
                     <h3 className="font-serif text-lg font-medium text-charcoal">
-                      Not available on {date} ({unavailableOnDate.length}{" "}
-                      excursion{unavailableOnDate.length === 1 ? "" : "s"})
+                      {isPl
+                        ? `Niedostępne ${formatDateLocalized(date, locale)} (${formatToursCount(unavailableOnDate.length, "pl")})`
+                        : `Not available on ${date} (${unavailableOnDate.length} excursion${unavailableOnDate.length === 1 ? "" : "s"})`}
                     </h3>
                     <p className="text-xs text-slate">
-                      View why these excursions are not operating on {date} and
-                      see the next illustrative date.
+                      {isPl
+                        ? `Sprawdź powód braku wyjazdu w dniu ${formatDateLocalized(date, locale)} oraz najbliższy orientacyjny termin.`
+                        : `View why these excursions are not operating on ${date} and see the next illustrative date.`}
                     </p>
                   </div>
                 </div>
@@ -1729,12 +1998,12 @@ export function ExploreCatalogue({
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <Link
+                            <LocaleLink
                               href={`/tours/${tour.slug}`}
                               className="font-serif text-base font-medium text-charcoal hover:text-terracotta"
                             >
                               {tour.title}
-                            </Link>
+                            </LocaleLink>
                             <Badge
                               tone={getAvailabilityBadgeTone(
                                 dateAvailability.status,
@@ -1761,19 +2030,21 @@ export function ExploreCatalogue({
                               }
                               className="min-h-[44px] sm:min-h-0 bg-ivory"
                             >
-                              Check {nextAvailableDate}
+                              {isPl
+                                ? `Sprawdź ${formatDateLocalized(nextAvailableDate, locale)}`
+                                : `Check ${nextAvailableDate}`}
                             </Button>
                           )}
-                          <Link
+                          <LocaleLink
                             href={`/tours/${tour.slug}`}
                             className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 px-2 text-xs font-semibold text-mediterranean hover:text-terracotta"
                           >
-                            <span>View tour</span>
+                            <span>{messages.tourCard.viewDetails}</span>
                             <ArrowUpRight
                               className="h-3.5 w-3.5"
                               strokeWidth={1.75}
                             />
-                          </Link>
+                          </LocaleLink>
                         </div>
                       </li>
                     ),
@@ -1789,8 +2060,13 @@ export function ExploreCatalogue({
       <BottomSheet
         isOpen={mobileFiltersOpen}
         onClose={() => setMobileFiltersOpen(false)}
-        title="Filter Excursions"
-        description="Adjust departure city, season, date, style, budget, and duration, then apply."
+        title={messages.catalogue.filtersTitle}
+        description={
+          isPl
+            ? "Dopasuj miasto wyjazdu, sezon, datę, kategorię, budżet oraz czas trwania, a następnie zatwierdź."
+            : "Adjust departure city, season, date, style, budget, and duration, then apply."
+        }
+        closeLabel={messages.common.close}
         dataTestId="mobile-filters-sheet"
         footer={
           <div className="flex items-center gap-3">
@@ -1803,7 +2079,7 @@ export function ExploreCatalogue({
               className="min-h-[44px] shrink-0"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.75} />
-              <span>Reset</span>
+              <span>{isPl ? "Resetuj" : "Reset"}</span>
             </Button>
             <Button
               type="button"
@@ -1813,7 +2089,9 @@ export function ExploreCatalogue({
               onClick={handleApplyMobileDraft}
               className="min-h-[44px] flex-1"
             >
-              <span>Apply Filters ({draftFilteredCount})</span>
+              <span>
+                {messages.catalogue.applyFilters} ({draftFilteredCount})
+              </span>
             </Button>
           </div>
         }

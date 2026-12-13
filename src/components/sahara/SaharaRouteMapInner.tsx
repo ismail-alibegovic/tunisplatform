@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Hand, Lock } from "lucide-react";
+import { useLocale } from "@/context/LocaleContext";
 import type { TourCheckpoint } from "@/types/domain";
 
 export interface SaharaRouteMapInnerProps {
@@ -17,6 +18,8 @@ export function SaharaRouteMapInner({
   activeCheckpointId,
   onSelectCheckpoint,
 }: SaharaRouteMapInnerProps) {
+  const { locale } = useLocale();
+  const isPl = locale === "pl";
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
@@ -99,6 +102,8 @@ export function SaharaRouteMapInner({
       opacity: 0.85,
     }).addTo(layerGroup);
 
+    const dayLabel = isPl ? "Dzień" : "Day";
+
     checkpoints.forEach((cp) => {
       const isOvernight = cp.type === "overnight";
       const isSelected = cp.id === activeCheckpointId;
@@ -122,7 +127,7 @@ export function SaharaRouteMapInner({
       const marker = L.marker(cp.coordinates, { icon }).addTo(layerGroup);
       marker.bindPopup(
         `<div style="min-width:170px;">
-          <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#5A5D56;margin:0 0 2px;">Day ${cp.day} · ${cp.illustrativeTime}</p>
+          <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#5A5D56;margin:0 0 2px;">${dayLabel} ${cp.day} · ${cp.illustrativeTime}</p>
           <p style="font-weight:600;font-size:13px;color:#242723;margin:0 0 4px;">${cp.title}</p>
           <p style="font-size:12px;color:#5A5D56;margin:0;">${cp.summary}</p>
         </div>`,
@@ -136,7 +141,7 @@ export function SaharaRouteMapInner({
 
     const bounds = L.latLngBounds(coords);
     map.fitBounds(bounds, { padding: [36, 36], maxZoom: 8 });
-  }, [checkpoints, activeCheckpointId, onSelectCheckpoint]);
+  }, [checkpoints, activeCheckpointId, onSelectCheckpoint, isPl]);
 
   useEffect(() => {
     const marker = markersRef.current[activeCheckpointId];
@@ -151,7 +156,11 @@ export function SaharaRouteMapInner({
       <div
         ref={containerRef}
         className="h-[300px] sm:h-[400px] lg:h-[440px] w-full overflow-hidden z-10"
-        aria-label="Interactive Sahara 2-day route map"
+        aria-label={
+          isPl
+            ? "Interaktywna mapa 2-dniowej trasy na Saharę"
+            : "Interactive Sahara 2-day route map"
+        }
       />
       {isTouchDevice && !mapUnlocked && (
         <div className="pointer-events-none absolute inset-0 z-20 flex items-end justify-center bg-charcoal/10 p-3">
@@ -161,7 +170,11 @@ export function SaharaRouteMapInner({
             className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[3px] border border-sand bg-ivory/95 px-4 py-2 text-xs font-semibold text-charcoal shadow-sm backdrop-blur-xs cursor-pointer"
           >
             <Hand className="h-4 w-4 text-terracotta" strokeWidth={1.75} />
-            <span>Tap to pan & zoom map</span>
+            <span>
+              {isPl
+                ? "Dotknij, aby przesuwać i przybliżać mapę"
+                : "Tap to pan & zoom map"}
+            </span>
           </button>
         </div>
       )}
@@ -172,7 +185,7 @@ export function SaharaRouteMapInner({
           className="absolute right-3 top-3 z-20 inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-sand bg-ivory/95 px-3 py-2 text-xs font-semibold text-charcoal shadow-sm cursor-pointer"
         >
           <Lock className="h-3.5 w-3.5 text-mediterranean" strokeWidth={1.75} />
-          <span>Lock map</span>
+          <span>{isPl ? "Zablokuj mapę" : "Lock map"}</span>
         </button>
       )}
     </div>

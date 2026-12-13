@@ -1,6 +1,6 @@
 import type { DepartureHubSlug } from "@/types/domain";
 import type { SupportedCurrency } from "@/lib/currency";
-import type { SupportedLocale } from "@/config/locales";
+import type { ActiveLocale, SupportedLocale } from "@/config/locales";
 
 export type BrandKey = "tunaya" | "tuniway" | "zayra";
 
@@ -47,11 +47,45 @@ function resolveContactChannels(): Pick<
   };
 }
 
-const DEFAULT_DEMO_DISCLAIMER =
-  "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.";
+const BRAND_COPY_BY_LOCALE: Record<
+  ActiveLocale,
+  {
+    tagline: string;
+    workingBrandNote: string;
+    demoDisclaimer: string;
+    demoContactNotice: string;
+    operatorRegion: string;
+  }
+> = {
+  en: {
+    tagline: "Curated Tunisia Excursions & VIP Journeys",
+    workingBrandNote:
+      "Tunaya is a temporary working brand for this preview platform, designed for local Tunisia excursion operator Zohajr.",
+    demoDisclaimer:
+      "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
+    demoContactNotice:
+      "Direct phone, email, and WhatsApp details will be published once confirmed by our local operator in Tunisia. Please use the preview inquiry form in the meantime.",
+    operatorRegion: "Tunisia",
+  },
+  pl: {
+    tagline: "Wyselekcjonowane wycieczki po Tunezji i doświadczenia VIP",
+    workingBrandNote:
+      "Tunaya to robocza marka tej platformy podglądowej, przygotowanej dla lokalnego organizatora wycieczek w Tunezji — Zohajra.",
+    demoDisclaimer:
+      "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
+    demoContactNotice:
+      "Bezpośredni numer telefonu, adres e-mail oraz WhatsApp zostaną opublikowane po potwierdzeniu przez lokalnego organizatora w Tunezji. W międzyczasie skorzystaj z formularza zapytania.",
+    operatorRegion: "Tunezja",
+  },
+};
 
-const DEFAULT_CONTACT_NOTICE =
-  "Direct phone, email, and WhatsApp details will be published once confirmed by our local operator in Tunisia. Please use the preview inquiry form in the meantime.";
+export function getBrandCopy(locale: ActiveLocale = "en") {
+  return BRAND_COPY_BY_LOCALE[locale] ?? BRAND_COPY_BY_LOCALE.en;
+}
+
+const DEFAULT_DEMO_DISCLAIMER = BRAND_COPY_BY_LOCALE.en.demoDisclaimer;
+
+const DEFAULT_CONTACT_NOTICE = BRAND_COPY_BY_LOCALE.en.demoContactNotice;
 
 const BRAND_PRESETS: Record<
   BrandKey,
@@ -67,7 +101,7 @@ const BRAND_PRESETS: Record<
   tunaya: {
     name: "Tunaya",
     legalName: "Tunaya Mediterranean Experiences",
-    tagline: "Curated Tunisia Excursions & Private Journeys",
+    tagline: "Curated Tunisia Excursions & VIP Journeys",
     workingBrandNote:
       "Tunaya is a temporary working brand for this preview platform, designed for local Tunisia excursion operator Zohajr.",
     demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
@@ -81,9 +115,9 @@ const BRAND_PRESETS: Record<
   tuniway: {
     name: "Tuniway",
     legalName: "Tuniway Experiences Tunisia",
-    tagline: "Curated Tunisia Excursions & Private Journeys",
+    tagline: "Curated Tunisia Excursions & VIP Journeys",
     workingBrandNote:
-      "Preview platform for local Tunisia excursions and private journeys.",
+      "Preview platform for local Tunisia excursions and VIP journeys.",
     demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
     demoContactNotice: DEFAULT_CONTACT_NOTICE,
     domain: "tuniway.com",
@@ -95,9 +129,9 @@ const BRAND_PRESETS: Record<
   zayra: {
     name: "Zayra",
     legalName: "Zayra Tunisia Journeys",
-    tagline: "Curated Tunisia Excursions & Private Journeys",
+    tagline: "Curated Tunisia Excursions & VIP Journeys",
     workingBrandNote:
-      "Preview platform for local Tunisia excursions and private journeys.",
+      "Preview platform for local Tunisia excursions and VIP journeys.",
     demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
     demoContactNotice: DEFAULT_CONTACT_NOTICE,
     domain: "zayra.travel",

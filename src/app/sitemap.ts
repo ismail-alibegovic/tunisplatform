@@ -1,7 +1,27 @@
 import type { MetadataRoute } from "next";
 import { brandConfig } from "@/config/brand";
+import { ACTIVE_LOCALES } from "@/config/locales";
 import { DEPARTURE_HUBS } from "@/config/navigation";
 import { getServerCatalogService } from "@/lib/services/catalogServer";
+
+function buildLocalizedEntries(
+  baseUrl: string,
+  path: string,
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+  priority: number,
+): MetadataRoute.Sitemap {
+  return ACTIVE_LOCALES.map((lang) => ({
+    url: `${baseUrl}/${lang}${path}`,
+    changeFrequency,
+    priority,
+    alternates: {
+      languages: {
+        en: `${baseUrl}/en${path}`,
+        pl: `${baseUrl}/pl${path}`,
+      },
+    },
+  }));
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = `https://${brandConfig.domain}`;
@@ -14,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/destinations",
     "/experiences",
     "/sahara",
+    "/vip",
     "/build-your-trip",
     "/booking/manage",
     "/saved",
@@ -23,19 +44,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/terms",
   ];
 
-  const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
-    url: `${baseUrl}${path}`,
-    changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : 0.7,
-  }));
+  const staticEntries: MetadataRoute.Sitemap = staticPaths.flatMap((path) =>
+    buildLocalizedEntries(
+      baseUrl,
+      path,
+      path === "" ? "weekly" : "monthly",
+      path === "" ? 1 : 0.7,
+    ),
+  );
 
   const tourEntries: MetadataRoute.Sitemap = catalog
     .getAllTours()
-    .map((tour) => ({
-      url: `${baseUrl}/tours/${tour.slug}`,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    }));
+    .flatMap((tour) =>
+      buildLocalizedEntries(baseUrl, `/tours/${tour.slug}`, "weekly", 0.85),
+    );
 
   const diskDestinations = catalog.getAllDepartureCities();
   const destinationSlugs =
@@ -43,21 +65,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? diskDestinations.map((city) => city.slug)
       : DEPARTURE_HUBS.map((hub) => hub.slug);
 
-  const destinationEntries: MetadataRoute.Sitemap = destinationSlugs.map(
-    (slug) => ({
-      url: `${baseUrl}/destinations/${slug}`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }),
+  const destinationEntries: MetadataRoute.Sitemap = destinationSlugs.flatMap(
+    (slug) =>
+      buildLocalizedEntries(baseUrl, `/destinations/${slug}`, "weekly", 0.8),
   );
 
   const collectionEntries: MetadataRoute.Sitemap = catalog
     .getAllCollections()
-    .map((collection) => ({
-      url: `${baseUrl}/collections/${collection.slug}`,
-      changeFrequency: "monthly",
-      priority: 0.75,
-    }));
+    .flatMap((collection) =>
+      buildLocalizedEntries(
+        baseUrl,
+        `/collections/${collection.slug}`,
+        "monthly",
+        0.75,
+      ),
+    );
 
   return [
     ...staticEntries,

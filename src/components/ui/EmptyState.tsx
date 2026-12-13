@@ -1,7 +1,9 @@
-import Link from "next/link";
+"use client";
+
 import type { ReactNode } from "react";
 import { Compass } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
+import { LocaleLink } from "@/components/ui/LocaleLink";
 import { cn } from "@/lib/utils";
 
 export interface EmptyStateProps {
@@ -44,12 +46,12 @@ export function EmptyState({
       {(actionLabel || secondaryAction) && (
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           {actionLabel && actionHref && (
-            <Link
+            <LocaleLink
               href={actionHref}
               className={buttonVariants({ variant: "primary", size: "md" })}
             >
               {actionLabel}
-            </Link>
+            </LocaleLink>
           )}
           {actionLabel && !actionHref && onAction && (
             <button

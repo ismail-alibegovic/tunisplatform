@@ -1,6 +1,10 @@
+"use client";
+
 import { Clock, Info, ShieldCheck } from "lucide-react";
-import type { ConfirmationStatus, VerificationStatus } from "@/types/domain";
+import type { ActiveLocale } from "@/config/locales";
+import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
+import type { ConfirmationStatus, VerificationStatus } from "@/types/domain";
 
 export interface VerificationBadgeProps {
   confirmationStatus?: ConfirmationStatus;
@@ -10,32 +14,59 @@ export interface VerificationBadgeProps {
   className?: string;
 }
 
-const CONFIRMATION_META: Record<
-  ConfirmationStatus,
-  {
-    label: string;
-    shortLabel: string;
-    toneClass: string;
-    Icon: typeof ShieldCheck;
-  }
+const CONFIRMATION_META_BY_LOCALE: Record<
+  ActiveLocale,
+  Record<
+    ConfirmationStatus,
+    {
+      label: string;
+      shortLabel: string;
+      toneClass: string;
+      Icon: typeof ShieldCheck;
+    }
+  >
 > = {
-  "operator-confirmed": {
-    label: "Confirmed by local operator",
-    shortLabel: "Confirmed",
-    toneClass: "border-olive/35 bg-olive/10 text-olive",
-    Icon: ShieldCheck,
+  en: {
+    "operator-confirmed": {
+      label: "Confirmed by local operator",
+      shortLabel: "Confirmed",
+      toneClass: "border-olive/35 bg-olive/10 text-olive",
+      Icon: ShieldCheck,
+    },
+    "sample-unconfirmed": {
+      label: "Sample · On request (operator confirmation)",
+      shortLabel: "Sample · On request",
+      toneClass:
+        "border-mediterranean/30 bg-mediterranean/10 text-mediterranean",
+      Icon: Clock,
+    },
+    "demo-illustrative": {
+      label: "Illustrative demo details",
+      shortLabel: "Illustrative demo",
+      toneClass: "border-sand bg-linen/80 text-slate",
+      Icon: Info,
+    },
   },
-  "sample-unconfirmed": {
-    label: "Sample · On request (operator confirmation)",
-    shortLabel: "Sample · On request",
-    toneClass: "border-mediterranean/30 bg-mediterranean/10 text-mediterranean",
-    Icon: Clock,
-  },
-  "demo-illustrative": {
-    label: "Illustrative demo details",
-    shortLabel: "Illustrative demo",
-    toneClass: "border-sand bg-linen/80 text-slate",
-    Icon: Info,
+  pl: {
+    "operator-confirmed": {
+      label: "Potwierdzone przez lokalnego organizatora",
+      shortLabel: "Potwierdzone",
+      toneClass: "border-olive/35 bg-olive/10 text-olive",
+      Icon: ShieldCheck,
+    },
+    "sample-unconfirmed": {
+      label: "Przykład · Na zapytanie (potwierdzenie organizatora)",
+      shortLabel: "Przykład · Na zapytanie",
+      toneClass:
+        "border-mediterranean/30 bg-mediterranean/10 text-mediterranean",
+      Icon: Clock,
+    },
+    "demo-illustrative": {
+      label: "Dane poglądowe (tryb podglądu)",
+      shortLabel: "Dane poglądowe",
+      toneClass: "border-sand bg-linen/80 text-slate",
+      Icon: Info,
+    },
   },
 };
 
@@ -43,7 +74,11 @@ function resolveConfirmationStatus(
   confirmationStatus?: ConfirmationStatus,
   legacyStatus?: VerificationStatus | ConfirmationStatus,
 ): ConfirmationStatus {
-  if (confirmationStatus && confirmationStatus in CONFIRMATION_META) {
+  if (
+    confirmationStatus === "operator-confirmed" ||
+    confirmationStatus === "sample-unconfirmed" ||
+    confirmationStatus === "demo-illustrative"
+  ) {
     return confirmationStatus;
   }
   if (legacyStatus === "operator-confirmed") {
@@ -65,8 +100,11 @@ export function VerificationBadge({
   compact = false,
   className,
 }: VerificationBadgeProps) {
+  const { locale } = useLocale();
   const resolved = resolveConfirmationStatus(confirmationStatus, status);
-  const meta = CONFIRMATION_META[resolved];
+  const meta =
+    CONFIRMATION_META_BY_LOCALE[locale]?.[resolved] ??
+    CONFIRMATION_META_BY_LOCALE.en[resolved];
   const Icon = meta.Icon;
 
   return (

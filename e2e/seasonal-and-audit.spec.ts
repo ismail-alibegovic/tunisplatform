@@ -307,7 +307,7 @@ test.describe("Tunaya Seasonal Discovery, Honesty & Audit Suite", () => {
     // Navigate into a tour detail page from filtered results
     const firstTourLink = page
       .getByTestId("catalogue-results-grid")
-      .locator('a[href^="/tours/"]')
+      .locator('a[href*="/tours/"]')
       .first();
     await firstTourLink.click();
     await page.waitForURL(/\/tours\/[a-z0-9-]+/);
@@ -357,7 +357,7 @@ test.describe("Tunaya Seasonal Discovery, Honesty & Audit Suite", () => {
     await assertNoHorizontalOverflow(page, "el-jem detail mobile");
   });
 
-  test("09. Shared per-person scales with adults; Private Yacht flat rate does NOT multiply", async ({
+  test("09. Shared per-person scales with adults; VIP Yacht flat rate does NOT multiply", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -417,7 +417,7 @@ test.describe("Tunaya Seasonal Discovery, Honesty & Audit Suite", () => {
     await assertNoHorizontalOverflow(page, "build-your-trip desktop");
   });
 
-  test("11. Private Transfer Enquiry honest demo submission on /build-your-trip and /contact (desktop & mobile)", async ({
+  test("11. VIP Transfer Enquiry honest demo submission on /build-your-trip and /contact (desktop & mobile)", async ({
     page,
   }) => {
     // Desktop on /build-your-trip

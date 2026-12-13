@@ -1,10 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, Check, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { formatToursCount } from "@/lib/i18n/formatting";
 import { cn } from "@/lib/utils";
 import type { DepartureCity, Tour } from "@/types/domain";
 
@@ -17,6 +19,7 @@ export function DepartureHubsExplorer({
   cities,
   tours,
 }: DepartureHubsExplorerProps) {
+  const { locale, messages } = useLocale();
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
 
@@ -35,6 +38,11 @@ export function DepartureHubsExplorer({
   const countToursForCity = (slug: DepartureCity["slug"]) =>
     tours.filter((t) => t.departureCitySlugs.includes(slug)).length;
 
+  const guideLabel = locale === "pl" ? "Przewodnik" : "Destination guide";
+  const toursFromPrefix = locale === "pl" ? "Wycieczki z:" : "Tours from";
+  const useCityLabel = locale === "pl" ? "Wybierz" : "Use city";
+  const activeShortLabel = locale === "pl" ? "Aktywne" : "Active";
+
   return (
     <div className="space-y-5 sm:space-y-6">
       {/* Monastir Primary Departure City Highlight */}
@@ -43,15 +51,18 @@ export function DepartureHubsExplorer({
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="terracotta">Primary Departure City</Badge>
+                <Badge tone="terracotta">
+                  {messages.home.destinations.primaryBadge}
+                </Badge>
                 <Badge tone="linen">{primaryCity.region}</Badge>
                 <span className="font-mono text-xs text-slate">
-                  {countToursForCity(primaryCity.slug)} excursions available
+                  {formatToursCount(countToursForCity(primaryCity.slug), locale)}{" "}
+                  {locale === "pl" ? "dostępnych" : "available"}
                 </span>
               </div>
 
               <h3 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-charcoal text-balance">
-                Tours from {primaryCity.name}
+                {toursFromPrefix} {primaryCity.name}
               </h3>
 
               <p className="mt-2 text-sm sm:text-base text-charcoal/80 leading-relaxed">
@@ -85,14 +96,14 @@ export function DepartureHubsExplorer({
                 {activePreference === primaryCity.slug ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-olive" strokeWidth={2} />
-                    <span>Active Departure City</span>
+                    <span>{messages.destinations.activeHubConfirmed}</span>
                   </>
                 ) : (
-                  <span>Set as Departure City</span>
+                  <span>{messages.destinations.setActiveHubBtn}</span>
                 )}
               </Button>
 
-              <Link
+              <LocaleLink
                 href={`/destinations/${primaryCity.slug}`}
                 className={buttonVariants({
                   variant: "outline",
@@ -100,10 +111,10 @@ export function DepartureHubsExplorer({
                   className: "min-h-[44px] sm:min-h-0",
                 })}
               >
-                <span>Destination guide</span>
-              </Link>
+                <span>{guideLabel}</span>
+              </LocaleLink>
 
-              <Link
+              <LocaleLink
                 href={`/tours?city=${primaryCity.slug}`}
                 className={buttonVariants({
                   variant: "primary",
@@ -111,9 +122,11 @@ export function DepartureHubsExplorer({
                   className: "min-h-[44px] sm:min-h-0",
                 })}
               >
-                <span>Tours from {primaryCity.name}</span>
+                <span>
+                  {toursFromPrefix} {primaryCity.name}
+                </span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </Link>
+              </LocaleLink>
             </div>
           </div>
         </article>
@@ -137,7 +150,7 @@ export function DepartureHubsExplorer({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge tone="mediterranean">{city.region}</Badge>
                   <span className="font-mono text-xs text-slate">
-                    {count} excursion{count === 1 ? "" : "s"}
+                    {formatToursCount(count, locale)}
                   </span>
                 </div>
 
@@ -162,19 +175,21 @@ export function DepartureHubsExplorer({
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-sand pt-3.5 text-xs">
                 <div className="flex flex-wrap items-center gap-3">
-                  <Link
+                  <LocaleLink
                     href={`/tours?city=${city.slug}`}
                     className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 font-semibold text-terracotta hover:underline"
                   >
-                    <span>Tours from {city.name}</span>
+                    <span>
+                      {toursFromPrefix} {city.name}
+                    </span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </Link>
-                  <Link
+                  </LocaleLink>
+                  <LocaleLink
                     href={`/destinations/${city.slug}`}
                     className="inline-flex min-h-[44px] sm:min-h-0 items-center font-medium text-mediterranean hover:text-terracotta"
                   >
-                    <span>Destination guide</span>
-                  </Link>
+                    <span>{guideLabel}</span>
+                  </LocaleLink>
                 </div>
 
                 <button
@@ -191,10 +206,10 @@ export function DepartureHubsExplorer({
                   {isSelected ? (
                     <>
                       <Check className="h-3 w-3" strokeWidth={2} />
-                      <span>Active</span>
+                      <span>{activeShortLabel}</span>
                     </>
                   ) : (
-                    <span>Use city</span>
+                    <span>{useCityLabel}</span>
                   )}
                 </button>
               </div>

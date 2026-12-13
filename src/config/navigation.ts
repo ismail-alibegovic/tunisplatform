@@ -1,3 +1,4 @@
+import type { ActiveLocale } from "@/config/locales";
 import type {
   DepartureHubSlug,
   ExperienceCategorySlug,
@@ -77,7 +78,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
     regionLabel: "Sousse Marina Resort",
     isPrimary: false,
     shortDescription:
-      "Andalusian-style yacht harbour specializing in catamaran sails, private charters, quad trails, and cultural tours.",
+      "Andalusian-style yacht harbour specializing in catamaran sails, VIP boat charters, quad trails, and cultural tours.",
     coordinates: [35.8931, 10.5942],
   },
 ];
@@ -102,7 +103,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategoryMeta[] = [
     name: "Mediterranean & Coastal",
     shortName: "Coastal",
     description:
-      "Kuriat Islands sailings, pirate-ship cruises, private yacht charters, and turquoise lagoon escapes.",
+      "Kuriat Islands sailings, wooden boat cruises, VIP yacht charters, and turquoise lagoon escapes.",
   },
   {
     slug: "adventure-outdoor",
@@ -157,14 +158,204 @@ export const FOOTER_LINK_GROUPS: { title: string; links: NavLink[] }[] = [
   },
 ];
 
+export const DEPARTURE_HUBS_BY_LOCALE: Record<
+  ActiveLocale,
+  Record<
+    DepartureHubSlug,
+    { name: string; regionLabel: string; shortDescription: string }
+  >
+> = {
+  en: {
+    monastir: {
+      name: "Monastir",
+      regionLabel: "Sahel Coast · Primary departure city",
+      shortDescription:
+        "Historic Ribat city and central Sahel gateway for El Jem, Kairouan, Kuriat Islands, and 2-day Sahara departures.",
+    },
+    tunis: {
+      name: "Tunis",
+      regionLabel: "Northern Capital & Carthage Coast",
+      shortDescription:
+        "Capital departure city linking the Tunis Medina, Bardo mosaics, Carthage, Sidi Bou Saïd, Dougga, and Cap Bon.",
+    },
+    hammamet: {
+      name: "Hammamet",
+      regionLabel: "Cap Bon & Gulf of Hammamet",
+      shortDescription:
+        "Coastal resort city well positioned for Cap Bon crafts, Tunis-Carthage day trips, and Sahara express routes.",
+    },
+    mahdia: {
+      name: "Mahdia",
+      regionLabel: "Southern Sahel Peninsula",
+      shortDescription:
+        "Fatimid maritime town with direct access to El Jem, traditional coastal boats, and southern desert routes.",
+    },
+    sousse: {
+      name: "Sousse",
+      regionLabel: "Central Sahel Medina & Coast",
+      shortDescription:
+        "UNESCO medina city offering regular departures to Kairouan, El Jem, Friguia, and northern heritage routes.",
+    },
+    "port-el-kantaoui": {
+      name: "Port El Kantaoui",
+      regionLabel: "Sousse Marina Resort",
+      shortDescription:
+        "Andalusian-style yacht harbour specializing in catamaran sails, VIP boat charters, quad trails, and cultural tours.",
+    },
+  },
+  pl: {
+    monastir: {
+      name: "Monastir",
+      regionLabel: "Wybrzeże Sahelu · Główny punkt wyjazdu",
+      shortDescription:
+        "Historyczne miasto Ribatu i brama centralnego Sahelu na wycieczki do El Jem, Kairouan, na Wyspy Kuriat oraz 2-dniowe wyprawy na Saharę.",
+    },
+    tunis: {
+      name: "Tunis",
+      regionLabel: "Stolica północy i wybrzeże Kartaginy",
+      shortDescription:
+        "Punkt wyjazdu ze stolicy łączący medynę Tunisu, mozaiki Bardo, Kartaginę, Sidi Bou Saïd, Douggę oraz półwysep Cap Bon.",
+    },
+    hammamet: {
+      name: "Hammamet",
+      regionLabel: "Cap Bon i Zatoka Hammamet",
+      shortDescription:
+        "Nadmorski kurort dogodnie położony na wycieczki rzemieślnicze po Cap Bon, wyprawy do Tunisu i Kartaginy oraz trasy na Saharę.",
+    },
+    mahdia: {
+      name: "Mahdia",
+      regionLabel: "Południowy półwysep Sahelu",
+      shortDescription:
+        "Fatymidzkie miasto portowe z bezpośrednim dojazdem do El Jem, tradycyjnymi rejsami przybrzeżnymi i trasami na południe.",
+    },
+    sousse: {
+      name: "Susa (Sousse)",
+      regionLabel: "Medyna i wybrzeże centralnego Sahelu",
+      shortDescription:
+        "Miasto z medyną UNESCO oferujące regularne wyjazdy do Kairouan, El Jem, parku Friguia i na północ Tunezji.",
+    },
+    "port-el-kantaoui": {
+      name: "Port El Kantaoui",
+      regionLabel: "Kurort i marina w okolicach Susy",
+      shortDescription:
+        "Andaluzyjski port jachtowy słynący z rejsów katamaranem, czarterów VIP, tras quadowych i wycieczek kulturowych.",
+    },
+  },
+};
+
+export const EXPERIENCE_CATEGORIES_BY_LOCALE: Record<
+  ActiveLocale,
+  Record<
+    ExperienceCategorySlug,
+    { name: string; shortName: string; description: string }
+  >
+> = {
+  en: {
+    "cultural-historical": {
+      name: "Cultural & Historical",
+      shortName: "Cultural",
+      description:
+        "Roman amphitheatres, UNESCO medinas, Aghlabid mosques, mosaic collections, and Andalusian-Berber heritage.",
+    },
+    "sahara-desert": {
+      name: "Sahara & Desert",
+      shortName: "Sahara",
+      description:
+        "Two-day express desert routes and oasis adventures across Matmata, Douz, Ksar Ghilane, Chott El Jerid, and Chebika.",
+    },
+    "mediterranean-coastal": {
+      name: "Mediterranean & Coastal",
+      shortName: "Coastal",
+      description:
+        "Kuriat Islands sailings, wooden boat cruises, VIP yacht charters, and turquoise lagoon escapes.",
+    },
+    "adventure-outdoor": {
+      name: "Adventure & Outdoor",
+      shortName: "Adventure",
+      description:
+        "Sahel olive-grove quad trails, coastal horseback rides, desert 4x4 tracks, and canyon hikes.",
+    },
+    family: {
+      name: "Family",
+      shortName: "Family",
+      description:
+        "Relaxed half-day wildlife visits, gentle camel caravans, interactive coastal cruises, and easy-paced heritage tours.",
+    },
+  },
+  pl: {
+    "cultural-historical": {
+      name: "Kultura i historia",
+      shortName: "Kultura",
+      description:
+        "Rzymskie amfiteatry, medyny z listy UNESCO, meczety Aghlabidów, zbiory mozaik i dziedzictwo andaluzyjsko-berberyjskie.",
+    },
+    "sahara-desert": {
+      name: "Sahara i pustynia",
+      shortName: "Sahara",
+      description:
+        "Dwudniowe ekspresowe wyprawy na pustynię i do oaz przez Matmatę, Douz, Ksar Ghilane, Szott El Jerid i Chebikę.",
+    },
+    "mediterranean-coastal": {
+      name: "Morze i wybrzeże",
+      shortName: "Wybrzeże",
+      description:
+        "Rejsy na Wyspy Kuriat, drewniane łodzie wycieczkowe, czartery VIP jachtem i kąpiele w turkusowych lagunach.",
+    },
+    "adventure-outdoor": {
+      name: "Przygoda i plener",
+      shortName: "Przygoda",
+      description:
+        "Trasy quadowe przez gaje oliwne Sahelu, konne przejażdżki brzegiem morza, pustynne szlaki 4x4 i wędrówki górskie.",
+    },
+    family: {
+      name: "Dla rodzin",
+      shortName: "Rodzinne",
+      description:
+        "Spokojne półdniowe wizyty w parku przyrody, łagodne karawany wielbłądów, rodzinne rejsy i zwiedzanie bez pośpiechu.",
+    },
+  },
+};
+
 export function getDepartureHubMeta(
   slug: DepartureHubSlug | string,
+  locale: ActiveLocale = "en",
 ): DepartureHubMeta | undefined {
-  return DEPARTURE_HUBS.find((hub) => hub.slug === slug);
+  const base = DEPARTURE_HUBS.find((hub) => hub.slug === slug);
+  if (!base) return undefined;
+  const localized = DEPARTURE_HUBS_BY_LOCALE[locale]?.[base.slug];
+  if (!localized || locale === "en") return base;
+  return {
+    ...base,
+    name: localized.name,
+    regionLabel: localized.regionLabel,
+    shortDescription: localized.shortDescription,
+  };
+}
+
+export function getLocalizedDepartureHubs(
+  locale: ActiveLocale = "en",
+): DepartureHubMeta[] {
+  return DEPARTURE_HUBS.map((hub) => getDepartureHubMeta(hub.slug, locale)!);
 }
 
 export function getCategoryMeta(
   slug: ExperienceCategorySlug | string,
+  locale: ActiveLocale = "en",
 ): ExperienceCategoryMeta | undefined {
-  return EXPERIENCE_CATEGORIES.find((cat) => cat.slug === slug);
+  const base = EXPERIENCE_CATEGORIES.find((cat) => cat.slug === slug);
+  if (!base) return undefined;
+  const localized = EXPERIENCE_CATEGORIES_BY_LOCALE[locale]?.[base.slug];
+  if (!localized || locale === "en") return base;
+  return {
+    ...base,
+    name: localized.name,
+    shortName: localized.shortName,
+    description: localized.description,
+  };
+}
+
+export function getLocalizedExperienceCategories(
+  locale: ActiveLocale = "en",
+): ExperienceCategoryMeta[] {
+  return EXPERIENCE_CATEGORIES.map((cat) => getCategoryMeta(cat.slug, locale)!);
 }
