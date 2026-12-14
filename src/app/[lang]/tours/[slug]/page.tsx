@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { RelatedPool } from "@/components/tour-detail/RelatedTours";
 import { TourDetailClient } from "@/components/tour-detail/TourDetailClient";
 import type { CheckpointThumbnail } from "@/components/tour-detail/ItineraryTimeline";
 import { brandConfig } from "@/config/brand";
@@ -19,6 +20,8 @@ import {
   getLocalizedTours,
 } from "@/lib/localizeData";
 import { getStartingPriceForTour } from "@/lib/pricing";
+import { getPlaceIds, recommendTours } from "@/lib/recommend";
+import { toTourIndex } from "@/lib/tourIndex";
 import type { PickupLocation } from "@/types/domain";
 
 export const dynamicParams = false;
@@ -122,7 +125,30 @@ export default async function TourDetailPage({
     notFound();
   }
 
-  const relatedTours = catalog.getRelatedTours(slug, 3);
+  // The best few for every town this excursion leaves from; the page then
+  // orders them by the town and date the visitor picks.
+  const allTours = catalog.getAllTours();
+  const places = Object.fromEntries(
+    allTours.map((item) => [item.slug, getPlaceIds(item)]),
+  );
+  const pool = new Map(
+    tour.departureCitySlugs.flatMap((city) =>
+      recommendTours(tour, allTours, { city }, places, 5).map(
+        (item) => [item.tour.slug, item.tour] as const,
+      ),
+    ),
+  );
+  const related: RelatedPool = {
+    tours: toTourIndex([...pool.values()]),
+    places: Object.fromEntries(
+      [slug, ...pool.keys()].map((key) => [key, places[key]]),
+    ),
+    placeNames: Object.fromEntries(
+      allAttractions
+        .filter(({ id }) => places[slug].includes(id))
+        .map((place) => [place.id, place[lang].name]),
+    ),
+  };
   const departureCities = catalog.getAllDepartureCities();
 
   const pickupLocationsByCity: Record<string, PickupLocation[]> = {};
@@ -225,7 +251,7 @@ export default async function TourDetailPage({
       />
       <TourDetailClient
         tour={tour}
-        relatedTours={relatedTours}
+        related={related}
         departureCities={departureCities}
         pickupLocationsByCity={pickupLocationsByCity}
         faqs={faqs}

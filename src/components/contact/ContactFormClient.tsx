@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type FieldErrors } from "react-hook-form";
 import { Car, CheckCircle2, MessageSquare, Send } from "lucide-react";
@@ -15,15 +15,24 @@ import {
   getLocalizedDepartureHubs,
 } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
-import { getPageCopy } from "@/lib/i18n/pages";
+import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { cn, generateBookingReference } from "@/lib/utils";
 
-type ContactTopic =
-  | "excursion-question"
-  | "private-charter"
-  | "sahara-2-day"
-  | "hotel-pickup"
-  | "booking-change";
+export const CONTACT_TOPICS = [
+  "excursion-question",
+  "hotel-pickup",
+  "vip",
+  "private-charter",
+  "sahara-2-day",
+  "personal-package",
+  "group",
+  "longer-journey",
+  "booking-change",
+] as const;
+
+type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
 interface ContactFormValues {
   fullName: string;
@@ -56,13 +65,7 @@ function createContactSchema(locale: ActiveLocale) {
       ),
     phone: z.string().trim().optional(),
     departureHub: z.string().min(1),
-    topic: z.enum([
-      "excursion-question",
-      "private-charter",
-      "sahara-2-day",
-      "hotel-pickup",
-      "booking-change",
-    ]),
+    topic: z.enum(CONTACT_TOPICS),
     message: z
       .string()
       .trim()
@@ -87,8 +90,16 @@ const FIELD_ORDER: (keyof ContactFormValues)[] = [
 const FIELD_BASE_CLASS =
   "mt-1.5 w-full min-h-[44px] rounded-xl border bg-ivory px-3.5 py-2.5 text-base text-ink transition-colors focus:border-petrol";
 
-export function ContactFormClient() {
+/** Where the visitor came from, taken from the link that opened the form. */
+export interface ContactContext {
+  topic?: string;
+  city?: string;
+  tourTitle?: string;
+}
+
+export function ContactFormClient({ context = {} }: { context?: ContactContext }) {
   const { locale, messages } = useLocale();
+  const { stay, isHydrated } = useTravelPreferences();
   const isPl = locale === "pl";
   const copy = getPageCopy(locale).contact;
   const hubs = useMemo(() => getLocalizedDepartureHubs(locale), [locale]);
@@ -100,20 +111,32 @@ export function ContactFormClient() {
         ? {
             "excursion-question": "Ogólne pytanie o wycieczki",
             "private-charter":
-              "Wycieczka VIP — dedykowane auto lub czarter na Kuriat",
+              "Własny przejazd lub rejs na wyspy Kuriat",
             "sahara-2-day": "Dwudniowa Sahara / Obóz VIP na pustyni",
             "hotel-pickup": "Odbiór spod hotelu i okno godzinowe",
+            vip: "Dzień w opcji VIP",
+            "personal-package": "Własny pakiet wycieczek",
+            group: "Wyjazd grupowy lub firmowy",
+            "longer-journey": "Dłuższa podróż po Tunezji",
             "booking-change": "Pytanie o istniejącą rezerwację",
           }
         : {
             "excursion-question": "General Excursion Question",
-            "private-charter": "VIP Vehicle or Kuriat Boat Charter",
+            "private-charter": "Own Transport or Kuriat Boat Charter",
             "sahara-2-day": "2-Day Sahara Express / VIP Desert Camp",
             "hotel-pickup": "Hotel Pickup & Marina Boarding Window",
+            vip: "A VIP Day",
+            "personal-package": "Personal Package",
+            group: "Group or Company Outing",
+            "longer-journey": "Longer Journey in Tunisia",
             "booking-change": "Existing Booking Question",
           },
     [isPl],
   );
+
+  const startingMessage = context.tourTitle
+    ? `${fill(getDiscoverCopy(locale).assist.about, { title: context.tourTitle })}\n`
+    : "";
 
   const [formTab, setFormTab] = useState<"general" | "transfer">("general");
   const [receipt, setReceipt] = useState<{
@@ -126,6 +149,8 @@ export function ContactFormClient() {
     handleSubmit,
     reset,
     setFocus,
+    setValue,
+    getValues,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(schema),
@@ -134,11 +159,25 @@ export function ContactFormClient() {
       fullName: "",
       email: "",
       phone: "",
-      departureHub: "monastir",
-      topic: "excursion-question",
-      message: "",
+      departureHub: getDepartureHubMeta(context.city ?? "", locale)
+        ? context.city
+        : "monastir",
+      topic:
+        CONTACT_TOPICS.find((topic) => topic === context.topic) ??
+        "excursion-question",
+      message: startingMessage,
     },
   });
+
+  // The hotel is remembered on this device, so it can only be added here.
+  useEffect(() => {
+    if (!isHydrated || !context.tourTitle || !stay.hotel) return;
+    if (getValues("message") !== startingMessage) return;
+    setValue(
+      "message",
+      `${startingMessage}${getDiscoverCopy(locale).doc.hotel}: ${stay.hotel}\n`,
+    );
+  }, [isHydrated, context.tourTitle, stay.hotel, startingMessage, locale, getValues, setValue]);
 
   const onSubmit = (values: ContactFormValues) => {
     const reference = generateBookingReference("ADC");

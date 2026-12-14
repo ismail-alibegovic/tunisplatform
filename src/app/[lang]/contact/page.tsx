@@ -7,6 +7,7 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { brandConfig, getBrandCopy } from "@/config/brand";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
+import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getMessages } from "@/lib/i18n";
 import { getPageCopy } from "@/lib/i18n/pages";
 
@@ -28,8 +29,10 @@ export async function generateMetadata({
 
 export default async function ContactPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ lang: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { lang } = await params;
   if (!isActiveLocale(lang)) notFound();
@@ -38,6 +41,15 @@ export default async function ContactPage({
   const brandCopy = getBrandCopy(locale);
   const copy = getPageCopy(locale).contact;
   const hubs = getLocalizedDepartureHubs(locale);
+  const query = await searchParams;
+  const one = (key: string) =>
+    typeof query[key] === "string" ? (query[key] as string) : undefined;
+  const catalog = await getLocalizedCatalogService(locale);
+  const context = {
+    topic: one("topic"),
+    city: one("city"),
+    tourTitle: catalog.getTourBySlug(one("tour") ?? "")?.title,
+  };
 
   return (
     <>
@@ -53,7 +65,7 @@ export default async function ContactPage({
       <section className="page-shell pb-20 sm:pb-28">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <ContactFormClient />
+            <ContactFormClient key={JSON.stringify(context)} context={context} />
           </div>
 
           <aside className="lg:col-span-5 space-y-10">

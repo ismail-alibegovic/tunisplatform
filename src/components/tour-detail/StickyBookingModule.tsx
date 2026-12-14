@@ -1382,8 +1382,9 @@ export function StickyBookingModule({
 
       {!isDesktop && (
         <div
+          data-action-bar
           data-testid="mobile-booking-bar"
-          className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-ivory px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 max-sm:inset-x-3 max-sm:bottom-[max(0.5rem,env(safe-area-inset-bottom))] max-sm:rounded-[1.25rem] max-sm:border max-sm:border-sand max-sm:bg-[#fffcf7]/95 max-sm:px-3.5 max-sm:py-2.5 max-sm:shadow-[0_12px_34px_-12px_rgba(4,42,48,0.35)] max-sm:backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-[var(--bar-bottom)] z-30 border-t-2 border-ink bg-ivory px-5 pb-[max(0.75rem,var(--bar-safe))] pt-3 max-sm:inset-x-3 max-sm:bottom-[calc(var(--bar-bottom)+max(0.5rem,var(--bar-safe)))] max-sm:rounded-[1.25rem] max-sm:border max-sm:border-sand max-sm:bg-[#fffcf7]/95 max-sm:px-3.5 max-sm:py-2.5 max-sm:shadow-[0_12px_34px_-12px_rgba(4,42,48,0.35)] max-sm:backdrop-blur lg:hidden"
         >
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
             <p className="min-w-0 leading-tight">

@@ -251,7 +251,12 @@ export default function LeafletRouteCanvas({
       dayParts.length > 1 ? dayParts : [departureCity.coordinates, ...line];
     if (allBoundsPoints.length >= 2) {
       const bounds = L.latLngBounds(allBoundsPoints);
-      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 11 });
+      map.fitBounds(bounds, {
+        paddingTopLeft: [36, 36],
+        // Keeps pins clear of the map credits and the touch button.
+        paddingBottomRight: [36, 72],
+        maxZoom: 11,
+      });
     } else {
       map.setView(departureCity.coordinates, 10);
     }

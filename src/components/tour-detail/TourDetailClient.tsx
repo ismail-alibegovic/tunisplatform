@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Image from "next/image";
 import { CalendarPlus, Check, Clock3, MapPin, X } from "lucide-react";
 import { InteractiveRouteMap } from "@/components/tour-detail/InteractiveRouteMap";
@@ -9,6 +9,12 @@ import {
   type CheckpointThumbnail,
   type ItineraryDay,
 } from "@/components/tour-detail/ItineraryTimeline";
+import { CompareButton } from "@/components/compare/CompareButton";
+import { AssistLinks } from "@/components/tour-detail/AssistLinks";
+import {
+  RelatedTours,
+  type RelatedPool,
+} from "@/components/tour-detail/RelatedTours";
 import { PhotoGallery } from "@/components/tour-detail/PhotoGallery";
 import { QuickFacts } from "@/components/tour-detail/QuickFacts";
 import { StickyBookingModule } from "@/components/tour-detail/StickyBookingModule";
@@ -19,7 +25,6 @@ import {
   getIllustrativeSeasonalNotice,
   getWeatherDependencyMeta,
 } from "@/components/tour-detail/tourDetailFormat";
-import { TourCard } from "@/components/tours/TourCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -38,6 +43,8 @@ import {
   parseClock,
 } from "@/lib/dayline";
 import { formatMinutesLocalized } from "@/lib/i18n/formatting";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { getChildUnitPrice } from "@/lib/pricing";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import {
@@ -60,7 +67,7 @@ import type {
 
 export interface TourDetailClientProps {
   tour: Tour;
-  relatedTours: Tour[];
+  related: RelatedPool;
   departureCities: DepartureCity[];
   pickupLocationsByCity: Record<string, PickupLocation[]>;
   faqs: FaqItem[];
@@ -73,7 +80,7 @@ const subscribeToLocation = () => () => {};
 
 export function TourDetailClient({
   tour,
-  relatedTours,
+  related,
   departureCities,
   pickupLocationsByCity,
   faqs,
@@ -87,8 +94,15 @@ export function TourDetailClient({
   const copy = getPageCopy(locale).detail;
   const { demo } = getSiteCopy(locale);
 
-  const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
-    useTravelPreferences();
+  const {
+    preferredDepartureCity,
+    setPreferredDepartureCity,
+    isHydrated,
+    recordTourView,
+    compareTourSlugs,
+  } = useTravelPreferences();
+
+  useEffect(() => recordTourView(tour.slug), [recordTourView, tour.slug]);
 
   const availableOptions = useMemo(
     () => tour.departureOptions.filter((opt) => opt.isAvailable),
@@ -322,13 +336,19 @@ export function TourDetailClient({
     routeRef.current?.scrollIntoView({ block: "start" });
   };
 
+  /** From a photo to its marker and its line in the itinerary. */
+  const showSightOnMap = (id: string) => {
+    handleSelectFromMap(id);
+    handleFocusOnMap(id);
+  };
+
   const dayBars = getItineraryDays(schedule.durationDays);
   const atSea = isSeaTrip(tour);
   const barFrom = parseClock(schedule.departureTime) ?? DAY_START_MINUTES;
   const barTo = parseClock(schedule.returnTime) ?? DAY_END_MINUTES;
 
   return (
-    <div className="pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
+    <div>
       {/* Title and photos */}
       <div className="page-shell pt-6 md:pt-9">
         <nav
@@ -422,7 +442,15 @@ export function TourDetailClient({
                       )}>
                         {priced ? formatPrice(adultPrice, currency, { locale }) : messages.terminology.priceOnRequest}
                       </p>
-                      {priced && <p className="text-xs text-slate sm:text-sm">{messages.terminology.perPerson}</p>}
+                      {priced && (
+                        <p className="text-xs text-slate sm:text-sm">
+                          {messages.terminology.perPerson}
+                          <span className="mt-0.5 block tabular-nums">
+                            {messages.tourCard.childFrom}{" "}
+                            {formatPrice(getChildUnitPrice(adultPrice), currency, { locale })}
+                          </span>
+                        </p>
+                      )}
                       <p className="mt-2 text-sm leading-snug text-slate max-sm:border-t max-sm:border-petrol/10 max-sm:pt-2">{variant.description}</p>
                     </li>
                   );
@@ -430,14 +458,28 @@ export function TourDetailClient({
               </ul>
             </section>
           )}
-          <LocaleLink
-            href={`/build-your-trip?${planQuery}`}
-            data-testid="tour-add-to-plan"
-            className={buttonVariants({ variant: "outline", className: "mt-4 max-sm:w-full max-sm:border-petrol/30 max-sm:bg-ivory max-sm:text-petrol-deep" })}
-          >
-            <CalendarPlus className="h-4 w-4" aria-hidden="true" />
-            {copy.addToPlan}
-          </LocaleLink>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <LocaleLink
+              href={`/build-your-trip?${planQuery}`}
+              data-testid="tour-add-to-plan"
+              className={buttonVariants({ variant: "outline", className: "max-sm:w-full max-sm:border-petrol/30 max-sm:bg-ivory max-sm:text-petrol-deep" })}
+            >
+              <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+              {copy.addToPlan}
+            </LocaleLink>
+            <CompareButton slug={tour.slug} title={tour.title} />
+            {isHydrated && compareTourSlugs.length > 1 && (
+              <LocaleLink
+                href={`/compare?tours=${compareTourSlugs.join(",")}`}
+                data-testid="detail-compare-open"
+                className="inline-flex min-h-11 items-center text-sm font-bold underline decoration-terracotta decoration-2 underline-offset-[5px]"
+              >
+                {fill(getDiscoverCopy(locale).compare.tray, {
+                  count: compareTourSlugs.length,
+                })}
+              </LocaleLink>
+            )}
+          </div>
         </div>
 
         <nav
@@ -654,7 +696,16 @@ export function TourDetailClient({
                     </figure>
                     <div>
                       <h3 className="text-2xl leading-tight">
-                        {place?.[locale].name ?? cp.title}
+                        {place ? (
+                          <LocaleLink
+                            href={`/guide/${place.id}`}
+                            className="hover:text-accent"
+                          >
+                            {place[locale].name}
+                          </LocaleLink>
+                        ) : (
+                          cp.title
+                        )}
                       </h3>
                       <p className="mt-2 leading-relaxed text-slate">
                         {place?.[locale].description ?? cp.summary}
@@ -681,6 +732,18 @@ export function TourDetailClient({
                             .join(" ")}
                         </p>
                       )}
+                      <button
+                        type="button"
+                        data-testid={`sight-on-map-${cp.id}`}
+                        onClick={() => showSightOnMap(cp.id)}
+                        className="mt-1 inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[15px] font-bold hover:text-accent"
+                      >
+                        <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
+                        <span className="tabular-nums">
+                          {formatClock(cp.illustrativeTime)}
+                        </span>
+                        {copy.onMap}
+                      </button>
                     </div>
                   </li>
                 ))}
@@ -790,6 +853,11 @@ export function TourDetailClient({
             onChangeCitySlug={handleCityChange}
             pickupLocationsByCity={pickupLocationsByCity}
             onVariantChange={setSelectedVariantOverride}
+          />
+          <AssistLinks
+            slug={tour.slug}
+            title={tour.title}
+            city={activeOption.citySlug}
           />
         </div>
       </div>
@@ -979,35 +1047,12 @@ export function TourDetailClient({
         )}
       </div>
 
-      {relatedTours.length > 0 && (
-        <section
-          aria-label={td.relatedTitle}
-          className="bg-linen py-14 md:py-24"
-        >
-          <div className="page-shell">
-            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-              <h2 className="type-display-section">
-                <SplitTitle parts={copy.relatedTitle} />
-              </h2>
-              <LocaleLink
-                href="/tours"
-                className="inline-flex min-h-11 items-center font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
-              >
-                {isPl ? "Wszystkie wycieczki" : "All excursions"}
-              </LocaleLink>
-            </div>
-            <div className="mt-9 grid gap-x-7 gap-y-10 md:grid-cols-3">
-              {relatedTours.map((relTour) => (
-                <TourCard
-                  key={relTour.id}
-                  tour={relTour}
-                  preferredCitySlug={activeOption.citySlug}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <RelatedTours
+        tour={tour}
+        pool={related}
+        city={activeOption.citySlug}
+        date={/[?&]date=(\d{4}-\d{2}-\d{2})/.exec(search)?.[1]}
+      />
     </div>
   );
 }
