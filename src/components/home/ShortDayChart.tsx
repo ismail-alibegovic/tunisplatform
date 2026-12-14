@@ -1,14 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
+import { ReturnByPills } from "@/components/discover/ReturnByPills";
+import { StayPicker, type StayZone } from "@/components/discover/StayPicker";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
-import { getDaySpan, parseClock } from "@/lib/dayline";
+import {
+  getDaySpan,
+  isBackBy,
+  parseClock,
+  type ReturnBy,
+} from "@/lib/dayline";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { getViewPrice, type TourView } from "@/lib/tourView";
@@ -17,16 +24,39 @@ import { cn } from "@/lib/utils";
 const HOURS = [6, 8, 10, 12, 14, 16, 18, 20, 22];
 const ROWS = 6;
 
-/** Every short excursion from one town, drawn on the same 6:00–22:00 axis. */
-export function ShortDayChart({ tours }: { tours: TourView[] }) {
+/**
+ * One-day excursions from one town on the same 6:00–22:00 axis: the shortest
+ * ones, or the fullest days that still end by the time you want to be back.
+ */
+export function ShortDayChart({
+  tours,
+  zones,
+}: {
+  tours: TourView[];
+  zones: StayZone[];
+}) {
   const { locale, messages } = useLocale();
   const { short: copy, demo } = getSiteCopy(locale);
   const { preferredDepartureCity: city, setPreferredDepartureCity } =
     useTravelPreferences();
 
+  const [returnBy, setReturnBy] = useState<ReturnBy>("any");
+  const endOf = (t: TourView) => parseClock(t.departures[city]?.back ?? "") ?? 0;
+
   const rows = tours
-    .filter((t) => t.departures[city] && getViewPrice(t, city) !== null)
-    .sort((a, b) => a.durationHours - b.durationHours)
+    .filter((t) => {
+      const dep = t.departures[city];
+      return (
+        dep &&
+        getViewPrice(t, city) !== null &&
+        isBackBy({ returnTime: dep.back, durationDays: t.durationDays }, returnBy)
+      );
+    })
+    .sort((a, b) =>
+      returnBy === "any"
+        ? a.durationHours - b.durationHours
+        : endOf(b) - endOf(a),
+    )
     .slice(0, ROWS)
     .sort(
       (a, b) =>
@@ -50,12 +80,22 @@ export function ShortDayChart({ tours }: { tours: TourView[] }) {
         </p>
       </div>
 
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-12 lg:grid-cols-2 lg:gap-12">
+        <StayPicker zones={zones} />
+        <ReturnByPills
+          value={returnBy}
+          onChange={setReturnBy}
+          testId="home-return-by"
+          className="lg:self-center"
+        />
+      </div>
+
       <div
         role="group"
         aria-label={copy.departing}
-        className="mt-10 flex flex-wrap items-center gap-x-1 gap-y-1 sm:mt-14"
+        className="rail-bleed mt-6 flex items-center gap-1 overflow-x-auto sm:mt-8 sm:flex-wrap sm:overflow-visible"
       >
-        <span className="mr-3 text-[15px] font-medium text-slate">
+        <span className="mr-3 text-[15px] font-medium text-slate max-sm:sr-only">
           {copy.departing}
         </span>
         {getLocalizedDepartureHubs(locale).map((hub) => (
@@ -65,7 +105,7 @@ export function ShortDayChart({ tours }: { tours: TourView[] }) {
             aria-pressed={hub.slug === city}
             onClick={() => setPreferredDepartureCity(hub.slug)}
             className={cn(
-              "min-h-11 cursor-pointer rounded-full px-4 text-[15px] font-bold transition-colors",
+              "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-[15px] font-bold transition-colors",
               hub.slug === city
                 ? "bg-petrol text-ivory"
                 : "text-ink hover:bg-linen",
@@ -178,7 +218,7 @@ export function ShortDayChart({ tours }: { tours: TourView[] }) {
           ))}
         </div>
         <LocaleLink
-          href={`/tours?city=${city}&duration=half-day`}
+          href={`/tours?city=${city}&${returnBy === "any" ? "duration=half-day" : `backBy=${returnBy}`}`}
           className="inline-flex min-h-11 items-center gap-2 text-[17px] font-bold text-accent"
         >
           {copy.all} <ArrowRight className="h-5 w-5" />

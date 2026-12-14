@@ -15,8 +15,10 @@ import type {
   SortOption,
 } from "@/components/tours/catalogueFilters";
 import type { ActiveLocale } from "@/config/locales";
+import { isBackBy } from "@/lib/dayline";
 import { localizeAvailabilityResult } from "@/lib/i18n/formatting";
 import { getStartingPriceForTour } from "@/lib/pricing";
+import { matchesPick } from "@/lib/themes";
 import { SEASONS, type DepartureHubSlug, type Tour } from "@/types/domain";
 
 /** Everything that narrows the catalogue; sort and view only arrange it. */
@@ -182,17 +184,20 @@ export function evaluateCatalogue(
 
   for (const sourceTour of tours) {
     let tour = sourceTour;
-    if (filters.tourType !== "all") {
+    if (filters.tourType !== "all" || filters.returnBy !== "any") {
       const departureOptions = sourceTour.departureOptions.flatMap((option) => {
-        if (!option.isAvailable) return [];
+        if (!option.isAvailable || !isBackBy(option.schedule, filters.returnBy)) {
+          return [];
+        }
         const variants = option.variants.filter(
-          (variant) => variant.tourType === filters.tourType,
+          (variant) =>
+            filters.tourType === "all" || variant.tourType === filters.tourType,
         );
         return variants.length ? [{ ...option, variants }] : [];
       });
       if (departureOptions.length === 0) continue;
 
-      // Price, availability and party size all use the same bookable options.
+      // Price, availability, return time and party size all use the same bookable options.
       tour = {
         ...sourceTour,
         departureOptions,
@@ -227,6 +232,10 @@ export function evaluateCatalogue(
     }
 
     if (!matchesDuration(tour, filters.duration)) {
+      continue;
+    }
+
+    if (filters.pick !== "all" && !matchesPick(tour, filters.pick)) {
       continue;
     }
 

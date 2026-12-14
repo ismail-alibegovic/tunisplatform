@@ -124,7 +124,7 @@ export function SeasonPlanner({ tours }: { tours: Tour[] }) {
       {picks.length === 0 ? (
         <p className="py-12 text-lg text-slate">{copy.none}</p>
       ) : (
-        <ul className="mt-6 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="rail-bleed rail-grid-sm mt-6 flex snap-x gap-3.5 overflow-x-auto sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-9 sm:overflow-visible lg:grid-cols-4">
           {picks.map((tour) => {
             const price = getStartingPriceForTour(tour, city, locale);
             const schedule = tour.departureOptions.find(
@@ -132,7 +132,11 @@ export function SeasonPlanner({ tours }: { tours: Tour[] }) {
             )?.schedule;
             const cover = tour.images[0];
             return (
-              <li key={tour.slug} data-testid="season-pick">
+              <li
+                key={tour.slug}
+                data-testid="season-pick"
+                className="max-sm:w-[74vw] max-sm:shrink-0 max-sm:snap-start"
+              >
                 <LocaleLink
                   href={`/tours/${tour.slug}`}
                   className="group flex h-full flex-col"
@@ -142,7 +146,7 @@ export function SeasonPlanner({ tours }: { tours: Tour[] }) {
                       src={cover.src}
                       alt=""
                       fill
-                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                      sizes="(max-width: 639px) 74vw, (max-width: 1023px) 50vw, 25vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </span>

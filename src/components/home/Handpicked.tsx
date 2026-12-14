@@ -19,25 +19,25 @@ const FRAMES = [
     item: "lg:col-span-7",
     photo: "aspect-[4/3] lg:aspect-[7/5] rounded-[1.75rem]",
     title: "text-[clamp(1.7rem,3.1vw,2.8rem)]",
-    sizes: "(max-width: 1023px) 100vw, 58vw",
+    sizes: "(max-width: 639px) 82vw, (max-width: 1023px) 100vw, 58vw",
   },
   {
     item: "lg:col-span-4 lg:col-start-9 lg:mt-40",
     photo: "aspect-[3/4] arch",
     title: "text-[clamp(1.6rem,2.3vw,2.1rem)]",
-    sizes: "(max-width: 1023px) 100vw, 33vw",
+    sizes: "(max-width: 639px) 82vw, (max-width: 1023px) 100vw, 33vw",
   },
   {
     item: "lg:col-span-4 lg:-mt-16",
     photo: "aspect-square rounded-[1.75rem]",
     title: "text-[clamp(1.6rem,2.3vw,2.1rem)]",
-    sizes: "(max-width: 1023px) 100vw, 33vw",
+    sizes: "(max-width: 639px) 82vw, (max-width: 1023px) 100vw, 33vw",
   },
   {
     item: "lg:col-span-7 lg:col-start-6 lg:mt-10",
     photo: "aspect-[4/3] lg:aspect-[2/1] rounded-[1.75rem]",
     title: "text-[clamp(1.6rem,2.8vw,2.6rem)]",
-    sizes: "(max-width: 1023px) 100vw, 58vw",
+    sizes: "(max-width: 639px) 82vw, (max-width: 1023px) 100vw, 58vw",
   },
 ];
 
@@ -65,16 +65,19 @@ export function Handpicked({ tours }: { tours: TourView[] }) {
         </div>
       </div>
 
-      <div className="mt-12 grid gap-x-6 gap-y-14 lg:grid-cols-12">
+      <div className="rail-bleed rail-grid-sm mt-7 flex snap-x gap-4 overflow-x-auto sm:mt-12 sm:grid sm:gap-x-6 sm:gap-y-14 sm:overflow-visible lg:grid-cols-12">
         {tours.map((tour, i) => {
           const frame = FRAMES[i % FRAMES.length];
           const city = resolveViewCity(tour, preferredDepartureCity);
           const dep = tour.departures[city];
           const price = getViewPrice(tour, city);
           return (
-            <article key={tour.slug} className={cn("group", frame.item)}>
+            <article key={tour.slug} className={cn("group max-sm:w-[82vw] max-sm:shrink-0 max-sm:snap-start", frame.item)}>
               <div
-                className={cn("relative overflow-hidden bg-linen", frame.photo)}
+                className={cn(
+                  "relative overflow-hidden bg-linen max-sm:aspect-[4/3]",
+                  frame.photo,
+                )}
               >
                 <LocaleLink
                   href={`/tours/${tour.slug}`}

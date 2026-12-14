@@ -283,7 +283,8 @@ export function CollectionPlannerClient({
       </aside>
 
       <div
-        className="on-dark fixed inset-x-0 bottom-0 z-40 bg-petrol-deep px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-ivory lg:hidden"
+        data-action-bar
+        className="on-dark fixed inset-x-0 bottom-[var(--bar-bottom)] z-30 bg-petrol-deep px-4 pt-3 pb-[max(0.75rem,var(--bar-safe))] text-ivory lg:hidden"
         data-testid="mobile-collection-sticky-bar"
       >
         <div className="flex items-center justify-between gap-4">

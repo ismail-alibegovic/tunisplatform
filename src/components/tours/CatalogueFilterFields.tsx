@@ -15,6 +15,8 @@ import {
   getLocalizedExperienceCategories,
 } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
+import { RETURN_BY_VALUES, type ReturnBy } from "@/lib/dayline";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getSeasonShortLabel } from "@/lib/availability";
 import type { Messages } from "@/lib/i18n/messages.en";
 import { getPageCopy } from "@/lib/i18n/pages";
@@ -278,6 +280,28 @@ export function MoreFields({
           ))}
         </select>
       </Field>
+      {prefix && (
+        <Field
+          id={id("return-by")}
+          label={getDiscoverCopy(locale).returnBy.title}
+        >
+          <select
+            id={id("return-by")}
+            data-testid={id("return-by")}
+            value={filters.returnBy}
+            onChange={(e) =>
+              onChange({ returnBy: e.target.value as ReturnBy })
+            }
+            className={fieldClass}
+          >
+            {RETURN_BY_VALUES.map((value) => (
+              <option key={value} value={value}>
+                {getDiscoverCopy(locale).returnBy.options[value]}
+              </option>
+            ))}
+          </select>
+        </Field>
+      )}
       <Field id={id("season")} label={messages.catalogue.seasonLabel}>
         <select
           id={id("season")}

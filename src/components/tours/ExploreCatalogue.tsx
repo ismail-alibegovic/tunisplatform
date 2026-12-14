@@ -23,6 +23,7 @@ import {
   type InitialCatalogueFilters,
   type SortOption,
 } from "@/components/tours/catalogueFilters";
+import { ReturnByPills } from "@/components/discover/ReturnByPills";
 import { TourCard } from "@/components/tours/TourCard";
 import { getSpreadFrames } from "@/components/tours/TourSpread";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -44,6 +45,7 @@ import {
   formatToursCount,
   pluralizePl,
 } from "@/lib/i18n/formatting";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { PUBLIC_DURATIONS } from "@/lib/publicCatalogue";
 import { cn } from "@/lib/utils";
@@ -68,6 +70,7 @@ export function ExploreCatalogue({
   const { locale, messages } = useLocale();
   const { setPreferredDepartureCity } = useTravelPreferences();
   const copy = getPageCopy(locale).catalogue;
+  const discover = getDiscoverCopy(locale);
   const pl = locale === "pl";
 
   const [state, setState] = useState<InitialCatalogueFilters>(initialFilters);
@@ -168,6 +171,14 @@ export function ExploreCatalogue({
       state.duration !== "all" && [
         durationLabel(state.duration, messages),
         { duration: "all" },
+      ],
+      state.returnBy !== "any" && [
+        discover.returnBy.chip[state.returnBy],
+        { returnBy: "any" },
+      ],
+      state.pick !== "all" && [
+        discover.themes.chips[state.pick],
+        { pick: "all" },
       ],
       state.season !== "all" && [
         catalogueSeasonLabel(state.season, messages, locale),
@@ -304,11 +315,17 @@ export function ExploreCatalogue({
         </button>
       </div>
 
+      <ReturnByPills
+        value={state.returnBy}
+        onChange={(returnBy) => update({ returnBy })}
+        className="mt-4 lg:mt-5"
+      />
+
       {/* Seasons, as tabs */}
       <div
         role="group"
         aria-label={messages.catalogue.seasonLabel}
-        className="-mx-5 mt-2 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] max-sm:mt-3 max-sm:gap-1.5 sm:mx-0 sm:flex-wrap sm:gap-x-8 sm:overflow-visible sm:px-0 lg:mt-4 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 mt-2 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] max-sm:mt-3 max-sm:gap-1.5 sm:mx-0 sm:flex-wrap sm:gap-x-8 sm:overflow-visible sm:px-0 lg:mt-6 [&::-webkit-scrollbar]:hidden"
       >
         {SEASON_CHOICES.map((value) => {
           const active = state.season === value;
@@ -492,6 +509,15 @@ export function ExploreCatalogue({
         </div>
       )}
 
+      {state.pick !== "all" && (
+        <p
+          data-testid="pick-rule"
+          className="mt-3 max-w-3xl border-l-4 border-aqua pl-4 text-[15px] text-slate"
+        >
+          {discover.themes.rules[state.pick]}
+        </p>
+      )}
+
       {hiddenOnRequestCount > 0 && !state.includeOnRequest && (
         <p data-testid="on-request-price-note" className="mt-4 text-slate">
           {pl
@@ -550,6 +576,7 @@ export function ExploreCatalogue({
                 photoClassName={list ? undefined : frame.photo}
                 priority={i < 2}
                 query={tourQuery}
+                pinCity={state.returnBy !== "any"}
                 suitability={getFilterSuitability(tour, state) ?? undefined}
                 childrenInParty={Number(state.children) > 0}
                 party={Number(state.adults) > 0

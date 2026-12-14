@@ -1,4 +1,6 @@
 import { PUBLIC_DURATIONS, type PublicDuration } from "@/lib/publicCatalogue";
+import { RETURN_BY_VALUES, type ReturnBy } from "@/lib/dayline";
+import { CATALOGUE_PICKS, type CataloguePick } from "@/lib/themes";
 import { DEFAULT_COUNTRY_SLUG, getActiveCountries } from "@/config/countries";
 import {
   DEPARTURE_HUB_SLUGS,
@@ -29,6 +31,9 @@ export interface InitialCatalogueFilters {
   season: CatalogueSeasonFilter;
   category: ExperienceCategorySlug | "all";
   duration: DurationFilter;
+  /** Back at the hotel by this time, per the demo schedule of each departure. */
+  returnBy: ReturnBy;
+  pick: CataloguePick | "all";
   q: string;
   tourType: TourType | "all";
   maxPrice: string;
@@ -124,6 +129,9 @@ export function parseInitialCatalogueFilters(
     season,
     category,
     duration,
+    returnBy:
+      RETURN_BY_VALUES.find((value) => value === first("backBy")) ?? "any",
+    pick: CATALOGUE_PICKS.find((value) => value === first("pick")) ?? "all",
     q: first("q"),
     tourType,
     maxPrice: /^\d+$/.test(first("maxPrice")) ? first("maxPrice") : "",
@@ -157,6 +165,8 @@ export function serializeCatalogueFilters(
   if (filters.season !== "all") params.set("season", filters.season);
   if (filters.category !== "all") params.set("category", filters.category);
   if (filters.duration !== "all") params.set("duration", filters.duration);
+  if (filters.returnBy !== "any") params.set("backBy", filters.returnBy);
+  if (filters.pick !== "all") params.set("pick", filters.pick);
   if (filters.q.trim()) params.set("q", filters.q.trim());
   if (filters.tourType !== "all") {
     params.set("format", filters.tourType === "private" ? "vip" : "standard");

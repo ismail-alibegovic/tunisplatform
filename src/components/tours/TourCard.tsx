@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CompareButton } from "@/components/compare/CompareButton";
 import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
@@ -49,6 +50,10 @@ export interface TourCardProps {
   /** Spell out the child price when children are travelling. */
   childrenInParty?: boolean;
   party?: { adults: number; children: number };
+  /** Open the excursion from the town shown here, since the times depend on it. */
+  pinCity?: boolean;
+  /** Why this one is suggested. */
+  note?: string;
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -82,6 +87,8 @@ export function TourCard({
   suitability,
   childrenInParty = false,
   party,
+  pinCity = false,
+  note,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
@@ -95,7 +102,7 @@ export function TourCard({
     ? (getDepartureHubMeta(option.citySlug, locale)?.name ?? option.cityName)
     : null;
   const params = new URLSearchParams(query);
-  if (option && params.has("tier") && !params.has("city")) {
+  if (option && (pinCity || params.has("tier")) && !params.has("city")) {
     params.set("city", option.citySlug);
   }
 
@@ -137,8 +144,14 @@ export function TourCard({
     </p>
   );
 
+  const reason = note && (
+    <p data-testid="tour-card-note" className="mt-1 text-sm font-semibold text-olive">
+      {note}
+    </p>
+  );
+
   const priceBlock = (
-    <p className={cn("shrink-0", compact ? "lg:text-right" : "text-right max-sm:max-w-[48%]")}>
+    <p className={cn("shrink-0", compact ? "lg:text-right" : "text-right max-lg:max-w-[48%]")}>
       <span
         data-testid="tour-card-price"
         className={cn(
@@ -263,6 +276,8 @@ export function TourCard({
           <div className="mt-1.5">{meta}</div>
           {badge}
           {seasonFit}
+          {reason}
+          <CompareButton slug={tour.slug} title={tour.title} />
         </div>
         <div className="col-span-2 sm:col-span-1 sm:col-start-2 lg:col-start-auto">
           {dayLine}
@@ -317,10 +332,16 @@ export function TourCard({
         <div className="mt-2">{meta}</div>
         {badge}
         {seasonFit}
+        {reason}
         <div className="mt-auto flex items-end gap-5 pt-4 max-sm:mt-3 max-sm:gap-3 max-sm:border-t max-sm:border-sand/70 max-sm:pt-3">
           {dayLine}
           {priceBlock}
         </div>
+        <CompareButton
+          slug={tour.slug}
+          title={tour.title}
+          className="mt-2 max-sm:-mb-2 max-sm:mt-1"
+        />
       </div>
     </article>
   );

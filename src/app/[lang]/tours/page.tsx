@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExploreCatalogue } from "@/components/tours/ExploreCatalogue";
@@ -63,12 +62,12 @@ export default async function ToursPage({
         </p>
       </header>
 
-      <Suspense fallback={<div className="min-h-screen" />}>
-        <ExploreCatalogue
-          tours={catalog.getAllTours()}
-          initialFilters={parseInitialCatalogueFilters(resolvedParams)}
-        />
-      </Suspense>
+      {/* No Suspense: the filters are already awaited, and a boundary would
+          send an empty page first and a second, hidden copy of the list. */}
+      <ExploreCatalogue
+        tours={catalog.getAllTours()}
+        initialFilters={parseInitialCatalogueFilters(resolvedParams)}
+      />
     </>
   );
 }

@@ -3,6 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { GuideCard } from "@/components/about/GuideCard";
+import { RecentlyViewed } from "@/components/discover/RecentlyViewed";
+import { ThemeRail } from "@/components/discover/ThemeRail";
 import { Handpicked } from "@/components/home/Handpicked";
 import {
   HomeHero,
@@ -25,9 +27,9 @@ import { getSiteCopy } from "@/lib/i18n/site";
 import {
   getLocalizedCatalogService,
   getLocalizedCollections,
+  getLocalizedDestinations,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
-import { getPublicDuration } from "@/lib/publicCatalogue";
 import { toTourIndex } from "@/lib/tourIndex";
 import { toTourView, type TourView } from "@/lib/tourView";
 import { cn } from "@/lib/utils";
@@ -131,15 +133,15 @@ export default async function HomePage({
   const copy = getSiteCopy(locale);
   const messages = getMessages(locale);
 
-  const [catalog, collections, manifest, mediaText, guides] = await Promise.all(
-    [
+  const [catalog, collections, manifest, mediaText, guides, towns] =
+    await Promise.all([
       getLocalizedCatalogService(locale),
       getLocalizedCollections(locale),
       getMediaManifest(),
       getLocalizedMediaMap(locale),
       getGuides(),
-    ],
-  );
+      getLocalizedDestinations(locale),
+    ]);
   const tours = catalog.getAllTours();
   const photo = (id: string) => {
     const asset = manifest.find((m) => m.id === id);
@@ -155,9 +157,17 @@ export default async function HomePage({
     ]),
   ) as Record<HeroDuration, HeroPhoto>;
   const index = toTourIndex(tours);
-  const shortTours = tours
-    .filter((tour) => getPublicDuration(tour) === "half-day")
+  const dayTours = tours
+    .filter((tour) => tour.durationDays === 1)
     .map(toTourView);
+  const stayZones = towns.flatMap((town) =>
+    town.pickupZones.map(({ id, name, pickupWindow }) => ({
+      id,
+      city: town.slug,
+      name,
+      window: pickupWindow,
+    })),
+  );
 
   const sahara = bySlug(tours, SAHARA_EXAMPLE);
   const saharaOption =
@@ -171,6 +181,9 @@ export default async function HomePage({
   return (
     <>
       <HomeHero tours={index} photos={heroPhotos} />
+
+      <ThemeRail locale={locale} photo={photo} />
+      <RecentlyViewed tours={index} className="page-shell pt-6 sm:pt-9" />
 
       <nav aria-label={copy.tripPaths.label} data-testid="home-trip-paths" className="page-shell py-5 max-sm:pb-3 max-sm:pt-6 sm:py-8">
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
@@ -203,7 +216,7 @@ export default async function HomePage({
 
       <SeasonPlanner tours={index} />
 
-      <ShortDayChart tours={shortTours} />
+      <ShortDayChart tours={dayTours} zones={stayZones} />
 
       <TunisiaMasterMap tours={index} />
 
@@ -380,7 +393,7 @@ export default async function HomePage({
             {copy.collections.cta} <ArrowRight className="h-5 w-5" />
           </LocaleLink>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:auto-rows-[19rem] lg:grid-cols-12">
+        <ul className="rail-bleed rail-grid-sm mt-6 flex snap-x gap-3 overflow-x-auto sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:auto-rows-[19rem] lg:grid-cols-12">
           {COLLECTION_TILES.map((tile) => {
             const collection = collections.find((c) => c.slug === tile.slug);
             if (!collection) return null;
@@ -392,7 +405,7 @@ export default async function HomePage({
             return (
               <li
                 key={tile.slug}
-                className={cn("relative min-h-72 lg:min-h-0", tile.className)}
+                className={cn("relative min-h-72 max-sm:w-[74vw] max-sm:shrink-0 max-sm:snap-start lg:min-h-0", tile.className)}
               >
                 <LocaleLink
                   href={`/collections/${tile.slug}`}
@@ -402,7 +415,7 @@ export default async function HomePage({
                     src={image.src}
                     alt=""
                     fill
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 40vw"
+                    sizes="(max-width: 639px) 74vw, (max-width: 1023px) 50vw, 40vw"
                     className="object-cover transition-transform duration-[900ms] group-hover:scale-[1.04]"
                   />
                   <span className="absolute inset-0 bg-gradient-to-t from-petrol-deep/85 via-petrol-deep/15 to-transparent" />

@@ -28,6 +28,8 @@ import {
   getSeasonLabel,
   SEASON_MONTHS,
 } from "@/lib/availability";
+import { RETURN_BY_VALUES, type ReturnBy } from "@/lib/dayline";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { formatPriceEur, formatToursCount } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
@@ -161,6 +163,7 @@ export function HomeHero({
   const [category, setCategory] = useState<ExperienceCategorySlug | "all">(
     "all",
   );
+  const [returnBy, setReturnBy] = useState<ReturnBy>("any");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   // A photo is only requested once its length of trip has been chosen.
@@ -174,11 +177,12 @@ export function HomeHero({
       season,
       date,
       category,
+      returnBy,
       adults: String(adults),
       children: children > 0 ? String(children) : "",
       travellers: String(adults + children),
     }),
-    [city, duration, season, date, category, adults, children],
+    [city, duration, season, date, category, returnBy, adults, children],
   );
 
   const { count, price } = useMemo(() => {
@@ -383,7 +387,21 @@ export function HomeHero({
                   testId="hero-children-count"
                   onChange={setChildren}
                 />
-                <div className="col-span-2">
+                <Field label={getDiscoverCopy(locale).returnBy.title} className="max-sm:col-span-2">
+                  <select
+                    data-testid="hero-return-select"
+                    value={returnBy}
+                    onChange={(e) => setReturnBy(e.target.value as ReturnBy)}
+                    className={FIELD}
+                  >
+                    {RETURN_BY_VALUES.map((value) => (
+                      <option key={value} value={value}>
+                        {getDiscoverCopy(locale).returnBy.options[value]}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <div className="max-sm:col-span-2">
                   <Field label={copy.interest}>
                     <select
                       data-testid="hero-category-select"
