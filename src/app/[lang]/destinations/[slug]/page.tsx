@@ -14,6 +14,7 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale } from "@/config/locales";
 import { DEPARTURE_HUBS, getLocalizedDepartureHubs } from "@/config/navigation";
 import { getAttractions } from "@/lib/data";
+import { kmBetween } from "@/lib/geo";
 import { fill } from "@/lib/i18n/pages";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import {
@@ -50,13 +51,6 @@ export async function generateMetadata({
       images: town.heroImagePath ? [town.heroImagePath] : undefined,
     },
   };
-}
-
-/** Rough distance in km, only used to sort places and keep the near ones. */
-function kmBetween(a: [number, number], b: [number, number]): number {
-  const dLat = (a[0] - b[0]) * 111;
-  const dLng = (a[1] - b[1]) * 111 * Math.cos((a[0] * Math.PI) / 180);
-  return Math.hypot(dLat, dLng);
 }
 
 export default async function DestinationDetailPage({
@@ -239,7 +233,12 @@ export default async function DestinationDetailPage({
                     />
                   </div>
                   <h3 className="mt-4 text-xl leading-tight">
-                    {place[lang].name}
+                    <LocaleLink
+                      href={`/guide/${place.id}`}
+                      className="hover:text-accent"
+                    >
+                      {place[lang].name}
+                    </LocaleLink>
                   </h3>
                   <p className="mt-1.5 leading-relaxed text-slate">
                     {place[lang].description}
