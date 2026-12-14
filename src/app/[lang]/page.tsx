@@ -172,15 +172,15 @@ export default async function HomePage({
     <>
       <HomeHero tours={index} photos={heroPhotos} />
 
-      <nav aria-label={copy.tripPaths.label} data-testid="home-trip-paths" className="page-shell py-5 sm:py-8">
+      <nav aria-label={copy.tripPaths.label} data-testid="home-trip-paths" className="page-shell py-5 max-sm:pb-3 max-sm:pt-6 sm:py-8">
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {TRIP_PATHS.map(({ key, href, photo: photoId }) => (
             <li key={key} className="min-w-0">
               <LocaleLink
                 href={href}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sand bg-ivory text-petrol-deep transition-colors hover:border-petrol focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-sand bg-ivory text-petrol-deep transition-colors hover:border-petrol max-sm:rounded-[1.35rem] max-sm:border-transparent max-sm:bg-petrol-deep max-sm:text-ivory max-sm:shadow-[0_12px_26px_-18px_rgba(4,42,48,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
               >
-                <span className="relative block aspect-[2.4/1] overflow-hidden bg-aqua">
+                <span className="relative block aspect-[2.4/1] overflow-hidden bg-aqua max-sm:aspect-[1.35/1] max-sm:after:absolute max-sm:after:inset-0 max-sm:after:bg-gradient-to-t max-sm:after:from-petrol-deep/95 max-sm:after:via-petrol-deep/35 max-sm:after:to-transparent">
                   <Image
                     src={photo(photoId).src}
                     alt=""
@@ -189,9 +189,11 @@ export default async function HomePage({
                     className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                   />
                 </span>
-                <span className="flex min-h-[3.25rem] flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-bold leading-tight sm:px-4 sm:text-base">
+                <span className="flex min-h-[3.25rem] flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-bold leading-tight max-sm:absolute max-sm:inset-x-0 max-sm:bottom-0 max-sm:px-3 max-sm:pb-2.5 max-sm:text-[15px] sm:px-4 sm:text-base">
                   {copy.tripPaths[key]}
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <span className="shrink-0 max-sm:grid max-sm:h-7 max-sm:w-7 max-sm:place-items-center max-sm:rounded-full max-sm:border max-sm:border-ivory/45 max-sm:bg-petrol-deep/30">
+                    <ArrowUpRight className="h-4 w-4 text-accent max-sm:text-ivory" aria-hidden="true" />
+                  </span>
                 </span>
               </LocaleLink>
             </li>

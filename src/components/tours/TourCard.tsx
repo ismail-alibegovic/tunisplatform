@@ -138,7 +138,7 @@ export function TourCard({
   );
 
   const priceBlock = (
-    <p className={cn("shrink-0", compact ? "lg:text-right" : "text-right")}>
+    <p className={cn("shrink-0", compact ? "lg:text-right" : "text-right max-sm:max-w-[48%]")}>
       <span
         data-testid="tour-card-price"
         className={cn(
@@ -281,10 +281,10 @@ export function TourCard({
   }
 
   return (
-    <article className={cn("group flex flex-col", className)}>
+    <article className={cn("group flex flex-col max-sm:overflow-hidden max-sm:rounded-[1.4rem] max-sm:border max-sm:border-sand/80 max-sm:bg-[#fffcf7] max-sm:shadow-[0_10px_26px_-22px_rgba(4,42,48,0.6)]", className)}>
       <div
         className={cn(
-          "relative overflow-hidden rounded-[1.5rem] bg-linen",
+          "relative overflow-hidden rounded-[1.5rem] bg-linen max-sm:aspect-[1.7/1] max-sm:rounded-none",
           photoClassName ?? "aspect-[4/3]",
         )}
       >
@@ -298,10 +298,10 @@ export function TourCard({
           />
         </div>
       </div>
-      <div className="mt-5 flex flex-1 flex-col">
+      <div className="mt-5 flex flex-1 flex-col max-sm:mt-0 max-sm:p-4">
         <h3
           className={cn(
-            "max-w-[18em] leading-[1.06]",
+            "max-w-[18em] leading-[1.06] max-sm:max-w-full max-sm:text-[1.28rem] max-sm:leading-tight",
             size === "lg"
               ? "text-[clamp(1.6rem,2.7vw,2.4rem)] leading-[1.04]"
               : "text-[clamp(1.4rem,1.9vw,1.7rem)] leading-[1.08]",
@@ -317,7 +317,7 @@ export function TourCard({
         <div className="mt-2">{meta}</div>
         {badge}
         {seasonFit}
-        <div className="mt-auto flex items-end gap-5 pt-4">
+        <div className="mt-auto flex items-end gap-5 pt-4 max-sm:mt-3 max-sm:gap-3 max-sm:border-t max-sm:border-sand/70 max-sm:pt-3">
           {dayLine}
           {priceBlock}
         </div>

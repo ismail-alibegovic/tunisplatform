@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Image from "next/image";
-import { CalendarPlus, Check, X } from "lucide-react";
+import { CalendarPlus, Check, Clock3, MapPin, X } from "lucide-react";
 import { InteractiveRouteMap } from "@/components/tour-detail/InteractiveRouteMap";
 import {
   ItineraryTimeline,
@@ -352,16 +352,21 @@ export function TourDetailClient({
         </nav>
 
         <div className="mb-7 mt-5 grid items-end gap-x-12 gap-y-5 md:mb-10 lg:grid-cols-[1.7fr_1fr]">
-          <h1 className="type-display-page">{tour.title}</h1>
+          <h1 className="type-display-page max-sm:text-[clamp(2rem,8.8vw,2.45rem)]">
+            {tour.title}
+          </h1>
           <div>
-            <p className="text-lg leading-snug text-slate md:text-xl">
+            <p className="text-lg leading-snug text-slate max-sm:text-base md:text-xl">
               {tour.subtitle}
             </p>
             <p
               data-testid="mobile-key-facts-strip"
-              className="mt-4 flex flex-wrap items-baseline gap-x-5 border-t-2 border-ink pt-3 font-semibold"
+              className="mt-4 flex flex-wrap items-baseline gap-x-5 border-t-2 border-ink pt-3 font-semibold max-sm:items-center max-sm:justify-between max-sm:gap-x-3 max-sm:gap-y-1.5 max-sm:rounded-2xl max-sm:border max-sm:border-sand max-sm:bg-[#fffcf7] max-sm:px-3.5 max-sm:py-2.5 max-sm:text-sm"
             >
-              <span>{durationText}</span>
+              <span className="max-sm:inline-flex max-sm:items-center max-sm:gap-1.5">
+                <Clock3 className="h-4 w-4 text-accent sm:hidden" aria-hidden="true" />
+                {durationText}
+              </span>
               <span>
                 <span className="text-xl font-extrabold tracking-[-0.03em]">
                   {priceText}
@@ -375,13 +380,16 @@ export function TourDetailClient({
 
         <PhotoGallery images={tour.images} tourTitle={tour.title} />
 
-        <div className="mt-6">
+        <div className={cn("mt-6", canCompare && "max-sm:rounded-[1.4rem] max-sm:border max-sm:border-sand/85 max-sm:bg-[#fffcf7] max-sm:p-3.5")}>
           {canCompare && (
             <section aria-labelledby="compare-tour-options" data-testid="tour-option-comparison">
               <h2 id="compare-tour-options" className="text-xl font-bold leading-tight">
                 {copy.compareOptions}
               </h2>
-              <p className="mt-1 text-sm text-slate">{activeCityObj.name} · {demo.rates}</p>
+              <p className="mt-1 text-sm text-slate max-sm:flex max-sm:items-center max-sm:gap-1.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-accent sm:hidden" aria-hidden="true" />
+                <span>{activeCityObj.name} · {demo.rates}</span>
+              </p>
               <ul className="mt-3 grid grid-cols-2 gap-2 sm:gap-4">
                 {activeOption.variants.map((variant) => {
                   const { basis, adultPrice, currency } = variant.priceRule;
@@ -393,19 +401,29 @@ export function TourDetailClient({
                     <li
                       key={variant.id}
                       className={cn(
-                        "min-w-0 rounded-2xl border border-sand px-3 py-4 sm:p-5",
-                        variant.tourType === "private" ? "bg-aqua/65" : "bg-linen/65",
+                        "min-w-0 rounded-2xl border border-sand px-3 py-4 max-sm:px-2.5 max-sm:py-3 sm:p-5",
+                        variant.tourType === "private"
+                          ? "bg-aqua/65 max-sm:border-petrol/15 max-sm:bg-aqua/35"
+                          : "bg-linen/65",
                       )}
                     >
                       <h3 className="text-sm font-bold leading-tight sm:text-base">
-                        {getExperienceTierLabel(variant.tourType, locale)}
+                        <span className="sm:hidden">
+                          {variant.tourType === "private" ? "VIP" : "Standard"}
+                        </span>
+                        <span className="hidden sm:inline">
+                          {getExperienceTierLabel(variant.tourType, locale)}
+                        </span>
                       </h3>
                       {multiple && <p className="mt-1 text-sm">{variant.title}</p>}
-                      <p className="mt-2 text-lg font-extrabold tabular-nums sm:text-2xl">
+                      <p className={cn(
+                        "mt-2 text-lg font-extrabold tabular-nums max-sm:leading-tight sm:text-2xl",
+                        priced && "max-sm:text-2xl",
+                      )}>
                         {priced ? formatPrice(adultPrice, currency, { locale }) : messages.terminology.priceOnRequest}
                       </p>
                       {priced && <p className="text-xs text-slate sm:text-sm">{messages.terminology.perPerson}</p>}
-                      <p className="mt-2 text-sm leading-snug text-slate">{variant.description}</p>
+                      <p className="mt-2 text-sm leading-snug text-slate max-sm:border-t max-sm:border-petrol/10 max-sm:pt-2">{variant.description}</p>
                     </li>
                   );
                 })}
@@ -415,7 +433,7 @@ export function TourDetailClient({
           <LocaleLink
             href={`/build-your-trip?${planQuery}`}
             data-testid="tour-add-to-plan"
-            className={buttonVariants({ variant: "outline", className: "mt-4 max-sm:w-full" })}
+            className={buttonVariants({ variant: "outline", className: "mt-4 max-sm:w-full max-sm:border-petrol/30 max-sm:bg-ivory max-sm:text-petrol-deep" })}
           >
             <CalendarPlus className="h-4 w-4" aria-hidden="true" />
             {copy.addToPlan}
@@ -425,7 +443,7 @@ export function TourDetailClient({
         <nav
           aria-label={copy.jump.label}
           data-testid="tour-jump-nav"
-          className="-mx-5 mt-6 flex gap-x-7 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
+          className="-mx-5 mt-6 flex gap-x-7 overflow-x-auto px-5 [scrollbar-width:none] max-sm:gap-x-2 sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
         >
           {(
             [
@@ -439,7 +457,7 @@ export function TourDetailClient({
             <a
               key={id}
               href={`#${id}`}
-              className="inline-flex min-h-11 shrink-0 items-center font-bold underline decoration-sand decoration-2 underline-offset-[6px] hover:decoration-terracotta"
+              className="inline-flex min-h-11 shrink-0 items-center font-bold underline decoration-sand decoration-2 underline-offset-[6px] hover:decoration-terracotta max-sm:rounded-full max-sm:border max-sm:border-sand max-sm:px-3 max-sm:text-sm max-sm:no-underline"
             >
               {label}
             </a>

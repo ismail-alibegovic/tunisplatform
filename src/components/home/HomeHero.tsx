@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, ChevronDown, Minus, Plus } from "lucide-react";
+import { ArrowRight, ChevronDown, Clock3, MapPin, Minus, Plus, SlidersHorizontal } from "lucide-react";
 import {
   evaluateCatalogue,
   type CatalogueFilters,
@@ -53,20 +53,25 @@ const MAX_ADULTS = 12;
 const MAX_CHILDREN = 8;
 const BASE = parseInitialCatalogueFilters({});
 const FIELD =
-  "mt-0.5 h-11 w-full min-w-0 cursor-pointer rounded-xl border border-ink/25 bg-white px-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink";
+  "mt-0.5 h-11 w-full min-w-0 cursor-pointer rounded-xl border border-ink/25 bg-white px-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink max-sm:border-sand max-sm:bg-linen/45 max-sm:text-base";
 
 function Field({
   label,
+  icon,
   className,
   children,
 }: {
   label: string;
+  icon?: ReactNode;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <label className={cn("min-w-0 text-[13px] font-medium leading-tight text-slate", className)}>
-      <span className="block truncate">{label}</span>
+      <span className="flex min-w-0 items-center gap-1.5 max-sm:mb-1 max-sm:font-semibold">
+        {icon && <span className="text-accent sm:hidden" aria-hidden="true">{icon}</span>}
+        <span className="truncate">{label}</span>
+      </span>
       {children}
     </label>
   );
@@ -227,23 +232,23 @@ export function HomeHero({
                 sizes="100vw"
                 style={{ objectPosition: photos[key].position }}
                 className={cn(
-                  "-z-20 object-cover transition-opacity max-sm:origin-bottom max-sm:scale-110 duration-700",
+                  "-z-20 object-cover transition-opacity max-sm:origin-bottom max-sm:scale-105 duration-700",
                   key === duration ? "opacity-100" : "opacity-0",
                 )}
               />
             ))}
             <div
               aria-hidden="true"
-              className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_18%,rgba(4,42,48,0.74)_58%,rgba(4,42,48,0.93)_100%)] sm:bg-[linear-gradient(180deg,rgba(4,42,48,0.55)_0%,rgba(4,42,48,0.25)_45%,rgba(4,42,48,0.75)_100%)] lg:bg-[linear-gradient(90deg,rgba(4,42,48,0.72)_0%,rgba(4,42,48,0.25)_60%,rgba(4,42,48,0.1)_100%)]"
+              className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.04)_10%,rgba(4,42,48,0.58)_55%,rgba(4,42,48,0.96)_100%)] sm:bg-[linear-gradient(180deg,rgba(4,42,48,0.55)_0%,rgba(4,42,48,0.25)_45%,rgba(4,42,48,0.75)_100%)] lg:bg-[linear-gradient(90deg,rgba(4,42,48,0.72)_0%,rgba(4,42,48,0.25)_60%,rgba(4,42,48,0.1)_100%)]"
             />
           </div>
 
-          <h1 className="row-start-1 px-5 pt-44 text-[clamp(2.35rem,10.5vw,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.06em] sm:row-auto sm:px-0 sm:pt-0 lg:self-end lg:text-[clamp(3.9rem,6.5vw,6.9rem)]">
+          <h1 className="row-start-1 px-6 pt-36 text-[clamp(2.35rem,10.5vw,4.6rem)] max-sm:text-[clamp(2.45rem,11.05vw,3.45rem)] font-extrabold leading-[0.94] tracking-[-0.06em] sm:row-auto sm:px-0 sm:pt-0 lg:self-end lg:text-[clamp(3.9rem,6.5vw,6.9rem)]">
             <SplitTitle parts={copy.title} />
           </h1>
 
-          <div className="row-start-2 px-5 pb-6 pt-2 sm:order-last sm:row-auto sm:px-0 sm:pb-0 sm:pt-0">
-            <p className="text-base font-medium leading-snug sm:hidden">{copy.mobileSupport}</p>
+          <div className="row-start-2 px-6 pb-10 pt-3 sm:order-last sm:row-auto sm:px-0 sm:pb-0 sm:pt-0">
+            <p className="max-w-[31ch] text-base font-medium leading-snug text-ivory/95 sm:hidden">{copy.mobileSupport}</p>
             <p className="hidden max-w-md text-[17px] font-medium leading-relaxed sm:block">
               {copy.support}
             </p>
@@ -269,7 +274,7 @@ export function HomeHero({
             data-testid="hero-search-form"
             aria-label={copy.formLabel}
             onSubmit={onSubmit}
-            className="mt-2 rounded-[1.5rem] bg-ivory p-3 sm:mt-0 text-ink shadow-[0_24px_60px_-24px_rgba(4,42,48,0.75)] sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
+            className="rounded-[1.5rem] bg-ivory p-3 text-ink shadow-[0_24px_60px_-24px_rgba(4,42,48,0.75)] max-sm:relative max-sm:-mt-4 max-sm:mx-2 max-sm:border max-sm:border-sand/70 max-sm:bg-[#fffcf7] max-sm:p-3.5 max-sm:shadow-[0_14px_30px_-22px_rgba(4,42,48,0.52)] sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
           >
             <div className="hidden flex-wrap items-baseline justify-between gap-x-4 sm:flex">
               <h2 className="text-[1.45rem] leading-tight sm:text-[1.7rem]">
@@ -284,7 +289,7 @@ export function HomeHero({
             </div>
 
             <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 sm:mt-4 sm:gap-y-3">
-              <Field label={copy.city}>
+              <Field label={copy.city} icon={<MapPin className="h-3.5 w-3.5" />}>
                 <select
                   data-testid="hero-city-select"
                   value={city}
@@ -300,7 +305,7 @@ export function HomeHero({
                   ))}
                 </select>
               </Field>
-              <Field label={copy.duration}>
+              <Field label={copy.duration} icon={<Clock3 className="h-3.5 w-3.5" />}>
                 <select
                   data-testid="hero-duration-select"
                   value={duration}
@@ -325,8 +330,9 @@ export function HomeHero({
                 aria-expanded={moreFilters}
                 aria-controls="hero-more-filters"
                 onClick={() => setMoreFilters((open) => !open)}
-                className="col-span-2 inline-flex min-h-10 w-fit items-center gap-1 rounded-lg px-1 text-sm font-bold text-petrol sm:hidden"
+                className="col-span-2 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-lg px-1 text-sm font-bold text-petrol sm:hidden"
               >
+                <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                 {copy.moreFilters}
                 <ChevronDown className={cn("h-4 w-4", moreFilters && "rotate-180")} />
               </button>

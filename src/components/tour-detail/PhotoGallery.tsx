@@ -160,8 +160,8 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
       aria-label={isPl ? "Zdjęcia z wycieczki" : "Excursion photography"}
     >
       {/* Mobile (<768px): Full-bleed swipeable scroll-snap carousel */}
-      <div className="-mx-[clamp(1.25rem,3.4vw,3rem)] md:hidden">
-        <div className="relative bg-linen">
+      <div className="sm:-mx-[clamp(1.25rem,3.4vw,3rem)] md:hidden">
+        <div className="relative bg-linen max-sm:overflow-hidden max-sm:rounded-[1.5rem] max-sm:shadow-[0_14px_24px_-20px_rgba(4,42,48,0.52)]">
           <div
             ref={carouselRef}
             onScroll={handleCarouselScroll}
@@ -197,7 +197,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                     fill
                     priority={idx === 0}
                     loading={idx === 0 ? "eager" : "lazy"}
-                    sizes="100vw"
+                    sizes="(max-width: 639px) calc(100vw - 40px), 100vw"
                     className="object-cover"
                   />
                 </button>
@@ -224,7 +224,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 ? `Zobacz wszystkie zdjęcia (${totalCount}) na pełnym ekranie`
                 : `View all ${totalCount} photos in fullscreen`
             }
-            className="absolute bottom-2.5 left-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-ivory px-4 text-sm font-bold text-ink"
+            className="absolute bottom-2.5 left-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-ivory px-4 text-sm font-bold text-ink max-sm:bg-ivory/95 max-sm:backdrop-blur"
           >
             <Expand className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
             <span>{isPl ? "Pełny ekran" : "Fullscreen"}</span>
@@ -232,7 +232,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
         </div>
 
         {/* Compact caption + dot progress row */}
-        <div className="flex items-center justify-between gap-3 px-[clamp(1.25rem,3.4vw,3rem)] pt-3">
+        <div className="flex items-center justify-between gap-3 px-[clamp(1.25rem,3.4vw,3rem)] pt-3 max-sm:px-1">
           <p className="min-w-0 text-[13px] leading-snug text-slate">
             {activeMobileImage?.caption ?? tourTitle}
           </p>
