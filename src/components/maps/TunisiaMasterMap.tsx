@@ -3,8 +3,8 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import type { MapTrip, TripMapData } from "@/components/maps/tripMapData";
+import { ArrowLeft, ArrowRight, ChevronDown, X } from "lucide-react";
+import type { MapSight, MapTrip, TripMapData } from "@/components/maps/tripMapData";
 import { evaluateCatalogue } from "@/components/tours/catalogueEngine";
 import {
   DURATION_FILTERS,
@@ -20,7 +20,12 @@ import {
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { getSeasonLabel } from "@/lib/availability";
-import { formatClock } from "@/lib/dayline";
+import {
+  formatClock,
+  RETURN_BY_VALUES,
+  type ReturnBy,
+} from "@/lib/dayline";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
 import {
   formatDurationBadge,
   formatMinutesLocalized,
@@ -96,17 +101,29 @@ function Select<T extends string>({
 }
 
 /** Every trip from one town on a real map, and the stops of any one of them. */
-export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
+export function TunisiaMasterMap({
+  tours,
+  page,
+}: {
+  tours: Tour[];
+  /** On its own page: what the link asked to open. */
+  page?: { trip: string | null; place: string | null };
+}) {
   const { locale } = useLocale();
+  const discover = getDiscoverCopy(locale);
+  const extra = discover.mapPage;
   const site = getSiteCopy(locale);
   const copy = site.map;
   const { preferredDepartureCity: city, setPreferredDepartureCity } =
     useTravelPreferences();
   const [season, setSeason] = useState<SeasonFilter>("all");
   const [duration, setDuration] = useState<(typeof DURATION_FILTERS)[number]>("all");
-  const [slug, setSlug] = useState<string | null>(null);
+  const [returnBy, setReturnBy] = useState<ReturnBy>("any");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [slug, setSlug] = useState<string | null>(page?.trip ?? null);
+  const [placeId, setPlaceId] = useState<string | null>(page?.place ?? null);
   const [stopId, setStopId] = useState<string | null>(null);
-  const [near, setNear] = useState(false);
+  const [near, setNear] = useState(Boolean(page));
   const [attempt, setAttempt] = useState(0);
   const [data, setData] = useState<TripMapData | null>(null);
   const [failed, setFailed] = useState(false);
@@ -140,15 +157,40 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
     return () => controller.abort();
   }, [near, locale, attempt]);
 
-  const listed = useMemo(
+  // Keep the open trip or place in the link, so going back returns to it.
+  useEffect(() => {
+    if (!page) return;
+    const params = new URLSearchParams();
+    if (slug) params.set("trip", slug);
+    if (placeId) params.set("place", placeId);
+    const next = params.size > 0 ? `?${params}` : "";
+    if (next !== window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname + next);
+    }
+  }, [page, slug, placeId]);
+
+  const matching = useMemo(
     () =>
       evaluateCatalogue(
         tours,
-        { ...BASE, city, season, duration },
+        { ...BASE, city, season, duration, returnBy },
         "duration",
         locale,
       ).availableTours.map(({ tour }) => tour),
-    [tours, city, season, duration, locale],
+    [tours, city, season, duration, returnBy, locale],
+  );
+
+  const place = data?.sights.find((sight) => sight.id === placeId) ?? null;
+  const listed = useMemo(
+    () =>
+      data && place
+        ? matching.filter((tour) =>
+            data.trips[tour.slug]?.checkpoints.some(
+              (stop) => stop.attractionId === place.id,
+            ),
+          )
+        : matching,
+    [matching, data, place],
   );
 
   const trips = useMemo<MapTrip[]>(() => {
@@ -193,21 +235,61 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
     }
   };
 
+  const choosePlace = (next: string | null) => {
+    setPlaceId(next);
+    setSlug(null);
+    setStopId(null);
+    if (next && window.innerWidth < 1024) {
+      mapRef.current?.scrollIntoView({ block: "start" });
+    }
+  };
+  const Heading = page ? "h1" : "h2";
+  const activeFilters = [season, returnBy].filter(
+    (value) => value !== "all" && value !== "any",
+  ).length;
+
   return (
-    <section ref={rootRef} className="px-2 sm:px-4">
-      <div className="rounded-[1.75rem] bg-aqua py-12 text-petrol-deep sm:rounded-[2.25rem] lg:py-16">
+    <section
+      ref={rootRef}
+      data-testid={page ? "map-page" : undefined}
+      className="px-2 sm:px-4"
+    >
+      <div
+        className={cn(
+          "rounded-[1.75rem] bg-aqua text-petrol-deep sm:rounded-[2.25rem]",
+          page ? "py-7 sm:py-10" : "py-12 lg:py-16",
+        )}
+      >
         <div className="page-shell">
           <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-            <h2 className="type-display-section">
-              <SplitTitle parts={copy.title} />
-            </h2>
-            <p className="max-w-md text-lg font-medium leading-relaxed">
-              {copy.body} {site.demo.terms}
+            <Heading
+              className={
+                page
+                  ? "type-display-section max-sm:!text-[2.1rem]"
+                  : "type-display-section"
+              }
+            >
+              <SplitTitle parts={page ? extra.title : copy.title} />
+            </Heading>
+            <p
+              className={cn(
+                "max-w-md font-medium leading-relaxed",
+                page ? "text-base sm:text-lg" : "text-lg",
+              )}
+            >
+              {page ? extra.body : copy.body} {site.demo.terms}
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:max-w-3xl">
-            <div className="max-sm:col-span-2">
+          <div
+            className={cn(
+              "grid grid-cols-2 gap-3",
+              page
+                ? "mt-5 sm:mt-8 sm:grid-cols-3 lg:grid-cols-5"
+                : "mt-8 sm:grid-cols-3 lg:max-w-3xl",
+            )}
+          >
+            <div className={page ? undefined : "max-sm:col-span-2"}>
               <Select<DepartureHubSlug>
                 label={copy.town}
                 testId="map-city"
@@ -216,6 +298,45 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
                 onChange={setPreferredDepartureCity}
               />
             </div>
+            {page && (
+              <>
+                <Select
+                  label={extra.place}
+                  testId="map-place"
+                  value={place?.id ?? ""}
+                  options={[
+                    ["", extra.anyPlace],
+                    ...(data?.sights ?? [])
+                      .map((sight): [string, string] => [sight.id, sight.name])
+                      .sort((a, b) => a[1].localeCompare(b[1], locale)),
+                  ]}
+                  onChange={(id) => choosePlace(id || null)}
+                />
+                <button
+                  type="button"
+                  data-testid="map-more-filters"
+                  aria-expanded={filtersOpen}
+                  onClick={() => setFiltersOpen((open) => !open)}
+                  className="col-span-2 flex min-h-11 cursor-pointer items-center justify-between rounded-xl border border-petrol-deep/30 px-3 font-semibold sm:hidden"
+                >
+                  {extra.filters}
+                  {activeFilters > 0 && ` (${activeFilters})`}
+                  <ChevronDown
+                    className={cn(
+                      "h-5 w-5 transition-transform",
+                      filtersOpen && "rotate-180",
+                    )}
+                    aria-hidden="true"
+                  />
+                </button>
+              </>
+            )}
+            <div
+              className={cn(
+                "contents",
+                page && !filtersOpen && "max-sm:hidden",
+              )}
+            >
             <Select<SeasonFilter>
               label={copy.season}
               testId="map-season"
@@ -230,7 +351,25 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
               options={DURATION_FILTERS.map((d) => [d, site.hero.durations[d]])}
               onChange={setDuration}
             />
+            {page && (
+              <div className="max-sm:col-span-2">
+                <Select<ReturnBy>
+                  label={discover.returnBy.title}
+                  testId="map-return-by"
+                  value={returnBy}
+                  options={RETURN_BY_VALUES.map((value) => [
+                    value,
+                    discover.returnBy.options[value],
+                  ])}
+                  onChange={setReturnBy}
+                />
+              </div>
+            )}
+            </div>
           </div>
+          {returnBy !== "any" && (
+            <p className="mt-3 text-sm">{discover.returnBy.note}</p>
+          )}
 
           <div className="mt-5 grid gap-5 lg:h-[42rem] lg:grid-cols-[23rem_minmax(0,1fr)] xl:grid-cols-[26rem_minmax(0,1fr)]">
             <div
@@ -258,6 +397,8 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
                   trips={trips}
                   selected={selected}
                   activeStopId={stopId}
+                  activePlaceId={place?.id ?? null}
+                  onPlace={choosePlace}
                   onCity={setPreferredDepartureCity}
                   onTrip={choose}
                   onStop={setStopId}
@@ -269,7 +410,7 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
 
             <div
               data-testid="tunisia-map-detail-card"
-              className="flex min-h-0 flex-col overflow-hidden rounded-[1.5rem] bg-ivory text-ink max-lg:max-h-[38rem]"
+              className="flex min-h-0 flex-col overflow-hidden rounded-[1.5rem] bg-ivory text-ink max-lg:max-h-[42rem]"
             >
               {selected && tour ? (
                 <TripDetail
@@ -277,14 +418,36 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
                   trip={selected}
                   tour={tour}
                   city={city}
+                  sights={data?.sights ?? []}
                   stopId={stopId}
                   onStop={setStopId}
                   onBack={() => choose(null)}
                 />
               ) : (
                 <>
+                  {place && (
+                    <div className="max-lg:shrink-0" data-testid="map-place-card">
+                      <div className="flex items-center justify-between pl-5 pr-2">
+                        <p className="text-sm font-semibold text-slate">
+                          {extra.place}
+                        </p>
+                        <button
+                          type="button"
+                          aria-label={extra.closePlace}
+                          data-testid="map-place-close"
+                          onClick={() => choosePlace(null)}
+                          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center hover:text-accent"
+                        >
+                          <X className="h-5 w-5" />
+                        </button>
+                      </div>
+                      <PlacePreview sight={place} />
+                    </div>
+                  )}
                   <h3 className="px-5 pb-3 pt-5 text-xl leading-tight">
-                    {fill(copy.trips, { city: cityName })}{" "}
+                    {place
+                      ? `${extra.visitingTrips}:`
+                      : fill(copy.trips, { city: cityName })}{" "}
                     <span
                       data-testid="map-trip-count"
                       className="font-medium text-slate tabular-nums"
@@ -293,7 +456,7 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
                     </span>
                   </h3>
                   {listed.length === 0 ? (
-                    <p className="px-5 pb-6 text-slate">{copy.none}</p>
+                    <p className="px-5 pb-6 text-slate">{place ? extra.noTrips : copy.none}</p>
                   ) : (
                     <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-sand">
                       {listed.map((item) => {
@@ -353,6 +516,16 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
                 {label}
               </span>
             ))}
+            {[
+              ["border-solid", extra.legendRoad],
+              ["border-dashed", extra.legendSketch],
+              ["border-dotted", extra.legendSea],
+            ].map(([line, label]) => (
+              <span key={label} className="inline-flex items-center gap-2">
+                <span className={cn("w-7 border-t-[3px] border-petrol", line)} />
+                {label}
+              </span>
+            ))}
             <span className="max-w-2xl">{copy.disclaimer}</span>
           </div>
         </div>
@@ -361,10 +534,41 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
   );
 }
 
+function PlacePreview({ sight }: { sight: MapSight }) {
+  const { locale } = useLocale();
+  return (
+    <div className="grid grid-cols-[6rem_1fr] gap-4 px-5 pb-4">
+      <span className="relative block aspect-square overflow-hidden rounded-xl bg-linen">
+        <Image
+          src={sight.image.src}
+          alt={sight.image.alt}
+          fill
+          sizes="96px"
+          className="object-cover"
+        />
+      </span>
+      <div>
+        <p className="font-extrabold leading-tight">{sight.name}</p>
+        <p className="mt-1 line-clamp-3 text-sm text-slate">
+          {sight.description}
+        </p>
+        <LocaleLink
+          href={`/guide/${sight.id}`}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold hover:text-accent"
+        >
+          {getDiscoverCopy(locale).mapPage.more}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </LocaleLink>
+      </div>
+    </div>
+  );
+}
+
 function TripDetail({
   trip,
   tour,
   city,
+  sights,
   stopId,
   onStop,
   onBack,
@@ -372,6 +576,7 @@ function TripDetail({
   trip: MapTrip;
   tour: Tour;
   city: DepartureHubSlug;
+  sights: MapSight[];
   stopId: string | null;
   onStop: (id: string) => void;
   onBack: () => void;
@@ -436,6 +641,10 @@ function TripDetail({
               {trip.stops.map((stop, i) => {
                 if (stop.day !== day) return null;
                 const leg = i > 0 ? trip.road?.legs[i - 1] : undefined;
+                const sight =
+                  stop.id === stopId
+                    ? sights.find(({ id }) => id === stop.attractionId)
+                    : undefined;
                 const hotel = stop.type === "departure" || stop.type === "return";
                 return (
                   <li key={stop.id}>
@@ -462,6 +671,11 @@ function TripDetail({
                         {stop.title}
                       </span>
                     </button>
+                    {sight && (
+                      <div className="-mx-5 pt-1">
+                        <PlacePreview sight={sight} />
+                      </div>
+                    )}
                   </li>
                 );
               })}

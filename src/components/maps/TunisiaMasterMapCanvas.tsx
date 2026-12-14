@@ -47,18 +47,22 @@ export default function TunisiaMasterMapCanvas({
   trips,
   selected,
   activeStopId,
+  activePlaceId,
   onCity,
   onTrip,
   onStop,
+  onPlace,
 }: {
   data: TripMapData;
   city: DepartureHubSlug;
   trips: MapTrip[];
   selected: MapTrip | null;
   activeStopId: string | null;
+  activePlaceId: string | null;
   onCity: (slug: DepartureHubSlug) => void;
   onTrip: (slug: string) => void;
   onStop: (id: string) => void;
+  onPlace: (id: string) => void;
 }) {
   const { locale } = useLocale();
   const copy = getSiteCopy(locale).map;
@@ -66,13 +70,13 @@ export default function TunisiaMasterMapCanvas({
   const mapRef = useRef<L.Map | null>(null);
   const layersRef = useRef<L.LayerGroup | null>(null);
   const stopsRef = useRef(new Map<string, L.Marker>());
-  const handlers = useRef({ onCity, onTrip, onStop });
+  const handlers = useRef({ onCity, onTrip, onStop, onPlace });
   const [guarded, setGuarded] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
 
   useEffect(() => {
-    handlers.current = { onCity, onTrip, onStop };
-  }, [onCity, onTrip, onStop]);
+    handlers.current = { onCity, onTrip, onStop, onPlace };
+  }, [onCity, onTrip, onStop, onPlace]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -170,15 +174,30 @@ export default function TunisiaMasterMapCanvas({
         stopsRef.current.set(stop.id, marker);
       }
     } else {
+      const sightTargets: L.CircleMarker[] = [];
       for (const place of data.sights) {
+        const active = place.id === activePlaceId;
+        if (active) bounds.extend(place.coordinates);
         layers.addLayer(
           L.circleMarker(place.coordinates, {
-            radius: 4.5,
-            color: PETROL,
-            weight: 2,
-            fillColor: IVORY,
+            radius: active ? 9 : 4.5,
+            color: active ? IVORY : PETROL,
+            weight: active ? 3 : 2,
+            fillColor: active ? "#E16B42" : IVORY,
             fillOpacity: 1,
-          }).bindTooltip(escapeHtml(place.label ?? place.name), {
+            interactive: false,
+          }),
+        );
+        // A wide unseen dot makes a small sight easy to tap.
+        sightTargets.push(
+          L.circleMarker(place.coordinates, {
+            radius: 15,
+            stroke: false,
+            fillOpacity: 0,
+            className: `adaymore-sight-${place.id}`,
+          })
+            .on("click", () => handlers.current.onPlace(place.id))
+            .bindTooltip(escapeHtml(place.label ?? place.name), {
             permanent: Boolean(place.label),
             direction: "left",
             offset: [-6, 0],
@@ -205,6 +224,8 @@ export default function TunisiaMasterMapCanvas({
           layers.addLayer(target);
         }
       }
+      // Above the roads, so a sight beside a road is still the one you hit.
+      for (const target of sightTargets) layers.addLayer(target);
       for (const zone of data.pickups) {
         if (zone.city !== city) continue;
         layers.addLayer(
@@ -236,10 +257,12 @@ export default function TunisiaMasterMapCanvas({
       }
     }
     map.fitBounds(bounds.isValid() ? bounds : MAINLAND, {
-      padding: [34, 34],
+      paddingTopLeft: [34, 34],
+      // Keeps pins clear of the map credits and the touch button.
+      paddingBottomRight: [34, 66],
       maxZoom: 12,
     });
-  }, [data, city, trips, selected, locale]);
+  }, [data, city, trips, selected, activePlaceId, locale]);
 
   useEffect(() => {
     const map = mapRef.current;

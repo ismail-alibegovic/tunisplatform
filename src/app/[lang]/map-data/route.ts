@@ -5,6 +5,7 @@ import {
   type ActiveLocale,
 } from "@/config/locales";
 import { getAllRoadRoutes, getAttractions } from "@/lib/data";
+import { getPhotoLookup } from "@/lib/photos";
 import {
   getLocalizedCatalogService,
   getLocalizedDestinations,
@@ -35,11 +36,12 @@ export async function GET(
 ) {
   const { lang } = await params;
   if (!isActiveLocale(lang)) return new Response(null, { status: 404 });
-  const [catalog, roads, attractions, towns] = await Promise.all([
+  const [catalog, roads, attractions, towns, photo] = await Promise.all([
     getLocalizedCatalogService(lang),
     getAllRoadRoutes(),
     getAttractions(),
     getLocalizedDestinations(lang),
+    getPhotoLookup(lang),
   ]);
   const data: TripMapData = {
     cities: catalog
@@ -51,7 +53,10 @@ export async function GET(
       ),
     ),
     sights: attractions.map((place) => ({
+      id: place.id,
       name: place[lang].name,
+      description: place[lang].description,
+      image: photo(place.coverImageId),
       label: LABELS[place.id]?.[lang],
       coordinates: place.coordinates,
     })),
@@ -69,6 +74,7 @@ export async function GET(
             coordinates: stop.coordinates,
             illustrativeTime: stop.illustrativeTime,
             durationMinutes: stop.durationMinutes,
+            attractionId: stop.attractionId,
             summary: "",
           })),
           times: Object.fromEntries(
