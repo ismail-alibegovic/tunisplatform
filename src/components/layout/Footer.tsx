@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Plus } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -21,6 +22,9 @@ import { cn } from "@/lib/utils";
 export function Footer() {
   const { locale, messages, switchLocale } = useLocale();
   const { footer, nav } = getSiteCopy(locale);
+
+  // Phones open one group at a time; from 640 px every group is open.
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   const columns = [
     {
@@ -76,13 +80,13 @@ export function Footer() {
 
   return (
     <footer className="no-print on-dark overflow-hidden bg-petrol-deep text-ivory">
-      <div className="page-shell pt-16 sm:pt-24">
+      <div className="page-shell pt-14 sm:pt-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <h2 className="type-display-section">
+            <h2 className="text-[clamp(1.9rem,3.6vw,3.1rem)] leading-none">
               <SplitTitle parts={footer.line} />
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-ivory/80">
+            <p className="mt-4 max-w-md leading-relaxed text-ivory/80">
               {footer.body}
             </p>
           </div>
@@ -98,29 +102,50 @@ export function Footer() {
           </LocaleLink>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-ivory/20 pt-10 sm:mt-20 lg:grid-cols-4">
-          {columns.map((column) => (
-            <div key={column.title}>
-              <h3 className="font-sans text-[15px] font-medium tracking-normal text-aqua">
-                {column.title}
-              </h3>
-              <ul className="mt-3">
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <LocaleLink
-                      href={link.href}
-                      className="inline-flex min-h-11 items-center text-[15px] font-medium leading-snug text-ivory/90 transition-colors hover:text-accent sm:min-h-9"
-                    >
-                      {link.label}
-                    </LocaleLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="mt-10 border-t border-ivory/20 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:pt-10 lg:grid-cols-4">
+          {columns.map((column, i) => {
+            const open = openGroup === column.title;
+            return (
+              <div key={column.title} className="max-sm:border-b max-sm:border-ivory/20">
+                <h3 className="font-sans text-[15px] font-medium tracking-normal text-aqua max-sm:hidden">
+                  {column.title}
+                </h3>
+                <h3 className="sm:hidden">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={`footer-group-${i}`}
+                    onClick={() => setOpenGroup(open ? null : column.title)}
+                    className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 text-left text-lg font-bold tracking-[-0.02em]"
+                  >
+                    {column.title}
+                    <Plus
+                      aria-hidden="true"
+                      className={cn("h-5 w-5 shrink-0 text-aqua transition-transform duration-200", open && "rotate-45")}
+                    />
+                  </button>
+                </h3>
+                <ul
+                  id={`footer-group-${i}`}
+                  className={cn("sm:mt-3 sm:block", open ? "pb-4" : "max-sm:hidden")}
+                >
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <LocaleLink
+                        href={link.href}
+                        className="inline-flex min-h-11 items-center text-[15px] font-medium leading-snug text-ivory/90 transition-colors hover:text-accent sm:min-h-9"
+                      >
+                        {link.label}
+                      </LocaleLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
 
-        <div className="mt-12 flex flex-col gap-6 border-t border-ivory/20 pt-6 text-sm text-ivory/75 lg:flex-row lg:items-start lg:justify-between">
+        <div className="mt-8 flex flex-col gap-6 pt-6 text-sm sm:mt-12 sm:border-t sm:border-ivory/20 text-ivory/75 lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-2xl leading-relaxed">{footer.preview}</p>
           <div className="space-y-2">
             <ul

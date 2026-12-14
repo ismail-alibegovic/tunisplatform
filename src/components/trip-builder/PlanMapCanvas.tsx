@@ -106,7 +106,7 @@ export default function PlanMapCanvas({
       ref={containerRef}
       role="group"
       aria-label={label}
-      className="isolate h-full w-full rounded-[1.5rem] bg-linen [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-tile-pane]:[filter:sepia(0.28)_saturate(0.75)]"
+      className="isolate h-full w-full rounded-[1.5rem] bg-linen [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px]"
     />
   );
 }

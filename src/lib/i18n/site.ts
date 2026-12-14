@@ -246,6 +246,11 @@ const en = {
     cta: "About the team",
     note: "You can ask for a guiding language when you book. The team confirms who will guide your day.",
   },
+  guideIntro: {
+    title: ["Know the place", "before you go."],
+    body: "{count} places with how long to allow, what to know before a visit and where the facts come from. Short answers on dress, money and heat as well.",
+    cta: "Open the Tunisia guide",
+  },
   planner: {
     title: ["Design your own", "adventure."],
     body: "Pick the places you want to see, put them into days, and see a quote that updates as you go.",
@@ -379,7 +384,7 @@ const pl: SiteCopy = {
       "two-day": "Sahara (2 dni)",
     },
     submit: "Znajdź wycieczkę",
-    mobileSupport: "Wycieczki półdniowe, całodniowe i dwudniowe wyprawy na Saharę z sześciu miast Tunezji.",
+    mobileSupport: "Pół dnia, cały dzień lub dwa dni na Saharze, z sześciu miast Tunezji.",
     moreFilters: "Więcej filtrów",
     perAdult: "za osobę dorosłą",
     perChild: "za dziecko",
@@ -535,6 +540,11 @@ const pl: SiteCopy = {
     photoSoon: "Zdjęcie wkrótce",
     cta: "O zespole",
     note: "Przy rezerwacji możesz poprosić o język oprowadzania. Zespół potwierdzi, kto poprowadzi Twoją wycieczkę.",
+  },
+  guideIntro: {
+    title: ["Poznaj miejsce,", "zanim wyjedziesz."],
+    body: "{count} miejsc: ile czasu zaplanować, jak się przygotować i skąd pochodzą informacje. Do tego krótkie wskazówki o stroju, pieniądzach i upale.",
+    cta: "Otwórz przewodnik po Tunezji",
   },
   planner: {
     title: ["Zaplanuj własną", "przygodę."],

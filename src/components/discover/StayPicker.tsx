@@ -17,8 +17,7 @@ export interface StayZone {
   window?: string;
 }
 
-const FIELD =
-  "mt-1 h-12 w-full min-w-0 rounded-xl border border-sand bg-[#fffcf7] px-3 text-base font-semibold text-ink transition-colors hover:border-petrol";
+const FIELD = "field field-bare";
 
 /**
  * Holiday area and hotel. The area picks the departure town; the hotel is only
@@ -43,16 +42,13 @@ export function StayPicker({
   const zone = zones.find((z) => z.id === stay.pickupId && z.city === city);
 
   return (
-    <div
-      data-testid="stay-picker"
-      className={cn("min-w-0 rounded-[1.4rem] bg-linen/70 p-4 sm:p-5", className)}
-    >
-      <p className="flex items-center gap-2 text-lg font-bold">
-        <BedDouble className="h-5 w-5 text-accent" aria-hidden="true" />
-        {copy.title}
-      </p>
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="min-w-0 text-sm font-medium text-slate">
+    <div data-testid="stay-picker" className={cn("min-w-0", className)}>
+      <div className="rounded-[1.5rem] bg-paper p-2 sm:grid sm:grid-cols-[auto_1fr_1fr] sm:items-center sm:divide-x sm:divide-sand/70">
+        <p className="flex items-center gap-2.5 px-4 pb-1 pt-3 text-lg font-bold leading-tight sm:py-3 sm:pr-7">
+          <BedDouble className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+          {copy.title}
+        </p>
+        <label className="block min-w-0 px-4 pt-2 text-[13px] font-medium leading-tight text-slate">
           {copy.area}
           <select
             data-testid="stay-area"
@@ -76,9 +72,8 @@ export function StayPicker({
                   ))}
               </optgroup>
             ))}
-          </select>
-        </label>
-        <label className="min-w-0 text-sm font-medium text-slate">
+          </select>        </label>
+        <label className="block min-w-0 border-sand/70 px-4 pt-2 text-[13px] font-medium leading-tight text-slate max-sm:border-t">
           {copy.hotel}
           <input
             data-testid="stay-hotel"
@@ -89,10 +84,9 @@ export function StayPicker({
             value={stay.hotel}
             onChange={(e) => setStay({ ...stay, hotel: e.target.value })}
             className={cn(FIELD, "placeholder:font-medium placeholder:text-slate/80")}
-          />
-        </label>
+          />        </label>
       </div>
-      <p className="mt-3 text-[13px] leading-snug text-slate">
+      <p className="mt-3 max-w-3xl px-1 text-[13px] leading-snug text-slate">
         {zone?.window && (
           <span data-testid="stay-window" className="font-semibold text-ink">
             {fill(copy.window, { window: zone.window })}.{" "}

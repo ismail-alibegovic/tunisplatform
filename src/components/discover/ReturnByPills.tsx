@@ -49,7 +49,7 @@ export function ReturnByPills({
               "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 text-[15px] font-bold transition-colors max-sm:px-3.5 max-sm:text-sm",
               value === option
                 ? "border-petrol bg-petrol text-ivory"
-                : "border-sand bg-[#fffcf7] hover:border-petrol",
+                : "border-ink/20 hover:border-petrol",
             )}
           >
             {copy.options[option]}

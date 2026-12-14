@@ -296,7 +296,7 @@ export function TourCard({
   }
 
   return (
-    <article className={cn("group flex flex-col max-sm:overflow-hidden max-sm:rounded-[1.4rem] max-sm:border max-sm:border-sand/80 max-sm:bg-[#fffcf7] max-sm:shadow-[0_10px_26px_-22px_rgba(4,42,48,0.6)]", className)}>
+    <article className={cn("group flex flex-col max-sm:overflow-hidden max-sm:rounded-[1.4rem] max-sm:border max-sm:border-sand/80 max-sm:bg-paper max-sm:shadow-[0_10px_26px_-22px_rgba(4,42,48,0.6)]", className)}>
       <div
         className={cn(
           "relative overflow-hidden rounded-[1.5rem] bg-linen max-sm:aspect-[1.7/1] max-sm:rounded-none",

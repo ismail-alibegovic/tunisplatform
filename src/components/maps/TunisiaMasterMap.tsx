@@ -88,7 +88,7 @@ function Select<T extends string>({
         data-testid={testId}
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="mt-1 h-12 w-full min-w-0 cursor-pointer rounded-xl border border-petrol-deep/30 bg-ivory px-3 text-base font-semibold text-ink hover:border-petrol-deep"
+        className="field mt-1"
       >
         {options.map(([key, text]) => (
           <option key={key} value={key}>
@@ -371,11 +371,11 @@ export function TunisiaMasterMap({
             <p className="mt-3 text-sm">{discover.returnBy.note}</p>
           )}
 
-          <div className="mt-5 grid gap-5 lg:h-[42rem] lg:grid-cols-[23rem_minmax(0,1fr)] xl:grid-cols-[26rem_minmax(0,1fr)]">
+          <div className="relative mt-5 grid gap-3 lg:block lg:h-[44rem]">
             <div
               ref={mapRef}
               data-testid="tunisia-discovery-map"
-              className="h-[24rem] scroll-mt-20 sm:h-[30rem] lg:order-2 lg:h-full"
+              className="h-[24rem] scroll-mt-20 sm:h-[30rem] lg:h-full"
             >
               {failed ? (
                 <MapNotice>
@@ -410,7 +410,7 @@ export function TunisiaMasterMap({
 
             <div
               data-testid="tunisia-map-detail-card"
-              className="flex min-h-0 flex-col overflow-hidden rounded-[1.5rem] bg-ivory text-ink max-lg:max-h-[42rem]"
+              className="flex min-h-0 flex-col overflow-hidden rounded-[1.5rem] bg-paper text-ink max-lg:max-h-[42rem] lg:absolute lg:bottom-4 lg:left-4 lg:top-4 lg:w-[23rem] lg:shadow-[0_24px_60px_-28px_rgba(4,42,48,0.6)] xl:w-[25rem]"
             >
               {selected && tour ? (
                 <TripDetail

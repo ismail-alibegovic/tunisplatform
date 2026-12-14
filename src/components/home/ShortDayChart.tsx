@@ -69,7 +69,7 @@ export function ShortDayChart({
   return (
     <section
       data-testid="short-experiences-section"
-      className="page-shell py-20 sm:py-32"
+      className="page-shell py-16 sm:py-28"
     >
       <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
         <h2 className="type-display-section">
@@ -80,24 +80,13 @@ export function ShortDayChart({
         </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-12 lg:grid-cols-2 lg:gap-12">
-        <StayPicker zones={zones} />
-        <ReturnByPills
-          value={returnBy}
-          onChange={setReturnBy}
-          testId="home-return-by"
-          className="lg:self-center"
-        />
-      </div>
+      <StayPicker zones={zones} className="mt-7 sm:mt-12" />
 
       <div
         role="group"
         aria-label={copy.departing}
-        className="rail-bleed mt-6 flex items-center gap-1 overflow-x-auto sm:mt-8 sm:flex-wrap sm:overflow-visible"
+        className="rail-bleed mt-6 flex items-center gap-1 overflow-x-auto sm:-ml-4 sm:flex-wrap sm:overflow-visible"
       >
-        <span className="mr-3 text-[15px] font-medium text-slate max-sm:sr-only">
-          {copy.departing}
-        </span>
         {getLocalizedDepartureHubs(locale).map((hub) => (
           <button
             key={hub.slug}
@@ -105,10 +94,10 @@ export function ShortDayChart({
             aria-pressed={hub.slug === city}
             onClick={() => setPreferredDepartureCity(hub.slug)}
             className={cn(
-              "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 text-[15px] font-bold transition-colors",
+              "min-h-11 shrink-0 cursor-pointer whitespace-nowrap px-3 text-lg max-sm:first:pl-0 sm:px-4 font-extrabold tracking-[-0.03em] underline decoration-[3px] underline-offset-[9px] transition-colors sm:text-[1.35rem]",
               hub.slug === city
-                ? "bg-petrol text-ivory"
-                : "text-ink hover:bg-linen",
+                ? "text-ink decoration-terracotta"
+                : "text-slate decoration-transparent hover:text-ink",
             )}
           >
             {hub.name}
@@ -116,7 +105,14 @@ export function ShortDayChart({
         ))}
       </div>
 
-      <div className="mt-6">
+      <ReturnByPills
+        value={returnBy}
+        onChange={setReturnBy}
+        testId="home-return-by"
+        className="mt-4 sm:mt-6"
+      />
+
+      <div className="mt-6 sm:mt-10">
         <div
           aria-hidden="true"
           className="mr-16 hidden justify-between border-b-2 border-ink pb-2 text-sm font-bold tabular-nums md:flex"
@@ -143,7 +139,7 @@ export function ShortDayChart({
                   >
                     <span
                       aria-hidden="true"
-                      className="relative h-[4.5rem] overflow-hidden rounded-xl bg-petrol md:absolute md:inset-y-3 md:left-[calc((100%-4rem)*var(--l))] md:h-auto md:w-[calc((100%-4rem)*var(--w))] md:rounded-2xl"
+                      className="relative h-[4.5rem] overflow-hidden rounded-2xl bg-petrol md:absolute md:inset-y-3 md:left-[calc((100%-4rem)*var(--l))] md:h-auto md:w-[calc((100%-4rem)*var(--w))] md:rounded-2xl"
                       style={
                         {
                           "--w": span.width / 100,

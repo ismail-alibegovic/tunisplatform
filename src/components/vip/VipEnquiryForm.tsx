@@ -27,7 +27,7 @@ export interface VipEnquiryFormProps {
 type EnquiryMode = "vip-quote" | "vip-transfer";
 
 const INPUT_CLASS =
-  "h-12 w-full min-w-0 border-0 border-b-2 border-ink/25 bg-transparent text-base font-semibold text-ink transition-colors hover:border-ink focus:border-petrol";
+  "field";
 
 function getDefaultStartDate(): string {
   return addDaysToIsoDate(toIsoDateString(new Date()), 7) ?? "2026-06-15";

@@ -10,6 +10,8 @@ export interface DayLineProps {
   locale: ActiveLocale;
   /** Hide the text when the times are already written next to the line. */
   showTimes?: boolean;
+  /** Turn off when the section already says that times are illustrative. */
+  note?: boolean;
   tone?: "light" | "dark";
   className?: string;
 }
@@ -44,6 +46,7 @@ export function DayLine({
   days = 1,
   locale,
   showTimes = true,
+  note = true,
   tone = "light",
   className,
 }: DayLineProps) {
@@ -79,7 +82,8 @@ export function DayLine({
           dark ? "text-ivory/85" : "text-slate",
         )}
       >
-        {describeDay(departure, back, days, locale)} · {getSiteCopy(locale).demo.times}
+        {describeDay(departure, back, days, locale)}
+        {note && <> · {getSiteCopy(locale).demo.times}</>}
       </p>
     </div>
   );

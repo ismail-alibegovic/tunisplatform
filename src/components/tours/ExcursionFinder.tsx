@@ -104,7 +104,7 @@ export function ExcursionFinder({
         data-testid={`${testId}-${name}`}
         value={value}
         onChange={(event) => onChange(event.target.value as T)}
-        className="h-12 w-full cursor-pointer border-0 border-b-2 border-ink/25 bg-transparent pr-6 text-base font-semibold text-ink transition-colors hover:border-ink focus:border-petrol"
+        className="field"
       >
         {options.map(([key, text]) => (
           <option key={key} value={key}>

@@ -95,7 +95,7 @@ const LEVELS: Exclude<DifficultyFilter, "all">[] = [
 ];
 
 const fieldClass =
-  "h-12 w-full min-w-0 cursor-pointer border-0 border-b-2 border-ink/25 bg-transparent pr-6 text-base font-semibold text-ink transition-colors hover:border-ink focus:border-petrol";
+  "field";
 
 function Field({
   id,

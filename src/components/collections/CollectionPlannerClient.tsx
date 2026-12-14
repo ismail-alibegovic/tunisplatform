@@ -145,7 +145,7 @@ export function CollectionPlannerClient({
                 setPreferredDepartureCity(next);
               }}
               data-testid="collection-hub-select"
-              className="h-12 w-full cursor-pointer border-0 border-b-2 border-ink/25 bg-transparent text-base font-semibold text-ink transition-colors hover:border-ink focus:border-petrol"
+              className="field"
             >
               {hubs.map((city) => (
                 <option key={city.slug} value={city.slug}>
@@ -284,7 +284,7 @@ export function CollectionPlannerClient({
 
       <div
         data-action-bar
-        className="on-dark fixed inset-x-0 bottom-[var(--bar-bottom)] z-30 bg-petrol-deep px-4 pt-3 pb-[max(0.75rem,var(--bar-safe))] text-ivory lg:hidden"
+        className="fixed inset-x-3 bottom-[calc(var(--bar-bottom)+max(0.5rem,var(--bar-safe)))] z-30 rounded-[1.25rem] bg-paper px-3.5 py-2.5 text-ink shadow-[0_12px_34px_-12px_rgba(4,42,48,0.45)] ring-1 ring-sand lg:hidden"
         data-testid="mobile-collection-sticky-bar"
       >
         <div className="flex items-center justify-between gap-4">

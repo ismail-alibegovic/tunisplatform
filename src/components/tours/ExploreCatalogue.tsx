@@ -233,7 +233,7 @@ export function ExploreCatalogue({
 
   return (
     <div className="page-shell pb-20 sm:pb-28">
-      <div className="space-y-3 border-t-2 border-ink pt-4 max-sm:rounded-[1.3rem] max-sm:border max-sm:border-sand/90 max-sm:bg-[#fffcf7] max-sm:p-3 lg:hidden">
+      <div className="space-y-3 border-t-2 border-ink pt-4 max-sm:rounded-[1.3rem] max-sm:border max-sm:border-sand/90 max-sm:bg-paper max-sm:p-3 lg:hidden">
         <label className="flex items-center gap-3 text-sm font-semibold text-slate">
           <span className="flex shrink-0 items-center gap-1.5">
             <MapPin className="h-4 w-4 text-accent sm:hidden" aria-hidden="true" />
@@ -424,7 +424,7 @@ export function ExploreCatalogue({
               setDraft(state);
               setSheetOpen(true);
             }}
-            className="min-h-11 max-sm:col-start-2 max-sm:row-start-1 max-sm:justify-self-end max-sm:bg-[#fffcf7] lg:hidden"
+            className="min-h-11 max-sm:col-start-2 max-sm:row-start-1 max-sm:justify-self-end max-sm:bg-paper lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
             {messages.catalogue.showFilters}
@@ -446,7 +446,7 @@ export function ExploreCatalogue({
                   className={cn(
                     "min-h-11 cursor-pointer px-2 text-[15px] transition-colors max-sm:flex-1 max-sm:rounded-full max-sm:px-2.5 max-sm:text-sm",
                     state.view === view
-                      ? "font-bold text-ink underline decoration-terracotta decoration-2 underline-offset-[6px] max-sm:bg-[#fffcf7] max-sm:text-petrol-deep max-sm:no-underline max-sm:shadow-sm"
+                      ? "font-bold text-ink underline decoration-terracotta decoration-2 underline-offset-[6px] max-sm:bg-paper max-sm:text-petrol-deep max-sm:no-underline max-sm:shadow-sm"
                       : "font-medium text-slate hover:text-ink",
                   )}
                 >

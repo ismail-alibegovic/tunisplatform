@@ -81,7 +81,8 @@ export default function TunisiaMasterMapCanvas({
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    const map = L.map(container, { scrollWheelZoom: false });
+    const map = L.map(container, { scrollWheelZoom: false, zoomControl: false });
+    L.control.zoom({ position: "topright" }).addTo(map);
     map.fitBounds(MAINLAND);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution:
@@ -257,7 +258,8 @@ export default function TunisiaMasterMapCanvas({
       }
     }
     map.fitBounds(bounds.isValid() ? bounds : MAINLAND, {
-      paddingTopLeft: [34, 34],
+      // From 1024 px the list of trips lies over the left side of the map.
+      paddingTopLeft: [window.innerWidth >= 1024 ? 450 : 34, 34],
       // Keeps pins clear of the map credits and the touch button.
       paddingBottomRight: [34, 66],
       maxZoom: 12,
@@ -283,7 +285,7 @@ export default function TunisiaMasterMapCanvas({
   }, [activeStopId, selected, locale]);
 
   return (
-    <div className="relative isolate h-full w-full overflow-hidden rounded-[1.5rem] bg-linen [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-tile-pane]:[filter:sepia(0.28)_saturate(0.75)]">
+    <div className="relative isolate h-full w-full overflow-hidden rounded-[1.5rem] bg-linen [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px]">
       <div
         ref={containerRef}
         role="group"

@@ -66,7 +66,7 @@ export interface StickyBookingModuleProps {
 const TEAM_LANGUAGES: GuideLanguage[] = ["pl", "en", "de", "fr", "bs", "sr"];
 
 const fieldClass =
-  "h-12 w-full min-w-0 border-0 border-b-2 border-ink/25 bg-transparent text-base font-semibold text-ink transition-colors placeholder:font-normal placeholder:text-slate hover:border-ink focus:border-petrol";
+  "field";
 const labelClass = "block text-[15px] text-slate";
 
 function subscribeDesktopQuery(listener: () => void): () => void {
@@ -1384,7 +1384,7 @@ export function StickyBookingModule({
         <div
           data-action-bar
           data-testid="mobile-booking-bar"
-          className="fixed inset-x-0 bottom-[var(--bar-bottom)] z-30 border-t-2 border-ink bg-ivory px-5 pb-[max(0.75rem,var(--bar-safe))] pt-3 max-sm:inset-x-3 max-sm:bottom-[calc(var(--bar-bottom)+max(0.5rem,var(--bar-safe)))] max-sm:rounded-[1.25rem] max-sm:border max-sm:border-sand max-sm:bg-[#fffcf7]/95 max-sm:px-3.5 max-sm:py-2.5 max-sm:shadow-[0_12px_34px_-12px_rgba(4,42,48,0.35)] max-sm:backdrop-blur lg:hidden"
+          className="fixed inset-x-3 bottom-[calc(var(--bar-bottom)+max(0.5rem,var(--bar-safe)))] z-30 mx-auto max-w-xl rounded-[1.25rem] bg-paper px-3.5 py-2.5 shadow-[0_12px_34px_-12px_rgba(4,42,48,0.45)] ring-1 ring-sand lg:hidden"
         >
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
             <p className="min-w-0 leading-tight">

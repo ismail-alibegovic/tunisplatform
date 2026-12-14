@@ -301,7 +301,7 @@ export default function LeafletRouteCanvas({
 
   return (
     <div
-      className={`relative isolate w-full ${heightClassName} overflow-hidden rounded-[1.5rem] bg-linen [&_.leaflet-tile-pane]:[filter:sepia(0.28)_saturate(0.75)] [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-control-zoom_a]:!text-base lg:[&_.leaflet-control-zoom_a]:!h-[30px] lg:[&_.leaflet-control-zoom_a]:!w-[30px] lg:[&_.leaflet-control-zoom_a]:!leading-[30px]`}
+      className={`relative isolate w-full ${heightClassName} overflow-hidden rounded-[1.5rem] bg-linen [&_.leaflet-control-zoom_a]:!h-11 [&_.leaflet-control-zoom_a]:!w-11 [&_.leaflet-control-zoom_a]:!leading-[44px] [&_.leaflet-control-zoom_a]:!text-base lg:[&_.leaflet-control-zoom_a]:!h-[30px] lg:[&_.leaflet-control-zoom_a]:!w-[30px] lg:[&_.leaflet-control-zoom_a]:!leading-[30px]`}
     >
       <div
         ref={containerRef}

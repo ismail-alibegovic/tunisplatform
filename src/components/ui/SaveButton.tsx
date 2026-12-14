@@ -63,7 +63,7 @@ export function SaveButton({
 
   const variantClasses =
     variant === "overlay"
-      ? "border border-sand/90 bg-ivory/95 text-ink hover:bg-ivory"
+      ? "bg-ivory text-ink shadow-[0_4px_14px_-6px_rgba(4,42,48,0.5)] hover:bg-white"
       : variant === "outline"
         ? "border border-sand bg-ivory text-ink hover:bg-linen"
         : "border border-transparent bg-transparent text-ink hover:bg-linen";
@@ -79,21 +79,21 @@ export function SaveButton({
       aria-pressed={saved}
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-lg transition-colors cursor-pointer",
+        "group/save inline-flex items-center justify-center gap-1.5 rounded-full transition-colors cursor-pointer",
         showLabel
           ? "min-h-11 md:min-h-0 px-3.5 py-2 md:px-3 md:py-1.5 text-xs font-semibold"
-          : "h-11 w-11 md:h-8 md:w-8",
+          : "h-11 w-11 lg:h-10 lg:w-10",
         variantClasses,
-        saved && "text-accent border-terracotta/45",
+        saved && "text-accent",
         className,
       )}
     >
       <Heart
         className={cn(
-          "h-4 w-4 shrink-0 transition-colors",
+          "h-[1.15rem] w-[1.15rem] shrink-0 transition-[color,scale] duration-200 motion-safe:group-active/save:scale-125",
           saved ? "fill-terracotta text-accent" : "text-ink",
         )}
-        strokeWidth={1.75}
+        strokeWidth={2}
       />
       {showLabel && (
         <span>{saved ? messages.common.saved : messages.common.save}</span>

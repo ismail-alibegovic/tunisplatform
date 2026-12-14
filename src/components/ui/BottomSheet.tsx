@@ -101,7 +101,7 @@ export function BottomSheet({
       role="presentation"
     >
       <div
-        className="fixed inset-0 bg-petrol-deep/60 transition-opacity"
+        className="fixed inset-0 bg-petrol-deep/60 motion-safe:animate-[fade-in_200ms_ease-out]"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -116,11 +116,11 @@ export function BottomSheet({
         tabIndex={-1}
         style={panelMaxHeightStyle}
         className={cn(
-          "relative z-10 flex w-full flex-col bg-ivory text-ink focus:outline-none border-sand",
+          "relative z-10 flex w-full flex-col bg-ivory text-ink focus:outline-none",
           isFullscreen
             ? "h-[100dvh] max-h-[100dvh] rounded-none border-0 pt-safe"
             : cn(
-                "max-h-[92dvh] rounded-t-3xl border-t border-x sm:max-h-[88dvh] sm:rounded-xl sm:border",
+                "max-h-[92dvh] rounded-t-[1.75rem] motion-safe:animate-[sheet-in_280ms_cubic-bezier(0.2,0.8,0.2,1)] sm:max-h-[88dvh] sm:rounded-[1.75rem]",
                 SIZE_CLASSES[size],
               ),
           className,
@@ -135,11 +135,11 @@ export function BottomSheet({
           </div>
         )}
 
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-sand px-4 py-3.5 sm:px-6 sm:py-4">
+        <div className="flex shrink-0 items-start justify-between gap-3 px-5 pb-3 pt-3 sm:px-7 sm:pt-6">
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="font-display text-lg sm:text-lg leading-snug text-ink"
+              className="text-[1.45rem] leading-tight text-ink sm:text-[1.7rem]"
             >
               {title}
             </h2>
@@ -157,7 +157,7 @@ export function BottomSheet({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-sand bg-linen/70 text-ink transition-colors hover:bg-linen cursor-pointer"
+            className="-mr-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linen text-ink transition-colors hover:bg-linen-deep cursor-pointer"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
@@ -165,7 +165,7 @@ export function BottomSheet({
 
         <div
           className={cn(
-            "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5",
+            "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-3 sm:px-7 sm:pb-7",
             !footer && "pb-safe-plus",
             contentClassName,
           )}
@@ -174,7 +174,7 @@ export function BottomSheet({
         </div>
 
         {footer && (
-          <div className="shrink-0 border-t border-sand bg-ivory px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
+          <div className="shrink-0 border-t border-sand bg-paper px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
             {footer}
           </div>
         )}

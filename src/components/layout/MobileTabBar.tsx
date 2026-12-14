@@ -54,9 +54,9 @@ export function MobileTabBar() {
       aria-label={copy.label}
       data-tab-bar
       data-testid="mobile-tab-bar"
-      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-ivory pb-[env(safe-area-inset-bottom,0px)] lg:hidden"
+      className="no-print fixed inset-x-3 bottom-[max(0.625rem,env(safe-area-inset-bottom,0px))] z-40 mx-auto max-w-md rounded-full bg-petrol-deep text-ivory shadow-[0_14px_34px_-12px_rgba(4,42,48,0.75)] ring-1 ring-ivory/15 lg:hidden"
     >
-      <ul className="mx-auto grid h-14 max-w-xl grid-cols-5 px-1">
+      <ul className="grid h-16 grid-cols-5 p-1.5">
         {TABS.map(({ key, href, Icon, paths }) => {
           const active = key === "home" ? path === "/" : paths.some(within);
           const count = counts[key] ?? 0;
@@ -72,25 +72,20 @@ export function MobileTabBar() {
                     : undefined
                 }
                 className={cn(
-                  "relative flex h-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-bold leading-none transition-colors",
-                  active ? "text-petrol" : "text-slate",
+                  "relative flex h-full flex-col items-center justify-center gap-1 rounded-full text-[11px] font-bold leading-none transition-colors",
+                  active
+                    ? "bg-ivory text-petrol-deep"
+                    : "text-ivory/85 hover:text-ivory",
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute inset-x-[26%] top-0 h-[3px] rounded-b-full",
-                    active && "bg-terracotta",
-                  )}
-                />
                 <span className="relative">
                   <Icon
-                    className="h-[1.35rem] w-[1.35rem]"
+                    className={cn("h-5 w-5", active && "text-terracotta-ink")}
                     strokeWidth={active ? 2.4 : 1.9}
                     aria-hidden="true"
                   />
                   {count > 0 && (
-                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-petrol px-1 text-center text-[10px] font-bold leading-4 text-ivory">
+                    <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-terracotta px-1 text-center text-[10px] font-bold leading-4 text-petrol-deep">
                       {count}
                     </span>
                   )}

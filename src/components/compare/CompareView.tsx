@@ -294,7 +294,7 @@ export function CompareView({ tours }: { tours: Tour[] }) {
           onChange={(e) =>
             setPreferredDepartureCity(e.target.value as DepartureHubSlug)
           }
-          className="mt-1 h-12 w-full cursor-pointer rounded-xl border border-sand bg-[#fffcf7] px-3 text-base font-semibold text-ink hover:border-petrol"
+          className="field mt-1"
         >
           {hubs.map((hub) => (
             <option key={hub.slug} value={hub.slug}>

@@ -32,7 +32,7 @@ export function CompareTray() {
     <div
       data-action-bar
       data-testid="compare-tray"
-      className="no-print on-dark fixed inset-x-3 bottom-[calc(var(--bar-bottom)+0.5rem)] z-30 mx-auto flex max-w-md items-center gap-2 rounded-[1.25rem] bg-petrol-deep py-2 pl-4 pr-2 text-ivory shadow-[0_12px_34px_-12px_rgba(4,42,48,0.6)] lg:bottom-6"
+      className="no-print fixed inset-x-3 bottom-[calc(var(--bar-bottom)+0.5rem)] z-30 mx-auto flex max-w-md items-center gap-2 rounded-[1.25rem] bg-paper py-2 pl-4 pr-2 text-ink ring-1 ring-sand shadow-[0_12px_34px_-12px_rgba(4,42,48,0.6)] lg:bottom-6"
     >
       <Columns3 className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
       <p aria-live="polite" className="min-w-0 flex-1 text-sm font-bold leading-tight">
@@ -41,7 +41,7 @@ export function CompareTray() {
       <LocaleLink
         href={`/compare?tours=${compareTourSlugs.join(",")}`}
         data-testid="compare-open"
-        className={buttonVariants({ size: "sm", className: "shrink-0" })}
+        className={buttonVariants({ variant: "petrol", size: "sm", className: "shrink-0" })}
       >
         {copy.open}
       </LocaleLink>
@@ -50,7 +50,7 @@ export function CompareTray() {
         data-testid="compare-clear"
         aria-label={copy.clear}
         onClick={() => setCompareTours([])}
-        className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-ivory/10"
+        className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-linen"
       >
         <X className="h-5 w-5" aria-hidden="true" />
       </button>

@@ -381,7 +381,7 @@ export function TourDetailClient({
             </p>
             <p
               data-testid="mobile-key-facts-strip"
-              className="mt-4 flex flex-wrap items-baseline gap-x-5 border-t-2 border-ink pt-3 font-semibold max-sm:items-center max-sm:justify-between max-sm:gap-x-3 max-sm:gap-y-1.5 max-sm:rounded-2xl max-sm:border max-sm:border-sand max-sm:bg-[#fffcf7] max-sm:px-3.5 max-sm:py-2.5 max-sm:text-sm"
+              className="mt-4 flex flex-wrap items-baseline gap-x-5 border-t-2 border-ink pt-3 font-semibold max-sm:items-center max-sm:justify-between max-sm:gap-x-3 max-sm:gap-y-1.5 max-sm:rounded-2xl max-sm:border max-sm:border-sand max-sm:bg-paper max-sm:px-3.5 max-sm:py-2.5 max-sm:text-sm"
             >
               <span className="max-sm:inline-flex max-sm:items-center max-sm:gap-1.5">
                 <Clock3 className="h-4 w-4 text-accent sm:hidden" aria-hidden="true" />
@@ -400,7 +400,7 @@ export function TourDetailClient({
 
         <PhotoGallery images={tour.images} tourTitle={tour.title} />
 
-        <div className={cn("mt-6", canCompare && "max-sm:rounded-[1.4rem] max-sm:border max-sm:border-sand/85 max-sm:bg-[#fffcf7] max-sm:p-3.5")}>
+        <div className={cn("mt-6", canCompare && "max-sm:rounded-[1.4rem] max-sm:border max-sm:border-sand/85 max-sm:bg-paper max-sm:p-3.5")}>
           {canCompare && (
             <section aria-labelledby="compare-tour-options" data-testid="tour-option-comparison">
               <h2 id="compare-tour-options" className="text-xl font-bold leading-tight">

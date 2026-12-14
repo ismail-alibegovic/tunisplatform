@@ -24,7 +24,13 @@ import { cn } from "@/lib/utils";
 import { SEASONS, type Season, type Tour } from "@/types/domain";
 
 /** Five times of year: the weather, what suits it, and what to leave out. */
-export function SeasonPlanner({ tours }: { tours: Tour[] }) {
+export function SeasonPlanner({
+  tours,
+  photos,
+}: {
+  tours: Tour[];
+  photos: Record<Season, { src: string; position?: string }>;
+}) {
   const { locale, messages } = useLocale();
   const site = getSiteCopy(locale);
   const copy = site.seasons;
@@ -44,9 +50,9 @@ export function SeasonPlanner({ tours }: { tours: Tour[] }) {
   return (
     <section
       data-testid="season-planner"
-      className="page-shell pb-4 pt-16 sm:pt-24"
+      className="page-shell pb-4 pt-16 sm:pt-28"
     >
-      <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+      <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[1.5fr_1fr] lg:items-end">
         <h2 className="type-display-section">
           <SplitTitle parts={copy.title} />
         </h2>
@@ -58,7 +64,7 @@ export function SeasonPlanner({ tours }: { tours: Tour[] }) {
       <div
         role="group"
         aria-label={copy.group}
-        className="mt-8 flex flex-wrap gap-2"
+        className="rail-bleed mt-6 flex gap-2 overflow-x-auto sm:mt-9 sm:flex-wrap sm:overflow-visible"
       >
         {SEASONS.map((value) => (
           <button
@@ -68,10 +74,10 @@ export function SeasonPlanner({ tours }: { tours: Tour[] }) {
             aria-pressed={season === value}
             onClick={() => setChosen(value)}
             className={cn(
-              "min-h-12 cursor-pointer rounded-full border px-5 text-[17px] font-bold tracking-[-0.02em] transition-colors",
+              "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-5 text-base font-bold tracking-[-0.015em] transition-colors",
               season === value
                 ? "border-petrol bg-petrol text-ivory"
-                : "border-ink/25 hover:border-ink",
+                : "border-ink/20 hover:border-petrol",
             )}
           >
             {getSeasonShortLabel(value, locale)}
@@ -84,115 +90,134 @@ export function SeasonPlanner({ tours }: { tours: Tour[] }) {
         ))}
       </div>
 
-      <div
-        data-testid="season-guide"
-        className="mt-4 grid gap-x-12 gap-y-6 rounded-[1.75rem] bg-sand/55 p-6 sm:p-8 lg:grid-cols-[1.5fr_1fr] lg:items-center"
-      >
-        <div>
-          <h3 className="text-[clamp(1.5rem,2.6vw,2.2rem)] leading-[1.05]">
+      <div className="mt-5 grid gap-x-10 gap-y-7 sm:mt-7 lg:grid-cols-[1.08fr_1fr] xl:gap-x-16">
+        {/* The weather, written on the season itself */}
+        <div
+          data-testid="season-guide"
+          className="on-dark relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-petrol-deep px-6 pb-6 text-ivory sm:rounded-[2.25rem] sm:px-9 sm:pb-8 lg:min-h-[42rem]"
+        >
+          <div className="relative -z-10 -mx-6 -mb-7 min-h-[17rem] flex-1 sm:-mx-9 sm:-mb-10 sm:min-h-[24rem]">
+            <Image
+              key={season}
+              src={photos[season].src}
+              alt=""
+              fill
+              sizes="(max-width: 1023px) 100vw, 52vw"
+              style={{ objectPosition: photos[season].position }}
+              className="object-cover motion-safe:animate-[fade-in_500ms_ease-out]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(0deg,rgba(4,42,48,1)_0%,rgba(4,42,48,0.62)_16%,rgba(4,42,48,0)_42%)]"
+            />
+          </div>
+          <h3 className="max-w-lg text-[clamp(1.7rem,2.9vw,2.6rem)] leading-[1.02]">
             {guide.title}
           </h3>
-          <p className="mt-3 max-w-2xl text-[17px] leading-relaxed">
-            {guide.body}
-          </p>
+          <p className="mt-3 max-w-xl text-[17px] leading-relaxed">{guide.body}</p>
           {limits.heat > 0 && season.includes("summer") && (
-            <p className="mt-3 max-w-2xl font-semibold text-accent">
+            <p className="mt-2 max-w-xl text-[15px] font-semibold text-accent">
               {fill(copy.heat, { count: limits.heat })}
             </p>
           )}
           {limits.resting > 0 && (
-            <p className="mt-3 max-w-2xl text-slate">
+            <p className="mt-2 max-w-xl text-[15px] text-ivory/85">
               {fill(copy.resting, { count: limits.resting, city: cityName })}
             </p>
           )}
-        </div>
-        <div>
-          <dl className="grid grid-cols-3 gap-4">
+          <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-ivory/30 pt-5">
             {(["coast", "sea", "south"] as const).map((key) => (
               <div key={key} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1 text-[13px] leading-tight">{copy[key]}</dt>
-                <dd className="whitespace-nowrap text-[clamp(1.3rem,2.1vw,1.9rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
+                <dt className="mt-1.5 text-[13px] leading-tight text-ivory/85">{copy[key]}</dt>
+                <dd className="whitespace-nowrap text-[clamp(1.4rem,2.5vw,2.2rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
                   {guide[key]}
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-[13px] text-slate">{copy.typical}</p>
+          <p className="mt-4 text-[13px] text-ivory/75">{copy.typical}</p>
+        </div>
+
+        <div className="flex flex-col">
+          {picks.length === 0 ? (
+            <p className="py-12 text-lg text-slate">{copy.none}</p>
+          ) : (
+            <ul className="flex flex-1 flex-col border-t border-ink/15">
+              {picks.map((tour) => {
+                const price = getStartingPriceForTour(tour, city, locale);
+                const schedule = tour.departureOptions.find(
+                  (o) => o.citySlug === city,
+                )?.schedule;
+                return (
+                  <li
+                    key={tour.slug}
+                    data-testid="season-pick"
+                    className="flex-1 border-b border-ink/15"
+                  >
+                    <LocaleLink
+                      href={`/tours/${tour.slug}`}
+                      className="group grid h-full grid-cols-[6rem_1fr] items-center gap-4 py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+                    >
+                      <span className="relative block aspect-square overflow-hidden rounded-[1.1rem] bg-linen sm:aspect-[5/4]">
+                        <Image
+                          src={tour.images[0].src}
+                          alt=""
+                          fill
+                          sizes="140px"
+                          className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+                        />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-lg font-extrabold leading-[1.12] tracking-[-0.03em] transition-colors group-hover:text-accent sm:text-[1.4rem]">
+                          {tour.title}
+                        </span>
+                        {schedule && (
+                          <DayLine
+                            className="mt-3"
+                            departure={schedule.departureTime}
+                            back={schedule.returnTime}
+                            days={tour.durationDays}
+                            locale={locale}
+                            note={false}
+                          />
+                        )}
+                        <span className="mt-1 block text-[15px] font-bold">
+                          {price.amount === null ? (
+                            messages.terminology.priceOnRequest
+                          ) : (
+                            <>
+                              {site.hero.from} {formatPriceEur(price.amount, locale)}
+                              <span className="ml-2 text-sm font-medium text-slate">
+                                {messages.tourCard.childFrom}{" "}
+                                {formatPriceEur(
+                                  getChildUnitPrice(price.amount),
+                                  locale,
+                                )}
+                              </span>
+                            </>
+                          )}
+                        </span>
+                      </span>
+                    </LocaleLink>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <LocaleLink
+              href={`/tours?city=${city}&season=${season}`}
+              data-testid="season-all"
+              className={buttonVariants({ variant: "petrol", size: "lg", className: "max-sm:w-full" })}
+            >
+              {copy.all} <ArrowRight className="h-5 w-5" />
+            </LocaleLink>
+            <p className="text-[13px] text-slate">
+              {site.demo.rates} · {site.demo.times}
+            </p>
+          </div>
         </div>
       </div>
-
-      {picks.length === 0 ? (
-        <p className="py-12 text-lg text-slate">{copy.none}</p>
-      ) : (
-        <ul className="rail-bleed rail-grid-sm mt-6 flex snap-x gap-3.5 overflow-x-auto sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-9 sm:overflow-visible lg:grid-cols-4">
-          {picks.map((tour) => {
-            const price = getStartingPriceForTour(tour, city, locale);
-            const schedule = tour.departureOptions.find(
-              (o) => o.citySlug === city,
-            )?.schedule;
-            const cover = tour.images[0];
-            return (
-              <li
-                key={tour.slug}
-                data-testid="season-pick"
-                className="max-sm:w-[74vw] max-sm:shrink-0 max-sm:snap-start"
-              >
-                <LocaleLink
-                  href={`/tours/${tour.slug}`}
-                  className="group flex h-full flex-col"
-                >
-                  <span className="relative block aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-linen lg:aspect-[4/5]">
-                    <Image
-                      src={cover.src}
-                      alt=""
-                      fill
-                      sizes="(max-width: 639px) 74vw, (max-width: 1023px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </span>
-                  <span className="mb-4 mt-4 block text-xl font-extrabold leading-[1.1] tracking-[-0.035em] transition-colors group-hover:text-accent">
-                    {tour.title}
-                  </span>
-                  <span className="mt-auto block">
-                    {schedule && (
-                      <DayLine
-                        departure={schedule.departureTime}
-                        back={schedule.returnTime}
-                        days={tour.durationDays}
-                        locale={locale}
-                      />
-                    )}
-                    <span className="mt-2 block font-extrabold">
-                      {price.amount === null ? (
-                        messages.terminology.priceOnRequest
-                      ) : (
-                        <>
-                          {site.demo.rates} · {site.hero.from} {formatPriceEur(price.amount, locale)}
-                          <span className="ml-2 text-sm font-medium text-slate">
-                            {messages.tourCard.childFrom}{" "}
-                            {formatPriceEur(
-                              getChildUnitPrice(price.amount),
-                              locale,
-                            )}
-                          </span>
-                        </>
-                      )}
-                    </span>
-                  </span>
-                </LocaleLink>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-
-      <LocaleLink
-        href={`/tours?city=${city}&season=${season}`}
-        data-testid="season-all"
-        className={buttonVariants({ variant: "petrol", size: "lg", className: "mt-9 max-sm:w-full" })}
-      >
-        {copy.all} <ArrowRight className="h-5 w-5" />
-      </LocaleLink>
     </section>
   );
 }

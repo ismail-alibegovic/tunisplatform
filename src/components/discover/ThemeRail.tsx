@@ -3,6 +3,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import type { ActiveLocale } from "@/config/locales";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { THEMES } from "@/lib/themes";
+import { cn } from "@/lib/utils";
 
 /** Eight doorways into the catalogue: one swipe on a phone, one row on a desk. */
 export function ThemeRail({
@@ -17,29 +18,38 @@ export function ThemeRail({
     <nav
       aria-labelledby="theme-rail"
       data-testid="theme-rail"
-      className="page-shell pt-6 sm:pt-9"
+      className="page-shell pt-9 sm:pt-16"
     >
-      <h2 id="theme-rail" className="text-xl sm:text-2xl">
+      <h2 id="theme-rail" className="type-display-section max-sm:text-[1.9rem]">
         {copy.title}
       </h2>
-      <ul className="rail-bleed mt-3 flex snap-x gap-3 overflow-x-auto pb-1 lg:grid lg:grid-cols-8 lg:gap-4">
-        {THEMES.map((theme) => (
-          <li key={theme.key} className="w-[5.6rem] shrink-0 snap-start sm:w-28 lg:w-auto">
+      {/* Doorways of different heights, as along an old street */}
+      <ul className="rail-bleed mt-5 flex snap-x gap-3 overflow-x-auto pb-1 sm:mt-8 lg:grid lg:grid-cols-8 lg:items-end lg:gap-4">
+        {THEMES.map((theme, i) => (
+          <li
+            key={theme.key}
+            className="w-[7.4rem] shrink-0 snap-start self-end sm:w-36 lg:w-auto"
+          >
             <LocaleLink
               href={theme.href}
               data-testid={`theme-${theme.key}`}
-              className="group block text-center"
+              className="group block"
             >
-              <span className="arch relative block aspect-[4/5] bg-aqua">
+              <span
+                className={cn(
+                  "arch relative block bg-aqua",
+                  i % 3 === 1 ? "aspect-[4/7]" : i % 3 === 2 ? "aspect-[4/5]" : "aspect-[4/6]",
+                )}
+              >
                 <Image
                   src={photo(theme.photo).src}
                   alt=""
                   fill
-                  sizes="(max-width: 1023px) 112px, 150px"
-                  className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                  sizes="(max-width: 639px) 120px, 160px"
+                  className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                 />
               </span>
-              <span className="mt-2 block text-[13px] font-bold leading-tight transition-colors group-hover:text-accent sm:text-[15px]">
+              <span className="mt-3 block min-h-[2.4em] text-[15px] font-bold leading-[1.15] tracking-[-0.015em] transition-colors group-hover:text-accent lg:text-[17px]">
                 {copy.items[theme.key]}
               </span>
             </LocaleLink>

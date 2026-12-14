@@ -3267,7 +3267,7 @@ export function TripBuilderClient({
             <div
               data-action-bar
               data-testid="tb-mobile-sticky-bar"
-              className="no-print fixed inset-x-0 bottom-[var(--bar-bottom)] z-30 border-t border-sand bg-ivory/95 px-4 pt-3 pb-[max(0.75rem,var(--bar-safe))] backdrop-blur-md lg:hidden"
+              className="no-print fixed inset-x-3 bottom-[calc(var(--bar-bottom)+max(0.5rem,var(--bar-safe)))] z-30 rounded-[1.25rem] bg-paper px-3.5 py-2.5 shadow-[0_12px_34px_-12px_rgba(4,42,48,0.45)] ring-1 ring-sand lg:hidden"
             >
               <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
                 <div className="min-w-0">

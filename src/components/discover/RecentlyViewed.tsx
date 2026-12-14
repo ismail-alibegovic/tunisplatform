@@ -68,7 +68,7 @@ export function RecentlyViewed({
             >
               <LocaleLink
                 href={`/tours/${tour.slug}`}
-                className="group grid h-full grid-cols-[5.5rem_1fr] items-center gap-3 rounded-[1.3rem] border border-sand bg-[#fffcf7] p-2 pr-11"
+                className="group grid h-full grid-cols-[5.5rem_1fr] items-center gap-3 rounded-[1.3rem] border border-sand bg-paper p-2 pr-11"
               >
                 <span className="relative block h-full min-h-20 overflow-hidden rounded-[0.95rem] bg-linen">
                   <Image

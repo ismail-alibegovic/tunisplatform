@@ -19,10 +19,12 @@ import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
-import { getGuides, getMediaManifest } from "@/lib/data";
+import { getAttractions, getGuides, getMediaManifest } from "@/lib/data";
 import { formatClock, getDaySpan } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
 import { formatPriceEur } from "@/lib/i18n/formatting";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
 import {
   getLocalizedCatalogService,
@@ -33,13 +35,21 @@ import {
 import { toTourIndex } from "@/lib/tourIndex";
 import { toTourView, type TourView } from "@/lib/tourView";
 import { cn } from "@/lib/utils";
-import type { ExperienceCategorySlug, Tour } from "@/types/domain";
+import type { ExperienceCategorySlug, Season, Tour } from "@/types/domain";
 
 const HERO_PHOTOS: Record<HeroDuration, { id: string; position?: string }> = {
-  all: { id: "monastir-ribat-walls", position: "50% 78%" },
-  "half-day": { id: "monastir-ribat-walls", position: "50% 78%" },
+  all: { id: "monastir-ribat-walls", position: "50% 64%" },
+  "half-day": { id: "monastir-ribat-walls", position: "50% 64%" },
   "full-day": { id: "sidi-bou-said-rooftops" },
   "two-day": { id: "hero-sahara-dunes" },
+};
+
+const SEASON_PHOTOS: Record<Season, { id: string; position?: string }> = {
+  spring: { id: "zaghouan-zriba-el-oulia", position: "45% 50%" },
+  summer: { id: "activity-catamaran-sailing", position: "32% 50%" },
+  "peak-summer": { id: "mahdia-fishing-port", position: "42% 50%" },
+  autumn: { id: "douz-desert-gateway", position: "38% 50%" },
+  winter: { id: "dougga-capitol-front", position: "74% 50%" },
 };
 
 const TRIP_PATHS = [
@@ -133,7 +143,7 @@ export default async function HomePage({
   const copy = getSiteCopy(locale);
   const messages = getMessages(locale);
 
-  const [catalog, collections, manifest, mediaText, guides, towns] =
+  const [catalog, collections, manifest, mediaText, guides, towns, places] =
     await Promise.all([
       getLocalizedCatalogService(locale),
       getLocalizedCollections(locale),
@@ -141,6 +151,7 @@ export default async function HomePage({
       getLocalizedMediaMap(locale),
       getGuides(),
       getLocalizedDestinations(locale),
+      getAttractions(),
     ]);
   const tours = catalog.getAllTours();
   const photo = (id: string) => {
@@ -156,6 +167,15 @@ export default async function HomePage({
       { src: photo(id).src, position } satisfies HeroPhoto,
     ]),
   ) as Record<HeroDuration, HeroPhoto>;
+  const seasonPhotos = Object.fromEntries(
+    Object.entries(SEASON_PHOTOS).map(([key, { id, position }]) => [
+      key,
+      { src: photo(id).src, position },
+    ]),
+  ) as Record<Season, HeroPhoto>;
+  const regions = Object.entries(getDiscoverCopy(locale).guide.regions).filter(
+    ([key]) => key !== "all",
+  );
   const index = toTourIndex(tours);
   const dayTours = tours
     .filter((tour) => tour.durationDays === 1)
@@ -183,38 +203,54 @@ export default async function HomePage({
       <HomeHero tours={index} photos={heroPhotos} />
 
       <ThemeRail locale={locale} photo={photo} />
-      <RecentlyViewed tours={index} className="page-shell pt-6 sm:pt-9" />
+      <RecentlyViewed tours={index} className="page-shell pt-8 sm:pt-14" />
 
-      <nav aria-label={copy.tripPaths.label} data-testid="home-trip-paths" className="page-shell py-5 max-sm:pb-3 max-sm:pt-6 sm:py-8">
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          {TRIP_PATHS.map(({ key, href, photo: photoId }) => (
-            <li key={key} className="min-w-0">
+      <nav
+        aria-label={copy.tripPaths.label}
+        data-testid="home-trip-paths"
+        className="page-shell pt-8 sm:pt-14"
+      >
+        <ul className="grid grid-cols-2 border-y border-ink/15 lg:grid-cols-4">
+          {TRIP_PATHS.map(({ key, href, photo: photoId }, i) => (
+            <li
+              key={key}
+              className={cn(
+                "min-w-0 border-ink/15",
+                i % 2 === 1 && "border-l",
+                i === 2 && "lg:border-l",
+                i > 1 && "max-lg:border-t",
+              )}
+            >
               <LocaleLink
                 href={href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-sand bg-ivory text-petrol-deep transition-colors hover:border-petrol max-sm:rounded-[1.35rem] max-sm:border-transparent max-sm:bg-petrol-deep max-sm:text-ivory max-sm:shadow-[0_12px_26px_-18px_rgba(4,42,48,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
+                className={cn(
+                  "group flex min-h-20 items-center gap-3 py-3 transition-colors hover:text-accent sm:gap-4 sm:px-5 sm:py-5",
+                  i % 2 === 1 && "max-sm:pl-3",
+                )}
               >
-                <span className="relative block aspect-[2.4/1] overflow-hidden bg-aqua max-sm:aspect-[1.35/1] max-sm:after:absolute max-sm:after:inset-0 max-sm:after:bg-gradient-to-t max-sm:after:from-petrol-deep/95 max-sm:after:via-petrol-deep/35 max-sm:after:to-transparent">
+                <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-full bg-aqua sm:h-14 sm:w-14">
                   <Image
                     src={photo(photoId).src}
                     alt=""
                     fill
-                    sizes="(max-width: 1023px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                    sizes="56px"
+                    className="object-cover"
                   />
                 </span>
-                <span className="flex min-h-[3.25rem] flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-bold leading-tight max-sm:absolute max-sm:inset-x-0 max-sm:bottom-0 max-sm:px-3 max-sm:pb-2.5 max-sm:text-[15px] sm:px-4 sm:text-base">
+                <span className="min-w-0 text-[15px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-xl">
                   {copy.tripPaths[key]}
-                  <span className="shrink-0 max-sm:grid max-sm:h-7 max-sm:w-7 max-sm:place-items-center max-sm:rounded-full max-sm:border max-sm:border-ivory/45 max-sm:bg-petrol-deep/30">
-                    <ArrowUpRight className="h-4 w-4 text-accent max-sm:text-ivory" aria-hidden="true" />
-                  </span>
                 </span>
+                <ArrowUpRight
+                  className="ml-auto h-5 w-5 shrink-0 text-accent max-sm:hidden"
+                  aria-hidden="true"
+                />
               </LocaleLink>
             </li>
           ))}
         </ul>
       </nav>
 
-      <SeasonPlanner tours={index} />
+      <SeasonPlanner tours={index} photos={seasonPhotos} />
 
       <ShortDayChart tours={dayTours} zones={stayZones} />
 
@@ -223,7 +259,7 @@ export default async function HomePage({
       <Handpicked tours={PICKS.map(view)} />
 
       {/* Categories: one long sentence you can click */}
-      <section className="page-shell pb-24 sm:pb-36">
+      <section className="page-shell pb-20 sm:pb-32">
         <h2 className="text-[clamp(1.25rem,2vw,1.6rem)] leading-tight text-slate">
           <SplitTitle parts={copy.categories.title} />
         </h2>
@@ -267,10 +303,10 @@ export default async function HomePage({
           alt=""
           fill
           sizes="100vw"
-          className="-z-20 object-cover"
+          className="-z-20 object-cover max-sm:!h-[31rem]"
         />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.35)_0%,rgba(4,42,48,0.2)_35%,rgba(4,42,48,0.94)_80%)]" />
-        <div className="page-shell flex min-h-[46rem] flex-col justify-between gap-24 py-16 sm:py-24 lg:min-h-[56rem]">
+        <div className="absolute inset-0 -z-10 max-sm:h-[31rem] max-sm:bg-[linear-gradient(180deg,rgba(7,61,69,0.85)_0%,rgba(7,61,69,0.4)_40%,rgba(4,42,48,0)_52%,rgba(4,42,48,0)_72%,rgba(4,42,48,1)_100%)] sm:bg-[linear-gradient(180deg,rgba(7,61,69,0.8)_0%,rgba(7,61,69,0.3)_30%,rgba(4,42,48,0)_44%,rgba(4,42,48,0)_52%,rgba(4,42,48,0.96)_76%)]" />
+        <div className="page-shell flex min-h-[46rem] flex-col justify-between gap-52 py-14 sm:py-24 lg:min-h-[58rem]">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <h2 className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.94] tracking-[-0.06em]">
               <SplitTitle parts={copy.sahara.title} />
@@ -308,80 +344,83 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* VIP: the difference in plain numbers */}
-      <section className="page-shell grid gap-12 py-20 sm:py-32 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-        <div className="flex flex-col items-start justify-between gap-8">
-          <div>
-            <h2 className="type-display-section">
-              <SplitTitle parts={copy.vip.title} />
-            </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-slate">
-              {copy.vip.body}
-            </p>
-          </div>
-          <div>
-            <LocaleLink
-              href="/vip"
-              className={buttonVariants({ variant: "petrol", size: "lg" })}
-            >
-              {copy.vip.cta} <ArrowRight className="h-5 w-5" />
-            </LocaleLink>
-            <p className="mt-4 text-sm text-slate">{copy.vip.note}</p>
-          </div>
+      {/* VIP: the boat, then the difference in plain numbers */}
+      <section className="page-shell pt-16 sm:pt-28">
+        <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+          <h2 className="type-display-section">
+            <SplitTitle parts={copy.vip.title} />
+          </h2>
+          <p className="max-w-md text-lg leading-relaxed text-slate">
+            {copy.vip.body}
+          </p>
         </div>
-        {vipPrices?.standard && vipPrices.vip && (
-          <div>
-            <p className="text-[15px] text-slate">
-              {copy.vip.example}:{" "}
-              <LocaleLink
-                href={`/tours/${vipTour.slug}`}
-                className="font-semibold text-ink underline decoration-sand decoration-2 underline-offset-4 hover:decoration-terracotta"
-              >
-                {vipTour.title}
-              </LocaleLink>
-              , {copy.vip.from}
-            </p>
-            <div className="mt-5 grid overflow-hidden rounded-[1.75rem] sm:grid-cols-2">
-              {[
-                {
-                  name: copy.vip.standard,
-                  price: vipPrices.standard,
-                  tone: "bg-linen text-ink",
-                },
-                {
-                  name: copy.vip.vip,
-                  price: vipPrices.vip,
-                  tone: "bg-petrol text-ivory",
-                },
-              ].map((tier) => (
-                <div key={tier.name} className={cn("p-6 sm:p-8", tier.tone)}>
-                  <h3 className="text-xl leading-tight">{tier.name}</h3>
-                  <p className="mt-8 text-[clamp(4rem,8vw,7rem)] font-extrabold leading-[0.85] tracking-[-0.07em] tabular-nums">
-                    {formatPriceEur(tier.price, locale)}
-                  </p>
-                  <p className="mt-3 font-medium">{copy.vip.per} · {copy.demo.rates}</p>
-                  <dl className="mt-8 space-y-2 border-t border-current/25 pt-4 text-[15px]">
-                    {[
-                      [copy.vip.for2, 2],
-                      [copy.vip.for4, 4],
-                    ].map(([label, n]) => (
-                      <div key={label} className="flex justify-between gap-4">
-                        <dt>{label}</dt>
-                        <dd className="font-bold tabular-nums">
-                          {formatPriceEur(tier.price * Number(n), locale)}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              ))}
-            </div>
+        <div className="mt-7 sm:mt-12 lg:grid lg:grid-cols-12 lg:items-end">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-petrol max-sm:-mx-3 sm:aspect-[16/10] sm:rounded-[2.25rem] lg:col-span-9 lg:col-start-1 lg:row-start-1">
+            <Image
+              src={photo("activity-private-yacht").src}
+              alt={photo("activity-private-yacht").alt}
+              fill
+              sizes="(max-width: 1023px) 100vw, 66rem"
+              className="object-cover object-left"
+            />
           </div>
-        )}
+          {vipPrices?.standard && vipPrices.vip && (
+            <div className="relative -mt-12 rounded-[1.75rem] bg-paper p-5 shadow-[0_28px_60px_-34px_rgba(4,42,48,0.65)] sm:mx-8 sm:p-8 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mx-0 lg:mb-10 lg:mt-0">
+              <p className="text-[15px] leading-snug text-slate">
+                {copy.vip.example}:{" "}
+                <LocaleLink
+                  href={`/tours/${vipTour.slug}`}
+                  className="font-semibold text-ink underline decoration-sand decoration-2 underline-offset-4 hover:decoration-terracotta"
+                >
+                  {vipTour.title}
+                </LocaleLink>
+                , {copy.vip.from}
+              </p>
+              <div className="mt-5 grid grid-cols-2 divide-x divide-sand">
+                {[
+                  { name: copy.vip.standard, price: vipPrices.standard, tone: "" },
+                  { name: copy.vip.vip, price: vipPrices.vip, tone: "text-petrol" },
+                ].map((tier, i) => (
+                  <div key={tier.name} className={cn(i === 0 ? "pr-4 sm:pr-6" : "pl-4 sm:pl-6", tier.tone)}>
+                    <h3 className="min-h-[2.3em] text-base leading-[1.15] sm:text-lg">
+                      {tier.name}
+                    </h3>
+                    <p className="mt-3 text-[clamp(2.9rem,12vw,4.75rem)] font-extrabold leading-[0.9] tracking-[-0.07em] tabular-nums lg:text-[clamp(3.4rem,5vw,4.75rem)]">
+                      {formatPriceEur(tier.price, locale)}
+                    </p>
+                    <p className="mt-2 text-sm text-slate">{copy.vip.per}</p>
+                    <dl className="mt-5 space-y-1.5 border-t border-sand pt-3 text-[15px]">
+                      {[
+                        [copy.vip.for2, 2],
+                        [copy.vip.for4, 4],
+                      ].map(([label, n]) => (
+                        <div key={label} className="flex flex-wrap justify-between gap-x-3">
+                          <dt className="text-slate">{label}</dt>
+                          <dd className="font-bold tabular-nums">
+                            {formatPriceEur(tier.price * Number(n), locale)}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+              <LocaleLink
+                href="/vip"
+                className={buttonVariants({ variant: "petrol", size: "lg", className: "mt-6 w-full" })}
+              >
+                {copy.vip.cta} <ArrowRight className="h-5 w-5" />
+              </LocaleLink>
+              <p className="mt-3 text-[13px] leading-snug text-slate">
+                {copy.demo.rates}. {copy.vip.note}
+              </p>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Collections */}
-      <section className="page-shell pb-20 sm:pb-32">
+      <section className="page-shell py-16 sm:py-28">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="type-display-section max-w-4xl">
             <SplitTitle parts={copy.collections.title} />
@@ -432,19 +471,64 @@ export default async function HomePage({
         </ul>
       </section>
 
+      {/* The guide to Tunisia: the headline stands in the open sky again */}
+      <section className="px-2 pb-2 sm:px-4 sm:pb-4">
+        <div className="on-dark relative isolate flex min-h-[41rem] flex-col justify-between gap-10 overflow-hidden rounded-[1.75rem] bg-petrol text-ivory sm:min-h-[44rem] sm:rounded-[2.25rem] lg:min-h-[50rem]">
+          <Image
+            src={photo("dougga-theatre-view").src}
+            alt={photo("dougga-theatre-view").alt}
+            fill
+            sizes="100vw"
+            className="-z-20 object-cover object-[60%_50%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,61,69,0.82)_0%,rgba(7,61,69,0.35)_34%,rgba(7,61,69,0)_50%,rgba(4,42,48,0)_66%,rgba(4,42,48,0.94)_94%)]"
+          />
+          <div className="page-shell grid gap-x-12 gap-y-4 pt-10 max-sm:px-5 sm:pt-16 lg:grid-cols-[1.5fr_1fr]">
+            <h2 className="type-display-section">
+              <SplitTitle parts={copy.guideIntro.title} />
+            </h2>
+            <div className="max-w-md">
+              <p className="text-lg font-medium leading-relaxed">
+                {fill(copy.guideIntro.body, { count: places.length })}
+              </p>
+              <LocaleLink
+                href="/guide"
+                className={buttonVariants({ size: "lg", className: "mt-5" })}
+              >
+                {copy.guideIntro.cta} <ArrowRight className="h-5 w-5" />
+              </LocaleLink>
+            </div>
+          </div>
+          <ul className="page-shell rail-bleed !mx-auto flex gap-x-6 overflow-x-auto whitespace-nowrap pb-6 text-xl font-extrabold tracking-[-0.03em] max-sm:px-5 sm:flex-wrap sm:gap-x-9 sm:pb-9 sm:text-2xl">
+            {regions.map(([key, label]) => (
+              <li key={key}>
+                <LocaleLink
+                  href={`/guide#${key}`}
+                  className="inline-flex min-h-11 items-center underline decoration-transparent decoration-2 underline-offset-[7px] transition-colors hover:decoration-terracotta"
+                >
+                  {label}
+                </LocaleLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Team and guides */}
-      <section className="on-dark bg-petrol text-ivory">
-        <div className="page-shell grid gap-x-16 gap-y-14 py-20 sm:py-32 lg:grid-cols-[1.2fr_1fr]">
+      <section>
+        <div className="page-shell grid gap-x-20 gap-y-12 py-16 sm:py-28 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h2>
-              <span className="block text-[clamp(8rem,27vw,25rem)] font-extrabold leading-[0.74] tracking-[-0.09em] text-accent">
+              <span className="block text-[clamp(7.5rem,23vw,19rem)] font-extrabold leading-[0.74] tracking-[-0.09em] text-accent">
                 {copy.team.big}
               </span>
-              <em className="mt-[0.35em] block text-[clamp(2.6rem,6vw,5.5rem)] leading-none">
+              <em className="mt-[0.35em] block text-[clamp(2.4rem,5vw,4.6rem)] leading-none">
                 {copy.team.title}
               </em>
             </h2>
-            <p className="mt-8 max-w-lg text-xl font-medium leading-relaxed">
+            <p className="mt-7 max-w-lg text-lg leading-relaxed text-slate">
               {copy.team.lead}
             </p>
             <LocaleLink
@@ -458,14 +542,14 @@ export default async function HomePage({
             <h3 className="text-[clamp(1.8rem,3vw,2.6rem)] leading-none">
               {copy.team.guides}
             </h3>
-            <ul className="mt-8 space-y-8">
+            <ul className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
               {guides.map((guide) => (
-                <li key={guide.id}>
+                <li key={guide.id} className="py-5">
                   <GuideCard guide={guide} locale={locale} />
                 </li>
               ))}
             </ul>
-            <p className="mt-8 border-t border-ivory/20 pt-4 text-sm leading-relaxed text-ivory/80">
+            <p className="mt-4 text-sm leading-relaxed text-slate">
               {copy.team.note}
             </p>
           </div>
@@ -473,7 +557,8 @@ export default async function HomePage({
       </section>
 
       {/* Trip builder */}
-      <section className="page-shell grid gap-12 py-20 sm:py-32 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
+      <section className="bg-linen">
+        <div className="page-shell grid gap-10 py-16 sm:py-28 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
         <div>
           <h2 className="type-display-section">
             <SplitTitle parts={copy.planner.title} />
@@ -490,14 +575,14 @@ export default async function HomePage({
         </div>
         <div>
           <p className="text-[15px] text-slate">{copy.planner.sampleTitle}</p>
-          <ol className="mt-3 border-t-2 border-ink">
+          <ol className="mt-3 border-t border-ink/15">
             {PLAN_DAYS.map((slug, i) => {
               const tour = slug ? view(slug) : null;
               const dep = tour?.departures.monastir;
               return (
                 <li
                   key={i}
-                  className="grid grid-cols-[3.25rem_1fr] items-center gap-x-4 border-b border-sand py-4 sm:grid-cols-[4.5rem_6rem_1fr] sm:gap-x-6"
+                  className="grid grid-cols-[3.25rem_1fr] items-center gap-x-4 border-b border-ink/15 py-4 sm:grid-cols-[4.5rem_6rem_1fr] sm:gap-x-6"
                 >
                   <p className="leading-none">
                     <span className="block text-[13px] text-slate">
@@ -527,6 +612,7 @@ export default async function HomePage({
                           departure={dep.out}
                           back={dep.back}
                           locale={locale}
+                          note={false}
                         />
                       </div>
                     </>
@@ -539,11 +625,13 @@ export default async function HomePage({
               );
             })}
           </ol>
+          <p className="mt-3 text-[13px] text-slate">{copy.demo.times}</p>
+        </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="page-shell grid gap-10 pb-20 sm:pb-32 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+      <section className="page-shell grid gap-10 py-16 sm:py-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
         <div className="arch relative hidden aspect-[3/4] self-start lg:block">
           <Image
             src={photo("sidi-bou-said-door").src}
@@ -557,15 +645,15 @@ export default async function HomePage({
           <h2 className="type-display-section">
             <SplitTitle parts={copy.faq.title} />
           </h2>
-          <div className="mt-8 border-t-2 border-ink">
+          <div className="mt-6 border-t border-ink/15">
             {copy.faq.items.map((item, i) => (
               <details
                 key={item.q}
                 name="home-faq"
                 open={i === 0}
-                className="group border-b border-sand"
+                className="group border-b border-ink/15"
               >
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-xl font-bold leading-tight tracking-[-0.025em] [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-bold leading-tight tracking-[-0.02em] sm:text-xl [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <Plus
                     aria-hidden="true"
@@ -589,8 +677,8 @@ export default async function HomePage({
 
       {/* Contact */}
       <section className="bg-terracotta text-petrol-deep">
-        <div className="page-shell flex flex-col gap-8 py-16 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="max-w-4xl text-[clamp(2.8rem,7.4vw,7rem)] leading-[0.94] tracking-[-0.06em]">
+        <div className="page-shell flex flex-col gap-8 py-14 sm:py-20 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="max-w-4xl text-[clamp(2.6rem,6.2vw,5.75rem)] leading-[0.94] tracking-[-0.06em]">
             <SplitTitle parts={copy.contact.title} />
           </h2>
           <div className="max-w-sm shrink-0">

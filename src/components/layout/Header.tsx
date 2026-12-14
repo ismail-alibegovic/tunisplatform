@@ -212,7 +212,7 @@ export function Header() {
         ref={headerRef}
         className="no-print sticky top-0 z-40 bg-ivory pt-safe"
       >
-        <div className="page-shell flex h-[4.25rem] items-center justify-between gap-3 lg:h-[4.75rem]">
+        <div className="page-shell flex h-14 items-center justify-between gap-3 sm:h-16 lg:h-[4.75rem]">
           <LocaleLink
             href="/"
             className="inline-flex min-h-11 shrink-0 items-center"
@@ -305,9 +305,9 @@ export function Header() {
               aria-expanded={isDrawerOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={messages.nav.openMenu}
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-petrol text-ivory lg:hidden"
+              className="inline-flex h-11 w-11 -mr-2 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-linen lg:hidden"
             >
-              <Menu className="h-5 w-5" strokeWidth={2} />
+              <Menu className="h-6 w-6" strokeWidth={2} />
             </button>
           </div>
         </div>
@@ -470,7 +470,7 @@ export function Header() {
             tabIndex={-1}
             className="on-dark flex h-[100dvh] w-full flex-col bg-petrol pt-safe text-ivory focus:outline-none"
           >
-            <div className="page-shell flex h-[4.25rem] shrink-0 items-center justify-between">
+            <div className="page-shell flex h-14 shrink-0 sm:h-16 items-center justify-between">
               <LocaleLink
                 href="/"
                 onClick={closeDrawer}

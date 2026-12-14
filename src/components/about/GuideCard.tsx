@@ -35,30 +35,32 @@ export function GuideCard({
         "grid gap-5",
         large
           ? "sm:grid-cols-[14rem_1fr] sm:gap-8"
-          : "grid-cols-[6.5rem_1fr] sm:grid-cols-[8rem_1fr]",
+          : "grid-cols-[4rem_1fr] sm:grid-cols-[5rem_1fr]",
       )}
     >
       <div
         className={cn(
-          "arch flex aspect-[3/4] flex-col items-center justify-center bg-aqua pt-5 text-petrol-deep",
-          large && "max-w-56",
+          "arch flex aspect-[3/4] flex-col items-center justify-center self-start bg-aqua text-petrol-deep",
+          large ? "max-w-56 pt-5" : "pt-2",
         )}
       >
         <span
           aria-hidden="true"
           className={cn(
             "font-extrabold tracking-[-0.06em]",
-            large ? "text-[6.5rem]" : "text-[3.25rem]",
+            large ? "text-[6.5rem]" : "text-[2.1rem]",
             "leading-none",
           )}
         >
           {guide.name.charAt(0)}
         </span>
-        <span className="mt-3 px-2 text-center text-[12px] font-semibold leading-tight">
-          {copy.photoSoon}
-        </span>
+        {large && (
+          <span className="mt-3 px-2 text-center text-[12px] font-semibold leading-tight">
+            {copy.photoSoon}
+          </span>
+        )}
       </div>
-      <div className="self-end">
+      <div className={cn(large && "self-end")}>
         <h4
           className={cn(
             large ? "text-[clamp(2rem,4vw,3.25rem)]" : "text-2xl",
