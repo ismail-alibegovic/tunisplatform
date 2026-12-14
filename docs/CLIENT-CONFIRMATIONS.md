@@ -104,7 +104,7 @@ Six circuits are now visible at `/circuits`, marked as a demo programme. The ope
 | Departure towns | Every circuit from the six towns, the northern one from five | Real pickup towns |
 | Six days | No route. Guests can ask for six days, tailor-made | Whether a six-day circuit should exist |
 | Tailor-made length | 3 to 14 days | Shortest and longest journey |
-| Tailor-made budget | Five bands, from "up to €500" to "more than €1,500" per person, without flights | Whether the bands suit real prices |
+| Tailor-made budget | Four bands and "not sure", from "up to €500" to "more than €1,500" per person, without flights | Whether the bands suit real prices |
 | Tailor-made choices | Eight areas, four kinds of accommodation, three paces, four airports including Djerba | Whether all of these can be arranged |
 | Reply | The site promises no reply time | Who answers, in which languages and how fast |
 
