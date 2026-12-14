@@ -204,10 +204,14 @@ test.describe("planner", () => {
 
   test("a day kept free warns when something is moved onto it", async ({ page }) => {
     await page.goto(`/en/build-your-trip?tours=${HERITAGE}`);
-    await page.getByTestId("tb-free-day-3").click();
-    await expect(page.getByTestId("tb-free-day-3")).toHaveAttribute("aria-pressed", "true");
+    // The excursion lands on its next departure, so which days are open depends on today.
+    await expect(page.getByTestId(`tb-item-${HERITAGE}`)).toBeVisible();
+    const id = (await page.locator("[data-testid^='tb-free-day-']").first().getAttribute("data-testid"))!;
+    const day = Number(id.split("-").pop());
+    await page.getByTestId(id).click();
+    await expect(page.getByTestId(id)).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByTestId("tb-plan-notes")).toHaveCount(0);
-    await page.getByTestId(`tb-item-move-day-${HERITAGE}`).selectOption({ index: 2 });
+    await page.getByTestId(`tb-item-move-day-${HERITAGE}`).selectOption({ index: day - 1 });
     await expect(page.getByTestId("tb-plan-notes")).toContainText("free day");
   });
 

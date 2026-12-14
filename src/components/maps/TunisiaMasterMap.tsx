@@ -25,6 +25,7 @@ import {
   RETURN_BY_VALUES,
   type ReturnBy,
 } from "@/lib/dayline";
+import { getMessages } from "@/lib/i18n";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import {
   formatDurationBadge,
@@ -710,7 +711,8 @@ function TripDetail({
           data-testid="map-open-trip"
           className={buttonVariants({ className: "mt-4 w-full" })}
         >
-          {copy.open} <ArrowRight className="h-4 w-4" />
+          {price === null ? getMessages(locale).common.requestQuote : copy.open}{" "}
+          <ArrowRight className="h-4 w-4" />
         </LocaleLink>
       </div>
     </>

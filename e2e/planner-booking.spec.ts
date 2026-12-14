@@ -1,0 +1,133 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const DAY_TRIP = "el-jem-kairouan-monastir-heritage";
+const SAHARA = "two-day-sahara-express";
+const ON_REQUEST = "two-day-private-desert-camp-starlight";
+
+const fillContact = async (page: Page) => {
+  await page.locator("#tb-first-name").fill("Amira");
+  await page.locator("#tb-last-name").fill("Ben Salem");
+  await page.locator("#tb-email").fill("amira@example.com");
+  await page.locator("#tb-phone").fill("+216 55 123 456");
+};
+const storedQuote = (page: Page) =>
+  page.evaluate(
+    () => JSON.parse(localStorage.getItem("adaymore_custom_trip_quotes_v1") ?? "[]")[0],
+  );
+const overflow = (page: Page) =>
+  page.evaluate(() => document.body.scrollWidth - window.innerWidth);
+
+test.describe("Booking straight from the planner's price", () => {
+  for (const lang of ["en", "pl"]) {
+    test(`the price card opens the request and keeps the whole plan (${lang})`, async ({ page }) => {
+      await page.goto(`/${lang}/build-your-trip?tours=${DAY_TRIP}`);
+      await page.getByTestId("tb-adults-increment").click();
+      const hotel = "Hotel Les Palmiers";
+      await page.getByTestId("tb-hotel-name").fill(hotel);
+
+      // The button sits inside the price card, not somewhere further down.
+      const action = page.getByTestId("tb-price-estimate").getByTestId("tb-estimate-request");
+      await expect(action).toHaveText(lang === "pl" ? /Poproś o rezerwację/ : /Request booking/);
+      await action.click();
+
+      const sheet = page.getByTestId("tb-request-sheet");
+      await expect(sheet).toBeVisible();
+      await expect(page).toHaveURL(/request=1/);
+      await expect(sheet.getByTestId("tb-request-recap")).toContainText(
+        lang === "pl" ? "El D" : "El Jem",
+      );
+
+      // Missing details lead to the first empty field.
+      await page.getByTestId("tb-submit-quote").click();
+      await expect(page.locator("#tb-first-name")).toBeFocused();
+      await expect(page.locator("#tb-first-name")).toHaveAttribute("aria-invalid", "true");
+
+      // Closing with the Back button loses nothing.
+      await page.locator("#tb-first-name").fill("Amira");
+      await page.goBack();
+      await expect(sheet).toHaveCount(0);
+      await expect(page.getByTestId(`tb-item-${DAY_TRIP}`)).toBeVisible();
+      await page.getByTestId("tb-estimate-request").click();
+      await expect(page.locator("#tb-first-name")).toHaveValue("Amira");
+
+      await fillContact(page);
+      await page.getByTestId("tb-submit-quote").click();
+      await expect(page.getByTestId("tb-quote-confirmation")).toContainText(/ADQ-\d{4}-/);
+      const quote = await storedQuote(page);
+      expect(quote.selectedTourSlugs).toEqual([DAY_TRIP]);
+      expect(quote.adults).toBe(3);
+      expect(quote.pickupHotel).toBe(hotel);
+      expect(quote.locale).toBe(lang);
+    });
+  }
+
+  test("an empty plan points to the excursions instead of a form", async ({ page }) => {
+    await page.goto("/en/build-your-trip");
+    await expect(page.getByTestId("tb-estimate-start")).toBeVisible();
+    await expect(page.getByTestId("tb-estimate-request")).toHaveCount(0);
+    await expect(page.getByTestId("header-book")).not.toHaveAttribute("href", /request=1/);
+  });
+
+  test("a plan with a price on request asks for a quote", async ({ page }) => {
+    await page.goto(`/en/build-your-trip?tours=${ON_REQUEST}`);
+    await expect(page.getByTestId("tb-estimate-request")).toHaveText(/Request a quote/);
+  });
+
+  test("days that clash can still be sent, and the clash goes along", async ({ page }) => {
+    await page.goto(`/en/build-your-trip?tours=${SAHARA},${DAY_TRIP}`);
+    const sameDay = await page.getByTestId(`tb-item-move-day-${SAHARA}`).inputValue();
+    await page.getByTestId(`tb-item-move-day-${DAY_TRIP}`).selectOption(sameDay);
+    await expect(page.getByTestId("trip-conflicts-banner")).toBeVisible();
+    await expect(page.getByTestId("tb-estimate-request")).toHaveText(/Request a quote/);
+    await page.getByTestId("tb-estimate-request").click();
+    await fillContact(page);
+    await page.getByTestId("tb-submit-quote").click();
+    await expect(page.getByTestId("tb-quote-confirmation")).toBeVisible();
+    expect((await storedQuote(page)).notes).toBeTruthy();
+  });
+
+  test("Book in the header opens the same request from any page", async ({ page }) => {
+    await page.goto(`/en/build-your-trip?tours=${DAY_TRIP}`);
+    await expect(page.getByTestId(`tb-item-${DAY_TRIP}`)).toBeVisible();
+    await page.goto("/en/tours");
+    const book = page.getByTestId("header-book");
+    await expect(book).toHaveText(/Book my plan/);
+    await book.click();
+    const sheet = page.getByTestId("tb-request-sheet");
+    await expect(sheet).toBeVisible();
+    await expect(sheet.getByTestId("tb-request-recap")).toContainText("El Jem");
+  });
+
+  for (const [width, height] of [[320, 640], [390, 844], [430, 932]]) {
+    test(`the phone bar shows total and action without covering the form (${width}px)`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(`/pl/build-your-trip?tours=${DAY_TRIP}`);
+      const bar = page.getByTestId("tb-mobile-sticky-bar");
+      await expect(bar).toBeVisible();
+      await expect(bar).toContainText("€");
+      const barBox = (await bar.boundingBox())!;
+      const tabs = (await page.getByTestId("mobile-tab-bar").boundingBox())!;
+      expect(barBox.y + barBox.height).toBeLessThanOrEqual(tabs.y);
+      expect(barBox.height).toBeLessThanOrEqual(height * 0.16);
+
+      // Once the card's own button is on screen the bar steps aside.
+      await page.getByTestId("tb-estimate-request").scrollIntoViewIfNeeded();
+      await expect(bar).toBeHidden();
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect(bar).toBeVisible();
+
+      await page.getByTestId("tb-mobile-sticky-submit").click();
+      await expect(page.getByTestId("tb-request-sheet")).toBeVisible();
+      // The open form lies on top of the bar.
+      const covered = await page.evaluate(([x, y]) => {
+        const top = document.elementFromPoint(x, y);
+        return !top?.closest("[data-testid='tb-mobile-sticky-bar']");
+      }, [barBox.x + barBox.width / 2, barBox.y + barBox.height / 2]);
+      expect(covered).toBe(true);
+      expect(await overflow(page)).toBeLessThanOrEqual(0);
+      await fillContact(page);
+      await page.getByTestId("tb-submit-quote").click();
+      await expect(page.getByTestId("tb-quote-confirmation")).toBeVisible();
+    });
+  }
+});

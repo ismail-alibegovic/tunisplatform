@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import excursions from "../data/excursions.json";
 
-const archived = excursions.filter((tour) => tour.durationDays >= 3);
+const circuits = excursions.filter((tour) => tour.durationDays >= 3);
 const publicTour = "mediterranean-catamaran-sailing";
 const hubs = ["monastir", "tunis", "hammamet", "mahdia", "sousse", "port-el-kantaoui"];
 
@@ -190,32 +190,40 @@ test.describe("Homepage booking card, season planner and map", () => {
       }
     });
 
-    test(`archived tours are absent throughout the public catalogue (${lang})`, async ({ page, request }) => {
+    test(`circuits stay out of the short-excursion catalogue (${lang})`, async ({ page, request }) => {
       const root = `/${lang}`;
-      const archivePattern = new RegExp(archived.map((tour) => tour.slug).join("|"));
-      for (const archivedTour of archived) {
-        const route = await request.get(`${root}/tours/${archivedTour.slug}`);
+      const circuitPattern = new RegExp(circuits.map((tour) => tour.slug).join("|"));
+      for (const circuit of circuits) {
+        const route = await request.get(`${root}/tours/${circuit.slug}`);
         expect(route.status()).toBe(404);
       }
       expect((await request.get(`${root}/collections/multi-day-mainland-circuits`)).status()).toBe(404);
       const response = await request.get(`${root}/map-data`);
       const map = await response.json();
-      expect(Object.keys(map.trips)).toHaveLength(excursions.length - archived.length);
-      expect(Object.keys(map.trips).join()).not.toMatch(archivePattern);
+      expect(Object.keys(map.trips)).toHaveLength(excursions.length - circuits.length);
+      expect(Object.keys(map.trips).join()).not.toMatch(circuitPattern);
 
       for (const path of ["", "/tours?duration=multi-day", "/collections", "/sahara", "/saved"]) {
         await page.goto(root + path);
         const links = await page.getByRole("link").evaluateAll((nodes) =>
           nodes.map((link) => link.getAttribute("href")).join(),
         );
-        expect(links).not.toMatch(archivePattern);
+        expect(links).not.toMatch(circuitPattern);
         expect(links).not.toContain("multi-day-mainland-circuits");
         expect(links).not.toContain("duration=multi-day");
+        // The way to the longer journeys is always there.
+        expect(links).toContain(`${root}/circuits`);
       }
-      await page.goto(`${root}/build-your-trip?tours=${archived[0].slug},${publicTour}`);
-      await expect(page.getByTestId(`tb-item-${archived[0].slug}`)).toHaveCount(0);
+      await page.goto(`${root}/build-your-trip?tours=${circuits[0].slug},${publicTour}`);
+      await expect(page.getByTestId(`tb-item-${circuits[0].slug}`)).toHaveCount(0);
       await expect(page.getByTestId(`tb-item-${publicTour}`)).toBeVisible();
-      expect(await (await request.get("/sitemap.xml")).text()).not.toMatch(archivePattern);
+
+      // Each circuit is listed once, under its own address.
+      const sitemap = await (await request.get("/sitemap.xml")).text();
+      for (const circuit of circuits) {
+        expect(sitemap).toContain(`${root}/circuits/${circuit.slug}<`);
+        expect(sitemap).not.toContain(`/tours/${circuit.slug}`);
+      }
     });
   }
 });
