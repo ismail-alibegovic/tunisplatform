@@ -90,7 +90,7 @@ export function SeasonPlanner({
         ))}
       </div>
 
-      <div className="mt-5 grid gap-x-10 gap-y-7 sm:mt-7 lg:grid-cols-[1.08fr_1fr] xl:gap-x-16">
+      <div className="mt-5 grid grid-cols-1 gap-x-10 gap-y-7 sm:mt-7 lg:grid-cols-[1.08fr_1fr] xl:gap-x-16">
         {/* The weather, written on the season itself */}
         <div
           data-testid="season-guide"
@@ -125,11 +125,11 @@ export function SeasonPlanner({
               {fill(copy.resting, { count: limits.resting, city: cityName })}
             </p>
           )}
-          <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-ivory/30 pt-5">
+          <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-ivory/30 sm:gap-4 pt-5">
             {(["coast", "sea", "south"] as const).map((key) => (
               <div key={key} className="flex flex-col-reverse justify-end">
                 <dt className="mt-1.5 text-[13px] leading-tight text-ivory/85">{copy[key]}</dt>
-                <dd className="whitespace-nowrap text-[clamp(1.4rem,2.5vw,2.2rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
+                <dd className="whitespace-nowrap text-[clamp(1.1rem,5.6vw,1.4rem)] sm:text-[clamp(1.4rem,2.5vw,2.2rem)] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
                   {guide[key]}
                 </dd>
               </div>

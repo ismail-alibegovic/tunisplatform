@@ -165,24 +165,24 @@ export function VisualTripReview({
                     <div className="no-print flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
-                        disabled={!prevDay}
+                        hidden={!prevDay}
                         onClick={() => prevDay && onSwapDays(day.date, prevDay.date)}
                         data-testid={`tb-swap-day-up-${day.dayNumber}`}
                         aria-label={copy.review.swapEarlier}
                         title={copy.review.swapEarlier}
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-ink/15 px-3.5 text-sm font-bold transition-colors hover:bg-paper disabled:cursor-default disabled:opacity-35"
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-ink/15 px-3.5 text-sm font-bold transition-colors hover:bg-paper [&[hidden]]:hidden"
                       >
                         <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{copy.plan.dayPrefix} {day.dayNumber - 1}</span>
                       </button>
                       <button
                         type="button"
-                        disabled={!nextDay}
+                        hidden={!nextDay}
                         onClick={() => nextDay && onSwapDays(day.date, nextDay.date)}
                         data-testid={`tb-swap-day-down-${day.dayNumber}`}
                         aria-label={copy.review.swapLater}
                         title={copy.review.swapLater}
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-ink/15 px-3.5 text-sm font-bold transition-colors hover:bg-paper disabled:cursor-default disabled:opacity-35"
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-ink/15 px-3.5 text-sm font-bold transition-colors hover:bg-paper [&[hidden]]:hidden"
                       >
                         <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{copy.plan.dayPrefix} {day.dayNumber + 1}</span>
@@ -201,7 +201,7 @@ export function VisualTripReview({
                         data-testid={`tb-free-day-${day.dayNumber}`}
                         aria-pressed={freeDates.includes(day.date)}
                         onClick={() => onToggleFree(day.date)}
-                        className="no-print inline-flex min-h-11 cursor-pointer items-center gap-2 font-bold text-ink hover:text-accent"
+                        className="no-print inline-flex min-h-11 cursor-pointer items-center gap-2 text-left font-bold text-ink hover:text-accent"
                       >
                         <span
                           aria-hidden="true"

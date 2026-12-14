@@ -2179,7 +2179,7 @@ export function TripBuilderClient({
                           return (
                             <article
                               key={tour.slug}
-                              className="grid grid-cols-[5.25rem_1fr_auto] items-center gap-3 py-3 sm:grid-cols-[7rem_1fr_auto] sm:gap-4"
+                              className="grid grid-cols-[clamp(3.5rem,20vw,5.25rem)_1fr_auto] items-center gap-3 py-3 sm:grid-cols-[7rem_1fr_auto] sm:gap-4"
                             >
                               {cover ? (
                                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-linen sm:aspect-[5/4]">
@@ -2340,7 +2340,7 @@ export function TripBuilderClient({
                           return (
                             <article
                               key={attr.id}
-                              className="grid grid-cols-[5.25rem_1fr_auto] items-center gap-3 py-3 sm:grid-cols-[7rem_1fr_auto] sm:gap-4"
+                              className="grid grid-cols-[clamp(3.5rem,20vw,5.25rem)_1fr_auto] items-center gap-3 py-3 sm:grid-cols-[7rem_1fr_auto] sm:gap-4"
                             >
                               <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-linen sm:aspect-[5/4]">
                                 <Image
@@ -2601,7 +2601,7 @@ export function TripBuilderClient({
                           </div>
 
                           {/* Reorder / Replace / Remove row */}
-                          <div className="-mb-1.5 mt-1.5 flex items-center justify-between gap-2">
+                          <div className="-mb-1.5 mt-1.5 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-1.5">
                               <button
                                 type="button"
@@ -2624,12 +2624,12 @@ export function TripBuilderClient({
                                 <ArrowDown className="h-3.5 w-3.5" />
                               </button>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center sm:gap-2">
                               <button
                                 type="button"
                                 data-testid={`tb-item-replace-${item.tourSlug}`}
                                 onClick={() => setReplaceTargetId(item.id)}
-                                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-bold text-ink transition-colors hover:bg-linen"
+                                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-2 text-sm font-bold sm:px-3 text-ink transition-colors hover:bg-linen"
                               >
                                 <RefreshCw className="h-3 w-3" />
                                 <span>{copy.plan.replace}</span>
@@ -2638,7 +2638,7 @@ export function TripBuilderClient({
                                 type="button"
                                 data-testid={`tb-item-remove-${item.tourSlug}`}
                                 onClick={() => removeTourItem(item.id)}
-                                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-bold text-accent transition-colors hover:bg-linen"
+                                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-2 text-sm font-bold sm:px-3 text-accent transition-colors hover:bg-linen"
                               >
                                 <Trash2 className="h-3 w-3" />
                                 <span>{copy.plan.remove}</span>

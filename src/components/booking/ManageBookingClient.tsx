@@ -417,7 +417,7 @@ export function ManageBookingClient({
                   variant="primary"
                   size="lg"
                   data-testid="lookup-submit-btn"
-                  className="min-h-[44px] w-full"
+                  className="min-h-[44px] w-full sm:max-lg:whitespace-normal sm:max-lg:px-3 sm:max-lg:text-sm sm:max-lg:leading-tight"
                 >
                   <Search className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   {m.lookupBtn}

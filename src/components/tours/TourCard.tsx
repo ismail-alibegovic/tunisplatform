@@ -169,7 +169,7 @@ export function TourCard({
         data-testid="tour-card-price"
         className={cn(
           "block font-extrabold leading-none tracking-[-0.04em]",
-          hasPrice ? "text-[1.65rem]" : "text-lg",
+          hasPrice ? "text-[1.65rem]" : "max-w-[6.5rem] text-base leading-tight sm:max-w-none sm:text-lg",
         )}
       >
         {hasPrice

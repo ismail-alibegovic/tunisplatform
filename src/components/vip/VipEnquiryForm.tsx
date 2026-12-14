@@ -874,7 +874,12 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       ? "Wyceny VIP przygotowywane są indywidualnie — brak automatycznego obciążenia."
                       : "VIP requests are quoted personally — zero automatic charge."}
                   </p>
-                  <Button type="submit" variant="primary" size="lg">
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    className="max-sm:w-full max-sm:whitespace-normal max-sm:text-center"
+                  >
                     <span>
                       {mode === "vip-quote"
                         ? messages.tripBuilder.customQuoteForm.submitBtn

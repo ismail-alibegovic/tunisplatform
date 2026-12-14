@@ -444,7 +444,7 @@ export function ExploreCatalogue({
           data-testid="sort-select"
           value={state.sort}
           onChange={(e) => update({ sort: e.target.value as SortOption })}
-          className="field field-bare !w-auto max-w-[8.75rem] !text-[15px] sm:max-w-none"
+          className="field field-bare !w-auto max-w-[clamp(5.5rem,30vw,8.75rem)] !text-[15px] sm:max-w-none"
         >
           <option value="recommended">
             {messages.catalogue.sortOptions.featured}

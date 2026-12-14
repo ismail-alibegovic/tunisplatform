@@ -72,7 +72,7 @@ export function MobileTabBar() {
                     : undefined
                 }
                 className={cn(
-                  "relative flex h-full flex-col items-center justify-center gap-1 rounded-full text-[11px] font-bold leading-none transition-colors",
+                  "relative flex h-full flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold leading-none transition-colors",
                   active
                     ? "bg-ivory text-petrol-deep"
                     : "text-ivory/85 hover:text-ivory",
@@ -90,7 +90,7 @@ export function MobileTabBar() {
                     </span>
                   )}
                 </span>
-                <span className="max-w-full truncate">{copy[key]}</span>
+                <span className="max-w-full truncate leading-[1.35]">{copy[key]}</span>
               </LocaleLink>
             </li>
           );

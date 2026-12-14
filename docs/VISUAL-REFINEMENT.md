@@ -67,3 +67,61 @@ General weaknesses:
 | Guide | Opens with text only | Photo opening, places as a photo grid by region | 1 |
 | Saved, FAQ, contact, booking | Generic boxes | Shared page opening, shared empty state, shared fields | 3, 4 |
 | Collections | Two-line titles too loose on photos | Tighter title style | 4 |
+
+## 4. What changed
+
+- **Shared design.** One field, one label, one pill button, one hairline, one panel (no border, large radius) and one note per section. They now run through every page, including the booking steps, the voucher and "My booking".
+- **Homepage.** The fort stands in full light with the search across the lower edge of the photo. Seasons, VIP and the Tunisia guide each have their own photo-led section.
+- **Catalogue.** A quiet filter bar, then photo cards with place, length, price and the line that shows the day.
+- **Excursion page.** Photos first, four facts, booking beside the text, then map and stops side by side. Practical details fold.
+- **Comparison.** Photo and name stay in view. Lowest price, shortest and longest trip and earliest return are marked from the catalogue data.
+- **Planner.** Trip details in one bar, a compact photo picker and a day-by-day line in the same colours as the map.
+- **Guide, FAQ, contact.** The guide opens with a photo and its topics fold. FAQ topics sit beside the questions.
+- **Small corrections found on the way.** Country in the booking form was labelled "optional" although it is required. The planner no longer offers to move the first day to "Day 0". Suggested new dates in "My booking" are written as dates, not as codes.
+
+## 5. Page length (px)
+
+| Page | Phone before | Phone after | Desktop before | Desktop after |
+| --- | --- | --- | --- | --- |
+| Home | 14,986 | 15,060 | 14,525 | 15,690 |
+| Catalogue | 22,568 | 20,166 | 13,955 | 12,312 |
+| Excursion (El Jem) | 15,237 | 12,372 | 10,765 | 8,926 |
+| Comparison | 5,311 | 3,355 | 3,730 | 3,263 |
+| Planner | 10,131 | 7,960 | 12,241 | 5,994 |
+| Guide | 8,944 | 7,119 | 6,739 | 6,351 |
+
+The homepage is slightly longer because the guide section is new.
+
+## 6. Checks
+
+- TypeScript, ESLint and the production build: no errors.
+- Vitest: 110 of 110. Playwright: 84 of 84 (81 earlier tests, unchanged, and 3 new ones in `e2e/visual-refinement.spec.ts`).
+- 25 pages in English and Polish at 320, 360, 375, 390, 430, 768, 1024, 1280 and 1440 px (450 views): no sideways scrolling.
+- The booking flow was walked from excursion to voucher on phone and desktop, including a declined payment.
+
+## 7. Performance
+
+Local production build, 390 px phone, slow 4G and a four times slower processor, middle value of five runs.
+
+| Page | Main content visible, before → after (ms) | Layout shift | Scripts (KB) | Total (KB) |
+| --- | --- | --- | --- | --- |
+| /en | 1692 → 1692 | 0 → 0 | 296 → 299 | 953 → 900 |
+| /pl | 1676 → 1692 | 0 → 0 | 296 → 299 | 973 → 920 |
+| /en/tours | 2028 → 2040 | 0 → 0 | 357 → 359 | 877 → 985 |
+| Excursion (El Jem) | 1896 → 1904 | 0 → 0 | 360 → 362 | 836 → 804 |
+| Planner | 1332 → 1336 | 0 → 0 | 335 → 338 | 795 → 785 |
+| /en/vip | 1924 → 1916 | 0 → 0 | 319 → 321 | 719 → 723 |
+
+The catalogue loads about 80 KB more photos because its cards are larger. No dependency was added.
+
+## 8. Screenshots
+
+`docs/screenshots/visual-refinement/` holds `<page>-mobile|desktop-before|after.webp` for 23 pages, and after-only images of three Polish pages and three booking steps. Long pages are cut after about 3,000 px.
+
+## 9. Remaining limitations
+
+- The two Dribbble references could not be opened by an automated reader.
+- Portraits of the two guides are missing. Their cards still show initials.
+- Prices, times and availability are demo data, and each section says so once.
+- The base map shows place names in the local script. Our own labels are in English or Polish.
+- At 320 px, two labels in the homepage row "VIP excursions" come within a few pixels of the edge of their cell.

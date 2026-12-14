@@ -45,7 +45,7 @@ export function buttonVariants({
   className?: string;
 } = {}): string {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-150 cursor-pointer select-none disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-150 cursor-pointer select-none disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap max-[359px]:whitespace-normal max-[359px]:text-center",
     variant !== "editorial" && SIZE_CLASSES[size],
     VARIANT_CLASSES[variant],
     className,
