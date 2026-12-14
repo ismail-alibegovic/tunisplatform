@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local review screenshots
 /preview-screenshots/
+
+# resized photos, written by scripts/build-image-sizes.mjs
+/public/img-sizes/

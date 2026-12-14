@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
+    imageSizes: [320],
+    deviceSizes: [640, 828, 1200, 1920],
   },
   turbopack: {
     rules: {
