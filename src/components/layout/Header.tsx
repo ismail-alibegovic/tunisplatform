@@ -1,5 +1,6 @@
 "use client";
 
+import { getDiscoverCopy } from "@/lib/i18n/discover";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -139,6 +140,7 @@ export function Header() {
   const pathname = usePathname() ?? "";
   const { locale, messages, buildLocalizedPath } = useLocale();
   const nav = getSiteCopy(locale).nav;
+  const discover = getDiscoverCopy(locale);
   const {
     preferredDepartureCity,
     setPreferredDepartureCity,
@@ -370,6 +372,21 @@ export function Header() {
                       >
                         {nav.collections} <ArrowRight className="h-4 w-4" />
                       </LocaleLink>
+                      <LocaleLink
+                        href="/map"
+                        onClick={closePanel}
+                        className="inline-flex items-center gap-2 hover:text-accent"
+                      >
+                        {discover.mapPage.metaTitle}{" "}
+                        <ArrowRight className="h-4 w-4" />
+                      </LocaleLink>
+                      <LocaleLink
+                        href="/guide"
+                        onClick={closePanel}
+                        className="inline-flex items-center gap-2 hover:text-accent"
+                      >
+                        {discover.guide.nav} <ArrowRight className="h-4 w-4" />
+                      </LocaleLink>
                     </div>
                   </div>
                 ) : (
@@ -523,6 +540,8 @@ export function Header() {
                   {[
                     { href: "/experiences", label: messages.nav.experiences },
                     { href: "/collections", label: nav.collections },
+                    { href: "/map", label: discover.mapPage.metaTitle },
+                    { href: "/guide", label: discover.guide.nav },
                     { href: "/about", label: nav.about },
                     { href: "/contact", label: messages.nav.contact },
                     { href: "/booking/manage", label: nav.bookings },

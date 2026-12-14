@@ -240,6 +240,78 @@
   }
 }
 
+/*
+ * Bars at the foot of a phone screen, from the bottom up: the tab bar, then at
+ * most one action bar (booking, plan, comparison). The page keeps room for
+ * both, so neither covers content or the other.
+ */
+:root {
+  --tab-bar-h: 0px;
+  --action-bar-h: 0px;
+  --bar-bottom: 0px;
+  --bar-safe: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 1023px) {
+  :root:has([data-action-bar]) {
+    --action-bar-h: 5.25rem;
+  }
+
+  body {
+    padding-bottom: calc(var(--bar-bottom) + var(--action-bar-h));
+  }
+
+  html {
+    scroll-padding-bottom: calc(var(--bar-bottom) + var(--action-bar-h) + 0.5rem);
+  }
+}
+
+/* A phone on its side has no height to spare, so the tab bar steps aside. */
+@media (max-width: 1023px) and (min-height: 30rem) {
+  :root:has([data-tab-bar]) {
+    --tab-bar-h: 3.5rem;
+    --bar-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+    --bar-safe: 0px;
+  }
+}
+
+@media (max-height: 29.99rem) {
+  [data-tab-bar] {
+    display: none;
+  }
+}
+
+@media print {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+/* Horizontal shelves: cards run to the screen edge on phones and snap. */
+.rail-bleed {
+  /* Keeps hidden labels of cards further along inside the shelf. */
+  position: relative;
+  margin-inline: calc(-1 * var(--rail-edge, 0px));
+  padding-inline: var(--rail-edge, 0px);
+  scroll-padding-inline: var(--rail-edge, 0px);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.rail-bleed::-webkit-scrollbar {
+  display: none;
+}
+
+.page-shell {
+  --rail-edge: clamp(1.25rem, 3.4vw, 3rem);
+}
+
+@media (min-width: 640px) {
+  .rail-bleed.rail-grid-sm {
+    --rail-edge: 0px;
+  }
+}
+
 /* iOS Safari-safe scroll lock used by useScrollLock / modals / drawers */
 html.scroll-lock {
   overflow: hidden;

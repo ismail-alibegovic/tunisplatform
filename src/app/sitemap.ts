@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { brandConfig } from "@/config/brand";
 import { ACTIVE_LOCALES } from "@/config/locales";
 import { DEPARTURE_HUBS } from "@/config/navigation";
+import { getAttractions } from "@/lib/data";
 import { getServerCatalogService } from "@/lib/services/catalogServer";
 
 function buildLocalizedEntries(
@@ -37,6 +38,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/sahara",
     "/vip",
     "/build-your-trip",
+    "/map",
+    "/guide",
     "/booking/manage",
     "/saved",
     "/about",
@@ -82,8 +85,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
     );
 
+  const placeEntries = (await getAttractions()).flatMap(({ id }) =>
+    buildLocalizedEntries(baseUrl, `/guide/${id}`, "monthly", 0.5),
+  );
+
   return [
     ...staticEntries,
+    ...placeEntries,
     ...destinationEntries,
     ...collectionEntries,
     ...tourEntries,

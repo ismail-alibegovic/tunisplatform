@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { CompareTray } from "@/components/compare/CompareTray";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { brandConfig } from "@/config/brand";
@@ -117,6 +119,8 @@ export default async function LocaleRootLayout({
               {children}
             </main>
             <Footer />
+            <CompareTray />
+            <MobileTabBar />
           </TravelPreferencesProvider>
         </LocaleProvider>
       </body>

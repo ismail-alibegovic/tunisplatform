@@ -14,6 +14,7 @@ import {
 } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { cn } from "@/lib/utils";
 
@@ -52,6 +53,8 @@ export function Footer() {
         },
         { label: nav.plan, href: "/build-your-trip" },
         { label: nav.collections, href: "/collections" },
+        { label: getDiscoverCopy(locale).mapPage.metaTitle, href: "/map" },
+        { label: getDiscoverCopy(locale).guide.nav, href: "/guide" },
         {
           label: messages.footer.links.beyondSummer,
           href: "/collections/tunisia-beyond-summer",
