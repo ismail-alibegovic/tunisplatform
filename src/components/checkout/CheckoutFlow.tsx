@@ -1086,6 +1086,7 @@ export function CheckoutFlow({
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
         <EmptyState
+          as="h1"
           title={mc.noDraftTitle}
           description={mc.noDraftBody}
           actionLabel={mc.browseToursBtn}

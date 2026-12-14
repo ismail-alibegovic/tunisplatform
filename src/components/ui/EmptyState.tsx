@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 
 export interface EmptyStateProps {
   title: string;
+  /** The page's own heading when nothing else on it carries one. */
+  as?: "h1" | "h3";
   description: string;
   icon?: ReactNode;
   actionLabel?: string;
@@ -18,6 +20,7 @@ export interface EmptyStateProps {
 }
 
 export function EmptyState({
+  as: Title = "h3",
   title,
   description,
   icon,
@@ -37,9 +40,9 @@ export function EmptyState({
       <div className="arch mb-6 flex h-20 w-14 items-center justify-center bg-aqua text-petrol-deep">
         {icon ?? <Compass className="h-6 w-6" strokeWidth={1.75} />}
       </div>
-      <h3 className="max-w-xl text-balance text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.05] text-ink">
+      <Title className="max-w-xl text-balance text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.05] text-ink">
         {title}
-      </h3>
+      </Title>
       <p className="mt-3 max-w-md text-[17px] leading-relaxed text-slate">
         {description}
       </p>

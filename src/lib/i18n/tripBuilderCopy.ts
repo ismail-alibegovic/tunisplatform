@@ -456,7 +456,7 @@ const PL_COPY: TripBuilderCopy = {
   overload: {
     title: "Kontrola tempa dnia",
     dayOverloaded: (dayLabel, hours, count) =>
-      `${dayLabel} jest mocno napięty (${hours} godz. i ${count} punktów). Rozważ przeniesienie jednego punktu na spokojniejszy dzień.`,
+      `${dayLabel} jest mocno napięty (${hours} godz., liczba punktów: ${count}). Rozważ przeniesienie jednego punktu na spokojniejszy dzień.`,
     moveToFreeDay: (date) => `Przenieś ostatni punkt na ${date}`,
   },
   review: {

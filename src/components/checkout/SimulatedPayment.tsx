@@ -311,6 +311,7 @@ export function SimulatedPayment({
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <EmptyState
+          as="h1"
           title={mc.noDraftTitle}
           description={mc.noDraftBody}
           actionLabel={mp.backToCheckoutBtn}

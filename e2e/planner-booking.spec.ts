@@ -61,6 +61,19 @@ test.describe("Booking straight from the planner's price", () => {
     });
   }
 
+  test("trips added together never land on the same day", async ({ page }) => {
+    const tunis = "tunis-medina-carthage-sidi-bou-said";
+    await page.goto(`/en/build-your-trip?tours=${DAY_TRIP},${SAHARA}`);
+    await expect(page.getByTestId(`tb-item-${SAHARA}`)).toBeVisible();
+    await page.getByTestId(`tb-add-${tunis}`).click();
+    const dayOf = (slug: string) => page.getByTestId(`tb-item-move-day-${slug}`).inputValue();
+    const sahara = await dayOf(SAHARA);
+    const next = new Date(`${sahara}T12:00:00Z`);
+    next.setUTCDate(next.getUTCDate() + 1);
+    const busy = [sahara, next.toISOString().slice(0, 10), await dayOf(DAY_TRIP), await dayOf(tunis)];
+    expect(new Set(busy).size).toBe(4);
+  });
+
   test("an empty plan points to the excursions instead of a form", async ({ page }) => {
     await page.goto("/en/build-your-trip");
     await expect(page.getByTestId("tb-estimate-start")).toBeVisible();

@@ -8,7 +8,7 @@ import {
 import { getAttractions } from "@/lib/data";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { createPlanDocument, planToText } from "@/lib/planDocument";
-import { addToPlan } from "@/lib/planEdit";
+import { addToPlan, nextOpenDate } from "@/lib/planEdit";
 import { createPlanPdf, toPrintable } from "@/lib/planPdf";
 import {
   getCompareTourSlugs,
@@ -108,6 +108,31 @@ describe("adding to a plan in progress", () => {
     expect(next.end >= next.trips[2].date).toBe(true);
     expect(next.places.map((p) => p.id)).toEqual(["hergla", "dougga"]);
     expect(next.places[1].date).toBe("2027-05-03");
+  });
+});
+
+describe("finding a day for a trip", () => {
+  const trip = (slug: string) => en.getAllTours().find((t) => t.slug === slug)!;
+  const now = new Date("2026-12-15T09:00:00");
+
+  it("takes the first day asked for when the trip runs that day", () => {
+    // 22 December 2026 is a Tuesday; both excursions leave on Tuesdays.
+    for (const slug of ["el-jem-kairouan-monastir-heritage", "two-day-sahara-express"]) {
+      expect(nextOpenDate(trip(slug), "monastir", "2026-12-22", [], now)).toBe("2026-12-22");
+    }
+  });
+
+  it("steps over days another trip has taken", () => {
+    expect(
+      nextOpenDate(trip("two-day-sahara-express"), "monastir", "2026-12-22", ["2026-12-22"], now),
+    ).toBe("2026-12-24");
+  });
+
+  it("still keeps the booking notice", () => {
+    const today = "2026-12-15";
+    expect(
+      nextOpenDate(trip("two-day-sahara-express"), "monastir", today, [], now) > today,
+    ).toBe(true);
   });
 });
 

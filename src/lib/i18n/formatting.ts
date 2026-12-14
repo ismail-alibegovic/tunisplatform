@@ -192,9 +192,11 @@ export function formatDurationLocalized(
     const nights = days - 1;
     return `${formatDaysCount(days, locale)} · ${formatNightsCount(nights, locale)}`;
   }
+  // "About" needs no minutes: a full day is told to the nearest half hour.
+  const about = Math.round(hours * 2) / 2;
   if (locale === "pl") {
     if (hours >= 8) {
-      return `Cały dzień · ~${hours.toString().replace(".", ",")} godz.`;
+      return `Cały dzień · ~${about.toString().replace(".", ",")} godz.`;
     }
     if (Number.isInteger(hours)) {
       return `${hours} godz.`;
@@ -204,7 +206,7 @@ export function formatDurationLocalized(
     return `${whole} godz. ${mins} min`;
   }
   if (hours >= 8) {
-    return `Full day · ~${hours}h`;
+    return `Full day · ~${about}h`;
   }
   if (Number.isInteger(hours)) {
     return `${hours}h`;

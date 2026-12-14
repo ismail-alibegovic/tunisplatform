@@ -84,7 +84,7 @@ import {
   calculateTripSummaryTotal,
   type TripPricedItemInput,
 } from "@/lib/pricing";
-import { addToPlan, nextOpenDate } from "@/lib/planEdit";
+import { addToPlan, nextOpenDate, spanOf } from "@/lib/planEdit";
 import { quoteService } from "@/lib/services/quoteService";
 import { getTripDraft } from "@/lib/storage";
 import {
@@ -135,6 +135,9 @@ const LABEL = "block text-[13px] font-medium text-slate";
 const ROUND_BTN =
   "grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-linen disabled:cursor-default disabled:opacity-30";
 
+/** The longest stay one plan can show. */
+const MAX_PLAN_DAYS = 14;
+
 function getDefaultStartDate(): string {
   return addDaysToIsoDate(toIsoDateString(new Date()), 7) ?? "2026-06-15";
 }
@@ -158,7 +161,7 @@ function getDaysBetween(startIso: string, endIso: string): string[] {
   const diff = Math.round(
     (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24),
   );
-  const count = Math.min(14, Math.max(1, diff + 1));
+  const count = Math.min(MAX_PLAN_DAYS, Math.max(1, diff + 1));
   const dates: string[] = [];
   for (let i = 0; i < count; i += 1) {
     const next = addDaysToIsoDate(startIso, i);
@@ -212,7 +215,18 @@ function localizeTripConflict(
   plannedById: Map<string, PlannedTripItem>,
   tourBySlug: Map<string, Tour>,
 ): TripConflict {
-  if (locale === "en") return conflict;
+  if (locale === "en") {
+    const readable = (text: string) =>
+      text.replace(/\d{4}-\d{2}-\d{2}/g, (iso) => formatDateLocalized(iso, "en"));
+    return {
+      ...conflict,
+      message: readable(conflict.message),
+      suggestions: conflict.suggestions?.map((suggestion) => ({
+        ...suggestion,
+        label: readable(suggestion.label),
+      })),
+    };
+  }
 
   const firstItem = plannedById.get(conflict.itemIds[0]);
   const secondItem = conflict.itemIds[1]
@@ -477,22 +491,20 @@ export function TripBuilderClient({
       }
     }
 
-    let dayCursor = 0;
+    // Each trip takes the first day it runs that no other trip has taken.
+    const taken: string[] = [];
     return initialSlugs.map((entry, idx) => {
       const tour = tourBySlug.get(entry.slug)!;
-      const offset =
-        entry.dayHint !== undefined ? Math.max(0, entry.dayHint - 1) : dayCursor;
-      const candidateDate = addDaysToIsoDate(baseDate, offset) ?? baseDate;
-      const nextAvailable = getNextAvailableDates(
+      const hinted =
+        addDaysToIsoDate(baseDate, Math.max(0, (entry.dayHint ?? 1) - 1)) ??
+        baseDate;
+      const assignedDate = nextOpenDate(
         tour,
         initialCity,
-        1,
-        parseIsoDate(candidateDate) ?? new Date(),
-      )[0];
-      const assignedDate = nextAvailable ?? candidateDate;
-      if (entry.dayHint === undefined) {
-        dayCursor += tour.durationDays;
-      }
+        hinted,
+        taken,
+      );
+      taken.push(...spanOf(assignedDate, tour.durationDays));
       return {
         id: `trip-item-${idx}-${entry.slug}`,
         tourSlug: entry.slug,
@@ -571,6 +583,20 @@ export function TripBuilderClient({
         setEndDate(
           [addDaysToIsoDate(dates[0], 5) ?? dates[0], ...dates].sort().at(-1)!,
         );
+      } else {
+        // The stay stretches to the last trip that still fits one plan.
+        const latest = spanOf(startDate, MAX_PLAN_DAYS).at(-1)!;
+        const last = items
+          .flatMap((item) =>
+            spanOf(
+              item.assignedDate,
+              tourBySlug.get(item.tourSlug)?.durationDays ?? 1,
+            ),
+          )
+          .filter((day) => day <= latest)
+          .sort()
+          .at(-1);
+        if (last && last > endDate) setEndDate(last);
       }
     }
   }
@@ -682,16 +708,20 @@ export function TripBuilderClient({
   };
 
   const addTourToTrip = (tour: Tour) => {
-    const fallbackDate =
-      items.length > 0
-        ? (addDaysToIsoDate(
-            items[items.length - 1].assignedDate,
-            tourBySlug.get(items[items.length - 1].tourSlug)?.durationDays ?? 1,
-          ) ?? startDate)
-        : startDate;
-
-    const nextOpen =
-      nextOpenDate(tour, departureCitySlug, fallbackDate, freeDates);
+    const taken = items.flatMap((item) =>
+      spanOf(
+        item.assignedDate,
+        tourBySlug.get(item.tourSlug)?.durationDays ?? 1,
+      ),
+    );
+    const nextOpen = nextOpenDate(tour, departureCitySlug, startDate, [
+      ...freeDates,
+      ...taken,
+    ]);
+    const lastDay = spanOf(nextOpen, tour.durationDays).at(-1)!;
+    if (lastDay > endDate && lastDay <= spanOf(startDate, MAX_PLAN_DAYS).at(-1)!) {
+      setEndDate(lastDay);
+    }
 
     setItems((current) => [
       ...current,

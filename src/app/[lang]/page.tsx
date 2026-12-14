@@ -225,11 +225,11 @@ export default async function HomePage({
               <LocaleLink
                 href={href}
                 className={cn(
-                  "group flex min-h-20 items-center gap-3 py-3 transition-colors hover:text-accent sm:gap-4 sm:px-5 sm:py-5",
-                  i % 2 === 1 && "max-sm:pl-3",
+                  "group flex min-h-20 items-center gap-2 py-3 transition-colors hover:text-accent min-[360px]:gap-3 sm:gap-4 sm:px-5 sm:py-5",
+                  i % 2 === 1 && "max-sm:pl-2.5 min-[360px]:max-sm:pl-3",
                 )}
               >
-                <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-full bg-aqua sm:h-14 sm:w-14">
+                <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-full bg-aqua max-[359px]:h-10 max-[359px]:w-10 sm:h-14 sm:w-14">
                   <Image
                     src={photo(photoId).src}
                     alt=""

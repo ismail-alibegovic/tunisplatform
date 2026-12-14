@@ -1,30 +1,33 @@
-import { getNextAvailableDates } from "@/lib/availability";
+import { isDateAvailableForTour } from "@/lib/availability";
 import { daysBetween, type TripPlan } from "@/lib/tripPlan";
-import { addDaysToIsoDate, parseIsoDate } from "@/lib/utils";
+import { addDaysToIsoDate } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
 
-const spanOf = (date: string, days: number) =>
+/** Every day a trip takes, the first one included. */
+export const spanOf = (date: string, days: number) =>
   Array.from({ length: days }, (_, i) => addDaysToIsoDate(date, i) ?? date);
 
-/** The first day an excursion runs, from a date on and around the free days. */
+/** How far ahead the planner looks for a departure. */
+const LOOKAHEAD_DAYS = 365;
+
+/**
+ * The first day an excursion runs, from a date on and around the free days.
+ * Booking notice counts from now, so `from` itself is a candidate too.
+ */
 export function nextOpenDate(
   tour: Tour,
   city: DepartureHubSlug,
   from: string,
   keepFree: readonly string[],
+  now: Date = new Date(),
 ): string {
-  const dates = getNextAvailableDates(
-    tour,
-    city,
-    8,
-    parseIsoDate(from) ?? new Date(),
-  );
-  return (
-    dates.find(
-      (date) =>
-        !spanOf(date, tour.durationDays).some((day) => keepFree.includes(day)),
-    ) ?? from
-  );
+  for (const date of spanOf(from, LOOKAHEAD_DAYS)) {
+    if (spanOf(date, tour.durationDays).some((day) => keepFree.includes(day))) {
+      continue;
+    }
+    if (isDateAvailableForTour(tour, date, city, now).available) return date;
+  }
+  return from;
 }
 
 /**

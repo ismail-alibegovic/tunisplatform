@@ -86,7 +86,8 @@ export function detectDayOverloads(params: {
     });
 
     const isOverloaded =
-      plannedHours > 10.5 ||
+      // One long trip is simply a long day: there is nothing to move elsewhere.
+      (plannedHours > 10.5 && stopCount > 1) ||
       stopCount >= 4 ||
       (hasFullDayExcursion && dayAttractions.length >= 2) ||
       dayExcursions.length >= 2 && plannedHours > 8.5;

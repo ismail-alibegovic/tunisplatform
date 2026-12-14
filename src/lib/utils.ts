@@ -21,7 +21,7 @@ export function formatDuration(hours: number, days = 1): string {
     return `${days} days · ${nights} night${nights > 1 ? "s" : ""}`;
   }
   if (hours >= 8) {
-    return `Full day · ~${hours}h`;
+    return `Full day · ~${Math.round(hours * 2) / 2}h`;
   }
   if (Number.isInteger(hours)) {
     return `${hours}h`;

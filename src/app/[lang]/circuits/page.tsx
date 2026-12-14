@@ -56,7 +56,8 @@ export default async function CircuitsPage({ params }: { params: Params }) {
           alt=""
           fill
           priority
-          sizes="100vw"
+          // A finely detailed photo under a dark veil: phones do well with less.
+          sizes="(max-width: 640px) 60vw, 100vw"
           className="-z-20 object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.45)_0%,rgba(4,42,48,0.12)_38%,rgba(4,42,48,0.86)_92%)]" />

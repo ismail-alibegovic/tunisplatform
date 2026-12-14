@@ -26,6 +26,7 @@ import {
   localizeAvailabilityResult,
   pluralizePl,
 } from "@/lib/i18n/index";
+import { formatDurationLocalized } from "@/lib/i18n/formatting";
 import { enMessages } from "@/lib/i18n/messages.en";
 import { plMessages } from "@/lib/i18n/messages.pl";
 import {
@@ -378,5 +379,12 @@ describe("URL locale helpers & localized data loading", () => {
     // PL starting price label keeps EUR and Polish prefix
     const startPl = getStartingPriceForTour(toursPl[0], "monastir", "pl");
     expect(startPl.priceScopeLabel).toContain("Z:");
+  });
+
+  it("never shows a raw decimal for a long day", () => {
+    expect(formatDurationLocalized(8.8333, 1, "pl")).toBe("Cały dzień · ~9 godz.");
+    expect(formatDurationLocalized(8.8333, 1, "en")).toBe("Full day · ~9h");
+    expect(formatDurationLocalized(9.5, 1, "pl")).toBe("Cały dzień · ~9,5 godz.");
+    expect(formatDurationLocalized(7.8333, 1, "en")).toBe("7h 50m");
   });
 });
