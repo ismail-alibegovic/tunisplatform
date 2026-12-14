@@ -36,7 +36,7 @@ export interface TransferEnquiryFormProps {
 const CUSTOM_PICKUP_VALUE = "__custom__";
 
 const FIELD_CLASS =
-  "mt-1.5 w-full min-w-0 max-w-full min-h-[44px] rounded-xl border bg-ivory px-3.5 py-2.5 text-base sm:text-sm font-medium text-ink transition-colors focus:border-petrol";
+  "field mt-1.5 min-w-0 max-w-full";
 
 function getDefaultTransferDate(): string {
   return addDaysToIsoDate(toIsoDateString(new Date()), 5) ?? "2026-06-15";
@@ -291,7 +291,7 @@ export function TransferEnquiryForm({
             )}
           </dl>
 
-          <p className="rounded-xl border border-petrol/25 bg-ivory p-3.5 text-xs text-ink/85 leading-relaxed">
+          <p className="rounded-2xl bg-aqua/45 p-4 text-sm text-ink/85 leading-relaxed">
             <strong>{tf.successTitle}:</strong> {tf.successBody}
           </p>
 
@@ -681,7 +681,7 @@ export function TransferEnquiryForm({
             </div>
 
             {/* Flight Number + Contact Details */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-t border-sand pt-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-t border-ink/10 pt-4">
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-flight"
@@ -808,7 +808,7 @@ export function TransferEnquiryForm({
               />
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-sand pt-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-ink/10 pt-4">
               <p className="text-xs text-slate max-w-md leading-relaxed">
                 <strong className="text-ink">
                   {messages.terminology.priceOnRequest}.
@@ -834,7 +834,7 @@ export function TransferEnquiryForm({
 
       {/* Previously saved local transfer enquiries */}
       {savedTransfers.length > 0 && (
-        <div className="rounded-xl border border-sand bg-linen/60 p-4 sm:p-5 space-y-3">
+        <div className="rounded-[1.25rem] bg-linen p-4 sm:p-5 space-y-3">
           <div className="flex items-center gap-2">
             <FileCheck2 className="h-4 w-4 shrink-0 text-petrol" />
             <h3 className="font-display text-lg text-ink">
@@ -847,7 +847,7 @@ export function TransferEnquiryForm({
             {savedTransfers.slice(0, 4).map((req) => (
               <li
                 key={req.id ?? req.reference}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sand bg-ivory px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2"
               >
                 <div className="min-w-0">
                   <span className="tabular-nums font-semibold text-ink">

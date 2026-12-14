@@ -59,7 +59,7 @@ export default async function CollectionsPage({ params }: { params: Params }) {
         </h2>
         <p className="mt-3 max-w-xs text-lg text-slate">{body}</p>
       </div>
-      <ul className="border-t-2 border-ink">
+      <ul className="border-t border-ink/15">
         {items.map((collection) => {
           const tours = toursOf(collection);
           const covers = [
@@ -72,7 +72,7 @@ export default async function CollectionsPage({ params }: { params: Params }) {
             ),
           ].slice(0, 3);
           return (
-            <li key={collection.id} className="border-b border-sand">
+            <li key={collection.id} className="border-b border-ink/10">
               <LocaleLink
                 href={`/collections/${collection.slug}`}
                 data-testid={`collection-card-${collection.slug}`}
@@ -160,10 +160,10 @@ export default async function CollectionsPage({ params }: { params: Params }) {
               <span className="absolute inset-0 -z-10 bg-gradient-to-t from-petrol-deep/90 via-petrol-deep/25 to-transparent" />
               <h2
                 className={cn(
-                  "leading-[0.98] tracking-[-0.05em]",
+                  "tracking-[-0.05em]",
                   i === 0
-                    ? "text-[clamp(2.4rem,5vw,5rem)]"
-                    : "text-[clamp(2.1rem,3.4vw,3.4rem)]",
+                    ? "text-[clamp(2.4rem,5vw,5rem)] leading-[0.96]"
+                    : "text-[clamp(2.1rem,3.4vw,3.4rem)] leading-[0.98]",
                 )}
               >
                 {collection.title}
@@ -185,7 +185,7 @@ export default async function CollectionsPage({ params }: { params: Params }) {
         copy.setsBody,
         rest.filter((c) => c.collectionKind === "package"),
       )}
-      <div className="bg-sand/55">
+      <div className="bg-linen">
         {list(
           copy.ideas,
           copy.ideasBody,

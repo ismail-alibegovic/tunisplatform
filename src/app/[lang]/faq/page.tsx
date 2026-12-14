@@ -216,9 +216,7 @@ export default async function FaqPage({
       </header>
 
       <section className="page-shell pb-16 sm:pb-24">
-        <div className="max-w-4xl">
-          <FaqPageClient groups={groups} />
-        </div>
+        <FaqPageClient groups={groups} />
       </section>
 
       <section className="page-shell pb-20 sm:pb-28">

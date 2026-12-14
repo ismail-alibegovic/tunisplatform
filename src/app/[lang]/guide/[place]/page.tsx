@@ -93,14 +93,14 @@ export default async function PlacePage({ params }: { params: Params }) {
             <p className="mt-5 max-w-xl text-lg leading-relaxed">
               {place[lang].description}
             </p>
-            <h2 className="mt-7 border-t-2 border-ink pt-3 text-xl">
+            <h2 className="mt-7 border-t border-ink/15 pt-3 text-xl">
               {copy.know}
             </h2>
             <ul className="mt-2" data-testid="place-facts">
               {facts.map((fact) => (
                 <li
                   key={fact}
-                  className="flex gap-3 border-b border-sand py-2.5 font-medium"
+                  className="flex gap-3 border-b border-ink/10 py-2.5 font-medium"
                 >
                   <Check
                     className="mt-1 h-4 w-4 shrink-0 text-olive"

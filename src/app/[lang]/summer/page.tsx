@@ -7,6 +7,7 @@ import { ExcursionFinder } from "@/components/tours/ExcursionFinder";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip } from "@/components/ui/MonthStrip";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale } from "@/config/locales";
 import { getPlacesCopy } from "@/lib/i18n/places";
@@ -57,7 +58,7 @@ export default async function SummerPage({ params }: { params: Params }) {
 
   return (
     <>
-      <header className="overflow-hidden bg-sand/55 pb-14 pt-10 sm:pb-20 sm:pt-16">
+      <header className="overflow-hidden bg-linen pb-14 pt-10 sm:pb-20 sm:pt-16">
         <div className="page-shell grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1.7fr_1fr]">
           <div>
             <p className="text-xl font-bold tracking-[-0.03em] text-accent">
@@ -86,6 +87,7 @@ export default async function SummerPage({ params }: { params: Params }) {
               ...(photos[tour.slug] && { image: photos[tour.slug] }),
             }))}
           />
+          <DemoNote locale={lang} className="mt-6" />
         </div>
       </header>
 
@@ -111,7 +113,7 @@ export default async function SummerPage({ params }: { params: Params }) {
             <h2 className="type-display-section">
               <SplitTitle parts={copy.heatTitle} />
             </h2>
-            <dl className="mt-9 border-t-2 border-ink">
+            <dl className="mt-9 border-t border-ink/15">
               {copy.heat.map(([title, body]) => (
                 <div
                   key={title}

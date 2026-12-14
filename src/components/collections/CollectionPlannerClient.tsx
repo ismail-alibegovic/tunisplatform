@@ -134,7 +134,7 @@ export function CollectionPlannerClient({
   return (
     <div className="mt-10 grid gap-x-14 gap-y-10 lg:grid-cols-[1.9fr_1fr] lg:items-start">
       <div>
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t-2 border-ink pt-5">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-ink/15 pt-5">
           <label className="w-full text-sm text-slate sm:w-72">
             {copy.from}
             <select
@@ -182,7 +182,7 @@ export function CollectionPlannerClient({
             return (
               <li
                 key={tour.id}
-                className="grid grid-cols-[6.5rem_1fr] gap-x-5 border-b border-sand py-6 sm:grid-cols-[11rem_1fr_auto] sm:gap-x-7"
+                className="grid grid-cols-[6.5rem_1fr] gap-x-5 border-b border-ink/10 py-6 sm:grid-cols-[11rem_1fr_auto] sm:gap-x-7"
               >
                 <div
                   className={cn(

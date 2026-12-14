@@ -1246,7 +1246,7 @@ export function StickyBookingModule({
       </div>
 
       {/* Price */}
-      <div className="border-t-2 border-ink pt-5">
+      <div className="border-t border-ink/15 pt-5">
         <dl className="space-y-1.5">
           {effectiveIsOnRequest ||
           priceResult.adultUnitPrice === null ||

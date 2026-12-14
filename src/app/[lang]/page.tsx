@@ -389,7 +389,7 @@ export default async function HomePage({
                       {formatPriceEur(tier.price, locale)}
                     </p>
                     <p className="mt-2 text-sm text-slate">{copy.vip.per}</p>
-                    <dl className="mt-5 space-y-1.5 border-t border-sand pt-3 text-[15px]">
+                    <dl className="mt-5 space-y-1.5 border-t border-ink/10 pt-3 text-[15px]">
                       {[
                         [copy.vip.for2, 2],
                         [copy.vip.for4, 4],

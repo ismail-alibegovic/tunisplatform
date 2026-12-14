@@ -308,7 +308,7 @@ export function ManageBookingClient({
   return (
     <div className="bg-ivory">
       {/* Editorial adaymore Header */}
-      <header className="border-b border-sand bg-ivory">
+      <header className="bg-ivory">
         <div className="page-shell pb-10 pt-8 sm:pb-12 sm:pt-14">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl space-y-3">
@@ -336,20 +336,20 @@ export function ManageBookingClient({
         </div>
       </header>
 
-      <div className="page-shell py-8 sm:py-10 space-y-8">
+      <div className="page-shell pb-16 sm:pb-24 space-y-8">
         {/* Lookup Form + Quick-load Demo Pills */}
         <section
           aria-labelledby="lookup-heading"
-          className="rounded-xl border border-sand bg-linen/50 p-5 sm:p-6 space-y-5"
+          className="rounded-[1.75rem] bg-linen p-5 sm:p-8 space-y-5"
         >
           <div className="space-y-1">
             <h2
               id="lookup-heading"
-              className="font-display text-xl text-ink"
+              className="text-2xl leading-tight text-ink"
             >
               {m.lookupTitle}
             </h2>
-            <p className="text-xs text-slate">{m.lookupSubtitle}</p>
+            <p className="text-sm text-slate">{m.lookupSubtitle}</p>
           </div>
 
           <form onSubmit={handleLookupSubmit} noValidate className="space-y-4">
@@ -361,7 +361,7 @@ export function ManageBookingClient({
               >
                 <label
                   htmlFor="lookup-reference"
-                  className="block tabular-nums text-[13px] text-slate mb-1.5"
+                  className="block text-[13px] font-medium text-slate mb-1.5"
                 >
                   {m.referenceLabel}
                 </label>
@@ -380,7 +380,7 @@ export function ManageBookingClient({
                   value={referenceInput}
                   onChange={(e) => setReferenceInput(e.target.value)}
                   placeholder={m.referencePlaceholder}
-                  className="w-full min-h-[44px] rounded-xl border border-sand bg-ivory px-3.5 py-2.5 tabular-nums text-base sm:text-sm text-ink placeholder:text-slate/60"
+                  className="field tabular-nums"
                 />
               </div>
 
@@ -388,7 +388,7 @@ export function ManageBookingClient({
                 <div className="sm:col-span-4">
                   <label
                     htmlFor="lookup-verification"
-                    className="block tabular-nums text-[13px] text-slate mb-1.5"
+                    className="block text-[13px] font-medium text-slate mb-1.5"
                   >
                     {m.emailOrLastNameLabel}
                   </label>
@@ -406,7 +406,7 @@ export function ManageBookingClient({
                     value={verificationQuery}
                     onChange={(e) => setVerificationQuery(e.target.value)}
                     placeholder={m.emailOrLastNamePlaceholder}
-                    className="w-full min-h-[44px] rounded-xl border border-sand bg-ivory px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-slate/60"
+                    className="field"
                   />
                 </div>
               )}
@@ -425,7 +425,7 @@ export function ManageBookingClient({
               </div>
             </div>
 
-            <label className="inline-flex min-h-[44px] items-center gap-2.5 text-xs sm:text-sm text-slate cursor-pointer">
+            <label className="inline-flex min-h-[44px] items-center gap-2.5 text-sm text-slate cursor-pointer">
               <input
                 type="checkbox"
                 data-testid="lookup-verify-toggle"
@@ -446,7 +446,7 @@ export function ManageBookingClient({
               id="lookup-error-msg"
               role="alert"
               data-testid="lookup-error"
-              className="flex items-center gap-2 rounded-xl border border-terracotta/50 bg-terracotta/10 px-3.5 py-2.5 text-xs font-medium text-accent"
+              className="flex items-center gap-2 rounded-2xl bg-terracotta/15 px-3.5 py-2.5 text-sm font-medium text-accent"
             >
               <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               {lookupError}
@@ -454,7 +454,7 @@ export function ManageBookingClient({
           )}
 
           {/* Quick-load Demo Booking Pills */}
-          <div className="border-t border-sand pt-4 space-y-2.5">
+          <div className="border-t border-ink/10 pt-4 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="tabular-nums text-[13px] text-slate">
                 {m.demoSeedBadge}
@@ -462,7 +462,7 @@ export function ManageBookingClient({
               <button
                 type="button"
                 onClick={handleResetDemoBookings}
-                className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 text-xs font-medium text-petrol hover:text-accent cursor-pointer"
+                className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 text-sm font-medium text-petrol hover:text-accent cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 {m.resetDemoBtn}
@@ -484,10 +484,10 @@ export function ManageBookingClient({
                     data-testid={`demo-pill-${seed.reference}`}
                     onClick={() => selectBooking(seed.reference)}
                     className={cn(
-                      "flex min-h-[48px] sm:min-h-[40px] w-full sm:w-auto flex-wrap items-center justify-between sm:justify-start gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors cursor-pointer",
+                      "flex min-h-[48px] sm:min-h-[40px] w-full sm:w-auto flex-wrap items-center justify-between sm:justify-start gap-2 rounded-2xl border px-4 py-2.5 text-left text-sm transition-colors cursor-pointer",
                       selected
                         ? "border-petrol bg-ivory font-semibold text-ink ring-1 ring-petrol/20"
-                        : "border-sand bg-ivory/80 text-ink hover:border-petrol/50",
+                        : "border-ink/15 bg-paper text-ink hover:border-petrol/50",
                     )}
                   >
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
@@ -517,15 +517,15 @@ export function ManageBookingClient({
           {/* Left: Active Booking Details */}
           <div className="lg:col-span-8 space-y-5 min-w-0">
             {!isHydrated ? (
-              <div className="h-80 rounded-xl border border-sand bg-linen/50 animate-pulse" />
+              <div className="h-80 rounded-[1.25rem] bg-linen animate-pulse" />
             ) : activeBooking && activeResolved ? (
               <section
                 data-testid="manage-booking-detail"
                 aria-label={`${activeBooking.reference}`}
-                className="rounded-xl border border-sand bg-ivory p-5 sm:p-7 space-y-6"
+                className="rounded-[1.75rem] bg-paper p-5 sm:p-8 space-y-6"
               >
                 {/* Top Summary Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-sand pb-5">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-ink/10 pb-5">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="tabular-nums text-sm font-semibold text-accent">
@@ -538,7 +538,7 @@ export function ManageBookingClient({
                         {activeResolved.paymentStatusMeta.label}
                       </Badge>
                     </div>
-                    <h2 className="font-display text-xl sm:text-2xl text-ink">
+                    <h2 className="text-2xl leading-tight text-ink sm:text-3xl">
                       {activeResolved.displayTourTitle}
                     </h2>
                     <p className="text-sm text-slate">
@@ -566,7 +566,7 @@ export function ManageBookingClient({
                   <div
                     role="status"
                     className={cn(
-                      "rounded-xl border p-3.5 text-xs flex items-start gap-2",
+                      "rounded-2xl border p-3.5 text-sm flex items-start gap-2",
                       actionMessage.type === "success"
                         ? "border-olive/40 bg-olive/10 text-ink"
                         : "border-terracotta/50 bg-terracotta/10 text-accent",
@@ -589,7 +589,7 @@ export function ManageBookingClient({
 
                 {/* Details Grid */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-sand bg-linen/45 p-4 space-y-2.5 text-xs">
+                  <div className="rounded-[1.25rem] bg-linen p-4 space-y-2.5 text-sm">
                     <p className="tabular-nums text-[13px] text-petrol">
                       {v.schedulePickupTitle}
                     </p>
@@ -646,7 +646,7 @@ export function ManageBookingClient({
                           </dd>
                         </div>
                       )}
-                      <div className="flex justify-between gap-2 border-t border-sand/70 pt-1.5">
+                      <div className="flex justify-between gap-2 border-t border-ink/10 pt-1.5">
                         <dt className="text-slate">{v.hotelAddress}</dt>
                         <dd className="font-medium text-ink text-right">
                           {activeBooking.hotelName ?? activeBooking.pickupHotel}
@@ -655,7 +655,7 @@ export function ManageBookingClient({
                       {activeResolved.guidingLanguageLabel && (
                         <div
                           data-testid="manage-guiding-language"
-                          className="flex justify-between gap-2 border-t border-sand/70 pt-1.5"
+                          className="flex justify-between gap-2 border-t border-ink/10 pt-1.5"
                         >
                           <dt className="text-slate">
                             {mCopy.guidingLanguageLabel}
@@ -668,7 +668,7 @@ export function ManageBookingClient({
                     </dl>
                   </div>
 
-                  <div className="rounded-xl border border-sand bg-linen/45 p-4 space-y-2.5 text-xs">
+                  <div className="rounded-[1.25rem] bg-linen p-4 space-y-2.5 text-sm">
                     <p className="tabular-nums text-[13px] text-petrol">
                       {v.leadTravellerTitle}
                     </p>
@@ -703,7 +703,7 @@ export function ManageBookingClient({
                         activeResolved.adultSubtotal !== null && (
                           <div
                             data-testid="manage-adults-subtotal"
-                            className="flex justify-between gap-2 border-t border-sand/70 pt-1.5"
+                            className="flex justify-between gap-2 border-t border-ink/10 pt-1.5"
                           >
                             <dt className="text-slate">
                               {mCopy.adultsSubtotal} ({activeBooking.adults} ×{" "}
@@ -759,7 +759,7 @@ export function ManageBookingClient({
                             </dd>
                           </div>
                         )}
-                      <div className="flex justify-between gap-2 border-t border-sand/70 pt-1.5">
+                      <div className="flex justify-between gap-2 border-t border-ink/10 pt-1.5">
                         <dt className="text-slate">{v.totalValue}</dt>
                         <dd className="tabular-nums font-semibold text-ink text-right">
                           {activeBooking.pricingSummary.isOnRequest
@@ -797,7 +797,7 @@ export function ManageBookingClient({
                 </div>
 
                 {/* Simulated Status Actions */}
-                <div className="rounded-xl border border-sand bg-linen/45 p-4 sm:p-5 space-y-4">
+                <div className="rounded-[1.25rem] bg-linen p-4 sm:p-5 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="tabular-nums text-[13px] text-ink">
                       {isPl
@@ -807,7 +807,7 @@ export function ManageBookingClient({
                     {activeTour && (
                       <LocaleLink
                         href={`/tours/${activeTour.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-petrol hover:text-accent"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-petrol hover:text-accent"
                       >
                         {v.viewItinerary}
                         <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
@@ -819,11 +819,11 @@ export function ManageBookingClient({
                     {/* Reschedule Date */}
                     <form
                       onSubmit={handleRescheduleSubmit}
-                      className="rounded-xl border border-sand bg-ivory p-3.5 space-y-2.5"
+                      className="rounded-2xl bg-paper p-3.5 space-y-2.5"
                     >
                       <label
                         htmlFor="reschedule-date-input"
-                        className="block text-xs font-semibold text-ink"
+                        className="block text-sm font-semibold text-ink"
                       >
                         {m.rescheduleTitle} — {m.rescheduleDateLabel}
                       </label>
@@ -833,7 +833,7 @@ export function ManageBookingClient({
                           type="date"
                           value={rescheduleDate}
                           onChange={(e) => setRescheduleDate(e.target.value)}
-                          className="flex-1 min-w-0 max-w-full min-h-[44px] rounded-xl border border-sand bg-linen/40 px-2.5 py-2 tabular-nums text-base sm:text-xs text-ink"
+                          className="field sm:flex-1 min-w-0 max-w-full tabular-nums"
                         />
                         <Button
                           type="submit"
@@ -856,9 +856,9 @@ export function ManageBookingClient({
                               key={d}
                               type="button"
                               onClick={() => setRescheduleDate(d)}
-                              className="inline-flex min-h-[44px] sm:min-h-[30px] items-center rounded-lg border border-sand bg-linen px-3 py-1.5 sm:px-2 sm:py-0.5 tabular-nums text-xs sm:text-[13px] text-ink hover:border-terracotta cursor-pointer"
+                              className="inline-flex min-h-[44px] sm:min-h-[30px] items-center rounded-full border border-ink/20 bg-paper px-3 py-1.5 sm:px-2 sm:py-0.5 tabular-nums text-sm sm:text-[13px] text-ink hover:border-terracotta cursor-pointer"
                             >
-                              {d}
+                              {formatDateLocalized(d, locale)}
                             </button>
                           ))}
                         </div>
@@ -866,19 +866,19 @@ export function ManageBookingClient({
                     </form>
 
                     {/* Demo Cancellation */}
-                    <div className="rounded-xl border border-sand bg-ivory p-3.5 flex flex-col justify-between gap-2.5">
+                    <div className="rounded-2xl bg-paper p-3.5 flex flex-col justify-between gap-2.5">
                       <div>
-                        <p className="text-xs font-semibold text-ink">
+                        <p className="text-sm font-semibold text-ink">
                           {m.cancelBookingBtn}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate">
+                        <p className="mt-0.5 text-sm text-slate">
                           {isPl
                             ? "Symuluje anulację tej rezerwacji lokalnie w Twojej przeglądarce."
                             : "Simulates cancelling this reservation locally in your browser."}
                         </p>
                       </div>
                       {activeBooking.status === "cancelled" ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
+                        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent">
                           <XCircle
                             className="h-4 w-4 shrink-0"
                             strokeWidth={1.75}
@@ -922,7 +922,7 @@ export function ManageBookingClient({
                   </div>
                 </div>
 
-                <div className="space-y-1.5 border-t border-sand pt-4 text-xs text-slate">
+                <div className="space-y-1.5 border-t border-ink/10 pt-4 text-sm text-slate">
                   <p className="flex items-start gap-2">
                     <ShieldCheck
                       className="h-4 w-4 text-olive shrink-0 mt-0.5"
@@ -961,19 +961,19 @@ export function ManageBookingClient({
 
           {/* Right: Session Bookings List */}
           <aside className="lg:col-span-4 space-y-5">
-            <div className="rounded-xl border border-sand bg-linen/55 overflow-hidden">
+            <div className="rounded-[1.25rem] bg-linen overflow-hidden">
               <div className="bg-petrol px-5 py-4 text-ivory">
                 <p className="tabular-nums text-[13px] text-aqua">
                   {isPl ? "Twoja sesja przeglądarki" : "Your Browser Session"}
                 </p>
-                <h2 className="mt-1 font-display text-lg text-ivory">
+                <h2 className="mt-1 text-xl text-ivory">
                   {m.bookingsListTitle} ({sessionBookings.length})
                 </h2>
               </div>
 
               <div className="p-5">
                 {sessionBookings.length === 0 ? (
-                  <div className="space-y-3 text-xs text-slate">
+                  <div className="space-y-3 text-sm text-slate">
                     <p className="leading-relaxed">
                       {isPl
                         ? "W tej sesji przeglądarki nie utworzono jeszcze żadnych nowych rezerwacji. Dokończ symulowaną rezerwację w formularzu, aby pojawiła się na liście."
@@ -1009,21 +1009,21 @@ export function ManageBookingClient({
                             type="button"
                             onClick={() => selectBooking(booking.reference)}
                             className={cn(
-                              "w-full rounded-xl border p-3 text-left transition-colors cursor-pointer",
+                              "w-full rounded-2xl border p-3 text-left transition-colors cursor-pointer",
                               selected
                                 ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                                : "border-sand bg-ivory/80 hover:border-petrol/50",
+                                : "border-ink/15 bg-paper hover:border-petrol/50",
                             )}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="tabular-nums text-xs font-semibold text-accent">
+                              <span className="tabular-nums text-sm font-semibold text-accent">
                                 {booking.reference}
                               </span>
                               <Badge tone={itemResolved.statusMeta.tone}>
                                 {itemResolved.statusMeta.label}
                               </Badge>
                             </div>
-                            <p className="mt-1 text-xs font-medium text-ink line-clamp-1">
+                            <p className="mt-1 text-sm font-medium text-ink line-clamp-1">
                               {itemResolved.displayTourTitle}
                             </p>
                             <p className="mt-0.5 text-[13px] text-slate">

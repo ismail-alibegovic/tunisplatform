@@ -458,7 +458,7 @@ export function TunisiaMasterMap({
                   {listed.length === 0 ? (
                     <p className="px-5 pb-6 text-slate">{place ? extra.noTrips : copy.none}</p>
                   ) : (
-                    <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-sand">
+                    <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-ink/10">
                       {listed.map((item) => {
                         const price = getStartingPriceForTour(
                           item,
@@ -466,7 +466,7 @@ export function TunisiaMasterMap({
                           locale,
                         );
                         return (
-                          <li key={item.slug} className="border-b border-sand">
+                          <li key={item.slug} className="border-b border-ink/10">
                             <button
                               type="button"
                               data-testid={`map-trip-${item.slug}`}
@@ -495,7 +495,7 @@ export function TunisiaMasterMap({
                   )}
                   <LocaleLink
                     href={`/destinations/${city}`}
-                    className="flex min-h-14 items-center justify-between gap-3 border-t border-sand px-5 font-bold hover:text-accent"
+                    className="flex min-h-14 items-center justify-between gap-3 border-t border-ink/10 px-5 font-bold hover:text-accent"
                   >
                     {fill(copy.explore, { city: cityName })}
                     <ArrowRight className="h-5 w-5 shrink-0" />
@@ -683,7 +683,7 @@ function TripDetail({
           </div>
         ))}
       </div>
-      <div className="border-t border-sand p-5">
+      <div className="border-t border-ink/10 p-5">
         <p className="mb-2 text-sm font-medium text-slate">{demo.terms}</p>
         <dl className="flex items-baseline gap-6">
           {price === null ? (

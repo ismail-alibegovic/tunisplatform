@@ -90,7 +90,7 @@ export default async function CollectionPage({ params }: { params: Params }) {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate">
               {collection.description}
             </p>
-            <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-3 border-t-2 border-ink pt-4">
+            <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-3 border-t border-ink/15 pt-4">
               <div>
                 <dt className="text-sm text-slate">{copy.forWhom}</dt>
                 <dd className="font-bold">{collection.idealFor}</dd>
@@ -168,12 +168,12 @@ export default async function CollectionPage({ params }: { params: Params }) {
         )}
       </section>
 
-      <section className="bg-sand/55 py-16 sm:py-24">
+      <section className="bg-linen py-16 sm:py-24">
         <div className="page-shell grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.moreTitle} />
           </h2>
-          <ul className="border-t-2 border-ink">
+          <ul className="border-t border-ink/15">
             {others.map((other) => (
               <li key={other.id} className="border-b border-ink/15">
                 <LocaleLink

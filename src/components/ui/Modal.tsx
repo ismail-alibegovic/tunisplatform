@@ -90,7 +90,7 @@ export function Modal({
         data-testid={dataTestId}
         tabIndex={-1}
         className={cn(
-          "relative z-10 flex w-full max-h-[92dvh] sm:max-h-[90dvh] flex-col rounded-t-3xl sm:rounded-xl border border-sand bg-ivory text-ink focus:outline-none",
+          "relative z-10 flex w-full max-h-[92dvh] sm:max-h-[90dvh] flex-col rounded-t-3xl sm:rounded-2xl bg-paper text-ink focus:outline-none",
           SIZE_CLASSES[size],
           className,
         )}
@@ -102,11 +102,11 @@ export function Modal({
           <span className="h-1 w-10 rounded-full bg-sand" />
         </div>
 
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-sand px-5 py-4 sm:px-7 sm:py-5">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-ink/10 px-5 py-4 sm:px-7 sm:py-5">
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="font-display text-lg sm:text-xl text-ink"
+              className="text-xl leading-tight text-ink sm:text-2xl"
             >
               {title}
             </h2>
@@ -123,7 +123,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-sand bg-linen/70 text-ink transition-colors hover:bg-linen cursor-pointer"
+            className="-mr-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linen text-ink transition-colors hover:bg-sand cursor-pointer"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
@@ -140,7 +140,7 @@ export function Modal({
         </div>
 
         {footer && (
-          <div className="shrink-0 border-t border-sand bg-ivory px-5 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-4">
+          <div className="shrink-0 border-t border-ink/10 bg-ivory px-5 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-4">
             {footer}
           </div>
         )}

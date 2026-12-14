@@ -125,8 +125,8 @@ export function BookingVoucher({
   if (!isHydrated) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="h-24 rounded-xl border border-sand bg-linen/60 animate-pulse" />
-        <div className="mt-6 h-96 rounded-xl border border-sand bg-linen/50 animate-pulse" />
+        <div className="h-24 rounded-[1.25rem] bg-linen animate-pulse" />
+        <div className="mt-6 h-96 rounded-[1.25rem] bg-linen animate-pulse" />
       </div>
     );
   }
@@ -174,7 +174,7 @@ export function BookingVoucher({
   return (
     <div className="bg-ivory">
       {/* 7-Step Completed Strip (hidden in print) */}
-      <div className="no-print border-b border-sand bg-linen/55">
+      <div className="no-print border-b border-ink/10 bg-linen">
         <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 lg:px-8">
           <CheckoutStepper currentStep={7} maxReachableStep={1} />
         </div>
@@ -186,8 +186,8 @@ export function BookingVoucher({
           data-testid="booking-confirmation-banner"
           className={
             isCancelled
-              ? "no-print rounded-xl border border-terracotta/50 bg-terracotta/10 p-5 sm:p-6"
-              : "no-print rounded-xl border border-petrol/30 bg-linen/70 p-5 sm:p-6"
+              ? "no-print rounded-2xl bg-terracotta/15 p-5 sm:p-6"
+              : "no-print rounded-[1.5rem] bg-linen p-5 sm:p-6"
           }
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -213,7 +213,7 @@ export function BookingVoucher({
                         ? v.bannerCancelled
                         : v.bannerConfirmed}
                 </p>
-                <h1 className="mt-1 font-display text-xl sm:text-2xl text-ink">
+                <h1 className="mt-1 text-2xl leading-tight text-ink sm:text-3xl">
                   {v.referenceLabel}:{" "}
                   <span
                     data-testid="booking-reference-code"
@@ -222,7 +222,7 @@ export function BookingVoucher({
                     {booking.reference}
                   </span>
                 </h1>
-                <p className="mt-1.5 text-xs sm:text-sm text-ink/85 leading-relaxed">
+                <p className="mt-1.5 text-sm text-ink/85 leading-relaxed">
                   {booking.status === "on-request"
                     ? v.descOnRequest
                     : isCancelled
@@ -260,7 +260,7 @@ export function BookingVoucher({
         {/* Printable adaymore Demo Voucher */}
         <article
           aria-label={`${v.htmlTitlePrefix} ${booking.reference}`}
-          className="print-voucher overflow-hidden rounded-xl border border-sand bg-ivory"
+          className="print-voucher overflow-hidden rounded-2xl bg-paper"
         >
           {/* Deep Petrol Editorial Voucher Banner */}
           <div className="bg-petrol px-5 py-6 sm:px-8 sm:py-7 text-ivory">
@@ -274,7 +274,7 @@ export function BookingVoucher({
                 <p className="font-display italic text-sm text-aqua">
                   {brand.tagline}
                 </p>
-                <p className="text-xs text-ivory/75">
+                <p className="text-sm text-ivory/75">
                   {brandConfig.legalName}
                   {brandConfig.hasConfiguredContact ? (
                     <>
@@ -325,7 +325,7 @@ export function BookingVoucher({
             {/* Demo Watermark Banner */}
             <div
               data-testid="voucher-demo-watermark"
-              className="rounded-xl border border-petrol/25 bg-linen px-4 py-2.5 text-xs text-petrol flex flex-wrap items-center justify-between gap-2"
+              className="rounded-2xl bg-linen px-4 py-2.5 text-sm text-petrol flex flex-wrap items-center justify-between gap-2"
             >
               <span className="tabular-nums font-semibold">
                 {v.demoBannerTitle}
@@ -334,9 +334,9 @@ export function BookingVoucher({
             </div>
 
             {/* Excursion Headline & Thumbnail */}
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-xl border border-sand bg-linen/45 p-4 sm:p-5">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center rounded-[1.25rem] bg-linen p-4 sm:p-5">
               {coverImage && (
-                <div className="relative aspect-[16/10] sm:col-span-4 overflow-hidden rounded-xl border border-sand bg-linen no-print">
+                <div className="relative aspect-[16/10] sm:col-span-4 overflow-hidden rounded-[1.25rem] bg-linen no-print">
                   <Image
                     src={coverImage.src}
                     alt={coverImage.alt}
@@ -376,7 +376,7 @@ export function BookingVoucher({
                   <div className="no-print pt-1">
                     <LocaleLink
                       href={`/tours/${tour.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-petrol hover:text-accent"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-petrol hover:text-accent"
                     >
                       {v.viewItinerary}
                       <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
@@ -389,7 +389,7 @@ export function BookingVoucher({
             {/* Two-column Details: Schedule/Pickup & Customer */}
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {/* Departure & Pickup */}
-              <div className="rounded-xl border border-sand bg-linen/35 p-4 sm:p-5 space-y-3">
+              <div className="rounded-[1.25rem] bg-linen p-4 sm:p-5 space-y-3">
                 <h3 className="flex items-center gap-2 tabular-nums text-[13px] text-petrol">
                   <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
                   {v.schedulePickupTitle}
@@ -438,7 +438,7 @@ export function BookingVoucher({
                       </dd>
                     </div>
                   )}
-                  <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
+                  <div className="flex justify-between gap-3 border-t border-ink/10 pt-2">
                     <dt className="text-slate shrink-0">{v.hotelAddress}</dt>
                     <dd className="font-medium text-ink text-right min-w-0 break-words">
                       {booking.hotelName ?? booking.pickupHotel}
@@ -447,7 +447,7 @@ export function BookingVoucher({
                   {resolved.guidingLanguageLabel && (
                     <div
                       data-testid="voucher-guiding-language"
-                      className="flex justify-between gap-3 border-t border-sand/70 pt-2"
+                      className="flex justify-between gap-3 border-t border-ink/10 pt-2"
                     >
                       <dt className="text-slate shrink-0">
                         {vCopy.guidingLanguageLabel}
@@ -461,7 +461,7 @@ export function BookingVoucher({
               </div>
 
               {/* Customer & Travellers */}
-              <div className="rounded-xl border border-sand bg-linen/35 p-4 sm:p-5 space-y-3">
+              <div className="rounded-[1.25rem] bg-linen p-4 sm:p-5 space-y-3">
                 <h3 className="flex items-center gap-2 tabular-nums text-[13px] text-petrol">
                   <Users className="h-3.5 w-3.5" strokeWidth={1.75} />
                   {v.leadTravellerTitle}
@@ -494,14 +494,14 @@ export function BookingVoucher({
                       </dd>
                     </div>
                   )}
-                  <div className="flex justify-between gap-3 border-t border-sand/70 pt-2">
+                  <div className="flex justify-between gap-3 border-t border-ink/10 pt-2">
                     <dt className="text-slate">{v.participants}</dt>
                     <dd className="font-medium text-ink text-right">
                       {resolved.partySummary}
                     </dd>
                   </div>
                   {companionNames && (
-                    <div className="flex justify-between gap-3 text-xs">
+                    <div className="flex justify-between gap-3 text-sm">
                       <dt className="text-slate shrink-0">
                         {isPl ? "Uczestnicy" : "Travellers"}
                       </dt>
@@ -511,11 +511,11 @@ export function BookingVoucher({
                     </div>
                   )}
                   {booking.specialRequests && (
-                    <div className="border-t border-sand/70 pt-2">
-                      <dt className="text-xs text-slate">
+                    <div className="border-t border-ink/10 pt-2">
+                      <dt className="text-sm text-slate">
                         {v.specialRequests}
                       </dt>
-                      <dd className="mt-0.5 text-xs text-ink">
+                      <dd className="mt-0.5 text-sm text-ink">
                         {booking.specialRequests}
                       </dd>
                     </div>
@@ -525,7 +525,7 @@ export function BookingVoucher({
             </div>
 
             {/* Extras, Promo Discount & Payment Breakdown */}
-            <div className="rounded-xl border border-sand bg-linen/35 p-4 sm:p-5 space-y-4">
+            <div className="rounded-[1.25rem] bg-linen p-4 sm:p-5 space-y-4">
               <h3 className="tabular-nums text-[13px] text-petrol">
                 {v.paymentBreakdownTitle}
               </h3>
@@ -550,7 +550,7 @@ export function BookingVoucher({
                   resolved.adultSubtotal !== null && (
                     <div
                       data-testid="voucher-adults-subtotal"
-                      className="flex justify-between gap-3 text-xs text-slate"
+                      className="flex justify-between gap-3 text-sm text-slate"
                     >
                       <span>
                         {vCopy.adultsSubtotal} ({booking.adults} ×{" "}
@@ -568,7 +568,7 @@ export function BookingVoucher({
                   resolved.childSubtotal !== null && (
                     <div
                       data-testid="voucher-children-subtotal"
-                      className="flex justify-between gap-3 text-xs text-slate"
+                      className="flex justify-between gap-3 text-sm text-slate"
                     >
                       <span>
                         {vCopy.childrenSubtotal} ({resolved.chargeableChildren} ×{" "}
@@ -583,7 +583,7 @@ export function BookingVoucher({
                 {resolved.displayExtras.map((extra) => (
                   <div
                     key={extra.extraId}
-                    className="flex justify-between gap-3 text-xs"
+                    className="flex justify-between gap-3 text-sm"
                   >
                     <span className="text-slate">
                       {extra.title} ({extra.quantity} ×{" "}
@@ -598,7 +598,7 @@ export function BookingVoucher({
                 {!booking.pricingSummary.isOnRequest && discountAmount > 0 && (
                   <div
                     data-testid="voucher-discount-row"
-                    className="flex justify-between gap-3 text-xs font-semibold text-olive"
+                    className="flex justify-between gap-3 text-sm font-semibold text-olive"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Tag className="h-3.5 w-3.5 shrink-0" />
@@ -611,7 +611,7 @@ export function BookingVoucher({
                   </div>
                 )}
 
-                <div className="flex justify-between gap-3 border-t border-sand pt-2.5 font-semibold">
+                <div className="flex justify-between gap-3 border-t border-ink/10 pt-2.5 font-semibold">
                   <span className="text-ink">{v.totalValue}</span>
                   <span className="tabular-nums text-base text-ink">
                     {booking.pricingSummary.isOnRequest
@@ -620,7 +620,7 @@ export function BookingVoucher({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-sand/60 gap-3 rounded-xl border border-sand bg-ivory p-3.5 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-sand/60 gap-3 rounded-2xl bg-paper p-3.5 text-sm">
                   <div className="pt-0">
                     <span className="block text-slate">{v.paymentMode}</span>
                     <span className="font-semibold text-ink">
@@ -663,7 +663,7 @@ export function BookingVoucher({
             </div>
 
             {/* Policy & Disclaimer Footer */}
-            <div className="border-t border-sand pt-4 text-xs text-slate space-y-2">
+            <div className="border-t border-ink/10 pt-4 text-sm text-slate space-y-2">
               {tour?.cancellationPolicy && (
                 <p className="flex items-start gap-2">
                   <ShieldCheck
@@ -685,8 +685,8 @@ export function BookingVoucher({
         </article>
 
         {/* Bottom Action Links (hidden in print) */}
-        <div className="no-print flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 rounded-xl border border-sand bg-linen/50 p-4 sm:p-5">
-          <p className="text-xs sm:text-sm text-slate">{v.needChangesText}</p>
+        <div className="no-print flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 rounded-[1.25rem] bg-linen p-4 sm:p-5">
+          <p className="text-sm text-slate">{v.needChangesText}</p>
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
             <LocaleLink
               href={`/booking/manage?ref=${encodeURIComponent(booking.reference)}`}

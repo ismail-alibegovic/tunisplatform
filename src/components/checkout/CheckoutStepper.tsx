@@ -136,7 +136,7 @@ export function CheckoutStepper({
         className="md:hidden space-y-2.5"
       >
         <div className="flex items-baseline justify-between gap-3">
-          <span className="tabular-nums text-xs font-semibold text-accent">
+          <span className="tabular-nums text-sm font-semibold text-accent">
             {isPl
               ? `Krok ${currentStep} z ${steps.length}`
               : `Step ${currentStep} of ${steps.length}`}
@@ -196,7 +196,7 @@ export function CheckoutStepper({
               </div>
               <span
                 className={cn(
-                  "text-xs leading-snug",
+                  "text-sm leading-snug",
                   isCurrent
                     ? "font-semibold text-ink"
                     : isCompleted

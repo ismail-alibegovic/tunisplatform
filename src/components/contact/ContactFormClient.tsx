@@ -87,8 +87,7 @@ const FIELD_ORDER: (keyof ContactFormValues)[] = [
   "message",
 ];
 
-const FIELD_BASE_CLASS =
-  "mt-1.5 w-full min-h-[44px] rounded-xl border bg-ivory px-3.5 py-2.5 text-base text-ink transition-colors focus:border-petrol";
+const FIELD_BASE_CLASS = "field mt-1.5";
 
 /** Where the visitor came from, taken from the link that opened the form. */
 export interface ContactContext {
@@ -240,7 +239,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
         <TransferEnquiryForm compact />
       ) : receipt ? (
         <div
-          className="rounded-[1.75rem] border border-petrol/25 bg-linen/65 p-6 sm:p-10 space-y-5"
+          className="rounded-[1.75rem] bg-linen p-6 sm:p-10 space-y-5"
           data-testid="contact-receipt"
         >
           <div className="flex items-center gap-2 text-olive">
@@ -319,10 +318,10 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit, onInvalid)}
-          className="rounded-[1.75rem] border border-sand bg-linen/50 p-6 sm:p-10 space-y-6"
+          className="rounded-[1.75rem] bg-linen p-6 sm:p-10 space-y-6"
           noValidate
         >
-          <div className="border-b border-sand pb-5 space-y-2">
+          <div className="border-b border-ink/10 pb-5 space-y-2">
             <p className="text-sm font-semibold text-petrol">
               {copy.previewTag}
             </p>
@@ -338,7 +337,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-sm font-semibold text-slate"
+                className="block text-[13px] font-medium text-slate"
               >
                 {messages.contact.form.nameLabel} *
               </label>
@@ -355,14 +354,14 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
                 {...register("fullName")}
                 className={cn(
                   FIELD_BASE_CLASS,
-                  errors.fullName ? "border-terracotta" : "border-sand",
+                  errors.fullName && "!border-terracotta",
                 )}
               />
               {errors.fullName && (
                 <p
                   id="contact-name-error"
                   role="alert"
-                  className="mt-1.5 text-sm sm:text-xs text-accent"
+                  className="mt-1.5 text-sm text-accent"
                 >
                   {errors.fullName.message}
                 </p>
@@ -372,7 +371,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-sm font-semibold text-slate"
+                className="block text-[13px] font-medium text-slate"
               >
                 {messages.contact.form.emailLabel} *
               </label>
@@ -389,14 +388,14 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
                 {...register("email")}
                 className={cn(
                   FIELD_BASE_CLASS,
-                  errors.email ? "border-terracotta" : "border-sand",
+                  errors.email && "!border-terracotta",
                 )}
               />
               {errors.email && (
                 <p
                   id="contact-email-error"
                   role="alert"
-                  className="mt-1.5 text-sm sm:text-xs text-accent"
+                  className="mt-1.5 text-sm text-accent"
                 >
                   {errors.email.message}
                 </p>
@@ -406,7 +405,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
             <div>
               <label
                 htmlFor="contact-phone"
-                className="block text-sm font-semibold text-slate"
+                className="block text-[13px] font-medium text-slate"
               >
                 {messages.contact.form.phoneLabel}
               </label>
@@ -424,14 +423,14 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
                 {...register("phone")}
                 className={cn(
                   FIELD_BASE_CLASS,
-                  errors.phone ? "border-terracotta" : "border-sand",
+                  errors.phone && "!border-terracotta",
                 )}
               />
               {errors.phone && (
                 <p
                   id="contact-phone-error"
                   role="alert"
-                  className="mt-1.5 text-sm sm:text-xs text-accent"
+                  className="mt-1.5 text-sm text-accent"
                 >
                   {errors.phone.message}
                 </p>
@@ -441,7 +440,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
             <div>
               <label
                 htmlFor="contact-hub"
-                className="block text-sm font-semibold text-slate"
+                className="block text-[13px] font-medium text-slate"
               >
                 {messages.contact.form.departureCityLabel}
               </label>
@@ -454,7 +453,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
                 {...register("departureHub")}
                 className={cn(
                   FIELD_BASE_CLASS,
-                  errors.departureHub ? "border-terracotta" : "border-sand",
+                  errors.departureHub && "!border-terracotta",
                 )}
               >
                 {hubs.map((city) => (
@@ -468,7 +467,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
                 <p
                   id="contact-hub-error"
                   role="alert"
-                  className="mt-1.5 text-sm sm:text-xs text-accent"
+                  className="mt-1.5 text-sm text-accent"
                 >
                   {errors.departureHub.message}
                 </p>
@@ -479,7 +478,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
           <div>
             <label
               htmlFor="contact-topic"
-              className="block text-sm font-semibold text-slate"
+              className="block text-[13px] font-medium text-slate"
             >
               {messages.contact.form.subjectLabel}
             </label>
@@ -492,7 +491,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
               {...register("topic")}
               className={cn(
                 FIELD_BASE_CLASS,
-                errors.topic ? "border-terracotta" : "border-sand",
+                errors.topic && "!border-terracotta",
               )}
             >
               {(Object.entries(topicLabels) as [ContactTopic, string][]).map(
@@ -507,7 +506,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
               <p
                 id="contact-topic-error"
                 role="alert"
-                className="mt-1.5 text-sm sm:text-xs text-accent"
+                className="mt-1.5 text-sm text-accent"
               >
                 {errors.topic.message}
               </p>
@@ -517,7 +516,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
           <div>
             <label
               htmlFor="contact-message"
-              className="block text-sm font-semibold text-slate"
+              className="block text-[13px] font-medium text-slate"
             >
               {messages.contact.form.messageLabel} *
             </label>
@@ -534,14 +533,14 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
               className={cn(
                 FIELD_BASE_CLASS,
                 "min-h-[132px] leading-relaxed",
-                errors.message ? "border-terracotta" : "border-sand",
+                errors.message && "!border-terracotta",
               )}
             />
             {errors.message && (
               <p
                 id="contact-message-error"
                 role="alert"
-                className="mt-1.5 text-sm sm:text-xs text-accent"
+                className="mt-1.5 text-sm text-accent"
               >
                 {errors.message.message}
               </p>

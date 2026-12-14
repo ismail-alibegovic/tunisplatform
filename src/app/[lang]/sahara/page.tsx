@@ -95,7 +95,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
           sizes="100vw"
           className="-z-20 object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.3)_0%,rgba(4,42,48,0.05)_40%,rgba(4,42,48,0.85)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.3)_0%,rgba(4,42,48,0.05)_35%,rgba(4,42,48,0.88)_88%)]" />
         <div className="page-shell flex min-h-[36rem] flex-col justify-end gap-x-12 gap-y-6 py-12 sm:min-h-[min(46rem,86vh)] sm:py-16 lg:flex-row lg:items-end lg:justify-between">
           <h1 className="text-[clamp(3.2rem,8.2vw,8.4rem)] leading-[0.9] tracking-[-0.065em]">
             <SplitTitle parts={copy.title} />
@@ -124,7 +124,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         <SaharaRoutes routes={routes} cities={cities} />
       </section>
 
-      <section className="bg-sand/55 py-16 sm:py-28">
+      <section className="bg-linen py-16 sm:py-28">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.placesTitle} />
@@ -151,9 +151,9 @@ export default async function SaharaPage({ params }: { params: Params }) {
           <h2 className="type-display-section">
             <SplitTitle parts={copy.honestTitle} />
           </h2>
-          <dl className="mt-8 border-t-2 border-ink">
+          <dl className="mt-8 border-t border-ink/15">
             {copy.honest.map(([title, body]) => (
-              <div key={title} className="border-b border-sand py-4">
+              <div key={title} className="border-b border-ink/10 py-4">
                 <dt className="text-lg font-bold">{title}</dt>
                 <dd className="mt-1 leading-relaxed text-slate">{body}</dd>
               </div>
@@ -180,7 +180,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
                     {tour.title}
                   </LocaleLink>
                 </h3>
-                <table className="mt-3 w-full border-t-2 border-ink text-left text-[12.5px] tracking-tight min-[22rem]:text-[15px] min-[22rem]:tracking-normal">
+                <table className="mt-3 w-full border-t border-ink/15 text-left text-[12.5px] tracking-tight min-[22rem]:text-[15px] min-[22rem]:tracking-normal">
                   <thead className="text-[11px] text-slate min-[22rem]:text-[13px]">
                     <tr>
                       {[
@@ -201,7 +201,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
                       const dep = view.departures[city.slug];
                       return dep
                         ? [
-                            <tr key={city.slug} className="border-t border-sand">
+                            <tr key={city.slug} className="border-t border-ink/10">
                               <th className="py-2.5 pr-1 font-bold min-[22rem]:pr-2">
                                 {city.name}
                               </th>

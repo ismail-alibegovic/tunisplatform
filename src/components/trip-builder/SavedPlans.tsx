@@ -18,7 +18,7 @@ export function SavedPlans({ onOpen }: { onOpen: (plan: SavedPlan) => void }) {
   return (
     <ul
       data-testid="saved-plans"
-      className="divide-y divide-sand border-y border-sand"
+      className="divide-y divide-ink/10 border-y border-sand"
     >
       {savedPlans.map((plan) => (
         <li key={plan.id} className="flex items-center gap-3 py-2">

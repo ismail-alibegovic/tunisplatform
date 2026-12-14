@@ -1,10 +1,10 @@
-import { getSiteCopy } from "@/lib/i18n/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { TunisiaMasterMap } from "@/components/maps/TunisiaMasterMap";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
@@ -71,7 +71,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
 
       <ul className="page-shell pb-20 sm:pb-28">
         {towns.map((town, i) => (
-          <li key={town.slug} className="border-t-2 border-ink">
+          <li key={town.slug} className="border-t border-ink/15">
             <LocaleLink
               href={`/destinations/${town.slug}`}
               className="group grid items-center gap-x-10 gap-y-4 py-6 sm:grid-cols-[1fr_15rem] lg:grid-cols-[1.25fr_1fr_20rem] lg:py-7"
@@ -83,7 +83,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
                 <span className="block text-lg font-bold">
                   {formatToursCount(town.tourCount, lang)}
                   {town.lowest !== null &&
-                    `, ${copy.from} ${formatPriceEur(town.lowest, lang)} · ${getSiteCopy(lang).demo.rates}`}
+                    `, ${copy.from} ${formatPriceEur(town.lowest, lang)}`}
                 </span>
                 <span className="mt-1 block max-w-md leading-relaxed text-slate">
                   {town.shortDescription}
@@ -108,6 +108,9 @@ export default async function DestinationsPage({ params }: { params: Params }) {
             </LocaleLink>
           </li>
         ))}
+        <li className="border-t border-ink/15 pt-4">
+          <DemoNote locale={lang} />
+        </li>
       </ul>
 
       <TunisiaMasterMap tours={toTourIndex(catalog.getAllTours())} />

@@ -615,7 +615,7 @@ export function ExploreCatalogue({
       {state.date && unavailableOnDate.length > 0 && (
         <section
           data-testid="unavailable-on-date-section"
-          className="mt-12 border-t-2 border-ink pt-5"
+          className="mt-12 border-t border-ink/15 pt-5"
         >
           <button
             type="button"
@@ -636,7 +636,7 @@ export function ExploreCatalogue({
             />
           </button>
           {showUnavailable && (
-            <ul className="mt-3 divide-y divide-sand">
+            <ul className="mt-3 divide-y divide-ink/10">
               {unavailableOnDate.map(
                 ({ tour, dateAvailability, nextAvailableDate }) => (
                   <li

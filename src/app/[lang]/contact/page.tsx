@@ -75,7 +75,7 @@ export default async function ContactPage({
                 <span className="font-semibold text-aqua">
                   {messages.contact.directChannelsTitle}
                 </span>
-                <span className="rounded-full border border-aqua/35 bg-petrol-deep/70 px-3 py-1 text-xs font-semibold text-ivory">
+                <span className="text-sm text-ivory/75">
                   {brandConfig.hasConfiguredContact
                     ? copy.operatorBadge
                     : copy.previewModeBadge}
@@ -130,7 +130,7 @@ export default async function ContactPage({
                 </ul>
               ) : (
                 <div
-                  className="rounded-2xl border border-aqua/25 bg-petrol-deep/60 p-4 text-sm leading-relaxed text-ivory/90"
+                  className="text-[15px] leading-relaxed text-ivory/90"
                   data-testid="contact-demo-notice"
                 >
                   <div className="flex items-start gap-2.5">
@@ -142,7 +142,7 @@ export default async function ContactPage({
             </div>
 
             {/* Coverage Areas */}
-            <div className="border-t-2 border-ink pt-6 space-y-3">
+            <div className="border-t border-ink/15 pt-6 space-y-3">
               <h2 className="text-2xl font-extrabold leading-tight tracking-[-0.03em] text-ink">
                 {copy.coverageTitle}
               </h2>
@@ -165,15 +165,15 @@ export default async function ContactPage({
             </div>
 
             {/* Helpful Quick Links */}
-            <div className="border-t-2 border-ink pt-6 space-y-2">
+            <div className="border-t border-ink/15 pt-6 space-y-2">
               <h2 className="text-xl font-extrabold tracking-[-0.03em] text-ink">
                 {copy.quickTitle}
               </h2>
-              <ul className="divide-y divide-sand">
+              <ul className="divide-y divide-ink/10">
                 <li>
                   <LocaleLink
                     href="/faq"
-                    className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 text-sm font-bold text-petrol hover:text-accent"
+                    className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-3 font-bold text-petrol hover:text-accent"
                   >
                     <span>{copy.quickFaq}</span>
                     <ArrowRight className="h-4 w-4 shrink-0" />
@@ -182,7 +182,7 @@ export default async function ContactPage({
                 <li>
                   <LocaleLink
                     href="/booking/manage"
-                    className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 text-sm font-bold text-petrol hover:text-accent"
+                    className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-3 font-bold text-petrol hover:text-accent"
                   >
                     <span>{copy.quickManage}</span>
                     <ArrowRight className="h-4 w-4 shrink-0" />
@@ -191,7 +191,7 @@ export default async function ContactPage({
                 <li>
                   <LocaleLink
                     href="/terms"
-                    className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 text-sm font-bold text-petrol hover:text-accent"
+                    className="inline-flex min-h-[44px] w-full items-center justify-between gap-2 py-3 font-bold text-petrol hover:text-accent"
                   >
                     <span>{copy.quickTerms}</span>
                     <ArrowRight className="h-4 w-4 shrink-0" />

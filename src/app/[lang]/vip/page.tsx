@@ -101,7 +101,7 @@ export default async function VipPage({ params }: { params: Params }) {
           </h2>
           <p className="max-w-md text-lg text-slate">{copy.compareBody}</p>
         </div>
-        <table className="mt-10 w-full border-t-2 border-ink text-left">
+        <table className="mt-10 w-full border-t border-ink/15 text-left">
           <thead>
             <tr className="align-bottom">
               <td className="hidden w-[22%] sm:table-cell" />
@@ -115,7 +115,7 @@ export default async function VipPage({ params }: { params: Params }) {
           </thead>
           <tbody>
             {copy.rows.map(([label, standard, vip]) => (
-              <tr key={label} className="border-t border-sand align-top">
+              <tr key={label} className="border-t border-ink/10 align-top">
                 <th className="hidden py-5 pr-4 font-bold sm:table-cell">
                   {label}
                 </th>
@@ -132,7 +132,7 @@ export default async function VipPage({ params }: { params: Params }) {
               </tr>
             ))}
             {example && prices?.standard && prices.vip && (
-              <tr className="border-t border-sand align-top">
+              <tr className="border-t border-ink/10 align-top">
                 <th className="hidden py-5 pr-4 font-bold sm:table-cell">
                   {copy.example}
                   <LocaleLink

@@ -1073,10 +1073,10 @@ export function CheckoutFlow({
   if (!isHydrated) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="h-14 w-full border-b border-sand bg-linen/50 animate-pulse" />
+        <div className="h-14 w-full border-b border-ink/10 bg-linen/50 animate-pulse" />
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8 h-96 rounded-xl border border-sand bg-linen/40 animate-pulse" />
-          <div className="lg:col-span-4 h-72 rounded-xl border border-sand bg-linen/40 animate-pulse" />
+          <div className="lg:col-span-8 h-96 rounded-[1.25rem] bg-linen animate-pulse" />
+          <div className="lg:col-span-4 h-72 rounded-[1.25rem] bg-linen animate-pulse" />
         </div>
       </div>
     );
@@ -1102,15 +1102,15 @@ export function CheckoutFlow({
 
         <section
           aria-labelledby="quick-demo-drafts-heading"
-          className="border-t border-sand pt-8 space-y-6"
+          className="border-t border-ink/10 pt-8 space-y-6"
         >
-          <div className="border-b border-sand pb-4">
+          <div className="border-b border-ink/10 pb-4">
             <p className="tabular-nums text-[13px] text-petrol">
               {isPl ? "Pomocnik podglądu" : "Preview Helper"}
             </p>
             <h2
               id="quick-demo-drafts-heading"
-              className="mt-1 font-display text-xl sm:text-2xl text-ink"
+              className="mt-1 text-2xl leading-tight text-ink sm:text-3xl"
             >
               {isPl
                 ? "Rozpocznij rezerwację od przykładowej wycieczki"
@@ -1130,7 +1130,7 @@ export function CheckoutFlow({
                 type="button"
                 data-testid={`quick-demo-${preset.tourSlug}`}
                 onClick={() => handleLoadQuickDemo(preset)}
-                className="group flex flex-col justify-between rounded-xl border border-sand bg-linen/45 p-5 text-left transition-colors hover:border-terracotta hover:bg-ivory cursor-pointer"
+                className="group flex flex-col justify-between rounded-[1.25rem] bg-linen p-5 text-left transition-colors hover:border-terracotta hover:bg-ivory cursor-pointer"
               >
                 <div>
                   <span className="tabular-nums text-[13px] text-accent">
@@ -1140,7 +1140,7 @@ export function CheckoutFlow({
                     {tours.find((t) => t.slug === preset.tourSlug)?.title ??
                       preset.tourSlug}
                   </p>
-                  <p className="mt-1.5 text-xs text-slate leading-relaxed">
+                  <p className="mt-1.5 text-sm text-slate leading-relaxed">
                     {preset.note}
                   </p>
                 </div>
@@ -1196,7 +1196,7 @@ export function CheckoutFlow({
             <span className="block tabular-nums text-[13px] text-petrol">
               {experienceTierLabel}
             </span>
-            <span className="text-xs text-slate">
+            <span className="text-sm text-slate">
               {getPricingBasisLabel(pricing.basis, locale)} ·{" "}
               {formatPartySummary(
                 pricing.adults,
@@ -1217,7 +1217,7 @@ export function CheckoutFlow({
         </div>
 
         {!pricing.isOnRequest && pricing.adultUnitPrice !== null && (
-          <div className="space-y-1.5 border-t border-sand/70 pt-2.5 text-xs">
+          <div className="space-y-1.5 border-t border-ink/10 pt-2.5 text-sm">
             <div
               data-testid={withTestIds ? "checkout-adults-subtotal" : undefined}
               className="flex items-center justify-between gap-2 text-slate"
@@ -1253,7 +1253,7 @@ export function CheckoutFlow({
         {guidingLanguageLabel && (
           <div
             data-testid={withTestIds ? "checkout-guiding-language-row" : undefined}
-            className="flex items-center justify-between gap-2 border-t border-sand/70 pt-2.5 text-xs text-slate"
+            className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2.5 text-sm text-slate"
           >
             <dt>{copy.guidingLanguageSummaryLabel}</dt>
             <dd className="font-medium text-ink text-right">
@@ -1263,7 +1263,7 @@ export function CheckoutFlow({
         )}
 
         {pricing.freeChildren > 0 && (
-          <div className="flex items-center justify-between gap-2 text-xs text-olive">
+          <div className="flex items-center justify-between gap-2 text-sm text-olive">
             <dt>
               {isPl
                 ? `Bezpłatny udział dzieci (poniżej ${variant.priceRule.freeUnderAge} lat)`
@@ -1278,14 +1278,14 @@ export function CheckoutFlow({
         )}
 
         {pricing.extrasBreakdown.length > 0 && (
-          <div className="border-t border-sand/70 pt-2.5 space-y-2">
+          <div className="border-t border-ink/10 pt-2.5 space-y-2">
             <dt className="tabular-nums text-[13px] text-slate">
               {messages.tourDetail.optionalExtrasTitle}
             </dt>
             {pricing.extrasBreakdown.map((extra) => (
               <div
                 key={extra.extraId}
-                className="flex items-start justify-between gap-2 text-xs"
+                className="flex items-start justify-between gap-2 text-sm"
               >
                 <span className="text-ink min-w-0">
                   {extra.title}{" "}
@@ -1304,7 +1304,7 @@ export function CheckoutFlow({
         {pricing.discount && (
           <div
             data-testid={withTestIds ? "checkout-discount-row" : undefined}
-            className="flex items-center justify-between gap-2 border-t border-sand/70 pt-2.5 text-xs font-semibold text-olive"
+            className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2.5 text-sm font-semibold text-olive"
           >
             <dt className="inline-flex items-center gap-1.5">
               <Tag className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -1319,20 +1319,20 @@ export function CheckoutFlow({
           </div>
         )}
 
-        <div className="border-t border-sand pt-3 flex items-baseline justify-between gap-3">
+        <div className="border-t border-ink/10 pt-3 flex items-baseline justify-between gap-3">
           <dt className="font-display text-lg text-ink">
             {messages.tourDetail.bookingPanel.totalLabel}
           </dt>
           <dd
             data-testid={withTestIds ? "checkout-total-price" : undefined}
-            className="font-display text-xl text-ink shrink-0"
+            className="text-2xl leading-tight text-ink shrink-0"
           >
             {totalDisplayLabel}
           </dd>
         </div>
 
         {!pricing.isOnRequest && (
-          <div className="rounded-xl border border-sand bg-ivory p-3.5 space-y-1.5 text-xs">
+          <div className="rounded-2xl bg-paper p-3.5 space-y-1.5 text-sm">
             <div className="flex items-center justify-between gap-2">
               <span className="text-slate">
                 {messages.booking.voucher.paymentMode}
@@ -1368,7 +1368,7 @@ export function CheckoutFlow({
         )}
       </dl>
 
-      <div className="border-t border-sand pt-3.5 text-xs text-slate space-y-1.5">
+      <div className="border-t border-ink/10 pt-3.5 text-sm text-slate space-y-1.5">
         <p className="flex items-center gap-1.5 text-ink font-medium">
           <Users
             className="h-3.5 w-3.5 text-petrol shrink-0"
@@ -1406,7 +1406,7 @@ export function CheckoutFlow({
   return (
     <div className="bg-ivory">
       {/* Editorial adaymore Header */}
-      <header className="border-b border-sand bg-ivory">
+      <header className="bg-ivory">
         <div className="page-shell pb-8 pt-6 sm:pb-10 sm:pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <LocaleLink
@@ -1421,14 +1421,18 @@ export function CheckoutFlow({
           <h1 className="mt-3 type-display-page max-w-4xl text-ink">
             <SplitTitle parts={copy.title} />
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate sm:text-lg">
+          <p className={cn(
+              "mt-3 max-w-2xl text-base leading-relaxed text-slate sm:text-lg",
+              step > 1 && "max-lg:hidden",
+            )}
+          >
             {copy.subtitle}
           </p>
         </div>
       </header>
 
       {/* 7-Step Progress Strip */}
-      <div className="border-b border-sand bg-linen/55">
+      <div className="border-b border-ink/10 bg-linen">
         <div className="page-shell py-4 sm:py-5">
           <CheckoutStepper
             currentStep={step}
@@ -1443,7 +1447,7 @@ export function CheckoutFlow({
 
       <div className="has-mobile-bar page-shell pt-6 pb-28 sm:pt-8 lg:pb-14">
         {/* Collapsible Booking Summary (Mobile & Tablet < lg) */}
-        <div className="mb-5 lg:hidden rounded-xl border border-sand bg-linen">
+        <div className="mb-5 lg:hidden rounded-[1.25rem] bg-linen">
           <button
             type="button"
             data-testid="mobile-summary-toggle"
@@ -1486,9 +1490,9 @@ export function CheckoutFlow({
             <div
               id="mobile-checkout-summary-panel"
               data-testid="mobile-summary-panel"
-              className="border-t border-sand px-4 py-4 space-y-4"
+              className="border-t border-ink/10 px-4 py-4 space-y-4"
             >
-              <div className="border-b border-sand/70 pb-2.5">
+              <div className="border-b border-ink/10 pb-2.5">
                 <p className="tabular-nums text-[13px] text-petrol">
                   {mc.summaryTitle}
                 </p>
@@ -1515,7 +1519,7 @@ export function CheckoutFlow({
                 className="space-y-6"
               >
                 {/* Excursion Overview Banner */}
-                <div className="overflow-hidden rounded-xl border border-sand bg-ivory">
+                <div className="overflow-hidden rounded-2xl bg-paper">
                   <div className="grid grid-cols-1 sm:grid-cols-12">
                     <div className="relative aspect-[16/10] sm:aspect-auto sm:col-span-4 bg-linen">
                       {coverImage ? (
@@ -1527,7 +1531,7 @@ export function CheckoutFlow({
                           className="object-cover"
                         />
                       ) : (
-                        <div className="flex h-full min-h-[160px] items-center justify-center tabular-nums text-xs text-slate">
+                        <div className="flex h-full min-h-[160px] items-center justify-center tabular-nums text-sm text-slate">
                           {tour.destinationRegion}
                         </div>
                       )}
@@ -1558,7 +1562,7 @@ export function CheckoutFlow({
                       >
                         {tour.title}
                       </h2>
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate">
                         <span className="inline-flex items-center gap-1.5 tabular-nums text-ink">
                           <Clock
                             className="h-3.5 w-3.5 text-accent"
@@ -1591,17 +1595,14 @@ export function CheckoutFlow({
                 </div>
 
                 {/* Inline Configuration Controls */}
-                <div className="rounded-xl border border-sand bg-linen/45 p-5 sm:p-7 space-y-6">
-                  <div className="border-b border-sand pb-4">
-                    <p className="tabular-nums text-[13px] text-petrol">
-                      01 · {mc.stepper.steps7.step1.replace(/^01\s*/, "")}
-                    </p>
-                    <h3 className="mt-1 font-display text-xl text-ink">
+                <div className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6">
+                  <div className="border-b border-ink/10 pb-4">
+                    <h3 className="mt-1 text-2xl leading-tight text-ink">
                       {isPl
                         ? "Sprawdź i dostosuj szczegóły wycieczki"
                         : "Review & Adjust Excursion Details"}
                     </h3>
-                    <p className="mt-0.5 text-xs text-slate">
+                    <p className="mt-0.5 text-sm text-slate">
                       {isPl
                         ? "Dostosuj miasto wyjazdu, datę, wariant (Standard lub VIP), liczbę uczestników oraz dodatki opcjonalne."
                         : "Adjust departure city, travel date, Standard vs VIP variant, traveller count, and optional extras."}
@@ -1613,7 +1614,7 @@ export function CheckoutFlow({
                     <div className="min-w-0">
                       <label
                         htmlFor="checkout-city"
-                        className="block tabular-nums text-[13px] text-slate mb-1.5"
+                        className="block text-[13px] font-medium text-slate mb-1.5"
                       >
                         {messages.tourDetail.bookingPanel.selectDepartureCity}
                       </label>
@@ -1626,7 +1627,7 @@ export function CheckoutFlow({
                             e.target.value as DepartureHubSlug,
                           )
                         }
-                        className="w-full min-h-[44px] rounded-xl border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink focus:border-petrol"
+                        className="field"
                       >
                         {tour.departureOptions
                           .filter((opt) => opt.isAvailable)
@@ -1643,7 +1644,7 @@ export function CheckoutFlow({
                     <div className="min-w-0">
                       <label
                         htmlFor="checkout-date"
-                        className="block tabular-nums text-[13px] text-slate mb-1.5"
+                        className="block text-[13px] font-medium text-slate mb-1.5"
                       >
                         {messages.tourDetail.bookingPanel.selectDate}
                       </label>
@@ -1660,7 +1661,7 @@ export function CheckoutFlow({
                             : undefined
                         }
                         onChange={(e) => updateDraft({ date: e.target.value })}
-                        className="w-full min-w-0 max-w-full min-h-[44px] rounded-xl border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm tabular-nums text-ink focus:border-petrol"
+                        className="field min-w-0 max-w-full tabular-nums"
                       />
                     </div>
                   </div>
@@ -1671,7 +1672,7 @@ export function CheckoutFlow({
                       id="checkout-date-error-msg"
                       role="alert"
                       data-testid="checkout-date-error"
-                      className="rounded-xl border border-terracotta/50 bg-terracotta/10 p-3.5 text-xs text-ink space-y-2"
+                      className="rounded-2xl bg-terracotta/15 p-3.5 text-sm text-ink space-y-2"
                     >
                       <div className="flex items-start gap-2">
                         <AlertCircle
@@ -1689,7 +1690,7 @@ export function CheckoutFlow({
                       </div>
                       {nextAvailableDates.length > 0 && (
                         <div className="flex flex-wrap items-center gap-2 pt-1">
-                          <span className="text-xs font-medium text-slate">
+                          <span className="text-sm font-medium text-slate">
                             {
                               messages.tourDetail.bookingPanel
                                 .nextAvailableDates
@@ -1701,7 +1702,7 @@ export function CheckoutFlow({
                               key={d}
                               type="button"
                               onClick={() => updateDraft({ date: d })}
-                              className="inline-flex min-h-[44px] sm:min-h-[32px] items-center rounded-lg border border-sand bg-ivory px-3 py-2 sm:px-2.5 sm:py-1 tabular-nums text-xs text-ink hover:border-terracotta cursor-pointer"
+                              className="inline-flex min-h-[44px] sm:min-h-[32px] items-center rounded-full border border-ink/20 bg-paper px-3 py-2 sm:px-2.5 sm:py-1 tabular-nums text-sm text-ink hover:border-terracotta cursor-pointer"
                             >
                               {formatDateLocalized(d, locale)}
                             </button>
@@ -1733,17 +1734,17 @@ export function CheckoutFlow({
                             data-testid={`checkout-variant-${v.tourType}`}
                             onClick={() => handleVariantChange(v.id)}
                             className={cn(
-                              "rounded-xl border p-4 text-left transition-colors cursor-pointer",
+                              "rounded-2xl border p-4 text-left transition-colors cursor-pointer",
                               active
                                 ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                                : "border-sand bg-ivory/65 hover:bg-ivory",
+                                : "border-ink/15 bg-paper/65 hover:bg-ivory",
                             )}
                           >
                             <div className="flex items-center justify-between gap-2">
                               <span className="tabular-nums text-[13px] text-petrol">
                                 {getOptionTierBadgeLabel(v.tourType, locale)}
                               </span>
-                              <span className="tabular-nums text-xs font-semibold text-ink">
+                              <span className="tabular-nums text-sm font-semibold text-ink">
                                 {priceSummary}
                               </span>
                             </div>
@@ -1751,7 +1752,7 @@ export function CheckoutFlow({
                               {v.title}
                             </p>
                             {v.vehicleLabel && (
-                              <p className="mt-0.5 text-xs text-slate">
+                              <p className="mt-0.5 text-sm text-slate">
                                 {v.vehicleLabel} ·{" "}
                                 {isPl
                                   ? `Do ${rule.maxParticipants} os.`
@@ -1776,7 +1777,7 @@ export function CheckoutFlow({
                       </span>
                       {variant.priceRule.freeUnderAge !== undefined &&
                         pricing.basis === "per-person" && (
-                          <span className="text-xs text-olive font-medium">
+                          <span className="text-sm text-olive font-medium">
                             {isPl
                               ? `Dzieci poniżej ${variant.priceRule.freeUnderAge} lat bezpłatnie`
                               : `Children under ${variant.priceRule.freeUnderAge} travel free`}
@@ -1786,12 +1787,12 @@ export function CheckoutFlow({
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       {/* Adults */}
-                      <div className="flex items-center justify-between gap-2 rounded-xl border border-sand bg-ivory px-3.5 py-2.5">
+                      <div className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3.5 py-2.5">
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-ink">
                             {mc.adultLabel}
                           </p>
-                          <p className="text-xs text-slate">
+                          <p className="text-sm text-slate">
                             {isPl
                               ? `Wiek ${variant.priceRule.childMaxAge + 1}+`
                               : `Age ${variant.priceRule.childMaxAge + 1}+`}
@@ -1807,7 +1808,7 @@ export function CheckoutFlow({
                             }
                             onClick={() => handleAdultsChange(-1)}
                             disabled={checkoutDraft.adults <= 1}
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-sand bg-linen text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
+                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
                           >
                             <Minus className="h-4 w-4" strokeWidth={1.75} />
                           </button>
@@ -1830,7 +1831,7 @@ export function CheckoutFlow({
                               pricing.totalParticipants >=
                               variant.priceRule.maxParticipants
                             }
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-sand bg-linen text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
+                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
                           >
                             <Plus className="h-4 w-4" strokeWidth={1.75} />
                           </button>
@@ -1838,12 +1839,12 @@ export function CheckoutFlow({
                       </div>
 
                       {/* Children */}
-                      <div className="flex items-center justify-between gap-2 rounded-xl border border-sand bg-ivory px-3.5 py-2.5">
+                      <div className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3.5 py-2.5">
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-ink">
                             {mc.childLabel}
                           </p>
-                          <p className="text-xs text-slate">
+                          <p className="text-sm text-slate">
                             {isPl
                               ? `Wiek 0–${variant.priceRule.childMaxAge}`
                               : `Ages 0–${variant.priceRule.childMaxAge}`}
@@ -1859,7 +1860,7 @@ export function CheckoutFlow({
                             }
                             onClick={() => handleChildrenChange(-1)}
                             disabled={checkoutDraft.children <= 0}
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-sand bg-linen text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
+                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
                           >
                             <Minus className="h-4 w-4" strokeWidth={1.75} />
                           </button>
@@ -1882,7 +1883,7 @@ export function CheckoutFlow({
                               pricing.totalParticipants >=
                               variant.priceRule.maxParticipants
                             }
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-sand bg-linen text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
+                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
                           >
                             <Plus className="h-4 w-4" strokeWidth={1.75} />
                           </button>
@@ -1890,12 +1891,12 @@ export function CheckoutFlow({
                       </div>
 
                       {/* Infants */}
-                      <div className="flex items-center justify-between gap-2 rounded-xl border border-sand bg-ivory px-3.5 py-2.5">
+                      <div className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3.5 py-2.5">
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-ink">
                             {mc.infantLabel}
                           </p>
-                          <p className="text-xs text-slate">
+                          <p className="text-sm text-slate">
                             {isPl ? "Poniżej 2 lat" : "Under 2 (lap/seat)"}
                           </p>
                         </div>
@@ -1909,7 +1910,7 @@ export function CheckoutFlow({
                             }
                             onClick={() => handleInfantsChange(-1)}
                             disabled={checkoutDraft.infants <= 0}
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-sand bg-linen text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
+                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
                           >
                             <Minus className="h-4 w-4" strokeWidth={1.75} />
                           </button>
@@ -1928,7 +1929,7 @@ export function CheckoutFlow({
                               pricing.totalParticipants >=
                               variant.priceRule.maxParticipants
                             }
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-sand bg-linen text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
+                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
                           >
                             <Plus className="h-4 w-4" strokeWidth={1.75} />
                           </button>
@@ -1938,8 +1939,8 @@ export function CheckoutFlow({
 
                     {/* Child ages selector */}
                     {checkoutDraft.children > 0 && (
-                      <div className="rounded-xl border border-sand bg-ivory p-3.5">
-                        <p className="text-xs font-medium text-ink mb-2">
+                      <div className="rounded-2xl bg-paper p-3.5">
+                        <p className="text-sm font-medium text-ink mb-2">
                           {isPl
                             ? "Podaj wiek dzieci do poprawnej kalkulacji ceny:"
                             : "Specify child age(s) for accurate pricing:"}
@@ -1951,7 +1952,7 @@ export function CheckoutFlow({
                               return (
                                 <label
                                   key={idx}
-                                  className="flex items-center gap-2 text-xs text-slate"
+                                  className="flex items-center gap-2 text-sm text-slate"
                                 >
                                   <span>
                                     {isPl
@@ -1966,7 +1967,7 @@ export function CheckoutFlow({
                                         Number(e.target.value),
                                       )
                                     }
-                                    className="min-h-[44px] sm:min-h-[36px] rounded-lg border border-sand bg-linen px-2.5 py-1.5 tabular-nums text-base sm:text-xs text-ink"
+                                    className="min-h-[44px] sm:min-h-[36px] rounded-full border border-ink/20 bg-paper px-2.5 py-1.5 tabular-nums text-base sm:text-sm text-ink"
                                   >
                                     {Array.from(
                                       {
@@ -1991,7 +1992,7 @@ export function CheckoutFlow({
                     {pricing.capacityWarning && (
                       <p
                         role="alert"
-                        className="flex items-center gap-2 rounded-xl border border-terracotta/50 bg-terracotta/10 px-3 py-2 text-xs font-medium text-accent"
+                        className="flex items-center gap-2 rounded-2xl bg-terracotta/15 px-3 py-2 text-sm font-medium text-accent"
                       >
                         <AlertCircle
                           className="h-4 w-4 shrink-0"
@@ -2020,7 +2021,7 @@ export function CheckoutFlow({
                             (e.target.value as GuideLanguage) || undefined,
                         })
                       }
-                      className="w-full sm:max-w-xs min-h-[44px] rounded-xl border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink focus:border-petrol"
+                      className="w-full sm:max-w-xs min-h-[44px] rounded-2xl bg-paper px-3 py-2.5 text-base text-ink focus:border-petrol"
                     >
                       <option value="">{copy.guidingLanguageNone}</option>
                       {CHECKOUT_GUIDE_LANGUAGES.map((code) => (
@@ -2029,7 +2030,7 @@ export function CheckoutFlow({
                         </option>
                       ))}
                     </select>
-                    <p className="text-xs text-slate">
+                    <p className="text-sm text-slate">
                       {copy.guidingLanguageNote}
                     </p>
                   </div>
@@ -2048,10 +2049,10 @@ export function CheckoutFlow({
                             <label
                               key={extra.id}
                               className={cn(
-                                "flex min-h-[48px] items-start justify-between gap-3 rounded-xl border p-3.5 cursor-pointer transition-colors",
+                                "flex min-h-[48px] items-start justify-between gap-3 rounded-2xl border p-3.5 cursor-pointer transition-colors",
                                 checked
                                   ? "border-petrol bg-ivory"
-                                  : "border-sand bg-ivory/65 hover:bg-ivory",
+                                  : "border-ink/15 bg-paper/65 hover:bg-ivory",
                               )}
                             >
                               <div className="flex items-start gap-3 min-w-0">
@@ -2065,7 +2066,7 @@ export function CheckoutFlow({
                                   <p className="text-sm font-medium text-ink">
                                     {extra.title}
                                   </p>
-                                  <p className="mt-0.5 text-xs text-slate leading-relaxed">
+                                  <p className="mt-0.5 text-sm text-slate leading-relaxed">
                                     {extra.description}
                                   </p>
                                 </div>
@@ -2089,7 +2090,7 @@ export function CheckoutFlow({
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-end gap-3 border-t border-sand pt-5">
+                  <div className="flex flex-wrap items-center justify-end gap-3 border-t border-ink/10 pt-5">
                     <Button
                       variant="primary"
                       size="lg"
@@ -2118,20 +2119,17 @@ export function CheckoutFlow({
               <section
                 data-testid="checkout-step-2"
                 aria-labelledby="step2-heading"
-                className="rounded-xl border border-sand bg-linen/45 p-5 sm:p-7 space-y-6"
+                className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sand pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink/10 pb-4">
                   <div>
-                    <p className="tabular-nums text-[13px] text-petrol">
-                      02 · {mc.stepper.steps7.step2.replace(/^02\s*/, "")}
-                    </p>
                     <h2
                       id="step2-heading"
-                      className="mt-1 font-display text-xl text-ink"
+                      className="mt-1 text-2xl leading-tight text-ink"
                     >
                       {mc.contactSectionTitle}
                     </h2>
-                    <p className="mt-1 text-xs text-slate">
+                    <p className="mt-1 text-sm text-slate">
                       {isPl
                         ? "Dane kontaktowe służą wyłącznie do wystawienia podglądu vouchera adaymore w tej przeglądarce."
                         : "Used strictly to issue your local adaymore preview voucher. No personal details are transmitted externally."}
@@ -2180,7 +2178,7 @@ export function CheckoutFlow({
                         }
                         {...registerContact("firstName")}
                         className={cn(
-                          "w-full min-h-[44px] rounded-xl border bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink",
+                          "field",
                           contactErrors.firstName
                             ? "border-terracotta"
                             : "border-sand",
@@ -2190,7 +2188,7 @@ export function CheckoutFlow({
                         <p
                           id="firstName-error"
                           role="alert"
-                          className="mt-1 text-xs font-medium text-accent"
+                          className="mt-1 text-sm font-medium text-accent"
                         >
                           {contactErrors.firstName.message}
                         </p>
@@ -2217,7 +2215,7 @@ export function CheckoutFlow({
                         }
                         {...registerContact("lastName")}
                         className={cn(
-                          "w-full min-h-[44px] rounded-xl border bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink",
+                          "field",
                           contactErrors.lastName
                             ? "border-terracotta"
                             : "border-sand",
@@ -2227,7 +2225,7 @@ export function CheckoutFlow({
                         <p
                           id="lastName-error"
                           role="alert"
-                          className="mt-1 text-xs font-medium text-accent"
+                          className="mt-1 text-sm font-medium text-accent"
                         >
                           {contactErrors.lastName.message}
                         </p>
@@ -2261,7 +2259,7 @@ export function CheckoutFlow({
                         }
                         {...registerContact("email")}
                         className={cn(
-                          "w-full min-h-[44px] rounded-xl border bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink",
+                          "field",
                           contactErrors.email
                             ? "border-terracotta"
                             : "border-sand",
@@ -2271,7 +2269,7 @@ export function CheckoutFlow({
                         <p
                           id="email-error"
                           role="alert"
-                          className="mt-1 text-xs font-medium text-accent"
+                          className="mt-1 text-sm font-medium text-accent"
                         >
                           {contactErrors.email.message}
                         </p>
@@ -2301,7 +2299,7 @@ export function CheckoutFlow({
                         }
                         {...registerContact("phone")}
                         className={cn(
-                          "w-full min-h-[44px] rounded-xl border bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink",
+                          "field",
                           contactErrors.phone
                             ? "border-terracotta"
                             : "border-sand",
@@ -2311,7 +2309,7 @@ export function CheckoutFlow({
                         <p
                           id="phone-error"
                           role="alert"
-                          className="mt-1 text-xs font-medium text-accent"
+                          className="mt-1 text-sm font-medium text-accent"
                         >
                           {contactErrors.phone.message}
                         </p>
@@ -2339,7 +2337,7 @@ export function CheckoutFlow({
                             : "Optional (preview mode only)"
                         }
                         {...registerContact("whatsapp")}
-                        className="w-full min-h-[44px] rounded-xl border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink"
+                        className="field"
                       />
                     </div>
 
@@ -2348,7 +2346,7 @@ export function CheckoutFlow({
                         htmlFor="nationality"
                         className="block tabular-nums text-[13px] text-ink mb-1.5"
                       >
-                        {mc.nationality} *
+                        {mc.nationality.replace(/\s*\(.*\)$/, "")} *
                       </label>
                       <input
                         id="nationality"
@@ -2370,7 +2368,7 @@ export function CheckoutFlow({
                         }
                         {...registerContact("nationality")}
                         className={cn(
-                          "w-full min-h-[44px] rounded-xl border bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink",
+                          "field",
                           contactErrors.nationality
                             ? "border-terracotta"
                             : "border-sand",
@@ -2380,7 +2378,7 @@ export function CheckoutFlow({
                         <p
                           id="nationality-error"
                           role="alert"
-                          className="mt-1 text-xs font-medium text-accent"
+                          className="mt-1 text-sm font-medium text-accent"
                         >
                           {contactErrors.nationality.message}
                         </p>
@@ -2388,7 +2386,7 @@ export function CheckoutFlow({
                     </div>
                   </div>
 
-                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-sand pt-5">
+                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
                     <Button
                       variant="outline"
                       size="md"
@@ -2433,21 +2431,18 @@ export function CheckoutFlow({
               <section
                 data-testid="checkout-step-3"
                 aria-labelledby="step3-heading"
-                className="rounded-xl border border-sand bg-linen/45 p-5 sm:p-7 space-y-6"
+                className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6"
               >
-                <div className="border-b border-sand pb-4">
-                  <p className="tabular-nums text-[13px] text-petrol">
-                    03 · {mc.stepper.steps7.step3.replace(/^03\s*/, "")}
-                  </p>
+                <div className="border-b border-ink/10 pb-4">
                   <h2
                     id="step3-heading"
-                    className="mt-1 font-display text-xl text-ink"
+                    className="mt-1 text-2xl leading-tight text-ink"
                   >
                     {isPl
                       ? "Uczestnicy wycieczki"
                       : "Traveller Information"}
                   </h2>
-                  <p className="mt-1 text-xs text-slate">
+                  <p className="mt-1 text-sm text-slate">
                     {isPl
                       ? "Dane głównego uczestnika zostały pobrane automatycznie z Kroku 2. Opcjonalnie wpisz imiona pozostałych gości lub uwagi."
                       : "Lead traveller details are prefilled from Step 2. Optionally add companion names or mobility/dietary notes."}
@@ -2455,7 +2450,7 @@ export function CheckoutFlow({
                 </div>
 
                 {/* Prefilled Lead Traveller */}
-                <div className="rounded-xl border border-petrol/25 bg-ivory p-4 sm:p-5 space-y-3">
+                <div className="rounded-2xl bg-paper p-4 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="tabular-nums text-[13px] text-petrol">
                       {isPl
@@ -2468,7 +2463,7 @@ export function CheckoutFlow({
                         setStep(2);
                         scrollPageToTop();
                       }}
-                      className="text-xs font-semibold text-accent hover:underline cursor-pointer"
+                      className="text-sm font-semibold text-accent hover:underline cursor-pointer"
                     >
                       {messages.common.edit}
                     </button>
@@ -2479,7 +2474,7 @@ export function CheckoutFlow({
                   <div>
                     <label
                       htmlFor="step3-lead-notes"
-                      className="block tabular-nums text-[13px] text-slate mb-1.5"
+                      className="block text-[13px] font-medium text-slate mb-1.5"
                     >
                       {isPl
                         ? "Uwagi o diecie lub dostępności (opcjonalnie)"
@@ -2495,7 +2490,7 @@ export function CheckoutFlow({
                           ? "np. posiłek wegetariański, wózek dziecięcy"
                           : "e.g. vegetarian meal, folding stroller"
                       }
-                      className="w-full min-h-[44px] rounded-xl border border-sand bg-linen/40 px-3 py-2 text-base sm:text-sm text-ink"
+                      className="field"
                     />
                   </div>
                 </div>
@@ -2525,7 +2520,7 @@ export function CheckoutFlow({
                         return (
                           <div
                             key={idx}
-                            className="rounded-xl border border-sand bg-ivory p-4 space-y-3"
+                            className="rounded-2xl bg-paper p-4 space-y-3"
                           >
                             <span className="tabular-nums text-[13px] text-petrol">
                               {roleLabel}
@@ -2544,7 +2539,7 @@ export function CheckoutFlow({
                                   };
                                   setAdditionalGuests(next);
                                 }}
-                                className="w-full min-h-[44px] rounded-xl border border-sand bg-linen/30 px-3 py-2 text-base sm:text-sm text-ink"
+                                className="field"
                               />
                               <input
                                 type="text"
@@ -2559,7 +2554,7 @@ export function CheckoutFlow({
                                   };
                                   setAdditionalGuests(next);
                                 }}
-                                className="w-full min-h-[44px] rounded-xl border border-sand bg-linen/30 px-3 py-2 text-base sm:text-sm text-ink"
+                                className="field"
                               />
                             </div>
                           </div>
@@ -2568,14 +2563,14 @@ export function CheckoutFlow({
                     </div>
                   </div>
                 ) : (
-                  <p className="rounded-xl border border-sand bg-ivory p-4 text-xs text-slate">
+                  <p className="rounded-2xl bg-paper p-4 text-sm text-slate">
                     {isPl
                       ? "Rezerwacja obejmuje jednego dorosłego uczestnika. Przejdź dalej, aby podać dane odbioru z hotelu."
                       : "Your party currently includes 1 adult traveller. Continue to confirm hotel pickup details."}
                   </p>
                 )}
 
-                <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-sand pt-5">
+                <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
                   <Button
                     variant="outline"
                     size="md"
@@ -2619,19 +2614,16 @@ export function CheckoutFlow({
               <section
                 data-testid="checkout-step-4"
                 aria-labelledby="step4-heading"
-                className="rounded-xl border border-sand bg-linen/45 p-5 sm:p-7 space-y-6"
+                className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6"
               >
-                <div className="border-b border-sand pb-4">
-                  <p className="tabular-nums text-[13px] text-petrol">
-                    04 · {mc.stepper.steps7.step4.replace(/^04\s*/, "")}
-                  </p>
+                <div className="border-b border-ink/10 pb-4">
                   <h2
                     id="step4-heading"
-                    className="mt-1 font-display text-xl text-ink"
+                    className="mt-1 text-2xl leading-tight text-ink"
                   >
                     {mc.pickupSectionTitle}
                   </h2>
-                  <p className="mt-1 text-xs text-slate">
+                  <p className="mt-1 text-sm text-slate">
                     {isPl
                       ? `Wybierz strefę odbioru w mieście ${hubMeta?.name ?? departureOption.cityName} oraz wpisz nazwę hotelu lub apartamentu.`
                       : `Choose your pickup zone in ${hubMeta?.name ?? departureOption.cityName} and provide your hotel or residence name.`}
@@ -2660,7 +2652,7 @@ export function CheckoutFlow({
                       onChange={(e) =>
                         updateDraft({ pickupLocationId: e.target.value })
                       }
-                      className="w-full min-h-[44px] rounded-xl border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink focus:border-petrol"
+                      className="field"
                     >
                       {availablePickups.map((loc) => (
                         <option key={loc.id} value={loc.id}>
@@ -2669,7 +2661,7 @@ export function CheckoutFlow({
                       ))}
                     </select>
                     {selectedPickupLocation?.notes && (
-                      <p className="mt-1.5 text-xs text-slate">
+                      <p className="mt-1.5 text-sm text-slate">
                         {selectedPickupLocation.notes}
                       </p>
                     )}
@@ -2699,7 +2691,7 @@ export function CheckoutFlow({
                       }
                       {...registerPickup("pickupHotel")}
                       className={cn(
-                        "w-full min-h-[44px] rounded-xl border bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink",
+                        "field",
                         pickupErrors.pickupHotel
                           ? "border-terracotta"
                           : "border-sand",
@@ -2709,7 +2701,7 @@ export function CheckoutFlow({
                       <p
                         id="pickupHotel-error"
                         role="alert"
-                        className="mt-1 text-xs font-medium text-accent"
+                        className="mt-1 text-sm font-medium text-accent"
                       >
                         {pickupErrors.pickupHotel.message}
                       </p>
@@ -2730,11 +2722,11 @@ export function CheckoutFlow({
                       placeholder={mc.specialRequestsPlaceholder}
                       aria-invalid={Boolean(pickupErrors.specialRequests)}
                       {...registerPickup("specialRequests")}
-                      className="w-full rounded-xl border border-sand bg-ivory px-3 py-2.5 text-base sm:text-sm text-ink"
+                      className="field"
                     />
                   </div>
 
-                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-sand pt-5">
+                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
                     <Button
                       variant="outline"
                       size="md"
@@ -2779,20 +2771,17 @@ export function CheckoutFlow({
                 aria-labelledby="step5-heading"
                 className="space-y-6"
               >
-                <div className="rounded-xl border border-sand bg-linen/45 p-5 sm:p-7 space-y-6">
-                  <div className="border-b border-sand pb-4">
-                    <p className="tabular-nums text-[13px] text-petrol">
-                      05 · {mc.stepper.steps7.step5.replace(/^05\s*/, "")}
-                    </p>
+                <div className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6">
+                  <div className="border-b border-ink/10 pb-4">
                     <h2
                       id="step5-heading"
-                      className="mt-1 font-display text-xl text-ink"
+                      className="mt-1 text-2xl leading-tight text-ink"
                     >
                       {isPl
                         ? "Podsumowanie ceny, kod promocyjny i zgody"
                         : "Price Breakdown, Promo Code & Conditions"}
                     </h2>
-                    <p className="mt-1 text-xs text-slate">
+                    <p className="mt-1 text-sm text-slate">
                       {isPl
                         ? "Sprawdź wszystkie dane, zastosuj ewentualny kod rabatowy i wybierz formę przejścia do płatności testowej."
                         : "Verify all itinerary details, apply a promo code if eligible, and select your simulated payment option."}
@@ -2801,7 +2790,7 @@ export function CheckoutFlow({
 
                   {/* Reservation & Customer Summary */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="rounded-xl border border-sand bg-ivory p-4 space-y-2">
+                    <div className="rounded-2xl bg-paper p-4 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="tabular-nums text-[13px] text-petrol">
                           {mc.summaryTitle}
@@ -2812,7 +2801,7 @@ export function CheckoutFlow({
                             setStep(1);
                             scrollPageToTop();
                           }}
-                          className="inline-flex min-h-[36px] items-center text-xs font-semibold text-accent hover:underline cursor-pointer"
+                          className="inline-flex min-h-[36px] items-center text-sm font-semibold text-accent hover:underline cursor-pointer"
                         >
                           {messages.common.edit}
                         </button>
@@ -2820,7 +2809,7 @@ export function CheckoutFlow({
                       <p className="font-display text-lg text-ink">
                         {tour.title}
                       </p>
-                      <dl className="space-y-1 text-xs text-slate">
+                      <dl className="space-y-1 text-sm text-slate">
                         <div className="flex justify-between gap-2">
                           <dt>{messages.booking.voucher.travelDate}</dt>
                           <dd className="tabular-nums text-ink">
@@ -2874,7 +2863,7 @@ export function CheckoutFlow({
                       </dl>
                     </div>
 
-                    <div className="rounded-xl border border-sand bg-ivory p-4 space-y-2">
+                    <div className="rounded-2xl bg-paper p-4 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="tabular-nums text-[13px] text-petrol">
                           {messages.booking.voucher.leadTravellerTitle}
@@ -2885,13 +2874,13 @@ export function CheckoutFlow({
                             setStep(2);
                             scrollPageToTop();
                           }}
-                          className="inline-flex min-h-[36px] items-center text-xs font-semibold text-accent hover:underline cursor-pointer"
+                          className="inline-flex min-h-[36px] items-center text-sm font-semibold text-accent hover:underline cursor-pointer"
                         >
                           {messages.common.edit}
                         </button>
                       </div>
                       {savedCustomer ? (
-                        <dl className="space-y-1 text-xs text-slate">
+                        <dl className="space-y-1 text-sm text-slate">
                           <div className="flex justify-between gap-2">
                             <dt>{messages.booking.voucher.leadGuest}</dt>
                             <dd className="font-medium text-ink">
@@ -2916,7 +2905,7 @@ export function CheckoutFlow({
                               {savedCustomer.nationality}
                             </dd>
                           </div>
-                          <div className="flex justify-between gap-2 pt-1 border-t border-sand/60">
+                          <div className="flex justify-between gap-2 pt-1 border-t border-ink/10">
                             <dt>{messages.booking.voucher.hotelAddress}</dt>
                             <dd className="text-ink text-right">
                               {savedCustomer.pickupHotel}
@@ -2924,7 +2913,7 @@ export function CheckoutFlow({
                           </div>
                         </dl>
                       ) : (
-                        <p className="text-xs text-slate">
+                        <p className="text-sm text-slate">
                           {isPl
                             ? "Uzupełnij dane kontaktowe i hotel."
                             : "Please complete contact & hotel details."}
@@ -2935,7 +2924,7 @@ export function CheckoutFlow({
 
                   {/* Promo Code / Discount Module */}
                   {!pricing.isOnRequest && (
-                    <div className="rounded-xl border border-sand bg-ivory p-4 sm:p-5 space-y-3">
+                    <div className="rounded-2xl bg-paper p-4 sm:p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <label
                           htmlFor="checkout-promo-input"
@@ -2950,7 +2939,7 @@ export function CheckoutFlow({
                       </div>
 
                       {pricing.discount ? (
-                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-olive/40 bg-olive/10 px-3.5 py-2.5 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-olive/15 px-3.5 py-2.5 text-sm">
                           <div className="flex items-center gap-2 text-ink">
                             <Check
                               className="h-4 w-4 text-olive shrink-0"
@@ -2984,7 +2973,7 @@ export function CheckoutFlow({
                               if (promoError) setPromoError(null);
                             }}
                             placeholder={mc.promo.placeholder}
-                            className="flex-1 min-h-[44px] rounded-xl border border-sand bg-linen/30 px-3 py-2 tabular-nums text-base sm:text-sm text-ink placeholder:normal-case"
+                            className="field sm:flex-1 tabular-nums placeholder:normal-case"
                           />
                           <Button
                             type="button"
@@ -3003,7 +2992,7 @@ export function CheckoutFlow({
                         <p
                           role="alert"
                           data-testid="checkout-promo-error"
-                          className="text-xs font-medium text-accent"
+                          className="text-sm font-medium text-accent"
                         >
                           {promoError}
                         </p>
@@ -3020,7 +3009,7 @@ export function CheckoutFlow({
                     {pricing.isOnRequest ? (
                       <div
                         data-testid="on-request-routing-notice"
-                        className="rounded-xl border border-petrol/35 bg-petrol/8 p-4 text-xs text-ink space-y-1.5"
+                        className="rounded-2xl bg-aqua/45 p-4 text-sm text-ink space-y-1.5"
                       >
                         <p className="font-semibold text-petrol">
                           {isPl
@@ -3038,10 +3027,10 @@ export function CheckoutFlow({
                         {/* Full Payment */}
                         <label
                           className={cn(
-                            "flex min-h-[56px] flex-col justify-between rounded-xl border p-3.5 cursor-pointer transition-colors",
+                            "flex min-h-[56px] flex-col justify-between rounded-2xl border p-3.5 cursor-pointer transition-colors",
                             checkoutDraft.paymentMode === "full"
                               ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                              : "border-sand bg-ivory/65 hover:bg-ivory",
+                              : "border-ink/15 bg-paper/65 hover:bg-ivory",
                           )}
                         >
                           <div className="flex items-start justify-between gap-2">
@@ -3049,7 +3038,7 @@ export function CheckoutFlow({
                               <p className="text-sm font-semibold text-ink">
                                 {mc.payFullTitle}
                               </p>
-                              <p className="mt-0.5 text-xs text-slate">
+                              <p className="mt-0.5 text-sm text-slate">
                                 {mc.payFullDesc}
                               </p>
                             </div>
@@ -3075,10 +3064,10 @@ export function CheckoutFlow({
                         {depositEligible && (
                           <label
                             className={cn(
-                              "flex min-h-[56px] flex-col justify-between rounded-xl border p-3.5 cursor-pointer transition-colors",
+                              "flex min-h-[56px] flex-col justify-between rounded-2xl border p-3.5 cursor-pointer transition-colors",
                               checkoutDraft.paymentMode === "deposit"
                                 ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                                : "border-sand bg-ivory/65 hover:bg-ivory",
+                                : "border-ink/15 bg-paper/65 hover:bg-ivory",
                             )}
                           >
                             <div className="flex items-start justify-between gap-2">
@@ -3087,7 +3076,7 @@ export function CheckoutFlow({
                                   {mc.payDepositTitle} (
                                   {variant.priceRule.depositPercentage}%)
                                 </p>
-                                <p className="mt-0.5 text-xs text-slate">
+                                <p className="mt-0.5 text-sm text-slate">
                                   {mc.payDepositDesc}
                                 </p>
                               </div>
@@ -3123,10 +3112,10 @@ export function CheckoutFlow({
                         {/* Pay Later */}
                         <label
                           className={cn(
-                            "flex min-h-[56px] flex-col justify-between rounded-xl border p-3.5 cursor-pointer transition-colors",
+                            "flex min-h-[56px] flex-col justify-between rounded-2xl border p-3.5 cursor-pointer transition-colors",
                             checkoutDraft.paymentMode === "pay-later"
                               ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                              : "border-sand bg-ivory/65 hover:bg-ivory",
+                              : "border-ink/15 bg-paper/65 hover:bg-ivory",
                           )}
                         >
                           <div className="flex items-start justify-between gap-2">
@@ -3134,7 +3123,7 @@ export function CheckoutFlow({
                               <p className="text-sm font-semibold text-ink">
                                 {mc.payLaterTitle}
                               </p>
-                              <p className="mt-0.5 text-xs text-slate">
+                              <p className="mt-0.5 text-sm text-slate">
                                 {mc.payLaterDesc}
                               </p>
                             </div>
@@ -3160,7 +3149,7 @@ export function CheckoutFlow({
                   </div>
 
                   {/* Cancellation & Operational Conditions */}
-                  <div className="rounded-xl border border-sand bg-ivory p-4 space-y-2.5">
+                  <div className="rounded-2xl bg-paper p-4 space-y-2.5">
                     <div className="flex items-center gap-2">
                       <ShieldCheck
                         className="h-4 w-4 text-olive shrink-0"
@@ -3172,10 +3161,10 @@ export function CheckoutFlow({
                           : "Cancellation & Pickup Conditions (Illustrative)"}
                       </h3>
                     </div>
-                    <p className="text-xs text-slate leading-relaxed">
+                    <p className="text-sm text-slate leading-relaxed">
                       {tour.cancellationPolicy}
                     </p>
-                    <p className="text-xs text-slate leading-relaxed">
+                    <p className="text-sm text-slate leading-relaxed">
                       {isPl
                         ? "Orientacyjne okno odbioru: "
                         : "Illustrative pickup window: "}
@@ -3187,14 +3176,14 @@ export function CheckoutFlow({
                         ? ". Dokładną godzinę odbioru oraz zasady anulacji potwierdza lokalny organizator."
                         : ". Final pickup time and cancellation terms are confirmed by the local operator."}
                     </p>
-                    <p className="text-[13px] text-slate border-t border-sand/70 pt-2">
+                    <p className="text-[13px] text-slate border-t border-ink/10 pt-2">
                       {messages.brand.demoDisclaimer}
                     </p>
                   </div>
 
                   {/* Mandatory Terms Consent */}
                   <div className="space-y-2">
-                    <label className="flex min-h-[48px] items-start gap-3 rounded-xl border border-sand bg-ivory p-3.5 cursor-pointer">
+                    <label className="flex min-h-[48px] items-start gap-3 rounded-2xl bg-paper p-3.5 cursor-pointer">
                       <input
                         ref={termsCheckboxRef}
                         type="checkbox"
@@ -3210,7 +3199,7 @@ export function CheckoutFlow({
                         }}
                         className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
                       />
-                      <span className="text-xs text-ink leading-relaxed">
+                      <span className="text-sm text-ink leading-relaxed">
                         {isPl ? (
                           <>
                             Zapoznałem/am się z orientacyjnymi zasadami
@@ -3248,7 +3237,7 @@ export function CheckoutFlow({
                         id="terms-consent-error-msg"
                         role="alert"
                         data-testid="terms-consent-error"
-                        className="text-xs font-medium text-accent"
+                        className="text-sm font-medium text-accent"
                       >
                         {termsError}
                       </p>
@@ -3256,14 +3245,14 @@ export function CheckoutFlow({
                     {submitError && (
                       <p
                         role="alert"
-                        className="text-xs font-medium text-accent"
+                        className="text-sm font-medium text-accent"
                       >
                         {submitError}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-sand pt-5">
+                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
                     <Button
                       variant="outline"
                       size="md"
@@ -3309,12 +3298,12 @@ export function CheckoutFlow({
 
           {/* Right Column: Sticky Itemized Price Breakdown (Desktop lg+) */}
           <aside className="hidden lg:block lg:col-span-4">
-            <div className="lg:sticky lg:top-24 rounded-xl border border-sand bg-linen/70 overflow-hidden">
+            <div className="lg:sticky lg:top-24 rounded-[1.25rem] bg-linen overflow-hidden">
               <div className="bg-petrol px-5 py-4 text-ivory">
                 <p className="tabular-nums text-[13px] text-aqua">
                   {mc.summaryTitle}
                 </p>
-                <h2 className="mt-1 font-display text-lg text-ivory">
+                <h2 className="mt-1 text-xl text-ivory">
                   {tour.title}
                 </h2>
               </div>
@@ -3329,7 +3318,7 @@ export function CheckoutFlow({
       {/* Mobile Sticky Bottom Action Bar */}
       <div
         data-testid="mobile-checkout-bar"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-ivory/95 backdrop-blur-sm px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden shadow-[0_-4px_16px_rgba(32,37,33,0.06)]"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-ivory/95 backdrop-blur-sm px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden shadow-[0_-4px_16px_rgba(32,37,33,0.06)]"
       >
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
           <div className="min-w-0">

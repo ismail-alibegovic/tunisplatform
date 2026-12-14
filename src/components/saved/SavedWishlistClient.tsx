@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Compass, Heart, Trash2 } from "lucide-react";
 import { TourCard } from "@/components/tours/TourCard";
 import { Button, buttonVariants } from "@/components/ui/Button";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
@@ -74,7 +75,7 @@ export function SavedWishlistClient({
 
   if (!isHydrated) {
     return (
-      <div className="rounded-[1.75rem] border border-sand bg-linen/60 p-10 text-center tabular-nums text-sm text-slate">
+      <div className="rounded-[1.75rem] bg-linen p-10 text-center tabular-nums text-sm text-slate">
         {messages.common.loading}
       </div>
     );
@@ -88,7 +89,7 @@ export function SavedWishlistClient({
         description={messages.saved.emptyBody}
         actionLabel={messages.saved.browseToursBtn}
         actionHref={`/${locale}/tours`}
-        className="rounded-[1.75rem] border-sand bg-linen/50 py-16"
+        className="rounded-[1.75rem] border-transparent bg-linen py-16"
         secondaryAction={
           <LocaleLink
             href="/collections"
@@ -112,7 +113,7 @@ export function SavedWishlistClient({
   return (
     <div className="space-y-16">
       {/* Editorial Summary & Actions */}
-      <div className="flex flex-col gap-5 border-y border-t-2 border-t-ink border-b-sand py-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-5 border-y border-ink/15 py-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm font-semibold text-petrol">
             {copy.summaryLabel}
@@ -159,7 +160,7 @@ export function SavedWishlistClient({
       {/* Saved Excursions */}
       {savedTours.length > 0 && (
         <section className="space-y-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-sand pb-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h2 className="type-display-section text-ink">
               {messages.saved.savedToursTitle}{" "}
               <span className="font-serif italic font-normal text-slate">
@@ -179,7 +180,7 @@ export function SavedWishlistClient({
             {savedTours.map((tour) => (
               <div key={tour.id} className="flex flex-col gap-3">
                 <TourCard tour={tour} className="flex-1" />
-                <div className="flex items-center justify-between gap-2 border-t border-sand/80 pt-2">
+                <div className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
                     className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-petrol hover:text-accent"
@@ -202,13 +203,14 @@ export function SavedWishlistClient({
               </div>
             ))}
           </div>
+          <DemoNote locale={locale} />
         </section>
       )}
 
       {/* Saved Collections */}
       {savedCollections.length > 0 && (
         <section className="space-y-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-sand pb-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h2 className="type-display-section text-ink">
               {messages.saved.savedCollectionsTitle}{" "}
               <span className="font-serif italic font-normal text-slate">
@@ -224,13 +226,13 @@ export function SavedWishlistClient({
             </LocaleLink>
           </div>
 
-          <ul className="border-t-2 border-ink">
+          <ul className="border-t border-ink/15">
             {savedCollections.map((col) => {
               const asset = mediaManifest.find((m) => m.id === col.heroImageId);
               return (
                 <li
                   key={col.id}
-                  className="grid gap-6 border-b border-sand py-7 sm:grid-cols-[14rem_1fr] sm:items-center"
+                  className="grid gap-6 border-b border-ink/10 py-7 sm:grid-cols-[14rem_1fr] sm:items-center"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-linen sm:aspect-[4/3]">
                     {asset && (

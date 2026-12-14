@@ -115,7 +115,7 @@ export function ShortDayChart({
       <div className="mt-6 sm:mt-10">
         <div
           aria-hidden="true"
-          className="mr-16 hidden justify-between border-b-2 border-ink pb-2 text-sm font-bold tabular-nums md:flex"
+          className="mr-16 hidden justify-between border-b border-ink/15 pb-2 text-sm font-bold tabular-nums md:flex"
         >
           {HOURS.map((h) => (
             <span key={h}>{h}:00</span>
@@ -132,7 +132,7 @@ export function ShortDayChart({
               const labelLeft = span.left > 55;
               const price = getViewPrice(tour, city);
               return (
-                <li key={tour.slug} className="border-b border-sand">
+                <li key={tour.slug} className="border-b border-ink/10">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
                     className="group relative grid grid-cols-[5.5rem_1fr_auto] items-center gap-4 py-3 md:block md:h-[7.25rem] md:py-0"

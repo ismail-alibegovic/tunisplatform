@@ -192,7 +192,7 @@ export default async function DestinationDetailPage({
             <p className="mt-4 max-w-md text-lg">
               {fill(copy.pickupBody, { city: town.name })} {getSiteCopy(lang).demo.times}.
             </p>
-            <ul className="mt-7 border-t-2 border-ink">
+            <ul className="mt-7 border-t border-ink/15">
               {town.pickupZones.map((zone) => (
                 <li key={zone.id} className="border-b border-ink/20 py-4">
                   <span className="flex flex-wrap justify-between gap-x-6 text-lg font-bold">
@@ -284,7 +284,7 @@ export default async function DestinationDetailPage({
 
       <nav
         aria-label={copy.othersTitle.join(" ")}
-        className="page-shell border-t border-sand py-14 sm:py-20"
+        className="page-shell border-t border-ink/10 py-14 sm:py-20"
       >
         <h2 className="text-2xl">
           <SplitTitle parts={copy.othersTitle} />

@@ -82,13 +82,13 @@ export default async function ExperiencesPage({ params }: { params: Params }) {
                   sizes="(max-width: 1023px) 100vw, 55vw"
                   className="-z-20 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <span className="absolute inset-0 -z-10 bg-gradient-to-t from-petrol-deep/90 via-petrol-deep/30 to-transparent" />
+                <span className="absolute inset-0 -z-10 bg-gradient-to-t from-petrol-deep/90 via-petrol-deep/20 via-45% to-transparent to-75%" />
                 <h2
                   className={cn(
-                    "leading-[0.98] tracking-[-0.05em]",
+                    "tracking-[-0.05em]",
                     i < 2
-                      ? "text-[clamp(2.2rem,4.2vw,4rem)]"
-                      : "text-[clamp(1.9rem,2.7vw,2.6rem)]",
+                      ? "text-[clamp(2.2rem,4.2vw,4rem)] leading-[0.98]"
+                      : "text-[clamp(1.9rem,2.7vw,2.6rem)] leading-none",
                   )}
                 >
                   {theme.name}
@@ -107,9 +107,9 @@ export default async function ExperiencesPage({ params }: { params: Params }) {
         <h2 className="type-display-section">
           <SplitTitle parts={copy.themes.moreTitle} />
         </h2>
-        <ul className="border-t-2 border-ink">
+        <ul className="border-t border-ink/15">
           {copy.themes.more.map((item) => (
-            <li key={item.href} className="border-b border-sand">
+            <li key={item.href} className="border-b border-ink/10">
               <LocaleLink
                 href={item.href}
                 className="group grid items-baseline gap-x-6 gap-y-1 py-5 sm:grid-cols-[14rem_1fr_auto]"

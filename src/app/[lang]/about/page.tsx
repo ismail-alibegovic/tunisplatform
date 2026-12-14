@@ -82,7 +82,7 @@ export default async function AboutPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section id="guides" className="scroll-mt-16 bg-sand/55 py-16 sm:py-28">
+      <section id="guides" className="scroll-mt-16 bg-linen py-16 sm:py-28">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.guidesTitle} />
@@ -102,11 +102,11 @@ export default async function AboutPage({ params }: { params: Params }) {
           <h2 className="type-display-section">
             <SplitTitle parts={copy.howTitle} />
           </h2>
-          <dl className="mt-9 border-t-2 border-ink">
+          <dl className="mt-9 border-t border-ink/15">
             {copy.how.map(([title, body]) => (
               <div
                 key={title}
-                className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[14rem_1fr]"
+                className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[14rem_1fr]"
               >
                 <dt className="text-lg font-extrabold leading-snug tracking-[-0.02em]">
                   {title}

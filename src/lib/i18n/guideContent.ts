@@ -11,6 +11,8 @@ interface TopicText {
 
 export interface GuideTopic {
   id: string;
+  /** Small picture beside the title, from the media manifest. */
+  photoId: string;
   /** Places where this matters, or a way to pick them by their records. */
   places?: string[];
   tripsHref?: string;
@@ -26,6 +28,7 @@ export interface GuideTopic {
 const TOPICS: GuideTopic[] = [
   {
     id: "dress",
+    photoId: "kairouan-sidi-sahbi-courtyard",
     places: ["kairouan-great-mosque", "kairouan-sidi-sahbi", "kairouan-medina"],
     tripsHref: "/tours?category=cultural-historical",
     sourceUrl: TRAVEL_ADVICE,
@@ -48,6 +51,7 @@ const TOPICS: GuideTopic[] = [
   },
   {
     id: "customs",
+    photoId: "activity-tunisian-mint-tea",
     sourceUrl: TRAVEL_ADVICE,
     en: {
       title: "Customs and Ramadan",
@@ -68,6 +72,7 @@ const TOPICS: GuideTopic[] = [
   },
   {
     id: "papers",
+    photoId: "sidi-bou-said-door",
     sourceUrl: TRAVEL_ADVICE,
     en: {
       title: "Photos and papers",
@@ -88,6 +93,7 @@ const TOPICS: GuideTopic[] = [
   },
   {
     id: "coast",
+    photoId: "kuriat-islands-beach",
     places: ["kuriat-islands", "mahdia-cape-africa", "port-el-kantaoui-marina"],
     tripsHref: "/tours?category=mediterranean-coastal",
     sourceUrl: TRAVEL_ADVICE,
@@ -110,6 +116,7 @@ const TOPICS: GuideTopic[] = [
   },
   {
     id: "desert",
+    photoId: "activity-camel-caravan",
     places: ["matmata", "chott-el-jerid", "chebika", "ksar-ghilane"],
     tripsHref: "/tours?category=sahara-desert",
     sourceUrl: TRAVEL_ADVICE,
@@ -132,6 +139,7 @@ const TOPICS: GuideTopic[] = [
   },
   {
     id: "bring",
+    photoId: "el-jem-arena",
     places: ["el-jem-amphitheatre", "carthage-antonine-baths", "dougga"],
     tripsHref: "/tours?duration=full-day",
     en: {
@@ -153,6 +161,7 @@ const TOPICS: GuideTopic[] = [
   },
   {
     id: "family",
+    photoId: "friguia-park-giraffes",
     places: ["friguia-park", "monastir-ribat", "el-jem-amphitheatre"],
     tripsHref: "/tours?pick=families",
     en: {
@@ -175,8 +184,9 @@ const TOPICS: GuideTopic[] = [
 ];
 
 export function getGuideTopics(locale: ActiveLocale) {
-  return TOPICS.map(({ id, places = [], tripsHref, sourceUrl, ...text }) => ({
+  return TOPICS.map(({ id, photoId, places = [], tripsHref, sourceUrl, ...text }) => ({
     id,
+    photoId,
     places,
     tripsHref,
     sourceUrl,

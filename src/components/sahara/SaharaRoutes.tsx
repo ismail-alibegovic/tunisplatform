@@ -61,7 +61,7 @@ export function SaharaRoutes({
       <div
         role="group"
         aria-label={copy.routesTitle.join(" ")}
-        className="grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4"
+        className="grid border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4"
       >
         {routes.map(({ tour: item }) => (
           <button
@@ -74,7 +74,7 @@ export function SaharaRoutes({
               setStopId(null);
             }}
             className={cn(
-              "cursor-pointer border-b border-sand py-4 pr-6 text-left text-lg leading-snug tracking-[-0.02em]",
+              "cursor-pointer border-b border-ink/10 py-4 pr-6 text-left text-lg leading-snug tracking-[-0.02em]",
               item.slug === tour.slug
                 ? "font-extrabold underline decoration-terracotta decoration-[3px] underline-offset-[6px]"
                 : "font-semibold text-slate hover:text-ink",
@@ -110,14 +110,14 @@ export function SaharaRoutes({
           )}
           {getItineraryDays(tour.durationDays).map((day) => (
             <div key={day} className="mb-6">
-              <h3 className="border-b-2 border-ink pb-2 text-xl">
+              <h3 className="border-b border-ink/15 pb-2 text-xl">
                 {copy.day} {day}
               </h3>
               <ol>
                 {stops
                   .filter((stop) => stop.day === day)
                   .map((stop) => (
-                    <li key={stop.id} className="border-b border-sand">
+                    <li key={stop.id} className="border-b border-ink/10">
                       <button
                         type="button"
                         onClick={() => {

@@ -114,7 +114,7 @@ export default async function TermsPage({
         <div className="max-w-4xl space-y-12">
           {/* Concise Honest Preview Notice */}
           <div
-            className="rounded-[1.75rem] border border-petrol/20 bg-linen/70 p-6 sm:p-8"
+            className="rounded-[1.75rem] bg-linen p-6 sm:p-8"
             data-testid="terms-demo-notice"
           >
             <div className="flex items-start gap-3.5">
@@ -149,7 +149,7 @@ export default async function TermsPage({
             </div>
 
             {/* Mobile stacked editorial rows */}
-            <div className="divide-y divide-sand border-y border-t-2 border-t-ink border-b-sand sm:hidden">
+            <div className="divide-y divide-ink/10 border-y border-ink/15 sm:hidden">
               {tiers.map((tier) => (
                 <div key={tier.type} className="py-5 space-y-1.5">
                   <p className="text-lg font-extrabold tracking-[-0.02em] text-ink">
@@ -166,10 +166,10 @@ export default async function TermsPage({
             </div>
 
             {/* Tablet & desktop reference table */}
-            <div className="hidden sm:block overflow-x-auto border-t-2 border-ink">
+            <div className="hidden sm:block overflow-x-auto border-t border-ink/15">
               <table className="w-full min-w-[500px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-sand text-xs font-bold uppercase tracking-[0.04em] text-slate">
+                  <tr className="border-b border-ink/10 text-xs font-bold text-slate">
                     <th className="py-3.5 pr-4">
                       {termsEd.cancellationSection?.headers?.type ??
                         messages.terms.colType}
@@ -184,7 +184,7 @@ export default async function TermsPage({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-sand">
+                <tbody className="divide-y divide-ink/10">
                   {tiers.map((tier) => (
                     <tr key={tier.type}>
                       <td className="py-4 pr-4 font-bold text-ink">
@@ -202,7 +202,7 @@ export default async function TermsPage({
           </article>
 
           {/* Section 2: Weather & Seasonal Operations */}
-          <article className="space-y-3 border-t border-sand pt-8">
+          <article className="space-y-3 border-t border-ink/10 pt-8">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
               {termsEd.weatherSection?.title ??
                 "2. Seasonal Schedules & Weather Conditions"}
@@ -214,17 +214,17 @@ export default async function TermsPage({
           </article>
 
           {/* Section 3: Pricing, Quotes & Preview Bookings */}
-          <article className="space-y-4 border-t border-sand pt-8">
+          <article className="space-y-4 border-t border-ink/10 pt-8">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
               {termsEd.pricingSection?.title ??
                 "3. Pricing, Quotes & Preview Bookings"}
             </h2>
-            <dl className="border-t-2 border-ink">
+            <dl className="border-t border-ink/15">
               {isPl && termsEd.pricingSection?.items?.length ? (
                 termsEd.pricingSection.items.map((item) => (
                   <div
                     key={item.label}
-                    className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]"
+                    className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]"
                   >
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
                       {item.label.replace(/:$/, "")}
@@ -234,7 +234,7 @@ export default async function TermsPage({
                 ))
               ) : (
                 <>
-                  <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">
+                  <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
                       Standard and VIP prices
                     </dt>
@@ -243,7 +243,7 @@ export default async function TermsPage({
                       matching Standard Experience.
                     </dd>
                   </div>
-                  <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">
+                  <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
                       Children
                     </dt>
@@ -254,7 +254,7 @@ export default async function TermsPage({
                       counts.
                     </dd>
                   </div>
-                  <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">
+                  <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
                       On-request &amp; VIP transfers
                     </dt>
@@ -264,7 +264,7 @@ export default async function TermsPage({
                       the local operator.
                     </dd>
                   </div>
-                  <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">
+                  <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
                       Local browser preview
                     </dt>
@@ -280,7 +280,7 @@ export default async function TermsPage({
           </article>
 
           {/* Section 4: Pickup Punctuality & Conduct */}
-          <article className="space-y-3 border-t border-sand pt-8">
+          <article className="space-y-3 border-t border-ink/10 pt-8">
             <div className="flex items-start sm:items-center gap-2.5">
               <ShieldCheck className="mt-1 sm:mt-0 h-5 w-5 shrink-0 text-olive" />
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">

@@ -38,9 +38,9 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
   }, [groups, activeGroupId, query]);
 
   return (
-    <div className="space-y-8">
+    <div className="grid items-start gap-x-16 gap-y-10 lg:grid-cols-[18rem_1fr]">
       {/* Category Chips & Search */}
-      <div className="rounded-xl border border-sand bg-linen/55 p-4 sm:p-5 space-y-4">
+      <div className="min-w-0 space-y-4 lg:sticky lg:top-28">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate" />
           <input
@@ -52,7 +52,7 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={messages.faq.searchPlaceholder}
             aria-label={messages.faq.searchPlaceholder}
-            className="w-full min-h-[44px] rounded-xl border border-sand bg-ivory pl-10 pr-11 py-2.5 text-base sm:text-sm text-ink focus:border-petrol"
+            className="field !pl-10 !pr-11"
           />
           {query && (
             <button
@@ -67,7 +67,7 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
         </div>
 
         <div
-          className="flex flex-nowrap gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0"
+          className="rail-bleed flex snap-x gap-2 overflow-x-auto pb-1 lg:mx-0 lg:flex-col lg:items-start lg:gap-1 lg:overflow-visible lg:px-0"
           role="group"
           aria-label={
             isPl ? "Filtruj pytania według tematu" : "Filter FAQ by topic"
@@ -78,10 +78,10 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
             aria-pressed={activeGroupId === "all"}
             onClick={() => setActiveGroupId("all")}
             className={cn(
-              "inline-flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm sm:text-xs font-semibold transition-colors cursor-pointer",
+              "inline-flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors cursor-pointer",
               activeGroupId === "all"
                 ? "border-petrol bg-petrol text-ivory"
-                : "border-sand bg-ivory text-ink hover:bg-linen",
+                : "border-ink/20 text-ink hover:border-petrol lg:border-transparent lg:hover:bg-linen",
             )}
           >
             {messages.faq.allCategories}
@@ -93,10 +93,10 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
               aria-pressed={activeGroupId === g.id}
               onClick={() => setActiveGroupId(g.id)}
               className={cn(
-                "inline-flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm sm:text-xs font-semibold transition-colors cursor-pointer",
+                "inline-flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors cursor-pointer",
                 activeGroupId === g.id
                   ? "border-petrol bg-petrol text-ivory"
-                  : "border-sand bg-ivory text-ink hover:bg-linen",
+                  : "border-ink/20 text-ink hover:border-petrol lg:border-transparent lg:hover:bg-linen",
               )}
             >
               {g.title}
@@ -121,24 +121,23 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
           }}
         />
       ) : (
-        <div className="space-y-10">
+        <div className="min-w-0 space-y-12">
           {visibleGroups.map((group) => (
-            <section key={group.id} id={group.id} className="space-y-4">
+            <section key={group.id} id={group.id} className="scroll-mt-28 space-y-4">
               <div>
-                <h2 className="font-display text-xl sm:text-2xl text-ink">
+                <h2 className="text-2xl leading-tight sm:text-3xl">
                   {group.title}
                 </h2>
-                <p className="mt-1 max-w-[65ch] text-base sm:text-sm text-slate leading-relaxed">
+                <p className="mt-1 max-w-[65ch] leading-relaxed text-slate">
                   {group.description}
                 </p>
               </div>
               <Accordion
                 items={group.items.map((item, idx) => ({
                   id: `${group.id}-${idx}`,
-                  meta: String(idx + 1).padStart(2, "0"),
                   title: item.question,
                   content: (
-                    <p className="max-w-[65ch] text-base sm:text-[15px] leading-[1.68] text-ink/85">
+                    <p className="max-w-[65ch] leading-relaxed text-ink/85">
                       {item.answer}
                     </p>
                   ),

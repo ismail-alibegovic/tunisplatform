@@ -116,7 +116,7 @@ export function PlanShare({
                 maxLength={80}
                 placeholder={copy.defaultName}
                 onChange={(event) => setName(event.target.value)}
-                className="field flex-1"
+                className="field sm:flex-1"
               />
               <Button type="submit" variant="petrol" data-testid="plan-save">
                 <Save className="h-4 w-4" aria-hidden="true" />

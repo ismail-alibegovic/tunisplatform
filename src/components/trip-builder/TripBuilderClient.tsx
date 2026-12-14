@@ -2959,7 +2959,7 @@ export function TripBuilderClient({
                 </p>
 
                 {savedQuotes.length > 0 && (
-                  <div className="mt-6 rounded-[1.25rem] border border-sand bg-linen/60 p-4 space-y-2.5">
+                  <div className="mt-6 rounded-[1.25rem] bg-linen p-4 space-y-2.5">
                     <div className="flex items-center gap-2 text-petrol">
                       <FileCheck2 className="h-4 w-4 shrink-0" />
                       <h3 className="text-sm font-extrabold text-ink">
@@ -2970,7 +2970,7 @@ export function TripBuilderClient({
                       {savedQuotes.slice(0, 4).map((q) => (
                         <li
                           key={q.id ?? q.reference}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sand bg-ivory px-3 py-2"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-3 py-2"
                         >
                           <span className="font-bold tabular-nums text-ink">
                             {q.reference}
@@ -3073,7 +3073,7 @@ export function TripBuilderClient({
                     {formErrors.plan && (
                       <p
                         role="alert"
-                        className="rounded-xl border border-terracotta/40 bg-terracotta/10 px-4 py-3 text-xs font-bold text-accent"
+                        className="rounded-2xl bg-terracotta/15 px-4 py-3 text-xs font-bold text-accent"
                       >
                         {formErrors.plan}
                       </p>
@@ -3252,7 +3252,7 @@ export function TripBuilderClient({
                   onClick={() =>
                     replaceTargetId && replaceTourItem(replaceTargetId, tour)
                   }
-                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-sand bg-ivory px-4 py-3 text-left transition-colors hover:bg-linen cursor-pointer"
+                  className="flex w-full items-center justify-between gap-3 rounded-2xl bg-paper px-4 py-3 text-left transition-colors hover:bg-linen cursor-pointer"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-ink">
