@@ -280,6 +280,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
   test("16: Validate unavailable/blackout and winter out-of-season dates on Kuriat Islands", async ({
     page,
   }) => {
+    await page.clock.setFixedTime(new Date("2026-06-01T12:00:00Z"));
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/tours/kuriat-islands-sea-escape");
 
