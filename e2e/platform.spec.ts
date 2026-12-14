@@ -282,7 +282,8 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
   }) => {
     await page.clock.setFixedTime(new Date("2026-06-01T12:00:00Z"));
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/tours/kuriat-islands-sea-escape");
+    await page.goto("/tours/kuriat-islands-sea-escape?adults=3");
+    await expect(page.getByTestId("adults-count")).toHaveText("3");
 
     const dateInput = page.getByTestId("booking-date-input");
     const submitBtn = page.getByTestId("booking-submit-btn");

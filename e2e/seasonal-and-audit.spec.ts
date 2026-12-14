@@ -210,8 +210,9 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
   }) => {
     // Desktop — Out-of-season on Kuriat Islands (Jan date)
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/tours/kuriat-islands-sea-escape");
+    await page.goto("/tours/kuriat-islands-sea-escape?adults=3");
     const desktopBooking = page.getByTestId("desktop-booking-module");
+    await expect(desktopBooking.getByTestId("adults-count")).toHaveText("3");
     await desktopBooking.getByTestId("booking-date-input").fill(WINTER_DATE);
     const kuriatStatus = desktopBooking.getByTestId(
       "booking-availability-status",
@@ -220,7 +221,8 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await expect(kuriatStatus).toContainText("Not operating in this season");
 
     // Desktop — No scheduled departure on non-operating weekday (Wednesday on El Jem Mon/Tue/Thu/Sat)
-    await page.goto("/tours/el-jem-kairouan-monastir-heritage");
+    await page.goto("/tours/el-jem-kairouan-monastir-heritage?adults=3");
+    await expect(desktopBooking.getByTestId("adults-count")).toHaveText("3");
     await desktopBooking
       .getByTestId("booking-date-input")
       .fill(NON_OPERATING_WED);
