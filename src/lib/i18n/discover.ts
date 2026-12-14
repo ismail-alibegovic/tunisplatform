@@ -89,6 +89,12 @@ const en = {
     pending: "To be confirmed",
     none: "None listed",
     view: "View excursion",
+    marks: {
+      cheapest: "Lowest price",
+      shortest: "Shortest",
+      longest: "Longest",
+      earliest: "Back first",
+    },
     rows: {
       adult: "Adult, per person",
       child: "Child, up to {age}",
@@ -339,6 +345,12 @@ const pl: typeof en = {
     pending: "Do potwierdzenia",
     none: "Brak informacji",
     view: "Zobacz wycieczkę",
+    marks: {
+      cheapest: "Najniższa cena",
+      shortest: "Najkrócej",
+      longest: "Najdłużej",
+      earliest: "Wraca pierwsza",
+    },
     rows: {
       adult: "Dorosły, za osobę",
       child: "Dziecko, do {age} lat",

@@ -41,11 +41,11 @@ export default async function ComparePage({
 
   return (
     <>
-      <header className="page-shell pb-6 pt-8 sm:pb-10 sm:pt-16">
-        <h1 className="type-display-page max-w-4xl">
+      <header className="page-shell pb-6 pt-7 sm:pb-9 sm:pt-12">
+        <h1 className="type-display-section max-w-4xl">
           <SplitTitle parts={copy.title} />
         </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed sm:text-lg text-slate">
           {copy.intro}
         </p>
       </header>

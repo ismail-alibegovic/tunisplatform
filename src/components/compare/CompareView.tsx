@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Columns3, Plus, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Columns3, Plus, X } from "lucide-react";
 import {
   formatActiveDuration,
   formatOperatingMonths,
@@ -11,17 +11,17 @@ import {
   getEffectiveSeasonsAndMonths,
 } from "@/components/tour-detail/tourDetailFormat";
 import { buttonVariants } from "@/components/ui/Button";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { DayLine } from "@/components/ui/DayLine";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
-import { formatClock } from "@/lib/dayline";
+import { formatClock, parseClock } from "@/lib/dayline";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { fill } from "@/lib/i18n/pages";
-import { getSiteCopy } from "@/lib/i18n/site";
 import {
   getChildUnitPrice,
   getEffectiveChildMaxAge,
@@ -68,7 +68,6 @@ export function CompareView({ tours }: { tours: Tour[] }) {
   const router = useRouter();
   const { locale, messages } = useLocale();
   const copy = getDiscoverCopy(locale).compare;
-  const { demo } = getSiteCopy(locale);
   const {
     compareTourSlugs,
     setCompareTours,
@@ -131,6 +130,42 @@ export function CompareView({ tours }: { tours: Tour[] }) {
     </span>
   );
 
+  // Facts worked out from the columns, never a recommendation.
+  const adultAmount = ({ tour, option }: Column) =>
+    getStartingPriceForTour(tour, option.citySlug, locale).amount;
+  const minutesAway = ({ option }: Column) => {
+    const { departureTime, returnTime, durationDays } = option.schedule;
+    return (
+      (durationDays - 1) * 1440 +
+      (parseClock(returnTime) ?? 0) -
+      (parseClock(departureTime) ?? 0)
+    );
+  };
+  const only = (value: (column: Column) => number | null, pick: typeof Math.min) => {
+    const values = columns.map(value);
+    if (columns.length < 2 || values.some((v) => v === null)) return null;
+    const best = pick(...(values as number[]));
+    const hits = values.filter((v) => v === best);
+    return hits.length === 1 ? columns[values.indexOf(best)].tour.slug : null;
+  };
+  const cheapest = only(adultAmount, Math.min);
+  const earliest = only(
+    ({ option }) =>
+      (option.schedule.durationDays - 1) * 1440 +
+      (parseClock(option.schedule.returnTime) ?? 0),
+    Math.min,
+  );
+  const shortest = only(minutesAway, Math.min);
+  const longest = only(minutesAway, Math.max);
+  const marks: Record<string, [string | null, string][]> = {
+    adult: [[cheapest, copy.marks.cheapest]],
+    duration: [
+      [shortest, copy.marks.shortest],
+      [longest, copy.marks.longest],
+    ],
+    back: [[earliest, copy.marks.earliest]],
+  };
+
   const list = (items: string[], icon?: ReactNode) =>
     items.length === 0 ? (
       copy.none
@@ -156,7 +191,14 @@ export function CompareView({ tours }: { tours: Tour[] }) {
       key: "adult",
       label: copy.rows.adult,
       value: ({ tour, option }) => (
-        <span className="text-xl font-extrabold tracking-[-0.03em] sm:text-2xl">
+        <span
+          className={cn(
+            "font-extrabold leading-tight tracking-[-0.04em]",
+            adultAmount({ tour, option } as Column) === null
+              ? "text-base sm:text-xl"
+              : "text-2xl sm:text-[2rem]",
+          )}
+        >
           {price(getStartingPriceForTour(tour, option.citySlug, locale).amount)}
         </span>
       ),
@@ -176,12 +218,21 @@ export function CompareView({ tours }: { tours: Tour[] }) {
       label: copy.rows.tiers,
       value: ({ standard, vip }) => (
         <>
-          <span className="block">
-            {copy.standard}: {tier(standard.offered, standard.amount)}
-          </span>
-          <span className="block">
-            {copy.vip}: {tier(vip.offered, vip.amount)}
-          </span>
+          {(
+            [
+              [copy.standard, standard],
+              [copy.vip, vip],
+            ] as const
+          ).map(([name, { offered, amount }]) => (
+            <span key={name} className="block sm:flex sm:gap-2">
+              <span className="block text-[13px] font-normal text-slate sm:w-20 sm:text-[15px]">
+                {name}
+              </span>
+              <span className="tabular-nums max-sm:mb-1.5 max-sm:block">
+                {tier(offered, amount)}
+              </span>
+            </span>
+          ))}
         </>
       ),
     },
@@ -219,6 +270,7 @@ export function CompareView({ tours }: { tours: Tour[] }) {
             back={option.schedule.returnTime}
             days={tour.durationDays}
             locale={locale}
+            note={false}
           />
         </>
       ),
@@ -284,109 +336,177 @@ export function CompareView({ tours }: { tours: Tour[] }) {
     columns.length === 3 && "md:grid-cols-3",
   );
 
+  const cell = (row: (typeof rows)[number], column: Column) => (
+    <li
+      key={column.tour.slug}
+      className={cn(
+        "min-w-0 break-words text-[15px] font-medium leading-snug",
+        row.long && "max-md:border-t max-md:border-ink/10 max-md:pt-4 max-md:first:border-0 max-md:first:pt-0",
+      )}
+    >
+      <span
+        className={cn(
+          "mb-1 block font-extrabold",
+          row.long ? "md:sr-only" : "sr-only",
+        )}
+      >
+        {column.tour.title}
+      </span>
+      {row.value(column)}
+      {(marks[row.key] ?? [])
+        .filter(([slug]) => slug === column.tour.slug)
+        .map(([, label]) => (
+          <span
+            key={label}
+            data-testid={`compare-mark-${row.key}`}
+            className="mt-1.5 block w-fit rounded-full bg-aqua/60 px-2.5 py-1 text-xs font-bold leading-none text-petrol-deep"
+          >
+            {label}
+          </span>
+        ))}
+    </li>
+  );
+
   return (
     <div className="page-shell pb-20 sm:pb-28" data-testid="compare-view">
-      <label className="block max-w-xs text-sm font-medium text-slate">
-        {copy.city}
-        <select
-          data-testid="compare-city"
-          value={city}
-          onChange={(e) =>
-            setPreferredDepartureCity(e.target.value as DepartureHubSlug)
-          }
-          className="field mt-1"
-        >
-          {hubs.map((hub) => (
-            <option key={hub.slug} value={hub.slug}>
-              {hub.name}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 sm:mb-8">
+        <label className="flex items-center gap-3 text-[15px] font-medium text-slate max-sm:w-full max-sm:justify-between">
+          <span className="sm:shrink-0">{copy.city}</span>
+          <select
+            data-testid="compare-city"
+            value={city}
+            onChange={(e) =>
+              setPreferredDepartureCity(e.target.value as DepartureHubSlug)
+            }
+            className="field w-44"
+          >
+            {hubs.map((hub) => (
+              <option key={hub.slug} value={hub.slug}>
+                {hub.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        {columns.length < MAX_COMPARE_TOURS && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {columns.length === 1 && <p className="text-slate">{copy.onlyOne}</p>}
+            <LocaleLink
+              href="/tours"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              {copy.addMore}
+            </LocaleLink>
+          </div>
+        )}
+      </div>
 
-      <ul className={cn(grid, "mt-8")}>
+      {/* The photos scroll away, the names and the way out stay in view. */}
+      <ul className={grid}>
         {columns.map(({ tour }) => {
           const cover = tour.images.find((i) => i.isPrimary) ?? tour.images[0];
           return (
             <li
               key={tour.slug}
               data-testid={`compare-column-${tour.slug}`}
-              className="flex min-w-0 flex-col"
+              className="relative min-w-0"
             >
-              <div className="arch relative aspect-[4/5] bg-linen sm:aspect-square lg:aspect-[4/3] lg:rounded-[1.5rem]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-linen sm:aspect-[4/3] sm:rounded-[1.75rem]">
                 <Image
                   src={cover.src}
                   alt=""
                   fill
+                  priority
                   sizes="(max-width: 1023px) 45vw, 26rem"
                   className="object-cover"
                 />
               </div>
-              <h2 className="mt-3 text-[0.95rem] leading-tight [overflow-wrap:anywhere] sm:text-2xl">
-                <LocaleLink
-                  href={`/tours/${tour.slug}`}
-                  className="hover:text-accent"
-                >
-                  {tour.title}
-                </LocaleLink>
-              </h2>
               <button
                 type="button"
                 data-testid={`compare-remove-${tour.slug}`}
                 aria-label={fill(copy.removeLabel, { title: tour.title })}
+                title={messages.common.remove}
                 onClick={() => remove(tour.slug)}
-                className="mt-auto inline-flex min-h-11 cursor-pointer items-center gap-1.5 self-start text-sm font-bold text-slate hover:text-accent"
+                className="absolute right-1.5 top-1.5 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-paper transition-colors hover:bg-linen sm:right-3 sm:top-3"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
-                {messages.common.remove}
+                <X className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
               </button>
             </li>
           );
         })}
       </ul>
-
-      <p className="mt-3 text-sm text-slate">{demo.terms}</p>
-
-      {rows.map((row) => (
-        <section
-          key={row.key}
-          data-testid={`compare-row-${row.key}`}
-          className="mt-5 border-t-2 border-ink/80 pt-3"
-        >
-          <h3 className="text-sm font-bold text-slate">{row.label}</h3>
-          <ul className={cn(row.long ? stacked : grid, "mt-2")}>
-            {columns.map((column) => (
-              <li
-                key={column.tour.slug}
-                className="min-w-0 break-words text-[15px] font-medium leading-snug"
-              >
-                <span
-                  className={cn(
-                    "mb-1 block font-extrabold",
-                    row.long ? "md:sr-only" : "sr-only",
-                  )}
+      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top,0px))] z-20 -mx-2 bg-ivory px-2 py-3 sm:top-16 lg:top-[4.75rem]">
+        <ul className={grid}>
+          {columns.map(({ tour, option }) => (
+            <li key={tour.slug} className="min-w-0">
+              <h2 className="text-sm leading-tight [overflow-wrap:anywhere] max-sm:line-clamp-3 sm:text-xl lg:text-2xl">
+                <LocaleLink
+                  href={`/tours/${tour.slug}?city=${option.citySlug}`}
+                  className="hover:text-accent"
                 >
-                  {column.tour.title}
-                </span>
-                {row.value(column)}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                  {tour.title}
+                </LocaleLink>
+              </h2>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <ul className={cn(stacked, "mt-9")}>
-        {columns.map(({ tour, option }) => (
+      {rows
+        .filter((row) => !row.long)
+        .map((row) => (
+          <section
+            key={row.key}
+            data-testid={`compare-row-${row.key}`}
+            className="border-t border-ink/15 py-4"
+          >
+            <h3 className="text-[13px] font-medium text-slate">{row.label}</h3>
+            <ul className={cn(grid, "mt-1.5")}>
+              {columns.map((column) => cell(row, column))}
+            </ul>
+          </section>
+        ))}
+
+      {rows
+        .filter((row) => row.long)
+        .map((row, i) => (
+          <details
+            key={row.key}
+            open={i === 0}
+            data-testid={`compare-row-${row.key}`}
+            className="group border-t border-ink/15 last-of-type:border-b"
+          >
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold tracking-[-0.02em] transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+              {row.label}
+              <ChevronDown
+                className="h-4 w-4 text-slate transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <ul className={cn(stacked, "pb-6 pt-1")}>
+              {columns.map((column) => cell(row, column))}
+            </ul>
+          </details>
+        ))}
+
+      <DemoNote locale={locale} className="mt-4" />
+
+      <ul className={cn(stacked, "mt-8 gap-y-2.5")}>
+        {columns.map(({ tour, option }, i) => (
           <li key={tour.slug}>
             <LocaleLink
               href={`/tours/${tour.slug}?city=${option.citySlug}`}
               className={buttonVariants({
-                className: "h-full w-full min-w-0 justify-between whitespace-normal text-left",
+                variant: i === 0 && columns.length === 1 ? "primary" : "outline",
+                className:
+                  "h-full min-h-14 w-full min-w-0 justify-between whitespace-normal py-2.5 pl-5 text-left",
               })}
             >
               <span>
-                {copy.view}
-                <span className="block text-sm font-medium">{tour.title}</span>
+                <span className="block text-[13px] font-medium text-slate">
+                  {copy.view}
+                </span>
+                <span className="block text-sm leading-tight">{tour.title}</span>
               </span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </LocaleLink>
@@ -394,18 +514,6 @@ export function CompareView({ tours }: { tours: Tour[] }) {
         ))}
       </ul>
 
-      {columns.length < MAX_COMPARE_TOURS && (
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <LocaleLink
-            href="/tours"
-            className={buttonVariants({ variant: "outline" })}
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            {copy.addMore}
-          </LocaleLink>
-          {columns.length === 1 && <p className="text-slate">{copy.onlyOne}</p>}
-        </div>
-      )}
     </div>
   );
 }
