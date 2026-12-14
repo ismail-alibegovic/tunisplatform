@@ -54,11 +54,11 @@ export default async function ToursPage({
 
   return (
     <>
-      <header className="page-shell pb-10 pt-10 sm:pb-14 sm:pt-16">
-        <h1 className="type-display-page max-w-5xl">
+      <header className="page-shell pb-5 pt-6 sm:pb-14 sm:pt-16">
+        <h1 className="type-display-page max-w-5xl max-sm:text-[clamp(1.95rem,8.4vw,2.25rem)]">
           <SplitTitle parts={copy.title} />
         </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate sm:text-xl">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate sm:mt-5 sm:text-xl">
           {copy.body}
         </p>
       </header>

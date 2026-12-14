@@ -180,7 +180,25 @@ export function evaluateCatalogue(
     nextAvailableDate: string | null;
   }[] = [];
 
-  for (const tour of tours) {
+  for (const sourceTour of tours) {
+    let tour = sourceTour;
+    if (filters.tourType !== "all") {
+      const departureOptions = sourceTour.departureOptions.flatMap((option) => {
+        if (!option.isAvailable) return [];
+        const variants = option.variants.filter(
+          (variant) => variant.tourType === filters.tourType,
+        );
+        return variants.length ? [{ ...option, variants }] : [];
+      });
+      if (departureOptions.length === 0) continue;
+
+      // Price, availability and party size all use the same bookable options.
+      tour = {
+        ...sourceTour,
+        departureOptions,
+        departureCitySlugs: departureOptions.map((option) => option.citySlug),
+      };
+    }
     if (
       filters.country &&
       tour.countrySlug &&
@@ -209,13 +227,6 @@ export function evaluateCatalogue(
     }
 
     if (!matchesDuration(tour, filters.duration)) {
-      continue;
-    }
-
-    if (
-      filters.tourType !== "all" &&
-      !tour.tourTypes.includes(filters.tourType)
-    ) {
       continue;
     }
 

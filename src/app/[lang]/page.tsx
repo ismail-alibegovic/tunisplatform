@@ -27,7 +27,7 @@ import {
   getLocalizedCollections,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
-import { getPublicDuration, PUBLIC_DURATIONS } from "@/lib/publicCatalogue";
+import { getPublicDuration } from "@/lib/publicCatalogue";
 import { toTourIndex } from "@/lib/tourIndex";
 import { toTourView, type TourView } from "@/lib/tourView";
 import { cn } from "@/lib/utils";
@@ -39,6 +39,13 @@ const HERO_PHOTOS: Record<HeroDuration, { id: string; position?: string }> = {
   "full-day": { id: "sidi-bou-said-rooftops" },
   "two-day": { id: "hero-sahara-dunes" },
 };
+
+const TRIP_PATHS = [
+  { key: "group", href: "/tours?format=standard", photo: "kairouan-sidi-sahbi-courtyard" },
+  { key: "vip", href: "/tours?format=vip", photo: "activity-private-yacht" },
+  { key: "plan", href: "/build-your-trip", photo: "sidi-bou-said-streets" },
+  { key: "transfer", href: "/build-your-trip?tab=transfer", photo: "hammamet-yasmine-marina" },
+] as const;
 
 const PICKS = [
   "el-jem-kairouan-monastir-heritage",
@@ -165,16 +172,27 @@ export default async function HomePage({
     <>
       <HomeHero tours={index} photos={heroPhotos} />
 
-      <nav aria-label={copy.hero.durationNav} data-testid="public-duration-categories" className="page-shell py-5 sm:py-8">
-        <ul className="grid gap-2 sm:grid-cols-3">
-          {PUBLIC_DURATIONS.map((duration, index) => (
-            <li key={duration}>
+      <nav aria-label={copy.tripPaths.label} data-testid="home-trip-paths" className="page-shell py-5 sm:py-8">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {TRIP_PATHS.map(({ key, href, photo: photoId }) => (
+            <li key={key} className="min-w-0">
               <LocaleLink
-                href={`/tours?duration=${duration}`}
-                className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-sand bg-ivory px-4 py-2.5 text-sm font-bold text-petrol-deep transition-colors hover:border-petrol sm:text-base"
+                href={href}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sand bg-ivory text-petrol-deep transition-colors hover:border-petrol focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
               >
-                {[copy.nav.halfDay, copy.nav.fullDay, copy.nav.sahara][index]}
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span className="relative block aspect-[2.4/1] overflow-hidden bg-aqua">
+                  <Image
+                    src={photo(photoId).src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1023px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                  />
+                </span>
+                <span className="flex min-h-[3.25rem] flex-1 items-center justify-between gap-2 px-3 py-2 text-sm font-bold leading-tight sm:px-4 sm:text-base">
+                  {copy.tripPaths[key]}
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                </span>
               </LocaleLink>
             </li>
           ))}

@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Image from "next/image";
-import { Check, X } from "lucide-react";
+import { CalendarPlus, Check, X } from "lucide-react";
 import { InteractiveRouteMap } from "@/components/tour-detail/InteractiveRouteMap";
 import {
   ItineraryTimeline,
@@ -46,7 +46,7 @@ import {
   getMatchingRoad,
   isSeaTrip,
 } from "@/lib/itinerary";
-import { getStartingPriceForTour } from "@/lib/pricing";
+import { getExperienceTierFromTourType, getExperienceTierLabel } from "@/lib/terminology";
 import { cn } from "@/lib/utils";
 import type {
   Attraction,
@@ -68,6 +68,8 @@ export interface TourDetailClientProps {
   roads: Partial<Record<DepartureHubSlug, RoadRoute>>;
   attractions: Attraction[];
 }
+
+const subscribeToLocation = () => () => {};
 
 export function TourDetailClient({
   tour,
@@ -110,8 +112,21 @@ export function TourDetailClient({
   const [selectedVariantOverride, setSelectedVariantOverride] =
     useState<TourVariant | null>(null);
 
+  const search = useSyncExternalStore(
+    subscribeToLocation,
+    () => window.location.search,
+    () => "",
+  );
+  const query = new URLSearchParams(search);
+  const requestedCity = query.get("city");
+  const requestedTier = query.get("tier");
+  const cityFromSearch = availableOptions.find(
+    (option) => option.citySlug === requestedCity,
+  )?.citySlug;
+
   const activeCitySlug: DepartureHubSlug = useMemo(() => {
-    if (manualCitySlug) return manualCitySlug;
+    const chosenCity = manualCitySlug ?? cityFromSearch;
+    if (chosenCity) return chosenCity;
     if (
       isHydrated &&
       availableOptions.some((opt) => opt.citySlug === preferredDepartureCity)
@@ -121,6 +136,7 @@ export function TourDetailClient({
     return defaultCitySlug;
   }, [
     manualCitySlug,
+    cityFromSearch,
     isHydrated,
     preferredDepartureCity,
     availableOptions,
@@ -130,6 +146,7 @@ export function TourDetailClient({
   const preferredCityUnsupported =
     isHydrated &&
     manualCitySlug === null &&
+    !cityFromSearch &&
     !availableOptions.some((opt) => opt.citySlug === preferredDepartureCity);
 
   const handleCityChange = (nextCitySlug: DepartureHubSlug) => {
@@ -152,8 +169,10 @@ export function TourDetailClient({
     ) {
       return selectedVariantOverride;
     }
-    return activeOption.variants[0];
-  }, [selectedVariantOverride, activeOption.variants]);
+    return activeOption.variants.find(
+      (variant) => getExperienceTierFromTourType(variant.tourType) === requestedTier,
+    ) ?? activeOption.variants[0];
+  }, [selectedVariantOverride, activeOption.variants, requestedTier]);
 
   const activeCityObj: DepartureCity = useMemo(() => {
     const found = departureCities.find((c) => c.slug === activeOption.citySlug);
@@ -177,11 +196,6 @@ export function TourDetailClient({
     );
     return matched.length > 0 ? matched : allCityPickups;
   }, [pickupLocationsByCity, activeOption]);
-
-  const startingPrice = useMemo(
-    () => getStartingPriceForTour(tour, activeOption.citySlug, locale),
-    [tour, activeOption.citySlug, locale],
-  );
 
   // Bidirectional checkpoint sync between ItineraryTimeline and InteractiveRouteMap
   const sortedCheckpoints = useMemo(
@@ -263,15 +277,20 @@ export function TourDetailClient({
     tour.weatherDependency.level,
     locale,
   );
-  const isOnRequest =
-    startingPrice.isOnRequest ||
-    startingPrice.amount === null ||
-    startingPrice.amount <= 0;
-  const priceText = isOnRequest
-    ? messages.terminology.priceOnRequest
-    : formatPrice(startingPrice.amount as number, startingPrice.currency, {
-        locale,
-      });
+  const { adultPrice, basis, currency } = activeVariant.priceRule;
+  const hasPrice = basis === "per-person" && adultPrice != null && adultPrice > 0;
+  const priceText = hasPrice
+    ? formatPrice(adultPrice, currency, { locale })
+    : messages.terminology.priceOnRequest;
+
+  const canCompare =
+    activeOption.variants.some(({ tourType }) => tourType === "group") &&
+    activeOption.variants.some(({ tourType }) => tourType === "private");
+  const planQuery = new URLSearchParams({
+    tours: tour.slug,
+    city: activeOption.citySlug,
+    format: getExperienceTierFromTourType(activeVariant.tourType),
+  });
 
   const sights = sortedCheckpoints.flatMap((cp) => {
     if (cp.type !== "attraction" && cp.type !== "overnight") return [];
@@ -344,11 +363,10 @@ export function TourDetailClient({
             >
               <span>{durationText}</span>
               <span>
-                {!isOnRequest && `${messages.pricing.from} `}
                 <span className="text-xl font-extrabold tracking-[-0.03em]">
                   {priceText}
                 </span>
-                {!isOnRequest && ` ${messages.terminology.perPerson}`}
+                {hasPrice && ` ${messages.terminology.perPerson}`}
               </span>
             </p>
             <p className="mt-2 text-sm text-slate">{demo.terms}</p>
@@ -356,6 +374,53 @@ export function TourDetailClient({
         </div>
 
         <PhotoGallery images={tour.images} tourTitle={tour.title} />
+
+        <div className="mt-6">
+          {canCompare && (
+            <section aria-labelledby="compare-tour-options" data-testid="tour-option-comparison">
+              <h2 id="compare-tour-options" className="text-xl font-bold leading-tight">
+                {copy.compareOptions}
+              </h2>
+              <p className="mt-1 text-sm text-slate">{activeCityObj.name} · {demo.rates}</p>
+              <ul className="mt-3 grid grid-cols-2 gap-2 sm:gap-4">
+                {activeOption.variants.map((variant) => {
+                  const { basis, adultPrice, currency } = variant.priceRule;
+                  const priced = basis === "per-person" && adultPrice != null && adultPrice > 0;
+                  const multiple = activeOption.variants.filter(
+                    (option) => option.tourType === variant.tourType,
+                  ).length > 1;
+                  return (
+                    <li
+                      key={variant.id}
+                      className={cn(
+                        "min-w-0 rounded-2xl border border-sand px-3 py-4 sm:p-5",
+                        variant.tourType === "private" ? "bg-aqua/65" : "bg-linen/65",
+                      )}
+                    >
+                      <h3 className="text-sm font-bold leading-tight sm:text-base">
+                        {getExperienceTierLabel(variant.tourType, locale)}
+                      </h3>
+                      {multiple && <p className="mt-1 text-sm">{variant.title}</p>}
+                      <p className="mt-2 text-lg font-extrabold tabular-nums sm:text-2xl">
+                        {priced ? formatPrice(adultPrice, currency, { locale }) : messages.terminology.priceOnRequest}
+                      </p>
+                      {priced && <p className="text-xs text-slate sm:text-sm">{messages.terminology.perPerson}</p>}
+                      <p className="mt-2 text-sm leading-snug text-slate">{variant.description}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+          <LocaleLink
+            href={`/build-your-trip?${planQuery}`}
+            data-testid="tour-add-to-plan"
+            className={buttonVariants({ variant: "outline", className: "mt-4 max-sm:w-full" })}
+          >
+            <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+            {copy.addToPlan}
+          </LocaleLink>
+        </div>
 
         <nav
           aria-label={copy.jump.label}

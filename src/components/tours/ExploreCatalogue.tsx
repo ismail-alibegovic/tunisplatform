@@ -29,7 +29,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
+import { getCategoryMeta, getDepartureHubMeta, getLocalizedDepartureHubs } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
@@ -45,8 +45,9 @@ import {
   pluralizePl,
 } from "@/lib/i18n/formatting";
 import { getPageCopy } from "@/lib/i18n/pages";
+import { PUBLIC_DURATIONS } from "@/lib/publicCatalogue";
 import { cn } from "@/lib/utils";
-import type { SeasonFilter, Tour } from "@/types/domain";
+import type { DepartureHubSlug, SeasonFilter, Tour } from "@/types/domain";
 
 export interface ExploreCatalogueProps {
   tours: Tour[];
@@ -221,6 +222,52 @@ export function ExploreCatalogue({
 
   return (
     <div className="page-shell pb-20 sm:pb-28">
+      <div className="space-y-3 border-t-2 border-ink pt-4 lg:hidden">
+        <label className="flex items-center gap-3 text-sm font-semibold text-slate">
+          <span className="shrink-0">{copy.from}</span>
+          <select
+            data-testid="catalogue-quick-city"
+            value={state.city}
+            onChange={(event) =>
+              update({ city: event.target.value as DepartureHubSlug | "all" })
+            }
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-sand bg-white px-3 text-base font-semibold text-ink"
+          >
+            <option value="all">{copy.anyCity}</option>
+            {getLocalizedDepartureHubs(locale).map(({ slug, name }) => (
+              <option key={slug} value={slug}>{name}</option>
+            ))}
+          </select>
+        </label>
+        <div
+          role="group"
+          aria-label={messages.catalogue.durationLabel}
+          data-testid="public-duration-categories"
+          className="grid grid-cols-3 gap-2"
+        >
+          {PUBLIC_DURATIONS.map((duration) => {
+            const active = state.duration === duration;
+            return (
+              <button
+                key={duration}
+                type="button"
+                data-testid={`catalogue-duration-${duration}`}
+                aria-pressed={active}
+                onClick={() => update({ duration: active ? "all" : duration })}
+                className={cn(
+                  "min-h-11 cursor-pointer rounded-xl border px-2 py-2 text-sm font-bold leading-tight transition-colors",
+                  active
+                    ? "border-petrol bg-petrol text-ivory"
+                    : "border-sand bg-ivory text-petrol-deep hover:border-petrol",
+                )}
+              >
+                {copy.durationShort[duration]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Filter bar */}
       <div
         role="search"
@@ -422,7 +469,10 @@ export function ExploreCatalogue({
               type="button"
               onClick={() => update(patch)}
               aria-label={`${pl ? "Usuń filtr" : "Remove filter"}: ${label}`}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[15px] font-semibold hover:text-accent"
+              className={cn(
+                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[15px] font-semibold hover:text-accent",
+                ("city" in patch || "duration" in patch) && "max-lg:hidden",
+              )}
             >
               {label}
               <X className="h-4 w-4 text-accent" strokeWidth={2.5} />
@@ -499,6 +549,9 @@ export function ExploreCatalogue({
                 query={tourQuery}
                 suitability={getFilterSuitability(tour, state) ?? undefined}
                 childrenInParty={Number(state.children) > 0}
+                party={Number(state.adults) > 0
+                  ? { adults: Number(state.adults), children: Number(state.children) }
+                  : undefined}
                 preferredCitySlug={
                   state.city !== "all" ? state.city : undefined
                 }

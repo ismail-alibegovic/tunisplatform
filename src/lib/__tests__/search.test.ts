@@ -56,6 +56,15 @@ describe("booking card search", () => {
     );
   });
 
+  it("applies the price limit to the chosen Standard or VIP option", async () => {
+    const tours = await getTours();
+    const params = { city: "monastir", duration: "half-day", maxPrice: "30" };
+    const slug = "monastir-ribat-medina-half-day";
+
+    expect(search(tours, { ...params, format: "standard" })).toContain(slug);
+    expect(search(tours, { ...params, format: "vip" })).not.toContain(slug);
+  });
+
   it("keeps the party in the address and hands it to the booking panel", () => {
     const filters = parseInitialCatalogueFilters({
       city: "sousse",
@@ -67,7 +76,7 @@ describe("booking card search", () => {
     const params = serializeCatalogueFilters(filters);
     expect(params.get("adults")).toBe("2");
     expect(params.get("children")).toBe("3");
-    expect(getTourQuery(filters)).toBe("date=2027-05-04&adults=2&children=3");
+    expect(getTourQuery(filters)).toBe("date=2027-05-04&adults=2&children=3&city=sousse");
   });
 
   it("puts trips that suit the season before trips in strong heat", async () => {

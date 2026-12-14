@@ -384,7 +384,7 @@ export function TripBuilderClient({
   const [interests, setInterests] = useState<ExperienceCategorySlug[]>([]);
   const [transportPreference, setTransportPreference] = useState<
     "shared" | "private"
-  >("shared");
+  >(() => (searchParams.get("format") === "vip" ? "private" : "shared"));
   const [selectedPickupId, setSelectedPickupId] = useState<string>("");
   const [hotelName, setHotelName] = useState<string>("");
   const [specialRequests, setSpecialRequests] = useState<string>("");

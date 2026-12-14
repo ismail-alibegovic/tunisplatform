@@ -5,6 +5,7 @@ import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SaveButton } from "@/components/ui/SaveButton";
 import type { ActiveLocale } from "@/config/locales";
+import { getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type {
@@ -17,8 +18,9 @@ import {
   formatPriceEur,
   formatSeasonLabel,
 } from "@/lib/i18n/formatting";
+import { getPageCopy } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
-import { getChildUnitPrice, getStartingPriceForTour } from "@/lib/pricing";
+import { calculateBookingPrice, getChildUnitPrice, getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
 
@@ -46,6 +48,7 @@ export interface TourCardProps {
   suitability?: SeasonSuitability;
   /** Spell out the child price when children are travelling. */
   childrenInParty?: boolean;
+  party?: { adults: number; children: number };
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -78,46 +81,66 @@ export function TourCard({
   query,
   suitability,
   childrenInParty = false,
+  party,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
   const wantedCity =
     preferredCitySlug ?? (isHydrated ? preferredDepartureCity : "monastir");
   const price = getStartingPriceForTour(tour, wantedCity, locale);
-  const option =
-    tour.departureOptions.find(
-      (o) => o.citySlug === wantedCity && o.isAvailable,
-    ) ??
-    tour.departureOptions.find((o) => o.citySlug === tour.primaryDepartureCity);
+  const option = tour.departureOptions.find(
+    (departure) => departure.citySlug === price.citySlug && departure.isAvailable,
+  );
+  const cityName = option
+    ? (getDepartureHubMeta(option.citySlug, locale)?.name ?? option.cityName)
+    : null;
+  const params = new URLSearchParams(query);
+  if (option && params.has("tier") && !params.has("city")) {
+    params.set("city", option.citySlug);
+  }
 
   const cover = photoOverride ?? tour.images.find((i) => i.isPrimary) ?? tour.images[0];
-  const href = `/tours/${tour.slug}${query ? `?${query}` : ""}`;
+  const href = `/tours/${tour.slug}${params.size ? `?${params}` : ""}`;
   const season = seasonNote(tour, locale);
+  const selectedTier = params.get("tier");
+  const formats = option?.variants.map(({ tourType }) => tourType) ?? tour.tourTypes;
+  const formatLabel =
+    selectedTier === "standard"
+      ? messages.catalogue.standardOption
+      : formats.includes("private")
+        ? formats.includes("group")
+          ? messages.tourCard.standardAndVip
+          : messages.tourCard.vipBadge
+        : null;
   const compact = variant === "compact";
   const hasPrice = !price.isOnRequest && price.amount !== null;
 
+  const selectedRule = option?.variants.find((variant) => variant.id === price.variantId)?.priceRule;
+  const quote = selectedRule && party
+    ? calculateBookingPrice({ priceRule: selectedRule, ...party, locale })
+    : null;
+  const partyTotal =
+    quote && !quote.capacityExceeded && !quote.belowMinimumParticipants
+      ? quote.total
+      : null;
+
   const meta = (
     <p className="text-[15px] text-slate">
+      {cityName && <span>{getPageCopy(locale).detail.from} {cityName} · </span>}
       <span data-testid="tour-card-duration" className="font-semibold text-ink">
         {tour.durationDays === 1
           ? formatDurationLocalized(option?.schedule.durationHours ?? tour.durationHours, 1, locale)
           : formatDurationBadge(tour, locale)}
       </span>
       {season && <span> · {season}</span>}
-      {tour.tourTypes.includes("private") && (
-        <span>
-          {" · "}
-          {tour.tourTypes.includes("group")
-            ? messages.tourCard.standardAndVip
-            : messages.tourCard.vipBadge}
-        </span>
-      )}
+      {formatLabel && <span> · {formatLabel}</span>}
     </p>
   );
 
   const priceBlock = (
     <p className={cn("shrink-0", compact ? "lg:text-right" : "text-right")}>
       <span
+        data-testid="tour-card-price"
         className={cn(
           "block font-extrabold leading-none tracking-[-0.04em]",
           hasPrice ? "text-[1.65rem]" : "text-lg",
@@ -131,8 +154,6 @@ export function TourCard({
         {hasPrice && (
           <>
             {messages.tourCard.perPerson} · {getSiteCopy(locale).demo.rates}
-            <br />
-            {price.priceScopeLabel}
             <span
               data-testid="tour-card-child-price"
               className={cn(
@@ -146,6 +167,11 @@ export function TourCard({
           </>
         )}
       </span>
+      {partyTotal !== null && (
+        <span data-testid="tour-card-party-total" className="mt-1 block text-sm font-bold text-petrol">
+          {getSiteCopy(locale).tripPaths.partyTotal} {formatPriceEur(partyTotal, locale)}
+        </span>
+      )}
     </p>
   );
 

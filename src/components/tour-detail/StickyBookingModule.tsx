@@ -214,12 +214,12 @@ export function StickyBookingModule({
     }
     const urlDate = params.get("date");
     if (urlDate && parseIsoDate(urlDate)) setCustomDate(urlDate);
-    if (params.get("tier") === "vip") {
-      const vip = activeOption.variants.find((v) => v.tourType === "private");
-      if (vip) {
-        setSelectedVariantId(vip.id);
-        setSelectedVariantType("private");
-      }
+    const tier = params.get("tier");
+    if (tier === "vip" || tier === "standard") {
+      const type = tier === "vip" ? "private" : "group";
+      const variant = activeOption.variants.find((option) => option.tourType === type);
+      setSelectedVariantId(variant?.id ?? "");
+      setSelectedVariantType(type);
     }
   }
 

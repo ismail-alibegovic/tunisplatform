@@ -194,31 +194,33 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
   test("07-09: Duration filters, 6 departure cities (no Djerba/Zarzis), and seasonal filtering work in EN and PL", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.setViewportSize({ width: 390, height: 844 });
 
     for (const locale of ["en", "pl"]) {
-      await page.goto(`/${locale}`);
-      const links = page.getByTestId("public-duration-categories").getByRole("link");
-      await expect(links).toHaveCount(3);
-      const durations = ["half-day", "full-day", "two-day"];
-      for (const [index, duration] of durations.entries()) {
-        await expect(links.nth(index)).toHaveAttribute("href", `/${locale}/tours?duration=${duration}`);
-        await links.nth(index).click();
-        await expect(page.getByTestId("filter-duration")).toHaveValue(duration);
-        await expect(page.getByTestId("catalogue-results-grid").locator("article").first()).toBeVisible();
+      await page.goto(`/${locale}/tours?city=monastir`);
+      const options = page.getByTestId("public-duration-categories").getByRole("button");
+      await expect(options).toHaveCount(3);
+      for (const duration of ["half-day", "full-day", "two-day"]) {
+        const button = page.getByTestId(`catalogue-duration-${duration}`);
+        await button.click();
+        await expect(button).toHaveAttribute("aria-pressed", "true");
+        await expect(page).toHaveURL(new RegExp(`duration=${duration}`));
+        const cards = page.getByTestId("catalogue-results-grid").locator("article");
+        await expect(cards.first()).toBeVisible();
         if (duration === "half-day") {
-          await expect(page.getByTestId("catalogue-results-grid").locator('article').filter({
+          await expect(cards.filter({
             has: page.locator('h3 a[href*="mediterranean-catamaran-sailing"]'),
           }).getByTestId("tour-card-duration")).toHaveText(locale === "pl" ? "3 godz. 45 min" : "3h 45m");
         }
-        await page.goto(`/${locale}`);
       }
     }
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/pl/tours");
 
     // 8. 6 departure cities (Monastir default, no Djerba/Zarzis)
     const cityOptions = await page
       .getByTestId("filter-city")
+      .filter({ visible: true })
       .locator("option")
       .allTextContents();
     expect(cityOptions.join(" ")).toMatch(/Monastir|Monastyr/);

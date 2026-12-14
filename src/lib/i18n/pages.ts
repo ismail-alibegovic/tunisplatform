@@ -9,6 +9,7 @@ const en = {
     fewer: "Fewer filters",
     from: "From",
     anyCity: "Any town",
+    durationShort: { "half-day": "Half day", "full-day": "Full day", "two-day": "2-day Sahara" },
     photos: "Photos",
     timetable: "Timetable",
     seasonsNote:
@@ -25,6 +26,8 @@ const en = {
   },
   detail: {
     home: "Home",
+    compareOptions: "Compare Standard and VIP",
+    addToPlan: "Add to my trip",
     from: "From",
     to: "until",
     notServed:
@@ -215,6 +218,7 @@ const pl: PageCopy = {
     fewer: "Mniej filtrów",
     from: "Skąd",
     anyCity: "Dowolne miasto",
+    durationShort: { "half-day": "Pół dnia", "full-day": "Cały dzień", "two-day": "Sahara (2 dni)" },
     photos: "Zdjęcia",
     timetable: "Rozkład",
     seasonsNote:
@@ -235,6 +239,8 @@ const pl: PageCopy = {
   },
   detail: {
     home: "Strona główna",
+    compareOptions: "Porównaj Standard i VIP",
+    addToPlan: "Dodaj do planu",
     from: "Z miasta",
     to: "do",
     notServed:

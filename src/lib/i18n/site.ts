@@ -55,6 +55,14 @@ const en = {
     country: "Excursions in",
     rights: "Preview only.",
   },
+  tripPaths: {
+    label: "Ways to explore",
+    group: "Group excursions",
+    vip: "VIP excursions",
+    plan: "Build your trip",
+    transfer: "Transfers",
+    partyTotal: "Party total",
+  },
   hero: {
     title: ["Make more of", "every day."],
     support:
@@ -83,7 +91,6 @@ const en = {
     submit: "Find an excursion",
     mobileSupport: "Half-day, full-day and two-day Sahara excursions from six Tunisian towns.",
     moreFilters: "More filters",
-    durationNav: "Explore by duration",
     perAdult: "per adult",
     perChild: "per child",
     none: "Nothing fits all of that. Try another length or date.",
@@ -338,6 +345,14 @@ const pl: SiteCopy = {
     country: "Wycieczki w kraju",
     rights: "Wersja podglądowa.",
   },
+  tripPaths: {
+    label: "Sposoby podróżowania",
+    group: "Wycieczki grupowe",
+    vip: "Wycieczki VIP",
+    plan: "Zaplanuj podróż",
+    transfer: "Transfery",
+    partyTotal: "Razem za grupę",
+  },
   hero: {
     title: ["Wykorzystaj", "każdy dzień w pełni."],
     support:
@@ -366,7 +381,6 @@ const pl: SiteCopy = {
     submit: "Znajdź wycieczkę",
     mobileSupport: "Wycieczki półdniowe, całodniowe i dwudniowe wyprawy na Saharę z sześciu miast Tunezji.",
     moreFilters: "Więcej filtrów",
-    durationNav: "Wycieczki według czasu trwania",
     perAdult: "za osobę dorosłą",
     perChild: "za dziecko",
     none: "Nic nie pasuje do wszystkich warunków. Zmień długość lub datę.",

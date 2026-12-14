@@ -182,13 +182,16 @@ export function serializeCatalogueFilters(
 export function getTourQuery(
   filters: Pick<
     InitialCatalogueFilters,
-    "date" | "adults" | "children" | "tourType"
+    "city" | "date" | "adults" | "children" | "tourType"
   >,
 ): string {
   const params = new URLSearchParams();
   if (filters.date) params.set("date", filters.date);
   if (filters.adults) params.set("adults", filters.adults);
   if (Number(filters.children) > 0) params.set("children", filters.children);
-  if (filters.tourType === "private") params.set("tier", "vip");
+  if (filters.tourType !== "all") {
+    params.set("tier", filters.tourType === "private" ? "vip" : "standard");
+  }
+  if (filters.city !== "all") params.set("city", filters.city);
   return params.toString();
 }
