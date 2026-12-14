@@ -74,7 +74,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
       {
         question: "Which excursions run in autumn, winter, and spring?",
         answer:
-          "Cultural heritage tours (El Jem, Kairouan, Tunis, Carthage, Dougga), countryside hikes in Zaghouan, family parks, and most Sahara journeys and multi-day circuits operate year-round and are especially comfortable during the milder temperatures of autumn, winter, and spring.",
+          "Cultural heritage tours (El Jem, Kairouan, Tunis, Carthage, Dougga), countryside hikes in Zaghouan, family parks, and two-day Sahara journeys operate year-round and are especially comfortable during the milder temperatures of autumn, winter, and spring.",
       },
       {
         question: "Is it too hot for the Sahara in July and August?",
@@ -114,19 +114,14 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
   },
   {
     id: "sahara-2-day",
-    title: "Sahara and Multi-Day Trips",
+    title: "Two-Day Sahara Trips",
     description:
-      "Practical guidance for desert overnights and circuits of three to seven days.",
+      "Practical guidance for a two-day trip with a night in the desert.",
     items: [
       {
         question: "How long should I plan for the Sahara?",
         answer:
-          "From Tunisia's Sahel and northern coast, reaching Matmata, Douz, or Tozeur takes roughly 4.5 to 6 hours each way. Two days and one night is the shortest comfortable trip: it lets you experience El Jem, troglodyte homes, sunset dunes, Chott El Jerid, and mountain oases comfortably without an exhausting single-day drive. With three or four days you can add Tozeur, the ksour around Tataouine or a camel trek.",
-      },
-      {
-        question: "How do the circuits of three to seven days work?",
-        answer:
-          "Each circuit has a day-by-day plan on its page, with every stop on the map and the driving time between stops. You leave from your own town, sleep along the way, and come back to the coast on the last evening. The route, hotels and exact inclusions are confirmed by the local operator.",
+          "From Tunisia's Sahel and northern coast, reaching Matmata, Douz, or Tozeur takes roughly 4.5 to 6 hours each way. Two days and one night is the shortest comfortable trip: it lets you experience El Jem, troglodyte homes, sunset dunes, Chott El Jerid, and mountain oases comfortably without an exhausting single-day drive.",
       },
       {
         question: "What should I pack for an overnight Sahara camp or hotel?",
@@ -135,9 +130,9 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
       },
       {
         question:
-          "Can I book another excursion while I am on a multi-day trip?",
+          "Can I book another excursion during a two-day Sahara trip?",
         answer:
-          "No. A multi-day trip returns to the coast on the evening of its last day. Build Your Trip reserves every day of the trip and alerts you if another excursion overlaps.",
+          "No. The Sahara trip returns to the coast on the second evening. Build Your Trip reserves both days and alerts you if another excursion overlaps.",
       },
     ],
   },

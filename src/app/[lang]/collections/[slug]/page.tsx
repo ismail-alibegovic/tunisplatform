@@ -20,6 +20,8 @@ import { getPhotoLookup } from "@/lib/photos";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const collections = await getExtendedCollections();
   return collections.map((collection) => ({ slug: collection.slug }));

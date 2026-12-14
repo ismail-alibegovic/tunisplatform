@@ -1,3 +1,4 @@
+import { getSiteCopy } from "@/lib/i18n/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -119,7 +120,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
             )}
           />
         </h2>
-        <p className="mt-4 max-w-xl text-lg text-slate">{copy.routesBody}</p>
+        <p className="mt-4 max-w-xl text-lg text-slate">{copy.routesBody} {getSiteCopy(lang).demo.terms}</p>
         <SaharaRoutes routes={routes} cities={cities} />
       </section>
 
@@ -165,6 +166,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         <h2 className="type-display-section">
           <SplitTitle parts={copy.tableTitle} />
         </h2>
+        <p className="mt-3 text-sm text-slate">{getSiteCopy(lang).demo.terms}</p>
         <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
           {tours.map((tour) => {
             const view = toTourView(tour);

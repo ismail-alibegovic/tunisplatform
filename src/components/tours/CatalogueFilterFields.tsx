@@ -7,6 +7,7 @@ import type {
   DifficultyFilter,
   DurationFilter,
 } from "@/components/tours/catalogueFilters";
+import { DURATION_FILTERS } from "@/components/tours/catalogueFilters";
 import { getAllCountries, getLocalizedCountryCopy } from "@/config/countries";
 import type { ActiveLocale } from "@/config/locales";
 import {
@@ -48,24 +49,17 @@ export function guideLanguageLabel(
 export function durationLabel(
   value: DurationFilter,
   messages: Messages,
-  locale: ActiveLocale,
 ): string {
   const options = messages.catalogue.durationOptions;
   switch (value) {
     case "all":
       return messages.catalogue.allDurations;
-    case "short":
-      return options.short;
-    case "short-half":
-      return locale === "pl" ? "Do 6 godzin" : "Up to 6 hours";
     case "half-day":
       return options.halfDay;
     case "full-day":
       return options.fullDay;
     case "two-day":
       return options.twoDay;
-    case "multi-day":
-      return options.threePlusDays;
   }
 }
 
@@ -91,15 +85,6 @@ export const SEASON_CHOICES: CatalogueSeasonFilter[] = [
   "off-season",
 ];
 
-const DURATIONS: DurationFilter[] = [
-  "all",
-  "short",
-  "short-half",
-  "half-day",
-  "full-day",
-  "two-day",
-  "multi-day",
-];
 const PRICES = ["50", "100", "180", "300"];
 const LEVELS: Exclude<DifficultyFilter, "all">[] = [
   "easy",
@@ -186,9 +171,9 @@ export function MainFields({ filters, onChange, prefix = "" }: FieldsProps) {
           }
           className={fieldClass}
         >
-          {DURATIONS.map((value) => (
+          {DURATION_FILTERS.map((value) => (
             <option key={value} value={value}>
-              {durationLabel(value, messages, locale)}
+              {durationLabel(value, messages)}
             </option>
           ))}
         </select>

@@ -9,7 +9,6 @@ import {
   type HeroDuration,
   type HeroPhoto,
 } from "@/components/home/HomeHero";
-import { MultiDayTrips } from "@/components/home/MultiDayTrips";
 import { SeasonPlanner } from "@/components/home/SeasonPlanner";
 import { ShortDayChart } from "@/components/home/ShortDayChart";
 import { TunisiaMasterMap } from "@/components/maps/TunisiaMasterMap";
@@ -28,6 +27,7 @@ import {
   getLocalizedCollections,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
+import { getPublicDuration, PUBLIC_DURATIONS } from "@/lib/publicCatalogue";
 import { toTourIndex } from "@/lib/tourIndex";
 import { toTourView, type TourView } from "@/lib/tourView";
 import { cn } from "@/lib/utils";
@@ -35,11 +35,9 @@ import type { ExperienceCategorySlug, Tour } from "@/types/domain";
 
 const HERO_PHOTOS: Record<HeroDuration, { id: string; position?: string }> = {
   all: { id: "monastir-ribat-walls", position: "50% 78%" },
-  short: { id: "activity-horseback-riding" },
   "half-day": { id: "monastir-ribat-walls", position: "50% 78%" },
   "full-day": { id: "sidi-bou-said-rooftops" },
   "two-day": { id: "hero-sahara-dunes" },
-  "multi-day": { id: "chenini-village" },
 };
 
 const PICKS = [
@@ -150,12 +148,8 @@ export default async function HomePage({
     ]),
   ) as Record<HeroDuration, HeroPhoto>;
   const index = toTourIndex(tours);
-  const longTours = tours
-    .filter((t) => t.durationDays >= 3)
-    .sort((a, b) => a.durationDays - b.durationDays);
-
   const shortTours = tours
-    .filter((t) => t.durationDays === 1 && t.durationHours <= 7)
+    .filter((tour) => getPublicDuration(tour) === "half-day")
     .map(toTourView);
 
   const sahara = bySlug(tours, SAHARA_EXAMPLE);
@@ -171,13 +165,27 @@ export default async function HomePage({
     <>
       <HomeHero tours={index} photos={heroPhotos} />
 
+      <nav aria-label={copy.hero.durationNav} data-testid="public-duration-categories" className="page-shell py-5 sm:py-8">
+        <ul className="grid gap-2 sm:grid-cols-3">
+          {PUBLIC_DURATIONS.map((duration, index) => (
+            <li key={duration}>
+              <LocaleLink
+                href={`/tours?duration=${duration}`}
+                className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-sand bg-ivory px-4 py-2.5 text-sm font-bold text-petrol-deep transition-colors hover:border-petrol sm:text-base"
+              >
+                {[copy.nav.halfDay, copy.nav.fullDay, copy.nav.sahara][index]}
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+              </LocaleLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <SeasonPlanner tours={index} />
 
       <ShortDayChart tours={shortTours} />
 
       <TunisiaMasterMap tours={index} />
-
-      <MultiDayTrips tours={longTours} locale={locale} />
 
       <Handpicked tours={PICKS.map(view)} />
 
@@ -240,6 +248,7 @@ export default async function HomePage({
           </div>
 
           <div>
+            <p className="mb-4 text-sm font-medium">{copy.demo.times}</p>
             <div className="grid gap-12 md:grid-cols-2 md:gap-1.5">
               {[1, 2].map((day) => (
                 <SaharaDay
@@ -317,7 +326,7 @@ export default async function HomePage({
                   <p className="mt-8 text-[clamp(4rem,8vw,7rem)] font-extrabold leading-[0.85] tracking-[-0.07em] tabular-nums">
                     {formatPriceEur(tier.price, locale)}
                   </p>
-                  <p className="mt-3 font-medium">{copy.vip.per}</p>
+                  <p className="mt-3 font-medium">{copy.vip.per} · {copy.demo.rates}</p>
                   <dl className="mt-8 space-y-2 border-t border-current/25 pt-4 text-[15px]">
                     {[
                       [copy.vip.for2, 2],

@@ -13,9 +13,11 @@ import type {
 } from "@/lib/availability";
 import {
   formatDurationBadge,
+  formatDurationLocalized,
   formatPriceEur,
   formatSeasonLabel,
 } from "@/lib/i18n/formatting";
+import { getSiteCopy } from "@/lib/i18n/site";
 import { getChildUnitPrice, getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
@@ -97,7 +99,9 @@ export function TourCard({
   const meta = (
     <p className="text-[15px] text-slate">
       <span data-testid="tour-card-duration" className="font-semibold text-ink">
-        {formatDurationBadge(tour, locale)}
+        {tour.durationDays === 1
+          ? formatDurationLocalized(option?.schedule.durationHours ?? tour.durationHours, 1, locale)
+          : formatDurationBadge(tour, locale)}
       </span>
       {season && <span> · {season}</span>}
       {tour.tourTypes.includes("private") && (
@@ -126,7 +130,7 @@ export function TourCard({
       <span className="mt-1 block text-[13px] leading-snug text-slate">
         {hasPrice && (
           <>
-            {messages.tourCard.perPerson}
+            {messages.tourCard.perPerson} · {getSiteCopy(locale).demo.rates}
             <br />
             {price.priceScopeLabel}
             <span

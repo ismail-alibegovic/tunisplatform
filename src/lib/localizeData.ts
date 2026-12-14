@@ -11,7 +11,7 @@ import {
   type FaqItem,
 } from "@/lib/data";
 import { createCatalogService, type CatalogService } from "@/lib/services/catalogService";
-import { loadCatalogDatasetFromDisk } from "@/lib/services/catalogServer";
+import { loadPublicCatalogDataset } from "@/lib/services/catalogServer";
 import type {
   DepartureHubSlug,
   ExperienceCategorySlug,
@@ -341,7 +341,7 @@ export async function getLocalizedTours(
   locale: ActiveLocale = "en",
 ): Promise<Tour[]> {
   const [dataset, mediaMap] = await Promise.all([
-    loadCatalogDatasetFromDisk(),
+    loadPublicCatalogDataset(),
     getLocalizedMediaMap(locale),
   ]);
 

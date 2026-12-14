@@ -1,3 +1,4 @@
+import { getSiteCopy } from "@/lib/i18n/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -104,7 +105,7 @@ export default async function DestinationDetailPage({
             {
               id: zone.id,
               label: zone.name,
-              subtitle: zone.pickupWindow,
+              subtitle: `${zone.pickupWindow} · ${getSiteCopy(lang).demo.times}`,
               kind: "pickup",
               coordinates: zone.coordinates,
             },
@@ -195,7 +196,7 @@ export default async function DestinationDetailPage({
               <SplitTitle parts={copy.pickupTitle} />
             </h2>
             <p className="mt-4 max-w-md text-lg">
-              {fill(copy.pickupBody, { city: town.name })}
+              {fill(copy.pickupBody, { city: town.name })} {getSiteCopy(lang).demo.times}.
             </p>
             <ul className="mt-7 border-t-2 border-ink">
               {town.pickupZones.map((zone) => (

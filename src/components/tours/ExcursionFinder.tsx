@@ -11,6 +11,7 @@ import {
   type CatalogueFilters,
 } from "@/components/tours/catalogueEngine";
 import {
+  DURATION_FILTERS,
   parseInitialCatalogueFilters,
   type CatalogueSeasonFilter,
   type DurationFilter,
@@ -28,14 +29,6 @@ import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour, TourType } from "@/types/domain";
 
 const EMPTY: CatalogueFilters = parseInitialCatalogueFilters({});
-const DURATIONS: DurationFilter[] = [
-  "all",
-  "short",
-  "half-day",
-  "full-day",
-  "two-day",
-  "multi-day",
-];
 const SEASONS: CatalogueSeasonFilter[] = [
   "all",
   "spring",
@@ -86,7 +79,7 @@ export function ExcursionFinder({
     );
   const shown = run(state);
   const listed = all || shown.length <= 10 ? shown : shown.slice(0, 7);
-  const durations = DURATIONS.filter(
+  const durations = DURATION_FILTERS.filter(
     (duration) =>
       duration === "all" ||
       run({ ...EMPTY, city: lockedCity ?? "all", duration }).length > 0,
@@ -176,7 +169,7 @@ export function ExcursionFinder({
             state.duration,
             durations.map((d): [DurationFilter, string] => [
               d,
-              durationLabel(d, messages, locale),
+              durationLabel(d, messages),
             ]),
             (duration) => patch({ duration }),
           )}

@@ -7,9 +7,9 @@ import {
   getMatchingRoad,
   splitLineAtStops,
 } from "@/lib/itinerary";
-import { getServerCatalogService } from "@/lib/services/catalogServer";
+import { getServerCatalogService, loadCatalogDatasetFromDisk } from "@/lib/services/catalogServer";
 
-const getAllTours = async () => (await getServerCatalogService()).getAllTours();
+const getAllTours = async () => (await loadCatalogDatasetFromDisk()).tours;
 const getAllCities = async () =>
   (await getServerCatalogService()).getAllDepartureCities();
 

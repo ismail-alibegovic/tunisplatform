@@ -20,8 +20,7 @@ const ROWS = 6;
 /** Every short excursion from one town, drawn on the same 6:00–22:00 axis. */
 export function ShortDayChart({ tours }: { tours: TourView[] }) {
   const { locale, messages } = useLocale();
-  const copy = getSiteCopy(locale).short;
-  const heroCopy = getSiteCopy(locale).hero;
+  const { short: copy, demo } = getSiteCopy(locale);
   const { preferredDepartureCity: city, setPreferredDepartureCity } =
     useTravelPreferences();
 
@@ -47,7 +46,7 @@ export function ShortDayChart({ tours }: { tours: TourView[] }) {
           <SplitTitle parts={copy.title} />
         </h2>
         <p className="max-w-md text-lg leading-relaxed text-slate">
-          {copy.body}
+          {copy.body} {demo.terms}
         </p>
       </div>
 
@@ -144,7 +143,7 @@ export function ShortDayChart({ tours }: { tours: TourView[] }) {
                     </span>
                     <span className="text-right md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2">
                       <span className="block text-[13px] font-medium text-slate">
-                        {heroCopy.from}
+                        {messages.pricing.from}
                       </span>
                       <span className="block text-xl font-extrabold tracking-[-0.04em] tabular-nums">
                         {formatPriceEur(price, locale)}
@@ -165,7 +164,6 @@ export function ShortDayChart({ tours }: { tours: TourView[] }) {
         >
           <span className="text-slate">{copy.durationTitle}:</span>
           {[
-            { label: quick.short, href: "/tours?duration=short" },
             { label: quick.halfDay, href: "/tours?duration=half-day" },
             { label: quick.fullDay, href: "/tours?duration=full-day" },
             { label: quick.sahara, href: "/tours?duration=two-day" },
@@ -180,7 +178,7 @@ export function ShortDayChart({ tours }: { tours: TourView[] }) {
           ))}
         </div>
         <LocaleLink
-          href={`/tours?city=${city}&duration=short-half`}
+          href={`/tours?city=${city}&duration=half-day`}
           className="inline-flex min-h-11 items-center gap-2 text-[17px] font-bold text-accent"
         >
           {copy.all} <ArrowRight className="h-5 w-5" />

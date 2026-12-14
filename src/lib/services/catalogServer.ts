@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { getPublicCollections, getPublicDuration } from "@/lib/publicCatalogue";
 import { COUNTRIES } from "@/config/countries";
 import {
   createCatalogService,
@@ -99,7 +100,16 @@ export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
   };
 }
 
-export async function getServerCatalogService(): Promise<CatalogService> {
+export async function loadPublicCatalogDataset(): Promise<CatalogDataset> {
   const dataset = await loadCatalogDatasetFromDisk();
-  return createCatalogService(dataset);
+  const tours = dataset.tours.filter((tour) => getPublicDuration(tour) !== null);
+  return {
+    ...dataset,
+    tours,
+    collections: getPublicCollections(dataset.collections, tours),
+  };
+}
+
+export async function getServerCatalogService(): Promise<CatalogService> {
+  return createCatalogService(await loadPublicCatalogDataset());
 }

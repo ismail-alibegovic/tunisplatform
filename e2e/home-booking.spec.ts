@@ -1,9 +1,16 @@
 import { expect, test } from "@playwright/test";
+import excursions from "../data/excursions.json";
+
+const archived = excursions.filter((tour) => tour.durationDays >= 3);
+const publicTour = "mediterranean-catamaran-sailing";
+const hubs = ["monastir", "tunis", "hammamet", "mahdia", "sousse", "port-el-kantaoui"];
 
 /** The requests behind this page: book at once, by season, with the map. */
 test.describe("Homepage booking card, season planner and map", () => {
   for (const [width, height] of [
+    [360, 740],
     [390, 844],
+    [430, 932],
     [1024, 768],
     [1280, 720],
     [1440, 900],
@@ -19,6 +26,18 @@ test.describe("Homepage booking card, season planner and map", () => {
           .boundingBox();
         expect(button!.y + button!.height).toBeLessThanOrEqual(height);
         await expect(page.getByTestId("header-book")).toBeVisible();
+        if (width < 640) {
+          const hero = page.getByTestId("hero-search-form");
+          const firstScreen = { ratio: 1 };
+          await expect(page.locator("h1")).toBeInViewport(firstScreen);
+          await expect(page.getByTestId("hero-photo")).toBeInViewport(firstScreen);
+          await expect(hero.getByTestId("hero-date-input")).toBeHidden();
+          await expect(hero.getByTestId("hero-season-select")).toBeHidden();
+          await expect(hero.getByTestId("hero-adults-count")).toBeHidden();
+          await expect(hero.getByTestId("hero-children-count")).toBeHidden();
+          await expect(hero.getByTestId("hero-category-select")).toBeHidden();
+          expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(width);
+        }
       }
     });
   }
@@ -54,8 +73,11 @@ test.describe("Homepage booking card, season planner and map", () => {
     await expect(page.getByTestId("children-count").first()).toHaveText("1");
   });
 
-  test("date and season stay in step", async ({ page }) => {
-    await page.goto("/en");
+  test("mobile filters keep the party, interest and season when collapsed", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/pl");
+    const more = page.getByRole("button", { name: "Więcej filtrów" });
+    await more.click();
     const year = new Date().getFullYear() + 1;
     await page.getByTestId("hero-date-input").fill(`${year}-07-15`);
     await expect(page.getByTestId("hero-season-select")).toHaveValue(
@@ -63,6 +85,20 @@ test.describe("Homepage booking card, season planner and map", () => {
     );
     await page.getByTestId("hero-season-select").selectOption("winter");
     await expect(page.getByTestId("hero-date-input")).toHaveValue("");
+    await page.getByTestId("hero-date-input").fill(`${year}-04-15`);
+    await expect(page.getByTestId("hero-season-select")).toHaveValue("spring");
+    await page.getByTestId("hero-category-select").selectOption("cultural-historical");
+    await page.getByTestId("hero-adults-count").locator("..").getByRole("button").last().click();
+    await page.getByTestId("hero-children-count").locator("..").getByRole("button").last().click();
+    await more.click();
+    await expect(page.getByTestId("hero-date-input")).toBeHidden();
+    await page.getByTestId("hero-search-submit").click();
+    await page.waitForURL(/\/pl\/tours\?/);
+    const params = new URL(page.url()).searchParams;
+    expect(Object.fromEntries(params)).toMatchObject({
+      city: "monastir", season: "spring", date: `${year}-04-15`,
+      category: "cultural-historical", adults: "3", children: "1",
+    });
   });
 
   test("season planner offers sea trips in peak summer and the Sahara in winter", async ({
@@ -88,46 +124,100 @@ test.describe("Homepage booking card, season planner and map", () => {
     expect(winter).toMatch(/sahara|desert/);
   });
 
-  test("the map draws a seven-day circuit with its stops and opens the trip", async ({
+  test("the map draws a two-day Sahara trip with its stops and opens the trip", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en");
     await page.getByTestId("tunisia-discovery-map").scrollIntoViewIfNeeded();
     await expect(page.getByTestId("map-marker-monastir")).toBeVisible();
-    await page.getByTestId("map-duration").selectOption("multi-day");
+    await page.getByTestId("map-duration").selectOption("two-day");
     await page
-      .getByTestId("map-trip-seven-day-north-to-south-grand-circuit")
+      .getByTestId("map-trip-two-day-sahara-express")
       .click();
     const card = page.getByTestId("tunisia-map-detail-card");
-    await expect(card).toContainText("Day 7");
+    await expect(card).toContainText("Day 2");
     await expect(card).toContainText("Child 0–12");
     expect(
       await page
         .getByTestId("tunisia-discovery-map")
         .locator(".leaflet-marker-icon")
         .count(),
-    ).toBeGreaterThan(7);
+    ).toBeGreaterThan(3);
     await page.getByTestId("map-open-trip").click();
-    await page.waitForURL(/seven-day-north-to-south-grand-circuit/);
+    await page.waitForURL(/two-day-sahara-express/);
   });
 
-  test("a seven-day trip lists one day at a time and shows its sights on request", async ({
+  test("a two-day trip lists one day at a time and can show both days", async ({
     page,
   }) => {
-    await page.goto("/en/tours/seven-day-north-to-south-grand-circuit");
+    await page.goto("/en/tours/two-day-sahara-express");
     const stops = page
       .getByTestId("itinerary-timeline")
       .locator('li[data-testid^="checkpoint-"]');
     const firstDay = await stops.count();
-    await page.getByTestId("timeline-day-tab-7").click();
-    await expect(page.getByTestId("itinerary-timeline")).toContainText("El Jem");
+    await page.getByTestId("timeline-day-tab-2").click();
+    await expect(page.getByTestId("itinerary-timeline")).toContainText("Chott El Jerid");
     await page.getByTestId("timeline-day-tab-all").click();
-    expect(await stops.count()).toBeGreaterThan(firstDay * 2);
-
-    await page.getByTestId("show-all-sights").click();
-    await expect(page.getByTestId("show-all-sights")).toBeHidden();
+    expect(await stops.count()).toBeGreaterThan(firstDay);
+    await expect(page.getByTestId("itinerary-timeline")).toContainText("Matmata");
   });
+  for (const lang of ["en", "pl"]) {
+    test(`all six departure cities show the same count in the hero and results (${lang})`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`/${lang}`);
+      const city = page.getByTestId("hero-city-select");
+      await expect(city).toHaveValue("monastir");
+      expect(await city.locator("option").evaluateAll((options) =>
+        options.map((option) => (option as HTMLOptionElement).value).sort(),
+      )).toEqual([...hubs].sort());
+      for (const hub of hubs) {
+        const more = page.getByRole("button", { name: lang === "pl" ? "Więcej filtrów" : "More filters" });
+        await more.click();
+        await expect(more).toHaveAttribute("aria-expanded", "true");
+        await more.click();
+        await city.selectOption(hub);
+        await expect(city).toHaveValue(hub);
+        const preview = page.getByTestId("hero-results-preview");
+        await expect(preview).toHaveText(/^\d+/);
+        const count = (await preview.textContent())!.match(/^\d+/)![0];
+        await page.getByTestId("hero-search-submit").click();
+        await page.waitForURL((url) =>
+          url.pathname === `/${lang}/tours` && url.searchParams.get("city") === hub,
+        );
+        await expect(page.getByTestId("catalogue-results-count")).toHaveText(new RegExp(`^${count}\\b`));
+        await page.goto(`/${lang}`);
+      }
+    });
+
+    test(`archived tours are absent throughout the public catalogue (${lang})`, async ({ page, request }) => {
+      const root = `/${lang}`;
+      const archivePattern = new RegExp(archived.map((tour) => tour.slug).join("|"));
+      for (const archivedTour of archived) {
+        const route = await request.get(`${root}/tours/${archivedTour.slug}`);
+        expect(route.status()).toBe(404);
+      }
+      expect((await request.get(`${root}/collections/multi-day-mainland-circuits`)).status()).toBe(404);
+      const response = await request.get(`${root}/map-data`);
+      const map = await response.json();
+      expect(Object.keys(map.trips)).toHaveLength(excursions.length - archived.length);
+      expect(Object.keys(map.trips).join()).not.toMatch(archivePattern);
+
+      for (const path of ["", "/tours?duration=multi-day", "/collections", "/sahara", "/saved"]) {
+        await page.goto(root + path);
+        const links = await page.getByRole("link").evaluateAll((nodes) =>
+          nodes.map((link) => link.getAttribute("href")).join(),
+        );
+        expect(links).not.toMatch(archivePattern);
+        expect(links).not.toContain("multi-day-mainland-circuits");
+        expect(links).not.toContain("duration=multi-day");
+      }
+      await page.goto(`${root}/build-your-trip?tours=${archived[0].slug},${publicTour}`);
+      await expect(page.getByTestId(`tb-item-${archived[0].slug}`)).toHaveCount(0);
+      await expect(page.getByTestId(`tb-item-${publicTour}`)).toBeVisible();
+      expect(await (await request.get("/sitemap.xml")).text()).not.toMatch(archivePattern);
+    });
+  }
 });
 
 test("nothing is cut off at the edge of a phone screen", async ({ page }) => {

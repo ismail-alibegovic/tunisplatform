@@ -71,7 +71,7 @@ const en = {
     body: "Five kinds of day. Each one opens with the excursions that fit it.",
     moreTitle: ["Or start from", "something else."],
     more: [
-      { href: "/tours?duration=short-half", title: "Short on time", body: "Up to six hours, back for lunch or dinner." },
+      { href: "/tours?duration=half-day", title: "Short on time", body: "Up to six hours, back for lunch or dinner." },
       { href: "/summer", title: "Here in summer", body: "Nine days planned around the heat." },
       { href: "/vip", title: "Just your party", body: "VIP options, priced per person." },
       { href: "/collections", title: "Hand-picked sets", body: "Excursions that go well together." },
@@ -210,7 +210,7 @@ const en = {
     guidesTitle: ["Meet", "your guides."],
     howTitle: ["How we", "work."],
     how: [
-      ["Short days first", "Most guests want one good outing, not a tour of the whole country. Multi-day circuits are there when you want more."],
+      ["Short days first", "Most guests want one good outing, not a tour of the whole country. The two-day Sahara trips include an overnight stay."],
       ["Prices per person", "Standard and VIP are both priced per person. If we do not have a price, we say so."],
       ["Times you can plan with", "Every excursion shows its departure and return, so you know if you will make dinner."],
       ["Confirmed by people", "The local team confirms dates, guide and pickup before you travel."],
@@ -301,7 +301,7 @@ const pl: Copy<typeof en> = {
     body: "Pięć pomysłów na dzień. Każdy otwiera listę pasujących wycieczek.",
     moreTitle: ["Albo zacznij", "od czegoś innego."],
     more: [
-      { href: "/tours?duration=short-half", title: "Mało czasu", body: "Do sześciu godzin, z powrotem na obiad lub kolację." },
+      { href: "/tours?duration=half-day", title: "Mało czasu", body: "Do sześciu godzin, z powrotem na obiad lub kolację." },
       { href: "/summer", title: "Jesteś tu latem", body: "Dziewięć wycieczek ułożonych pod upał." },
       { href: "/vip", title: "Tylko Wasza grupa", body: "Opcje VIP z ceną za osobę." },
       { href: "/collections", title: "Gotowe zestawy", body: "Wycieczki, które dobrze się łączą." },

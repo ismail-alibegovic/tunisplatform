@@ -1,3 +1,4 @@
+import { getSiteCopy } from "@/lib/i18n/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -82,7 +83,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
                 <span className="block text-lg font-bold">
                   {formatToursCount(town.tourCount, lang)}
                   {town.lowest !== null &&
-                    `, ${copy.from} ${formatPriceEur(town.lowest, lang)}`}
+                    `, ${copy.from} ${formatPriceEur(town.lowest, lang)} · ${getSiteCopy(lang).demo.rates}`}
                 </span>
                 <span className="mt-1 block max-w-md leading-relaxed text-slate">
                   {town.shortDescription}

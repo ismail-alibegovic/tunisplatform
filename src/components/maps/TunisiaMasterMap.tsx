@@ -7,8 +7,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { MapTrip, TripMapData } from "@/components/maps/tripMapData";
 import { evaluateCatalogue } from "@/components/tours/catalogueEngine";
 import {
+  DURATION_FILTERS,
   parseInitialCatalogueFilters,
-  type DurationFilter,
 } from "@/components/tours/catalogueFilters";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -45,14 +45,6 @@ import {
 } from "@/types/domain";
 
 const BASE = parseInitialCatalogueFilters({});
-const DURATIONS = [
-  "all",
-  "short",
-  "half-day",
-  "full-day",
-  "two-day",
-  "multi-day",
-] as const satisfies DurationFilter[];
 
 const roundDrive = (minutes: number) =>
   Math.max(5, Math.round(minutes / 5) * 5);
@@ -111,7 +103,7 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
   const { preferredDepartureCity: city, setPreferredDepartureCity } =
     useTravelPreferences();
   const [season, setSeason] = useState<SeasonFilter>("all");
-  const [duration, setDuration] = useState<(typeof DURATIONS)[number]>("all");
+  const [duration, setDuration] = useState<(typeof DURATION_FILTERS)[number]>("all");
   const [slug, setSlug] = useState<string | null>(null);
   const [stopId, setStopId] = useState<string | null>(null);
   const [near, setNear] = useState(false);
@@ -210,7 +202,7 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
               <SplitTitle parts={copy.title} />
             </h2>
             <p className="max-w-md text-lg font-medium leading-relaxed">
-              {copy.body}
+              {copy.body} {site.demo.terms}
             </p>
           </div>
 
@@ -235,7 +227,7 @@ export function TunisiaMasterMap({ tours }: { tours: Tour[] }) {
               label={copy.duration}
               testId="map-duration"
               value={duration}
-              options={DURATIONS.map((d) => [d, site.hero.durations[d]])}
+              options={DURATION_FILTERS.map((d) => [d, site.hero.durations[d]])}
               onChange={setDuration}
             />
           </div>
@@ -385,7 +377,7 @@ function TripDetail({
   onBack: () => void;
 }) {
   const { locale } = useLocale();
-  const copy = getSiteCopy(locale).map;
+  const { map: copy, demo } = getSiteCopy(locale);
   const price = getStartingPriceForTour(tour, city, locale).amount;
   const minutes = trip.road?.legs.reduce((sum, leg) => sum + leg.minutes, 0);
   const cover = tour.images[0];
@@ -478,6 +470,7 @@ function TripDetail({
         ))}
       </div>
       <div className="border-t border-sand p-5">
+        <p className="mb-2 text-sm font-medium text-slate">{demo.terms}</p>
         <dl className="flex items-baseline gap-6">
           {price === null ? (
             <div>

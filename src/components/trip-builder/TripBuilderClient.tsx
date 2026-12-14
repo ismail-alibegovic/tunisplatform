@@ -1,5 +1,6 @@
 "use client";
 
+import { getSiteCopy } from "@/lib/i18n/site";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -2473,6 +2474,7 @@ export function TripBuilderClient({
                             : "Illustrative Subtotal"}
                     </Badge>
                   </div>
+                  <p className="text-sm text-slate">{getSiteCopy(locale).demo.terms}</p>
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate">
                     <span>

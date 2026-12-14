@@ -32,7 +32,7 @@ describe("booking card search", () => {
     const index = toTourIndex(tours);
     for (const city of DEPARTURE_HUB_SLUGS) {
       for (const season of SEASONS) {
-        for (const duration of ["all", "half-day", "two-day", "multi-day"]) {
+        for (const duration of ["all", "half-day", "full-day", "two-day"]) {
           const params = { city, season, duration, adults: "2", children: "1" };
           expect(search(index, params)).toEqual(search(tours, params));
         }
@@ -40,7 +40,7 @@ describe("booking card search", () => {
     }
   });
 
-  it("separates two-day trips from longer circuits", async () => {
+  it("groups short outings with half-day trips and excludes longer circuits", async () => {
     const tours = await getTours();
     const days = (duration: string) =>
       new Set(
@@ -49,7 +49,11 @@ describe("booking card search", () => {
         ),
       );
     expect(days("two-day")).toEqual(new Set([2]));
-    expect(days("multi-day")).toEqual(new Set([3, 4, 5, 7]));
+    expect(days("full-day")).toEqual(new Set([1]));
+    expect(days("multi-day")).toEqual(new Set([1, 2]));
+    expect(search(tours, { duration: "half-day" })).toContain(
+      "mediterranean-catamaran-sailing",
+    );
   });
 
   it("keeps the party in the address and hands it to the booking panel", () => {

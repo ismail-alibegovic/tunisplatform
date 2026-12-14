@@ -163,7 +163,7 @@ export function SeasonPlanner({ tours }: { tours: Tour[] }) {
                         messages.terminology.priceOnRequest
                       ) : (
                         <>
-                          {site.hero.from} {formatPriceEur(price.amount, locale)}
+                          {site.demo.rates} · {site.hero.from} {formatPriceEur(price.amount, locale)}
                           <span className="ml-2 text-sm font-medium text-slate">
                             {messages.tourCard.childFrom}{" "}
                             {formatPriceEur(

@@ -38,6 +38,7 @@ import {
   parseClock,
 } from "@/lib/dayline";
 import { formatMinutesLocalized } from "@/lib/i18n/formatting";
+import { getSiteCopy } from "@/lib/i18n/site";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import {
   getCityItinerary,
@@ -82,6 +83,7 @@ export function TourDetailClient({
   const isPl = locale === "pl";
   const td = messages.tourDetail;
   const copy = getPageCopy(locale).detail;
+  const { demo } = getSiteCopy(locale);
 
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
@@ -349,6 +351,7 @@ export function TourDetailClient({
                 {!isOnRequest && ` ${messages.terminology.perPerson}`}
               </span>
             </p>
+            <p className="mt-2 text-sm text-slate">{demo.terms}</p>
           </div>
         </div>
 
@@ -400,6 +403,7 @@ export function TourDetailClient({
             <h2 id="day-title" className="type-display-section">
               {td.dayAtGlance}
             </h2>
+            <p className="text-sm text-slate">{demo.times}</p>
             <div
               role="group"
               aria-label={td.departureCity}

@@ -1,4 +1,4 @@
-import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
+import { getPublicDuration, type PublicDuration } from "@/lib/publicCatalogue";
 import {
   getActiveCountries,
   getAllCountries,
@@ -40,7 +40,7 @@ export interface TourFilterCriteria {
   season?: SeasonFilter;
   date?: string;
   tourType?: TourType | "all";
-  durationBucket?: "half-day" | "full-day" | "multi-day" | "all";
+  durationBucket?: PublicDuration | "all";
   maxPriceEur?: number;
   familyFriendlyOnly?: boolean;
   sortBy?: TourSortOption;
@@ -76,12 +76,7 @@ function matchesDurationBucket(
   tour: Tour,
   bucket: TourFilterCriteria["durationBucket"],
 ): boolean {
-  if (!bucket || bucket === "all") return true;
-  if (bucket === "multi-day") return tour.durationDays >= 2;
-  if (bucket === "half-day") {
-    return tour.durationDays === 1 && tour.durationHours <= HALF_DAY_MAX_HOURS;
-  }
-  return tour.durationDays === 1 && tour.durationHours > HALF_DAY_MAX_HOURS;
+  return !bucket || bucket === "all" || getPublicDuration(tour) === bucket;
 }
 
 export function filterAndSortTours(

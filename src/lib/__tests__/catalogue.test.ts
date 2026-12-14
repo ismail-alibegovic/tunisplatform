@@ -94,7 +94,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(46);
+    expect(slugs.size).toBe(40);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -192,7 +192,7 @@ describe("catalogue data integrity & schema conformance", () => {
     }
   });
 
-  it("covers all 5 categories and offers day trips, 2-day Sahara trips and circuits of 3 to 7 days", async () => {
+  it("offers day trips and two-day Sahara trips across all five interests", async () => {
     const catalog = await getServerCatalogService();
     const tours = catalog.getAllTours();
 
@@ -203,7 +203,7 @@ describe("catalogue data integrity & schema conformance", () => {
 
     for (const tour of tours) {
       expect(tour.durationDays).toBeGreaterThanOrEqual(1);
-      expect(tour.durationDays).toBeLessThanOrEqual(7);
+      expect(tour.durationDays).toBeLessThanOrEqual(2);
       if (tour.durationDays === 2) {
         expect(tour.category).toBe("sahara-desert");
       }
@@ -212,9 +212,13 @@ describe("catalogue data integrity & schema conformance", () => {
         Array.from({ length: tour.durationDays }, (_, i) => i + 1),
       );
     }
-    expect(
-      new Set(tours.map((t) => t.durationDays).filter((d) => d >= 3)),
-    ).toEqual(new Set([3, 4, 5, 7]));
+    const archived = (await loadCatalogDatasetFromDisk()).tours.filter(
+      (tour) => tour.durationDays >= 3,
+    );
+    expect(archived).toHaveLength(6);
+    expect(archived.map((tour) => catalog.getTourBySlug(tour.slug))).toEqual(
+      Array(6).fill(undefined),
+    );
   });
 
   it("verifies every tour has 4-8 distinct local .webp images that exist on disk and match media-manifest.json", async () => {
@@ -396,7 +400,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(isTourAvailableInSeason(kuriatTour, "summer")).toBe(true);
   });
 
-  it("validates all 15 curated collections including Short Experiences, Summer in Tunisia, Tunisia Beyond Summer, The VIP Collection, and Perfect for Your Hotel Holiday", async () => {
+  it("validates all 14 public collections including Short Experiences, Summer in Tunisia, Tunisia Beyond Summer, The VIP Collection, and Perfect for Your Hotel Holiday", async () => {
     const [catalog, extendedCollections] = await Promise.all([
       getServerCatalogService(),
       getExtendedCollections(),
@@ -416,7 +420,6 @@ describe("catalogue data integrity & schema conformance", () => {
       "perfect-for-your-hotel-holiday",
       "best-of-monastir",
       "tunisia-essentials",
-      "multi-day-mainland-circuits",
       "culinary-artisan-tunisia",
     ];
 
@@ -471,7 +474,7 @@ describe("catalogue data integrity & schema conformance", () => {
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
     expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(6);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(46);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(40);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
       "ADM-2026-MON01",

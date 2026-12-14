@@ -1,5 +1,6 @@
 "use client";
 
+import { getSiteCopy } from "@/lib/i18n/site";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -1187,6 +1188,7 @@ export function CheckoutFlow({
 
   const renderPriceBreakdown = (withTestIds: boolean) => (
     <>
+      <p className="mb-3 text-sm text-slate">{getSiteCopy(locale).demo.terms}</p>
       <dl className="space-y-2.5 text-sm">
         <div className="flex items-start justify-between gap-3">
           <dt className="text-slate min-w-0">

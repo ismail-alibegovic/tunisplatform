@@ -32,11 +32,9 @@ function getExcursionGroups(nav: SiteCopy["nav"]) {
     {
       title: nav.byTime,
       links: [
-        { label: nav.short, href: "/tours?duration=short-half" },
         { label: nav.halfDay, href: "/tours?duration=half-day" },
         { label: nav.fullDay, href: "/tours?duration=full-day" },
         { label: nav.sahara, href: "/sahara" },
-        { label: nav.multiDay, href: "/tours?duration=multi-day" },
       ],
     },
     {
@@ -483,10 +481,8 @@ export function Header() {
                 <ul className="pt-3">
                   {[
                     { href: "/tours", label: nav.all },
-                    { href: "/tours?duration=short-half", label: nav.short },
                     { href: "/summer", label: nav.summer },
                     { href: "/sahara", label: nav.sahara },
-                    { href: "/tours?duration=multi-day", label: nav.multiDay },
                     { href: "/vip", label: nav.vip },
                     { href: "/build-your-trip", label: nav.plan },
                   ].map((link) => (

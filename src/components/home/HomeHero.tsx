@@ -3,12 +3,13 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, ChevronDown, Minus, Plus } from "lucide-react";
 import {
   evaluateCatalogue,
   type CatalogueFilters,
 } from "@/components/tours/catalogueEngine";
 import {
+  DURATION_FILTERS,
   parseInitialCatalogueFilters,
   serializeCatalogueFilters,
   type DurationFilter,
@@ -41,16 +42,7 @@ import {
   type Tour,
 } from "@/types/domain";
 
-export type HeroDuration = Exclude<DurationFilter, "short-half">;
-
-const DURATIONS: HeroDuration[] = [
-  "all",
-  "short",
-  "half-day",
-  "full-day",
-  "two-day",
-  "multi-day",
-];
+export type HeroDuration = DurationFilter;
 
 export interface HeroPhoto {
   src: string;
@@ -144,13 +136,14 @@ export function HomeHero({
 }) {
   const router = useRouter();
   const { locale } = useLocale();
-  const copy = getSiteCopy(locale).hero;
+  const { hero: copy, demo } = getSiteCopy(locale);
   const { preferredDepartureCity: city, setPreferredDepartureCity } =
     useTravelPreferences();
   const today = useToday();
 
   const [duration, setDuration] = useState<HeroDuration>("all");
   const [season, setSeason] = useState<SeasonFilter>("all");
+  const [moreFilters, setMoreFilters] = useState(false);
   const [date, setDate] = useState("");
   const [category, setCategory] = useState<ExperienceCategorySlug | "all">(
     "all",
@@ -213,40 +206,64 @@ export function HomeHero({
 
   return (
     <section className="px-2 sm:px-4">
-      <div className="on-dark relative isolate overflow-hidden rounded-[1.75rem] bg-petrol-deep text-ivory sm:rounded-[2.25rem]">
-        {loaded.map((key) => (
-          <Image
-            key={key}
-            src={photos[key].src}
-            alt=""
-            fill
-            priority={key === "all"}
-            sizes="100vw"
-            style={{ objectPosition: photos[key].position }}
-            className={cn(
-              "-z-20 object-cover transition-opacity duration-700",
-              key === duration ? "opacity-100" : "opacity-0",
-            )}
-          />
-        ))}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.55)_0%,rgba(4,42,48,0.25)_45%,rgba(4,42,48,0.75)_100%)] lg:bg-[linear-gradient(90deg,rgba(4,42,48,0.72)_0%,rgba(4,42,48,0.25)_60%,rgba(4,42,48,0.1)_100%)]"
-        />
+      <div className="on-dark relative isolate text-ivory sm:overflow-hidden sm:rounded-[2.25rem] sm:bg-petrol-deep">
+        <div className="grid gap-x-10 max-sm:relative sm:gap-y-5 sm:p-8 lg:min-h-[min(calc(100svh-7rem),50rem)] lg:grid-cols-[minmax(0,1fr)_25.5rem] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:p-10 xl:grid-cols-[minmax(0,1fr)_28rem] xl:pl-14">
+          <div data-testid="hero-photo" className="absolute inset-0 -z-10 isolate overflow-hidden rounded-[1.75rem] bg-petrol-deep max-sm:[grid-area:1/1/3/2] sm:rounded-none">
+            {loaded.map((key) => (
+              <Image
+                key={key}
+                src={photos[key].src}
+                alt=""
+                fill
+                priority={key === "all"}
+                sizes="100vw"
+                style={{ objectPosition: photos[key].position }}
+                className={cn(
+                  "-z-20 object-cover transition-opacity max-sm:origin-bottom max-sm:scale-110 duration-700",
+                  key === duration ? "opacity-100" : "opacity-0",
+                )}
+              />
+            ))}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_18%,rgba(4,42,48,0.74)_58%,rgba(4,42,48,0.93)_100%)] sm:bg-[linear-gradient(180deg,rgba(4,42,48,0.55)_0%,rgba(4,42,48,0.25)_45%,rgba(4,42,48,0.75)_100%)] lg:bg-[linear-gradient(90deg,rgba(4,42,48,0.72)_0%,rgba(4,42,48,0.25)_60%,rgba(4,42,48,0.1)_100%)]"
+            />
+          </div>
 
-        <div className="grid gap-x-10 gap-y-5 p-3 pt-6 sm:p-8 lg:min-h-[min(calc(100svh-7rem),50rem)] lg:grid-cols-[minmax(0,1fr)_25.5rem] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:p-10 xl:grid-cols-[minmax(0,1fr)_28rem] xl:pl-14">
-          <h1 className="px-2 text-[clamp(2.35rem,10.5vw,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.06em] sm:px-0 lg:self-end lg:text-[clamp(3.9rem,6.5vw,6.9rem)]">
+          <h1 className="row-start-1 px-5 pt-44 text-[clamp(2.35rem,10.5vw,4.6rem)] font-extrabold leading-[0.94] tracking-[-0.06em] sm:row-auto sm:px-0 sm:pt-0 lg:self-end lg:text-[clamp(3.9rem,6.5vw,6.9rem)]">
             <SplitTitle parts={copy.title} />
           </h1>
+
+          <div className="row-start-2 px-5 pb-6 pt-2 sm:order-last sm:row-auto sm:px-0 sm:pb-0 sm:pt-0">
+            <p className="text-base font-medium leading-snug sm:hidden">{copy.mobileSupport}</p>
+            <p className="hidden max-w-md text-[17px] font-medium leading-relaxed sm:block">
+              {copy.support}
+            </p>
+            <ul
+              aria-label={copy.quickTitle}
+              className="mt-4 hidden flex-wrap gap-2 sm:flex"
+            >
+              {copy.quick.map((link) => (
+                <li key={link.href}>
+                  <LocaleLink
+                    href={link.href}
+                    className="inline-flex min-h-11 items-center rounded-full border border-ivory/60 bg-petrol-deep/45 px-4 text-[15px] font-semibold transition-colors hover:bg-ivory hover:text-petrol-deep"
+                  >
+                    {link.label}
+                  </LocaleLink>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <form
             id="book"
             data-testid="hero-search-form"
             aria-label={copy.formLabel}
             onSubmit={onSubmit}
-            className="rounded-[1.5rem] bg-ivory p-4 text-ink shadow-[0_24px_60px_-24px_rgba(4,42,48,0.75)] sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
+            className="mt-2 rounded-[1.5rem] bg-ivory p-3 sm:mt-0 text-ink shadow-[0_24px_60px_-24px_rgba(4,42,48,0.75)] sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <div className="hidden flex-wrap items-baseline justify-between gap-x-4 sm:flex">
               <h2 className="text-[1.45rem] leading-tight sm:text-[1.7rem]">
                 {copy.cardTitle}
               </h2>
@@ -258,7 +275,7 @@ export function HomeHero({
               </p>
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5 sm:mt-4 sm:gap-y-3">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 sm:mt-4 sm:gap-y-3">
               <Field label={copy.city}>
                 <select
                   data-testid="hero-city-select"
@@ -288,79 +305,91 @@ export function HomeHero({
                   }}
                   className={FIELD}
                 >
-                  {DURATIONS.map((value) => (
+                  {DURATION_FILTERS.map((value) => (
                     <option key={value} value={value}>
                       {copy.durations[value]}
                     </option>
                   ))}
                 </select>
               </Field>
-              <Field label={copy.season}>
-                <select
-                  data-testid="hero-season-select"
-                  value={season}
-                  onChange={(e) => chooseSeason(e.target.value as SeasonFilter)}
-                  className={FIELD}
-                >
-                  {SEASON_FILTERS.map((value) => (
-                    <option key={value} value={value}>
-                      {getSeasonLabel(value, locale)}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field label={copy.date}>
-                <input
-                  type="date"
-                  data-testid="hero-date-input"
-                  min={today ?? undefined}
-                  value={date}
-                  onChange={(e) => chooseDate(e.target.value)}
-                  className={cn(FIELD, "appearance-none")}
-                />
-              </Field>
-              <Stepper
-                label={copy.adults}
-                note={copy.adultsNote}
-                less={fill(copy.less, { who: copy.adults })}
-                more={fill(copy.more, { who: copy.adults })}
-                value={adults}
-                min={1}
-                max={MAX_ADULTS}
-                testId="hero-adults-count"
-                onChange={setAdults}
-              />
-              <Stepper
-                label={copy.children}
-                note={copy.childrenNote}
-                less={fill(copy.less, { who: copy.children })}
-                more={fill(copy.more, { who: copy.children })}
-                value={children}
-                min={0}
-                max={MAX_CHILDREN}
-                testId="hero-children-count"
-                onChange={setChildren}
-              />
-              <div className="col-span-2">
-                <Field label={copy.interest}>
+              <button
+                type="button"
+                aria-expanded={moreFilters}
+                aria-controls="hero-more-filters"
+                onClick={() => setMoreFilters((open) => !open)}
+                className="col-span-2 inline-flex min-h-10 w-fit items-center gap-1 rounded-lg px-1 text-sm font-bold text-petrol sm:hidden"
+              >
+                {copy.moreFilters}
+                <ChevronDown className={cn("h-4 w-4", moreFilters && "rotate-180")} />
+              </button>
+              <div id="hero-more-filters" className={cn("sm:contents", moreFilters ? "contents" : "hidden")}>
+                <Field label={copy.season}>
                   <select
-                    data-testid="hero-category-select"
-                    value={category}
-                    onChange={(e) =>
-                      setCategory(
-                        e.target.value as ExperienceCategorySlug | "all",
-                      )
-                    }
+                    data-testid="hero-season-select"
+                    value={season}
+                    onChange={(e) => chooseSeason(e.target.value as SeasonFilter)}
                     className={FIELD}
                   >
-                    <option value="all">{copy.anyInterest}</option>
-                    {getLocalizedExperienceCategories(locale).map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.name}
+                    {SEASON_FILTERS.map((value) => (
+                      <option key={value} value={value}>
+                        {getSeasonLabel(value, locale)}
                       </option>
                     ))}
                   </select>
                 </Field>
+                <Field label={copy.date}>
+                  <input
+                    type="date"
+                    data-testid="hero-date-input"
+                    min={today ?? undefined}
+                    value={date}
+                    onChange={(e) => chooseDate(e.target.value)}
+                    className={cn(FIELD, "appearance-none")}
+                  />
+                </Field>
+                <Stepper
+                  label={copy.adults}
+                  note={copy.adultsNote}
+                  less={fill(copy.less, { who: copy.adults })}
+                  more={fill(copy.more, { who: copy.adults })}
+                  value={adults}
+                  min={1}
+                  max={MAX_ADULTS}
+                  testId="hero-adults-count"
+                  onChange={setAdults}
+                />
+                <Stepper
+                  label={copy.children}
+                  note={copy.childrenNote}
+                  less={fill(copy.less, { who: copy.children })}
+                  more={fill(copy.more, { who: copy.children })}
+                  value={children}
+                  min={0}
+                  max={MAX_CHILDREN}
+                  testId="hero-children-count"
+                  onChange={setChildren}
+                />
+                <div className="col-span-2">
+                  <Field label={copy.interest}>
+                    <select
+                      data-testid="hero-category-select"
+                      value={category}
+                      onChange={(e) =>
+                        setCategory(
+                          e.target.value as ExperienceCategorySlug | "all",
+                        )
+                      }
+                      className={FIELD}
+                    >
+                      <option value="all">{copy.anyInterest}</option>
+                      {getLocalizedExperienceCategories(locale).map((c) => (
+                        <option key={c.slug} value={c.slug}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
               </div>
             </div>
 
@@ -369,7 +398,7 @@ export function HomeHero({
               data-testid="hero-search-submit"
               className={buttonVariants({
                 size: "lg",
-                className: "mt-4 w-full text-[17px]",
+                className: "w-full text-[17px] max-sm:mt-1.5 max-sm:min-h-12 max-sm:py-2.5 sm:mt-4",
               })}
             >
               {copy.submit}
@@ -378,7 +407,7 @@ export function HomeHero({
             <p
               data-testid="hero-results-preview"
               aria-live="polite"
-              className="mt-2.5 text-center text-sm font-medium leading-snug"
+              className="mt-2 text-center text-xs font-medium leading-snug sm:mt-2.5 sm:text-sm"
             >
               {count === 0 ? (
                 copy.none
@@ -392,34 +421,13 @@ export function HomeHero({
                       {" "}
                       {copy.from} {formatPriceEur(price, locale)}{" "}
                       {copy.perAdult}, {formatPriceEur(getChildUnitPrice(price), locale)}{" "}
-                      {copy.perChild}
+                      {copy.perChild} · {demo.rates}
                     </>
                   )}
                 </>
               )}
             </p>
           </form>
-
-          <div className="px-2 pb-3 sm:px-0 sm:pb-0">
-            <p className="max-w-md text-[17px] font-medium leading-relaxed">
-              {copy.support}
-            </p>
-            <ul
-              aria-label={copy.quickTitle}
-              className="mt-4 flex flex-wrap gap-2"
-            >
-              {copy.quick.map((link) => (
-                <li key={link.href}>
-                  <LocaleLink
-                    href={link.href}
-                    className="inline-flex min-h-11 items-center rounded-full border border-ivory/60 bg-petrol-deep/45 px-4 text-[15px] font-semibold transition-colors hover:bg-ivory hover:text-petrol-deep"
-                  >
-                    {link.label}
-                  </LocaleLink>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </section>

@@ -354,7 +354,7 @@
         "items": [
           {
             "question": "Które wycieczki odbywają się jesienią, zimą i wiosną?",
-            "answer": "Wycieczki kulturowe (El Dżem, Kairuan, Tunis, Kartagina, Dugga), wędrówki w rejonie Zaghouan, parki rodzinne oraz większość wypraw na Saharę i tras kilkudniowych działają przez cały rok i są szczególnie wygodne przy łagodnych temperaturach od jesieni do wiosny."
+            "answer": "Wycieczki kulturowe (El Dżem, Kairuan, Tunis, Kartagina, Dugga), wędrówki w rejonie Zaghouan, parki rodzinne oraz dwudniowe wyprawy na Saharę działają przez cały rok i są szczególnie wygodne przy łagodnych temperaturach od jesieni do wiosny."
           },
           {
             "question": "Czy w lipcu i sierpniu na Saharze nie jest za gorąco?",
@@ -387,24 +387,20 @@
       },
       {
         "id": "sahara-2-day",
-        "title": "Sahara i wyprawy kilkudniowe",
-        "description": "Praktyczne informacje o noclegach na pustyni i trasach od trzech do siedmiu dni.",
+        "title": "Dwudniowe wyprawy na Saharę",
+        "description": "Praktyczne informacje o dwudniowej wyprawie z noclegiem na Saharze.",
         "items": [
           {
             "question": "Ile czasu zaplanować na Saharę?",
-            "answer": "Z wybrzeża Sahelu i północy Tunezji przejazd do Matmaty, Douz czy Tozeur zajmuje około 4,5–6 godzin w jedną stronę. Dwa dni i jedna noc to najkrótszy wygodny wariant: pozwala spokojnie zobaczyć El Dżem, domy troglodytów, wydmy o zachodzie słońca, Chott El Jerid i górskie oazy. W trzy lub cztery dni można dodać Tozeur, ksary w okolicy Tatawin albo wędrówkę z wielbłądami."
-          },
-          {
-            "question": "Jak wyglądają trasy od trzech do siedmiu dni?",
-            "answer": "Na stronie każdej trasy znajdziesz plan dzień po dniu, wszystkie przystanki na mapie i czas przejazdu między nimi. Wyjeżdżasz ze swojego miasta, nocujesz po drodze i wracasz na wybrzeże ostatniego wieczoru. Trasę, hotele i dokładny zakres usług potwierdza lokalny organizator."
+            "answer": "Z wybrzeża Sahelu i północy Tunezji przejazd do Matmaty, Douz czy Tozeur zajmuje około 4,5–6 godzin w jedną stronę. Dwa dni i jedna noc to najkrótszy wygodny wariant: pozwala spokojnie zobaczyć El Dżem, domy troglodytów, wydmy o zachodzie słońca, Chott El Jerid i górskie oazy."
           },
           {
             "question": "Co warto spakować na nocleg w obozie na Saharze lub w hotelu na południu?",
             "answer": "Wystarczy mały plecak na jedną noc (główny bagaż może zostać w hotelu nad morzem lub w bagażniku pojazdu), cieplejsza warstwa odzieży na pustynne wieczory od października do kwietnia, ochrona przed słońcem, zakryte buty do chodzenia oraz strój kąpielowy na wizytę przy termalnym źródle w Ksar Ghilane."
           },
           {
-            "question": "Czy w trakcie wyprawy kilkudniowej mogę zaplanować inną wycieczkę?",
-            "answer": "Nie. Wyprawa kilkudniowa wraca na wybrzeże wieczorem ostatniego dnia. Planer podróży zajmuje wszystkie jej dni i ostrzega przed nałożeniem się terminów."
+            "question": "Czy w trakcie dwudniowej wyprawy na Saharę mogę zaplanować inną wycieczkę?",
+            "answer": "Nie. Wyprawa na Saharę wraca na wybrzeże wieczorem drugiego dnia. Planer podróży zajmuje oba dni i ostrzega przed nałożeniem się terminów."
           }
         ]
       },
@@ -478,7 +474,7 @@
           "note": "Ostateczne zasady anulacji i niepojawienia się na miejscu potwierdza operator."
         },
         {
-          "type": "Sahara i wyprawy kilkudniowe",
+          "type": "Dwudniowe wyprawy na Saharę",
           "window": "Poglądowo: do 48 godzin przed wyjazdem",
           "note": "Zasady rezerwacji miejsc noclegowych w obozie lub hotelu potwierdza operator."
         },

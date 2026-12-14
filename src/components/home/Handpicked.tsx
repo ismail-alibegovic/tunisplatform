@@ -123,7 +123,7 @@ export function Handpicked({ tours }: { tours: TourView[] }) {
                     </span>
                     {price !== null && (
                       <span className="text-[13px] text-slate">
-                        {messages.terminology.perPerson}
+                        {messages.terminology.perPerson} · {site.demo.rates}
                       </span>
                     )}
                   </p>

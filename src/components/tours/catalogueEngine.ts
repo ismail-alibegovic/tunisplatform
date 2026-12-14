@@ -1,4 +1,4 @@
-import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
+import { getPublicDuration } from "@/lib/publicCatalogue";
 import {
   getNextAvailableDates,
   getSeasonSuitability,
@@ -45,23 +45,8 @@ export function getFilterSuitability(
 }
 
 export function matchesDuration(tour: Tour, duration: DurationFilter): boolean {
-  if (duration === "all") return true;
-  if (duration === "two-day") return tour.durationDays === 2;
-  if (duration === "multi-day") return tour.durationDays >= 3;
-  if (duration === "short") {
-    return tour.durationDays === 1 && tour.durationHours <= 3;
-  }
-  if (duration === "short-half") {
-    return tour.durationDays === 1 && tour.durationHours <= HALF_DAY_MAX_HOURS;
-  }
-  if (duration === "half-day") {
-    return (
-      tour.durationDays === 1 &&
-      tour.durationHours > 3 &&
-      tour.durationHours <= HALF_DAY_MAX_HOURS
-    );
-  }
-  return tour.durationDays === 1 && tour.durationHours > HALF_DAY_MAX_HOURS;
+  const category = getPublicDuration(tour);
+  return category !== null && (duration === "all" || category === duration);
 }
 
 function matchesCatalogueSeason(

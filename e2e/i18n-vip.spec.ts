@@ -196,36 +196,25 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    // 7. Quick duration filters in EN
-    await page.goto("/en");
-    const quickFiltersEn = page.getByTestId("quick-duration-filters");
-    await expect(quickFiltersEn).toContainText("1–3 Hours");
-    await expect(quickFiltersEn).toContainText("Half Day");
-    await expect(quickFiltersEn).toContainText("Full Day");
-    await expect(quickFiltersEn).toContainText("Two-Day Sahara");
-    await quickFiltersEn.getByRole("link", { name: /1–3 Hours/i }).click();
-    await page.waitForURL(/\/en\/tours\?duration=short/);
-    await expect(page.getByTestId("catalogue-results-grid")).toBeVisible();
-
-    // Quick duration filters in PL
-    await page.goto("/pl");
-    const quickFiltersPl = page.getByTestId("quick-duration-filters");
-    await expect(quickFiltersPl).toContainText("1–3 godziny");
-    await expect(quickFiltersPl).toContainText("Pół dnia");
-    await expect(quickFiltersPl).toContainText("Cały dzień");
-    await expect(quickFiltersPl).toContainText("Dwudniowa wyprawa na Saharę");
-    await quickFiltersPl.getByRole("link", { name: /Pół dnia/i }).click();
-    await page.waitForURL(/\/pl\/tours\?duration=half-day/);
-
-    // Test all duration select values in PL
-    for (const dur of ["short", "half-day", "full-day", "two-day"] as const) {
-      await page.getByTestId("filter-duration").selectOption(dur);
-      await expect(page.getByTestId("filter-duration")).toHaveValue(dur);
-      expect(
-        await page.getByTestId("catalogue-results-grid").locator("article").count(),
-      ).toBeGreaterThan(0);
+    for (const locale of ["en", "pl"]) {
+      await page.goto(`/${locale}`);
+      const links = page.getByTestId("public-duration-categories").getByRole("link");
+      await expect(links).toHaveCount(3);
+      const durations = ["half-day", "full-day", "two-day"];
+      for (const [index, duration] of durations.entries()) {
+        await expect(links.nth(index)).toHaveAttribute("href", `/${locale}/tours?duration=${duration}`);
+        await links.nth(index).click();
+        await expect(page.getByTestId("filter-duration")).toHaveValue(duration);
+        await expect(page.getByTestId("catalogue-results-grid").locator("article").first()).toBeVisible();
+        if (duration === "half-day") {
+          await expect(page.getByTestId("catalogue-results-grid").locator('article').filter({
+            has: page.locator('h3 a[href*="mediterranean-catamaran-sailing"]'),
+          }).getByTestId("tour-card-duration")).toHaveText(locale === "pl" ? "3 godz. 45 min" : "3h 45m");
+        }
+        await page.goto(`/${locale}`);
+      }
     }
-    await page.getByTestId("filter-duration").selectOption("all");
+    await page.goto("/pl/tours");
 
     // 8. 6 departure cities (Monastir default, no Djerba/Zarzis)
     const cityOptions = await page

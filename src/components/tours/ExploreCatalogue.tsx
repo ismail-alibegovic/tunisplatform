@@ -165,7 +165,7 @@ export function ExploreCatalogue({
       cityName && [`${copy.from}: ${cityName}`, { city: "all" }],
       state.date && [formatDateLocalized(state.date, locale), { date: "" }],
       state.duration !== "all" && [
-        durationLabel(state.duration, messages, locale),
+        durationLabel(state.duration, messages),
         { duration: "all" },
       ],
       state.season !== "all" && [

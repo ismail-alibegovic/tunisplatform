@@ -1,3 +1,4 @@
+import { getSiteCopy } from "@/lib/i18n/site";
 import type { ActiveLocale } from "@/config/locales";
 import { getDaySpan } from "@/lib/dayline";
 import { cn } from "@/lib/utils";
@@ -78,7 +79,7 @@ export function DayLine({
           dark ? "text-ivory/85" : "text-slate",
         )}
       >
-        {describeDay(departure, back, days, locale)}
+        {describeDay(departure, back, days, locale)} · {getSiteCopy(locale).demo.times}
       </p>
     </div>
   );

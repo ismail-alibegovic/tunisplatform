@@ -21,6 +21,8 @@ import {
 import { getStartingPriceForTour } from "@/lib/pricing";
 import type { PickupLocation } from "@/types/domain";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams(): Promise<
   { lang: ActiveLocale; slug: string }[]
 > {

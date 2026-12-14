@@ -36,6 +36,7 @@ import {
   formatReturnDayOffset,
   localizeAvailabilityResult,
 } from "@/lib/i18n/formatting";
+import { getSiteCopy } from "@/lib/i18n/site";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { calculateBookingPrice, validatePromoCode } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
@@ -1341,7 +1342,7 @@ export function StickyBookingModule({
                   { showDecimals: true, locale },
                 ),
               })} `}
-          {cancellationSummary} {copy.demo}
+          {getSiteCopy(locale).demo.terms} {cancellationSummary} {copy.demo}
         </p>
       </div>
     </div>

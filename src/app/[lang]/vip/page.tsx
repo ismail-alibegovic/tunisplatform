@@ -1,3 +1,4 @@
+import { getSiteCopy } from "@/lib/i18n/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -146,12 +147,18 @@ export default async function VipPage({ params }: { params: Params }) {
                     {copy.example}: {example.title}
                   </span>
                   {formatPriceEur(prices.standard, lang)}
+                  <span className="mt-2 block text-sm font-medium tracking-normal">
+                    {getSiteCopy(lang).demo.rates}
+                  </span>
                 </td>
                 <td className="rounded-b-[1.25rem] bg-aqua px-4 py-5 text-4xl font-extrabold tracking-[-0.05em] sm:px-7 sm:text-6xl">
                   <span className="mb-1 block text-sm font-normal tracking-normal sm:hidden">
                     {copy.example}: {example.title}
                   </span>
                   {formatPriceEur(prices.vip, lang)}
+                  <span className="mt-2 block text-sm font-medium tracking-normal">
+                    {getSiteCopy(lang).demo.rates}
+                  </span>
                 </td>
               </tr>
             )}

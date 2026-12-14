@@ -15,7 +15,7 @@ export const plMessages: Messages = {
     workingBrandNote:
       "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
     demoDisclaimer:
-      "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
+      "Tryb podglądu: orientacyjne godziny, dostępność sezonowa, ceny i taryfy dla dzieci wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
       "Bezpośredni numer telefonu, adres e-mail oraz WhatsApp zostaną opublikowane po potwierdzeniu przez lokalnego organizatora w Tunezji. W międzyczasie skorzystaj z formularza zapytania.",
     operatorRegion: "Tunezja",
@@ -327,12 +327,9 @@ export const plMessages: Messages = {
     durationLabel: "Czas trwania",
     allDurations: "Dowolny czas",
     durationOptions: {
-      short: "1–3 godziny",
-      halfDay: "Pół dnia (do 6 godz.)",
-      fullDay: "Cały dzień (6+ godz.)",
-      multiDay: "Wielodniowe (2+ dni)",
-      twoDay: "2 dni / 1 noc",
-      threePlusDays: "Objazd 3+ dni",
+      halfDay: "Wycieczki półdniowe",
+      fullDay: "Wycieczki całodniowe",
+      twoDay: "Dwudniowa Sahara",
     },
     formatLabel: "Format wycieczki",
     allFormats: "Standard lub VIP",

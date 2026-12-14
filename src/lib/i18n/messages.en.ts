@@ -240,12 +240,9 @@ export interface Messages {
     durationLabel: string;
     allDurations: string;
     durationOptions: {
-      short: string;
       halfDay: string;
       fullDay: string;
-      multiDay: string;
       twoDay: string;
-      threePlusDays: string;
     };
     formatLabel: string;
     allFormats: string;
@@ -898,7 +895,7 @@ export const enMessages: Messages = {
     workingBrandNote:
       "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
     demoDisclaimer:
-      "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
+      "Preview mode: illustrative schedules, seasonal availability, prices and child rates remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
       "Direct phone, email, and WhatsApp details will be published once confirmed by our local operator in Tunisia. Please use the preview inquiry form in the meantime.",
     operatorRegion: "Tunisia",
@@ -1208,12 +1205,9 @@ export const enMessages: Messages = {
     durationLabel: "Duration",
     allDurations: "Any duration",
     durationOptions: {
-      short: "1–3 Hours",
-      halfDay: "Half Day (up to 6h)",
-      fullDay: "Full Day (6h+)",
-      multiDay: "Multi-Day (2+ days)",
-      twoDay: "2 Days / 1 Night",
-      threePlusDays: "3+ Days Circuit",
+      halfDay: "Half-day excursions",
+      fullDay: "Full-day excursions",
+      twoDay: "Two-day Sahara",
     },
     formatLabel: "Experience format",
     allFormats: "Standard or VIP",

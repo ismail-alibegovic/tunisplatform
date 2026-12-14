@@ -4,7 +4,9 @@ import { z } from "zod";
 import {
   getServerCatalogService,
   loadCatalogDatasetFromDisk,
+  loadPublicCatalogDataset,
 } from "@/lib/services/catalogServer";
+import { getPublicCollections } from "@/lib/publicCatalogue";
 import {
   type Attraction,
   AttractionSchema,
@@ -133,10 +135,11 @@ export async function getTourFaqs(slug: string): Promise<FaqItem[]> {
  * Load all curated collections including editorial vs package classification.
  */
 export async function getExtendedCollections(): Promise<ExtendedCollection[]> {
-  return readDataFile(
-    "collections.json",
-    z.array(ExtendedCollectionSchema),
-  );
+  const [collections, { tours }] = await Promise.all([
+    readDataFile("collections.json", z.array(ExtendedCollectionSchema)),
+    loadPublicCatalogDataset(),
+  ]);
+  return getPublicCollections(collections, tours);
 }
 
 /** Every attraction record, shared by excursions, maps and the trip builder. */

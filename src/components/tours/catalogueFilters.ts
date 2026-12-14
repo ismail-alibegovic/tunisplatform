@@ -1,3 +1,4 @@
+import { PUBLIC_DURATIONS, type PublicDuration } from "@/lib/publicCatalogue";
 import { DEFAULT_COUNTRY_SLUG, getActiveCountries } from "@/config/countries";
 import {
   DEPARTURE_HUB_SLUGS,
@@ -11,14 +12,8 @@ import {
 
 export type CatalogueSeasonFilter = SeasonFilter | "off-season" | "year-round";
 
-export type DurationFilter =
-  | "all"
-  | "short"
-  | "short-half"
-  | "half-day"
-  | "full-day"
-  | "two-day"
-  | "multi-day";
+export type DurationFilter = "all" | PublicDuration;
+export const DURATION_FILTERS = ["all", ...PUBLIC_DURATIONS] as const;
 
 export type DifficultyFilter = "all" | "easy" | "moderate" | "active";
 export type SortOption =
@@ -85,14 +80,9 @@ export function parseInitialCatalogueFilters(
 
   const rawDuration = first("duration");
   const duration: DurationFilter =
-    rawDuration === "short" ||
-    rawDuration === "short-half" ||
-    rawDuration === "half-day" ||
-    rawDuration === "full-day" ||
-    rawDuration === "two-day" ||
-    rawDuration === "multi-day"
-      ? rawDuration
-      : "all";
+    rawDuration === "short" || rawDuration === "short-half"
+      ? "half-day"
+      : (DURATION_FILTERS.find((value) => value === rawDuration) ?? "all");
 
   // Accept canonical "format=standard|vip" as well as "group|private" and legacy "tourType"
   const rawFormat = (first("format") || first("tourType")).toLowerCase();

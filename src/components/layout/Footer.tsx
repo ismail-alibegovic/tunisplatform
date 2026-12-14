@@ -26,7 +26,7 @@ export function Footer() {
       title: footer.explore,
       links: [
         { label: nav.all, href: "/tours" },
-        { label: nav.short, href: "/tours?duration=short-half" },
+        { label: nav.halfDay, href: "/tours?duration=half-day" },
         { label: nav.summer, href: "/summer" },
         { label: nav.sahara, href: "/sahara" },
         { label: nav.culture, href: "/experiences/cultural-historical" },
