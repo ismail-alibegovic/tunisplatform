@@ -1,0 +1,377 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowRight, Check, TriangleAlert, X } from "lucide-react";
+import {
+  CircuitCard,
+  type CircuitSummary,
+} from "@/components/journeys/CircuitCard";
+import {
+  CircuitMobileBar,
+  CircuitPanel,
+  CircuitRequestSheet,
+  useCircuitBooking,
+} from "@/components/journeys/CircuitBooking";
+import { CircuitDays } from "@/components/journeys/CircuitDays";
+import { Accordion } from "@/components/ui/Accordion";
+import { buttonVariants } from "@/components/ui/Button";
+import { Crumbs } from "@/components/ui/Crumbs";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { MonthStrip } from "@/components/ui/MonthStrip";
+import { SplitTitle } from "@/components/ui/SplitTitle";
+import { useLocale } from "@/context/LocaleContext";
+import { getCircuitCover } from "@/lib/circuitView";
+import type { FaqItem } from "@/lib/data";
+import {
+  formatDaysCount,
+  formatNightsCount,
+  formatPriceEur,
+} from "@/lib/i18n/formatting";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
+import { fill } from "@/lib/i18n/pages";
+import { getCityItinerary, getMatchingRoad } from "@/lib/itinerary";
+import type { Photo } from "@/lib/photos";
+import type {
+  DepartureCity,
+  DepartureHubSlug,
+  RoadRoute,
+  Tour,
+} from "@/types/domain";
+
+const ALL_MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
+
+export interface CircuitDetailProps {
+  tour: Tour;
+  roads: Partial<Record<DepartureHubSlug, RoadRoute>>;
+  cities: DepartureCity[];
+  photos: Record<string, Photo>;
+  faqs: FaqItem[];
+  others: CircuitSummary[];
+}
+
+export function CircuitDetail({
+  tour,
+  roads,
+  cities,
+  photos,
+  faqs,
+  others,
+}: CircuitDetailProps) {
+  const { locale } = useLocale();
+  const copy = getJourneysCopy(locale);
+  const text = copy.detail;
+  const booking = useCircuitBooking(tour);
+  const [isRequesting, setIsRequesting] = useState(false);
+  const request = () => setIsRequesting(true);
+
+  // The closing request button replaces the phone bar while it is in view.
+  const closingRef = useRef<HTMLDivElement>(null);
+  const [closingInView, setClosingInView] = useState(false);
+  useEffect(() => {
+    const node = closingRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setClosingInView(entry.isIntersecting),
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const { option } = booking;
+  const city = cities.find((c) => c.slug === option.citySlug) ?? cities[0];
+  const stops = getCityItinerary(tour, option, city);
+  const road = getMatchingRoad(roads[option.citySlug], stops);
+  const hero = getCircuitCover(tour);
+  const paragraphs = (tour.editorialDescription ?? "")
+    .split(/\n+/)
+    .filter(Boolean);
+
+  const facts = [
+    [
+      text.days,
+      `${formatDaysCount(tour.durationDays, locale)}, ${formatNightsCount(tour.durationDays - 1, locale)}`,
+    ],
+    [text.start, fill(text.startValue, { city: city.name })],
+    ...(road
+      ? [[text.road, fill(text.roadValue, { km: Math.round(road.km) })]]
+      : []),
+    [
+      text.group,
+      fill(text.groupValue, {
+        count: booking.variant.priceRule.maxParticipants,
+      }),
+    ],
+  ];
+
+  return (
+    <>
+      <header className="on-dark relative isolate overflow-hidden bg-petrol-deep text-ivory">
+        <Image
+          src={hero.src}
+          alt={hero.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.5)_0%,rgba(4,42,48,0.08)_34%,rgba(4,42,48,0.9)_94%)]" />
+        <div className="page-shell flex min-h-[31rem] flex-col justify-between pb-7 pt-5 sm:min-h-[min(42rem,80vh)] sm:pb-12 sm:pt-8">
+          <div className="[&_*]:!text-ivory">
+            <Crumbs
+              locale={locale}
+              items={[{ label: text.crumb, href: "/circuits" }]}
+              current={formatDaysCount(tour.durationDays, locale)}
+            />
+          </div>
+          <div className="lg:max-w-[calc(100%-26rem)]">
+            <h1 className="text-[clamp(2.3rem,5.4vw,5rem)] leading-[0.98] tracking-[-0.05em]">
+              {tour.title}
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed">
+              {tour.subtitle}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <div className="page-shell grid gap-x-14 lg:grid-cols-[minmax(0,1fr)_23.5rem]">
+        <div className="min-w-0">
+          <dl
+            data-testid="circuit-facts"
+            className="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-ink/15 py-6 xl:grid-cols-4"
+          >
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-[13px] text-slate">{label}</dt>
+                <dd className="mt-0.5 font-bold leading-snug">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div
+            data-testid="circuit-notice"
+            className="mt-6 flex gap-3 rounded-[1.25rem] bg-sand/45 px-5 py-4"
+          >
+            <TriangleAlert
+              className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+              aria-hidden="true"
+            />
+            <p className="leading-snug">
+              <strong className="block">{text.noticeTitle}</strong>
+              <span className="text-[15px]">{text.notice}</span>
+            </p>
+          </div>
+
+          <section className="py-12 sm:py-16">
+            <h2 className="type-display-section">
+              <SplitTitle parts={text.overview} />
+            </h2>
+            <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed">
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {tour.highlights.map((item) => (
+                <li key={item} className="flex gap-3 font-semibold leading-snug">
+                  <Check
+                    className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                    strokeWidth={2.6}
+                    aria-hidden="true"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="itinerary" className="scroll-mt-20 pb-12 sm:pb-16">
+            <h2 className="type-display-section">
+              <SplitTitle parts={text.itinerary} />
+            </h2>
+            <p className="mb-6 mt-3 text-slate">{text.itineraryBody}</p>
+            <CircuitDays
+              title={tour.title}
+              days={tour.durationDays}
+              stops={stops}
+              road={road}
+              city={city}
+              photos={photos}
+            />
+          </section>
+
+          <section className="pb-12 sm:pb-16">
+            <h2 className="type-display-section">
+              <SplitTitle parts={text.includedTitle} />
+            </h2>
+            <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              {(
+                [
+                  [text.included, tour.included, Check, "text-olive"],
+                  [text.excluded, tour.excluded, X, "text-accent"],
+                ] as const
+              ).map(([label, items, Icon, tone]) => (
+                <div key={label}>
+                  <h3 className="border-b border-ink/15 pb-2 text-lg">{label}</h3>
+                  <ul className="mt-3 space-y-2.5">
+                    {items.map((item) => (
+                      <li key={item} className="flex gap-3 leading-snug">
+                        <Icon
+                          className={`mt-0.5 h-5 w-5 shrink-0 ${tone}`}
+                          aria-hidden="true"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate">
+              {text.unconfirmed}
+            </p>
+          </section>
+
+          <section className="pb-12 sm:pb-16">
+            <h2 className="type-display-section">
+              <SplitTitle parts={text.tiersTitle} />
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {option.variants.map((variant) => {
+                const vip = variant.tourType === "private";
+                return (
+                  <div
+                    key={variant.id}
+                    className={`rounded-[1.5rem] p-6 ${vip ? "bg-aqua" : "bg-linen"}`}
+                  >
+                    <h3 className="text-xl">
+                      {copy.tailor.tiers[vip ? "vip" : "standard"][0]}
+                    </h3>
+                    <p className="mt-2 text-[2.4rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
+                      {variant.priceRule.adultPrice
+                        ? formatPriceEur(variant.priceRule.adultPrice, locale)
+                        : copy.booking.onRequest}
+                    </p>
+                    <p className="mt-1 text-sm text-slate">
+                      {copy.circuits.perPerson}
+                    </p>
+                    <p className="mt-4 leading-relaxed">{variant.description}</p>
+                    <p className="mt-2 text-[15px] text-slate">
+                      {variant.vehicleLabel}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="pb-12 sm:pb-16">
+            <h2 className="type-display-section">
+              <SplitTitle parts={text.seasonTitle} />
+            </h2>
+            <div className="mt-6">
+              <MonthStrip
+                locale={locale}
+                months={tour.operatingMonths ?? ALL_MONTHS}
+                bestSeasons={tour.recommendedSeasons}
+              />
+            </div>
+            {tour.seasonalNote && (
+              <p className="mt-5 max-w-2xl leading-relaxed">{tour.seasonalNote}</p>
+            )}
+            {tour.weatherDependency.note && (
+              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate">
+                {tour.weatherDependency.note}
+              </p>
+            )}
+          </section>
+
+          <section className="pb-12 sm:pb-20">
+            <h2 className="type-display-section mb-6">
+              <SplitTitle parts={text.knowTitle} />
+            </h2>
+            <ul className="mb-6 list-disc space-y-1.5 pl-5 leading-relaxed marker:text-accent">
+              {tour.goodToKnow.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <Accordion
+              items={[
+                ...faqs.map((faq, i) => ({
+                  id: `faq-${i}`,
+                  title: faq.question,
+                  content: faq.answer,
+                })),
+                {
+                  id: "cancellation",
+                  title: text.cancellation,
+                  content: tour.cancellationPolicy,
+                },
+              ]}
+            />
+          </section>
+        </div>
+
+        <aside className="hidden lg:block">
+          <div className="sticky top-24 z-10 -mt-52 pb-10">
+            <CircuitPanel booking={booking} onRequest={request} />
+          </div>
+        </aside>
+      </div>
+
+      <section className="bg-aqua py-14 sm:py-20">
+        <div
+          ref={closingRef}
+          className="page-shell grid gap-x-16 gap-y-6 lg:grid-cols-[1.4fr_1fr] lg:items-end"
+        >
+          <h2 className="type-display-section">
+            <SplitTitle parts={text.yoursTitle} />
+          </h2>
+          <div>
+            <p className="text-lg leading-relaxed">{text.yoursBody}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <LocaleLink
+                href={`/tailor-made?circuit=${tour.slug}#request`}
+                data-testid="circuit-personalise"
+                className={buttonVariants({ variant: "petrol", size: "lg" })}
+              >
+                {text.yoursCta}
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </LocaleLink>
+              <button
+                type="button"
+                onClick={request}
+                className={buttonVariants({ size: "lg" })}
+              >
+                {copy.booking.quote}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="page-shell py-14 sm:py-24">
+        <h2 className="type-display-section mb-7">
+          <SplitTitle parts={text.otherTitle} />
+        </h2>
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {others.map((circuit) => (
+            <li key={circuit.slug} className="min-w-0">
+              <CircuitCard circuit={circuit} locale={locale} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {!closingInView && (
+        <CircuitMobileBar booking={booking} onRequest={request} />
+      )}
+      <CircuitRequestSheet
+        booking={booking}
+        isOpen={isRequesting}
+        onClose={() => setIsRequesting(false)}
+      />
+    </>
+  );
+}

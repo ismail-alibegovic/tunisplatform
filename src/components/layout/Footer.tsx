@@ -16,12 +16,14 @@ import {
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { cn } from "@/lib/utils";
 
 export function Footer() {
   const { locale, messages, switchLocale } = useLocale();
   const { footer, nav } = getSiteCopy(locale);
+  const journeys = getJourneysCopy(locale);
 
   // Phones open one group at a time; from 640 px every group is open.
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -55,6 +57,8 @@ export function Footer() {
           label: messages.footer.links.vipCustomQuotes,
           href: "/vip#vip-enquiry",
         },
+        { label: journeys.nav.circuitsLong, href: "/circuits" },
+        { label: journeys.nav.tailorMade, href: "/tailor-made" },
         { label: nav.plan, href: "/build-your-trip" },
         { label: nav.collections, href: "/collections" },
         { label: getDiscoverCopy(locale).mapPage.metaTitle, href: "/map" },

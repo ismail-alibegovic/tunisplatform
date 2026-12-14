@@ -7,7 +7,9 @@ import { Crumbs } from "@/components/ui/Crumbs";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
 import { getAttractions } from "@/lib/data";
+import { LocaleLink } from "@/components/ui/LocaleLink";
 import { getMessages } from "@/lib/i18n";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
 import {
   getLocalizedCollections,
@@ -54,6 +56,7 @@ export default async function BuildYourTripPage({
   }
   const locale: ActiveLocale = lang;
   const copy = getTripBuilderCopy(locale);
+  const journeys = getJourneysCopy(locale);
   // Opening the booking step must not start the planner afresh.
   const planQuery = { ...query, request: undefined };
 
@@ -116,6 +119,16 @@ export default async function BuildYourTripPage({
           </h1>
           <p className="mt-3 max-w-2xl leading-relaxed text-slate sm:text-lg">
             {copy.heroBody}
+          </p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">
+            {journeys.bridge.plan}{" "}
+            <LocaleLink
+              href="/tailor-made"
+              data-testid="plan-to-tailor-made"
+              className="inline-block py-1 font-bold underline decoration-terracotta decoration-2 underline-offset-4 hover:text-accent"
+            >
+              {journeys.split.journeyPlan}
+            </LocaleLink>
           </p>
             </div>
             <div className="relative hidden aspect-[21/8] overflow-hidden rounded-[1.75rem] bg-linen lg:block">

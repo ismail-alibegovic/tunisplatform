@@ -3,7 +3,7 @@ import { brandConfig } from "@/config/brand";
 import { ACTIVE_LOCALES } from "@/config/locales";
 import { DEPARTURE_HUBS } from "@/config/navigation";
 import { getAttractions } from "@/lib/data";
-import { getServerCatalogService } from "@/lib/services/catalogServer";
+import { getServerCatalogService, loadCircuits } from "@/lib/services/catalogServer";
 
 function buildLocalizedEntries(
   baseUrl: string,
@@ -38,6 +38,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/sahara",
     "/vip",
     "/build-your-trip",
+    "/circuits",
+    "/tailor-made",
     "/map",
     "/guide",
     "/booking/manage",
@@ -62,6 +64,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .flatMap((tour) =>
       buildLocalizedEntries(baseUrl, `/tours/${tour.slug}`, "weekly", 0.85),
     );
+
+  const circuitEntries = (await loadCircuits()).flatMap((tour) =>
+    buildLocalizedEntries(baseUrl, `/circuits/${tour.slug}`, "weekly", 0.8),
+  );
 
   const diskDestinations = catalog.getAllDepartureCities();
   const destinationSlugs =
@@ -95,5 +101,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...destinationEntries,
     ...collectionEntries,
     ...tourEntries,
+    ...circuitEntries,
   ];
 }

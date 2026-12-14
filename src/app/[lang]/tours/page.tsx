@@ -1,3 +1,7 @@
+import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/Button";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExploreCatalogue } from "@/components/tours/ExploreCatalogue";
@@ -50,6 +54,7 @@ export default async function ToursPage({
   ]);
 
   const copy = getPageCopy(locale).catalogue;
+  const journeys = getJourneysCopy(locale);
 
   return (
     <>
@@ -68,6 +73,22 @@ export default async function ToursPage({
         tours={catalog.getAllTours()}
         initialFilters={parseInitialCatalogueFilters(resolvedParams)}
       />
+
+      <aside className="page-shell pb-16 sm:pb-24">
+        <div className="flex flex-col gap-x-10 gap-y-5 rounded-[1.75rem] bg-aqua p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <p className="max-w-xl text-xl font-bold leading-snug tracking-[-0.02em] sm:text-2xl">
+            {journeys.bridge.tours}
+          </p>
+          <LocaleLink
+            href="/circuits"
+            data-testid="tours-to-circuits"
+            className={buttonVariants({ variant: "petrol", size: "lg", className: "shrink-0 self-start" })}
+          >
+            {journeys.split.journeyCta}
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </LocaleLink>
+        </div>
+      </aside>
     </>
   );
 }

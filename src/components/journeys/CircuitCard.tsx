@@ -1,0 +1,125 @@
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/Button";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import type { ActiveLocale } from "@/config/locales";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
+import { formatPriceEur } from "@/lib/i18n/formatting";
+import { fill } from "@/lib/i18n/pages";
+import { cn } from "@/lib/utils";
+
+/** The few facts a card shows, so lists do not carry whole itineraries. */
+export interface CircuitSummary {
+  slug: string;
+  path: string;
+  title: string;
+  subtitle: string;
+  days: number;
+  route: string;
+  standard: number | null;
+  vip: number | null;
+  photo: { src: string; alt: string };
+}
+
+export function CircuitCard({
+  circuit,
+  locale,
+  wide = false,
+}: {
+  circuit: CircuitSummary;
+  locale: ActiveLocale;
+  /** One route set across the full width, photo beside the facts. */
+  wide?: boolean;
+}) {
+  const copy = getJourneysCopy(locale).circuits;
+  const price = circuit.standard ?? circuit.vip;
+  return (
+    <article
+      data-testid={`circuit-card-${circuit.slug}`}
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-paper",
+        wide && "lg:flex-row",
+      )}
+    >
+      <div
+        className={cn(
+          "relative aspect-[16/10] overflow-hidden bg-petrol",
+          wide && "lg:aspect-auto lg:min-h-[26rem] lg:flex-[1.5]",
+        )}
+      >
+        <Image
+          src={circuit.photo.src}
+          alt={circuit.photo.alt}
+          fill
+          sizes={
+            wide
+              ? "(max-width: 1023px) 100vw, 62vw"
+              : "(max-width: 767px) 100vw, 50vw"
+          }
+          className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
+        />
+        <p className="absolute bottom-0 left-0 rounded-tr-[1.5rem] bg-paper px-5 pb-1 pt-3 text-[15px] font-bold">
+          <span className="text-[2.6rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
+            {circuit.days}
+          </span>{" "}
+          {copy.days}
+        </p>
+      </div>
+      <div className={cn("flex flex-1 flex-col p-5 sm:p-6", wide && "lg:justify-end lg:p-9")}>
+        <h3
+          className={cn(
+            "text-[1.4rem] leading-[1.1] sm:text-[1.6rem]",
+            wide && "lg:text-[2.3rem]",
+          )}
+        >
+          <LocaleLink
+            href={circuit.path}
+            className="after:absolute after:inset-0 hover:text-accent"
+          >
+            {circuit.title}
+          </LocaleLink>
+        </h3>
+        <p className="mt-2 leading-snug text-slate">{circuit.route}</p>
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-3 pt-5">
+          <p className="leading-tight">
+            {price === null || circuit.standard === null ? (
+              <span className="text-xl font-extrabold tracking-[-0.03em]">
+                {price === null
+                  ? getJourneysCopy(locale).booking.onRequest
+                  : fill(copy.vipFrom, { price: formatPriceEur(price, locale) })}
+              </span>
+            ) : (
+              <>
+                <span className="text-sm text-slate">{copy.from} </span>
+                <span className="text-[1.9rem] font-extrabold tracking-[-0.05em] tabular-nums">
+                  {formatPriceEur(price, locale)}
+                </span>
+                <span className="block text-[13px] text-slate">
+                  {copy.perPerson}
+                  {circuit.vip !== null && (
+                    <span className="block">
+                      {fill(copy.vipFrom, {
+                        price: formatPriceEur(circuit.vip, locale),
+                      })}
+                    </span>
+                  )}
+                </span>
+              </>
+            )}
+          </p>
+          {/* The whole card is the link; this shows where it leads. */}
+          <span
+            aria-hidden="true"
+            className={buttonVariants({
+              size: "md",
+              className: "min-h-11 px-4 group-hover:bg-terracotta-hover",
+            })}
+          >
+            {circuit.days > 2 ? copy.open : copy.openTwoDay}
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}

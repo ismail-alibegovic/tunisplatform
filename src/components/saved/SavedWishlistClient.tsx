@@ -179,11 +179,11 @@ export function SavedWishlistClient({
           <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {savedTours.map((tour) => (
               <div key={tour.id} className="flex flex-col gap-3">
-                <TourCard tour={tour} className="flex-1" />
+                <TourCard tour={tour} className="flex-1" action={false} />
                 <div className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-petrol hover:text-accent"
+                    className={buttonVariants({ className: "min-h-11" })}
                   >
                     <span>{messages.common.bookNow}</span>
                     <ArrowRight className="h-4 w-4" />

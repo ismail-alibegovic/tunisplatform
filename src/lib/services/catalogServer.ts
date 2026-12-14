@@ -1,7 +1,11 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
-import { getPublicCollections, getPublicDuration } from "@/lib/publicCatalogue";
+import {
+  getPublicCollections,
+  getPublicDuration,
+  isCircuit,
+} from "@/lib/publicCatalogue";
 import { COUNTRIES } from "@/config/countries";
 import {
   createCatalogService,
@@ -108,6 +112,14 @@ export async function loadPublicCatalogDataset(): Promise<CatalogDataset> {
     tours,
     collections: getPublicCollections(dataset.collections, tours),
   };
+}
+
+/** The longer routes, from the same records as every other trip. */
+export async function loadCircuits(): Promise<CatalogDataset["tours"]> {
+  const { tours } = await loadCatalogDatasetFromDisk();
+  return tours
+    .filter(isCircuit)
+    .sort((a, b) => a.durationDays - b.durationDays);
 }
 
 export async function getServerCatalogService(): Promise<CatalogService> {

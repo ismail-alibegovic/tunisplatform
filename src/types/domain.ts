@@ -635,6 +635,63 @@ export const CheckoutDraftSchema = z.object({
 });
 export type CheckoutDraft = z.infer<typeof CheckoutDraftSchema>;
 
+export const JourneyPointSchema = z.enum([
+  "tunis-airport",
+  "enfidha-airport",
+  "monastir-airport",
+  "djerba-airport",
+  "hotel",
+  "open",
+]);
+export type JourneyPoint = z.infer<typeof JourneyPointSchema>;
+
+export const JourneyRegionSchema = z.enum([
+  "tunis",
+  "north",
+  "cap-bon",
+  "sahel",
+  "kairouan",
+  "oases",
+  "dunes",
+  "ksour",
+]);
+export type JourneyRegion = z.infer<typeof JourneyRegionSchema>;
+
+export const JourneyStaySchema = z.enum([
+  "simple",
+  "comfortable",
+  "finest",
+  "camp",
+]);
+export type JourneyStay = z.infer<typeof JourneyStaySchema>;
+
+export const JourneyPaceSchema = z.enum(["calm", "balanced", "full"]);
+export type JourneyPace = z.infer<typeof JourneyPaceSchema>;
+
+export const JourneyBudgetSchema = z.enum([
+  "to-500",
+  "500-900",
+  "900-1500",
+  "from-1500",
+  "open",
+]);
+export type JourneyBudget = z.infer<typeof JourneyBudgetSchema>;
+
+/** What a request for a whole journey says beyond dates and travellers. */
+export const JourneyDetailsSchema = z.object({
+  kind: z.enum(["circuit", "tailor-made"]),
+  tier: z.enum(["standard", "vip"]),
+  arrival: JourneyPointSchema.optional(),
+  departure: JourneyPointSchema.optional(),
+  regions: z.array(JourneyRegionSchema).default([]),
+  stay: JourneyStaySchema.optional(),
+  pace: JourneyPaceSchema.optional(),
+  budget: JourneyBudgetSchema.optional(),
+  /** The traveller asked the team to suggest a departure date. */
+  dateOpen: z.boolean().default(false),
+});
+export type JourneyDetails = z.infer<typeof JourneyDetailsSchema>;
+
 export const CustomTripRequestSchema = z.object({
   id: z.string().min(1).optional(),
   reference: z.string().min(1).optional(),
@@ -653,6 +710,7 @@ export const CustomTripRequestSchema = z.object({
     .enum(["essential", "comfort", "signature", "bespoke"])
     .default("comfort"),
   pickupHotel: z.string().trim().optional(),
+  journey: JourneyDetailsSchema.optional(),
   leadTraveller: LeadTravellerSchema,
   notes: z.string().trim().max(2000).optional(),
   status: z

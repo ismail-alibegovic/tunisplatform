@@ -12,6 +12,7 @@ import { isActiveLocale } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { getMessages } from "@/lib/i18n";
 import { formatPriceEur } from "@/lib/i18n/formatting";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
@@ -44,6 +45,7 @@ export default async function VipPage({ params }: { params: Params }) {
   if (!isActiveLocale(lang)) notFound();
   const copy = getPlacesCopy(lang).vip;
   const { terminology } = getMessages(lang);
+  const { bridge } = getJourneysCopy(lang);
   const [catalog, photo] = await Promise.all([
     getLocalizedCatalogService(lang),
     getPhotoLookup(lang),
@@ -181,6 +183,32 @@ export default async function VipPage({ params }: { params: Params }) {
           seasons
           moreHref="/tours?format=vip"
         />
+      </section>
+
+      <section className="page-shell pb-16 sm:pb-28">
+        <div className="on-dark relative isolate overflow-hidden rounded-[2rem] bg-petrol-deep text-ivory">
+          <Image
+            src={photo("tozeur-oasis-palms").src}
+            alt=""
+            fill
+            sizes="(max-width: 1440px) 94vw, 80rem"
+            className="-z-20 object-cover"
+          />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,42,48,0.9)_10%,rgba(4,42,48,0.35)_100%)]" />
+          <div className="max-w-2xl px-6 py-12 sm:px-12 sm:py-20">
+            <h2 className="type-display-section">
+              <SplitTitle parts={bridge.vipTitle} />
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed">{bridge.vipBody}</p>
+            <LocaleLink
+              href="/tailor-made?format=vip#request"
+              data-testid="vip-journey"
+              className={buttonVariants({ size: "lg", className: "mt-6" })}
+            >
+              {bridge.vipCta} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </LocaleLink>
+          </div>
+        </div>
       </section>
 
       <VipEnquiryForm vipTours={tours} hubs={getLocalizedDepartureHubs(lang)} />

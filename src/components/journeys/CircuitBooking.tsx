@@ -1,0 +1,429 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight, Info } from "lucide-react";
+import {
+  ContactFields,
+  useContact,
+} from "@/components/journeys/ContactFields";
+import { Counter } from "@/components/journeys/Counter";
+import { RequestReceipt } from "@/components/journeys/RequestReceipt";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { Button, buttonVariants } from "@/components/ui/Button";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SEASON_MONTHS } from "@/components/ui/MonthStrip";
+import { useLocale } from "@/context/LocaleContext";
+import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { getNextAvailableDates } from "@/lib/availability";
+import {
+  formatDateLocalized,
+  formatDaysCount,
+  formatPartySummary,
+  formatPriceEur,
+} from "@/lib/i18n/formatting";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
+import { fill } from "@/lib/i18n/pages";
+import { calculateBookingPrice } from "@/lib/pricing";
+import { quoteService } from "@/lib/services/quoteService";
+import { useToday } from "@/lib/useToday";
+import { cn } from "@/lib/utils";
+import type {
+  CustomTripRequest,
+  DepartureHubSlug,
+  Tour,
+} from "@/types/domain";
+
+type Tier = "standard" | "vip";
+const DATE_OPEN = "open";
+
+/** Choices for one circuit: shared by the side panel and the request step. */
+export function useCircuitBooking(tour: Tour) {
+  const { locale } = useLocale();
+  const { preferredDepartureCity } = useTravelPreferences();
+  const today = useToday();
+  const [citySlug, setCitySlug] = useState<DepartureHubSlug | null>(null);
+  const [tier, setTier] = useState<Tier>("standard");
+  const [date, setDate] = useState("");
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
+
+  const open = tour.departureOptions.filter((option) => option.isAvailable);
+  const option =
+    open.find(({ citySlug: slug }) => slug === citySlug) ??
+    open.find(({ citySlug: slug }) => slug === preferredDepartureCity) ??
+    open[0];
+  const variantFor = (wanted: Tier) =>
+    option.variants.find(
+      ({ tourType }) => tourType === (wanted === "vip" ? "private" : "group"),
+    );
+  const variant = variantFor(tier) ?? option.variants[0];
+  // The page may have been built days ago, so dates wait for today's date.
+  const dates = today ? getNextAvailableDates(tour, option.citySlug, 14) : [];
+  const chosenDate =
+    date === DATE_OPEN || dates.includes(date) ? date : (dates[0] ?? DATE_OPEN);
+
+  const price = calculateBookingPrice({
+    priceRule: variant.priceRule,
+    adults,
+    children,
+    tourDurationHours: tour.durationHours,
+    tourDurationDays: tour.durationDays,
+    locale,
+  });
+  const total = price.capacityExceeded ? null : price.total;
+  const bestMonths = tour.recommendedSeasons.flatMap(
+    (season) => SEASON_MONTHS[season],
+  );
+
+  return {
+    tour,
+    option,
+    options: open,
+    tier,
+    variant,
+    variantFor,
+    dates,
+    date: chosenDate,
+    outOfSeason:
+      chosenDate !== DATE_OPEN &&
+      !bestMonths.includes(Number(chosenDate.slice(5, 7))),
+    adults,
+    children,
+    total,
+    maxTravellers: price.capacityExceeded ? price.maxParticipants : null,
+    setCitySlug,
+    setTier,
+    setDate,
+    setAdults,
+    setChildren,
+  };
+}
+
+type Booking = ReturnType<typeof useCircuitBooking>;
+
+/** Booking when there is a price and a date; otherwise a quote. */
+function useActionLabel(booking: Booking) {
+  const { locale } = useLocale();
+  const copy = getJourneysCopy(locale).booking;
+  return booking.total !== null && booking.date !== DATE_OPEN
+    ? copy.book
+    : copy.quote;
+}
+
+function TripOptions({
+  booking,
+  idPrefix,
+}: {
+  booking: Booking;
+  idPrefix: string;
+}) {
+  const { locale } = useLocale();
+  const copy = getJourneysCopy(locale);
+  const label = "block text-[13px] font-medium text-slate";
+  return (
+    <div className="space-y-4">
+      <fieldset>
+        <legend className="sr-only">{copy.booking.tier}</legend>
+        <div className="grid grid-cols-2 gap-1.5 rounded-[1.25rem] bg-linen p-1.5">
+          {(["standard", "vip"] as const).map((tier) => {
+            const variant = booking.variantFor(tier);
+            if (!variant) return null;
+            const active = booking.tier === tier;
+            const amount = variant.priceRule.adultPrice;
+            return (
+              <button
+                key={tier}
+                type="button"
+                aria-pressed={active}
+                data-testid={`${idPrefix}-tier-${tier}`}
+                onClick={() => booking.setTier(tier)}
+                className={cn(
+                  "min-h-14 cursor-pointer rounded-2xl px-3.5 py-2 text-left transition-colors",
+                  active ? "bg-petrol text-ivory" : "hover:bg-paper",
+                )}
+              >
+                <span className="block text-sm font-semibold">
+                  {copy.tailor.tiers[tier][0]}
+                </span>
+                <span className="block text-xl font-extrabold leading-tight tracking-[-0.04em] tabular-nums">
+                  {amount
+                    ? formatPriceEur(amount, locale)
+                    : copy.booking.onRequest}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+      <div>
+        <label htmlFor={`${idPrefix}-city`} className={label}>
+          {copy.booking.city}
+        </label>
+        <select
+          id={`${idPrefix}-city`}
+          value={booking.option.citySlug}
+          onChange={(event) =>
+            booking.setCitySlug(event.target.value as DepartureHubSlug)
+          }
+          className="field mt-1.5"
+        >
+          {booking.options.map((option) => (
+            <option key={option.citySlug} value={option.citySlug}>
+              {option.cityName}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor={`${idPrefix}-date`} className={label}>
+          {copy.booking.date}
+        </label>
+        <select
+          id={`${idPrefix}-date`}
+          value={booking.date}
+          onChange={(event) => booking.setDate(event.target.value)}
+          className="field mt-1.5"
+        >
+          {booking.dates.map((date) => (
+            <option key={date} value={date}>
+              {formatDateLocalized(date, locale)}
+            </option>
+          ))}
+          <option value={DATE_OPEN}>{copy.booking.dateOther}</option>
+        </select>
+        {booking.outOfSeason && (
+          <p className="mt-2 text-[13px] leading-snug text-accent">
+            {copy.booking.heat}
+          </p>
+        )}
+      </div>
+      <div>
+        <Counter
+          id={`${idPrefix}-adults`}
+          label={copy.booking.adults}
+          value={booking.adults}
+          min={1}
+          onChange={booking.setAdults}
+        />
+        <Counter
+          id={`${idPrefix}-children`}
+          label={copy.booking.children}
+          value={booking.children}
+          min={0}
+          onChange={booking.setChildren}
+        />
+      </div>
+      <div
+        data-testid={`${idPrefix}-total`}
+        className="flex items-baseline justify-between gap-3 border-t border-ink/15 pt-4"
+      >
+        <span className="text-sm text-slate">{copy.booking.total}</span>
+        <span className="text-right text-[1.9rem] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
+          {booking.total === null ? (
+            <span className="text-xl tracking-[-0.03em]">
+              {copy.booking.onRequest}
+            </span>
+          ) : (
+            formatPriceEur(booking.total, locale)
+          )}
+        </span>
+      </div>
+      {booking.maxTravellers !== null && (
+        <p className="text-sm leading-snug text-slate">
+          {fill(copy.booking.tooMany, { count: booking.maxTravellers })}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Price, choices and the request button, always next to each other. */
+export function CircuitPanel({
+  booking,
+  onRequest,
+}: {
+  booking: Booking;
+  onRequest: () => void;
+}) {
+  const { locale } = useLocale();
+  const copy = getJourneysCopy(locale);
+  const label = useActionLabel(booking);
+  return (
+    <div
+      data-testid="circuit-panel"
+      className="rounded-[1.75rem] bg-paper p-6 shadow-[0_28px_60px_-34px_rgba(4,42,48,0.6)]"
+    >
+      <h2 className="mb-4 text-xl">{copy.booking.title}</h2>
+      <TripOptions booking={booking} idPrefix="panel" />
+      <Button
+        size="lg"
+        data-testid="circuit-request"
+        onClick={onRequest}
+        className="mt-5 w-full"
+      >
+        {label}
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Button>
+      <p className="mt-3 text-center text-[13px] text-slate">
+        {copy.booking.free}
+      </p>
+    </div>
+  );
+}
+
+export function CircuitMobileBar({
+  booking,
+  onRequest,
+}: {
+  booking: Booking;
+  onRequest: () => void;
+}) {
+  const { locale } = useLocale();
+  const copy = getJourneysCopy(locale);
+  const label = useActionLabel(booking);
+  const amount = booking.variant.priceRule.adultPrice;
+  return (
+    <div
+      data-action-bar
+      data-testid="circuit-mobile-bar"
+      className="no-print fixed inset-x-3 bottom-[calc(var(--bar-bottom)+max(0.5rem,var(--bar-safe)))] z-30 mx-auto max-w-xl rounded-[1.25rem] bg-paper px-3.5 py-2.5 shadow-[0_12px_34px_-12px_rgba(4,42,48,0.45)] ring-1 ring-sand lg:hidden"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <p className="min-w-0 leading-tight">
+          <span className="block text-[13px] text-slate">
+            {formatDaysCount(booking.tour.durationDays, locale)} ·{" "}
+            {copy.circuits.perPerson}
+          </span>
+          <span className="block text-xl font-extrabold tracking-[-0.04em] tabular-nums">
+            {amount ? formatPriceEur(amount, locale) : copy.booking.onRequest}
+          </span>
+        </p>
+        <Button
+          size="md"
+          data-testid="circuit-request-mobile"
+          onClick={onRequest}
+          className="shrink-0"
+        >
+          {label}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export function CircuitRequestSheet({
+  booking,
+  isOpen,
+  onClose,
+}: {
+  booking: Booking;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
+  const { locale, messages } = useLocale();
+  const copy = getJourneysCopy(locale);
+  const contact = useContact("circuit");
+  const [receipt, setReceipt] = useState<CustomTripRequest | null>(null);
+  const label = useActionLabel(booking);
+  const { tour, option, tier, adults, children, date } = booking;
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!contact.validate()) return;
+    const dateOpen = date === DATE_OPEN;
+    setReceipt(
+      quoteService.submitCustomTripRequest({
+        departureCitySlug: option.citySlug,
+        preferredStartDate: dateOpen
+          ? (booking.dates[0] ?? new Date().toISOString().slice(0, 10))
+          : date,
+        durationDays: tour.durationDays,
+        adults,
+        children,
+        preferredStyle: tier === "vip" ? "private-standard" : "small-group",
+        interests: [tour.category],
+        selectedTourSlugs: [tour.slug],
+        budgetBand: tier === "vip" ? "signature" : "comfort",
+        journey: { kind: "circuit", tier, regions: [], dateOpen },
+        leadTraveller: contact.lead,
+        notes: contact.values.notes.trim() || undefined,
+        locale,
+      }),
+    );
+  };
+
+  return (
+    <BottomSheet
+      isOpen={isOpen}
+      onClose={onClose}
+      title={receipt ? copy.receipt.title : label}
+      description={
+        receipt ? undefined : `${tour.title}. ${copy.booking.sheetBody}`
+      }
+      closeLabel={messages.common.close}
+      size="xl"
+      dataTestId="circuit-request-sheet"
+    >
+      {receipt ? (
+        <RequestReceipt
+          reference={receipt.reference ?? ""}
+          onEdit={() => setReceipt(null)}
+          rows={[
+            [copy.detail.route, tour.title],
+            [
+              copy.booking.date,
+              date === DATE_OPEN
+                ? copy.booking.dateOther
+                : formatDateLocalized(date, locale),
+            ],
+            [copy.booking.city, option.cityName],
+            [copy.booking.tier, copy.tailor.tiers[tier][0]],
+            [
+              messages.tripBuilder.travellersLabel,
+              formatPartySummary(adults, children, 0, locale),
+            ],
+            [
+              copy.booking.total,
+              booking.total === null
+                ? copy.booking.onRequest
+                : formatPriceEur(booking.total, locale),
+            ],
+          ]}
+        >
+          <LocaleLink
+            href="/circuits"
+            className={buttonVariants({ variant: "petrol" })}
+          >
+            {copy.receipt.circuits}
+          </LocaleLink>
+        </RequestReceipt>
+      ) : (
+        <form
+          noValidate
+          onSubmit={submit}
+          className="grid grid-cols-1 gap-x-8 gap-y-7 pb-4 lg:grid-cols-[1fr_1.35fr]"
+        >
+          <div className="rounded-[1.5rem] bg-paper p-5">
+            <TripOptions booking={booking} idPrefix="sheet" />
+          </div>
+          <div>
+            <h3 className="mb-4 text-xl">{copy.contact.title}</h3>
+            <ContactFields contact={contact} />
+            <p className="mt-5 flex gap-2 text-[13px] leading-snug text-slate">
+              <Info className="mt-px h-4 w-4 shrink-0" aria-hidden="true" />
+              {copy.contact.demo}
+            </p>
+            <Button
+              type="submit"
+              size="lg"
+              data-testid="circuit-send"
+              className="mt-4 w-full"
+            >
+              {copy.booking.send}
+            </Button>
+          </div>
+        </form>
+      )}
+    </BottomSheet>
+  );
+}

@@ -11,6 +11,7 @@ import {
   type HeroDuration,
   type HeroPhoto,
 } from "@/components/home/HomeHero";
+import { JourneySplit } from "@/components/home/JourneySplit";
 import { SeasonPlanner } from "@/components/home/SeasonPlanner";
 import { ShortDayChart } from "@/components/home/ShortDayChart";
 import { TunisiaMasterMap } from "@/components/maps/TunisiaMasterMap";
@@ -249,6 +250,8 @@ export default async function HomePage({
           ))}
         </ul>
       </nav>
+
+      <JourneySplit locale={locale} photo={photo} />
 
       <SeasonPlanner tours={index} photos={seasonPhotos} />
 

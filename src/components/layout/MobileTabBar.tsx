@@ -16,7 +16,7 @@ const TABS = [
     key: "explore",
     href: "/tours",
     Icon: Compass,
-    paths: ["/tours", "/experiences", "/collections", "/destinations", "/sahara", "/summer", "/vip", "/compare", "/guide"],
+    paths: ["/tours", "/experiences", "/collections", "/destinations", "/sahara", "/summer", "/vip", "/compare", "/guide", "/circuits", "/tailor-made"],
   },
   { key: "map", href: "/map", Icon: MapIcon, paths: ["/map"] },
   { key: "saved", href: "/saved", Icon: Heart, paths: ["/saved"] },

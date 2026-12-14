@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { CompareButton } from "@/components/compare/CompareButton";
 import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -54,6 +55,8 @@ export interface TourCardProps {
   pinCity?: boolean;
   /** Why this one is suggested. */
   note?: string;
+  /** Off where the page puts its own booking button under the card. */
+  action?: boolean;
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -89,6 +92,7 @@ export function TourCard({
   party,
   pinCity = false,
   note,
+  action = true,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
@@ -343,6 +347,17 @@ export function TourCard({
         {seasonFit}
         {reason}
         <div className="mt-auto pt-4">{dayLine}</div>
+        {action && (
+          <LocaleLink
+            href={href}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="mt-2 inline-flex min-h-11 items-center gap-2 self-start font-bold underline decoration-terracotta decoration-2 underline-offset-[5px] hover:text-accent"
+          >
+            {price.isOnRequest ? messages.common.requestQuote : messages.common.bookNow}
+            <ArrowRight className="h-4 w-4" />
+          </LocaleLink>
+        )}
       </div>
     </article>
   );

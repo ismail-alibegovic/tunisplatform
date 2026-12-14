@@ -18,12 +18,13 @@ import {
 } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getSiteCopy, type SiteCopy } from "@/lib/i18n/site";
 import { isPlanEmpty } from "@/lib/tripPlan";
 import { useToday } from "@/lib/useToday";
 import { cn } from "@/lib/utils";
 
-type PanelKey = "excursions" | "stay";
+type PanelKey = "excursions" | "stay" | "journeys";
 
 const LOCALE_NAMES: Record<ActiveLocale, string> = {
   en: "English",
@@ -143,6 +144,7 @@ export function Header() {
   const { locale, messages, buildLocalizedPath } = useLocale();
   const nav = getSiteCopy(locale).nav;
   const discover = getDiscoverCopy(locale);
+  const journeys = getJourneysCopy(locale);
   const {
     preferredDepartureCity,
     setPreferredDepartureCity,
@@ -211,9 +213,8 @@ export function Header() {
   };
 
   const plainLinks = [
-    { href: "/sahara", label: nav.saharaShort },
-    { href: "/vip", label: nav.vip },
     { href: "/build-your-trip", label: nav.plan },
+    { href: "/vip", label: nav.vip },
     { href: "/about", label: nav.about },
   ];
 
@@ -253,6 +254,14 @@ export function Header() {
             >
               {nav.stay}
             </NavTrigger>
+            <NavTrigger
+              open={openPanel === "journeys"}
+              active={isActive("/circuits") || isActive("/tailor-made")}
+              controls="nav-panel-journeys"
+              onClick={() => togglePanel("journeys")}
+            >
+              {journeys.nav.circuits}
+            </NavTrigger>
             {plainLinks.map((link) => (
               <LocaleLink
                 key={link.href}
@@ -261,6 +270,8 @@ export function Header() {
                 className={cn(
                   "inline-flex h-9 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-semibold transition-colors hover:bg-linen xl:px-3.5",
                   isActive(link.href) ? "text-accent" : "text-ink",
+                  // The footer has it too; booking matters more at this width.
+                  link.href === "/about" && "max-xl:hidden",
                 )}
               >
                 {link.label}
@@ -407,6 +418,53 @@ export function Header() {
                       </LocaleLink>
                     </div>
                   </div>
+                ) : openPanel === "journeys" ? (
+                  <div
+                    id="nav-panel-journeys"
+                    className="grid grid-cols-[1fr_1.5fr] gap-12"
+                  >
+                    <div>
+                      <p className="max-w-sm text-lg leading-snug">
+                        {journeys.split.journeyBody}
+                      </p>
+                      <ul className="mt-5 space-y-1">
+                        {[
+                          { href: "/circuits", label: journeys.nav.circuitsLong },
+                          { href: "/tailor-made", label: journeys.nav.tailorMade },
+                          { href: "/tailor-made?format=vip#request", label: journeys.nav.vip },
+                          { href: "/sahara", label: nav.sahara },
+                        ].map((link) => (
+                          <li key={link.href}>
+                            <LocaleLink
+                              href={link.href}
+                              onClick={closePanel}
+                              className="inline-block py-1 text-[1.5rem] font-bold leading-tight tracking-[-0.03em] transition-colors hover:text-accent"
+                            >
+                              {link.label}
+                            </LocaleLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <LocaleLink
+                      href="/circuits"
+                      onClick={closePanel}
+                      className="group relative block min-h-64 overflow-hidden rounded-2xl"
+                    >
+                      <Image
+                        src="/images/places/chenini-village.webp"
+                        alt=""
+                        fill
+                        sizes="720px"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span className="absolute inset-0 bg-gradient-to-t from-petrol-deep/85 via-petrol-deep/10 to-transparent" />
+                      <span className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3 text-2xl font-extrabold leading-none tracking-[-0.04em]">
+                        {journeys.split.journeyCta}
+                        <ArrowRight className="h-6 w-6 shrink-0" />
+                      </span>
+                    </LocaleLink>
+                  </div>
                 ) : (
                   <div
                     id="nav-panel-stay"
@@ -516,16 +574,18 @@ export function Header() {
                 <ul className="pt-3">
                   {[
                     { href: "/tours", label: nav.all },
-                    { href: "/summer", label: nav.summer },
-                    { href: "/sahara", label: nav.sahara },
-                    { href: "/vip", label: nav.vip },
+                    { href: "/circuits", label: journeys.nav.circuits },
                     { href: "/build-your-trip", label: nav.plan },
+                    { href: "/tailor-made", label: journeys.nav.tailorMade },
+                    { href: "/vip", label: nav.vip },
+                    { href: "/sahara", label: nav.sahara },
+                    { href: "/summer", label: nav.summer },
                   ].map((link) => (
                     <li key={link.href}>
                       <LocaleLink
                         href={link.href}
                         onClick={closeDrawer}
-                        className="block py-1.5 text-[clamp(1.9rem,8.6vw,2.6rem)] font-extrabold leading-[1.08] tracking-[-0.05em] active:text-accent"
+                        className="block py-1.5 text-[clamp(1.7rem,7.8vw,2.4rem)] font-extrabold leading-[1.08] tracking-[-0.05em] active:text-accent"
                       >
                         {link.label}
                       </LocaleLink>

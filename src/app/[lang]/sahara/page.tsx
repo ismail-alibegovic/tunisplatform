@@ -15,6 +15,7 @@ import { formatClock } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
@@ -241,6 +242,13 @@ export default async function SaharaPage({ params }: { params: Params }) {
               className="mt-3 inline-flex min-h-11 items-center gap-2 text-lg font-bold underline decoration-2 underline-offset-[6px]"
             >
               {copy.planCta} <ArrowRight className="h-5 w-5" />
+            </LocaleLink>
+            <LocaleLink
+              href="/circuits"
+              className="mt-1 flex min-h-11 w-fit items-center gap-2 text-lg font-bold underline decoration-2 underline-offset-[6px]"
+            >
+              {getJourneysCopy(lang).split.journeyCta}{" "}
+              <ArrowRight className="h-5 w-5" />
             </LocaleLink>
           </div>
         </div>

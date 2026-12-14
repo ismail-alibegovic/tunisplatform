@@ -492,18 +492,17 @@ export function CompareView({ tours }: { tours: Tour[] }) {
       <DemoNote locale={locale} className="mt-4" />
 
       <ul className={cn(stacked, "mt-8 gap-y-2.5")}>
-        {columns.map(({ tour, option }, i) => (
+        {columns.map(({ tour, option }) => (
           <li key={tour.slug}>
             <LocaleLink
               href={`/tours/${tour.slug}?city=${option.citySlug}`}
               className={buttonVariants({
-                variant: i === 0 && columns.length === 1 ? "primary" : "outline",
                 className:
                   "h-full min-h-14 w-full min-w-0 justify-between whitespace-normal py-2.5 pl-5 text-left",
               })}
             >
               <span>
-                <span className="block text-[13px] font-medium text-slate">
+                <span className="block text-[13px] font-medium">
                   {copy.view}
                 </span>
                 <span className="block text-sm leading-tight">{tour.title}</span>

@@ -11,7 +11,10 @@ import {
   type FaqItem,
 } from "@/lib/data";
 import { createCatalogService, type CatalogService } from "@/lib/services/catalogService";
-import { loadPublicCatalogDataset } from "@/lib/services/catalogServer";
+import {
+  loadCircuits,
+  loadPublicCatalogDataset,
+} from "@/lib/services/catalogServer";
 import type {
   DepartureHubSlug,
   ExperienceCategorySlug,
@@ -337,16 +340,14 @@ function applyTourOverlay(
   };
 }
 
-export async function getLocalizedTours(
-  locale: ActiveLocale = "en",
+async function localizeTours(
+  tours: Tour[],
+  locale: ActiveLocale,
 ): Promise<Tour[]> {
-  const [dataset, mediaMap] = await Promise.all([
-    loadPublicCatalogDataset(),
-    getLocalizedMediaMap(locale),
-  ]);
+  const mediaMap = await getLocalizedMediaMap(locale);
 
   if (locale === "en") {
-    return dataset.tours.map((t) => applyTourOverlay(t, undefined, mediaMap));
+    return tours.map((t) => applyTourOverlay(t, undefined, mediaMap));
   }
 
   const overlays = await readOptionalJson<Record<string, LocalizedTourOverlay>>(
@@ -354,9 +355,24 @@ export async function getLocalizedTours(
     {},
   );
 
-  return dataset.tours.map((tour) =>
+  return tours.map((tour) =>
     applyTourOverlay(tour, overlays[tour.slug], mediaMap),
   );
+}
+
+/** The short excursions: up to one day, and two days in the Sahara. */
+export async function getLocalizedTours(
+  locale: ActiveLocale = "en",
+): Promise<Tour[]> {
+  const { tours } = await loadPublicCatalogDataset();
+  return localizeTours(tours, locale);
+}
+
+/** Circuits of three days and more, shortest first. */
+export async function getLocalizedCircuits(
+  locale: ActiveLocale = "en",
+): Promise<Tour[]> {
+  return localizeTours(await loadCircuits(), locale);
 }
 
 export async function getLocalizedTourBySlug(
