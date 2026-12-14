@@ -64,9 +64,26 @@ Twelve excursions were added from public competitor research, so the operator ha
 | Experience | "20+ years" describes the team, not the company | Nothing, if correct |
 | Spelling | The client brief says Zouhaier. Older parts of this document say Zohajr | Which spelling is right |
 
+### Customer experience update, 14 December 2026
+
+These features use existing demo data and make some of it more visible to guests, so the operator should check it first.
+
+| Item | What the preview does | To confirm |
+|---|---|---|
+| "Back at your hotel by" | Filters excursions by the illustrative return time for each town | Real return times at the hotel, not only at the town. This is now the most visible unconfirmed claim |
+| Hotel areas | A guest picks an area, and may type a hotel name. An excursion that lists the area is treated as serving it | Which hotel areas each excursion really collects from |
+| Comparison | Shows prices, child prices, times, stops and what is included side by side | The included and excluded lists, for every excursion |
+| Tunisia guide | 49 places with short facts and sources, and which excursions stop there | Opening status, dress rules and access on the day |
+| Distance warning in the planner | Warns when places on one day are more than 150 km apart | Whether the limit suits the operator |
+| Plan PDF and share link | Say that prices and times are illustrative and that nothing is booked | Wording, and company details for the PDF |
+| WhatsApp | Hidden | A verified number. It then appears by itself through `NEXT_PUBLIC_CONTACT_WHATSAPP` |
+| Enquiry topics | VIP, personal package, group and longer journey are new. The form is a simulation and sends nothing | Who answers each topic, in which languages and how fast |
+| Longer circuits | Six circuits of 3 to 7 days are kept in the data and not shown. Guests can only ask for a longer journey | Show them, keep them hidden or remove them |
+| Map tiles | Public OpenStreetMap server | A tile provider for launch |
+
 ### Not offered yet
 
-Group and corporate event requests, and a four-day Cap Bon circuit. Both appear on competitor sites.
+A four-day Cap Bon circuit, and bookable group or corporate events. Groups can now send an enquiry. Both appear on competitor sites.
 
 ---
 
