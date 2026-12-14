@@ -20,7 +20,6 @@ import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getSeasonShortLabel } from "@/lib/availability";
 import type { Messages } from "@/lib/i18n/messages.en";
 import { getPageCopy } from "@/lib/i18n/pages";
-import { cn, toIsoDateString } from "@/lib/utils";
 import type {
   DepartureHubSlug,
   ExperienceCategorySlug,
@@ -94,8 +93,7 @@ const LEVELS: Exclude<DifficultyFilter, "all">[] = [
   "active",
 ];
 
-const fieldClass =
-  "field";
+const fieldClass = "field";
 
 function Field({
   id,
@@ -108,7 +106,7 @@ function Field({
 }) {
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="block text-sm text-slate">
+      <label htmlFor={id} className="block truncate text-[13px] font-medium leading-tight text-slate">
         {label}
       </label>
       {children}
@@ -160,7 +158,7 @@ export function MainFields({ filters, onChange, prefix = "" }: FieldsProps) {
           value={filters.date}
           onChange={(e) => onChange({ date: e.target.value })}
           suppressHydrationWarning
-          className={cn(fieldClass, "pr-0")}
+          className={fieldClass}
         />
       </Field>
       <Field id={id("duration")} label={messages.catalogue.durationLabel}>
@@ -260,7 +258,7 @@ export function MoreFields({
           placeholder={messages.catalogue.searchPlaceholder}
           value={filters.q}
           onChange={(e) => onChange({ q: e.target.value })}
-          className={cn(fieldClass, "pr-0 placeholder:text-slate")}
+          className={fieldClass}
         />
       </Field>
       <Field id={id("tour-type")} label={copy.option}>

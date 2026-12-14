@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { CollectionPlannerClient } from "@/components/collections/CollectionPlannerClient";
 import { TourSpread } from "@/components/tours/TourSpread";
 import { Crumbs } from "@/components/ui/Crumbs";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
@@ -160,7 +161,10 @@ export default async function CollectionPage({ params }: { params: Params }) {
             }))}
           />
         ) : (
-          <TourSpread className="mt-10" tours={items.map((i) => i.tour)} />
+          <>
+            <TourSpread className="mt-10" tours={items.map((i) => i.tour)} />
+            <DemoNote locale={lang} className="mt-9" />
+          </>
         )}
       </section>
 

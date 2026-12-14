@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { RecentlyViewed } from "@/components/discover/RecentlyViewed";
 import { TourCard } from "@/components/tours/TourCard";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLocale } from "@/context/LocaleContext";
@@ -98,6 +99,7 @@ export function RelatedTours({
             />
           ))}
         </div>
+        <DemoNote locale={locale} className="mt-8" />
         <RecentlyViewed
           tours={pool.tours}
           exclude={tour.slug}

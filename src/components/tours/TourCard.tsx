@@ -150,8 +150,21 @@ export function TourCard({
     </p>
   );
 
+  const childPrice = hasPrice && (
+    <span
+      data-testid="tour-card-child-price"
+      className={cn(
+        "block text-[13px] leading-snug",
+        childrenInParty ? "font-semibold text-accent" : "text-slate",
+      )}
+    >
+      {messages.tourCard.childFrom}{" "}
+      {formatPriceEur(getChildUnitPrice(price.amount), locale)}
+    </span>
+  );
+
   const priceBlock = (
-    <p className={cn("shrink-0", compact ? "lg:text-right" : "text-right max-lg:max-w-[48%]")}>
+    <p className={cn("shrink-0", compact ? "self-start lg:self-center lg:text-right" : "text-right")}>
       <span
         data-testid="tour-card-price"
         className={cn(
@@ -163,23 +176,12 @@ export function TourCard({
           ? formatPriceEur(price.amount, locale)
           : messages.tourCard.priceOnRequest}
       </span>
-      <span className="mt-1 block text-[13px] leading-snug text-slate">
-        {hasPrice && (
-          <>
-            {messages.tourCard.perPerson} · {getSiteCopy(locale).demo.rates}
-            <span
-              data-testid="tour-card-child-price"
-              className={cn(
-                "block font-semibold",
-                childrenInParty ? "text-accent" : "text-slate",
-              )}
-            >
-              {messages.tourCard.childFrom}{" "}
-              {formatPriceEur(getChildUnitPrice(price.amount), locale)}
-            </span>
-          </>
-        )}
-      </span>
+      {hasPrice && (
+        <span className="mt-1 block text-[13px] leading-snug text-slate">
+          {messages.tourCard.perPerson}
+        </span>
+      )}
+      {compact && childPrice}
       {partyTotal !== null && (
         <span data-testid="tour-card-party-total" className="mt-1 block text-sm font-bold text-petrol">
           {getSiteCopy(locale).tripPaths.partyTotal} {formatPriceEur(partyTotal, locale)}
@@ -194,6 +196,7 @@ export function TourCard({
       back={option.schedule.returnTime}
       days={tour.durationDays}
       locale={locale}
+      note={false}
     />
   );
 
@@ -252,7 +255,7 @@ export function TourCard({
     return (
       <article
         className={cn(
-          "group grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 border-b border-sand py-5 sm:grid-cols-[9rem_1fr_auto] sm:gap-x-6 lg:grid-cols-[10rem_minmax(0,1.3fr)_minmax(0,1fr)_8.5rem_auto] lg:items-center",
+          "group grid grid-cols-[6.5rem_1fr_auto] gap-x-4 gap-y-3 border-b border-ink/15 py-5 sm:grid-cols-[9rem_1fr_auto] sm:gap-x-6 lg:grid-cols-[10rem_minmax(0,1.3fr)_minmax(0,1fr)_8.5rem_auto] lg:items-center",
           className,
         )}
       >
@@ -264,8 +267,8 @@ export function TourCard({
         >
           {photo}
         </div>
-        <div className="min-w-0">
-          <h3 className="text-xl leading-[1.1] lg:text-[1.4rem]">
+        <div className="min-w-0 max-lg:col-span-2">
+          <h3 className="text-lg leading-[1.14] sm:text-xl lg:text-[1.4rem]">
             <LocaleLink
               href={href}
               className="transition-colors hover:text-accent"
@@ -277,13 +280,11 @@ export function TourCard({
           {badge}
           {seasonFit}
           {reason}
-          <CompareButton slug={tour.slug} title={tour.title} />
         </div>
-        <div className="col-span-2 sm:col-span-1 sm:col-start-2 lg:col-start-auto">
-          {dayLine}
-        </div>
-        <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:flex-col sm:items-end lg:contents">
-          {priceBlock}
+        <div className="lg:order-1 lg:text-right">{priceBlock}</div>
+        <div className="self-start pt-2 lg:self-center lg:pt-0">{dayLine}</div>
+        <div className="flex gap-1 self-start lg:order-2 lg:self-center">
+          <CompareButton slug={tour.slug} title={tour.title} icon className="[&_button]:shadow-none" />
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -296,15 +297,17 @@ export function TourCard({
   }
 
   return (
-    <article className={cn("group flex flex-col max-sm:overflow-hidden max-sm:rounded-[1.4rem] max-sm:border max-sm:border-sand/80 max-sm:bg-paper max-sm:shadow-[0_10px_26px_-22px_rgba(4,42,48,0.6)]", className)}>
+    <article className={cn("group flex flex-col", className)}>
       <div
         className={cn(
-          "relative overflow-hidden rounded-[1.5rem] bg-linen max-sm:aspect-[1.7/1] max-sm:rounded-none",
+          "relative overflow-hidden rounded-[1.5rem] bg-linen",
           photoClassName ?? "aspect-[4/3]",
+          "max-sm:aspect-[3/2]",
         )}
       >
         {photo}
-        <div className="absolute right-3 top-3 z-10">
+        <div className="absolute right-3 top-3 z-10 flex items-start gap-2">
+          <CompareButton slug={tour.slug} title={tour.title} icon />
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -313,35 +316,33 @@ export function TourCard({
           />
         </div>
       </div>
-      <div className="mt-5 flex flex-1 flex-col max-sm:mt-0 max-sm:p-4">
-        <h3
-          className={cn(
-            "max-w-[18em] leading-[1.06] max-sm:max-w-full max-sm:text-[1.28rem] max-sm:leading-tight",
-            size === "lg"
-              ? "text-[clamp(1.6rem,2.7vw,2.4rem)] leading-[1.04]"
-              : "text-[clamp(1.4rem,1.9vw,1.7rem)] leading-[1.08]",
-          )}
-        >
-          <LocaleLink
-            href={href}
-            className="transition-colors hover:text-accent"
+      <div className="mt-4 flex flex-1 flex-col">
+        <div className="flex items-start justify-between gap-5">
+          <h3
+            className={cn(
+              "min-w-0 text-balance max-sm:text-[1.3rem] max-sm:leading-[1.12]",
+              size === "lg"
+                ? "text-[clamp(1.5rem,2.3vw,2.05rem)] leading-[1.06]"
+                : "text-[clamp(1.3rem,1.7vw,1.5rem)] leading-[1.1]",
+            )}
           >
-            {tour.title}
-          </LocaleLink>
-        </h3>
-        <div className="mt-2">{meta}</div>
+            <LocaleLink
+              href={href}
+              className="transition-colors hover:text-accent"
+            >
+              {tour.title}
+            </LocaleLink>
+          </h3>
+          {priceBlock}
+        </div>
+        <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4">
+          {meta}
+          {childPrice}
+        </div>
         {badge}
         {seasonFit}
         {reason}
-        <div className="mt-auto flex items-end gap-5 pt-4 max-sm:mt-3 max-sm:gap-3 max-sm:border-t max-sm:border-sand/70 max-sm:pt-3">
-          {dayLine}
-          {priceBlock}
-        </div>
-        <CompareButton
-          slug={tour.slug}
-          title={tour.title}
-          className="mt-2 max-sm:-mb-2 max-sm:mt-1"
-        />
+        <div className="mt-auto pt-4">{dayLine}</div>
       </div>
     </article>
   );

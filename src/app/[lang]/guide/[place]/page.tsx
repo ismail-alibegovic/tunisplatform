@@ -5,6 +5,7 @@ import { ArrowUpRight, CalendarPlus, Check, MapPin } from "lucide-react";
 import { TourCard } from "@/components/tours/TourCard";
 import { buttonVariants } from "@/components/ui/Button";
 import { Crumbs } from "@/components/ui/Crumbs";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { ACTIVE_LOCALES, isActiveLocale } from "@/config/locales";
 import { getAttractions } from "@/lib/data";
@@ -187,9 +188,10 @@ export default async function PlacePage({ params }: { params: Params }) {
               ))}
             </div>
           )}
+          {trips.length > 0 && <DemoNote locale={lang} className="mt-8" />}
           <LocaleLink
             href="/guide"
-            className="mt-8 inline-flex min-h-11 items-center font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
+            className="mt-6 inline-flex min-h-11 items-center font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
           >
             {copy.back}
           </LocaleLink>

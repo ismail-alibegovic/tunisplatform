@@ -232,6 +232,31 @@
   }
 }
 
+/* A row of cells with one outline: every search and filter bar uses it. */
+.search-bar {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: var(--bg-paper);
+}
+
+.search-bar > * {
+  padding: 0.8rem 1.1rem 0.4rem;
+  box-shadow: -1px -1px 0 color-mix(in srgb, var(--border-sand) 70%, transparent);
+}
+
+.search-bar .field {
+  height: 2.75rem;
+  padding-left: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: transparent;
+}
+
+.search-bar select.field {
+  padding-right: 1.5rem;
+  background-position: right 0.15rem center;
+}
+
 select {
   appearance: none;
   cursor: pointer;

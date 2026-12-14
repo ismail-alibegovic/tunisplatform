@@ -18,6 +18,7 @@ import {
 } from "@/components/tours/catalogueFilters";
 import { TourSpread } from "@/components/tours/TourSpread";
 import { Button } from "@/components/ui/Button";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
@@ -98,7 +99,7 @@ export function ExcursionFinder({
     options: [T, string][],
     onChange: (value: T) => void,
   ) => (
-    <label className="min-w-0 text-sm text-slate">
+    <label className="block min-w-0 text-[13px] font-medium leading-tight text-slate">
       {label}
       <select
         data-testid={`${testId}-${name}`}
@@ -121,7 +122,7 @@ export function ExcursionFinder({
         <div
           role="group"
           aria-label={messages.catalogue.seasonLabel}
-          className="mb-5 flex flex-wrap gap-x-7"
+          className="rail-bleed mb-4 flex gap-x-7 overflow-x-auto sm:flex-wrap sm:overflow-visible"
         >
           {SEASONS.map((season) => (
             <button
@@ -131,7 +132,7 @@ export function ExcursionFinder({
               aria-pressed={state.season === season}
               onClick={() => patch({ season })}
               className={cn(
-                "min-h-11 cursor-pointer text-[clamp(1.1rem,1.6vw,1.4rem)] tracking-[-0.03em]",
+                "min-h-11 shrink-0 cursor-pointer whitespace-nowrap text-[clamp(1.1rem,1.6vw,1.4rem)] tracking-[-0.03em]",
                 state.season === season
                   ? "font-extrabold underline decoration-terracotta decoration-[3px] underline-offset-[7px]"
                   : "font-semibold text-slate hover:text-ink",
@@ -144,7 +145,7 @@ export function ExcursionFinder({
           ))}
         </div>
       )}
-      <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t-2 border-ink pt-5 lg:grid-cols-4">
+      <div className="search-bar grid grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
         {!lockedCity &&
           select<DepartureHubSlug | "all">(
             "city",
@@ -202,7 +203,7 @@ export function ExcursionFinder({
       <p
         data-testid={`${testId}-tours-count`}
         aria-live="polite"
-        className="mt-5 flex min-h-11 flex-wrap items-center gap-x-5 text-lg"
+        className="mt-4 flex min-h-11 flex-wrap items-center gap-x-5 text-lg"
       >
         <span className="font-extrabold">
           {formatToursCount(shown.length, locale)}
@@ -236,7 +237,8 @@ export function ExcursionFinder({
           </Button>
         </div>
       )}
-      <div className="mt-12 flex flex-wrap items-center gap-x-9 gap-y-3">
+      <DemoNote locale={locale} className="mt-9" />
+      <div className="mt-5 flex flex-wrap items-center gap-x-9 gap-y-3">
         {listed.length < shown.length && (
           <Button
             variant="petrol"

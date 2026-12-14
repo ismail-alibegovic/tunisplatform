@@ -11,10 +11,13 @@ import { cn } from "@/lib/utils";
 export function CompareButton({
   slug,
   title,
+  icon = false,
   className,
 }: {
   slug: string;
   title: string;
+  /** Round button for the corner of a photo. */
+  icon?: boolean;
   className?: string;
 }) {
   const { locale } = useLocale();
@@ -25,7 +28,7 @@ export function CompareButton({
   const listed = isHydrated && compareTourSlugs.includes(slug);
 
   return (
-    <div className={cn("min-w-0", className)}>
+    <div className={cn("min-w-0", icon && "relative", className)}>
       <button
         type="button"
         data-testid={`compare-toggle-${slug}`}
@@ -33,10 +36,27 @@ export function CompareButton({
         aria-label={fill(listed ? copy.removeLabel : copy.addLabel, { title })}
         onClick={() => setFull(!toggleCompareTour(slug))}
         className={cn(
-          "inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold transition-colors hover:text-accent",
-          listed ? "text-petrol" : "text-slate",
+          "cursor-pointer transition-colors",
+          icon
+            ? "grid h-11 w-11 place-items-center rounded-full shadow-[0_4px_14px_-6px_rgba(4,42,48,0.5)] lg:h-10 lg:w-10"
+            : "inline-flex min-h-11 items-center gap-2 text-sm font-bold hover:text-accent",
+          icon
+            ? listed
+              ? "bg-petrol text-ivory"
+              : "bg-ivory text-ink hover:bg-white"
+            : listed
+              ? "text-petrol"
+              : "text-slate",
         )}
       >
+        {icon &&
+          (listed ? (
+            <Check className="h-[1.15rem] w-[1.15rem]" strokeWidth={3} aria-hidden="true" />
+          ) : (
+            <Columns3 className="h-[1.15rem] w-[1.15rem]" strokeWidth={2} aria-hidden="true" />
+          ))}
+        {!icon && (
+          <>
         <span
           className={cn(
             "grid h-6 w-6 place-items-center rounded-md border transition-colors",
@@ -50,11 +70,14 @@ export function CompareButton({
           )}
         </span>
         {listed ? copy.added : copy.add}
+          </>
+        )}
       </button>
       <p
         role="status"
         className={cn(
           "text-[13px] font-semibold text-accent",
+          icon && "absolute right-0 top-full mt-2 w-52 rounded-2xl bg-ivory p-3 leading-snug",
           !(full && !listed) && "sr-only",
         )}
       >

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ChevronDown, MapPin, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, ChevronDown, LayoutGrid, MapPin, Rows3, SlidersHorizontal, X } from "lucide-react";
 import {
   catalogueSeasonLabel,
   durationLabel,
@@ -28,6 +28,7 @@ import { TourCard } from "@/components/tours/TourCard";
 import { getSpreadFrames } from "@/components/tours/TourSpread";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getCategoryMeta, getDepartureHubMeta, getLocalizedDepartureHubs } from "@/config/navigation";
@@ -233,31 +234,50 @@ export function ExploreCatalogue({
 
   return (
     <div className="page-shell pb-20 sm:pb-28">
-      <div className="space-y-3 border-t-2 border-ink pt-4 max-sm:rounded-[1.3rem] max-sm:border max-sm:border-sand/90 max-sm:bg-paper max-sm:p-3 lg:hidden">
-        <label className="flex items-center gap-3 text-sm font-semibold text-slate">
-          <span className="flex shrink-0 items-center gap-1.5">
-            <MapPin className="h-4 w-4 text-accent sm:hidden" aria-hidden="true" />
-            {copy.from}
-          </span>
-          <select
-            data-testid="catalogue-quick-city"
-            value={state.city}
-            onChange={(event) =>
-              update({ city: event.target.value as DepartureHubSlug | "all" })
-            }
-            className="min-h-11 min-w-0 flex-1 rounded-xl border border-sand bg-white px-3 text-base font-semibold text-ink max-sm:bg-linen/45"
+      {/* Phones and tablets: town and filters in one bar, then the length of the day */}
+      <div className="lg:hidden">
+        <div className="flex items-center gap-1 rounded-full bg-paper p-1.5 pl-5">
+          <MapPin className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+          <label className="min-w-0 flex-1">
+            <span className="sr-only">{copy.from}</span>
+            <select
+              data-testid="catalogue-quick-city"
+              value={state.city}
+              onChange={(event) =>
+                update({ city: event.target.value as DepartureHubSlug | "all" })
+              }
+              className="field field-bare pl-1.5"
+            >
+              <option value="all">{copy.anyCity}</option>
+              {getLocalizedDepartureHubs(locale).map(({ slug, name }) => (
+                <option key={slug} value={slug}>{name}</option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            data-testid="mobile-filters-open"
+            aria-expanded={sheetOpen}
+            onClick={() => {
+              setDraft(state);
+              setSheetOpen(true);
+            }}
+            className="relative ml-2 grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full bg-petrol text-ivory"
           >
-            <option value="all">{copy.anyCity}</option>
-            {getLocalizedDepartureHubs(locale).map(({ slug, name }) => (
-              <option key={slug} value={slug}>{name}</option>
-            ))}
-          </select>
-        </label>
+            <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
+            <span className="sr-only">{messages.catalogue.showFilters}</span>
+            {chips.length > 0 && (
+              <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-terracotta px-1 text-center text-[11px] font-bold leading-5 text-petrol-deep">
+                {chips.length}
+              </span>
+            )}
+          </button>
+        </div>
         <div
           role="group"
           aria-label={messages.catalogue.durationLabel}
           data-testid="public-duration-categories"
-          className="grid grid-cols-3 gap-2 max-sm:gap-1 max-sm:rounded-xl max-sm:bg-linen/70 max-sm:p-1"
+          className="mt-3 grid grid-cols-3 gap-1 rounded-full bg-linen p-1"
         >
           {PUBLIC_DURATIONS.map((duration) => {
             const active = state.duration === duration;
@@ -269,10 +289,10 @@ export function ExploreCatalogue({
                 aria-pressed={active}
                 onClick={() => update({ duration: active ? "all" : duration })}
                 className={cn(
-                  "min-h-11 cursor-pointer rounded-xl border px-2 py-2 text-sm font-bold leading-tight transition-colors",
+                  "min-h-11 cursor-pointer rounded-full px-2 text-sm font-bold leading-tight transition-colors",
                   active
-                    ? "border-petrol bg-petrol text-ivory"
-                    : "border-sand bg-ivory text-petrol-deep hover:border-petrol max-sm:border-transparent max-sm:bg-transparent",
+                    ? "bg-petrol text-ivory"
+                    : "text-petrol-deep hover:bg-linen-deep",
                 )}
               >
                 {copy.durationShort[duration]}
@@ -286,24 +306,32 @@ export function ExploreCatalogue({
       <div
         role="search"
         aria-label={messages.catalogue.filtersTitle}
-        className="hidden border-t-2 border-ink pt-5 lg:block"
+        className="hidden lg:block"
       >
-        <div className="grid grid-cols-5 gap-6">
+        <div className="search-bar grid grid-cols-5">
           <MainFields tours={tours} filters={state} onChange={update} />
         </div>
         <div
           id="more-filters"
           hidden={!moreOpen}
-          className="mt-5 grid grid-cols-4 gap-x-6 gap-y-5"
+          className="search-bar mt-2 grid grid-cols-4 [&[hidden]]:hidden"
         >
           <MoreFields tours={tours} filters={state} onChange={update} />
         </div>
+      </div>
+
+      <div className="mt-4 flex items-end justify-between gap-6">
+        <ReturnByPills
+          value={state.returnBy}
+          onChange={(returnBy) => update({ returnBy })}
+          className="min-w-0"
+        />
         <button
           type="button"
           aria-expanded={moreOpen}
           aria-controls="more-filters"
           onClick={() => setMoreOpen((open) => !open)}
-          className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 font-bold text-accent"
+          className="hidden min-h-11 shrink-0 cursor-pointer items-center gap-2 font-bold text-accent lg:inline-flex"
         >
           {moreOpen ? copy.fewer : copy.more}
           <ChevronDown
@@ -315,17 +343,11 @@ export function ExploreCatalogue({
         </button>
       </div>
 
-      <ReturnByPills
-        value={state.returnBy}
-        onChange={(returnBy) => update({ returnBy })}
-        className="mt-4 lg:mt-5"
-      />
-
       {/* Seasons, as tabs */}
       <div
         role="group"
         aria-label={messages.catalogue.seasonLabel}
-        className="-mx-5 mt-2 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] max-sm:mt-3 max-sm:gap-1.5 sm:mx-0 sm:flex-wrap sm:gap-x-8 sm:overflow-visible sm:px-0 lg:mt-6 [&::-webkit-scrollbar]:hidden"
+        className="mt-3 hidden flex-wrap gap-x-8 sm:flex lg:mt-6"
       >
         {SEASON_CHOICES.map((value) => {
           const active = state.season === value;
@@ -337,10 +359,10 @@ export function ExploreCatalogue({
               aria-pressed={active}
               onClick={() => update({ season: value })}
               className={cn(
-                "min-h-11 shrink-0 cursor-pointer whitespace-nowrap text-[clamp(1.15rem,1.7vw,1.5rem)] tracking-[-0.03em] transition-colors max-sm:rounded-full max-sm:border max-sm:px-3 max-sm:text-sm max-sm:tracking-normal max-sm:no-underline",
+                "min-h-11 shrink-0 cursor-pointer whitespace-nowrap text-[clamp(1.15rem,1.7vw,1.5rem)] tracking-[-0.03em] transition-colors",
                 active
-                  ? "font-extrabold text-ink underline decoration-terracotta decoration-[3px] underline-offset-[7px] max-sm:border-petrol/30 max-sm:bg-aqua/35 max-sm:text-petrol-deep"
-                  : "font-semibold text-slate hover:text-ink max-sm:border-sand/80",
+                  ? "font-extrabold text-ink underline decoration-terracotta decoration-[3px] underline-offset-[7px]"
+                  : "font-semibold text-slate hover:text-ink",
               )}
             >
               {catalogueSeasonLabel(value, messages, locale)}
@@ -388,101 +410,89 @@ export function ExploreCatalogue({
         </div>
       )}
 
-      {/* Count, sort, view */}
-      <div className="sticky top-14 z-30 -mx-5 mt-3 border-b border-sand bg-ivory px-5 py-3 max-sm:top-[calc(4.25rem+env(safe-area-inset-top,0px))] max-sm:bg-ivory/95 max-sm:py-2 max-sm:backdrop-blur sm:top-[72px] sm:mx-0 sm:px-0 lg:static lg:mt-8 lg:border-t-2 lg:border-ink lg:py-4">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] max-sm:gap-x-3">
-          <p
-            data-testid="catalogue-results-count"
-            aria-live="polite"
-            className="order-last flex-1 text-[15px] text-slate max-sm:col-start-1 max-sm:row-start-1 max-sm:text-sm max-sm:leading-snug lg:order-none lg:flex-none lg:text-lg"
-          >
-            <span className="font-extrabold text-ink">
-              {availableTours.length}
-            </span>{" "}
-            {pl
-              ? pluralizePl(
-                  availableTours.length,
-                  "wycieczka",
-                  "wycieczki",
-                  "wycieczek",
-                )
-              : `excursion${availableTours.length === 1 ? "" : "s"}`}
-            {cityName && (
-              <>
-                {" "}
-                {pl ? "· wyjazd:" : "from"} {cityName}
-              </>
-            )}
-            {state.date && <> · {formatDateLocalized(state.date, locale)}</>}
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            data-testid="mobile-filters-open"
-            aria-expanded={sheetOpen}
-            onClick={() => {
-              setDraft(state);
-              setSheetOpen(true);
-            }}
-            className="min-h-11 max-sm:col-start-2 max-sm:row-start-1 max-sm:justify-self-end max-sm:bg-paper lg:hidden"
-          >
-            <SlidersHorizontal className="h-4 w-4" />
-            {messages.catalogue.showFilters}
-            {chips.length > 0 && ` (${chips.length})`}
-          </Button>
-          <div className="ml-auto flex items-center gap-4 max-lg:basis-[45%] max-lg:justify-end max-sm:col-start-1 max-sm:row-start-2 max-sm:ml-0 max-sm:justify-start">
-            <div
-              role="group"
-              aria-label={pl ? "Widok katalogu" : "Catalogue view"}
-              className="flex max-sm:min-w-0 max-sm:rounded-full max-sm:bg-linen/80 max-sm:p-0.5"
-            >
-              {(["grid", "list"] as const).map((view) => (
-                <button
-                  key={view}
-                  type="button"
-                  data-testid={`view-${view}-btn`}
-                  aria-pressed={state.view === view}
-                  onClick={() => update({ view })}
-                  className={cn(
-                    "min-h-11 cursor-pointer px-2 text-[15px] transition-colors max-sm:flex-1 max-sm:rounded-full max-sm:px-2.5 max-sm:text-sm",
-                    state.view === view
-                      ? "font-bold text-ink underline decoration-terracotta decoration-2 underline-offset-[6px] max-sm:bg-paper max-sm:text-petrol-deep max-sm:no-underline max-sm:shadow-sm"
-                      : "font-medium text-slate hover:text-ink",
-                  )}
-                >
+      {/* Count, view, sort */}
+      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top,0px))] z-30 -mx-5 mt-4 flex items-center gap-x-3 border-b border-ink/15 bg-ivory px-5 py-1.5 sm:top-16 sm:mx-0 sm:gap-x-5 sm:px-0 lg:static lg:mt-7 lg:py-3">
+        <p
+          data-testid="catalogue-results-count"
+          aria-live="polite"
+          className="min-w-0 flex-1 text-sm leading-snug text-slate sm:text-lg"
+        >
+          <span className="font-extrabold text-ink">
+            {availableTours.length}
+          </span>{" "}
+          {pl
+            ? pluralizePl(
+                availableTours.length,
+                "wycieczka",
+                "wycieczki",
+                "wycieczek",
+              )
+            : `excursion${availableTours.length === 1 ? "" : "s"}`}
+          {cityName && (
+            <span className="max-sm:hidden">
+              {" "}
+              {pl ? "· wyjazd:" : "from"} {cityName}
+            </span>
+          )}
+          {state.date && <> · {formatDateLocalized(state.date, locale)}</>}
+        </p>
+        <label htmlFor="sort-select" className="sr-only">
+          {messages.catalogue.sortLabel}
+        </label>
+        <select
+          id="sort-select"
+          data-testid="sort-select"
+          value={state.sort}
+          onChange={(e) => update({ sort: e.target.value as SortOption })}
+          className="field field-bare !w-auto max-w-[8.75rem] !text-[15px] sm:max-w-none"
+        >
+          <option value="recommended">
+            {messages.catalogue.sortOptions.featured}
+          </option>
+          <option value="price-asc">
+            {messages.catalogue.sortOptions.priceAsc}
+          </option>
+          <option value="price-desc">
+            {messages.catalogue.sortOptions.priceDesc}
+          </option>
+          <option value="duration">
+            {messages.catalogue.sortOptions.durationAsc}
+          </option>
+        </select>
+        <div
+          role="group"
+          aria-label={pl ? "Widok katalogu" : "Catalogue view"}
+          className="flex shrink-0 rounded-full bg-linen p-0.5"
+        >
+          {(["grid", "list"] as const).map((view) => {
+            const Icon = view === "grid" ? LayoutGrid : Rows3;
+            return (
+              <button
+                key={view}
+                type="button"
+                data-testid={`view-${view}-btn`}
+                aria-pressed={state.view === view}
+                title={view === "grid" ? copy.photos : copy.timetable}
+                onClick={() => update({ view })}
+                className={cn(
+                  "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full text-[15px] font-bold transition-colors lg:h-10 lg:px-4",
+                  state.view === view
+                    ? "bg-paper text-petrol-deep"
+                    : "text-slate hover:text-ink",
+                )}
+              >
+                <Icon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
+                <span className="max-lg:sr-only">
                   {view === "grid" ? copy.photos : copy.timetable}
-                </button>
-              ))}
-            </div>
-          </div>
-          <label htmlFor="sort-select" className="sr-only">
-            {messages.catalogue.sortLabel}
-          </label>
-          <select
-            id="sort-select"
-            data-testid="sort-select"
-            value={state.sort}
-            onChange={(e) => update({ sort: e.target.value as SortOption })}
-            className="order-last h-11 max-w-[55%] cursor-pointer bg-transparent text-[15px] font-semibold max-sm:col-start-2 max-sm:row-start-2 max-sm:max-w-full max-sm:justify-self-end max-sm:text-sm lg:order-none lg:max-w-none"
-          >
-            <option value="recommended">
-              {messages.catalogue.sortOptions.featured}
-            </option>
-            <option value="price-asc">
-              {messages.catalogue.sortOptions.priceAsc}
-            </option>
-            <option value="price-desc">
-              {messages.catalogue.sortOptions.priceDesc}
-            </option>
-            <option value="duration">
-              {messages.catalogue.sortOptions.durationAsc}
-            </option>
-          </select>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {chips.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-0 max-sm:gap-x-2 max-sm:gap-y-1">
+        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
           {chips.map(([label, patch]) => (
             <button
               key={label}
@@ -490,7 +500,7 @@ export function ExploreCatalogue({
               onClick={() => update(patch)}
               aria-label={`${pl ? "Usuń filtr" : "Remove filter"}: ${label}`}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[15px] font-semibold hover:text-accent max-sm:rounded-full max-sm:bg-linen/60 max-sm:px-3 max-sm:text-sm",
+                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-linen px-4 text-sm font-semibold transition-colors hover:bg-linen-deep",
                 ("city" in patch || "duration" in patch) && "max-lg:hidden",
               )}
             >
@@ -502,7 +512,7 @@ export function ExploreCatalogue({
             type="button"
             data-testid="clear-filters-btn"
             onClick={clearAll}
-            className="min-h-11 cursor-pointer text-[15px] font-semibold text-slate underline underline-offset-4 hover:text-ink"
+            className="ml-2 min-h-11 cursor-pointer text-[15px] font-semibold text-slate underline underline-offset-4 hover:text-ink"
           >
             {messages.catalogue.clearFilters}
           </button>
@@ -561,7 +571,7 @@ export function ExploreCatalogue({
           className={
             list
               ? "mt-2"
-              : "mt-8 grid gap-x-6 gap-y-14 max-sm:mt-4 max-sm:gap-y-5 sm:grid-cols-2 lg:grid-cols-12"
+              : "mt-5 grid gap-x-6 gap-y-9 sm:mt-8 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-12"
           }
         >
           {availableTours.map(({ tour, dateAvailability }, i) => {
@@ -599,7 +609,8 @@ export function ExploreCatalogue({
         </div>
       )}
 
-      <p className="mt-10 text-[15px] text-slate">{copy.seasonsNote}</p>
+      <DemoNote locale={locale} className="mt-10" />
+      <p className="mt-1 max-w-2xl text-[13px] leading-snug text-slate">{copy.seasonsNote}</p>
 
       {state.date && unavailableOnDate.length > 0 && (
         <section
