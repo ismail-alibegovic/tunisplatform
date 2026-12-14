@@ -266,7 +266,7 @@ function localizeTripConflict(
         const overlapFormatted = conflict.affectedDates
           .map((d) => formatDateLocalized(d, "pl"))
           .join(", ");
-        message = `„${multi.tourTitle}” (program ${multi.durationDays}-dniowy) zajmuje zarówno Dzień 1, jak i Dzień 2, nakładając się na „${other.tourTitle}” (${overlapFormatted}).`;
+        message = `„${multi.tourTitle}” (program ${multi.durationDays}-dniowy) zajmuje ${multi.durationDays === 2 ? "zarówno Dzień 1, jak i Dzień 2" : `dni 1–${multi.durationDays}`}, nakładając się na „${other.tourTitle}” (${overlapFormatted}).`;
       }
       break;
     case "INCOMPATIBLE_DEPARTURE_CITY":
@@ -430,7 +430,7 @@ export function TripBuilderClient({
       )[0];
       const assignedDate = nextAvailable ?? candidateDate;
       if (entry.dayHint === undefined) {
-        dayCursor += tour.durationDays >= 2 ? 2 : 1;
+        dayCursor += tour.durationDays;
       }
       return {
         id: `trip-item-${idx}-${entry.slug}`,
@@ -550,10 +550,7 @@ export function TripBuilderClient({
       items.length > 0
         ? (addDaysToIsoDate(
             items[items.length - 1].assignedDate,
-            (tourBySlug.get(items[items.length - 1].tourSlug)?.durationDays ??
-              1) >= 2
-              ? 2
-              : 1,
+            tourBySlug.get(items[items.length - 1].tourSlug)?.durationDays ?? 1,
           ) ?? startDate)
         : startDate;
 
@@ -939,15 +936,15 @@ export function TripBuilderClient({
     isPl,
   ]);
 
-  // Sorted dates spanning tripDays + any item dates + 2-day Sahara Day 2
+  // Sorted dates spanning tripDays plus every day of every multi-day tour
   const sortedDates = useMemo(() => {
     const dateSet = new Set<string>(tripDays);
     for (const item of items) {
       dateSet.add(item.assignedDate);
       const tour = tourBySlug.get(item.tourSlug);
-      if (tour && tour.durationDays >= 2) {
-        const day2 = addDaysToIsoDate(item.assignedDate, 1);
-        if (day2) dateSet.add(day2);
+      for (let offset = 1; offset < (tour?.durationDays ?? 1); offset += 1) {
+        const later = addDaysToIsoDate(item.assignedDate, offset);
+        if (later) dateSet.add(later);
       }
     }
     for (const attr of attractionItems) {
@@ -990,27 +987,21 @@ export function TripBuilderClient({
             tour,
             departureTime: option?.schedule.departureTime,
             returnTime: option?.schedule.returnTime,
-            isDayTwoContinuation: false,
+            tourDay: 1,
           };
         })
         .filter((x): x is NonNullable<typeof x> => x !== null);
 
-      const continuingHere = items
-        .filter((item) => {
-          const tour = tourBySlug.get(item.tourSlug);
-          if (!tour || tour.durationDays < 2) return false;
-          return addDaysToIsoDate(item.assignedDate, 1) === dateIso;
-        })
-        .map((item) => {
-          const tour = tourBySlug.get(item.tourSlug);
-          if (!tour) return null;
-          return {
-            item,
-            tour,
-            isDayTwoContinuation: true,
-          };
-        })
-        .filter((x): x is NonNullable<typeof x> => x !== null);
+      const continuingHere = items.flatMap((item) => {
+        const tour = tourBySlug.get(item.tourSlug);
+        if (!tour) return [];
+        for (let day = 2; day <= tour.durationDays; day += 1) {
+          if (addDaysToIsoDate(item.assignedDate, day - 1) === dateIso) {
+            return [{ item, tour, tourDay: day }];
+          }
+        }
+        return [];
+      });
 
       const dayAttractions = attractionItems
         .filter((item) => item.assignedDate === dateIso)
@@ -1436,6 +1427,9 @@ export function TripBuilderClient({
                 <div className="min-w-0">
                   <span className="block text-xs font-bold uppercase tracking-[0.08em] text-slate">
                     {copy.setup.childrenLabel}
+                  </span>
+                  <span className="block text-[13px] font-semibold text-accent">
+                    {messages.pricing.childAgeRange}
                   </span>
                   <div className="mt-1.5 flex items-center gap-1.5">
                     <button

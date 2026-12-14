@@ -55,7 +55,7 @@ export function detectDayOverloads(params: {
     const excursionHours = dayExcursions.reduce((sum, item) => {
       const tour = tourBySlug.get(item.tourSlug);
       if (!tour) return sum;
-      // 2-day tours occupy ~10h on Day 1
+      // Multi-day tours fill about 10 hours of their first day
       const effectiveHours =
         tour.durationDays >= 2 ? 10 : Math.min(14, tour.durationHours);
       return sum + effectiveHours;

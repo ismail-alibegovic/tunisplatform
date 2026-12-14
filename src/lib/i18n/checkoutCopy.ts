@@ -24,9 +24,7 @@ const en = {
       "A preference — the local team confirms your guide's language with your booking.",
     guidingLanguageSummaryLabel: "Guiding language",
     adultsSubtotal: "Adults",
-    childrenSubtotal: "Children",
-    childRateToBeConfirmed:
-      "Child rate still to be confirmed for this excursion — children are currently priced at the adult rate.",
+    childrenSubtotal: "Children 0–12, −50%",
     childFreeNote: "Children under {age} travel free",
     freeChildrenRow: "Free child allowance (under {age})",
     freeCount: "{n} free",
@@ -41,9 +39,7 @@ const en = {
     stepBadge: "Step 06 · Sandbox simulation",
     guidingLanguageLabel: "Guiding language",
     adultsSubtotal: "Adults",
-    childrenSubtotal: "Children",
-    childRateToBeConfirmed:
-      "Child rate still to be confirmed — priced at the adult rate.",
+    childrenSubtotal: "Children 0–12, −50%",
     subtotalLabel: "Subtotal",
     extrasLabel: "Optional extras",
   },
@@ -52,9 +48,7 @@ const en = {
     guidingLanguageLabel: "Guiding language",
     guidingLanguageNote: "Preference — confirmed by the local team",
     adultsSubtotal: "Adults",
-    childrenSubtotal: "Children",
-    childRateToBeConfirmed:
-      "Child rate still to be confirmed for this excursion — children are charged at the adult rate.",
+    childrenSubtotal: "Children 0–12, −50%",
     freeChildrenRow: "Free child allowance (under {age})",
     freeCount: "{n} free",
     travellersLabel: "Travellers",
@@ -63,9 +57,7 @@ const en = {
     title: ["Manage your", "booking."],
     guidingLanguageLabel: "Guiding language",
     adultsSubtotal: "Adults",
-    childrenSubtotal: "Children",
-    childRateToBeConfirmed:
-      "Child rate still to be confirmed — priced at the adult rate.",
+    childrenSubtotal: "Children 0–12, −50%",
     priceBreakdownTitle: "Price breakdown",
   },
 };
@@ -85,9 +77,7 @@ const pl: CheckoutCopy = {
       "To preferencja — lokalny zespół potwierdza język przewodnika przy rezerwacji.",
     guidingLanguageSummaryLabel: "Język przewodnika",
     adultsSubtotal: "Dorośli",
-    childrenSubtotal: "Dzieci",
-    childRateToBeConfirmed:
-      "Cena dla dzieci dla tej wycieczki jest jeszcze do potwierdzenia — dzieci są obecnie liczone w cenie dorosłego.",
+    childrenSubtotal: "Dzieci 0–12 lat, −50%",
     childFreeNote: "Dzieci poniżej {age} lat podróżują bezpłatnie",
     freeChildrenRow: "Bezpłatny udział dzieci (poniżej {age} lat)",
     freeCount: "{n} gratis",
@@ -102,9 +92,7 @@ const pl: CheckoutCopy = {
     stepBadge: "Krok 06 · Symulacja testowa",
     guidingLanguageLabel: "Język przewodnika",
     adultsSubtotal: "Dorośli",
-    childrenSubtotal: "Dzieci",
-    childRateToBeConfirmed:
-      "Cena dla dzieci do potwierdzenia — policzono według stawki dla dorosłego.",
+    childrenSubtotal: "Dzieci 0–12 lat, −50%",
     subtotalLabel: "Suma częściowa",
     extrasLabel: "Dodatki opcjonalne",
   },
@@ -113,9 +101,7 @@ const pl: CheckoutCopy = {
     guidingLanguageLabel: "Język przewodnika",
     guidingLanguageNote: "Preferencja — potwierdzana przez lokalny zespół",
     adultsSubtotal: "Dorośli",
-    childrenSubtotal: "Dzieci",
-    childRateToBeConfirmed:
-      "Cena dla dzieci dla tej wycieczki jest jeszcze do potwierdzenia — dzieci zostały policzone w cenie dorosłego.",
+    childrenSubtotal: "Dzieci 0–12 lat, −50%",
     freeChildrenRow: "Bezpłatny udział dzieci (poniżej {age} lat)",
     freeCount: "{n} gratis",
     travellersLabel: "Uczestnicy",
@@ -124,9 +110,7 @@ const pl: CheckoutCopy = {
     title: ["Zarządzaj", "rezerwacją."],
     guidingLanguageLabel: "Język przewodnika",
     adultsSubtotal: "Dorośli",
-    childrenSubtotal: "Dzieci",
-    childRateToBeConfirmed:
-      "Cena dla dzieci do potwierdzenia — policzono według stawki dla dorosłego.",
+    childrenSubtotal: "Dzieci 0–12 lat, −50%",
     priceBreakdownTitle: "Rozbicie ceny",
   },
 };

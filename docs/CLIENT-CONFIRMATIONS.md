@@ -6,6 +6,70 @@
 
 ---
 
+## Open commercial items, December 2026
+
+This section is the current one. Where it differs from the older tables below, this section applies. The site now runs under the name **adaymore** and lists **46 excursions**. Everything here is shown on the preview as illustrative until the operator confirms it.
+
+### Child pricing
+
+| Item | What the preview does | To confirm |
+|---|---|---|
+| Child rate | Ages 0 to 12 pay 50% of the adult price, on Standard and VIP | Does the rate hold on every excursion, VIP included? |
+| Adult rate | From age 13, counted on the day of travel | Is 12 the last child age? |
+| Under 3 free | Free on 21 Standard excursions. Half price on the other 20 Standard excursions and on every VIP option | One rule for all excursions, or a list? Does it apply to VIP? Do free children get a seat? |
+| Age and height limits | Guidance only, for quads, buggies, horses, camels, jet skis and parasailing | Actual minimum ages and heights, and whether children may take part at all |
+
+Under 3 is currently free on: `camel-caravan-sunset-experience`, `cap-bon-punic-coast-nabeul-kelibia`, `coastal-horseback-riding`, `dougga-testour-heritage-day`, `el-jem-kairouan-monastir-heritage`, `el-jem-roman-amphitheatre-half-day`, `family-pirate-ship-calm-water-snorkeling`, `friguia-animal-park-family-safari`, `kuriat-islands-sea-escape`, `mahdia-fatimid-medina-cape-africa`, `mahdia-traditional-fishing-cove-swim`, `mediterranean-catamaran-sailing`, `monastir-ribat-medina-half-day`, `quad-camel-coastal-hergla-combo`, `sahel-pirate-boat-coastal-cruise`, `sahel-tricity-monastir-sousse-kantaoui`, `tunis-medina-carthage-sidi-bou-said`, `two-day-ksar-ghilane-matmata`, `two-day-sahara-express`, `two-day-star-wars-desert-oases`, `zaghouan-zriba-el-oulia-mountain-hike`.
+
+### Standard and VIP prices
+
+| Item | What the preview does | To confirm |
+|---|---|---|
+| Basis | Both are per person. VIP is dearer on all 170 departures where both have a price | All prices. Most VIP prices are Standard × 1.5, rounded up |
+| On request | Six excursions have no price: `hammamet-medina-nabeul-korba-wetlands`, `private-mediterranean-yacht-charter`, `sahel-family-leisure-centre-session`, `sahel-olive-groves-quad-safari`, `two-day-private-desert-camp-starlight`, `zaghouan-countryside-farm-culinary-day` | A price, or keep on request |
+| One option only | Six excursions are Standard only and five are VIP only | Whether the other option should exist |
+| Promo codes | `DAYMORE10` and `HOTEL5` are demo codes | Keep, change or remove |
+
+### VIP benefits
+
+The VIP page says the party travels on its own, with stops, pace and pickup time agreed in advance, and transport confirmed by the operator. The operator must confirm each of these, and also:
+
+- the vehicle for each party size, and the largest party
+- whether the guide is dedicated, and in which languages
+- whether meals, entrance tickets and better hotels or tents are included
+- the desert camp and yacht details, which name an en-suite tent, an astronomer guide, a 4x4 and a 10 m boat
+
+### Schedules and seasons
+
+| Item | What the preview does | To confirm |
+|---|---|---|
+| Departure and return times | Illustrative, per town (222 departures) | Real times and pickup rounds |
+| Operating days | Illustrative | Days of the week, market days, museum and mosque closing times |
+| Year-round | 37 excursions, with a heat note in July and August on the Sahara, trips of two days or more and long inland days | Whether desert trips run in July and August |
+| May to October | Kuriat Islands, yacht day, family pirate ship, water sports | Season dates |
+| April to October | Pirate boat, catamaran, Mahdia fishing trip | Season dates |
+| October to April | Three-day Sahara camel walk | Season dates |
+| March to November | VIP desert camp | Season dates |
+| Temperatures | Typical ranges in the season planner, not measured data | Nothing, unless the operator wants other wording |
+
+### Trips added in December 2026
+
+Twelve excursions were added from public competitor research, so the operator has not agreed to run any of them: the six circuits of 3 to 7 days, plus Carthage and Sidi Bou Saïd half-day, Dougga, Bulla Regia and Testour, the home cooking class, the Bou Argoub wine and barbecue day, the buggy safari and the water sports session. Confirm hotels, meals, licences, insurance and partners for each.
+
+### Team
+
+| Item | What the preview does | To confirm |
+|---|---|---|
+| Guides | Maher Sghair (Polish, German, English, French) and Zouhaier (Bosnian, Serbian, English, French), as supplied | Portraits, Zouhaier's surname if it should appear, and consent to publish both profiles |
+| Experience | "20+ years" describes the team, not the company | Nothing, if correct |
+| Spelling | The client brief says Zouhaier. Older parts of this document say Zohajr | Which spelling is right |
+
+### Not offered yet
+
+Group and corporate event requests, and a four-day Cap Bon circuit. Both appear on competitor sites.
+
+---
+
 ## Zohajr Pre-Launch Confirmation Checklist (12 Core Items)
 
 Before switching Tunaya from demonstration mode to live guest bookings, Zohajr needs to review and confirm the **12 operational essentials** below:

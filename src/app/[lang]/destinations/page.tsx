@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import {
-  TunisiaDiscoveryMap,
-  type TownOnMap,
-} from "@/components/home/TunisiaDiscoveryMap";
+import { TunisiaMasterMap } from "@/components/maps/TunisiaMasterMap";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale } from "@/config/locales";
@@ -16,6 +13,7 @@ import { getPlacesCopy } from "@/lib/i18n/places";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { getStartingPriceForTour } from "@/lib/pricing";
+import { toTourIndex } from "@/lib/tourIndex";
 import { TOWN_PHOTOS } from "@/lib/townPhotos";
 
 type Params = Promise<{ lang: string }>;
@@ -59,16 +57,6 @@ export default async function DestinationsPage({ params }: { params: Params }) {
       image: photo(TOWN_PHOTOS[hub.slug]),
     };
   });
-  const onMap: TownOnMap[] = towns.map((town) => ({
-    slug: town.slug,
-    name: town.name,
-    description: town.shortDescription,
-    coordinates: town.coordinates,
-    isPrimary: town.isPrimary,
-    tourCount: town.tourCount,
-    image: town.image,
-  }));
-
   return (
     <>
       <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.7fr_1fr]">
@@ -121,7 +109,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
         ))}
       </ul>
 
-      <TunisiaDiscoveryMap towns={onMap} />
+      <TunisiaMasterMap tours={toTourIndex(catalog.getAllTours())} />
 
       <section className="page-shell grid gap-x-12 gap-y-4 py-20 sm:py-28 lg:grid-cols-2">
         <h2 className="type-display-section">

@@ -1,18 +1,22 @@
 import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
 import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
-import type {
-  CurrencyCode,
-  DepartureHubSlug,
-  OptionalExtra,
-  PaymentMode,
-  PricingBasis,
-  PromoCodeValidationResult,
-  PromoDiscountSummary,
-  SelectedExtraSelection,
-  Tour,
-  TourPriceRule,
+import {
+  CHILD_DISCOUNT_FACTOR,
+  DEFAULT_CHILD_MAX_AGE,
+  type CurrencyCode,
+  type DepartureHubSlug,
+  type OptionalExtra,
+  type PaymentMode,
+  type PricingBasis,
+  type PromoCodeValidationResult,
+  type PromoDiscountSummary,
+  type SelectedExtraSelection,
+  type Tour,
+  type TourPriceRule,
 } from "@/types/domain";
+
+export { CHILD_DISCOUNT_FACTOR, DEFAULT_CHILD_MAX_AGE };
 
 export interface PromoCodeRule {
   code: "DAYMORE10" | "HOTEL5";
@@ -74,7 +78,11 @@ export interface CalculateBookingPriceResult {
   children: number;
   chargeableChildren: number;
   freeChildren: number;
+  adultRateChildren: number;
   infants: number;
+  hasChildRate: boolean;
+  childMaxAge: number;
+  childDiscountPercentage: number;
   totalParticipants: number;
   minParticipants: number;
   maxParticipants: number;
@@ -140,6 +148,32 @@ function roundCurrency(value: number): number {
   return fromCents(toCents(value));
 }
 
+/**
+ * Enforces the platform-wide rule that children up to age 12 (inclusive) qualify
+ * for the 50% child tariff across all per-person excursions.
+ */
+export function getEffectiveChildMaxAge(
+  priceRule?: Pick<TourPriceRule, "childMaxAge">,
+): number {
+  return Math.max(
+    priceRule?.childMaxAge ?? DEFAULT_CHILD_MAX_AGE,
+    DEFAULT_CHILD_MAX_AGE,
+  );
+}
+
+/**
+ * Computes the 50%-off per-child unit price from an adult per-person price.
+ * Returns null for on-request / unpriced rules.
+ */
+export function getChildUnitPrice(
+  adultPrice: number | null | undefined,
+): number | null {
+  if (adultPrice === null || adultPrice === undefined || adultPrice <= 0) {
+    return null;
+  }
+  return roundCurrency(adultPrice * CHILD_DISCOUNT_FACTOR);
+}
+
 function formatCityName(
   citySlug?: DepartureHubSlug,
   locale: ActiveLocale = "en",
@@ -152,25 +186,43 @@ function resolveChargeableChildren(
   children: number,
   childAges: number[] | undefined,
   freeUnderAge: number | undefined,
-): { chargeableChildren: number; freeChildren: number } {
+  childMaxAge: number,
+): {
+  chargeableChildren: number;
+  freeChildren: number;
+  adultRateChildren: number;
+} {
   if (children <= 0) {
-    return { chargeableChildren: 0, freeChildren: 0 };
+    return { chargeableChildren: 0, freeChildren: 0, adultRateChildren: 0 };
   }
-  if (freeUnderAge === undefined || !childAges || childAges.length === 0) {
-    return { chargeableChildren: children, freeChildren: 0 };
+  if (!childAges || childAges.length === 0) {
+    return {
+      chargeableChildren: children,
+      freeChildren: 0,
+      adultRateChildren: 0,
+    };
   }
 
   let freeChildren = 0;
+  let adultRateChildren = 0;
   for (let i = 0; i < children; i += 1) {
     const age = childAges[i];
-    if (typeof age === "number" && age < freeUnderAge) {
-      freeChildren += 1;
+    if (typeof age === "number") {
+      if (freeUnderAge !== undefined && age < freeUnderAge) {
+        freeChildren += 1;
+      } else if (age > childMaxAge) {
+        adultRateChildren += 1;
+      }
     }
   }
 
   return {
-    chargeableChildren: Math.max(0, children - freeChildren),
+    chargeableChildren: Math.max(
+      0,
+      children - freeChildren - adultRateChildren,
+    ),
     freeChildren,
+    adultRateChildren,
   };
 }
 
@@ -390,12 +442,18 @@ export function calculateBookingPrice(
   const safeInfants = Math.max(0, Math.floor(infants));
   const totalParticipants = safeAdults + safeChildren + safeInfants;
 
-  const { chargeableChildren, freeChildren } = resolveChargeableChildren(
-    safeChildren,
-    childAges,
-    priceRule.freeUnderAge,
-  );
-  const billableParticipants = safeAdults + chargeableChildren;
+  const effectiveChildMaxAge = getEffectiveChildMaxAge(priceRule);
+  const childDiscountPercentage = Math.round((1 - CHILD_DISCOUNT_FACTOR) * 100);
+
+  const { chargeableChildren, freeChildren, adultRateChildren } =
+    resolveChargeableChildren(
+      safeChildren,
+      childAges,
+      priceRule.freeUnderAge,
+      effectiveChildMaxAge,
+    );
+  const billableParticipants =
+    safeAdults + adultRateChildren + chargeableChildren;
 
   const capacityExceeded = totalParticipants > priceRule.maxParticipants;
   const belowMinimumParticipants =
@@ -446,7 +504,11 @@ export function calculateBookingPrice(
       children: safeChildren,
       chargeableChildren,
       freeChildren,
+      adultRateChildren,
       infants: safeInfants,
+      hasChildRate: false,
+      childMaxAge: effectiveChildMaxAge,
+      childDiscountPercentage,
       totalParticipants,
       minParticipants: priceRule.minParticipants,
       maxParticipants: priceRule.maxParticipants,
@@ -471,14 +533,13 @@ export function calculateBookingPrice(
     };
   }
 
-  // Total = adult subtotal + child subtotal + extras - discount.
-  // Without an approved child price, children are charged the adult price.
+  // Total = adult subtotal + child subtotal (50% off for children <= 12) + extras - discount.
+  // Children aged > 12 (if passed in childAges) are billed at the adult rate; infants under freeUnderAge are €0.
   const adultUnitPrice = priceRule.adultPrice!;
-  const childUnitPrice =
-    priceRule.childPrice !== null && priceRule.childPrice > 0
-      ? priceRule.childPrice
-      : adultUnitPrice;
-  const adultSubtotal = fromCents(safeAdults * toCents(adultUnitPrice));
+  const childUnitPrice = roundCurrency(adultUnitPrice * CHILD_DISCOUNT_FACTOR);
+  const adultSubtotal = fromCents(
+    (safeAdults + adultRateChildren) * toCents(adultUnitPrice),
+  );
   const childSubtotal = fromCents(chargeableChildren * toCents(childUnitPrice));
   const baseTotal = roundCurrency(adultSubtotal + childSubtotal);
 
@@ -515,7 +576,11 @@ export function calculateBookingPrice(
     children: safeChildren,
     chargeableChildren,
     freeChildren,
+    adultRateChildren,
     infants: safeInfants,
+    hasChildRate: true,
+    childMaxAge: effectiveChildMaxAge,
+    childDiscountPercentage,
     totalParticipants,
     minParticipants: priceRule.minParticipants,
     maxParticipants: priceRule.maxParticipants,

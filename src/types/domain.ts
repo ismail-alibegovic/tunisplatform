@@ -60,13 +60,23 @@ export const CheckpointTypeSchema = z.enum([
 ]);
 export type CheckpointType = z.infer<typeof CheckpointTypeSchema>;
 
-export const SEASONS = ["summer", "autumn", "winter", "spring"] as const;
+export const SEASONS = [
+  "spring",
+  "summer",
+  "peak-summer",
+  "autumn",
+  "winter",
+] as const;
 export const SeasonSchema = z.enum(SEASONS);
 export type Season = z.infer<typeof SeasonSchema>;
 
 export const SEASON_FILTERS = ["all", ...SEASONS] as const;
 export const SeasonFilterSchema = z.enum(SEASON_FILTERS);
 export type SeasonFilter = z.infer<typeof SeasonFilterSchema>;
+
+export const MAX_TOUR_DURATION_DAYS = 14 as const;
+export const DEFAULT_CHILD_MAX_AGE = 12 as const;
+export const CHILD_DISCOUNT_FACTOR = 0.5 as const;
 
 export const WeatherDependencyLevelSchema = z.enum(["low", "moderate", "high"]);
 export type WeatherDependencyLevel = z.infer<
@@ -158,7 +168,7 @@ export const TourScheduleSchema = z.object({
   pickupWindowStart: z.string().optional(),
   pickupWindowEnd: z.string().optional(),
   durationHours: z.number().positive(),
-  durationDays: z.number().int().min(1).max(2).default(1),
+  durationDays: z.number().int().min(1).max(MAX_TOUR_DURATION_DAYS).default(1),
   overnightIncluded: z.boolean().default(false),
   scheduleNote: z.string().optional(),
 });
@@ -190,7 +200,7 @@ export const TourPriceRuleSchema = z.object({
   adultPrice: z.number().nonnegative().nullable().default(null),
   childPrice: z.number().nonnegative().nullable().default(null),
   freeUnderAge: z.number().int().min(0).max(12).optional(),
-  childMaxAge: z.number().int().min(1).max(17).default(11),
+  childMaxAge: z.number().int().min(1).max(17).default(DEFAULT_CHILD_MAX_AGE),
   minParticipants: z.number().int().min(1).default(1),
   maxParticipants: z.number().int().min(1).default(50),
   depositPercentage: z.number().min(0).max(100).default(30),
@@ -228,7 +238,7 @@ export type TourDepartureOption = z.infer<typeof TourDepartureOptionSchema>;
 export const TourCheckpointSchema = z.object({
   id: z.string().min(1),
   order: z.number().int().min(1),
-  day: z.number().int().min(1).max(2),
+  day: z.number().int().min(1).max(MAX_TOUR_DURATION_DAYS),
   type: CheckpointTypeSchema,
   title: z.string().min(1),
   locationName: z.string().min(1),
@@ -268,7 +278,7 @@ export const TourSchema = z.object({
   departureCitySlugs: z.array(DepartureHubSlugSchema).min(1),
   departureOptions: z.array(TourDepartureOptionSchema).min(1),
   durationLabel: z.string().min(1),
-  durationDays: z.number().int().min(1).max(2),
+  durationDays: z.number().int().min(1).max(MAX_TOUR_DURATION_DAYS),
   durationHours: z.number().positive(),
   tourTypes: z.array(TourTypeSchema).min(1),
   summary: z.string().min(1),
@@ -287,7 +297,7 @@ export const TourSchema = z.object({
   availableSeasons: z
     .array(SeasonSchema)
     .min(1)
-    .default(["summer", "autumn", "winter", "spring"]),
+    .default(["spring", "summer", "peak-summer", "autumn", "winter"]),
   operatingMonths: z.array(z.number().int().min(1).max(12)).min(1).optional(),
   recommendedSeasons: z
     .array(SeasonSchema)
@@ -399,7 +409,7 @@ export type RoadRoute = z.infer<typeof RoadRouteSchema>;
 
 export const CollectionItemSchema = z.object({
   tourSlug: z.string().min(1),
-  recommendedDay: z.number().int().min(1).max(7).optional(),
+  recommendedDay: z.number().int().min(1).max(MAX_TOUR_DURATION_DAYS).optional(),
   editorialNote: z.string().optional(),
 });
 export type CollectionItem = z.infer<typeof CollectionItemSchema>;

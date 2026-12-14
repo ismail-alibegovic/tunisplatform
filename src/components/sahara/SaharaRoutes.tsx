@@ -11,7 +11,11 @@ import { formatClock } from "@/lib/dayline";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { getPlacesCopy } from "@/lib/i18n/places";
-import { getCityItinerary, getMatchingRoad } from "@/lib/itinerary";
+import {
+  getCityItinerary,
+  getItineraryDays,
+  getMatchingRoad,
+} from "@/lib/itinerary";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type {
@@ -70,7 +74,7 @@ export function SaharaRoutes({
               setStopId(null);
             }}
             className={cn(
-              "cursor-pointer border-b border-sand py-4 pr-6 text-left text-lg leading-snug tracking-[-0.02em] lg:border-b-0",
+              "cursor-pointer border-b border-sand py-4 pr-6 text-left text-lg leading-snug tracking-[-0.02em]",
               item.slug === tour.slug
                 ? "font-extrabold underline decoration-terracotta decoration-[3px] underline-offset-[6px]"
                 : "font-semibold text-slate hover:text-ink",
@@ -104,7 +108,7 @@ export function SaharaRoutes({
               })}
             </p>
           )}
-          {[1, 2].map((day) => (
+          {getItineraryDays(tour.durationDays).map((day) => (
             <div key={day} className="mb-6">
               <h3 className="border-b-2 border-ink pb-2 text-xl">
                 {copy.day} {day}

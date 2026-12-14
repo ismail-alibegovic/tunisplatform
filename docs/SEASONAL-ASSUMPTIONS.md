@@ -11,6 +11,7 @@ Tunaya uses standard Northern Hemisphere meteorological seasons in `src/lib/avai
 | Season (`Season`) | Months | Calendar Span | Guest-Facing Label |
 |---|---|---|---|
 | `summer` | June, July, August (`[6, 7, 8]`) | Jun 1 – Aug 31 | Summer (Jun–Aug) |
+| `peak-summer` | July, August (`[7, 8]`), also part of `summer` | Jul 1 – Aug 31 | Peak Summer (Jul–Aug) |
 | `autumn` | September, October, November (`[9, 10, 11]`) | Sep 1 – Nov 30 | Autumn (Sep–Nov) |
 | `winter` | December, January, February (`[12, 1, 2]`) | Dec 1 – Feb 28/29 | Winter (Dec–Feb) |
 | `spring` | March, April, May (`[3, 4, 5]`) | Mar 1 – May 31 | Spring (Mar–May) |
@@ -34,6 +35,21 @@ Every excursion in `data/excursions.json` separates three distinct concepts so g
 
 ---
 
+### How the two are combined
+
+`getSeasonSuitability` gives each trip one of four results for a season or a date:
+
+| Result | Meaning | Effect |
+|---|---|---|
+| `ideal` | Recommended for that time of year | Listed first |
+| `available` | Runs comfortably | Listed after the ideal trips |
+| `heat-caution` | Runs, but July and August are very hot: the Sahara, trips of two days or more, and long or active days inland | Listed last, with a heat note on the card and in the booking panel |
+| `out-of-season` | Does not run | Not offered |
+
+The season planner on the homepage opens on the current season and shows four `ideal` trips from the chosen town, one of each kind first. It never puts a `heat-caution` trip forward. The temperatures it shows are typical daytime ranges written for this preview, not a forecast.
+
+---
+
 ## 3. Demo Seasonal Operating Windows by Category
 
 ### A. Warm-Season Marine & Boat Excursions (Closed in Winter — Demo Assumption)
@@ -53,6 +69,10 @@ The following 6 coastal/marine excursions are modelled as **not operating in win
 ### B. 2-Day Sahara & Desert Excursions (<= 2 Days / 1 Night)
 * `two-day-sahara-express`, `two-day-ksar-ghilane-matmata`, and `two-day-star-wars-desert-oases` are modelled as **year-round (`[1..12]`)** with editorial recommendation **`autumn`, `winter`, `spring`** (highlighting early departures in summer and warm layers for cool winter desert nights).
 * `two-day-private-desert-camp-starlight` (on-request private camp) is modelled as **March–November (`[3..11]`)** excluding mid-August peak heat (`2026-08-10` through `2026-08-15`), with `recommendedSeasons: ["spring", "autumn"]`.
+
+### B2. Circuits of 3 to 7 Days (added December 2026)
+* Five circuits run **year-round** and are recommended outside the hottest months. `three-day-sahara-camel-bivouac-trek` runs **October–April** only, because walking in the dunes is not safe in summer heat.
+* `mediterranean-watersports-jetski-parasail-bay` runs **May–October**, like the boats in section A.
 
 ### C. Cultural, Heritage, Countryside & Land Outdoor Excursions
 * All 8 cultural/historical tours, 5 land adventure tours, and `friguia-animal-park-family-safari` are modelled as **year-round (`[1..12]`)**.
@@ -86,6 +106,6 @@ When a guest selects both a season filter (e.g. `Winter`) and an explicit travel
 
 ## 5. Schedule, Pricing & Contact Honesty Assumptions
 
-* **Door-to-Door Schedule Consistency:** Every departure option across all 27 excursions now has `schedule.durationHours` strictly equal to the elapsed time from `departureTime` to `returnTime` (including Day 1 -> Day 2 continuity for 2-day Sahara itineraries), and the primary departure city matches `tour.durationHours`, `tour.durationLabel`, and first/last itinerary checkpoints.
+* **Door-to-Door Schedule Consistency:** Every departure option across all 46 trips has `schedule.durationHours` strictly equal to the elapsed time from `departureTime` to `returnTime` (including Day 1 -> Day 2 continuity and on to the last day for multi-day itineraries), and the primary departure city matches `tour.durationHours`, `tour.durationLabel`, and first/last itinerary checkpoints.
 * **No Unverified Claims:** All `"source-verified"` badges, fixed competitor cancellation guarantees, and unverified insurance claims have been removed from catalog data; cancellation and weather-reschedule terms explicitly note operator confirmation prior to booking.
 * **No Fabricated Contact Channels:** `src/config/brand.ts` defaults `supportPhone`, `supportEmail`, and `whatsappNumber` to `null` (`hasConfiguredContact: false`) unless real environment variables (`NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_WHATSAPP`) are provided.

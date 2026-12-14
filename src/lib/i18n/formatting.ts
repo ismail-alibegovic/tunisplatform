@@ -215,10 +215,17 @@ export function formatDurationLocalized(
 }
 
 export function formatDurationBadge(
-  tour: Pick<Tour, "durationHours" | "durationDays">,
+  tour: Pick<Tour, "durationHours" | "durationDays"> &
+    Partial<Pick<Tour, "category">>,
   locale: ActiveLocale = "en",
 ): string {
-  if (tour.durationDays >= 2) {
+  if (tour.durationDays >= 3) {
+    return formatDaysCount(tour.durationDays, locale);
+  }
+  if (tour.durationDays === 2) {
+    if (tour.category && tour.category !== "sahara-desert") {
+      return formatDaysCount(2, locale);
+    }
     return locale === "pl" ? "Dwudniowa Sahara" : "Two-Day Sahara";
   }
   if (tour.durationHours <= 3) {
@@ -228,6 +235,29 @@ export function formatDurationBadge(
     return locale === "pl" ? "Pół dnia" : "Half Day";
   }
   return locale === "pl" ? "Cały dzień" : "Full Day";
+}
+
+/**
+ * Normalizes `(+1 day)` .. `(+13 days)` suffixes inside returnTime strings for Polish views.
+ */
+export function formatReturnDayOffset(
+  returnTime: string,
+  locale: ActiveLocale = "en",
+): string {
+  if (locale !== "pl") return returnTime;
+  return returnTime.replace(/\(\+(\d+)\s*days?\)/gi, (_, rawDays: string) => {
+    const n = Number(rawDays);
+    return `(+${formatDaysCount(n, "pl")})`;
+  });
+}
+
+export function formatChildDiscountLabel(
+  locale: ActiveLocale = "en",
+  maxAge = 12,
+): string {
+  return locale === "pl"
+    ? `Dzieci do ${maxAge} lat: −50%`
+    : `Children up to ${maxAge} yrs: 50% off`;
 }
 
 export function formatMinutesLocalized(

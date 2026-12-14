@@ -26,7 +26,8 @@ export interface VisualDayEntry {
     tour: Tour;
     departureTime?: string;
     returnTime?: string;
-    isDayTwoContinuation: boolean;
+    /** 1 on the day it leaves, then 2, 3… while the tour goes on. */
+    tourDay: number;
   }[];
   attractions: {
     item: BuilderAttractionItem;
@@ -87,7 +88,7 @@ export function VisualTripReview({
             const prevDay = idx > 0 ? days[idx - 1] : null;
             const nextDay = idx < days.length - 1 ? days[idx + 1] : null;
             const hasMovableItems =
-              day.excursions.some((e) => !e.isDayTwoContinuation) ||
+              day.excursions.some((e) => e.tourDay === 1) ||
               day.attractions.length > 0;
             const dayNumLabel = String(day.dayNumber).padStart(2, "0");
 
@@ -182,7 +183,7 @@ export function VisualTripReview({
                           tour,
                           departureTime,
                           returnTime,
-                          isDayTwoContinuation,
+                          tourDay,
                         }) => {
                           const cover = tour.images[0];
                           const hubName =
@@ -190,10 +191,10 @@ export function VisualTripReview({
                               ?.name ?? item.departureCitySlug;
                           return (
                             <article
-                              key={`${item.id}-${isDayTwoContinuation ? "d2" : "d1"}`}
+                              key={`${item.id}-d${tourDay}`}
                               className={cn(
                                 "grid gap-4 rounded-[1.25rem] border bg-ivory p-4 sm:grid-cols-[5.5rem_1fr] sm:items-center",
-                                isDayTwoContinuation
+                                tourDay > 1
                                   ? "border-petrol/25 bg-ivory/75"
                                   : "border-sand",
                               )}
@@ -224,9 +225,9 @@ export function VisualTripReview({
                                       {hubName} · {tour.durationLabel}
                                     </span>
                                   </div>
-                                  {isDayTwoContinuation && (
+                                  {tourDay > 1 && (
                                     <span className="text-xs font-semibold text-petrol">
-                                      {copy.review.dayTwoContinuation}
+                                      {copy.review.tourDay(tourDay, tour.durationDays)}
                                     </span>
                                   )}
                                 </div>
@@ -235,7 +236,7 @@ export function VisualTripReview({
                                   {tour.title}
                                 </h3>
 
-                                {!isDayTwoContinuation &&
+                                {tourDay === 1 &&
                                   departureTime &&
                                   returnTime && (
                                     <DayLine

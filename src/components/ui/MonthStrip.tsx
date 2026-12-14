@@ -6,6 +6,7 @@ import type { Season } from "@/types/domain";
 export const SEASON_MONTHS: Record<Season, number[]> = {
   spring: [3, 4, 5],
   summer: [6, 7, 8],
+  "peak-summer": [7, 8],
   autumn: [9, 10, 11],
   winter: [12, 1, 2],
 };

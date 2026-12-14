@@ -7,6 +7,7 @@ import { InteractiveRouteMap } from "@/components/tour-detail/InteractiveRouteMa
 import {
   ItineraryTimeline,
   type CheckpointThumbnail,
+  type ItineraryDay,
 } from "@/components/tour-detail/ItineraryTimeline";
 import { PhotoGallery } from "@/components/tour-detail/PhotoGallery";
 import { QuickFacts } from "@/components/tour-detail/QuickFacts";
@@ -20,6 +21,7 @@ import {
 } from "@/components/tour-detail/tourDetailFormat";
 import { TourCard } from "@/components/tours/TourCard";
 import { Accordion } from "@/components/ui/Accordion";
+import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip, SEASON_MONTHS } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
@@ -37,7 +39,12 @@ import {
 } from "@/lib/dayline";
 import { formatMinutesLocalized } from "@/lib/i18n/formatting";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
-import { getCityItinerary, getMatchingRoad } from "@/lib/itinerary";
+import {
+  getCityItinerary,
+  getItineraryDays,
+  getMatchingRoad,
+  isSeaTrip,
+} from "@/lib/itinerary";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type {
@@ -187,7 +194,10 @@ export function TourDetailClient({
     "map" | "timeline" | null
   >(null);
   const [focusRequestTick, setFocusRequestTick] = useState(0);
-  const [activeDay, setActiveDay] = useState<1 | 2 | "all">(1);
+  const [activeDay, setActiveDay] = useState<ItineraryDay>(1);
+  // Long trips list one day at a time, but the map opens on the whole route.
+  const [dayChosen, setDayChosen] = useState(tour.durationDays <= 2);
+  const [allSights, setAllSights] = useState(false);
   const [expandedCheckpointIds, setExpandedCheckpointIds] = useState<string[]>(
     () =>
       sortedCheckpoints[1]?.id
@@ -205,7 +215,7 @@ export function TourDetailClient({
     setSelectionSource("map");
     const matched = sortedCheckpoints.find((cp) => cp.id === checkpointId);
     if (matched && tour.durationDays >= 2 && activeDay !== "all") {
-      setActiveDay(matched.day === 2 ? 2 : 1);
+      setActiveDay(matched.day);
     }
     setExpandedCheckpointIds((prev) =>
       prev.includes(checkpointId) ? prev : [...prev, checkpointId],
@@ -244,7 +254,7 @@ export function TourDetailClient({
     preferredDepartureCity;
   const durationText = formatActiveDuration(tour, activeOption, locale);
   const { schedule } = activeOption;
-  const twoDays = schedule.durationDays > 1;
+  const multiDay = schedule.durationDays > 1;
 
   const { operatingMonths, availableSeasons } = getEffectiveSeasonsAndMonths(tour, activeOption);
   const weatherMeta = getWeatherDependencyMeta(
@@ -263,12 +273,14 @@ export function TourDetailClient({
 
   const sights = sortedCheckpoints.flatMap((cp) => {
     if (cp.type !== "attraction" && cp.type !== "overnight") return [];
+    if (tour.durationDays > 2 && cp.type === "overnight") return [];
     const place = attractions.find(({ id }) => id === cp.attractionId);
     const image =
       checkpointImagesById[cp.imageId ?? ""] ??
       checkpointImagesById[place?.coverImageId ?? ""];
     return image ? [{ cp, place, image }] : [];
   });
+  const foldSights = sights.length > 6 && !allSights;
 
   const rule = activeVariant.priceRule;
   const ageNotes = [
@@ -289,7 +301,8 @@ export function TourDetailClient({
     routeRef.current?.scrollIntoView({ block: "start" });
   };
 
-  const dayBars = twoDays ? [1, 2] : [1];
+  const dayBars = getItineraryDays(schedule.durationDays);
+  const atSea = isSeaTrip(tour);
   const barFrom = parseClock(schedule.departureTime) ?? DAY_START_MINUTES;
   const barTo = parseClock(schedule.returnTime) ?? DAY_END_MINUTES;
 
@@ -341,6 +354,30 @@ export function TourDetailClient({
 
         <PhotoGallery images={tour.images} tourTitle={tour.title} />
 
+        <nav
+          aria-label={copy.jump.label}
+          data-testid="tour-jump-nav"
+          className="-mx-5 mt-6 flex gap-x-7 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
+        >
+          {(
+            [
+              ["the-plan", copy.jump.day],
+              ["included", copy.jump.included],
+              ["route", copy.jump.route],
+              ["when", copy.jump.season],
+              ["questions", copy.jump.questions],
+            ] as const
+          ).map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="inline-flex min-h-11 shrink-0 items-center font-bold underline decoration-sand decoration-2 underline-offset-[6px] hover:decoration-terracotta"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
         {tour.confirmationStatus === "sample-unconfirmed" && (
           <p
             data-testid="sample-unconfirmed-notice"
@@ -353,9 +390,10 @@ export function TourDetailClient({
 
       {/* The day */}
       <section
+        id="the-plan"
         data-testid="day-at-a-glance"
         aria-labelledby="day-title"
-        className="mt-10 bg-aqua py-10 md:mt-16 md:py-16"
+        className="mt-6 scroll-mt-20 bg-aqua py-10 md:mt-8 md:py-16"
       >
         <div className="page-shell">
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
@@ -401,7 +439,8 @@ export function TourDetailClient({
           <div
             className={cn(
               "mt-9 grid gap-x-3 gap-y-8 md:mt-12",
-              twoDays && "md:grid-cols-2",
+              multiDay && "md:grid-cols-2",
+              dayBars.length > 2 && "xl:grid-cols-3",
             )}
           >
             {dayBars.map((day) => {
@@ -410,11 +449,11 @@ export function TourDetailClient({
                 day === dayBars.length ? barTo : DAY_END_MINUTES,
               );
               const stops = sortedCheckpoints.filter(
-                (cp) => !twoDays || cp.day === day,
+                (cp) => !multiDay || cp.day === day,
               );
               return (
                 <div key={day} className="min-w-0">
-                  {twoDays && (
+                  {multiDay && (
                     <p className="mb-3 font-bold">
                       {copy.day} {day}
                     </p>
@@ -475,7 +514,11 @@ export function TourDetailClient({
           <section>
             <h2 className="type-display-section">
               <SplitTitle
-                parts={twoDays ? copy.aboutTitleTwoDays : copy.aboutTitle}
+                parts={multiDay
+                    ? dayBars.length > 2
+                      ? copy.aboutTitleMultiDay
+                      : copy.aboutTitleTwoDays
+                    : copy.aboutTitle}
               />
             </h2>
             <p className="mt-6 max-w-[38rem] text-lg leading-relaxed">
@@ -503,7 +546,7 @@ export function TourDetailClient({
                 <SplitTitle parts={copy.seeTitle} />
               </h2>
               <ul className="mt-8 space-y-9">
-                {sights.map(({ cp, place, image }, index) => (
+                {(foldSights ? sights.slice(0, 4) : sights).map(({ cp, place, image }, index) => (
                   <li
                     key={cp.id}
                     className={cn(
@@ -555,10 +598,20 @@ export function TourDetailClient({
                   </li>
                 ))}
               </ul>
+              {foldSights && (
+                <button
+                  type="button"
+                  data-testid="show-all-sights"
+                  onClick={() => setAllSights(true)}
+                  className={cn(buttonVariants({ variant: "outline" }), "mt-9")}
+                >
+                  {fill(copy.allSights, { count: sights.length })}
+                </button>
+              )}
             </section>
           )}
 
-          <section>
+          <section id="included" className="scroll-mt-24">
             <h2 className="type-display-section">
               <SplitTitle parts={copy.priceTitle} />
             </h2>
@@ -655,7 +708,7 @@ export function TourDetailClient({
       </div>
 
       {/* Stops and map */}
-      <section ref={routeRef} className="mt-16 scroll-mt-20 md:mt-28">
+      <section id="route" ref={routeRef} className="mt-16 scroll-mt-20 md:mt-28">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle
@@ -677,6 +730,8 @@ export function TourDetailClient({
                 departureCity={activeCityObj}
                 checkpoints={sortedCheckpoints}
                 road={road}
+                atSea={atSea}
+                activeDay={dayChosen ? activeDay : "all"}
                 activeCheckpointId={activeCheckpointId}
                 focusRequestTick={focusRequestTick}
                 onSelectCheckpoint={handleSelectFromMap}
@@ -685,11 +740,15 @@ export function TourDetailClient({
             </div>
             <ItineraryTimeline
               checkpoints={sortedCheckpoints}
+              road={road}
               durationDays={tour.durationDays}
               activeCheckpointId={activeCheckpointId}
               selectionSource={selectionSource}
               activeDay={activeDay}
-              onChangeActiveDay={setActiveDay}
+              onChangeActiveDay={(day) => {
+                setActiveDay(day);
+                setDayChosen(true);
+              }}
               expandedIds={expandedCheckpointIds}
               onToggleExpanded={handleToggleCheckpointExpanded}
               onSelectCheckpoint={handleSelectFromTimeline}
@@ -702,7 +761,11 @@ export function TourDetailClient({
 
       {/* Season and pickup */}
       <div className="page-shell mt-16 grid gap-x-16 gap-y-14 md:mt-28 lg:grid-cols-2">
-        <section data-testid="seasonal-weather-section">
+        <section
+          id="when"
+          data-testid="seasonal-weather-section"
+          className="scroll-mt-24"
+        >
           <h2 className="type-display-section">
             <SplitTitle parts={copy.whenTitle} />
           </h2>
@@ -809,7 +872,11 @@ export function TourDetailClient({
         </section>
 
         {faqs.length > 0 && (
-          <section aria-label={td.faqTitle}>
+          <section
+            id="questions"
+            aria-label={td.faqTitle}
+            className="scroll-mt-24"
+          >
             <h2 className="type-display-section">
               <SplitTitle parts={copy.faqTitle} />
             </h2>

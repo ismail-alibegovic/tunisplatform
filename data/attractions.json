@@ -106,7 +106,7 @@
       10.101
     ],
     "visitMinutes": 45,
-    "coverImageId": "kairouan-medina",
+    "coverImageId": "kairouan-carpets",
     "imageIds": [
       "kairouan-carpets"
     ],
@@ -1239,6 +1239,306 @@
     },
     "sourceUrls": [
       "https://en.wikipedia.org/wiki/Tozeur"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "mides",
+    "countrySlug": "tunisia",
+    "region": "sahara",
+    "category": "nature",
+    "coordinates": [
+      34.4078,
+      7.9192
+    ],
+    "visitMinutes": 30,
+    "coverImageId": "mides-oasis",
+    "imageIds": [],
+    "requirements": [
+      "uneven-ground",
+      "sun"
+    ],
+    "accessibility": "limited",
+    "en": {
+      "name": "Mides",
+      "description": "A mountain oasis beside a deep, winding gorge near the Algerian border."
+    },
+    "pl": {
+      "name": "Mides",
+      "description": "Górska oaza nad głębokim, krętym wąwozem przy granicy z Algierią."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Midès"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "toujane",
+    "countrySlug": "tunisia",
+    "region": "sahara",
+    "category": "village",
+    "coordinates": [
+      33.4686,
+      10.1331
+    ],
+    "visitMinutes": 60,
+    "coverImageId": "toujane-village",
+    "imageIds": [],
+    "requirements": [
+      "uneven-ground"
+    ],
+    "accessibility": "limited",
+    "en": {
+      "name": "Toujane",
+      "description": "A stone Berber village on the mountain road between Matmata and Medenine."
+    },
+    "pl": {
+      "name": "Toujane",
+      "description": "Kamienna berberyjska wioska przy górskiej drodze między Matmatą a Medenine."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Toujane"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "chenini",
+    "countrySlug": "tunisia",
+    "region": "sahara",
+    "category": "village",
+    "coordinates": [
+      32.9122,
+      10.2625
+    ],
+    "visitMinutes": 90,
+    "coverImageId": "chenini-village",
+    "imageIds": [],
+    "requirements": [
+      "steps",
+      "uneven-ground",
+      "sun"
+    ],
+    "accessibility": "limited",
+    "en": {
+      "name": "Chenini",
+      "description": "A Berber village built into the hillside, with a white mosque above the houses."
+    },
+    "pl": {
+      "name": "Chenini",
+      "description": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Chenini"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "douiret",
+    "countrySlug": "tunisia",
+    "region": "sahara",
+    "category": "village",
+    "coordinates": [
+      32.8669,
+      10.2875
+    ],
+    "visitMinutes": 60,
+    "coverImageId": "douiret-village",
+    "imageIds": [],
+    "requirements": [
+      "steps",
+      "uneven-ground",
+      "sun"
+    ],
+    "accessibility": "limited",
+    "en": {
+      "name": "Douiret",
+      "description": "An old hilltop village with long terraces of cave homes."
+    },
+    "pl": {
+      "name": "Douiret",
+      "description": "Dawna wioska na wzgórzu z długimi tarasami domów skalnych."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Douiret"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "ksar-hadada",
+    "countrySlug": "tunisia",
+    "region": "sahara",
+    "category": "fortress",
+    "coordinates": [
+      33.1003,
+      10.3139
+    ],
+    "visitMinutes": 30,
+    "coverImageId": "ksar-hadada",
+    "imageIds": [],
+    "requirements": [
+      "uneven-ground"
+    ],
+    "accessibility": "partial",
+    "en": {
+      "name": "Ksar Hadada",
+      "description": "A fortified granary that became a film location for Star Wars: Episode I."
+    },
+    "pl": {
+      "name": "Ksar Hadada",
+      "description": "Warowny spichlerz, który stał się planem filmowym „Gwiezdnych wojen: Części I”."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Ksar_Hadada"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "ksar-ouled-soltane",
+    "countrySlug": "tunisia",
+    "region": "sahara",
+    "category": "fortress",
+    "coordinates": [
+      32.7886,
+      10.5147
+    ],
+    "visitMinutes": 45,
+    "coverImageId": "tataouine-ksar-ouled-soltane",
+    "imageIds": [],
+    "requirements": [
+      "uneven-ground",
+      "sun"
+    ],
+    "accessibility": "partial",
+    "en": {
+      "name": "Ksar Ouled Soltane",
+      "description": "Vaulted grain stores up to four storeys high around two courtyards."
+    },
+    "pl": {
+      "name": "Ksar Ouled Soltane",
+      "description": "Sklepione spichlerze o wysokości do czterech kondygnacji wokół dwóch dziedzińców."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Ksar_Ouled_Soltane"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "tabarka",
+    "countrySlug": "tunisia",
+    "region": "north-west",
+    "category": "marina",
+    "coordinates": [
+      36.9544,
+      8.7581
+    ],
+    "visitMinutes": 90,
+    "coverImageId": "tabarka-harbour",
+    "imageIds": [
+      "tabarka-bay"
+    ],
+    "requirements": [],
+    "accessibility": "good",
+    "en": {
+      "name": "Tabarka",
+      "description": "A fishing and diving town on the coral coast, with a Genoese fort on its small island."
+    },
+    "pl": {
+      "name": "Tabarka",
+      "description": "Miasteczko rybaków i nurków na koralowym wybrzeżu, z genueńskim fortem na małej wyspie."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Tabarka"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "el-kef",
+    "countrySlug": "tunisia",
+    "region": "north-west",
+    "category": "fortress",
+    "coordinates": [
+      36.1742,
+      8.7047
+    ],
+    "visitMinutes": 90,
+    "coverImageId": "el-kef-kasbah",
+    "imageIds": [],
+    "requirements": [
+      "steps"
+    ],
+    "accessibility": "partial",
+    "en": {
+      "name": "El Kef",
+      "description": "A hill town under a large kasbah, with views across the plains towards Algeria."
+    },
+    "pl": {
+      "name": "El Kef",
+      "description": "Miasto na wzgórzu pod dużą kasbą, z widokiem na równiny w stronę Algierii."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/El_Kef"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "makthar",
+    "countrySlug": "tunisia",
+    "region": "north-west",
+    "category": "archaeology",
+    "coordinates": [
+      35.8544,
+      9.2056
+    ],
+    "visitMinutes": 60,
+    "coverImageId": "makthar-arch",
+    "imageIds": [],
+    "requirements": [
+      "ticketed",
+      "uneven-ground",
+      "sun"
+    ],
+    "accessibility": "partial",
+    "en": {
+      "name": "Makthar",
+      "description": "The Roman town of Mactaris, with Trajan's arch, baths and wide views."
+    },
+    "pl": {
+      "name": "Makthar",
+      "description": "Rzymskie miasto Mactaris z łukiem Trajana, termami i szerokimi widokami."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Makthar"
+    ],
+    "verificationStatus": "source-verified"
+  },
+  {
+    "id": "sbeitla",
+    "countrySlug": "tunisia",
+    "region": "kairouan",
+    "category": "archaeology",
+    "coordinates": [
+      35.2364,
+      9.1208
+    ],
+    "visitMinutes": 75,
+    "coverImageId": "sbeitla-capitol",
+    "imageIds": [],
+    "requirements": [
+      "ticketed",
+      "uneven-ground",
+      "sun"
+    ],
+    "accessibility": "partial",
+    "en": {
+      "name": "Sbeitla",
+      "description": "The Roman town of Sufetula, known for three temples standing side by side."
+    },
+    "pl": {
+      "name": "Sbeitla",
+      "description": "Rzymskie miasto Sufetula, znane z trzech świątyń stojących obok siebie."
+    },
+    "sourceUrls": [
+      "https://en.wikipedia.org/wiki/Sufetula"
     ],
     "verificationStatus": "source-verified"
   }

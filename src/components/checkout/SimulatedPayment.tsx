@@ -346,11 +346,6 @@ export function SimulatedPayment({
     ? messages.terminology.priceOnRequest
     : formatPriceEur(pricing.deposit.amountDueNow, locale);
   const experienceTierLabel = getExperienceTierLabel(variant.tourType, locale);
-  const childRateUnconfirmed =
-    pricing.chargeableChildren > 0 &&
-    !pricing.isOnRequest &&
-    (variant.priceRule.childPrice === null ||
-      variant.priceRule.childPrice === undefined);
   const guidingLanguageLabel = checkoutDraft.guidingLanguage
     ? formatGuideLanguages([checkoutDraft.guidingLanguage], locale)
     : null;
@@ -471,16 +466,6 @@ export function SimulatedPayment({
                   {formatPriceEur(pricing.extrasTotal, locale)}
                 </span>
               </div>
-            )}
-            {childRateUnconfirmed && (
-              <p
-                data-testid={
-                  withTestIds ? "payment-child-rate-note" : undefined
-                }
-                className="rounded-lg border border-sand bg-ivory px-2.5 py-1.5 text-[12px] leading-relaxed text-slate"
-              >
-                {copy.childRateToBeConfirmed}
-              </p>
             )}
           </div>
         )}

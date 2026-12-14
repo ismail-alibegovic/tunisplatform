@@ -7,57 +7,39 @@ import { Handpicked } from "@/components/home/Handpicked";
 import {
   HomeHero,
   type HeroDuration,
-  type HeroExample,
+  type HeroPhoto,
 } from "@/components/home/HomeHero";
+import { MultiDayTrips } from "@/components/home/MultiDayTrips";
+import { SeasonPlanner } from "@/components/home/SeasonPlanner";
 import { ShortDayChart } from "@/components/home/ShortDayChart";
-import { SummerArches } from "@/components/home/SummerArches";
-import {
-  TunisiaDiscoveryMap,
-  type TownOnMap,
-} from "@/components/home/TunisiaDiscoveryMap";
+import { TunisiaMasterMap } from "@/components/maps/TunisiaMasterMap";
 import { buttonVariants } from "@/components/ui/Button";
 import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
-import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { getGuides, getMediaManifest } from "@/lib/data";
 import { formatClock, getDaySpan } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
-import { formatPriceEur, formatToursCount } from "@/lib/i18n/formatting";
+import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getSiteCopy } from "@/lib/i18n/site";
 import {
   getLocalizedCatalogService,
   getLocalizedCollections,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
-import { SUMMER_PHOTOS } from "@/lib/summer";
-import { TOWN_PHOTOS } from "@/lib/townPhotos";
+import { toTourIndex } from "@/lib/tourIndex";
 import { toTourView, type TourView } from "@/lib/tourView";
 import { cn } from "@/lib/utils";
 import type { ExperienceCategorySlug, Tour } from "@/types/domain";
 
-const HERO_EXAMPLES: Record<
-  HeroDuration,
-  { slug: string; photoId: string; position?: string }
-> = {
-  short: {
-    slug: "coastal-horseback-riding",
-    photoId: "activity-horseback-riding",
-  },
-  "half-day": {
-    slug: "monastir-ribat-medina-half-day",
-    photoId: "monastir-ribat-walls",
-    position: "50% 78%",
-  },
-  "full-day": {
-    slug: "tunis-medina-carthage-sidi-bou-said",
-    photoId: "sidi-bou-said-rooftops",
-  },
-  "two-day": {
-    slug: "two-day-sahara-express",
-    photoId: "hero-sahara-dunes",
-  },
+const HERO_PHOTOS: Record<HeroDuration, { id: string; position?: string }> = {
+  all: { id: "monastir-ribat-walls", position: "50% 78%" },
+  short: { id: "activity-horseback-riding" },
+  "half-day": { id: "monastir-ribat-walls", position: "50% 78%" },
+  "full-day": { id: "sidi-bou-said-rooftops" },
+  "two-day": { id: "hero-sahara-dunes" },
+  "multi-day": { id: "chenini-village" },
 };
 
 const PICKS = [
@@ -96,7 +78,7 @@ const COLLECTION_TILES: { slug: string; className: string }[] = [
   { slug: "best-of-monastir", className: "lg:col-span-4" },
   { slug: "family-adventures", className: "lg:col-span-3" },
   { slug: "the-vip-collection", className: "lg:col-span-3" },
-  { slug: "through-the-centuries", className: "lg:col-span-4" },
+  { slug: "culinary-artisan-tunisia", className: "lg:col-span-4" },
 ];
 
 const PLAN_DAYS: (string | null)[] = [
@@ -161,38 +143,20 @@ export default async function HomePage({
   };
   const view = (slug: string): TourView => toTourView(bySlug(tours, slug));
 
-  const heroExamples = Object.fromEntries(
-    Object.entries(HERO_EXAMPLES).map(([key, value]) => [
+  const heroPhotos = Object.fromEntries(
+    Object.entries(HERO_PHOTOS).map(([key, { id, position }]) => [
       key,
-      {
-        view: view(value.slug),
-        photo: photo(value.photoId).src,
-        position: value.position,
-      } satisfies HeroExample,
+      { src: photo(id).src, position } satisfies HeroPhoto,
     ]),
-  ) as Record<HeroDuration, HeroExample>;
+  ) as Record<HeroDuration, HeroPhoto>;
+  const index = toTourIndex(tours);
+  const longTours = tours
+    .filter((t) => t.durationDays >= 3)
+    .sort((a, b) => a.durationDays - b.durationDays);
 
   const shortTours = tours
     .filter((t) => t.durationDays === 1 && t.durationHours <= 7)
     .map(toTourView);
-
-  const towns: TownOnMap[] = getLocalizedDepartureHubs(locale).map((hub) => ({
-    slug: hub.slug,
-    name: hub.name,
-    description: hub.shortDescription,
-    coordinates: hub.coordinates,
-    isPrimary: hub.isPrimary,
-    tourCount: tours.filter((t) => t.departureCitySlugs.includes(hub.slug))
-      .length,
-    image: photo(TOWN_PHOTOS[hub.slug]),
-  }));
-
-  const summer = collections.find((c) => c.slug === "summer-in-tunisia");
-  const summerTours = (summer?.items ?? []).map((item) => {
-    const tour = view(item.tourSlug);
-    const photoId = SUMMER_PHOTOS[item.tourSlug];
-    return photoId ? { ...tour, image: photo(photoId) } : tour;
-  });
 
   const sahara = bySlug(tours, SAHARA_EXAMPLE);
   const saharaOption =
@@ -205,9 +169,15 @@ export default async function HomePage({
 
   return (
     <>
-      <HomeHero examples={heroExamples} />
+      <HomeHero tours={index} photos={heroPhotos} />
+
+      <SeasonPlanner tours={index} />
 
       <ShortDayChart tours={shortTours} />
+
+      <TunisiaMasterMap tours={index} />
+
+      <MultiDayTrips tours={longTours} locale={locale} />
 
       <Handpicked tours={PICKS.map(view)} />
 
@@ -247,70 +217,6 @@ export default async function HomePage({
             );
           })}
         </ul>
-      </section>
-
-      <TunisiaDiscoveryMap towns={towns} />
-
-      {/* Six towns as tall doors that open on hover or focus */}
-      <section className="page-shell py-20 sm:py-32">
-        <h2 className="type-display-section">
-          <SplitTitle parts={copy.towns.title} />
-        </h2>
-        <ul className="mt-10 grid grid-cols-2 gap-3 lg:flex lg:h-[34rem] lg:gap-4">
-          {towns.map((town) => (
-            <li
-              key={town.slug}
-              className="relative aspect-[3/4] transition-[flex-grow] duration-500 ease-out lg:aspect-auto lg:min-w-0 lg:flex-1 lg:first:flex-[2.2] lg:hover:flex-[2.6] lg:has-focus-visible:flex-[2.6]"
-            >
-              <LocaleLink
-                href={`/destinations/${town.slug}`}
-                className="group absolute inset-0 overflow-hidden rounded-2xl bg-petrol text-ivory lg:rounded-[1.75rem]"
-              >
-                <Image
-                  src={town.image.src}
-                  alt=""
-                  fill
-                  sizes="(max-width: 1023px) 50vw, 33vw"
-                  className="object-cover"
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-petrol-deep/90 via-petrol-deep/15 to-petrol-deep/10" />
-                <span className="absolute inset-x-4 bottom-4 lg:inset-x-5 lg:bottom-5">
-                  <span className="block text-[clamp(1.2rem,1.55vw,1.6rem)] font-extrabold leading-none tracking-[-0.045em]">
-                    {town.name}
-                  </span>
-                  <span className="mt-1.5 block text-sm font-medium">
-                    {formatToursCount(town.tourCount, locale)}
-                  </span>
-                </span>
-              </LocaleLink>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Summer */}
-      <section className="overflow-hidden bg-sand/55 py-20 sm:py-28">
-        <div className="page-shell">
-          <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-            <h2 className="text-[clamp(3rem,8.6vw,8.5rem)] leading-[0.92] tracking-[-0.06em]">
-              <SplitTitle parts={copy.summer.title} />
-            </h2>
-            <div>
-              <p className="max-w-md text-lg leading-relaxed">
-                {copy.summer.body}
-              </p>
-              <LocaleLink
-                href="/summer"
-                className={buttonVariants({ size: "lg", className: "mt-5" })}
-              >
-                {copy.summer.cta} <ArrowRight className="h-5 w-5" />
-              </LocaleLink>
-            </div>
-          </div>
-          <div className="mt-12 sm:mt-16">
-            <SummerArches tours={summerTours} />
-          </div>
-        </div>
       </section>
 
       {/* Sahara: two days on two lines */}

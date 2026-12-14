@@ -21,6 +21,11 @@ export function describeDay(
 ): string {
   const span = getDaySpan(departure, back);
   if (!span) return `${departure} – ${back}`;
+  if (days > 2) {
+    return locale === "pl"
+      ? `Wyjazd ${span.out}, powrót ${days}. dnia o ${span.back}`
+      : `Out at ${span.out}, back on day ${days} at ${span.back}`;
+  }
   if (days > 1) {
     return locale === "pl"
       ? `Wyjazd ${span.out}, powrót następnego dnia o ${span.back}`
@@ -31,7 +36,7 @@ export function describeDay(
     : `Out at ${span.out}, back by ${span.back}`;
 }
 
-/** One hotel day from 6:00 to 22:00, with the part spent on the excursion. */
+/** Each hotel day from 6:00 to 22:00, with the part spent on the excursion. */
 export function DayLine({
   departure,
   back,
@@ -41,45 +46,29 @@ export function DayLine({
   tone = "light",
   className,
 }: DayLineProps) {
-  const span = getDaySpan(departure, back);
+  const span = getDaySpan(departure, back, days);
   if (!span) return null;
   const dark = tone === "dark";
-  const twoDays = days > 1;
+  const trackClass = cn(
+    "relative h-[5px] rounded-full",
+    dark ? "bg-ivory/25" : "bg-ink/12",
+  );
 
   return (
     <div className={cn("w-full", className)}>
-      <div
-        aria-hidden="true"
-        className={cn(twoDays && "grid grid-cols-2 gap-1")}
-      >
-        <div
-          className={cn(
-            "relative h-[5px] rounded-full",
-            dark ? "bg-ivory/25" : "bg-ink/12",
-          )}
-        >
-          <span
-            className="absolute inset-y-0 rounded-full bg-terracotta"
-            style={
-              twoDays
-                ? { left: `${span.left}%`, right: 0 }
-                : { left: `${span.left}%`, width: `${span.width}%` }
-            }
-          />
-        </div>
-        {twoDays && (
-          <div
-            className={cn(
-              "relative h-[5px] rounded-full",
-              dark ? "bg-ivory/25" : "bg-ink/12",
-            )}
-          >
-            <span
-              className="absolute inset-y-0 left-0 rounded-full bg-terracotta"
-              style={{ width: `${span.left + span.width}%` }}
-            />
-          </div>
-        )}
+      <div aria-hidden="true" className="flex gap-1">
+        {Array.from({ length: days }, (_, i) => {
+          const left = i === 0 ? span.left : 0;
+          const right = i === days - 1 ? 100 - span.left - span.width : 0;
+          return (
+            <div key={i} className={cn(trackClass, "flex-1")}>
+              <span
+                className="absolute inset-y-0 rounded-full bg-terracotta"
+                style={{ left: `${left}%`, right: `${right}%` }}
+              />
+            </div>
+          );
+        })}
       </div>
       <p
         className={cn(

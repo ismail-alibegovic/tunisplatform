@@ -8,9 +8,86 @@ import type {
 } from "@/types/domain";
 
 const toClock = (minutes: number): string => {
-  const rounded = Math.round(minutes / 5) * 5;
-  return `${String(Math.floor(rounded / 60)).padStart(2, "0")}:${String(rounded % 60).padStart(2, "0")}`;
+  const normalized = ((Math.round(minutes / 5) * 5) % 1440 + 1440) % 1440;
+  return `${String(Math.floor(normalized / 60)).padStart(2, "0")}:${String(normalized % 60).padStart(2, "0")}`;
 };
+
+/** Ordered 1-based day indices [1..durationDays] for single-day and multi-day (2–14 day) itineraries. */
+export function getItineraryDays(durationDays: number): number[] {
+  const safeDays = Math.min(14, Math.max(1, Math.trunc(durationDays || 1)));
+  return Array.from({ length: safeDays }, (_, i) => i + 1);
+}
+
+/** Trips on the water: no road line exists. Keep in step with scripts/build-routes.mjs. */
+const SEA_TRIPS = new Set([
+  "kuriat-islands-sea-escape",
+  "sahel-pirate-boat-coastal-cruise",
+  "mediterranean-catamaran-sailing",
+  "private-mediterranean-yacht-charter",
+  "mahdia-traditional-fishing-cove-swim",
+  "family-pirate-ship-calm-water-snorkeling",
+]);
+
+export function isSeaTrip(tour: Pick<Tour, "slug">): boolean {
+  return SEA_TRIPS.has(tour.slug);
+}
+
+/** One colour per day, used on the timeline and on every route map. */
+export const DAY_COLOURS = [
+  "#E16B42",
+  "#0F7480",
+  "#8A5A9E",
+  "#5E6D4D",
+  "#8A6417",
+  "#A8431D",
+  "#3D5A9A",
+] as const;
+
+export function dayColour(day: number): string {
+  return DAY_COLOURS[(day - 1) % DAY_COLOURS.length];
+}
+
+/**
+ * Cuts a decoded road line at each stop, so a day or a leg can be drawn alone.
+ * Each part ends at the line point nearest to the next stop, searching forward
+ * only, because routes often return along the road they went out on.
+ */
+export function splitLineAtStops(
+  line: [number, number][],
+  stops: [number, number][],
+  legKm?: number[],
+): [number, number][][] {
+  if (stops.length < 2) return [line];
+  const dist = (a: [number, number], b: [number, number]) =>
+    Math.hypot(a[0] - b[0], (a[1] - b[1]) * 0.82);
+  const along = [0];
+  for (let i = 1; i < line.length; i += 1) {
+    along.push(along[i - 1] + dist(line[i - 1], line[i]));
+  }
+  const totalKm = legKm?.reduce((sum, km) => sum + km, 0) ?? 0;
+  const parts: [number, number][][] = [];
+  let from = 0;
+  let km = 0;
+  for (let leg = 0; leg < stops.length - 1; leg += 1) {
+    let to = line.length - 1;
+    if (leg < stops.length - 2) {
+      km += legKm?.[leg] ?? 0;
+      const target = totalKm ? (km / totalKm) * along[along.length - 1] : null;
+      let best = Infinity;
+      for (let i = from; i < line.length; i += 1) {
+        const off = target === null ? 0 : Math.abs(along[i] - target) * 0.25;
+        const score = dist(line[i], stops[leg + 1]) + off;
+        if (score < best) {
+          best = score;
+          to = i;
+        }
+      }
+    }
+    parts.push(line.slice(from, to + 1));
+    from = to;
+  }
+  return parts;
+}
 
 /**
  * The same route as it runs from one departure city: that city's stop order,

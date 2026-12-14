@@ -1,9 +1,12 @@
 import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
 import {
   getNextAvailableDates,
+  getSeasonSuitability,
   isDateAvailableForTour,
   isTourAvailableInSeason,
+  SEASON_SUITABILITY_RANK,
   type AvailabilityResult,
+  type SeasonSuitability,
 } from "@/lib/availability";
 import type {
   CatalogueSeasonFilter,
@@ -19,9 +22,32 @@ import { SEASONS, type DepartureHubSlug, type Tour } from "@/types/domain";
 /** Everything that narrows the catalogue; sort and view only arrange it. */
 export type CatalogueFilters = Omit<InitialCatalogueFilters, "sort" | "view">;
 
+/**
+ * How well a trip fits the chosen date or season. Null when neither is set, so
+ * cards stay quiet until the traveller has said when they are coming.
+ */
+export function getFilterSuitability(
+  tour: Tour,
+  filters: Pick<CatalogueFilters, "date" | "season" | "city">,
+): SeasonSuitability | null {
+  const city = filters.city !== "all" ? filters.city : undefined;
+  if (filters.date) {
+    return getSeasonSuitability(tour, Number(filters.date.slice(5, 7)), city);
+  }
+  if (
+    filters.season === "all" ||
+    filters.season === "year-round" ||
+    filters.season === "off-season"
+  ) {
+    return null;
+  }
+  return getSeasonSuitability(tour, filters.season, city);
+}
+
 export function matchesDuration(tour: Tour, duration: DurationFilter): boolean {
   if (duration === "all") return true;
   if (duration === "two-day") return tour.durationDays === 2;
+  if (duration === "multi-day") return tour.durationDays >= 3;
   if (duration === "short") {
     return tour.durationDays === 1 && tour.durationHours <= 3;
   }
@@ -109,9 +135,14 @@ export interface CatalogueEvaluation {
 function sortToursList<T extends { tour: Tour }>(
   entries: T[],
   sortBy: SortOption,
+  filters: CatalogueFilters,
   activeCityFilter: DepartureHubSlug | undefined,
   locale: ActiveLocale,
 ): T[] {
+  const fit = (tour: Tour) => {
+    const suitability = getFilterSuitability(tour, filters);
+    return suitability ? SEASON_SUITABILITY_RANK[suitability] : 0;
+  };
   return [...entries].sort((aEntry, bEntry) => {
     const a = aEntry.tour;
     const b = bEntry.tour;
@@ -131,6 +162,8 @@ function sortToursList<T extends { tour: Tour }>(
       return sortBy === "price-asc" ? pa - pb : pb - pa;
     }
 
+    const seasonal = fit(a) - fit(b);
+    if (seasonal !== 0) return seasonal;
     const fa = a.featured ? (a.featuredPriority ?? 50) : 999;
     const fb = b.featured ? (b.featuredPriority ?? 50) : 999;
     if (fa !== fb) return fa - fb;
@@ -289,12 +322,14 @@ export function evaluateCatalogue(
     availableTours: sortToursList(
       availableEntries,
       sortBy,
+      filters,
       activeCityFilter,
       locale,
     ),
     unavailableOnDate: sortToursList(
       unavailableEntries,
       sortBy,
+      filters,
       activeCityFilter,
       locale,
     ),

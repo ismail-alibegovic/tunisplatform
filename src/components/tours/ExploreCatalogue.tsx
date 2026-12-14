@@ -13,9 +13,11 @@ import {
 } from "@/components/tours/CatalogueFilterFields";
 import {
   evaluateCatalogue,
+  getFilterSuitability,
   type CatalogueFilters,
 } from "@/components/tours/catalogueEngine";
 import {
+  getTourQuery,
   parseInitialCatalogueFilters,
   serializeCatalogueFilters,
   type InitialCatalogueFilters,
@@ -38,6 +40,7 @@ import {
 } from "@/lib/availability";
 import {
   formatDateLocalized,
+  formatPartySummary,
   formatToursCount,
   pluralizePl,
 } from "@/lib/i18n/formatting";
@@ -193,10 +196,17 @@ export function ExploreCatalogue({
       ],
       state.family && [messages.catalogue.familyFriendlyOnly, { family: false }],
       state.travellers && [
-        pl
-          ? `Osoby: ${state.travellers}+`
-          : `${state.travellers}+ travellers`,
-        { travellers: "" },
+        state.adults
+          ? formatPartySummary(
+              Number(state.adults),
+              Number(state.children),
+              0,
+              locale,
+            )
+          : pl
+            ? `Osoby: ${state.travellers}+`
+            : `${state.travellers}+ travellers`,
+        { travellers: "", adults: "", children: "" },
       ],
       state.q.trim() && [`“${state.q.trim()}”`, { q: "" }],
     ] as (false | "" | null | undefined | [string, Partial<InitialCatalogueFilters>])[]
@@ -206,6 +216,7 @@ export function ExploreCatalogue({
     unavailableOnDate.length > 0 &&
     (unavailableOpen || availableTours.length === 0);
   const list = state.view === "list";
+  const tourQuery = getTourQuery(state);
   const frames = getSpreadFrames(availableTours.length);
 
   return (
@@ -485,6 +496,9 @@ export function ExploreCatalogue({
                 className={list ? undefined : frame.item}
                 photoClassName={list ? undefined : frame.photo}
                 priority={i < 2}
+                query={tourQuery}
+                suitability={getFilterSuitability(tour, state) ?? undefined}
+                childrenInParty={Number(state.children) > 0}
                 preferredCitySlug={
                   state.city !== "all" ? state.city : undefined
                 }

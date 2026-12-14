@@ -63,7 +63,9 @@ export function durationLabel(
     case "full-day":
       return options.fullDay;
     case "two-day":
-      return options.multiDay;
+      return options.twoDay;
+    case "multi-day":
+      return options.threePlusDays;
   }
 }
 
@@ -80,10 +82,11 @@ export function catalogueSeasonLabel(
 
 export const SEASON_CHOICES: CatalogueSeasonFilter[] = [
   "all",
+  "spring",
   "summer",
+  "peak-summer",
   "autumn",
   "winter",
-  "spring",
   "year-round",
   "off-season",
 ];
@@ -95,6 +98,7 @@ const DURATIONS: DurationFilter[] = [
   "half-day",
   "full-day",
   "two-day",
+  "multi-day",
 ];
 const PRICES = ["50", "100", "180", "300"];
 const LEVELS: Exclude<DifficultyFilter, "all">[] = [

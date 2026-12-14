@@ -5,7 +5,18 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Hand, Lock } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
-import { decodePolyline } from "@/lib/itinerary";
+import {
+  atHotel,
+  buildPin,
+  checkpointPin,
+  escapeHtml,
+  getRouteParts,
+  isTouchDeviceViewport,
+  IVORY,
+  PETROL,
+  popup,
+} from "@/components/maps/routeLayers";
+import { dayColour, decodePolyline } from "@/lib/itinerary";
 import type { DepartureCity, RoadRoute, TourCheckpoint } from "@/types/domain";
 
 export interface LeafletRouteCanvasProps {
@@ -13,6 +24,10 @@ export interface LeafletRouteCanvasProps {
   checkpoints: TourCheckpoint[];
   /** Road line for exactly these stops; without it the line is schematic. */
   road?: RoadRoute;
+  /** The trip happens on the water, so stops are joined by curved sea legs. */
+  atSea?: boolean;
+  /** Other days fade and the map frames this one. */
+  activeDay?: number | "all";
   activeCheckpointId: string | null;
   focusRequestTick: number;
   onSelectCheckpoint: (checkpointId: string) => void;
@@ -21,83 +36,12 @@ export interface LeafletRouteCanvasProps {
   interactiveByDefault?: boolean;
 }
 
-const PETROL = "#073D45";
-const PETROL_NIGHT = "#042A30";
-const TERRACOTTA = "#E16B42";
-const IVORY = "#F5F0E6";
-const INK = "#202521";
-const SLATE = "#4D544E";
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function isTouchDeviceViewport(): boolean {
-  if (typeof window === "undefined") return false;
-  return (
-    window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024
-  );
-}
-
-const atHotel = (cp: TourCheckpoint) =>
-  cp.type === "departure" || cp.type === "return";
-
-/** 44px touch target around a 34px numbered dot. */
-function buildPin({
-  testId,
-  label,
-  text,
-  background,
-  color,
-  active,
-}: {
-  testId: string;
-  label: string;
-  text: string;
-  background: string;
-  color: string;
-  active: boolean;
-}): L.DivIcon {
-  const ring = active
-    ? `box-shadow:0 0 0 4px ${IVORY},0 0 0 7px ${TERRACOTTA};transform:scale(1.1);`
-    : `box-shadow:0 0 0 2px ${IVORY};`;
-  return L.divIcon({
-    className: "adaymore-map-pin",
-    iconSize: [44, 44],
-    iconAnchor: [22, 22],
-    html: `<button type="button" data-testid="${testId}" aria-label="${label}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="width:34px;height:34px;border-radius:9999px;background:${background};color:${color};display:flex;align-items:center;justify-content:center;font-family:var(--font-sans),sans-serif;font-size:15px;font-weight:800;${ring}">${text}</span></button>`,
-  });
-}
-
-function checkpointPin(
-  cp: TourCheckpoint,
-  active: boolean,
-  isPl: boolean,
-): L.DivIcon {
-  const night = cp.type === "overnight";
-  return buildPin({
-    testId: `map-marker-${escapeHtml(cp.id)}`,
-    label: `${isPl ? "Przystanek" : "Checkpoint"} ${cp.order}: ${escapeHtml(cp.title)}`,
-    text: String(cp.order),
-    background: night ? PETROL_NIGHT : TERRACOTTA,
-    color: night ? IVORY : PETROL_NIGHT,
-    active,
-  });
-}
-
-function popup(title: string, line: string, note?: string): string {
-  return `<div style="min-width:170px;font-family:var(--font-sans),sans-serif;"><div style="font-weight:800;font-size:15px;line-height:1.2;color:${INK};">${escapeHtml(title)}</div><div style="font-size:13px;color:${SLATE};margin-top:4px;">${escapeHtml(line)}</div>${note ? `<div style="font-size:13px;color:${SLATE};">${escapeHtml(note)}</div>` : ""}</div>`;
-}
-
 export default function LeafletRouteCanvas({
   departureCity,
   checkpoints,
   road,
+  atSea = false,
+  activeDay = "all",
   activeCheckpointId,
   focusRequestTick,
   onSelectCheckpoint,
@@ -106,6 +50,7 @@ export default function LeafletRouteCanvas({
 }: LeafletRouteCanvasProps) {
   const { locale } = useLocale();
   const isPl = locale === "pl";
+  const multiDay = checkpoints.some((cp) => cp.day > 1);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -241,19 +186,27 @@ export default function LeafletRouteCanvas({
     const line = road
       ? decodePolyline(road.geometry)
       : stops.map((cp) => cp.coordinates);
+    const parts = getRouteParts(stops, road, atSea);
+    // A leg belongs to the day on which it arrives.
+    const inView = (day: number) =>
+      !multiDay || activeDay === "all" || day === activeDay;
     if (road) {
       layerGroup.addLayer(
         L.polyline(line, { color: IVORY, weight: 8, opacity: 0.9 }),
       );
     }
-    layerGroup.addLayer(
-      L.polyline(line, {
-        color: PETROL,
-        weight: road ? 4 : 3,
-        dashArray: road ? undefined : "2 9",
-        lineCap: "round",
-      }),
-    );
+    parts.forEach((part, i) => {
+      const day = stops[i + 1].day;
+      layerGroup.addLayer(
+        L.polyline(part, {
+          color: multiDay ? dayColour(day) : PETROL,
+          weight: road ? 4 : 3,
+          opacity: inView(day) ? 1 : 0.3,
+          dashArray: road ? undefined : atSea ? "1 8" : "2 9",
+          lineCap: "round",
+        }),
+      );
+    });
 
     const hubMarker = L.marker(departureCity.coordinates, {
       icon: buildPin({
@@ -281,8 +234,9 @@ export default function LeafletRouteCanvas({
         continue;
       }
       const marker = L.marker(cp.coordinates, {
-        icon: checkpointPin(cp, cp.id === activeCheckpointId, isPl),
+        icon: checkpointPin(cp, cp.id === activeCheckpointId, isPl, multiDay),
         zIndexOffset: 300,
+        opacity: inView(cp.day) ? 1 : 0.45,
       }).bindPopup(popup(cp.title, cp.locationName, cp.illustrativeTime));
       marker.on("click", () => {
         hasUserSelectedRef.current = true;
@@ -292,11 +246,9 @@ export default function LeafletRouteCanvas({
       markersByIdRef.current.set(cp.id, marker);
     }
 
-    const allBoundsPoints = [
-      departureCity.coordinates,
-      ...stops.map((cp) => cp.coordinates),
-      ...line,
-    ];
+    const dayParts = parts.filter((_, i) => inView(stops[i + 1].day)).flat();
+    const allBoundsPoints =
+      dayParts.length > 1 ? dayParts : [departureCity.coordinates, ...line];
     if (allBoundsPoints.length >= 2) {
       const bounds = L.latLngBounds(allBoundsPoints);
       map.fitBounds(bounds, { padding: [36, 36], maxZoom: 11 });
@@ -304,7 +256,7 @@ export default function LeafletRouteCanvas({
       map.setView(departureCity.coordinates, 10);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [departureCity.slug, checkpoints, road, isPl]);
+  }, [departureCity.slug, checkpoints, road, isPl, activeDay, atSea]);
 
   // Update active marker highlight + flyTo when activeCheckpointId or focusRequestTick changes
   useEffect(() => {
@@ -320,7 +272,7 @@ export default function LeafletRouteCanvas({
       if (atHotel(cp)) continue;
       const marker = markersByIdRef.current.get(cp.id);
       const active = cp.id === activeCheckpointId;
-      marker?.setIcon(checkpointPin(cp, active, isPl));
+      marker?.setIcon(checkpointPin(cp, active, isPl, multiDay));
       marker?.setZIndexOffset(active ? 400 : 300);
     }
 
@@ -338,7 +290,7 @@ export default function LeafletRouteCanvas({
     } else if (targetMarker && hasUserSelectedRef.current) {
       targetMarker.openPopup();
     }
-  }, [activeCheckpointId, focusRequestTick, checkpoints, isPl]);
+  }, [activeCheckpointId, focusRequestTick, checkpoints, isPl, multiDay]);
 
   const showTouchControls = !interactiveByDefault && isTouchViewport;
 

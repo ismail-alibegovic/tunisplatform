@@ -34,13 +34,15 @@ const DURATIONS: DurationFilter[] = [
   "half-day",
   "full-day",
   "two-day",
+  "multi-day",
 ];
 const SEASONS: CatalogueSeasonFilter[] = [
   "all",
+  "spring",
   "summer",
+  "peak-summer",
   "autumn",
   "winter",
-  "spring",
 ];
 
 /**

@@ -36,6 +36,7 @@ function getExcursionGroups(nav: SiteCopy["nav"]) {
         { label: nav.halfDay, href: "/tours?duration=half-day" },
         { label: nav.fullDay, href: "/tours?duration=full-day" },
         { label: nav.sahara, href: "/sahara" },
+        { label: nav.multiDay, href: "/tours?duration=multi-day" },
       ],
     },
     {
@@ -264,7 +265,7 @@ export function Header() {
             <LocaleLink
               href="/saved"
               aria-label={`${nav.saved} (${savedCount})`}
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-linen"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-linen max-[25rem]:hidden"
             >
               <Heart
                 className={cn(
@@ -287,6 +288,16 @@ export function Header() {
               )}
             >
               {nav.bookings}
+            </LocaleLink>
+            <LocaleLink
+              href="/tours"
+              data-testid="header-book"
+              className={cn(
+                buttonVariants({ variant: "primary", size: "sm" }),
+                "min-h-11 px-4 text-[15px] lg:min-h-10",
+              )}
+            >
+              {nav.book}
             </LocaleLink>
             <button
               type="button"
@@ -475,6 +486,7 @@ export function Header() {
                     { href: "/tours?duration=short-half", label: nav.short },
                     { href: "/summer", label: nav.summer },
                     { href: "/sahara", label: nav.sahara },
+                    { href: "/tours?duration=multi-day", label: nav.multiDay },
                     { href: "/vip", label: nav.vip },
                     { href: "/build-your-trip", label: nav.plan },
                   ].map((link) => (

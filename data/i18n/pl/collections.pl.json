@@ -352,5 +352,53 @@
         "editorialNote": "Z powrotem na późny obiad."
       }
     }
+  },
+  "multi-day-mainland-circuits": {
+    "title": "Objazdy kilkudniowe",
+    "subtitle": "Od trzech do siedmiu dni w drodze.",
+    "description": "Dłuższe podróże po kontynentalnej Tunezji, od koralowego wybrzeża po wydmy. Noclegi, transport i przewodnik są częścią trasy.",
+    "idealFor": "Dla osób, które chcą zobaczyć kraj, a nie tylko wybrzeże",
+    "durationBadge": "3–7 dni",
+    "items": {
+      "three-day-grand-sahara-tozeur-oases-circuit": {
+        "editorialNote": "Słone jezioro, górskie oazy i Tozeur."
+      },
+      "three-day-sahara-camel-bivouac-trek": {
+        "editorialNote": "Dwie noce na wydmach, pieszo i na wielbłądzie."
+      },
+      "four-day-berber-ksour-tataouine-ghilane-circuit": {
+        "editorialNote": "Wioski na wzgórzach i dawne spichlerze."
+      },
+      "four-day-northern-roman-coral-coast-unesco-circuit": {
+        "editorialNote": "Rzymskie miasta, a potem zielone północne wybrzeże."
+      },
+      "five-day-star-wars-unesco-grand-tunisia-circuit": {
+        "editorialNote": "Plany filmowe, pustynia i Kartagina."
+      },
+      "seven-day-north-to-south-grand-circuit": {
+        "editorialNote": "Cały kontynent w jeden tydzień."
+      }
+    }
+  },
+  "culinary-artisan-tunisia": {
+    "title": "Kuchnia, wino i rzemiosło",
+    "subtitle": "Gotuj, próbuj i kupuj u tych, którzy tworzą.",
+    "description": "Targ i lekcja gotowania, obiad w winnicy, miasta garncarzy i stare suki.",
+    "idealFor": "Dla smakoszy i tych, którzy wolą ludzi od zabytków",
+    "durationBadge": "Pół dnia i cały dzień",
+    "items": {
+      "market-to-table-tunisian-home-cooking-class": {
+        "editorialNote": "Kup na targu, a potem ugotuj."
+      },
+      "bou-argoub-cap-bon-wine-barbecue-day": {
+        "editorialNote": "Spacer po winnicy i długi obiad z grilla."
+      },
+      "hammamet-nabeul-cap-bon": {
+        "editorialNote": "Ręcznie malowana ceramika prosto z warsztatu."
+      },
+      "zaghouan-countryside-farm-culinary-day": {
+        "editorialNote": "Obiad na wsi w okolicach Zaghouanu."
+      }
+    }
   }
 }

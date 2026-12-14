@@ -39,7 +39,7 @@ Branch `redesign/adaymore`. Baseline commit `e3d4822` holds the working tree as 
 | Risk | Handling |
 |---|---|
 | Prices are not confirmed by the client | Marked illustrative; listed in `CLIENT-CONFIRMATIONS.md` |
-| Child prices are unknown for new tours | Children are charged the adult price, and the page says the child rate is still to be confirmed |
+| Child prices are not signed off by the operator | Ages 0 to 12 pay half on every excursion (requested December 2026); open points are listed in `CLIENT-CONFIRMATIONS.md` |
 | Photo licences need attribution | Credits are stored per photo and shown in the gallery |
 | Old demo bookings in visitors' browsers | Migrated or dropped when read |
 | Public routing service may be unavailable | Geometry is computed once and stored in the repository |

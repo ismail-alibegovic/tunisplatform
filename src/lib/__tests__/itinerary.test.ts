@@ -5,6 +5,7 @@ import {
   decodePolyline,
   getCityItinerary,
   getMatchingRoad,
+  splitLineAtStops,
 } from "@/lib/itinerary";
 import { getServerCatalogService } from "@/lib/services/catalogServer";
 
@@ -53,6 +54,26 @@ describe("itinerary by departure city", () => {
         drawn += 1;
       }
     }
-    expect(drawn).toBeGreaterThan(80);
+    expect(drawn).toBeGreaterThan(150);
+  });
+
+  it("cuts a road into one part per leg, in order", async () => {
+    const tour = (await getAllTours()).find(
+      (t) => t.slug === "seven-day-north-to-south-grand-circuit",
+    )!;
+    const roads = await getRoadRoutes(tour.slug);
+    const road = roads[tour.primaryDepartureCity]!;
+    const line = decodePolyline(road.geometry);
+    const parts = splitLineAtStops(
+      line,
+      tour.checkpoints.map((cp) => cp.coordinates),
+      road.legs.map((leg) => leg.km),
+    );
+    expect(parts).toHaveLength(tour.checkpoints.length - 1);
+    expect(parts[0][0]).toEqual(line[0]);
+    expect(parts.at(-1)!.at(-1)).toEqual(line.at(-1));
+    parts.slice(1).forEach((part, i) => {
+      expect(part[0]).toEqual(parts[i].at(-1));
+    });
   });
 });

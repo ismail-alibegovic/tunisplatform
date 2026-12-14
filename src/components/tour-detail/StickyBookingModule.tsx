@@ -24,6 +24,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   getNextAvailableDates,
+  getSeasonSuitability,
   isDateAvailableForTour,
   type AvailabilityStatus,
 } from "@/lib/availability";
@@ -32,6 +33,7 @@ import {
   formatAdultsCount,
   formatChildrenCount,
   formatDateLocalized,
+  formatReturnDayOffset,
   localizeAvailabilityResult,
 } from "@/lib/i18n/formatting";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
@@ -72,6 +74,8 @@ function subscribeDesktopQuery(listener: () => void): () => void {
   mq.addEventListener("change", listener);
   return () => mq.removeEventListener("change", listener);
 }
+
+const noSubscription = () => () => {};
 
 function getDesktopSnapshot(): boolean {
   if (typeof window === "undefined") return true;
@@ -182,6 +186,42 @@ export function StickyBookingModule({
   const [appliedPromoCode, setAppliedPromoCode] = useState<string>("");
   const [promoError, setPromoError] = useState<string | null>(null);
 
+  // Party, date and tier chosen earlier (hero, catalogue) arrive in the URL.
+  const search = useSyncExternalStore(
+    noSubscription,
+    () => window.location.search,
+    () => "",
+  );
+  const [seenSearch, setSeenSearch] = useState("");
+  if (search !== seenSearch) {
+    setSeenSearch(search);
+    const params = new URLSearchParams(search);
+    const limit = activeOption.variants[0]?.priceRule.maxParticipants ?? 12;
+    const count = (key: string, min: number) => {
+      const raw = params.get(key);
+      return raw && /^\d{1,2}$/.test(raw)
+        ? Math.min(limit, Math.max(min, Number(raw)))
+        : null;
+    };
+    const urlAdults = count("adults", 1);
+    if (urlAdults !== null) setAdults(urlAdults);
+    const urlChildren = count("children", 0);
+    if (urlChildren !== null) {
+      const fitting = Math.min(urlChildren, limit - (urlAdults ?? adults));
+      setChildren(fitting);
+      setChildAges(Array(fitting).fill(8));
+    }
+    const urlDate = params.get("date");
+    if (urlDate && parseIsoDate(urlDate)) setCustomDate(urlDate);
+    if (params.get("tier") === "vip") {
+      const vip = activeOption.variants.find((v) => v.tourType === "private");
+      if (vip) {
+        setSelectedVariantId(vip.id);
+        setSelectedVariantType("private");
+      }
+    }
+  }
+
   // Dedicated VIP Experience Request modal state (when a tour/city has no fixed VIP variant)
   const [isVipModalOpen, setIsVipModalOpen] = useState(false);
   const [vipFirstName, setVipFirstName] = useState("");
@@ -250,6 +290,12 @@ export function StickyBookingModule({
     );
     return localizeAvailabilityResult(raw, locale, selectedDate);
   }, [tour, selectedDate, activeOption.citySlug, referenceDate, locale]);
+
+  const selectedMonth = parseIsoDate(selectedDate)?.getMonth();
+  const heatCaution =
+    selectedMonth !== undefined &&
+    getSeasonSuitability(tour, selectedMonth + 1, activeOption.citySlug) ===
+      "heat-caution";
 
   const suggestedDates = useMemo(
     () =>
@@ -854,6 +900,14 @@ export function StickyBookingModule({
             )}
           </div>
         )}
+        {dateValidation.available && heatCaution && (
+          <p
+            data-testid="booking-heat-notice"
+            className="mt-2 border-l-4 border-terracotta pl-3 text-[15px]"
+          >
+            {messages.availability.suitability.heatCaution}
+          </p>
+        )}
         {isDemoSeasonFallback && activeOption.availability.seasonStart && (
           <p className="mt-1 text-[13px] text-slate">
             {copy.season}:{" "}
@@ -873,7 +927,7 @@ export function StickyBookingModule({
           <p className="mb-2 flex justify-between gap-3 text-[15px] font-semibold tabular-nums">
             <span>
               {activeOption.schedule.departureTime} →{" "}
-              {activeOption.schedule.returnTime.slice(0, 5)}
+              {formatReturnDayOffset(activeOption.schedule.returnTime, locale)}
             </span>
             <span className="text-right font-medium text-slate">
               {activeDurationLabel}
@@ -1209,7 +1263,7 @@ export function StickyBookingModule({
                   )}
                   {priceResult.chargeableChildren > 0 &&
                     priceRow(
-                      `${copy.children}, ${priceResult.chargeableChildren} × ${money(priceResult.childUnitPrice ?? 0)}`,
+                      `${copy.children} ${copy.childDiscount}, ${priceResult.chargeableChildren} × ${money(priceResult.childUnitPrice ?? 0)}`,
                       money(priceResult.childSubtotal ?? 0),
                       "price-child-subtotal",
                     )}

@@ -5,9 +5,10 @@ import Image from "next/image";
 import { MapPin, Plus } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { formatMinutesLocalized } from "@/lib/i18n/formatting";
+import { DAY_COLOURS, dayColour, getItineraryDays } from "@/lib/itinerary";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { cn } from "@/lib/utils";
-import type { TourCheckpoint } from "@/types/domain";
+import type { RoadRoute, TourCheckpoint } from "@/types/domain";
 
 export interface CheckpointThumbnail {
   src: string;
@@ -15,10 +16,12 @@ export interface CheckpointThumbnail {
   caption?: string;
 }
 
-export type ItineraryDay = 1 | 2 | "all";
+export type ItineraryDay = number | "all";
 
 export interface ItineraryTimelineProps {
   checkpoints: TourCheckpoint[];
+  /** Road legs between these stops, when the route follows real roads. */
+  road?: RoadRoute;
   durationDays: number;
   activeCheckpointId: string | null;
   selectionSource: "map" | "timeline" | null;
@@ -33,6 +36,7 @@ export interface ItineraryTimelineProps {
 
 export function ItineraryTimeline({
   checkpoints,
+  road,
   durationDays,
   activeCheckpointId,
   selectionSource,
@@ -46,7 +50,9 @@ export function ItineraryTimeline({
 }: ItineraryTimelineProps) {
   const { locale, messages } = useLocale();
   const copy = getPageCopy(locale).detail;
-  const twoDays = durationDays > 1;
+  const multiDay = durationDays > 1;
+  const legs =
+    road?.legs.length === checkpoints.length - 1 ? road.legs : undefined;
   const itemRefs = useRef<Record<string, HTMLLIElement | null>>({});
 
   useEffect(() => {
@@ -63,7 +69,7 @@ export function ItineraryTimeline({
   }, [activeCheckpointId, selectionSource]);
 
   const visible =
-    !twoDays || activeDay === "all"
+    !multiDay || activeDay === "all"
       ? checkpoints
       : checkpoints.filter((cp) => cp.day === activeDay);
 
@@ -72,17 +78,18 @@ export function ItineraryTimeline({
       aria-label={messages.tourDetail.itineraryTitle}
       data-testid="itinerary-timeline"
     >
-      {twoDays && (
+      {multiDay && (
         <div
           role="tablist"
           aria-label={messages.tourDetail.itineraryTitle}
-          className="mb-4 flex gap-7"
+          className="mb-4 flex flex-wrap gap-x-6 gap-y-1"
         >
           {(
             [
-              [1, `${copy.day} 1`],
-              [2, `${copy.day} 2`],
-              ["all", copy.bothDays],
+              ...getItineraryDays(durationDays).map(
+                (day) => [day, `${copy.day} ${day}`] as const,
+              ),
+              ["all", durationDays === 2 ? copy.bothDays : copy.allDays],
             ] as const
           ).map(([day, label]) => (
             <button
@@ -93,12 +100,19 @@ export function ItineraryTimeline({
               data-testid={`timeline-day-tab-${day}`}
               onClick={() => onChangeActiveDay(day)}
               className={cn(
-                "min-h-11 cursor-pointer text-xl tracking-[-0.03em]",
+                "inline-flex min-h-11 cursor-pointer items-center gap-2 text-xl tracking-[-0.03em]",
                 activeDay === day
                   ? "font-extrabold underline decoration-terracotta decoration-[3px] underline-offset-[7px]"
                   : "font-semibold text-slate hover:text-ink",
               )}
             >
+              {day !== "all" && (
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-3 rounded-full"
+                  style={{ background: dayColour(day) }}
+                />
+              )}
               {label}
             </button>
           ))}
@@ -113,8 +127,9 @@ export function ItineraryTimeline({
             ? checkpointImagesById[cp.imageId]
             : undefined;
           const atHotel = cp.type === "departure" || cp.type === "return";
+          const leg = legs?.[checkpoints.indexOf(cp) - 1];
           const newDay =
-            twoDays &&
+            multiDay &&
             activeDay === "all" &&
             (i === 0 || visible[i - 1].day !== cp.day);
 
@@ -148,12 +163,12 @@ export function ItineraryTimeline({
                   </button>
                   <span
                     aria-hidden="true"
-                    className={cn(
-                      "absolute bottom-3 left-1 top-14 w-[5px] rounded-full",
+                    className="absolute bottom-3 left-1 top-14 w-[5px] rounded-full bg-ink/12"
+                    style={
                       atHotel || cp.type === "transit"
-                        ? "bg-ink/12"
-                        : "bg-terracotta",
-                    )}
+                        ? undefined
+                        : { background: multiDay ? dayColour(cp.day) : DAY_COLOURS[0] }
+                    }
                   />
                 </div>
 
@@ -180,6 +195,22 @@ export function ItineraryTimeline({
                           cp.durationMinutes > 0 &&
                           ` · ${cp.type === "overnight" ? copy.overnight : formatMinutesLocalized(cp.durationMinutes, locale)}`}
                       </p>
+                      {leg && leg.km >= 1 && (
+                        <p
+                          data-testid={`checkpoint-leg-${cp.id}`}
+                          className="mt-1 text-[15px] font-semibold tabular-nums text-slate"
+                        >
+                          {copy.legDrive
+                            .replace("{km}", String(Math.round(leg.km)))
+                            .replace(
+                              "{time}",
+                              formatMinutesLocalized(
+                                Math.max(5, Math.round(leg.minutes / 5) * 5),
+                                locale,
+                              ),
+                            )}
+                        </p>
+                      )}
                       <p className="mt-2 leading-relaxed">{cp.summary}</p>
                     </div>
                     {!atHotel && photo && (

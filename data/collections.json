@@ -510,5 +510,77 @@
         "editorialNote": "Back in time for a late lunch."
       }
     ]
+  },
+  {
+    "id": "col-multi-day-mainland-circuits",
+    "slug": "multi-day-mainland-circuits",
+    "title": "Multi-day Circuits",
+    "subtitle": "Three to seven days on the road.",
+    "description": "Longer journeys across the mainland, from the coral coast to the dunes. Hotels, transport and a guide are part of the route.",
+    "idealFor": "Travellers who want to see the country, not only the coast",
+    "recommendedHub": "monastir",
+    "durationBadge": "3 to 7 days",
+    "collectionKind": "editorial",
+    "heroImageId": "chenini-village",
+    "featured": true,
+    "filteredToursHref": "/tours?duration=multi-day",
+    "items": [
+      {
+        "tourSlug": "three-day-grand-sahara-tozeur-oases-circuit",
+        "editorialNote": "Salt lake, mountain oases and Tozeur."
+      },
+      {
+        "tourSlug": "three-day-sahara-camel-bivouac-trek",
+        "editorialNote": "Two nights in the dunes, on foot and by camel."
+      },
+      {
+        "tourSlug": "four-day-berber-ksour-tataouine-ghilane-circuit",
+        "editorialNote": "Hilltop villages and old grain stores."
+      },
+      {
+        "tourSlug": "four-day-northern-roman-coral-coast-unesco-circuit",
+        "editorialNote": "Roman towns, then the green north coast."
+      },
+      {
+        "tourSlug": "five-day-star-wars-unesco-grand-tunisia-circuit",
+        "editorialNote": "Film sets, desert and Carthage."
+      },
+      {
+        "tourSlug": "seven-day-north-to-south-grand-circuit",
+        "editorialNote": "The whole mainland in one week."
+      }
+    ]
+  },
+  {
+    "id": "col-culinary-artisan-tunisia",
+    "slug": "culinary-artisan-tunisia",
+    "title": "Food, Wine & Craft",
+    "subtitle": "Cook, taste and shop with people who make things.",
+    "description": "A market visit and cooking class, a vineyard lunch, pottery towns and old souks.",
+    "idealFor": "Food lovers and anyone who prefers people to monuments",
+    "recommendedHub": "monastir",
+    "durationBadge": "Half and full days",
+    "collectionKind": "editorial",
+    "heroImageId": "couscous-plate",
+    "featured": true,
+    "filteredToursHref": "/experiences",
+    "items": [
+      {
+        "tourSlug": "market-to-table-tunisian-home-cooking-class",
+        "editorialNote": "Buy it at the market, then cook it."
+      },
+      {
+        "tourSlug": "bou-argoub-cap-bon-wine-barbecue-day",
+        "editorialNote": "A vineyard walk and a slow barbecue lunch."
+      },
+      {
+        "tourSlug": "hammamet-nabeul-cap-bon",
+        "editorialNote": "Hand-painted ceramics from the workshop."
+      },
+      {
+        "tourSlug": "zaghouan-countryside-farm-culinary-day",
+        "editorialNote": "Lunch in the countryside near Zaghouan."
+      }
+    ]
   }
 ]

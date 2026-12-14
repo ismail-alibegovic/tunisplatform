@@ -19,6 +19,8 @@ export interface InteractiveRouteMapProps {
   departureCity: DepartureCity;
   checkpoints: TourCheckpoint[];
   road?: RoadRoute;
+  atSea?: boolean;
+  activeDay?: number | "all";
   activeCheckpointId: string | null;
   focusRequestTick: number;
   onSelectCheckpoint: (checkpointId: string) => void;
@@ -30,6 +32,8 @@ export function InteractiveRouteMap({
   departureCity,
   checkpoints,
   road,
+  atSea = false,
+  activeDay = "all",
   activeCheckpointId,
   focusRequestTick,
   onSelectCheckpoint,
@@ -57,11 +61,15 @@ export function InteractiveRouteMap({
   const active = checkpoints.find((cp) => cp.id === activeCheckpointId);
   const kindNote = road
     ? copy.roadLine.replace("{km}", String(road.km))
-    : copy.schematicLine;
+    : atSea
+      ? copy.seaLine
+      : copy.schematicLine;
   const canvas = {
     departureCity,
     checkpoints,
     road,
+    atSea,
+    activeDay,
     activeCheckpointId,
     focusRequestTick,
     onSelectCheckpoint,

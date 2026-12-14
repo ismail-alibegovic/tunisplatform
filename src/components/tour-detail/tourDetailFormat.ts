@@ -69,18 +69,7 @@ export function getUnconfirmedCancellationNotice(
     : UNCONFIRMED_CANCELLATION_NOTICE;
 }
 
-/**
- * Normalizes "+1 day" / "+2 days" suffixes inside returnTime strings for Polish views.
- */
-export function formatReturnTime(
-  returnTime: string,
-  locale: ActiveLocale = "en",
-): string {
-  if (locale !== "pl") return returnTime;
-  return returnTime
-    .replace(/\(\+1 day\)/gi, "(+1 dzień)")
-    .replace(/\(\+2 days\)/gi, "(+2 dni)");
-}
+export { formatReturnDayOffset as formatReturnTime } from "@/lib/i18n/formatting";
 
 /**
  * Computes a duration label strictly aligned with the active departure option's
@@ -219,7 +208,7 @@ export function getEffectiveSeasonsAndMonths(
   const operatingMonths =
     activeOption.availability.operatingMonths ?? tour.operatingMonths;
   const isYearRound =
-    availableSeasons.length === 4 &&
+    CANONICAL_SEASON_ORDER.every((s) => availableSeasons.includes(s)) &&
     (!operatingMonths || operatingMonths.length === 12);
 
   return {

@@ -55,8 +55,7 @@ All visual assets in `public/images/` are locally stored, watermark-free photogr
 | `el-jem-museum-mosaics` | `public/images/landmarks/el-jem-museum-mosaics.webp` | landmarks | El Jem Archaeological Museum Mosaics | 1024x768 | 123.6 KB | David Stanley from Nanaimo, Canada | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:El_Djem_Archaeological_Museum_(39352323044).jpg) | Verified WebP |
 | `kairouan-great-mosque` | `public/images/landmarks/kairouan-great-mosque.webp` | landmarks | Great Mosque of Kairouan Courtyard | 1440x1106 | 188.8 KB | Keith Roper | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Courtyard_and_minaret_of_the_Great_Mosque_of_Kairouan,_Tunisia.jpg) | Verified WebP |
 | `kairouan-aghlabid-basins` | `public/images/landmarks/kairouan-aghlabid-basins.webp` | landmarks | Aghlabid Basins of Kairouan | 1440x810 | 171.8 KB | Keith Roper | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aghlabid_Pools_(5026620148).jpg) | Verified WebP |
-| `kairouan-medina` | `public/images/landmarks/kairouan-medina.webp` | landmarks | Medina of Kairouan | 1160x870 | 236.4 KB | Yamen | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Medina_of_Kairouan_17042022_020.jpg) | Verified WebP |
-| `kairouan-carpets` | `public/images/landmarks/kairouan-carpets.webp` | landmarks | Traditional Kairouan Carpet Craft | 1440x1080 | 229.6 KB | Cimoi | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Boutique_tapis_Kairouan.jpg) | Verified WebP |
+| `kairouan-carpets` | `public/images/landmarks/kairouan-carpets.webp` | landmarks | Carpet shop in Kairouan | 1440x1080 | 229.6 KB | Cimoi | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Boutique_tapis_Kairouan.jpg) | Verified WebP |
 | `dougga-capitol` | `public/images/landmarks/dougga-capitol.webp` | landmarks | Dougga Roman Capitol Temple | 1160x789 | 220.8 KB | Dennis G. Jarvis | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Capitol_of_Dougga.jpg) | Verified WebP |
 | `dougga-theatre` | `public/images/landmarks/dougga-theatre.webp` | landmarks | Dougga Roman Theatre | 1160x770 | 238.0 KB | Dennis G. Jarvis | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dougga_Theatre_-_Looking_Down_from_the_Top.jpg) | Verified WebP |
 | `testour-great-mosque` | `public/images/landmarks/testour-great-mosque.webp` | landmarks | Great Mosque of Testour | 1280x853 | 222.6 KB | IssamBarhoumi | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_de_Testour_02.JPG) | Verified WebP |
@@ -134,3 +133,16 @@ All from Wikimedia Commons. Licences allow reuse with attribution; the gallery s
 | Dougga (`dougga-capitol-front`) | Monaam Ben Fredj | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Capitole_of_Dougga,_Tunisia.jpg) |
 | Dougga (`dougga-capitol-street`) | Smailtn | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Le_Capitole_de_Dougga,_vue_de_c%C3%B4t%C3%A9.jpg) |
 | Dougga (`dougga-theatre-view`) | Monaam Ben Fredj | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Theatre_of_Dougga,_Tunisia.jpg) |
+| Chenini (`chenini-village`) | Josep M. Gracia | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:CHE_-_Panoramic_view_of_Chenini,_Tunisia,_2023.jpg) |
+| Douiret (`douiret-village`) | Skander zarrad | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Douiret,_village_berbere_du_sud_tunisien.jpg) |
+| Ksar Hadada (`ksar-hadada`) | Smailtn | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ksar_Hadada_int%C3%A9rieur.jpg) |
+| Toujane (`toujane-village`) | Bill.pix | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Toujane_(wide_angle).jpg) |
+| Makthar (`makthar-arch`) | Skander zarrad | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Site_archeologique_de_Makthar_-_Arc_de_Trajan.jpg) |
+| Sbeitla (`sbeitla-capitol`) | Skander zarrad | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Capitol_temples_-_sbeitla.jpg) |
+| Grapes in Tunisia (`tunisia-vineyard`) | Habib M'henni | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Raisin_blanc,_Tunisie,_5_juillet_2013.jpg) |
+| Parasailing off the Sahel coast (`activity-parasailing`) | Nasreddine Nas'h | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Parachute_ascensionnel.jpg) |
+| Mides (`mides-oasis`) | Arij Tozeuroise | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mides_Tunisia.jpg) |
+| Tabarka (`tabarka-bay`) | Eman Jaradat | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Le_Fort_G%C3%A9nois_de_Tabarka.jpg) |
+| Tabarka (`tabarka-harbour`) | Foued Béjaoui | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Port_de_Tabarka.jpg) |
+| El Kef (`el-kef-kasbah`) | Adbar | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Fort_of_El_Kef.jpg) |
+| Tunisian couscous (`couscous-plate`) | Mohatatou | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Couscous_traditionnel_Tunisie.JPG) |

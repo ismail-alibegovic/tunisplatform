@@ -58,7 +58,14 @@ export default async function SaharaPage({ params }: { params: Params }) {
   ]);
   const tours = catalog
     .getAllTours()
-    .filter((t) => t.category === "sahara-desert" && t.durationDays === 2);
+    .filter(
+      (t) =>
+        t.durationDays >= 2 &&
+        t.durationDays <= 5 &&
+        (t.category === "sahara-desert" ||
+          t.secondaryCategories.includes("sahara-desert")),
+    )
+    .sort((a, b) => a.durationDays - b.durationDays);
   const cities = catalog.getAllDepartureCities();
   const routes = await Promise.all(
     tours.map(async (tour) => ({ tour, roads: await getRoadRoutes(tour.slug) })),

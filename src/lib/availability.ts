@@ -28,27 +28,40 @@ export {
 };
 
 export const SEASON_MONTHS: Record<Season, readonly number[]> = {
+  spring: [3, 4, 5],
   summer: [6, 7, 8],
+  "peak-summer": [7, 8],
   autumn: [9, 10, 11],
   winter: [12, 1, 2],
-  spring: [3, 4, 5],
 } as const;
 
 export const SEASON_LABELS: Record<SeasonFilter, string> = {
   all: "All seasons",
+  spring: "Spring (Mar–May)",
   summer: "Summer (Jun–Aug)",
+  "peak-summer": "Peak Summer (Jul–Aug)",
   autumn: "Autumn (Sep–Nov)",
   winter: "Winter (Dec–Feb)",
-  spring: "Spring (Mar–May)",
 };
 
 export const SEASON_SHORT_LABELS: Record<SeasonFilter, string> = {
   all: "All seasons",
+  spring: "Spring",
   summer: "Summer",
+  "peak-summer": "Peak Summer",
   autumn: "Autumn",
   winter: "Winter",
-  spring: "Spring",
 };
+
+export function isPeakSummerMonth(month: number): boolean {
+  return month === 7 || month === 8;
+}
+
+export function isPeakSummerDate(isoDate: string): boolean {
+  const parsed = parseIsoDate(isoDate);
+  if (!parsed) return false;
+  return isPeakSummerMonth(parsed.getMonth() + 1);
+}
 
 export function getSeasonForMonth(month: number): Season | null {
   if (!Number.isInteger(month) || month < 1 || month > 12) return null;
@@ -56,6 +69,20 @@ export function getSeasonForMonth(month: number): Season | null {
   if (month >= 9 && month <= 11) return "autumn";
   if (month === 12 || month === 1 || month === 2) return "winter";
   return "spring";
+}
+
+/**
+ * Returns the logical seasons matching a calendar month (1–12),ordered from most
+ * specific to broad (e.g. July & August return `["peak-summer", "summer"]`,
+ * June returns `["summer"]`).
+ */
+export function getRecommendedSeasonsForMonth(month: number): Season[] {
+  if (!Number.isInteger(month) || month < 1 || month > 12) return [];
+  if (isPeakSummerMonth(month)) return ["peak-summer", "summer"];
+  if (month === 6) return ["summer"];
+  if (month >= 3 && month <= 5) return ["spring"];
+  if (month >= 9 && month <= 11) return ["autumn"];
+  return ["winter"];
 }
 
 export function getSeasonForDate(isoDate: string): Season | null {
@@ -66,18 +93,20 @@ export function getSeasonForDate(isoDate: string): Season | null {
 
 const PL_SEASON_LABELS: Record<SeasonFilter, string> = {
   all: "Wszystkie sezony",
+  spring: "Wiosna (mar–maj)",
   summer: "Lato (cze–sie)",
+  "peak-summer": "Szczyt lata (lip–sie)",
   autumn: "Jesień (wrz–lis)",
   winter: "Zima (gru–lut)",
-  spring: "Wiosna (mar–maj)",
 };
 
 const PL_SEASON_SHORT_LABELS: Record<SeasonFilter, string> = {
   all: "Wszystkie sezony",
+  spring: "Wiosna",
   summer: "Lato",
+  "peak-summer": "Szczyt lata",
   autumn: "Jesień",
   winter: "Zima",
-  spring: "Wiosna",
 };
 
 export function getSeasonLabel(
@@ -115,9 +144,16 @@ export function checkDateSeasonContradiction(
 ): DateSeasonContradictionResult {
   const selectedSeason: Season | null =
     seasonFilter && seasonFilter !== "all" ? seasonFilter : null;
-  const dateSeason = date ? getSeasonForDate(date) : null;
+  const parsed = date ? parseIsoDate(date) : null;
+  const month = parsed ? parsed.getMonth() + 1 : null;
+  const dateSeason = month ? getSeasonForMonth(month) : null;
 
-  if (!dateSeason || !selectedSeason || dateSeason === selectedSeason) {
+  if (
+    !month ||
+    !dateSeason ||
+    !selectedSeason ||
+    SEASON_MONTHS[selectedSeason].includes(month)
+  ) {
     return {
       hasContradiction: false,
       dateSeason,
@@ -126,10 +162,17 @@ export function checkDateSeasonContradiction(
     };
   }
 
+  const resolvedDateSeasonLabel =
+    month === 6 && selectedSeason === "peak-summer"
+      ? locale === "pl"
+        ? "Czerwiec (wczesne lato)"
+        : "June (early summer)"
+      : getSeasonShortLabel(dateSeason, locale);
+
   const message =
     locale === "pl"
-      ? `Wybrana data (${date}) przypada na porę roku: ${getSeasonShortLabel(dateSeason, "pl")}, natomiast filtr sezonu ustawiono na: ${getSeasonShortLabel(selectedSeason, "pl")}. Dostępność sprawdzana jest dokładnie dla wybranej daty bez jej zmiany.`
-      : `Your selected date (${date}) is in ${getSeasonShortLabel(dateSeason)}, while your season filter is set to ${getSeasonShortLabel(selectedSeason)}. Availability is checked for your exact date without changing it.`;
+      ? `Wybrana data (${date}) przypada na porę roku: ${resolvedDateSeasonLabel}, natomiast filtr sezonu ustawiono na: ${getSeasonShortLabel(selectedSeason, "pl")}. Dostępność sprawdzana jest dokładnie dla wybranej daty bez jej zmiany.`
+      : `Your selected date (${date}) is in ${resolvedDateSeasonLabel}, while your season filter is set to ${getSeasonShortLabel(selectedSeason)}. Availability is checked for your exact date without changing it.`;
 
   return {
     hasContradiction: true,
@@ -297,17 +340,17 @@ export function validateAvailabilityForDate({
   }
 
   const effectiveSeasons = availability.availableSeasons ?? availableSeasons;
-  if (
-    dateSeason &&
-    effectiveSeasons &&
-    effectiveSeasons.length > 0 &&
-    !effectiveSeasons.includes(dateSeason)
-  ) {
-    return makeStatusResult(false, "out-of-season", {
-      code: "OUT_OF_SEASON",
-      reason: `${AVAILABILITY_STATUS_MESSAGES["out-of-season"]} (${getSeasonShortLabel(dateSeason)}).`,
-      dateSeason,
-    });
+  if (dateSeason && effectiveSeasons && effectiveSeasons.length > 0) {
+    const matchesSeason =
+      effectiveSeasons.includes(dateSeason) ||
+      (isPeakSummerMonth(month) && effectiveSeasons.includes("peak-summer"));
+    if (!matchesSeason) {
+      return makeStatusResult(false, "out-of-season", {
+        code: "OUT_OF_SEASON",
+        reason: `${AVAILABILITY_STATUS_MESSAGES["out-of-season"]} (${getSeasonShortLabel(dateSeason)}).`,
+        dateSeason,
+      });
+    }
   }
 
   // (d) Check blackoutDates and dateExceptions
@@ -420,6 +463,19 @@ export type AvailabilityCheckTour = Pick<Tour, "departureOptions"> &
     >
   >;
 
+export type SeasonSuitability =
+  | "ideal"
+  | "available"
+  | "heat-caution"
+  | "out-of-season";
+
+export const SEASON_SUITABILITY_RANK: Record<SeasonSuitability, number> = {
+  ideal: 0,
+  available: 1,
+  "heat-caution": 2,
+  "out-of-season": 3,
+} as const;
+
 export function isTourAvailableInSeason(
   tour: Pick<Tour, "availableSeasons" | "operatingMonths" | "departureOptions">,
   season: SeasonFilter,
@@ -433,15 +489,23 @@ export function isTourAvailableInSeason(
       )
     : undefined;
 
-  const seasons = option?.availability.availableSeasons ?? tour.availableSeasons;
-  if (seasons && seasons.length > 0) {
-    return seasons.includes(season);
-  }
-
   const months = option?.availability.operatingMonths ?? tour.operatingMonths;
   if (months && months.length > 0) {
     const seasonMonths = SEASON_MONTHS[season];
-    return seasonMonths.some((m) => months.includes(m));
+    if (!seasonMonths.some((m) => months.includes(m))) {
+      return false;
+    }
+  }
+
+  const seasons = option?.availability.availableSeasons ?? tour.availableSeasons;
+  if (seasons && seasons.length > 0) {
+    if (season === "peak-summer") {
+      return seasons.includes("peak-summer") || seasons.includes("summer");
+    }
+    if (season === "summer") {
+      return seasons.includes("summer") || seasons.includes("peak-summer");
+    }
+    return seasons.includes(season);
   }
 
   return true;
@@ -452,7 +516,107 @@ export function isTourRecommendedForSeason(
   season: SeasonFilter,
 ): boolean {
   if (season === "all") return true;
+  if (season === "peak-summer") {
+    if (tour.recommendedSeasons.includes("peak-summer")) return true;
+    return (
+      tour.recommendedSeasons.includes("summer") &&
+      !tour.recommendedSeasons.includes("winter")
+    );
+  }
+  if (season === "summer") {
+    return (
+      tour.recommendedSeasons.includes("summer") ||
+      tour.recommendedSeasons.includes("peak-summer")
+    );
+  }
   return tour.recommendedSeasons.includes(season);
+}
+
+export type SeasonSuitabilityTour = Pick<
+  Tour,
+  "availableSeasons" | "operatingMonths" | "recommendedSeasons" | "departureOptions"
+> &
+  Partial<
+    Pick<Tour, "category" | "durationDays" | "durationHours" | "difficulty">
+  >;
+
+/**
+ * Classifies how well an excursion fits a given season (`spring`, `summer`,
+ * `peak-summer`, `autumn`, `winter`, `all`) or calendar month (`1..12`):
+ * - `"ideal"`: recommended for this season/month
+ * - `"available"`: operates comfortably in this season/month
+ * - `"heat-caution"`: operates, but Jul–Aug / high-summer inland or Sahara midday heat applies
+ * - `"out-of-season"`: closed / not operating in this season or month
+ */
+export function getSeasonSuitability(
+  tour: SeasonSuitabilityTour,
+  seasonOrMonth: Season | SeasonFilter | number,
+  citySlug?: DepartureHubSlug,
+): SeasonSuitability {
+  if (seasonOrMonth === "all") return "ideal";
+
+  let isPeak = false;
+  let targetSeason: Season;
+
+  if (typeof seasonOrMonth === "number") {
+    const baseSeason = getSeasonForMonth(seasonOrMonth);
+    if (!baseSeason) return "out-of-season";
+
+    const option = citySlug
+      ? tour.departureOptions.find(
+          (opt) => opt.citySlug === citySlug && opt.isAvailable,
+        )
+      : undefined;
+    const months = option?.availability.operatingMonths ?? tour.operatingMonths;
+    if (months && months.length > 0 && !months.includes(seasonOrMonth)) {
+      return "out-of-season";
+    }
+
+    isPeak = isPeakSummerMonth(seasonOrMonth);
+    targetSeason = isPeak ? "peak-summer" : baseSeason;
+    if (!isTourAvailableInSeason(tour, targetSeason, citySlug)) {
+      return "out-of-season";
+    }
+  } else {
+    targetSeason = seasonOrMonth;
+    isPeak = seasonOrMonth === "peak-summer";
+    if (!isTourAvailableInSeason(tour, targetSeason, citySlug)) {
+      return "out-of-season";
+    }
+  }
+
+  if (isPeak) {
+    if (tour.recommendedSeasons.includes("peak-summer")) {
+      return "ideal";
+    }
+    const isCoastalOrMarine = tour.category === "mediterranean-coastal";
+    const isDesertOrMultiDay =
+      tour.category === "sahara-desert" || (tour.durationDays ?? 1) >= 2;
+    const isLongOrActiveInland =
+      !isCoastalOrMarine &&
+      ((tour.durationHours ?? 0) >= 7 || tour.difficulty === "active");
+
+    if (isDesertOrMultiDay || isLongOrActiveInland) {
+      return "heat-caution";
+    }
+    if (tour.recommendedSeasons.includes("summer") || isCoastalOrMarine) {
+      return "ideal";
+    }
+    return "available";
+  }
+
+  if (isTourRecommendedForSeason(tour, targetSeason)) {
+    return "ideal";
+  }
+
+  if (
+    targetSeason === "summer" &&
+    (tour.category === "sahara-desert" || (tour.durationDays ?? 1) >= 2)
+  ) {
+    return "heat-caution";
+  }
+
+  return "available";
 }
 
 export function isDateAvailableForTour(
@@ -878,11 +1042,15 @@ export function detectTripConflicts(
           toursBySlug.get(otherTour.tourSlug),
           referenceDate,
         );
+        const daySpanLabel =
+          multiDayTour.durationDays === 2
+            ? "both Day 1 and Day 2"
+            : `Days 1–${multiDayTour.durationDays}`;
         conflicts.push({
           id: `multiday-${a.id}-${b.id}`,
           code: "MULTI_DAY_OVERLAP",
           severity: "error",
-          message: `"${multiDayTour.tourTitle}" (${multiDayTour.durationDays}-day itinerary) reserves both Day 1 and Day 2 and overlaps with "${otherTour.tourTitle}" on ${overlappingDates.join(", ")}.`,
+          message: `"${multiDayTour.tourTitle}" (${multiDayTour.durationDays}-day itinerary) reserves ${daySpanLabel} and overlaps with "${otherTour.tourTitle}" on ${overlappingDates.join(", ")}.`,
           itemIds: [a.id, b.id],
           affectedDates: overlappingDates,
           suggestions: moveOther ? [moveOther] : undefined,

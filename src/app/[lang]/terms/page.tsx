@@ -68,7 +68,7 @@ const EN_CANCELLATION_TIERS = [
     note: "Final cancellation and no-show terms to be confirmed by the operator.",
   },
   {
-    type: "2-Day / 1-Night Sahara Tours",
+    type: "Sahara & Multi-Day Trips",
     window: "Illustrative: up to 48 hours before departure",
     note: "Overnight camp or hotel allocation rules to be confirmed by the operator.",
   },
@@ -241,6 +241,17 @@ export default async function TermsPage({
                     <dd className="leading-relaxed text-slate">
                       Both are quoted per person in EUR. VIP costs more than the
                       matching Standard Experience.
+                    </dd>
+                  </div>
+                  <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">
+                    <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
+                      Children
+                    </dt>
+                    <dd className="leading-relaxed text-slate">
+                      Children aged 0 to 12 pay 50% of the adult price. On
+                      some shared excursions, children under 3 travel free, and
+                      the excursion page says so. The age on the day of travel
+                      counts.
                     </dd>
                   </div>
                   <div className="grid gap-x-8 gap-y-1 border-b border-sand py-5 sm:grid-cols-[15rem_1fr]">

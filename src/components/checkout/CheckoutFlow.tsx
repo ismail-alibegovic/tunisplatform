@@ -1181,11 +1181,6 @@ export function CheckoutFlow({
 
   const experienceTierLabel = getExperienceTierLabel(variant.tourType, locale);
   const currentContact = getContactValues();
-  const childRateUnconfirmed =
-    pricing.chargeableChildren > 0 &&
-    !pricing.isOnRequest &&
-    (variant.priceRule.childPrice === null ||
-      variant.priceRule.childPrice === undefined);
   const guidingLanguageLabel = checkoutDraft.guidingLanguage
     ? formatGuideLanguages([checkoutDraft.guidingLanguage], locale)
     : null;
@@ -1249,17 +1244,6 @@ export function CheckoutFlow({
                   {formatPriceEur(pricing.childSubtotal, locale)}
                 </dd>
               </div>
-            )}
-
-            {childRateUnconfirmed && (
-              <p
-                data-testid={
-                  withTestIds ? "checkout-child-rate-note" : undefined
-                }
-                className="rounded-lg border border-sand bg-ivory px-2.5 py-2 text-[12px] leading-relaxed text-slate"
-              >
-                {copy.childRateToBeConfirmed}
-              </p>
             )}
           </div>
         )}
@@ -2001,15 +1985,6 @@ export function CheckoutFlow({
                         </div>
                       </div>
                     )}
-
-                    {checkoutDraft.children > 0 &&
-                      !pricing.isOnRequest &&
-                      (variant.priceRule.childPrice === null ||
-                        variant.priceRule.childPrice === undefined) && (
-                        <p className="rounded-xl border border-sand bg-ivory px-3.5 py-2.5 text-xs leading-relaxed text-slate">
-                          {copy.childRateToBeConfirmed}
-                        </p>
-                      )}
 
                     {pricing.capacityWarning && (
                       <p

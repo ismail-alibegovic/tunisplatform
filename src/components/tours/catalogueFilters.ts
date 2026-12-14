@@ -17,7 +17,8 @@ export type DurationFilter =
   | "short-half"
   | "half-day"
   | "full-day"
-  | "two-day";
+  | "two-day"
+  | "multi-day";
 
 export type DifficultyFilter = "all" | "easy" | "moderate" | "active";
 export type SortOption =
@@ -41,6 +42,9 @@ export interface InitialCatalogueFilters {
   difficulty: DifficultyFilter;
   language: string;
   travellers: string;
+  /** Party carried through to tour pages; with children the adults are 13+. */
+  adults: string;
+  children: string;
   sort: SortOption;
   view: "grid" | "list";
 }
@@ -85,7 +89,8 @@ export function parseInitialCatalogueFilters(
     rawDuration === "short-half" ||
     rawDuration === "half-day" ||
     rawDuration === "full-day" ||
-    rawDuration === "two-day"
+    rawDuration === "two-day" ||
+    rawDuration === "multi-day"
       ? rawDuration
       : "all";
 
@@ -116,6 +121,12 @@ export function parseInitialCatalogueFilters(
 
   const view: "grid" | "list" = first("view") === "list" ? "list" : "grid";
 
+  const count = (key: string) =>
+    /^\d{1,2}$/.test(first(key)) ? String(Number(first(key))) : "";
+  const adults = count("adults");
+  const children = count("children");
+  const party = Number(adults) + Number(children);
+
   return {
     country,
     city,
@@ -132,7 +143,13 @@ export function parseInitialCatalogueFilters(
     family: first("family") === "true" || first("family") === "1",
     difficulty,
     language: first("language") || "all",
-    travellers: /^\d+$/.test(first("travellers")) ? first("travellers") : "",
+    travellers: /^\d+$/.test(first("travellers"))
+      ? first("travellers")
+      : party > 0
+        ? String(party)
+        : "",
+    adults,
+    children,
     sort,
     view,
   };
@@ -161,8 +178,27 @@ export function serializeCatalogueFilters(
   if (filters.family) params.set("family", "true");
   if (filters.difficulty !== "all") params.set("difficulty", filters.difficulty);
   if (filters.language !== "all") params.set("language", filters.language);
-  if (filters.travellers) params.set("travellers", filters.travellers);
+  if (filters.adults) params.set("adults", filters.adults);
+  if (filters.children) params.set("children", filters.children);
+  if (filters.travellers && !filters.adults) {
+    params.set("travellers", filters.travellers);
+  }
   if (filters.sort !== "recommended") params.set("sort", filters.sort);
   if (filters.view !== "grid") params.set("view", filters.view);
   return params;
+}
+
+/** Query for a tour link, so the booking panel opens with the same party and date. */
+export function getTourQuery(
+  filters: Pick<
+    InitialCatalogueFilters,
+    "date" | "adults" | "children" | "tourType"
+  >,
+): string {
+  const params = new URLSearchParams();
+  if (filters.date) params.set("date", filters.date);
+  if (filters.adults) params.set("adults", filters.adults);
+  if (Number(filters.children) > 0) params.set("children", filters.children);
+  if (filters.tourType === "private") params.set("tier", "vip");
+  return params.toString();
 }

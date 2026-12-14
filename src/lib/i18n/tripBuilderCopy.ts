@@ -101,7 +101,7 @@ export interface TripBuilderCopy {
     subtitle: string;
     printBtn: string;
     restDay: string;
-    dayTwoContinuation: string;
+    tourDay: (day: number, days: number) => string;
     swapEarlier: string;
     swapLater: string;
     plannedHours: (hours: string) => string;
@@ -255,7 +255,10 @@ const EN_COPY: TripBuilderCopy = {
       "Every orange bar shows how much of a 06:00–22:00 hotel day an excursion takes. Swap adjacent days to balance travel and rest.",
     printBtn: "Print day sheet",
     restDay: "Open day — beach, hotel or unscheduled time",
-    dayTwoContinuation: "Day 2 continuation (overnight return)",
+    tourDay: (day, days) =>
+      day === days
+        ? `Day ${day} of ${days}, back in the evening`
+        : `Day ${day} of ${days}`,
     swapEarlier: "Swap with previous day",
     swapLater: "Swap with next day",
     plannedHours: (hours) => `${hours} h planned`,
@@ -445,7 +448,10 @@ const PL_COPY: TripBuilderCopy = {
       "Pomarańczowy pasek pokazuje, jaką część dnia hotelowego (06:00–22:00) zajmuje wycieczka. Możesz zamieniać sąsiednie dni, aby zrównoważyć zwiedzanie i odpoczynek.",
     printBtn: "Drukuj plan dnia",
     restDay: "Dzień wolny — plaża, hotel lub czas bez sztywnego planu",
-    dayTwoContinuation: "Dzień 2 (powrót po noclegu)",
+    tourDay: (day, days) =>
+      day === days
+        ? `Dzień ${day} z ${days}, powrót`
+        : `Dzień ${day} z ${days}`,
     swapEarlier: "Zamień z poprzednim dniem",
     swapLater: "Zamień z kolejnym dniem",
     plannedHours: (hours) => `${hours} godz. w planie`,

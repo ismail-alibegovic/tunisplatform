@@ -233,7 +233,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await citySelect.selectOption("monastir");
 
     // 12 & 13. Change traveller count and verify per-person pricing calculation
-    // Monastir shared group: €155 adult, €105 child
+    // Monastir shared group: €155 adult, €77.50 child (half price)
     await expect(page.getByTestId("adults-count")).toHaveText("2");
     await expect(page.getByTestId("booking-total-price")).toContainText("€310");
 
@@ -246,7 +246,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
 
     await page.getByTestId("children-increment").click();
     await expect(page.getByTestId("children-count")).toHaveText("1");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€415");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€387.50");
 
     await page.getByTestId("children-decrement").click();
     await expect(page.getByTestId("children-count")).toHaveText("0");

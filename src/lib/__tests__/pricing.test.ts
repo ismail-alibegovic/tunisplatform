@@ -76,11 +76,11 @@ describe("pricing engine - calculateBookingPrice", () => {
     });
 
     expect(result.isOnRequest).toBe(false);
-    expect(result.baseTotal).toBe(2 * 65 + 2 * 40);
-    expect(result.total).toBe(210);
+    expect(result.baseTotal).toBe(2 * 65 + 2 * 32.5);
+    expect(result.total).toBe(195);
     expect(result.deposit.depositPercentage).toBe(30);
-    expect(result.deposit.amountDueNow).toBe(63);
-    expect(result.deposit.amountRemaining).toBe(147);
+    expect(result.deposit.amountDueNow).toBe(58.5);
+    expect(result.deposit.amountRemaining).toBe(136.5);
   });
 
   it("respects freeUnderAge when childAges are supplied", () => {
@@ -94,20 +94,32 @@ describe("pricing engine - calculateBookingPrice", () => {
 
     expect(result.freeChildren).toBe(1);
     expect(result.chargeableChildren).toBe(1);
-    expect(result.baseTotal).toBe(2 * 65 + 1 * 40);
-    expect(result.total).toBe(170);
-    expect(result.deposit.amountDueNow).toBe(170);
+    expect(result.baseTotal).toBe(2 * 65 + 1 * 32.5);
+    expect(result.total).toBe(162.5);
+    expect(result.deposit.amountDueNow).toBe(162.5);
     expect(result.deposit.amountRemaining).toBe(0);
   });
 
-  it("falls back to adultPrice when childPrice is null in per-person rules", () => {
+  it("charges children half the adult price whatever the rule says", () => {
     const result = calculateBookingPrice({
       priceRule: { ...perPersonRule, childPrice: null },
       adults: 1,
       children: 1,
     });
 
-    expect(result.baseTotal).toBe(130);
+    expect(result.baseTotal).toBe(97.5);
+  });
+
+  it("gives half price up to the age of 12 and the adult price from 13", () => {
+    const total = (childAges: number[]) =>
+      calculateBookingPrice({
+        priceRule: perPersonRule,
+        adults: 1,
+        children: childAges.length,
+        childAges,
+      }).total;
+    expect(total([12])).toBe(97.5);
+    expect(total([13])).toBe(130);
   });
 
   it("multiplies Standard (€59) and VIP (€89) by the number of travellers", () => {
@@ -127,8 +139,8 @@ describe("pricing engine - calculateBookingPrice", () => {
       children: 1,
     });
     expect(result.adultSubtotal).toBe(130);
-    expect(result.childSubtotal).toBe(40);
-    expect(result.baseTotal).toBe(170);
+    expect(result.childSubtotal).toBe(32.5);
+    expect(result.baseTotal).toBe(162.5);
   });
 
   it("flags party sizes above the maximum instead of capping the price", () => {
@@ -179,18 +191,18 @@ describe("pricing engine - calculateBookingPrice", () => {
       paymentMode: "pay-later",
     });
 
-    // baseTotal: 2*65 + 1*40 = 170
+    // baseTotal: 2*65 + 1*32.5 = 162.5
     // extras: (3 * 18) + (1 * 45) = 54 + 45 = 99
-    expect(result.baseTotal).toBe(170);
+    expect(result.baseTotal).toBe(162.5);
     expect(result.extrasTotal).toBe(99);
-    expect(result.total).toBe(269);
+    expect(result.total).toBe(261.5);
     expect(result.deposit.mode).toBe("pay-later");
     expect(result.deposit.amountDueNow).toBe(0);
-    expect(result.deposit.amountRemaining).toBe(269);
+    expect(result.deposit.amountRemaining).toBe(261.5);
   });
 
   it("applies DAYMORE10 (10%) and HOTEL5 (5%) promo codes before deposit computation and enforces guards", () => {
-    // DAYMORE10 on €210 subtotal -> €21 discount -> €189 total -> 30% deposit €56.70
+    // DAYMORE10 on €195 subtotal -> €19.50 discount -> €175.50 total -> 30% deposit €52.65
     const daymore = calculateBookingPrice({
       priceRule: perPersonRule,
       adults: 2,
@@ -206,11 +218,11 @@ describe("pricing engine - calculateBookingPrice", () => {
       code: "DAYMORE10",
       label: "10% off (DAYMORE10)",
       percentage: 10,
-      amount: 21,
+      amount: 19.5,
     });
-    expect(daymore.total).toBe(189);
-    expect(daymore.deposit.amountDueNow).toBe(56.7);
-    expect(daymore.deposit.amountRemaining).toBe(132.3);
+    expect(daymore.total).toBe(175.5);
+    expect(daymore.deposit.amountDueNow).toBe(52.65);
+    expect(daymore.deposit.amountRemaining).toBe(122.85);
 
     // HOTEL5 qualifies on 1-day <= 5.5h excursions
     const hotel5Valid = calculateBookingPrice({

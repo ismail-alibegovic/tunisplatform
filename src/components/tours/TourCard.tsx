@@ -7,13 +7,16 @@ import { SaveButton } from "@/components/ui/SaveButton";
 import type { ActiveLocale } from "@/config/locales";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
-import type { AvailabilityStatus } from "@/lib/availability";
+import type {
+  AvailabilityStatus,
+  SeasonSuitability,
+} from "@/lib/availability";
 import {
   formatDurationBadge,
   formatPriceEur,
   formatSeasonLabel,
 } from "@/lib/i18n/formatting";
-import { getStartingPriceForTour } from "@/lib/pricing";
+import { getChildUnitPrice, getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
 
@@ -35,6 +38,12 @@ export interface TourCardProps {
   className?: string;
   /** Replaces the cover photo. */
   photo?: { src: string; alt: string };
+  /** Carries the chosen party and date to the booking panel. */
+  query?: string;
+  /** Fit with the chosen season or date; only worth a line when it matters. */
+  suitability?: SeasonSuitability;
+  /** Spell out the child price when children are travelling. */
+  childrenInParty?: boolean;
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -48,7 +57,8 @@ const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
 
 /** Only worth a word when the tour does not run all year. */
 function seasonNote(tour: Tour, locale: ActiveLocale): string | null {
-  const seasons = tour.availableSeasons;
+  // Peak summer is part of summer, so it is not listed on its own.
+  const seasons = tour.availableSeasons.filter((s) => s !== "peak-summer");
   if (seasons.length === 0 || seasons.length >= 4) return null;
   return seasons.map((s) => formatSeasonLabel(s, locale, true)).join(", ");
 }
@@ -63,6 +73,9 @@ export function TourCard({
   photoClassName,
   className,
   photo: photoOverride,
+  query,
+  suitability,
+  childrenInParty = false,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
@@ -76,7 +89,7 @@ export function TourCard({
     tour.departureOptions.find((o) => o.citySlug === tour.primaryDepartureCity);
 
   const cover = photoOverride ?? tour.images.find((i) => i.isPrimary) ?? tour.images[0];
-  const href = `/tours/${tour.slug}`;
+  const href = `/tours/${tour.slug}${query ? `?${query}` : ""}`;
   const season = seasonNote(tour, locale);
   const compact = variant === "compact";
   const hasPrice = !price.isOnRequest && price.amount !== null;
@@ -116,6 +129,16 @@ export function TourCard({
             {messages.tourCard.perPerson}
             <br />
             {price.priceScopeLabel}
+            <span
+              data-testid="tour-card-child-price"
+              className={cn(
+                "block font-semibold",
+                childrenInParty ? "text-accent" : "text-slate",
+              )}
+            >
+              {messages.tourCard.childFrom}{" "}
+              {formatPriceEur(getChildUnitPrice(price.amount), locale)}
+            </span>
           </>
         )}
       </span>
@@ -142,6 +165,21 @@ export function TourCard({
       {availabilityBadge.message}
     </p>
   );
+
+  const seasonFit = !availabilityBadge?.status.startsWith("out") &&
+    (suitability === "heat-caution" || suitability === "ideal") && (
+      <p
+        data-testid="tour-card-season-fit"
+        className={cn(
+          "text-[13px] font-semibold",
+          suitability === "ideal" ? "text-olive" : "text-accent",
+        )}
+      >
+        {suitability === "ideal"
+          ? messages.availability.suitability.ideal
+          : messages.availability.suitability.heatCaution}
+      </p>
+    );
 
   const photo = cover && (
     <LocaleLink
@@ -194,6 +232,7 @@ export function TourCard({
           </h3>
           <div className="mt-1.5">{meta}</div>
           {badge}
+          {seasonFit}
         </div>
         <div className="col-span-2 sm:col-span-1 sm:col-start-2 lg:col-start-auto">
           {dayLine}
@@ -247,6 +286,7 @@ export function TourCard({
         </h3>
         <div className="mt-2">{meta}</div>
         {badge}
+        {seasonFit}
         <div className="mt-auto flex items-end gap-5 pt-4">
           {dayLine}
           {priceBlock}

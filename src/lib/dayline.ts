@@ -33,14 +33,19 @@ export interface DaySpan {
   back: string;
 }
 
-export function getDaySpan(departure: string, back: string): DaySpan | null {
+/** On longer trips `width` can be negative: the last day may end before the first began. */
+export function getDaySpan(
+  departure: string,
+  back: string,
+  days = 1,
+): DaySpan | null {
   const from = parseClock(departure);
   const to = parseClock(back);
   if (from === null || to === null) return null;
   const left = dayPercent(from);
   return {
     left,
-    width: Math.max(2, dayPercent(to) - left),
+    width: days > 1 ? dayPercent(to) - left : Math.max(2, dayPercent(to) - left),
     out: formatClock(departure),
     back: formatClock(back),
   };

@@ -97,7 +97,6 @@ export interface ResolvedBookingDisplay {
   chargeableChildren: number;
   freeChildren: number;
   freeUnderAge?: number;
-  childRateUnconfirmed: boolean;
 }
 
 export function resolveBookingDisplayData(
@@ -152,7 +151,6 @@ export function resolveBookingDisplayData(
   let chargeableChildren = booking.children;
   let freeChildren = 0;
   let freeUnderAge: number | undefined;
-  let childRateUnconfirmed = false;
 
   if (!booking.pricingSummary.isOnRequest) {
     if (matchedVariant) {
@@ -171,10 +169,6 @@ export function resolveBookingDisplayData(
       chargeableChildren = calc.chargeableChildren;
       freeChildren = calc.freeChildren;
       freeUnderAge = matchedVariant.priceRule.freeUnderAge;
-      childRateUnconfirmed =
-        calc.chargeableChildren > 0 &&
-        (matchedVariant.priceRule.childPrice === null ||
-          matchedVariant.priceRule.childPrice === undefined);
     } else if (
       booking.children === 0 &&
       booking.pricingSummary.baseTotal !== null &&
@@ -220,7 +214,6 @@ export function resolveBookingDisplayData(
     chargeableChildren,
     freeChildren,
     freeUnderAge,
-    childRateUnconfirmed,
   };
 }
 
@@ -575,11 +568,6 @@ export function buildDownloadableVoucherHtml(
             <td class="muted">${escapeHtml(vCopy.childrenSubtotal)} (${resolved.chargeableChildren} × ${escapeHtml(formatPriceEur(resolved.childUnitPrice, displayLocale))})</td>
             <td class="mono right">${escapeHtml(formatPriceEur(resolved.childSubtotal, displayLocale))}</td>
           </tr>`
-              : ""
-          }
-          ${
-            resolved.childRateUnconfirmed
-              ? `<tr><td colspan="2" class="muted" style="font-size: 11px;">${escapeHtml(vCopy.childRateToBeConfirmed)}</td></tr>`
               : ""
           }
           ${extrasRows}

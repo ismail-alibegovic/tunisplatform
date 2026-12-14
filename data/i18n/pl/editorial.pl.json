@@ -321,7 +321,7 @@
   "faq": {
     "badge": "Centrum pomocy podróżnych",
     "heroTitle": "Najczęściej zadawane pytania",
-    "heroSubtitle": "Praktyczne odpowiedzi dotyczące rezerwacji i cen w EUR, dostępności sezonowej, odbiorów spod hoteli w sześciu miastach wyjazdowych, dwudniowych wypraw na Saharę, opcji VIP oraz zasad podglądu.",
+    "heroSubtitle": "Praktyczne odpowiedzi dotyczące rezerwacji i cen w EUR, dostępności sezonowej, odbiorów spod hoteli w sześciu miastach wyjazdowych, wypraw na Saharę, opcji VIP oraz zasad podglądu.",
     "ctaLabel": "Wyślij zapytanie",
     "groups": [
       {
@@ -331,7 +331,11 @@
         "items": [
           {
             "question": "Jak liczona jest cena standardowa i cena VIP?",
-            "answer": "Obie ceny są za osobę, a VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa. Wystarczy pomnożyć cenę przez liczbę uczestników; osobna cena dla dzieci obowiązuje tylko tam, gdzie ją podano. Pozycje „Cena na zapytanie” wycenia lokalny organizator."
+            "answer": "Obie ceny są za osobę, a VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa. Dzieci w wieku 0–12 lat płacą połowę ceny dorosłego. Pozycje „Cena na zapytanie” wycenia lokalny organizator."
+          },
+          {
+            "question": "Ile płacą dzieci?",
+            "answer": "Dzieci w wieku 0–12 lat płacą 50% ceny osoby dorosłej, zarówno w opcji standardowej, jak i VIP. Na części wycieczek grupowych dzieci poniżej 3 lat jadą bezpłatnie. Informacja jest na stronie wycieczki. Od 13 lat obowiązuje cena dla dorosłych. Przy rezerwacji podaj liczbę i wiek dzieci, a zniżka pojawi się w podsumowaniu w osobnej pozycji."
           },
           {
             "question": "Dlaczego ceny mogą różnić się nieznacznie w zależności od miasta wyjazdowego?",
@@ -350,7 +354,11 @@
         "items": [
           {
             "question": "Które wycieczki odbywają się jesienią, zimą i wiosną?",
-            "answer": "Wycieczki kulturowe (El Dżem, Kairuan, Tunis, Kartagina, Dugga), wędrówki w rejonie Zaghouan, parki rodzinne oraz dwudniowe wyprawy na Saharę działają przez cały rok i są szczególnie wygodne przy łagodnych temperaturach od jesieni do wiosny."
+            "answer": "Wycieczki kulturowe (El Dżem, Kairuan, Tunis, Kartagina, Dugga), wędrówki w rejonie Zaghouan, parki rodzinne oraz większość wypraw na Saharę i tras kilkudniowych działają przez cały rok i są szczególnie wygodne przy łagodnych temperaturach od jesieni do wiosny."
+          },
+          {
+            "question": "Czy w lipcu i sierpniu na Saharze nie jest za gorąco?",
+            "answer": "Większość tras nadal się odbywa, ale w południe na południu kraju jest często około 40°C. Takie wyjazdy oznaczamy informacją o upale i polecamy w zamian morze, mediny oraz poranne wycieczki półdniowe. Jeśli się zdecydujesz, licz się z wczesnym wyjazdem i długim odpoczynkiem w środku dnia."
           },
           {
             "question": "Czy rejsy na Wyspy Kuriat i wyprawy morskie działają przez cały rok?",
@@ -379,20 +387,24 @@
       },
       {
         "id": "sahara-2-day",
-        "title": "Dwudniowe wyprawy na Saharę",
-        "description": "Praktyczne informacje o trasach 2 dni / 1 noc przez Matmatę, Douz, Ksar Ghilane i Tozeur.",
+        "title": "Sahara i wyprawy kilkudniowe",
+        "description": "Praktyczne informacje o noclegach na pustyni i trasach od trzech do siedmiu dni.",
         "items": [
           {
-            "question": "Dlaczego wyprawy na Saharę trwają 2 dni / 1 noc?",
-            "answer": "Z wybrzeża Sahelu i północy Tunezji przejazd do Matmaty, Douz czy Tozeur zajmuje około 4,5–6 godzin w jedną stronę. Rytm 2 dni / 1 noc pozwala spokojnie zobaczyć El Dżem, domy troglodytów, wydmy o zachodzie słońca, Chott El Jerid i górskie oazy bez wyczerpującego powrotu tego samego dnia."
+            "question": "Ile czasu zaplanować na Saharę?",
+            "answer": "Z wybrzeża Sahelu i północy Tunezji przejazd do Matmaty, Douz czy Tozeur zajmuje około 4,5–6 godzin w jedną stronę. Dwa dni i jedna noc to najkrótszy wygodny wariant: pozwala spokojnie zobaczyć El Dżem, domy troglodytów, wydmy o zachodzie słońca, Chott El Jerid i górskie oazy. W trzy lub cztery dni można dodać Tozeur, ksary w okolicy Tatawin albo wędrówkę z wielbłądami."
+          },
+          {
+            "question": "Jak wyglądają trasy od trzech do siedmiu dni?",
+            "answer": "Na stronie każdej trasy znajdziesz plan dzień po dniu, wszystkie przystanki na mapie i czas przejazdu między nimi. Wyjeżdżasz ze swojego miasta, nocujesz po drodze i wracasz na wybrzeże ostatniego wieczoru. Trasę, hotele i dokładny zakres usług potwierdza lokalny organizator."
           },
           {
             "question": "Co warto spakować na nocleg w obozie na Saharze lub w hotelu na południu?",
             "answer": "Wystarczy mały plecak na jedną noc (główny bagaż może zostać w hotelu nad morzem lub w bagażniku pojazdu), cieplejsza warstwa odzieży na pustynne wieczory od października do kwietnia, ochrona przed słońcem, zakryte buty do chodzenia oraz strój kąpielowy na wizytę przy termalnym źródle w Ksar Ghilane."
           },
           {
-            "question": "Czy mogę zaplanować inną wycieczkę na dzień bezpośrednio po starcie 2-dniowej Sahary?",
-            "answer": "Nie — dwudniowa wycieczka na Saharę wraca na wybrzeże wieczorem drugiego dnia. Planer podróży automatycznie zajmuje zarówno Dzień 1, jak i Dzień 2, i ostrzega przed nałożeniem się terminów."
+            "question": "Czy w trakcie wyprawy kilkudniowej mogę zaplanować inną wycieczkę?",
+            "answer": "Nie. Wyprawa kilkudniowa wraca na wybrzeże wieczorem ostatniego dnia. Planer podróży zajmuje wszystkie jej dni i ostrzega przed nałożeniem się terminów."
           }
         ]
       },
@@ -466,7 +478,7 @@
           "note": "Ostateczne zasady anulacji i niepojawienia się na miejscu potwierdza operator."
         },
         {
-          "type": "Wyprawy na Saharę 2 dni / 1 noc",
+          "type": "Sahara i wyprawy kilkudniowe",
           "window": "Poglądowo: do 48 godzin przed wyjazdem",
           "note": "Zasady rezerwacji miejsc noclegowych w obozie lub hotelu potwierdza operator."
         },
@@ -487,6 +499,10 @@
         {
           "label": "Ceny standardowe i VIP:",
           "body": "Obie ceny są podane za osobę w EUR. VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa."
+        },
+        {
+          "label": "Dzieci:",
+          "body": "Dzieci w wieku 0–12 lat płacą 50% ceny osoby dorosłej. Na części wycieczek grupowych dzieci poniżej 3 lat jadą bezpłatnie. Informacja jest na stronie wycieczki. Liczy się wiek w dniu wyjazdu."
         },
         {
           "label": "Usługi z wyceną Cena na zapytanie i Transfer VIP:",

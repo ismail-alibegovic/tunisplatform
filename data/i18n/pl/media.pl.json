@@ -155,13 +155,9 @@
     "alt": "IX-wieczne koliste kamienne zbiorniki wodne dynastii Aghlabidów w Kairuanie",
     "caption": "Zabytkowe IX-wieczne baseny hydrotechniczne Aghlabidów w Kairuanie."
   },
-  "kairouan-medina": {
-    "alt": "Tradycyjne ściany w odcieniu ochry, rzeźbione drewniane drzwi i spokojne uliczki w medynie w Kairuanie",
-    "caption": "Historyczne zaułki wewnątrz wpisanej na listę UNESCO medyny w Kairuanie."
-  },
   "kairouan-carpets": {
-    "alt": "Ręcznie tkane wełniane dywany o geometrycznych wzorach wyeksponowane przy ścianie w medynie w Kairuanie",
-    "caption": "Ręcznie wiązane dywany z Kairuanu ukazujące wielowiekowe tradycje tkackie."
+    "alt": "Niebieskie drzwi z ćwiekami i panele z płytek przy sklepie z dywanami w Kairuanie",
+    "caption": "Sklep z dywanami i niebieskimi drzwiami w Kairuanie."
   },
   "dougga-capitol": {
     "alt": "Korynckie kolumny portyku II-wiecznej świątyni Kapitolu rzymskiego w Dugdze",
@@ -446,5 +442,57 @@
   "dougga-theatre-view": {
     "alt": "Kolumny na scenie rzymskiego teatru w Dugdze",
     "caption": "Scena rzymskiego teatru."
+  },
+  "chenini-village": {
+    "alt": "Kamienne domy i biały meczet w Chenini na nagim zboczu",
+    "caption": "Wioska Chenini na wzgórzu."
+  },
+  "douiret-village": {
+    "alt": "Ruiny wioski Douiret na wzgórzu w wieczornym świetle",
+    "caption": "Douiret pod koniec dnia."
+  },
+  "ksar-hadada": {
+    "alt": "Dwa rzędy sklepionych spichlerzy w Ksar Hadada",
+    "caption": "Dawne spichlerze w Ksar Hadada."
+  },
+  "toujane-village": {
+    "alt": "Kamienna wioska Toujane u stóp długiego górskiego grzbietu",
+    "caption": "Toujane widziane z górskiej drogi."
+  },
+  "makthar-arch": {
+    "alt": "Samotny łuk Trajana na rzymskim stanowisku w Makthar",
+    "caption": "Łuk Trajana w Makthar."
+  },
+  "sbeitla-capitol": {
+    "alt": "Trzy rzymskie świątynie obok siebie na brukowanym forum w Sbeitli",
+    "caption": "Trzy świątynie w Sbeitli."
+  },
+  "tunisia-vineyard": {
+    "alt": "Kiście białych winogron wśród liści winorośli",
+    "caption": "Białe winogrona na krzewie w Tunezji."
+  },
+  "activity-parasailing": {
+    "alt": "Żółty spadochron nad morzem widziany z plaży",
+    "caption": "Parasailing u wybrzeży Mahdii."
+  },
+  "mides-oasis": {
+    "alt": "Wysokie palmy daktylowe przy nagich wzgórzach Mides",
+    "caption": "Gaj palmowy w Mides."
+  },
+  "tabarka-bay": {
+    "alt": "Zatoka i białe miasto Tabarka widziane przez kamienny łuk",
+    "caption": "Zatoka Tabarki przez stary kamienny łuk."
+  },
+  "tabarka-harbour": {
+    "alt": "Łódź zostawiająca biały ślad na tle Tabarki i zielonych wzgórz",
+    "caption": "Łódź u wybrzeży Tabarki."
+  },
+  "el-kef-kasbah": {
+    "alt": "Kamienne arkady wewnątrz kasby w El Kef pod błękitnym niebem",
+    "caption": "Wnętrze kasby w El Kef."
+  },
+  "couscous-plate": {
+    "alt": "Gliniana misa kuskusu z mięsem, ciecierzycą, dynią i zieloną papryką",
+    "caption": "Tradycyjny tunezyjski kuskus."
   }
 }

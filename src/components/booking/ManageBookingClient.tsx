@@ -746,14 +746,6 @@ export function ManageBookingClient({
                             </dd>
                           </div>
                         )}
-                      {activeResolved.childRateUnconfirmed && (
-                        <p
-                          data-testid="manage-child-rate-note"
-                          className="rounded-lg border border-sand bg-ivory px-2.5 py-1.5 text-[11px] leading-relaxed text-slate"
-                        >
-                          {mCopy.childRateToBeConfirmed}
-                        </p>
-                      )}
                       {!activeBooking.pricingSummary.isOnRequest &&
                         activeDiscountAmount > 0 && (
                           <div className="flex justify-between gap-2 text-olive font-semibold">

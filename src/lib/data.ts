@@ -152,16 +152,29 @@ export async function getGuides(): Promise<Guide[]> {
     .sort((a, b) => a.order - b.order);
 }
 
+export type TourRoadRoutesByCity = Partial<Record<DepartureHubSlug, RoadRoute>>;
+export type RoadRouteRecord = Record<string, TourRoadRoutesByCity>;
+
+const RoadRouteRecordSchema: z.ZodType<RoadRouteRecord> = z.record(
+  z.string(),
+  z.record(z.string(), RoadRouteSchema) as z.ZodType<TourRoadRoutesByCity>,
+);
+
+/**
+ * Load all precomputed road geometries across every excursion slug and departure city
+ * from data/routes.json (used by the Tunisia Master Map and destination route overlays).
+ */
+export async function getAllRoadRoutes(): Promise<RoadRouteRecord> {
+  return readDataFile("routes.json", RoadRouteRecordSchema);
+}
+
 /**
  * Road geometry by departure city for one tour. Empty for boat trips and for
  * stops the road router cannot reach; maps then draw a labelled straight line.
  */
 export async function getRoadRoutes(
   slug: string,
-): Promise<Partial<Record<DepartureHubSlug, RoadRoute>>> {
-  const routes = await readDataFile(
-    "routes.json",
-    z.record(z.string(), z.record(z.string(), RoadRouteSchema)),
-  );
+): Promise<TourRoadRoutesByCity> {
+  const routes = await getAllRoadRoutes();
   return routes[slug] ?? {};
 }

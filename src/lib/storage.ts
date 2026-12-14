@@ -167,10 +167,10 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       basis: "per-person",
       currency: "EUR",
       isOnRequest: false,
-      baseTotal: 415,
+      baseTotal: 387.5,
       extrasTotal: 54,
       discountAmount: 0,
-      total: 469,
+      total: 441.5,
       adultsCount: 2,
       childrenCount: 1,
       infantsCount: 0,
@@ -181,8 +181,8 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       mode: "full",
       currency: "EUR",
       depositPercentage: 100,
-      totalAmount: 469,
-      amountDueNow: 469,
+      totalAmount: 441.5,
+      amountDueNow: 441.5,
       amountRemaining: 0,
       status: "paid",
       paidAt: "2026-05-14T14:30:00.000Z",
@@ -405,7 +405,8 @@ export function getStoredBookings(): Booking[] {
   const migrated = migrateStoredBookings(existing);
   const needsPersist =
     migrated.length !== existing.length ||
-    window.localStorage.getItem(STORAGE_KEYS.bookings) === null;
+    window.localStorage.getItem(STORAGE_KEYS.bookings) === null ||
+    JSON.stringify(migrated) !== JSON.stringify(existing);
   if (needsPersist) {
     writeJson(STORAGE_KEYS.bookings, migrated);
   }
@@ -413,16 +414,46 @@ export function getStoredBookings(): Booking[] {
 }
 
 /**
- * Browsers that used the earlier demo still hold bookings priced per vehicle.
- * Sample bookings are refreshed from the seed; anything else that no longer
- * matches the booking schema is dropped instead of showing a stale price.
+ * Browsers that used the earlier demo still hold bookings priced per vehicle or
+ * with legacy non-50% child demo totals. Sample bookings are refreshed from the
+ * seed; anything else that no longer matches the booking schema is dropped
+ * instead of showing a stale price.
  */
 export function migrateStoredBookings(stored: unknown[]): Booking[] {
   if (!Array.isArray(stored)) return [];
   const seeds = new Map(DEMO_SEED_BOOKINGS.map((b) => [b.id, b]));
   return stored.flatMap((entry) => {
     const parsed = BookingSchema.safeParse(entry);
-    if (parsed.success) return [parsed.data];
+    if (parsed.success) {
+      const data = parsed.data;
+      if (
+        data.isDemoSeed &&
+        data.id === "booking-demo-sah02" &&
+        data.pricingSummary.baseTotal === 415 &&
+        data.pricingSummary.total === 469
+      ) {
+        const seed = seeds.get("booking-demo-sah02")!;
+        const nextTotal = seed.pricingSummary.total!;
+        const isPaidMode =
+          data.payment.mode === "full" && data.payment.amountRemaining === 0;
+        return [
+          {
+            ...data,
+            pricingSummary: {
+              ...data.pricingSummary,
+              baseTotal: seed.pricingSummary.baseTotal,
+              total: nextTotal,
+            },
+            payment: {
+              ...data.payment,
+              totalAmount: nextTotal,
+              amountDueNow: isPaidMode ? nextTotal : data.payment.amountDueNow,
+            },
+          },
+        ];
+      }
+      return [data];
+    }
     const id =
       entry && typeof entry === "object"
         ? (entry as { id?: unknown }).id

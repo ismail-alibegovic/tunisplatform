@@ -244,6 +244,8 @@ export interface Messages {
       halfDay: string;
       fullDay: string;
       multiDay: string;
+      twoDay: string;
+      threePlusDays: string;
     };
     formatLabel: string;
     allFormats: string;
@@ -279,9 +281,13 @@ export interface Messages {
     availableFromCity: string;
     notFromCity: string;
     summerBadge: string;
+    peakSummerBadge: string;
     offSeasonBadge: string;
     allYearBadge: string;
+    multiDayBadge: string;
     familyBadge: string;
+    childFrom: string;
+    childDiscountBadge: string;
     instantConfirmation: string;
     requestConfirmation: string;
     vipBadge: string;
@@ -338,6 +344,9 @@ export interface Messages {
       children: string;
       infants: string;
       childAges: string;
+      childDiscountNote: string;
+      adultAgeHint: string;
+      childAgeHint: string;
       optionalExtras: string;
       totalLabel: string;
       depositLabel: string;
@@ -385,6 +394,10 @@ export interface Messages {
     partialEstimateNote: string;
     maxCapacityWarning: string;
     minParticipantsWarning: string;
+    childDiscountBadge: string;
+    childAgeRange: string;
+    adultAgeRange: string;
+    childRateRule: string;
   };
   availability: {
     available: string;
@@ -404,22 +417,34 @@ export interface Messages {
     operatorConfirmationRequired: string;
     seasons: {
       all: string;
+      spring: string;
       summer: string;
+      "peak-summer": string;
       autumn: string;
       winter: string;
-      spring: string;
     };
     seasonShort: {
       all: string;
+      spring: string;
       summer: string;
+      "peak-summer": string;
       autumn: string;
       winter: string;
-      spring: string;
     };
     seasonalBadges: {
+      spring: string;
       summer: string;
+      peakSummer: string;
+      autumn: string;
+      winter: string;
       offSeason: string;
       allYear: string;
+    };
+    suitability: {
+      ideal: string;
+      available: string;
+      heatCaution: string;
+      outOfSeason: string;
     };
   };
   booking: {
@@ -574,6 +599,9 @@ export interface Messages {
     adultLabel: string;
     childLabel: string;
     infantLabel: string;
+    childDiscountNote: string;
+    adultAgeHint: string;
+    childAgeHint: string;
     paymentSectionTitle: string;
     payFullTitle: string;
     payFullDesc: string;
@@ -1183,7 +1211,9 @@ export const enMessages: Messages = {
       short: "1–3 Hours",
       halfDay: "Half Day (up to 6h)",
       fullDay: "Full Day (6h+)",
-      multiDay: "2-Day Sahara",
+      multiDay: "Multi-Day (2+ days)",
+      twoDay: "2 Days / 1 Night",
+      threePlusDays: "3+ Days Circuit",
     },
     formatLabel: "Experience format",
     allFormats: "Standard or VIP",
@@ -1220,9 +1250,13 @@ export const enMessages: Messages = {
     availableFromCity: "Departs from",
     notFromCity: "Check departure city",
     summerBadge: "Summer",
+    peakSummerBadge: "Peak Summer (Jul–Aug)",
     offSeasonBadge: "Autumn–Spring",
     allYearBadge: "Available All Year",
+    multiDayBadge: "Multi-Day",
     familyBadge: "Family-friendly",
+    childFrom: "Children 0–12:",
+    childDiscountBadge: "Children up to 12 yrs: 50% off",
     instantConfirmation: "Instant confirmation",
     requestConfirmation: "Operator confirmation",
     vipBadge: "VIP Experience",
@@ -1280,6 +1314,9 @@ export const enMessages: Messages = {
       children: "Children",
       infants: "Infants",
       childAges: "Child ages",
+      childDiscountNote: "Children up to 12 yrs: 50% off",
+      adultAgeHint: "Age 13+",
+      childAgeHint: "Ages 0–12 · 50% off",
       optionalExtras: "Optional extras",
       totalLabel: "Estimated total",
       depositLabel: "Deposit due now",
@@ -1329,6 +1366,11 @@ export const enMessages: Messages = {
       "Subtotal covers priced excursions only; on-request experiences are quoted separately by the operator.",
     maxCapacityWarning: "Maximum capacity for this option is",
     minParticipantsWarning: "Minimum participants required:",
+    childDiscountBadge: "Children up to 12 yrs: 50% off",
+    childAgeRange: "Ages 0–12 (50% off)",
+    adultAgeRange: "Age 13+",
+    childRateRule:
+      "Children up to 12 years receive 50% off the adult per-person price. From age 13, the adult price applies.",
   },
   availability: {
     available: "Available",
@@ -1348,22 +1390,34 @@ export const enMessages: Messages = {
     operatorConfirmationRequired: "Operator confirmation",
     seasons: {
       all: "All seasons",
+      spring: "Spring (Mar–May)",
       summer: "Summer (Jun–Aug)",
+      "peak-summer": "Peak Summer (Jul–Aug)",
       autumn: "Autumn (Sep–Nov)",
       winter: "Winter (Dec–Feb)",
-      spring: "Spring (Mar–May)",
     },
     seasonShort: {
       all: "All seasons",
+      spring: "Spring",
       summer: "Summer",
+      "peak-summer": "Peak Summer",
       autumn: "Autumn",
       winter: "Winter",
-      spring: "Spring",
     },
     seasonalBadges: {
+      spring: "Spring Experiences",
       summer: "Summer Experiences",
+      peakSummer: "Peak Summer (Jul–Aug)",
+      autumn: "Autumn Experiences",
+      winter: "Winter Experiences",
       offSeason: "Autumn, Winter & Spring Experiences",
       allYear: "Available All Year",
+    },
+    suitability: {
+      ideal: "Best in this season",
+      available: "Operating in this season",
+      heatCaution: "Early start — midday heat in Jul–Aug",
+      outOfSeason: "Not operating in this season",
     },
   },
   booking: {
@@ -1533,6 +1587,9 @@ export const enMessages: Messages = {
     adultLabel: "Adults",
     childLabel: "Children",
     infantLabel: "Infants",
+    childDiscountNote: "Children up to 12 yrs: 50% off",
+    adultAgeHint: "Age 13+",
+    childAgeHint: "Ages 0–12 (50% off)",
     paymentSectionTitle: "Payment Option (Preview Simulation)",
     payFullTitle: "Pay in full now (Simulated)",
     payFullDesc: "100% simulated card confirmation — no real charge is made.",
@@ -1664,8 +1721,8 @@ export const enMessages: Messages = {
       },
       {
         feature: "Pricing Structure",
-        standard: "Per adult & per child (often free for toddlers)",
-        vip: "Priced per person, or Price on request for tailor-made routes",
+        standard: "Per adult, with 50% off for children up to 12 years",
+        vip: "Priced per person (50% off for children up to 12 years), or Price on request for tailor-made routes",
       },
       {
         feature: "Pickup & Pacing",

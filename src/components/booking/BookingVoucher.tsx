@@ -580,15 +580,6 @@ export function BookingVoucher({
                     </div>
                   )}
 
-                {resolved.childRateUnconfirmed && (
-                  <p
-                    data-testid="voucher-child-rate-note"
-                    className="rounded-lg border border-sand bg-ivory px-3 py-2 text-xs leading-relaxed text-slate"
-                  >
-                    {vCopy.childRateToBeConfirmed}
-                  </p>
-                )}
-
                 {resolved.displayExtras.map((extra) => (
                   <div
                     key={extra.extraId}
