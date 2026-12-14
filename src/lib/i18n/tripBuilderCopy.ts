@@ -142,9 +142,18 @@ export interface TripBuilderCopy {
       phone: string;
     };
   };
+  request: {
+    book: string;
+    quote: string;
+    view: string;
+    start: string;
+    intro: string;
+    reassure: string;
+    clash: string;
+    seeClash: string;
+  };
   mobileBar: {
     plannedLabel: (excursions: number, attractions: number) => string;
-    requestBtn: string;
   };
   regions: Record<string, string>;
   attractionCategories: Record<Attraction["category"], string>;
@@ -287,7 +296,7 @@ const EN_COPY: TripBuilderCopy = {
     notesLabel: "Notes for the planner",
     notesPlaceholder:
       "Hotel name, child seat requests, pacing preferences, or special stops…",
-    submitBtn: "Save quote request (Demo)",
+    submitBtn: "Send request (demo)",
     demoNote:
       "Demo preview: stored locally in your browser. Final availability and rates are confirmed directly by the operator.",
     confirmationBadge: "Simulated quote saved",
@@ -305,6 +314,16 @@ const EN_COPY: TripBuilderCopy = {
       phone: "Please enter a phone or WhatsApp number (at least 6 characters).",
     },
   },
+  request: {
+    book: "Request booking",
+    quote: "Request a quote",
+    view: "View your request",
+    start: "Choose your first excursion",
+    intro: "Your plan comes with you. Add your contact details and send the request.",
+    reassure: "No need to save the plan first. Nothing is paid now.",
+    clash: "Some dates need another look. You can still send the plan, and we will suggest other dates.",
+    seeClash: "See which dates",
+  },
   mobileBar: {
     plannedLabel: (excursions, attractions) => {
       const parts: string[] = [];
@@ -316,7 +335,6 @@ const EN_COPY: TripBuilderCopy = {
       }
       return parts.join(" · ") || "Empty plan";
     },
-    requestBtn: "Quote",
   },
   regions: {
     kairouan: "Kairouan",
@@ -481,7 +499,7 @@ const PL_COPY: TripBuilderCopy = {
     notesLabel: "Uwagi dla organizatora",
     notesPlaceholder:
       "Nazwa hotelu, foteliki dziecięce, preferowane tempo zwiedzania lub dodatkowe przystanki…",
-    submitBtn: "Zapisz zapytanie o wycenę (Demo)",
+    submitBtn: "Wyślij zapytanie (demo)",
     demoNote:
       "Tryb podglądu: zapytanie zostaje zapisane lokalnie w przeglądarce. Ostateczne terminy i ceny potwierdza lokalny organizator.",
     confirmationBadge: "Symulacja wyceny zapisana",
@@ -498,6 +516,16 @@ const PL_COPY: TripBuilderCopy = {
       email: "Podaj poprawny adres e-mail.",
       phone: "Podaj numer telefonu lub WhatsApp (min. 6 znaków).",
     },
+  },
+  request: {
+    book: "Poproś o rezerwację",
+    quote: "Poproś o wycenę",
+    view: "Zobacz zapytanie",
+    start: "Wybierz pierwszą wycieczkę",
+    intro: "Twój plan jest już w zapytaniu. Dodaj dane kontaktowe i wyślij.",
+    reassure: "Nie musisz wcześniej zapisywać planu. Teraz nic nie płacisz.",
+    clash: "Część terminów wymaga sprawdzenia. Możesz wysłać plan, a my zaproponujemy inne daty.",
+    seeClash: "Zobacz, które",
   },
   mobileBar: {
     plannedLabel: (excursions, attractions) => {
@@ -522,7 +550,6 @@ const PL_COPY: TripBuilderCopy = {
       }
       return parts.join(" · ") || "Pusty plan";
     },
-    requestBtn: "Wycena",
   },
   regions: {
     kairouan: "Kairuan",

@@ -54,6 +54,8 @@ export default async function BuildYourTripPage({
   }
   const locale: ActiveLocale = lang;
   const copy = getTripBuilderCopy(locale);
+  // Opening the booking step must not start the planner afresh.
+  const planQuery = { ...query, request: undefined };
 
   const [tours, collections, destinations, rawAttractions, photo] =
     await Promise.all([
@@ -131,7 +133,7 @@ export default async function BuildYourTripPage({
       </header>
 
       <TripBuilderClient
-        key={JSON.stringify(query)}
+        key={JSON.stringify(planQuery)}
         tours={tours}
         attractions={attractions}
         collections={collections}

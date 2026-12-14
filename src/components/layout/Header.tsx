@@ -19,6 +19,8 @@ import {
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { getSiteCopy, type SiteCopy } from "@/lib/i18n/site";
+import { isPlanEmpty } from "@/lib/tripPlan";
+import { useToday } from "@/lib/useToday";
 import { cn } from "@/lib/utils";
 
 type PanelKey = "excursions" | "stay";
@@ -146,8 +148,17 @@ export function Header() {
     setPreferredDepartureCity,
     savedTourSlugs,
     savedCollectionSlugs,
+    tripDraft,
     isHydrated,
   } = useTravelPreferences();
+  const today = useToday();
+  // A plan in progress is what this visitor wants to book.
+  const hasPlan =
+    isHydrated &&
+    today !== null &&
+    tripDraft !== null &&
+    !isPlanEmpty(tripDraft) &&
+    tripDraft.end >= today;
 
   // Open state is tied to the path, so navigating always closes everything.
   const [panel, setPanel] = useState<{ key: PanelKey; path: string } | null>(
@@ -290,14 +301,21 @@ export function Header() {
               {nav.bookings}
             </LocaleLink>
             <LocaleLink
-              href="/tours"
+              href={hasPlan ? "/build-your-trip?request=1" : "/tours"}
               data-testid="header-book"
               className={cn(
                 buttonVariants({ variant: "primary", size: "sm" }),
                 "min-h-11 px-4 text-[15px] lg:min-h-10",
               )}
             >
-              {nav.book}
+              {hasPlan ? (
+                <>
+                  <span className="max-[24rem]:hidden">{nav.bookPlan}</span>
+                  <span className="min-[24.01rem]:hidden">{nav.book}</span>
+                </>
+              ) : (
+                nav.book
+              )}
             </LocaleLink>
             <button
               type="button"

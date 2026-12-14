@@ -1,13 +1,14 @@
 "use client";
 
 import { getSiteCopy } from "@/lib/i18n/site";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import {
   AlertOctagon,
   AlertTriangle,
   ArrowDown,
+  ArrowRight,
   ArrowUp,
   Car,
   Check,
@@ -38,7 +39,8 @@ import {
   type BuilderLineItem,
 } from "@/components/trip-builder/tripBuilderTypes";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { Button, buttonVariants } from "@/components/ui/Button";
 import { DayLine } from "@/components/ui/DayLine";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -588,34 +590,34 @@ export function TripBuilderClient({
   const [phone, setPhone] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
-  const [submittedQuote, setSubmittedQuote] =
-    useState<CustomTripRequest | null>(null);
+  const [submitted, setSubmitted] = useState<{
+    quote: CustomTripRequest;
+    plan: string;
+  } | null>(null);
   const [quoteVersion, setQuoteVersion] = useState(0);
   const quoteSectionRef = useRef<HTMLDivElement | null>(null);
-  const [isQuoteSectionVisible, setIsQuoteSectionVisible] = useState(false);
+  const estimateActionRef = useRef<HTMLDivElement | null>(null);
+  // The bar rests while the same action is already on screen.
+  const [isRequestInView, setIsRequestInView] = useState(false);
 
   useEffect(() => {
-    const el = quoteSectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    const targets = [quoteSectionRef.current, estimateActionRef.current].filter(
+      (el) => el !== null,
+    );
+    const seen = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
-        setIsQuoteSectionVisible(entries.some((entry) => entry.isIntersecting));
+        for (const entry of entries) {
+          if (entry.isIntersecting) seen.add(entry.target);
+          else seen.delete(entry.target);
+        }
+        setIsRequestInView(seen.size > 0);
       },
       { threshold: 0.1 },
     );
-    observer.observe(el);
+    for (const el of targets) observer.observe(el);
     return () => observer.disconnect();
-  }, []);
-
-  const scrollToQuoteForm = () => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    quoteSectionRef.current?.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "start",
-    });
-  };
+  }, [activeTab]);
 
   const savedQuotes = useMemo(() => {
     void quoteVersion;
@@ -1358,6 +1360,15 @@ export function TripBuilderClient({
 
     if (Object.keys(nextErrors).length > 0) {
       setFormErrors(nextErrors);
+      const firstInvalid = (
+        [
+          ["firstName", "tb-first-name"],
+          ["lastName", "tb-last-name"],
+          ["email", "tb-email"],
+          ["phone", "tb-phone"],
+        ] as const
+      ).find(([field]) => nextErrors[field]);
+      if (firstInvalid) document.getElementById(firstInvalid[1])?.focus();
       return;
     }
     setFormErrors({});
@@ -1376,7 +1387,18 @@ export function TripBuilderClient({
             .join("; ")}`
         : "";
 
-    const combinedNotes = [specialRequests.trim(), attractionSummary]
+    const datesToCheck = hasBlockingIssues
+      ? `Dates to check: ${[
+          ...conflicts.map((c) => c.message),
+          ...availabilityWarnings.map((w) => `${w.tourTitle} (${w.date})`),
+        ].join("; ")}`
+      : "";
+
+    const combinedNotes = [
+      specialRequests.trim(),
+      attractionSummary,
+      datesToCheck,
+    ]
       .filter(Boolean)
       .join("\n")
       .slice(0, 2000);
@@ -1421,12 +1443,317 @@ export function TripBuilderClient({
     }
 
     const created = quoteService.submitCustomTripRequest(parsed.data);
-    setSubmittedQuote(created);
+    setSubmitted({ quote: created, plan: JSON.stringify(plan) });
+    window.setTimeout(
+      () => document.getElementById("tb-quote-confirmation")?.focus(),
+      20,
+    );
     setQuoteVersion((v) => v + 1);
   };
 
   const homeTown = departureCities.find((c) => c.slug === departureCitySlug);
   const totalPlannedCount = items.length + attractionItems.length;
+
+  // Changing the plan after a request makes a new one possible.
+  const submittedQuote =
+    submitted?.plan === JSON.stringify(plan) ? submitted.quote : null;
+
+  const closeRequest = useCallback(() => {
+    // The step was added to the history when it opened, so Back closes it too.
+    if (window.history.state?.planRequest) window.history.back();
+    else {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("request");
+      window.history.replaceState(null, "", url);
+    }
+  }, []);
+
+  const openRequest = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("request", "1");
+    window.history.pushState({ planRequest: true }, "", url);
+  };
+
+  const isRequestOpen =
+    ready && totalPlannedCount > 0 && searchParams.get("request") === "1";
+  const asksForQuote = !tripTotal.isCompleteTotal || hasBlockingIssues;
+  const requestLabel = submittedQuote
+    ? copy.request.view
+    : asksForQuote
+      ? copy.request.quote
+      : copy.request.book;
+  const totalText =
+    tripTotal.pricedSubtotal === null
+      ? messages.terminology.priceOnRequest
+      : `${formatPriceEur(tripTotal.pricedSubtotal, locale)}${
+          tripTotal.hasOnRequestItems ? " +" : ""
+        }`;
+
+  // One form, shown either at the end of the page or in the booking step.
+  const requestPanel = submittedQuote ? (
+    <div
+      id="tb-quote-confirmation"
+      tabIndex={-1}
+      data-testid="tb-quote-confirmation"
+      className="space-y-5 rounded-[1.75rem] bg-linen p-5 sm:p-8"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-2 text-sm font-bold text-olive">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          {copy.quote.confirmationBadge}
+        </span>
+        <Badge tone="petrol">
+          {transportPreference === "private"
+            ? copy.setup.tierVip
+            : copy.setup.tierStandard}
+        </Badge>
+      </div>
+
+      <h3 className="font-display text-2xl text-ink sm:text-3xl">
+        {copy.quote.confirmationRef}:{" "}
+        <span className="tabular-nums text-accent">
+          {submittedQuote.reference}
+        </span>
+      </h3>
+
+      <dl className="grid grid-cols-1 gap-3 rounded-2xl bg-paper p-4 text-sm sm:grid-cols-2">
+        <div>
+          <dt className="text-slate">{copy.setup.cityLabel}</dt>
+          <dd className="mt-0.5 font-bold text-ink">
+            {activeCityMeta?.name}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-slate">
+            {copy.setup.startDateLabel}
+          </dt>
+          <dd className="mt-0.5 font-bold tabular-nums text-ink">
+            {formatDateLocalized(
+              submittedQuote.preferredStartDate,
+              locale,
+            )}{" "}
+            · {formatDaysCount(submittedQuote.durationDays, locale)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-slate">{tb.travellersLabel}</dt>
+          <dd className="mt-0.5 font-bold text-ink">
+            {formatAdultsCount(submittedQuote.adults, locale)}
+            {submittedQuote.children > 0
+              ? `, ${formatChildrenCount(submittedQuote.children, locale)}`
+              : ""}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-slate">
+            {copy.quote.summaryTitle}
+          </dt>
+          <dd className="mt-0.5 font-bold tabular-nums text-ink">
+            {tripTotal.pricedSubtotal !== null
+              ? formatPriceEur(tripTotal.pricedSubtotal, locale)
+              : messages.terminology.priceOnRequest}
+          </dd>
+        </div>
+      </dl>
+
+      <p className="text-sm leading-relaxed text-slate">
+        {copy.quote.confirmationNotice}
+      </p>
+
+      <Button
+        type="button"
+        variant="outline"
+        size="md"
+        onClick={() => {
+          setSubmitted(null);
+          if (isRequestOpen) closeRequest();
+        }}
+      >
+        {copy.quote.buildAnotherBtn}
+      </Button>
+    </div>
+  ) : (
+    <form
+      onSubmit={handleQuoteSubmit}
+      noValidate
+      className="space-y-6 rounded-[1.75rem] bg-linen p-5 sm:p-8"
+    >
+      {formErrors.plan && (
+        <p
+          role="alert"
+          className="rounded-2xl bg-terracotta/15 px-4 py-3 text-xs font-bold text-accent"
+        >
+          {formErrors.plan}
+        </p>
+      )}
+
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="min-w-0">
+          <label
+            htmlFor="tb-first-name"
+            className={LABEL}
+          >
+            {copy.quote.firstNameLabel} *
+          </label>
+          <input
+            id="tb-first-name"
+            required
+            aria-describedby={
+              formErrors.firstName ? "tb-first-name-error" : undefined
+            }
+            type="text"
+            autoComplete="given-name"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            aria-invalid={
+              formErrors.firstName ? "true" : undefined
+            }
+            className={UNDERLINE_INPUT}
+          />
+          {formErrors.firstName && (
+            <p id="tb-first-name-error" role="alert" className="mt-1 text-sm font-semibold text-accent">
+              {formErrors.firstName}
+            </p>
+          )}
+        </div>
+
+        <div className="min-w-0">
+          <label
+            htmlFor="tb-last-name"
+            className={LABEL}
+          >
+            {copy.quote.lastNameLabel} *
+          </label>
+          <input
+            id="tb-last-name"
+            required
+            aria-describedby={
+              formErrors.lastName ? "tb-last-name-error" : undefined
+            }
+            type="text"
+            autoComplete="family-name"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+            aria-invalid={
+              formErrors.lastName ? "true" : undefined
+            }
+            className={UNDERLINE_INPUT}
+          />
+          {formErrors.lastName && (
+            <p id="tb-last-name-error" role="alert" className="mt-1 text-sm font-semibold text-accent">
+              {formErrors.lastName}
+            </p>
+          )}
+        </div>
+
+        <div className="min-w-0">
+          <label
+            htmlFor="tb-email"
+            className={LABEL}
+          >
+            {copy.quote.emailLabel} *
+          </label>
+          <input
+            id="tb-email"
+            required
+            aria-describedby={
+              formErrors.email ? "tb-email-error" : undefined
+            }
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={formErrors.email ? "true" : undefined}
+            className={UNDERLINE_INPUT}
+          />
+          {formErrors.email && (
+            <p id="tb-email-error" role="alert" className="mt-1 text-sm font-semibold text-accent">
+              {formErrors.email}
+            </p>
+          )}
+        </div>
+
+        <div className="min-w-0">
+          <label
+            htmlFor="tb-phone"
+            className={LABEL}
+          >
+            {copy.quote.phoneLabel} *
+          </label>
+          <input
+            id="tb-phone"
+            required
+            aria-describedby={
+              formErrors.phone ? "tb-phone-error" : undefined
+            }
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+48 / +44 / +216…"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            aria-invalid={formErrors.phone ? "true" : undefined}
+            className={UNDERLINE_INPUT}
+          />
+          {formErrors.phone && (
+            <p id="tb-phone-error" role="alert" className="mt-1 text-sm font-semibold text-accent">
+              {formErrors.phone}
+            </p>
+          )}
+        </div>
+
+        <div className="min-w-0 sm:col-span-2">
+          <label
+            htmlFor="tb-whatsapp"
+            className={LABEL}
+          >
+            {copy.quote.whatsappLabel}
+          </label>
+          <input
+            id="tb-whatsapp"
+            type="tel"
+            inputMode="tel"
+            value={whatsapp}
+            onChange={(e) => setWhatsapp(e.target.value)}
+            className={UNDERLINE_INPUT}
+          />
+        </div>
+
+        <div className="min-w-0 sm:col-span-2">
+          <label
+            htmlFor="tb-notes"
+            className={LABEL}
+          >
+            {copy.quote.notesLabel}
+          </label>
+          <textarea
+            id="tb-notes"
+            rows={3}
+            value={specialRequests}
+            onChange={(e) => setSpecialRequests(e.target.value)}
+            placeholder={copy.quote.notesPlaceholder}
+            className="field mt-1.5"
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-md text-[13px] leading-relaxed text-slate">
+          {copy.quote.demoNote}
+        </p>
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          data-testid="tb-submit-quote"
+          className="w-full shrink-0 sm:w-auto"
+        >
+          {copy.quote.submitBtn}
+        </Button>
+      </div>
+    </form>
+  );
 
   return (
     <div className="pb-28 lg:pb-16">
@@ -1845,6 +2172,7 @@ export function TripBuilderClient({
               {/* Blocking / Advisory Trip Conflicts */}
               {(conflicts.length > 0 || availabilityWarnings.length > 0) && (
                 <div
+                  id="trip-conflicts"
                   data-testid="trip-conflicts-banner"
                   role="alert"
                   className={cn(
@@ -2036,7 +2364,7 @@ export function TripBuilderClient({
           )}
 
           {/* Chapter 2: Two-Column Editorial Workspace */}
-          <section className="page-shell py-10 sm:py-14">
+          <section id="trip-picker" className="page-shell py-10 sm:py-14">
             <div className="grid gap-x-14 gap-y-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
               {/* LEFT COLUMN: Excursions & Attractions Picker */}
               <div className="min-w-0 space-y-6">
@@ -2915,6 +3243,61 @@ export function TripBuilderClient({
                       </div>
                     </>
                   )}
+
+                  <div
+                    ref={estimateActionRef}
+                    className="space-y-3 border-t border-ink/15 pt-4"
+                  >
+                    {totalPlannedCount === 0 ? (
+                      <a
+                        href="#trip-picker"
+                        data-testid="tb-estimate-start"
+                        className={buttonVariants({
+                          variant: "outline",
+                          size: "lg",
+                          className: "w-full",
+                        })}
+                      >
+                        {copy.request.start}
+                      </a>
+                    ) : (
+                      <>
+                        {hasBlockingIssues && !submittedQuote && (
+                          <p className="flex gap-2 text-sm leading-snug">
+                            <AlertTriangle
+                              className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {copy.request.clash}{" "}
+                              <a
+                                href="#trip-conflicts"
+                                className="font-bold underline decoration-terracotta decoration-2 underline-offset-4"
+                              >
+                                {copy.request.seeClash}
+                              </a>
+                            </span>
+                          </p>
+                        )}
+                        <Button
+                          type="button"
+                          variant="primary"
+                          size="lg"
+                          data-testid="tb-estimate-request"
+                          onClick={openRequest}
+                          className="w-full"
+                        >
+                          {requestLabel}
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Button>
+                        <p className="text-center text-[13px] leading-snug text-slate">
+                          {submittedQuote
+                            ? `${copy.quote.confirmationRef}: ${submittedQuote.reference}`
+                            : copy.request.reassure}
+                        </p>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -2987,252 +3370,98 @@ export function TripBuilderClient({
               </div>
 
               <div className="min-w-0">
-                {submittedQuote ? (
-                  <div
-                    data-testid="tb-quote-confirmation"
-                    className="space-y-5 rounded-[1.75rem] bg-linen p-5 sm:p-8"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 text-sm font-bold text-olive">
-                        <CheckCircle2 className="h-4 w-4 shrink-0" />
-                        {copy.quote.confirmationBadge}
-                      </span>
-                      <Badge tone="petrol">
-                        {transportPreference === "private"
-                          ? copy.setup.tierVip
-                          : copy.setup.tierStandard}
-                      </Badge>
-                    </div>
-
-                    <h3 className="font-display text-2xl text-ink sm:text-3xl">
-                      {copy.quote.confirmationRef}:{" "}
-                      <span className="tabular-nums text-accent">
-                        {submittedQuote.reference}
-                      </span>
-                    </h3>
-
-                    <dl className="grid grid-cols-1 gap-3 rounded-2xl bg-paper p-4 text-sm sm:grid-cols-2">
-                      <div>
-                        <dt className="text-slate">{copy.setup.cityLabel}</dt>
-                        <dd className="mt-0.5 font-bold text-ink">
-                          {activeCityMeta?.name}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-slate">
-                          {copy.setup.startDateLabel}
-                        </dt>
-                        <dd className="mt-0.5 font-bold tabular-nums text-ink">
-                          {formatDateLocalized(
-                            submittedQuote.preferredStartDate,
-                            locale,
-                          )}{" "}
-                          · {formatDaysCount(submittedQuote.durationDays, locale)}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-slate">{tb.travellersLabel}</dt>
-                        <dd className="mt-0.5 font-bold text-ink">
-                          {formatAdultsCount(submittedQuote.adults, locale)}
-                          {submittedQuote.children > 0
-                            ? `, ${formatChildrenCount(submittedQuote.children, locale)}`
-                            : ""}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-slate">
-                          {copy.quote.summaryTitle}
-                        </dt>
-                        <dd className="mt-0.5 font-bold tabular-nums text-ink">
-                          {tripTotal.pricedSubtotal !== null
-                            ? formatPriceEur(tripTotal.pricedSubtotal, locale)
-                            : messages.terminology.priceOnRequest}
-                        </dd>
-                      </div>
-                    </dl>
-
-                    <p className="text-sm leading-relaxed text-slate">
-                      {copy.quote.confirmationNotice}
-                    </p>
-
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="md"
-                      onClick={() => setSubmittedQuote(null)}
-                    >
-                      {copy.quote.buildAnotherBtn}
-                    </Button>
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={handleQuoteSubmit}
-                    noValidate
-                    className="space-y-6 rounded-[1.75rem] bg-linen p-5 sm:p-8"
-                  >
-                    {formErrors.plan && (
-                      <p
-                        role="alert"
-                        className="rounded-2xl bg-terracotta/15 px-4 py-3 text-xs font-bold text-accent"
-                      >
-                        {formErrors.plan}
-                      </p>
-                    )}
-
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <div className="min-w-0">
-                        <label
-                          htmlFor="tb-first-name"
-                          className={LABEL}
-                        >
-                          {copy.quote.firstNameLabel} *
-                        </label>
-                        <input
-                          id="tb-first-name"
-                          type="text"
-                          autoComplete="given-name"
-                          value={firstName}
-                          onChange={(e) => setFirstName(e.target.value)}
-                          aria-invalid={
-                            formErrors.firstName ? "true" : undefined
-                          }
-                          className={UNDERLINE_INPUT}
-                        />
-                        {formErrors.firstName && (
-                          <p role="alert" className="mt-1 text-sm font-semibold text-accent">
-                            {formErrors.firstName}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="min-w-0">
-                        <label
-                          htmlFor="tb-last-name"
-                          className={LABEL}
-                        >
-                          {copy.quote.lastNameLabel} *
-                        </label>
-                        <input
-                          id="tb-last-name"
-                          type="text"
-                          autoComplete="family-name"
-                          value={lastName}
-                          onChange={(e) => setLastName(e.target.value)}
-                          aria-invalid={
-                            formErrors.lastName ? "true" : undefined
-                          }
-                          className={UNDERLINE_INPUT}
-                        />
-                        {formErrors.lastName && (
-                          <p role="alert" className="mt-1 text-sm font-semibold text-accent">
-                            {formErrors.lastName}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="min-w-0">
-                        <label
-                          htmlFor="tb-email"
-                          className={LABEL}
-                        >
-                          {copy.quote.emailLabel} *
-                        </label>
-                        <input
-                          id="tb-email"
-                          type="email"
-                          inputMode="email"
-                          autoComplete="email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          aria-invalid={formErrors.email ? "true" : undefined}
-                          className={UNDERLINE_INPUT}
-                        />
-                        {formErrors.email && (
-                          <p role="alert" className="mt-1 text-sm font-semibold text-accent">
-                            {formErrors.email}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="min-w-0">
-                        <label
-                          htmlFor="tb-phone"
-                          className={LABEL}
-                        >
-                          {copy.quote.phoneLabel} *
-                        </label>
-                        <input
-                          id="tb-phone"
-                          type="tel"
-                          inputMode="tel"
-                          autoComplete="tel"
-                          placeholder="+48 / +44 / +216…"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          aria-invalid={formErrors.phone ? "true" : undefined}
-                          className={UNDERLINE_INPUT}
-                        />
-                        {formErrors.phone && (
-                          <p role="alert" className="mt-1 text-sm font-semibold text-accent">
-                            {formErrors.phone}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="min-w-0 sm:col-span-2">
-                        <label
-                          htmlFor="tb-whatsapp"
-                          className={LABEL}
-                        >
-                          {copy.quote.whatsappLabel}
-                        </label>
-                        <input
-                          id="tb-whatsapp"
-                          type="tel"
-                          inputMode="tel"
-                          value={whatsapp}
-                          onChange={(e) => setWhatsapp(e.target.value)}
-                          className={UNDERLINE_INPUT}
-                        />
-                      </div>
-
-                      <div className="min-w-0 sm:col-span-2">
-                        <label
-                          htmlFor="tb-notes"
-                          className={LABEL}
-                        >
-                          {copy.quote.notesLabel}
-                        </label>
-                        <textarea
-                          id="tb-notes"
-                          rows={3}
-                          value={specialRequests}
-                          onChange={(e) => setSpecialRequests(e.target.value)}
-                          placeholder={copy.quote.notesPlaceholder}
-                          className="field mt-1.5"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="max-w-md text-[13px] leading-relaxed text-slate">
-                        {copy.quote.demoNote}
-                      </p>
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        size="lg"
-                        data-testid="tb-submit-quote"
-                        className="w-full shrink-0 sm:w-auto"
-                      >
-                        {copy.quote.submitBtn}
-                      </Button>
-                    </div>
-                  </form>
-                )}
+                {isRequestOpen ? null : requestPanel}
               </div>
             </div>
           </section>
+
+          <BottomSheet
+            isOpen={isRequestOpen}
+            onClose={closeRequest}
+            title={submittedQuote ? copy.quote.confirmationBadge : requestLabel}
+            description={submittedQuote ? undefined : copy.request.intro}
+            closeLabel={messages.common.close}
+            size="xl"
+            dataTestId="tb-request-sheet"
+          >
+            <div
+              className={cn(
+                "grid grid-cols-1 gap-5 pb-4 lg:items-start",
+                !submittedQuote && "lg:grid-cols-[0.8fr_1.4fr]",
+              )}
+            >
+              {!submittedQuote && (
+                <aside
+                  data-testid="tb-request-recap"
+                  className="min-w-0 space-y-3 rounded-[1.5rem] bg-petrol p-5 text-ivory on-dark"
+                >
+                  <div className="flex items-baseline justify-between gap-3 lg:block">
+                    <p className="text-sm text-aqua">{copy.quote.summaryTitle}</p>
+                    <p className="text-right text-2xl font-extrabold leading-none tracking-[-0.04em] tabular-nums lg:mt-2 lg:text-left lg:text-[2.2rem]">
+                      {totalText}
+                    </p>
+                  </div>
+                  <p className="text-sm leading-snug">
+                    {formatDateLocalized(startDate, locale)} –{" "}
+                    {formatDateLocalized(endDate, locale)}
+                    <br />
+                    {formatAdultsCount(adults, locale)}
+                    {children > 0
+                      ? `, ${formatChildrenCount(children, locale)}`
+                      : ""}
+                    {" · "}
+                    {activeCityMeta?.name}
+                    {" · "}
+                    {transportPreference === "private"
+                      ? copy.setup.tierVip
+                      : copy.setup.tierStandard}
+                  </p>
+                  <details
+                    open={
+                      typeof window !== "undefined" && window.innerWidth >= 1024
+                    }
+                    className="border-t border-ivory/20 pt-3"
+                  >
+                    <summary className="min-h-11 cursor-pointer content-center font-bold">
+                      {copy.mobileBar.plannedLabel(
+                        items.length,
+                        attractionItems.length,
+                      )}
+                    </summary>
+                    <ul className="space-y-2 pb-1 text-sm">
+                      {itemPriceRows.map((row) => (
+                        <li key={row.id} className="flex justify-between gap-3">
+                          <span className="min-w-0">
+                            <span className="block text-[13px] text-aqua">
+                              {formatDateLocalized(row.date, locale)}
+                            </span>
+                            {row.tourTitle}
+                          </span>
+                          <span className="shrink-0 tabular-nums">
+                            {row.amount === null
+                              ? messages.tourCard.onRequest
+                              : formatPriceEur(row.amount, locale)}
+                          </span>
+                        </li>
+                      ))}
+                      {attractionItems.map((item) => (
+                        <li key={item.id}>
+                          <span className="block text-[13px] text-aqua">
+                            {formatDateLocalized(item.assignedDate, locale)}
+                          </span>
+                          {placeNames[item.attractionId]}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                  {hasBlockingIssues && (
+                    <p className="text-sm leading-snug">{copy.request.clash}</p>
+                  )}
+                </aside>
+              )}
+              <div className="min-w-0">{isRequestOpen && requestPanel}</div>
+            </div>
+          </BottomSheet>
 
           {/* Replace Excursion Modal */}
           <Modal
@@ -3271,7 +3500,7 @@ export function TripBuilderClient({
           </Modal>
 
           {/* Mobile Sticky Bottom Summary Bar */}
-          {totalPlannedCount > 0 && !isQuoteSectionVisible && (
+          {totalPlannedCount > 0 && !isRequestInView && (
             <div
               data-action-bar
               data-testid="tb-mobile-sticky-bar"
@@ -3285,10 +3514,8 @@ export function TripBuilderClient({
                       attractionItems.length,
                     )}
                   </p>
-                  <p className="font-display text-lg leading-tight text-ink tabular-nums">
-                    {tripTotal.pricedSubtotal !== null
-                      ? formatPriceEur(tripTotal.pricedSubtotal, locale)
-                      : messages.terminology.priceOnRequest}
+                  <p className="truncate font-display text-lg leading-tight text-ink tabular-nums">
+                    {totalText}
                   </p>
                 </div>
                 <Button
@@ -3296,10 +3523,10 @@ export function TripBuilderClient({
                   variant="primary"
                   size="md"
                   data-testid="tb-mobile-sticky-submit"
-                  onClick={scrollToQuoteForm}
+                  onClick={openRequest}
                   className="shrink-0"
                 >
-                  {copy.mobileBar.requestBtn}
+                  {requestLabel}
                 </Button>
               </div>
             </div>
