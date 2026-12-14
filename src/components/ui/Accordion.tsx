@@ -40,7 +40,7 @@ export function Accordion({
   return (
     <div
       className={cn(
-        "divide-y divide-sand border-b border-t-2 border-b-sand border-t-ink",
+        "divide-y divide-ink/15 border-y border-ink/15",
         className,
       )}
     >

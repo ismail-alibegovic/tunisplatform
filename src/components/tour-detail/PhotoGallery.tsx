@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
+  Images,
   X,
 } from "lucide-react";
 import { useScrollLock } from "@/components/ui/useScrollLock";
@@ -75,7 +76,6 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
   const primaryImage = orderedImages[0];
   const supportingImages = orderedImages.slice(1, 5);
   const currentImage = orderedImages[activeIndex] ?? primaryImage;
-  const activeMobileImage = orderedImages[carouselIndex] ?? primaryImage;
 
   useScrollLock(isLightboxOpen);
 
@@ -159,176 +159,158 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
     <section
       aria-label={isPl ? "Zdjęcia z wycieczki" : "Excursion photography"}
     >
-      {/* Mobile (<768px): Full-bleed swipeable scroll-snap carousel */}
-      <div className="sm:-mx-[clamp(1.25rem,3.4vw,3rem)] md:hidden">
-        <div className="relative bg-linen max-sm:overflow-hidden max-sm:rounded-[1.5rem] max-sm:shadow-[0_14px_24px_-20px_rgba(4,42,48,0.52)]">
-          <div
-            ref={carouselRef}
-            onScroll={handleCarouselScroll}
-            data-testid="gallery-mobile-carousel"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label={isPl ? `${tourTitle} — zdjęcia` : `${tourTitle} photos`}
-            className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-x"
-          >
-            {orderedImages.map((img, idx) => (
-              <div
-                key={img.id}
-                className="w-full shrink-0 snap-center snap-always"
-              >
-                <button
-                  type="button"
-                  onClick={() => openAt(idx)}
-                  data-testid={
-                    !isMdUp && idx === 0
-                      ? "gallery-primary-btn"
-                      : `gallery-mobile-slide-${idx}`
-                  }
-                  aria-label={
-                    isPl
-                      ? `Otwórz zdjęcie ${idx + 1} z ${totalCount} na pełnym ekranie: ${img.alt}`
-                      : `Open photo ${idx + 1} of ${totalCount} in fullscreen: ${img.alt}`
-                  }
-                  className="relative block aspect-[5/4] sm:aspect-[3/2] w-full overflow-hidden text-left cursor-pointer"
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    priority={idx === 0}
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    sizes="(max-width: 639px) calc(100vw - 40px), 100vw"
-                    className="object-cover"
-                  />
-                </button>
-              </div>
-            ))}
-          </div>
-
-          {/* Live slide counter pill */}
-          <div
-            aria-live="polite"
-            data-testid="gallery-mobile-counter"
-            className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-petrol-deep px-3 py-1 tabular-nums text-sm font-semibold text-ivory"
-          >
-            {carouselIndex + 1} / {totalCount}
-          </div>
-
-          {/* Fullscreen trigger badge */}
-          <button
-            type="button"
-            onClick={() => openAt(carouselIndex)}
-            data-testid={!isMdUp ? "gallery-view-all-btn" : undefined}
-            aria-label={
-              isPl
-                ? `Zobacz wszystkie zdjęcia (${totalCount}) na pełnym ekranie`
-                : `View all ${totalCount} photos in fullscreen`
-            }
-            className="absolute bottom-2.5 left-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-ivory px-4 text-sm font-bold text-ink max-sm:bg-ivory/95 max-sm:backdrop-blur"
-          >
-            <Expand className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
-            <span>{isPl ? "Pełny ekran" : "Fullscreen"}</span>
-          </button>
-        </div>
-
-        {/* Compact caption + dot progress row */}
-        <div className="flex items-center justify-between gap-3 px-[clamp(1.25rem,3.4vw,3rem)] pt-3 max-sm:px-1">
-          <p className="min-w-0 text-[13px] leading-snug text-slate">
-            {activeMobileImage?.caption ?? tourTitle}
-          </p>
-          {totalCount > 1 && (
-            <div
-              className="flex items-center gap-1.5 shrink-0"
-              role="tablist"
-              aria-label={isPl ? "Slajdy zdjęć" : "Photo slides"}
-            >
-              {orderedImages.map((img, idx) => {
-                const isCurrent = idx === carouselIndex;
-                return (
-                  <button
-                    key={img.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isCurrent}
-                    aria-label={
-                      isPl ? `Przejdź do zdjęcia ${idx + 1}` : `Go to photo ${idx + 1}`
-                    }
-                    onClick={() => scrollCarouselTo(idx)}
-                    className="inline-flex h-6 w-4 items-center justify-center cursor-pointer"
-                  >
-                    <span
-                      className={cn(
-                        "block h-1.5 rounded-full transition-all",
-                        isCurrent ? "w-4 bg-terracotta" : "w-1.5 bg-sand",
-                      )}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Desktop: one wide photo, the rest beside it */}
-      <div className="hidden md:block">
+      {/* Phones: edge to edge, with the page laid over its foot */}
+      <div className="relative bg-linen md:hidden">
         <div
-          className={cn(
-            "grid h-[clamp(24rem,42vw,39rem)] gap-3",
-            supportingImages.length > 2
-              ? "grid-cols-[1.9fr_1fr_0.8fr] grid-rows-2"
-              : supportingImages.length > 0
-                ? "grid-cols-[1.9fr_1fr] grid-rows-2"
-                : "grid-cols-1",
-          )}
+          ref={carouselRef}
+          onScroll={handleCarouselScroll}
+          data-testid="gallery-mobile-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={isPl ? `${tourTitle} — zdjęcia` : `${tourTitle} photos`}
+          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
         >
-          {[primaryImage, ...supportingImages].map((img, idx) => (
+          {orderedImages.map((img, idx) => (
             <button
               key={img.id}
               type="button"
               onClick={() => openAt(idx)}
               data-testid={
-                idx > 0
-                  ? `gallery-thumb-${idx}`
-                  : isMdUp
-                    ? "gallery-primary-btn"
-                    : undefined
+                !isMdUp && idx === 0
+                  ? "gallery-primary-btn"
+                  : `gallery-mobile-slide-${idx}`
               }
               aria-label={
                 isPl
-                  ? `Otwórz zdjęcie ${idx + 1}: ${img.alt}`
-                  : `Open photo ${idx + 1}: ${img.alt}`
+                  ? `Otwórz zdjęcie ${idx + 1} z ${totalCount} na pełnym ekranie: ${img.alt}`
+                  : `Open photo ${idx + 1} of ${totalCount} in fullscreen: ${img.alt}`
               }
-              className={cn(
-                "group relative cursor-pointer overflow-hidden rounded-[1.25rem] bg-linen",
-                idx === 0 && "rounded-[1.75rem]",
-                (idx === 0 ||
-                  supportingImages.length === 1 ||
-                  (supportingImages.length === 3 && idx === 1)) &&
-                  "row-span-2",
-              )}
+              className="relative block aspect-[1/1] w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden sm:aspect-[3/2]"
             >
               <Image
                 src={img.src}
                 alt={img.alt}
                 fill
                 priority={idx === 0}
-                sizes={idx === 0 ? "52vw" : "26vw"}
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                loading={idx === 0 ? "eager" : "lazy"}
+                sizes="100vw"
+                className="object-cover"
               />
             </button>
           ))}
         </div>
-        <div className="mt-3 flex items-baseline justify-between gap-6">
-          <p className="max-w-2xl text-sm text-slate">
-            {primaryImage.caption ?? tourTitle}
-          </p>
+
+        <button
+          type="button"
+          onClick={() => openAt(carouselIndex)}
+          data-testid={!isMdUp ? "gallery-view-all-btn" : undefined}
+          aria-label={
+            isPl
+              ? `Zobacz wszystkie zdjęcia (${totalCount}) na pełnym ekranie`
+              : `View all ${totalCount} photos in fullscreen`
+          }
+          className="absolute right-4 top-4 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-paper text-ink"
+        >
+          <Expand className="h-4 w-4" strokeWidth={2} />
+        </button>
+
+        <div
+          aria-live="polite"
+          data-testid="gallery-mobile-counter"
+          className="pointer-events-none absolute bottom-11 right-4 rounded-full bg-petrol-deep/85 px-3 py-1 text-[13px] font-semibold tabular-nums text-ivory"
+        >
+          {carouselIndex + 1} / {totalCount}
+        </div>
+
+        {totalCount > 1 && (
+          <div
+            className="absolute bottom-11 left-3 flex items-center rounded-full bg-petrol-deep/60 px-1"
+            role="tablist"
+            aria-label={isPl ? "Slajdy zdjęć" : "Photo slides"}
+          >
+            {orderedImages.map((img, idx) => {
+              const isCurrent = idx === carouselIndex;
+              return (
+                <button
+                  key={img.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrent}
+                  aria-label={
+                    isPl ? `Przejdź do zdjęcia ${idx + 1}` : `Go to photo ${idx + 1}`
+                  }
+                  onClick={() => scrollCarouselTo(idx)}
+                  className="grid h-7 w-6 cursor-pointer place-items-center"
+                >
+                  <span
+                    className={cn(
+                      "block h-1.5 rounded-full transition-[width,background-color] duration-200",
+                      isCurrent ? "w-4 bg-ivory" : "w-1.5 bg-ivory/55",
+                    )}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* From 768px: one frame, one large photo, the rest beside it */}
+      <div className="page-shell hidden pt-5 md:block">
+        <div className="relative">
+          <div
+            className={cn(
+              "grid h-[clamp(22rem,38vw,35rem)] gap-1.5 overflow-hidden rounded-[1.75rem]",
+              supportingImages.length > 2
+                ? "grid-cols-[2.1fr_1fr_1fr] grid-rows-2"
+                : supportingImages.length > 0
+                  ? "grid-cols-[2.1fr_1fr] grid-rows-2"
+                  : "grid-cols-1",
+            )}
+          >
+            {[primaryImage, ...supportingImages].map((img, idx) => (
+              <button
+                key={img.id}
+                type="button"
+                onClick={() => openAt(idx)}
+                data-testid={
+                  idx > 0
+                    ? `gallery-thumb-${idx}`
+                    : isMdUp
+                      ? "gallery-primary-btn"
+                      : undefined
+                }
+                aria-label={
+                  isPl
+                    ? `Otwórz zdjęcie ${idx + 1}: ${img.alt}`
+                    : `Open photo ${idx + 1}: ${img.alt}`
+                }
+                className={cn(
+                  "group relative cursor-pointer overflow-hidden bg-linen focus-visible:z-10 focus-visible:-outline-offset-4",
+                  (idx === 0 ||
+                    supportingImages.length === 1 ||
+                    (supportingImages.length === 3 && idx === 1)) &&
+                    "row-span-2",
+                )}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  priority={idx === 0}
+                  sizes={idx === 0 ? "52vw" : "26vw"}
+                  className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.025]"
+                />
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => openAt(0)}
             data-testid={isMdUp ? "gallery-view-all-btn" : undefined}
-            className="min-h-11 shrink-0 cursor-pointer text-[15px] font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
+            className="absolute bottom-4 right-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-paper px-4 text-sm font-bold transition-colors hover:bg-linen"
           >
+            <Images className="h-4 w-4" aria-hidden="true" />
             {td.viewAllPhotos} ({totalCount})
           </button>
         </div>

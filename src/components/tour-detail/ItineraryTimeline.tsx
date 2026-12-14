@@ -2,13 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { MapPin, Plus } from "lucide-react";
+import { Car, MapPin, Plus } from "lucide-react";
+import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
 import { formatMinutesLocalized } from "@/lib/i18n/formatting";
 import { DAY_COLOURS, dayColour, getItineraryDays } from "@/lib/itinerary";
-import { getPageCopy } from "@/lib/i18n/pages";
+import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { cn } from "@/lib/utils";
-import type { RoadRoute, TourCheckpoint } from "@/types/domain";
+import type { Attraction, RoadRoute, TourCheckpoint } from "@/types/domain";
 
 export interface CheckpointThumbnail {
   src: string;
@@ -32,6 +33,8 @@ export interface ItineraryTimelineProps {
   onSelectCheckpoint: (checkpointId: string) => void;
   onFocusOnMap: (checkpointId: string) => void;
   checkpointImagesById: Record<string, CheckpointThumbnail>;
+  /** Guide entries for the places on this route. */
+  attractions: Attraction[];
 }
 
 export function ItineraryTimeline({
@@ -47,6 +50,7 @@ export function ItineraryTimeline({
   onSelectCheckpoint,
   onFocusOnMap,
   checkpointImagesById,
+  attractions,
 }: ItineraryTimelineProps) {
   const { locale, messages } = useLocale();
   const copy = getPageCopy(locale).detail;
@@ -82,7 +86,7 @@ export function ItineraryTimeline({
         <div
           role="tablist"
           aria-label={messages.tourDetail.itineraryTitle}
-          className="mb-4 flex flex-wrap gap-x-6 gap-y-1"
+          className="rail-bleed mb-4 flex gap-2 overflow-x-auto sm:flex-wrap"
         >
           {(
             [
@@ -100,16 +104,16 @@ export function ItineraryTimeline({
               data-testid={`timeline-day-tab-${day}`}
               onClick={() => onChangeActiveDay(day)}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-2 text-xl tracking-[-0.03em]",
+                "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-[15px] font-bold transition-colors",
                 activeDay === day
-                  ? "font-extrabold underline decoration-terracotta decoration-[3px] underline-offset-[7px]"
-                  : "font-semibold text-slate hover:text-ink",
+                  ? "border-petrol bg-petrol text-ivory"
+                  : "border-ink/15 hover:border-ink/40",
               )}
             >
               {day !== "all" && (
                 <span
                   aria-hidden="true"
-                  className="h-3 w-3 rounded-full"
+                  className="h-2.5 w-2.5 rounded-full ring-2 ring-ivory"
                   style={{ background: dayColour(day) }}
                 />
               )}
@@ -123,9 +127,15 @@ export function ItineraryTimeline({
         {visible.map((cp, i) => {
           const active = activeCheckpointId === cp.id;
           const open = expandedIds.includes(cp.id);
-          const photo = cp.imageId
-            ? checkpointImagesById[cp.imageId]
-            : undefined;
+          const place = attractions.find(({ id }) => id === cp.attractionId);
+          const photo =
+            checkpointImagesById[cp.imageId ?? ""] ??
+            checkpointImagesById[place?.coverImageId ?? ""];
+          const notes = (place?.requirements ?? []).flatMap(
+            (key) =>
+              (copy.requirements as Record<string, string>)[key] ?? [],
+          );
+          const hasMore = Boolean(cp.expandableNotes || place);
           const atHotel = cp.type === "departure" || cp.type === "return";
           const leg = legs?.[checkpoints.indexOf(cp) - 1];
           const newDay =
@@ -147,7 +157,12 @@ export function ItineraryTimeline({
                   {copy.day} {cp.day}
                 </p>
               )}
-              <div className="grid grid-cols-[4.25rem_1fr] gap-x-4 sm:grid-cols-[5.5rem_1fr] sm:gap-x-6">
+              <div
+                className={cn(
+                  "-mx-3 grid grid-cols-[3.75rem_1fr] gap-x-3 rounded-[1.25rem] px-3 pt-2 transition-colors sm:grid-cols-[5rem_1fr] sm:gap-x-5",
+                  active && "bg-paper ring-1 ring-sand",
+                )}
+              >
                 {/* Time and rail */}
                 <div className="relative">
                   <button
@@ -155,7 +170,7 @@ export function ItineraryTimeline({
                     onClick={() => onSelectCheckpoint(cp.id)}
                     aria-label={`${copy.selectStop} ${cp.order}: ${cp.title}`}
                     className={cn(
-                      "min-h-11 cursor-pointer text-left text-xl font-extrabold tabular-nums tracking-[-0.04em] sm:text-2xl",
+                      "min-h-11 cursor-pointer text-left text-lg font-extrabold tabular-nums tracking-[-0.04em] sm:text-2xl",
                       active ? "text-accent" : "text-ink hover:text-accent",
                     )}
                   >
@@ -163,7 +178,7 @@ export function ItineraryTimeline({
                   </button>
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-3 left-1 top-14 w-[5px] rounded-full bg-ink/12"
+                    className="absolute bottom-2 left-1 top-13 w-[3px] rounded-full bg-ink/12"
                     style={
                       atHotel || cp.type === "transit"
                         ? undefined
@@ -172,20 +187,15 @@ export function ItineraryTimeline({
                   />
                 </div>
 
-                <div
-                  className={cn(
-                    "min-w-0 border-b border-sand pb-7 pt-1.5",
-                    i === visible.length - 1 && "border-b-0",
-                  )}
-                >
+                <div className="min-w-0 pb-5 pt-1.5">
                   <div
                     className={cn(
                       !atHotel &&
                         photo &&
-                        "sm:grid sm:grid-cols-[1fr_11rem] sm:gap-6",
+                        "sm:grid sm:grid-cols-[1fr_13rem] sm:gap-5 lg:grid-cols-1 lg:gap-0 xl:grid-cols-[1fr_13rem] xl:gap-5",
                     )}
                   >
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="text-xl leading-[1.15] sm:text-[1.4rem]">
                         {cp.title}
                       </h3>
@@ -198,8 +208,9 @@ export function ItineraryTimeline({
                       {leg && leg.km >= 1 && (
                         <p
                           data-testid={`checkpoint-leg-${cp.id}`}
-                          className="mt-1 text-[15px] font-semibold tabular-nums text-slate"
+                          className="mt-1 flex items-center gap-1.5 text-sm tabular-nums text-slate"
                         >
+                          <Car className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                           {copy.legDrive
                             .replace("{km}", String(Math.round(leg.km)))
                             .replace(
@@ -214,28 +225,48 @@ export function ItineraryTimeline({
                       <p className="mt-2 leading-relaxed">{cp.summary}</p>
                     </div>
                     {!atHotel && photo && (
-                      <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-xl bg-linen sm:mt-1 sm:aspect-square">
+                      <button
+                        type="button"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        onClick={() => onFocusOnMap(cp.id)}
+                        className="relative mt-4 block aspect-[8/5] w-full cursor-pointer overflow-hidden rounded-2xl bg-linen sm:mt-1 sm:aspect-[5/4] lg:order-first lg:mb-4 lg:aspect-[2/1] xl:order-none xl:mb-0 xl:aspect-[5/4]"
+                      >
                         <Image
                           src={photo.src}
-                          alt={photo.alt}
+                          alt=""
                           fill
-                          sizes="(max-width: 639px) 80vw, 176px"
+                          sizes="(max-width: 639px) 80vw, (min-width: 1024px) and (max-width: 1279px) 34vw, 208px"
                           className="object-cover"
                         />
-                      </div>
+                      </button>
                     )}
                   </div>
 
-                  {open && cp.expandableNotes && (
-                    <p
+                  {open && hasMore && (
+                    <div
                       data-testid={`checkpoint-notes-${cp.id}`}
-                      className="mt-3 border-l-4 border-terracotta pl-4 leading-relaxed"
+                      className="mt-3 space-y-2 border-l-2 border-terracotta pl-4 text-[15px] leading-relaxed"
                     >
-                      {cp.expandableNotes}
-                    </p>
+                      {cp.expandableNotes && <p>{cp.expandableNotes}</p>}
+                      {place && <p>{place[locale].description}</p>}
+                      {notes.length > 0 && (
+                        <p className="font-semibold">
+                          {notes.map((n) => n.replace(/\.?$/, ".")).join(" ")}
+                        </p>
+                      )}
+                      {place && (
+                        <LocaleLink
+                          href={`/guide/${place.id}`}
+                          className="inline-flex min-h-11 items-center gap-1.5 font-bold underline decoration-terracotta decoration-2 underline-offset-[5px]"
+                        >
+                          {fill(copy.guideLink, { place: place[locale].name })}
+                        </LocaleLink>
+                      )}
+                    </div>
                   )}
-                  <div className="mt-2 flex flex-wrap gap-x-6">
-                    {cp.expandableNotes && (
+                  <div className="mt-1 flex flex-wrap gap-x-6">
+                    {hasMore && (
                       <button
                         type="button"
                         onClick={() => onToggleExpanded(cp.id)}

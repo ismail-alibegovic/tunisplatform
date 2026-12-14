@@ -148,13 +148,13 @@ export function QuickFacts({
         {isPl ? "Szczegóły wycieczki" : "Tour details"}
       </h2>
       <p className="sr-only">{getPageCopy(locale).detail.facts}</p>
-      <dl className="mt-4 grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-8">
+      <dl className="mt-4 grid border-t border-ink/15 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
         {facts.map(
           ([label, value]) =>
             value && (
               <div
                 key={label}
-                className="grid grid-cols-[8.5rem_1fr] gap-3 border-b border-sand py-3"
+                className="grid grid-cols-[8.5rem_1fr] gap-3 border-b border-ink/10 py-2.5"
               >
                 <dt className="text-[15px] text-slate">{label}</dt>
                 <dd className="min-w-0 break-words text-[15px] font-semibold">

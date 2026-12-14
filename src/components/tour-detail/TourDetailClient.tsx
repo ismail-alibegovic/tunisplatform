@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import Image from "next/image";
-import { CalendarPlus, Check, Clock3, MapPin, X } from "lucide-react";
+import { CalendarPlus, Check, ChevronDown, Clock3, MapPin, Tag, Undo2, X } from "lucide-react";
 import { InteractiveRouteMap } from "@/components/tour-detail/InteractiveRouteMap";
 import {
   ItineraryTimeline,
@@ -20,6 +19,7 @@ import { QuickFacts } from "@/components/tour-detail/QuickFacts";
 import { StickyBookingModule } from "@/components/tour-detail/StickyBookingModule";
 import {
   formatActiveDuration,
+  formatReturnTime,
   getCancellationSummary,
   getEffectiveSeasonsAndMonths,
   getIllustrativeSeasonalNotice,
@@ -27,6 +27,7 @@ import {
 } from "@/components/tour-detail/tourDetailFormat";
 import { Accordion } from "@/components/ui/Accordion";
 import { buttonVariants } from "@/components/ui/Button";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip, SEASON_MONTHS } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
@@ -42,10 +43,8 @@ import {
   formatClock,
   parseClock,
 } from "@/lib/dayline";
-import { formatMinutesLocalized } from "@/lib/i18n/formatting";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getChildUnitPrice } from "@/lib/pricing";
-import { getSiteCopy } from "@/lib/i18n/site";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import {
   getCityItinerary,
@@ -92,7 +91,6 @@ export function TourDetailClient({
   const isPl = locale === "pl";
   const td = messages.tourDetail;
   const copy = getPageCopy(locale).detail;
-  const { demo } = getSiteCopy(locale);
 
   const {
     preferredDepartureCity,
@@ -227,7 +225,6 @@ export function TourDetailClient({
   const [activeDay, setActiveDay] = useState<ItineraryDay>(1);
   // Long trips list one day at a time, but the map opens on the whole route.
   const [dayChosen, setDayChosen] = useState(tour.durationDays <= 2);
-  const [allSights, setAllSights] = useState(false);
   const [expandedCheckpointIds, setExpandedCheckpointIds] = useState<string[]>(
     () =>
       sortedCheckpoints[1]?.id
@@ -306,17 +303,6 @@ export function TourDetailClient({
     format: getExperienceTierFromTourType(activeVariant.tourType),
   });
 
-  const sights = sortedCheckpoints.flatMap((cp) => {
-    if (cp.type !== "attraction" && cp.type !== "overnight") return [];
-    if (tour.durationDays > 2 && cp.type === "overnight") return [];
-    const place = attractions.find(({ id }) => id === cp.attractionId);
-    const image =
-      checkpointImagesById[cp.imageId ?? ""] ??
-      checkpointImagesById[place?.coverImageId ?? ""];
-    return image ? [{ cp, place, image }] : [];
-  });
-  const foldSights = sights.length > 6 && !allSights;
-
   const rule = activeVariant.priceRule;
   const ageNotes = [
     rule.childPrice === null || rule.childPrice === undefined
@@ -331,15 +317,31 @@ export function TourDetailClient({
     tour.familyFriendly ? copy.familyYes : copy.familyNo,
   ].filter(Boolean);
 
+  const keyFacts = [
+    { Icon: Clock3, label: td.duration, value: durationText, note: undefined },
+    {
+      Icon: MapPin,
+      label: fill(copy.leaves, { city: activeOption.cityName }),
+      value: schedule.departureTime,
+      note: undefined,
+    },
+    {
+      Icon: Undo2,
+      label: copy.back,
+      value: formatReturnTime(schedule.returnTime, locale),
+      note: undefined,
+    },
+    {
+      Icon: Tag,
+      label: hasPrice ? copy.priceFrom : copy.price,
+      value: priceText,
+      note: hasPrice ? messages.terminology.perPerson : undefined,
+    },
+  ];
+
   const goToStop = (id: string) => {
     handleSelectFromMap(id);
     routeRef.current?.scrollIntoView({ block: "start" });
-  };
-
-  /** From a photo to its marker and its line in the itinerary. */
-  const showSightOnMap = (id: string) => {
-    handleSelectFromMap(id);
-    handleFocusOnMap(id);
   };
 
   const dayBars = getItineraryDays(schedule.durationDays);
@@ -349,120 +351,83 @@ export function TourDetailClient({
 
   return (
     <div>
-      {/* Title and photos */}
-      <div className="page-shell pt-6 md:pt-9">
-        <nav
-          aria-label={isPl ? "Ścieżka nawigacji" : "Breadcrumb"}
-          className="flex flex-wrap items-center gap-x-2 text-sm text-slate"
-        >
-          <LocaleLink href="/" className="py-1 hover:text-ink">
-            {copy.home}
-          </LocaleLink>
-          <span aria-hidden="true">/</span>
-          <LocaleLink href="/tours" className="py-1 hover:text-ink">
-            {td.breadcrumbTours}
-          </LocaleLink>
-          <span aria-hidden="true">/</span>
-          <LocaleLink
-            href={`/experiences/${tour.category}`}
-            className="py-1 font-semibold text-ink underline decoration-terracotta decoration-2 underline-offset-4"
-          >
-            {categoryName}
-          </LocaleLink>
-        </nav>
+      <PhotoGallery images={tour.images} tourTitle={tour.title} />
 
-        <div className="mb-7 mt-5 grid items-end gap-x-12 gap-y-5 md:mb-10 lg:grid-cols-[1.7fr_1fr]">
-          <h1 className="type-display-page max-sm:text-[clamp(2rem,8.8vw,2.45rem)]">
+      {/* On phones this is a sheet that lies over the foot of the photo. */}
+      <div className="page-shell relative grid gap-x-14 gap-y-12 max-md:-mt-7 max-md:rounded-t-[1.75rem] max-md:bg-ivory max-md:pt-5 md:mt-8 lg:grid-cols-[minmax(0,1fr)_25rem] xl:gap-x-20 xl:grid-cols-[minmax(0,1fr)_27rem]">
+        <div className="min-w-0">
+          <nav
+            aria-label={isPl ? "Ścieżka nawigacji" : "Breadcrumb"}
+            className="flex flex-wrap items-center gap-x-2 text-[13px] text-slate md:text-sm"
+          >
+            <LocaleLink href="/" className="py-1 hover:text-ink">
+              {copy.home}
+            </LocaleLink>
+            <span aria-hidden="true">/</span>
+            <LocaleLink href="/tours" className="py-1 hover:text-ink">
+              {td.breadcrumbTours}
+            </LocaleLink>
+            <span aria-hidden="true">/</span>
+            <LocaleLink
+              href={`/experiences/${tour.category}`}
+              className="py-1 font-semibold text-ink hover:text-accent"
+            >
+              {categoryName}
+            </LocaleLink>
+          </nav>
+
+          <h1 className="type-display-page mt-2 text-[clamp(2rem,4.4vw,3.9rem)] leading-[1] md:mt-3">
             {tour.title}
           </h1>
-          <div>
-            <p className="text-lg leading-snug text-slate max-sm:text-base md:text-xl">
-              {tour.subtitle}
-            </p>
+          <p className="mt-3 max-w-[38rem] text-base leading-snug text-slate md:mt-4 md:text-xl">
+            {tour.subtitle}
+          </p>
+
+          <dl
+            data-testid="mobile-key-facts-strip"
+            className="mt-6 grid grid-cols-2 border-y border-ink/15 sm:grid-cols-4 lg:max-xl:grid-cols-2"
+          >
+            {keyFacts.map(({ Icon, label, value, note }, i) => (
+              <div
+                key={label}
+                className={cn(
+                  "min-w-0 py-3.5 sm:py-4",
+                  i % 2 ? "border-l border-ink/15 pl-4" : "pr-3",
+                  i === 2 && "border-ink/15 sm:max-lg:border-l sm:max-lg:pl-4 xl:border-l xl:pl-4",
+                  i < 2 && "border-ink/15 max-sm:border-b lg:max-xl:border-b",
+                )}
+              >
+                <dt className="flex items-center gap-1.5 text-[13px] text-slate">
+                  <Icon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  {label}
+                </dt>
+                <dd className="mt-1 text-lg font-extrabold leading-tight tracking-[-0.03em] tabular-nums">
+                  {value}
+                  {note && (
+                    <span className="block text-[13px] font-medium tracking-normal text-slate">
+                      {note}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <DemoNote locale={locale} className="mt-3" />
+
+          {tour.confirmationStatus === "sample-unconfirmed" && (
             <p
-              data-testid="mobile-key-facts-strip"
-              className="mt-4 flex flex-wrap items-baseline gap-x-5 border-t-2 border-ink pt-3 font-semibold max-sm:items-center max-sm:justify-between max-sm:gap-x-3 max-sm:gap-y-1.5 max-sm:rounded-2xl max-sm:border max-sm:border-sand max-sm:bg-paper max-sm:px-3.5 max-sm:py-2.5 max-sm:text-sm"
+              data-testid="sample-unconfirmed-notice"
+              className="mt-5 rounded-2xl bg-linen px-4 py-3 text-[15px] font-medium"
             >
-              <span className="max-sm:inline-flex max-sm:items-center max-sm:gap-1.5">
-                <Clock3 className="h-4 w-4 text-accent sm:hidden" aria-hidden="true" />
-                {durationText}
-              </span>
-              <span>
-                <span className="text-xl font-extrabold tracking-[-0.03em]">
-                  {priceText}
-                </span>
-                {hasPrice && ` ${messages.terminology.perPerson}`}
-              </span>
+              {copy.sample}
             </p>
-            <p className="mt-2 text-sm text-slate">{demo.terms}</p>
-          </div>
-        </div>
-
-        <PhotoGallery images={tour.images} tourTitle={tour.title} />
-
-        <div className={cn("mt-6", canCompare && "max-sm:rounded-[1.4rem] max-sm:border max-sm:border-sand/85 max-sm:bg-paper max-sm:p-3.5")}>
-          {canCompare && (
-            <section aria-labelledby="compare-tour-options" data-testid="tour-option-comparison">
-              <h2 id="compare-tour-options" className="text-xl font-bold leading-tight">
-                {copy.compareOptions}
-              </h2>
-              <p className="mt-1 text-sm text-slate max-sm:flex max-sm:items-center max-sm:gap-1.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-accent sm:hidden" aria-hidden="true" />
-                <span>{activeCityObj.name} · {demo.rates}</span>
-              </p>
-              <ul className="mt-3 grid grid-cols-2 gap-2 sm:gap-4">
-                {activeOption.variants.map((variant) => {
-                  const { basis, adultPrice, currency } = variant.priceRule;
-                  const priced = basis === "per-person" && adultPrice != null && adultPrice > 0;
-                  const multiple = activeOption.variants.filter(
-                    (option) => option.tourType === variant.tourType,
-                  ).length > 1;
-                  return (
-                    <li
-                      key={variant.id}
-                      className={cn(
-                        "min-w-0 rounded-2xl border border-sand px-3 py-4 max-sm:px-2.5 max-sm:py-3 sm:p-5",
-                        variant.tourType === "private"
-                          ? "bg-aqua/65 max-sm:border-petrol/15 max-sm:bg-aqua/35"
-                          : "bg-linen/65",
-                      )}
-                    >
-                      <h3 className="text-sm font-bold leading-tight sm:text-base">
-                        <span className="sm:hidden">
-                          {variant.tourType === "private" ? "VIP" : "Standard"}
-                        </span>
-                        <span className="hidden sm:inline">
-                          {getExperienceTierLabel(variant.tourType, locale)}
-                        </span>
-                      </h3>
-                      {multiple && <p className="mt-1 text-sm">{variant.title}</p>}
-                      <p className={cn(
-                        "mt-2 text-lg font-extrabold tabular-nums max-sm:leading-tight sm:text-2xl",
-                        priced && "max-sm:text-2xl",
-                      )}>
-                        {priced ? formatPrice(adultPrice, currency, { locale }) : messages.terminology.priceOnRequest}
-                      </p>
-                      {priced && (
-                        <p className="text-xs text-slate sm:text-sm">
-                          {messages.terminology.perPerson}
-                          <span className="mt-0.5 block tabular-nums">
-                            {messages.tourCard.childFrom}{" "}
-                            {formatPrice(getChildUnitPrice(adultPrice), currency, { locale })}
-                          </span>
-                        </p>
-                      )}
-                      <p className="mt-2 text-sm leading-snug text-slate max-sm:border-t max-sm:border-petrol/10 max-sm:pt-2">{variant.description}</p>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
           )}
-          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <LocaleLink
               href={`/build-your-trip?${planQuery}`}
               data-testid="tour-add-to-plan"
-              className={buttonVariants({ variant: "outline", className: "max-sm:w-full max-sm:border-petrol/30 max-sm:bg-ivory max-sm:text-petrol-deep" })}
+              className={buttonVariants({ variant: "outline" })}
             >
               <CalendarPlus className="h-4 w-4" aria-hidden="true" />
               {copy.addToPlan}
@@ -480,59 +445,142 @@ export function TourDetailClient({
               </LocaleLink>
             )}
           </div>
-        </div>
 
-        <nav
-          aria-label={copy.jump.label}
-          data-testid="tour-jump-nav"
-          className="-mx-5 mt-6 flex gap-x-7 overflow-x-auto px-5 [scrollbar-width:none] max-sm:gap-x-2 sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
-        >
-          {(
-            [
-              ["the-plan", copy.jump.day],
-              ["included", copy.jump.included],
-              ["route", copy.jump.route],
-              ["when", copy.jump.season],
-              ["questions", copy.jump.questions],
-            ] as const
-          ).map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className="inline-flex min-h-11 shrink-0 items-center font-bold underline decoration-sand decoration-2 underline-offset-[6px] hover:decoration-terracotta max-sm:rounded-full max-sm:border max-sm:border-sand max-sm:px-3 max-sm:text-sm max-sm:no-underline"
+          {canCompare && (
+            <section
+              aria-labelledby="compare-tour-options"
+              data-testid="tour-option-comparison"
+              className="mt-9"
             >
-              {label}
-            </a>
-          ))}
-        </nav>
+              <h2
+                id="compare-tour-options"
+                className="text-xl font-bold leading-tight"
+              >
+                {copy.compareOptions}
+              </h2>
+              <ul className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">
+                {activeOption.variants.map((variant) => {
+                  const { basis, adultPrice, currency } = variant.priceRule;
+                  const priced = basis === "per-person" && adultPrice != null && adultPrice > 0;
+                  const vip = variant.tourType === "private";
+                  const multiple = activeOption.variants.filter(
+                    (option) => option.tourType === variant.tourType,
+                  ).length > 1;
+                  return (
+                    <li
+                      key={variant.id}
+                      className={cn(
+                        "flex min-w-0 flex-col rounded-[1.25rem] p-4 sm:p-5",
+                        vip ? "on-dark bg-petrol text-ivory" : "bg-linen",
+                      )}
+                    >
+                      <h3 className="text-sm font-bold leading-tight sm:text-base">
+                        <span className="sm:hidden">
+                          {vip ? "VIP" : "Standard"}
+                        </span>
+                        <span className="hidden sm:inline">
+                          {getExperienceTierLabel(variant.tourType, locale)}
+                        </span>
+                      </h3>
+                      {multiple && <p className="mt-1 text-sm">{variant.title}</p>}
+                      <p
+                        className={cn(
+                          "mt-2 font-extrabold tabular-nums tracking-[-0.04em]",
+                          priced
+                            ? "text-[1.75rem] leading-none sm:text-[2.1rem]"
+                            : "text-lg leading-tight",
+                        )}
+                      >
+                        {priced ? formatPrice(adultPrice, currency, { locale }) : messages.terminology.priceOnRequest}
+                      </p>
+                      {priced && (
+                        <p className={cn("mt-1 text-[13px] leading-snug", vip ? "text-ivory/80" : "text-slate")}>
+                          {messages.terminology.perPerson}
+                          <span className="block tabular-nums">
+                            {messages.tourCard.childFrom}{" "}
+                            {formatPrice(getChildUnitPrice(adultPrice), currency, { locale })}
+                          </span>
+                        </p>
+                      )}
+                      <p className={cn("mt-3 border-t pt-3 text-sm leading-snug", vip ? "border-ivory/20 text-ivory/90" : "border-ink/12 text-slate")}>
+                        {variant.description}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
-        {tour.confirmationStatus === "sample-unconfirmed" && (
-          <p
-            data-testid="sample-unconfirmed-notice"
-            className="mt-6 border-l-4 border-terracotta pl-4 text-[15px] font-medium"
+          <nav
+            aria-label={copy.jump.label}
+            data-testid="tour-jump-nav"
+            className="rail-bleed mt-8 flex gap-2 overflow-x-auto sm:flex-wrap"
           >
-            {copy.sample}
-          </p>
-        )}
-      </div>
+            {(
+              [
+                ["the-plan", copy.jump.day],
+                ["included", copy.jump.included],
+                ["route", copy.jump.route],
+                ["when", copy.jump.season],
+                ["questions", copy.jump.questions],
+              ] as const
+            ).map(([id, label]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-ink/15 px-4 text-sm font-bold transition-colors hover:border-ink/40 hover:bg-linen"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="mt-14 space-y-14 md:mt-16 md:space-y-16">
+          <section>
+            <h2 className="type-display-section">
+              <SplitTitle
+                parts={multiDay
+                    ? dayBars.length > 2
+                      ? copy.aboutTitleMultiDay
+                      : copy.aboutTitleTwoDays
+                    : copy.aboutTitle}
+              />
+            </h2>
+            <p className="mt-6 max-w-[38rem] text-lg leading-relaxed">
+              {tour.editorialDescription || tour.summary}
+            </p>
+            {tour.highlights.length > 0 && (
+              <ul className="mt-6 max-w-[38rem] space-y-2.5">
+                {tour.highlights.map((item) => (
+                  <li key={item} className="flex gap-3 font-semibold">
+                    <Check
+                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
       {/* The day */}
       <section
         id="the-plan"
         data-testid="day-at-a-glance"
         aria-labelledby="day-title"
-        className="mt-6 scroll-mt-20 bg-aqua py-10 md:mt-8 md:py-16"
+        className="scroll-mt-24 rounded-[1.75rem] bg-aqua p-5 sm:p-8"
       >
-        <div className="page-shell">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
-            <h2 id="day-title" className="type-display-section">
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+            <h2 id="day-title" className="text-2xl font-extrabold leading-tight tracking-[-0.035em] sm:text-[2rem]">
               {td.dayAtGlance}
             </h2>
-            <p className="text-sm text-slate">{demo.times}</p>
             <div
               role="group"
               aria-label={td.departureCity}
-              className="flex flex-wrap gap-x-6"
+              className="-ml-1 flex flex-wrap gap-x-5"
             >
               {availableOptions.map((opt) => {
                 const active = opt.citySlug === activeOption.citySlug;
@@ -544,7 +592,7 @@ export function TourDetailClient({
                     aria-pressed={active}
                     onClick={() => handleCityChange(opt.citySlug)}
                     className={cn(
-                      "min-h-11 cursor-pointer text-base underline-offset-[7px] md:text-lg",
+                      "min-h-11 cursor-pointer px-1 text-[15px] underline-offset-[7px]",
                       active
                         ? "font-extrabold underline decoration-terracotta decoration-[3px]"
                         : "font-medium hover:underline",
@@ -567,9 +615,9 @@ export function TourDetailClient({
 
           <div
             className={cn(
-              "mt-9 grid gap-x-3 gap-y-8 md:mt-12",
+              "mt-6 grid gap-x-3 gap-y-8",
               multiDay && "md:grid-cols-2",
-              dayBars.length > 2 && "xl:grid-cols-3",
+              dayBars.length > 2 && "xl:grid-cols-2",
             )}
           >
             {dayBars.map((day) => {
@@ -609,7 +657,7 @@ export function TourDetailClient({
                       ))}
                     </div>
                   </div>
-                  <ol className="mt-6 grid gap-x-5 gap-y-1 sm:grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))]">
+                  <ol className="mt-6 grid gap-x-5 gap-y-1 sm:grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))]">
                     {stops.map((cp) => (
                       <li key={cp.id}>
                         <button
@@ -633,139 +681,35 @@ export function TourDetailClient({
               );
             })}
           </div>
-          <p className="mt-7 max-w-[46rem] text-[15px]">{copy.dayBody}</p>
-        </div>
+          <p className="mt-5 border-t border-petrol/20 pt-4 text-sm leading-relaxed">{copy.dayBody}</p>
       </section>
 
-      {/* What it is, and booking it */}
-      <div className="page-shell mt-12 grid gap-x-14 gap-y-12 md:mt-20 lg:grid-cols-[minmax(0,1fr)_25rem] xl:grid-cols-[minmax(0,1fr)_29rem]">
-        <div className="min-w-0 space-y-16 md:space-y-20">
-          <section>
-            <h2 className="type-display-section">
-              <SplitTitle
-                parts={multiDay
-                    ? dayBars.length > 2
-                      ? copy.aboutTitleMultiDay
-                      : copy.aboutTitleTwoDays
-                    : copy.aboutTitle}
-              />
-            </h2>
-            <p className="mt-6 max-w-[38rem] text-lg leading-relaxed">
-              {tour.editorialDescription || tour.summary}
-            </p>
-            {tour.highlights.length > 0 && (
-              <ul className="mt-6 max-w-[38rem] space-y-2.5">
-                {tour.highlights.map((item) => (
-                  <li key={item} className="flex gap-3 font-semibold">
-                    <Check
-                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          </div>
+        </div>
 
-          {sights.length > 0 && (
-            <section>
-              <h2 className="type-display-section">
-                <SplitTitle parts={copy.seeTitle} />
-              </h2>
-              <ul className="mt-8 space-y-9">
-                {(foldSights ? sights.slice(0, 4) : sights).map(({ cp, place, image }, index) => (
-                  <li
-                    key={cp.id}
-                    className={cn(
-                      "grid gap-x-7 gap-y-4 sm:items-center",
-                      index % 2
-                        ? "sm:grid-cols-[1fr_1.15fr] sm:[&>figure]:order-2"
-                        : "sm:grid-cols-[1.15fr_1fr]",
-                    )}
-                  >
-                    <figure className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem] bg-linen">
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 32vw"
-                        className="object-cover"
-                      />
-                    </figure>
-                    <div>
-                      <h3 className="text-2xl leading-tight">
-                        {place ? (
-                          <LocaleLink
-                            href={`/guide/${place.id}`}
-                            className="hover:text-accent"
-                          >
-                            {place[locale].name}
-                          </LocaleLink>
-                        ) : (
-                          cp.title
-                        )}
-                      </h3>
-                      <p className="mt-2 leading-relaxed text-slate">
-                        {place?.[locale].description ?? cp.summary}
-                      </p>
-                      {place && (
-                        <p className="mt-3 text-[15px] font-semibold">
-                          {[
-                            place.visitMinutes > 0 &&
-                              fill(copy.visit, {
-                                time: formatMinutesLocalized(
-                                  place.visitMinutes,
-                                  locale,
-                                ),
-                              }),
-                            ...place.requirements.map(
-                              (key) =>
-                                (copy.requirements as Record<string, string>)[
-                                  key
-                                ],
-                            ),
-                          ]
-                            .filter((note) => typeof note === "string")
-                            .map((note) => note.replace(/\.?$/, "."))
-                            .join(" ")}
-                        </p>
-                      )}
-                      <button
-                        type="button"
-                        data-testid={`sight-on-map-${cp.id}`}
-                        onClick={() => showSightOnMap(cp.id)}
-                        className="mt-1 inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[15px] font-bold hover:text-accent"
-                      >
-                        <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-                        <span className="tabular-nums">
-                          {formatClock(cp.illustrativeTime)}
-                        </span>
-                        {copy.onMap}
-                      </button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              {foldSights && (
-                <button
-                  type="button"
-                  data-testid="show-all-sights"
-                  onClick={() => setAllSights(true)}
-                  className={cn(buttonVariants({ variant: "outline" }), "mt-9")}
-                >
-                  {fill(copy.allSights, { count: sights.length })}
-                </button>
-              )}
-            </section>
-          )}
+        <div className="min-w-0">
+          <StickyBookingModule
+            tour={tour}
+            activeCitySlug={activeOption.citySlug}
+            onChangeCitySlug={handleCityChange}
+            pickupLocationsByCity={pickupLocationsByCity}
+            onVariantChange={setSelectedVariantOverride}
+          />
+          <AssistLinks
+            slug={tour.slug}
+            title={tour.title}
+            city={activeOption.citySlug}
+          />
+        </div>
+      </div>
 
+      {/* What is in the price, and the practical details */}
+      <div className="page-shell mt-16 space-y-14 md:mt-24 md:space-y-16">
           <section id="included" className="scroll-mt-24">
             <h2 className="type-display-section">
               <SplitTitle parts={copy.priceTitle} />
             </h2>
-            <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <div className={cn("mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2", tour.optionalExtras.length > 0 && "lg:grid-cols-3")}>
               {[
                 {
                   title: td.includedTitle,
@@ -775,7 +719,7 @@ export function TourDetailClient({
                 { title: td.excludedTitle, items: tour.excluded, Icon: X },
               ].map(({ title, items, Icon }) => (
                 <div key={title}>
-                  <h3 className="border-t-2 border-ink pt-3 text-xl">
+                  <h3 className="border-t border-ink/15 pt-3 text-xl">
                     {title}
                   </h3>
                   {Icon === Check &&
@@ -788,7 +732,7 @@ export function TourDetailClient({
                     {items.map((item) => (
                       <li
                         key={item}
-                        className="flex gap-3 border-b border-sand py-2.5"
+                        className="flex gap-3 border-b border-ink/10 py-2.5"
                       >
                         <Icon
                           aria-hidden="true"
@@ -804,10 +748,9 @@ export function TourDetailClient({
                   </ul>
                 </div>
               ))}
-            </div>
             {tour.optionalExtras.length > 0 && (
-              <div className="mt-9">
-                <h3 className="border-t-2 border-ink pt-3 text-xl">
+              <div>
+                <h3 className="border-t border-ink/15 pt-3 text-xl">
                   {td.optionalExtrasTitle}
                 </h3>
                 <p className="mt-1 text-[15px] text-slate">{copy.extrasBody}</p>
@@ -815,7 +758,7 @@ export function TourDetailClient({
                   {tour.optionalExtras.map((extra) => (
                     <li
                       key={extra.id}
-                      className="flex items-start justify-between gap-6 border-b border-sand py-3"
+                      className="flex items-start justify-between gap-6 border-b border-ink/10 py-3"
                     >
                       <span>
                         <span className="font-bold">{extra.title}</span>
@@ -836,6 +779,7 @@ export function TourDetailClient({
                 </ul>
               </div>
             )}
+            </div>
           </section>
 
           <QuickFacts
@@ -844,22 +788,6 @@ export function TourDetailClient({
             activeVariant={activeVariant}
             pickupLocations={activeCityPickups}
           />
-        </div>
-
-        <div className="min-w-0">
-          <StickyBookingModule
-            tour={tour}
-            activeCitySlug={activeOption.citySlug}
-            onChangeCitySlug={handleCityChange}
-            pickupLocationsByCity={pickupLocationsByCity}
-            onVariantChange={setSelectedVariantOverride}
-          />
-          <AssistLinks
-            slug={tour.slug}
-            title={tour.title}
-            city={activeOption.citySlug}
-          />
-        </div>
       </div>
 
       {/* Stops and map */}
@@ -909,6 +837,7 @@ export function TourDetailClient({
               onSelectCheckpoint={handleSelectFromTimeline}
               onFocusOnMap={handleFocusOnMap}
               checkpointImagesById={checkpointImagesById}
+              attractions={attractions}
             />
           </div>
         </div>
@@ -947,7 +876,7 @@ export function TourDetailClient({
           <h2 className="type-display-section">
             <SplitTitle parts={copy.pickupTitle} />
           </h2>
-          <p className="mt-7 border-t-2 border-ink pt-3 text-xl font-bold">
+          <p className="mt-7 border-t border-ink/15 pt-3 text-xl font-bold">
             {copy.pickup}, {activeOption.cityName}
           </p>
           {activeCityPickups.length > 0 && (
@@ -955,7 +884,7 @@ export function TourDetailClient({
               {activeCityPickups.map((loc) => (
                 <li
                   key={loc.id}
-                  className="grid gap-x-6 border-b border-sand py-3 sm:grid-cols-[1fr_auto]"
+                  className="grid gap-x-6 border-b border-ink/10 py-3 sm:grid-cols-[1fr_auto]"
                 >
                   <span className="font-semibold">{loc.name}</span>
                   <span className="font-semibold tabular-nums">
@@ -988,9 +917,9 @@ export function TourDetailClient({
           <h2 className="type-display-section">
             <SplitTitle parts={copy.knowTitle} />
           </h2>
-          <dl className="mt-7 border-t-2 border-ink">
+          <div className="mt-7 border-t border-ink/15">
             {tour.goodToKnow.length > 0 && (
-              <KnowRow title={copy.bring}>
+              <KnowRow title={copy.bring} open>
                 <ul className="space-y-1.5">
                   {tour.goodToKnow.map((note) => (
                     <li key={note}>{note}</li>
@@ -1002,8 +931,8 @@ export function TourDetailClient({
               {copy.paceText[tour.difficulty]}
             </KnowRow>
             <KnowRow title={copy.ages}>{ageNotes.join(" ")}</KnowRow>
-          </dl>
-          <dl data-testid="weather-cancellation-section">
+          </div>
+          <div data-testid="weather-cancellation-section">
             <KnowRow title={copy.weather}>
               <span
                 data-testid="weather-dependency-level"
@@ -1023,7 +952,7 @@ export function TourDetailClient({
             <KnowRow title={copy.change}>
               {getCancellationSummary(tour, locale)}
             </KnowRow>
-          </dl>
+          </div>
         </section>
 
         {faqs.length > 0 && (
@@ -1057,11 +986,29 @@ export function TourDetailClient({
   );
 }
 
-function KnowRow({ title, children }: { title: string; children: ReactNode }) {
+/** Folded by default; the browser still finds text inside it when searching. */
+function KnowRow({
+  title,
+  open,
+  children,
+}: {
+  title: string;
+  open?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className="grid gap-x-6 gap-y-1 border-b border-sand py-4 sm:grid-cols-[11rem_1fr]">
-      <dt className="font-bold">{title}</dt>
-      <dd className="leading-relaxed text-slate">{children}</dd>
-    </div>
+    <details open={open} className="group border-b border-ink/15">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-bold leading-snug tracking-[-0.02em] transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+        {title}
+        <ChevronDown
+          className="h-4 w-4 shrink-0 text-slate transition-transform duration-200 group-open:rotate-180 group-open:text-accent"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="max-w-[40rem] pb-5 leading-relaxed text-slate">
+        {children}
+      </div>
+    </details>
   );
 }
