@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowUp, Clock, Compass, MapPin, Printer } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Clock, Compass, MapPin, Printer } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { DayLine } from "@/components/ui/DayLine";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { formatDateLocalized } from "@/lib/i18n/formatting";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
 import { cn } from "@/lib/utils";
 import type { Tour } from "@/types/domain";
@@ -41,14 +42,19 @@ export interface VisualTripReviewProps {
   locale: ActiveLocale;
   days: VisualDayEntry[];
   onSwapDays: (fromDate: string, toDate: string) => void;
+  freeDates: readonly string[];
+  onToggleFree: (date: string) => void;
 }
 
 export function VisualTripReview({
   locale,
   days,
   onSwapDays,
+  freeDates,
+  onToggleFree,
 }: VisualTripReviewProps) {
   const copy = getTripBuilderCopy(locale);
+  const planCopy = getDiscoverCopy(locale).plan;
 
   return (
     <section
@@ -96,7 +102,13 @@ export function VisualTripReview({
               <li
                 key={day.date}
                 data-testid={`tb-review-day-${day.dayNumber}`}
-                className="grid gap-6 py-6 sm:py-8 lg:grid-cols-[14rem_1fr]"
+                className={cn(
+                  "grid lg:grid-cols-[14rem_1fr]",
+                  // A day with nothing on it needs less room on a phone.
+                  totalStops === 0
+                    ? "gap-3 py-4 sm:gap-6 sm:py-6"
+                    : "gap-6 py-6 sm:py-8",
+                )}
               >
                 {/* Left rail: Day number, date, pacing status & swap-day controls */}
                 <div className="flex flex-col justify-between gap-3">
@@ -116,7 +128,9 @@ export function VisualTripReview({
                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                       {totalStops === 0 ? (
                         <span className="inline-flex items-center rounded-full bg-ivory px-2.5 py-0.5 text-xs font-semibold text-slate">
-                          {copy.review.clearDayBadge}
+                          {freeDates.includes(day.date)
+                            ? planCopy.freeOn
+                            : copy.review.clearDayBadge}
                         </span>
                       ) : (
                         <>
@@ -172,8 +186,29 @@ export function VisualTripReview({
                 {/* Right rail: Excursions with DayLine + Attraction cards */}
                 <div className="min-w-0">
                   {totalStops === 0 ? (
-                    <div className="flex min-h-[4.5rem] items-center rounded-[1.25rem] border border-dashed border-sand bg-ivory/60 px-5 py-4 text-sm text-slate">
+                    <div className="flex min-h-[4.5rem] flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[1.25rem] border border-dashed border-sand bg-ivory/60 px-5 py-4 text-sm text-slate">
                       {copy.review.restDay}
+                      <button
+                        type="button"
+                        data-testid={`tb-free-day-${day.dayNumber}`}
+                        aria-pressed={freeDates.includes(day.date)}
+                        onClick={() => onToggleFree(day.date)}
+                        className="no-print inline-flex min-h-11 cursor-pointer items-center gap-2 font-bold text-ink hover:text-accent"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "flex h-5 w-5 items-center justify-center rounded-md border-2 border-petrol",
+                            freeDates.includes(day.date) &&
+                              "bg-petrol text-ivory",
+                          )}
+                        >
+                          {freeDates.includes(day.date) && (
+                            <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                          )}
+                        </span>
+                        {planCopy.free}
+                      </button>
                     </div>
                   ) : (
                     <div className="space-y-3">

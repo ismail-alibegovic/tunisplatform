@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -42,15 +41,18 @@ export async function generateMetadata({
 
 export default async function BuildYourTripPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ lang: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { lang } = await params;
+  // Reading the query here lets the server render the planner itself, so the
+  // page does not jump when a placeholder is swapped out.
+  const [{ lang }, query] = await Promise.all([params, searchParams]);
   if (!isActiveLocale(lang)) {
     notFound();
   }
   const locale: ActiveLocale = lang;
-  const messages = getMessages(locale);
   const copy = getTripBuilderCopy(locale);
 
   const [tours, collections, destinations, rawAttractions, photo] =
@@ -86,6 +88,7 @@ export default async function BuildYourTripPage({
       name: localized.name,
       description: localized.description,
       photo: photo(attr.coverImageId),
+      coordinates: attr.coordinates,
       matchingTourSlugs: toursByAttractionId.get(attr.id) ?? [],
     };
   });
@@ -160,23 +163,14 @@ export default async function BuildYourTripPage({
         </div>
       </header>
 
-      <Suspense
-        fallback={
-          <div className="page-shell py-12">
-            <div className="rounded-[1.5rem] border border-sand bg-linen/60 p-10 text-center text-sm font-semibold text-slate">
-              {messages.common.loading}
-            </div>
-          </div>
-        }
-      >
-        <TripBuilderClient
-          tours={tours}
-          attractions={attractions}
-          collections={collections}
-          departureCities={destinations}
-          pickupLocations={pickupLocations}
-        />
-      </Suspense>
+      <TripBuilderClient
+        key={JSON.stringify(query)}
+        tours={tours}
+        attractions={attractions}
+        collections={collections}
+        departureCities={destinations}
+        pickupLocations={pickupLocations}
+      />
     </div>
   );
 }

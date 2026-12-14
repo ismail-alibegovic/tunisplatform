@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { RecentlyViewed } from "@/components/discover/RecentlyViewed";
+import { SavedPlansSection } from "@/components/saved/SavedPlansSection";
 import { SavedWishlistClient } from "@/components/saved/SavedWishlistClient";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
@@ -11,6 +13,7 @@ import {
   getLocalizedCollections,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
+import { toTourIndex } from "@/lib/tourIndex";
 
 export async function generateMetadata({
   params,
@@ -74,6 +77,11 @@ export default async function SavedPage({
           mediaManifest={translatedManifest}
         />
       </section>
+      <SavedPlansSection />
+      <RecentlyViewed
+        tours={toTourIndex(catalog.getAllTours())}
+        className="page-shell pb-20"
+      />
     </>
   );
 }

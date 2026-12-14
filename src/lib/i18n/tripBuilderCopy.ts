@@ -156,7 +156,7 @@ const EN_COPY: TripBuilderCopy = {
   heroEyebrow: "Multi-day planner · Tunisia",
   heroTitle: ["Shape your days,", "at your own pace."],
   heroBody:
-    "Combine excursions and individual landmarks day by day. Check timing against real operating schedules, compare per-person Standard and VIP rates, and save a simulated quote.",
+    "Combine excursions and individual landmarks day by day. Check illustrative times, compare per-person Standard and VIP rates, and save a simulated quote.",
   heroStats: {
     excursions: "excursions",
     attractions: "verified landmarks",
@@ -186,8 +186,8 @@ const EN_COPY: TripBuilderCopy = {
     hotelLabel: "Hotel or residence",
     hotelPlaceholder: "e.g. Iberostar Selection Kuriat Palace",
     interestsLabel: "Interests",
-    showOptional: "Add hotel & interests",
-    hideOptional: "Hide hotel & interests",
+    showOptional: "Add interests",
+    hideOptional: "Hide interests",
   },
   picker: {
     eyebrow: "02 · Add to your days",
@@ -271,7 +271,7 @@ const EN_COPY: TripBuilderCopy = {
     summaryTitle: "Trip cost summary",
     tierComparisonTitle: "Per-person tier comparison",
     tierComparisonNote:
-      "Standard and VIP are both priced per person, with VIP always above Standard for private vehicle and dedicated guiding.",
+      "Standard and VIP are both priced per person, with VIP always above Standard. What VIP includes is confirmed by the operator.",
     attractionsNote: (count) =>
       `Includes ${count} standalone ${count === 1 ? "attraction stop" : "attraction stops"} — bundled and quoted by our local planner in your custom route.`,
     perPersonNote: "Illustrative per-person rates · final price confirmed by the operator.",
@@ -349,7 +349,7 @@ const PL_COPY: TripBuilderCopy = {
   heroEyebrow: "Planer wielodniowy · Tunezja",
   heroTitle: ["Ułóż swój plan,", "własnym rytmem."],
   heroBody:
-    "Łącz gotowe wycieczki z pojedynczymi zabytkami dzień po dniu. Sprawdzaj terminy względem realnego rozkładu, porównuj stawki Standard i VIP za osobę oraz zapisz symulację wyceny.",
+    "Łącz gotowe wycieczki z pojedynczymi zabytkami dzień po dniu. Sprawdzaj orientacyjne godziny, porównuj stawki Standard i VIP za osobę oraz zapisz symulację wyceny.",
   heroStats: {
     excursions: "wycieczek",
     attractions: "zweryfikowanych miejsc",
@@ -379,8 +379,8 @@ const PL_COPY: TripBuilderCopy = {
     hotelLabel: "Hotel lub obiekt",
     hotelPlaceholder: "np. Iberostar Selection Kuriat Palace",
     interestsLabel: "Zainteresowania",
-    showOptional: "Dodaj hotel i zainteresowania",
-    hideOptional: "Ukryj hotel i zainteresowania",
+    showOptional: "Dodaj zainteresowania",
+    hideOptional: "Ukryj zainteresowania",
   },
   picker: {
     eyebrow: "02 · Dodaj do planu",
@@ -465,7 +465,7 @@ const PL_COPY: TripBuilderCopy = {
     summaryTitle: "Podsumowanie kosztów",
     tierComparisonTitle: "Porównanie stawek za osobę",
     tierComparisonNote:
-      "Zarówno Standard, jak i VIP rozliczane są za osobę — wariant VIP jest zawsze wyższy, ponieważ obejmuje prywatny transport i dedykowaną opiekę.",
+      "Zarówno Standard, jak i VIP rozliczane są za osobę — wariant VIP jest zawsze droższy. Zakres opcji VIP potwierdza organizator.",
     attractionsNote: (count) =>
       `Plan obejmuje ${count} ${count === 1 ? "dodatkowy zabytek" : count < 5 ? "dodatkowe zabytki" : "dodatkowych zabytków"} — lokalny organizator uwzględni je w indywidualnej trasie i wycenie.`,
     perPersonNote: "Stawki orientacyjne za osobę · ostateczną cenę potwierdza organizator.",

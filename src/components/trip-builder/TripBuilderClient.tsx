@@ -22,6 +22,9 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
+import { PlanMap } from "@/components/trip-builder/PlanMap";
+import { PlanShare } from "@/components/trip-builder/PlanShare";
+import { SavedPlans } from "@/components/trip-builder/SavedPlans";
 import { TransferEnquiryForm } from "@/components/trip-builder/TransferEnquiryForm";
 import {
   VisualTripReview,
@@ -29,6 +32,7 @@ import {
 } from "@/components/trip-builder/VisualTripReview";
 import {
   detectDayOverloads,
+  detectFarApart,
   type BuilderAttraction,
   type BuilderAttractionItem,
   type BuilderLineItem,
@@ -70,13 +74,23 @@ import {
   formatPriceEur,
   localizeAvailabilityResult,
 } from "@/lib/i18n/formatting";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { fill } from "@/lib/i18n/pages";
 import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
 import {
   calculateBookingPrice,
   calculateTripSummaryTotal,
   type TripPricedItemInput,
 } from "@/lib/pricing";
+import { addToPlan, nextOpenDate } from "@/lib/planEdit";
 import { quoteService } from "@/lib/services/quoteService";
+import { getTripDraft } from "@/lib/storage";
+import {
+  decodePlan,
+  isPlanEmpty,
+  type SavedPlan,
+  type TripPlan,
+} from "@/lib/tripPlan";
 import {
   addDaysToIsoDate,
   cn,
@@ -307,6 +321,7 @@ export function TripBuilderClient({
   tours,
   attractions,
   collections,
+  departureCities,
   pickupLocations,
 }: TripBuilderClientProps) {
   const { locale, messages } = useLocale();
@@ -321,8 +336,25 @@ export function TripBuilderClient({
   );
 
   const searchParams = useSearchParams();
-  const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
-    useTravelPreferences();
+  const {
+    preferredDepartureCity,
+    setPreferredDepartureCity,
+    stay,
+    setStay,
+    tripDraft,
+    setTripDraft,
+    keepDraft,
+    savedPlans,
+    isHydrated,
+  } = useTravelPreferences();
+  const discover = getDiscoverCopy(locale);
+  // A shared link holds a whole plan. Other links only add something to one.
+  const [shared] = useState(() =>
+    decodePlan(new URLSearchParams(searchParams.toString())),
+  );
+  const [notice] = useState<"shared" | "badLink" | null>(() =>
+    shared ? "shared" : searchParams.get("plan") === "1" ? "badLink" : null,
+  );
 
   const tourBySlug = useMemo(
     () => new Map(tours.map((t) => [t.slug, t])),
@@ -373,14 +405,18 @@ export function TripBuilderClient({
 
   const initialCity = urlValidCity ?? collectionRecommendedCity ?? "monastir";
 
-  const [startDate, setStartDate] = useState<string>(() =>
-    getDefaultStartDate(),
+  const [startDate, setStartDate] = useState<string>(
+    () => shared?.start ?? getDefaultStartDate(),
   );
   const [endDate, setEndDate] = useState<string>(
-    () => addDaysToIsoDate(getDefaultStartDate(), 5) ?? getDefaultStartDate(),
+    () =>
+      shared?.end ??
+      addDaysToIsoDate(getDefaultStartDate(), 5) ??
+      getDefaultStartDate(),
   );
-  const [adults, setAdults] = useState<number>(2);
-  const [children, setChildren] = useState<number>(0);
+  const [adults, setAdults] = useState<number>(shared?.adults ?? 2);
+  const [children, setChildren] = useState<number>(shared?.children ?? 0);
+  const [freeDates, setFreeDates] = useState<string[]>(shared?.freeDates ?? []);
   const [interests, setInterests] = useState<ExperienceCategorySlug[]>([]);
   const [transportPreference, setTransportPreference] = useState<
     "shared" | "private"
@@ -389,7 +425,26 @@ export function TripBuilderClient({
   const [hotelName, setHotelName] = useState<string>("");
   const [specialRequests, setSpecialRequests] = useState<string>("");
 
+  const toLineItems = (plan: TripPlan): BuilderLineItem[] =>
+    plan.trips
+      .filter((trip) => tourBySlug.has(trip.slug))
+      .map((trip, i) => ({
+        id: `trip-item-${i}-${trip.slug}`,
+        tourSlug: trip.slug,
+        assignedDate: trip.date,
+        departureCitySlug: trip.city,
+      }));
+  const toPlaceItems = (plan: TripPlan): BuilderAttractionItem[] =>
+    plan.places
+      .filter((place) => attractionById.has(place.id))
+      .map((place, i) => ({
+        id: `attr-item-${i}-${place.id}`,
+        attractionId: place.id,
+        assignedDate: place.date,
+      }));
+
   const [items, setItems] = useState<BuilderLineItem[]>(() => {
+    if (shared) return toLineItems(shared);
     const baseDate = getDefaultStartDate();
     const initialSlugs: { slug: string; dayHint?: number }[] = [];
 
@@ -446,7 +501,74 @@ export function TripBuilderClient({
 
   const [attractionItems, setAttractionItems] = useState<
     BuilderAttractionItem[]
-  >([]);
+  >(() => {
+    if (shared) return toPlaceItems(shared);
+    const id = searchParams.get("place") ?? "";
+    return attractionById.has(id)
+      ? [{ id: `attr-item-link-${id}`, attractionId: id, assignedDate: startDate }]
+      : [];
+  });
+
+  const applyPlan = (plan: TripPlan) => {
+    setStartDate(plan.start);
+    setEndDate(plan.end);
+    setAdults(plan.adults);
+    setChildren(plan.children);
+    setCityOverride(plan.city);
+    setTransportPreference(plan.tier === "vip" ? "private" : "shared");
+    setFreeDates(plan.freeDates);
+    setItems(toLineItems(plan));
+    setAttractionItems(toPlaceItems(plan));
+    if (plan.hotel) setHotelName(plan.hotel);
+    setSelectedPickupId(plan.pickupId);
+  };
+
+  // Once the browser's own data can be read, the plan in progress comes back
+  // and whatever this link brought is added to it.
+  const [ready, setReady] = useState(false);
+  if (isHydrated && !ready) {
+    setReady(true);
+    const linkCity =
+      shared?.city ?? urlValidCity ?? collectionRecommendedCity;
+    if (linkCity) setCityOverride(linkCity);
+    setHotelName(stay.hotel);
+    if (
+      pickupLocations.some(
+        (zone) =>
+          zone.id === stay.pickupId &&
+          zone.citySlug === (linkCity ?? preferredDepartureCity),
+      )
+    ) {
+      setSelectedPickupId(stay.pickupId);
+    }
+    if (!shared && tripDraft && !isPlanEmpty(tripDraft)) {
+      applyPlan(
+        addToPlan(
+          tripDraft,
+          {
+            trips: items.map(({ tourSlug, departureCitySlug: city }) => ({
+              slug: tourSlug,
+              city,
+            })),
+            placeIds: attractionItems.map(({ attractionId }) => attractionId),
+          },
+          tourBySlug,
+        ),
+      );
+      if (searchParams.get("format") === "vip") {
+        setTransportPreference("private");
+      }
+    } else if (!shared && items.length > 0) {
+      // A trip that first runs months from now sets the dates of a new plan.
+      const dates = items.map((item) => item.assignedDate).sort();
+      if (dates[0] > endDate) {
+        setStartDate(dates[0]);
+        setEndDate(
+          [addDaysToIsoDate(dates[0], 5) ?? dates[0], ...dates].sort().at(-1)!,
+        );
+      }
+    }
+  }
   const [targetAttractionDate, setTargetAttractionDate] = useState<string>("");
 
   const [catalogSearch, setCatalogSearch] = useState<string>("");
@@ -520,7 +642,15 @@ export function TripBuilderClient({
     setCityOverride(nextCity);
     setPreferredDepartureCity(nextCity);
     setSelectedPickupId("");
+    setStay({ pickupId: "", hotel: hotelName });
   };
+
+  const toggleFreeDate = (date: string) =>
+    setFreeDates((current) =>
+      current.includes(date)
+        ? current.filter((d) => d !== date)
+        : [...current, date].sort(),
+    );
 
   const syncAllItemsToTripCity = () => {
     setItems((current) =>
@@ -556,12 +686,7 @@ export function TripBuilderClient({
         : startDate;
 
     const nextOpen =
-      getNextAvailableDates(
-        tour,
-        departureCitySlug,
-        1,
-        parseIsoDate(fallbackDate) ?? new Date(),
-      )[0] ?? fallbackDate;
+      nextOpenDate(tour, departureCitySlug, fallbackDate, freeDates);
 
     setItems((current) => [
       ...current,
@@ -962,8 +1087,112 @@ export function TripBuilderClient({
         attractions: attractionItems,
         tourBySlug,
         attractionById,
+        keepFree: freeDates,
       }),
-    [sortedDates, items, attractionItems, tourBySlug, attractionById],
+    [
+      sortedDates,
+      items,
+      attractionItems,
+      tourBySlug,
+      attractionById,
+      freeDates,
+    ],
+  );
+
+  const planNotes = useMemo(() => {
+    const busy = new Set(attractionItems.map((item) => item.assignedDate));
+    for (const item of items) {
+      const days = tourBySlug.get(item.tourSlug)?.durationDays ?? 1;
+      for (let i = 0; i < days; i += 1) {
+        busy.add(addDaysToIsoDate(item.assignedDate, i) ?? item.assignedDate);
+      }
+    }
+    return [
+      ...freeDates
+        .filter((date) => busy.has(date))
+        .map((date) =>
+          fill(discover.plan.freeClash, {
+            date: formatDateLocalized(date, locale),
+          }),
+        ),
+      ...detectFarApart(attractionItems, attractionById).map(
+        ({ date, a, b, km }) =>
+          `${formatDateLocalized(date, locale)}: ${fill(discover.plan.farApart, { a, b, km })}`,
+      ),
+    ];
+  }, [
+    items,
+    attractionItems,
+    freeDates,
+    tourBySlug,
+    attractionById,
+    discover,
+    locale,
+  ]);
+
+  const plan = useMemo<TripPlan>(
+    () => ({
+      start: startDate,
+      end: endDate,
+      city: departureCitySlug,
+      adults,
+      children,
+      tier: transportPreference === "private" ? "vip" : "standard",
+      hotel: hotelName.trim().slice(0, 120),
+      pickupId: selectedPickupId,
+      trips: items.map((item) => ({
+        slug: item.tourSlug,
+        date: item.assignedDate,
+        city: item.departureCitySlug,
+      })),
+      places: attractionItems.map((item) => ({
+        id: item.attractionId,
+        date: item.assignedDate,
+      })),
+      freeDates,
+    }),
+    [
+      startDate,
+      endDate,
+      departureCitySlug,
+      adults,
+      children,
+      transportPreference,
+      hotelName,
+      selectedPickupId,
+      items,
+      attractionItems,
+      freeDates,
+    ],
+  );
+
+  const keptName = fill(discover.plan.kept, {
+    date: formatDateLocalized(toIsoDateString(referenceDate), locale),
+  });
+  const started = useRef(false);
+  useEffect(() => {
+    if (!ready) return;
+    if (!started.current) {
+      started.current = true;
+      // Someone else's plan must not push out the one already in progress.
+      if (shared) keepDraft(keptName);
+      // The link has done its work. Without this a reload would add it again.
+      const url = new URL(window.location.href);
+      if (["plan", "tours", "collection", "place"].some((k) => url.searchParams.has(k))) {
+        window.history.replaceState(null, "", url.pathname);
+      }
+    }
+    if (!isPlanEmpty(plan) || getTripDraft()) setTripDraft(plan);
+  }, [plan, ready, shared, keepDraft, keptName, setTripDraft]);
+
+  const openPlan = (saved: SavedPlan) => {
+    keepDraft(keptName);
+    applyPlan(saved);
+  };
+
+  const placeNames = useMemo(
+    () => Object.fromEntries(attractions.map(({ id, name }) => [id, name])),
+    [attractions],
   );
 
   const overloadByDate = useMemo(
@@ -1193,6 +1422,7 @@ export function TripBuilderClient({
     setQuoteVersion((v) => v + 1);
   };
 
+  const homeTown = departureCities.find((c) => c.slug === departureCitySlug);
   const totalPlannedCount = items.length + attractionItems.length;
 
   return (
@@ -1252,6 +1482,7 @@ export function TripBuilderClient({
                 onClick={() => {
                   setItems([]);
                   setAttractionItems([]);
+                  setFreeDates([]);
                 }}
                 className="text-xs font-semibold text-slate hover:text-accent cursor-pointer"
               >
@@ -1261,6 +1492,16 @@ export function TripBuilderClient({
           )}
         </div>
       </div>
+
+      {notice && activeTab === "excursions" && (
+        <p
+          role="status"
+          data-testid="plan-notice"
+          className="page-shell pt-5 font-semibold"
+        >
+          {discover.plan[notice]}
+        </p>
+      )}
 
       {activeTab === "transfer" ? (
         <section className="page-shell py-10 sm:py-14">
@@ -1521,8 +1762,7 @@ export function TripBuilderClient({
                 </div>
               </div>
 
-              {/* Optional Hotel & Interests Drawer */}
-              {showOptionalSetup && (
+              {/* Hotel and pickup area */}
                 <div className="mt-6 grid grid-cols-1 gap-5 border-t border-ink/12 pt-5 sm:grid-cols-2">
                   <div className="min-w-0">
                     <label
@@ -1533,8 +1773,12 @@ export function TripBuilderClient({
                     </label>
                     <select
                       id="tb-pickup-zone"
+                      data-testid="tb-pickup-zone"
                       value={selectedPickupId}
-                      onChange={(e) => setSelectedPickupId(e.target.value)}
+                      onChange={(e) => {
+                        setSelectedPickupId(e.target.value);
+                        setStay({ pickupId: e.target.value, hotel: hotelName });
+                      }}
                       className={cn(PILL_CONTROL, "mt-1.5")}
                     >
                       <option value="">{copy.setup.pickupZoneDefault}</option>
@@ -1555,12 +1799,25 @@ export function TripBuilderClient({
                     <input
                       id="tb-hotel-name"
                       type="text"
+                      data-testid="tb-hotel-name"
+                      autoComplete="off"
+                      maxLength={120}
                       value={hotelName}
-                      onChange={(e) => setHotelName(e.target.value)}
+                      onChange={(e) => {
+                        setHotelName(e.target.value);
+                        setStay({
+                          pickupId: selectedPickupId,
+                          hotel: e.target.value,
+                        });
+                      }}
                       placeholder={copy.setup.hotelPlaceholder}
                       className={cn(PILL_CONTROL, "mt-1.5")}
                     />
                   </div>
+                  <p className="text-sm text-slate sm:col-span-2 sm:-mt-2">
+                    {discover.stay.note} {discover.plan.hotelNote}
+                  </p>
+                  {showOptionalSetup && (
                   <div className="sm:col-span-2">
                     <span className="block text-xs font-bold uppercase tracking-[0.08em] text-slate">
                       {copy.setup.interestsLabel}
@@ -1586,8 +1843,8 @@ export function TripBuilderClient({
                       })}
                     </div>
                   </div>
+                  )}
                 </div>
-              )}
             </div>
           </section>
 
@@ -1595,6 +1852,7 @@ export function TripBuilderClient({
           {(conflicts.length > 0 ||
             availabilityWarnings.length > 0 ||
             overloadWarnings.length > 0 ||
+            planNotes.length > 0 ||
             cityMismatches.length > 0) && (
             <section className="page-shell pt-6 space-y-3">
               {/* Blocking / Advisory Trip Conflicts */}
@@ -1689,6 +1947,24 @@ export function TripBuilderClient({
                     ))}
                   </ul>
                 </div>
+              )}
+
+              {planNotes.length > 0 && (
+                <ul
+                  data-testid="tb-plan-notes"
+                  role="status"
+                  className="space-y-1.5 rounded-[1.5rem] border border-sand bg-sand/45 p-5 font-medium"
+                >
+                  {planNotes.map((note) => (
+                    <li key={note} className="flex gap-2.5">
+                      <AlertTriangle
+                        className="mt-1 h-4 w-4 shrink-0 text-accent"
+                        aria-hidden="true"
+                      />
+                      {note}
+                    </li>
+                  ))}
+                </ul>
               )}
 
               {/* Day Overload Warnings */}
@@ -1888,8 +2164,8 @@ export function TripBuilderClient({
                       ))}
                     </div>
 
-                    {/* Excursions List */}
-                    <div className="space-y-3">
+                    {/* Excursions List: its own short scroll area on phones */}
+                    <div className="space-y-3 max-sm:max-h-[78svh] max-sm:overflow-y-auto">
                       {filteredTours.length === 0 ? (
                         <p className="rounded-2xl border border-sand bg-linen/50 p-6 text-sm text-slate">
                           {copy.picker.noMatches}
@@ -2054,7 +2330,7 @@ export function TripBuilderClient({
                       ))}
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-3 max-sm:max-h-[78svh] max-sm:overflow-y-auto">
                       {filteredAttractions.length === 0 ? (
                         <p className="rounded-2xl border border-sand bg-linen/50 p-6 text-sm text-slate">
                           {copy.picker.noMatches}
@@ -2158,12 +2434,22 @@ export function TripBuilderClient({
 
                 {/* Planned Items List */}
                 {items.length === 0 && attractionItems.length === 0 ? (
-                  <EmptyState
-                    icon={<Compass className="h-6 w-6" />}
-                    title={copy.plan.emptyTitle}
-                    description={copy.plan.emptyBody}
-                    className="rounded-[1.5rem] border border-sand bg-linen/50"
-                  />
+                  <>
+                    <EmptyState
+                      icon={<Compass className="h-6 w-6" />}
+                      title={copy.plan.emptyTitle}
+                      description={copy.plan.emptyBody}
+                      className="rounded-[1.5rem] border border-sand bg-linen/50"
+                    />
+                    {isHydrated && savedPlans.length > 0 && (
+                      <div>
+                        <h3 className="mb-2 text-lg font-extrabold">
+                          {discover.plan.savedPlans}
+                        </h3>
+                        <SavedPlans onOpen={openPlan} />
+                      </div>
+                    )}
+                  </>
                 ) : (
                   <div className="space-y-3">
                     {items.map((item, idx) => {
@@ -2628,7 +2914,23 @@ export function TripBuilderClient({
             locale={locale}
             days={visualDays}
             onSwapDays={swapDays}
+            freeDates={freeDates}
+            onToggleFree={toggleFreeDate}
           />
+          {homeTown && <PlanMap days={visualDays} home={homeTown} />}
+          {totalPlannedCount > 0 && (
+            <div className="page-shell">
+              <PlanShare
+                plan={plan}
+                tours={tours}
+                placeNames={placeNames}
+                pickupName={
+                  cityPickups.find((p) => p.id === selectedPickupId)?.name
+                }
+                onOpen={openPlan}
+              />
+            </div>
+          )}
 
           {/* Chapter 4: Simulated Quote Request Form */}
           <section
@@ -2963,8 +3265,9 @@ export function TripBuilderClient({
           {/* Mobile Sticky Bottom Summary Bar */}
           {totalPlannedCount > 0 && !isQuoteSectionVisible && (
             <div
+              data-action-bar
               data-testid="tb-mobile-sticky-bar"
-              className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-ivory/95 px-4 py-3 pb-safe-plus backdrop-blur-md lg:hidden"
+              className="no-print fixed inset-x-0 bottom-[var(--bar-bottom)] z-30 border-t border-sand bg-ivory/95 px-4 pt-3 pb-[max(0.75rem,var(--bar-safe))] backdrop-blur-md lg:hidden"
             >
               <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
                 <div className="min-w-0">
