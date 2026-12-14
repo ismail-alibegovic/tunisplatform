@@ -55,9 +55,17 @@ const BASE = parseInitialCatalogueFilters({});
 const FIELD =
   "mt-0.5 h-11 w-full min-w-0 cursor-pointer rounded-xl border border-ink/25 bg-white px-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink";
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+function Field({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <label className="min-w-0 text-[13px] font-medium leading-tight text-slate">
+    <label className={cn("min-w-0 text-[13px] font-medium leading-tight text-slate", className)}>
       <span className="block truncate">{label}</span>
       {children}
     </label>
@@ -323,7 +331,7 @@ export function HomeHero({
                 <ChevronDown className={cn("h-4 w-4", moreFilters && "rotate-180")} />
               </button>
               <div id="hero-more-filters" className={cn("sm:contents", moreFilters ? "contents" : "hidden")}>
-                <Field label={copy.season}>
+                <Field label={copy.season} className="max-sm:col-span-2">
                   <select
                     data-testid="hero-season-select"
                     value={season}
@@ -337,7 +345,7 @@ export function HomeHero({
                     ))}
                   </select>
                 </Field>
-                <Field label={copy.date}>
+                <Field label={copy.date} className="max-sm:col-span-2">
                   <input
                     type="date"
                     data-testid="hero-date-input"

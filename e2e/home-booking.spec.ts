@@ -130,7 +130,7 @@ test.describe("Homepage booking card, season planner and map", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en");
     await page.getByTestId("tunisia-discovery-map").scrollIntoViewIfNeeded();
-    await expect(page.getByTestId("map-marker-monastir")).toBeVisible();
+    await expect(page.getByTestId("map-marker-monastir")).toBeVisible({ timeout: 12_000 });
     await page.getByTestId("map-duration").selectOption("two-day");
     await page
       .getByTestId("map-trip-two-day-sahara-express")

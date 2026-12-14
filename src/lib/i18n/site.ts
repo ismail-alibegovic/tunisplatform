@@ -361,7 +361,7 @@ const pl: SiteCopy = {
       all: "Dowolnie",
       "half-day": "Pół dnia",
       "full-day": "Cały dzień",
-      "two-day": "Dwudniowa Sahara",
+      "two-day": "Sahara (2 dni)",
     },
     submit: "Znajdź wycieczkę",
     mobileSupport: "Wycieczki półdniowe, całodniowe i dwudniowe wyprawy na Saharę z sześciu miast Tunezji.",
