@@ -160,7 +160,7 @@ export function PlanMap({
               </p>
             )}
           </div>
-          <ol className="divide-y divide-sand border-t-2 border-ink lg:self-start">
+          <ol className="divide-y divide-ink/10 border-y border-ink/15 lg:self-start">
             {drawn.map((day) => (
               <li key={day.day} className="flex gap-3 py-3">
                 <span

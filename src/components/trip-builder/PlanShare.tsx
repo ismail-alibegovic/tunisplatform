@@ -92,9 +92,9 @@ export function PlanShare({
     <section
       data-testid="plan-share"
       aria-labelledby="plan-share-title"
-      className="no-print rounded-[1.5rem] bg-aqua/60 p-5 sm:p-6"
+      className="no-print rounded-[1.75rem] bg-aqua/60 p-5 sm:p-8"
     >
-      <h2 id="plan-share-title" className="text-xl leading-tight">
+      <h2 id="plan-share-title" className="text-2xl leading-tight">
         {copy.saveTitle}
       </h2>
       <p className="mt-1.5 text-[15px] leading-relaxed">{copy.saveBody}</p>
@@ -108,7 +108,7 @@ export function PlanShare({
             <label className="text-sm font-semibold" htmlFor="plan-name">
               {copy.name}
             </label>
-            <div className="mt-1 flex gap-2">
+            <div className="mt-1 flex max-w-xl gap-2">
               <input
                 id="plan-name"
                 data-testid="plan-name"
@@ -116,7 +116,7 @@ export function PlanShare({
                 maxLength={80}
                 placeholder={copy.defaultName}
                 onChange={(event) => setName(event.target.value)}
-                className="h-11 min-w-0 flex-1 rounded-xl border border-petrol/30 bg-ivory px-3 text-base"
+                className="field flex-1"
               />
               <Button type="submit" variant="petrol" data-testid="plan-save">
                 <Save className="h-4 w-4" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function PlanShare({
               </Button>
             </div>
           </form>
-          <div className="mt-3 grid grid-cols-2 gap-x-4">
+          <div className="mt-2 flex flex-wrap gap-x-7">
             {(
               [
                 ["plan-copy", Copy, copy.copySummary, () => copyText(planToText(buildDocument()))],
@@ -169,7 +169,7 @@ export function PlanShare({
           value={manualText}
           aria-label={copy.copySummary}
           onFocus={(event) => event.target.select()}
-          className="mt-2 w-full rounded-xl border border-petrol/30 bg-ivory p-3 text-sm"
+          className="field mt-2 text-sm"
         />
       )}
       {savedPlans.length > 0 && (

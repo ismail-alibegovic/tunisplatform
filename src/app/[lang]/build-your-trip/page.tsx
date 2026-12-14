@@ -99,7 +99,7 @@ export default async function BuildYourTripPage({
   return (
     <div className="bg-ivory">
       {/* Editorial Header */}
-      <header className="border-b border-sand bg-sand/40 pb-10 pt-8 sm:pb-14 sm:pt-12">
+      <header className="pb-6 pt-5 sm:pb-8 sm:pt-8">
         <div className="page-shell">
           <Crumbs
             locale={locale}
@@ -107,57 +107,24 @@ export default async function BuildYourTripPage({
             current={copy.crumbCurrent}
           />
 
-          <div className="mt-6 grid items-end gap-x-12 gap-y-8 lg:grid-cols-[1.65fr_1fr]">
+          <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[1fr_1.1fr]">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">
-                {copy.heroEyebrow}
-              </p>
-              <h1 className="type-display-page mt-3 text-ink">
-                <SplitTitle parts={copy.heroTitle} />
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate sm:text-xl">
-                {copy.heroBody}
-              </p>
-
-              <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 border-t border-ink/15 pt-5">
-                <div className="flex items-baseline gap-2">
-                  <dt className="font-display text-2xl text-ink tabular-nums">
-                    {tours.length}
-                  </dt>
-                  <dd className="text-sm font-medium text-slate">
-                    {copy.heroStats.excursions}
-                  </dd>
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <dt className="font-display text-2xl text-ink tabular-nums">
-                    {attractions.length}
-                  </dt>
-                  <dd className="text-sm font-medium text-slate">
-                    {copy.heroStats.attractions}
-                  </dd>
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <dt className="font-display text-2xl text-ink tabular-nums">
-                    {destinations.length}
-                  </dt>
-                  <dd className="text-sm font-medium text-slate">
-                    {copy.heroStats.cities}
-                  </dd>
-                </div>
-              </dl>
+          <h1 className="type-display-page mt-3 text-[clamp(2.2rem,5vw,4.25rem)] leading-[0.98]">
+            <SplitTitle parts={copy.heroTitle} />
+          </h1>
+          <p className="mt-3 max-w-2xl leading-relaxed text-slate sm:text-lg">
+            {copy.heroBody}
+          </p>
             </div>
-
-            <div className="hidden lg:block">
-              <div className="arch relative ml-auto aspect-[4/3] w-full max-w-md bg-linen">
-                <Image
-                  src={heroPhoto.src}
-                  alt={heroPhoto.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1023px) 100vw, 34vw"
-                  className="object-cover"
-                />
-              </div>
+            <div className="relative hidden aspect-[21/8] overflow-hidden rounded-[1.75rem] bg-linen lg:block">
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                fill
+                priority
+                sizes="(max-width: 1023px) 1px, 45vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>

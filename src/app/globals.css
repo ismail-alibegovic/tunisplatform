@@ -252,6 +252,17 @@
   background-color: transparent;
 }
 
+.search-bar input[type="date"]::-webkit-calendar-picker-indicator {
+  margin: 0;
+  padding: 0;
+}
+
+@media (width < 40rem) {
+  .search-bar > * {
+    padding-inline: 0.9rem 0.7rem;
+  }
+}
+
 .search-bar select.field {
   padding-right: 1.5rem;
   background-position: right 0.15rem center;

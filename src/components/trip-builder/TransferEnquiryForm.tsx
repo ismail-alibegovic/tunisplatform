@@ -232,7 +232,7 @@ export function TransferEnquiryForm({
             </span>
           </h3>
 
-          <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 rounded-xl border border-sand bg-ivory p-4 text-xs">
+          <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 rounded-xl bg-paper p-4 text-sm">
             <div>
               <dt className="tabular-nums text-slate">
                 {tf.directionLabel}
@@ -315,14 +315,14 @@ export function TransferEnquiryForm({
           noValidate
           data-testid="transfer-enquiry-form"
           className={cn(
-            "overflow-hidden rounded-[1.5rem] border border-sand bg-ivory",
+            "overflow-hidden rounded-[1.75rem] bg-paper",
             className,
           )}
         >
           {/* Deep Petrol Editorial Header Strip */}
           <div className="on-dark bg-petrol-deep px-6 py-5 sm:px-8 sm:py-6 text-ivory flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-aqua">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-aqua">
                 <Car className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{messages.terminology.vipTransfer}</span>
               </p>
@@ -553,7 +553,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zmniejsz liczbę dorosłych" : "Decrease adults"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -569,7 +569,7 @@ export function TransferEnquiryForm({
                         Math.min(50, Math.max(1, Number(e.target.value) || 1)),
                       )
                     }
-                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-xl border border-sand bg-ivory px-2 py-2 text-center tabular-nums text-base sm:text-sm font-medium text-ink"
+                    className="field px-2 text-center tabular-nums"
                   />
                   <button
                     type="button"
@@ -578,7 +578,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zwiększ liczbę dorosłych" : "Increase adults"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -600,7 +600,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zmniejsz liczbę dzieci" : "Decrease children"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -616,7 +616,7 @@ export function TransferEnquiryForm({
                         Math.min(50, Math.max(0, Number(e.target.value) || 0)),
                       )
                     }
-                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-xl border border-sand bg-ivory px-2 py-2 text-center tabular-nums text-base sm:text-sm font-medium text-ink"
+                    className="field px-2 text-center tabular-nums"
                   />
                   <button
                     type="button"
@@ -625,7 +625,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zwiększ liczbę dzieci" : "Increase children"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -647,7 +647,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zmniejsz liczbę bagaży" : "Decrease luggage count"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -663,7 +663,7 @@ export function TransferEnquiryForm({
                         Math.min(50, Math.max(0, Number(e.target.value) || 0)),
                       )
                     }
-                    className="min-h-[44px] w-full min-w-0 flex-1 rounded-xl border border-sand bg-ivory px-2 py-2 text-center tabular-nums text-base sm:text-sm font-medium text-ink"
+                    className="field px-2 text-center tabular-nums"
                   />
                   <button
                     type="button"
@@ -672,7 +672,7 @@ export function TransferEnquiryForm({
                     aria-label={
                       isPl ? "Zwiększ liczbę bagaży" : "Increase luggage count"
                     }
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sand bg-ivory text-ink hover:bg-linen disabled:opacity-40 cursor-pointer"
+                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
