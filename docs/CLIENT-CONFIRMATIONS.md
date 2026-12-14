@@ -78,8 +78,35 @@ These features use existing demo data and make some of it more visible to guests
 | Plan PDF and share link | Say that prices and times are illustrative and that nothing is booked | Wording, and company details for the PDF |
 | WhatsApp | Hidden | A verified number. It then appears by itself through `NEXT_PUBLIC_CONTACT_WHATSAPP` |
 | Enquiry topics | VIP, personal package, group and longer journey are new. The form is a simulation and sends nothing | Who answers each topic, in which languages and how fast |
-| Longer circuits | Six circuits of 3 to 7 days are kept in the data and not shown. Guests can only ask for a longer journey | Show them, keep them hidden or remove them |
+| Longer circuits | Shown since 15 December 2026, see the next section | See the next section |
 | Map tiles | Public OpenStreetMap server | A tile provider for launch |
+
+### Circuits and tailor-made journeys, 15 December 2026
+
+Six circuits are now visible at `/circuits`, marked as a demo programme. The operator has not agreed to run any of them. Until that happens every line below is open.
+
+| Circuit | Standard / VIP per person from Monastir | Departs | What the programme says is included |
+|---|---|---|---|
+| Three days, Sahara, Chott El Jerid and Tozeur | €260 / €460 | Mon, Thu | 1 night in a desert camp near Douz, 1 in a Tozeur hotel, 2 breakfasts, 2 dinners, 4x4 sections |
+| Three days, camel walk | €390 / €560 | Thu, October to April | Camels, cameleers, camping equipment, all meals from the first dinner to the last lunch |
+| Four days, ksour and Ksar Ghilane | €380 / €650 | Tue | Nights in Tataouine, Ksar Ghilane and Tozeur, 3 breakfasts, 3 dinners, 4x4 sections |
+| Four days, Roman north and coast | €390 / €680 | Mon | 3 hotel nights, 3 breakfasts, 3 dinners |
+| Five days, film sets and UNESCO sites | €490 / €790 | Sat | Nights in Tozeur, Douz, Tataouine and Sousse, 4 breakfasts, 4 dinners, 4x4 sections |
+| Seven days, north to south | €1,090 / €1,490 | Sun | 6 nights in hotels, a guesthouse and an oasis camp, 6 breakfasts, 6 dinners, 4x4 sections |
+
+| Item | What the preview does | To confirm |
+|---|---|---|
+| Which circuits run | Shows all six | Keep, change or remove each one |
+| Prices | Illustrative, per person, children aged 0 to 12 at the demo child rate | Standard and VIP prices, single-room supplement, smallest group |
+| Accommodation | Names the place of each night and says the operator confirms where guests stay | Hotels or camps and their category. No hotel is named until then |
+| Meals, guide, vehicles | Listed as included, with a note that each is confirmed in writing | What is really included, and the vehicle for each group size |
+| Route and driving time | Distances and times are calculated from road data | Whether each day is realistic, with stops |
+| Departure towns | Every circuit from the six towns, the northern one from five | Real pickup towns |
+| Six days | No route. Guests can ask for six days, tailor-made | Whether a six-day circuit should exist |
+| Tailor-made length | 3 to 14 days | Shortest and longest journey |
+| Tailor-made budget | Five bands, from "up to €500" to "more than €1,500" per person, without flights | Whether the bands suit real prices |
+| Tailor-made choices | Eight areas, four kinds of accommodation, three paces, four airports including Djerba | Whether all of these can be arranged |
+| Reply | The site promises no reply time | Who answers, in which languages and how fast |
 
 ### Not offered yet
 
