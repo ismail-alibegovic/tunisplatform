@@ -1,3 +1,4 @@
+import { kmBetween } from "@/lib/geo";
 import type { Photo } from "@/lib/photos";
 import type { Attraction, DepartureHubSlug, Tour } from "@/types/domain";
 
@@ -11,6 +12,7 @@ export interface BuilderAttraction {
   name: string;
   description: string;
   photo: Photo;
+  coordinates: [number, number];
   matchingTourSlugs: string[];
 }
 
@@ -42,9 +44,17 @@ export function detectDayOverloads(params: {
   attractions: BuilderAttractionItem[];
   tourBySlug: Map<string, Tour>;
   attractionById: Map<string, BuilderAttraction>;
+  /** Days the visitor wants to keep free. Never suggested for a move. */
+  keepFree?: readonly string[];
 }): DayOverloadWarning[] {
-  const { sortedDates, excursions, attractions, tourBySlug, attractionById } =
-    params;
+  const {
+    sortedDates,
+    excursions,
+    attractions,
+    tourBySlug,
+    attractionById,
+    keepFree = [],
+  } = params;
 
   const dayStats = sortedDates.map((date, idx) => {
     const dayExcursions = excursions.filter((item) => item.assignedDate === date);
@@ -104,12 +114,15 @@ export function detectDayOverloads(params: {
     };
   });
 
+  const openDays = dayStats.filter(
+    (d) => d.stopCount === 0 && !keepFree.includes(d.date),
+  );
   const warnings: DayOverloadWarning[] = [];
   for (const stat of dayStats) {
     if (!stat.isOverloaded) continue;
     const nextFree =
-      dayStats.find((d) => d.date > stat.date && d.stopCount === 0)?.date ??
-      dayStats.find((d) => d.date !== stat.date && d.stopCount === 0)?.date ??
+      openDays.find((d) => d.date > stat.date)?.date ??
+      openDays.find((d) => d.date !== stat.date)?.date ??
       null;
     warnings.push({
       date: stat.date,
@@ -122,4 +135,36 @@ export function detectDayOverloads(params: {
   }
 
   return warnings;
+}
+
+/** Straight-line distance above which two places do not fit one day. */
+const FAR_APART_KM = 150;
+
+/** The two places furthest from each other on a day, when that is too far. */
+export function detectFarApart(
+  attractions: readonly BuilderAttractionItem[],
+  attractionById: ReadonlyMap<string, BuilderAttraction>,
+): { date: string; a: string; b: string; km: number }[] {
+  const byDate = new Map<string, BuilderAttraction[]>();
+  for (const item of attractions) {
+    const place = attractionById.get(item.attractionId);
+    if (!place) continue;
+    byDate.set(item.assignedDate, [
+      ...(byDate.get(item.assignedDate) ?? []),
+      place,
+    ]);
+  }
+  return [...byDate].flatMap(([date, places]) => {
+    const [worst] = places
+      .flatMap((a, i) =>
+        places.slice(i + 1).map((b) => ({
+          date,
+          a: a.name,
+          b: b.name,
+          km: Math.round(kmBetween(a.coordinates, b.coordinates) / 10) * 10,
+        })),
+      )
+      .sort((x, y) => y.km - x.km);
+    return worst && worst.km > FAR_APART_KM ? [worst] : [];
+  });
 }

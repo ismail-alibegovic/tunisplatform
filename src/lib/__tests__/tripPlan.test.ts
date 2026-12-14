@@ -1,0 +1,271 @@
+import { readFile } from "node:fs/promises";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  detectDayOverloads,
+  detectFarApart,
+  type BuilderAttraction,
+} from "@/components/trip-builder/tripBuilderTypes";
+import { getAttractions } from "@/lib/data";
+import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { createPlanDocument, planToText } from "@/lib/planDocument";
+import { addToPlan } from "@/lib/planEdit";
+import { createPlanPdf, toPrintable } from "@/lib/planPdf";
+import {
+  getCompareTourSlugs,
+  getRecentTourSlugs,
+  getSavedPlans,
+  getStay,
+  getTripDraft,
+  MAX_COMPARE_TOURS,
+  MAX_RECENT_TOURS,
+  MAX_SAVED_PLANS,
+  saveTripDraft,
+  setCompareTourSlugs,
+  setRecentTourSlugs,
+  setSavedPlans,
+  setStay,
+} from "@/lib/storage";
+import { decodePlan, encodePlan, type TripPlan } from "@/lib/tripPlan";
+
+const PLAN: TripPlan = {
+  start: "2027-05-03",
+  end: "2027-05-08",
+  city: "monastir",
+  adults: 2,
+  children: 1,
+  tier: "standard",
+  hotel: "Hotel Secret",
+  pickupId: "",
+  trips: [
+    { slug: "el-jem-kairouan-monastir-heritage", date: "2027-05-04", city: "monastir" },
+    { slug: "two-day-sahara-express", date: "2027-05-06", city: "sousse" },
+  ],
+  places: [{ id: "hergla", date: "2027-05-05" }],
+  freeDates: ["2027-05-03"],
+};
+const en = await getLocalizedCatalogService("en");
+const pl = await getLocalizedCatalogService("pl");
+const attractions = await getAttractions();
+const names = (locale: "en" | "pl") =>
+  Object.fromEntries(attractions.map((a) => [a.id, a[locale].name]));
+const documentFor = (locale: "en" | "pl", plan = PLAN) =>
+  createPlanDocument({
+    plan,
+    name: locale === "pl" ? "Majówka w Tunezji" : "May week",
+    tours: (locale === "pl" ? pl : en).getAllTours(),
+    placeNames: names(locale),
+    locale,
+    today: "2026-12-14",
+  });
+
+describe("shared plan links", () => {
+  it("brings back the same plan, without the hotel", () => {
+    const params = encodePlan(PLAN);
+    expect(params.toString()).not.toMatch(/secret/i);
+    expect(decodePlan(new URLSearchParams(params.toString()))).toEqual({
+      ...PLAN,
+      hotel: "",
+    });
+  });
+
+  it("still works when something sits before the first day", () => {
+    const early = { ...PLAN, start: "2027-05-05", freeDates: [] };
+    expect(decodePlan(encodePlan(early))?.trips).toEqual(PLAN.trips);
+  });
+
+  it("refuses broken links instead of opening a broken plan", () => {
+    const broken = (change: Record<string, string>) => {
+      const params = encodePlan(PLAN);
+      for (const [key, value] of Object.entries(change)) params.set(key, value);
+      return decodePlan(params);
+    };
+    expect(broken({ start: "2027-02-31" })).toBeNull();
+    expect(broken({ city: "paris" })).toBeNull();
+    expect(broken({ adults: "999" })).toBeNull();
+    expect(broken({ trips: "<script>.1" })).toBeNull();
+    expect(decodePlan(new URLSearchParams("tours=x"))).toBeNull();
+  });
+});
+
+describe("adding to a plan in progress", () => {
+  const bySlug = new Map(en.getAllTours().map((t) => [t.slug, t]));
+
+  it("keeps what is there, adds nothing twice and leaves free days alone", () => {
+    const next = addToPlan(
+      { ...PLAN, freeDates: ["2027-05-08"] },
+      {
+        trips: [
+          { slug: "two-day-sahara-express", city: "monastir" },
+          { slug: "monastir-ribat-medina-half-day", city: "monastir" },
+        ],
+        placeIds: ["hergla", "dougga"],
+      },
+      bySlug,
+    );
+    expect(next.trips.slice(0, 2)).toEqual(PLAN.trips);
+    expect(next.trips).toHaveLength(3);
+    expect(next.trips[2].date > "2027-05-08").toBe(true);
+    expect(next.end >= next.trips[2].date).toBe(true);
+    expect(next.places.map((p) => p.id)).toEqual(["hergla", "dougga"]);
+    expect(next.places[1].date).toBe("2027-05-03");
+  });
+});
+
+describe("plan checks", () => {
+  const place = (id: string): BuilderAttraction => {
+    const source = attractions.find((a) => a.id === id)!;
+    return {
+      ...source,
+      name: source.en.name,
+      description: "",
+      photo: { src: "", alt: "" },
+      matchingTourSlugs: [],
+    };
+  };
+  const byId = new Map(["dougga", "tozeur", "hergla", "takrouna"].map((id) => [id, place(id)]));
+  const item = (attractionId: string, assignedDate: string) => ({
+    id: attractionId,
+    attractionId,
+    assignedDate,
+  });
+
+  it("warns about places too far apart for one day", () => {
+    const day = "2027-05-03";
+    const [found] = detectFarApart([item("dougga", day), item("tozeur", day)], byId);
+    expect(found.km).toBeGreaterThan(200);
+    expect(detectFarApart([item("hergla", day), item("takrouna", day)], byId)).toEqual([]);
+    expect(
+      detectFarApart([item("dougga", day), item("tozeur", "2027-05-04")], byId),
+    ).toEqual([]);
+  });
+
+  it("never suggests moving something to a day kept free", () => {
+    const dates = ["2027-05-03", "2027-05-04", "2027-05-05"];
+    const ids = [...byId.keys()];
+    const run = (keepFree: string[]) =>
+      detectDayOverloads({
+        sortedDates: dates,
+        excursions: [],
+        attractions: ids.map((id) => item(id, dates[0])),
+        tourBySlug: new Map(),
+        attractionById: byId,
+        keepFree,
+      })[0].suggestedFreeDate;
+    expect(run([])).toBe("2027-05-04");
+    expect(run(["2027-05-04"])).toBe("2027-05-05");
+  });
+});
+
+describe("plan document", () => {
+  it("adds up the same prices as booking and calls them estimates", () => {
+    const doc = documentFor("en");
+    // 59 and 155 per adult, half of each for the child.
+    expect(doc.prices.map((p) => p.amount)).toEqual(["€147.50", "€387.50"]);
+    expect(doc.total?.amount).toBe("€535");
+    const text = planToText(doc);
+    expect(text).toMatch(/Nothing here is booked/);
+    expect(text).toMatch(/estimates until the operator confirms/);
+    expect(text).not.toMatch(/confirmed booking|booking confirmed/i);
+    expect(doc.days.map((d) => d.entries[0].title)).toContain("Free day");
+    expect(doc.days[4].entries[0].detail).toBe("continues");
+  });
+
+  it("is fully Polish in Polish", () => {
+    const text = planToText(documentFor("pl"));
+    expect(text).toMatch(/Nic nie zostało zarezerwowane/);
+    expect(text).not.toMatch(/\b(Dates|Travellers|Free day|Estimated)\b/);
+  });
+
+  it("leaves a price on request out of the total and says so", () => {
+    const onRequest = en
+      .getAllTours()
+      .map((t) => t.slug)
+      .map((slug) =>
+        documentFor("en", {
+          ...PLAN,
+          trips: [...PLAN.trips, { slug, date: "2027-05-08", city: "monastir" }],
+        }),
+      )
+      .find((doc) => doc.prices[2].amount === "price on request");
+    expect(onRequest?.total?.amount).toBe("€535");
+    expect(onRequest?.total?.note).toMatch(/not in this total/);
+  });
+
+  it("prints only characters the embedded fonts have", () => {
+    for (const locale of ["en", "pl"] as const) {
+      const tours = (locale === "pl" ? pl : en).getAllTours();
+      for (const tour of tours) {
+        const doc = documentFor(locale, {
+          ...PLAN,
+          trips: [{ slug: tour.slug, date: "2027-05-04", city: tour.primaryDepartureCity }],
+        });
+        const text = [planToText(doc), ...doc.notes].join("\n");
+        expect(toPrintable(text), `${locale} ${tour.slug}`).toBe(
+          text.replace(/[\u00a0\u202f]/g, " "),
+        );
+      }
+    }
+  });
+
+  it("replaces letters the fonts lack instead of cutting the line", () => {
+    expect(toPrintable({ name: "فندق Łódź 🏖 ok" })).toEqual({
+      name: "???? Łódź ? ok",
+    });
+  });
+
+  it("makes a PDF with the site's fonts in both languages", async () => {
+    for (const locale of ["en", "pl"] as const) {
+      const pdf = await createPlanPdf(documentFor(locale), (file) =>
+        readFile(`public/fonts/${file}`, "base64"),
+      );
+      const bytes = Buffer.from(pdf.output("arraybuffer"));
+      expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
+      expect(Object.keys(pdf.getFontList())).toEqual(
+        expect.arrayContaining(["Manrope", "Instrument"]),
+      );
+      expect(pdf.getNumberOfPages()).toBeLessThanOrEqual(3);
+      if (process.env.PDF_OUT) {
+        const { writeFile } = await import("node:fs/promises");
+        await writeFile(`${process.env.PDF_OUT}/plan-${locale}.pdf`, bytes);
+      }
+    }
+  });
+});
+
+describe("what this device remembers", () => {
+  beforeEach(() => {
+    const data = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => data.get(key) ?? null,
+        setItem: (key: string, value: string) => void data.set(key, value),
+        removeItem: (key: string) => void data.delete(key),
+      },
+    });
+    vi.stubGlobal("localStorage", window.localStorage);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("keeps lists short and free of repeats", () => {
+    const many = Array.from({ length: 30 }, (_, i) => `tour-${i}`);
+    setRecentTourSlugs(["tour-1", ...many]);
+    expect(getRecentTourSlugs()).toHaveLength(MAX_RECENT_TOURS);
+    expect(getRecentTourSlugs().filter((s) => s === "tour-1")).toHaveLength(1);
+    setCompareTourSlugs(many);
+    expect(getCompareTourSlugs()).toHaveLength(MAX_COMPARE_TOURS);
+  });
+
+  it("stores the stay, the draft and saved plans, and ignores damaged ones", () => {
+    setStay({ pickupId: "zone", hotel: "My hotel" });
+    expect(getStay()).toEqual({ pickupId: "zone", hotel: "My hotel" });
+    saveTripDraft(PLAN);
+    expect(getTripDraft()).toEqual(PLAN);
+    saveTripDraft({ ...PLAN, start: "not a date" });
+    expect(getTripDraft()).toBeNull();
+    const saved = { ...PLAN, id: "a", name: "A", savedAt: "2026-12-14" };
+    setSavedPlans(
+      Array.from({ length: 14 }, (_, i) => ({ ...saved, id: String(i) })),
+    );
+    expect(getSavedPlans()).toHaveLength(MAX_SAVED_PLANS);
+  });
+});

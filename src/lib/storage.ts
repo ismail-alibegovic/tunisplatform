@@ -1,6 +1,12 @@
 import { brandConfig } from "@/config/brand";
 import { DEFAULT_COUNTRY_SLUG, getCountryBySlug } from "@/config/countries";
 import type { PlannedTripItem } from "@/lib/availability";
+import {
+  SavedPlanSchema,
+  TripPlanSchema,
+  type SavedPlan,
+  type TripPlan,
+} from "@/lib/tripPlan";
 import type {
   Booking,
   CheckoutDraft,
@@ -24,6 +30,11 @@ const STORAGE_KEYS = {
   customTripQuotes: "adaymore_custom_trip_quotes_v1",
   plannedTripItems: "adaymore_planned_trip_items_v1",
   transferRequests: "adaymore_transfer_requests_v1",
+  recentTourSlugs: "adaymore_recent_tour_slugs_v1",
+  compareTourSlugs: "adaymore_compare_tour_slugs_v1",
+  stay: "adaymore_stay_v1",
+  tripDraft: "adaymore_trip_draft_v1",
+  savedPlans: "adaymore_saved_plans_v1",
 } as const;
 
 const LEGACY_STORAGE_KEYS = {
@@ -315,6 +326,88 @@ export function toggleSavedTourSlug(slug: string): {
     : [...current, slug];
   setSavedTourSlugs(next);
   return { saved: !exists, slugs: next };
+}
+
+/** A stored list of slugs, whatever an older version or a visitor left there. */
+function readSlugs(key: string): string[] {
+  const value = readJson<unknown>(key, []);
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+}
+
+export const MAX_RECENT_TOURS = 12;
+
+/** Last excursions opened, newest first. */
+export function getRecentTourSlugs(): string[] {
+  return readSlugs(STORAGE_KEYS.recentTourSlugs);
+}
+
+export function setRecentTourSlugs(slugs: string[]): void {
+  writeJson(
+    STORAGE_KEYS.recentTourSlugs,
+    [...new Set(slugs)].slice(0, MAX_RECENT_TOURS),
+  );
+}
+
+export const MAX_COMPARE_TOURS = 3;
+
+export function getCompareTourSlugs(): string[] {
+  return readSlugs(STORAGE_KEYS.compareTourSlugs).slice(0, MAX_COMPARE_TOURS);
+}
+
+export function setCompareTourSlugs(slugs: string[]): void {
+  writeJson(
+    STORAGE_KEYS.compareTourSlugs,
+    [...new Set(slugs)].slice(0, MAX_COMPARE_TOURS),
+  );
+}
+
+/** Where the visitor is staying: a listed pickup area, a typed hotel, or both. */
+export interface Stay {
+  pickupId: string;
+  hotel: string;
+}
+
+export const EMPTY_STAY: Stay = { pickupId: "", hotel: "" };
+
+export function getStay(): Stay {
+  const value = readJson<Partial<Stay> | null>(STORAGE_KEYS.stay, null);
+  return {
+    pickupId: typeof value?.pickupId === "string" ? value.pickupId : "",
+    hotel: typeof value?.hotel === "string" ? value.hotel.slice(0, 120) : "",
+  };
+}
+
+export function setStay(stay: Stay): void {
+  writeJson(STORAGE_KEYS.stay, stay);
+}
+
+/** The plan being worked on. It survives a reload but is not a saved plan. */
+export function getTripDraft(): TripPlan | null {
+  const parsed = TripPlanSchema.safeParse(
+    readJson<unknown>(STORAGE_KEYS.tripDraft, null),
+  );
+  return parsed.success ? parsed.data : null;
+}
+
+export function saveTripDraft(plan: TripPlan): void {
+  writeJson(STORAGE_KEYS.tripDraft, plan);
+}
+
+export const MAX_SAVED_PLANS = 10;
+
+export function getSavedPlans(): SavedPlan[] {
+  const value = readJson<unknown>(STORAGE_KEYS.savedPlans, []);
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    const parsed = SavedPlanSchema.safeParse(entry);
+    return parsed.success ? [parsed.data] : [];
+  });
+}
+
+export function setSavedPlans(plans: SavedPlan[]): void {
+  writeJson(STORAGE_KEYS.savedPlans, plans.slice(0, MAX_SAVED_PLANS));
 }
 
 export function getSavedCollectionSlugs(): string[] {

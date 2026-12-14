@@ -12,17 +12,37 @@ import { brandConfig } from "@/config/brand";
 import { DEFAULT_COUNTRY_SLUG } from "@/config/countries";
 import {
   clearCheckoutDraft,
+  EMPTY_STAY,
   getCheckoutDraft,
+  getCompareTourSlugs,
   getPreferredCountry,
   getPreferredDepartureCity,
+  getRecentTourSlugs,
   getSavedCollectionSlugs,
+  getSavedPlans,
   getSavedTourSlugs,
+  getStay,
+  getTripDraft,
+  MAX_COMPARE_TOURS,
   saveCheckoutDraft,
+  saveTripDraft,
+  setCompareTourSlugs,
   setPreferredCountry as persistCountry,
   setPreferredDepartureCity as persistDepartureCity,
+  setRecentTourSlugs,
+  setSavedPlans,
+  setSavedTourSlugs,
+  setStay as persistStay,
   toggleSavedCollectionSlug,
   toggleSavedTourSlug,
+  type Stay,
 } from "@/lib/storage";
+import {
+  encodePlan,
+  isPlanEmpty,
+  type SavedPlan,
+  type TripPlan,
+} from "@/lib/tripPlan";
 import type { CheckoutDraft, DepartureHubSlug } from "@/types/domain";
 
 export interface TravelPreferencesContextValue {
@@ -38,6 +58,25 @@ export interface TravelPreferencesContextValue {
   isCollectionSaved: (slug: string) => boolean;
   checkoutDraft: CheckoutDraft | null;
   setCheckoutDraft: (draft: CheckoutDraft | null) => void;
+  clearSavedTours: () => void;
+  /** Newest first. */
+  recentTourSlugs: string[];
+  recordTourView: (slug: string) => void;
+  removeRecentTour: (slug: string) => void;
+  clearRecentTours: () => void;
+  compareTourSlugs: string[];
+  setCompareTours: (slugs: string[]) => void;
+  /** False when the shortlist is already full. */
+  toggleCompareTour: (slug: string) => boolean;
+  stay: Stay;
+  setStay: (stay: Stay) => void;
+  tripDraft: TripPlan | null;
+  setTripDraft: (plan: TripPlan) => void;
+  savedPlans: SavedPlan[];
+  savePlan: (plan: SavedPlan) => void;
+  /** Moves the plan in progress to the saved plans, unless it is there already. */
+  keepDraft: (name: string) => void;
+  removePlan: (id: string) => void;
   isHydrated: boolean;
 }
 
@@ -47,6 +86,11 @@ interface PreferencesSnapshot {
   savedTourSlugs: string[];
   savedCollectionSlugs: string[];
   checkoutDraft: CheckoutDraft | null;
+  recentTourSlugs: string[];
+  compareTourSlugs: string[];
+  stay: Stay;
+  tripDraft: TripPlan | null;
+  savedPlans: SavedPlan[];
   isHydrated: boolean;
 }
 
@@ -56,6 +100,11 @@ const SERVER_SNAPSHOT: PreferencesSnapshot = {
   savedTourSlugs: [],
   savedCollectionSlugs: [],
   checkoutDraft: null,
+  recentTourSlugs: [],
+  compareTourSlugs: [],
+  stay: EMPTY_STAY,
+  tripDraft: null,
+  savedPlans: [],
   isHydrated: false,
 };
 
@@ -69,6 +118,11 @@ function readClientSnapshot(): PreferencesSnapshot {
     savedTourSlugs: getSavedTourSlugs(),
     savedCollectionSlugs: getSavedCollectionSlugs(),
     checkoutDraft: getCheckoutDraft(),
+    recentTourSlugs: getRecentTourSlugs(),
+    compareTourSlugs: getCompareTourSlugs(),
+    stay: getStay(),
+    tripDraft: getTripDraft(),
+    savedPlans: getSavedPlans(),
     isHydrated: true,
   };
 }
@@ -110,6 +164,54 @@ function subscribePreferences(listener: () => void): () => void {
     }
   };
 }
+
+/** Writes one thing to storage, then tells every component that reads it. */
+function change<Args extends unknown[]>(write: (...args: Args) => void) {
+  return (...args: Args) => {
+    write(...args);
+    notifyPreferencesChanged();
+  };
+}
+
+// None of these depend on props or state, so they never change identity.
+const ACTIONS = {
+  clearSavedTours: change(() => setSavedTourSlugs([])),
+  recordTourView: change((slug: string) =>
+    setRecentTourSlugs([slug, ...getRecentTourSlugs()]),
+  ),
+  removeRecentTour: change((slug: string) =>
+    setRecentTourSlugs(getRecentTourSlugs().filter((s) => s !== slug)),
+  ),
+  clearRecentTours: change(() => setRecentTourSlugs([])),
+  setCompareTours: change(setCompareTourSlugs),
+  toggleCompareTour: (slug: string): boolean => {
+    const current = getCompareTourSlugs();
+    const listed = current.includes(slug);
+    if (!listed && current.length >= MAX_COMPARE_TOURS) return false;
+    setCompareTourSlugs(
+      listed ? current.filter((s) => s !== slug) : [...current, slug],
+    );
+    notifyPreferencesChanged();
+    return true;
+  },
+  setStay: change(persistStay),
+  setTripDraft: change(saveTripDraft),
+  savePlan: change((plan: SavedPlan) =>
+    setSavedPlans([plan, ...getSavedPlans().filter((p) => p.id !== plan.id)]),
+  ),
+  keepDraft: change((name: string) => {
+    const draft = getTripDraft();
+    if (!draft || isPlanEmpty(draft)) return;
+    const key = encodePlan(draft).toString();
+    const saved = getSavedPlans();
+    if (saved.some((plan) => encodePlan(plan).toString() === key)) return;
+    const savedAt = new Date().toISOString();
+    setSavedPlans([{ ...draft, id: `kept-${savedAt}`, name, savedAt }, ...saved]);
+  }),
+  removePlan: change((id: string) =>
+    setSavedPlans(getSavedPlans().filter((p) => p.id !== id)),
+  ),
+};
 
 const TravelPreferencesContext =
   createContext<TravelPreferencesContextValue | null>(null);
@@ -183,6 +285,12 @@ export function TravelPreferencesProvider({
       isCollectionSaved,
       checkoutDraft: snapshot.checkoutDraft,
       setCheckoutDraft,
+      ...ACTIONS,
+      recentTourSlugs: snapshot.recentTourSlugs,
+      compareTourSlugs: snapshot.compareTourSlugs,
+      stay: snapshot.stay,
+      tripDraft: snapshot.tripDraft,
+      savedPlans: snapshot.savedPlans,
       isHydrated: snapshot.isHydrated,
     }),
     [

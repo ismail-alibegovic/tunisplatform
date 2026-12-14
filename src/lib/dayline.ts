@@ -50,3 +50,31 @@ export function getDaySpan(
     back: formatClock(back),
   };
 }
+
+/**
+ * Latest return to the hotel a visitor can ask for, in minutes after midnight.
+ * "Before lunch" means back by 13:00.
+ */
+export const RETURN_LIMITS = {
+  lunch: 13 * 60,
+  "14": 14 * 60,
+  "17": 17 * 60,
+  "19": 19 * 60,
+} as const;
+export type ReturnBy = "any" | keyof typeof RETURN_LIMITS;
+export const RETURN_BY_VALUES: ReturnBy[] = ["any", "lunch", "14", "17", "19"];
+
+/** A trip with a night away is never back the same day, whatever its clock says. */
+export function isBackBy(
+  schedule: { returnTime: string; durationDays: number },
+  returnBy: ReturnBy,
+): boolean {
+  if (returnBy === "any") return true;
+  const back = parseClock(schedule.returnTime);
+  return (
+    schedule.durationDays === 1 &&
+    !schedule.returnTime.includes("+") &&
+    back !== null &&
+    back <= RETURN_LIMITS[returnBy]
+  );
+}
