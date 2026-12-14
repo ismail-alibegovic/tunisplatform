@@ -592,6 +592,10 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
           img.scrollIntoView({ behavior: "instant", block: "center" });
           await new Promise((r) => setTimeout(r, 25));
         }
+        // A deployed site needs time to send them; a local one does not.
+        for (let n = 0; n < 300 && imgs.some((img) => !img.complete); n += 1) {
+          await new Promise((r) => setTimeout(r, 100));
+        }
         return imgs
           .filter((img) => !img.complete || img.naturalWidth === 0)
           .map((img) => img.getAttribute("src"));

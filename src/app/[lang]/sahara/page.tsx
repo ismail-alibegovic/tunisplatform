@@ -165,7 +165,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         <h2 className="type-display-section">
           <SplitTitle parts={copy.tableTitle} />
         </h2>
-        <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
           {tours.map((tour) => {
             const view = toTourView(tour);
             return (
@@ -178,8 +178,8 @@ export default async function SaharaPage({ params }: { params: Params }) {
                     {tour.title}
                   </LocaleLink>
                 </h3>
-                <table className="mt-3 w-full border-t-2 border-ink text-left text-[15px]">
-                  <thead className="text-[13px] text-slate">
+                <table className="mt-3 w-full border-t-2 border-ink text-left text-[12.5px] tracking-tight min-[22rem]:text-[15px] min-[22rem]:tracking-normal">
+                  <thead className="text-[11px] text-slate min-[22rem]:text-[13px]">
                     <tr>
                       {[
                         copy.from,
@@ -188,7 +188,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
                         copy.price,
                         copy.vip,
                       ].map((label) => (
-                        <th key={label} className="py-2 pr-2 font-medium">
+                        <th key={label} className="py-2 pr-1 font-medium min-[22rem]:pr-2">
                           {label}
                         </th>
                       ))}
@@ -200,13 +200,13 @@ export default async function SaharaPage({ params }: { params: Params }) {
                       return dep
                         ? [
                             <tr key={city.slug} className="border-t border-sand">
-                              <th className="py-2.5 pr-2 font-bold">
+                              <th className="py-2.5 pr-1 font-bold min-[22rem]:pr-2">
                                 {city.name}
                               </th>
-                              <td className="pr-2 tabular-nums">
+                              <td className="pr-1 tabular-nums min-[22rem]:pr-2">
                                 {formatClock(dep.out)}
                               </td>
-                              <td className="pr-2 tabular-nums">
+                              <td className="pr-1 tabular-nums min-[22rem]:pr-2">
                                 {formatClock(dep.back)}
                               </td>
                               <td className="pr-2 font-bold">

@@ -129,3 +129,16 @@ test.describe("Homepage booking card, season planner and map", () => {
     await expect(page.getByTestId("show-all-sights")).toBeHidden();
   });
 });
+
+test("nothing is cut off at the edge of a phone screen", async ({ page }) => {
+  // The page hides sideways overflow, so the document width alone misses it.
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const lang of ["en", "pl"]) {
+    for (const path of ["", "/vip", "/tours", "/build-your-trip", "/contact"]) {
+      await page.goto(`/${lang}${path}`);
+      await page.waitForLoadState("load");
+      const width = await page.evaluate(() => document.body.scrollWidth);
+      expect(width, `/${lang}${path}`).toBeLessThanOrEqual(390);
+    }
+  }
+});

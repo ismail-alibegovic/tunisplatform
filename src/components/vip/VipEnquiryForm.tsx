@@ -252,7 +252,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
       className="scroll-mt-16 bg-sand/55 py-16 sm:py-28"
     >
       <div className="page-shell">
-        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.5fr] lg:items-start">
+        <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.5fr] lg:items-start">
           {/* Left Editorial Dossier Column */}
           <div className="space-y-5 lg:sticky lg:top-28">
             <h2 className="type-display-section text-ink">
@@ -381,7 +381,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                 )}
 
                 {mode === "vip-quote" ? (
-                  <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="vip-city"
@@ -564,7 +564,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                     </div>
                   </div>
                 ) : (
-                  <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="vip-transfer-direction"
@@ -757,7 +757,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                 )}
 
                 {/* Shared Traveller Contact Fields */}
-                <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="vip-first-name"
