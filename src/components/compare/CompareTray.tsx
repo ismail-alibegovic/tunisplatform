@@ -1,0 +1,59 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { Columns3, X } from "lucide-react";
+import { buttonVariants } from "@/components/ui/Button";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { useLocale } from "@/context/LocaleContext";
+import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { fill } from "@/lib/i18n/pages";
+
+/** Pages with their own bar at the foot, or where comparing is not the task. */
+const HIDDEN_ON =
+  /^\/[a-z]{2}\/(compare|checkout|booking|build-your-trip|map|tours\/|collections\/)/;
+
+export function CompareTray() {
+  const { locale } = useLocale();
+  const copy = getDiscoverCopy(locale).compare;
+  const pathname = usePathname();
+  const { compareTourSlugs, setCompareTours, isHydrated } =
+    useTravelPreferences();
+
+  if (
+    !isHydrated ||
+    compareTourSlugs.length === 0 ||
+    HIDDEN_ON.test(pathname)
+  ) {
+    return null;
+  }
+
+  return (
+    <div
+      data-action-bar
+      data-testid="compare-tray"
+      className="no-print on-dark fixed inset-x-3 bottom-[calc(var(--bar-bottom)+0.5rem)] z-30 mx-auto flex max-w-md items-center gap-2 rounded-[1.25rem] bg-petrol-deep py-2 pl-4 pr-2 text-ivory shadow-[0_12px_34px_-12px_rgba(4,42,48,0.6)] lg:bottom-6"
+    >
+      <Columns3 className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+      <p aria-live="polite" className="min-w-0 flex-1 text-sm font-bold leading-tight">
+        {fill(copy.tray, { count: compareTourSlugs.length })}
+      </p>
+      <LocaleLink
+        href={`/compare?tours=${compareTourSlugs.join(",")}`}
+        data-testid="compare-open"
+        className={buttonVariants({ size: "sm", className: "shrink-0" })}
+      >
+        {copy.open}
+      </LocaleLink>
+      <button
+        type="button"
+        data-testid="compare-clear"
+        aria-label={copy.clear}
+        onClick={() => setCompareTours([])}
+        className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-ivory/10"
+      >
+        <X className="h-5 w-5" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
