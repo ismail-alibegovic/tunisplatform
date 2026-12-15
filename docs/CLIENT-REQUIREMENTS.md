@@ -99,7 +99,7 @@ Layout shift is 0 on every page. No dependency was added.
 - **Preview access.** Branch previews sit behind the Vercel login, so the deployed preview was not tested from the outside.
 - **Six days.** There is no six-day route in the data and none was made up. The page offers a tailor-made request for six days instead.
 - **Circuit content is a proposal.** Routes, prices, departure days, hotels, meals and vehicles come from demo data. See `CLIENT-CONFIRMATIONS.md`.
-- **Circuits cannot be saved, compared or added to a day plan.** They replace a hotel stay rather than fit into one.
+- **Circuits cannot be added to a day plan.** They replace a hotel stay rather than fit into one. Saving and comparing circuits came later, see `FINAL-REFINEMENT.md`.
 - **Sent requests show only a reference, a date and a length.** They are listed on the planner page in the same browser. Their details cannot be opened again, because there is no back office in this phase.
 - **Map tiles** come from the public OpenStreetMap server. A provider is needed before launch.
 

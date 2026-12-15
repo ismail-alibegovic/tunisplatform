@@ -23,11 +23,16 @@ export function MonthStrip({
 }) {
   const copy = getPlacesCopy(locale).months;
   const best = bestSeasons.flatMap((season) => SEASON_MONTHS[season]);
-  const name = (month: number, style: "narrow" | "long") =>
-    new Date(Date.UTC(2026, month - 1, 15)).toLocaleDateString(locale, {
-      month: style,
-      timeZone: "UTC",
-    });
+  // Browsers disagree on the case of Polish initials (Node and Chrome write
+  // "S", Safari "s"), so the letter is set here, or the page would differ
+  // between server and Safari.
+  const name = (month: number, style: "narrow" | "long") => {
+    const text = new Date(Date.UTC(2026, month - 1, 15)).toLocaleDateString(
+      locale,
+      { month: style, timeZone: "UTC" },
+    );
+    return style === "narrow" ? text.toLocaleUpperCase(locale) : text;
+  };
   const legend = [
     ["bg-terracotta", copy.best],
     ["bg-aqua", copy.runs],

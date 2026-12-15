@@ -43,6 +43,9 @@ export function useFocusTrap(
     const previousFocus = document.activeElement as HTMLElement | null;
 
     const focusTimer = window.setTimeout(() => {
+      // Someone already in a field of the panel keeps it: on a slow phone
+      // the timer can fire after typing has begun.
+      if (containerRef.current?.contains(document.activeElement)) return;
       const target = initialFocusRef?.current ?? containerRef.current;
       target?.focus({ preventScroll: true });
     }, 10);

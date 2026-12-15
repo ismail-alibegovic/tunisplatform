@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { addBaseTiles } from "@/components/maps/baseTiles";
 import { Hand, Lock } from "lucide-react";
 import { prefixHrefWithLocale, useLocale } from "@/context/LocaleContext";
 
@@ -113,11 +114,7 @@ export default function DestinationMapInner({
     });
     mapRef.current = map;
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 18,
-    }).addTo(map);
+    addBaseTiles(map, '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
 
     const boundsPoints: [number, number][] = [];
     let pickupIdx = 0;

@@ -689,6 +689,10 @@ export const JourneyDetailsSchema = z.object({
   budget: JourneyBudgetSchema.optional(),
   /** The traveller asked the team to suggest a departure date. */
   dateOpen: z.boolean().default(false),
+  /** The ready circuit this journey was changed from. */
+  basedOn: z.string().max(120).optional(),
+  /** Stops of that circuit the traveller would rather leave out. */
+  skip: z.array(z.string().max(160)).max(40).optional(),
 });
 export type JourneyDetails = z.infer<typeof JourneyDetailsSchema>;
 

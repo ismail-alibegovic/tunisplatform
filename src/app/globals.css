@@ -692,3 +692,34 @@ body.scroll-lock {
     content: "";
   }
 }
+
+/* Map background state: above the tiles, below Leaflet's own controls. */
+.map-tile-status {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 450;
+  max-width: min(22rem, calc(100% - 4.5rem));
+  pointer-events: none;
+  border-radius: 1rem;
+  background: var(--color-paper, #fffcf7);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-ink, #202521);
+  box-shadow: 0 6px 18px -10px rgba(4, 42, 48, 0.55);
+}
+.map-tile-status[data-state="ready"] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map-tile-status[data-state="loading"] {
+    animation: map-tile-pulse 1.6s ease-in-out infinite;
+  }
+}
+@keyframes map-tile-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}

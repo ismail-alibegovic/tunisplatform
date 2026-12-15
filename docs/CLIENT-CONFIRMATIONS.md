@@ -108,6 +108,24 @@ Six circuits are now visible at `/circuits`, marked as a demo programme. The ope
 | Tailor-made choices | Eight areas, four kinds of accommodation, three paces, four airports including Djerba | Whether all of these can be arranged |
 | Reply | The site promises no reply time | Who answers, in which languages and how fast |
 
+### Saving, comparing and changing circuits, 15 December 2026
+
+| Item | What the site does now | To confirm |
+|---|---|---|
+| Saved circuits | Kept in this browser beside saved excursions, in their own section. No account | Nothing, unless accounts are wanted later |
+| Circuit comparison | Up to three circuits side by side: prices, length, start, departure days, season, places, sights, nights, transport, inclusions and exclusions, all read from each programme | That the transport and night places shown may be quoted to guests |
+| Departure days | Read from the demo programme, e.g. the seven-day route on Sundays | Real departure days for each circuit |
+| "Customize this journey" | Opens the tailor-made form with the circuit, its length, VIP or Standard, date and party filled in. Guests can skip stops, change the length and see what changed | Whether the team quotes changed circuits, and how far a route may be changed |
+| Realism advice | Warns when the days are fewer than the route, when the areas chosen need more days at the chosen pace (one area a day, one more day for the drive between the coast and the Sahara), or when the dates meet trips already in the hotel day plan. The request can still be sent | Whether these rules of thumb match how the team plans |
+
+### Map background
+
+The maps draw their stops, routes and markers in the page. Only the background comes from the free OpenStreetMap tile servers. If those are slow or unreachable, the map now says so ("The map background is not loading right now…", in English and Polish), and the stops, route and booking keep working.
+
+| Item | Preview | To decide before launch |
+|---|---|---|
+| Tile provider | OpenStreetMap's public servers, with attribution | Their usage policy does not allow heavy commercial traffic. For production, choose a paid or self-hosted provider (for example MapTiler, Stadia Maps or Thunderforest) and its account. The change is one line in `src/components/maps/baseTiles.ts` |
+
 ### Not offered yet
 
 A four-day Cap Bon circuit, and bookable group or corporate events. Groups can now send an enquiry. Both appear on competitor sites.

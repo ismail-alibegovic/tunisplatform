@@ -102,3 +102,75 @@ describe("journey requests", () => {
     expect(parse({ kind: "circuit", tier: "vip", regions: ["atlantis"] })).toBe(false);
   });
 });
+
+describe("customising a circuit", () => {
+  const plan = {
+    start: "2027-05-01",
+    end: "2027-05-10",
+    city: "sousse" as const,
+    adults: 2,
+    children: 0,
+    tier: "standard" as const,
+    hotel: "",
+    pickupId: "",
+    trips: [{ slug: "el-jem", date: "2027-05-04", city: "sousse" as const }],
+    places: [{ id: "medina", date: "2027-05-09" }],
+    freeDates: [],
+  };
+
+  it("says when the journey is shorter than the route it came from", async () => {
+    const { checkJourneyFit } = await import("@/lib/journeyFit");
+    expect(
+      checkJourneyFit({ days: 5, regions: [], pace: "balanced", routeDays: 7 }),
+    ).toEqual([{ kind: "shorter", days: 5, routeDays: 7 }]);
+    expect(
+      checkJourneyFit({ days: 9, regions: [], pace: "balanced", routeDays: 7 }),
+    ).toEqual([]);
+  });
+
+  it("counts a day of driving between the coast and the Sahara", async () => {
+    const { getDaysNeeded } = await import("@/lib/journeyFit");
+    expect(getDaysNeeded([], "balanced")).toBe(0);
+    expect(getDaysNeeded(["sahel"], "balanced")).toBe(3);
+    expect(getDaysNeeded(["tunis", "north", "sahel", "dunes", "ksour"], "balanced")).toBe(6);
+    expect(getDaysNeeded(["tunis", "north", "sahel", "dunes", "ksour"], "calm")).toBe(8);
+    expect(getDaysNeeded(["tunis", "north", "sahel", "dunes", "ksour"], "full")).toBe(5);
+  });
+
+  it("flags too many places for the days, at the chosen pace", async () => {
+    const { checkJourneyFit } = await import("@/lib/journeyFit");
+    const all = ["tunis", "north", "cap-bon", "sahel", "kairouan", "oases", "dunes", "ksour"] as const;
+    expect(
+      checkJourneyFit({ days: 4, regions: [...all], pace: "balanced" }),
+    ).toEqual([{ kind: "crowded", days: 4, need: 9 }]);
+    expect(checkJourneyFit({ days: 12, regions: [...all], pace: "balanced" })).toEqual([]);
+  });
+
+  it("finds the days already taken in the hotel day plan", async () => {
+    const { checkJourneyFit, getJourneyDates } = await import("@/lib/journeyFit");
+    expect(getJourneyDates("2027-05-03", 7)).toEqual({
+      start: "2027-05-03",
+      end: "2027-05-09",
+    });
+    expect(
+      checkJourneyFit({ days: 7, regions: [], pace: "balanced", arrival: "2027-05-03", plan }),
+    ).toEqual([{ kind: "plan", dates: ["2027-05-04", "2027-05-09"] }]);
+    expect(
+      checkJourneyFit({ days: 3, regions: [], pace: "balanced", arrival: "2027-05-05", plan }),
+    ).toEqual([]);
+    expect(
+      checkJourneyFit({ days: 3, regions: [], pace: "balanced", arrival: "2027-05-05", plan: null }),
+    ).toEqual([]);
+  });
+
+  it("keeps the route and the skipped stops in the request", () => {
+    const parsed = CustomTripRequestSchema.shape.journey.parse({
+      kind: "tailor-made",
+      tier: "standard",
+      basedOn: "seven-day-north-to-south-grand-circuit",
+      skip: ["Dougga"],
+    });
+    expect(parsed?.basedOn).toBe("seven-day-north-to-south-grand-circuit");
+    expect(parsed?.skip).toEqual(["Dougga"]);
+  });
+});

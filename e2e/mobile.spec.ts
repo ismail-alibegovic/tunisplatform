@@ -75,6 +75,7 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       await expect(page.getByTestId("mobile-filters-apply")).toBeVisible();
       await page.getByTestId("mobile-filter-category").selectOption("sahara-desert");
       await page.getByTestId("mobile-filters-apply").click();
+      await page.waitForURL(/category=sahara-desert/);
       await expect(page.getByTestId("catalogue-results-grid")).toBeVisible();
 
       // 3. Open 2-Day Sahara Express tour

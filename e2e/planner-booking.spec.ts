@@ -88,6 +88,8 @@ test.describe("Booking straight from the planner's price", () => {
 
   test("days that clash can still be sent, and the clash goes along", async ({ page }) => {
     await page.goto(`/en/build-your-trip?tours=${SAHARA},${DAY_TRIP}`);
+    // Choices made before the page is live are reset by it (slower in WebKit).
+    await page.waitForLoadState("networkidle");
     const sameDay = await page.getByTestId(`tb-item-move-day-${SAHARA}`).inputValue();
     await page.getByTestId(`tb-item-move-day-${DAY_TRIP}`).selectOption(sameDay);
     await expect(page.getByTestId("trip-conflicts-banner")).toBeVisible();

@@ -46,7 +46,11 @@ test.describe("phone navigation", () => {
       const booking = await boxOf(page, "mobile-booking-bar");
       const tabs = await boxOf(page, "mobile-tab-bar");
       expect(booking.y + booking.height).toBeLessThanOrEqual(tabs.y + 1);
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      // Jump rather than glide (WebKit animates smooth scrolling), then measure.
+      await page.evaluate(() => {
+        document.documentElement.style.scrollBehavior = "auto";
+        window.scrollTo(0, document.documentElement.scrollHeight);
+      });
       const footer = (await page.locator("footer").last().boundingBox())!;
       const after = await boxOf(page, "mobile-booking-bar");
       expect(footer.y + footer.height).toBeLessThanOrEqual(after.y + 1);
@@ -88,6 +92,7 @@ test.describe("finding a day", () => {
 
   test("the hotel stays on this device and reaches the planner and the enquiry", async ({ page }) => {
     await page.goto("/en");
+    await page.waitForLoadState("networkidle");
     await page.getByTestId("stay-hotel").fill("Test Resort");
     await page.goto("/en/build-your-trip");
     await expect(page.getByTestId("tb-hotel-name")).toHaveValue("Test Resort");
@@ -223,7 +228,11 @@ test.describe("planner", () => {
     await expect(page.getByTestId("tb-plan-notes")).toContainText("km apart");
   });
 
-  test("a copied link opens the same plan elsewhere, without the hotel", async ({ page, context, browser }) => {
+  test("a copied link opens the same plan elsewhere, without the hotel", async ({ page, context, browser, browserName }) => {
+    test.skip(
+      browserName === "webkit",
+      "Playwright cannot grant clipboard permissions in WebKit; copying is covered in Chromium.",
+    );
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto(`/en/build-your-trip?tours=${HERITAGE}`);
     await page.getByTestId("tb-hotel-name").fill("Private Palace");
@@ -265,6 +274,8 @@ test.describe("planner", () => {
 
   test("saved plans open, update under the same name and can be deleted", async ({ page }) => {
     await page.goto(`/en/build-your-trip?tours=${HERITAGE}`);
+    // Typed before the planner is live, the name would be reset (slower in WebKit).
+    await page.waitForLoadState("networkidle");
     await page.getByTestId("plan-name").fill("Our week");
     await page.getByTestId("plan-save").click();
     await page.getByTestId("plan-save").click();

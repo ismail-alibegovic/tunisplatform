@@ -32,6 +32,7 @@ const STORAGE_KEYS = {
   transferRequests: "adaymore_transfer_requests_v1",
   recentTourSlugs: "adaymore_recent_tour_slugs_v1",
   compareTourSlugs: "adaymore_compare_tour_slugs_v1",
+  compareCircuitSlugs: "adaymore_compare_circuit_slugs_v1",
   stay: "adaymore_stay_v1",
   tripDraft: "adaymore_trip_draft_v1",
   savedPlans: "adaymore_saved_plans_v1",
@@ -359,6 +360,18 @@ export function getCompareTourSlugs(): string[] {
 export function setCompareTourSlugs(slugs: string[]): void {
   writeJson(
     STORAGE_KEYS.compareTourSlugs,
+    [...new Set(slugs)].slice(0, MAX_COMPARE_TOURS),
+  );
+}
+
+/** Multi-day routes are weighed against each other, never against day trips. */
+export function getCompareCircuitSlugs(): string[] {
+  return readSlugs(STORAGE_KEYS.compareCircuitSlugs).slice(0, MAX_COMPARE_TOURS);
+}
+
+export function setCompareCircuitSlugs(slugs: string[]): void {
+  writeJson(
+    STORAGE_KEYS.compareCircuitSlugs,
     [...new Set(slugs)].slice(0, MAX_COMPARE_TOURS),
   );
 }

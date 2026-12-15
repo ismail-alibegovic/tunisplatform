@@ -1,5 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/**
+ * WebKit reports a Next.js page prefetch it cancelled, because the test moved
+ * to another page, as "...?_rsc=... due to access control checks". Nothing
+ * failed in the app; every other error still counts.
+ */
+const cancelledPrefetch = (message: string) =>
+  /[?&]_rsc=\S* due to access control checks/.test(message);
+
 const SUMMER_DATE = "2027-07-15"; // Thursday — operating for Mon/Tue/Thu/Sat, Tue/Thu/Sat, daily
 const WINTER_DATE = "2027-01-15"; // Friday — winter (marine tours closed)
 const NON_OPERATING_WED = "2027-06-16"; // Wednesday — El Jem operates Mon/Tue/Thu/Sat
@@ -14,6 +22,8 @@ async function gotoHydrated(page: Page, url: string) {
       { timeout: 5000 },
     )
     .catch(() => undefined);
+  // Streamed in is not yet live: wait for the scripts too (slower in WebKit).
+  await page.waitForLoadState("networkidle").catch(() => undefined);
   return res;
 }
 
@@ -390,6 +400,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/build-your-trip?city=monastir");
+    await page.waitForLoadState("networkidle");
 
     // Add 2-day Sahara Express and place on Day 1 (SAHARA_DAY1 = Thu)
     await page.getByTestId("tb-add-two-day-sahara-express").click();
@@ -410,6 +421,10 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await expect(
       conflictsBanner.locator('button[data-testid^="tb-fix-"]').first(),
     ).toBeVisible();
+
+    // Leave the date field first. In WebKit, a field whose row has just moved
+    // scrolls the page as it loses focus, which can swallow the next click.
+    await page.keyboard.press("Tab");
 
     // Also add an on-request tour -> verify partial-total honesty
     await page
@@ -559,9 +574,11 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
     page.on("console", (msg) => {
-      if (msg.type() === "error") consoleErrors.push(msg.text());
+      if (msg.type() === "error" && !cancelledPrefetch(msg.text())) consoleErrors.push(msg.text());
     });
-    page.on("pageerror", (err) => pageErrors.push(err.message));
+    page.on("pageerror", (err) => {
+      if (!cancelledPrefetch(err.message)) pageErrors.push(err.message);
+    });
 
     const auditRoutes = [
       "/",

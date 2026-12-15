@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { CompareButton } from "@/components/compare/CompareButton";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SaveButton } from "@/components/ui/SaveButton";
 import type { ActiveLocale } from "@/config/locales";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { formatPriceEur } from "@/lib/i18n/formatting";
@@ -58,6 +60,21 @@ export function CircuitCard({
           }
           className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
         />
+        {/* Above the card's link, so saving or comparing does not open it. */}
+        <div className="absolute right-3 top-3 z-10 flex items-start gap-2">
+          <CompareButton
+            slug={circuit.slug}
+            title={circuit.title}
+            kind="circuits"
+            icon
+          />
+          <SaveButton
+            slug={circuit.slug}
+            itemType="circuit"
+            itemTitle={circuit.title}
+            variant="overlay"
+          />
+        </div>
         <p className="absolute bottom-0 left-0 rounded-tr-[1.5rem] bg-paper px-5 pb-1 pt-3 text-[15px] font-bold">
           <span className="text-[2.6rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
             {circuit.days}

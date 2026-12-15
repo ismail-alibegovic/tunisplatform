@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils";
 
 export interface SaveButtonProps {
   slug: string;
-  itemType?: "tour" | "collection";
+  /** A circuit is saved with the excursions, under its own slug. */
+  itemType?: "tour" | "collection" | "circuit";
   itemTitle?: string;
   showLabel?: boolean;
   variant?: "overlay" | "outline" | "ghost";
@@ -49,7 +50,9 @@ export function SaveButton({
     locale === "pl"
       ? itemType === "collection"
         ? "tę kolekcję"
-        : "tę wycieczkę"
+        : itemType === "circuit"
+          ? "ten objazd"
+          : "tę wycieczkę"
       : `this ${itemType}`;
   const targetName = itemTitle ? itemTitle : fallbackTarget;
   const ariaLabel =

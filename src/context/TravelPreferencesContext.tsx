@@ -14,6 +14,7 @@ import {
   clearCheckoutDraft,
   EMPTY_STAY,
   getCheckoutDraft,
+  getCompareCircuitSlugs,
   getCompareTourSlugs,
   getPreferredCountry,
   getPreferredDepartureCity,
@@ -26,6 +27,7 @@ import {
   MAX_COMPARE_TOURS,
   saveCheckoutDraft,
   saveTripDraft,
+  setCompareCircuitSlugs,
   setCompareTourSlugs,
   setPreferredCountry as persistCountry,
   setPreferredDepartureCity as persistDepartureCity,
@@ -68,6 +70,10 @@ export interface TravelPreferencesContextValue {
   setCompareTours: (slugs: string[]) => void;
   /** False when the shortlist is already full. */
   toggleCompareTour: (slug: string) => boolean;
+  /** Circuits have a shortlist of their own. */
+  compareCircuitSlugs: string[];
+  setCompareCircuits: (slugs: string[]) => void;
+  toggleCompareCircuit: (slug: string) => boolean;
   stay: Stay;
   setStay: (stay: Stay) => void;
   tripDraft: TripPlan | null;
@@ -88,6 +94,7 @@ interface PreferencesSnapshot {
   checkoutDraft: CheckoutDraft | null;
   recentTourSlugs: string[];
   compareTourSlugs: string[];
+  compareCircuitSlugs: string[];
   stay: Stay;
   tripDraft: TripPlan | null;
   savedPlans: SavedPlan[];
@@ -102,6 +109,7 @@ const SERVER_SNAPSHOT: PreferencesSnapshot = {
   checkoutDraft: null,
   recentTourSlugs: [],
   compareTourSlugs: [],
+  compareCircuitSlugs: [],
   stay: EMPTY_STAY,
   tripDraft: null,
   savedPlans: [],
@@ -120,6 +128,7 @@ function readClientSnapshot(): PreferencesSnapshot {
     checkoutDraft: getCheckoutDraft(),
     recentTourSlugs: getRecentTourSlugs(),
     compareTourSlugs: getCompareTourSlugs(),
+    compareCircuitSlugs: getCompareCircuitSlugs(),
     stay: getStay(),
     tripDraft: getTripDraft(),
     savedPlans: getSavedPlans(),
@@ -173,6 +182,20 @@ function change<Args extends unknown[]>(write: (...args: Args) => void) {
   };
 }
 
+/** Adds or removes one entry; false when the shortlist is already full. */
+function toggleIn(
+  read: () => string[],
+  write: (slugs: string[]) => void,
+  slug: string,
+): boolean {
+  const current = read();
+  const listed = current.includes(slug);
+  if (!listed && current.length >= MAX_COMPARE_TOURS) return false;
+  write(listed ? current.filter((s) => s !== slug) : [...current, slug]);
+  notifyPreferencesChanged();
+  return true;
+}
+
 // None of these depend on props or state, so they never change identity.
 const ACTIONS = {
   clearSavedTours: change(() => setSavedTourSlugs([])),
@@ -184,16 +207,11 @@ const ACTIONS = {
   ),
   clearRecentTours: change(() => setRecentTourSlugs([])),
   setCompareTours: change(setCompareTourSlugs),
-  toggleCompareTour: (slug: string): boolean => {
-    const current = getCompareTourSlugs();
-    const listed = current.includes(slug);
-    if (!listed && current.length >= MAX_COMPARE_TOURS) return false;
-    setCompareTourSlugs(
-      listed ? current.filter((s) => s !== slug) : [...current, slug],
-    );
-    notifyPreferencesChanged();
-    return true;
-  },
+  toggleCompareTour: (slug: string) =>
+    toggleIn(getCompareTourSlugs, setCompareTourSlugs, slug),
+  setCompareCircuits: change(setCompareCircuitSlugs),
+  toggleCompareCircuit: (slug: string) =>
+    toggleIn(getCompareCircuitSlugs, setCompareCircuitSlugs, slug),
   setStay: change(persistStay),
   setTripDraft: change(saveTripDraft),
   savePlan: change((plan: SavedPlan) =>
@@ -288,6 +306,7 @@ export function TravelPreferencesProvider({
       ...ACTIONS,
       recentTourSlugs: snapshot.recentTourSlugs,
       compareTourSlugs: snapshot.compareTourSlugs,
+      compareCircuitSlugs: snapshot.compareCircuitSlugs,
       stay: snapshot.stay,
       tripDraft: snapshot.tripDraft,
       savedPlans: snapshot.savedPlans,

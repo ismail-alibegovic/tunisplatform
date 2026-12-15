@@ -1,5 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/**
+ * WebKit reports a Next.js page prefetch it cancelled, because the test moved
+ * to another page, as "...?_rsc=... due to access control checks". Nothing
+ * failed in the app; every other error still counts.
+ */
+const cancelledPrefetch = (message: string) =>
+  /[?&]_rsc=\S* due to access control checks/.test(message);
+
 const SUMMER_DATE = "2027-07-15"; // Thursday — operating for Mon/Tue/Thu/Sat, Tue/Thu/Sat, daily
 
 const RESPONSIVE_WIDTHS = [
@@ -543,10 +551,10 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     const pageErrors: string[] = [];
 
     page.on("console", (msg) => {
-      if (msg.type() === "error") consoleErrors.push(`[${page.url()}] ${msg.text()}`);
+      if (msg.type() === "error" && !cancelledPrefetch(msg.text())) consoleErrors.push(`[${page.url()}] ${msg.text()}`);
     });
     page.on("pageerror", (err) => {
-      pageErrors.push(`[${page.url()}] ${err.message}`);
+      if (!cancelledPrefetch(err.message)) pageErrors.push(`[${page.url()}] ${err.message}`);
     });
 
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -572,25 +580,42 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
       await assertCleanTranslatedPage(page, url);
 
       // Verify images load
-      const broken = await page.evaluate(async () => {
+      const pending: string[] = await page.evaluate(async () => {
         const imgs = Array.from(document.querySelectorAll("img")).filter((img) => {
           const style = window.getComputedStyle(img);
           if (style.display === "none" || style.visibility === "hidden") return false;
           const r = img.getBoundingClientRect();
           return r.width > 0 && r.height > 0 && !img.classList.contains("leaflet-tile");
         });
+        // Each one is waited for while on screen: WebKit starts lazy images
+        // in sideways rails only once they are actually in view.
         for (const img of imgs) {
-          img.scrollIntoView({ behavior: "instant", block: "center" });
-          await new Promise((r) => setTimeout(r, 25));
+          img.scrollIntoView({ behavior: "instant", block: "center", inline: "center" });
+          for (let n = 0; n < 40 && !img.complete; n += 1) {
+            await new Promise((r) => setTimeout(r, 50));
+          }
         }
-        // A deployed site needs time to send them; a local one does not.
-        for (let n = 0; n < 300 && imgs.some((img) => !img.complete); n += 1) {
+        for (let n = 0; n < 50 && imgs.some((img) => !img.complete); n += 1) {
           await new Promise((r) => setTimeout(r, 100));
         }
         return imgs
           .filter((img) => !img.complete || img.naturalWidth === 0)
-          .map((img) => img.getAttribute("src"));
+          .map((img) => img.getAttribute("src") ?? "");
       });
+      // Any still pending get a second look from outside the page: brought on
+      // screen in a real rendering pass (WebKit starts lazy images in sideways
+      // rails only then), each must arrive within 10 s, which a deployed site
+      // also needs.
+      for (const src of [...pending]) {
+        const img = page.locator(`img[src="${src}"]`).first();
+        await img.scrollIntoViewIfNeeded().catch(() => undefined);
+        const loaded = await expect
+          .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { timeout: 10_000 })
+          .toBe(true)
+          .then(() => true, () => false);
+        if (loaded) pending.splice(pending.indexOf(src), 1);
+      }
+      const broken = pending;
       expect(broken, `Broken images on ${url}`).toEqual([]);
     }
 

@@ -3,7 +3,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Info, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Info,
+  TriangleAlert,
+  X,
+} from "lucide-react";
 import {
   ContactFields,
   useContact,
@@ -21,6 +28,11 @@ import {
 } from "@/lib/i18n/formatting";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill } from "@/lib/i18n/pages";
+import {
+  checkJourneyFit,
+  getJourneyDates,
+  type FitNotice,
+} from "@/lib/journeyFit";
 import type { Photo } from "@/lib/photos";
 import { quoteService } from "@/lib/services/quoteService";
 import { useToday } from "@/lib/useToday";
@@ -63,6 +75,8 @@ export interface CircuitStart {
   slug: string;
   title: string;
   days: number;
+  /** Its main sights in route order, offered to keep or skip. */
+  stops: string[];
   regions: JourneyRegion[];
 }
 
@@ -81,21 +95,32 @@ export function TailorMadeForm({
   const copy = journeys.tailor;
   const params = useSearchParams();
   const today = useToday();
-  const { preferredDepartureCity, stay } = useTravelPreferences();
+  const { preferredDepartureCity, stay, tripDraft } = useTravelPreferences();
+  // Choices made on the circuit page arrive in the link.
+  const count = (key: string, min: number, fallback: number) => {
+    const value = Number(params.get(key) ?? NaN);
+    return Number.isInteger(value) && value >= min && value <= 20
+      ? value
+      : fallback;
+  };
+  const linkedDate = params.get("date") ?? "";
 
   const [circuitSlug, setCircuitSlug] = useState(params.get("circuit"));
   const circuit = circuits.find(({ slug }) => slug === circuitSlug);
   const wantedDays = Number(params.get("days"));
 
   const [step, setStep] = useState(0);
-  const [date, setDate] = useState("");
+  const [date, setDate] = useState(
+    /^\d{4}-\d{2}-\d{2}$/.test(linkedDate) ? linkedDate : "",
+  );
   const [dateError, setDateError] = useState(false);
   const [days, setDays] = useState(
     circuit?.days ??
       (wantedDays >= MIN_DAYS && wantedDays <= MAX_DAYS ? wantedDays : 7),
   );
-  const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
+  const [adults, setAdults] = useState(count("adults", 1, 2));
+  const [children, setChildren] = useState(count("children", 0, 0));
+  const [skip, setSkip] = useState<string[]>([]);
   const [arrival, setArrival] = useState<JourneyPoint>("open");
   const [departure, setDeparture] = useState<JourneyPoint>("open");
   const [regions, setRegions] = useState<JourneyRegion[]>(
@@ -124,6 +149,16 @@ export function TailorMadeForm({
   }, [step]);
 
   const dateValid = today !== null && arrivalDate >= today;
+  const notices = checkJourneyFit({
+    days,
+    regions,
+    pace,
+    routeDays: circuit?.days,
+    arrival: arrivalDate || undefined,
+    plan: tripDraft,
+  });
+  const { end: lastDate } = getJourneyDates(arrivalDate, days);
+  const kept = circuit ? circuit.stops.filter((stop) => !skip.includes(stop)) : [];
   const goTo = (next: number) => {
     if (next > step && step === 0 && !dateValid) {
       setDateError(true);
@@ -168,6 +203,8 @@ export function TailorMadeForm({
           pace,
           budget,
           dateOpen: false,
+          basedOn: circuit?.slug,
+          skip: circuit ? skip : [],
         },
         leadTraveller: contact.lead,
         notes: contact.values.notes.trim() || undefined,
@@ -181,10 +218,35 @@ export function TailorMadeForm({
       ? [[fill(copy.basedOn, { title: "" }).replace(/[:\s]+$/, ""), circuit.title] as const]
       : []),
     [
-      copy.arrivalDate,
-      arrivalDate ? formatDateLocalized(arrivalDate, locale) : "–",
+      copy.dates,
+      arrivalDate
+        ? fill(copy.datesValue, {
+            start: formatDateLocalized(arrivalDate, locale),
+            end: formatDateLocalized(lastDate, locale),
+          })
+        : "–",
     ],
     [copy.length, formatDaysCount(days, locale)],
+    ...(circuit && (days !== circuit.days || skip.length > 0)
+      ? [
+          [
+            copy.changes,
+            [
+              days !== circuit.days &&
+                fill(copy.changeDays, { from: circuit.days, to: days }),
+              skip.length === 1
+                ? copy.changeOneSkipped
+                : skip.length > 1 &&
+                  fill(copy.changeSkipped, { count: skip.length }),
+            ]
+              .filter(Boolean)
+              .join(", "),
+          ] as const,
+        ]
+      : []),
+    ...(circuit && skip.length > 0
+      ? [[copy.skipped, skip.join(", ")] as const]
+      : []),
     [
       messages.tripBuilder.travellersLabel,
       formatPartySummary(adults, children, 0, locale),
@@ -290,7 +352,10 @@ export function TailorMadeForm({
                   <button
                     type="button"
                     aria-label={copy.basedOnClear}
-                    onClick={() => setCircuitSlug(null)}
+                    onClick={() => {
+                      setCircuitSlug(null);
+                      setSkip([]);
+                    }}
                     className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-ivory/60"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
@@ -347,6 +412,37 @@ export function TailorMadeForm({
                   </p>
                 </div>
               </div>
+              <Notices
+                notices={notices.filter(({ kind }) => kind !== "crowded")}
+                copy={copy.fit}
+                locale={locale}
+              />
+              {circuit && circuit.stops.length > 0 && (
+                <Group title={copy.stopsTitle} hint={copy.stopsHint}>
+                  <div data-testid="journey-stops" className="flex flex-wrap gap-2">
+                    {circuit.stops.map((stop) => (
+                      <Pill
+                        key={stop}
+                        on={!skip.includes(stop)}
+                        onClick={() => setSkip(toggle(skip, stop))}
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          {!skip.includes(stop) && (
+                            <Check className="h-4 w-4 shrink-0" strokeWidth={2.6} aria-hidden="true" />
+                          )}
+                          {stop}
+                        </span>
+                      </Pill>
+                    ))}
+                  </div>
+                  <p aria-live="polite" className="mt-2 text-[13px] text-slate">
+                    {fill(copy.stopsKept, {
+                      kept: kept.length,
+                      total: circuit.stops.length,
+                    })}
+                  </p>
+                </Group>
+              )}
               <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
                 <Counter
                   id="journey-adults"
@@ -432,6 +528,11 @@ export function TailorMadeForm({
                   })}
                 </ul>
               </Group>
+              <Notices
+                notices={notices.filter(({ kind }) => kind === "crowded")}
+                copy={copy.fit}
+                locale={locale}
+              />
               <Group title={copy.wishesTitle}>
                 <div className="flex flex-wrap gap-2">
                   {WISHES.map((wish) => (
@@ -546,6 +647,55 @@ export function TailorMadeForm({
           {copy.priceNote}
         </p>
       </aside>
+    </div>
+  );
+}
+
+/** Advice on the request; it never blocks sending it. */
+function Notices({
+  notices,
+  copy,
+  locale,
+}: {
+  notices: FitNotice[];
+  copy: Record<FitNotice["kind"], string>;
+  locale: Parameters<typeof formatDateLocalized>[1];
+}) {
+  return (
+    <div aria-live="polite">
+      {notices.length > 0 && (
+        <ul data-testid="journey-fit" className="space-y-2">
+          {notices.map((notice) => (
+            <li
+              key={notice.kind}
+              data-testid={`journey-fit-${notice.kind}`}
+              className="flex gap-3 rounded-2xl bg-sand/55 px-4 py-3 text-[15px] leading-snug"
+            >
+              <TriangleAlert
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
+              <span>
+                {notice.kind === "plan"
+                  ? fill(copy.plan, {
+                      dates: notice.dates
+                        .map((date) => formatDateLocalized(date, locale))
+                        .join(", "),
+                    })
+                  : notice.kind === "shorter"
+                    ? fill(copy.shorter, {
+                        route: notice.routeDays,
+                        days: notice.days,
+                      })
+                    : fill(copy.crowded, {
+                        need: notice.need,
+                        days: notice.days,
+                      })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

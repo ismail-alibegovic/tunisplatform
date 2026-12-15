@@ -1,5 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/**
+ * WebKit reports a Next.js page prefetch it cancelled, because the test moved
+ * to another page, as "...?_rsc=... due to access control checks". Nothing
+ * failed in the app; every other error still counts.
+ */
+const cancelledPrefetch = (message: string) =>
+  /[?&]_rsc=\S* due to access control checks/.test(message);
+
 const SCREEN_WIDTHS = [360, 390, 768, 1024, 1440, 1920] as const;
 
 const KEY_PAGES = [
@@ -532,12 +540,12 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     const pageErrors: string[] = [];
 
     page.on("console", (msg) => {
-      if (msg.type() === "error") {
+      if (msg.type() === "error" && !cancelledPrefetch(msg.text())) {
         consoleErrors.push(`[${page.url()}] ${msg.text()}`);
       }
     });
     page.on("pageerror", (err) => {
-      pageErrors.push(`[${page.url()}] ${err.message}`);
+      if (!cancelledPrefetch(err.message)) pageErrors.push(`[${page.url()}] ${err.message}`);
     });
 
     // 29. Check images load cleanly on every key page at desktop

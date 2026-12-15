@@ -14,6 +14,9 @@ import {
   useCircuitBooking,
 } from "@/components/journeys/CircuitBooking";
 import { CircuitDays } from "@/components/journeys/CircuitDays";
+import { CompareButton } from "@/components/compare/CompareButton";
+import { SaveButton } from "@/components/ui/SaveButton";
+import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { Accordion } from "@/components/ui/Accordion";
 import { buttonVariants } from "@/components/ui/Button";
 import { Crumbs } from "@/components/ui/Crumbs";
@@ -62,6 +65,7 @@ export function CircuitDetail({
   const copy = getJourneysCopy(locale);
   const text = copy.detail;
   const booking = useCircuitBooking(tour);
+  const { compareCircuitSlugs, isHydrated } = useTravelPreferences();
   const [isRequesting, setIsRequesting] = useState(false);
   const request = () => setIsRequesting(true);
 
@@ -79,6 +83,14 @@ export function CircuitDetail({
   }, []);
 
   const { option } = booking;
+  // The panel's choices come along, so nothing has to be entered twice.
+  const customiseHref = `/tailor-made?${new URLSearchParams({
+    circuit: tour.slug,
+    ...(booking.tier === "vip" ? { format: "vip" } : {}),
+    ...(/^\d{4}-\d{2}-\d{2}$/.test(booking.date) ? { date: booking.date } : {}),
+    adults: String(booking.adults),
+    children: String(booking.children),
+  })}#request`;
   const city = cities.find((c) => c.slug === option.citySlug) ?? cities[0];
   const stops = getCityItinerary(tour, option, city);
   const road = getMatchingRoad(roads[option.citySlug], stops);
@@ -148,6 +160,26 @@ export function CircuitDetail({
               </div>
             ))}
           </dl>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-ink/15 py-3">
+            <SaveButton
+              slug={tour.slug}
+              itemType="circuit"
+              itemTitle={tour.title}
+              variant="outline"
+              showLabel
+            />
+            <CompareButton slug={tour.slug} title={tour.title} kind="circuits" />
+            {isHydrated && compareCircuitSlugs.length > 1 && (
+              <LocaleLink
+                href={`/compare?kind=circuits&circuits=${compareCircuitSlugs.join(",")}`}
+                data-testid="circuit-compare-open"
+                className="inline-flex min-h-11 items-center text-sm font-bold underline decoration-terracotta decoration-2 underline-offset-[5px]"
+              >
+                {fill(copy.compare.tray, { count: compareCircuitSlugs.length })}
+              </LocaleLink>
+            )}
+          </div>
 
           <div
             data-testid="circuit-notice"
@@ -332,7 +364,7 @@ export function CircuitDetail({
             <p className="text-lg leading-relaxed">{text.yoursBody}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <LocaleLink
-                href={`/tailor-made?circuit=${tour.slug}#request`}
+                href={customiseHref}
                 data-testid="circuit-personalise"
                 className={buttonVariants({ variant: "petrol", size: "lg" })}
               >

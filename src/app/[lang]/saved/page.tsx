@@ -10,9 +10,11 @@ import { getMessages } from "@/lib/i18n";
 import { getPageCopy } from "@/lib/i18n/pages";
 import {
   getLocalizedCatalogService,
+  getLocalizedCircuits,
   getLocalizedCollections,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
+import { toCircuitSummary } from "@/lib/circuitView";
 import { toTourIndex } from "@/lib/tourIndex";
 
 export async function generateMetadata({
@@ -41,12 +43,13 @@ export default async function SavedPage({
   const locale: ActiveLocale = lang;
   const copy = getPageCopy(locale).saved;
 
-  const [catalog, collections, mediaManifest, localizedMedia] =
+  const [catalog, collections, mediaManifest, localizedMedia, circuits] =
     await Promise.all([
       getLocalizedCatalogService(locale),
       getLocalizedCollections(locale),
       getMediaManifest(),
       getLocalizedMediaMap(locale),
+      getLocalizedCircuits(locale),
     ]);
 
   const translatedManifest = mediaManifest.map((asset) => {
@@ -75,6 +78,7 @@ export default async function SavedPage({
           tours={catalog.getAllTours()}
           collections={collections}
           mediaManifest={translatedManifest}
+          circuits={circuits.map(toCircuitSummary)}
         />
       </section>
       <SavedPlansSection />

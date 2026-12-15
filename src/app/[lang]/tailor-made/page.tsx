@@ -80,6 +80,14 @@ export default async function TailorMadePage({ params }: { params: Params }) {
     slug: tour.slug,
     title: tour.title,
     days: tour.durationDays,
+    stops: [
+      ...new Set(
+        tour.checkpoints
+          .filter(({ type }) => type === "attraction")
+          .sort((a, b) => a.order - b.order)
+          .map(({ title }) => title),
+      ),
+    ],
     regions: [
       ...new Set(
         tour.checkpoints.flatMap(({ attractionId }) => {

@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+/** Set to run the suite against a deployment instead of a local build. */
+const remote = process.env.PLAYWRIGHT_BASE_URL;
+const baseURL = remote ?? "http://127.0.0.1:3000";
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -8,7 +12,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -17,11 +21,24 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
     },
+    {
+      // Playwright's WebKit build: the engine behind Safari, not Safari itself.
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
+    },
+    {
+      // Phone journeys in WebKit with iPhone size, touch and user agent.
+      name: "iphone",
+      use: { ...devices["iPhone 15"] },
+      testMatch: /(mobile|planner-booking|journeys|final-refinement)\.spec\.ts/,
+    },
   ],
-  webServer: {
-    command: "npm run start",
-    url: "http://127.0.0.1:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: remote
+    ? undefined
+    : {
+        command: "npm run start",
+        url: "http://127.0.0.1:3000",
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });

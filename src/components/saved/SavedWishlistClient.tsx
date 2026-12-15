@@ -3,6 +3,10 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import { ArrowRight, Compass, Heart, Trash2 } from "lucide-react";
+import {
+  CircuitCard,
+  type CircuitSummary,
+} from "@/components/journeys/CircuitCard";
 import { TourCard } from "@/components/tours/TourCard";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { DemoNote } from "@/components/ui/DemoNote";
@@ -12,6 +16,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type { ExtendedCollection, MediaAsset } from "@/lib/data";
 import { formatToursCount, pluralizePl } from "@/lib/i18n/formatting";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import type { Tour } from "@/types/domain";
 
@@ -19,12 +24,15 @@ export interface SavedWishlistClientProps {
   tours: Tour[];
   collections: ExtendedCollection[];
   mediaManifest: MediaAsset[];
+  /** Circuits of three days and more; saved beside the excursions. */
+  circuits?: CircuitSummary[];
 }
 
 export function SavedWishlistClient({
   tours,
   collections,
   mediaManifest,
+  circuits = [],
 }: SavedWishlistClientProps) {
   const { locale, messages } = useLocale();
   const isPl = locale === "pl";
@@ -54,7 +62,17 @@ export function SavedWishlistClient({
     [isHydrated, collections, savedCollectionSlugs],
   );
 
-  const totalSaved = savedTours.length + savedCollections.length;
+  const savedCircuits = useMemo(
+    () =>
+      isHydrated
+        ? circuits.filter((circuit) => savedTourSlugs.includes(circuit.slug))
+        : [],
+    [isHydrated, circuits, savedTourSlugs],
+  );
+  const journeys = getJourneysCopy(locale).saved;
+
+  const totalSaved =
+    savedTours.length + savedCollections.length + savedCircuits.length;
 
   const clearAll = () => {
     for (const slug of savedTourSlugs) {
@@ -75,7 +93,9 @@ export function SavedWishlistClient({
 
   if (!isHydrated) {
     return (
-      <div className="rounded-[1.75rem] bg-linen p-10 text-center tabular-nums text-sm text-slate">
+      // Holds the height of the empty list, so the page does not jump when
+      // this browser's saved items are read.
+      <div className="grid min-h-[30rem] place-items-center rounded-[1.75rem] bg-linen p-10 text-center tabular-nums text-sm text-slate sm:min-h-[27rem]">
         {messages.common.loading}
       </div>
     );
@@ -120,6 +140,14 @@ export function SavedWishlistClient({
           </p>
           <p className="mt-1 text-2xl font-extrabold tracking-[-0.03em] text-ink">
             {formatToursCount(savedTours.length, locale)}
+            {savedCircuits.length > 0 && (
+              <span data-testid="saved-circuits-count">
+                {" · "}
+                {savedCircuits.length === 1
+                  ? journeys.one
+                  : fill(journeys.count, { count: savedCircuits.length })}
+              </span>
+            )}
             <span className="font-normal text-slate">
               {" · "}
               {savedCollectionsSummary}
@@ -203,6 +231,56 @@ export function SavedWishlistClient({
               </div>
             ))}
           </div>
+          <DemoNote locale={locale} />
+        </section>
+      )}
+
+      {/* Saved circuits: whole journeys, kept apart from the day trips. */}
+      {savedCircuits.length > 0 && (
+        <section data-testid="saved-circuits" className="space-y-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2 className="type-display-section text-ink">
+              {journeys.title}{" "}
+              <span className="font-serif italic font-normal text-slate">
+                ({savedCircuits.length})
+              </span>
+            </h2>
+            <LocaleLink
+              href="/circuits#routes"
+              className={buttonVariants({ variant: "editorial" })}
+            >
+              <span>{journeys.browse}</span>
+              <ArrowRight className="h-4 w-4" />
+            </LocaleLink>
+          </div>
+          <ul className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2">
+            {savedCircuits.map((circuit) => (
+              <li
+                key={circuit.slug}
+                data-testid={`saved-circuit-${circuit.slug}`}
+                className="flex min-w-0 flex-col gap-3"
+              >
+                <CircuitCard circuit={circuit} locale={locale} />
+                <div className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2">
+                  <span className="text-sm font-bold text-petrol">
+                    {journeys.kind}
+                  </span>
+                  <button
+                    type="button"
+                    data-testid={`saved-circuit-remove-${circuit.slug}`}
+                    onClick={() => toggleSaveTour(circuit.slug)}
+                    aria-label={fill(copy.removeTourAria, {
+                      title: circuit.title,
+                    })}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 px-2 -mr-2 text-sm text-slate hover:text-accent cursor-pointer"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    <span>{messages.saved.removeBtn}</span>
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
           <DemoNote locale={locale} />
         </section>
       )}

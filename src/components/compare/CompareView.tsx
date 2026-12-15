@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, ChevronDown, Columns3, Plus, X } from "lucide-react";
+import { Check, Columns3, Plus } from "lucide-react";
+import { CompareLayout, type CompareRow } from "@/components/compare/CompareLayout";
 import {
   formatActiveDuration,
   formatOperatingMonths,
@@ -72,7 +72,6 @@ export function CompareView({ tours }: { tours: Tour[] }) {
     compareTourSlugs,
     setCompareTours,
     preferredDepartureCity: city,
-    setPreferredDepartureCity,
     isHydrated,
   } = useTravelPreferences();
 
@@ -182,7 +181,7 @@ export function CompareView({ tours }: { tours: Tour[] }) {
 
   /** "short" values sit side by side on a phone, "long" ones are stacked. */
   const rows: {
-    key: keyof typeof copy.rows;
+    key: string;
     label: string;
     long?: boolean;
     value: (column: Column) => ReactNode;
@@ -324,195 +323,69 @@ export function CompareView({ tours }: { tours: Tour[] }) {
     },
   ];
 
-  const grid = cn(
-    "grid gap-x-3 sm:gap-x-6",
-    columns.length === 1 && "grid-cols-1",
-    columns.length === 2 && "grid-cols-2",
-    columns.length === 3 && "grid-cols-3",
-  );
-  const stacked = cn(
-    "grid grid-cols-1 gap-x-6 gap-y-4",
-    columns.length === 2 && "md:grid-cols-2",
-    columns.length === 3 && "md:grid-cols-3",
-  );
-
-  const cell = (row: (typeof rows)[number], column: Column) => (
-    <li
-      key={column.tour.slug}
-      className={cn(
-        "min-w-0 break-words text-[15px] font-medium leading-snug",
-        row.long && "max-md:border-t max-md:border-ink/10 max-md:pt-4 max-md:first:border-0 max-md:first:pt-0",
-      )}
-    >
-      <span
-        className={cn(
-          "mb-1 block font-extrabold",
-          row.long ? "md:sr-only" : "sr-only",
-        )}
-      >
-        {column.tour.title}
-      </span>
-      {row.value(column)}
-      {(marks[row.key] ?? [])
-        .filter(([slug]) => slug === column.tour.slug)
-        .map(([, label]) => (
-          <span
-            key={label}
-            data-testid={`compare-mark-${row.key}`}
-            className="mt-1.5 block w-fit rounded-full bg-aqua/60 px-2.5 py-1 text-xs font-bold leading-none text-petrol-deep"
-          >
-            {label}
-          </span>
-        ))}
-    </li>
-  );
+  const rowsFor: CompareRow[] = rows.map((row) => ({
+    ...row,
+    value: (index: number) => row.value(columns[index]),
+  }));
 
   return (
-    <div className="page-shell pb-20 sm:pb-28" data-testid="compare-view">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 sm:mb-8">
-        <label className="flex items-center gap-3 text-[15px] font-medium text-slate max-sm:w-full max-sm:justify-between">
-          <span className="sm:shrink-0">{copy.city}</span>
-          <select
-            data-testid="compare-city"
-            value={city}
-            onChange={(e) =>
-              setPreferredDepartureCity(e.target.value as DepartureHubSlug)
-            }
-            className="field w-44"
-          >
-            {hubs.map((hub) => (
-              <option key={hub.slug} value={hub.slug}>
-                {hub.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {columns.length < MAX_COMPARE_TOURS && (
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {columns.length === 1 && <p className="text-slate">{copy.onlyOne}</p>}
-            <LocaleLink
-              href="/tours"
-              className={buttonVariants({ variant: "outline" })}
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              {copy.addMore}
-            </LocaleLink>
-          </div>
-        )}
-      </div>
-
-      {/* The photos scroll away, the names and the way out stay in view. */}
-      <ul className={grid}>
-        {columns.map(({ tour }) => {
-          const cover = tour.images.find((i) => i.isPrimary) ?? tour.images[0];
-          return (
-            <li
-              key={tour.slug}
-              data-testid={`compare-column-${tour.slug}`}
-              className="relative min-w-0"
-            >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-linen sm:aspect-[4/3] sm:rounded-[1.75rem]">
-                <Image
-                  src={cover.src}
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 1023px) 45vw, 26rem"
-                  className="object-cover"
-                />
-              </div>
-              <button
-                type="button"
-                data-testid={`compare-remove-${tour.slug}`}
-                aria-label={fill(copy.removeLabel, { title: tour.title })}
-                title={messages.common.remove}
-                onClick={() => remove(tour.slug)}
-                className="absolute right-1.5 top-1.5 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-paper transition-colors hover:bg-linen sm:right-3 sm:top-3"
+    <CompareLayout
+      items={columns.map(({ tour, option }) => ({
+        slug: tour.slug,
+        title: tour.title,
+        href: `/tours/${tour.slug}?city=${option.citySlug}`,
+        cover: tour.images.find((i) => i.isPrimary) ?? tour.images[0],
+      }))}
+      rows={rowsFor}
+      marks={marks}
+      removeLabel={copy.removeLabel}
+      viewLabel={copy.view}
+      onRemove={remove}
+      toolbar={
+        <>
+          <CityPicker />
+          {columns.length < MAX_COMPARE_TOURS && (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {columns.length === 1 && <p className="text-slate">{copy.onlyOne}</p>}
+              <LocaleLink
+                href="/tours"
+                className={buttonVariants({ variant: "outline" })}
               >
-                <X className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top,0px))] z-20 -mx-2 bg-ivory px-2 py-3 sm:top-16 lg:top-[4.75rem]">
-        <ul className={grid}>
-          {columns.map(({ tour, option }) => (
-            <li key={tour.slug} className="min-w-0">
-              <h2 className="text-sm leading-tight [overflow-wrap:anywhere] max-sm:line-clamp-3 sm:text-xl lg:text-2xl">
-                <LocaleLink
-                  href={`/tours/${tour.slug}?city=${option.citySlug}`}
-                  className="hover:text-accent"
-                >
-                  {tour.title}
-                </LocaleLink>
-              </h2>
-            </li>
-          ))}
-        </ul>
-      </div>
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                {copy.addMore}
+              </LocaleLink>
+            </div>
+          )}
+        </>
+      }
+      notes={<DemoNote locale={locale} className="mt-4" />}
+    />
+  );
+}
 
-      {rows
-        .filter((row) => !row.long)
-        .map((row) => (
-          <section
-            key={row.key}
-            data-testid={`compare-row-${row.key}`}
-            className="border-t border-ink/15 py-4"
-          >
-            <h3 className="text-[13px] font-medium text-slate">{row.label}</h3>
-            <ul className={cn(grid, "mt-1.5")}>
-              {columns.map((column) => cell(row, column))}
-            </ul>
-          </section>
+/** The town the comparison is worked out for; both comparisons share it. */
+export function CityPicker() {
+  const { locale } = useLocale();
+  const copy = getDiscoverCopy(locale).compare;
+  const { preferredDepartureCity, setPreferredDepartureCity } =
+    useTravelPreferences();
+  return (
+    <label className="flex items-center gap-3 text-[15px] font-medium text-slate max-sm:w-full max-sm:justify-between">
+      <span className="sm:shrink-0">{copy.city}</span>
+      <select
+        data-testid="compare-city"
+        value={preferredDepartureCity}
+        onChange={(e) =>
+          setPreferredDepartureCity(e.target.value as DepartureHubSlug)
+        }
+        className="field w-44"
+      >
+        {getLocalizedDepartureHubs(locale).map((hub) => (
+          <option key={hub.slug} value={hub.slug}>
+            {hub.name}
+          </option>
         ))}
-
-      {rows
-        .filter((row) => row.long)
-        .map((row, i) => (
-          <details
-            key={row.key}
-            open={i === 0}
-            data-testid={`compare-row-${row.key}`}
-            className="group border-t border-ink/15 last-of-type:border-b"
-          >
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold tracking-[-0.02em] transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
-              {row.label}
-              <ChevronDown
-                className="h-4 w-4 text-slate transition-transform duration-200 group-open:rotate-180"
-                aria-hidden="true"
-              />
-            </summary>
-            <ul className={cn(stacked, "pb-6 pt-1")}>
-              {columns.map((column) => cell(row, column))}
-            </ul>
-          </details>
-        ))}
-
-      <DemoNote locale={locale} className="mt-4" />
-
-      <ul className={cn(stacked, "mt-8 gap-y-2.5")}>
-        {columns.map(({ tour, option }) => (
-          <li key={tour.slug}>
-            <LocaleLink
-              href={`/tours/${tour.slug}?city=${option.citySlug}`}
-              className={buttonVariants({
-                className:
-                  "h-full min-h-14 w-full min-w-0 justify-between whitespace-normal py-2.5 pl-5 text-left",
-              })}
-            >
-              <span>
-                <span className="block text-[13px] font-medium">
-                  {copy.view}
-                </span>
-                <span className="block text-sm leading-tight">{tour.title}</span>
-              </span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </LocaleLink>
-          </li>
-        ))}
-      </ul>
-
-    </div>
+      </select>
+    </label>
   );
 }

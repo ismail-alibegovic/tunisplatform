@@ -50,8 +50,10 @@ test.describe("Circuits across Tunisia", () => {
           lang === "pl" ? /organizator/ : /operator/,
         );
         await expect(page.locator("[data-testid^='circuit-day-toggle-']")).toHaveCount(circuit.durationDays);
-        await expect(page.getByTestId("circuit-request")).toBeVisible();
-        await expect(page.getByTestId("panel-total")).toContainText(/€|request|zapytanie/i);
+        // Beside the price on a wide screen, in the bar at the foot on a phone.
+        const wide = page.viewportSize()!.width >= 1024;
+        await expect(page.getByTestId(wide ? "circuit-request" : "circuit-request-mobile")).toBeVisible();
+        if (wide) await expect(page.getByTestId("panel-total")).toContainText(/€|request|zapytanie/i);
       }
     });
   }
@@ -80,6 +82,7 @@ test.describe("Circuits across Tunisia", () => {
         await page.getByTestId("panel-tier-vip").click();
         await page.getByTestId("circuit-request").click();
       } else {
+        await expect(page.getByTestId("circuit-mobile-bar")).toBeVisible();
         const bar = (await page.getByTestId("circuit-mobile-bar").boundingBox())!;
         const tabs = (await page.getByTestId("mobile-tab-bar").boundingBox())!;
         expect(bar.y + bar.height).toBeLessThanOrEqual(tabs.y);
@@ -106,7 +109,8 @@ test.describe("Circuits across Tunisia", () => {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(`/en/circuits/${SEVEN}`);
     await page.getByTestId("circuit-day-toggle-3").click();
-    await page.getByTestId("circuit-request").click();
+    const wide = page.viewportSize()!.width >= 1024;
+    await page.getByTestId(wide ? "circuit-request" : "circuit-request-mobile").click();
     await fillContact(page, "circuit");
     await page.getByTestId("circuit-send").click();
     await expect(page.getByTestId("journey-receipt")).toBeVisible();

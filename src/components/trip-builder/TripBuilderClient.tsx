@@ -2507,8 +2507,7 @@ export function TripBuilderClient({
                     </div>
 
                     {/* Excursions List: its own short scroll area on phones */}
-                    <div className="relative max-h-[68svh] divide-y divide-ink/10 overflow-y-auto overscroll-contain rounded-[1.5rem] bg-paper px-3 sm:px-4 lg:max-h-[44rem]"
-                      tabIndex={-1}>
+                    <div className="relative max-h-[68svh] divide-y divide-ink/10 overflow-y-auto overscroll-contain rounded-[1.5rem] bg-paper px-3 sm:px-4 lg:max-h-[44rem]">
                       {filteredTours.length === 0 ? (
                         <p className="p-6 text-slate">
                           {copy.picker.noMatches}
@@ -2681,8 +2680,7 @@ export function TripBuilderClient({
                       ))}
                     </div>
 
-                    <div className="relative max-h-[68svh] divide-y divide-ink/10 overflow-y-auto overscroll-contain rounded-[1.5rem] bg-paper px-3 sm:px-4 lg:max-h-[44rem]"
-                      tabIndex={-1}>
+                    <div className="relative max-h-[68svh] divide-y divide-ink/10 overflow-y-auto overscroll-contain rounded-[1.5rem] bg-paper px-3 sm:px-4 lg:max-h-[44rem]">
                       {filteredAttractions.length === 0 ? (
                         <p className="p-6 text-slate">
                           {copy.picker.noMatches}

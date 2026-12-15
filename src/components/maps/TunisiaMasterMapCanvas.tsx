@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { addBaseTiles } from "@/components/maps/baseTiles";
 import { Hand, Lock } from "lucide-react";
 import {
   atHotel,
@@ -84,11 +85,7 @@ export default function TunisiaMasterMapCanvas({
     const map = L.map(container, { scrollWheelZoom: false, zoomControl: false });
     L.control.zoom({ position: "topright" }).addTo(map);
     map.fitBounds(MAINLAND);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://project-osrm.org/">OSRM</a>',
-      maxZoom: 18,
-    }).addTo(map);
+    addBaseTiles(map, '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://project-osrm.org/">OSRM</a>');
     mapRef.current = map;
     layersRef.current = L.layerGroup().addTo(map);
 

@@ -5,6 +5,7 @@ import { Check, Columns3 } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill } from "@/lib/i18n/pages";
 import { cn } from "@/lib/utils";
 
@@ -12,9 +13,12 @@ export function CompareButton({
   slug,
   title,
   icon = false,
+  kind = "tours",
   className,
 }: {
   slug: string;
+  /** Excursions and circuits are compared in separate lists. */
+  kind?: "tours" | "circuits";
   title: string;
   /** Round button for the corner of a photo. */
   icon?: boolean;
@@ -22,10 +26,13 @@ export function CompareButton({
 }) {
   const { locale } = useLocale();
   const copy = getDiscoverCopy(locale).compare;
-  const { compareTourSlugs, toggleCompareTour, isHydrated } =
-    useTravelPreferences();
+  const prefs = useTravelPreferences();
+  const circuits = kind === "circuits";
+  const slugs = circuits ? prefs.compareCircuitSlugs : prefs.compareTourSlugs;
+  const toggle = circuits ? prefs.toggleCompareCircuit : prefs.toggleCompareTour;
+  const fullText = circuits ? getJourneysCopy(locale).compare.full : copy.full;
   const [full, setFull] = useState(false);
-  const listed = isHydrated && compareTourSlugs.includes(slug);
+  const listed = prefs.isHydrated && slugs.includes(slug);
 
   return (
     <div className={cn("min-w-0", icon && "relative", className)}>
@@ -34,7 +41,11 @@ export function CompareButton({
         data-testid={`compare-toggle-${slug}`}
         aria-pressed={listed}
         aria-label={fill(listed ? copy.removeLabel : copy.addLabel, { title })}
-        onClick={() => setFull(!toggleCompareTour(slug))}
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          setFull(!toggle(slug));
+        }}
         className={cn(
           "cursor-pointer transition-colors",
           icon
@@ -81,7 +92,7 @@ export function CompareButton({
           !(full && !listed) && "sr-only",
         )}
       >
-        {full && !listed ? copy.full : ""}
+        {full && !listed ? fullText : ""}
       </p>
     </div>
   );

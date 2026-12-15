@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { addBaseTiles } from "@/components/maps/baseTiles";
 import {
   buildPin,
   escapeHtml,
@@ -35,11 +36,7 @@ export default function PlanMapCanvas({
       // One finger keeps scrolling the page. The zoom buttons still work.
       dragging: !isTouchDeviceViewport(),
     }).setView([34.8, 9.8], 6);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://project-osrm.org/">OSRM</a>',
-      maxZoom: 18,
-    }).addTo(map);
+    addBaseTiles(map, '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://project-osrm.org/">OSRM</a>');
     mapRef.current = map;
     layersRef.current = L.layerGroup().addTo(map);
     const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }));
