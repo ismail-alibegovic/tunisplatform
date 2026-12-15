@@ -2128,8 +2128,8 @@ export function CheckoutFlow({
                     </h2>
                     <p className="mt-1 text-sm text-slate">
                       {isPl
-                        ? "Dane kontaktowe służą wyłącznie do wystawienia podglądu vouchera adaymore w tej przeglądarce."
-                        : "Used strictly to issue your local adaymore preview voucher. No personal details are transmitted externally."}
+                        ? "Potrzebne do vouchera. Wersja demo: dane zostają w tej przeglądarce."
+                        : "For your voucher. Demo: your details stay in this browser."}
                     </p>
                   </div>
                   <Button
