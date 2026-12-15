@@ -118,6 +118,15 @@ Six circuits are now visible at `/circuits`, marked as a demo programme. The ope
 | "Customize this journey" | Opens the tailor-made form with the circuit, its length, VIP or Standard, date and party filled in. Guests can skip stops, change the length and see what changed | Whether the team quotes changed circuits, and how far a route may be changed |
 | Realism advice | Warns when the days are fewer than the route, when the areas chosen need more days at the chosen pace (one area a day, one more day for the drive between the coast and the Sahara), or when the dates meet trips already in the hotel day plan. The request can still be sent | Whether these rules of thumb match how the team plans |
 
+### Simpler booking and pickup times, 15 December 2026
+
+| Item | What the site does now | To confirm |
+|---|---|---|
+| Nationality at booking | Still required on the contact step, one of six required fields | Whether the operator needs it. If not, making it optional removes one required field from every booking |
+| Pickup time for afternoon excursions | The sunset camel caravan leaves at 15:15–15:30, but the pickup areas only have a morning window (for example 06:15 – 09:15). That window is no longer shown next to this excursion; the page says the time is confirmed with the booking | The real pickup window for each town, so it can be shown |
+| How to pay | Chosen once, on the payment page: in full, 30% deposit, or later | Which of the three the operator will actually offer |
+| Promo codes | DAYMORE10 and HOTEL5 work in the demo, behind "Have a promo code?" | Whether codes are offered at launch, and which |
+
 ### Map background
 
 The maps draw their stops, routes and markers in the page. Only the background comes from the free OpenStreetMap tile servers. If those are slow or unreachable, the map now says so ("The map background is not loading right now…", in English and Polish), and the stops, route and booking keep working.
