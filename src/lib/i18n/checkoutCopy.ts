@@ -15,7 +15,7 @@ const en = {
   checkout: {
     title: ["Complete your", "reservation."],
     subtitle:
-      "Review your excursion, party subtotals, guiding language and hotel pickup before simulated payment.",
+      "Check your excursion, the price and your hotel pickup. Demo: nothing is charged.",
     backToExcursion: "Back to excursion",
     demoBadge: "Demo flow · No real charges",
     guidingLanguageLabel: "Preferred guiding language",
@@ -68,7 +68,7 @@ const pl: CheckoutCopy = {
   checkout: {
     title: ["Dokończ swoją", "rezerwację."],
     subtitle:
-      "Sprawdź wycieczkę, podsumowanie cen dla dorosłych i dzieci, język przewodnika oraz odbiór z hotelu przed symulacją płatności.",
+      "Sprawdź wycieczkę, cenę i odbiór z hotelu. Wersja demo: nic nie jest pobierane.",
     backToExcursion: "Wróć do wycieczki",
     demoBadge: "Tryb podglądu · Bez opłat",
     guidingLanguageLabel: "Preferowany język przewodnika",
@@ -86,7 +86,7 @@ const pl: CheckoutCopy = {
     perPersonNote: "Warianty Standard i VIP wyceniane są za osobę.",
   },
   payment: {
-    title: ["Symulacja", "płatności."],
+    title: ["Płatność", "demo."],
     subtitle:
       "Przetestuj pełną płatność, zaliczkę 30% lub płatność na miejscu. Żadna kwota nie zostanie pobrana.",
     stepBadge: "Płatność demonstracyjna",

@@ -581,7 +581,7 @@ export function SimulatedPayment({
             <div className="space-y-0.5 min-w-0">
               <p className="tabular-nums text-[13px] font-semibold text-petrol">
                 {isPl
-                  ? "Wyłącznie symulacja podglądowa · Brak opłat"
+                  ? "Tylko demo · nic nie jest pobierane"
                   : "Demo only · nothing is charged"}
               </p>
               <p className="text-sm text-ink leading-relaxed">
@@ -843,7 +843,7 @@ export function SimulatedPayment({
                   <div className="space-y-1.5 min-w-0">
                     <h2 className="font-display text-lg text-ink">
                       {isPl
-                        ? "Symulacja odrzucenia płatności kartą"
+                        ? "Płatność demo odrzucona"
                         : "Demo payment declined"}
                     </h2>
                     <p className="text-sm text-ink/90 leading-relaxed">
@@ -890,7 +890,7 @@ export function SimulatedPayment({
                     <div className="min-w-0">
                       <h2 className="font-display text-lg sm:text-xl text-ink">
                         {isPl
-                          ? "Karta płatnicza (wizualizacja testowa)"
+                          ? "Karta (demo)"
                           : "Card (demo)"}
                       </h2>
                       <p className="text-sm text-slate">{mp.cardHint}</p>
@@ -913,7 +913,7 @@ export function SimulatedPayment({
                     <span className="tabular-nums text-[13px] sm:text-[13px] text-aqua">
                       {brandConfig.name} ·{" "}
                       {isPl
-                        ? "Karta testowa podglądu"
+                        ? "Przykładowa karta"
                         : "Sample card"}
                     </span>
                     <Badge
@@ -974,7 +974,7 @@ export function SimulatedPayment({
                 <div className="space-y-3 border-t border-ink/10 pt-5">
                   <p className="tabular-nums text-[13px] text-slate">
                     {isPl
-                      ? "Wybierz wynik symulacji do przetestowania"
+                      ? "Demo: wybierz, co ma się stać"
                       : "Demo: choose what happens"}
                   </p>
                   <div className="flex flex-col sm:flex-row flex-wrap gap-3">

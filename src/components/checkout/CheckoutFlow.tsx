@@ -2704,13 +2704,13 @@ export function CheckoutFlow({
                       className="mt-1 text-2xl leading-tight text-ink"
                     >
                       {isPl
-                        ? "Podsumowanie ceny, kod promocyjny i zgody"
+                        ? "Podsumowanie i cena"
                         : "Summary and price"}
                     </h2>
                     <p className="mt-1 text-sm text-slate">
                       {isPl
-                        ? "Sprawdź wszystkie dane, zastosuj ewentualny kod rabatowy i wybierz formę przejścia do płatności testowej."
-                        : "Verify all itinerary details, apply a promo code if eligible, and select your simulated payment option."}
+                        ? "Sprawdź dane i ceny. Formę płatności wybierzesz w następnym kroku."
+                        : "Check the details and the price. You choose how to pay on the next step."}
                     </p>
                   </div>
 

@@ -59,7 +59,7 @@ export function CheckoutStepper({
               step: 6,
               num: "06",
               label: s7.step6.replace(/^06\s*/, ""),
-              fullLabel: "Symulacja płatności",
+              fullLabel: "Płatność (demo)",
             },
             {
               step: 7,
