@@ -198,6 +198,8 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     // Quick resolution: Switch season to Winter
     await page.getByTestId("contradiction-switch-season").click();
     await expect(banner).toHaveCount(0);
+    // The link follows too, so the fixed search can be shared or reloaded.
+    await page.waitForURL(/season=winter/);
     await expect(page.getByTestId("filter-season")).toHaveValue("winter");
     await expect(page.getByTestId("filter-date")).toHaveValue(WINTER_DATE);
     await expect(page.getByTestId("filter-city")).toHaveValue("monastir");

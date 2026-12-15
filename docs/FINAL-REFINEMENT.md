@@ -4,6 +4,16 @@ Branch `feature/circuits-tailor-made`, merged into `main` for production at http
 Everything is still a demonstration: bookings, quotes and payments stay in the visitor's browser, nothing is sent and nothing is paid.
 Open commercial questions are listed in `CLIENT-CONFIRMATIONS.md`.
 
+## Release
+
+| | |
+| --- | --- |
+| Production URL | https://tunaya-tunisia-demo.vercel.app/ (public, no login) |
+| Released commit | `3458a59` on `main`, fast-forwarded from `18e75dc` without force |
+| Vercel deployment | `dpl_Ec3a7zTQfN9pvYa7fhGvp42onq2S`, existing project `tunaya-tunisia-demo`, settings and domain unchanged |
+| Rollback | Branch `rollback/pre-final-release-2026-12-15` at `18e75dc`. The previous production deployment, `dpl_GBs48Z994EfvWDKhhcF44yThtwU8`, can be promoted again in Vercel |
+| Search engines | Still blocked: `robots.txt` says `Disallow: /`, every page has `noindex, nofollow, nocache` |
+
 ## 1. What changed in this round
 
 | Area | Change | Where to see it |
@@ -54,6 +64,7 @@ Open commercial questions are listed in `CLIENT-CONFIRMATIONS.md`.
 | Browser tests, WebKit desktop | 129 of 130, 1 skipped (clipboard, see 6). In 2 of the last 4 full runs, one image check failed on the homepage, see 6 |
 | Browser tests, iPhone 15 (WebKit) | 51 of 51 |
 | Overflow sweep, nine widths × EN/PL | 576 views, 0 problems |
+| Full browser suite against production, after release | 309 of 311 passed, 1 skipped. One WebKit test moved to a new page before the previous change had reached the address bar. The test now waits for the address too, and passes 6 of 6 against production in Chromium and WebKit |
 | WebKit hydration and console sweep | 144 page loads (every excursion and circuit page, EN and PL), 0 errors |
 
 New tests are in `e2e/final-refinement.spec.ts` and `src/lib/__tests__/journeys.test.ts`. Set `PLAYWRIGHT_BASE_URL` to run the browser suite against a deployment.
