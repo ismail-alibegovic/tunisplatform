@@ -9,6 +9,8 @@ import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { cn } from "@/lib/utils";
+import type { CircuitTheme } from "@/lib/circuitView";
+import type { Season } from "@/types/domain";
 
 /** The few facts a card shows, so lists do not carry whole itineraries. */
 export interface CircuitSummary {
@@ -21,17 +23,27 @@ export interface CircuitSummary {
   standard: number | null;
   vip: number | null;
   photo: { src: string; alt: string };
+  recommendedSeasons: Season[];
+  operatingMonths: number[];
+  themes: CircuitTheme[];
+  hasStandard: boolean;
+  hasVip: boolean;
+  /** Drafted for review; the operator has not agreed to run it yet. */
+  proposed: boolean;
 }
 
 export function CircuitCard({
   circuit,
   locale,
   wide = false,
+  note,
 }: {
   circuit: CircuitSummary;
   locale: ActiveLocale;
   /** One route set across the full width, photo beside the facts. */
   wide?: boolean;
+  /** A line about the chosen season or date. */
+  note?: string;
 }) {
   const copy = getJourneysCopy(locale).circuits;
   const price = circuit.standard ?? circuit.vip;
@@ -97,6 +109,20 @@ export function CircuitCard({
           </LocaleLink>
         </h3>
         <p className="mt-2 leading-snug text-slate">{circuit.route}</p>
+        {(circuit.proposed || note) && (
+          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-semibold">
+            {circuit.proposed && (
+              <span
+                data-testid="circuit-proposed"
+                title={copy.proposedTitle}
+                className="rounded-full bg-sand/70 px-2.5 py-0.5 text-ink"
+              >
+                {copy.proposed}
+              </span>
+            )}
+            {note && <span className="text-accent">{note}</span>}
+          </p>
+        )}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-3 pt-5">
           <p className="leading-tight">
             {price === null || circuit.standard === null ? (

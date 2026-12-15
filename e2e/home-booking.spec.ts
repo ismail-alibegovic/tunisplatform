@@ -209,7 +209,12 @@ test.describe("Homepage booking card, season planner and map", () => {
         const links = await page.getByRole("link").evaluateAll((nodes) =>
           nodes.map((link) => link.getAttribute("href")).join(),
         );
-        expect(links).not.toMatch(circuitPattern);
+        // In autumn and winter the homepage recommends journeys, but only at
+        // their own address, never as an excursion.
+        expect(links).not.toMatch(new RegExp(`/tours/(${circuitPattern.source})`));
+        for (const found of links.match(new RegExp(`[^,]*(${circuitPattern.source})[^,]*`, "g")) ?? []) {
+          expect(found).toMatch(new RegExp(`^${root}/circuits/`));
+        }
         expect(links).not.toContain("multi-day-mainland-circuits");
         expect(links).not.toContain("duration=multi-day");
         // The way to the longer journeys is always there.

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { SeasonalOrder } from "@/components/home/SeasonalOrder";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import type { ActiveLocale } from "@/config/locales";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
@@ -39,10 +40,11 @@ export function JourneySplit({
       <h2 className="type-display-section">
         <SplitTitle parts={copy.title} />
       </h2>
-      <div className="mt-7 grid gap-4 sm:mt-10 md:grid-cols-2 lg:gap-6">
+      <SeasonalOrder className="mt-7 grid gap-4 sm:mt-10 md:grid-cols-2 lg:gap-6">
         {sides.map(({ key, image, title, body, main, second }) => (
           <div
             key={key}
+            data-side={key}
             className="on-dark relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-petrol-deep p-5 text-ivory sm:min-h-[34rem] sm:p-8"
           >
             <Image
@@ -74,7 +76,7 @@ export function JourneySplit({
             </div>
           </div>
         ))}
-      </div>
+      </SeasonalOrder>
     </section>
   );
 }

@@ -11422,5 +11422,1021 @@
         }
       }
     }
+  },
+  "seven-day-sahara-camel-expedition": {
+    "title": "Siedmiodniowa wyprawa z karawaną przez Saharę",
+    "subtitle": "Pięć dni pieszo z karawaną wielbłądów, z Douz przez wydmy do źródła w Ksar Ghilane.",
+    "destinationRegion": "Matmata, Douz, Wielki Erg Wschodni i Ksar Ghilane",
+    "durationLabel": "7 dni / 6 nocy",
+    "summary": "Spokojny tydzień na Saharze: dzień jazdy na południe, cztery noce w obozach na wydmach z karawaną niosącą bagaż i ostatnia noc przy ciepłym źródle w Ksar Ghilane.",
+    "editorialDescription": "To wyprawa piesza, a nie objazd. Po drodze do Douz wielbłądy niosą namioty, wodę i jedzenie, a Ty idziesz z karawaną cztery do pięciu godzin dziennie, głównie w porannym chłodzie. Popołudnia należą do obozu: herbata, chleb pieczony w piasku i niebo bez żadnych świateł. Trekking kończy się w Ksar Ghilane, gdzie ciepłe źródło wpływa do gaju palmowego.",
+    "highlights": [
+      "Cztery noce w obozach na wydmach, z dala od dróg",
+      "Marsz z karawaną wielbłądów, która niesie bagaż",
+      "Chleb pieczony w piasku i noce pod gwiazdami",
+      "Na koniec ciepłe źródło w Ksar Ghilane"
+    ],
+    "included": [
+      "Transport do Douz i powrót z Ksar Ghilane",
+      "Karawana wielbłądów i poganiacze na czas trekkingu",
+      "Wyposażenie obozu na noce na wydmach",
+      "Licencjonowany przewodnik"
+    ],
+    "excluded": [
+      "Własny śpiwór, jeśli wolisz swój",
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
+    ],
+    "goodToKnow": [
+      "Idziesz 4–5 godzin dziennie po miękkim piasku. Potrzebna jest przyzwoita kondycja.",
+      "Od listopada do lutego noce na pustyni bywają bliskie zera. Zabierz ciepłe warstwy.",
+      "Posiłki w obozie zapewnia zespół trekkingowy; organizator potwierdza je w ofercie.",
+      "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Proponowany termin to październik–kwiecień. Od maja do września na wydmach jest za gorąco na marsz, więc wyprawa nie jest wtedy oferowana. Organizator potwierdza każdy wyjazd.",
+    "weatherDependency": {
+      "note": "Silny wiatr lub burza piaskowa mogą skrócić dzień marszu albo zmienić miejsce obozu."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "cx7-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~07:00",
+        "summary": "Przewodnik odbiera Cię z hotelu.",
+        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+      },
+      "cx7-mat": {
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "illustrativeTime": "~11:27",
+        "summary": "Przerwa na obiad przy domach w jaskiniach.",
+        "expandableNotes": "Obiad płatny na miejscu."
+      },
+      "cx7-douz": {
+        "title": "Noc w Douz",
+        "locationName": "Douz",
+        "illustrativeTime": "~15:00",
+        "summary": "Spotkanie z zespołem trekkingowym i pakowanie na wydmy.",
+        "expandableNotes": "Hotel lub obóz na skraju miasta, potwierdzany przez organizatora."
+      },
+      "cx7-c1": {
+        "title": "Pierwszy obóz na wydmach",
+        "locationName": "Wielki Erg Wschodni",
+        "illustrativeTime": "~15:00",
+        "summary": "Karawana rusza w głąb ergu.",
+        "expandableNotes": "Około 4 godzin marszu."
+      },
+      "cx7-c2": {
+        "title": "Drugi obóz na wydmach",
+        "locationName": "Wielki Erg Wschodni",
+        "illustrativeTime": "~15:00",
+        "summary": "Wysokie wydmy i daleki widok z grzbietów.",
+        "expandableNotes": "Około 5 godzin marszu."
+      },
+      "cx7-c3": {
+        "title": "Trzeci obóz na wydmach",
+        "locationName": "Wielki Erg Wschodni",
+        "illustrativeTime": "~15:00",
+        "summary": "Spokojniejszy dzień przy pustynnej studni.",
+        "expandableNotes": "Około 4 godzin marszu."
+      },
+      "cx7-c4": {
+        "title": "Czwarty obóz na wydmach",
+        "locationName": "Wielki Erg Wschodni",
+        "illustrativeTime": "~15:00",
+        "summary": "Ostatnia noc wśród otwartych wydm.",
+        "expandableNotes": "Około 5 godzin marszu."
+      },
+      "cx7-kg": {
+        "title": "Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "illustrativeTime": "~15:00",
+        "summary": "Koniec trekkingu przy ciepłym źródle.",
+        "expandableNotes": "Obóz z prysznicami, potwierdzany przez organizatora."
+      },
+      "cx7-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~15:07",
+        "summary": "Wieczorem z powrotem w hotelu.",
+        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy jedziemy na wielbłądach?",
+        "answer": "Przeważnie idzie się obok nich. Można poprosić o wielbłąda do jazdy; organizator to potwierdza."
+      },
+      {
+        "question": "Czy jest krótsza wersja?",
+        "answer": "Tak. Trzydniowy trekking z Douz obejmuje dwie noce na wydmach."
+      }
+    ]
+  },
+  "eight-day-deep-south-ksour-and-oases": {
+    "title": "Osiem dni na dalekim południu: ksary, wydmy i górskie oazy",
+    "subtitle": "Berberyjskie wioski i spichlerze południa, dwie noce na pustyni i kaniony przy granicy z Algierią.",
+    "destinationRegion": "Matmata, Tatawin, Ksar Ghilane, Douz i Tozeur",
+    "durationLabel": "8 dni / 7 nocy",
+    "summary": "Tydzień tylko na południu: domy w jaskiniach Matmaty, dwie noce wśród wiosek na wzgórzach i ksarów Tatawinu, źródło w Ksar Ghilane, wydmy w Douz i dwie noce w Tozeur na górskie oazy.",
+    "editorialDescription": "Większość objazdów przemyka przez południe w dwa dni. Ten zostaje dłużej. Dwie noce w Tatawinie dają cały dzień na Chenini, Douiret i Ksar Ouled Soltane, wioski wbudowane w grzbiety, ze spichlerzami ułożonymi jak plaster miodu. Stamtąd droga prowadzi do Ksar Ghilane i Douz na wydmy, a potem przez słone jezioro do Tozeur, z całym dniem na kanionowe oazy Chebika, Tamerza i Mides.",
+    "highlights": [
+      "Chenini, Douiret i Ksar Ouled Soltane w jeden spokojny dzień",
+      "Noc przy ciepłym źródle w Ksar Ghilane",
+      "Zachód słońca na wydmach pod Douz",
+      "Chebika, Tamerza i Mides z czasem na spacer",
+      "Wielki Meczet w Kairuanie w drodze powrotnej"
+    ],
+    "included": [
+      "Klimatyzowany transport z odcinkami pustynnymi",
+      "7 noclegów; hotele, hotel w jaskini i obozy na pustyni potwierdza organizator",
+      "Licencjonowany przewodnik"
+    ],
+    "excluded": [
+      "Posiłki niewymienione w ofercie organizatora",
+      "Bilety wstępu, chyba że oferta je obejmuje",
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
+    ],
+    "goodToKnow": [
+      "Kilka nocy spędza się w prostych miejscach: w hotelu w jaskini i w obozach na pustyni.",
+      "Drogi na południu są długie, ale utwardzone; najdłuższy jest dzień powrotu z Tozeur.",
+      "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
+      "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Polecany od października do kwietnia. Wyjazdy latem są możliwe na zapytanie, z wczesnymi startami, ale potwierdza je organizator.",
+    "weatherDependency": {
+      "note": "Upał, wiatr lub rzadka ulewa mogą zmienić kolejność postojów."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "so8-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~07:00",
+        "summary": "Przewodnik odbiera Cię z hotelu.",
+        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+      },
+      "so8-elj": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "illustrativeTime": "~08:09",
+        "summary": "Rzymska arena w drodze na południe.",
+        "expandableNotes": "Obiad po drodze, płatny na miejscu."
+      },
+      "so8-mat": {
+        "title": "Noc w Matmacie",
+        "locationName": "Matmata",
+        "illustrativeTime": "~15:00",
+        "summary": "Domy wykopane w zboczach.",
+        "expandableNotes": "Możliwy hotel w jaskini; nocleg potwierdza organizator."
+      },
+      "so8-touj": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "illustrativeTime": "~08:58",
+        "summary": "Berberyjska wioska przy górskiej drodze.",
+        "expandableNotes": "Krótki spacer na punkt widokowy."
+      },
+      "so8-had": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "illustrativeTime": "~11:07",
+        "summary": "Sklepione spichlerze wokół dziedzińca."
+      },
+      "so8-tat1": {
+        "title": "Pierwsza noc w Tatawinie",
+        "locationName": "Tatawin",
+        "illustrativeTime": "~15:00",
+        "summary": "Kolacja i spokojny wieczór.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "so8-chen": {
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "illustrativeTime": "~09:04",
+        "summary": "Wioska na grzbiecie i jej biały meczet.",
+        "expandableNotes": "Strome ścieżki; przydadzą się dobre buty."
+      },
+      "so8-dou": {
+        "title": "Douiret",
+        "locationName": "Douiret",
+        "illustrativeTime": "~11:14",
+        "summary": "Opuszczona wioska na wzgórzu."
+      },
+      "so8-ouled": {
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "illustrativeTime": "~14:22",
+        "summary": "Spichlerze na cztery piętra, najładniejsze w późnym świetle."
+      },
+      "so8-tat2": {
+        "title": "Druga noc w Tatawinie",
+        "locationName": "Tatawin",
+        "illustrativeTime": "~15:47",
+        "summary": "Powrót do miasta na kolację."
+      },
+      "so8-kg": {
+        "title": "Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "illustrativeTime": "~15:00",
+        "summary": "Ciepłe źródło i wydmy tuż obok.",
+        "expandableNotes": "Obóz na pustyni, potwierdzany przez organizatora."
+      },
+      "so8-douz": {
+        "title": "Douz",
+        "locationName": "Douz",
+        "illustrativeTime": "~11:32",
+        "summary": "Miasteczko targowe na skraju wydm.",
+        "expandableNotes": "Można dodać przejażdżkę na wielbłądzie o zachodzie."
+      },
+      "so8-camp": {
+        "title": "Obóz pod Douz",
+        "locationName": "Okolice Douz",
+        "illustrativeTime": "~15:00",
+        "summary": "Noc wśród wydm.",
+        "expandableNotes": "Obóz potwierdza organizator."
+      },
+      "so8-chott": {
+        "title": "Szott el-Dżerid",
+        "locationName": "Szott el-Dżerid",
+        "illustrativeTime": "~10:33",
+        "summary": "Droga prosto przez słone jezioro."
+      },
+      "so8-toz1": {
+        "title": "Pierwsza noc w Tozeur",
+        "locationName": "Tozeur",
+        "illustrativeTime": "~15:00",
+        "summary": "Ceglane uliczki starego miasta i gaj palmowy."
+      },
+      "so8-cheb": {
+        "title": "Chebika",
+        "locationName": "Chebika",
+        "illustrativeTime": "~09:29",
+        "summary": "Źródło spadające skalnym wąwozem."
+      },
+      "so8-tam": {
+        "title": "Tamerza",
+        "locationName": "Tamerza",
+        "illustrativeTime": "~10:45",
+        "summary": "Kanion i stara wioska."
+      },
+      "so8-mid": {
+        "title": "Mides",
+        "locationName": "Mides",
+        "illustrativeTime": "~11:46",
+        "summary": "Wąwóz na skraju przygranicznych wzgórz."
+      },
+      "so8-ong": {
+        "title": "Ong Jemel",
+        "locationName": "Ong Jemel",
+        "illustrativeTime": "~15:34",
+        "summary": "Skalne formy i dawny plan filmowy."
+      },
+      "so8-toz2": {
+        "title": "Druga noc w Tozeur",
+        "locationName": "Tozeur",
+        "illustrativeTime": "~17:27",
+        "summary": "Wolny wieczór w mieście."
+      },
+      "so8-kai": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Kairuan",
+        "illustrativeTime": "~15:03",
+        "summary": "Dziedziniec wielkiego meczetu.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "so8-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~16:58",
+        "summary": "Wieczorem z powrotem w hotelu.",
+        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy możemy wyruszyć z Tunisu?",
+        "answer": "Tak. Z Tunisu pierwszy i ostatni dzień są dłuższe; organizator może zaproponować nocleg po drodze."
+      },
+      {
+        "question": "Czy latem nie jest za gorąco?",
+        "answer": "Lipiec i sierpień są na południu bardzo gorące. Zwiedzanie przenosi się na rano i wieczór, a obozy zastępują hotele."
+      }
+    ]
+  },
+  "nine-day-unesco-heritage-journey": {
+    "title": "Dziewięć dni szlakiem UNESCO",
+    "subtitle": "Wszystkie siedem miejsc z listy UNESCO w kontynentalnej Tunezji, a między nimi rzymskie miasta północnego zachodu.",
+    "destinationRegion": "Kairuan, El Kef, Dougga, Tunis, Kartagina, Cap Bon, Susa i El Dżem",
+    "durationLabel": "9 dni / 8 nocy",
+    "summary": "Kairuan, Dougga, medyna Tunisu, Kartagina, Kerkouane, medyna Susy i El Dżem, połączone przez Makthar, El Kef, Bulla Regię i wybrzeże Cap Bon. Bez pustyni, z krótkimi przejazdami i kilkoma nocami w jednym miejscu.",
+    "editorialDescription": "Tunezja ma na kontynencie siedem obiektów kulturowych z listy światowego dziedzictwa UNESCO, a ta trasa dociera do wszystkich bez długich przejazdów. Zaczyna się w głębi lądu, w Kairuanie, prowadzi przez zielone wzgórza północnego zachodu do rzymskich miast Makthar, Bulla Regia i Dougga, spędza trzy noce w Tunisie na medynę, Bardo i Kartaginę, a potem wybrzeżem Cap Bon dociera do punickiego Kerkouane i wraca przez Susę i El Dżem. Dobrze sprawdza się zimą: północ jest zielona, a miasta spokojne.",
+    "highlights": [
+      "Siedem obiektów UNESCO w dziewięć dni",
+      "Dougga rano, przed grupami",
+      "Podziemne rzymskie wille w Bulla Regii",
+      "Trzy noce w Tunisie na medynę, Bardo i Kartaginę",
+      "Punickie Kerkouane na wybrzeżu Cap Bon"
+    ],
+    "included": [
+      "Klimatyzowany transport",
+      "8 noclegów w hotelach, potwierdzanych przez organizatora",
+      "Licencjonowany przewodnik"
+    ],
+    "excluded": [
+      "Posiłki niewymienione w ofercie organizatora",
+      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje",
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
+    ],
+    "goodToKnow": [
+      "Większość dni to dwie–trzy godziny w drodze.",
+      "Stanowiska archeologiczne mają mało cienia; wiosną i jesienią zabierz kapelusz.",
+      "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
+      "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Polecana od października do maja. Sprawdza się też zimą, gdy północ jest zielona. W lipcu i sierpniu w południe na stanowiskach jest gorąco, więc zwiedzanie zaczyna się wcześnie.",
+    "weatherDependency": {
+      "note": "Zimowy deszcz może skrócić czas na otwartych stanowiskach."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "un9-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~08:30",
+        "summary": "Przewodnik odbiera Cię z hotelu.",
+        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+      },
+      "un9-mosq": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Kairuan",
+        "illustrativeTime": "~09:35",
+        "summary": "Najstarszy wielki meczet w Afryce Północnej.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "un9-bas": {
+        "title": "Baseny Aghlabidów",
+        "locationName": "Kairuan",
+        "illustrativeTime": "~10:30",
+        "summary": "Zbiorniki wodne z IX wieku."
+      },
+      "un9-kai": {
+        "title": "Noc w Kairuanie",
+        "locationName": "Kairuan",
+        "illustrativeTime": "~15:00",
+        "summary": "Wieczorny spacer po medynie.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "un9-mak": {
+        "title": "Makthar",
+        "locationName": "Makthar",
+        "illustrativeTime": "~10:24",
+        "summary": "Rzymskie miasto na wysokim płaskowyżu."
+      },
+      "un9-kef": {
+        "title": "Noc w El Kef",
+        "locationName": "El Kef",
+        "illustrativeTime": "~15:00",
+        "summary": "Kasba nad starym miastem.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "un9-bul": {
+        "title": "Bulla Regia",
+        "locationName": "Bulla Regia",
+        "illustrativeTime": "~09:35",
+        "summary": "Wille budowane pod ziemią dla ochrony przed upałem."
+      },
+      "un9-teb": {
+        "title": "Noc w pobliżu Dougga",
+        "locationName": "Teboursouk",
+        "illustrativeTime": "~15:00",
+        "summary": "Spokojna noc wśród wzgórz.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "un9-doug": {
+        "title": "Dougga",
+        "locationName": "Dougga",
+        "illustrativeTime": "~08:48",
+        "summary": "Całe rzymskie miasto na zboczu, w porannym świetle.",
+        "expandableNotes": "Mało cienia."
+      },
+      "un9-test": {
+        "title": "Testour",
+        "locationName": "Testour",
+        "illustrativeTime": "~11:47",
+        "summary": "Andaluzyjskie miasteczko i zegar chodzący wstecz."
+      },
+      "un9-tun1": {
+        "title": "Pierwsza noc w Tunisie",
+        "locationName": "Tunis",
+        "illustrativeTime": "~15:00",
+        "summary": "Przyjazd do stolicy.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "un9-med": {
+        "title": "Medyna Tunisu",
+        "locationName": "Tunis",
+        "illustrativeTime": "~08:34",
+        "summary": "Suki, meczet Az-Zajtuna i dawne pałace."
+      },
+      "un9-bardo": {
+        "title": "Muzeum Bardo",
+        "locationName": "Tunis",
+        "illustrativeTime": "~10:43",
+        "summary": "Rzymskie mozaiki z całego kraju.",
+        "expandableNotes": "Dni otwarcia potwierdza organizator."
+      },
+      "un9-tun2": {
+        "title": "Druga noc w Tunisie",
+        "locationName": "Tunis",
+        "illustrativeTime": "~15:00",
+        "summary": "Wolny wieczór."
+      },
+      "un9-carth": {
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "illustrativeTime": "~08:53",
+        "summary": "Termy Antoninusa i porty punickie.",
+        "expandableNotes": "Jeden bilet obejmuje kilka stanowisk."
+      },
+      "un9-sbs": {
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "illustrativeTime": "~10:34",
+        "summary": "Niebiesko-białe uliczki nad zatoką."
+      },
+      "un9-tun3": {
+        "title": "Trzecia noc w Tunisie",
+        "locationName": "Tunis",
+        "illustrativeTime": "~15:00",
+        "summary": "Kolacja w mieście."
+      },
+      "un9-nab": {
+        "title": "Nabul",
+        "locationName": "Nabul",
+        "illustrativeTime": "~09:38",
+        "summary": "Warsztaty garncarskie w drodze na przylądek."
+      },
+      "un9-kerk": {
+        "title": "Kerkouane",
+        "locationName": "Kerkouane",
+        "illustrativeTime": "~11:35",
+        "summary": "Punickie miasto nad morzem, nigdy nieprzebudowane przez Rzymian."
+      },
+      "un9-kel": {
+        "title": "Noc w Kelibii",
+        "locationName": "Kelibia",
+        "illustrativeTime": "~15:00",
+        "summary": "Fort nad portem o zachodzie słońca.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "un9-sou": {
+        "title": "Medyna Susy",
+        "locationName": "Susa",
+        "illustrativeTime": "~15:00",
+        "summary": "Ribat, wielki meczet i noc w mieście.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "un9-elj": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "illustrativeTime": "~09:29",
+        "summary": "Wielka rzymska arena, a potem mozaiki w muzeum."
+      },
+      "un9-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~11:53",
+        "summary": "Wieczorem z powrotem w hotelu.",
+        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Dlaczego nie ma Dżerby?",
+        "answer": "Dżerba leży poza obszarem, który obsługuje Adaymore. Ta trasa obejmuje siedem obiektów na kontynencie."
+      },
+      {
+        "question": "Czy możemy dodać dzień na Saharze?",
+        "answer": "Tak, przez opcję Dostosuj tę podróż. Rozszerzenie o Saharę dodaje dwa–trzy dni."
+      }
+    ]
+  },
+  "ten-day-grand-tour-of-tunisia": {
+    "title": "Dziesięciodniowa wielka podróż po Tunezji",
+    "subtitle": "Stolica, rzymska północ, Kairuan, oazy i Sahara, z dwiema nocami tam, gdzie warto.",
+    "destinationRegion": "Tunis, Dougga, Kairuan, Tozeur, Douz, Ksar Ghilane, Tatawin i Matmata",
+    "durationLabel": "10 dni / 9 nocy",
+    "summary": "Cały kraj w spokojniejszym tempie niż siedmiodniowy objazd: dwa dni w Tunisie, Dougga, Kairuan, Sbeitla, dwie noce w Tozeur, obóz pod Douz i noc w Ksar Ghilane, ksary Tatawinu i Matmata, a ostatniego dnia El Dżem.",
+    "editorialDescription": "Na pierwszą długą wizytę to pełna pętla. Daje stolicy dwa dni zamiast popołudnia, ogranicza długie przejazdy do jednego dziennie i dodaje to, co krótsze objazdy pomijają: mozaiki Bardo, rzymską świątynię wód w Zaghouanie, noc na wydmach, noc przy źródle w Ksar Ghilane i dzień wśród spichlerzy Tatawinu.",
+    "highlights": [
+      "Dwa pełne dni w Tunisie, Kartaginie i Sidi Bou Saïd",
+      "Dougga i Sbeitla, dwa z najlepszych rzymskich miast",
+      "Dwie noce w Tozeur na górskie oazy",
+      "Obóz na wydmach pod Douz i źródło w Ksar Ghilane",
+      "Chenini i spichlerze Tatawinu"
+    ],
+    "included": [
+      "Klimatyzowany transport z odcinkami pustynnymi",
+      "9 noclegów w hotelach i obozach na pustyni, potwierdzanych przez organizatora",
+      "Licencjonowany przewodnik"
+    ],
+    "excluded": [
+      "Posiłki niewymienione w ofercie organizatora",
+      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje",
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
+    ],
+    "goodToKnow": [
+      "Spakuj się i na wybrzeże, i na pustynię; zimą noce na południu są zimne.",
+      "Dwie noce spędza się w obozach na pustyni z prostymi warunkami.",
+      "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
+      "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Polecana wiosną (marzec–maj) i jesienią (październik–listopad). Zimą sprawdza się z ciepłymi ubraniami na noce na pustyni. W lipcu i sierpniu popołudnia na pustyni przekraczają 40 °C, a obozy zastępują hotele.",
+    "weatherDependency": {
+      "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "gt10-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~07:00",
+        "summary": "Przewodnik odbiera Cię z hotelu.",
+        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+      },
+      "gt10-zag": {
+        "title": "Świątynia wód w Zaghouanie",
+        "locationName": "Zaghouan",
+        "illustrativeTime": "~09:03",
+        "summary": "Tu zaczynał się akwedukt Kartaginy."
+      },
+      "gt10-tun1": {
+        "title": "Pierwsza noc w Tunisie",
+        "locationName": "Tunis",
+        "illustrativeTime": "~15:00",
+        "summary": "Wieczór w stolicy.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt10-med": {
+        "title": "Medyna Tunisu",
+        "locationName": "Tunis",
+        "illustrativeTime": "~08:34",
+        "summary": "Suki i meczet Az-Zajtuna."
+      },
+      "gt10-bardo": {
+        "title": "Muzeum Bardo",
+        "locationName": "Tunis",
+        "illustrativeTime": "~10:28",
+        "summary": "Wielka kolekcja rzymskich mozaik.",
+        "expandableNotes": "Dni otwarcia potwierdza organizator."
+      },
+      "gt10-carth": {
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "illustrativeTime": "~12:13",
+        "summary": "Termy Antoninusa nad morzem."
+      },
+      "gt10-tun2": {
+        "title": "Sidi Bou Saïd, druga noc w Tunisie",
+        "locationName": "Sidi Bou Saïd",
+        "illustrativeTime": "~15:00",
+        "summary": "Herbata miętowa nad zatoką, potem powrót do hotelu."
+      },
+      "gt10-test": {
+        "title": "Testour",
+        "locationName": "Testour",
+        "illustrativeTime": "~09:59",
+        "summary": "Kawa na andaluzyjskim placu."
+      },
+      "gt10-doug": {
+        "title": "Dougga",
+        "locationName": "Dougga",
+        "illustrativeTime": "~11:21",
+        "summary": "Kapitol i teatr na zboczu.",
+        "expandableNotes": "Mało cienia."
+      },
+      "gt10-kai": {
+        "title": "Noc w Kairuanie",
+        "locationName": "Kairuan",
+        "illustrativeTime": "~17:28",
+        "summary": "Kolacja w starym mieście.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt10-mosq": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Kairuan",
+        "illustrativeTime": "~08:34",
+        "summary": "Dziedziniec w najcichszej porze.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "gt10-sbei": {
+        "title": "Sbeitla",
+        "locationName": "Sbeitla",
+        "illustrativeTime": "~11:19",
+        "summary": "Trzy rzymskie świątynie obok siebie."
+      },
+      "gt10-toz1": {
+        "title": "Pierwsza noc w Tozeur",
+        "locationName": "Tozeur",
+        "illustrativeTime": "~17:19",
+        "summary": "Przyjazd do miasta-oazy.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt10-cheb": {
+        "title": "Chebika",
+        "locationName": "Chebika",
+        "illustrativeTime": "~09:29",
+        "summary": "Źródlana woda w skalnym wąwozie."
+      },
+      "gt10-tam": {
+        "title": "Tamerza",
+        "locationName": "Tamerza",
+        "illustrativeTime": "~10:45",
+        "summary": "Kanion i opuszczona wioska."
+      },
+      "gt10-ong": {
+        "title": "Ong Jemel i Mos Espa",
+        "locationName": "Ong Jemel",
+        "illustrativeTime": "~14:29",
+        "summary": "Skalne formy i plan filmowy w piasku."
+      },
+      "gt10-toz2": {
+        "title": "Druga noc w Tozeur",
+        "locationName": "Tozeur",
+        "illustrativeTime": "~16:21",
+        "summary": "Wolny wieczór w gaju palmowym."
+      },
+      "gt10-chott": {
+        "title": "Szott el-Dżerid",
+        "locationName": "Szott el-Dżerid",
+        "illustrativeTime": "~09:12",
+        "summary": "Słone jezioro w porannym świetle."
+      },
+      "gt10-douz": {
+        "title": "Douz",
+        "locationName": "Douz",
+        "illustrativeTime": "~11:23",
+        "summary": "Brama do wydm.",
+        "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
+      },
+      "gt10-camp": {
+        "title": "Obóz na wydmach pod Douz",
+        "locationName": "Okolice Douz",
+        "illustrativeTime": "~15:00",
+        "summary": "Kolacja i noc pod gwiazdami.",
+        "expandableNotes": "Obóz potwierdza organizator."
+      },
+      "gt10-kg": {
+        "title": "Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "illustrativeTime": "~15:00",
+        "summary": "Popołudnie przy ciepłym źródle.",
+        "expandableNotes": "Obóz potwierdza organizator."
+      },
+      "gt10-chen": {
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "illustrativeTime": "~11:08",
+        "summary": "Wioska na grzbiecie nad doliną.",
+        "expandableNotes": "Strome ścieżki."
+      },
+      "gt10-ouled": {
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "illustrativeTime": "~14:44",
+        "summary": "Spichlerze na cztery piętra."
+      },
+      "gt10-tat": {
+        "title": "Noc w Tatawinie",
+        "locationName": "Tatawin",
+        "illustrativeTime": "~16:09",
+        "summary": "Kolacja w mieście.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt10-had": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "illustrativeTime": "~09:08",
+        "summary": "Sklepione spichlerze wokół dziedzińca."
+      },
+      "gt10-touj": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "illustrativeTime": "~11:13",
+        "summary": "Górska droga i jej wioska."
+      },
+      "gt10-mat": {
+        "title": "Noc w Matmacie",
+        "locationName": "Matmata",
+        "illustrativeTime": "~15:00",
+        "summary": "Domy w jaskiniach wśród wzgórz.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt10-elj": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "illustrativeTime": "~11:55",
+        "summary": "Rzymska arena przed drogą do domu."
+      },
+      "gt10-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~15:18",
+        "summary": "Wieczorem z powrotem w hotelu.",
+        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od objazdu siedmiodniowego?",
+        "answer": "Dodaje drugi dzień w Tunisie, Zaghouan, obóz na wydmach pod Douz i dzień wokół Tatawinu, więc żaden dzień nie jest w biegu."
+      },
+      {
+        "question": "Czy może zakończyć się na lotnisku?",
+        "answer": "Organizator może to zorganizować; zapytaj, wysyłając prośbę o ofertę."
+      }
+    ]
+  },
+  "eleven-day-coast-to-coast-road-trip": {
+    "title": "Jedenaście dni: od wybrzeża do wybrzeża",
+    "subtitle": "Od wybrzeża Cap Bon i koralowego portu Tabarki po oazy i wydmy południa.",
+    "destinationRegion": "Cap Bon, Tunis, Tabarka, El Kef, Kairuan, Tozeur, Douz i Matmata",
+    "durationLabel": "11 dni / 10 nocy",
+    "summary": "Najdłuższa trasa: Cap Bon i Kelibia, dwie noce w Tunisie, północno-zachodnie wybrzeże w Tabarce, Dougga i El Kef wśród wzgórz, Kairuan i Sbeitla, dwie noce w Tozeur, obóz na wydmach pod Douz i domy w jaskiniach Matmaty.",
+    "editorialDescription": "Podróż w dawnym stylu: od jednego wybrzeża do drugiego i każdy krajobraz pomiędzy. Zaczyna się na półwyspie Cap Bon, biegnie północnym wybrzeżem do Tabarki, gdzie wzgórza schodzą do morza, przecina pszeniczne okolice El Kef do Kairuanu, a potem schodzi na południe do oaz i wydm. Tempo pozwala na wolne popołudnie w większość dni.",
+    "highlights": [
+      "Kerkouane i Kelibia na wybrzeżu Cap Bon",
+      "Tabarka, gdzie zalesione wzgórza schodzą do morza",
+      "Bulla Regia, Dougga i kasba w El Kef",
+      "Dwie noce w Tozeur i obóz na wydmach pod Douz",
+      "Wolne popołudnia w większość dni"
+    ],
+    "included": [
+      "Klimatyzowany transport",
+      "10 noclegów w hotelach i jednym obozie na pustyni, potwierdzanych przez organizatora",
+      "Licencjonowany przewodnik"
+    ],
+    "excluded": [
+      "Posiłki niewymienione w ofercie organizatora",
+      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje",
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
+    ],
+    "goodToKnow": [
+      "Północny zachód jest zielony i chłodniejszy; poza latem zabierz lekką kurtkę.",
+      "Najdłuższy przejazd to Kairuan–Tozeur, z postojem w Sbeitli.",
+      "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
+      "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Polecana wiosną i jesienią, gdy i północne wybrzeże, i Sahara są przyjemne. Latem wybrzeże jest najpiękniejsze, ale na południu bardzo gorąco; zimą na północy bywa deszczowo.",
+    "weatherDependency": {
+      "note": "Deszcz na północy lub upał na południu mogą zmienić kolejność postojów."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "rt11-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~07:00",
+        "summary": "Przewodnik odbiera Cię z hotelu.",
+        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+      },
+      "rt11-nab": {
+        "title": "Nabul",
+        "locationName": "Nabul",
+        "illustrativeTime": "~08:51",
+        "summary": "Miasto garncarzy na początku przylądka."
+      },
+      "rt11-kerk": {
+        "title": "Kerkouane",
+        "locationName": "Kerkouane",
+        "illustrativeTime": "~10:48",
+        "summary": "Punickie miasto nad morzem."
+      },
+      "rt11-kel": {
+        "title": "Noc w Kelibii",
+        "locationName": "Kelibia",
+        "illustrativeTime": "~15:00",
+        "summary": "Rybna kolacja przy porcie.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "rt11-fort": {
+        "title": "Fort w Kelibii",
+        "locationName": "Kelibia",
+        "illustrativeTime": "~08:37",
+        "summary": "Widok na przylądek z murów."
+      },
+      "rt11-sbs": {
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "illustrativeTime": "~11:37",
+        "summary": "Niebieskie drzwi i kawiarnia nad zatoką."
+      },
+      "rt11-tun1": {
+        "title": "Pierwsza noc w Tunisie",
+        "locationName": "Tunis",
+        "illustrativeTime": "~15:00",
+        "summary": "Przyjazd do stolicy.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "rt11-med": {
+        "title": "Medyna Tunisu",
+        "locationName": "Tunis",
+        "illustrativeTime": "~08:34",
+        "summary": "Suki i dawne pałace."
+      },
+      "rt11-carth": {
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "illustrativeTime": "~10:45",
+        "summary": "Termy, porty i wzgórze Byrsa."
+      },
+      "rt11-tun2": {
+        "title": "Druga noc w Tunisie",
+        "locationName": "Tunis",
+        "illustrativeTime": "~15:00",
+        "summary": "Wolny wieczór."
+      },
+      "rt11-bul": {
+        "title": "Bulla Regia",
+        "locationName": "Bulla Regia",
+        "illustrativeTime": "~10:44",
+        "summary": "Podziemne rzymskie wille."
+      },
+      "rt11-tab": {
+        "title": "Noc w Tabarce",
+        "locationName": "Tabarka",
+        "illustrativeTime": "~15:00",
+        "summary": "Genueński fort i koralowy port.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "rt11-doug": {
+        "title": "Dougga",
+        "locationName": "Dougga",
+        "illustrativeTime": "~11:10",
+        "summary": "Rzymskie miasto na zboczu.",
+        "expandableNotes": "Mało cienia."
+      },
+      "rt11-kef": {
+        "title": "Noc w El Kef",
+        "locationName": "El Kef",
+        "illustrativeTime": "~15:26",
+        "summary": "Kasba o zmierzchu.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "rt11-mak": {
+        "title": "Makthar",
+        "locationName": "Makthar",
+        "illustrativeTime": "~09:47",
+        "summary": "Rzymski łuk na płaskowyżu."
+      },
+      "rt11-kai": {
+        "title": "Noc w Kairuanie",
+        "locationName": "Kairuan",
+        "illustrativeTime": "~15:00",
+        "summary": "Medyna i jej sprzedawcy dywanów.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "rt11-mosq": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Kairuan",
+        "illustrativeTime": "~08:34",
+        "summary": "Dziedziniec o poranku.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "rt11-sbei": {
+        "title": "Sbeitla",
+        "locationName": "Sbeitla",
+        "illustrativeTime": "~11:19",
+        "summary": "Trzy świątynie obok siebie."
+      },
+      "rt11-toz1": {
+        "title": "Pierwsza noc w Tozeur",
+        "locationName": "Tozeur",
+        "illustrativeTime": "~17:19",
+        "summary": "Przyjazd do oazy.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "rt11-cheb": {
+        "title": "Chebika",
+        "locationName": "Chebika",
+        "illustrativeTime": "~09:29",
+        "summary": "Źródło w wąwozie."
+      },
+      "rt11-tam": {
+        "title": "Tamerza",
+        "locationName": "Tamerza",
+        "illustrativeTime": "~10:45",
+        "summary": "Spacer kanionem."
+      },
+      "rt11-ong": {
+        "title": "Ong Jemel",
+        "locationName": "Ong Jemel",
+        "illustrativeTime": "~14:29",
+        "summary": "Skała w kształcie wielbłąda i plan filmowy."
+      },
+      "rt11-toz2": {
+        "title": "Druga noc w Tozeur",
+        "locationName": "Tozeur",
+        "illustrativeTime": "~16:21",
+        "summary": "Wolny wieczór."
+      },
+      "rt11-chott": {
+        "title": "Szott el-Dżerid",
+        "locationName": "Szott el-Dżerid",
+        "illustrativeTime": "~09:12",
+        "summary": "Przez słone jezioro."
+      },
+      "rt11-douz": {
+        "title": "Douz",
+        "locationName": "Douz",
+        "illustrativeTime": "~11:23",
+        "summary": "Miasteczko targowe i pierwsze wydmy.",
+        "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
+      },
+      "rt11-camp": {
+        "title": "Obóz na wydmach pod Douz",
+        "locationName": "Okolice Douz",
+        "illustrativeTime": "~15:00",
+        "summary": "Noc na wydmach.",
+        "expandableNotes": "Obóz potwierdza organizator."
+      },
+      "rt11-touj": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "illustrativeTime": "~10:58",
+        "summary": "Górska droga nad równiną."
+      },
+      "rt11-mat": {
+        "title": "Noc w Matmacie",
+        "locationName": "Matmata",
+        "illustrativeTime": "~15:00",
+        "summary": "Domy w jaskiniach i wolne popołudnie.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "rt11-elj": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "illustrativeTime": "~11:55",
+        "summary": "Arena w drodze do domu."
+      },
+      "rt11-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "illustrativeTime": "~15:18",
+        "summary": "Wieczorem z powrotem w hotelu.",
+        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy możemy prowadzić sami?",
+        "answer": "Ta trasa odbywa się z przewodnikiem i kierowcą. Wersja z samodzielną jazdą nie jest oferowana."
+      },
+      {
+        "question": "Czy możemy zostać dłużej nad morzem?",
+        "answer": "Tak. Przez opcję Dostosuj tę podróż możesz dodać dzień na plaży w Tabarce lub Kelibii."
+      }
+    ]
   }
 }

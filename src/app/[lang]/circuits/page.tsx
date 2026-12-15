@@ -46,7 +46,9 @@ export default async function CircuitsPage({ params }: { params: Params }) {
   const routes = [...tours.filter((t) => t.durationDays === 2), ...circuits].map(
     toCircuitSummary,
   );
-  const grand = routes.at(-1)!;
+  // The header features the longest route the operator has already seen,
+  // not one that is still only a proposal.
+  const grand = routes.filter((r) => !r.proposed).at(-1) ?? routes.at(-1)!;
 
   return (
     <>

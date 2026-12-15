@@ -51,6 +51,7 @@ import {
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { PUBLIC_DURATIONS } from "@/lib/publicCatalogue";
+import { setTravelDates } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, SeasonFilter, Tour } from "@/types/domain";
 
@@ -165,6 +166,10 @@ export function ExploreCatalogue({
   }, [state.date, state.season, locale, pl]);
 
   const stayEnd = validHolidayEnd(state.date, state.until);
+  // The homepage follows the season of the dates searched here.
+  useEffect(() => {
+    if (state.date) setTravelDates({ from: state.date, until: stayEnd });
+  }, [state.date, stayEnd]);
   const stayLength = getHolidayDays(state.date, state.until).length;
   const dateLabel = stayEnd
     ? `${formatDateLocalized(state.date, locale)} – ${formatDateLocalized(stayEnd, locale)}`

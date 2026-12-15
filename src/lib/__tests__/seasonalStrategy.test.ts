@@ -1,0 +1,166 @@
+import { describe, expect, it } from "vitest";
+import { getLocalizedCatalogService, getLocalizedCircuits } from "@/lib/localizeData";
+import {
+  filterCircuits,
+  getCircuitDateFit,
+  getCircuitLengths,
+  NO_CIRCUIT_FILTERS,
+  parseCircuitFilters,
+  serializeCircuitFilters,
+} from "@/lib/circuitFilters";
+import { isProposedJourney, toCircuitSummary } from "@/lib/circuitView";
+import { getStartingPriceForTour } from "@/lib/pricing";
+import { isCircuit } from "@/lib/publicCatalogue";
+import {
+  getSeasonFocus,
+  pickSeasonalTrips,
+  resolveTravelSeason,
+} from "@/lib/seasonalStrategy";
+
+const excursions = (await getLocalizedCatalogService("en")).getAllTours();
+const circuits = await getLocalizedCircuits("en");
+const twoDay = excursions.filter((t) => t.durationDays === 2);
+const routes = [...twoDay, ...circuits].map(toCircuitSummary);
+
+const PROPOSED = [
+  "seven-day-sahara-camel-expedition",
+  "eight-day-deep-south-ksour-and-oases",
+  "nine-day-unesco-heritage-journey",
+  "ten-day-grand-tour-of-tunisia",
+  "eleven-day-coast-to-coast-road-trip",
+];
+
+describe("multi-day catalogue", () => {
+  it("offers circuits of 8, 9, 10 and 11 days, and no empty length", () => {
+    const lengths = getCircuitLengths(routes);
+    expect(lengths).toEqual([2, 3, 4, 5, 7, 8, 9, 10, 11]);
+    for (const days of lengths) {
+      expect(filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, days })).not.toHaveLength(0);
+    }
+  });
+
+  it("marks the new routes as proposals, priced on request, from the six towns only", () => {
+    for (const slug of PROPOSED) {
+      const tour = circuits.find((c) => c.slug === slug)!;
+      expect(tour, slug).toBeDefined();
+      expect(isProposedJourney(tour)).toBe(true);
+      expect(tour.verificationStatus).toBe("requires-client-confirmation");
+      expect(tour.departureCitySlugs.sort()).toEqual(
+        ["hammamet", "mahdia", "monastir", "port-el-kantaoui", "sousse", "tunis"],
+      );
+      expect(getStartingPriceForTour(tour, "monastir", "en").isOnRequest).toBe(true);
+      for (const option of tour.departureOptions) {
+        expect(option.availability.instantConfirmation).toBe(false);
+        for (const variant of option.variants) {
+          expect(variant.priceRule.basis).toBe("on-request");
+        }
+      }
+    }
+    // The routes the operator has already seen stay as they were.
+    expect(circuits.filter((c) => !isProposedJourney(c))).toHaveLength(6);
+  });
+
+  it("keeps every day of a new route to a realistic drive", () => {
+    for (const slug of PROPOSED) {
+      const tour = circuits.find((c) => c.slug === slug)!;
+      const days = new Set(tour.checkpoints.map((c) => c.day));
+      expect([...days].sort((a, b) => a - b)).toEqual(
+        Array.from({ length: tour.durationDays }, (_, i) => i + 1),
+      );
+      // Each day but the last ends with a night somewhere.
+      for (let day = 1; day < tour.durationDays; day++) {
+        const last = tour.checkpoints.filter((c) => c.day === day).at(-1)!;
+        expect(last.type, `${slug} day ${day}`).toBe("overnight");
+      }
+    }
+  });
+});
+
+describe("seasonal strategy", () => {
+  it("puts excursions first in summer, journeys in autumn and winter, both in spring", () => {
+    expect(getSeasonFocus("summer")).toBe("excursions");
+    expect(getSeasonFocus("peak-summer")).toBe("excursions");
+    expect(getSeasonFocus("autumn")).toBe("journeys");
+    expect(getSeasonFocus("winter")).toBe("journeys");
+    expect(getSeasonFocus("spring")).toBe("balanced");
+  });
+
+  it("recommends hotel excursions in summer and circuits in winter", () => {
+    const summer = pickSeasonalTrips(excursions, circuits, "summer", "monastir");
+    expect(summer).toHaveLength(4);
+    expect(summer.some(isCircuit)).toBe(false);
+
+    const winter = pickSeasonalTrips(excursions, circuits, "winter", "monastir");
+    expect(winter).toHaveLength(4);
+    expect(winter.filter(isCircuit)).toHaveLength(3);
+    // One long journey, one middle-length and one short, not three of a kind.
+    expect(winter.filter(isCircuit).some((t) => t.durationDays >= 8)).toBe(true);
+    for (const tour of winter.filter(isCircuit)) {
+      expect(tour.recommendedSeasons).toContain("winter");
+    }
+
+    const spring = pickSeasonalTrips(excursions, circuits, "spring", "tunis");
+    expect(spring.filter(isCircuit)).toHaveLength(2);
+    expect(spring.filter((t) => !isCircuit(t))).toHaveLength(2);
+  });
+
+  it("follows a chosen season, then the travel dates, then today", () => {
+    expect(
+      resolveTravelSeason({ chosen: "winter", travelFrom: "2027-07-10", today: "2027-04-01" }),
+    ).toEqual({ season: "winter", source: "chosen" });
+    expect(
+      resolveTravelSeason({ chosen: null, travelFrom: "2027-07-10", today: "2027-04-01" }),
+    ).toEqual({ season: "peak-summer", source: "dates" });
+    expect(
+      resolveTravelSeason({ chosen: null, travelFrom: null, today: "2027-11-03" }),
+    ).toEqual({ season: "autumn", source: "today" });
+    expect(
+      resolveTravelSeason({ chosen: "monsoon", travelFrom: "bad", today: null }),
+    ).toEqual({ season: "spring", source: "default" });
+  });
+});
+
+describe("circuit discovery", () => {
+  it("narrows by recommended season without closing routes that still run", () => {
+    const winter = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, season: "winter" });
+    expect(winter.map((c) => c.slug)).toContain("seven-day-sahara-camel-expedition");
+    expect(winter.map((c) => c.slug)).not.toContain("eleven-day-coast-to-coast-road-trip");
+
+    const camel = routes.find((c) => c.slug === "seven-day-sahara-camel-expedition")!;
+    // The camel expedition is proposed for October to April only.
+    expect(getCircuitDateFit(camel, "2027-07-15")).toBe("closed");
+    expect(getCircuitDateFit(camel, "2027-01-15")).toBe("best");
+    const grand = routes.find((c) => c.slug === "ten-day-grand-tour-of-tunisia")!;
+    expect(getCircuitDateFit(grand, "2027-07-15")).toBe("runs");
+    expect(
+      filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, date: "2027-07-15" }).map((c) => c.slug),
+    ).not.toContain("seven-day-sahara-camel-expedition");
+  });
+
+  it("finds routes by interest, tier and price", () => {
+    const north = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, theme: "north" });
+    expect(north.map((c) => c.slug)).toEqual(
+      expect.arrayContaining(["nine-day-unesco-heritage-journey", "eleven-day-coast-to-coast-road-trip"]),
+    );
+    const trek = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, theme: "trek" });
+    expect(trek.every((c) => /camel|trek/.test(c.slug))).toBe(true);
+    const onRequest = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, price: "on-request" });
+    expect(onRequest.map((c) => c.slug)).toEqual(expect.arrayContaining(PROPOSED));
+    const priced = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, price: "priced" });
+    expect(priced.some((c) => c.proposed)).toBe(false);
+    expect(filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, format: "vip" }).length).toBeGreaterThan(0);
+  });
+
+  it("reads and writes its choices in the address", () => {
+    const parsed = parseCircuitFilters(
+      new URLSearchParams("days=9&season=peak-summer&theme=heritage&format=vip&price=on-request&date=2027-02-01&x=1"),
+    );
+    expect(parsed).toEqual({
+      days: 9, season: "summer", theme: "heritage", format: "vip", price: "on-request", date: "2027-02-01",
+    });
+    expect(serializeCircuitFilters(parsed)).toBe(
+      "days=9&season=summer&theme=heritage&format=vip&price=on-request&date=2027-02-01",
+    );
+    expect(parseCircuitFilters(new URLSearchParams("days=99&season=x&date=soon"))).toEqual(NO_CIRCUIT_FILTERS);
+  });
+});

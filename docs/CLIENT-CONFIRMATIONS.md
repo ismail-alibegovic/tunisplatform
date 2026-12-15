@@ -16,8 +16,24 @@ From [DEPART-FINAL-GAP-AUDIT.md](DEPART-FINAL-GAP-AUDIT.md). Nothing below is sh
 | Transfer prices and vehicles | Transfers are a request; no price or vehicle is promised | Prices per route, vehicle types and capacity |
 | Group departure calendar | Weekly operating days and seasons are illustrative; no seats are shown | Real departure dates and seat limits (via Travline) |
 | MICE and company groups | Only a "Group or company outing" request link | Whether this is offered; see the checklist in the audit |
-| 8 to 10-day circuits | None added; longest is 7 days | Which, if any, to run, with hotels, board and prices |
+| 8 to 10-day circuits | Five proposed journeys of 7 to 11 days added on `feature/seasonal-multiday`, on request; see below | Which, if any, to run, with hotels, board and prices |
 | Reviews and support hours | None shown | Review source; real support hours |
+
+## Seasonal emphasis and longer journeys, 15 December 2026
+
+From [SEASONAL-PRODUCT-STRATEGY.md](SEASONAL-PRODUCT-STRATEGY.md) and [MULTIDAY-CATALOGUE-EXPANSION.md](MULTIDAY-CATALOGUE-EXPANSION.md). Branch `feature/seasonal-multiday`, preview only, not in production.
+
+| Item | What the preview does | To confirm |
+| --- | --- | --- |
+| Seasonal focus | Summer puts hotel excursions first; autumn and winter put journeys first; spring mixes both. Nothing is hidden or closed by this | That this is the emphasis you want |
+| Five proposed journeys (7-day camel expedition, 8-day Deep South, 9-day UNESCO, 10-day Grand Tour, 11-day road trip) | Marked "Proposed, awaiting operator approval"; Standard and VIP on request; quote request only | Which to run; the route of each day |
+| Their operating months | Camel expedition October to April; the others all year, recommended outside summer | Real operating months and any summer camp closure |
+| Hotels, camps, vehicles, meals | Described in general terms only | Named properties or categories, board basis, vehicle type per group size |
+| Prices | On request; no competitor price used | Standard and VIP per person, child price, single supplement if any |
+| Departures | Any day, at least 14 days ahead; never instantly confirmed | Fixed departure dates or private-only; minimum group; notice period |
+| Long driving days | 8-day journey's last day is about 6 hours; 10- and 11-day journeys have days of about 5 hours | Accept, or add a night (for example in Kairouan) |
+| Camel route | Off-road; schematic map, estimated walking times | The actual itinerary, camp sites and daily walking time |
+| Ending | All journeys end back at the guest's hotel in the six hubs, never Djerba | That this is right |
 
 ## Open commercial items, December 2026
 
@@ -150,7 +166,7 @@ The maps draw their stops, routes and markers in the page. Only the background c
 
 ### Not offered yet
 
-A four-day Cap Bon circuit, and bookable group or corporate events. Groups can now send an enquiry. Both appear on competitor sites.
+A separate four-day Cap Bon circuit (Cap Bon is now part of the proposed 9- and 11-day journeys), and bookable group or corporate events. Groups can now send an enquiry. Both appear on competitor sites.
 
 ---
 

@@ -24,7 +24,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLocale } from "@/context/LocaleContext";
-import { getCircuitCover } from "@/lib/circuitView";
+import { getCircuitCover, isProposedJourney } from "@/lib/circuitView";
 import type { FaqItem } from "@/lib/data";
 import {
   formatDaysCount,
@@ -95,6 +95,7 @@ export function CircuitDetail({
   const stops = getCityItinerary(tour, option, city);
   const road = getMatchingRoad(roads[option.citySlug], stops);
   const hero = getCircuitCover(tour);
+  const proposed = isProposedJourney(tour);
   const paragraphs = (tour.editorialDescription ?? "")
     .split(/\n+/)
     .filter(Boolean);
@@ -183,6 +184,7 @@ export function CircuitDetail({
 
           <div
             data-testid="circuit-notice"
+            data-proposed={proposed || undefined}
             className="mt-6 flex gap-3 rounded-[1.25rem] bg-sand/45 px-5 py-4"
           >
             <TriangleAlert
@@ -190,8 +192,12 @@ export function CircuitDetail({
               aria-hidden="true"
             />
             <p className="leading-snug">
-              <strong className="block">{text.noticeTitle}</strong>
-              <span className="text-[15px]">{text.notice}</span>
+              <strong className="block">
+                {proposed ? text.proposedNoticeTitle : text.noticeTitle}
+              </strong>
+              <span className="text-[15px]">
+                {proposed ? text.proposedNotice : text.notice}
+              </span>
             </p>
           </div>
 

@@ -1,6 +1,43 @@
 import type { CircuitSummary } from "@/components/journeys/CircuitCard";
 import { getTourPath } from "@/lib/publicCatalogue";
-import type { Tour } from "@/types/domain";
+import type { Season, Tour } from "@/types/domain";
+
+export const CIRCUIT_THEMES = [
+  "sahara",
+  "heritage",
+  "berber",
+  "starwars",
+  "north",
+  "trek",
+] as const;
+export type CircuitTheme = (typeof CIRCUIT_THEMES)[number];
+
+const BERBER = ["chenini", "douiret", "toujane", "ksar-hadada", "ksar-ouled-soltane", "matmata", "takrouna"];
+const HERITAGE = [
+  "el-jem-amphitheatre", "dougga", "carthage-antonine-baths", "kairouan-great-mosque",
+  "tunis-medina", "bardo-museum", "sousse-medina", "kerkouane", "sbeitla", "bulla-regia", "makthar",
+];
+const NORTH = ["tabarka", "bulla-regia", "el-kef", "kerkouane", "kelibia-fort", "dougga", "testour"];
+
+/** Routes drafted for review that the operator has not yet agreed to run. */
+export function isProposedJourney(tour: Pick<Tour, "confirmationStatus">): boolean {
+  return tour.confirmationStatus === "sample-unconfirmed";
+}
+
+/** What a route is about, read from its own category and stops. */
+export function getCircuitThemes(tour: Tour): CircuitTheme[] {
+  const stops = new Set(tour.checkpoints.flatMap((c) => (c.attractionId ? [c.attractionId] : [])));
+  const has = (ids: string[], min = 1) => ids.filter((id) => stops.has(id)).length >= min;
+  const kinds = [tour.category, ...tour.secondaryCategories];
+  const themes: CircuitTheme[] = [];
+  if (kinds.includes("sahara-desert")) themes.push("sahara");
+  if (has(HERITAGE, 2)) themes.push("heritage");
+  if (has(BERBER, 2)) themes.push("berber");
+  if (stops.has("ong-jemel") || /star-wars/.test(tour.slug)) themes.push("starwars");
+  if (has(NORTH, 2)) themes.push("north");
+  if (/camel|trek/.test(tour.slug)) themes.push("trek");
+  return themes;
+}
 
 /** Brighter covers than the first record photo, from the route's own pictures. */
 const COVERS: Record<string, string> = {
@@ -43,5 +80,11 @@ export function toCircuitSummary(tour: Tour): CircuitSummary {
     standard: lowest(tour, "group"),
     vip: lowest(tour, "private"),
     photo: { src: photo.src, alt: photo.alt },
+    recommendedSeasons: tour.recommendedSeasons as Season[],
+    operatingMonths: tour.operatingMonths ?? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    themes: getCircuitThemes(tour),
+    hasStandard: tour.tourTypes.includes("group"),
+    hasVip: tour.tourTypes.includes("private"),
+    proposed: isProposedJourney(tour),
   };
 }

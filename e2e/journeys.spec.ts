@@ -23,7 +23,7 @@ test.describe("Circuits across Tunisia", () => {
       for (const circuit of circuits) {
         await expect(page.getByTestId(`circuit-card-${circuit.slug}`)).toBeVisible();
       }
-      for (const days of [2, 3, 4, 5, 7]) {
+      for (const days of [2, 3, 4, 5, 7, 8, 9, 10, 11]) {
         await page.getByTestId(`circuit-days-${days}`).click();
         const expected = excursions.filter((tour) => tour.durationDays === days);
         await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(expected.length);
@@ -31,8 +31,10 @@ test.describe("Circuits across Tunisia", () => {
           await expect(page.getByTestId(`circuit-card-${tour.slug}`)).toBeVisible();
         }
       }
-      // No six-day route exists, so none is made up: the visitor can ask for one.
-      await page.getByTestId("circuit-days-6").click();
+      // No six-day route exists, so there is no empty six-day choice; a link
+      // asking for six days still leads to a tailor-made request.
+      await expect(page.getByTestId("circuit-days-6")).toHaveCount(0);
+      await page.goto(`/${lang}/circuits?days=6`);
       const none = page.getByTestId("circuits-none");
       await expect(none).toBeVisible();
       await none.getByRole("link").click();

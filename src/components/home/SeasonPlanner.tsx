@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { DayLine } from "@/components/ui/DayLine";
@@ -18,17 +17,27 @@ import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { getChildUnitPrice, getStartingPriceForTour } from "@/lib/pricing";
-import { countSeasonLimits, pickForSeason } from "@/lib/seasonPicks";
+import { getTourPath } from "@/lib/publicCatalogue";
+import { countSeasonLimits } from "@/lib/seasonPicks";
+import { getSeasonFocus, pickSeasonalTrips } from "@/lib/seasonalStrategy";
 import { useToday } from "@/lib/useToday";
+import { useTravelSeason } from "@/lib/useTravelSeason";
 import { cn } from "@/lib/utils";
 import { SEASONS, type Season, type Tour } from "@/types/domain";
 
-/** Five times of year: the weather, what suits it, and what to leave out. */
+/**
+ * Five times of year: the weather, what suits it, and what to leave out.
+ * Summer puts excursions from the hotel first; autumn and winter put circuits
+ * first; spring mixes both. The season follows a tab someone picked, then the
+ * dates of their holiday, then today.
+ */
 export function SeasonPlanner({
   tours,
+  circuits,
   photos,
 }: {
   tours: Tour[];
+  circuits: Tour[];
   photos: Record<Season, { src: string; position?: string }>;
 }) {
   const { locale, messages } = useLocale();
@@ -36,14 +45,14 @@ export function SeasonPlanner({
   const copy = site.seasons;
   const { preferredDepartureCity: city } = useTravelPreferences();
   const today = useToday();
-  const [chosen, setChosen] = useState<Season | null>(null);
+  const { season, source, choose } = useTravelSeason();
 
   const now = today
     ? getRecommendedSeasonsForMonth(Number(today.slice(5, 7)))[0]
     : null;
-  const season = chosen ?? now ?? "spring";
   const guide = copy.guide[season];
-  const picks = pickForSeason(tours, season, city);
+  const focus = getSeasonFocus(season);
+  const picks = pickSeasonalTrips(tours, circuits, season, city);
   const limits = countSeasonLimits(tours, season, city);
   const cityName = getDepartureHubMeta(city, locale)?.name ?? city;
 
@@ -72,7 +81,7 @@ export function SeasonPlanner({
             type="button"
             data-testid={`season-tab-${value}`}
             aria-pressed={season === value}
-            onClick={() => setChosen(value)}
+            onClick={() => choose(value)}
             className={cn(
               "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-5 text-base font-bold tracking-[-0.015em] transition-colors",
               season === value
@@ -81,10 +90,16 @@ export function SeasonPlanner({
             )}
           >
             {getSeasonShortLabel(value, locale)}
-            {now === value && (
+            {source === "dates" && season === value ? (
               <span className="ml-2 text-sm font-medium opacity-80">
-                {copy.now}
+                {copy.yourDates}
               </span>
+            ) : (
+              now === value && (
+                <span className="ml-2 text-sm font-medium opacity-80">
+                  {copy.now}
+                </span>
+              )
             )}
           </button>
         ))}
@@ -115,6 +130,12 @@ export function SeasonPlanner({
             {guide.title}
           </h3>
           <p className="mt-3 max-w-xl text-[17px] leading-relaxed">{guide.body}</p>
+          <p
+            data-testid="season-focus"
+            className="mt-3 max-w-xl text-[15px] font-semibold text-ivory/90"
+          >
+            {copy.focus[focus]}
+          </p>
           {limits.heat > 0 && season.includes("summer") && (
             <p className="mt-2 max-w-xl text-[15px] font-semibold text-accent">
               {fill(copy.heat, { count: limits.heat })}
@@ -155,7 +176,7 @@ export function SeasonPlanner({
                     className="flex-1 border-b border-ink/15"
                   >
                     <LocaleLink
-                      href={`/tours/${tour.slug}`}
+                      href={getTourPath(tour)}
                       className="group grid h-full grid-cols-[6rem_1fr] items-center gap-4 py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
                     >
                       <span className="relative block aspect-square overflow-hidden rounded-[1.1rem] bg-linen sm:aspect-[5/4]">
@@ -205,13 +226,43 @@ export function SeasonPlanner({
             </ul>
           )}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <LocaleLink
-              href={`/tours?city=${city}&season=${season}`}
-              data-testid="season-all"
-              className={buttonVariants({ variant: "petrol", size: "lg", className: "max-sm:w-full" })}
-            >
-              {copy.all} <ArrowRight className="h-5 w-5" />
-            </LocaleLink>
+            {focus === "journeys" ? (
+              <>
+                <LocaleLink
+                  href={`/circuits?season=${season}#routes`}
+                  data-testid="season-all"
+                  className={buttonVariants({ variant: "petrol", size: "lg", className: "max-sm:w-full" })}
+                >
+                  {copy.allJourneys} <ArrowRight className="h-5 w-5" />
+                </LocaleLink>
+                <LocaleLink
+                  href={`/tours?city=${city}&season=${season}`}
+                  data-testid="season-other"
+                  className="inline-flex min-h-11 items-center font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
+                >
+                  {copy.allDays}
+                </LocaleLink>
+              </>
+            ) : (
+              <>
+                <LocaleLink
+                  href={`/tours?city=${city}&season=${season}`}
+                  data-testid="season-all"
+                  className={buttonVariants({ variant: "petrol", size: "lg", className: "max-sm:w-full" })}
+                >
+                  {copy.all} <ArrowRight className="h-5 w-5" />
+                </LocaleLink>
+                {focus === "balanced" && (
+                  <LocaleLink
+                    href={`/circuits?season=${season}#routes`}
+                    data-testid="season-other"
+                    className="inline-flex min-h-11 items-center font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
+                  >
+                    {copy.allJourneys}
+                  </LocaleLink>
+                )}
+              </>
+            )}
             <p className="text-[13px] text-slate">
               {site.demo.rates} · {site.demo.times}
             </p>

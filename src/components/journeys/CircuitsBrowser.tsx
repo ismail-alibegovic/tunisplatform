@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import {
   CircuitCard,
   type CircuitSummary,
@@ -8,21 +9,67 @@ import {
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
+import {
+  CIRCUIT_SEASONS,
+  filterCircuits,
+  getCircuitDateFit,
+  getCircuitLengths,
+  NO_CIRCUIT_FILTERS,
+  parseCircuitFilters,
+  serializeCircuitFilters,
+  type CircuitFilters,
+} from "@/lib/circuitFilters";
+import { CIRCUIT_THEMES } from "@/lib/circuitView";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill } from "@/lib/i18n/pages";
-import { cn } from "@/lib/utils";
+import { cn, toIsoDateString } from "@/lib/utils";
 
-const LENGTHS = [2, 3, 4, 5, 6, 7];
+const PILL =
+  "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-5 text-base font-bold tracking-[-0.015em] transition-colors";
 
-/** Every multi-day route, chosen by the number of days someone has. */
+/**
+ * Every multi-day route, chosen by the number of days someone has. The season
+ * and the finer choices narrow it further; the URL keeps them for sharing.
+ */
 export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
   const { locale } = useLocale();
   const copy = getJourneysCopy(locale).circuits;
-  const [days, setDays] = useState<number | null>(null);
-  const shown = circuits.filter((c) => days === null || c.days === days);
+  const [filters, setFilters] = useState<CircuitFilters>(NO_CIRCUIT_FILTERS);
+
+  // Links from the homepage and shared searches open with their choices.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the address bar after hydration
+    setFilters(parseCircuitFilters(new URLSearchParams(window.location.search)));
+  }, []);
+
+  const update = (patch: Partial<CircuitFilters>) => {
+    const next = { ...filters, ...patch };
+    setFilters(next);
+    const query = serializeCircuitFilters(next);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`,
+    );
+  };
+
+  const lengths = getCircuitLengths(circuits);
+  const shown = filterCircuits(circuits, filters);
   // With every length on show, the longest route opens the list.
   const [lead, ...rest] =
-    days === null ? [shown.at(-1)!, ...shown.slice(0, -1)] : shown;
+    filters.days === null && shown.length > 0
+      ? [shown.at(-1)!, ...shown.slice(0, -1)]
+      : shown;
+  const finer =
+    filters.theme !== null ||
+    filters.format !== null ||
+    filters.price !== null ||
+    filters.date !== "";
+  const anyChoice = finer || filters.season !== null || filters.days !== null;
+  const note = (circuit: CircuitSummary) => {
+    const fit = getCircuitDateFit(circuit, filters.date);
+    return fit === "best" ? copy.bestNow : fit === "runs" ? copy.runsNow : undefined;
+  };
 
   return (
     <div>
@@ -31,22 +78,20 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
         aria-label={copy.filterLabel}
         className="rail-bleed flex gap-2 overflow-x-auto"
       >
-        {[null, ...LENGTHS].map((length) => {
-          const count = circuits.filter((c) => c.days === length).length;
-          const active = length === days;
+        {[null, ...lengths].map((length) => {
+          const active = length === filters.days;
           return (
             <button
               key={length ?? "all"}
               type="button"
               data-testid={`circuit-days-${length ?? "all"}`}
               aria-pressed={active}
-              onClick={() => setDays(length)}
+              onClick={() => update({ days: length })}
               className={cn(
                 "flex h-[4.75rem] min-w-[4.75rem] shrink-0 cursor-pointer flex-col items-center justify-center rounded-[1.25rem] px-4 transition-colors",
                 active
                   ? "bg-petrol text-ivory"
                   : "bg-linen hover:bg-linen-deep",
-                count === 0 && length !== null && !active && "text-slate",
               )}
             >
               {length === null ? (
@@ -67,10 +112,129 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
           );
         })}
       </div>
+
+      <div
+        role="group"
+        aria-label={copy.seasonLabel}
+        className="rail-bleed mt-4 flex items-center gap-2 overflow-x-auto"
+      >
+        <span className="shrink-0 pr-1 text-[15px] font-semibold text-slate">
+          {copy.seasonLabel}
+        </span>
+        {[null, ...CIRCUIT_SEASONS].map((season) => (
+          <button
+            key={season ?? "any"}
+            type="button"
+            data-testid={`circuit-season-${season ?? "any"}`}
+            aria-pressed={filters.season === season}
+            onClick={() => update({ season })}
+            className={cn(
+              PILL,
+              filters.season === season
+                ? "border-petrol bg-petrol text-ivory"
+                : "border-ink/20 hover:border-petrol",
+            )}
+          >
+            {season === null ? copy.anySeason : copy.seasons[season]}
+          </button>
+        ))}
+      </div>
+
+      <details className="group mt-4" open={finer || undefined}>
+        <summary
+          data-testid="circuit-more"
+          className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-bold text-accent [&::-webkit-details-marker]:hidden"
+        >
+          {copy.more}
+          <ChevronDown
+            className="h-4 w-4 transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          />
+        </summary>
+        <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="block min-w-0 text-[13px] font-medium text-slate">
+            {copy.theme}
+            <select
+              data-testid="circuit-theme"
+              value={filters.theme ?? ""}
+              onChange={(e) =>
+                update({
+                  theme: (e.target.value || null) as CircuitFilters["theme"],
+                })
+              }
+              className="field mt-1.5"
+            >
+              <option value="">{copy.anyTheme}</option>
+              {CIRCUIT_THEMES.map((theme) => (
+                <option key={theme} value={theme}>
+                  {copy.themes[theme]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block min-w-0 text-[13px] font-medium text-slate">
+            {copy.format}
+            <select
+              data-testid="circuit-format"
+              value={filters.format ?? ""}
+              onChange={(e) =>
+                update({
+                  format: (e.target.value || null) as CircuitFilters["format"],
+                })
+              }
+              className="field mt-1.5"
+            >
+              <option value="">{copy.anyFormat}</option>
+              <option value="standard">{copy.standardOnly}</option>
+              <option value="vip">{copy.vipOnly}</option>
+            </select>
+          </label>
+          <label className="block min-w-0 text-[13px] font-medium text-slate">
+            {copy.price}
+            <select
+              data-testid="circuit-price"
+              value={filters.price ?? ""}
+              onChange={(e) =>
+                update({
+                  price: (e.target.value || null) as CircuitFilters["price"],
+                })
+              }
+              className="field mt-1.5"
+            >
+              <option value="">{copy.anyPrice}</option>
+              <option value="priced">{copy.priced}</option>
+              <option value="on-request">{copy.onRequest}</option>
+            </select>
+          </label>
+          <label className="block min-w-0 text-[13px] font-medium text-slate">
+            {copy.date}
+            <input
+              data-testid="circuit-date"
+              type="date"
+              min={toIsoDateString(new Date())}
+              value={filters.date}
+              onChange={(e) => update({ date: e.target.value })}
+              suppressHydrationWarning
+              className="field mt-1.5"
+            />
+          </label>
+        </div>
+      </details>
+
       <p role="status" className="mt-4 text-[15px] text-slate">
         {shown.length === 1
           ? copy.resultOne
           : fill(copy.results, { count: shown.length })}
+        {anyChoice && (
+          <button
+            type="button"
+            data-testid="circuit-clear"
+            onClick={() => update(NO_CIRCUIT_FILTERS)}
+            className="ml-3 min-h-11 cursor-pointer font-semibold text-ink underline underline-offset-4"
+          >
+            {copy.clear}
+          </button>
+        )}
       </p>
 
       {shown.length === 0 ? (
@@ -79,13 +243,17 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
           className="mt-5 rounded-[1.75rem] bg-aqua p-7 sm:p-10"
         >
           <p className="max-w-xl text-xl font-semibold leading-snug">
-            {fill(copy.none, { days: days ?? "" })}
+            {filters.days !== null && !finer && filters.season === null
+              ? fill(copy.none, { days: filters.days })
+              : copy.noneMatch}
           </p>
           <LocaleLink
-            href={`/tailor-made?days=${days}#request`}
+            href={`/tailor-made${filters.days ? `?days=${filters.days}` : ""}#request`}
             className={buttonVariants({ size: "lg", className: "mt-6" })}
           >
-            {fill(copy.noneCta, { days: days ?? "" })}
+            {filters.days !== null && !finer && filters.season === null
+              ? fill(copy.noneCta, { days: filters.days })
+              : copy.noneMatchCta}
           </LocaleLink>
         </div>
       ) : (
@@ -94,7 +262,7 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
           className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6"
         >
           <li className="min-w-0 md:col-span-2">
-            <CircuitCard circuit={lead} locale={locale} wide />
+            <CircuitCard circuit={lead} locale={locale} wide note={note(lead)} />
           </li>
           {rest.map((circuit, i) => (
             <li
@@ -109,6 +277,7 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
                 circuit={circuit}
                 locale={locale}
                 wide={i === rest.length - 1 && i % 2 === 0}
+                note={note(circuit)}
               />
             </li>
           ))}

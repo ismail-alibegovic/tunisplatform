@@ -27,6 +27,7 @@ import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
 import {
   getLocalizedCatalogService,
+  getLocalizedCircuits,
   getLocalizedDestinations,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
@@ -102,7 +103,7 @@ export default async function HomePage({
   const copy = getSiteCopy(locale);
   const messages = getMessages(locale);
 
-  const [catalog, manifest, mediaText, guides, towns, places] =
+  const [catalog, manifest, mediaText, guides, towns, places, circuits] =
     await Promise.all([
       getLocalizedCatalogService(locale),
       getMediaManifest(),
@@ -110,6 +111,7 @@ export default async function HomePage({
       getGuides(),
       getLocalizedDestinations(locale),
       getAttractions(),
+      getLocalizedCircuits(locale),
     ]);
   const tours = catalog.getAllTours();
   const photo = (id: string) => {
@@ -210,7 +212,11 @@ export default async function HomePage({
 
       <JourneySplit locale={locale} photo={photo} />
 
-      <SeasonPlanner tours={index} photos={seasonPhotos} />
+      <SeasonPlanner
+        tours={index}
+        circuits={toTourIndex(circuits)}
+        photos={seasonPhotos}
+      />
 
       <ShortDayChart tours={dayTours} zones={stayZones} />
 

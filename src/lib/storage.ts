@@ -36,6 +36,8 @@ const STORAGE_KEYS = {
   stay: "adaymore_stay_v1",
   tripDraft: "adaymore_trip_draft_v1",
   savedPlans: "adaymore_saved_plans_v1",
+  travelSeason: "adaymore_travel_season_v1",
+  travelDates: "adaymore_travel_dates_v1",
 } as const;
 
 const LEGACY_STORAGE_KEYS = {
@@ -658,4 +660,56 @@ export function saveTransferRequest(
   ];
   writeJson(STORAGE_KEYS.transferRequests, next);
   return next;
+}
+
+/** Fired in this tab when the season choice or the travel dates change. */
+export const TRAVEL_SEASON_EVENT = "adaymore:travel-season";
+
+function announceTravelSeason(): void {
+  if (isBrowser()) window.dispatchEvent(new Event(TRAVEL_SEASON_EVENT));
+}
+
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** The season someone picked on the homepage, if they picked one. */
+export function getTravelSeasonChoice(): string | null {
+  const value = readJson<unknown>(STORAGE_KEYS.travelSeason, null);
+  return typeof value === "string" ? value : null;
+}
+
+export function setTravelSeasonChoice(season: string | null): void {
+  if (!isBrowser()) return;
+  if (season === null) window.localStorage.removeItem(STORAGE_KEYS.travelSeason);
+  else writeJson(STORAGE_KEYS.travelSeason, season);
+  announceTravelSeason();
+}
+
+export interface TravelDates {
+  from: string;
+  /** Empty for a single day. */
+  until: string;
+}
+
+/** The dates last searched for, so the homepage can follow the holiday. */
+export function getTravelDates(): TravelDates | null {
+  const value = readJson<Partial<TravelDates> | null>(STORAGE_KEYS.travelDates, null);
+  if (!value || typeof value.from !== "string" || !ISO_DAY.test(value.from)) {
+    return null;
+  }
+  return {
+    from: value.from,
+    until: typeof value.until === "string" && ISO_DAY.test(value.until) ? value.until : "",
+  };
+}
+
+/**
+ * New dates take over from an earlier season choice: the holiday is a better
+ * guide than a tab picked before the dates were known.
+ */
+export function setTravelDates(dates: TravelDates): void {
+  const current = getTravelDates();
+  if (current?.from === dates.from && current.until === dates.until) return;
+  writeJson(STORAGE_KEYS.travelDates, dates);
+  if (isBrowser()) window.localStorage.removeItem(STORAGE_KEYS.travelSeason);
+  announceTravelSeason();
 }
