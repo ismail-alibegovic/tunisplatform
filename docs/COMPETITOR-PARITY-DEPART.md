@@ -1,4 +1,6 @@
 # Competitor Parity & Gap Specification — Départ Travel Services (`tours.depart-travel-services.com`)
+> **Superseded on 15 December 2026** by [DEPART-FINAL-GAP-AUDIT.md](DEPART-FINAL-GAP-AUDIT.md). This file describes an older 34-excursion baseline; many gaps listed here have since been built.
+
 
 **Audit Target:** `https://tours.depart-travel-services.com/` (plus linked checkout `payment.depart-travel-services.com` and parent nav pages `depart-travel-services.com/excursion-en/`, `/tours-en/`, `/activities/`)  
 **Local Baseline Compared:** `data/excursions.json` (34 excursions; *note: referred to as `data/tours.json` in legacy specs*), `data/destinations.json` (6 hubs), `data/collections.json` (13 collections), `data/attractions.json` (39 stops)  

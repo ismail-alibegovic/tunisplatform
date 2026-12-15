@@ -1,6 +1,7 @@
 import { PUBLIC_DURATIONS, type PublicDuration } from "@/lib/publicCatalogue";
 import { RETURN_BY_VALUES, type ReturnBy } from "@/lib/dayline";
 import { CATALOGUE_PICKS, type CataloguePick } from "@/lib/themes";
+import { addDaysToIsoDate } from "@/lib/utils";
 import { DEFAULT_COUNTRY_SLUG, getActiveCountries } from "@/config/countries";
 import {
   DEPARTURE_HUB_SLUGS,
@@ -13,6 +14,33 @@ import {
 } from "@/types/domain";
 
 export type CatalogueSeasonFilter = SeasonFilter | "off-season" | "year-round";
+
+/** Longest stay the "until" date can cover, counting both ends. */
+export const MAX_HOLIDAY_DAYS = 21;
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * The days of a stay, from the chosen date to the optional last day. With no
+ * valid last day (missing, before the start, or past MAX_HOLIDAY_DAYS) the
+ * search is for the single date, as before.
+ */
+export function getHolidayDays(date: string, until: string): string[] {
+  if (!ISO_DATE.test(date)) return [];
+  if (!ISO_DATE.test(until) || until <= date) return [date];
+  const days = [date];
+  while (days.length < MAX_HOLIDAY_DAYS) {
+    const next = addDaysToIsoDate(days[days.length - 1], 1);
+    if (!next || next > until) break;
+    days.push(next);
+  }
+  return days[days.length - 1] === until ? days : [date];
+}
+
+/** The last day only when it makes a valid stay with the first one. */
+export function validHolidayEnd(date: string, until: string): string {
+  return getHolidayDays(date, until).length > 1 ? until : "";
+}
 
 export type DurationFilter = "all" | PublicDuration;
 export const DURATION_FILTERS = ["all", ...PUBLIC_DURATIONS] as const;
@@ -28,6 +56,8 @@ export interface InitialCatalogueFilters {
   country: string;
   city: DepartureHubSlug | "all";
   date: string;
+  /** Optional last day of the stay; only used together with date. */
+  until: string;
   season: CatalogueSeasonFilter;
   category: ExperienceCategorySlug | "all";
   duration: DurationFilter;
@@ -125,7 +155,10 @@ export function parseInitialCatalogueFilters(
   return {
     country,
     city,
-    date: /^\d{4}-\d{2}-\d{2}$/.test(first("date")) ? first("date") : "",
+    date: ISO_DATE.test(first("date")) ? first("date") : "",
+    until: ISO_DATE.test(first("date"))
+      ? validHolidayEnd(first("date"), first("until"))
+      : "",
     season,
     category,
     duration,
@@ -162,6 +195,8 @@ export function serializeCatalogueFilters(
   }
   if (filters.city !== "all") params.set("city", filters.city);
   if (filters.date) params.set("date", filters.date);
+  const until = validHolidayEnd(filters.date, filters.until);
+  if (until) params.set("until", until);
   if (filters.season !== "all") params.set("season", filters.season);
   if (filters.category !== "all") params.set("category", filters.category);
   if (filters.duration !== "all") params.set("duration", filters.duration);

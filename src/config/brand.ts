@@ -21,6 +21,30 @@ export interface BrandConfig {
   defaultLocale: SupportedLocale;
   defaultCurrency: SupportedCurrency;
   operatorRegion: string;
+  /**
+   * Facts only the operator can supply. Each stays null, and nothing is shown,
+   * until it is set in the environment for the deployment.
+   */
+  operatorCredentials: OperatorCredentials;
+}
+
+export interface OperatorCredentials {
+  /** Registered company name of the Tunisian operator. */
+  legalEntity: string | null;
+  /** Tourism licence or registration number, as issued. */
+  licence: string | null;
+  /** Insurer and policy for professional liability. */
+  insurance: string | null;
+}
+
+export function resolveOperatorCredentials(
+  env: Record<string, string | undefined> = process.env,
+): OperatorCredentials {
+  return {
+    legalEntity: readOptionalEnv(env.NEXT_PUBLIC_OPERATOR_LEGAL_ENTITY),
+    licence: readOptionalEnv(env.NEXT_PUBLIC_OPERATOR_LICENCE),
+    insurance: readOptionalEnv(env.NEXT_PUBLIC_OPERATOR_INSURANCE),
+  };
 }
 
 function readOptionalEnv(value: string | undefined): string | null {
@@ -96,6 +120,7 @@ const BRAND_PRESETS: Record<
     | "supportPhone"
     | "whatsappNumber"
     | "hasConfiguredContact"
+    | "operatorCredentials"
   >
 > = {
   adaymore: {
@@ -149,6 +174,13 @@ export function resolveBrandConfig(key: BrandKey = "adaymore"): BrandConfig {
     key,
     ...preset,
     ...contacts,
+    // Read one by one: Next.js only inlines NEXT_PUBLIC_ values it can see.
+    operatorCredentials: resolveOperatorCredentials({
+      NEXT_PUBLIC_OPERATOR_LEGAL_ENTITY:
+        process.env.NEXT_PUBLIC_OPERATOR_LEGAL_ENTITY,
+      NEXT_PUBLIC_OPERATOR_LICENCE: process.env.NEXT_PUBLIC_OPERATOR_LICENCE,
+      NEXT_PUBLIC_OPERATOR_INSURANCE: process.env.NEXT_PUBLIC_OPERATOR_INSURANCE,
+    }),
   };
 }
 

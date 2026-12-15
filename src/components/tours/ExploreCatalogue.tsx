@@ -17,9 +17,11 @@ import {
   type CatalogueFilters,
 } from "@/components/tours/catalogueEngine";
 import {
+  getHolidayDays,
   getTourQuery,
   parseInitialCatalogueFilters,
   serializeCatalogueFilters,
+  validHolidayEnd,
   type InitialCatalogueFilters,
   type SortOption,
 } from "@/components/tours/catalogueFilters";
@@ -162,13 +164,21 @@ export function ExploreCatalogue({
     };
   }, [state.date, state.season, locale, pl]);
 
+  const stayEnd = validHolidayEnd(state.date, state.until);
+  const stayLength = getHolidayDays(state.date, state.until).length;
+  const dateLabel = stayEnd
+    ? `${formatDateLocalized(state.date, locale)} – ${formatDateLocalized(stayEnd, locale)}`
+    : state.date
+      ? formatDateLocalized(state.date, locale)
+      : "";
+
   const cityName =
     state.city === "all" ? null : getDepartureHubMeta(state.city, locale)?.name;
 
   const chips = (
     [
       cityName && [`${copy.from}: ${cityName}`, { city: "all" }],
-      state.date && [formatDateLocalized(state.date, locale), { date: "" }],
+      state.date && [dateLabel, { date: "", until: "" }],
       state.duration !== "all" && [
         durationLabel(state.duration, messages),
         { duration: "all" },
@@ -308,7 +318,12 @@ export function ExploreCatalogue({
         aria-label={messages.catalogue.filtersTitle}
         className="hidden lg:block"
       >
-        <div className="search-bar grid grid-cols-5">
+        <div
+          className={cn(
+            "search-bar grid",
+            state.date ? "grid-cols-6" : "grid-cols-5",
+          )}
+        >
           <MainFields tours={tours} filters={state} onChange={update} />
         </div>
         <div
@@ -434,7 +449,13 @@ export function ExploreCatalogue({
               {pl ? "· wyjazd:" : "from"} {cityName}
             </span>
           )}
-          {state.date && <> · {formatDateLocalized(state.date, locale)}</>}
+          {state.date && (
+            // A whole stay is long on a phone; the chip below still shows it.
+            <span className={stayEnd ? "max-sm:hidden" : undefined}>
+              {" "}
+              · {dateLabel}
+            </span>
+          )}
         </p>
         <label htmlFor="sort-select" className="sr-only">
           {messages.catalogue.sortLabel}
@@ -554,7 +575,7 @@ export function ExploreCatalogue({
           <div className="mt-6 flex flex-wrap gap-3">
             <Button onClick={clearAll}>{messages.catalogue.clearFilters}</Button>
             {state.date && (
-              <Button variant="outline" onClick={() => update({ date: "" })}>
+              <Button variant="outline" onClick={() => update({ date: "", until: "" })}>
                 {pl ? "Wyczyść datę" : "Clear the date"}
               </Button>
             )}
@@ -574,7 +595,7 @@ export function ExploreCatalogue({
               : "mt-5 grid gap-x-6 gap-y-9 sm:mt-8 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-12"
           }
         >
-          {availableTours.map(({ tour, dateAvailability }, i) => {
+          {availableTours.map(({ tour, dateAvailability, matchingDates }, i) => {
             const frame = frames[i];
             return (
               <TourCard
@@ -585,7 +606,11 @@ export function ExploreCatalogue({
                 className={list ? undefined : frame.item}
                 photoClassName={list ? undefined : frame.photo}
                 priority={i < 2}
-                query={tourQuery}
+                query={
+                  matchingDates
+                    ? getTourQuery({ ...state, date: matchingDates[0] })
+                    : tourQuery
+                }
                 pinCity={state.returnBy !== "any"}
                 suitability={getFilterSuitability(tour, state) ?? undefined}
                 childrenInParty={Number(state.children) > 0}
@@ -599,7 +624,14 @@ export function ExploreCatalogue({
                   state.date && dateAvailability
                     ? {
                         status: dateAvailability.status,
-                        message: `${dateAvailability.statusLabel} · ${formatDateLocalized(state.date, locale)}`,
+                        message: matchingDates
+                          ? `${copy.stayRuns
+                              .replace("{n}", String(matchingDates.length))
+                              .replace("{total}", String(stayLength))} · ${copy.stayFirst.replace(
+                              "{date}",
+                              formatDateLocalized(matchingDates[0], locale),
+                            )}`
+                          : `${dateAvailability.statusLabel} · ${formatDateLocalized(state.date, locale)}`,
                       }
                     : undefined
                 }
@@ -624,9 +656,11 @@ export function ExploreCatalogue({
             className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 text-left"
           >
             <h2 className="text-2xl">
-              {pl
-                ? `Nie odbywają się ${formatDateLocalized(state.date, locale)} (${unavailableOnDate.length})`
-                : `Not running on ${formatDateLocalized(state.date, locale)} (${unavailableOnDate.length})`}
+              {stayEnd
+                ? `${copy.notDuringStay} (${unavailableOnDate.length})`
+                : pl
+                  ? `Nie odbywają się ${formatDateLocalized(state.date, locale)} (${unavailableOnDate.length})`
+                  : `Not running on ${formatDateLocalized(state.date, locale)} (${unavailableOnDate.length})`}
             </h2>
             <ChevronDown
               className={cn(
@@ -654,7 +688,8 @@ export function ExploreCatalogue({
                         <span className="font-semibold text-accent">
                           {dateAvailability.statusLabel}
                         </span>
-                        {dateAvailability.reason &&
+                        {!stayEnd &&
+                          dateAvailability.reason &&
                           `. ${dateAvailability.reason}`}
                       </p>
                     </div>
@@ -662,7 +697,9 @@ export function ExploreCatalogue({
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => update({ date: nextAvailableDate })}
+                        onClick={() =>
+                          update({ date: nextAvailableDate, until: "" })
+                        }
                         className="self-start"
                       >
                         {pl ? "Sprawdź" : "Try"}{" "}

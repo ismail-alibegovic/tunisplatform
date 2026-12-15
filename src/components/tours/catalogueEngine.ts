@@ -8,17 +8,19 @@ import {
   type AvailabilityResult,
   type SeasonSuitability,
 } from "@/lib/availability";
-import type {
-  CatalogueSeasonFilter,
-  DurationFilter,
-  InitialCatalogueFilters,
-  SortOption,
+import {
+  getHolidayDays,
+  type CatalogueSeasonFilter,
+  type DurationFilter,
+  type InitialCatalogueFilters,
+  type SortOption,
 } from "@/components/tours/catalogueFilters";
 import type { ActiveLocale } from "@/config/locales";
 import { isBackBy } from "@/lib/dayline";
 import { localizeAvailabilityResult } from "@/lib/i18n/formatting";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { matchesPick } from "@/lib/themes";
+import { addDaysToIsoDate, parseIsoDate } from "@/lib/utils";
 import { SEASONS, type DepartureHubSlug, type Tour } from "@/types/domain";
 
 /** Everything that narrows the catalogue; sort and view only arrange it. */
@@ -110,7 +112,12 @@ export function evaluateTourDateAvailability(
 }
 
 export interface CatalogueEvaluation {
-  availableTours: { tour: Tour; dateAvailability?: AvailabilityResult }[];
+  availableTours: {
+    tour: Tour;
+    dateAvailability?: AvailabilityResult;
+    /** With an "until" date: the days of the stay the trip runs on, in order. */
+    matchingDates?: string[];
+  }[];
   unavailableOnDate: {
     tour: Tour;
     dateAvailability: AvailabilityResult;
@@ -172,9 +179,15 @@ export function evaluateCatalogue(
   const activeCityFilter = filters.city !== "all" ? filters.city : undefined;
 
   let hiddenOnRequestCount = 0;
+  const holidayDays = getHolidayDays(filters.date, filters.until);
+  const isStay = holidayDays.length > 1;
+  const dayAfterStay = isStay
+    ? parseIsoDate(addDaysToIsoDate(holidayDays[holidayDays.length - 1], 1) ?? "")
+    : null;
   const availableEntries: {
     tour: Tour;
     dateAvailability?: AvailabilityResult;
+    matchingDates?: string[];
   }[] = [];
   const unavailableEntries: {
     tour: Tour;
@@ -301,7 +314,33 @@ export function evaluateCatalogue(
       }
     }
 
-    if (filters.date) {
+    if (isStay) {
+      // A hotel holiday: keep the trip if it runs on any day of the stay.
+      const checks = holidayDays.map((day) => ({
+        day,
+        check: evaluateTourDateAvailability(tour, day, filters.city, locale),
+      }));
+      const matches = checks.filter(({ check }) => check.available);
+      if (matches.length > 0) {
+        availableEntries.push({
+          tour,
+          dateAvailability: matches[0].check,
+          matchingDates: matches.map(({ day }) => day),
+        });
+      } else {
+        const nextDates = getNextAvailableDates(
+          tour,
+          activeCityFilter,
+          1,
+          dayAfterStay ?? undefined,
+        );
+        unavailableEntries.push({
+          tour,
+          dateAvailability: checks[0].check,
+          nextAvailableDate: nextDates[0] ?? null,
+        });
+      }
+    } else if (filters.date) {
       const check = evaluateTourDateAvailability(
         tour,
         filters.date,

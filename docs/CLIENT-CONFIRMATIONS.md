@@ -6,6 +6,19 @@
 
 ---
 
+## Competitor gap audit, 15 December 2026
+
+From [DEPART-FINAL-GAP-AUDIT.md](DEPART-FINAL-GAP-AUDIT.md). Nothing below is shown on the site until confirmed.
+
+| Item | What the preview does | To confirm |
+| --- | --- | --- |
+| Licence, legal entity, liability insurance | A footer line appears only when set on the deployment (`NEXT_PUBLIC_OPERATOR_LEGAL_ENTITY`, `NEXT_PUBLIC_OPERATOR_LICENCE`, `NEXT_PUBLIC_OPERATOR_INSURANCE`) | The exact values |
+| Transfer prices and vehicles | Transfers are a request; no price or vehicle is promised | Prices per route, vehicle types and capacity |
+| Group departure calendar | Weekly operating days and seasons are illustrative; no seats are shown | Real departure dates and seat limits (via Travline) |
+| MICE and company groups | Only a "Group or company outing" request link | Whether this is offered; see the checklist in the audit |
+| 8 to 10-day circuits | None added; longest is 7 days | Which, if any, to run, with hotels, board and prices |
+| Reviews and support hours | None shown | Review source; real support hours |
+
 ## Open commercial items, December 2026
 
 This section is the current one. Where it differs from the older tables below, this section applies. The site now runs under the name **adaymore** and lists **46 excursions**. Everything here is shown on the preview as illustrative until the operator confirms it.

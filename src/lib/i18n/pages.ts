@@ -19,6 +19,10 @@ const en = {
     levels: { easy: "Easy", moderate: "Some walking", active: "Active" },
     option: "Option",
     anyOption: "Standard or VIP",
+    until: "Holiday ends",
+    stayRuns: "{n} of your {total} days",
+    stayFirst: "first {date}",
+    notDuringStay: "Not running during your stay",
     planTitle: ["Can't find the right day?", "Put one together."],
     planBody:
       "Combine places and excursions into your own plan, and send it for a quote.",
@@ -235,6 +239,10 @@ const pl: PageCopy = {
     },
     option: "Opcja",
     anyOption: "Standard lub VIP",
+    until: "Koniec pobytu",
+    stayRuns: "{n} z {total} dni pobytu",
+    stayFirst: "pierwszy termin {date}",
+    notDuringStay: "Nie odbywają się w czasie pobytu",
     planTitle: ["Nie widzisz swojego dnia?", "Ułóż go po swojemu."],
     planBody:
       "Połącz miejsca i wycieczki we własny plan i wyślij go do wyceny.",

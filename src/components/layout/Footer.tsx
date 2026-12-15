@@ -188,6 +188,7 @@ export function Footer() {
             <p>
               © {new Date().getFullYear()} {brandConfig.name}. {footer.rights}
             </p>
+            <OperatorCredentialsLine pl={locale === "pl"} />
           </div>
         </div>
       </div>
@@ -201,4 +202,16 @@ export function Footer() {
       </div>
     </footer>
   );
+}
+
+/** Shown only for the facts the operator has supplied; nothing is assumed. */
+function OperatorCredentialsLine({ pl }: { pl: boolean }) {
+  const { legalEntity, licence, insurance } = brandConfig.operatorCredentials;
+  const parts = [
+    legalEntity && `${pl ? "Organizator" : "Operated by"}: ${legalEntity}`,
+    licence && `${pl ? "Licencja" : "Licence"}: ${licence}`,
+    insurance && `${pl ? "Ubezpieczenie OC" : "Liability insurance"}: ${insurance}`,
+  ].filter(Boolean);
+  if (parts.length === 0) return null;
+  return <p data-testid="operator-credentials">{parts.join(" · ")}</p>;
 }

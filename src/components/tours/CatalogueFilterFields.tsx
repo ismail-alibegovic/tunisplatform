@@ -7,7 +7,11 @@ import type {
   DifficultyFilter,
   DurationFilter,
 } from "@/components/tours/catalogueFilters";
-import { DURATION_FILTERS } from "@/components/tours/catalogueFilters";
+import {
+  DURATION_FILTERS,
+  MAX_HOLIDAY_DAYS,
+  validHolidayEnd,
+} from "@/components/tours/catalogueFilters";
 import { getAllCountries, getLocalizedCountryCopy } from "@/config/countries";
 import type { ActiveLocale } from "@/config/locales";
 import {
@@ -20,7 +24,7 @@ import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getSeasonShortLabel } from "@/lib/availability";
 import type { Messages } from "@/lib/i18n/messages.en";
 import { getPageCopy } from "@/lib/i18n/pages";
-import { toIsoDateString } from "@/lib/utils";
+import { addDaysToIsoDate, toIsoDateString } from "@/lib/utils";
 import type {
   DepartureHubSlug,
   ExperienceCategorySlug,
@@ -162,6 +166,20 @@ export function MainFields({ filters, onChange, prefix = "" }: FieldsProps) {
           className={fieldClass}
         />
       </Field>
+      {filters.date && (
+        <Field id={id("until")} label={copy.until}>
+          <input
+            id={id("until")}
+            data-testid={id("until")}
+            type="date"
+            min={addDaysToIsoDate(filters.date, 1) ?? undefined}
+            max={addDaysToIsoDate(filters.date, MAX_HOLIDAY_DAYS - 1) ?? undefined}
+            value={validHolidayEnd(filters.date, filters.until)}
+            onChange={(e) => onChange({ until: e.target.value })}
+            className={fieldClass}
+          />
+        </Field>
+      )}
       <Field id={id("duration")} label={messages.catalogue.durationLabel}>
         <select
           id={id("duration")}
