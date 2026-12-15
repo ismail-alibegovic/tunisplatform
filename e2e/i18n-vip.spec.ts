@@ -51,8 +51,6 @@ async function completeCheckoutSteps1to5(page: Page) {
   await page.getByTestId("checkout-continue-step2").click();
   await page.getByTestId("autofill-demo-guest").click();
   await page.getByTestId("checkout-continue-step3").click();
-  await expect(page.getByTestId("checkout-step-3")).toBeVisible();
-  await page.getByTestId("checkout-continue-step4").click();
   await expect(page.getByTestId("checkout-step-4")).toBeVisible();
   await page.getByTestId("checkout-continue-step5").click();
   await expect(page.getByTestId("checkout-step-5")).toBeVisible();
@@ -441,9 +439,8 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
 
     // Autofill and complete checkout in PL (7-step flow)
     await page.getByTestId("autofill-demo-guest").click();
+    await expect(page.getByTestId("checkout-companions")).toContainText("opcjonalnie");
     await page.getByTestId("checkout-continue-step3").click();
-    await expect(page.getByTestId("checkout-step-3")).toContainText("Uczestnicy");
-    await page.getByTestId("checkout-continue-step4").click();
     await expect(page.getByTestId("checkout-step-4")).toBeVisible();
     await page.getByTestId("checkout-continue-step5").click();
     await expect(page.getByTestId("checkout-step-5")).toContainText("Podsumowanie");

@@ -88,7 +88,7 @@ async function waitForPageSettled(page: Page) {
 }
 
 /**
- * adaymore 7-step checkout: Step 1 Review -> Step 2 Contact -> Step 3 Travellers
+ * adaymore checkout: Step 1 Review -> Step 2 Contact (optional companions)
  * -> Step 4 Pickup -> Step 5 Summary & Terms -> /checkout/payment (Step 6).
  */
 async function completeCheckoutSteps1to5(page: Page) {
@@ -98,10 +98,8 @@ async function completeCheckoutSteps1to5(page: Page) {
   await expect(page.getByTestId("checkout-step-2")).toBeVisible();
   await page.getByTestId("autofill-demo-guest").click();
   await expect(page.getByTestId("input-first-name")).not.toHaveValue("");
+  // Companion names are optional and sit on the contact step.
   await page.getByTestId("checkout-continue-step3").click();
-
-  await expect(page.getByTestId("checkout-step-3")).toBeVisible();
-  await page.getByTestId("checkout-continue-step4").click();
 
   await expect(page.getByTestId("checkout-step-4")).toBeVisible();
   await expect(page.getByTestId("input-pickup-hotel")).not.toHaveValue("");

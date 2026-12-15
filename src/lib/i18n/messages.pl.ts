@@ -394,7 +394,7 @@ export const plMessages: Messages = {
     },
     groupType: "Format wyjazdu",
     seasonAvailability: "Okno sezonowe",
-    weatherDependency: "Warunki pogodowe",
+    weatherDependency: "Zależność od pogody",
     weatherLevels: {
       low: "Niska wrażliwość na pogodę",
       moderate: "Umiarkowana zależność od pogody",

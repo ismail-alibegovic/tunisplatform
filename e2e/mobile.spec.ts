@@ -163,11 +163,9 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       await page.getByTestId("checkout-continue-step2").click();
       await expect(page.getByTestId("checkout-step-2")).toBeVisible();
       await page.getByTestId("autofill-demo-guest").click();
+      await page.getByTestId("checkout-companions").locator("summary").click();
+      await assertNoHorizontalOverflow(page, `${profile.name} /checkout companions`);
       await page.getByTestId("checkout-continue-step3").click();
-
-      await expect(page.getByTestId("checkout-step-3")).toBeVisible();
-      await assertNoHorizontalOverflow(page, `${profile.name} /checkout step 3`);
-      await page.getByTestId("checkout-continue-step4").click();
 
       await expect(page.getByTestId("checkout-step-4")).toBeVisible();
       await expect(page.getByTestId("input-pickup-hotel")).not.toHaveValue("");

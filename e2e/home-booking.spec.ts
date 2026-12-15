@@ -128,7 +128,8 @@ test.describe("Homepage booking card, season planner and map", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/en");
+    // The map moved off the homepage, which links to it; /map has the same map.
+    await page.goto("/en/map");
     await page.getByTestId("tunisia-discovery-map").scrollIntoViewIfNeeded();
     await expect(page.getByTestId("map-marker-monastir")).toBeVisible({ timeout: 12_000 });
     await page.getByTestId("map-duration").selectOption("two-day");

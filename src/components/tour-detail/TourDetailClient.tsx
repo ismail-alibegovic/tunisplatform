@@ -33,6 +33,7 @@ import { MonthStrip, SEASON_MONTHS } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
+import { pickupWindowText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { formatPrice } from "@/lib/currency";
 import type { FaqItem } from "@/lib/data";
@@ -866,9 +867,13 @@ export function TourDetailClient({
           </div>
           <div className="mt-5 max-w-[36rem] space-y-3 text-slate">
             {tour.seasonalNote && <p>{tour.seasonalNote}</p>}
-            <p className="text-[15px]">
-              {getIllustrativeSeasonalNotice(locale)}
-            </p>
+            {/* The general notice only when the excursion's own note does not
+                already say the season still has to be confirmed. */}
+            {!/confirm|potwierdz/i.test(tour.seasonalNote ?? "") && (
+              <p className="text-[15px]">
+                {getIllustrativeSeasonalNotice(locale)}
+              </p>
+            )}
           </div>
         </section>
 
@@ -888,7 +893,11 @@ export function TourDetailClient({
                 >
                   <span className="font-semibold">{loc.name}</span>
                   <span className="font-semibold tabular-nums">
-                    {loc.pickupWindow}
+                    {pickupWindowText(
+                      loc.pickupWindow,
+                      activeOption.schedule.departureTime,
+                      locale,
+                    )}
                   </span>
                   <span className="text-[15px] text-slate sm:col-span-2">
                     {loc.notes ?? loc.zone}

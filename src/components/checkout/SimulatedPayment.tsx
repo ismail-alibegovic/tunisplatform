@@ -582,7 +582,7 @@ export function SimulatedPayment({
               <p className="tabular-nums text-[13px] font-semibold text-petrol">
                 {isPl
                   ? "Wyłącznie symulacja podglądowa · Brak opłat"
-                  : "Demo Simulation Only · No Real Charges"}
+                  : "Demo only · nothing is charged"}
               </p>
               <p className="text-sm text-ink leading-relaxed">
                 {mp.demoNotice}
@@ -684,7 +684,7 @@ export function SimulatedPayment({
               >
                 {isPl
                   ? "Użyj danych przykładowych"
-                  : "Use Demo Guest & Continue"}
+                  : "Use a sample guest and continue"}
               </Button>
             </div>
           </div>
@@ -844,7 +844,7 @@ export function SimulatedPayment({
                     <h2 className="font-display text-lg text-ink">
                       {isPl
                         ? "Symulacja odrzucenia płatności kartą"
-                        : "Simulated Card Payment Declined"}
+                        : "Demo payment declined"}
                     </h2>
                     <p className="text-sm text-ink/90 leading-relaxed">
                       {mp.failedNotice}
@@ -891,7 +891,7 @@ export function SimulatedPayment({
                       <h2 className="font-display text-lg sm:text-xl text-ink">
                         {isPl
                           ? "Karta płatnicza (wizualizacja testowa)"
-                          : "Credit / Debit Card (Demo Visual)"}
+                          : "Card (demo)"}
                       </h2>
                       <p className="text-sm text-slate">{mp.cardHint}</p>
                     </div>
@@ -900,7 +900,7 @@ export function SimulatedPayment({
                     <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                     {isPl
                       ? "Podgląd tylko do odczytu"
-                      : "Read-Only Test Display"}
+                      : "Sample details, not editable"}
                   </span>
                 </div>
 
@@ -914,7 +914,7 @@ export function SimulatedPayment({
                       {brandConfig.name} ·{" "}
                       {isPl
                         ? "Karta testowa podglądu"
-                        : "Sandbox Test Instrument"}
+                        : "Sample card"}
                     </span>
                     <Badge
                       tone="aqua"
@@ -975,7 +975,7 @@ export function SimulatedPayment({
                   <p className="tabular-nums text-[13px] text-slate">
                     {isPl
                       ? "Wybierz wynik symulacji do przetestowania"
-                      : "Choose a Demo Outcome to Test"}
+                      : "Demo: choose what happens"}
                   </p>
                   <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                     <Button
@@ -1020,7 +1020,7 @@ export function SimulatedPayment({
                   <h2 className="mt-1 text-2xl leading-tight text-ink">
                     {isPl
                       ? "Rezerwacja z płatnością później (podgląd)"
-                      : "Demo Pay-Later Reservation"}
+                      : "Reserve now, pay later"}
                   </h2>
                   <p className="mt-1 text-sm text-slate leading-relaxed">
                     {isPl
@@ -1052,7 +1052,7 @@ export function SimulatedPayment({
                     ? mp.processing
                     : isPl
                       ? "Zapisz rezerwację z płatnością później"
-                      : "Save Demo Pay-Later Reservation"}
+                      : "Reserve (demo)"}
                 </Button>
               </div>
             )}
@@ -1110,7 +1110,7 @@ export function SimulatedPayment({
                   : "Processing..."
                 : isPl
                   ? "Potwierdź (podgląd)"
-                  : "Pay (Demo)"}
+                  : "Pay (demo)"}
             </Button>
           ) : (
             <Button
@@ -1128,7 +1128,7 @@ export function SimulatedPayment({
                   : "Saving..."
                 : isPl
                   ? "Zapisz rezerwację"
-                  : "Save Demo Booking"}
+                  : "Save booking (demo)"}
             </Button>
           )}
         </div>

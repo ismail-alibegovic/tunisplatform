@@ -14,9 +14,7 @@ import {
 import { JourneySplit } from "@/components/home/JourneySplit";
 import { SeasonPlanner } from "@/components/home/SeasonPlanner";
 import { ShortDayChart } from "@/components/home/ShortDayChart";
-import { TunisiaMasterMap } from "@/components/maps/TunisiaMasterMap";
 import { buttonVariants } from "@/components/ui/Button";
-import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale } from "@/config/locales";
@@ -29,14 +27,13 @@ import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
 import {
   getLocalizedCatalogService,
-  getLocalizedCollections,
   getLocalizedDestinations,
   getLocalizedMediaMap,
 } from "@/lib/localizeData";
 import { toTourIndex } from "@/lib/tourIndex";
 import { toTourView, type TourView } from "@/lib/tourView";
 import { cn } from "@/lib/utils";
-import type { ExperienceCategorySlug, Season, Tour } from "@/types/domain";
+import type { Season, Tour } from "@/types/domain";
 
 const HERO_PHOTOS: Record<HeroDuration, { id: string; position?: string }> = {
   all: { id: "monastir-ribat-walls", position: "50% 64%" },
@@ -65,45 +62,6 @@ const PICKS = [
   "zriba-el-oulia-zaghouan",
   "mediterranean-catamaran-sailing",
   "tunis-medina-carthage-sidi-bou-said",
-];
-
-const CATEGORY_PHOTOS: {
-  slug: ExperienceCategorySlug;
-  key: "culture" | "sea" | "sahara" | "adventure" | "family";
-  photoId: string;
-}[] = [
-  {
-    slug: "cultural-historical",
-    key: "culture",
-    photoId: "kairouan-sidi-sahbi-courtyard",
-  },
-  {
-    slug: "mediterranean-coastal",
-    key: "sea",
-    photoId: "activity-fishing-boat",
-  },
-  { slug: "sahara-desert", key: "sahara", photoId: "activity-desert-camp-stars" },
-  {
-    slug: "adventure-outdoor",
-    key: "adventure",
-    photoId: "activity-horseback-riding",
-  },
-  { slug: "family", key: "family", photoId: "friguia-park-giraffes" },
-];
-
-const COLLECTION_TILES: { slug: string; className: string }[] = [
-  { slug: "perfect-for-your-hotel-holiday", className: "lg:col-span-5 lg:row-span-2" },
-  { slug: "best-of-monastir", className: "lg:col-span-4" },
-  { slug: "family-adventures", className: "lg:col-span-3" },
-  { slug: "the-vip-collection", className: "lg:col-span-3" },
-  { slug: "culinary-artisan-tunisia", className: "lg:col-span-4" },
-];
-
-const PLAN_DAYS: (string | null)[] = [
-  "el-jem-monastir-day",
-  null,
-  "mediterranean-catamaran-sailing",
-  "kairouan-half-day-discovery",
 ];
 
 const VIP_EXAMPLE = "el-jem-kairouan-monastir-heritage";
@@ -144,10 +102,9 @@ export default async function HomePage({
   const copy = getSiteCopy(locale);
   const messages = getMessages(locale);
 
-  const [catalog, collections, manifest, mediaText, guides, towns, places] =
+  const [catalog, manifest, mediaText, guides, towns, places] =
     await Promise.all([
       getLocalizedCatalogService(locale),
-      getLocalizedCollections(locale),
       getMediaManifest(),
       getLocalizedMediaMap(locale),
       getGuides(),
@@ -257,47 +214,7 @@ export default async function HomePage({
 
       <ShortDayChart tours={dayTours} zones={stayZones} />
 
-      <TunisiaMasterMap tours={index} />
-
       <Handpicked tours={PICKS.map(view)} />
-
-      {/* Categories: one long sentence you can click */}
-      <section className="page-shell pb-20 sm:pb-32">
-        <h2 className="text-[clamp(1.25rem,2vw,1.6rem)] leading-tight text-slate">
-          <SplitTitle parts={copy.categories.title} />
-        </h2>
-        <ul className="mt-6 flex flex-col">
-          {CATEGORY_PHOTOS.map((cat, i) => {
-            const count = tours.filter(
-              (t) =>
-                t.category === cat.slug ||
-                t.secondaryCategories.includes(cat.slug),
-            ).length;
-            return (
-              <li
-                key={cat.slug}
-                className={cn(i % 2 === 1 && "sm:pl-[12%]", i === 2 && "sm:pl-[4%]")}
-              >
-                <LocaleLink
-                  href={`/experiences/${cat.slug}`}
-                  className="group inline-flex items-center gap-[0.25em] whitespace-nowrap text-[clamp(1.75rem,7.9vw,7.6rem)] font-extrabold leading-[1.08] tracking-[-0.06em] transition-colors hover:text-accent"
-                >
-                  {i % 2 === 1 && (
-                    <CategoryPhoto src={photo(cat.photoId).src} />
-                  )}
-                  <span>{copy.categories[cat.key]}</span>
-                  {i % 2 === 0 && (
-                    <CategoryPhoto src={photo(cat.photoId).src} />
-                  )}
-                  <span className="self-start pt-[0.5em] text-[clamp(0.95rem,1.4vw,1.25rem)] font-bold tracking-normal text-slate tabular-nums">
-                    {count}
-                  </span>
-                </LocaleLink>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
 
       {/* Sahara: two days on two lines */}
       <section className="on-dark relative isolate overflow-hidden bg-petrol-deep text-ivory">
@@ -422,58 +339,6 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Collections */}
-      <section className="page-shell py-16 sm:py-28">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="type-display-section max-w-4xl">
-            <SplitTitle parts={copy.collections.title} />
-          </h2>
-          <LocaleLink
-            href="/collections"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 text-[17px] font-bold text-accent"
-          >
-            {copy.collections.cta} <ArrowRight className="h-5 w-5" />
-          </LocaleLink>
-        </div>
-        <ul className="rail-bleed rail-grid-sm mt-6 flex snap-x gap-3 overflow-x-auto sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:auto-rows-[19rem] lg:grid-cols-12">
-          {COLLECTION_TILES.map((tile) => {
-            const collection = collections.find((c) => c.slug === tile.slug);
-            if (!collection) return null;
-            const image = photo(
-              tile.slug === "best-of-monastir"
-                ? "monastir-from-ribat-tower"
-                : collection.heroImageId,
-            );
-            return (
-              <li
-                key={tile.slug}
-                className={cn("relative min-h-72 max-sm:w-[74vw] max-sm:shrink-0 max-sm:snap-start lg:min-h-0", tile.className)}
-              >
-                <LocaleLink
-                  href={`/collections/${tile.slug}`}
-                  className="group absolute inset-0 overflow-hidden rounded-[1.5rem] bg-petrol text-ivory"
-                >
-                  <Image
-                    src={image.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 639px) 74vw, (max-width: 1023px) 50vw, 40vw"
-                    className="object-cover transition-transform duration-[900ms] group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-petrol-deep/85 via-petrol-deep/15 to-transparent" />
-                  <span className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
-                    <span className="text-[clamp(1.4rem,2.1vw,2rem)] font-extrabold leading-[1.02] tracking-[-0.045em]">
-                      {collection.title}
-                    </span>
-                    <ArrowUpRight className="h-6 w-6 shrink-0" />
-                  </span>
-                </LocaleLink>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
       {/* The guide to Tunisia: the headline stands in the open sky again */}
       <section className="px-2 pb-2 sm:px-4 sm:pb-4">
         <div className="on-dark relative isolate flex min-h-[41rem] flex-col justify-between gap-10 overflow-hidden rounded-[1.75rem] bg-petrol text-ivory sm:min-h-[44rem] sm:rounded-[2.25rem] lg:min-h-[50rem]">
@@ -559,80 +424,6 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Trip builder */}
-      <section className="bg-linen">
-        <div className="page-shell grid gap-10 py-16 sm:py-28 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
-        <div>
-          <h2 className="type-display-section">
-            <SplitTitle parts={copy.planner.title} />
-          </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-slate">
-            {copy.planner.body}
-          </p>
-          <LocaleLink
-            href="/build-your-trip"
-            className={buttonVariants({ size: "lg", className: "mt-8" })}
-          >
-            {copy.planner.cta} <ArrowRight className="h-5 w-5" />
-          </LocaleLink>
-        </div>
-        <div>
-          <p className="text-[15px] text-slate">{copy.planner.sampleTitle}</p>
-          <ol className="mt-3 border-t border-ink/15">
-            {PLAN_DAYS.map((slug, i) => {
-              const tour = slug ? view(slug) : null;
-              const dep = tour?.departures.monastir;
-              return (
-                <li
-                  key={i}
-                  className="grid grid-cols-[3.25rem_1fr] items-center gap-x-4 border-b border-ink/15 py-4 sm:grid-cols-[4.5rem_6rem_1fr] sm:gap-x-6"
-                >
-                  <p className="leading-none">
-                    <span className="block text-[13px] text-slate">
-                      {copy.planner.day}
-                    </span>
-                    <span className="text-[2.5rem] font-extrabold tracking-[-0.06em]">
-                      {i + 1}
-                    </span>
-                  </p>
-                  {tour && dep ? (
-                    <>
-                      <span className="relative hidden aspect-square overflow-hidden rounded-2xl sm:block">
-                        <Image
-                          src={tour.image.src}
-                          alt=""
-                          fill
-                          sizes="96px"
-                          className="object-cover"
-                        />
-                      </span>
-                      <div>
-                        <p className="text-lg font-bold leading-tight tracking-[-0.02em]">
-                          {tour.title}
-                        </p>
-                        <DayLine
-                          className="mt-3"
-                          departure={dep.out}
-                          back={dep.back}
-                          locale={locale}
-                          note={false}
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    <p className="font-serif text-2xl italic text-slate sm:col-span-2">
-                      {copy.planner.rest}
-                    </p>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-          <p className="mt-3 text-[13px] text-slate">{copy.demo.times}</p>
-        </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="page-shell grid gap-10 py-16 sm:py-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
         <div className="arch relative hidden aspect-[3/4] self-start lg:block">
@@ -711,20 +502,6 @@ export default async function HomePage({
         </div>
       </section>
     </>
-  );
-}
-
-function CategoryPhoto({ src }: { src: string }) {
-  return (
-    <span className="relative inline-block h-[0.72em] w-[1.5em] shrink-0 overflow-hidden rounded-full bg-linen transition-[width] duration-500 ease-out group-hover:w-[2.4em]">
-      <Image
-        src={src}
-        alt=""
-        fill
-        sizes="320px"
-        className="object-cover"
-      />
-    </span>
   );
 }
 

@@ -44,12 +44,6 @@ export function CheckoutStepper({
               fullLabel: "Dane kontaktowe",
             },
             {
-              step: 3,
-              num: "03",
-              label: s7.step3.replace(/^03\s*/, ""),
-              fullLabel: "Uczestnicy podróży",
-            },
-            {
               step: 4,
               num: "04",
               label: s7.step4.replace(/^04\s*/, ""),
@@ -79,51 +73,50 @@ export function CheckoutStepper({
               step: 1,
               num: "01",
               label: s7.step1.replace(/^01\s*/, ""),
-              fullLabel: "Booking Review",
+              fullLabel: "Your excursion",
             },
             {
               step: 2,
               num: "02",
               label: s7.step2.replace(/^02\s*/, ""),
-              fullLabel: "Customer Information",
-            },
-            {
-              step: 3,
-              num: "03",
-              label: s7.step3.replace(/^03\s*/, ""),
-              fullLabel: "Traveller Information",
+              fullLabel: "Your details",
             },
             {
               step: 4,
               num: "04",
               label: s7.step4.replace(/^04\s*/, ""),
-              fullLabel: "Pickup & Hotel Details",
+              fullLabel: "Hotel pickup",
             },
             {
               step: 5,
               num: "05",
               label: s7.step5.replace(/^05\s*/, ""),
-              fullLabel: "Price Breakdown & Terms",
+              fullLabel: "Summary and terms",
             },
             {
               step: 6,
               num: "06",
               label: s7.step6.replace(/^06\s*/, ""),
-              fullLabel: "Simulated Payment",
+              fullLabel: "Payment (demo)",
             },
             {
               step: 7,
               num: "07",
               label: s7.step7.replace(/^07\s*/, ""),
-              fullLabel: "Confirmation & Voucher",
+              fullLabel: "Confirmation and voucher",
             },
           ],
     [isPl, s7],
   );
 
-  const currentItem =
-    steps.find((item) => item.step === currentStep) ?? steps[0];
-  const progressPercent = Math.round((currentStep / steps.length) * 100);
+  // Numbers follow the position in the list, so a step that was folded into
+  // another leaves no gap ("Step 2 of 6", not "Step 4 of 7").
+  const position = Math.max(
+    1,
+    steps.findIndex((item) => item.step >= currentStep) + 1 || steps.length,
+  );
+  const currentItem = steps[position - 1] ?? steps[0];
+  const progressPercent = Math.round((position / steps.length) * 100);
 
   return (
     <nav
@@ -138,8 +131,8 @@ export function CheckoutStepper({
         <div className="flex items-baseline justify-between gap-3">
           <span className="tabular-nums text-sm font-semibold text-accent">
             {isPl
-              ? `Krok ${currentStep} z ${steps.length}`
-              : `Step ${currentStep} of ${steps.length}`}
+              ? `Krok ${position} z ${steps.length}`
+              : `Step ${position} of ${steps.length}`}
           </span>
           <span className="text-sm font-medium text-ink truncate">
             {currentItem.fullLabel}
@@ -147,13 +140,13 @@ export function CheckoutStepper({
         </div>
         <div
           role="progressbar"
-          aria-valuenow={currentStep}
+          aria-valuenow={position}
           aria-valuemin={1}
           aria-valuemax={steps.length}
           aria-label={
             isPl
-              ? `Krok ${currentStep} z ${steps.length}: ${currentItem.fullLabel}`
-              : `Step ${currentStep} of ${steps.length}: ${currentItem.fullLabel}`
+              ? `Krok ${position} z ${steps.length}: ${currentItem.fullLabel}`
+              : `Step ${position} of ${steps.length}: ${currentItem.fullLabel}`
           }
           className="h-1.5 w-full overflow-hidden rounded-full bg-sand/70"
         >
@@ -165,8 +158,8 @@ export function CheckoutStepper({
       </div>
 
       {/* Desktop 7-step architectural hairline progress bar */}
-      <ol className="hidden md:grid md:grid-cols-7 md:gap-2">
-        {steps.map((item) => {
+      <ol className="hidden md:grid md:grid-cols-6 md:gap-2">
+        {steps.map((item, index) => {
           const isCompleted = item.step < currentStep;
           const isCurrent = item.step === currentStep;
           const canNavigate =
@@ -186,7 +179,7 @@ export function CheckoutStepper({
                     !isCurrent && !isCompleted && "text-slate/75",
                   )}
                 >
-                  {item.num}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 {isCompleted && (
                   <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-petrol text-ivory">

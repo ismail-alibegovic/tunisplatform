@@ -54,6 +54,7 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
+import { pickupWindowText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   getNextAvailableDates,
@@ -326,6 +327,8 @@ export function CheckoutFlow({
     if (!persistedProgress) return 1;
     if (persistedProgress.step >= 3 && !hasContactReady) return 2;
     if (persistedProgress.step === 5 && !hasPickupReady) return 4;
+    // The separate traveller step was folded into the contact step.
+    if (persistedProgress.step === 3) return 4;
     return persistedProgress.step;
   }, [stepOverride, persistedProgress, hasContactReady, hasPickupReady]);
 
@@ -836,9 +839,9 @@ export function CheckoutFlow({
       ...data,
       ...pickupVals,
     });
-    setStep(3);
-    setMaxReachableStep((prev) => (prev < 3 ? 3 : prev));
-    scrollPageToTop();
+    // Companion names and notes sit on the same step as the contact details,
+    // so they are saved here and the visitor goes straight to pickup.
+    handleContinueFromStep3();
   }, handleContactInvalid);
 
   const buildTravellersList = (): Traveller[] => {
@@ -1107,7 +1110,7 @@ export function CheckoutFlow({
         >
           <div className="border-b border-ink/10 pb-4">
             <p className="tabular-nums text-[13px] text-petrol">
-              {isPl ? "Pomocnik podglądu" : "Preview Helper"}
+              {isPl ? "Pomocnik podglądu" : "Demo"}
             </p>
             <h2
               id="quick-demo-drafts-heading"
@@ -1115,7 +1118,7 @@ export function CheckoutFlow({
             >
               {isPl
                 ? "Rozpocznij rezerwację od przykładowej wycieczki"
-                : "Start Checkout with a Sample Excursion"}
+                : "Start with a sample excursion"}
             </h2>
             <p className="mt-1 text-sm text-slate">
               {isPl
@@ -1164,10 +1167,6 @@ export function CheckoutFlow({
     getDepartureHubMeta(departureOption.citySlug, locale) ??
     departureCities.find((c) => c.slug === departureOption.citySlug);
   const categoryMeta = getCategoryMeta(tour.category, locale);
-  const depositEligible =
-    !pricing.isOnRequest &&
-    variant.priceRule.depositPercentage > 0 &&
-    variant.priceRule.depositPercentage < 100;
 
   const isStep1Blocked =
     !dateValidation.available ||
@@ -1182,7 +1181,6 @@ export function CheckoutFlow({
     : formatPriceEur(pricing.deposit.amountDueNow, locale);
 
   const experienceTierLabel = getExperienceTierLabel(variant.tourType, locale);
-  const currentContact = getContactValues();
   const guidingLanguageLabel = checkoutDraft.guidingLanguage
     ? formatGuideLanguages([checkoutDraft.guidingLanguage], locale)
     : null;
@@ -1601,7 +1599,7 @@ export function CheckoutFlow({
                     <h3 className="mt-1 text-2xl leading-tight text-ink">
                       {isPl
                         ? "Sprawdź i dostosuj szczegóły wycieczki"
-                        : "Review & Adjust Excursion Details"}
+                        : "Your excursion"}
                     </h3>
                     <p className="mt-0.5 text-sm text-slate">
                       {isPl
@@ -1770,11 +1768,9 @@ export function CheckoutFlow({
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="tabular-nums text-[13px] text-slate">
-                        {mc.travellersSectionTitle} (
-                        {pricing.totalParticipants} {isPl ? "z" : "of"}{" "}
-                        {variant.priceRule.minParticipants}–
-                        {variant.priceRule.maxParticipants}{" "}
-                        {isPl ? "miejsc" : "allowed"})
+                        {mc.travellersSectionTitle} ·{" "}
+                        {isPl ? "maks." : "up to"}{" "}
+                        {variant.priceRule.maxParticipants}
                       </span>
                       {variant.priceRule.freeUnderAge !== undefined &&
                         pricing.basis === "per-person" && (
@@ -1898,7 +1894,7 @@ export function CheckoutFlow({
                             {mc.infantLabel}
                           </p>
                           <p className="text-sm text-slate">
-                            {isPl ? "Poniżej 2 lat" : "Under 2 (lap/seat)"}
+                            {isPl ? "Poniżej 2 lat · bezpłatnie" : "Under 2 · free"}
                           </p>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
@@ -2102,7 +2098,7 @@ export function CheckoutFlow({
                     >
                       {isPl
                         ? "Przejdź do danych kontaktowych"
-                        : "Continue to Customer Information"}
+                        : "Next: your details"}
                       <ArrowRight
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
@@ -2335,7 +2331,7 @@ export function CheckoutFlow({
                         placeholder={
                           isPl
                             ? "Opcjonalnie (tryb podglądu)"
-                            : "Optional (preview mode only)"
+                            : "Optional"
                         }
                         {...registerContact("whatsapp")}
                         className="field"
@@ -2387,6 +2383,114 @@ export function CheckoutFlow({
                     </div>
                   </div>
 
+                  <details
+                    data-testid="checkout-companions"
+                    className="group rounded-2xl bg-paper p-4 sm:p-5"
+                  >
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                      {isPl
+                        ? "Imiona pozostałych osób i uwagi (opcjonalnie)"
+                        : "Names of the others and notes (optional)"}
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90"
+                        strokeWidth={1.75}
+                      />
+                    </summary>
+                    <div className="mt-4 space-y-4">
+                        <div>
+                          <label
+                            htmlFor="step3-lead-notes"
+                            className="block text-[13px] font-medium text-slate mb-1.5"
+                          >
+                            {isPl
+                              ? "Uwagi o diecie lub dostępności (opcjonalnie)"
+                              : "Dietary or mobility notes (optional)"}
+                          </label>
+                          <input
+                            id="step3-lead-notes"
+                            type="text"
+                            value={leadNotesStep3}
+                            onChange={(e) => setLeadNotesStep3Override(e.target.value)}
+                            placeholder={
+                              isPl
+                                ? "np. posiłek wegetariański, wózek dziecięcy"
+                                : "e.g. vegetarian meal, folding stroller"
+                            }
+                            className="field"
+                          />
+                        </div>
+                      {/* Additional Companions (when party > 1) */}
+                      {expectedAdditionalCount > 0 ? (
+                        <div className="space-y-3">
+                          <p className="tabular-nums text-[13px] text-slate">
+                            {isPl
+                              ? `Dodatkowi uczestnicy (${expectedAdditionalCount}) — imiona opcjonalne`
+                              : `Additional Travellers (${expectedAdditionalCount}) — names optional`}
+                          </p>
+                          <div className="space-y-3">
+                            {syncedAdditionalGuests.map((guest, idx) => {
+                              const roleLabel =
+                                guest.type === "child"
+                                  ? isPl
+                                    ? `Dziecko (${guest.age ?? 8} lat)`
+                                    : `Child (${guest.age ?? 8} yrs)`
+                                  : guest.type === "infant"
+                                    ? isPl
+                                      ? "Niemowlę (<2 lata)"
+                                      : "Infant (<2 yrs)"
+                                    : isPl
+                                      ? `Dorosły ${idx + 2}`
+                                      : `Adult ${idx + 2}`;
+                              return (
+                                <div
+                                  key={idx}
+                                  className="rounded-2xl bg-paper p-4 space-y-3"
+                                >
+                                  <span className="tabular-nums text-[13px] text-petrol">
+                                    {roleLabel}
+                                  </span>
+                                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                    <input
+                                      type="text"
+                                      aria-label={`${roleLabel} ${mc.firstName}`}
+                                      placeholder={`${mc.firstName} (${isPl ? "opcjonalnie" : "optional"})`}
+                                      value={guest.firstName}
+                                      onChange={(e) => {
+                                        const next = [...syncedAdditionalGuests];
+                                        next[idx] = {
+                                          ...next[idx],
+                                          firstName: e.target.value,
+                                        };
+                                        setAdditionalGuests(next);
+                                      }}
+                                      className="field"
+                                    />
+                                    <input
+                                      type="text"
+                                      aria-label={`${roleLabel} ${mc.lastName}`}
+                                      placeholder={`${mc.lastName} (${isPl ? "opcjonalnie" : "optional"})`}
+                                      value={guest.lastName}
+                                      onChange={(e) => {
+                                        const next = [...syncedAdditionalGuests];
+                                        next[idx] = {
+                                          ...next[idx],
+                                          lastName: e.target.value,
+                                        };
+                                        setAdditionalGuests(next);
+                                      }}
+                                      className="field"
+                                    />
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+                  </details>
+
                   <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
                     <Button
                       variant="outline"
@@ -2403,7 +2507,7 @@ export function CheckoutFlow({
                       />
                       {isPl
                         ? "Wróć do przeglądu wycieczki"
-                        : "Back to Booking Review"}
+                        : "Back"}
                     </Button>
                     <Button
                       type="submit"
@@ -2412,9 +2516,7 @@ export function CheckoutFlow({
                       data-testid="checkout-continue-step3"
                       className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                     >
-                      {isPl
-                        ? "Przejdź do listy uczestników"
-                        : "Continue to Traveller Details"}
+                      {isPl ? "Dalej: odbiór z hotelu" : "Next: hotel pickup"}
                       <ArrowRight
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
@@ -2422,189 +2524,6 @@ export function CheckoutFlow({
                     </Button>
                   </div>
                 </form>
-              </section>
-            )}
-
-            {/* ==============================================================
-                STEP 3: TRAVELLER INFORMATION
-                ============================================================== */}
-            {step === 3 && (
-              <section
-                data-testid="checkout-step-3"
-                aria-labelledby="step3-heading"
-                className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6"
-              >
-                <div className="border-b border-ink/10 pb-4">
-                  <h2
-                    id="step3-heading"
-                    className="mt-1 text-2xl leading-tight text-ink"
-                  >
-                    {isPl
-                      ? "Uczestnicy wycieczki"
-                      : "Traveller Information"}
-                  </h2>
-                  <p className="mt-1 text-sm text-slate">
-                    {isPl
-                      ? "Dane głównego uczestnika zostały pobrane automatycznie z Kroku 2. Opcjonalnie wpisz imiona pozostałych gości lub uwagi."
-                      : "Lead traveller details are prefilled from Step 2. Optionally add companion names or mobility/dietary notes."}
-                  </p>
-                </div>
-
-                {/* Prefilled Lead Traveller */}
-                <div className="rounded-2xl bg-paper p-4 sm:p-5 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="tabular-nums text-[13px] text-petrol">
-                      {isPl
-                        ? "Główny uczestnik (z Kroku 2)"
-                        : "Lead Traveller (Prefilled)"}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setStep(2);
-                        scrollPageToTop();
-                      }}
-                      className="text-sm font-semibold text-accent hover:underline cursor-pointer"
-                    >
-                      {messages.common.edit}
-                    </button>
-                  </div>
-                  <p className="font-display text-lg text-ink">
-                    {currentContact.firstName} {currentContact.lastName}
-                  </p>
-                  <div>
-                    <label
-                      htmlFor="step3-lead-notes"
-                      className="block text-[13px] font-medium text-slate mb-1.5"
-                    >
-                      {isPl
-                        ? "Uwagi o diecie lub dostępności (opcjonalnie)"
-                        : "Dietary or mobility notes (optional)"}
-                    </label>
-                    <input
-                      id="step3-lead-notes"
-                      type="text"
-                      value={leadNotesStep3}
-                      onChange={(e) => setLeadNotesStep3Override(e.target.value)}
-                      placeholder={
-                        isPl
-                          ? "np. posiłek wegetariański, wózek dziecięcy"
-                          : "e.g. vegetarian meal, folding stroller"
-                      }
-                      className="field"
-                    />
-                  </div>
-                </div>
-
-                {/* Additional Companions (when party > 1) */}
-                {expectedAdditionalCount > 0 ? (
-                  <div className="space-y-3">
-                    <p className="tabular-nums text-[13px] text-slate">
-                      {isPl
-                        ? `Dodatkowi uczestnicy (${expectedAdditionalCount}) — imiona opcjonalne`
-                        : `Additional Travellers (${expectedAdditionalCount}) — names optional`}
-                    </p>
-                    <div className="space-y-3">
-                      {syncedAdditionalGuests.map((guest, idx) => {
-                        const roleLabel =
-                          guest.type === "child"
-                            ? isPl
-                              ? `Dziecko (${guest.age ?? 8} lat)`
-                              : `Child (${guest.age ?? 8} yrs)`
-                            : guest.type === "infant"
-                              ? isPl
-                                ? "Niemowlę (<2 lata)"
-                                : "Infant (<2 yrs)"
-                              : isPl
-                                ? `Dorosły ${idx + 2}`
-                                : `Adult ${idx + 2}`;
-                        return (
-                          <div
-                            key={idx}
-                            className="rounded-2xl bg-paper p-4 space-y-3"
-                          >
-                            <span className="tabular-nums text-[13px] text-petrol">
-                              {roleLabel}
-                            </span>
-                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                              <input
-                                type="text"
-                                aria-label={`${roleLabel} ${mc.firstName}`}
-                                placeholder={`${mc.firstName} (${isPl ? "opcjonalnie" : "optional"})`}
-                                value={guest.firstName}
-                                onChange={(e) => {
-                                  const next = [...syncedAdditionalGuests];
-                                  next[idx] = {
-                                    ...next[idx],
-                                    firstName: e.target.value,
-                                  };
-                                  setAdditionalGuests(next);
-                                }}
-                                className="field"
-                              />
-                              <input
-                                type="text"
-                                aria-label={`${roleLabel} ${mc.lastName}`}
-                                placeholder={`${mc.lastName} (${isPl ? "opcjonalnie" : "optional"})`}
-                                value={guest.lastName}
-                                onChange={(e) => {
-                                  const next = [...syncedAdditionalGuests];
-                                  next[idx] = {
-                                    ...next[idx],
-                                    lastName: e.target.value,
-                                  };
-                                  setAdditionalGuests(next);
-                                }}
-                                className="field"
-                              />
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ) : (
-                  <p className="rounded-2xl bg-paper p-4 text-sm text-slate">
-                    {isPl
-                      ? "Rezerwacja obejmuje jednego dorosłego uczestnika. Przejdź dalej, aby podać dane odbioru z hotelu."
-                      : "Your party currently includes 1 adult traveller. Continue to confirm hotel pickup details."}
-                  </p>
-                )}
-
-                <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
-                  <Button
-                    variant="outline"
-                    size="md"
-                    onClick={() => {
-                      setStep(2);
-                      scrollPageToTop();
-                    }}
-                    className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                  >
-                    <ArrowLeft
-                      className="h-4 w-4 shrink-0"
-                      strokeWidth={1.75}
-                    />
-                    {isPl
-                      ? "Wróć do danych kontaktowych"
-                      : "Back to Customer Info"}
-                  </Button>
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    data-testid="checkout-continue-step4"
-                    onClick={handleContinueFromStep3}
-                    className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                  >
-                    {isPl
-                      ? "Przejdź do odbioru i hotelu"
-                      : "Continue to Pickup & Hotel"}
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0"
-                      strokeWidth={1.75}
-                    />
-                  </Button>
-                </div>
               </section>
             )}
 
@@ -2657,7 +2576,13 @@ export function CheckoutFlow({
                     >
                       {availablePickups.map((loc) => (
                         <option key={loc.id} value={loc.id}>
-                          {loc.name} ({loc.pickupWindow})
+                          {loc.name} (
+                          {pickupWindowText(
+                            loc.pickupWindow,
+                            departureOption.schedule.departureTime,
+                            isPl ? "pl" : "en",
+                          )}
+                          )
                         </option>
                       ))}
                     </select>
@@ -2732,7 +2657,7 @@ export function CheckoutFlow({
                       variant="outline"
                       size="md"
                       onClick={() => {
-                        setStep(3);
+                        setStep(2);
                         scrollPageToTop();
                       }}
                       className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
@@ -2741,7 +2666,7 @@ export function CheckoutFlow({
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
                       />
-                      {isPl ? "Wróć do uczestników" : "Back to Travellers"}
+                      {isPl ? "Wróć do danych kontaktowych" : "Back to your details"}
                     </Button>
                     <Button
                       type="submit"
@@ -2752,7 +2677,7 @@ export function CheckoutFlow({
                     >
                       {isPl
                         ? "Przejdź do podsumowania i warunków"
-                        : "Continue to Price Breakdown & Terms"}
+                        : "Next: summary"}
                       <ArrowRight
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
@@ -2780,7 +2705,7 @@ export function CheckoutFlow({
                     >
                       {isPl
                         ? "Podsumowanie ceny, kod promocyjny i zgody"
-                        : "Price Breakdown, Promo Code & Conditions"}
+                        : "Summary and price"}
                     </h2>
                     <p className="mt-1 text-sm text-slate">
                       {isPl
@@ -2924,20 +2849,23 @@ export function CheckoutFlow({
                   </div>
 
                   {/* Promo Code / Discount Module */}
+                  {/* Most visitors have no code, so the field waits behind a
+                      link and opens by itself once a code is in use. */}
                   {!pricing.isOnRequest && (
-                    <div className="rounded-2xl bg-paper p-4 sm:p-5 space-y-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <label
-                          htmlFor="checkout-promo-input"
-                          className="flex items-center gap-2 tabular-nums text-[13px] text-petrol"
-                        >
-                          <Tag className="h-3.5 w-3.5" strokeWidth={1.75} />
-                          {mc.promo.label}
-                        </label>
-                        <span className="text-[13px] text-slate">
-                          {mc.promo.hint}
-                        </span>
-                      </div>
+                    <details
+                      data-testid="checkout-promo"
+                      open={Boolean(pricing.discount || promoError) || undefined}
+                      className="rounded-2xl bg-paper p-4 sm:p-5"
+                    >
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[15px] font-semibold text-petrol [&::-webkit-details-marker]:hidden">
+                        <Tag className="h-4 w-4" strokeWidth={1.75} />
+                        {isPl ? "Masz kod rabatowy?" : "Have a promo code?"}
+                      </summary>
+                      <div className="mt-3 space-y-3">
+                      <label htmlFor="checkout-promo-input" className="sr-only">
+                        {mc.promo.label}
+                      </label>
+                      <p className="text-[13px] text-slate">{mc.promo.hint}</p>
 
                       {pricing.discount ? (
                         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-olive/15 px-3.5 py-2.5 text-sm">
@@ -2998,15 +2926,13 @@ export function CheckoutFlow({
                           {promoError}
                         </p>
                       )}
-                    </div>
+                      </div>
+                    </details>
                   )}
 
-                  {/* Payment Mode Selector */}
+                  {/* How to pay is chosen once, on the payment page. Only the
+                      on-request notice stays here. */}
                   <div className="space-y-3">
-                    <span className="block tabular-nums text-[13px] text-slate">
-                      {mc.paymentSectionTitle}
-                    </span>
-
                     {pricing.isOnRequest ? (
                       <div
                         data-testid="on-request-routing-notice"
@@ -3015,7 +2941,7 @@ export function CheckoutFlow({
                         <p className="font-semibold text-petrol">
                           {isPl
                             ? "Zapytanie o wycenę (bez płatności)"
-                            : "Quote Request Preview (No Payment Charged)"}
+                            : "Request a price (nothing is charged)"}
                         </p>
                         <p className="leading-relaxed">
                           {mc.onRequestSubmitDesc} (
@@ -3023,130 +2949,7 @@ export function CheckoutFlow({
                           {messages.booking.voucher.descOnRequest}
                         </p>
                       </div>
-                    ) : (
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        {/* Full Payment */}
-                        <label
-                          className={cn(
-                            "flex min-h-[56px] flex-col justify-between rounded-2xl border p-3.5 cursor-pointer transition-colors",
-                            checkoutDraft.paymentMode === "full"
-                              ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                              : "border-ink/15 bg-paper/65 hover:bg-ivory",
-                          )}
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <p className="text-sm font-semibold text-ink">
-                                {mc.payFullTitle}
-                              </p>
-                              <p className="mt-0.5 text-sm text-slate">
-                                {mc.payFullDesc}
-                              </p>
-                            </div>
-                            <input
-                              type="radio"
-                              name="paymentMode"
-                              value="full"
-                              data-testid="payment-mode-full"
-                              checked={checkoutDraft.paymentMode === "full"}
-                              onChange={() =>
-                                updateDraft({ paymentMode: "full" })
-                              }
-                              className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
-                            />
-                          </div>
-                          <p className="mt-3 tabular-nums text-sm font-semibold text-ink">
-                            {formatPriceEur(pricing.total, locale)}{" "}
-                            {isPl ? "teraz" : "due now"}
-                          </p>
-                        </label>
-
-                        {/* Deposit */}
-                        {depositEligible && (
-                          <label
-                            className={cn(
-                              "flex min-h-[56px] flex-col justify-between rounded-2xl border p-3.5 cursor-pointer transition-colors",
-                              checkoutDraft.paymentMode === "deposit"
-                                ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                                : "border-ink/15 bg-paper/65 hover:bg-ivory",
-                            )}
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <div>
-                                <p className="text-sm font-semibold text-ink">
-                                  {mc.payDepositTitle} (
-                                  {variant.priceRule.depositPercentage}%)
-                                </p>
-                                <p className="mt-0.5 text-sm text-slate">
-                                  {mc.payDepositDesc}
-                                </p>
-                              </div>
-                              <input
-                                type="radio"
-                                name="paymentMode"
-                                value="deposit"
-                                data-testid="payment-mode-deposit"
-                                checked={checkoutDraft.paymentMode === "deposit"}
-                                onChange={() =>
-                                  updateDraft({ paymentMode: "deposit" })
-                                }
-                                className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
-                              />
-                            </div>
-                            <p className="mt-3 tabular-nums text-sm font-semibold text-ink">
-                              {formatPriceEur(
-                                pricing.total !== null
-                                  ? Math.round(
-                                      pricing.total *
-                                        (variant.priceRule.depositPercentage /
-                                          100) *
-                                        100,
-                                    ) / 100
-                                  : null,
-                                locale,
-                              )}{" "}
-                              {isPl ? "teraz" : "due now"}
-                            </p>
-                          </label>
-                        )}
-
-                        {/* Pay Later */}
-                        <label
-                          className={cn(
-                            "flex min-h-[56px] flex-col justify-between rounded-2xl border p-3.5 cursor-pointer transition-colors",
-                            checkoutDraft.paymentMode === "pay-later"
-                              ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                              : "border-ink/15 bg-paper/65 hover:bg-ivory",
-                          )}
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <p className="text-sm font-semibold text-ink">
-                                {mc.payLaterTitle}
-                              </p>
-                              <p className="mt-0.5 text-sm text-slate">
-                                {mc.payLaterDesc}
-                              </p>
-                            </div>
-                            <input
-                              type="radio"
-                              name="paymentMode"
-                              value="pay-later"
-                              data-testid="payment-mode-pay-later"
-                              checked={checkoutDraft.paymentMode === "pay-later"}
-                              onChange={() =>
-                                updateDraft({ paymentMode: "pay-later" })
-                              }
-                              className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
-                            />
-                          </div>
-                          <p className="mt-3 tabular-nums text-sm font-semibold text-ink">
-                            {formatPriceEur(0, locale)}{" "}
-                            {isPl ? "teraz" : "due now"}
-                          </p>
-                        </label>
-                      </div>
-                    )}
+                    ) : null}
                   </div>
 
                   {/* Cancellation & Operational Conditions */}
@@ -3159,7 +2962,7 @@ export function CheckoutFlow({
                       <h3 className="text-sm font-semibold text-ink">
                         {isPl
                           ? "Warunki anulacji i odbioru (orientacyjne)"
-                          : "Cancellation & Pickup Conditions (Illustrative)"}
+                          : "Cancellation and pickup"}
                       </h3>
                     </div>
                     <p className="text-sm text-slate leading-relaxed">
@@ -3170,8 +2973,13 @@ export function CheckoutFlow({
                         ? "Orientacyjne okno odbioru: "
                         : "Illustrative pickup window: "}
                       <span className="tabular-nums text-ink">
-                        {selectedPickupLocation?.pickupWindow ??
-                          departureOption.schedule.departureTime}
+                        {selectedPickupLocation
+                          ? pickupWindowText(
+                              selectedPickupLocation.pickupWindow,
+                              departureOption.schedule.departureTime,
+                              isPl ? "pl" : "en",
+                            )
+                          : departureOption.schedule.departureTime}
                       </span>
                       {isPl
                         ? ". Dokładną godzinę odbioru oraz zasady anulacji potwierdza lokalny organizator."
@@ -3269,7 +3077,7 @@ export function CheckoutFlow({
                       />
                       {isPl
                         ? "Wróć do odbioru i hotelu"
-                        : "Back to Pickup & Hotel"}
+                        : "Back"}
                     </Button>
                     <Button
                       variant="primary"
@@ -3283,7 +3091,7 @@ export function CheckoutFlow({
                         ? isSubmitting
                           ? isPl
                             ? "Zapisywanie zapytania..."
-                            : "Saving Demo Quote Request..."
+                            : "Saving your request…"
                           : mc.submitQuoteRequest
                         : mc.continueToPayment}
                       <ArrowRight
@@ -3326,14 +3134,10 @@ export function CheckoutFlow({
             <p className="tabular-nums text-[13px] text-slate truncate">
               {pricing.isOnRequest
                 ? messages.tourCard.onRequest
-                : step === 5
-                  ? isPl
-                    ? "Płatne teraz (symulacja)"
-                    : "Due now"
-                  : messages.tourDetail.bookingPanel.totalLabel}
+                : messages.tourDetail.bookingPanel.totalLabel}
             </p>
             <p className="font-display text-lg text-ink leading-tight truncate">
-              {step === 5 ? dueNowDisplayLabel : totalDisplayLabel}
+              {totalDisplayLabel}
             </p>
           </div>
 
@@ -3356,18 +3160,6 @@ export function CheckoutFlow({
               size="md"
               data-testid="mobile-checkout-continue"
               onClick={() => contactFormRef.current?.requestSubmit()}
-              className="min-h-[44px] shrink-0"
-            >
-              {isPl ? "Uczestnicy" : "Travellers"}
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-            </Button>
-          )}
-          {step === 3 && (
-            <Button
-              variant="primary"
-              size="md"
-              data-testid="mobile-checkout-continue"
-              onClick={handleContinueFromStep3}
               className="min-h-[44px] shrink-0"
             >
               {isPl ? "Odbiór" : "Pickup"}
@@ -3402,10 +3194,10 @@ export function CheckoutFlow({
                     : "Submitting..."
                   : isPl
                     ? "Wyślij zapytanie"
-                    : "Submit Request"
+                    : "Send request"
                 : isPl
                   ? "Do płatności"
-                  : "Continue to Pay"}
+                  : "Continue to payment"}
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </Button>
           )}

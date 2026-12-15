@@ -59,7 +59,7 @@ test("VIP cards show the VIP fare and the homepage links open the planner and tr
   );
 
   await page.goto("/en");
-  await paths.getByRole("link", { name: "Build your trip" }).click();
+  await paths.getByRole("link", { name: "Plan your own" }).click();
   await expect(page.getByTestId("tb-tab-excursions")).toHaveAttribute("aria-selected", "true");
   await page.goto("/en");
   await paths.getByRole("link", { name: "Transfers" }).click();

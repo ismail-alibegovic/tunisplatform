@@ -396,6 +396,8 @@ export function TripBuilderClient({
     "excursions",
   );
   const [countrySlug, setCountrySlug] = useState<string>(DEFAULT_COUNTRY_SLUG);
+  const showCountry =
+    countries.filter((country) => country.status === "active").length > 1;
   const [cityOverride, setCityOverride] = useState<DepartureHubSlug | null>(
     null,
   );
@@ -1875,8 +1877,16 @@ export function TripBuilderClient({
           <section className="page-shell pt-8 sm:pt-12">
             <h2 className="sr-only">{copy.setup.title.join(" ")}</h2>
             <div className="rounded-[1.75rem] bg-linen p-3 sm:p-4">
-              <div className="search-bar grid grid-cols-2 md:grid-cols-4 lg:grid-cols-[0.8fr_1fr_1fr_1fr_auto_auto]">
-                {/* Country */}
+              <div
+                className={cn(
+                  "search-bar grid grid-cols-2",
+                  showCountry
+                    ? "md:grid-cols-4 lg:grid-cols-[0.8fr_1fr_1fr_1fr_auto_auto]"
+                    : "md:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto_auto]",
+                )}
+              >
+                {/* Country: only worth a choice once there is more than one */}
+                {showCountry && (
                 <div className="min-w-0">
                   <label
                     htmlFor="tb-country-select"
@@ -1907,9 +1917,10 @@ export function TripBuilderClient({
                     })}
                   </select>
                 </div>
+                )}
 
                 {/* Departure City */}
-                <div className="min-w-0">
+                <div className={cn("min-w-0", !showCountry && "max-md:col-span-2")}>
                   <label
                     htmlFor="tb-departure-city"
                     className={LABEL}
@@ -3124,7 +3135,7 @@ export function TripBuilderClient({
                             : "Operator Quote Required"
                           : isPl
                             ? "Szacunek orientacyjny"
-                            : "Illustrative Subtotal"}
+                            : "Estimate"}
                     </Badge>
                   </div>
                   <p className="text-sm text-slate">{getSiteCopy(locale).demo.terms}</p>
@@ -3158,7 +3169,7 @@ export function TripBuilderClient({
                     <p className="text-sm text-slate">
                       {isPl
                         ? "Dodaj wycieczki, aby zobaczyć zestawienie cen za osobę i orientacyjną sumę w EUR."
-                        : "Add excursions to see itemised per-person rates and an illustrative EUR subtotal."}
+                        : "Add an excursion to see the price per person and the total."}
                     </p>
                   ) : (
                     <>
@@ -3354,7 +3365,10 @@ export function TripBuilderClient({
             </div>
           )}
 
-          {/* Chapter 4: Simulated Quote Request Form */}
+          {/* Chapter 4: quote request. Hidden while the plan is empty: there
+              is nothing to request yet, and the empty plan already points to
+              the excursions. */}
+          {(totalPlannedCount > 0 || savedQuotes.length > 0 || submittedQuote) && (
           <section
             ref={quoteSectionRef}
             id="trip-quote-form"
@@ -3402,6 +3416,7 @@ export function TripBuilderClient({
               </div>
             </div>
           </section>
+          )}
 
           <BottomSheet
             isOpen={isRequestOpen}

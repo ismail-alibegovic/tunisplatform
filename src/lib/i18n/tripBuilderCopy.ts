@@ -161,18 +161,18 @@ export interface TripBuilderCopy {
 
 const EN_COPY: TripBuilderCopy = {
   crumbHome: "Home",
-  crumbCurrent: "Build your trip",
+  crumbCurrent: "Plan your own",
   heroEyebrow: "Multi-day planner · Tunisia",
   heroTitle: ["Shape your days,", "at your own pace."],
   heroBody:
-    "Combine excursions and individual landmarks day by day. Check illustrative times, compare per-person Standard and VIP rates, and save a simulated quote.",
+    "Choose excursions, place them on the days of your holiday, see the estimate and request booking.",
   heroStats: {
     excursions: "excursions",
     attractions: "verified landmarks",
     cities: "departure cities",
   },
   tabs: {
-    planner: "Multi-day planner",
+    planner: "Excursion plan",
     transfer: "VIP transfer",
   },
   setup: {
@@ -227,7 +227,7 @@ const EN_COPY: TripBuilderCopy = {
     title: ["Planned items,", "in order."],
     emptyTitle: "Start with an excursion or landmark",
     emptyBody:
-      "Pick any excursion or attraction on the left. We place it on an open date, check for 2-day Sahara overlaps, and calculate your illustrative per-person total.",
+      "Choose an excursion or a place to visit. We put it on a free day and work out the price.",
     excursionTag: "Excursion",
     attractionTag: "Attraction stop",
     dayPrefix: "Day",
@@ -261,7 +261,7 @@ const EN_COPY: TripBuilderCopy = {
     eyebrow: "04 · Visual review",
     title: ["Your trip,", "day by day."],
     subtitle:
-      "Every orange bar shows how much of a 06:00–22:00 hotel day an excursion takes. Swap adjacent days to balance travel and rest.",
+      "Each bar shows how much of the day an excursion takes. Swap days to balance trips and rest.",
     printBtn: "Print day sheet",
     restDay: "Open day — beach, hotel or unscheduled time",
     tourDay: (day, days) =>
@@ -287,7 +287,7 @@ const EN_COPY: TripBuilderCopy = {
     formEyebrow: "Save & send (preview)",
     formTitle: ["Request your", "custom quote."],
     formSubtitle:
-      "Your itinerary, selected landmarks, and per-person estimate are saved locally in this browser for preview. No live booking or email is sent.",
+      "Your plan and estimate go with the request. Demo: it stays in this browser and nothing is sent.",
     firstNameLabel: "First name",
     lastNameLabel: "Last name",
     emailLabel: "Email",
@@ -363,18 +363,18 @@ const EN_COPY: TripBuilderCopy = {
 
 const PL_COPY: TripBuilderCopy = {
   crumbHome: "Strona główna",
-  crumbCurrent: "Zaplanuj podróż",
+  crumbCurrent: "Ułóż plan",
   heroEyebrow: "Planer wielodniowy · Tunezja",
   heroTitle: ["Ułóż swój plan,", "własnym rytmem."],
   heroBody:
-    "Łącz gotowe wycieczki z pojedynczymi zabytkami dzień po dniu. Sprawdzaj orientacyjne godziny, porównuj stawki Standard i VIP za osobę oraz zapisz symulację wyceny.",
+    "Wybierz wycieczki, rozłóż je na dni urlopu, sprawdź szacunek i poproś o rezerwację.",
   heroStats: {
     excursions: "wycieczek",
     attractions: "zweryfikowanych miejsc",
     cities: "miast wyjazdu",
   },
   tabs: {
-    planner: "Planer wielodniowy",
+    planner: "Plan wycieczek",
     transfer: "Transfer VIP",
   },
   setup: {
@@ -429,7 +429,7 @@ const PL_COPY: TripBuilderCopy = {
     title: ["Wybrane punkty,", "dzień po dniu."],
     emptyTitle: "Zacznij od wycieczki lub zabytku",
     emptyBody:
-      "Wybierz wycieczkę albo pojedynczą atrakcję po lewej stronie. Przypiszemy ją do wolnego dnia, sprawdzimy kolizje z 2-dniową Saharą i policzymy orientacyjną wycenę za osobę.",
+      "Wybierz wycieczkę albo miejsce do zwiedzenia. Przypiszemy je do wolnego dnia i policzymy cenę.",
     excursionTag: "Wycieczka",
     attractionTag: "Punkt / zabytek",
     dayPrefix: "Dzień",
@@ -463,7 +463,7 @@ const PL_COPY: TripBuilderCopy = {
     eyebrow: "04 · Podgląd wizualny",
     title: ["Twój wyjazd,", "dzień po dniu."],
     subtitle:
-      "Pomarańczowy pasek pokazuje, jaką część dnia hotelowego (06:00–22:00) zajmuje wycieczka. Możesz zamieniać sąsiednie dni, aby zrównoważyć zwiedzanie i odpoczynek.",
+      "Pasek pokazuje, ile dnia zajmuje wycieczka. Zamieniaj dni, by przeplatać zwiedzanie z odpoczynkiem.",
     printBtn: "Drukuj plan dnia",
     restDay: "Dzień wolny — plaża, hotel lub czas bez sztywnego planu",
     tourDay: (day, days) =>
@@ -490,7 +490,7 @@ const PL_COPY: TripBuilderCopy = {
     formEyebrow: "Zapisz zapytanie (podgląd)",
     formTitle: ["Poproś o", "wycenę planu."],
     formSubtitle:
-      "Twój plan, wybrane zabytki i szacunek kosztów zapisywane są lokalnie w tej przeglądarce. Żadna płatność ani wiadomość nie jest wysyłana.",
+      "Plan i szacunek trafiają do zapytania. Wersja demo: zostaje w tej przeglądarce, nic nie jest wysyłane.",
     firstNameLabel: "Imię",
     lastNameLabel: "Nazwisko",
     emailLabel: "E-mail",

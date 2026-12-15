@@ -78,7 +78,7 @@ const en = {
     guideLink: "{place} in our guide",
     wholeRoute: "Show the whole route",
     fullMap: "Full-screen map",
-    roadLine: "About {km} km by road. Map: OpenStreetMap, routing: OSRM.",
+    roadLine: "About {km} km by road.",
     schematicLine:
       "The dashed line links the stops in order. It is not the exact route.",
     seaLine: "The dotted line shows the crossing. The skipper sets the exact course.",
@@ -147,7 +147,7 @@ const en = {
     quote: "Quoted for you",
     deposit: "{pct}% deposit possible: {amount} now.",
     demo: "Preview only. No payment is taken.",
-    configure: "Plan this day",
+    configure: "Book",
   },
   saved: {
     title: ["Your saved", "days out."],
@@ -294,7 +294,7 @@ const pl: PageCopy = {
     guideLink: "{place} w przewodniku",
     wholeRoute: "Pokaż całą trasę",
     fullMap: "Mapa na pełnym ekranie",
-    roadLine: "Około {km} km drogą. Mapa: OpenStreetMap, trasa: OSRM.",
+    roadLine: "Około {km} km drogą.",
     schematicLine:
       "Przerywana linia łączy przystanki po kolei. To nie jest dokładna trasa.",
     seaLine: "Kropkowana linia pokazuje rejs. Dokładny kurs wybiera kapitan.",
@@ -363,7 +363,7 @@ const pl: PageCopy = {
     quote: "Wycena dla Ciebie",
     deposit: "Możliwa zaliczka {pct}%: teraz {amount}.",
     demo: "Wersja podglądowa. Nie pobieramy płatności.",
-    configure: "Zaplanuj ten dzień",
+    configure: "Zarezerwuj",
   },
   saved: {
     title: ["Twoje zapisane", "wycieczki."],

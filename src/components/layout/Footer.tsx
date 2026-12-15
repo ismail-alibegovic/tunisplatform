@@ -158,13 +158,9 @@ export function Footer() {
             >
               {SUPPORTED_LOCALES.map((code) => {
                 const def = LOCALE_REGISTRY[code];
-                if (!def.enabled || !isActiveLocale(code)) {
-                  return (
-                    <li key={code}>
-                      {def.nativeName} ({footer.soon})
-                    </li>
-                  );
-                }
+                // Languages that are not live yet are left out: a list of
+                // "soon" entries gives visitors nothing to do.
+                if (!def.enabled || !isActiveLocale(code)) return null;
                 return (
                   <li key={code}>
                     <button

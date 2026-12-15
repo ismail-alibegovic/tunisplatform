@@ -33,10 +33,10 @@ const en = {
     perPersonNote: "Standard and VIP are priced per person.",
   },
   payment: {
-    title: ["Simulated", "payment."],
+    title: ["Demo", "payment."],
     subtitle:
-      "Preview full payment, 30% deposit or pay-later confirmation. Nothing is charged.",
-    stepBadge: "Step 06 · Sandbox simulation",
+      "Pay in full, pay a 30% deposit or pay later. Nothing is charged.",
+    stepBadge: "Demo payment",
     guidingLanguageLabel: "Guiding language",
     adultsSubtotal: "Adults",
     childrenSubtotal: "Children 0–12, −50%",
@@ -89,7 +89,7 @@ const pl: CheckoutCopy = {
     title: ["Symulacja", "płatności."],
     subtitle:
       "Przetestuj pełną płatność, zaliczkę 30% lub płatność na miejscu. Żadna kwota nie zostanie pobrana.",
-    stepBadge: "Krok 06 · Symulacja testowa",
+    stepBadge: "Płatność demonstracyjna",
     guidingLanguageLabel: "Język przewodnika",
     adultsSubtotal: "Dorośli",
     childrenSubtotal: "Dzieci 0–12 lat, −50%",

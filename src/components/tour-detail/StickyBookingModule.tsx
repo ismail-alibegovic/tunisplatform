@@ -21,6 +21,7 @@ import { Modal } from "@/components/ui/Modal";
 import { DayLine } from "@/components/ui/DayLine";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
+import { pickupWindowText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   getNextAvailableDates,
@@ -617,7 +618,7 @@ export function StickyBookingModule({
       (loc) => loc.id === selectedPickupId,
     );
     const pickupContext = selectedPickupLoc
-      ? `${selectedPickupLoc.name} (${selectedPickupLoc.pickupWindow})`
+      ? `${selectedPickupLoc.name} (${pickupWindowText(selectedPickupLoc.pickupWindow, activeOption.schedule.departureTime, locale)})`
       : activeOption.cityName;
 
     try {
@@ -1138,7 +1139,13 @@ export function StickyBookingModule({
               >
                 {pickupOptions.map((loc) => (
                   <option key={loc.id} value={loc.id}>
-                    {loc.name} ({loc.pickupWindow})
+                    {loc.name} (
+                    {pickupWindowText(
+                      loc.pickupWindow,
+                      activeOption.schedule.departureTime,
+                      locale,
+                    )}
+                    )
                   </option>
                 ))}
               </select>

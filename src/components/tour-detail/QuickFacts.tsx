@@ -11,6 +11,7 @@ import {
 } from "@/components/tour-detail/tourDetailFormat";
 import type { ActiveLocale } from "@/config/locales";
 import { useLocale } from "@/context/LocaleContext";
+import { pickupWindowText } from "@/lib/pickupTime";
 import { getPageCopy } from "@/lib/i18n/pages";
 import type {
   PickupLocation,
@@ -125,7 +126,9 @@ export function QuickFacts({
       isPl ? "Odbiór z hotelu" : "Hotel pickup",
       pickupWindowStart
         ? `${pickupWindowStart}–${pickupWindowEnd ?? departureTime}`
-        : pickupLocations[0]?.pickupWindow,
+        : pickupLocations[0]
+          ? pickupWindowText(pickupLocations[0].pickupWindow, departureTime, locale)
+          : undefined,
     ],
     [
       isPl ? "Sezon" : "Season",
