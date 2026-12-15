@@ -9,8 +9,8 @@ Open commercial questions are listed in `CLIENT-CONFIRMATIONS.md`.
 | | |
 | --- | --- |
 | Production URL | https://tunaya-tunisia-demo.vercel.app/ (public, no login) |
-| Released commit | `3458a59` on `main`, fast-forwarded from `18e75dc` without force |
-| Vercel deployment | `dpl_Ec3a7zTQfN9pvYa7fhGvp42onq2S`, existing project `tunaya-tunisia-demo`, settings and domain unchanged |
+| Released commit | `bd8377a` on `main` (application code from `3458a59`; `bd8377a` changes only one test and this record), fast-forwarded from `18e75dc` without force |
+| Vercel deployment | `dpl_Br3PDWcHKxS5ypksn4ksSq8uzj2r`, ready. The first release deployment was `dpl_Ec3a7zTQfN9pvYa7fhGvp42onq2S` (`3458a59`). Existing project `tunaya-tunisia-demo`, settings and domain unchanged |
 | Rollback | Branch `rollback/pre-final-release-2026-12-15` at `18e75dc`. The previous production deployment, `dpl_GBs48Z994EfvWDKhhcF44yThtwU8`, can be promoted again in Vercel |
 | Search engines | Still blocked: `robots.txt` says `Disallow: /`, every page has `noindex, nofollow, nocache` |
 
@@ -65,6 +65,9 @@ Open commercial questions are listed in `CLIENT-CONFIRMATIONS.md`.
 | Browser tests, iPhone 15 (WebKit) | 51 of 51 |
 | Overflow sweep, nine widths × EN/PL | 576 views, 0 problems |
 | Full browser suite against production, after release | 309 of 311 passed, 1 skipped. One WebKit test moved to a new page before the previous change had reached the address bar. The test now waits for the address too, and passes 6 of 6 against production in Chromium and WebKit |
+| Full browser suite against production, final deployment | 304 of 311 passed, 1 skipped, 6 failed on first try. All 6 passed when run again: 4 Chromium page loads that timed out, 1 WebKit planner load that waits for the map background (OpenStreetMap), and 1 WebKit homepage image check whose second attempt met a short network error loading a script file that the server returns normally |
+| Production error sweep | 24 pages × EN/PL × Chromium and WebKit at 390 px: 96 loads, all status 200, 0 console or page errors |
+| Production demo check | A planner booking and a circuit request were stored in the browser only (`ADQ-2026-…` references); no form data left the browser |
 | WebKit hydration and console sweep | 144 page loads (every excursion and circuit page, EN and PL), 0 errors |
 
 New tests are in `e2e/final-refinement.spec.ts` and `src/lib/__tests__/journeys.test.ts`. Set `PLAYWRIGHT_BASE_URL` to run the browser suite against a deployment.
@@ -86,6 +89,8 @@ Several older tests filled in a form before React had taken over the page. WebKi
 | Circuit comparison | 1284 | 0 | 352 | 751 |
 | Saved | 1288 | 0 (was 0.187) | 313 | 714 |
 
+Measured on production (Chromium desktop, median of 3 loads, LCP ms / layout shift): home 1140 / 0, catalogue 952 / 0, excursion 680 / 0, circuits 752 / 0, seven-day circuit 680 / 0.001, VIP 644 / 0, planner 1104 / 0.001, tailor-made 728 / 0, circuit comparison 668 / 0, saved 544 / 0.001.
+
 Compared with the previous round, home moved from 1668 to 1652 ms, the circuits list from 1944 to 1900 ms, and its JavaScript from 323 to 328 KB. Animations respect "reduce motion".
 
 ## 6. Limitations
@@ -101,4 +106,4 @@ Compared with the previous round, home moved from 1668 to 1652 ms, the circuits 
 
 ## 7. Screenshots
 
-`docs/screenshots/final/before-after/` shows production before this release on the left and the new version on the right, for 12 pages in EN and PL at 1440 and 390 px. On the left, the circuit pages show the old "not found" page, because circuits did not exist in production yet. Single views of the new parts are in `docs/screenshots/final/`.
+`docs/screenshots/final/before-after/` shows production before this release on the left and the new version on the right, for 12 pages in EN and PL at 1440 and 390 px. On the left, the circuit pages show the old "not found" page, because circuits did not exist in production yet. Single views of the new parts are in `docs/screenshots/final/`. Views taken on the live site after release (iPhone 15 size in WebKit, and desktop Chromium) are in `docs/screenshots/final/production/`.
