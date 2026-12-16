@@ -1,5 +1,10 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+// Locale overlays are imported statically: a path built at runtime made the
+// bundler trace the whole project into every server function.
+import plCollections from "../../data/i18n/pl/collections.pl.json";
+import plDestinations from "../../data/i18n/pl/destinations.pl.json";
+import plEditorial from "../../data/i18n/pl/editorial.pl.json";
+import plExcursions from "../../data/i18n/pl/excursions.pl.json";
+import plMedia from "../../data/i18n/pl/media.pl.json";
 import type { ActiveLocale } from "@/config/locales";
 import {
   getDestinationDossiers,
@@ -159,22 +164,18 @@ export interface LocalizedEditorialData {
   terms?: Record<string, unknown>;
 }
 
+const LOCALE_OVERLAYS: Record<string, unknown> = {
+  "data/i18n/pl/collections.pl.json": plCollections,
+  "data/i18n/pl/destinations.pl.json": plDestinations,
+  "data/i18n/pl/editorial.pl.json": plEditorial,
+  "data/i18n/pl/excursions.pl.json": plExcursions,
+  "data/i18n/pl/media.pl.json": plMedia,
+};
+
+/** A locale overlay, or the fallback when that language has none (English). */
 async function readOptionalJson<T>(relPath: string, fallback: T): Promise<T> {
-  try {
-    const filePath = path.join(process.cwd(), relPath);
-    const raw = await readFile(filePath, "utf8");
-    return JSON.parse(raw) as T;
-  } catch (error) {
-    if (
-      error &&
-      typeof error === "object" &&
-      "code" in error &&
-      error.code === "ENOENT"
-    ) {
-      return fallback;
-    }
-    return fallback;
-  }
+  const overlay = LOCALE_OVERLAYS[relPath];
+  return overlay === undefined ? fallback : (overlay as T);
 }
 
 export async function getLocalizedMediaMap(

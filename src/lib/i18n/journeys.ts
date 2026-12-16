@@ -59,6 +59,10 @@ const en = {
     vipFrom: "VIP from {price}",
     open: "See the circuit",
     openTwoDay: "See the two days",
+    nights: "{count} nights",
+    nightsFew: "{count} nights",
+    nightOne: "1 night",
+    lengthLabel: "Length",
     stepsTitle: ["From idea", "to departure."],
     steps: [
       ["Pick a route", "Start with a circuit, or tell us only the places you have in mind."],
@@ -406,6 +410,10 @@ const pl: JourneysCopy = {
     vipFrom: "VIP od {price}",
     open: "Zobacz objazd",
     openTwoDay: "Zobacz te dwa dni",
+    nights: "{count} nocy",
+    nightsFew: "{count} noce",
+    nightOne: "1 noc",
+    lengthLabel: "Długość",
     stepsTitle: ["Od pomysłu", "do wyjazdu."],
     steps: [
       ["Wybierz trasę", "Zacznij od gotowego objazdu albo podaj tylko miejsca, które Cię ciekawią."],

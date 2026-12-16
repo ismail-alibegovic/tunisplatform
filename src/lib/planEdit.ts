@@ -30,6 +30,50 @@ export function nextOpenDate(
   return from;
 }
 
+export type Placement =
+  /** The first day inside the holiday when it runs, with nothing else planned. */
+  | { kind: "in-range"; date: string; city: DepartureHubSlug }
+  /** No such day inside the holiday; it runs next after the last day. */
+  | { kind: "after-range"; date: string; city: DepartureHubSlug }
+  /** It does not run on any free day we can find; placed for the guest to choose. */
+  | { kind: "no-departure"; date: string; city: DepartureHubSlug };
+
+/**
+ * Where a new excursion goes. It leaves from the guest's town when it can,
+ * otherwise from the first town that runs it. Inside the holiday first, on
+ * a day it runs whose whole length is free. Nothing already planned moves,
+ * and the holiday's dates do not change: a day after the last one is
+ * reported, never applied silently.
+ */
+export function placeNewTrip(
+  tour: Tour,
+  guestCity: DepartureHubSlug,
+  range: { start: string; end: string },
+  busy: readonly string[],
+  now: Date = new Date(),
+): Placement {
+  const city = tour.departureCitySlugs.includes(guestCity)
+    ? guestCity
+    : (tour.departureOptions.find((option) => option.isAvailable)?.citySlug ?? guestCity);
+  const busySet = new Set(busy);
+  const free = (date: string) => spanOf(date, tour.durationDays).every((day) => !busySet.has(day));
+  const holiday = spanOf(range.start, Math.max(1, daysBetween(range.start, range.end) + 1));
+
+  for (const date of holiday) {
+    if (spanOf(date, tour.durationDays).at(-1)! > range.end) break;
+    if (free(date) && isDateAvailableForTour(tour, date, city, now).available) {
+      return { kind: "in-range", date, city };
+    }
+  }
+  const later = nextOpenDate(tour, city, range.start, busy, now);
+  if (isDateAvailableForTour(tour, later, city, now).available && free(later)) {
+    return { kind: "after-range", date: later, city };
+  }
+  // Nothing found: the first free day of the holiday, for the guest to change.
+  const firstFree = holiday.find(free) ?? range.start;
+  return { kind: "no-departure", date: firstFree, city };
+}
+
 /**
  * Adds excursions and places to a plan already in progress. What is there
  * keeps its days, and nothing is added twice.

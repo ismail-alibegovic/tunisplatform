@@ -67,6 +67,22 @@ export function getCircuitCover(tour: Tour): Tour["images"][number] {
   );
 }
 
+/**
+ * The name before the colon: "8-Day Roman North-West: Bizerte, Dougga & Sbeitla"
+ * becomes "8-Day Roman North-West". The places after the colon are already
+ * shown as the route line.
+ */
+export function getShortCircuitTitle(title: string): string {
+  const head = title.split(":")[0].trim();
+  return head.length > 0 ? head : title;
+}
+
+/** The one thing that sets a route apart: its first highlight, without a day prefix. */
+export function getCircuitSignature(tour: Pick<Tour, "highlights">): string {
+  const first = tour.highlights[0] ?? "";
+  return first.replace(/^(day|dzień)\s*\d+\s*[:–-]\s*/i, "").trim();
+}
+
 /** The lowest adult price for one tier across the six towns. */
 function lowest(tour: Tour, tourType: "group" | "private"): number | null {
   const prices = tour.departureOptions
@@ -89,8 +105,11 @@ export function toCircuitSummary(tour: Tour): CircuitSummary {
     slug: tour.slug,
     path: getTourPath(tour),
     title: tour.title,
+    shortTitle: getShortCircuitTitle(tour.title),
     subtitle: tour.subtitle,
     days: tour.durationDays,
+    nights: plan.nights,
+    signature: getCircuitSignature(tour),
     route: tour.destinationRegion,
     standard: lowest(tour, "group"),
     vip: lowest(tour, "private"),

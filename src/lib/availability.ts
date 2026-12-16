@@ -737,6 +737,8 @@ export interface TripConflict {
 export interface DetectTripConflictsOptions {
   tours?: Tour[];
   referenceDate?: Date;
+  /** The guest's holiday. A new day is looked for inside it first. */
+  range?: { start: string; end: string };
 }
 
 function parseMinutesFromClock(timeStr?: string): number | null {
@@ -793,8 +795,42 @@ function findNextFreeDateSuggestion(
   occupiedDates: Set<string>,
   tour?: Tour,
   referenceDate: Date = new Date(),
+  range?: { start: string; end: string },
 ): TripConflictSuggestion | undefined {
+  // The item's own days are not in its way.
+  const own = new Set(getCoveredDates(item.date, item.durationDays));
+  const isFree = (candidate: string) =>
+    getCoveredDates(candidate, item.durationDays).every(
+      (d) => own.has(d) || !occupiedDates.has(d),
+    );
+  const move = (date: string): TripConflictSuggestion => ({
+    type: "reschedule-date",
+    itemId: item.id,
+    date,
+    label: `Move "${item.tourTitle}" to ${date}`,
+  });
+
   if (tour) {
+    // First a day inside the holiday on which the excursion runs and the
+    // whole of it fits before the last day.
+    if (range) {
+      const today = toIsoDateString(referenceDate);
+      for (
+        let candidate: string | null = range.start > today ? range.start : today;
+        candidate && candidate <= range.end;
+        candidate = addDaysToIsoDate(candidate, 1)
+      ) {
+        if (candidate === item.date) continue;
+        const last = getCoveredDates(candidate, item.durationDays).at(-1)!;
+        if (last > range.end) break;
+        if (
+          isFree(candidate) &&
+          isDateAvailableForTour(tour, candidate, item.departureCitySlug, referenceDate).available
+        ) {
+          return move(candidate);
+        }
+      }
+    }
     const candidates = getNextAvailableDates(
       tour,
       item.departureCitySlug,
@@ -803,32 +839,31 @@ function findNextFreeDateSuggestion(
       180,
     );
     for (const candidate of candidates) {
-      const covered = getCoveredDates(candidate, item.durationDays);
-      if (covered.every((d) => !occupiedDates.has(d))) {
-        return {
-          type: "reschedule-date",
-          itemId: item.id,
-          date: candidate,
-          label: `Move "${item.tourTitle}" to ${candidate}`,
-        };
-      }
+      if (candidate !== item.date && isFree(candidate)) return move(candidate);
     }
+    return undefined;
   }
 
   for (let offset = 1; offset <= 14; offset += 1) {
     const candidate = addDaysToIsoDate(item.date, offset);
-    if (!candidate) continue;
-    const covered = getCoveredDates(candidate, item.durationDays);
-    if (covered.every((d) => !occupiedDates.has(d))) {
-      return {
-        type: "reschedule-date",
-        itemId: item.id,
-        date: candidate,
-        label: `Move "${item.tourTitle}" to ${candidate}`,
-      };
-    }
+    if (candidate && isFree(candidate)) return move(candidate);
   }
   return undefined;
+}
+
+/**
+ * Another excursion the guest might take instead: the same length, and the
+ * same kind of day or the same places. Never an unrelated one.
+ */
+export function isRelatedAlternative(source: Tour, candidate: Tour): boolean {
+  if (candidate.slug === source.slug) return false;
+  if (candidate.durationDays !== source.durationDays) return false;
+  if (source.durationDays === 1 && Math.abs(candidate.durationHours - source.durationHours) > 4) {
+    return false;
+  }
+  const places = new Set((source.checkpoints ?? []).flatMap((c) => (c.attractionId ? [c.attractionId] : [])));
+  const sharedPlaces = (candidate.checkpoints ?? []).some((c) => c.attractionId && places.has(c.attractionId));
+  return candidate.category === source.category || sharedPlaces;
 }
 
 function findCompatibleAlternativeTours(
@@ -839,10 +874,13 @@ function findCompatibleAlternativeTours(
   limit = 2,
 ): TripConflictSuggestion[] {
   const suggestions: TripConflictSuggestion[] = [];
+  const source = allTours.find((tour) => tour.slug === item.tourSlug);
+  if (!source) return suggestions;
   for (const candidate of allTours) {
     if (
       candidate.slug === item.tourSlug ||
-      existingSlugs.has(candidate.slug)
+      existingSlugs.has(candidate.slug) ||
+      !isRelatedAlternative(source, candidate)
     ) {
       continue;
     }
@@ -941,8 +979,7 @@ export function detectTripConflicts(
             item,
             occupiedDates,
             tour,
-            referenceDate,
-          );
+            referenceDate, options?.range);
           if (dateMove) suggestions.push(dateMove);
           suggestions.push(
             ...findCompatibleAlternativeTours(
@@ -967,8 +1004,7 @@ export function detectTripConflicts(
             item,
             occupiedDates,
             tour,
-            referenceDate,
-          );
+            referenceDate, options?.range);
           if (dateMove) suggestions.push(dateMove);
           conflicts.push({
             id: `blackout-${item.id}`,
@@ -984,8 +1020,7 @@ export function detectTripConflicts(
             item,
             occupiedDates,
             tour,
-            referenceDate,
-          );
+            referenceDate, options?.range);
           if (dateMove) suggestions.push(dateMove);
           conflicts.push({
             id: `weekday-${item.id}`,
@@ -1016,8 +1051,7 @@ export function detectTripConflicts(
           b,
           occupiedDates,
           toursBySlug.get(b.tourSlug),
-          referenceDate,
-        );
+          referenceDate, options?.range);
         conflicts.push({
           id: `dup-${a.id}-${b.id}`,
           code: "DUPLICATE_TOUR_SAME_DAY",
@@ -1040,8 +1074,7 @@ export function detectTripConflicts(
           otherTour,
           occupiedDates,
           toursBySlug.get(otherTour.tourSlug),
-          referenceDate,
-        );
+          referenceDate, options?.range);
         const daySpanLabel =
           multiDayTour.durationDays === 2
             ? "both Day 1 and Day 2"
@@ -1073,8 +1106,7 @@ export function detectTripConflicts(
             b,
             occupiedDates,
             toursBySlug.get(b.tourSlug),
-            referenceDate,
-          );
+            referenceDate, options?.range);
           conflicts.push({
             id: `sameday-${a.id}-${b.id}`,
             code: "SAME_DAY_OVERLAP",
@@ -1114,8 +1146,7 @@ export function detectTripConflicts(
               second,
               occupiedDates,
               toursBySlug.get(second.tourSlug),
-              referenceDate,
-            );
+              referenceDate, options?.range);
             conflicts.push({
               id: `tight-turnaround-${first.id}-${second.id}`,
               code: "TIGHT_TRANSFER_WINDOW",

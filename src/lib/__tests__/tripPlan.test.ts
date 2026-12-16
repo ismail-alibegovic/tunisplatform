@@ -8,7 +8,7 @@ import {
 import { getAttractions } from "@/lib/data";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { createPlanDocument, planToText } from "@/lib/planDocument";
-import { addToPlan, nextOpenDate } from "@/lib/planEdit";
+import { addToPlan, nextOpenDate, placeNewTrip } from "@/lib/planEdit";
 import { createPlanPdf, toPrintable } from "@/lib/planPdf";
 import {
   getCompareTourSlugs,
@@ -292,5 +292,49 @@ describe("what this device remembers", () => {
       Array.from({ length: 14 }, (_, i) => ({ ...saved, id: String(i) })),
     );
     expect(getSavedPlans()).toHaveLength(MAX_SAVED_PLANS);
+  });
+});
+
+describe("placing a new excursion", () => {
+  const trip = (slug: string) => en.getAllTours().find((t) => t.slug === slug)!;
+  const now = new Date("2026-12-15T09:00:00");
+  const range = { start: "2026-12-22", end: "2026-12-27" };
+
+  it("uses the first day of the holiday it runs on, around what is planned", () => {
+    const placed = placeNewTrip(trip("two-day-sahara-express"), "monastir", range, ["2026-12-22"], now);
+    expect(placed.kind).toBe("in-range");
+    expect(placed.date > "2026-12-22").toBe(true);
+    // Both days of the two-day trip are free and inside the holiday.
+    expect(placed.date <= "2026-12-26").toBe(true);
+  });
+
+  it("never lets a multi-day trip run past the last day, and says so instead", () => {
+    const busy = ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"];
+    const placed = placeNewTrip(trip("two-day-sahara-express"), "monastir", range, busy, now);
+    expect(placed.kind).toBe("after-range");
+    expect(placed.date > range.end).toBe(true);
+  });
+
+  it("leaves from a town that runs it when the guest's town does not", () => {
+    const tour = trip("el-jem-kairouan-monastir-heritage");
+    const elsewhere = (["monastir", "sousse", "port-el-kantaoui", "mahdia", "hammamet", "tunis"] as const).find(
+      (city) => !tour.departureCitySlugs.includes(city),
+    );
+    if (!elsewhere) return; // runs from every town
+    const placed = placeNewTrip(tour, elsewhere, range, [], now);
+    expect(tour.departureCitySlugs).toContain(placed.city);
+  });
+});
+
+describe("alternatives offered for a clash", () => {
+  it("are the same length and the same kind of day or the same places", async () => {
+    const { isRelatedAlternative } = await import("@/lib/availability");
+    const tours = en.getAllTours();
+    const heritage = tours.find((t) => t.slug === "el-jem-kairouan-monastir-heritage")!;
+    const jetski = tours.find((t) => t.slug === "mediterranean-watersports-jetski-parasail-bay")!;
+    expect(isRelatedAlternative(heritage, jetski)).toBe(false);
+    for (const candidate of tours.filter((t) => isRelatedAlternative(heritage, t))) {
+      expect(candidate.durationDays).toBe(heritage.durationDays);
+    }
   });
 });

@@ -27,9 +27,17 @@ const noOverflow = async (page: Page, label: string) => {
 };
 
 test.describe("Journeys from the catalogue review", () => {
-  test("there are four, all proposed and priced on request", () => {
+  test("there are six, all proposed and priced on request", () => {
     expect(NEW.map((tour) => tour.slug).sort()).toEqual(
-      [AUTHENTIC, COAST, NEW_YEAR, "eleven-day-classic-grand-tour-cap-bon-zaghouan"].sort(),
+      [
+        AUTHENTIC,
+        COAST,
+        NEW_YEAR,
+        "eleven-day-classic-grand-tour-cap-bon-zaghouan",
+        // Added after the full Carrefour and FRAM re-review.
+        "eight-day-roman-north-west-bizerte-dougga-sbeitla",
+        "five-day-troglodytes-ksour-and-grand-erg",
+      ].sort(),
     );
     for (const tour of NEW) expect(tour.confirmationStatus).toBe("sample-unconfirmed");
   });
@@ -146,18 +154,22 @@ test.describe("Requesting a whole journey", () => {
 test.describe("Finding a journey", () => {
   test("collections, start point and kind of night narrow the list and stay in the address", async ({ page }) => {
     await page.goto("/en/circuits");
+    // Collections sit behind "More choices" with the other finer filters.
+    await page.getByTestId("circuit-more").click();
     await page.getByTestId("circuit-collection-five-days").click();
     await expect(page.getByTestId(`circuit-card-${AUTHENTIC}`)).toBeVisible();
     await expect(page).toHaveURL(/collection=five-days/);
     await page.getByTestId("circuit-collection-five-days").click();
-    await page.getByTestId("circuit-more").click();
+    // Clearing a choice keeps the panel open.
+    await expect(page.getByTestId("circuit-stay")).toBeVisible();
     await page.getByTestId("circuit-stay").selectOption("guesthouse");
-    await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(2);
+    // Zaghouan guesthouse (5 and 11 days) and the troglodyte and village houses (5 days).
+    await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(3);
     await page.getByTestId("circuit-start").selectOption("enfidha-airport");
     await expect(page).toHaveURL(/stay=guesthouse/);
     await expect(page).toHaveURL(/from=enfidha-airport/);
     await page.reload();
-    await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(2);
+    await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(3);
     await page.getByTestId("circuit-budget").selectOption("to-500");
     await expect(page.getByTestId("circuits-none")).toBeVisible();
   });

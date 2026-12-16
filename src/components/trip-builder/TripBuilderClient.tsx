@@ -71,6 +71,7 @@ import type { ExtendedCollection } from "@/lib/data";
 import {
   formatAdultsCount,
   formatChildrenCount,
+  formatInfantsCount,
   formatDateLocalized,
   formatDaysCount,
   formatPriceEur,
@@ -84,7 +85,7 @@ import {
   calculateTripSummaryTotal,
   type TripPricedItemInput,
 } from "@/lib/pricing";
-import { addToPlan, nextOpenDate, spanOf } from "@/lib/planEdit";
+import { addToPlan, nextOpenDate, placeNewTrip, spanOf, type Placement } from "@/lib/planEdit";
 import { quoteService } from "@/lib/services/quoteService";
 import { getTripDraft } from "@/lib/storage";
 import {
@@ -131,6 +132,41 @@ const UNDERLINE_INPUT = "field mt-1.5";
 const PILL_CONTROL = "field";
 
 const LABEL = "block text-[13px] font-medium text-slate";
+const PICKER_PAGE = 8;
+
+function ShowWholeList({
+  total,
+  shown,
+  onShow,
+  isPl,
+}: {
+  total: number;
+  shown: boolean;
+  onShow: () => void;
+  isPl: boolean;
+}) {
+  if (shown || total <= PICKER_PAGE) return null;
+  return (
+    <button
+      type="button"
+      data-testid="tb-picker-show-all"
+      onClick={onShow}
+      className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink/20 px-5 text-[15px] font-bold hover:border-petrol"
+    >
+      {isPl ? `Pokaż wszystkie (${total})` : `Show all ${total}`}
+    </button>
+  );
+}
+
+function withoutKey<T>(record: Record<string, T>, key: string): Record<string, T> {
+  const next = { ...record };
+  delete next[key];
+  return next;
+}
+
+/** Ages that stand for "child" and "under 3" when a price is worked out. */
+const CHILD_AGE_FOR_PRICING = 6;
+const INFANT_AGE_FOR_PRICING = 1;
 
 const ROUND_BTN =
   "grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-linen disabled:cursor-default disabled:opacity-30";
@@ -345,6 +381,21 @@ export function TripBuilderClient({
 }: TripBuilderClientProps) {
   const { locale, messages } = useLocale();
   const isPl = locale === "pl";
+  const placementCopy: Record<Placement["kind"], string> = isPl
+    ? {
+        "in-range": "Dodano „{title}” na {date}: pierwszy wolny dzień pobytu, w którym się odbywa.",
+        "after-range":
+          "„{title}” nie odbywa się w żaden wolny dzień pobytu. Ustawiono {date}, po ostatnim dniu: zmień dzień albo przedłuż pobyt.",
+        "no-departure":
+          "Nie znaleźliśmy wyjazdu „{title}” w wolny dzień. Ustawiono {date}; zmień dzień przy tej wycieczce.",
+      }
+    : {
+        "in-range": "{title} added on {date}, the first free day of your stay when it runs.",
+        "after-range":
+          "{title} does not run on a free day of your stay. It is set for {date}, after your last day: change the day or extend your stay.",
+        "no-departure":
+          "We found no departure of {title} on a free day. It is set for {date}; change the day beside it.",
+      };
   const tb = messages.tripBuilder;
   const copy = useMemo(() => getTripBuilderCopy(locale), [locale]);
   const hubs = useMemo(() => getLocalizedDepartureHubs(locale), [locale]);
@@ -437,6 +488,11 @@ export function TripBuilderClient({
   );
   const [adults, setAdults] = useState<number>(shared?.adults ?? 2);
   const [children, setChildren] = useState<number>(shared?.children ?? 0);
+  // Under 3: free where the excursion says so, otherwise the child rate.
+  const [infants, setInfants] = useState<number>(0);
+  // Where each new excursion went and why, shown beside it until it moves.
+  const [placements, setPlacements] = useState<Record<string, Placement>>({});
+  const [placementAnnouncement, setPlacementAnnouncement] = useState("");
   const [freeDates, setFreeDates] = useState<string[]>(shared?.freeDates ?? []);
   const [interests, setInterests] = useState<ExperienceCategorySlug[]>([]);
   const [transportPreference, setTransportPreference] = useState<
@@ -716,24 +772,32 @@ export function TripBuilderClient({
         tourBySlug.get(item.tourSlug)?.durationDays ?? 1,
       ),
     );
-    const nextOpen = nextOpenDate(tour, departureCitySlug, startDate, [
-      ...freeDates,
-      ...taken,
-    ]);
-    const lastDay = spanOf(nextOpen, tour.durationDays).at(-1)!;
-    if (lastDay > endDate && lastDay <= spanOf(startDate, MAX_PLAN_DAYS).at(-1)!) {
-      setEndDate(lastDay);
-    }
-
+    const placed = placeNewTrip(
+      tour,
+      departureCitySlug,
+      { start: startDate, end: endDate },
+      [...freeDates, ...taken],
+      referenceDate,
+    );
+    let seq = items.length + 1;
+    while (items.some((item) => item.id === `trip-item-${tour.slug}-${seq}`)) seq += 1;
+    const id = `trip-item-${tour.slug}-${seq}`;
     setItems((current) => [
       ...current,
       {
-        id: `trip-item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id,
         tourSlug: tour.slug,
-        assignedDate: nextOpen,
-        departureCitySlug,
+        assignedDate: placed.date,
+        departureCitySlug: placed.city,
       },
     ]);
+    setPlacements((current) => ({ ...current, [id]: placed }));
+    setPlacementAnnouncement(
+      fill(placementCopy[placed.kind], {
+        title: tour.title,
+        date: formatDateLocalized(placed.date, locale),
+      }),
+    );
   };
 
   const addAttractionToTrip = (
@@ -797,6 +861,7 @@ export function TripBuilderClient({
   };
 
   const updateItemDate = (id: string, nextDate: string) => {
+    setPlacements((current) => withoutKey(current, id));
     setItems((current) =>
       current.map((item) =>
         item.id === id ? { ...item, assignedDate: nextDate } : item,
@@ -902,6 +967,16 @@ export function TripBuilderClient({
     let standardSum = 0;
     let vipSum = 0;
     let bothTiersPricedCount = 0;
+    // Children (3 to 12) and infants (under 3) share the child rate, except
+    // where an excursion lets under-3s travel free: its own rule decides.
+    const travellerMix = {
+      adults,
+      children: children + infants,
+      childAges: [
+        ...Array.from({ length: children }, () => CHILD_AGE_FOR_PRICING),
+        ...Array.from({ length: infants }, () => INFANT_AGE_FOR_PRICING),
+      ],
+    };
 
     const conflictHandledCodes = new Set([
       "CITY_NOT_SUPPORTED",
@@ -958,12 +1033,22 @@ export function TripBuilderClient({
         !avail.available &&
         (!avail.code || !conflictHandledCodes.has(avail.code))
       ) {
-        const nextDates = getNextAvailableDates(
+        const elsewhere = items
+          .filter((other) => other.id !== item.id)
+          .flatMap((other) =>
+            spanOf(other.assignedDate, tourBySlug.get(other.tourSlug)?.durationDays ?? 1),
+          );
+        const placed = placeNewTrip(
           tour,
           item.departureCitySlug,
-          1,
+          { start: startDate, end: endDate },
+          [...freeDates, ...elsewhere],
           referenceDate,
         );
+        const nextDates =
+          placed.kind === "no-departure"
+            ? getNextAvailableDates(tour, item.departureCitySlug, 1, referenceDate)
+            : [placed.date];
         availWarnings.push({
           itemId: item.id,
           tourSlug: tour.slug,
@@ -985,8 +1070,7 @@ export function TripBuilderClient({
       if (variant && departsFromItemCity) {
         const priceCalc = calculateBookingPrice({
           priceRule: variant.priceRule,
-          adults,
-          children,
+          ...travellerMix,
           locale,
         });
         const isOnRequest = priceCalc.isOnRequest || priceCalc.total === null;
@@ -1027,14 +1111,12 @@ export function TripBuilderClient({
         ) {
           const stdCalc = calculateBookingPrice({
             priceRule: stdVariant.priceRule,
-            adults,
-            children,
+            ...travellerMix,
             locale,
           });
           const vipCalc = calculateBookingPrice({
             priceRule: vipVariant.priceRule,
-            adults,
-            children,
+            ...travellerMix,
             locale,
           });
           if (stdCalc.total !== null && vipCalc.total !== null) {
@@ -1067,6 +1149,7 @@ export function TripBuilderClient({
     const detectedConflicts = detectTripConflicts(planned, {
       tours,
       referenceDate,
+      range: { start: startDate, end: endDate },
     }).map((c) => localizeTripConflict(c, locale, plannedById, tourBySlug));
 
     const totalSummary = calculateTripSummaryTotal(pricedItems, locale);
@@ -1094,6 +1177,10 @@ export function TripBuilderClient({
     departureCitySlug,
     adults,
     children,
+    infants,
+    startDate,
+    endDate,
+    freeDates,
     referenceDate,
     locale,
     isPl,
@@ -1135,6 +1222,17 @@ export function TripBuilderClient({
       freeDates,
     ],
   );
+
+  // Each clash also sits beside the excursions it concerns.
+  const conflictsByItem = useMemo(() => {
+    const byItem = new Map<string, typeof conflicts>();
+    for (const conflict of conflicts) {
+      for (const id of conflict.itemIds) {
+        byItem.set(id, [...(byItem.get(id) ?? []), conflict]);
+      }
+    }
+    return byItem;
+  }, [conflicts]);
 
   const planNotes = useMemo(() => {
     const busy = new Set(attractionItems.map((item) => item.assignedDate));
@@ -1312,6 +1410,30 @@ export function TripBuilderClient({
     conflicts.some((c) => c.severity === "error") ||
     availabilityWarnings.length > 0;
 
+  // The picker shows a short list; "Show all" opens the whole of it for the
+  // current search, and a new search starts short again.
+  const pickerListKey = [pickerMode, catalogSearch, catalogCategory, attractionSearch, attractionRegion].join("|");
+  const [wholeListFor, setWholeListFor] = useState<string | null>(null);
+  const showWholeList = wholeListFor === pickerListKey;
+
+  const planColumnRef = useRef<HTMLDivElement | null>(null);
+  const [planFits, setPlanFits] = useState(true);
+  useEffect(() => {
+    const column = planColumnRef.current;
+    if (!column) return;
+    const measure = () =>
+      // 6rem of header above, a little air below.
+      setPlanFits(column.getBoundingClientRect().height <= window.innerHeight - 120);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(column);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [activeTab]);
+
   const filteredTours = useMemo(() => {
     const q = catalogSearch.trim().toLowerCase();
     return tours.filter((tour) => {
@@ -1442,10 +1564,11 @@ export function TripBuilderClient({
       durationDays: Math.min(14, Math.max(1, sortedDates.length)),
       adults,
       children,
+      infants,
       preferredStyle:
         transportPreference === "private"
           ? ("private-standard" as const)
-          : children > 0
+          : children + infants > 0
             ? ("family" as const)
             : ("small-group" as const),
       interests,
@@ -1573,6 +1696,9 @@ export function TripBuilderClient({
             {formatAdultsCount(submittedQuote.adults, locale)}
             {submittedQuote.children > 0
               ? `, ${formatChildrenCount(submittedQuote.children, locale)}`
+              : ""}
+            {(submittedQuote.infants ?? 0) > 0
+              ? `, ${formatInfantsCount(submittedQuote.infants ?? 0, locale)}`
               : ""}
           </dd>
         </div>
@@ -1881,8 +2007,8 @@ export function TripBuilderClient({
                 className={cn(
                   "search-bar grid grid-cols-2",
                   showCountry
-                    ? "md:grid-cols-4 lg:grid-cols-[0.8fr_1fr_1fr_1fr_auto_auto]"
-                    : "md:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto_auto]",
+                    ? "md:grid-cols-4 lg:grid-cols-[0.8fr_1fr_1fr_1fr_auto_auto_auto]"
+                    : "md:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto_auto_auto]",
                 )}
               >
                 {/* Country: only worth a choice once there is more than one */}
@@ -2022,7 +2148,7 @@ export function TripBuilderClient({
                   <span className={LABEL}>
                     {copy.setup.childrenLabel}{" "}
                     <span className="whitespace-nowrap text-xs">
-                      {messages.pricing.childAgeRange}
+                      {isPl ? "3–12 lat · −50%" : "3–12 · half price"}
                     </span>
                   </span>
                                     <div className="-ml-2.5 flex items-center">
@@ -2049,6 +2175,41 @@ export function TripBuilderClient({
                       aria-label={
                         isPl ? "Zwiększ liczbę dzieci" : "Increase children"
                       }
+                      className={ROUND_BTN}
+                    >
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Infants: free on some Standard excursions, half price on the rest */}
+                <div className="min-w-0">
+                  <span className={LABEL} title={isPl ? "Bezpłatnie na wycieczkach, które to przewidują; na pozostałych i w VIP stawka dziecięca. Do potwierdzenia przez organizatora." : "Free on excursions that allow it; the child rate on the others and on VIP. To be confirmed by the operator."}>
+                    {isPl ? "Dzieci do 3 lat" : "Under 3"}{" "}
+                    <span className="whitespace-nowrap text-xs">
+                      {isPl ? "często bezpłatnie" : "often free"}
+                    </span>
+                  </span>
+                  <div className="-ml-2.5 flex items-center">
+                    <button
+                      type="button"
+                      data-testid="tb-infants-decrement"
+                      onClick={() => setInfants((c) => Math.max(0, c - 1))}
+                      disabled={infants <= 0}
+                      aria-label={isPl ? "Zmniejsz liczbę dzieci do 3 lat" : "Fewer children under 3"}
+                      className={ROUND_BTN}
+                    >
+                      <Minus className="h-4 w-4" />
+                    </button>
+                    <span data-testid="tb-infants-count" className="min-w-6 text-center text-lg font-extrabold tabular-nums">
+                      {infants}
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="tb-infants-increment"
+                      onClick={() => setInfants((c) => Math.min(10, c + 1))}
+                      disabled={infants >= 10}
+                      aria-label={isPl ? "Więcej dzieci do 3 lat" : "More children under 3"}
                       className={ROUND_BTN}
                     >
                       <Plus className="h-4 w-4" />
@@ -2517,14 +2678,14 @@ export function TripBuilderClient({
                       ))}
                     </div>
 
-                    {/* Excursions List: its own short scroll area on phones */}
-                    <div className="relative max-h-[68svh] divide-y divide-ink/10 overflow-y-auto overscroll-contain rounded-[1.5rem] bg-paper px-3 sm:px-4 lg:max-h-[44rem]">
+                    {/* Excursions list: the first few, then all on request (no scroll box inside the page) */}
+                    <div className="relative divide-y divide-ink/10 rounded-[1.5rem] bg-paper px-3 sm:px-4">
                       {filteredTours.length === 0 ? (
                         <p className="p-6 text-slate">
                           {copy.picker.noMatches}
                         </p>
                       ) : (
-                        filteredTours.map((tour) => {
+                        filteredTours.slice(0, showWholeList ? undefined : PICKER_PAGE).map((tour) => {
                           const cover = tour.images[0];
                           const stdUnit = getTierUnitPrice(
                             tour,
@@ -2647,6 +2808,12 @@ export function TripBuilderClient({
                         })
                       )}
                     </div>
+                    <ShowWholeList
+                      total={filteredTours.length}
+                      shown={showWholeList}
+                      onShow={() => setWholeListFor(pickerListKey)}
+                      isPl={isPl}
+                    />
                   </div>
                 ) : (
                   /* Attractions & Landmarks Picker (Phase 5 records) */
@@ -2691,13 +2858,13 @@ export function TripBuilderClient({
                       ))}
                     </div>
 
-                    <div className="relative max-h-[68svh] divide-y divide-ink/10 overflow-y-auto overscroll-contain rounded-[1.5rem] bg-paper px-3 sm:px-4 lg:max-h-[44rem]">
+                    <div className="relative divide-y divide-ink/10 rounded-[1.5rem] bg-paper px-3 sm:px-4">
                       {filteredAttractions.length === 0 ? (
                         <p className="p-6 text-slate">
                           {copy.picker.noMatches}
                         </p>
                       ) : (
-                        filteredAttractions.map((attr) => {
+                        filteredAttractions.slice(0, showWholeList ? undefined : PICKER_PAGE).map((attr) => {
                           const countInPlan =
                             plannedAttractionCounts.get(attr.id) ?? 0;
                           const matchingTour = attr.matchingTourSlugs[0]
@@ -2786,16 +2953,32 @@ export function TripBuilderClient({
                         })
                       )}
                     </div>
+                    <ShowWholeList
+                      total={filteredAttractions.length}
+                      shown={showWholeList}
+                      onShow={() => setWholeListFor(pickerListKey)}
+                      isPl={isPl}
+                    />
                   </div>
                 )}
               </div>
 
-              {/* RIGHT COLUMN: Planned Sequence + Simulated Quote Estimate */}
-              <div className="min-w-0 space-y-6 lg:sticky lg:top-24">
+              {/* RIGHT COLUMN: Planned Sequence + Simulated Quote Estimate.
+                  It stays in view while it fits the screen; a longer plan
+                  scrolls with the page, so nothing in it is ever cut off. */}
+              <div
+                ref={planColumnRef}
+                data-testid="tb-plan-column"
+                data-sticky={planFits ? "true" : "false"}
+                className={cn("min-w-0 space-y-6", planFits && "lg:sticky lg:top-24")}
+              >
                 <div>
                   <h2 className="text-[clamp(1.9rem,3.2vw,2.75rem)] leading-none">
                     <SplitTitle parts={copy.plan.title} />
                   </h2>
+                  <p role="status" aria-live="polite" className="sr-only">
+                    {placementAnnouncement}
+                  </p>
                 </div>
 
                 {/* Planned Items List */}
@@ -2966,6 +3149,91 @@ export function TripBuilderClient({
                               </select>
                             </div>
                           </div>
+
+                          {/* Beside the excursion: where it went, and what clashes with it */}
+                          {(() => {
+                            const placed = placements[item.id];
+                            const own = conflictsByItem.get(item.id) ?? [];
+                            const cityNote =
+                              item.departureCitySlug !== departureCitySlug
+                                ? fill(
+                                    isPl
+                                      ? "Wyjazd z: {city}. Z miasta {home} ta wycieczka nie wyrusza; dojazd do miejsca zbiórki potwierdzi organizator."
+                                      : "Leaves from {city}: it does not depart from {home}. The operator confirms how you reach the meeting point.",
+                                    {
+                                      city: hubs.find((h) => h.slug === item.departureCitySlug)?.name ?? item.departureCitySlug,
+                                      home: activeCityMeta?.name ?? departureCitySlug,
+                                    },
+                                  )
+                                : null;
+                            if (!placed && own.length === 0 && !cityNote) return null;
+                            const outside = item.assignedDate > endDate || item.assignedDate < startDate;
+                            const lastDay = spanOf(item.assignedDate, tour.durationDays).at(-1)!;
+                            return (
+                              <div
+                                data-testid={`tb-item-notes-${item.tourSlug}`}
+                                className="mt-3 space-y-2 border-t border-ink/10 pt-3 text-[14px] leading-snug"
+                              >
+                                {placed && (
+                                  <p
+                                    data-testid={`tb-item-placement-${item.tourSlug}`}
+                                    data-kind={placed.kind}
+                                    className={placed.kind === "in-range" ? "text-slate" : "font-semibold text-ink"}
+                                  >
+                                    {fill(placementCopy[placed.kind], {
+                                      title: tour.title,
+                                      date: formatDateLocalized(placed.date, locale),
+                                    })}
+                                  </p>
+                                )}
+                                {cityNote && <p className="text-slate">{cityNote}</p>}
+                                {outside && lastDay > endDate && (
+                                  <button
+                                    type="button"
+                                    data-testid={`tb-item-extend-${item.tourSlug}`}
+                                    onClick={() => {
+                                      setEndDate(lastDay);
+                                      setPlacements((current) => withoutKey(current, item.id));
+                                    }}
+                                    className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-petrol/30 bg-linen/70 px-3 text-[13px] font-bold text-petrol hover:bg-petrol hover:text-ivory"
+                                  >
+                                    {fill(isPl ? "Przedłuż pobyt do {date}" : "Extend my stay to {date}", {
+                                      date: formatDateLocalized(lastDay, locale),
+                                    })}
+                                  </button>
+                                )}
+                                {own.map((conflict) => (
+                                  <div
+                                    key={conflict.id}
+                                    data-testid={`tb-item-conflict-${item.tourSlug}`}
+                                    className="rounded-xl bg-terracotta/12 p-3"
+                                  >
+                                    <p className="flex gap-2 font-semibold text-ink">
+                                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                                      {conflict.message}
+                                    </p>
+                                    {conflict.suggestions && conflict.suggestions.length > 0 && (
+                                      <div className="mt-2 flex flex-wrap gap-2">
+                                        {conflict.suggestions
+                                          .filter((sug) => sug.itemId === item.id)
+                                          .map((sug, sIdx) => (
+                                            <button
+                                              key={`${conflict.id}-inline-${sIdx}`}
+                                              type="button"
+                                              data-testid={`tb-item-fix-${item.tourSlug}-${sIdx}`}
+                                              onClick={() => applyConflictSuggestion(sug)}
+                                              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-petrol/30 bg-paper px-3 text-[13px] font-bold text-petrol hover:bg-petrol hover:text-ivory"
+                                            >
+                                              {sug.label}
+                                            </button>
+                                          ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            );
+                          })()}
 
                           {/* Reorder / Replace / Remove row */}
                           <div className="-mb-1.5 mt-1.5 flex flex-wrap items-center justify-between gap-2">
@@ -3156,6 +3424,7 @@ export function TripBuilderClient({
                       {children > 0
                         ? `, ${formatChildrenCount(children, locale)}`
                         : ""}
+                      {infants > 0 ? `, ${formatInfantsCount(infants, locale)}` : ""}
                     </span>
                     <span>·</span>
                     <span className="font-bold text-petrol">
@@ -3349,6 +3618,7 @@ export function TripBuilderClient({
             onSwapDays={swapDays}
             freeDates={freeDates}
             onToggleFree={toggleFreeDate}
+            stay={{ start: startDate, end: endDate }}
           />
           {homeTown && <PlanMap days={visualDays} home={homeTown} />}
           {totalPlannedCount > 0 && (
@@ -3452,6 +3722,7 @@ export function TripBuilderClient({
                     {children > 0
                       ? `, ${formatChildrenCount(children, locale)}`
                       : ""}
+                    {infants > 0 ? `, ${formatInfantsCount(infants, locale)}` : ""}
                     {" · "}
                     {activeCityMeta?.name}
                     {" · "}
