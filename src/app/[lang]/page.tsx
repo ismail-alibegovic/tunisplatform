@@ -303,7 +303,7 @@ export default async function HomePage({
       </section>
 
       {/* VIP: the example route itself (El Jem), then the difference in plain numbers */}
-      <section className="page-shell pt-16 sm:pt-28">
+      <section className="page-shell pb-8 pt-16 sm:pb-14 sm:pt-28">
         <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.vip.title} />
