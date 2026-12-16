@@ -263,6 +263,171 @@ export const OptionalExtraSchema = z.object({
 });
 export type OptionalExtra = z.infer<typeof OptionalExtraSchema>;
 
+export const GUIDE_LANGUAGES = [
+  "en",
+  "pl",
+  "fr",
+  "de",
+  "it",
+  "bs",
+  "sr",
+] as const;
+export const GuideLanguageSchema = z.enum(GUIDE_LANGUAGES);
+export type GuideLanguage = z.infer<typeof GuideLanguageSchema>;
+
+/** Text written in every active language, kept next to the data it describes. */
+export const LocalizedTextSchema = z.object({
+  en: z.string().min(1),
+  pl: z.string().min(1),
+});
+export type LocalizedText = z.infer<typeof LocalizedTextSchema>;
+
+/** Whether a meal is part of the offer. "to-confirm" until the operator says so. */
+export const MealStatusSchema = z.enum([
+  "included",
+  "not-included",
+  "optional",
+  "to-confirm",
+]);
+export type MealStatus = z.infer<typeof MealStatusSchema>;
+
+export const MEALS = ["breakfast", "lunch", "dinner"] as const;
+export type Meal = (typeof MEALS)[number];
+
+export const AccommodationTypeSchema = z.enum([
+  "hotel",
+  "beach-hotel",
+  "rural-guesthouse",
+  "traditional-house",
+  "desert-camp",
+]);
+export type AccommodationType = z.infer<typeof AccommodationTypeSchema>;
+
+/**
+ * "illustrative": a category only, no property chosen.
+ * "proposed": a property suggested to the operator, not agreed.
+ * "operator-confirmed": the operator has booked or approved it.
+ */
+export const AccommodationStatusSchema = z.enum([
+  "illustrative",
+  "proposed",
+  "operator-confirmed",
+]);
+export type AccommodationStatus = z.infer<typeof AccommodationStatusSchema>;
+
+export const RoomTypeSchema = z.enum(["single", "double", "twin", "triple", "family"]);
+export type RoomType = z.infer<typeof RoomTypeSchema>;
+
+export const CircuitAccommodationSchema = z.object({
+  id: z.string().min(1),
+  type: AccommodationTypeSchema,
+  place: LocalizedTextSchema,
+  /** The standard category, e.g. "4-star hotel" or "rural guesthouse". */
+  category: LocalizedTextSchema,
+  /** The VIP category, when it differs. */
+  vipCategory: LocalizedTextSchema.optional(),
+  /** A property name only once the operator confirms it. */
+  name: z.string().min(1).nullable().default(null),
+  status: AccommodationStatusSchema.default("illustrative"),
+  description: LocalizedTextSchema,
+  roomTypes: z.array(RoomTypeSchema).min(1).default(["single", "double", "twin"]),
+  imageId: z.string().optional(),
+  /** True when the photo shows the area or the kind of stay, not this property. */
+  imageIllustrative: z.boolean().default(true),
+  /** The guest's own hotel: not chosen, booked or priced by the operator. */
+  guestOwn: z.boolean().default(false),
+});
+export type CircuitAccommodation = z.infer<typeof CircuitAccommodationSchema>;
+
+export const CircuitDaySchema = z.object({
+  day: z.number().int().min(1).max(MAX_TOUR_DURATION_DAYS),
+  title: LocalizedTextSchema,
+  summary: LocalizedTextSchema,
+  meals: z.object({
+    breakfast: MealStatusSchema,
+    lunch: MealStatusSchema,
+    dinner: MealStatusSchema,
+  }),
+  /** Where the night is spent; null on the last day. */
+  accommodationId: z.string().min(1).nullable(),
+  /** Only when no road route exists; otherwise worked out from the road. */
+  estimatedKm: z.number().nonnegative().optional(),
+  estimatedDriveMinutes: z.number().int().nonnegative().optional(),
+  /** Free time at the hotel, with no driving. */
+  leisure: z.boolean().default(false),
+});
+export type CircuitDay = z.infer<typeof CircuitDaySchema>;
+
+export const OptionalExperienceSchema = z.object({
+  id: z.string().min(1),
+  day: z.number().int().min(1).max(MAX_TOUR_DURATION_DAYS).optional(),
+  title: LocalizedTextSchema,
+  description: LocalizedTextSchema,
+  /** Null until the operator sets a price: shown as "on request". */
+  price: z.number().positive().nullable().default(null),
+  pricingBasis: z.enum(["per-person", "per-booking"]).default("per-person"),
+});
+export type OptionalExperience = z.infer<typeof OptionalExperienceSchema>;
+
+export const CircuitEndpointSchema = z.enum([
+  "hotel",
+  "monastir-airport",
+  "enfidha-airport",
+  "tunis-airport",
+]);
+export type CircuitEndpoint = z.infer<typeof CircuitEndpointSchema>;
+
+export const CircuitSourceSchema = z.object({
+  label: z.string().min(1),
+  url: z.string().url(),
+  productIds: z.array(z.string()).default([]),
+});
+
+/**
+ * What a multi-day product holds beyond an excursion: nights, stays, meals,
+ * arrival and departure, tiers and the facts still to confirm. Country-neutral.
+ */
+export const CircuitPlanSchema = z.object({
+  nights: z.number().int().min(1).max(MAX_TOUR_DURATION_DAYS - 1),
+  arrival: z.array(CircuitEndpointSchema).min(1),
+  departure: z.array(CircuitEndpointSchema).min(1),
+  endpointNote: LocalizedTextSchema,
+  days: z.array(CircuitDaySchema).min(1),
+  accommodations: z.array(CircuitAccommodationSchema).min(1),
+  optionalExperiences: z.array(OptionalExperienceSchema).default([]),
+  tierComparison: z
+    .array(
+      z.object({
+        label: LocalizedTextSchema,
+        standard: LocalizedTextSchema,
+        vip: LocalizedTextSchema,
+      }),
+    )
+    .default([]),
+  guideLanguages: z.array(GuideLanguageSchema).min(1),
+  groupSize: z.object({
+    min: z.number().int().min(1),
+    max: z.number().int().min(1),
+  }),
+  familySuitability: z.object({
+    level: z.enum(["all-ages", "older-children", "adults"]),
+    note: LocalizedTextSchema,
+  }),
+  pricing: z.object({
+    /** Per person, per stay; null when the operator has not set it. */
+    singleSupplement: z.number().positive().nullable().default(null),
+    childRule: LocalizedTextSchema,
+    occupancy: LocalizedTextSchema,
+  }),
+  /** Nights the guest may add at a beach hotel in one of the hubs. */
+  beachNights: z
+    .object({ min: z.number().int().min(1), max: z.number().int().min(1) })
+    .optional(),
+  importantInfo: z.array(LocalizedTextSchema).default([]),
+  sources: z.array(CircuitSourceSchema).default([]),
+});
+export type CircuitPlan = z.infer<typeof CircuitPlanSchema>;
+
 export const TourSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
@@ -311,6 +476,8 @@ export const TourSchema = z.object({
   confirmationStatus: ConfirmationStatusSchema.default("demo-illustrative"),
   verificationStatus: VerificationStatusSchema.default("inferred-demo"),
   sourceUrls: z.array(z.string()).default([]),
+  /** Multi-day detail: stays, meals, arrival and departure. Circuits only. */
+  circuit: CircuitPlanSchema.optional(),
 });
 export type Tour = z.infer<typeof TourSchema>;
 
@@ -363,17 +530,6 @@ export const AttractionSchema = z.object({
 });
 export type Attraction = z.infer<typeof AttractionSchema>;
 
-export const GUIDE_LANGUAGES = [
-  "en",
-  "pl",
-  "fr",
-  "de",
-  "it",
-  "bs",
-  "sr",
-] as const;
-export const GuideLanguageSchema = z.enum(GUIDE_LANGUAGES);
-export type GuideLanguage = z.infer<typeof GuideLanguageSchema>;
 
 const LocalizedGuideSchema = z.object({
   role: z.string().min(1),
@@ -693,6 +849,24 @@ export const JourneyDetailsSchema = z.object({
   basedOn: z.string().max(120).optional(),
   /** Stops of that circuit the traveller would rather leave out. */
   skip: z.array(z.string().max(160)).max(40).optional(),
+  /** Rooms wanted, e.g. one double and one single. */
+  rooms: z
+    .object({
+      double: z.number().int().min(0).max(20),
+      twin: z.number().int().min(0).max(20),
+      single: z.number().int().min(0).max(20),
+      triple: z.number().int().min(0).max(20),
+    })
+    .optional(),
+  guideLanguage: GuideLanguageSchema.optional(),
+  /** Optional experiences of the circuit the traveller would like. */
+  experiences: z.array(z.string().max(80)).max(30).optional(),
+  /** Nights added at a beach hotel after the circuit. */
+  beachNights: z.number().int().min(0).max(13).optional(),
+  /** Free days added along the route. */
+  leisureDays: z.number().int().min(0).max(7).optional(),
+  /** Places the traveller would like to add. */
+  addPlaces: z.string().max(400).optional(),
 });
 export type JourneyDetails = z.infer<typeof JourneyDetailsSchema>;
 

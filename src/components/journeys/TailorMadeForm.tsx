@@ -27,6 +27,7 @@ import {
   formatPartySummary,
 } from "@/lib/i18n/formatting";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
+import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import { fill } from "@/lib/i18n/pages";
 import {
   checkJourneyFit,
@@ -78,6 +79,10 @@ export interface CircuitStart {
   /** Its main sights in route order, offered to keep or skip. */
   stops: string[];
   regions: JourneyRegion[];
+  /** Optional experiences of the circuit, offered as add-ons. */
+  experiences: { id: string; title: string }[];
+  /** Most beach nights that still fit the 14-day maximum. */
+  beachMax: number;
 }
 
 const toggle = <T,>(list: T[], item: T) =>
@@ -121,6 +126,11 @@ export function TailorMadeForm({
   const [adults, setAdults] = useState(count("adults", 1, 2));
   const [children, setChildren] = useState(count("children", 0, 0));
   const [skip, setSkip] = useState<string[]>([]);
+  const [leisureDays, setLeisureDays] = useState(0);
+  const [beachNights, setBeachNights] = useState(0);
+  const [addPlaces, setAddPlaces] = useState("");
+  const [extras, setExtras] = useState<string[]>([]);
+  const planCopy = getCircuitPlanCopy(locale).tailor;
   const [arrival, setArrival] = useState<JourneyPoint>("open");
   const [departure, setDeparture] = useState<JourneyPoint>("open");
   const [regions, setRegions] = useState<JourneyRegion[]>(
@@ -205,6 +215,14 @@ export function TailorMadeForm({
           dateOpen: false,
           basedOn: circuit?.slug,
           skip: circuit ? skip : [],
+          ...(circuit
+            ? {
+                leisureDays,
+                beachNights,
+                experiences: extras,
+                addPlaces: addPlaces.trim() || undefined,
+              }
+            : {}),
         },
         leadTraveller: contact.lead,
         notes: contact.values.notes.trim() || undefined,
@@ -246,6 +264,28 @@ export function TailorMadeForm({
       : []),
     ...(circuit && skip.length > 0
       ? [[copy.skipped, skip.join(", ")] as const]
+      : []),
+    ...(circuit &&
+    (leisureDays > 0 || beachNights > 0 || addPlaces.trim() || extras.length > 0)
+      ? [
+          [
+            planCopy.changesTitle,
+            [
+              leisureDays > 0 && fill(planCopy.summaryLeisure, { count: leisureDays }),
+              beachNights > 0 && fill(planCopy.summaryBeach, { count: beachNights }),
+              addPlaces.trim() && fill(planCopy.summaryAdd, { places: addPlaces.trim() }),
+              extras.length > 0 &&
+                fill(planCopy.summaryExperiences, {
+                  list: circuit.experiences
+                    .filter(({ id }) => extras.includes(id))
+                    .map(({ title }) => title)
+                    .join(", "),
+                }),
+            ]
+              .filter(Boolean)
+              .join("; "),
+          ] as const,
+        ]
       : []),
     [
       messages.tripBuilder.travellersLabel,
@@ -441,6 +481,85 @@ export function TailorMadeForm({
                       total: circuit.stops.length,
                     })}
                   </p>
+                </Group>
+              )}
+              {circuit && (
+                <Group title={planCopy.changesTitle}>
+                  <div data-testid="journey-changes" className="space-y-1">
+                    <Counter
+                      id="journey-leisure"
+                      label={planCopy.leisureDays}
+                      value={leisureDays}
+                      min={0}
+                      max={7}
+                      onChange={setLeisureDays}
+                    />
+                    {circuit.beachMax > 0 && (
+                      <Counter
+                        id="journey-beach"
+                        label={planCopy.beachNights}
+                        value={Math.min(beachNights, circuit.beachMax)}
+                        min={0}
+                        max={circuit.beachMax}
+                        onChange={setBeachNights}
+                      />
+                    )}
+                  </div>
+                  <label htmlFor="journey-add-places" className={`${label} mt-3`}>
+                    {planCopy.addPlaces}
+                  </label>
+                  <input
+                    id="journey-add-places"
+                    data-testid="journey-add-places"
+                    type="text"
+                    maxLength={400}
+                    value={addPlaces}
+                    onChange={(event) => setAddPlaces(event.target.value)}
+                    placeholder={planCopy.addPlacesHint}
+                    className="field mt-1.5"
+                  />
+                  {circuit.experiences.length > 0 && (
+                    <>
+                      <p className={`${label} mt-4`}>{planCopy.experiences}</p>
+                      <div className="mt-1.5 flex flex-wrap gap-2">
+                        {circuit.experiences.map((x) => (
+                          <Pill
+                            key={x.id}
+                            on={extras.includes(x.id)}
+                            onClick={() => setExtras(toggle(extras, x.id))}
+                          >
+                            {x.title}
+                          </Pill>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  <dl
+                    data-testid="journey-compare"
+                    className="mt-5 grid gap-3 rounded-2xl bg-linen p-4 text-[15px] leading-snug sm:grid-cols-2"
+                  >
+                    <div>
+                      <dt className="font-bold">{planCopy.original}</dt>
+                      <dd className="text-slate">
+                        {fill(planCopy.originalBody, {
+                          days: formatDaysCount(circuit.days, locale),
+                          stops: circuit.stops.join(", "),
+                        })}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="font-bold">{planCopy.yours}</dt>
+                      <dd>
+                        {fill(planCopy.originalBody, {
+                          days: formatDaysCount(
+                            Math.min(14, days + leisureDays + Math.min(beachNights, circuit.beachMax)),
+                            locale,
+                          ),
+                          stops: [...kept, ...(addPlaces.trim() ? [addPlaces.trim()] : [])].join(", "),
+                        })}
+                      </dd>
+                    </div>
+                  </dl>
                 </Group>
               )}
               <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">

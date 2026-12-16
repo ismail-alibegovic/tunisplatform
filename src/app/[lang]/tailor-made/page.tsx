@@ -12,6 +12,7 @@ import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale } from "@/config/locales";
+import { getCircuitPlan } from "@/lib/circuitPlan";
 import { toCircuitSummary } from "@/lib/circuitView";
 import { getAttractions } from "@/lib/data";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
@@ -88,6 +89,11 @@ export default async function TailorMadePage({ params }: { params: Params }) {
           .map(({ title }) => title),
       ),
     ],
+    experiences: getCircuitPlan(tour, lang).experiences.map(({ id, title }) => ({
+      id,
+      title,
+    })),
+    beachMax: getCircuitPlan(tour, lang).beachNights?.max ?? 0,
     regions: [
       ...new Set(
         tour.checkpoints.flatMap(({ attractionId }) => {

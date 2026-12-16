@@ -1,5 +1,6 @@
 import type { CircuitSummary } from "@/components/journeys/CircuitCard";
 import { getTourPath } from "@/lib/publicCatalogue";
+import { getCircuitPlan } from "@/lib/circuitPlan";
 import type { Season, Tour } from "@/types/domain";
 
 export const CIRCUIT_THEMES = [
@@ -8,6 +9,9 @@ export const CIRCUIT_THEMES = [
   "berber",
   "starwars",
   "north",
+  "coast",
+  "rural",
+  "grand",
   "trek",
 ] as const;
 export type CircuitTheme = (typeof CIRCUIT_THEMES)[number];
@@ -17,6 +21,8 @@ const HERITAGE = [
   "el-jem-amphitheatre", "dougga", "carthage-antonine-baths", "kairouan-great-mosque",
   "tunis-medina", "bardo-museum", "sousse-medina", "kerkouane", "sbeitla", "bulla-regia", "makthar",
 ];
+const COAST = ["kerkouane", "kelibia-fort", "nabeul", "hammamet-medina", "sidi-bou-said", "tabarka"];
+const RURAL = ["zriba-el-oulia", "zaghouan-water-temple", "takrouna", "toujane", "chenini", "douiret"];
 const NORTH = ["tabarka", "bulla-regia", "el-kef", "kerkouane", "kelibia-fort", "dougga", "testour"];
 
 /** Routes drafted for review that the operator has not yet agreed to run. */
@@ -35,12 +41,19 @@ export function getCircuitThemes(tour: Tour): CircuitTheme[] {
   if (has(BERBER, 2)) themes.push("berber");
   if (stops.has("ong-jemel") || /star-wars/.test(tour.slug)) themes.push("starwars");
   if (has(NORTH, 2)) themes.push("north");
+  if (has(COAST, 2) || (kinds.includes("mediterranean-coastal") && tour.circuit)) themes.push("coast");
+  if (has(RURAL, 2) || tour.circuit?.accommodations.some((a) => a.type === "rural-guesthouse")) themes.push("rural");
+  if (tour.durationDays >= 9) themes.push("grand");
   if (/camel|trek/.test(tour.slug)) themes.push("trek");
   return themes;
 }
 
 /** Brighter covers than the first record photo, from the route's own pictures. */
 const COVERS: Record<string, string> = {
+  "five-day-authentic-tunisia-zaghouan-carthage-cap-bon": "zriba-village-above",
+  "eight-day-coast-and-oasis-from-your-hotel": "douz-desert-dunes",
+  "eleven-day-classic-grand-tour-cap-bon-zaghouan": "dougga-capitol-front",
+  "four-day-new-year-in-the-sahara": "activity-desert-camp-stars",
   "five-day-star-wars-unesco-grand-tunisia-circuit":
     "tataouine-ksar-ouled-soltane",
   "seven-day-north-to-south-grand-circuit": "sidi-bou-said-rooftops",
@@ -70,6 +83,8 @@ function lowest(tour: Tour, tourType: "group" | "private"): number | null {
 
 export function toCircuitSummary(tour: Tour): CircuitSummary {
   const photo = getCircuitCover(tour);
+  // Facts only, so the language does not matter here.
+  const plan = getCircuitPlan(tour, "en");
   return {
     slug: tour.slug,
     path: getTourPath(tour),
@@ -86,5 +101,22 @@ export function toCircuitSummary(tour: Tour): CircuitSummary {
     hasStandard: tour.tourTypes.includes("group"),
     hasVip: tour.tourTypes.includes("private"),
     proposed: isProposedJourney(tour),
+    starts: [
+      ...tour.departureOptions.filter((o) => o.isAvailable).map((o) => o.citySlug),
+      ...plan.arrival.filter((point) => point !== "hotel"),
+    ],
+    stays: [
+      ...new Set(
+        plan.stays.map((stay) =>
+          stay.type === "desert-camp"
+            ? ("camp" as const)
+            : stay.type === "rural-guesthouse" || stay.type === "traditional-house"
+              ? ("guesthouse" as const)
+              : ("hotel" as const),
+        ),
+      ),
+    ],
+    beach: plan.beachNights !== null,
+    vipStays: plan.stays.some((stay) => stay.vipCategory !== null),
   };
 }

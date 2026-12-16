@@ -11539,7 +11539,219 @@
         "question": "Czy jest krótsza wersja?",
         "answer": "Tak. Trzydniowy trekking z Douz obejmuje dwie noce na wydmach."
       }
-    ]
+    ],
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-cx7-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-cx7-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-cx7-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-cx7-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-cx7-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-cx7-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-cx7-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-cx7-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-cx7-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-cx7-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-cx7-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-cx7-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    }
   },
   "eight-day-deep-south-ksour-and-oases": {
     "title": "Osiem dni na dalekim południu: ksary, wydmy i górskie oazy",
@@ -11738,7 +11950,219 @@
         "question": "Czy latem nie jest za gorąco?",
         "answer": "Lipiec i sierpień są na południu bardzo gorące. Zwiedzanie przenosi się na rano i wieczór, a obozy zastępują hotele."
       }
-    ]
+    ],
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-so8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-so8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-so8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-so8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-so8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-so8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-so8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-so8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-so8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-so8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-so8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-so8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    }
   },
   "nine-day-unesco-heritage-journey": {
     "title": "Dziewięć dni szlakiem UNESCO",
@@ -11944,7 +12368,219 @@
         "question": "Czy możemy dodać dzień na Saharze?",
         "answer": "Tak, przez opcję Dostosuj tę podróż. Rozszerzenie o Saharę dodaje dwa–trzy dni."
       }
-    ]
+    ],
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    }
   },
   "ten-day-grand-tour-of-tunisia": {
     "title": "Dziesięciodniowa wielka podróż po Tunezji",
@@ -12188,7 +12824,219 @@
         "question": "Czy może zakończyć się na lotnisku?",
         "answer": "Organizator może to zorganizować; zapytaj, wysyłając prośbę o ofertę."
       }
-    ]
+    ],
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-gt10-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-gt10-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-gt10-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-gt10-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-gt10-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-gt10-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-gt10-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-gt10-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-gt10-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-gt10-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-gt10-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-gt10-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    }
   },
   "eleven-day-coast-to-coast-road-trip": {
     "title": "Jedenaście dni: od wybrzeża do wybrzeża",
@@ -12436,6 +13284,1696 @@
       {
         "question": "Czy możemy zostać dłużej nad morzem?",
         "answer": "Tak. Przez opcję Dostosuj tę podróż możesz dodać dzień na plaży w Tabarce lub Kelibii."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-rt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-rt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-rt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-rt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-rt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-rt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-rt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-rt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-rt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-rt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-rt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-rt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    }
+  },
+  "five-day-authentic-tunisia-zaghouan-carthage-cap-bon": {
+    "title": "Pięć dni autentycznej Tunezji: Zaghouan, Kartagina i Cap Bon",
+    "subtitle": "Dwie noce w wiejskim pensjonacie pod górą Zaghouan, a w pobliżu Kartagina, medyna Tunisu i wybrzeże Cap Bon.",
+    "destinationRegion": "Hammamet, Zaghouan, Zriba El Oulia, Kartagina, Tunis, Korbous i Nabeul",
+    "durationLabel": "5 dni / 4 noce",
+    "summary": "Krótka podróż po zielonym północnym wschodzie: rzymska Świątynia Wód i górska wioska Zriba, dwie noce na wsi, dzień w Kartaginie, Sidi Bou Saïd i medynie Tunisu, a potem gorące źródła Korbous i garncarze z Nabeul.",
+    "editorialDescription": "To Tunezja w tempie spaceru. Większość podróży odbywa się w promieniu godziny jazdy od Hammametu, więc dni spędzasz na miejscu, a nie w drodze.\nSercem trasy są dwie noce na wsi pod Zaghouanem, gdzie wciąż biją źródła, które kiedyś zaopatrywały Kartaginę. Pieczesz chleb w piecu opalanym drewnem, oglądasz pracę dawnej tłoczni oliwy i o zmierzchu wchodzisz do opuszczonej berberyjskiej wioski Zriba El Oulia. Stamtąd Kartagina, Sidi Bou Saïd i medyna Tunisu to łatwa jednodniowa wycieczka.\nOstatni pełny dzień prowadzi wybrzeżem Cap Bon do gorących źródeł w Korbous i pracowni ceramiki w Nabeul, a kończy się kolacją pożegnalną w Hammamecie.",
+    "highlights": [
+      "Dwie noce w wiejskim pensjonacie pod górą Zaghouan",
+      "Rzymska Świątynia Wód, z której wypływał akwedukt Kartaginy",
+      "Zachód słońca w opuszczonej górskiej wiosce Zriba El Oulia",
+      "Kartagina, Sidi Bou Saïd i medyna Tunisu w jeden dzień",
+      "Gorące źródła w Korbous i garncarze z Nabeul"
+    ],
+    "included": [
+      "Klimatyzowany transport na całej trasie",
+      "4 noclegów jak w planie, potwierdzanych przez organizatora",
+      "Posiłki oznaczone w planie dnia jako wliczone",
+      "Licencjonowany przewodnik",
+      "Pieczenie chleba i tradycyjne rzemiosło w pensjonacie"
+    ],
+    "excluded": [
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Doświadczenia dodatkowe",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu",
+      "Bilety wstępu, chyba że oferta je obejmuje"
+    ],
+    "goodToKnow": [
+      "Żaden dzień nie ma więcej niż około trzech i pół godziny w drodze; najdłuższy jest dzień 4 wzdłuż wybrzeża Cap Bon.",
+      "Ścieżka do Zriby El Oulia jest miejscami stroma i nierówna; przydadzą się wygodne buty.",
+      "Goście mieszkający już w Hammamecie mogą zostać w swoim hotelu w noce 1 i 4.",
+      "To proponowana podróż. Terminy, pensjonat, hotele, posiłki i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Najlepiej od września do czerwca. Zimą i wiosną Zaghouan jest zielony i chłodny; w lipcu i sierpniu spacer pod górę lepiej zostawić na wieczór.",
+    "weatherDependency": {
+      "note": "Zimowy deszcz może sprawić, że ścieżka do Zriby będzie śliska; przewodnik może ją skrócić."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "au5-dep": {
+        "title": "Odbiór z hotelu lub przylot",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Przewodnik spotyka Cię w hotelu albo na lotnisku, jeśli przylatujesz tego dnia."
+      },
+      "au5-ham1": {
+        "title": "Noc w Hammamecie",
+        "locationName": "Hammamet",
+        "summary": "Wolne popołudnie nad morzem i kolacja powitalna.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "au5-temple": {
+        "title": "Świątynia Wód w Zaghouanie",
+        "locationName": "Zaghouan",
+        "summary": "Rzymskie sanktuarium przy źródle, które zasilało akwedukt Kartaginy."
+      },
+      "au5-town": {
+        "title": "Stare miasto Zaghouan",
+        "locationName": "Zaghouan",
+        "summary": "Rzymska brama i mauzoleum Sidi Alego Azouza."
+      },
+      "au5-zriba": {
+        "title": "Zriba El Oulia o zachodzie słońca",
+        "locationName": "Zriba El Oulia",
+        "summary": "Opuszczona berberyjska wioska kamiennych domów na zboczu.",
+        "expandableNotes": "Nierówne ścieżki; wygodne buty."
+      },
+      "au5-gh1": {
+        "title": "Noc w wiejskim pensjonacie",
+        "locationName": "Wieś pod Zaghouanem",
+        "summary": "Chleb z pieca opalanego drewnem, dawna tłocznia oliwy i wiejska kolacja.",
+        "expandableNotes": "Pensjonat potwierdza organizator."
+      },
+      "au5-carth": {
+        "title": "Kartagina: Termy Antoninusa i Byrsa",
+        "locationName": "Kartagina",
+        "summary": "Rzymskie termy nad morzem i wzgórze punickiego miasta."
+      },
+      "au5-sbs": {
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "summary": "Niebieskie drzwi, białe ściany i herbata miętowa nad zatoką."
+      },
+      "au5-medina": {
+        "title": "Medyna Tunisu",
+        "locationName": "Tunis",
+        "summary": "Kryte suki wokół meczetu Az-Zajtuna.",
+        "expandableNotes": "Obiad w tradycyjnej restauracji."
+      },
+      "au5-gh2": {
+        "title": "Druga noc w pensjonacie",
+        "locationName": "Wieś pod Zaghouanem",
+        "summary": "Powrót do wiejskiej ciszy na kolację.",
+        "expandableNotes": "Pensjonat potwierdza organizator."
+      },
+      "au5-korb": {
+        "title": "Gorące źródła w Korbous",
+        "locationName": "Korbous",
+        "summary": "Ciepłe źródła mineralne tam, gdzie wzgórza Cap Bon schodzą do morza.",
+        "expandableNotes": "Weź mały ręcznik na kąpiel stóp."
+      },
+      "au5-nab": {
+        "title": "Garncarze i targ przypraw w Nabeul",
+        "locationName": "Nabeul",
+        "summary": "Pracownia ceramiki i stragany z harissą i przyprawami.",
+        "expandableNotes": "Możliwa próba przy kole garncarskim."
+      },
+      "au5-hamm": {
+        "title": "Medyna Hammametu",
+        "locationName": "Hammamet",
+        "summary": "Spacer w murach do kasby nad morzem."
+      },
+      "au5-ham2": {
+        "title": "Noc w Hammamecie",
+        "locationName": "Hammamet",
+        "summary": "Kolacja pożegnalna z muzyką na żywo.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "au5-ret": {
+        "title": "Wolny poranek i powrót",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Czas nad morzem, potem przejazd do hotelu lub na lotnisko."
+      }
+    },
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-au5-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-au5-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-au5-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-au5-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-au5-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-au5-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-au5-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-au5-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-au5-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-au5-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-au5-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-au5-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy pensjonat to hotel?",
+        "answer": "Nie. To gospodarstwo z pokojami dla gości. Pokoje mają własne łazienki, posiłki to domowa kuchnia. Organizator podaje nazwę obiektu w ofercie."
+      },
+      {
+        "question": "Czy możemy potem zostać dłużej nad morzem?",
+        "answer": "Tak. Dodaj noce nad morzem w zapytaniu; zespół przygotuje ofertę hotelu w jednym z naszych sześciu miast."
+      }
+    ]
+  },
+  "eight-day-coast-and-oasis-from-your-hotel": {
+    "title": "Osiem dni: wybrzeże i oazy z Twojego hotelu",
+    "subtitle": "Tydzień w hotelu przy plaży, z dwiema nocami na Saharze, dniem w Tunisie i Kartaginie oraz wolnymi dniami na morze lub spa.",
+    "destinationRegion": "El Dżem, Matmata, Duz, Tozeur, Szebika, Kairuan, Tunis, Kartagina, Hammamet i Nabeul",
+    "durationLabel": "8 dni / 7 nocy",
+    "summary": "Pięć nocy w Twoim hotelu na wybrzeżu i dwie na południu. Dni na pustyni prowadzą przez El Dżem, Matmatę, wydmy Duzu, Szott el-Dżerid i górskie oazy; dwie wycieczki jednodniowe docierają do Tunisu, Kartaginy, Sidi Bou Saïd, Hammametu i Nabeul.",
+    "editorialDescription": "Wielu gości chce zobaczyć pustynię i najważniejsze zabytki, nie rezygnując z hotelu przy plaży. Ten program zostawia Twój pokój na wybrzeżu i wypełnia wokół niego cały tydzień.\nNajpierw południe, w trzy dni: El Dżem i troglodyckie domy Matmaty w drodze do Duzu, solne jezioro i oazy Szebika i Tamerza samochodem terenowym, a w drodze powrotnej Kairuan. Po wolnym dniu wycieczka do medyny Tunisu, Kartaginy i Sidi Bou Saïd, a kolejna do medyny Hammametu i garncarzy z Nabeul.\nWolne dni należą do Ciebie: plaża, basen albo centrum talasoterapii, które ma wiele hoteli w Monastyrze, Susie i Hammamecie.",
+    "highlights": [
+      "Zostajesz w swoim hotelu przy plaży przez pięć z siedmiu nocy",
+      "El Dżem, Matmata i wydmy Duzu",
+      "Szebika i Tamerza samochodem terenowym",
+      "Dzień w Tunisie, Kartaginie i Sidi Bou Saïd",
+      "Wolne dni na plażę lub talasoterapię"
+    ],
+    "included": [
+      "Klimatyzowany transport na całej trasie",
+      "2 noclegów jak w planie, potwierdzanych przez organizatora",
+      "Posiłki oznaczone w planie dnia jako wliczone",
+      "Licencjonowany przewodnik",
+      "Samochód terenowy do górskich oaz",
+      "Dwie wycieczki jednodniowe z hotelu"
+    ],
+    "excluded": [
+      "Twój hotel na wybrzeżu (pięć nocy), chyba że poprosisz nas o rezerwację",
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Doświadczenia dodatkowe",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu",
+      "Talasoterapia i zabiegi spa"
+    ],
+    "goodToKnow": [
+      "Dni na pustyni są długie: około sześciu godzin w drodze w dniach 2 i 4, z postojami po drodze.",
+      "Na dwie noce na południu zatrzymujesz pokój w swoim hotelu; poinformuj hotel albo poproś nas o organizację.",
+      "Dwie wycieczki jednodniowe mogą zamienić się dniami, zależnie od wydarzeń w hotelu lub pogody.",
+      "To proponowany program. Terminy, hotele na południu, posiłki i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Najlepiej od października do maja, gdy dni na pustyni są przyjemne, a wybrzeże spokojne. Latem dni na południu zaczynają się przed świtem.",
+    "weatherDependency": {
+      "note": "Wiosenny wiatr z piaskiem może zamknąć trasę terenową; przewodnik wybiera wtedy drogę asfaltową."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "co8-dep": {
+        "title": "Powitanie w hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Krótkie spotkanie z przewodnikiem; przyloty odbieramy na życzenie."
+      },
+      "co8-eljem": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "summary": "Trzeci co do wielkości amfiteatr rzymski."
+      },
+      "co8-matm": {
+        "title": "Troglodyckie domy w Matmacie",
+        "locationName": "Matmata",
+        "summary": "Domy wykopane w ziemi, obiad w pobliżu."
+      },
+      "co8-douz": {
+        "title": "Noc w Duzie",
+        "locationName": "Duz",
+        "summary": "Zachód słońca na skraju Wielkiego Ergu.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "co8-chott": {
+        "title": "Szott el-Dżerid",
+        "locationName": "Szott el-Dżerid",
+        "summary": "Grobla przez wielkie słone jezioro."
+      },
+      "co8-chebika": {
+        "title": "Górska oaza Szebika",
+        "locationName": "Szebika",
+        "summary": "Źródło i palmy w skalnym wąwozie, samochodem terenowym."
+      },
+      "co8-tamerza": {
+        "title": "Kanion Tamerza",
+        "locationName": "Tamerza",
+        "summary": "Wodospad i stara wioska na klifie."
+      },
+      "co8-tozeur": {
+        "title": "Noc w Tozeurze",
+        "locationName": "Tozeur",
+        "summary": "Wieczorny spacer po starym mieście z cegły.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "co8-kair": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Kairuan",
+        "summary": "Najstarszy wielki meczet w Afryce Północnej.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "co8-back1": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Kolacja i noc w Twoim hotelu."
+      },
+      "co8-free1": {
+        "title": "Wolny dzień w hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Plaża, basen albo zabieg talasoterapii."
+      },
+      "co8-tunmed": {
+        "title": "Medyna Tunisu",
+        "locationName": "Tunis",
+        "summary": "Suki wokół meczetu Az-Zajtuna."
+      },
+      "co8-carth": {
+        "title": "Termy Antoninusa w Kartaginie",
+        "locationName": "Kartagina",
+        "summary": "Rzymskie termy nad brzegiem morza."
+      },
+      "co8-sbs": {
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "summary": "Niebiesko-białe uliczki nad zatoką."
+      },
+      "co8-back2": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Wieczór w Twoim hotelu."
+      },
+      "co8-hamm": {
+        "title": "Medyna Hammametu",
+        "locationName": "Hammamet",
+        "summary": "Otoczone murami miasto i kasba nad morzem."
+      },
+      "co8-nab": {
+        "title": "Garncarze i targ w Nabeul",
+        "locationName": "Nabeul",
+        "summary": "Malowana ceramika; w piątki cotygodniowy targ."
+      },
+      "co8-back3": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Ostatni wieczór w Twoim hotelu."
+      },
+      "co8-ret": {
+        "title": "Wyjazd",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Czas wolny, potem na życzenie transfer na lotnisko."
+      }
+    },
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-co8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-co8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-co8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-co8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-co8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-co8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-co8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-co8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-co8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-co8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-co8-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-co8-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy płacimy za hotel dwa razy?",
+        "answer": "Zwykle zatrzymujesz pokój na dwie noce na południu. Jeśli hotel na to pozwala, organizator wyceni program bez tych nocy w Twoim hotelu."
+      },
+      {
+        "question": "Czy możecie zarezerwować też hotel przy plaży?",
+        "answer": "Tak, na życzenie. Napisz o tym w uwagach i wybierz miasto."
+      }
+    ]
+  },
+  "eleven-day-classic-grand-tour-cap-bon-zaghouan": {
+    "title": "Jedenaście dni: klasyczna wielka podróż przez Cap Bon, Zaghouan i oazy",
+    "subtitle": "Klasyczna pętla z noclegami w hotelach i wiejskim pensjonacie: Tunis, Kartagina, Cap Bon, Dougga, Zaghouan, Kairuan, Tozeur, Duz, Matmata, El Dżem i Susa.",
+    "destinationRegion": "Hammamet, Tunis, Cap Bon, Dougga, Zaghouan, Kairuan, Tozeur, Duz, Matmata, El Dżem i Susa",
+    "durationLabel": "11 dni / 10 nocy",
+    "summary": "Jedenaście dni bez namiotów i długich dni w terenie: trzy noce w Hammamecie na Tunis i Cap Bon, dwie w pensjonacie pod Zaghouanem, dwie w Tozeurze, jedna w Duzie i dwie w Susie.",
+    "editorialDescription": "To objazd Tunezji, o którym myśli większość osób jadących tu po raz pierwszy, w wygodnym tempie i z noclegami w hotelach, z dwiema nocami na wsi zamiast obozu na pustyni.\nPierwsze dni mijają w okolicy Hammametu: medyna Tunisu, Kartagina i Sidi Bou Saïd, potem półwysep Cap Bon z garncarzami, twierdzą w Kelibii i punickim miastem Kerkouane. Z Duggi, najlepiej zachowanego rzymskiego miasta Afryki, trasa skręca do wiejskiego pensjonatu pod górą Zaghouan.\nPotem długa droga na południe: Kairuan, dwie noce w Tozeurze na górskie oazy, solne jezioro i noc na skraju wydm w Duzie. Droga powrotna mija podziemne domy Matmaty, targ przypraw w Gabesie i El Dżem, a kończy się dwoma spokojnymi dniami w Susie.",
+    "highlights": [
+      "Tunis, Kartagina, Sidi Bou Saïd i Cap Bon z jednego hotelu",
+      "Dougga i dwie noce w pensjonacie pod Zaghouanem",
+      "Dwie noce w Tozeurze na Szebikę i Tamerzę",
+      "Wydmy Duzu i troglodyckie domy Matmaty",
+      "El Dżem i dwa spokojne dni w Susie na koniec"
+    ],
+    "included": [
+      "Klimatyzowany transport na całej trasie",
+      "10 noclegów jak w planie, potwierdzanych przez organizatora",
+      "Posiłki oznaczone w planie dnia jako wliczone",
+      "Licencjonowany przewodnik",
+      "Samochód terenowy do górskich oaz"
+    ],
+    "excluded": [
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Doświadczenia dodatkowe",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu",
+      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje"
+    ],
+    "goodToKnow": [
+      "Dzień 6, z Zaghouanu do Tozeuru przez Kairuan, jest najdłuższy: około sześciu godzin w drodze.",
+      "Goście mieszkający w Hammamecie lub Susie mogą zostać w swoim hotelu w te noce.",
+      "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
+      "To proponowana podróż. Terminy, hotele, pensjonat, posiłki i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Polecana wiosną i jesienią, dobra zimą. W lipcu i sierpniu dni na południu są bardzo gorące, a zwiedzanie zaczyna się wcześnie.",
+    "weatherDependency": {
+      "note": "Zimowy deszcz na północy może skrócić zwiedzanie na otwartym powietrzu."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "gt11-dep": {
+        "title": "Odbiór z hotelu lub przylot",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Przewodnik spotyka Cię w hotelu lub na lotnisku."
+      },
+      "gt11-ham1": {
+        "title": "Noc w Hammamecie",
+        "locationName": "Hammamet",
+        "summary": "Kolacja powitalna.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt11-med": {
+        "title": "Medyna Tunisu",
+        "locationName": "Tunis",
+        "summary": "Suki i meczet Az-Zajtuna."
+      },
+      "gt11-carth": {
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "summary": "Termy Antoninusa nad morzem."
+      },
+      "gt11-sbs": {
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "summary": "Czas wolny w niebieskiej wiosce."
+      },
+      "gt11-ham2": {
+        "title": "Noc w Hammamecie",
+        "locationName": "Hammamet",
+        "summary": "Powrót do hotelu.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt11-nab": {
+        "title": "Nabeul",
+        "locationName": "Nabeul",
+        "summary": "Garncarze i stragany z przyprawami."
+      },
+      "gt11-kel": {
+        "title": "Twierdza w Kelibii",
+        "locationName": "Kelibia",
+        "summary": "Forteca nad portem rybackim."
+      },
+      "gt11-kerk": {
+        "title": "Kerkouane",
+        "locationName": "Kerkouane",
+        "summary": "Punickie miasto nietknięte od starożytności."
+      },
+      "gt11-ham3": {
+        "title": "Noc w Hammamecie",
+        "locationName": "Hammamet",
+        "summary": "Wieczór w hotelu.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt11-doug": {
+        "title": "Dougga",
+        "locationName": "Dougga",
+        "summary": "Kapitol, teatr i ulice rzymskiego miasta na wzgórzu."
+      },
+      "gt11-gh1": {
+        "title": "Noc w wiejskim pensjonacie",
+        "locationName": "Wieś pod Zaghouanem",
+        "summary": "Wiejska kolacja.",
+        "expandableNotes": "Pensjonat potwierdza organizator."
+      },
+      "gt11-temple": {
+        "title": "Świątynia Wód w Zaghouanie",
+        "locationName": "Zaghouan",
+        "summary": "Źródło akweduktu Kartaginy."
+      },
+      "gt11-zriba": {
+        "title": "Zriba El Oulia",
+        "locationName": "Zriba El Oulia",
+        "summary": "Opuszczona berberyjska wioska na wzgórzu."
+      },
+      "gt11-gh2": {
+        "title": "Druga noc w pensjonacie",
+        "locationName": "Wieś pod Zaghouanem",
+        "summary": "Rzemiosło po południu i berberyjska kolacja.",
+        "expandableNotes": "Pensjonat potwierdza organizator."
+      },
+      "gt11-kair": {
+        "title": "Kairuan",
+        "locationName": "Kairuan",
+        "summary": "Wielki Meczet i medyna.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "gt11-toz1": {
+        "title": "Noc w Tozeurze",
+        "locationName": "Tozeur",
+        "summary": "Przyjazd między palmy.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt11-cheb": {
+        "title": "Szebika",
+        "locationName": "Szebika",
+        "summary": "Samochodem terenowym do źródła w wąwozie."
+      },
+      "gt11-tam": {
+        "title": "Tamerza",
+        "locationName": "Tamerza",
+        "summary": "Kanion i wodospad."
+      },
+      "gt11-toz2": {
+        "title": "Noc w Tozeurze",
+        "locationName": "Tozeur",
+        "summary": "Stare miasto po południu.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt11-chott": {
+        "title": "Szott el-Dżerid",
+        "locationName": "Szott el-Dżerid",
+        "summary": "Grobla przez solne jezioro."
+      },
+      "gt11-douz": {
+        "title": "Noc w Duzie",
+        "locationName": "Duz",
+        "summary": "Wolne popołudnie na wydmach.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt11-matm": {
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Podziemny dom rodziny."
+      },
+      "gt11-eljem": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "summary": "Obiad w pobliżu, potem arena."
+      },
+      "gt11-sou1": {
+        "title": "Noc w Susie",
+        "locationName": "Susa",
+        "summary": "Znów na wybrzeżu.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt11-soumed": {
+        "title": "Medyna Susy",
+        "locationName": "Susa",
+        "summary": "Ribat, Wielki Meczet i mury."
+      },
+      "gt11-pek": {
+        "title": "Port El Kantaoui",
+        "locationName": "Port El Kantaoui",
+        "summary": "Marina; popołudnie wolne."
+      },
+      "gt11-sou2": {
+        "title": "Noc w Susie",
+        "locationName": "Susa",
+        "summary": "Ostatni wieczór na wybrzeżu.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "gt11-ret": {
+        "title": "Powrót",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Do hotelu lub na lotnisko."
+      }
+    },
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-gt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-gt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-gt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-gt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-gt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-gt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-gt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-gt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-gt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-gt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-gt11-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-gt11-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od dziesięciodniowej Wielkiej podróży?",
+        "answer": "Ta trasa ma noclegi w hotelach i pensjonacie, dodaje Cap Bon i Susę, a pomija obóz na pustyni i ksary wokół Tatawinu."
+      },
+      {
+        "question": "Czy możemy zakończyć na lotnisku?",
+        "answer": "Tak. Wybierz lotnisko jako miejsce zakończenia w zapytaniu."
+      }
+    ]
+  },
+  "four-day-new-year-in-the-sahara": {
+    "title": "Cztery dni: Sylwester na Saharze",
+    "subtitle": "Od 30 grudnia do 2 stycznia: El Dżem i Matmata, sylwestrowa kolacja w namiocie na wydmach Duzu, potem oazy Tozeuru.",
+    "destinationRegion": "El Dżem, Matmata, Duz, Szott el-Dżerid, Tozeur, Szebika i Kairuan",
+    "durationLabel": "4 dni / 3 noce",
+    "summary": "Wyjazd w stałym terminie zimowym: dwie noce w Duzie z sylwestrem w beduińskim namiocie na skraju Wielkiego Ergu, noc w Tozeurze i górskie oazy w Nowy Rok.",
+    "editorialDescription": "Na przełomie roku wybrzeże jest spokojne, a Sahara w najlepszej formie: chłodne, przejrzyste dni i zimne, gwiaździste noce.\nTa krótka podróż rusza 30 grudnia przez El Dżem i Matmatę i dociera do Duzu na zachód słońca. Sylwestra spędzasz na pustyni: rano solne jezioro, obiad w gaju palmowym, o zmierzchu przejażdżka na wielbłądzie lub bryczką przez wydmy, a wieczorem kolacja z muzyką w dużym beduińskim namiocie. Chętni mogą przenocować w obozie na pustyni.\nW Nowy Rok przejeżdżasz przez Szott el-Dżerid do Tozeuru i oaz Szebika i Tamerza, a 2 stycznia wracasz przez Kairuan.",
+    "highlights": [
+      "Sylwestrowa kolacja w beduińskim namiocie na wydmach",
+      "Przejażdżka na wielbłądzie lub bryczką przez wydmy o zachodzie",
+      "El Dżem i podziemne domy Matmaty",
+      "Nowy Rok w oazach Szebika i Tamerza"
+    ],
+    "included": [
+      "Klimatyzowany transport na całej trasie",
+      "3 noclegów jak w planie, potwierdzanych przez organizatora",
+      "Posiłki oznaczone w planie dnia jako wliczone",
+      "Licencjonowany przewodnik",
+      "Kolacja sylwestrowa z muzyką",
+      "Przejażdżka na wielbłądzie lub bryczką 31 grudnia"
+    ],
+    "excluded": [
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Doświadczenia dodatkowe",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu",
+      "Noc w obozie na pustyni zamiast w hotelu"
+    ],
+    "goodToKnow": [
+      "Zimowe noce na pustyni są zimne, często bliskie zera; weź ciepłą warstwę.",
+      "Dni 1 i 4 to około sześciu godzin w drodze, z postojami po drodze.",
+      "Terminy są stałe; inne zimowe terminy są możliwe jako podróż prywatna.",
+      "To proponowany wyjazd. Odbędzie się tylko po potwierdzeniu przez organizatora; nie jest to wyjazd gwarantowany."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Odbywa się raz w roku, od 30 grudnia do 2 stycznia. Ta sama trasa sprawdza się w inne zimowe terminy, bez kolacji sylwestrowej.",
+    "weatherDependency": {
+      "note": "Wiatr może odwołać przejażdżkę po wydmach; kolacja odbywa się w każdym przypadku."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "ny4-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "30 grudnia, wczesnym rankiem."
+      },
+      "ny4-eljem": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "summary": "Rzymska arena."
+      },
+      "ny4-matm": {
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Obiad przy podziemnych domach."
+      },
+      "ny4-douz1": {
+        "title": "Noc w Duzie",
+        "locationName": "Duz",
+        "summary": "Zachód słońca na wydmach.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "ny4-chott": {
+        "title": "Szott el-Dżerid",
+        "locationName": "Szott el-Dżerid",
+        "summary": "Solne jezioro w porannym świetle."
+      },
+      "ny4-tent": {
+        "title": "Wydmy i namiot sylwestrowy",
+        "locationName": "Wydmy koło Duzu",
+        "summary": "O zmierzchu wielbłąd lub bryczka, potem kolacja i muzyka w namiocie."
+      },
+      "ny4-douz2": {
+        "title": "Noc w Duzie",
+        "locationName": "Duz",
+        "summary": "Powrót do hotelu albo noc w obozie.",
+        "expandableNotes": "Hotel lub obóz potwierdza organizator."
+      },
+      "ny4-cheb": {
+        "title": "Szebika i Tamerza",
+        "locationName": "Szebika",
+        "summary": "Górskie oazy w Nowy Rok."
+      },
+      "ny4-toz": {
+        "title": "Noc w Tozeurze",
+        "locationName": "Tozeur",
+        "summary": "Spokojny wieczór przy gaju palmowym.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "ny4-kair": {
+        "title": "Kairuan",
+        "locationName": "Kairuan",
+        "summary": "Wielki Meczet w drodze powrotnej.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "ny4-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "2 stycznia, późnym popołudniem."
+      }
+    },
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mon-ny4-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-ny4-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "sou-ny4-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-ny4-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "por-ny4-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-ny4-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "mah-ny4-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-ny4-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "ham-ny4-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-ny4-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+        },
+        "variants": {
+          "tun-ny4-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-ny4-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy wyjazd jest gwarantowany?",
+        "answer": "Nie. To proponowany wyjazd; organizator potwierdza, czy się odbędzie i w jakiej cenie."
+      },
+      {
+        "question": "Czy możemy przejechać tę trasę w innym terminie?",
+        "answer": "Tak, jako podróż prywatna zimą, bez kolacji sylwestrowej. Zapytaj przez Dostosuj tę podróż."
       }
     ]
   }

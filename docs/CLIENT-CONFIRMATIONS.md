@@ -16,8 +16,33 @@ From [DEPART-FINAL-GAP-AUDIT.md](DEPART-FINAL-GAP-AUDIT.md). Nothing below is sh
 | Transfer prices and vehicles | Transfers are a request; no price or vehicle is promised | Prices per route, vehicle types and capacity |
 | Group departure calendar | Weekly operating days and seasons are illustrative; no seats are shown | Real departure dates and seat limits (via Travline) |
 | MICE and company groups | Only a "Group or company outing" request link | Whether this is offered; see the checklist in the audit |
-| 8 to 10-day circuits | Five proposed journeys of 7 to 11 days added on `feature/seasonal-multiday`, on request; see below | Which, if any, to run, with hotels, board and prices |
+| 8 to 10-day circuits | Five proposed journeys of 7 to 11 days added on `feature/seasonal-multiday`, and four more on `feature/carrefour-circuits`, on request; see below | Which, if any, to run, with hotels, board and prices |
 | Reviews and support hours | None shown | Review source; real support hours |
+
+## Carrefour catalogue review, 16 December 2026
+
+Four journeys adapted from the Carrefour Voyages Tunisia catalogue (46 products, 17 unique routes) are on `feature/carrefour-circuits` as **proposals**. See [CARREFOUR-CATALOGUE-AUDIT.md](CARREFOUR-CATALOGUE-AUDIT.md) and [CIRCUIT-PRODUCT-MATRIX.md](CIRCUIT-PRODUCT-MATRIX.md).
+
+| ID | Item | What the preview does | To confirm |
+| --- | --- | --- | --- |
+| CC-C1 | The four new journeys (5-day Authentic, 8-day Coast & Oasis, 11-day Classic Grand Tour, 4-day New Year) | "Proposed, awaiting operator approval"; Standard and VIP on request; quote only | Which to run, and the route of each day |
+| CC-C2 | Rural guesthouse near Zaghouan (5- and 11-day) | "Rural guesthouse", no name; photo of the Zaghouan countryside marked illustrative | Which guesthouse, whether a partnership exists, room types, and whether it takes groups of 16 |
+| CC-C3 | Order of nights on the 5-day journey | Hotel nights 1 and 4, guesthouse nights 2 and 3 (the reference contradicts itself) | That this order is right |
+| CC-C4 | Meals on the 5-day journey | Day 1 dinner "to be confirmed"; day 4 breakfast included; drinks excluded | Board basis per night |
+| CC-C5 | Hotel categories | Standard 4-star, VIP 5-star where the town has one; all marked "category only" | Categories, or named hotels, per town and tier |
+| CC-C6 | 8-day Coast & Oasis and the guest's own hotel | Five nights at the guest's own hotel, not included; two nights in the south; the guest keeps the room | Sell it with or without the coast hotel? Can you book coast hotels? |
+| CC-C7 | New Year departure | 30 December to 2 January, two nights in Douz, dinner in a tent, optional camp night; not guaranteed | Whether it runs, minimum group, the dinner venue and the camp |
+| CC-C8 | Airport start and end | Every circuit except New Year lists Monastir, Enfidha-Hammamet and Tunis-Carthage "on request"; no flights | Which airports you serve on the first and last day, and transfer prices |
+| CC-C9 | Night in a troglodyte house; camel ride to a nomad camp | Not built; guests can ask for "traditional houses where possible" | Whether you can offer either from the six hubs |
+| CC-C10 | Beach nights after a circuit | Up to the 14-day maximum, quoted on request | Hotels and board for extensions, and in which towns |
+| CC-C11 | Optional experiences (hammam, horse ride, pottery wheel, spa, camel, carriage, quad, thalassotherapy, Bardo, Ong Jemel, camp night) | Listed per journey, all "price on request" | Which you offer, and at what price |
+| CC-C12 | Guide languages | English, French, German and Polish on the four journeys; the guest picks one in the request | Which languages each departure can guarantee |
+| CC-C13 | Group size | Standard 2 to 16, VIP up to 6 | Real minimum and maximum, per vehicle |
+| CC-C14 | Single supplement and child prices | Not set: "set by the operator with the offer"; children up to 12 reduced | Amounts, and the child age band |
+| CC-C15 | Meals on the older circuits | All "to be confirmed" on their pages | Board basis per day for the 11 older circuits |
+| CC-C16 | Djerba routes (Balade Tunisienne, Réveillon from Djerba, the southern 4x4 circuits from Djerba) | Not built; Djerba stays out of scope | Are Djerba overnights acceptable inside a loop that starts and ends at the hubs? |
+| CC-C17 | Long days | 11-day journey day 6 about 6 h on the road; 8-day and New Year days 1 and 4 about 6 h | Accept, or add a night (for example in Kairouan) |
+| CC-C18 | Polish text of the five journeys from 15 December | Their Standard and VIP descriptions were English on Polish pages; translated on this branch | Nothing; for information |
 
 ## Seasonal emphasis and longer journeys, 15 December 2026
 

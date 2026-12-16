@@ -11,12 +11,14 @@ export function Counter({
   label,
   value,
   min,
+  max = 30,
   onChange,
 }: {
   id: string;
   label: string;
   value: number;
   min: number;
+  max?: number;
   onChange: (value: number) => void;
 }) {
   const { locale } = useLocale();
@@ -45,7 +47,7 @@ export function Counter({
         <button
           type="button"
           aria-label={fill(copy.more, { who: label })}
-          disabled={value >= 30}
+          disabled={value >= max}
           onClick={() => onChange(value + 1)}
           className={button}
         >

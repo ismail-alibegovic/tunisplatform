@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CircuitDetail } from "@/components/journeys/CircuitDetail";
 import { ACTIVE_LOCALES, isActiveLocale } from "@/config/locales";
+import { getCircuitPlan } from "@/lib/circuitPlan";
 import { getCircuitCover, toCircuitSummary } from "@/lib/circuitView";
 import { getRoadRoutes } from "@/lib/data";
 import {
@@ -72,9 +73,19 @@ export default async function CircuitPage({ params }: { params: Params }) {
     .slice(0, 2)
     .map(toCircuitSummary);
 
+  const safePhoto = (id: string) => {
+    try {
+      return photo(id);
+    } catch {
+      return null;
+    }
+  };
+  const plan = getCircuitPlan(tour, lang, safePhoto);
+
   return (
     <CircuitDetail
       tour={tour}
+      plan={plan}
       roads={roads}
       cities={cities}
       photos={Object.fromEntries(

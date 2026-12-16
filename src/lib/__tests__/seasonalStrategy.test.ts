@@ -157,6 +157,7 @@ describe("circuit discovery", () => {
     );
     expect(parsed).toEqual({
       days: 9, season: "summer", theme: "heritage", format: "vip", price: "on-request", date: "2027-02-01",
+      start: null, stay: null, budget: null, collection: null,
     });
     expect(serializeCircuitFilters(parsed)).toBe(
       "days=9&season=summer&theme=heritage&format=vip&price=on-request&date=2027-02-01",

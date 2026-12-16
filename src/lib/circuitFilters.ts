@@ -1,6 +1,61 @@
 import type { CircuitSummary } from "@/components/journeys/CircuitCard";
 import { getRecommendedSeasonsForMonth } from "@/lib/availability";
 import { CIRCUIT_THEMES, type CircuitTheme } from "@/lib/circuitView";
+import { DEPARTURE_HUB_SLUGS } from "@/types/domain";
+
+/** Where a journey can start: one of the six towns, or an airport. */
+export const CIRCUIT_STARTS = [
+  ...DEPARTURE_HUB_SLUGS,
+  "monastir-airport",
+  "enfidha-airport",
+  "tunis-airport",
+] as const;
+export type CircuitStart = (typeof CIRCUIT_STARTS)[number];
+
+export const CIRCUIT_STAYS = ["hotel", "guesthouse", "camp"] as const;
+export type CircuitStayKind = (typeof CIRCUIT_STAYS)[number];
+
+export const CIRCUIT_BUDGETS = ["to-500", "500-1000", "from-1000"] as const;
+export type CircuitBudget = (typeof CIRCUIT_BUDGETS)[number];
+
+/** Ready-made selections of the same routes, never copies of them. */
+export const CIRCUIT_COLLECTIONS = [
+  "five-days",
+  "one-week",
+  "sahara",
+  "heritage",
+  "grand",
+  "premium",
+  "beach",
+] as const;
+export type CircuitCollection = (typeof CIRCUIT_COLLECTIONS)[number];
+
+export function inCollection(c: CircuitSummary, collection: CircuitCollection): boolean {
+  switch (collection) {
+    case "five-days":
+      return c.days === 5;
+    case "one-week":
+      return c.days >= 7 && c.days <= 8;
+    case "sahara":
+      return c.themes.includes("sahara");
+    case "heritage":
+      return c.themes.includes("heritage") || c.themes.includes("rural");
+    case "grand":
+      return c.themes.includes("grand");
+    case "premium":
+      return c.hasVip && c.days >= 4 && c.vipStays;
+    case "beach":
+      return c.beach && c.days <= 8;
+  }
+}
+
+function inBudget(c: CircuitSummary, budget: CircuitBudget): boolean {
+  const price = c.standard ?? c.vip;
+  if (price === null) return false;
+  if (budget === "to-500") return price <= 500;
+  if (budget === "500-1000") return price > 500 && price <= 1000;
+  return price > 1000;
+}
 
 export const CIRCUIT_SEASONS = ["spring", "summer", "autumn", "winter"] as const;
 export type CircuitSeason = (typeof CIRCUIT_SEASONS)[number];
@@ -14,6 +69,10 @@ export interface CircuitFilters {
   price: "priced" | "on-request" | null;
   /** A travel date: keeps routes whose proposed months include it. */
   date: string;
+  start: CircuitStart | null;
+  stay: CircuitStayKind | null;
+  budget: CircuitBudget | null;
+  collection: CircuitCollection | null;
 }
 
 export const NO_CIRCUIT_FILTERS: CircuitFilters = {
@@ -23,6 +82,10 @@ export const NO_CIRCUIT_FILTERS: CircuitFilters = {
   format: null,
   price: null,
   date: "",
+  start: null,
+  stay: null,
+  budget: null,
+  collection: null,
 };
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -71,7 +134,11 @@ export function filterCircuits(
         (filters.format === "vip" ? c.hasVip : c.hasStandard)) &&
       (filters.price === null ||
         (filters.price === "priced") === (c.standard !== null || c.vip !== null)) &&
-      getCircuitDateFit(c, filters.date) !== "closed",
+      getCircuitDateFit(c, filters.date) !== "closed" &&
+      (filters.start === null || c.starts.includes(filters.start)) &&
+      (filters.stay === null || c.stays.includes(filters.stay)) &&
+      (filters.budget === null || inBudget(c, filters.budget)) &&
+      (filters.collection === null || inCollection(c, filters.collection)),
   );
 }
 
@@ -82,6 +149,8 @@ export function parseCircuitFilters(params: URLSearchParams): CircuitFilters {
   const format = params.get("format");
   const price = params.get("price");
   const date = params.get("date") ?? "";
+  const pick = <T extends string>(list: readonly T[], key: string): T | null =>
+    (list as readonly string[]).includes(params.get(key) ?? "") ? (params.get(key) as T) : null;
   return {
     days: Number.isInteger(days) && days >= 2 && days <= 14 ? days : null,
     // The homepage links with peak-summer too; the list knows it as summer.
@@ -97,6 +166,10 @@ export function parseCircuitFilters(params: URLSearchParams): CircuitFilters {
     format: format === "standard" || format === "vip" ? format : null,
     price: price === "priced" || price === "on-request" ? price : null,
     date: ISO_DATE.test(date) ? date : "",
+    start: pick(CIRCUIT_STARTS, "from"),
+    stay: pick(CIRCUIT_STAYS, "stay"),
+    budget: pick(CIRCUIT_BUDGETS, "budget"),
+    collection: pick(CIRCUIT_COLLECTIONS, "collection"),
   };
 }
 
@@ -108,5 +181,9 @@ export function serializeCircuitFilters(filters: CircuitFilters): string {
   if (filters.format) params.set("format", filters.format);
   if (filters.price) params.set("price", filters.price);
   if (filters.date) params.set("date", filters.date);
+  if (filters.start) params.set("from", filters.start);
+  if (filters.stay) params.set("stay", filters.stay);
+  if (filters.budget) params.set("budget", filters.budget);
+  if (filters.collection) params.set("collection", filters.collection);
   return params.toString();
 }

@@ -146,3 +146,11 @@ All from Wikimedia Commons. Licences allow reuse with attribution; the gallery s
 | Tabarka (`tabarka-harbour`) | Foued Béjaoui | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Port_de_Tabarka.jpg) |
 | El Kef (`el-kef-kasbah`) | Adbar | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Fort_of_El_Kef.jpg) |
 | Tunisian couscous (`couscous-plate`) | Mohatatou | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Couscous_traditionnel_Tunisie.JPG) |
+
+## Photos added for the Carrefour catalogue review (16 December 2026)
+
+| Photo | Author | Licence | Source |
+|---|---|---|---|
+| Korbous, Cap Bon (`korbous-coast-sunset`) | Smailtn | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sunset_from_Korbous_Tunisia.jpg) |
+
+Which photo each new journey uses, and as what, is in [CIRCUIT-PHOTO-REGISTER.md](CIRCUIT-PHOTO-REGISTER.md).

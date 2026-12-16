@@ -22,22 +22,32 @@ import {
   formatPriceEur,
 } from "@/lib/i18n/formatting";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
+import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
+import {
+  countBeds,
+  defaultRooms,
+  type CircuitPlanView,
+  type Rooms,
+} from "@/lib/circuitPlan";
 import { fill } from "@/lib/i18n/pages";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
 import { useToday } from "@/lib/useToday";
 import { cn } from "@/lib/utils";
 import type {
+  CircuitEndpoint,
   CustomTripRequest,
   DepartureHubSlug,
+  GuideLanguage,
   Tour,
 } from "@/types/domain";
 
+export type StayWish = "standard" | "upgrade" | "traditional";
 type Tier = "standard" | "vip";
 const DATE_OPEN = "open";
 
 /** Choices for one circuit: shared by the side panel and the request step. */
-export function useCircuitBooking(tour: Tour) {
+export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
   const { locale } = useLocale();
   const { preferredDepartureCity } = useTravelPreferences();
   const today = useToday();
@@ -46,6 +56,17 @@ export function useCircuitBooking(tour: Tour) {
   const [date, setDate] = useState("");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
+  const [arrival, setArrival] = useState<CircuitEndpoint>(plan.arrival[0]);
+  const [departure, setDeparture] = useState<CircuitEndpoint>(plan.departure[0]);
+  const [ownRooms, setRooms] = useState<Rooms | null>(null);
+  const [language, setLanguage] = useState<GuideLanguage>(
+    plan.guideLanguages.includes(locale) ? locale : plan.guideLanguages[0],
+  );
+  const [stayWish, setStayWish] = useState<StayWish>("standard");
+  const [experiences, setExperiences] = useState<string[]>([]);
+  const [beachNights, setBeachNights] = useState(0);
+  // Rooms follow the party until the guest changes them.
+  const rooms = ownRooms ?? defaultRooms(adults, children);
 
   const open = tour.departureOptions.filter((option) => option.isAvailable);
   const option =
@@ -77,6 +98,22 @@ export function useCircuitBooking(tour: Tour) {
 
   return {
     tour,
+    plan,
+    arrival,
+    departure,
+    rooms,
+    roomsShort: countBeds(rooms) < adults + children,
+    language,
+    stayWish,
+    experiences,
+    beachNights,
+    setArrival,
+    setDeparture,
+    setRooms,
+    setLanguage,
+    setStayWish,
+    setExperiences,
+    setBeachNights,
     option,
     options: open,
     tier,
@@ -237,6 +274,145 @@ function TripOptions({
   );
 }
 
+/** What a whole journey needs beyond the date and party: ends, rooms, language, options. */
+function JourneyOptions({ booking }: { booking: Booking }) {
+  const { locale } = useLocale();
+  const copy = getCircuitPlanCopy(locale);
+  const { plan } = booking;
+  const label = "block text-[13px] font-medium text-slate";
+  const people = booking.adults + booking.children;
+  return (
+    <fieldset data-testid="journey-options" className="mt-5 space-y-4 border-t border-ink/15 pt-5">
+      <legend className="text-base font-bold">{copy.booking.extrasTitle}</legend>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {(
+          [
+            ["arrival", copy.booking.arrival, booking.arrival, plan.arrival, booking.setArrival],
+            ["departure", copy.booking.departure, booking.departure, plan.departure, booking.setDeparture],
+          ] as const
+        ).map(([key, name, value, points, set]) => (
+          <div key={key} className="min-w-0">
+            <label htmlFor={`sheet-${key}`} className={label}>
+              {name}
+            </label>
+            <select
+              id={`sheet-${key}`}
+              value={value}
+              onChange={(event) => set(event.target.value as CircuitEndpoint)}
+              className="field mt-1.5"
+            >
+              {points.map((point) => (
+                <option key={point} value={point}>
+                  {copy.endpointsShort[point]}
+                </option>
+              ))}
+            </select>
+          </div>
+        ))}
+      </div>
+      <div>
+        <p className={label}>{copy.booking.rooms}</p>
+        <div className="mt-1">
+          {(["double", "twin", "single", "triple"] as const).map((room) => (
+            <Counter
+              key={room}
+              id={`sheet-room-${room}`}
+              label={copy.booking[room]}
+              value={booking.rooms[room]}
+              min={0}
+              onChange={(value) => booking.setRooms({ ...booking.rooms, [room]: value })}
+            />
+          ))}
+        </div>
+        <p
+          data-testid="sheet-rooms-hint"
+          className={cn("text-[13px]", booking.roomsShort ? "text-accent" : "text-slate")}
+        >
+          {booking.roomsShort
+            ? copy.booking.roomsShort
+            : fill(copy.booking.roomsHint, { beds: countBeds(booking.rooms), people })}
+        </p>
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="min-w-0">
+          <label htmlFor="sheet-language" className={label}>
+            {copy.booking.language}
+          </label>
+          <select
+            id="sheet-language"
+            value={booking.language}
+            onChange={(event) => booking.setLanguage(event.target.value as GuideLanguage)}
+            className="field mt-1.5"
+          >
+            {plan.guideLanguages.map((code) => (
+              <option key={code} value={code}>
+                {copy.languages[code]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="min-w-0">
+          <label htmlFor="sheet-stay" className={label}>
+            {copy.booking.stay}
+          </label>
+          <select
+            id="sheet-stay"
+            value={booking.stayWish}
+            onChange={(event) => booking.setStayWish(event.target.value as StayWish)}
+            className="field mt-1.5"
+          >
+            <option value="standard">{copy.booking.stayStandard}</option>
+            <option value="upgrade">{copy.booking.stayUpgrade}</option>
+            <option value="traditional">{copy.booking.stayTraditional}</option>
+          </select>
+        </div>
+      </div>
+      {plan.experiences.length > 0 && (
+        <fieldset>
+          <legend className={label}>{copy.booking.experiences}</legend>
+          <ul className="mt-1.5 space-y-1">
+            {plan.experiences.map((x) => (
+              <li key={x.id}>
+                <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5 leading-snug">
+                  <input
+                    type="checkbox"
+                    data-testid={`sheet-experience-${x.id}`}
+                    checked={booking.experiences.includes(x.id)}
+                    onChange={(event) =>
+                      booking.setExperiences(
+                        event.target.checked
+                          ? [...booking.experiences, x.id]
+                          : booking.experiences.filter((id) => id !== x.id),
+                      )
+                    }
+                    className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-petrol)]"
+                  />
+                  <span>
+                    {x.title}
+                    <span className="block text-[13px] text-slate">
+                      {x.price !== null ? formatPriceEur(x.price, locale) : copy.onRequest}
+                    </span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      )}
+      {plan.beachNights && (
+        <Counter
+          id="sheet-beach"
+          label={copy.booking.beachNights}
+          value={booking.beachNights}
+          min={0}
+          max={plan.beachNights.max}
+          onChange={booking.setBeachNights}
+        />
+      )}
+    </fieldset>
+  );
+}
+
 /** Price, choices and the request button, always next to each other. */
 export function CircuitPanel({
   booking,
@@ -322,6 +498,7 @@ export function CircuitRequestSheet({
 }) {
   const { locale, messages } = useLocale();
   const copy = getJourneysCopy(locale);
+  const planCopy = getCircuitPlanCopy(locale);
   const contact = useContact("circuit");
   const [receipt, setReceipt] = useState<CustomTripRequest | null>(null);
   const label = useActionLabel(booking);
@@ -344,7 +521,24 @@ export function CircuitRequestSheet({
         interests: [tour.category],
         selectedTourSlugs: [tour.slug],
         budgetBand: tier === "vip" ? "signature" : "comfort",
-        journey: { kind: "circuit", tier, regions: [], dateOpen },
+        journey: {
+          kind: "circuit",
+          tier,
+          regions: [],
+          dateOpen,
+          arrival: booking.arrival === "hotel" ? "hotel" : booking.arrival,
+          departure: booking.departure === "hotel" ? "hotel" : booking.departure,
+          rooms: booking.rooms,
+          guideLanguage: booking.language,
+          experiences: booking.experiences,
+          beachNights: booking.beachNights,
+          stay:
+            booking.stayWish === "upgrade"
+              ? "finest"
+              : booking.stayWish === "traditional"
+                ? "simple"
+                : undefined,
+        },
         leadTraveller: contact.lead,
         notes: contact.values.notes.trim() || undefined,
         locale,
@@ -379,6 +573,36 @@ export function CircuitRequestSheet({
             [copy.booking.city, option.cityName],
             [copy.booking.tier, copy.tailor.tiers[tier][0]],
             [
+              `${planCopy.booking.arrival} / ${planCopy.booking.departure}`,
+              `${planCopy.endpointsShort[booking.arrival]} / ${planCopy.endpointsShort[booking.departure]}`,
+            ],
+            [
+              planCopy.booking.rooms,
+              (["double", "twin", "single", "triple"] as const)
+                .filter((room) => booking.rooms[room] > 0)
+                .map((room) => `${booking.rooms[room]} × ${planCopy.booking[room]}`)
+                .join(", ") || planCopy.booking.none,
+            ],
+            [planCopy.booking.language, planCopy.languages[booking.language]],
+            [
+              planCopy.booking.stay,
+              {
+                standard: planCopy.booking.stayStandard,
+                upgrade: planCopy.booking.stayUpgrade,
+                traditional: planCopy.booking.stayTraditional,
+              }[booking.stayWish],
+            ],
+            [
+              planCopy.booking.experiences,
+              booking.plan.experiences
+                .filter((x) => booking.experiences.includes(x.id))
+                .map((x) => x.title)
+                .join(", ") || planCopy.booking.none,
+            ],
+            ...(booking.plan.beachNights
+              ? [[planCopy.booking.beachNights, String(booking.beachNights)] as [string, string]]
+              : []),
+            [
               messages.tripBuilder.travellersLabel,
               formatPartySummary(adults, children, 0, locale),
             ],
@@ -405,6 +629,7 @@ export function CircuitRequestSheet({
         >
           <div className="rounded-[1.5rem] bg-paper p-5">
             <TripOptions booking={booking} idPrefix="sheet" />
+            <JourneyOptions booking={booking} />
           </div>
           <div>
             <h3 className="mb-4 text-xl">{copy.contact.title}</h3>

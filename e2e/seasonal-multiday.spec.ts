@@ -69,7 +69,9 @@ test.describe("Finding a longer journey", () => {
     for (const days of [8, 9, 10, 11]) {
       await page.getByTestId(`circuit-days-${days}`).click();
       await expect(page).toHaveURL(new RegExp(`days=${days}`));
-      await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(1);
+      const expected = excursions.filter((tour) => tour.durationDays === days).length;
+      expect(expected).toBeGreaterThan(0);
+      await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(expected);
     }
     await page.getByTestId("circuit-days-all").click();
 

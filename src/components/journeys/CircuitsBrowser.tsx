@@ -10,7 +10,12 @@ import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
 import {
+  CIRCUIT_BUDGETS,
+  CIRCUIT_COLLECTIONS,
+  CIRCUIT_STARTS,
+  CIRCUIT_STAYS,
   CIRCUIT_SEASONS,
+  inCollection,
   filterCircuits,
   getCircuitDateFit,
   getCircuitLengths,
@@ -64,8 +69,16 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
     filters.theme !== null ||
     filters.format !== null ||
     filters.price !== null ||
-    filters.date !== "";
-  const anyChoice = finer || filters.season !== null || filters.days !== null;
+    filters.date !== "" ||
+    filters.start !== null ||
+    filters.stay !== null ||
+    filters.budget !== null;
+  const anyChoice =
+    finer || filters.season !== null || filters.days !== null || filters.collection !== null;
+  const collections = CIRCUIT_COLLECTIONS.filter((id) =>
+    circuits.some((circuit) => inCollection(circuit, id)),
+  );
+  const select = "block min-w-0 text-[13px] font-medium text-slate";
   const note = (circuit: CircuitSummary) => {
     const fit = getCircuitDateFit(circuit, filters.date);
     return fit === "best" ? copy.bestNow : fit === "runs" ? copy.runsNow : undefined;
@@ -73,6 +86,34 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
 
   return (
     <div>
+      <div
+        role="group"
+        aria-label={copy.collectionsLabel}
+        className="rail-bleed mb-4 flex items-center gap-2 overflow-x-auto"
+      >
+        <span className="shrink-0 pr-1 text-[15px] font-semibold text-slate">
+          {copy.collectionsLabel}
+        </span>
+        {collections.map((id) => (
+          <button
+            key={id}
+            type="button"
+            data-testid={`circuit-collection-${id}`}
+            aria-pressed={filters.collection === id}
+            onClick={() =>
+              update({ collection: filters.collection === id ? null : id })
+            }
+            className={cn(
+              PILL,
+              filters.collection === id
+                ? "border-terracotta bg-terracotta text-petrol-deep"
+                : "border-ink/20 hover:border-petrol",
+            )}
+          >
+            {copy.collections[id]}
+          </button>
+        ))}
+      </div>
       <div
         role="group"
         aria-label={copy.filterLabel}
@@ -151,7 +192,43 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
             aria-hidden="true"
           />
         </summary>
-        <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className={select}>
+            {copy.start}
+            <select
+              data-testid="circuit-start"
+              value={filters.start ?? ""}
+              onChange={(e) =>
+                update({ start: (e.target.value || null) as CircuitFilters["start"] })
+              }
+              className="field mt-1.5"
+            >
+              <option value="">{copy.anyStart}</option>
+              {CIRCUIT_STARTS.map((start) => (
+                <option key={start} value={start}>
+                  {copy.starts[start]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className={select}>
+            {copy.stay}
+            <select
+              data-testid="circuit-stay"
+              value={filters.stay ?? ""}
+              onChange={(e) =>
+                update({ stay: (e.target.value || null) as CircuitFilters["stay"] })
+              }
+              className="field mt-1.5"
+            >
+              <option value="">{copy.anyStay}</option>
+              {CIRCUIT_STAYS.map((stay) => (
+                <option key={stay} value={stay}>
+                  {copy.stays[stay]}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="block min-w-0 text-[13px] font-medium text-slate">
             {copy.theme}
             <select
@@ -189,20 +266,27 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
               <option value="vip">{copy.vipOnly}</option>
             </select>
           </label>
-          <label className="block min-w-0 text-[13px] font-medium text-slate">
-            {copy.price}
+          <label className={select}>
+            {copy.budget}
             <select
-              data-testid="circuit-price"
-              value={filters.price ?? ""}
-              onChange={(e) =>
-                update({
-                  price: (e.target.value || null) as CircuitFilters["price"],
-                })
-              }
+              data-testid="circuit-budget"
+              value={filters.price === "on-request" ? "on-request" : (filters.budget ?? "")}
+              onChange={(e) => {
+                const value = e.target.value;
+                update(
+                  value === "on-request"
+                    ? { budget: null, price: "on-request" }
+                    : { budget: (value || null) as CircuitFilters["budget"], price: null },
+                );
+              }}
               className="field mt-1.5"
             >
-              <option value="">{copy.anyPrice}</option>
-              <option value="priced">{copy.priced}</option>
+              <option value="">{copy.anyBudget}</option>
+              {CIRCUIT_BUDGETS.map((budget) => (
+                <option key={budget} value={budget}>
+                  {copy.budgets[budget]}
+                </option>
+              ))}
               <option value="on-request">{copy.onRequest}</option>
             </select>
           </label>

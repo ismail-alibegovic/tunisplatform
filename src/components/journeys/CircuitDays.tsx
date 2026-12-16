@@ -11,7 +11,10 @@ import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill } from "@/lib/i18n/pages";
 import { dayColour, getItineraryDays } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
+import type { CircuitPlanView } from "@/lib/circuitPlan";
+import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import type { Photo } from "@/lib/photos";
+import { MEALS } from "@/types/domain";
 import type { DepartureCity, RoadRoute, TourCheckpoint } from "@/types/domain";
 
 /** The route map and the days under it. One day is open at a time. */
@@ -22,7 +25,9 @@ export function CircuitDays({
   road,
   city,
   photos,
+  plan,
 }: {
+  plan: CircuitPlanView;
   title: string;
   days: number;
   stops: TourCheckpoint[];
@@ -32,6 +37,7 @@ export function CircuitDays({
 }) {
   const { locale } = useLocale();
   const copy = getJourneysCopy(locale).detail;
+  const planCopy = getCircuitPlanCopy(locale);
   const [openDay, setOpenDay] = useState<number | null>(1);
   const [onMap, setOnMap] = useState<number | "all">("all");
   const [stopId, setStopId] = useState<string | null>(null);
@@ -84,7 +90,7 @@ export function CircuitDays({
           );
           const night = all.find(({ type }) => type === "overnight");
           const cover = visits.find(({ type }) => type !== "overnight") ?? all[0];
-          const photo = photos[cover.imageId ?? ""];
+          const photo = cover ? photos[cover.imageId ?? ""] : undefined;
           const places = [
             ...new Set(
               visits.map((stop) =>
@@ -100,6 +106,10 @@ export function CircuitDays({
             legs.reduce((sum, leg) => sum + leg.minutes, 0) / 10,
           ) * 10;
           const open = openDay === day;
+          const planDay = plan.days.find((d) => d.day === day);
+          const stay = plan.stays.find((s) => s.id === planDay?.stayId);
+          const heading =
+            plan.explicit && planDay ? planDay.title : places.join(" · ") || cover?.title;
           return (
             <li key={day} className="border-b border-ink/15">
               <h3>
@@ -120,7 +130,7 @@ export function CircuitDays({
                   </span>
                   <span className="min-w-0">
                     <span className="block text-lg font-bold leading-snug tracking-[-0.02em] sm:text-xl">
-                      {places.join(" · ") || cover.title}
+                      {heading}
                     </span>
                     {km > 0 && (
                       <span className="mt-0.5 block text-sm font-normal tracking-normal text-slate">
@@ -191,7 +201,30 @@ export function CircuitDays({
                         </li>
                       ))}
                     </ul>
-                    {night && (
+                    {plan.explicit && planDay?.summary && (
+                      <p className="mt-3 leading-relaxed">{planDay.summary}</p>
+                    )}
+                    <p
+                      data-testid={`circuit-day-meals-${day}`}
+                      className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px]"
+                    >
+                      {planDay &&
+                        MEALS.map((meal) => (
+                          <span key={meal}>
+                            <span className="text-slate">{planCopy.meals[meal]}: </span>
+                            <span
+                              className={cn(
+                                "font-semibold",
+                                planDay.meals[meal] === "included" && "text-olive",
+                                planDay.meals[meal] === "to-confirm" && "text-accent",
+                              )}
+                            >
+                              {planCopy.mealStatus[planDay.meals[meal]]}
+                            </span>
+                          </span>
+                        ))}
+                    </p>
+                    {(stay || night) && (
                       <p className="mt-3 flex items-start gap-3 rounded-2xl bg-linen px-4 py-3">
                         <MoonStar
                           className="mt-0.5 h-5 w-5 shrink-0 text-petrol"
@@ -199,10 +232,18 @@ export function CircuitDays({
                         />
                         <span>
                           <span className="block font-bold">
-                            {fill(copy.night, { place: night.locationName })}
+                            {stay?.guestOwn
+                              ? planCopy.dayStayOwn
+                              : stay
+                              ? fill(planCopy.dayStay, { place: stay.place, category: stay.category })
+                              : fill(copy.night, { place: night?.locationName ?? "" })}
                           </span>
                           <span className="block text-sm text-slate">
-                            {copy.nightNote}
+                            {stay?.guestOwn
+                              ? planCopy.ownNote
+                              : stay
+                                ? planCopy.status[stay.status]
+                                : copy.nightNote}
                           </span>
                         </span>
                       </p>

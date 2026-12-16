@@ -1610,5 +1610,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couscous_traditionnel_Tunisie.JPG",
     "license": "CC BY-SA 4.0",
     "author": "Mohatatou"
+  },
+  {
+    "id": "korbous-coast-sunset",
+    "path": "/images/places/korbous-coast-sunset.webp",
+    "category": "places",
+    "subject": "Korbous coast, Cap Bon",
+    "alt": "Sunset over the Gulf of Tunis from the hills above a cove at Korbous, with fishing boats at anchor",
+    "caption": "The Cap Bon coast at Korbous, near the hot springs.",
+    "width": 1440,
+    "height": 960,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_from_Korbous_Tunisia.jpg",
+    "license": "CC0",
+    "author": "Smailtn"
   }
 ]

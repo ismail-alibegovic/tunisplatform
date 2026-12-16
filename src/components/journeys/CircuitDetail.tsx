@@ -14,6 +14,17 @@ import {
   useCircuitBooking,
 } from "@/components/journeys/CircuitBooking";
 import { CircuitDays } from "@/components/journeys/CircuitDays";
+import {
+  EndpointsSection,
+  ImportantSection,
+  MealsSection,
+  OptionsSection,
+  StaySection,
+  TierTable,
+} from "@/components/journeys/CircuitStay";
+import { PhotoGallery } from "@/components/tour-detail/PhotoGallery";
+import type { CircuitPlanView } from "@/lib/circuitPlan";
+import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import { CompareButton } from "@/components/compare/CompareButton";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
@@ -46,6 +57,7 @@ const ALL_MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export interface CircuitDetailProps {
   tour: Tour;
+  plan: CircuitPlanView;
   roads: Partial<Record<DepartureHubSlug, RoadRoute>>;
   cities: DepartureCity[];
   photos: Record<string, Photo>;
@@ -55,6 +67,7 @@ export interface CircuitDetailProps {
 
 export function CircuitDetail({
   tour,
+  plan,
   roads,
   cities,
   photos,
@@ -64,7 +77,8 @@ export function CircuitDetail({
   const { locale } = useLocale();
   const copy = getJourneysCopy(locale);
   const text = copy.detail;
-  const booking = useCircuitBooking(tour);
+  const planCopy = getCircuitPlanCopy(locale);
+  const booking = useCircuitBooking(tour, plan);
   const { compareCircuitSlugs, isHydrated } = useTravelPreferences();
   const [isRequesting, setIsRequesting] = useState(false);
   const request = () => setIsRequesting(true);
@@ -103,9 +117,13 @@ export function CircuitDetail({
   const facts = [
     [
       text.days,
-      `${formatDaysCount(tour.durationDays, locale)}, ${formatNightsCount(tour.durationDays - 1, locale)}`,
+      `${formatDaysCount(tour.durationDays, locale)}, ${formatNightsCount(plan.nights, locale)}`,
     ],
     [text.start, fill(text.startValue, { city: city.name })],
+    [
+      planCopy.facts.arrival,
+      plan.arrival.map((point) => planCopy.endpointsShort[point]).join(", "),
+    ],
     ...(road
       ? [[text.road, fill(text.roadValue, { km: Math.round(road.km) })]]
       : []),
@@ -115,6 +133,11 @@ export function CircuitDetail({
         count: booking.variant.priceRule.maxParticipants,
       }),
     ],
+    [
+      planCopy.facts.languages,
+      plan.guideLanguages.map((code) => planCopy.languages[code]).join(", "),
+    ],
+    [planCopy.facts.family, planCopy.familyLevel[plan.family.level]],
   ];
 
   return (
@@ -201,6 +224,11 @@ export function CircuitDetail({
             </p>
           </div>
 
+          <section data-testid="circuit-gallery" className="pt-10 sm:pt-14">
+            <h2 className="sr-only">{planCopy.gallery.join(" ")}</h2>
+            <PhotoGallery images={tour.images} tourTitle={tour.title} />
+          </section>
+
           <section className="py-12 sm:py-16">
             <h2 className="type-display-section">
               <SplitTitle parts={text.overview} />
@@ -236,8 +264,12 @@ export function CircuitDetail({
               road={road}
               city={city}
               photos={photos}
+              plan={plan}
             />
           </section>
+
+          <StaySection plan={plan} />
+          <MealsSection plan={plan} />
 
           <section className="pb-12 sm:pb-16">
             <h2 className="type-display-section">
@@ -271,6 +303,8 @@ export function CircuitDetail({
             </p>
           </section>
 
+          <OptionsSection plan={plan} />
+
           <section className="pb-12 sm:pb-16">
             <h2 className="type-display-section">
               <SplitTitle parts={text.tiersTitle} />
@@ -302,7 +336,10 @@ export function CircuitDetail({
                 );
               })}
             </div>
+            <TierTable plan={plan} />
           </section>
+
+          <EndpointsSection plan={plan} />
 
           <section className="pb-12 sm:pb-16">
             <h2 className="type-display-section">
@@ -325,15 +362,8 @@ export function CircuitDetail({
             )}
           </section>
 
-          <section className="pb-12 sm:pb-20">
-            <h2 className="type-display-section mb-6">
-              <SplitTitle parts={text.knowTitle} />
-            </h2>
-            <ul className="mb-6 list-disc space-y-1.5 pl-5 leading-relaxed marker:text-accent">
-              {tour.goodToKnow.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+          <ImportantSection plan={plan} goodToKnow={tour.goodToKnow}>
+            <h3 className="mb-3 mt-8 text-xl">{text.knowTitle.join(" ")}</h3>
             <Accordion
               items={[
                 ...faqs.map((faq, i) => ({
@@ -348,7 +378,7 @@ export function CircuitDetail({
                 },
               ]}
             />
-          </section>
+          </ImportantSection>
         </div>
 
         <aside className="hidden lg:block">

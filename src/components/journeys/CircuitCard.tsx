@@ -30,6 +30,14 @@ export interface CircuitSummary {
   hasVip: boolean;
   /** Drafted for review; the operator has not agreed to run it yet. */
   proposed: boolean;
+  /** Towns and airports the journey can start from. */
+  starts: string[];
+  /** Kinds of night on the route. */
+  stays: ("hotel" | "guesthouse" | "camp")[];
+  /** Beach nights can be added after it. */
+  beach: boolean;
+  /** VIP sleeps in a higher category than Standard somewhere on the route. */
+  vipStays: boolean;
 }
 
 export function CircuitCard({
