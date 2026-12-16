@@ -1261,6 +1261,18 @@ export function CheckoutFlow({
           </div>
         )}
 
+        {pricing.childRatePending && (
+          <div
+            data-testid={withTestIds ? "checkout-child-pending" : undefined}
+            className="flex items-center justify-between gap-2 text-sm text-slate"
+          >
+            <dt>{copy.childrenSubtotal}</dt>
+            <dd className="shrink-0 text-right font-medium text-ink">
+              {isPl ? "cena w wycenie" : "rate with your quote"}
+            </dd>
+          </div>
+        )}
+
         {pricing.freeChildren > 0 && (
           <div className="flex items-center justify-between gap-2 text-sm text-olive">
             <dt>
@@ -1772,12 +1784,11 @@ export function CheckoutFlow({
                         {isPl ? "maks." : "up to"}{" "}
                         {variant.priceRule.maxParticipants}
                       </span>
-                      {variant.priceRule.freeUnderAge !== undefined &&
-                        pricing.basis === "per-person" && (
+                      {pricing.childRatePending && (
                           <span className="text-sm text-olive font-medium">
                             {isPl
-                              ? `Dzieci poniżej ${variant.priceRule.freeUnderAge} lat bezpłatnie`
-                              : `Children under ${variant.priceRule.freeUnderAge} travel free`}
+                              ? "Ceny dla dzieci organizator potwierdza w wycenie"
+                              : "Child rates are confirmed with your quote"}
                           </span>
                         )}
                     </div>

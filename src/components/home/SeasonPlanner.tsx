@@ -16,7 +16,7 @@ import {
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
-import { getChildUnitPrice, getStartingPriceForTour } from "@/lib/pricing";
+import { getStartingPriceForTour } from "@/lib/pricing";
 import { getTourPath } from "@/lib/publicCatalogue";
 import { countSeasonLimits } from "@/lib/seasonPicks";
 import { getSeasonFocus, pickSeasonalTrips } from "@/lib/seasonalStrategy";
@@ -209,11 +209,7 @@ export function SeasonPlanner({
                             <>
                               {site.hero.from} {formatPriceEur(price.amount, locale)}
                               <span className="ml-2 text-sm font-medium text-slate">
-                                {messages.tourCard.childFrom}{" "}
-                                {formatPriceEur(
-                                  getChildUnitPrice(price.amount),
-                                  locale,
-                                )}
+                                {messages.terminology.perPerson}
                               </span>
                             </>
                           )}

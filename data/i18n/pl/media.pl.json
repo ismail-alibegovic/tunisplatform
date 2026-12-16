@@ -28,8 +28,8 @@
     "caption": "Marmurowa promenada i złocona kopuła Mauzoleum Habiba Burgiby."
   },
   "monastir-marina": {
-    "alt": "Łodzie rekreacyjne i jachty zacumowane w marinie Cap Marina w Monastyrze z ribatem w tle",
-    "caption": "Jachty w marinie w Monastyrze na tle sylwetki dawnej twierdzy."
+    "alt": "Jachty żaglowe i drewniane łodzie wycieczkowe zacumowane w marinie w Monastyrze, z białymi budynkami w tle",
+    "caption": "Marina w Monastyrze, skąd wypływają rejsy."
   },
   "monastir-medina": {
     "alt": "Tętniący życiem targ pod arkadami w zabytkowej medynie w Monastyrze",
@@ -172,8 +172,8 @@
     "caption": "Morysko-andaluzyjski minaret i zegar odwrotny Wielkiego Meczetu w Testurze."
   },
   "bulla-regia-villas": {
-    "alt": "Kolumny i podziemna rzymska architektura mieszkalna na stanowisku Bulla Regia",
-    "caption": "Unikatowe dwukondygnacyjne podziemne wille rzymskie w Bulla Regia."
+    "alt": "Odkopane rzymskie domy i kolumny Bulla Regii wśród zielonych pól, w tle wzgórza",
+    "caption": "Bulla Regia, gdzie rzymskie rodziny mieszkały w podziemnych pokojach, chroniąc się przed letnim upałem."
   },
   "cap-bon-kelibia-fort": {
     "alt": "Kamienne mury obronne VI-wiecznej bizantyjsko-osmańskiej cytadeli wzniesionej nad zatoką Kelibia",
@@ -498,5 +498,17 @@
   "korbous-coast-sunset": {
     "alt": "Zachód słońca nad Zatoką Tunezyjską ze wzgórz nad zatoczką w Korbous, z łodziami rybackimi na kotwicy",
     "caption": "Wybrzeże Cap Bon w Korbous, blisko gorących źródeł."
+  },
+  "bizerte-old-port": {
+    "alt": "Małe łodzie rybackie w starym porcie Bizerty, z białymi domami i minaretem przy nabrzeżu",
+    "caption": "Stary port w Bizercie."
+  },
+  "tamezret-village": {
+    "alt": "Kamienne i bielone domy berberyjskiej wioski Tamezret na wzgórzu pod czystym niebem",
+    "caption": "Górska wioska Tamezret."
+  },
+  "ksar-zammour": {
+    "alt": "Sklepione kamienne spichrze Ksar Zammour na skalistym wzgórzu",
+    "caption": "Spichrze Ksar Zammour."
   }
 }

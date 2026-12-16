@@ -184,7 +184,13 @@ export function createPlanDocument({
               priced.reduce((sum, amount) => sum + amount, 0),
               locale,
             ),
-            note: priced.length < trips.length ? copy.partial : undefined,
+            note:
+              [
+                priced.length < trips.length ? copy.partial : null,
+                plan.children > 0 ? copy.childRates : null,
+              ]
+                .filter(Boolean)
+                .join(" ") || undefined,
           }
         : null,
     notesTitle: copy.know,

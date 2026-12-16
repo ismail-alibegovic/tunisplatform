@@ -32,12 +32,12 @@ function snapshot(): string {
  * The season the homepage follows, and a way to pick another. Before the page
  * is live in the browser it reports spring with no source, as before.
  */
-export function useTravelSeason(): {
+export function useTravelSeason(serverSeason: Season = "spring"): {
   season: Season;
   source: SeasonSource | null;
   choose: (season: Season) => void;
 } {
-  const value = useSyncExternalStore(subscribe, snapshot, () => "spring|");
+  const value = useSyncExternalStore(subscribe, snapshot, () => `${serverSeason}|`);
   const [season, source] = value.split("|") as [Season, SeasonSource | ""];
   const choose = useCallback((next: Season) => setTravelSeasonChoice(next), []);
   return { season, source: source || null, choose };

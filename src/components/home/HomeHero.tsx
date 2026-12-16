@@ -33,13 +33,15 @@ import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { formatPriceEur, formatToursCount } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
-import { getChildUnitPrice, getStartingPriceForTour } from "@/lib/pricing";
+import { getStartingPriceForTour } from "@/lib/pricing";
+import { useTravelSeason } from "@/lib/useTravelSeason";
 import { useToday } from "@/lib/useToday";
 import { cn } from "@/lib/utils";
 import {
   SEASON_FILTERS,
   type DepartureHubSlug,
   type ExperienceCategorySlug,
+  type Season,
   type SeasonFilter,
   type Tour,
 } from "@/types/domain";
@@ -148,13 +150,23 @@ function Stepper({
 export function HomeHero({
   tours,
   photos,
+  seasonPhotos,
+  initialSeason,
 }: {
   tours: Tour[];
   photos: Record<HeroDuration, HeroPhoto>;
+  /** The opening photo for each time of year. */
+  seasonPhotos: Record<Season, HeroPhoto>;
+  /** The season on the day the page was built, until the browser knows better. */
+  initialSeason: Season;
 }) {
   const router = useRouter();
   const { locale } = useLocale();
   const { hero: copy, demo } = getSiteCopy(locale);
+  // One homepage, read for the time of year: excursions in summer, journeys in
+  // the cool months, both in spring. The season is a guide, never a date promise.
+  const { season: travelSeason } = useTravelSeason(initialSeason);
+  const seasonal = copy.seasons[travelSeason];
   const { preferredDepartureCity: city, setPreferredDepartureCity } =
     useTravelPreferences();
   const today = useToday();
@@ -236,12 +248,15 @@ export function HomeHero({
         {loaded.map((key) => (
           <Image
             key={key}
-            src={photos[key].src}
+            src={key === "all" ? seasonPhotos[travelSeason].src : photos[key].src}
             alt=""
             fill
             priority={key === "all"}
             sizes="100vw"
-            style={{ objectPosition: photos[key].position }}
+            style={{
+              objectPosition:
+                key === "all" ? seasonPhotos[travelSeason].position : photos[key].position,
+            }}
             className={cn(
               "-z-20 object-cover transition-opacity duration-700",
               key === duration ? "opacity-100" : "opacity-0",
@@ -262,14 +277,25 @@ export function HomeHero({
               "font-extrabold leading-[0.94] tracking-[-0.06em] lg:text-[clamp(3.6rem,min(5.9vw,11svh),6.1rem)] lg:leading-[0.94]",
             )}
           >
-            <SplitTitle parts={copy.title} />
+            <SplitTitle parts={seasonal.title} />
           </h1>
-          <p className="mt-3 max-w-[34ch] text-[15px] font-medium leading-snug sm:hidden">
-            {copy.mobileSupport}
+          <p
+            data-testid="hero-season-support"
+            data-season={travelSeason}
+            className="mt-3 max-w-[34ch] text-[15px] font-medium leading-snug sm:mt-4 sm:max-w-xl sm:text-[17px] sm:leading-relaxed"
+          >
+            {seasonal.support}
           </p>
-          <p className="mt-4 hidden max-w-xl text-[17px] font-medium leading-relaxed sm:block">
-            {copy.support}
-          </p>
+          {seasonal.cta && (
+            <LocaleLink
+              href={seasonal.cta.href.replace("{season}", travelSeason === "peak-summer" ? "summer" : travelSeason)}
+              data-testid="hero-season-cta"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15px] font-bold underline decoration-terracotta decoration-2 underline-offset-[6px] sm:text-[17px]"
+            >
+              {seasonal.cta.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </LocaleLink>
+          )}
         </div>
       </div>
 
@@ -322,7 +348,7 @@ export function HomeHero({
               type="button"
               aria-label={copy.moreFilters}
               aria-expanded={moreFilters}
-              aria-controls="hero-more-filters"
+              aria-controls="hero-more-filters hero-extra-filters"
               onClick={() => setMoreFilters((open) => !open)}
               className={cn(
                 "order-2 mt-2 grid h-12 w-12 cursor-pointer place-items-center rounded-full transition-colors sm:hidden",
@@ -369,6 +395,14 @@ export function HomeHero({
                 className="max-sm:col-span-2 max-sm:border-t max-sm:border-sand/70 sm:border-l sm:border-sand/70"
                 onChange={setChildren}
               />
+            </div>
+            {/* Extras: behind "More filters" on every screen, so the first row
+                is where, how long, when and who. */}
+            <div
+              id="hero-extra-filters"
+              data-testid="hero-extra-filters"
+              className={moreFilters ? "contents" : "hidden"}
+            >
               <Field
                 label={copy.season}
                 className={cn(WIDE, LOWER, "sm:max-lg:border-l sm:max-lg:border-sand/70")}
@@ -447,14 +481,23 @@ export function HomeHero({
                     {price !== null && (
                       <>
                         {" "}
-                        {copy.from} {formatPriceEur(price, locale)} {copy.perAdult},{" "}
-                        {formatPriceEur(getChildUnitPrice(price), locale)}{" "}
-                        {copy.perChild} · {demo.rates}
+                        {copy.from} {formatPriceEur(price, locale)} {copy.perAdult} · {demo.rates}
                       </>
                     )}
                   </>
                 )}
               </p>
+              <button
+                type="button"
+                data-testid="hero-more-toggle"
+                aria-expanded={moreFilters}
+                aria-controls="hero-extra-filters"
+                onClick={() => setMoreFilters((open) => !open)}
+                className="hidden min-h-11 cursor-pointer items-center gap-1.5 font-bold text-petrol underline decoration-sand decoration-2 underline-offset-4 hover:decoration-terracotta sm:inline-flex"
+              >
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                {copy.moreFilters}
+              </button>
               <p
                 data-testid="hero-child-offer"
                 className="hidden text-slate sm:block"

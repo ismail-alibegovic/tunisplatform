@@ -248,10 +248,9 @@ export default async function TermsPage({
                       Children
                     </dt>
                     <dd className="leading-relaxed text-slate">
-                      Children aged 0 to 12 pay 50% of the adult price. On
-                      some shared excursions, children under 3 travel free, and
-                      the excursion page says so. The age on the day of travel
-                      counts.
+                      Prices are per adult. Child rates are not set yet: the
+                      operator confirms them with your quote. The age on the day
+                      of travel counts.
                     </dd>
                   </div>
                   <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">

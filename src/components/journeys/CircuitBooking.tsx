@@ -265,6 +265,13 @@ function TripOptions({
           )}
         </span>
       </div>
+      {booking.children > 0 && booking.total !== null && (
+        <p data-testid={`${idPrefix}-child-note`} className="text-[13px] leading-snug text-slate">
+          {locale === "pl"
+            ? "Suma dotyczy osób dorosłych. Ceny dla dzieci organizator potwierdza w wycenie."
+            : "The total covers the adults. Child rates are confirmed with your quote."}
+        </p>
+      )}
       {booking.maxTravellers !== null && (
         <p className="text-sm leading-snug text-slate">
           {fill(copy.booking.tooMany, { count: booking.maxTravellers })}

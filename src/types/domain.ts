@@ -879,6 +879,8 @@ export const CustomTripRequestSchema = z.object({
   durationDays: z.number().int().min(1).max(14),
   adults: z.number().int().min(1).max(50),
   children: z.number().int().min(0).max(50).default(0),
+  /** Under 3: free on some Standard excursions, the child rate elsewhere. */
+  infants: z.number().int().min(0).max(20).optional(),
   preferredStyle: z
     .enum(["private-luxury", "private-standard", "small-group", "family"])
     .default("private-standard"),

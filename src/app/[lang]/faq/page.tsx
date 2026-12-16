@@ -46,12 +46,12 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
       {
         question: "How are Standard and VIP priced?",
         answer:
-          "Both are priced per person, and VIP costs more than the matching Standard Experience. Children aged 0 to 12 pay half the adult price. Experiences marked 'Price on request' are quoted by the local operator.",
+          "Both are priced per adult, and VIP costs more than the matching Standard Experience. Child rates are confirmed with your quote. Experiences marked 'Price on request' are quoted by the local operator.",
       },
       {
         question: "What do children pay?",
         answer:
-          "Children aged 0 to 12 pay 50% of the adult price, on Standard and VIP alike. On some shared excursions, children under 3 travel free, and the excursion page says so. From 13 the adult price applies. Enter the number of children and their ages when you book, and the total shows the discount on its own line.",
+          "Child rates are not set yet. Prices on the site are per adult; enter the number of children when you book or ask for a quote, and the operator confirms their rate with the quote, for Standard and VIP alike.",
       },
       {
         question: "Why do prices vary slightly depending on my departure city?",

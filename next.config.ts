@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -8,6 +9,8 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1200, 1920],
   },
   turbopack: {
+    // A lockfile in a parent folder otherwise makes Next guess the wrong root.
+    root: path.join(__dirname),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

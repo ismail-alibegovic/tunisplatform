@@ -44,11 +44,11 @@ export function matchesPick(tour: Tour, pick: CataloguePick): boolean {
 /** Each theme opens the catalogue with filters that really match its name. */
 export const THEMES = [
   { key: "families", href: "/tours?pick=families", photo: "friguia-park-giraffes" },
-  { key: "short", href: "/tours?duration=half-day", photo: "monastir-marina" },
+  { key: "short", href: "/tours?duration=half-day", photo: "hammamet-medina-lane" },
   { key: "before-dinner", href: "/tours?backBy=17", photo: "sidi-bou-said-rooftops" },
-  { key: "hidden-gems", href: "/tours?pick=hidden-gems", photo: "zriba-village-above" },
+  { key: "hidden-gems", href: "/tours?pick=hidden-gems", photo: "zriba-mosque-ochre" },
   { key: "culture", href: "/tours?category=cultural-historical", photo: "kairouan-mosque-courtyard" },
   { key: "sea", href: "/tours?category=mediterranean-coastal", photo: "activity-fishing-boat" },
-  { key: "sahara", href: "/tours?category=sahara-desert", photo: "hero-sahara-dunes" },
+  { key: "sahara", href: "/tours?category=sahara-desert", photo: "douz-desert-dunes" },
   { key: "vip", href: "/tours?format=vip", photo: "activity-private-yacht" },
 ] as const;

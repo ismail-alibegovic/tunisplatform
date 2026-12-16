@@ -51,12 +51,15 @@ export function getCircuitThemes(tour: Tour): CircuitTheme[] {
 /** Brighter covers than the first record photo, from the route's own pictures. */
 const COVERS: Record<string, string> = {
   "five-day-authentic-tunisia-zaghouan-carthage-cap-bon": "zriba-village-above",
-  "eight-day-coast-and-oasis-from-your-hotel": "douz-desert-dunes",
-  "eleven-day-classic-grand-tour-cap-bon-zaghouan": "dougga-capitol-front",
-  "four-day-new-year-in-the-sahara": "activity-desert-camp-stars",
-  "five-day-star-wars-unesco-grand-tunisia-circuit":
-    "tataouine-ksar-ouled-soltane",
+  "eight-day-coast-and-oasis-from-your-hotel": "chebika-mountain-oasis",
+  "eleven-day-classic-grand-tour-cap-bon-zaghouan": "zaghouan-temple-nymphaeum",
+  "four-day-new-year-in-the-sahara": "douz-desert-dunes",
+  "five-day-star-wars-unesco-grand-tunisia-circuit": "tataouine-ksar-ouled-soltane",
   "seven-day-north-to-south-grand-circuit": "sidi-bou-said-rooftops",
+  "three-day-grand-sahara-tozeur-oases-circuit": "chott-el-jerid-salt-lake",
+  "three-day-sahara-camel-bivouac-trek": "douz-desert-gateway",
+  "eight-day-deep-south-ksour-and-oases": "ksar-hadada",
+  "ten-day-grand-tour-of-tunisia": "tamerza-canyon",
 };
 
 export function getCircuitCover(tour: Tour): Tour["images"][number] {
@@ -65,6 +68,22 @@ export function getCircuitCover(tour: Tour): Tour["images"][number] {
     tour.images.find(({ isPrimary }) => isPrimary) ??
     tour.images[0]
   );
+}
+
+/**
+ * The name before the colon: "8-Day Roman North-West: Bizerte, Dougga & Sbeitla"
+ * becomes "8-Day Roman North-West". The places after the colon are already
+ * shown as the route line.
+ */
+export function getShortCircuitTitle(title: string): string {
+  const head = title.split(":")[0].trim();
+  return head.length > 0 ? head : title;
+}
+
+/** The one thing that sets a route apart: its first highlight, without a day prefix. */
+export function getCircuitSignature(tour: Pick<Tour, "highlights">): string {
+  const first = tour.highlights[0] ?? "";
+  return first.replace(/^(day|dzień)\s*\d+\s*[:–-]\s*/i, "").trim();
 }
 
 /** The lowest adult price for one tier across the six towns. */
@@ -89,8 +108,11 @@ export function toCircuitSummary(tour: Tour): CircuitSummary {
     slug: tour.slug,
     path: getTourPath(tour),
     title: tour.title,
+    shortTitle: getShortCircuitTitle(tour.title),
     subtitle: tour.subtitle,
     days: tour.durationDays,
+    nights: plan.nights,
+    signature: getCircuitSignature(tour),
     route: tour.destinationRegion,
     standard: lowest(tour, "group"),
     vip: lowest(tour, "private"),

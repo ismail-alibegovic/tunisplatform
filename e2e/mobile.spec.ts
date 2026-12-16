@@ -208,7 +208,7 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
     });
   }
 
-  test("Build Your Trip mobile flow with non-drag reorder & quote submission (390x844)", async ({
+  test("Build Your Trip mobile flow with day choice & quote submission (390x844)", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -226,16 +226,16 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
     // Sticky bottom bar appears with estimate
     await expect(page.getByTestId("tb-mobile-sticky-bar")).toBeVisible();
 
-    // Verify non-drag reorder controls (Move down / Move up + Move to day select)
-    const firstMoveDown = page.locator("[data-testid^='tb-item-move-down-']").first();
-    await expect(firstMoveDown).toBeVisible();
-    await firstMoveDown.click();
-
+    // Trips are ordered by their day; the day select offers only days that work.
     const firstMoveDay = page.locator("[data-testid^='tb-item-move-day-']").first();
     await expect(firstMoveDay).toBeVisible();
     const dayOptions = await firstMoveDay.locator("option").allTextContents();
     expect(dayOptions.length).toBeGreaterThan(1);
-    await firstMoveDay.selectOption({ index: 1 });
+    const current = await firstMoveDay.inputValue();
+    const another = await firstMoveDay
+      .locator("option:not([disabled])")
+      .evaluateAll((options, now) => options.map((o) => (o as HTMLOptionElement).value).find((v) => v && v !== now), current);
+    if (another) await firstMoveDay.selectOption(another);
 
     // Submit quote request via form
     await page.getByTestId("tb-mobile-sticky-submit").click();

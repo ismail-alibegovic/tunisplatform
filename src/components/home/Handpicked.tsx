@@ -11,7 +11,9 @@ import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { getViewPrice, resolveViewCity, type TourView } from "@/lib/tourView";
+import { useTravelSeason } from "@/lib/useTravelSeason";
 import { cn } from "@/lib/utils";
+import type { Season } from "@/types/domain";
 
 /** Four picks, each framed differently: wide, portrait, square and arch. */
 const FRAMES = [
@@ -41,20 +43,33 @@ const FRAMES = [
   },
 ];
 
-export function Handpicked({ tours }: { tours: TourView[] }) {
+export function Handpicked({
+  tours: summerTours,
+  coolTours,
+  initialSeason,
+}: {
+  tours: TourView[];
+  /** Four days out for autumn and winter, when the sea is not the point. */
+  coolTours: TourView[];
+  initialSeason: Season;
+}) {
   const { locale, messages } = useLocale();
   const site = getSiteCopy(locale);
+  const { season } = useTravelSeason(initialSeason);
+  const cool = season === "autumn" || season === "winter";
+  const tours = cool ? coolTours : summerTours;
+  const picksCopy = cool ? site.picksCool : site.picks;
   const { preferredDepartureCity } = useTravelPreferences();
 
   return (
     <section className="page-shell py-16 sm:py-28">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <h2 className="type-display-section max-w-3xl">
-          <SplitTitle parts={site.picks.title} />
+          <SplitTitle parts={picksCopy.title} />
         </h2>
         <div className="max-w-sm">
           <p className="text-lg leading-relaxed text-slate">
-            {site.picks.body}
+            {picksCopy.body}
           </p>
           <p className="mt-2 text-[13px] text-slate">
             {site.demo.rates} · {site.demo.times}

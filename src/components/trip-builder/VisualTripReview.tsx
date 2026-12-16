@@ -45,7 +45,46 @@ export interface VisualTripReviewProps {
   onSwapDays: (fromDate: string, toDate: string) => void;
   freeDates: readonly string[];
   onToggleFree: (date: string) => void;
+  /** The holiday's first and last day, to name arrival and departure. */
+  stay?: { start: string; end: string };
 }
+
+export type DayKind = "arrival" | "departure" | "multi-day" | "excursion" | "free" | "open" | "outside";
+
+/** What a day is, read from the plan: never stored, so it cannot drift. */
+export function getDayKind(
+  day: Pick<VisualDayEntry, "date" | "excursions" | "attractions">,
+  stay: { start: string; end: string } | undefined,
+  freeDates: readonly string[],
+): DayKind {
+  if (stay && (day.date < stay.start || day.date > stay.end)) return "outside";
+  if (day.excursions.some((e) => e.tour.durationDays > 1)) return "multi-day";
+  if (day.excursions.length > 0 || day.attractions.length > 0) return "excursion";
+  if (stay && day.date === stay.start) return "arrival";
+  if (stay && day.date === stay.end) return "departure";
+  return freeDates.includes(day.date) ? "free" : "open";
+}
+
+export const DAY_KIND_LABEL: Record<ActiveLocale, Record<DayKind, string>> = {
+  en: {
+    arrival: "Arrival day",
+    departure: "Departure day",
+    "multi-day": "Multi-day trip",
+    excursion: "Excursion day",
+    free: "Kept free",
+    open: "Open day",
+    outside: "Outside your dates",
+  },
+  pl: {
+    arrival: "Dzień przyjazdu",
+    departure: "Dzień wyjazdu",
+    "multi-day": "Wycieczka kilkudniowa",
+    excursion: "Dzień wycieczki",
+    free: "Dzień wolny",
+    open: "Dzień otwarty",
+    outside: "Poza Twoimi datami",
+  },
+};
 
 export function VisualTripReview({
   locale,
@@ -53,6 +92,7 @@ export function VisualTripReview({
   onSwapDays,
   freeDates,
   onToggleFree,
+  stay,
 }: VisualTripReviewProps) {
   const copy = getTripBuilderCopy(locale);
   const planCopy = getDiscoverCopy(locale).plan;
@@ -60,7 +100,7 @@ export function VisualTripReview({
   return (
     <section
       id="trip-visual-review"
-      data-testid="tb-visual-review"
+      data-testid="tb-print-sheet"
       className="bg-linen py-14 sm:py-20 print:bg-white print:py-4"
     >
       <div className="page-shell">
@@ -132,6 +172,31 @@ export function VisualTripReview({
                     <p className="text-[15px] tabular-nums text-slate">
                       {formatDateLocalized(day.date, locale)}
                     </p>
+                    {(() => {
+                      const kind = getDayKind(day, stay, freeDates);
+                      const multi = day.excursions.find((e) => e.tour.durationDays > 1);
+                      // Arrival and departure still show on a day with an excursion.
+                      const edge =
+                        stay && kind !== "outside" && day.date === stay.start && kind !== "arrival"
+                          ? DAY_KIND_LABEL[locale].arrival
+                          : stay && kind !== "outside" && day.date === stay.end && kind !== "departure"
+                            ? DAY_KIND_LABEL[locale].departure
+                            : null;
+                      return (
+                        <p
+                          data-testid={`tb-print-day-kind-${day.dayNumber}`}
+                          data-kind={kind}
+                          className={cn(
+                            "mt-1 text-[13px] font-bold uppercase tracking-[0.05em]",
+                            kind === "outside" ? "text-accent" : kind === "open" || kind === "free" ? "text-slate" : "text-petrol",
+                          )}
+                        >
+                          {DAY_KIND_LABEL[locale][kind]}
+                          {multi && ` · ${multi.tourDay}/${multi.tour.durationDays}`}
+                          {edge && ` · ${edge}`}
+                        </p>
+                      );
+                    })()}
 
                     <div className={cn("flex flex-wrap items-center gap-1.5", totalStops > 0 && "mt-2")}>
                       {totalStops === 0 ? (
@@ -167,7 +232,7 @@ export function VisualTripReview({
                         type="button"
                         hidden={!prevDay}
                         onClick={() => prevDay && onSwapDays(day.date, prevDay.date)}
-                        data-testid={`tb-swap-day-up-${day.dayNumber}`}
+                        data-testid={`tb-print-swap-day-up-${day.dayNumber}`}
                         aria-label={copy.review.swapEarlier}
                         title={copy.review.swapEarlier}
                         className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-ink/15 px-3.5 text-sm font-bold transition-colors hover:bg-paper [&[hidden]]:hidden"
@@ -179,7 +244,7 @@ export function VisualTripReview({
                         type="button"
                         hidden={!nextDay}
                         onClick={() => nextDay && onSwapDays(day.date, nextDay.date)}
-                        data-testid={`tb-swap-day-down-${day.dayNumber}`}
+                        data-testid={`tb-print-swap-day-down-${day.dayNumber}`}
                         aria-label={copy.review.swapLater}
                         title={copy.review.swapLater}
                         className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-ink/15 px-3.5 text-sm font-bold transition-colors hover:bg-paper [&[hidden]]:hidden"
@@ -198,7 +263,7 @@ export function VisualTripReview({
                       <span className="max-sm:sr-only">{copy.review.restDay}</span>
                       <button
                         type="button"
-                        data-testid={`tb-free-day-${day.dayNumber}`}
+                        data-testid={`tb-print-free-day-${day.dayNumber}`}
                         aria-pressed={freeDates.includes(day.date)}
                         onClick={() => onToggleFree(day.date)}
                         className="no-print inline-flex min-h-11 cursor-pointer items-center gap-2 text-left font-bold text-ink hover:text-accent"

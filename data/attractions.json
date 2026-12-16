@@ -107,9 +107,7 @@
     ],
     "visitMinutes": 45,
     "coverImageId": "kairouan-carpets",
-    "imageIds": [
-      "kairouan-carpets"
-    ],
+    "imageIds": [],
     "requirements": [
       "uneven-ground"
     ],
@@ -400,10 +398,8 @@
       10.1312
     ],
     "visitMinutes": 50,
-    "coverImageId": "zaghouan-water-temple",
-    "imageIds": [
-      "zaghouan-temple-nymphaeum"
-    ],
+    "coverImageId": "zaghouan-temple-nymphaeum",
+    "imageIds": [],
     "requirements": [
       "steps",
       "uneven-ground"
@@ -586,10 +582,9 @@
       10.1714
     ],
     "visitMinutes": 105,
-    "coverImageId": "tunis-medina-souks",
+    "coverImageId": "tunis-zitouna-mosque",
     "imageIds": [
-      "tunis-medina-bab-el-bhar",
-      "tunis-zitouna-mosque"
+      "tunis-medina-bab-el-bhar"
     ],
     "requirements": [
       "uneven-ground"

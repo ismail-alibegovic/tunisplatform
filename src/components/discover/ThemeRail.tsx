@@ -2,7 +2,11 @@ import Image from "next/image";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import type { ActiveLocale } from "@/config/locales";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { SeasonalRail } from "@/components/discover/SeasonalRail";
 import { THEMES } from "@/lib/themes";
+
+/** Doorways that lead in autumn and winter. */
+const COOL_FIRST = new Set(["culture", "sahara", "hidden-gems"]);
 import { cn } from "@/lib/utils";
 
 /** Eight doorways into the catalogue: one swipe on a phone, one row on a desk. */
@@ -24,10 +28,11 @@ export function ThemeRail({
         {copy.title}
       </h2>
       {/* Doorways of different heights, as along an old street */}
-      <ul className="rail-bleed mt-5 flex snap-x gap-3 overflow-x-auto pb-1 sm:mt-8 lg:grid lg:grid-cols-8 lg:items-end lg:gap-4">
+      <SeasonalRail className="rail-bleed mt-5 flex snap-x gap-3 overflow-x-auto pb-1 sm:mt-8 lg:grid lg:grid-cols-8 lg:items-end lg:gap-4">
         {THEMES.map((theme, i) => (
           <li
             key={theme.key}
+            data-cool-first={COOL_FIRST.has(theme.key) || undefined}
             className="w-[7.4rem] shrink-0 snap-start self-end sm:w-36 lg:w-auto"
           >
             <LocaleLink
@@ -55,7 +60,7 @@ export function ThemeRail({
             </LocaleLink>
           </li>
         ))}
-      </ul>
+      </SeasonalRail>
     </nav>
   );
 }

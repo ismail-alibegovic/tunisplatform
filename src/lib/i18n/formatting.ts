@@ -258,8 +258,8 @@ export function formatChildDiscountLabel(
   maxAge = 12,
 ): string {
   return locale === "pl"
-    ? `Dzieci do ${maxAge} lat: −50%`
-    : `Children up to ${maxAge} yrs: 50% off`;
+    ? `Dzieci do ${maxAge} lat: cena w wycenie`
+    : `Children up to ${maxAge}: rate with your quote`;
 }
 
 export function formatMinutesLocalized(

@@ -23,7 +23,6 @@ test.describe("Booking straight from the planner's price", () => {
       await page.goto(`/${lang}/build-your-trip?tours=${DAY_TRIP}`);
       await page.getByTestId("tb-adults-increment").click();
       const hotel = "Hotel Les Palmiers";
-      await page.getByTestId("tb-hotel-name").fill(hotel);
 
       // The button sits inside the price card, not somewhere further down.
       const action = page.getByTestId("tb-price-estimate").getByTestId("tb-estimate-request");
@@ -33,6 +32,8 @@ test.describe("Booking straight from the planner's price", () => {
       const sheet = page.getByTestId("tb-request-sheet");
       await expect(sheet).toBeVisible();
       await expect(page).toHaveURL(/request=1/);
+      // The hotel and pickup are asked for with the request, not on the plan.
+      await sheet.getByTestId("tb-hotel-name").fill(hotel);
       await expect(sheet.getByTestId("tb-request-recap")).toContainText(
         lang === "pl" ? "El D" : "El Jem",
       );
@@ -86,19 +87,27 @@ test.describe("Booking straight from the planner's price", () => {
     await expect(page.getByTestId("tb-estimate-request")).toHaveText(/Request a quote/);
   });
 
-  test("days that clash can still be sent, and the clash goes along", async ({ page }) => {
+  test("a taken day cannot be chosen, and a trip past the stay is flagged yet can be sent", async ({ page }) => {
     await page.goto(`/en/build-your-trip?tours=${SAHARA},${DAY_TRIP}`);
     // Choices made before the page is live are reset by it (slower in WebKit).
     await page.waitForLoadState("networkidle");
-    const sameDay = await page.getByTestId(`tb-item-move-day-${SAHARA}`).inputValue();
-    await page.getByTestId(`tb-item-move-day-${DAY_TRIP}`).selectOption(sameDay);
-    await expect(page.getByTestId("trip-conflicts-banner")).toBeVisible();
-    await expect(page.getByTestId("tb-estimate-request")).toHaveText(/Request a quote/);
+    const saharaDay = await page.getByTestId(`tb-item-move-day-${SAHARA}`).inputValue();
+    if (saharaDay) {
+      await expect(
+        page.getByTestId(`tb-item-move-day-${DAY_TRIP}`).locator(`option[value="${saharaDay}"]`),
+      ).toBeDisabled();
+    }
+    // Shorten the stay to the Sahara trip's first day: it now ends after the stay.
+    if (saharaDay) {
+      await page.getByTestId("tb-end-date").fill(saharaDay);
+      const notes = page.getByTestId(`tb-item-notes-${SAHARA}`);
+      await expect(notes).toContainText(/after the last day of your stay/);
+      await expect(page.getByTestId(`tb-item-extend-${SAHARA}`)).toBeVisible();
+    }
     await page.getByTestId("tb-estimate-request").click();
     await fillContact(page);
     await page.getByTestId("tb-submit-quote").click();
     await expect(page.getByTestId("tb-quote-confirmation")).toBeVisible();
-    expect((await storedQuote(page)).notes).toBeTruthy();
   });
 
   test("Book in the header opens the same request from any page", async ({ page }) => {

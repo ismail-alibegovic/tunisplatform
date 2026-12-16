@@ -17,8 +17,13 @@ export interface CircuitSummary {
   slug: string;
   path: string;
   title: string;
+  /** The name without the places after the colon. */
+  shortTitle: string;
   subtitle: string;
   days: number;
+  nights: number;
+  /** The experience that sets this route apart from the others. */
+  signature: string;
   route: string;
   standard: number | null;
   vip: number | null;
@@ -40,16 +45,23 @@ export interface CircuitSummary {
   vipStays: boolean;
 }
 
+function nightsLabel(copy: ReturnType<typeof getJourneysCopy>["circuits"], count: number, locale: ActiveLocale) {
+  if (count === 1) return copy.nightOne;
+  // Polish: 2–4 noce (but 12–14 nocy), otherwise nocy.
+  const few = locale === "pl" && [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100);
+  return fill(few ? copy.nightsFew : copy.nights, { count });
+}
+
 export function CircuitCard({
   circuit,
   locale,
-  wide = false,
+  row = false,
   note,
 }: {
   circuit: CircuitSummary;
   locale: ActiveLocale;
-  /** One route set across the full width, photo beside the facts. */
-  wide?: boolean;
+  /** On wide screens, the photo beside the facts so two cards share a row. */
+  row?: boolean;
   /** A line about the chosen season or date. */
   note?: string;
 }) {
@@ -59,14 +71,14 @@ export function CircuitCard({
     <article
       data-testid={`circuit-card-${circuit.slug}`}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-paper",
-        wide && "lg:flex-row",
+        "group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-paper",
+        row && "xl:flex-row",
       )}
     >
       <div
         className={cn(
-          "relative aspect-[16/10] overflow-hidden bg-petrol",
-          wide && "lg:aspect-auto lg:min-h-[26rem] lg:flex-[1.5]",
+          "relative aspect-[16/9] shrink-0 overflow-hidden bg-petrol",
+          row && "xl:aspect-auto xl:w-[42%]",
         )}
       >
         <Image
@@ -74,8 +86,8 @@ export function CircuitCard({
           alt={circuit.photo.alt}
           fill
           sizes={
-            wide
-              ? "(max-width: 1023px) 100vw, 62vw"
+            row
+              ? "(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 26vw"
               : "(max-width: 767px) 100vw, 50vw"
           }
           className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
@@ -95,30 +107,54 @@ export function CircuitCard({
             variant="overlay"
           />
         </div>
-        <p className="absolute bottom-0 left-0 rounded-tr-[1.5rem] bg-paper px-5 pb-1 pt-3 text-[15px] font-bold">
-          <span className="text-[2.6rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
+        <p className="absolute bottom-0 left-0 rounded-tr-[1.25rem] bg-paper px-4 pb-0.5 pt-2.5 text-[14px] font-bold">
+          <span className="text-[2rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
             {circuit.days}
           </span>{" "}
           {copy.days}
         </p>
       </div>
-      <div className={cn("flex flex-1 flex-col p-5 sm:p-6", wide && "lg:justify-end lg:p-9")}>
-        <h3
-          className={cn(
-            "text-[1.4rem] leading-[1.1] sm:text-[1.6rem]",
-            wide && "lg:text-[2.3rem]",
-          )}
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+        <p
+          data-testid="circuit-length"
+          className="text-[13px] font-semibold uppercase tracking-[0.06em] text-slate"
         >
+          {nightsLabel(copy, circuit.nights, locale)}
+          {circuit.stays.length > 0 && (
+            <span>
+              {" · "}
+              {circuit.stays.map((stay) => copy.staysShort[stay]).join(" & ")}
+            </span>
+          )}
+        </p>
+        <h3 className="mt-1 line-clamp-2 text-[1.3rem] leading-[1.12] sm:text-[1.4rem]">
           <LocaleLink
             href={circuit.path}
+            title={circuit.title}
             className="after:absolute after:inset-0 hover:text-accent"
           >
-            {circuit.title}
+            {circuit.shortTitle}
           </LocaleLink>
         </h3>
-        <p className="mt-2 leading-snug text-slate">{circuit.route}</p>
+        <p className="mt-1.5 line-clamp-2 text-[15px] leading-snug text-slate">
+          {circuit.route}
+        </p>
+        {circuit.signature && (
+          <p
+            data-testid="circuit-signature"
+            className="mt-2.5 line-clamp-2 border-l-2 border-terracotta pl-2.5 text-[15px] font-medium leading-snug text-ink"
+          >
+            {circuit.signature}
+          </p>
+        )}
+        <p data-testid="circuit-best" className="mt-2 text-[13px] text-slate">
+          {copy.bestIn}{" "}
+          {[...new Set(circuit.recommendedSeasons.map((season) => (season === "peak-summer" ? "summer" : season)))]
+            .map((season) => copy.seasons[season as keyof typeof copy.seasons].toLowerCase())
+            .join(", ")}
+        </p>
         {(circuit.proposed || note) && (
-          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-semibold">
+          <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold">
             {circuit.proposed && (
               <span
                 data-testid="circuit-proposed"
@@ -131,10 +167,10 @@ export function CircuitCard({
             {note && <span className="text-accent">{note}</span>}
           </p>
         )}
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-3 pt-5">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-3 pt-4">
           <p className="leading-tight">
             {price === null || circuit.standard === null ? (
-              <span className="text-xl font-extrabold tracking-[-0.03em]">
+              <span className="text-lg font-extrabold tracking-[-0.03em]">
                 {price === null
                   ? getJourneysCopy(locale).booking.onRequest
                   : fill(copy.vipFrom, { price: formatPriceEur(price, locale) })}
@@ -142,7 +178,7 @@ export function CircuitCard({
             ) : (
               <>
                 <span className="text-sm text-slate">{copy.from} </span>
-                <span className="text-[1.9rem] font-extrabold tracking-[-0.05em] tabular-nums">
+                <span className="text-[1.6rem] font-extrabold tracking-[-0.05em] tabular-nums">
                   {formatPriceEur(price, locale)}
                 </span>
                 <span className="block text-[13px] text-slate">

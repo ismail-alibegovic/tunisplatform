@@ -67,9 +67,41 @@ const en = {
     title: ["Make more of", "every day."],
     support:
       "Explore more of your destination with short, memorable excursions that leave plenty of time to enjoy your hotel.",
+    seasons: {
+      summer: {
+        title: ["Make more of", "every day."],
+        support:
+          "Half-day and full-day trips from six coastal towns, and two nights in the Sahara, back in time for the pool.",
+        cta: { label: "Two days in the Sahara", href: "/sahara" },
+      },
+      "peak-summer": {
+        title: ["Make more of", "every day."],
+        support:
+          "Early starts and short days in the July and August heat: the sea, the medinas, and the desert at dawn.",
+        cta: { label: "Short trips back by lunch", href: "/tours?duration=half-day" },
+      },
+      spring: {
+        title: ["Ruins, oases", "and the sea."],
+        support:
+          "Spring is mild from the north to the Sahara: a day out from your hotel, or a journey of several days.",
+        cta: { label: "Spring journeys of 3 to 11 days", href: "/circuits?season={season}" },
+      },
+      autumn: {
+        title: ["Autumn,", "coast to desert."],
+        support:
+          "The heat has gone from the Sahara and the Roman sites are quiet. Journeys of three to eleven days, or a day out from your hotel.",
+        cta: { label: "Autumn journeys", href: "/circuits?season={season}" },
+      },
+      winter: {
+        title: ["Winter,", "coast to desert."],
+        support:
+          "The mildest months for the dunes, the oases and the Roman north. Journeys of three to eleven days, or a day out from your hotel.",
+        cta: { label: "Winter journeys", href: "/circuits?season={season}" },
+      },
+    },
     formLabel: "Find an excursion by town, time of year and group",
     cardTitle: "Find your excursion",
-    childOffer: "Demo child fare: half price up to age 12",
+    childOffer: "Prices are per adult. Child rates are confirmed with your quote.",
     city: "Leaving from",
     season: "Time of year",
     date: "Date, if you know it",
@@ -113,6 +145,10 @@ const en = {
     all: "All short experiences",
     none: "No short excursions leave from here yet.",
     back: "back by",
+  },
+  picksCool: {
+    title: ["Days out for", "the mild months."],
+    body: "Four trips we would put first between October and April, when the ruins and the desert are at their best.",
   },
   picks: {
     title: ["Worth leaving", "the sunbed for."],
@@ -277,7 +313,7 @@ const en = {
       },
       {
         q: "What do children pay?",
-        a: "Children aged 0 to 12 pay half the adult price, on Standard and VIP. On some shared excursions, under-threes travel free. The excursion page tells you which.",
+        a: "Child rates are not set yet. Prices on the site are per adult; the operator confirms the rate for each child, Standard or VIP, with your quote.",
       },
       {
         q: "What is the difference between Standard and VIP?",
@@ -370,9 +406,41 @@ const pl: SiteCopy = {
     title: ["Wykorzystaj", "każdy dzień w pełni."],
     support:
       "Odkrywaj niezwykłe miejsca podczas krótkich, niezapomnianych wycieczek i nadal ciesz się wypoczynkiem w hotelu.",
+    seasons: {
+      summer: {
+        title: ["Wykorzystaj", "każdy dzień w pełni."],
+        support:
+          "Wycieczki półdniowe i całodniowe z sześciu nadmorskich miast oraz dwie noce na Saharze, z powrotem na basen.",
+        cta: { label: "Dwa dni na Saharze", href: "/sahara" },
+      },
+      "peak-summer": {
+        title: ["Wykorzystaj", "każdy dzień w pełni."],
+        support:
+          "W lipcowym i sierpniowym upale wcześnie wyruszamy i wracamy szybko: morze, medyny i pustynia o świcie.",
+        cta: { label: "Krótkie wycieczki z powrotem na obiad", href: "/tours?duration=half-day" },
+      },
+      spring: {
+        title: ["Ruiny, oazy", "i morze."],
+        support:
+          "Wiosną jest łagodnie od północy po Saharę: dzień poza hotelem albo podróż na kilka dni.",
+        cta: { label: "Wiosenne podróże od 3 do 11 dni", href: "/circuits?season={season}" },
+      },
+      autumn: {
+        title: ["Jesień,", "od wybrzeża po pustynię."],
+        support:
+          "Upał zszedł z Sahary, a rzymskie stanowiska są spokojne. Podróże od trzech do jedenastu dni albo dzień poza hotelem.",
+        cta: { label: "Podróże na jesień", href: "/circuits?season={season}" },
+      },
+      winter: {
+        title: ["Zima,", "od wybrzeża po pustynię."],
+        support:
+          "Najłagodniejsze miesiące na wydmy, oazy i rzymską północ. Podróże od trzech do jedenastu dni albo dzień poza hotelem.",
+        cta: { label: "Podróże na zimę", href: "/circuits?season={season}" },
+      },
+    },
     formLabel: "Znajdź wycieczkę według miasta, pory roku i liczby osób",
     cardTitle: "Znajdź wycieczkę",
-    childOffer: "Przykładowa taryfa dla dzieci do 12 lat: połowa ceny",
+    childOffer: "Ceny dotyczą osób dorosłych. Ceny dla dzieci organizator potwierdza w wycenie.",
     city: "Wyjazd z miasta",
     season: "Pora roku",
     date: "Data (opcjonalnie)",
@@ -416,6 +484,10 @@ const pl: SiteCopy = {
     all: "Wszystkie krótkie wycieczki",
     none: "Z tego miasta nie ma jeszcze krótkich wycieczek.",
     back: "powrót",
+  },
+  picksCool: {
+    title: ["Wycieczki na", "łagodne miesiące."],
+    body: "Cztery wycieczki, od których zaczęlibyśmy między październikiem a kwietniem, gdy ruiny i pustynia są najpiękniejsze.",
   },
   picks: {
     title: ["Dla nich warto", "wstać z leżaka."],
@@ -580,7 +652,7 @@ const pl: SiteCopy = {
       },
       {
         q: "Ile płacą dzieci?",
-        a: "Dzieci w wieku 0–12 lat płacą połowę ceny dorosłego, w opcji standardowej i VIP. Na części wycieczek grupowych dzieci poniżej 3 lat jadą bezpłatnie. Informacja jest na stronie wycieczki.",
+        a: "Ceny dla dzieci nie są jeszcze ustalone. Ceny na stronie dotyczą osób dorosłych; organizator potwierdza cenę dla każdego dziecka, w opcji standardowej i VIP, w wycenie.",
       },
       {
         q: "Czym różni się wycieczka standardowa od VIP?",

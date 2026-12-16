@@ -1017,11 +1017,7 @@ export function StickyBookingModule({
         {stepper(
           "children",
           copy.children,
-          `${fill(copy.agesTo, { age: rule.childMaxAge })}${
-            rule.freeUnderAge !== undefined
-              ? `, ${fill(copy.freeUnder, { age: rule.freeUnderAge })}`
-              : ""
-          }`,
+          fill(copy.agesTo, { age: rule.childMaxAge }),
           children,
           handleChildrenChange,
           0,
@@ -1270,6 +1266,7 @@ export function StickyBookingModule({
                     "price-adult-subtotal",
                   )}
                   {priceResult.chargeableChildren > 0 &&
+                    priceResult.childUnitPrice !== null &&
                     priceRow(
                       `${copy.children} ${copy.childDiscount}, ${priceResult.chargeableChildren} × ${money(priceResult.childUnitPrice ?? 0)}`,
                       money(priceResult.childSubtotal ?? 0),
@@ -1279,6 +1276,12 @@ export function StickyBookingModule({
                     priceRow(
                       `${copy.children}, ${priceResult.freeChildren}`,
                       copy.free,
+                    )}
+                  {priceResult.childRatePending &&
+                    priceRow(
+                      `${copy.children}, ${children}`,
+                      isPl ? "cena w wycenie" : "rate with your quote",
+                      "price-child-pending",
                     )}
                   <span data-testid="price-base-subtotal" className="sr-only">
                     {money(priceResult.baseTotal)}

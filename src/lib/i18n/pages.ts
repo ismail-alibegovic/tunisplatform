@@ -110,10 +110,10 @@ const en = {
     photos: "photos",
     pickupWindow: "Pickup {window}",
     childRule:
-      "Children up to {max} travel at half the adult price. From {next} the adult price applies.",
-    childFree: "Under {free}: free of charge.",
+      "Child rates are confirmed with your quote.",
+    childFree: "",
     childNoRate:
-      "Children up to 12 pay half the adult price once the operator confirms the quote.",
+      "Child rates are confirmed with your quote.",
     familyYes: "Suits families with children.",
     familyNo: "Better for adults and older teenagers.",
     paceText: {
@@ -131,9 +131,9 @@ const en = {
     runs: "Out and back",
     travellers: "Travellers",
     agesFrom: "Age {age} and over",
-    agesTo: "Ages 0–{age}, half price",
-    childDiscount: "−50%",
-    freeUnder: "free under {age}",
+    agesTo: "Ages 0–{age} · rate with your quote",
+    childDiscount: "",
+    freeUnder: "",
     childAge: "Age of child {n}",
     capacity: "This option takes {min} to {max} people.",
     hotel: "Your hotel",
@@ -330,10 +330,10 @@ const pl: PageCopy = {
     photos: "zdjęcia",
     pickupWindow: "Odbiór {window}",
     childRule:
-      "Dzieci do {max} lat płacą połowę ceny osoby dorosłej. Od {next} lat obowiązuje cena dla dorosłych.",
-    childFree: "Poniżej {free} lat: bezpłatnie.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
+    childFree: "",
     childNoRate:
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej po potwierdzeniu wyceny przez organizatora.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
     familyYes: "Dobra dla rodzin z dziećmi.",
     familyNo: "Lepsza dla dorosłych i starszych nastolatków.",
     paceText: {
@@ -351,9 +351,9 @@ const pl: PageCopy = {
     runs: "Wyjazd i powrót",
     travellers: "Uczestnicy",
     agesFrom: "Od {age} lat",
-    agesTo: "0–{age} lat, połowa ceny",
-    childDiscount: "−50%",
-    freeUnder: "bezpłatnie poniżej {age} lat",
+    agesTo: "0–{age} lat · cena w wycenie",
+    childDiscount: "",
+    freeUnder: "",
     childAge: "Wiek dziecka {n}",
     capacity: "Ta opcja jest dla grupy od {min} do {max} osób.",
     hotel: "Twój hotel",

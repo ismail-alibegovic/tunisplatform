@@ -18,6 +18,14 @@ import {
 
 export { CHILD_DISCOUNT_FACTOR, DEFAULT_CHILD_MAX_AGE };
 
+/**
+ * Whether the operator has confirmed a child rate. Until then children and
+ * under-3s are not priced anywhere: totals cover the adults, and every
+ * summary says that child rates come with the quote (CC-U1). The half-price
+ * rule below stays in place for the day the operator confirms one.
+ */
+export const CHILD_RATES_CONFIRMED = false;
+
 export interface PromoCodeRule {
   code: "DAYMORE10" | "HOTEL5";
   percentage: number;
@@ -49,6 +57,8 @@ export interface ValidatePromoCodeContext {
 }
 
 export interface CalculateBookingPriceInput {
+  /** Defaults to CHILD_RATES_CONFIRMED; tests pass true to check the confirmed rule. */
+  childRatesConfirmed?: boolean;
   priceRule: TourPriceRule;
   adults: number;
   children?: number;
@@ -81,6 +91,8 @@ export interface CalculateBookingPriceResult {
   adultRateChildren: number;
   infants: number;
   hasChildRate: boolean;
+  /** Children or under-3s are travelling and their rate is not set yet. */
+  childRatePending: boolean;
   childMaxAge: number;
   childDiscountPercentage: number;
   totalParticipants: number;
@@ -435,6 +447,7 @@ export function calculateBookingPrice(
     tourDurationHours,
     tourDurationDays,
     locale = "en",
+    childRatesConfirmed = CHILD_RATES_CONFIRMED,
   } = input;
 
   const safeAdults = Math.max(0, Math.floor(adults));
@@ -507,6 +520,7 @@ export function calculateBookingPrice(
       adultRateChildren,
       infants: safeInfants,
       hasChildRate: false,
+      childRatePending: !childRatesConfirmed && safeChildren + safeInfants > 0,
       childMaxAge: effectiveChildMaxAge,
       childDiscountPercentage,
       totalParticipants,
@@ -536,12 +550,15 @@ export function calculateBookingPrice(
   // Total = adult subtotal + child subtotal (50% off for children <= 12) + extras - discount.
   // Children aged > 12 (if passed in childAges) are billed at the adult rate; infants under freeUnderAge are €0.
   const adultUnitPrice = priceRule.adultPrice!;
-  const childUnitPrice = roundCurrency(adultUnitPrice * CHILD_DISCOUNT_FACTOR);
+  const childUnitPrice = childRatesConfirmed
+    ? roundCurrency(adultUnitPrice * CHILD_DISCOUNT_FACTOR)
+    : null;
   const adultSubtotal = fromCents(
-    (safeAdults + adultRateChildren) * toCents(adultUnitPrice),
+    (safeAdults + (childRatesConfirmed ? adultRateChildren : 0)) * toCents(adultUnitPrice),
   );
-  const childSubtotal = fromCents(chargeableChildren * toCents(childUnitPrice));
-  const baseTotal = roundCurrency(adultSubtotal + childSubtotal);
+  const childSubtotal =
+    childUnitPrice === null ? null : fromCents(chargeableChildren * toCents(childUnitPrice));
+  const baseTotal = roundCurrency(adultSubtotal + (childSubtotal ?? 0));
 
   const subtotal = roundCurrency(baseTotal + extrasTotal);
   const promoValidation = promoCode?.trim()
@@ -575,10 +592,11 @@ export function calculateBookingPrice(
     adults: safeAdults,
     children: safeChildren,
     chargeableChildren,
-    freeChildren,
+    freeChildren: childRatesConfirmed ? freeChildren : 0,
     adultRateChildren,
     infants: safeInfants,
-    hasChildRate: true,
+    hasChildRate: childRatesConfirmed,
+    childRatePending: !childRatesConfirmed && safeChildren + safeInfants > 0,
     childMaxAge: effectiveChildMaxAge,
     childDiscountPercentage,
     totalParticipants,

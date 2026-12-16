@@ -10,6 +10,7 @@ import {
 } from "@/lib/circuitPlan";
 import {
   CIRCUIT_COLLECTIONS,
+  collectionsForSeason,
   filterCircuits,
   inCollection,
   NO_CIRCUIT_FILTERS,
@@ -23,6 +24,8 @@ const NEW = [
   "eight-day-coast-and-oasis-from-your-hotel",
   "eleven-day-classic-grand-tour-cap-bon-zaghouan",
   "four-day-new-year-in-the-sahara",
+  "eight-day-roman-north-west-bizerte-dougga-sbeitla",
+  "five-day-troglodytes-ksour-and-grand-erg",
 ];
 
 const raw = JSON.parse(
@@ -95,6 +98,14 @@ describe("circuit plans", () => {
     }
   });
 
+  it("never advertises Djerba or Zarzis as a stop, stay or destination", () => {
+    // Competitor source links stay in the operator data; everything a guest reads must not name them.
+    for (const tour of circuits) {
+      const visible = { ...tour, sourceUrls: [], circuit: tour.circuit ? { ...tour.circuit, sources: [] } : undefined };
+      expect(JSON.stringify(visible), tour.slug).not.toMatch(/djerba|d[żz]erb|zarzis/i);
+    }
+  });
+
   it("translates every new journey into Polish", async () => {
     const pl = await getLocalizedCircuits("pl");
     for (const slug of NEW) {
@@ -146,7 +157,7 @@ describe("circuit discovery", () => {
     expect(fromAirport.map((c) => c.slug)).toContain(NEW[0]);
     expect(fromAirport.map((c) => c.slug)).not.toContain(NEW[3]);
     const guesthouses = filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, stay: "guesthouse" });
-    expect(guesthouses.map((c) => c.slug).sort()).toEqual([NEW[0], NEW[2]].sort());
+    expect(guesthouses.map((c) => c.slug).sort()).toEqual([NEW[0], NEW[2], NEW[5]].sort());
     expect(filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, stay: "camp" }).length).toBeGreaterThan(0);
     const cheap = filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, budget: "to-500" });
     expect(cheap.every((c) => (c.standard ?? c.vip)! <= 500)).toBe(true);
@@ -157,6 +168,32 @@ describe("circuit discovery", () => {
       const list = summaries.filter((c) => inCollection(c, id));
       expect(list.length, id).toBeGreaterThan(0);
     }
-    expect(summaries.filter((c) => inCollection(c, "five-days")).map((c) => c.slug)).toContain(NEW[0]);
+    expect(summaries.filter((c) => inCollection(c, "first-visit")).map((c) => c.slug)).toContain(NEW[0]);
+    // Each collection adds something the length filter does not: none is just "N days".
+    for (const id of CIRCUIT_COLLECTIONS) {
+      const days = new Set(summaries.filter((c) => inCollection(c, id)).map((c) => c.days));
+      expect(days.size, id).toBeGreaterThan(1);
+    }
+  });
+
+  it("orders collections by season: desert first in winter, the sea in summer", () => {
+    expect(collectionsForSeason("winter")[0]).toBe("sahara");
+    expect(collectionsForSeason("summer")[0]).toBe("beach");
+    expect([...collectionsForSeason("spring")].sort()).toEqual([...CIRCUIT_COLLECTIONS].sort());
+  });
+});
+
+describe("circuit cards", () => {
+  it("use the name before the colon and a signature line without a day prefix", async () => {
+    const { getShortCircuitTitle, getCircuitSignature } = await import("@/lib/circuitView");
+    expect(getShortCircuitTitle("8-Day Roman North-West: Bizerte, Dougga & Sbeitla")).toBe("8-Day Roman North-West");
+    expect(getShortCircuitTitle("3-Day Sahara Walk with Camels & Dune Camps")).toBe("3-Day Sahara Walk with Camels & Dune Camps");
+    expect(getCircuitSignature({ highlights: ["Day 1: El Jem and Matmata"] })).toBe("El Jem and Matmata");
+    for (const tour of circuits) {
+      const card = toCircuitSummary(tour);
+      expect(card.shortTitle.length, tour.slug).toBeLessThanOrEqual(48);
+      expect(card.signature.length, tour.slug).toBeGreaterThan(0);
+      expect(card.nights, tour.slug).toBe(tour.durationDays - 1);
+    }
   });
 });
