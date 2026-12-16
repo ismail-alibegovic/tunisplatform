@@ -322,7 +322,7 @@ export function HomeHero({
               type="button"
               aria-label={copy.moreFilters}
               aria-expanded={moreFilters}
-              aria-controls="hero-more-filters"
+              aria-controls="hero-more-filters hero-extra-filters"
               onClick={() => setMoreFilters((open) => !open)}
               className={cn(
                 "order-2 mt-2 grid h-12 w-12 cursor-pointer place-items-center rounded-full transition-colors sm:hidden",
@@ -369,6 +369,14 @@ export function HomeHero({
                 className="max-sm:col-span-2 max-sm:border-t max-sm:border-sand/70 sm:border-l sm:border-sand/70"
                 onChange={setChildren}
               />
+            </div>
+            {/* Extras: behind "More filters" on every screen, so the first row
+                is where, how long, when and who. */}
+            <div
+              id="hero-extra-filters"
+              data-testid="hero-extra-filters"
+              className={moreFilters ? "contents" : "hidden"}
+            >
               <Field
                 label={copy.season}
                 className={cn(WIDE, LOWER, "sm:max-lg:border-l sm:max-lg:border-sand/70")}
@@ -455,6 +463,17 @@ export function HomeHero({
                   </>
                 )}
               </p>
+              <button
+                type="button"
+                data-testid="hero-more-toggle"
+                aria-expanded={moreFilters}
+                aria-controls="hero-extra-filters"
+                onClick={() => setMoreFilters((open) => !open)}
+                className="hidden min-h-11 cursor-pointer items-center gap-1.5 font-bold text-petrol underline decoration-sand decoration-2 underline-offset-4 hover:decoration-terracotta sm:inline-flex"
+              >
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                {copy.moreFilters}
+              </button>
               <p
                 data-testid="hero-child-offer"
                 className="hidden text-slate sm:block"

@@ -3396,11 +3396,11 @@ export function TripBuilderClient({
                       {hasBlockingIssues
                         ? isPl
                           ? "Sprawdź terminy"
-                          : "Check Schedule First"
+                          : "Check the dates first"
                         : tripTotal.hasOnRequestItems
                           ? isPl
                             ? "Wymaga wyceny"
-                            : "Operator Quote Required"
+                            : "Needs a quote"
                           : isPl
                             ? "Szacunek orientacyjny"
                             : "Estimate"}

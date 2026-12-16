@@ -170,3 +170,18 @@ describe("circuit discovery", () => {
     expect(summaries.filter((c) => inCollection(c, "five-days")).map((c) => c.slug)).toContain(NEW[0]);
   });
 });
+
+describe("circuit cards", () => {
+  it("use the name before the colon and a signature line without a day prefix", async () => {
+    const { getShortCircuitTitle, getCircuitSignature } = await import("@/lib/circuitView");
+    expect(getShortCircuitTitle("8-Day Roman North-West: Bizerte, Dougga & Sbeitla")).toBe("8-Day Roman North-West");
+    expect(getShortCircuitTitle("3-Day Sahara Walk with Camels & Dune Camps")).toBe("3-Day Sahara Walk with Camels & Dune Camps");
+    expect(getCircuitSignature({ highlights: ["Day 1: El Jem and Matmata"] })).toBe("El Jem and Matmata");
+    for (const tour of circuits) {
+      const card = toCircuitSummary(tour);
+      expect(card.shortTitle.length, tour.slug).toBeLessThanOrEqual(48);
+      expect(card.signature.length, tour.slug).toBeGreaterThan(0);
+      expect(card.nights, tour.slug).toBe(tour.durationDays - 1);
+    }
+  });
+});

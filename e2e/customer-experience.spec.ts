@@ -223,6 +223,8 @@ test.describe("planner", () => {
   test("places at opposite ends of the country on one day give a warning", async ({ page }) => {
     await page.goto("/en/build-your-trip");
     await page.getByTestId("tb-picker-attractions").click();
+    // The picker lists eight places, then the rest on request.
+    await page.getByTestId("tb-picker-show-all").click();
     await page.getByTestId("tb-attraction-add-dougga").click();
     await page.getByTestId("tb-attraction-add-tozeur").click();
     await expect(page.getByTestId("tb-plan-notes")).toContainText("km apart");

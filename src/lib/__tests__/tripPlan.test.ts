@@ -338,3 +338,20 @@ describe("alternatives offered for a clash", () => {
     }
   });
 });
+
+describe("naming the days of a plan", () => {
+  it("tells arrival, departure, multi-day, excursion, free and out-of-stay days apart", async () => {
+    const { getDayKind } = await import("@/components/trip-builder/VisualTripReview");
+    const stay = { start: "2026-12-22", end: "2026-12-27" };
+    const none = { excursions: [], attractions: [] };
+    const tour = (durationDays: number) =>
+      ({ excursions: [{ tour: { durationDays }, tourDay: 1 }], attractions: [] }) as never;
+    expect(getDayKind({ date: "2026-12-22", ...none }, stay, [])).toBe("arrival");
+    expect(getDayKind({ date: "2026-12-27", ...none }, stay, [])).toBe("departure");
+    expect(getDayKind({ date: "2026-12-24", ...none }, stay, ["2026-12-24"])).toBe("free");
+    expect(getDayKind({ date: "2026-12-24", ...none }, stay, [])).toBe("open");
+    expect(getDayKind({ date: "2026-12-24", ...tour(2) }, stay, [])).toBe("multi-day");
+    expect(getDayKind({ date: "2026-12-24", ...tour(1) }, stay, [])).toBe("excursion");
+    expect(getDayKind({ date: "2026-12-29", ...tour(1) }, stay, [])).toBe("outside");
+  });
+});

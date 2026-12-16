@@ -404,6 +404,8 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await page.goto("/build-your-trip?city=monastir");
     await page.waitForLoadState("networkidle");
 
+    // The picker lists eight excursions, then the rest on request.
+    await page.getByTestId("tb-picker-show-all").click();
     // Add 2-day Sahara Express and place on Day 1 (SAHARA_DAY1 = Thu)
     await page.getByTestId("tb-add-two-day-sahara-express").click();
     await page

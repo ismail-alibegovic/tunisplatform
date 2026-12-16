@@ -270,7 +270,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* VIP: the boat, then the difference in plain numbers */}
+      {/* VIP: the example route itself (El Jem), then the difference in plain numbers */}
       <section className="page-shell pt-16 sm:pt-28">
         <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <h2 className="type-display-section">
@@ -283,8 +283,8 @@ export default async function HomePage({
         <div className="mt-7 sm:mt-12 lg:grid lg:grid-cols-12 lg:items-end">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-petrol max-sm:-mx-3 sm:aspect-[16/10] sm:rounded-[2.25rem] lg:col-span-9 lg:col-start-1 lg:row-start-1">
             <Image
-              src={photo("activity-private-yacht").src}
-              alt={photo("activity-private-yacht").alt}
+              src={photo("el-jem-arena").src}
+              alt={photo("el-jem-arena").alt}
               fill
               sizes="(max-width: 1023px) 100vw, 66rem"
               className="object-cover object-left"

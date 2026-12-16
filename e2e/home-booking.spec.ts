@@ -48,6 +48,9 @@ test.describe("Homepage booking card, season planner and map", () => {
     await page.goto("/en");
     await page.getByTestId("hero-city-select").selectOption("sousse");
     await page.getByTestId("hero-duration-select").selectOption("half-day");
+    // Time of year, return time and interest sit behind "More filters".
+    await expect(page.getByTestId("hero-season-select")).toBeHidden();
+    await page.getByTestId("hero-more-toggle").click();
     await page.getByTestId("hero-season-select").selectOption("autumn");
     await page.getByRole("button", { name: "More: Children" }).click();
     await expect(page.getByTestId("hero-children-count")).toHaveText("1");
