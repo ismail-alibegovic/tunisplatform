@@ -345,7 +345,7 @@ describe("naming the days of a plan", () => {
     const stay = { start: "2026-12-22", end: "2026-12-27" };
     const none = { excursions: [], attractions: [] };
     const tour = (durationDays: number) =>
-      ({ excursions: [{ tour: { durationDays }, tourDay: 1 }], attractions: [] }) as never;
+      ({ excursions: [{ tour: { durationDays }, tourDay: 1 }], attractions: [] }) as { excursions: never[]; attractions: never[] };
     expect(getDayKind({ date: "2026-12-22", ...none }, stay, [])).toBe("arrival");
     expect(getDayKind({ date: "2026-12-27", ...none }, stay, [])).toBe("departure");
     expect(getDayKind({ date: "2026-12-24", ...none }, stay, ["2026-12-24"])).toBe("free");

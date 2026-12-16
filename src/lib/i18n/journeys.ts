@@ -27,12 +27,12 @@ const en = {
     hotelPlan: "Plan days around my holiday",
     journeyTitle: "Across Tunisia",
     journeyBody:
-      "Circuits of three to seven days, or a journey built from your own dates and wishes.",
+      "Circuits of three to eleven days, or a journey built from your own dates and wishes.",
     journeyCta: "See the circuits",
     journeyPlan: "Request a tailor-made journey",
   },
   bridge: {
-    tours: "Longer than two days? Our circuits cross the country in three to seven.",
+    tours: "Longer than two days? Our circuits cross the country in three to eleven.",
     plan: "Would you rather have the whole journey arranged, nights included?",
     vipTitle: ["A private journey,", "start to finish."],
     vipBody: "Your own vehicle, your own pace, and a route drawn up for your party. The price comes on request.",
@@ -378,12 +378,12 @@ const pl: JourneysCopy = {
     hotelPlan: "Zaplanuj dni wokół urlopu",
     journeyTitle: "Przez całą Tunezję",
     journeyBody:
-      "Objazdy od trzech do siedmiu dni albo podróż ułożona według Twoich dat i życzeń.",
+      "Objazdy od trzech do jedenastu dni albo podróż ułożona według Twoich dat i życzeń.",
     journeyCta: "Zobacz objazdy",
     journeyPlan: "Poproś o podróż na miarę",
   },
   bridge: {
-    tours: "Masz więcej niż dwa dni? Objazdy prowadzą przez kraj od trzech do siedmiu dni.",
+    tours: "Masz więcej niż dwa dni? Objazdy prowadzą przez kraj od trzech do jedenastu dni.",
     plan: "Wolisz, żebyśmy ułożyli całą podróż, razem z noclegami?",
     vipTitle: ["Prywatna podróż", "od początku do końca."],
     vipBody: "Własny pojazd, własne tempo i trasa ułożona dla Waszej grupy. Cenę podajemy na zapytanie.",

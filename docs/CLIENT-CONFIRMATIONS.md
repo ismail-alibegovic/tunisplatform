@@ -6,6 +6,24 @@
 
 ---
 
+## Carrefour and FRAM full review, 16 December 2026
+
+Branch `feature/catalogue-ux-quality`. Two more journeys were added as **proposals, price on request**: the 8-Day Roman North-West and the 5-Day Troglodytes, Ksour & the Grand Erg. See [CARREFOUR-FRAM-FULL-AUDIT.md](CARREFOUR-FRAM-FULL-AUDIT.md). The catalogue now holds 57 products: 40 excursions and 17 circuits.
+
+| ID | Item | What the preview does | To confirm |
+| --- | --- | --- | --- |
+| CC-N1 | Whether to run the two new journeys | "Proposed, awaiting operator approval"; Standard and VIP on request; quote only | Which to run, and on which dates |
+| CC-N2 | Nights on the road, 8-day Roman North-West | Hotels in Tabarka, El Kef and Sbeitla, by kind only; the guest keeps their own hotel for the other nights (not included) | Hotels and board in each town; whether the guest's own hotel can be booked by you |
+| CC-N3 | Underground house in Matmata | "Traditional troglodyte house", no name | Which house, rooms, bathrooms, whether groups of 12 fit |
+| CC-N4 | Village guesthouse in the Dahar (Ksar Zammour area) | "Stone guesthouse", no name | Which guesthouse and room types |
+| CC-N5 | Nomad camp in the Grand Erg, reached by camel | "Nomad camp", no name; camel ride included in the text | Which camp, tents, bathrooms, the camel stage, and an alternative for guests who cannot ride |
+| CC-N6 | Vehicles on the 5-day troglodyte journey | Four-wheel drives with driver-guides, six seats in each; groups of 2 to 12 | Vehicle type and the real group limits |
+| CC-N7 | Season and age of the troglodyte journey | January–May and October–December; suited to older children | The months you run it, and a minimum age |
+| CC-N8 | Under-3 rule in the planner | The planner now asks for children under 3 separately. Each excursion's own rule applies: free on the 21 listed below, half price elsewhere and on VIP | Same as "Under 3 free" below; the planner follows whatever you decide |
+| CC-N9 | Contradiction in `CC-05` | The older register says children 3–11 at 68% and infants 0–2 free. The site uses 0–12 at 50%, under 3 free on 21 excursions | Which rule is right. `CC-05` is out of date until then |
+| CC-N10 | CC-C9 below (troglodyte night, camel to a camp) | Now built as the 5-day proposal above | Covered by CC-N3 to CC-N5 |
+| CC-N11 | Polish text of the two new journeys | Written on this branch | Native review |
+
 ## Competitor gap audit, 15 December 2026
 
 From [DEPART-FINAL-GAP-AUDIT.md](DEPART-FINAL-GAP-AUDIT.md). Nothing below is shown on the site until confirmed.
@@ -62,7 +80,7 @@ From [SEASONAL-PRODUCT-STRATEGY.md](SEASONAL-PRODUCT-STRATEGY.md) and [MULTIDAY-
 
 ## Open commercial items, December 2026
 
-This section is the current one. Where it differs from the older tables below, this section applies. The site now runs under the name **adaymore** and lists **46 excursions**. Everything here is shown on the preview as illustrative until the operator confirms it.
+This section is the current one. Where it differs from the older tables below, this section applies. The site now runs under the name **adaymore** and lists **40 excursions and 17 circuits** (16 December 2026). Everything here is shown on the preview as illustrative until the operator confirms it.
 
 ### Child pricing
 
