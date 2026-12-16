@@ -1623,5 +1623,44 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_from_Korbous_Tunisia.jpg",
     "license": "CC0",
     "author": "Smailtn"
+  },
+  {
+    "id": "bizerte-old-port",
+    "path": "/images/places/bizerte-old-port.webp",
+    "category": "places",
+    "subject": "Bizerte",
+    "alt": "Small fishing boats in the old port of Bizerte, with white houses and a minaret along the quay",
+    "caption": "The old port of Bizerte.",
+    "width": 1440,
+    "height": 960,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_old_port_of_Bizerte_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Kritzolina"
+  },
+  {
+    "id": "tamezret-village",
+    "path": "/images/places/tamezret-village.webp",
+    "category": "places",
+    "subject": "Tamezret",
+    "alt": "Stone and whitewashed houses of the Berber hill village of Tamezret under a clear sky",
+    "caption": "The hill village of Tamezret.",
+    "width": 1440,
+    "height": 955,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tamezret.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Bernard Gagnon"
+  },
+  {
+    "id": "ksar-zammour",
+    "path": "/images/places/ksar-zammour.webp",
+    "category": "places",
+    "subject": "Ksar Zammour",
+    "alt": "Vaulted stone granary rooms of Ksar Zammour on a rocky hilltop",
+    "caption": "The granaries of Ksar Zammour.",
+    "width": 1440,
+    "height": 960,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ksar_Zammour_1.2.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bill.pix"
   }
 ]

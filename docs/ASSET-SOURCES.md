@@ -152,5 +152,8 @@ All from Wikimedia Commons. Licences allow reuse with attribution; the gallery s
 | Photo | Author | Licence | Source |
 |---|---|---|---|
 | Korbous, Cap Bon (`korbous-coast-sunset`) | Smailtn | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Sunset_from_Korbous_Tunisia.jpg) |
+| Old port of Bizerte (`bizerte-old-port`) | Kritzolina | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_old_port_of_Bizerte_01.jpg) |
+| Tamezret (`tamezret-village`) | Bernard Gagnon | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Tamezret.jpg) |
+| Ksar Zammour (`ksar-zammour`) | Bill.pix | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ksar_Zammour_1.2.jpg) |
 
 Which photo each new journey uses, and as what, is in [CIRCUIT-PHOTO-REGISTER.md](CIRCUIT-PHOTO-REGISTER.md).

@@ -498,5 +498,17 @@
   "korbous-coast-sunset": {
     "alt": "Zachód słońca nad Zatoką Tunezyjską ze wzgórz nad zatoczką w Korbous, z łodziami rybackimi na kotwicy",
     "caption": "Wybrzeże Cap Bon w Korbous, blisko gorących źródeł."
+  },
+  "bizerte-old-port": {
+    "alt": "Małe łodzie rybackie w starym porcie Bizerty, z białymi domami i minaretem przy nabrzeżu",
+    "caption": "Stary port w Bizercie."
+  },
+  "tamezret-village": {
+    "alt": "Kamienne i bielone domy berberyjskiej wioski Tamezret na wzgórzu pod czystym niebem",
+    "caption": "Górska wioska Tamezret."
+  },
+  "ksar-zammour": {
+    "alt": "Sklepione kamienne spichrze Ksar Zammour na skalistym wzgórzu",
+    "caption": "Spichrze Ksar Zammour."
   }
 }

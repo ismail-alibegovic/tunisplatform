@@ -23,6 +23,8 @@ const NEW = [
   "eight-day-coast-and-oasis-from-your-hotel",
   "eleven-day-classic-grand-tour-cap-bon-zaghouan",
   "four-day-new-year-in-the-sahara",
+  "eight-day-roman-north-west-bizerte-dougga-sbeitla",
+  "five-day-troglodytes-ksour-and-grand-erg",
 ];
 
 const raw = JSON.parse(
@@ -95,6 +97,14 @@ describe("circuit plans", () => {
     }
   });
 
+  it("never advertises Djerba or Zarzis as a stop, stay or destination", () => {
+    // Competitor source links stay in the operator data; everything a guest reads must not name them.
+    for (const tour of circuits) {
+      const visible = { ...tour, sourceUrls: [], circuit: tour.circuit ? { ...tour.circuit, sources: [] } : undefined };
+      expect(JSON.stringify(visible), tour.slug).not.toMatch(/djerba|d[żz]erb|zarzis/i);
+    }
+  });
+
   it("translates every new journey into Polish", async () => {
     const pl = await getLocalizedCircuits("pl");
     for (const slug of NEW) {
@@ -146,7 +156,7 @@ describe("circuit discovery", () => {
     expect(fromAirport.map((c) => c.slug)).toContain(NEW[0]);
     expect(fromAirport.map((c) => c.slug)).not.toContain(NEW[3]);
     const guesthouses = filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, stay: "guesthouse" });
-    expect(guesthouses.map((c) => c.slug).sort()).toEqual([NEW[0], NEW[2]].sort());
+    expect(guesthouses.map((c) => c.slug).sort()).toEqual([NEW[0], NEW[2], NEW[5]].sort());
     expect(filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, stay: "camp" }).length).toBeGreaterThan(0);
     const cheap = filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, budget: "to-500" });
     expect(cheap.every((c) => (c.standard ?? c.vip)! <= 500)).toBe(true);

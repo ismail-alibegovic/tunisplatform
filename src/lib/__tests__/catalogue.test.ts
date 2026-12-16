@@ -52,7 +52,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (55 tours: 40 excursions, 15 circuits), destinations.json (6 cities), and collections.json (15 collections)", async () => {
+  it("validates excursions.json (57 tours: 40 excursions, 17 circuits), destinations.json (6 cities), and collections.json (15 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -63,12 +63,12 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(55);
+    expect(tours).toHaveLength(57);
     expect(destinations).toHaveLength(6);
     expect(collections).toHaveLength(15);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(55);
+    expect(dataset.tours).toHaveLength(57);
     expect(dataset.departureCities).toHaveLength(6);
     expect(dataset.collections).toHaveLength(15);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
@@ -215,9 +215,9 @@ describe("catalogue data integrity & schema conformance", () => {
     const archived = (await loadCatalogDatasetFromDisk()).tours.filter(
       (tour) => tour.durationDays >= 3,
     );
-    expect(archived).toHaveLength(15);
+    expect(archived).toHaveLength(17);
     expect(archived.map((tour) => catalog.getTourBySlug(tour.slug))).toEqual(
-      Array(15).fill(undefined),
+      Array(17).fill(undefined),
     );
   });
 
