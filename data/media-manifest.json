@@ -94,14 +94,14 @@
     "id": "monastir-marina",
     "path": "/images/destinations/monastir-marina.webp",
     "category": "destinations",
-    "subject": "Monastir Cap Marina",
-    "alt": "Pleasure boats and yachts moored in Monastir Cap Marina with the Ribat visible behind",
-    "caption": "Yachts docked at Monastir Marina beneath the old fortress skyline.",
+    "subject": "Monastir marina (Cap Monastir)",
+    "alt": "Sailing yachts and wooden excursion boats moored in the marina at Monastir, with white apartment blocks behind",
+    "caption": "The marina at Monastir, where the boat trips leave.",
     "width": 1440,
-    "height": 1059,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marina_7_Monastir.jpg",
-    "license": "CC BY-SA 4.0",
-    "author": "Jihed M'hamed"
+    "height": 956,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PortPlaisanceMonastir.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Citizen59"
   },
   {
     "id": "monastir-medina",
@@ -562,14 +562,14 @@
     "id": "bulla-regia-villas",
     "path": "/images/landmarks/bulla-regia-villas.webp",
     "category": "landmarks",
-    "subject": "Bulla Regia Subterranean Villas",
-    "alt": "Columns and underground Roman residential architecture at Bulla Regia",
-    "caption": "The unique two-story subterranean Roman villas of Bulla Regia.",
+    "subject": "Bulla Regia archaeological site",
+    "alt": "Excavated Roman houses and columns of Bulla Regia among green fields, with hills behind",
+    "caption": "Bulla Regia, where Roman families lived in underground rooms to escape the summer heat.",
     "width": 1440,
-    "height": 1080,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bulla_regia_archaeological_site.jpg",
+    "height": 811,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bulla_regia_13.jpg",
     "license": "CC BY-SA 4.0",
-    "author": "Houss 2020"
+    "author": "Wael Ghabara"
   },
   {
     "id": "cap-bon-kelibia-fort",

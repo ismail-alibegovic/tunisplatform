@@ -11,8 +11,6 @@ const cancelledPrefetch = (message: string) =>
 const SUMMER_DATE = "2027-07-15"; // Thursday — operating for Mon/Tue/Thu/Sat, Tue/Thu/Sat, daily
 const WINTER_DATE = "2027-01-15"; // Friday — winter (marine tours closed)
 const NON_OPERATING_WED = "2027-06-16"; // Wednesday — El Jem operates Mon/Tue/Thu/Sat
-const SAHARA_DAY1 = "2027-07-15"; // Thursday — two-day-sahara-express operates Tue/Thu/Sat
-const SAHARA_DAY2 = "2027-07-16"; // Friday — overlaps Day 2 of two-day-sahara-express
 
 async function gotoHydrated(page: Page, url: string) {
   const res = await page.goto(url);
@@ -404,39 +402,27 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await page.goto("/build-your-trip?city=monastir");
     await page.waitForLoadState("networkidle");
 
-    // The picker lists eight excursions, then the rest on request.
-    await page.getByTestId("tb-picker-show-all").click();
-    // Add 2-day Sahara Express and place on Day 1 (SAHARA_DAY1 = Thu)
+    // A wide screen lists every excursion in its own column.
     await page.getByTestId("tb-add-two-day-sahara-express").click();
-    await page
-      .getByTestId("tb-item-date-two-day-sahara-express")
-      .fill(SAHARA_DAY1);
+    const sahara = page.getByTestId("tb-item-move-day-two-day-sahara-express");
+    const saharaDay = await sahara.inputValue();
 
-    // Add a second tour and place on Day 2 (SAHARA_DAY2 = Fri) to trigger 2-day overlap
+    // A second trip cannot be put on either day of the Sahara trip: both are taken.
     await page.getByTestId("tb-add-monastir-ribat-medina-half-day").click();
-    await page
-      .getByTestId("tb-item-date-monastir-ribat-medina-half-day")
-      .fill(SAHARA_DAY2);
-
-    const conflictsBanner = page.getByTestId("trip-conflicts-banner");
-    await expect(conflictsBanner).toBeVisible();
-    await expect(conflictsBanner).toContainText(/2-day|overlap|Day 2/i);
-    // Should offer at least one compatible quick-fix button
-    await expect(
-      conflictsBanner.locator('button[data-testid^="tb-fix-"]').first(),
-    ).toBeVisible();
-
-    // Leave the date field first. In WebKit, a field whose row has just moved
-    // scrolls the page as it loses focus, which can swallow the next click.
-    await page.keyboard.press("Tab");
+    const ribat = page.getByTestId("tb-item-move-day-monastir-ribat-medina-half-day");
+    if (saharaDay) {
+      await expect(ribat.locator(`option[value="${saharaDay}"]`)).toBeDisabled();
+    }
+    await expect(page.locator("[data-testid^='tb-day-'][data-kind='multi-day']")).toHaveCount(2);
+    await expect(page.locator("[data-testid^='tb-item-conflict-']")).toHaveCount(0);
 
     // Also add an on-request tour -> verify partial-total honesty
     await page
       .getByTestId("tb-add-zaghouan-countryside-farm-culinary-day")
       .click();
     const estimate = page.getByTestId("tb-price-estimate");
-    await expect(estimate).toContainText(/1 item on request/i);
-    await expect(estimate).toContainText(/Partial estimate/i);
+    await expect(estimate).toContainText(/\+ 1 on request/i);
+    await expect(estimate).toContainText(/Needs a quote|Request a quote/i);
 
     await assertNoHorizontalOverflow(page, "build-your-trip desktop");
   });

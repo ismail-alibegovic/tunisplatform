@@ -20,33 +20,47 @@ export type CircuitBudget = (typeof CIRCUIT_BUDGETS)[number];
 
 /** Ready-made selections of the same routes, never copies of them. */
 export const CIRCUIT_COLLECTIONS = [
-  "five-days",
-  "one-week",
+  "first-visit",
   "sahara",
   "heritage",
-  "grand",
-  "premium",
+  "villages",
   "beach",
 ] as const;
 export type CircuitCollection = (typeof CIRCUIT_COLLECTIONS)[number];
 
+/** The routes we suggest to someone who has not seen Tunisia before. */
+const FIRST_VISIT = new Set([
+  "three-day-grand-sahara-tozeur-oases-circuit",
+  "five-day-authentic-tunisia-zaghouan-carthage-cap-bon",
+  "five-day-star-wars-unesco-grand-tunisia-circuit",
+  "seven-day-north-to-south-grand-circuit",
+  "eleven-day-classic-grand-tour-cap-bon-zaghouan",
+]);
+
 export function inCollection(c: CircuitSummary, collection: CircuitCollection): boolean {
   switch (collection) {
-    case "five-days":
-      return c.days === 5;
-    case "one-week":
-      return c.days >= 7 && c.days <= 8;
+    case "first-visit":
+      return FIRST_VISIT.has(c.slug);
     case "sahara":
       return c.themes.includes("sahara");
     case "heritage":
-      return c.themes.includes("heritage") || c.themes.includes("rural");
-    case "grand":
-      return c.themes.includes("grand");
-    case "premium":
-      return c.hasVip && c.days >= 4 && c.vipStays;
+      return c.themes.includes("heritage");
+    case "villages":
+      return c.themes.includes("rural") || c.themes.includes("berber");
     case "beach":
-      return c.beach && c.days <= 8;
+      return c.beach && c.days >= 3 && c.days <= 8;
   }
+}
+
+/** Collections in the order that suits the season: desert first in winter, the sea in summer. */
+export function collectionsForSeason(season: string): CircuitCollection[] {
+  if (season === "summer" || season === "peak-summer") {
+    return ["beach", "first-visit", "heritage", "villages", "sahara"];
+  }
+  if (season === "autumn" || season === "winter") {
+    return ["sahara", "heritage", "first-visit", "villages", "beach"];
+  }
+  return [...CIRCUIT_COLLECTIONS];
 }
 
 function inBudget(c: CircuitSummary, budget: CircuitBudget): boolean {

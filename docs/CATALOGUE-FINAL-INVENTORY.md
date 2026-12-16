@@ -16,6 +16,18 @@ Branch `feature/catalogue-ux-quality`, 16 December 2026. Generated from `data/ex
 | Products offered in summer that last 2 days or less | 19 |
 | Djerba or Zarzis stops, nights or departures | **0** (unit-tested) |
 
+## Reconciliation of 57, 17 and 21 (acceptance review, 16 December 2026)
+
+- **57 products** in `data/excursions.json`.
+- **40 excursions**: 20 half-day or shorter (16 labelled "Half-Day" and 4 labelled "Short"), 16 full-day and 4 two-day Sahara trips, counted by their duration label. Earlier sections of this file used a fixed 5-hour cut-off and counted 17 half-day and 19 full-day trips; the products are the same.
+- **17 circuits** of 3 days or more.
+- **21 routes on the circuits page**: the 17 circuits plus the 4 two-day Sahara trips, which are sold as short journeys.
+- No product was added in the acceptance round. The Djerba/FRAM re-review found no distinct experience missing.
+
+On the circuits page the collections are now *First visit*, *Sahara*, *Heritage*, *Villages* and *Beach*, in an order that follows the travel season (`collectionsForSeason`). The 15 home-page collections below are separate and unchanged.
+
+Every circuit card has its own cover photo. Five long titles were shortened in English and Polish: the two-day Star Wars, the two-day private desert camp, the five-day Star Wars, the eight-day Deep South and the ten-day grand tour.
+
 ## The eight product types
 
 | # | Type | What it is | Products |

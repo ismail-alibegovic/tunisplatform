@@ -1,4 +1,5 @@
 import { isDateAvailableForTour } from "@/lib/availability";
+import { parseClock } from "@/lib/dayline";
 import { daysBetween, type TripPlan } from "@/lib/tripPlan";
 import { addDaysToIsoDate } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
@@ -118,4 +119,103 @@ export function addToPlan(
     busy.add(date);
   }
   return { ...plan, end, trips, places };
+}
+
+/** Minutes after midnight a trip leaves and is back on one day. */
+export interface TimeWindow {
+  start: number;
+  end: number;
+}
+
+const WHOLE_DAY: TimeWindow = { start: 0, end: 24 * 60 };
+
+/**
+ * The part of each day a trip takes, from its timetable for that town.
+ * Days of a multi-day trip are taken whole; a one-day trip without times
+ * is taken whole too, so nothing is ever squeezed in next to it.
+ */
+export function windowsOf(tour: Tour, city: DepartureHubSlug): TimeWindow[] {
+  if (tour.durationDays > 1) return Array.from({ length: tour.durationDays }, () => WHOLE_DAY);
+  const option =
+    tour.departureOptions.find((o) => o.citySlug === city) ?? tour.departureOptions[0];
+  const start = option ? parseClock(option.schedule.departureTime) : null;
+  const end = option ? parseClock(option.schedule.returnTime) : null;
+  return [start !== null && end !== null && end > start ? { start, end } : WHOLE_DAY];
+}
+
+/** Two trips on one day clash when their times overlap, with half an hour to spare. */
+export function windowsOverlap(a: TimeWindow, b: TimeWindow, margin = 30): boolean {
+  return a.start < b.end + margin && b.start < a.end + margin;
+}
+
+export interface PlannedTrip {
+  id: string;
+  tour: Tour;
+  date: string;
+  city: DepartureHubSlug;
+}
+
+/** What each day already holds, as time windows, leaving one trip out. */
+export function occupiedDays(
+  trips: readonly PlannedTrip[],
+  exceptId?: string,
+): Map<string, TimeWindow[]> {
+  const days = new Map<string, TimeWindow[]>();
+  for (const trip of trips) {
+    if (trip.id === exceptId) continue;
+    windowsOf(trip.tour, trip.city).forEach((window, i) => {
+      const day = addDaysToIsoDate(trip.date, i) ?? trip.date;
+      days.set(day, [...(days.get(day) ?? []), window]);
+    });
+  }
+  return days;
+}
+
+export type DayChoiceReason = "busy" | "not-running" | "past-stay";
+
+export interface DayChoice {
+  date: string;
+  /** Null when the trip fits; otherwise why it cannot go there. */
+  blocked: DayChoiceReason | null;
+}
+
+/**
+ * The days of the stay a trip could go on: free at its hours, running that
+ * day from that town, and back before the stay ends.
+ */
+export function dayChoicesFor(
+  trip: PlannedTrip,
+  stayDays: readonly string[],
+  occupied: Map<string, TimeWindow[]>,
+  now: Date = new Date(),
+): DayChoice[] {
+  const last = stayDays.at(-1);
+  const windows = windowsOf(trip.tour, trip.city);
+  return stayDays.map((date) => {
+    const span = spanOf(date, trip.tour.durationDays);
+    if (last && span.at(-1)! > last) return { date, blocked: "past-stay" };
+    const clash = span.some((day, i) =>
+      (occupied.get(day) ?? []).some((other) => windowsOverlap(windows[i], other)),
+    );
+    if (clash) return { date, blocked: "busy" };
+    if (!isDateAvailableForTour(trip.tour, date, trip.city, now).available) {
+      return { date, blocked: "not-running" };
+    }
+    return { date, blocked: null };
+  });
+}
+
+/** Whether a trip runs on at least one day of the stay, ignoring what is planned. */
+export function runsDuringStay(
+  tour: Tour,
+  city: DepartureHubSlug,
+  stayDays: readonly string[],
+  now: Date = new Date(),
+): boolean {
+  const last = stayDays.at(-1);
+  return stayDays.some(
+    (date) =>
+      (!last || spanOf(date, tour.durationDays).at(-1)! <= last) &&
+      isDateAvailableForTour(tour, date, city, now).available,
+  );
 }

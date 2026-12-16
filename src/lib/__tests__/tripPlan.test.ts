@@ -184,9 +184,10 @@ describe("plan checks", () => {
 describe("plan document", () => {
   it("adds up the same prices as booking and calls them estimates", () => {
     const doc = documentFor("en");
-    // 59 and 155 per adult, half of each for the child.
-    expect(doc.prices.map((p) => p.amount)).toEqual(["€147.50", "€387.50"]);
-    expect(doc.total?.amount).toBe("€535");
+    // 59 and 155 per adult; the child rate is not set, so it is left to the quote.
+    expect(doc.prices.map((p) => p.amount)).toEqual(["€118", "€310"]);
+    expect(doc.total?.amount).toBe("€428");
+    expect(doc.total?.note).toMatch(/Child rates are confirmed with your quote/);
     const text = planToText(doc);
     expect(text).toMatch(/Nothing here is booked/);
     expect(text).toMatch(/estimates until the operator confirms/);
@@ -212,7 +213,7 @@ describe("plan document", () => {
         }),
       )
       .find((doc) => doc.prices[2].amount === "price on request");
-    expect(onRequest?.total?.amount).toBe("€535");
+    expect(onRequest?.total?.amount).toBe("€428");
     expect(onRequest?.total?.note).toMatch(/not in this total/);
   });
 

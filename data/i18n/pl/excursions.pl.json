@@ -493,7 +493,7 @@
     "title": "Trzy perły Sahelu: Monastyr, Medyna w Sousse i Port El Kantaoui",
     "subtitle": "Połącz dwie nadmorskie medyny i słynny andaluzyjski port jachtowy Tunezji w jednej zrównoważonej nadmorskiej pętli.",
     "destinationRegion": "Monastyr, Sousse i Port El Kantaoui",
-    "durationLabel": "Cały dzień · 6 godz.",
+    "durationLabel": "Pół dnia · 6 godz.",
     "summary": "Porównaj ribat i mauzoleum w Monastyrze z wpisaną na listę UNESCO medyną w Sousse oraz andaluzyjskim portem jachtowym Port El Kantaoui.",
     "editorialDescription": "Trasa stworzona z myślą o gościach, którzy chcą zobaczyć pełen obraz centralnego wybrzeża Sahelu bez męczącej 10-godzinnej podróży — łącząc dwie siostrzane twierdze z nowoczesną promenadą portową. Dzień zaczyna się od VIII-wiecznego ribatu i Mauzoleum Habiba Burgiby w Monastyrze, po czym wzdłuż wybrzeża Skanes docieramy do Sousse.\n\nW wpisanej na listę UNESCO medynie w Sousse odwiedzamy obronny Wielki Meczet i gwarne suki u stóp murów kasby. Wycieczkę wieńczy pobyt pod bielonymi łukami Port El Kantaoui, gdzie można napić się espresso przy nabrzeżu lub zjeść grillowaną rybę przed powrotem do hotelu.",
     "highlights": [
@@ -2048,7 +2048,7 @@
       },
       "single-tent-supplement": {
         "title": "Dopłata do namiotu lub pokoju jednoosobowego",
-        "description": "Gwarantowany osobny namiot lub pokój hotelowy w oazie dla osób podróżujących w pojedynkę."
+        "description": "Osobny namiot lub pokój hotelowy w oazie dla osób podróżujących w pojedynkę, potwierdzany przez organizatora."
       }
     },
     "faqs": [
@@ -2527,7 +2527,7 @@
     }
   },
   "two-day-star-wars-desert-oases": {
-    "title": "Dwudniowy szlak Gwiezdnych Wojen: Tozeur, Mos Espa i oazy górskie",
+    "title": "Dwa dni: plany „Gwiezdnych wojen” i górskie oazy",
     "subtitle": "Śladami historii kina od ceglanej medyny w Tozeur i wydm Mos Espa po słone jezioro Chott El Jerid, Chebikę i kanion Tamerza.",
     "destinationRegion": "Tozeur, Ong Jemel (Mos Espa), Chebika i Tamerza",
     "durationLabel": "2 dni / 1 noc",
@@ -2755,21 +2755,21 @@
     }
   },
   "two-day-private-desert-camp-starlight": {
-    "title": "Dwudniowa wyprawa VIP na pustynię: nocleg w obozie pod gwiazdami",
-    "subtitle": "Indywidualna wyprawa 4x4 na wydmy Sabria z kameralnym obozem astronomicznym, elastycznym rytmem posiłków i dopasowanym wyjazdem.",
+    "title": "Dwa dni: prywatny obóz na pustyni pod gwiazdami",
+    "subtitle": "Indywidualna wyprawa 4x4 na wydmy Sabria z prywatnym obozem, spokojnym rytmem posiłków i odbiorem z Twojego miasta.",
     "destinationRegion": "Wydmy Sabria, Douz i Matmata",
     "durationLabel": "2 dni / 1 noc",
-    "summary": "Wyłącznie w formule VIP — dwudniowa wyprawa do obozu na pustyni z namiotami z własną łazienką, kolacją wśród wydm o zachodzie słońca i obserwacją nocnego nieba, wyceniana przejrzyście na zapytanie.",
-    "editorialDescription": "Stworzona dla par, małych rodzin i grup fotograficznych szukających ciszy Sahary z dala od dużych konwojów autokarowych. Wyjazd o komfortowej 07:00 samochodem Toyota Land Cruiser VIP, z postojem wśród troglodyckich wzgórz Matmaty przed wjazdem za Sabrię do kameralnego, butikowego obozu pośród wydm.\n\nGdy zapada wieczór, w blasku lampionów czeka świeżo pieczony w piasku chleb oraz grillowana jagnięcina lub wegetariański tadżin, a potem obserwacja gwiazdozbiorów gołym okiem z dala od miejskich świateł. Ponieważ dostępność kategorii namiotów, obserwatora nieba oraz zestawu aut 4x4 zmienia się zależnie od sezonu i wielkości grupy, wycena przygotowywana jest indywidualnie bez ukrytych dopłat.",
+    "summary": "Wyłącznie w formule VIP: dwudniowa wyprawa z prywatnym namiotem w obozie na pustyni, kolacją na wydmach o zachodzie słońca i obserwacją nieba, wyceniana na zapytanie.",
+    "editorialDescription": "Stworzona dla par, małych rodzin i grup fotograficznych szukających ciszy Sahary z dala od dużych konwojów autokarowych. Wyjazd o komfortowej 07:00 prywatnym samochodem terenowym, z postojem wśród troglodyckich wzgórz Matmaty przed wjazdem za Sabrię do małego obozu pośród wydm.\n\nGdy zapada wieczór, w blasku lampionów czeka świeżo pieczony w piasku chleb oraz grillowana jagnięcina lub wegetariański tadżin, a potem obserwacja gwiazdozbiorów gołym okiem z dala od miejskich świateł. Ponieważ dostępność kategorii namiotów, obserwatora nieba oraz zestawu aut 4x4 zmienia się zależnie od sezonu i wielkości grupy, wycena przygotowywana jest indywidualnie bez ukrytych dopłat.",
     "highlights": [
       "Samochód 4x4 Land Cruiser VIP na wyłączność z elastycznymi przerwami na zdjęcia i odpoczynek",
-      "Kameralny butikowy obóz na Saharze z namiotem z własną łazienką i kolacją przy lampionach",
+      "Prywatny obóz na pustyni z kolacją przy lampionach",
       "Obserwacja nocnego nieba nad pustynią z dala od zanieczyszczenia światłem",
       "Powrót przez wschód słońca na Chott El Jerid i dzielnicę rzemieślniczą w Kairuanie"
     ],
     "included": [
       "Pojazd 4x4 VIP, paliwo oraz doświadczony kierowca-przewodnik pustynny",
-      "1 nocleg w butikowym namiocie obozowym z własną łazienką",
+      "1 nocleg w prywatnym namiocie w obozie na pustyni; obóz i rodzaj namiotu potwierdza organizator",
       "Kolacja przy ognisku, pokaz wypieku chleba w piasku i śniadanie"
     ],
     "excluded": [
@@ -2838,7 +2838,7 @@
     "faqs": [
       {
         "question": "Dlaczego przy tej wycieczce widnieje informacja „Cena na zapytanie”?",
-        "answer": "Dostępność namiotów w butikowym obozie oraz stawki samochodów 4x4 w opcji VIP zależą od sezonu i wielkości grupy, dlatego w ciągu 24 godzin przygotowujemy potwierdzoną wycenę indywidualną."
+        "answer": "Dostępność obozu i namiotów oraz stawki samochodów 4x4 w opcji VIP zależą od sezonu i wielkości grupy, dlatego w ciągu 24 godzin przygotowujemy potwierdzoną wycenę indywidualną."
       }
     ],
     "departureOptions": {
@@ -2852,8 +2852,8 @@
         },
         "variants": {
           "mon-starlight-onreq": {
-            "title": "Wycieczka VIP: indywidualna wyprawa 4x4 i butikowy obóz (wycena indywidualna)",
-            "description": "Szyta na miarę wyprawa VIP z namiotem z łazienką na pustyni, przewodnikiem astronomicznym i elastycznym odbiorem w Sahelu.",
+            "title": "Wycieczka VIP: indywidualna wyprawa 4x4 i prywatny obóz (wycena indywidualna)",
+            "description": "Szyta na miarę wyprawa VIP z prywatnym namiotem w obozie, opcjonalną obserwacją nieba i elastycznym odbiorem. Obóz i rodzaj namiotu potwierdza organizator.",
             "vehicleLabel": "Flota samochodów 4x4 Land Cruiser (opcja VIP)",
             "languages": [
               "angielski",
@@ -2874,7 +2874,7 @@
         },
         "variants": {
           "tun-starlight-onreq": {
-            "title": "Wycieczka VIP: indywidualna wyprawa 4x4 i butikowy obóz (wycena indywidualna)",
+            "title": "Wycieczka VIP: indywidualna wyprawa 4x4 i prywatny obóz (wycena indywidualna)",
             "description": "Odbiór VIP z Tunisu z indywidualną konfiguracją obozu pustynnego.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
@@ -2896,7 +2896,7 @@
         },
         "variants": {
           "ham-starlight-onreq": {
-            "title": "Wycieczka VIP: indywidualna wyprawa 4x4 i butikowy obóz (wycena indywidualna)",
+            "title": "Wycieczka VIP: indywidualna wyprawa 4x4 i prywatny obóz (wycena indywidualna)",
             "description": "Odbiór VIP z Hammametu z indywidualną kolacją w obozie.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
@@ -2918,7 +2918,7 @@
         },
         "variants": {
           "sou-starlight-onreq": {
-            "title": "Wycieczka VIP: indywidualna wyprawa 4x4 i butikowy obóz (wycena indywidualna)",
+            "title": "Wycieczka VIP: indywidualna wyprawa 4x4 i prywatny obóz (wycena indywidualna)",
             "description": "Odbiór VIP z Sousse z dopasowanym pobytem w obozie na Saharze.",
             "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
             "languages": [
@@ -5005,13 +5005,13 @@
     "subtitle": "Przyjazny dla wózków półdniowy spacer na 36 hektarach półotwartych wybiegów zwierząt afrykańskich z opcją kolacji i pokazu Zulusów.",
     "destinationRegion": "Bouficha (Rezerwat Friguia)",
     "durationLabel": "Pół dnia · 5 godz.",
-    "summary": "Przejdź podwyższonymi drewnianymi pomostami przez 36-hektarowy park Friguia, by zobaczyć lwy, żyrafy, flamingi oraz pokazy zwierząt morskich — dzieci do lat 3 wchodzą bezpłatnie.",
+    "summary": "Przejdź podwyższonymi drewnianymi pomostami przez 36-hektarowy park Friguia, by zobaczyć lwy, żyrafy, flamingi oraz pokazy zwierząt morskich.",
     "editorialDescription": "Położony w połowie drogi między Hammametem a Sousse Park Przyrodniczy Friguia zapewnia rodzinom spokojny poranek wśród ponad 60 gatunków afrykańskich zwierząt żyjących na przestronnych półotwartych wybiegach. Podwyższone drewniane pomosty prowadzą wygodnie obok lwów afrykańskich, żyraf, gepardów, strusi oraz lagun pełnych różowych flamingów, dzięki czemu cała pętla jest komfortowa zarówno dla wózków dziecięcych, jak i seniorów.\n\nPrzed południem odbywają się pokazy lwów morskich i ptaków drapieżnych, a opcjonalnie można dokupić karmienie żyraf pod okiem opiekuna lub wieczorny posiłek w pawilonie z folklorystycznym pokazem tańca Zulusów.",
     "highlights": [
       "Wygodne dla wózków dziecięcych podwyższone drewniane pomosty na 36 hektarach parku",
       "Obserwacja lwów afrykańskich, żyraf, gepardów, strusi i różowych flamingów",
       "Planowe pokazy lwów morskich oraz ptaków drapieżnych",
-      "Bezpłatny wstęp dla dzieci poniżej 3. roku życia; opcjonalny posiłek i pokaz Zulusów"
+      "Opcjonalny posiłek i pokaz Zulusów; ceny dla dzieci organizator potwierdza w wycenie"
     ],
     "included": [
       "Klimatyzowany transport w obie strony z hotelu",
@@ -5095,7 +5095,7 @@
         "variants": {
           "mon-fri-grp": {
             "title": "Wycieczka standardowa: rodzinny bilet półdniowy z transferem",
-            "description": "Obejmuje klimatyzowany transfer, bilet wstępu do parku Friguia, pokaz morski oraz bezpłatny wstęp dla dzieci poniżej 3 lat.",
+            "description": "Obejmuje klimatyzowany transfer, bilet wstępu do parku Friguia i pokaz morski. Ceny dla dzieci organizator potwierdza w wycenie.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -5278,7 +5278,7 @@
       "Napiwki dla załogi"
     ],
     "goodToKnow": [
-      "Dzieci poniżej 3. roku życia płyną bezpłatnie.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Zacienione ławki oraz toalety morskie na pokładzie ułatwiają rejs z maluchami.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
@@ -6016,7 +6016,7 @@
     "title": "Kairuan w pół dnia",
     "subtitle": "Dziedzińce, baseny i zaułki świętego miasta, a popołudnie zostaje na plażę.",
     "destinationRegion": "Kairuan",
-    "durationLabel": "Cały dzień · 5 godz. 45 min",
+    "durationLabel": "Pół dnia · 5 godz. 45 min",
     "summary": "Wielki Meczet, baseny Aghlabidów, mauzoleum Sidi Sahbiego i warsztaty medyny w jedno przedpołudnie.",
     "editorialDescription": "Kairuan leży godzinę drogi w głąb lądu: dość daleko, by poczuć się jak w innym kraju, i dość blisko, by wrócić na późny obiad. Zaczynamy przy Wielkim Meczecie z 670 roku, gdy dziedziniec jest jeszcze spokojny.\n\nStamtąd jest już blisko do okrągłych basenów Aghlabidów i wyłożonych płytkami wnętrz Sidi Sahbiego. Przedpołudnie kończymy w medynie, gdzie dywany wciąż wiąże się ręcznie, a cukiernicy sprzedają makrudy, słynne miejscowe ciastka z daktylami.",
     "highlights": [
@@ -6037,7 +6037,7 @@
     ],
     "goodToKnow": [
       "W miejscach kultu należy zakryć ramiona i kolana. Godziny zwiedzania zależą od modlitw, a sale modlitewne zwykle ogląda się z dziedzińca.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -6240,7 +6240,7 @@
     "goodToKnow": [
       "W miejscach kultu należy zakryć ramiona i kolana. Godziny zwiedzania zależą od modlitw, a sale modlitewne zwykle ogląda się z dziedzińca.",
       "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -6535,7 +6535,7 @@
     "goodToKnow": [
       "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
       "Zabierz wodę, nakrycie głowy i krem z filtrem. Cienia jest niewiele.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -6818,7 +6818,7 @@
       "W miejscach kultu należy zakryć ramiona i kolana. Godziny zwiedzania zależą od modlitw, a sale modlitewne zwykle ogląda się z dziedzińca.",
       "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
       "Zabierz wodę, nakrycie głowy i krem z filtrem. Cienia jest niewiele.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -7135,7 +7135,7 @@
     "goodToKnow": [
       "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
       "Zabierz wodę, nakrycie głowy i krem z filtrem. Cienia jest niewiele.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -7396,7 +7396,7 @@
     "goodToKnow": [
       "Załóż wygodne buty z dobrą podeszwą. Ścieżki są kamieniste i nierówne.",
       "Zabierz wodę, nakrycie głowy i krem z filtrem. Cienia jest niewiele.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -7663,7 +7663,7 @@
     ],
     "goodToKnow": [
       "Na kamiennych uliczkach starego miasta przydadzą się wygodne buty.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny na tej stronie są poglądowe do czasu potwierdzenia przez lokalnego organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -7927,7 +7927,7 @@
     "goodToKnow": [
       "Od listopada do marca zabierz ciepłą odzież, bo noce na pustyni są zimne.",
       "Odcinki 4x4 są wyboiste i nie są zalecane w ciąży ani przy problemach z kręgosłupem.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
@@ -8269,7 +8269,7 @@
     "goodToKnow": [
       "W wioskach są strome, nierówne ścieżki.",
       "Zabierz strój kąpielowy do źródła i ciepłą odzież na zimowe noce.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
@@ -8632,7 +8632,7 @@
     "goodToKnow": [
       "Na rzymskich stanowiskach jest mało cienia, więc zabierz nakrycie głowy i wodę.",
       "Górskie drogi wokół Aïn Draham są kręte.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
@@ -8927,7 +8927,7 @@
     }
   },
   "five-day-star-wars-unesco-grand-tunisia-circuit": {
-    "title": "Pięć dni przez Tunezję: plany „Gwiezdnych wojen” i miasta UNESCO",
+    "title": "Pięć dni: pustynia, ksary i Kartagina",
     "subtitle": "Filmowe plany na pustyni i pięć miejsc światowego dziedzictwa w jednej pętli.",
     "destinationRegion": "Kairuan, Tozeur, Douz, Tataouine, El Jem i Kartagina",
     "durationLabel": "5 dni / 4 noce",
@@ -8954,7 +8954,7 @@
     "goodToKnow": [
       "Niektóre dni mają długie przejazdy z regularnymi postojami.",
       "Plany filmowe stoją na otwartym terenie i zmieniają się pod wpływem wiatru i piasku.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
@@ -9324,7 +9324,7 @@
     "goodToKnow": [
       "Spakuj się i na wybrzeże, i na pustynię. Zimą noce na południu są zimne.",
       "Na odcinki 4x4 wygodniej zabrać małą torbę.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
@@ -9729,7 +9729,7 @@
       "W obozach na wydmach nie ma pryszniców ani toalet.",
       "Potrzebna jest kondycja na cztery do pięciu godzin marszu po piasku dziennie.",
       "Sugerowany wiek: od 10 lat.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
@@ -10033,7 +10033,7 @@
     "goodToKnow": [
       "W wiosce są brukowane, strome uliczki.",
       "Zabierz nakrycie głowy, bo w ruinach jest mało cienia.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki bezpłatnej anulacji potwierdza organizator przed rezerwacją.",
@@ -10288,7 +10288,7 @@
     "goodToKnow": [
       "Długi dzień z wczesnym wyjazdem.",
       "Załóż solidne buty i zabierz wodę.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki bezpłatnej anulacji potwierdza organizator przed rezerwacją.",
@@ -10442,7 +10442,7 @@
     "goodToKnow": [
       "Przy rezerwacji podaj alergie i wymagania dietetyczne.",
       "Menu zmienia się wraz z porą roku.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki bezpłatnej anulacji potwierdza organizator przed rezerwacją.",
@@ -10691,7 +10691,7 @@
     "goodToKnow": [
       "Alkohol podajemy wyłącznie dorosłym.",
       "Wymagania dietetyczne podaj przy rezerwacji.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki bezpłatnej anulacji potwierdza organizator przed rezerwacją.",
@@ -10948,7 +10948,7 @@
       "Kierowca musi mieć ukończone 18 lat i prawo jazdy. Zasady potwierdza organizator.",
       "Dzieci jadą jako pasażerowie, a minimalny wzrost określa organizator.",
       "Niezalecane w ciąży i przy problemach z kręgosłupem.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki bezpłatnej anulacji potwierdza organizator przed rezerwacją.",
@@ -11199,7 +11199,7 @@
       "Skuter może prowadzić osoba od 16 lat. Młodsi jadą z instruktorem.",
       "Przy parasailingu obowiązuje minimalna waga, którą potwierdza organizator.",
       "Niezalecane w ciąży.",
-      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
+      "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki bezpłatnej anulacji potwierdza organizator przed rezerwacją.",
@@ -12583,7 +12583,7 @@
     }
   },
   "ten-day-grand-tour-of-tunisia": {
-    "title": "Dziesięciodniowa wielka podróż po Tunezji",
+    "title": "Dziesięć dni: wielka podróż z nocą na pustyni",
     "subtitle": "Stolica, rzymska północ, Kairuan, oazy i Sahara, z dwiema nocami tam, gdzie warto.",
     "destinationRegion": "Tunis, Dougga, Kairuan, Tozeur, Douz, Ksar Ghilane, Tatawin i Matmata",
     "durationLabel": "10 dni / 9 nocy",

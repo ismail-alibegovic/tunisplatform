@@ -94,8 +94,9 @@ test.describe("finding a day", () => {
     await page.goto("/en");
     await page.waitForLoadState("networkidle");
     await page.getByTestId("stay-hotel").fill("Test Resort");
-    await page.goto("/en/build-your-trip");
-    await expect(page.getByTestId("tb-hotel-name")).toHaveValue("Test Resort");
+    await page.goto(`/en/build-your-trip?tours=${HERITAGE}`);
+    await page.getByTestId("tb-estimate-request").click();
+    await expect(page.getByTestId("tb-request-sheet").getByTestId("tb-hotel-name")).toHaveValue("Test Resort");
     await page.goto(`/en/tours/${HERITAGE}`);
     await page.getByTestId("assist-hotel-pickup").click();
     await expect(page.locator("#contact-topic")).toHaveValue("hotel-pickup");
@@ -144,6 +145,8 @@ test.describe("comparing and remembering", () => {
     await page.goto(`/en/tours/${RIBAT}`);
     await expect(page.getByTestId("related-tours")).toBeVisible();
     await page.goto("/pl");
+    // The list is read from this device after the page is live; act once it is.
+    await page.waitForLoadState("networkidle");
     const recent = page.getByTestId("recently-viewed");
     await expect(recent.locator(`a[href*="/tours/"]`).first()).toHaveAttribute(
       "href",
@@ -211,7 +214,18 @@ test.describe("planner", () => {
     await page.goto(`/en/build-your-trip?tours=${HERITAGE}`);
     // The excursion lands on its next departure, so which days are open depends on today.
     await expect(page.getByTestId(`tb-item-${HERITAGE}`)).toBeVisible();
-    const id = (await page.locator("[data-testid^='tb-free-day-']").first().getAttribute("data-testid"))!;
+    // An open day on which the excursion runs: days it does not run cannot be chosen.
+    const select = page.getByTestId(`tb-item-move-day-${HERITAGE}`);
+    const ids = await page.locator("[data-testid^='tb-free-day-']").evaluateAll((els) => els.map((el) => el.getAttribute("data-testid")!));
+    let id = "";
+    for (const candidate of ids) {
+      const n = Number(candidate.split("-").pop());
+      if (await select.locator("option").nth(n - 1).isEnabled()) {
+        id = candidate;
+        break;
+      }
+    }
+    expect(id, "an open day on which the excursion runs").not.toBe("");
     const day = Number(id.split("-").pop());
     await page.getByTestId(id).click();
     await expect(page.getByTestId(id)).toHaveAttribute("aria-pressed", "true");
@@ -237,7 +251,10 @@ test.describe("planner", () => {
     );
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto(`/en/build-your-trip?tours=${HERITAGE}`);
-    await page.getByTestId("tb-hotel-name").fill("Private Palace");
+    await page.getByTestId("tb-estimate-request").click();
+    await page.getByTestId("tb-request-sheet").getByTestId("tb-hotel-name").fill("Private Palace");
+    await page.goBack();
+    await expect(page.getByTestId("tb-request-sheet")).toHaveCount(0);
     await page.getByTestId("tb-children-increment").click();
     await page.getByTestId("plan-link").click();
     await expect(page.getByTestId("plan-status")).toHaveText("Copied");
@@ -255,7 +272,8 @@ test.describe("planner", () => {
     await expect(guest.getByTestId(`tb-item-${HERITAGE}`)).toBeVisible();
     await expect(guest.getByTestId("plan-notice")).toContainText("shared link");
     await expect(guest.getByTestId("tb-price-estimate")).toContainText("1 Child");
-    await expect(guest.getByTestId("tb-hotel-name")).toHaveValue("");
+    await guest.getByTestId("tb-estimate-request").click();
+    await expect(guest.getByTestId("tb-request-sheet").getByTestId("tb-hotel-name")).toHaveValue("");
     await other.close();
   });
 

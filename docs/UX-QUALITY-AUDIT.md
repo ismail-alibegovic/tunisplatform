@@ -64,6 +64,16 @@ Run on the production build at 1440, 820 and 390 px (30 runs). Every run: HTTP 2
 | 9 | VIP | VIP page and the private yacht day |
 | 10 | Polish user on a phone | Home, circuits and planner in Polish; none of the new English planner strings leak through |
 
+## Acceptance round, 16 December 2026
+
+The full requirement list is in [ACCEPTANCE-MATRIX.md](ACCEPTANCE-MATRIX.md). Main changes:
+
+- **Planner:** rebuilt, see [PLANNER-CORRECTIONS.md](PLANNER-CORRECTIONS.md).
+- **Child pricing:** neutral everywhere. The stray "Children 1 × €0" row in the tour booking module is fixed.
+- **Seasonal home page:** the hero headline, support line, button and photo follow the season, and the cool-season picks and rails come first from autumn to spring.
+- **Photos:** corrected for Monastir marina, Bulla Regia, the Zaghouan temple and the Tunis medina.
+- **Circuits catalogue:** unique covers, shorter titles, nights and accommodation type, "Best in …", and seasonal collections.
+
 ## Still open
 
 | Item | Why it is open |

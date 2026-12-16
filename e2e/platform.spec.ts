@@ -239,7 +239,8 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await citySelect.selectOption("monastir");
 
     // 12 & 13. Change traveller count and verify per-person pricing calculation
-    // Monastir shared group: €155 adult, €77.50 child (half price)
+    // Monastir shared group: €155 per adult. Child rates are not set, so a child
+    // is not priced: the total stays the adults' and a line says so.
     await expect(page.getByTestId("adults-count")).toHaveText("2");
     await expect(page.getByTestId("booking-total-price")).toContainText("€310");
 
@@ -252,7 +253,8 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
 
     await page.getByTestId("children-increment").click();
     await expect(page.getByTestId("children-count")).toHaveText("1");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€387.50");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€310");
+    await expect(page.getByTestId("price-child-pending")).toContainText(/rate with your quote/);
 
     await page.getByTestId("children-decrement").click();
     await expect(page.getByTestId("children-count")).toHaveText("0");
@@ -360,16 +362,14 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await page.getByTestId("send-collection-to-builder").click();
     await page.waitForURL(/\/build-your-trip/);
 
-    // 20. Detect conflicting excursion selections (set second item date equal to first item date)
-    const firstDate = await page
-      .locator('[data-testid^="tb-item-date-"]')
-      .nth(0)
-      .inputValue();
-    await page
-      .locator('[data-testid^="tb-item-date-"]')
-      .nth(1)
-      .fill(firstDate);
-    await expect(page.getByTestId("trip-conflicts-banner")).toBeVisible();
+    // 20. A day already taken cannot be chosen for another trip, so no clash is made.
+    const daySelects = page.locator('[data-testid^="tb-item-move-day-"]');
+    await expect(daySelects.nth(1)).toBeVisible();
+    const firstDate = await daySelects.nth(0).inputValue();
+    if (firstDate) {
+      await expect(daySelects.nth(1).locator(`option[value="${firstDate}"]`)).toBeDisabled();
+    }
+    await expect(page.locator('[data-testid^="tb-item-conflict-"]')).toHaveCount(0);
 
     // 19. Build clean custom trip and submit quote request
     await page.goto("/build-your-trip");
@@ -380,6 +380,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     ).toBeVisible();
     await expect(page.getByTestId("tb-price-estimate")).toBeVisible();
 
+    await page.getByTestId("tb-estimate-request").click();
     await page.locator("#tb-first-name").fill("Amira");
     await page.locator("#tb-last-name").fill("Ben Salem");
     await page.locator("#tb-email").fill("amira.bensalem@example.com");

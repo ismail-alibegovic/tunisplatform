@@ -51,12 +51,15 @@ export function getCircuitThemes(tour: Tour): CircuitTheme[] {
 /** Brighter covers than the first record photo, from the route's own pictures. */
 const COVERS: Record<string, string> = {
   "five-day-authentic-tunisia-zaghouan-carthage-cap-bon": "zriba-village-above",
-  "eight-day-coast-and-oasis-from-your-hotel": "douz-desert-dunes",
-  "eleven-day-classic-grand-tour-cap-bon-zaghouan": "dougga-capitol-front",
-  "four-day-new-year-in-the-sahara": "activity-desert-camp-stars",
-  "five-day-star-wars-unesco-grand-tunisia-circuit":
-    "tataouine-ksar-ouled-soltane",
+  "eight-day-coast-and-oasis-from-your-hotel": "chebika-mountain-oasis",
+  "eleven-day-classic-grand-tour-cap-bon-zaghouan": "zaghouan-temple-nymphaeum",
+  "four-day-new-year-in-the-sahara": "douz-desert-dunes",
+  "five-day-star-wars-unesco-grand-tunisia-circuit": "tataouine-ksar-ouled-soltane",
   "seven-day-north-to-south-grand-circuit": "sidi-bou-said-rooftops",
+  "three-day-grand-sahara-tozeur-oases-circuit": "chott-el-jerid-salt-lake",
+  "three-day-sahara-camel-bivouac-trek": "douz-desert-gateway",
+  "eight-day-deep-south-ksour-and-oases": "ksar-hadada",
+  "ten-day-grand-tour-of-tunisia": "tamerza-canyon",
 };
 
 export function getCircuitCover(tour: Tour): Tour["images"][number] {

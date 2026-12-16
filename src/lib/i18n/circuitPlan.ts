@@ -112,7 +112,7 @@ const en = {
     stayDescription: "{nights}. The operator names the property in the offer.",
     family: "Children are welcome; the operator confirms child prices with the quote.",
     familyActive: "Long days on foot or in the desert; best for older children and adults.",
-    childRule: "Children up to 12 receive a reduced price when it is set; confirmed with the quote.",
+    childRule: "Child rates are confirmed with your quote.",
     occupancy: "Prices are per person in a double or twin room. Single rooms carry a supplement.",
   },
   booking: {
@@ -263,7 +263,7 @@ const pl: CircuitPlanCopy = {
     stayDescription: "{nights}. Organizator podaje obiekt w ofercie.",
     family: "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
     familyActive: "Długie dni pieszo lub na pustyni; najlepiej dla starszych dzieci i dorosłych.",
-    childRule: "Dzieci do 12 lat mają obniżoną cenę, gdy zostanie ustalona; potwierdzana w ofercie.",
+    childRule: "Ceny dla dzieci organizator potwierdza w wycenie.",
     occupancy: "Ceny dotyczą osoby w pokoju dwuosobowym. Pokój jednoosobowy wymaga dopłaty.",
   },
   booking: {

@@ -120,6 +120,12 @@ export function CircuitCard({
           className="text-[13px] font-semibold uppercase tracking-[0.06em] text-slate"
         >
           {nightsLabel(copy, circuit.nights, locale)}
+          {circuit.stays.length > 0 && (
+            <span>
+              {" · "}
+              {circuit.stays.map((stay) => copy.staysShort[stay]).join(" & ")}
+            </span>
+          )}
         </p>
         <h3 className="mt-1 line-clamp-2 text-[1.3rem] leading-[1.12] sm:text-[1.4rem]">
           <LocaleLink
@@ -141,6 +147,12 @@ export function CircuitCard({
             {circuit.signature}
           </p>
         )}
+        <p data-testid="circuit-best" className="mt-2 text-[13px] text-slate">
+          {copy.bestIn}{" "}
+          {[...new Set(circuit.recommendedSeasons.map((season) => (season === "peak-summer" ? "summer" : season)))]
+            .map((season) => copy.seasons[season as keyof typeof copy.seasons].toLowerCase())
+            .join(", ")}
+        </p>
         {(circuit.proposed || note) && (
           <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold">
             {circuit.proposed && (

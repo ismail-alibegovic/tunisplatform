@@ -65,7 +65,7 @@ export function getDayKind(
   return freeDates.includes(day.date) ? "free" : "open";
 }
 
-const DAY_KIND_LABEL: Record<ActiveLocale, Record<DayKind, string>> = {
+export const DAY_KIND_LABEL: Record<ActiveLocale, Record<DayKind, string>> = {
   en: {
     arrival: "Arrival day",
     departure: "Departure day",
@@ -100,7 +100,7 @@ export function VisualTripReview({
   return (
     <section
       id="trip-visual-review"
-      data-testid="tb-visual-review"
+      data-testid="tb-print-sheet"
       className="bg-linen py-14 sm:py-20 print:bg-white print:py-4"
     >
       <div className="page-shell">
@@ -184,7 +184,7 @@ export function VisualTripReview({
                             : null;
                       return (
                         <p
-                          data-testid={`tb-day-kind-${day.dayNumber}`}
+                          data-testid={`tb-print-day-kind-${day.dayNumber}`}
                           data-kind={kind}
                           className={cn(
                             "mt-1 text-[13px] font-bold uppercase tracking-[0.05em]",
@@ -232,7 +232,7 @@ export function VisualTripReview({
                         type="button"
                         hidden={!prevDay}
                         onClick={() => prevDay && onSwapDays(day.date, prevDay.date)}
-                        data-testid={`tb-swap-day-up-${day.dayNumber}`}
+                        data-testid={`tb-print-swap-day-up-${day.dayNumber}`}
                         aria-label={copy.review.swapEarlier}
                         title={copy.review.swapEarlier}
                         className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-ink/15 px-3.5 text-sm font-bold transition-colors hover:bg-paper [&[hidden]]:hidden"
@@ -244,7 +244,7 @@ export function VisualTripReview({
                         type="button"
                         hidden={!nextDay}
                         onClick={() => nextDay && onSwapDays(day.date, nextDay.date)}
-                        data-testid={`tb-swap-day-down-${day.dayNumber}`}
+                        data-testid={`tb-print-swap-day-down-${day.dayNumber}`}
                         aria-label={copy.review.swapLater}
                         title={copy.review.swapLater}
                         className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-ink/15 px-3.5 text-sm font-bold transition-colors hover:bg-paper [&[hidden]]:hidden"
@@ -263,7 +263,7 @@ export function VisualTripReview({
                       <span className="max-sm:sr-only">{copy.review.restDay}</span>
                       <button
                         type="button"
-                        data-testid={`tb-free-day-${day.dayNumber}`}
+                        data-testid={`tb-print-free-day-${day.dayNumber}`}
                         aria-pressed={freeDates.includes(day.date)}
                         onClick={() => onToggleFree(day.date)}
                         className="no-print inline-flex min-h-11 cursor-pointer items-center gap-2 text-left font-bold text-ink hover:text-accent"

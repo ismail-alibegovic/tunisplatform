@@ -156,10 +156,10 @@ test.describe("Finding a journey", () => {
     await page.goto("/en/circuits");
     // Collections sit behind "More choices" with the other finer filters.
     await page.getByTestId("circuit-more").click();
-    await page.getByTestId("circuit-collection-five-days").click();
+    await page.getByTestId("circuit-collection-first-visit").click();
     await expect(page.getByTestId(`circuit-card-${AUTHENTIC}`)).toBeVisible();
-    await expect(page).toHaveURL(/collection=five-days/);
-    await page.getByTestId("circuit-collection-five-days").click();
+    await expect(page).toHaveURL(/collection=first-visit/);
+    await page.getByTestId("circuit-collection-first-visit").click();
     // Clearing a choice keeps the panel open.
     await expect(page.getByTestId("circuit-stay")).toBeVisible();
     await page.getByTestId("circuit-stay").selectOption("guesthouse");

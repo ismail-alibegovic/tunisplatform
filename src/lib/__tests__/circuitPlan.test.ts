@@ -10,6 +10,7 @@ import {
 } from "@/lib/circuitPlan";
 import {
   CIRCUIT_COLLECTIONS,
+  collectionsForSeason,
   filterCircuits,
   inCollection,
   NO_CIRCUIT_FILTERS,
@@ -167,7 +168,18 @@ describe("circuit discovery", () => {
       const list = summaries.filter((c) => inCollection(c, id));
       expect(list.length, id).toBeGreaterThan(0);
     }
-    expect(summaries.filter((c) => inCollection(c, "five-days")).map((c) => c.slug)).toContain(NEW[0]);
+    expect(summaries.filter((c) => inCollection(c, "first-visit")).map((c) => c.slug)).toContain(NEW[0]);
+    // Each collection adds something the length filter does not: none is just "N days".
+    for (const id of CIRCUIT_COLLECTIONS) {
+      const days = new Set(summaries.filter((c) => inCollection(c, id)).map((c) => c.days));
+      expect(days.size, id).toBeGreaterThan(1);
+    }
+  });
+
+  it("orders collections by season: desert first in winter, the sea in summer", () => {
+    expect(collectionsForSeason("winter")[0]).toBe("sahara");
+    expect(collectionsForSeason("summer")[0]).toBe("beach");
+    expect([...collectionsForSeason("spring")].sort()).toEqual([...CIRCUIT_COLLECTIONS].sort());
   });
 });
 

@@ -11,7 +11,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
 import {
   CIRCUIT_BUDGETS,
-  CIRCUIT_COLLECTIONS,
+  collectionsForSeason,
   CIRCUIT_STARTS,
   CIRCUIT_STAYS,
   CIRCUIT_SEASONS,
@@ -25,6 +25,7 @@ import {
   type CircuitFilters,
 } from "@/lib/circuitFilters";
 import { CIRCUIT_THEMES } from "@/lib/circuitView";
+import { useTravelSeason } from "@/lib/useTravelSeason";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill } from "@/lib/i18n/pages";
 import { cn, toIsoDateString } from "@/lib/utils";
@@ -87,7 +88,8 @@ export function CircuitsBrowser({ circuits }: { circuits: CircuitSummary[] }) {
   const shown = filterCircuits(circuits, filters);
   const finer = hasFinerChoice(filters);
   const anyChoice = finer || filters.season !== null || filters.days !== null;
-  const collections = CIRCUIT_COLLECTIONS.filter((id) =>
+  const { season: travelSeason } = useTravelSeason();
+  const collections = collectionsForSeason(travelSeason).filter((id) =>
     circuits.some((circuit) => inCollection(circuit, id)),
   );
   const select = "block min-w-0 text-[13px] font-medium text-slate";

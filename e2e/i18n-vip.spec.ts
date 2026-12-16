@@ -67,7 +67,8 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     // 1. English homepage (/en)
     await page.goto("/en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator("h1")).toContainText("Make more of every day.");
+    // The headline follows the season (docs/SEASONAL-PRODUCT-STRATEGY.md).
+    await expect(page.locator("h1")).toContainText(/Make more of every day\.|coast to desert\.|Ruins, oases and the sea\./);
     const shortSectionEn = page.getByTestId("short-experiences-section");
     await expect(shortSectionEn).toBeVisible();
     await expect(shortSectionEn).toContainText(
@@ -79,7 +80,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await page.goto("/pl");
     await expect(page.locator("html")).toHaveAttribute("lang", "pl");
     await expect(page.locator("h1")).toContainText(
-      "Wykorzystaj każdy dzień w pełni.",
+      /Wykorzystaj każdy dzień w pełni\.|od wybrzeża po pustynię\.|Ruiny, oazy i morze\./,
     );
     const shortSectionPl = page.getByTestId("short-experiences-section");
     await expect(shortSectionPl).toBeVisible();
@@ -147,7 +148,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await page.goto("/");
     await page.waitForURL(/\/pl$/);
     await expect(page.locator("h1")).toContainText(
-      "Wykorzystaj każdy dzień w pełni.",
+      /Wykorzystaj każdy dzień w pełni\.|od wybrzeża po pustynię\.|Ruiny, oazy i morze\./,
     );
   });
 

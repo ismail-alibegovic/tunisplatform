@@ -10,7 +10,12 @@ const noOverflow = async (page: Page, label: string) => {
 
 const addExcursion = async (page: Page, slug: string) => {
   const button = page.getByTestId(`tb-add-${slug}`);
-  if ((await button.count()) === 0) await page.getByTestId("tb-picker-show-all").click();
+  // Phones list eight, then all on request; a wide screen lists all in its own column.
+  if (!(await button.isVisible())) {
+    const all = page.getByTestId("tb-picker-show-all");
+    if (await all.isVisible()) await all.click();
+  }
+  await button.scrollIntoViewIfNeeded();
   await button.click();
 };
 
@@ -27,7 +32,7 @@ test.describe("Circuits catalogue", () => {
       await expect(card.getByTestId("circuit-length")).toHaveText(/7 nights/i);
       await expect(card.getByTestId("circuit-signature")).not.toBeEmpty();
       // Collections are a finer choice, behind "More choices".
-      await expect(page.getByTestId("circuit-collection-five-days")).toBeHidden();
+      await expect(page.getByTestId("circuit-collection-first-visit")).toBeHidden();
       await noOverflow(page, `circuits ${width}`);
       if (width >= 1280) {
         // Two cards share a row.
@@ -60,11 +65,14 @@ test.describe("Plan your own", () => {
     ]) {
       await addExcursion(page, slug);
     }
-    await expect(page.getByTestId("tb-item-placement-el-jem-kairouan-monastir-heritage")).toHaveAttribute("data-kind", "in-range");
+    // It sits on a day of the stay, so no placement note is needed.
+    await expect(page.getByTestId("tb-item-placement-el-jem-kairouan-monastir-heritage")).toHaveCount(0);
+    const elJemDay = page.locator("[data-testid^='tb-day-']", { has: page.getByTestId("tb-item-el-jem-kairouan-monastir-heritage") });
+    await expect(elJemDay).not.toHaveAttribute("data-kind", "outside");
     // The last day of the stay is unchanged by adding excursions.
     await expect(page.getByTestId("tb-end-date")).toHaveValue(end);
     // Two days of the Sahara trip are named as such in the day list.
-    await expect(page.locator("[data-testid^='tb-day-kind-'][data-kind='multi-day']")).toHaveCount(2);
+    await expect(page.locator("[data-testid^='tb-day-'][data-kind='multi-day']")).toHaveCount(2);
     const outside = page.locator("[data-testid^='tb-item-placement-'][data-kind='after-range']");
     if ((await outside.count()) > 0) {
       await expect(page.locator("[data-testid^='tb-item-extend-']").first()).toBeVisible();
@@ -78,28 +86,33 @@ test.describe("Plan your own", () => {
     await noOverflow(page, "planner 1440");
   });
 
-  test("a child under 3 travels free where the excursion allows it", async ({ page }) => {
+  test("children are not priced until the operator sets a child rate", async ({ page }) => {
     await page.goto("/en/build-your-trip");
     await addExcursion(page, "el-jem-kairouan-monastir-heritage");
     const estimate = page.getByTestId("tb-price-estimate");
-    const before = await estimate.innerText();
+    const perPerson = await page.getByTestId("tb-per-person").innerText();
+    const party = await page.getByTestId("tb-party-total").innerText();
+    await expect(page.getByTestId("tb-child-note")).toHaveCount(0);
     await page.getByTestId("tb-infants-increment").click();
-    await expect(page.getByTestId("tb-infants-count")).toHaveText("1");
-    await expect(estimate).toContainText(/infant|under/i);
-    // Free on this Standard excursion, so the money lines do not change.
-    const money = (text: string) => text.match(/€[\d,.]+/g)?.slice(0, 2);
-    expect(money(await estimate.innerText())).toEqual(money(before));
+    await page.getByTestId("tb-children-increment").click();
+    await expect(page.getByTestId("tb-child-note")).toContainText(/child rates are confirmed with your quote/i);
+    // The adult figures do not change, and no discount is advertised.
+    await expect(page.getByTestId("tb-per-person")).toHaveText(perPerson);
+    await expect(page.getByTestId("tb-party-total")).toHaveText(party);
+    await expect(estimate).not.toContainText(/half|50%|free/i);
   });
 
-  test("clashes are offered only related alternatives", async ({ page }) => {
+  test("a day already taken cannot be chosen for a second full-day trip", async ({ page }) => {
     await page.goto("/en/build-your-trip");
     await addExcursion(page, "el-jem-kairouan-monastir-heritage");
-    const date = await page.getByTestId("tb-item-date-el-jem-kairouan-monastir-heritage").inputValue();
+    const date = await page.getByTestId("tb-item-move-day-el-jem-kairouan-monastir-heritage").inputValue();
     await addExcursion(page, "tunis-medina-carthage-sidi-bou-said");
-    await page.getByTestId("tb-item-date-tunis-medina-carthage-sidi-bou-said").fill(date);
-    const notes = page.getByTestId("tb-item-conflict-tunis-medina-carthage-sidi-bou-said");
-    await expect(notes.first()).toBeVisible();
-    await expect(notes.first()).not.toContainText(/jet|quad|buggy|parasail/i);
+    const other = page.getByTestId("tb-item-move-day-tunis-medina-carthage-sidi-bou-said");
+    const taken = other.locator(`option[value="${date}"]`);
+    await expect(taken).toBeDisabled();
+    await expect(taken).toHaveText(/busy/);
+    // Nothing clashes, so no warning is shown.
+    await expect(page.locator("[data-testid^='tb-item-conflict-']")).toHaveCount(0);
   });
 });
 

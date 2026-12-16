@@ -39,6 +39,16 @@ The end date did not move. The day view read: Excursion · Arrival, Excursion, O
 - Unit (`src/lib/__tests__/tripPlan.test.ts`): placement inside the stay, after the stay for a 2-day trip when the days are busy, a compatible city, `isRelatedAlternative` rejecting a jet ski for heritage, `getDayKind`.
 - End to end (`e2e/catalogue-ux-quality.spec.ts`): placement and unchanged end date, multi-day labels, the extend button, the request button under the total, no overflow, infant pricing, no unrelated alternatives.
 
+## Acceptance round, 16 December 2026
+
+- The layout is now two columns: a catalogue on the left that sticks and scrolls on its own, and the plan on the right. The empty third column, the top conflict banner and the second quote form are removed.
+- Each trip has one day selector. Busy days, days the trip does not run and days after the stay are disabled, with the reason given (`dayChoicesFor` in `src/lib/planEdit.ts`).
+- Trips from the guest's town come first; other towns are behind a toggle. A trip that does not run during the stay cannot be added.
+- Pickup zone, hotel and interests are asked once, in the request form.
+- The summary shows the price per person, a party total that names who it covers, the number of trips on request, the VIP comparison per person, and child rates "with your quote".
+- The mobile sticky bar is now two lines, which fixes the truncated Polish text.
+- Screenshots: `docs/screenshots/acceptance/before/planner-*` and `after/planner-*`.
+
 ## Still open
 
 - The under-3 rule per excursion is a demo assumption; see CC-U1 in [CLIENT-CONFIRMATIONS.md](CLIENT-CONFIRMATIONS.md).

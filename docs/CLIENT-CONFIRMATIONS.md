@@ -37,6 +37,16 @@ From [DEPART-FINAL-GAP-AUDIT.md](DEPART-FINAL-GAP-AUDIT.md). Nothing below is sh
 | 8 to 10-day circuits | Five proposed journeys of 7 to 11 days added on `feature/seasonal-multiday`, and four more on `feature/carrefour-circuits`, on request; see below | Which, if any, to run, with hotels, board and prices |
 | Reviews and support hours | None shown | Review source; real support hours |
 
+## Acceptance review, 16 December 2026
+
+| ID | Item | What the preview does | To confirm |
+| --- | --- | --- | --- |
+| AR-1 | Child rates | No child price or discount is shown anywhere (`CHILD_RATES_CONFIRMED = false` in `src/lib/pricing.ts`). Totals cover adults, and every place says "child rates are confirmed with your quote". Supersedes the child part of CC-C14 and CC-U1. | Age bands, the discount or price, and the under-3 rule. Once set, turn the switch to `true` and fill the per-trip rates. |
+| AR-2 | Two close Hammamet & Nabeul half days (`hammamet-medina-nabeul-korba-wetlands` is on request) | Both are listed | Keep both, or merge them |
+| AR-3 | Ong Jemel photo | The photo shows a camel near the site, not the film set; no licensed photo of the set was found on Wikimedia Commons | Send an own photo, or approve the current one |
+| AR-4 | URL `carthage-sidi-bou-said-half-day` | The trip lasts about 8 h 50 and is labelled full day; the URL is kept so links still work | Rename the URL with a redirect, or keep it |
+| AR-5 | Planner rules | Two trips cannot share a day if their times overlap (30-minute margin); trips ending more than 2 days after the stay are refused | Whether these rules fit how you operate |
+
 ## Carrefour catalogue review, 16 December 2026
 
 Four journeys adapted from the Carrefour Voyages Tunisia catalogue (46 products, 17 unique routes) are on `feature/carrefour-circuits` as **proposals**. See [CARREFOUR-CATALOGUE-AUDIT.md](CARREFOUR-CATALOGUE-AUDIT.md) and [CIRCUIT-PRODUCT-MATRIX.md](CIRCUIT-PRODUCT-MATRIX.md).

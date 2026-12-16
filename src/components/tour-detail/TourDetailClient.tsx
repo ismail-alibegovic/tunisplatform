@@ -45,7 +45,6 @@ import {
   parseClock,
 } from "@/lib/dayline";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
-import { getChildUnitPrice } from "@/lib/pricing";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import {
   getCityItinerary,
@@ -497,10 +496,7 @@ export function TourDetailClient({
                       {priced && (
                         <p className={cn("mt-1 text-[13px] leading-snug", vip ? "text-ivory/80" : "text-slate")}>
                           {messages.terminology.perPerson}
-                          <span className="block tabular-nums">
-                            {messages.tourCard.childFrom}{" "}
-                            {formatPrice(getChildUnitPrice(adultPrice), currency, { locale })}
-                          </span>
+                          <span className="block">{messages.tourCard.childFrom}</span>
                         </p>
                       )}
                       <p className={cn("mt-3 border-t pt-3 text-sm leading-snug", vip ? "border-ivory/20 text-ivory/90" : "border-ink/12 text-slate")}>

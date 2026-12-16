@@ -76,8 +76,8 @@ const FAMILY_ALL = {
 const PRICING = {
   singleSupplement: null,
   childRule: T(
-    "Children up to 12 sharing a room with two adults receive a reduced price, confirmed with the quote.",
-    "Dzieci do 12 lat w pokoju z dwojgiem dorosłych mają obniżoną cenę, potwierdzaną w ofercie.",
+    "Child rates are confirmed with your quote.",
+    "Ceny dla dzieci organizator potwierdza w wycenie.",
   ),
   occupancy: T(
     "Prices are per person in a double or twin room. Single rooms carry a supplement; triple rooms are usually a double with an extra bed.",

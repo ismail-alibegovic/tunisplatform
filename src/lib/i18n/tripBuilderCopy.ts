@@ -200,7 +200,7 @@ const EN_COPY: TripBuilderCopy = {
   },
   picker: {
     eyebrow: "02 · Add to your days",
-    title: ["Excursions and", "verified landmarks."],
+    title: ["Add excursions", "and places."],
     modeExcursions: "Excursions",
     modeAttractions: "Attractions & landmarks",
     searchExcursionsPlaceholder: "Search excursions (El Jem, Sahara, Kuriat…)",
@@ -224,7 +224,7 @@ const EN_COPY: TripBuilderCopy = {
   },
   plan: {
     eyebrow: "03 · Your sequence",
-    title: ["Planned items,", "in order."],
+    title: ["Your plan,", "day by day."],
     emptyTitle: "Start with an excursion or landmark",
     emptyBody:
       "Choose an excursion or a place to visit. We put it on a free day and work out the price.",
@@ -402,7 +402,7 @@ const PL_COPY: TripBuilderCopy = {
   },
   picker: {
     eyebrow: "02 · Dodaj do planu",
-    title: ["Wycieczki oraz", "wybrane zabytki."],
+    title: ["Dodaj wycieczki", "i miejsca."],
     modeExcursions: "Wycieczki",
     modeAttractions: "Atrakcje i zabytki",
     searchExcursionsPlaceholder: "Szukaj wycieczek (El Dżem, Sahara, Kuriat…)",
@@ -426,7 +426,7 @@ const PL_COPY: TripBuilderCopy = {
   },
   plan: {
     eyebrow: "03 · Kolejność",
-    title: ["Wybrane punkty,", "dzień po dniu."],
+    title: ["Twój plan,", "dzień po dniu."],
     emptyTitle: "Zacznij od wycieczki lub zabytku",
     emptyBody:
       "Wybierz wycieczkę albo miejsce do zwiedzenia. Przypiszemy je do wolnego dnia i policzymy cenę.",

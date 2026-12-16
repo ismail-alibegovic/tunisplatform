@@ -1357,12 +1357,12 @@
       {
         "id": "monastir-marina",
         "src": "/images/destinations/monastir-marina.webp",
-        "alt": "Pleasure boats and yachts moored in Monastir Cap Marina with the Ribat visible behind",
-        "caption": "Yachts docked at Monastir Marina beneath the old fortress skyline.",
+        "alt": "Sailing yachts and wooden excursion boats moored in the marina at Monastir, with white apartment blocks behind",
+        "caption": "The marina at Monastir, where the boat trips leave.",
         "width": 1440,
-        "height": 1059,
-        "credit": "Jihed M'hamed",
-        "license": "CC BY-SA 4.0",
+        "height": 956,
+        "credit": "Citizen59",
+        "license": "CC BY-SA 3.0",
         "isPrimary": false
       }
     ],
@@ -2050,7 +2050,7 @@
         ]
       }
     ],
-    "durationLabel": "Full-Day · 6h",
+    "durationLabel": "Half-Day · 6h",
     "durationDays": 1,
     "durationHours": 6,
     "tourTypes": [
@@ -6664,7 +6664,7 @@
       "private"
     ],
     "summary": "Cross Tunisia from the Roman Colosseum of El Jem and underground homes of Matmata to sunset dunes in Douz, Chott El Jerid's salt lake, and Chebika's desert waterfall.",
-    "editorialDescription": "Designed strictly as a crisp two-day / one-night journey without bloated multi-week transit, this classic southern loop reveals Tunisia's dramatic shift from Mediterranean olive plains to Saharan erg. Day One pauses at El Jem's amphitheatre before climbing the ochre ridges of Matmata to meet Berber families in excavated troglodyte courtyard homes and see Sidi Driss. By late afternoon, arrive at the golden sands of Douz/Sabria for sand-bread baking over embers and a starlit desert camp dinner.\n\nDay Two opens with sunrise across the shimmering salt crust of Chott El Jerid, continuing by 4x4 into the palm-filled canyon waterfall of Chebika before returning north past Kairouan by early evening.",
+    "editorialDescription": "In two days and one night, this classic southern loop reveals Tunisia's dramatic shift from Mediterranean olive plains to Saharan erg. Day One pauses at El Jem's amphitheatre before climbing the ochre ridges of Matmata to meet Berber families in excavated troglodyte courtyard homes and see Sidi Driss. By late afternoon, arrive at the golden sands of Douz/Sabria for sand-bread baking over embers and a starlit desert camp dinner.\n\nDay Two opens with sunrise across the shimmering salt crust of Chott El Jerid, continuing by 4x4 into the palm-filled canyon waterfall of Chebika before returning north past Kairouan by early evening.",
     "highlights": [
       "Day 1: El Jem Amphitheatre, Matmata troglodyte homes, and sunset at Douz Sahara dunes",
       "Overnight in a Saharan desert camp with traditional sand-bread demonstration and campfire dinner",
@@ -6891,7 +6891,7 @@
       {
         "id": "single-tent-supplement",
         "title": "Private Single Tent / Room Supplement",
-        "description": "Guaranteed solo tent or oasis hotel room for single travellers.",
+        "description": "A tent or oasis hotel room of your own for single travellers, confirmed by the operator.",
         "pricingBasis": "per-booking",
         "price": 25,
         "currency": "EUR"
@@ -7738,7 +7738,7 @@
     "id": "tour-two-day-star-wars-desert-oases",
     "slug": "two-day-star-wars-desert-oases",
     "countrySlug": "tunisia",
-    "title": "2-Day Star Wars Filming Locations, Tozeur & Mountain Oases",
+    "title": "2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa",
     "subtitle": "Follow film history from Tozeur's brick medina and Mos Espa dunes to Chott El Jerid, Chebika, and Tamerza canyon.",
     "category": "sahara-desert",
     "secondaryCategories": [
@@ -8428,8 +8428,8 @@
     "id": "tour-two-day-private-desert-camp-starlight",
     "slug": "two-day-private-desert-camp-starlight",
     "countrySlug": "tunisia",
-    "title": "2-Day VIP Desert Camp & Starlight Experience",
-    "subtitle": "Tailored VIP 4x4 journey into the Sabria dunes with private astronomer camp setup, tailored meal pacing, and custom departure city logistics.",
+    "title": "2-Day Private Desert Camp under the Stars",
+    "subtitle": "Tailored VIP 4x4 journey into the Sabria dunes with a private camp, unhurried meals and pickup from your town.",
     "category": "sahara-desert",
     "secondaryCategories": [
       "adventure-outdoor"
@@ -8506,7 +8506,7 @@
             "id": "mon-starlight-onreq",
             "tourType": "private",
             "title": "VIP 4x4 & Desert Camp Experience (Price on Request)",
-            "description": "Tailored VIP expedition with boutique en-suite desert tent, astronomer guide, and flexible Sahel pickup.",
+            "description": "Tailored VIP journey with a private camp tent, optional stargazing and flexible pickup. The camp and tent type are confirmed by the operator.",
             "vehicleLabel": "VIP 4x4 Land Cruiser",
             "languages": [
               "English",
@@ -8786,17 +8786,17 @@
     "tourTypes": [
       "private"
     ],
-    "summary": "A VIP-only two-day desert camp journey featuring en-suite Saharan tents, sunset sand-dune dining, and guided desert stargazing — quoted transparently on request.",
-    "editorialDescription": "Created for couples, small families, and photography groups seeking quiet Saharan stillness away from large bus convoys. Depart at a civilised 07:00 in a private Toyota Land Cruiser, pausing in Matmata's troglodyte hills before crossing beyond Sabria to a small boutique dune camp.\n\nAs evening settles, enjoy freshly baked sand bread and grilled lamb or vegetarian tagine beneath lanterns, followed by naked-eye constellation viewing away from coastal light pollution. Because tent categories, astronomer availability, and VIP vehicle pairings vary by season and party size, pricing is issued as a tailored quote with zero hidden surcharges.",
+    "summary": "A VIP-only two-day desert journey with a private tent at a camp, dinner on the dunes at sunset and stargazing, quoted on request.",
+    "editorialDescription": "Created for couples, small families, and photography groups seeking quiet Saharan stillness away from large bus convoys. Depart at a civilised 07:00 in a private four-wheel drive, pausing in Matmata's troglodyte hills before crossing beyond Sabria to a small camp in the dunes.\n\nAs evening settles, enjoy freshly baked sand bread and grilled lamb or vegetarian tagine beneath lanterns, followed by naked-eye constellation viewing away from coastal light pollution. Because tent categories, astronomer availability, and VIP vehicle pairings vary by season and party size, pricing is issued as a tailored quote with zero hidden surcharges.",
     "highlights": [
       "VIP 4x4 Land Cruiser throughout with flexible rest and photo stops",
-      "Boutique Saharan desert camp with private en-suite tent and lantern dinner",
+      "Private desert camp with a lantern dinner",
       "Guided desert night-sky viewing far from town light pollution",
       "Return via Chott El Jerid sunrise and Kairouan artisan quarter"
     ],
     "included": [
       "VIP 4x4 vehicle, fuel, and experienced desert driver-guide",
-      "1 night en-suite boutique camp tent",
+      "1 night in a private tent at a desert camp; the camp and tent type are confirmed by the operator",
       "Private campfire dinner, sand-bread demonstration, and breakfast"
     ],
     "excluded": [
@@ -8978,7 +8978,7 @@
     "faqs": [
       {
         "question": "Why does this experience show 'Price on request'?",
-        "answer": "Boutique camp tent availability and VIP 4x4 fleet rates vary by season and group size, so we provide a confirmed custom quote within 24 hours."
+        "answer": "Camp and tent availability and VIP 4x4 fleet rates vary by season and group size, so we provide a confirmed custom quote within 24 hours."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -9500,12 +9500,12 @@
       {
         "id": "monastir-marina",
         "src": "/images/destinations/monastir-marina.webp",
-        "alt": "Pleasure boats and yachts moored in Monastir Cap Marina with the Ribat visible behind",
-        "caption": "Yachts docked at Monastir Marina beneath the old fortress skyline.",
+        "alt": "Sailing yachts and wooden excursion boats moored in the marina at Monastir, with white apartment blocks behind",
+        "caption": "The marina at Monastir, where the boat trips leave.",
         "width": 1440,
-        "height": 1059,
-        "credit": "Jihed M'hamed",
-        "license": "CC BY-SA 4.0",
+        "height": 956,
+        "credit": "Citizen59",
+        "license": "CC BY-SA 3.0",
         "isPrimary": false
       },
       {
@@ -11392,12 +11392,12 @@
       {
         "id": "monastir-marina",
         "src": "/images/destinations/monastir-marina.webp",
-        "alt": "Pleasure boats and yachts moored in Monastir Cap Marina with the Ribat visible behind",
-        "caption": "Yachts docked at Monastir Marina beneath the old fortress skyline.",
+        "alt": "Sailing yachts and wooden excursion boats moored in the marina at Monastir, with white apartment blocks behind",
+        "caption": "The marina at Monastir, where the boat trips leave.",
         "width": 1440,
-        "height": 1059,
-        "credit": "Jihed M'hamed",
-        "license": "CC BY-SA 4.0",
+        "height": 956,
+        "credit": "Citizen59",
+        "license": "CC BY-SA 3.0",
         "isPrimary": false
       },
       {
@@ -14848,17 +14848,6 @@
         "credit": "Medmehdich",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
-      },
-      {
-        "id": "zaghouan-water-temple",
-        "src": "/images/landmarks/zaghouan-water-temple.webp",
-        "alt": "Semicircular stone colonnade of Hadrian's Nymphaeum water temple at Zaghouan",
-        "caption": "The Roman Water Temple at the springhead of the Carthage aqueduct in Zaghouan.",
-        "width": 1440,
-        "height": 962,
-        "credit": "Carole Raddato",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -14928,7 +14917,7 @@
         ],
         "illustrativeTime": "~13:30",
         "durationMinutes": 60,
-        "imageId": "zaghouan-water-temple",
+        "imageId": "zaghouan-temple-nymphaeum",
         "summary": "Explore the semicircular Nymphaeum springhead that fed ancient Carthage.",
         "expandableNotes": "Cool mountain shade beside clear spring channels.",
         "attractionId": "zaghouan-water-temple"
@@ -15638,7 +15627,7 @@
             "id": "mon-fri-grp",
             "tourType": "group",
             "title": "Family Half-Day Park Ticket & Transfer",
-            "description": "Includes A/C shuttle, Friguia entry, marine presentation, and free entry under age 3.",
+            "description": "Includes A/C shuttle, Friguia entry and the marine presentation. Child rates are confirmed with your quote.",
             "vehicleLabel": "Air-conditioned minibus / coach",
             "languages": [
               "English",
@@ -16106,13 +16095,13 @@
       "group",
       "private"
     ],
-    "summary": "Walk elevated wooden boardwalks across Friguia Park's 36-hectare reserve to spot lions, giraffes, flamingos, and marine presentations — with free entry under age 3.",
+    "summary": "Walk elevated wooden boardwalks across Friguia Park's 36-hectare reserve to spot lions, giraffes, flamingos, and marine presentations.",
     "editorialDescription": "Set mid-way between Hammamet and Sousse, Friguia Animal Park offers families an easygoing morning immersed in over 60 African wildlife species housed in spacious semi-open enclosures. Elevated timber walkways wind smoothly past African lions, giraffes, cheetahs, ostriches, and Tunisian coastal wetlands teeming with greater flamingos, making the entire loop comfortable for pushchairs and grandparents alike.\n\nMid-morning includes scheduled sea-lion and birds-of-prey presentations, with optional add-ons for supervised giraffe feeding or an evening Zulu-style restaurant meal and folkloric dance presentation.",
     "highlights": [
       "Stroller-friendly elevated wooden walkways across 36 hectares",
       "Spot African lions, giraffes, cheetahs, ostriches, and pink greater flamingos",
       "Scheduled sea-lion / marine mammal and birds-of-prey presentations",
-      "Children under 3 years enter free; optional Zulu cultural meal & show extra"
+      "Optional Zulu cultural meal and show; child rates are confirmed with your quote"
     ],
     "included": [
       "Round-trip A/C hotel transport",
@@ -16656,7 +16645,7 @@
       "Crew gratuities"
     ],
     "goodToKnow": [
-      "Children under 3 travel free of charge.",
+      "Child rates are confirmed with your quote.",
       "Shaded bench seating and onboard marine restrooms make the sail easy with toddlers.",
       "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
     ],
@@ -17305,14 +17294,14 @@
         "isPrimary": false
       },
       {
-        "id": "zaghouan-water-temple",
-        "src": "/images/landmarks/zaghouan-water-temple.webp",
-        "alt": "Semicircular stone colonnade of Hadrian's Nymphaeum water temple at Zaghouan",
-        "caption": "The Roman Water Temple at the springhead of the Carthage aqueduct in Zaghouan.",
-        "width": 1440,
-        "height": 962,
-        "credit": "Carole Raddato",
-        "license": "CC BY-SA 2.0",
+        "id": "zaghouan-temple-nymphaeum",
+        "src": "/images/places/zaghouan-temple-nymphaeum.webp",
+        "alt": "Curved Roman sanctuary with stone steps below a wooded hillside",
+        "caption": "The Roman sanctuary at the source of the Carthage aqueduct.",
+        "width": 1800,
+        "height": 1196,
+        "credit": "Citizen59",
+        "license": "CC BY 3.0",
         "isPrimary": false
       },
       {
@@ -17388,7 +17377,7 @@
         ],
         "illustrativeTime": "~13:45",
         "durationMinutes": 60,
-        "imageId": "zaghouan-water-temple",
+        "imageId": "zaghouan-temple-nymphaeum",
         "summary": "Short cultural stroll around the ancient springhead sanctuary and Zaghouan's historic Andalusian lanes.",
         "attractionId": "zaghouan-water-temple"
       },
@@ -19065,7 +19054,7 @@
         }
       }
     ],
-    "durationLabel": "Full-Day · 5h 45m",
+    "durationLabel": "Half-Day · 5h 45m",
     "durationDays": 1,
     "durationHours": 5.75,
     "tourTypes": [
@@ -19092,7 +19081,7 @@
     ],
     "goodToKnow": [
       "Cover shoulders and knees at religious sites. Opening to visitors depends on prayer times, and prayer halls are usually viewed from the courtyard.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Times, inclusions and prices on this page are illustrative until the local operator confirms them."
     ],
     "languages": [
@@ -19952,7 +19941,7 @@
     "goodToKnow": [
       "Cover shoulders and knees at religious sites. Opening to visitors depends on prayer times, and prayer halls are usually viewed from the courtyard.",
       "Wear comfortable shoes with grip. Paths are stony and uneven.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Times, inclusions and prices on this page are illustrative until the local operator confirms them."
     ],
     "languages": [
@@ -20033,12 +20022,12 @@
       {
         "id": "monastir-marina",
         "src": "/images/destinations/monastir-marina.webp",
-        "alt": "Pleasure boats and yachts moored in Monastir Cap Marina with the Ribat visible behind",
-        "caption": "Yachts docked at Monastir Marina beneath the old fortress skyline.",
+        "alt": "Sailing yachts and wooden excursion boats moored in the marina at Monastir, with white apartment blocks behind",
+        "caption": "The marina at Monastir, where the boat trips leave.",
         "width": 1440,
-        "height": 1059,
-        "credit": "Jihed M'hamed",
-        "license": "CC BY-SA 4.0",
+        "height": 956,
+        "credit": "Citizen59",
+        "license": "CC BY-SA 3.0",
         "isPrimary": false
       }
     ],
@@ -20871,7 +20860,7 @@
     "goodToKnow": [
       "Wear comfortable shoes with grip. Paths are stony and uneven.",
       "Bring water, a hat and sunscreen. There is little shade.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Times, inclusions and prices on this page are illustrative until the local operator confirms them."
     ],
     "languages": [
@@ -20952,12 +20941,12 @@
       {
         "id": "monastir-marina",
         "src": "/images/destinations/monastir-marina.webp",
-        "alt": "Pleasure boats and yachts moored in Monastir Cap Marina with the Ribat visible behind",
-        "caption": "Yachts docked at Monastir Marina beneath the old fortress skyline.",
+        "alt": "Sailing yachts and wooden excursion boats moored in the marina at Monastir, with white apartment blocks behind",
+        "caption": "The marina at Monastir, where the boat trips leave.",
         "width": 1440,
-        "height": 1059,
-        "credit": "Jihed M'hamed",
-        "license": "CC BY-SA 4.0",
+        "height": 956,
+        "credit": "Citizen59",
+        "license": "CC BY-SA 3.0",
         "isPrimary": false
       }
     ],
@@ -21892,7 +21881,7 @@
       "Cover shoulders and knees at religious sites. Opening to visitors depends on prayer times, and prayer halls are usually viewed from the courtyard.",
       "Wear comfortable shoes with grip. Paths are stony and uneven.",
       "Bring water, a hat and sunscreen. There is little shade.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Times, inclusions and prices on this page are illustrative until the local operator confirms them."
     ],
     "languages": [
@@ -22753,7 +22742,7 @@
     "goodToKnow": [
       "Wear comfortable shoes with grip. Paths are stony and uneven.",
       "Bring water, a hat and sunscreen. There is little shade.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Times, inclusions and prices on this page are illustrative until the local operator confirms them."
     ],
     "languages": [
@@ -23576,7 +23565,7 @@
     "goodToKnow": [
       "Wear comfortable shoes with grip. Paths are stony and uneven.",
       "Bring water, a hat and sunscreen. There is little shade.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Times, inclusions and prices on this page are illustrative until the local operator confirms them."
     ],
     "languages": [
@@ -23611,14 +23600,14 @@
         "isPrimary": false
       },
       {
-        "id": "zaghouan-water-temple",
-        "src": "/images/landmarks/zaghouan-water-temple.webp",
-        "alt": "Semicircular stone colonnade of Hadrian's Nymphaeum water temple at Zaghouan",
-        "caption": "The Roman Water Temple at the springhead of the Carthage aqueduct in Zaghouan.",
-        "width": 1440,
-        "height": 962,
-        "credit": "Carole Raddato",
-        "license": "CC BY-SA 2.0",
+        "id": "zaghouan-temple-nymphaeum",
+        "src": "/images/places/zaghouan-temple-nymphaeum.webp",
+        "alt": "Curved Roman sanctuary with stone steps below a wooded hillside",
+        "caption": "The Roman sanctuary at the source of the Carthage aqueduct.",
+        "width": 1800,
+        "height": 1196,
+        "credit": "Citizen59",
+        "license": "CC BY 3.0",
         "isPrimary": false
       },
       {
@@ -23732,7 +23721,7 @@
         "illustrativeTime": "~13:20",
         "durationMinutes": 50,
         "summary": "The Roman spring sanctuary where the aqueduct to Carthage began.",
-        "imageId": "zaghouan-water-temple",
+        "imageId": "zaghouan-temple-nymphaeum",
         "expandableNotes": "The Roman sanctuary at the spring that fed Carthage. From here an aqueduct carried water for 132 kilometres.",
         "attractionId": "zaghouan-water-temple"
       },
@@ -24411,7 +24400,7 @@
     ],
     "goodToKnow": [
       "Comfortable shoes help on the old town's stone lanes.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Times, inclusions and prices on this page are illustrative until the local operator confirms them."
     ],
     "languages": [
@@ -25366,7 +25355,7 @@
     "goodToKnow": [
       "Pack a warm layer from November to March, as desert nights are cold.",
       "The 4x4 sections are bumpy and are not recommended during pregnancy or with back problems.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -26472,7 +26461,7 @@
     "goodToKnow": [
       "Village visits include steep, uneven paths.",
       "Bring swimwear for the spring and a warm layer for winter nights.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -27508,7 +27497,7 @@
     "goodToKnow": [
       "Roman sites have little shade, so bring a hat and water.",
       "Mountain roads around Aïn Draham are winding.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -27545,11 +27534,11 @@
       {
         "id": "bulla-regia-villas",
         "src": "/images/landmarks/bulla-regia-villas.webp",
-        "alt": "Columns and underground Roman residential architecture at Bulla Regia",
-        "caption": "The unique two-story subterranean Roman villas of Bulla Regia.",
+        "alt": "Excavated Roman houses and columns of Bulla Regia among green fields, with hills behind",
+        "caption": "Bulla Regia, where Roman families lived in underground rooms to escape the summer heat.",
         "width": 1440,
-        "height": 1080,
-        "credit": "Houss 2020",
+        "height": 811,
+        "credit": "Wael Ghabara",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -27897,7 +27886,7 @@
     "id": "tour-five-day-star-wars-unesco-grand-tunisia-circuit",
     "slug": "five-day-star-wars-unesco-grand-tunisia-circuit",
     "countrySlug": "tunisia",
-    "title": "5-Day Grand Tunisia: Star Wars Sites & UNESCO Cities",
+    "title": "5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",
     "subtitle": "Film sets in the desert and five World Heritage sites in one loop.",
     "category": "sahara-desert",
     "secondaryCategories": [
@@ -28656,7 +28645,7 @@
     "goodToKnow": [
       "Some driving days are long, with regular stops.",
       "Film sets stand in the open and change with wind and sand.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -29869,7 +29858,7 @@
     "goodToKnow": [
       "Pack for both coast and desert. Nights in the south are cold in winter.",
       "A small bag is easier for the 4x4 sections.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -31057,7 +31046,7 @@
       "There are no showers or toilets at the dune camps.",
       "You should be comfortable walking four to five hours on sand.",
       "Suggested for ages 10 and up.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -31884,7 +31873,7 @@
     "goodToKnow": [
       "The village has cobbled, sloping lanes.",
       "Bring a hat, as the ruins have little shade.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -32345,7 +32334,7 @@
     "goodToKnow": [
       "A long day, with an early start.",
       "Wear sturdy shoes and bring water.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -32360,11 +32349,11 @@
       {
         "id": "bulla-regia-villas",
         "src": "/images/landmarks/bulla-regia-villas.webp",
-        "alt": "Columns and underground Roman residential architecture at Bulla Regia",
-        "caption": "The unique two-story subterranean Roman villas of Bulla Regia.",
+        "alt": "Excavated Roman houses and columns of Bulla Regia among green fields, with hills behind",
+        "caption": "Bulla Regia, where Roman families lived in underground rooms to escape the summer heat.",
         "width": 1440,
-        "height": 1080,
-        "credit": "Houss 2020",
+        "height": 811,
+        "credit": "Wael Ghabara",
         "license": "CC BY-SA 4.0",
         "isPrimary": true
       },
@@ -33145,7 +33134,7 @@
     "goodToKnow": [
       "Tell us about allergies and dietary needs when you book.",
       "The menu changes with the season.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -33923,7 +33912,7 @@
     "goodToKnow": [
       "Alcohol is served to adults only.",
       "Tell us about dietary needs when you book.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -34719,7 +34708,7 @@
       "Drivers must be 18 or over and hold a driving licence. The operator confirms the rules.",
       "Children ride as passengers, with a minimum height set by the operator.",
       "Not recommended during pregnancy or with back problems.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -35466,7 +35455,7 @@
       "Jet ski drivers must be 16 or over. Younger guests ride with an instructor.",
       "Minimum weights apply for parasailing and are confirmed by the operator.",
       "Not recommended during pregnancy.",
-      "Children up to 12 travel at half the adult price.",
+      "Child rates are confirmed with your quote.",
       "Schedules, inclusions and prices are illustrative until the operator confirms them."
     ],
     "languages": [
@@ -36625,7 +36614,7 @@
     "id": "tour-eight-day-deep-south-ksour-and-oases",
     "slug": "eight-day-deep-south-ksour-and-oases",
     "countrySlug": "tunisia",
-    "title": "8 Days in the Deep South: Ksour, Dunes and Mountain Oases",
+    "title": "8-Day Deep South: Ksour, Dunes & Mountain Oases",
     "subtitle": "The Berber villages and granaries of the south, two desert nights and the canyons near the Algerian border.",
     "category": "sahara-desert",
     "secondaryCategories": [
@@ -38922,11 +38911,11 @@
       {
         "id": "bulla-regia-villas",
         "src": "/images/landmarks/bulla-regia-villas.webp",
-        "alt": "Columns and underground Roman residential architecture at Bulla Regia",
-        "caption": "The unique two-story subterranean Roman villas of Bulla Regia.",
+        "alt": "Excavated Roman houses and columns of Bulla Regia among green fields, with hills behind",
+        "caption": "Bulla Regia, where Roman families lived in underground rooms to escape the summer heat.",
         "width": 1440,
-        "height": 1080,
-        "credit": "Houss 2020",
+        "height": 811,
+        "credit": "Wael Ghabara",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -39382,7 +39371,7 @@
     "id": "tour-ten-day-grand-tour-of-tunisia",
     "slug": "ten-day-grand-tour-of-tunisia",
     "countrySlug": "tunisia",
-    "title": "10-Day Grand Tour of Tunisia",
+    "title": "10-Day Grand Tour with a Desert Camp",
     "subtitle": "The capital, the Roman north, Kairouan, the oases and the Sahara, with two nights where it matters.",
     "category": "cultural-historical",
     "secondaryCategories": [
@@ -40388,7 +40377,7 @@
         ],
         "illustrativeTime": "~09:03",
         "durationMinutes": 50,
-        "imageId": "zaghouan-water-temple",
+        "imageId": "zaghouan-temple-nymphaeum",
         "summary": "Where Carthage's aqueduct began.",
         "attractionId": "zaghouan-water-temple"
       },
@@ -41852,11 +41841,11 @@
       {
         "id": "bulla-regia-villas",
         "src": "/images/landmarks/bulla-regia-villas.webp",
-        "alt": "Columns and underground Roman residential architecture at Bulla Regia",
-        "caption": "The unique two-story subterranean Roman villas of Bulla Regia.",
+        "alt": "Excavated Roman houses and columns of Bulla Regia among green fields, with hills behind",
+        "caption": "Bulla Regia, where Roman families lived in underground rooms to escape the summer heat.",
         "width": 1440,
-        "height": 1080,
-        "credit": "Houss 2020",
+        "height": 811,
+        "credit": "Wael Ghabara",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -43964,8 +43953,8 @@
       "pricing": {
         "singleSupplement": null,
         "childRule": {
-          "en": "Children up to 12 sharing a room with two adults receive a reduced price, confirmed with the quote.",
-          "pl": "Dzieci do 12 lat w pokoju z dwojgiem dorosłych mają obniżoną cenę, potwierdzaną w ofercie."
+          "en": "Child rates are confirmed with your quote.",
+          "pl": "Ceny dla dzieci organizator potwierdza w wycenie."
         },
         "occupancy": {
           "en": "Prices are per person in a double or twin room. Single rooms carry a supplement; triple rooms are usually a double with an extra bed.",
@@ -45681,8 +45670,8 @@
       "pricing": {
         "singleSupplement": null,
         "childRule": {
-          "en": "Children up to 12 sharing a room with two adults receive a reduced price, confirmed with the quote.",
-          "pl": "Dzieci do 12 lat w pokoju z dwojgiem dorosłych mają obniżoną cenę, potwierdzaną w ofercie."
+          "en": "Child rates are confirmed with your quote.",
+          "pl": "Ceny dla dzieci organizator potwierdza w wycenie."
         },
         "occupancy": {
           "en": "Prices are per person in a double or twin room. Single rooms carry a supplement; triple rooms are usually a double with an extra bed.",
@@ -47757,8 +47746,8 @@
       "pricing": {
         "singleSupplement": null,
         "childRule": {
-          "en": "Children up to 12 sharing a room with two adults receive a reduced price, confirmed with the quote.",
-          "pl": "Dzieci do 12 lat w pokoju z dwojgiem dorosłych mają obniżoną cenę, potwierdzaną w ofercie."
+          "en": "Child rates are confirmed with your quote.",
+          "pl": "Ceny dla dzieci organizator potwierdza w wycenie."
         },
         "occupancy": {
           "en": "Prices are per person in a double or twin room. Single rooms carry a supplement; triple rooms are usually a double with an extra bed.",
@@ -49119,8 +49108,8 @@
       "pricing": {
         "singleSupplement": null,
         "childRule": {
-          "en": "Children up to 12 sharing a room with two adults receive a reduced price, confirmed with the quote.",
-          "pl": "Dzieci do 12 lat w pokoju z dwojgiem dorosłych mają obniżoną cenę, potwierdzaną w ofercie."
+          "en": "Child rates are confirmed with your quote.",
+          "pl": "Ceny dla dzieci organizator potwierdza w wycenie."
         },
         "occupancy": {
           "en": "Prices are per person in a double or twin room. Travelling alone requires a single room with a supplement.",
@@ -50009,11 +49998,11 @@
       {
         "id": "bulla-regia-villas",
         "src": "/images/landmarks/bulla-regia-villas.webp",
-        "alt": "Columns and underground Roman residential architecture at Bulla Regia",
-        "caption": "The unique two-story subterranean Roman villas of Bulla Regia.",
+        "alt": "Excavated Roman houses and columns of Bulla Regia among green fields, with hills behind",
+        "caption": "Bulla Regia, where Roman families lived in underground rooms to escape the summer heat.",
         "width": 1440,
-        "height": 1080,
-        "credit": "Houss 2020",
+        "height": 811,
+        "credit": "Wael Ghabara",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -50805,8 +50794,8 @@
       "pricing": {
         "singleSupplement": null,
         "childRule": {
-          "en": "Children up to 12 sharing a room with two adults receive a reduced price, confirmed with the quote.",
-          "pl": "Dzieci do 12 lat w pokoju z dwojgiem dorosłych mają obniżoną cenę, potwierdzaną w ofercie."
+          "en": "Child rates are confirmed with your quote.",
+          "pl": "Ceny dla dzieci organizator potwierdza w wycenie."
         },
         "occupancy": {
           "en": "Prices are per person in a double or twin room. Single rooms carry a supplement; triple rooms are usually a double with an extra bed.",
@@ -52353,8 +52342,8 @@
       "pricing": {
         "singleSupplement": null,
         "childRule": {
-          "en": "Children up to 12 sharing a room with two adults receive a reduced price, confirmed with the quote.",
-          "pl": "Dzieci do 12 lat w pokoju z dwojgiem dorosłych mają obniżoną cenę, potwierdzaną w ofercie."
+          "en": "Child rates are confirmed with your quote.",
+          "pl": "Ceny dla dzieci organizator potwierdza w wycenie."
         },
         "occupancy": {
           "en": "Prices are per person in a double or twin room. Single rooms carry a supplement; triple rooms are usually a double with an extra bed.",

@@ -33,7 +33,8 @@ import {
 } from "@/lib/localizeData";
 import { toTourIndex } from "@/lib/tourIndex";
 import { toTourView, type TourView } from "@/lib/tourView";
-import { cn } from "@/lib/utils";
+import { resolveTravelSeason } from "@/lib/seasonalStrategy";
+import { cn, toIsoDateString } from "@/lib/utils";
 import type { Season, Tour } from "@/types/domain";
 
 const HERO_PHOTOS: Record<HeroDuration, { id: string; position?: string }> = {
@@ -50,6 +51,8 @@ const SEASON_PHOTOS: Record<Season, { id: string; position?: string }> = {
   autumn: { id: "douz-desert-gateway", position: "38% 50%" },
   winter: { id: "dougga-capitol-front", position: "74% 50%" },
 };
+// The hero in summer stays on the coast; the rest of the year it shows the inland season.
+const SUMMER_HERO = { id: "monastir-ribat-walls", position: "50% 64%" };
 
 const TRIP_PATHS = [
   { key: "group", href: "/tours?format=standard", photo: "kairouan-sidi-sahbi-courtyard" },
@@ -62,6 +65,14 @@ const PICKS = [
   "el-jem-kairouan-monastir-heritage",
   "zriba-el-oulia-zaghouan",
   "mediterranean-catamaran-sailing",
+  "tunis-medina-carthage-sidi-bou-said",
+];
+
+/** Autumn and winter: the ruins, the holy city and the desert, not the sea. */
+const COOL_PICKS = [
+  "el-jem-kairouan-monastir-heritage",
+  "dougga-testour-heritage-day",
+  "two-day-sahara-express",
   "tunis-medina-carthage-sidi-bou-said",
 ];
 
@@ -133,6 +144,14 @@ export default async function HomePage({
       { src: photo(id).src, position },
     ]),
   ) as Record<Season, HeroPhoto>;
+  const summerHero = { src: photo(SUMMER_HERO.id).src, position: SUMMER_HERO.position };
+  const heroSeasonPhotos: Record<Season, HeroPhoto> = {
+    ...seasonPhotos,
+    summer: summerHero,
+    "peak-summer": summerHero,
+    // Ruins and the sea together, for the spring line.
+    spring: { src: photo("carthage-antonine-sea").src, position: "50% 60%" },
+  };
   const regions = Object.entries(getDiscoverCopy(locale).guide.regions).filter(
     ([key]) => key !== "all",
   );
@@ -160,7 +179,14 @@ export default async function HomePage({
 
   return (
     <>
-      <HomeHero tours={index} photos={heroPhotos} />
+      <HomeHero
+        tours={index}
+        photos={heroPhotos}
+        seasonPhotos={heroSeasonPhotos}
+        initialSeason={
+          resolveTravelSeason({ chosen: null, travelFrom: null, today: toIsoDateString(new Date()) }).season
+        }
+      />
 
       <ThemeRail locale={locale} photo={photo} />
       <RecentlyViewed tours={index} className="page-shell pt-8 sm:pt-14" />
@@ -220,7 +246,13 @@ export default async function HomePage({
 
       <ShortDayChart tours={dayTours} zones={stayZones} />
 
-      <Handpicked tours={PICKS.map(view)} />
+      <Handpicked
+        tours={PICKS.map(view)}
+        coolTours={COOL_PICKS.map(view)}
+        initialSeason={
+          resolveTravelSeason({ chosen: null, travelFrom: null, today: toIsoDateString(new Date()) }).season
+        }
+      />
 
       {/* Sahara: two days on two lines */}
       <section className="on-dark relative isolate overflow-hidden bg-petrol-deep text-ivory">

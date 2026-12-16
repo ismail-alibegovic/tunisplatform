@@ -22,7 +22,7 @@ import {
 } from "@/lib/i18n/formatting";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
-import { calculateBookingPrice, getChildUnitPrice, getStartingPriceForTour } from "@/lib/pricing";
+import { calculateBookingPrice, getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
 
@@ -154,16 +154,13 @@ export function TourCard({
     </p>
   );
 
-  const childPrice = hasPrice && (
+  // Child rates are not set yet: say so when children travel, show no figure.
+  const childPrice = hasPrice && childrenInParty && (
     <span
       data-testid="tour-card-child-price"
-      className={cn(
-        "block text-[13px] leading-snug",
-        childrenInParty ? "font-semibold text-accent" : "text-slate",
-      )}
+      className="block text-[13px] font-semibold leading-snug text-accent"
     >
-      {messages.tourCard.childFrom}{" "}
-      {formatPriceEur(getChildUnitPrice(price.amount), locale)}
+      {messages.tourCard.childFrom}
     </span>
   );
 
