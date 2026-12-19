@@ -50,6 +50,26 @@ test.describe("Circuits catalogue", () => {
       await expect(page.locator("main")).not.toContainText(/djerba|dżerb|zarzis/i);
     }
   });
+
+  test("Djerba and Zarzis are never offered as a start, airport or programme", async ({ page }) => {
+    for (const lang of ["en", "pl"]) {
+      await page.goto(`/${lang}/circuits`);
+      await page.getByTestId("circuit-more").click();
+      const starts = await page.getByTestId("circuit-start").locator("option").allTextContents();
+      expect(starts.join(" ")).not.toMatch(/djerba|dżerb|zarzis/i);
+
+      await page.goto(`/${lang}/tailor-made`);
+      for (const id of ["#journey-arrival", "#journey-departure"]) {
+        await expect(page.locator(`${id} option`)).not.toHaveCount(0);
+        const points = await page.locator(`${id} option`).allTextContents();
+        expect(points.join(" ")).not.toMatch(/djerba|dżerb|zarzis/i);
+      }
+
+      // Adapted from a Djerba-departing programme; removed in December 2026.
+      const removed = await page.goto(`/${lang}/circuits/five-day-troglodytes-ksour-and-grand-erg`);
+      expect(removed?.status()).toBe(404);
+    }
+  });
 });
 
 test.describe("Plan your own", () => {

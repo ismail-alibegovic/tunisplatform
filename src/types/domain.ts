@@ -795,7 +795,6 @@ export const JourneyPointSchema = z.enum([
   "tunis-airport",
   "enfidha-airport",
   "monastir-airport",
-  "djerba-airport",
   "hotel",
   "open",
 ]);

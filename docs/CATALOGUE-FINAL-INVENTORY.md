@@ -6,12 +6,12 @@ Branch `feature/catalogue-ux-quality`, 16 December 2026. Generated from `data/ex
 
 | | Count |
 |---|---|
-| Products | **57** |
+| Products | **56** |
 | Excursions (half-day, full-day, two-day) | **40** |
-| Circuits of 3 days or more | **17** (the circuits page lists 21 routes, because it also shows the four two-day trips) |
-| New on this branch | 2 circuits (`eight-day-roman-north-west-bizerte-dougga-sbeitla`, `five-day-troglodytes-ksour-and-grand-erg`) |
-| Circuits with a full day-by-day plan, accommodation and meals | 6 |
-| Circuits with the beach-nights option | 5 |
+| Circuits of 3 days or more | **16** (the circuits page lists 20 routes, because it also shows the four two-day trips) |
+| New on this branch | 1 circuit (`eight-day-roman-north-west-bizerte-dougga-sbeitla`); `five-day-troglodytes-ksour-and-grand-erg` was removed on 19 December 2026 (see [DJERBA-ZARZIS-REMOVAL.md](DJERBA-ZARZIS-REMOVAL.md)) |
+| Circuits with a full day-by-day plan, accommodation and meals | 5 |
+| Circuits with the beach-nights option | 4 |
 | VIP-only products | 5 |
 | Products offered in summer that last 2 days or less | 19 |
 | Djerba or Zarzis stops, nights or departures | **0** (unit-tested) |
@@ -132,7 +132,6 @@ The 19 summer products of two days or less keep summer search results useful. Th
 | 11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases | `eleven-day-classic-grand-tour-cap-bon-zaghouan` | 11 days | spring, autumn | Standard + VIP · beach nights 1–3 | sample-unconfirmed |
 | 4-Day New Year in the Sahara | `four-day-new-year-in-the-sahara` | 4 days | winter | Standard + VIP | sample-unconfirmed |
 | 8-Day Roman North-West: Bizerte, Dougga & Sbeitla | `eight-day-roman-north-west-bizerte-dougga-sbeitla` | 8 days | spring, autumn, winter | Standard + VIP · beach nights 1–6 | sample-unconfirmed |
-| 5-Day Troglodytes, Ksour & the Grand Erg | `five-day-troglodytes-ksour-and-grand-erg` | 5 days | spring, autumn, winter | Standard + VIP · beach nights 1–7 | sample-unconfirmed |
 
 ### Collections (15)
 

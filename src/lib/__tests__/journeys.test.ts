@@ -10,7 +10,7 @@ describe("circuits", () => {
     for (const locale of ["en", "pl"] as const) {
       const circuits = await getLocalizedCircuits(locale);
       const short = (await getLocalizedCatalogService(locale)).getAllTours();
-      expect(circuits).toHaveLength(17);
+      expect(circuits).toHaveLength(16);
       expect(circuits.every(isCircuit)).toBe(true);
       expect(short.some(isCircuit)).toBe(false);
       const slugs = [...circuits, ...short].map(({ slug }) => slug);
@@ -79,7 +79,7 @@ describe("journey requests", () => {
       kind: "tailor-made" as const,
       tier: "vip" as const,
       arrival: "tunis-airport" as const,
-      departure: "djerba-airport" as const,
+      departure: "monastir-airport" as const,
       regions: ["dunes" as const, "ksour" as const],
       stay: "camp" as const,
       pace: "calm" as const,
