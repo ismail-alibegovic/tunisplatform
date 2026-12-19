@@ -741,6 +741,11 @@ export interface DetectTripConflictsOptions {
   range?: { start: string; end: string };
 }
 
+/** A multi-day trip back at or after this time (minutes)... */
+export const LATE_RETURN_MIN = 19 * 60;
+/** ...is a tight turnaround before a departure the next morning at or before this time. */
+export const EARLY_DEPARTURE_MIN = 7 * 60 + 30;
+
 function parseMinutesFromClock(timeStr?: string): number | null {
   if (!timeStr) return null;
   const match = timeStr.match(/^(\d{1,2}):(\d{2})/);
@@ -1139,8 +1144,8 @@ export function detectTripConflicts(
           if (
             returnMin !== null &&
             nextDepMin !== null &&
-            returnMin >= 19 * 60 &&
-            nextDepMin <= 7 * 60 + 30
+            returnMin >= LATE_RETURN_MIN &&
+            nextDepMin <= EARLY_DEPARTURE_MIN
           ) {
             const moveSecond = findNextFreeDateSuggestion(
               second,

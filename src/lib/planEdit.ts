@@ -1,4 +1,4 @@
-import { isDateAvailableForTour } from "@/lib/availability";
+import { EARLY_DEPARTURE_MIN, isDateAvailableForTour, LATE_RETURN_MIN } from "@/lib/availability";
 import { parseClock } from "@/lib/dayline";
 import { daysBetween, type TripPlan } from "@/lib/tripPlan";
 import { addDaysToIsoDate } from "@/lib/utils";
@@ -11,9 +11,29 @@ export const spanOf = (date: string, days: number) =>
 /** How far ahead the planner looks for a departure. */
 const LOOKAHEAD_DAYS = 365;
 
+const scheduleOf = (tour: Tour, city: DepartureHubSlug) =>
+  (tour.departureOptions.find((o) => o.citySlug === city) ?? tour.departureOptions[0])?.schedule;
+
+/**
+ * The morning after a multi-day trip that returns late: an early departure
+ * that day would be a tight turnaround (the planner warns about it). Null otherwise.
+ */
+export function lateReturnMorning(tour: Tour, city: DepartureHubSlug, date: string): string | null {
+  const back = scheduleOf(tour, city)?.returnTime;
+  const minutes = back ? parseClock(back) : null;
+  if (tour.durationDays < 2 || minutes === null || minutes < LATE_RETURN_MIN) return null;
+  return addDaysToIsoDate(date, tour.durationDays) ?? null;
+}
+
+const leavesEarly = (tour: Tour, city: DepartureHubSlug) => {
+  const minutes = parseClock(scheduleOf(tour, city)?.departureTime ?? "");
+  return minutes !== null && minutes <= EARLY_DEPARTURE_MIN;
+};
+
 /**
  * The first day an excursion runs, from a date on and around the free days.
- * Booking notice counts from now, so `from` itself is a candidate too.
+ * Booking notice counts from now, so `from` itself is a candidate too. An
+ * early departure is not put on the morning after a late multi-day return.
  */
 export function nextOpenDate(
   tour: Tour,
@@ -21,11 +41,14 @@ export function nextOpenDate(
   from: string,
   keepFree: readonly string[],
   now: Date = new Date(),
+  lateMornings: readonly string[] = [],
 ): string {
+  const early = leavesEarly(tour, city);
   for (const date of spanOf(from, LOOKAHEAD_DAYS)) {
     if (spanOf(date, tour.durationDays).some((day) => keepFree.includes(day))) {
       continue;
     }
+    if (early && lateMornings.includes(date)) continue;
     if (isDateAvailableForTour(tour, date, city, now).available) return date;
   }
   return from;
@@ -52,12 +75,16 @@ export function placeNewTrip(
   range: { start: string; end: string },
   busy: readonly string[],
   now: Date = new Date(),
+  lateMornings: readonly string[] = [],
 ): Placement {
   const city = tour.departureCitySlugs.includes(guestCity)
     ? guestCity
     : (tour.departureOptions.find((option) => option.isAvailable)?.citySlug ?? guestCity);
   const busySet = new Set(busy);
-  const free = (date: string) => spanOf(date, tour.durationDays).every((day) => !busySet.has(day));
+  const early = leavesEarly(tour, city);
+  const free = (date: string) =>
+    spanOf(date, tour.durationDays).every((day) => !busySet.has(day)) &&
+    !(early && lateMornings.includes(date));
   const holiday = spanOf(range.start, Math.max(1, daysBetween(range.start, range.end) + 1));
 
   for (const date of holiday) {
@@ -66,7 +93,7 @@ export function placeNewTrip(
       return { kind: "in-range", date, city };
     }
   }
-  const later = nextOpenDate(tour, city, range.start, busy, now);
+  const later = nextOpenDate(tour, city, range.start, busy, now, lateMornings);
   if (isDateAvailableForTour(tour, later, city, now).available && free(later)) {
     return { kind: "after-range", date: later, city };
   }
@@ -94,7 +121,12 @@ export function addToPlan(
   for (const { slug, city } of incoming.trips) {
     const tour = tourBySlug.get(slug);
     if (!tour || trips.some((trip) => trip.slug === slug)) continue;
-    const date = nextOpenDate(tour, city, after, plan.freeDates);
+    const lateMornings = trips.flatMap((trip) => {
+      const prev = tourBySlug.get(trip.slug);
+      const morning = prev && lateReturnMorning(prev, trip.city, trip.date);
+      return morning ? [morning] : [];
+    });
+    const date = nextOpenDate(tour, city, after, plan.freeDates, undefined, lateMornings);
     trips.push({ slug, city, date });
     after = addDaysToIsoDate(date, tour.durationDays) ?? date;
   }

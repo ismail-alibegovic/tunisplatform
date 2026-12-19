@@ -78,16 +78,16 @@ const INDICATIVE = {
 };
 
 // Client price for the Standard VIP tier of a "private excursion" (PDF p.3).
+// A client price for a private excursion, matched to our VIP version. The match
+// is our reading, so the price stays "proposed" until the operator confirms it.
 const CLIENT_VIP = {
   "monastir-ribat-medina-half-day": {
     price: 49,
-    source: "PDF p.3 \"Excursion privée d'une demi-journée à l'authentique Monastir, 49 nova\" (private excursion read as VIP)",
-  },
-  "sahel-tricity-monastir-sousse-kantaoui": {
-    price: 39,
-    source: "PDF p.3 \"Excursion Privé Demi Journée Sousse Médina, Kantaoui et Hergla, 39\" (private excursion read as VIP; the route has no Hergla stop)",
+    source: "PDF p.3 \"Excursion privée d'une demi-journée à l'authentique Monastir, 49 nova\" (private half-day in Monastir, matched to the VIP version; pending operator confirmation)",
   },
 };
+// Not applied: "Sousse Médina, Kantaoui et Hergla" (€39) and "Circuit Culturel à
+// Sousse et Monastir" (€80) match no product's itinerary (see the report).
 
 const SAHARA = {
   "two-day-sahara-express": ["hotel", "camp"],
@@ -364,7 +364,7 @@ for (const tour of tours) {
         for (const option of tour.departureOptions) {
           const vip = vipOf(option);
           if (!vip) continue;
-          setPrice(vip, rule.price + (oldVip(option.citySlug) - ref), "client-confirmed", oldVip(option.citySlug));
+          setPrice(vip, rule.price + (oldVip(option.citySlug) - ref), "proposed", oldVip(option.citySlug));
         }
       }
     }
