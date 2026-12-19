@@ -39,7 +39,7 @@ export default async function PackagePage({ params }: { params: Params }) {
   const copy = getPackagesCopy(lang);
   const view = (await getPackageViews(lang)).find((v) => v.pkg.slug === slug);
   if (!view) notFound();
-  const { pkg, quote, quotes, tours, days } = view;
+  const { pkg, quote, quotes, tours, days, season } = view;
   const town = (city: string) => getDepartureHubMeta(city, lang)?.name ?? city;
 
   return (
@@ -54,6 +54,11 @@ export default async function PackagePage({ params }: { params: Params }) {
             <p className="mt-4 font-bold">
               {copy.excursions(tours.length)} · {copy.days(days)}
             </p>
+            {season && (
+              <p data-testid="package-season" className="mt-1 font-semibold text-accent">
+                {copy.season}: {season}
+              </p>
+            )}
             <div data-testid="package-summary-price" className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-3 border-t border-ink/15 pt-4">
               <p>
                 <span className="block text-sm text-slate">{copy.separately}</span>

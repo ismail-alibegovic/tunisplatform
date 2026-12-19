@@ -132,6 +132,16 @@ export function packageCities(pkg: ExcursionPackage, tours: Map<string, Tour>): 
   return DEPARTURE_HUB_SLUGS.filter((city) => quotePackage(pkg, tours, city) !== null);
 }
 
+/** Months in which every excursion of the package runs. */
+export function packageMonths(pkg: ExcursionPackage, tours: Map<string, Tour>): number[] {
+  return Array.from({ length: 12 }, (_, i) => i + 1).filter((month) =>
+    pkg.tours.every((slug) => {
+      const months = tours.get(slug)?.operatingMonths;
+      return !months?.length || months.includes(month);
+    }),
+  );
+}
+
 /** Days of the holiday the package fills: one per excursion day. */
 export function packageDays(pkg: ExcursionPackage, tours: Map<string, Tour>): number {
   return pkg.tours.reduce((sum, slug) => sum + (tours.get(slug)?.durationDays ?? 1), 0);

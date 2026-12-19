@@ -15,12 +15,13 @@ export interface PackageCardProps {
   quote: PackageQuote;
   cities: DepartureHubSlug[];
   days: number;
+  season: string | null;
   titles: string[];
   photo: { src: string; alt: string };
 }
 
 /** A package at a glance: what is in it, where from, and what it saves. */
-export function PackageCard({ pkg, locale, quote, cities, days, titles, photo }: PackageCardProps) {
+export function PackageCard({ pkg, locale, quote, cities, days, season, titles, photo }: PackageCardProps) {
   const copy = getPackagesCopy(locale);
   const town = (slug: DepartureHubSlug) => getDepartureHubMeta(slug, locale)?.name ?? slug;
   return (
@@ -58,6 +59,11 @@ export function PackageCard({ pkg, locale, quote, cities, days, titles, photo }:
         <p className="mt-3 text-[13px] text-slate">
           {copy.cities}: {cities.map(town).join(", ")}
         </p>
+        {season && (
+          <p data-testid={`package-season-${pkg.slug}`} className="mt-1 text-[13px] font-semibold text-accent">
+            {copy.season}: {season}
+          </p>
+        )}
         <div className="mt-auto pt-4">
           <dl
             data-testid={`package-price-${pkg.slug}`}

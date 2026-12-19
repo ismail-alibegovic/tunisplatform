@@ -283,6 +283,7 @@ export default async function HomePage({
                 quote={view.quote}
                 cities={view.cities}
                 days={view.days}
+                season={view.season}
                 titles={view.titles}
                 photo={view.photo}
               />

@@ -86,6 +86,7 @@ import {
 import {
   addToPlan,
   dayChoicesFor,
+  lateReturnMorning,
   nextOpenDate,
   occupiedDays,
   placeNewTrip,
@@ -580,18 +581,24 @@ export function TripBuilderClient({
 
     // Each trip takes the first day it runs that no other trip has taken.
     const taken: string[] = [];
+    const lateMornings: string[] = [];
     return initialSlugs.map((entry, idx) => {
       const tour = tourBySlug.get(entry.slug)!;
       const hinted =
         addDaysToIsoDate(baseDate, Math.max(0, (entry.dayHint ?? 1) - 1)) ??
         baseDate;
+      const city = tour.departureCitySlugs.includes(initialCity) ? initialCity : tour.primaryDepartureCity;
       const assignedDate = nextOpenDate(
         tour,
         initialCity,
         hinted,
         taken,
+        undefined,
+        lateMornings,
       );
       taken.push(...spanOf(assignedDate, tour.durationDays));
+      const morning = lateReturnMorning(tour, city, assignedDate);
+      if (morning) lateMornings.push(morning);
       return {
         id: `trip-item-${idx}-${entry.slug}`,
         tourSlug: entry.slug,
@@ -796,12 +803,18 @@ export function TripBuilderClient({
         tourBySlug.get(item.tourSlug)?.durationDays ?? 1,
       ),
     );
+    const lateMornings = items.flatMap((item) => {
+      const other = tourBySlug.get(item.tourSlug);
+      const morning = other && lateReturnMorning(other, item.departureCitySlug, item.assignedDate);
+      return morning ? [morning] : [];
+    });
     const placed = placeNewTrip(
       tour,
       departureCitySlug,
       { start: startDate, end: endDate },
       [...freeDates, ...taken],
       referenceDate,
+      lateMornings,
     );
     // A trip that only runs weeks after the stay is not added: the list says why.
     const lastDay = spanOf(placed.date, tour.durationDays).at(-1)!;

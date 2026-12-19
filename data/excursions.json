@@ -947,7 +947,7 @@
               "maxParticipants": 6,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]
@@ -1056,7 +1056,7 @@
               "maxParticipants": 6,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]
@@ -1165,7 +1165,7 @@
               "maxParticipants": 6,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]
@@ -1274,7 +1274,7 @@
               "maxParticipants": 6,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]
@@ -1646,13 +1646,13 @@
               "basis": "per-person",
               "currency": "EUR",
               "adultPrice": 39,
-              "childPrice": 17.5,
+              "childPrice": 19.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 4,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]
@@ -1751,13 +1751,13 @@
               "basis": "per-person",
               "currency": "EUR",
               "adultPrice": 39,
-              "childPrice": 17.5,
+              "childPrice": 19.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 4,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]
@@ -1856,13 +1856,13 @@
               "basis": "per-person",
               "currency": "EUR",
               "adultPrice": 39,
-              "childPrice": 17.5,
+              "childPrice": 19.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 4,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]
@@ -1960,14 +1960,14 @@
               "id": "r-tri-mah-pvt",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 46,
-              "childPrice": 20.5,
+              "adultPrice": 45,
+              "childPrice": 22.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 4,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]
@@ -2065,14 +2065,14 @@
               "id": "r-tri-ham-pvt",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 49,
-              "childPrice": 20.5,
+              "adultPrice": 45,
+              "childPrice": 22.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 4,
               "depositPercentage": 30,
               "priceNote": "Illustrative demo price per person. The final VIP rate and service details are confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           }
         ]

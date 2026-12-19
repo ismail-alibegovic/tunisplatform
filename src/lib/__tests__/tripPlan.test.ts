@@ -8,7 +8,7 @@ import {
 import { getAttractions } from "@/lib/data";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { createPlanDocument, planToText } from "@/lib/planDocument";
-import { addToPlan, nextOpenDate, placeNewTrip } from "@/lib/planEdit";
+import { addToPlan, lateReturnMorning, nextOpenDate, placeNewTrip } from "@/lib/planEdit";
 import { createPlanPdf, toPrintable } from "@/lib/planPdf";
 import {
   getCompareTourSlugs,
@@ -126,6 +126,31 @@ describe("finding a day for a trip", () => {
     expect(
       nextOpenDate(trip("two-day-sahara-express"), "monastir", "2026-12-22", ["2026-12-22"], now),
     ).toBe("2026-12-24");
+  });
+
+  it("never puts an early departure on the morning after a late desert return", () => {
+    // The Sahara Express is back at 19:30 on day 2; Ksar Ghilane leaves at 06:45.
+    const express = trip("two-day-sahara-express");
+    const morning = lateReturnMorning(express, "monastir", "2026-12-22");
+    expect(morning).toBe("2026-12-24");
+    expect(lateReturnMorning(trip("monastir-ribat-medina-half-day"), "monastir", "2026-12-22")).toBeNull();
+    const taken = ["2026-12-22", "2026-12-23"];
+    expect(
+      nextOpenDate(trip("two-day-ksar-ghilane-matmata"), "monastir", "2026-12-24", taken, now, [morning!]),
+    ).not.toBe("2026-12-24");
+    // A late-morning trip may still take that day.
+    expect(
+      nextOpenDate(trip("monastir-ribat-medina-half-day"), "monastir", "2026-12-24", taken, now, [morning!]),
+    ).toBe("2026-12-24");
+    const placed = placeNewTrip(
+      trip("two-day-ksar-ghilane-matmata"),
+      "monastir",
+      { start: "2026-12-24", end: "2027-01-05" },
+      taken,
+      now,
+      [morning!],
+    );
+    expect(placed.date).not.toBe("2026-12-24");
   });
 
   it("still keeps the booking notice", () => {

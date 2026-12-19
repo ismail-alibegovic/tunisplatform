@@ -177,7 +177,7 @@
     "days": 1,
     "category": "cultural-historical",
     "status": "client-vip",
-    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point. VIP: PDF p.3 \"Excursion privée d'une demi-journée à l'authentique Monastir, 49 nova\" (private excursion read as VIP).",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point. VIP: PDF p.3 \"Excursion privée d'une demi-journée à l'authentique Monastir, 49 nova\" (private half-day in Monastir, matched to the VIP version; pending operator confirmation).",
     "before": {
       "monastir": [
         {
@@ -316,8 +316,8 @@
     "title": "Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",
     "days": 1,
     "category": "cultural-historical",
-    "status": "client-vip",
-    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point. VIP: PDF p.3 \"Excursion Privé Demi Journée Sousse Médina, Kantaoui et Hergla, 39\" (private excursion read as VIP; the route has no Hergla stop).",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
     "before": {
       "monastir": [
         {
@@ -414,7 +414,7 @@
           "tier": "vip",
           "option": null,
           "price": 39,
-          "child": 17.5
+          "child": 19.5
         }
       ],
       "sousse": [
@@ -430,7 +430,7 @@
           "tier": "vip",
           "option": null,
           "price": 39,
-          "child": 17.5
+          "child": 19.5
         }
       ],
       "port-el-kantaoui": [
@@ -446,7 +446,7 @@
           "tier": "vip",
           "option": null,
           "price": 39,
-          "child": 17.5
+          "child": 19.5
         }
       ],
       "mahdia": [
@@ -461,8 +461,8 @@
           "id": "mah-tri-pvt",
           "tier": "vip",
           "option": null,
-          "price": 46,
-          "child": 20.5
+          "price": 45,
+          "child": 22.5
         }
       ],
       "hammamet": [
@@ -477,8 +477,8 @@
           "id": "ham-tri-pvt",
           "tier": "vip",
           "option": null,
-          "price": 49,
-          "child": 20.5
+          "price": 45,
+          "child": 22.5
         }
       ]
     }

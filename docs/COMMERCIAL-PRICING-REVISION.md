@@ -35,8 +35,8 @@ Catalogue: **56 → 52 products** (40 → 38 excursions, 16 → 14 circuits). Th
 | Product | Days | Old Standard | New Standard | Reduction (from) | % | Old VIP | New VIP | Status | Rationale |
 |---|---|---|---|---|---|---|---|---|---|
 | el-jem-kairouan-monastir-heritage | 1 | €59–65 | €49–55 | €10 | 16.9% | €89–98 | €75–85 | proposed (indicative) | Day excursion: about 12.5% off, rounded to a commercial price point. |
-| monastir-ribat-medina-half-day | 1 | €26–36 | €25–29 | €1 | 3.8% | €39–54 | €49–64 | client-confirmed (VIP) | Day excursion: about 12.5% off, rounded to a commercial price point. VIP: PDF p.3 "Excursion privée d'une demi-journée à l'authentique Monastir, 49 nova" (private excursion read as VIP). |
-| sahel-tricity-monastir-sousse-kantaoui | 1 | €29–36 | €25–29 | €4 | 13.8% | €44–54 | €39–49 | client-confirmed (VIP) | Day excursion: about 12.5% off, rounded to a commercial price point. VIP: PDF p.3 "Excursion Privé Demi Journée Sousse Médina, Kantaoui et Hergla, 39" (private excursion read as VIP; the route has no Hergla stop). |
+| monastir-ribat-medina-half-day | 1 | €26–36 | €25–29 | €1 | 3.8% | €39–54 | €49–64 | proposed (Standard revised; VIP from a client line, pending) | Day excursion: about 12.5% off, rounded to a commercial price point. VIP: PDF p.3 "Excursion privée d'une demi-journée à l'authentique Monastir, 49 nova" (private half-day in Monastir, matched to the VIP version; pending operator confirmation). |
+| sahel-tricity-monastir-sousse-kantaoui | 1 | €29–36 | €25–29 | €4 | 13.8% | €44–54 | €39–45 | proposed (indicative) | Day excursion: about 12.5% off, rounded to a commercial price point. |
 | tunis-medina-carthage-sidi-bou-said | 1 | €55–69 | €50–64 | €5 | 9.1% | €83–104 | €75–95 | client-confirmed | PDF p.1 "Tunis, Carthage & Sidi Bou Saïd, 50 eur grupno". PDF p.2 also gives 55 for the same route under a French title: flagged. |
 | el-jem-roman-amphitheatre-half-day | 1 | €29–45 | €25–39 | €4 | 13.8% | €44–68 | €39–59 | proposed (indicative) | Day excursion: about 12.5% off, rounded to a commercial price point. |
 | dougga-testour-heritage-day | 1 | €89–106 | €79 | €10 | 11.2% | €134–159 | €119 | client-confirmed | PDF p.1 "Testour & Dougga €89, 79", "samo iz Hammamet departure" |
@@ -128,32 +128,70 @@ Where packages appear:
 | | Value |
 |---|---|
 | Products before / after | 56 / 52 |
-| Client-confirmed (Standard) | 19 products, plus 2 where the client set only the VIP price |
-| Proposed (indicative) revisions | 24 (22 with a comparable old price, plus 2 eight-day circuits newly priced at €950) |
+| Client-confirmed | 19 products (18 Standard prices, plus the eco-farm, which has only a private version) |
+| Proposed (indicative) revisions | 26 (24 with a comparable old price, plus 2 eight-day circuits newly priced at €950); one of them has a VIP price matched from a client line and pending confirmation |
 | Unchanged at the client's request | 2 |
 | Still on request | 5 |
 | Removed | 4 |
-| Average reduction, proposed revisions | 12.9% (min 7.9% Kairouan half-day €38→35, max 18.8% cooking class €48→39) |
-| Average reduction, client prices | 12.3% (min 0% Carthage €32 kept, max 29.4% Star Wars 2-day €170→120) |
+| Average reduction, proposed revisions | 12.6% (min 3.8% Monastir Ribat €26→25: the next commercial price, €19, would be 27% off; max 18.8% cooking class €48→39) |
+| Average reduction, client prices | 12.2% (min 0% Carthage €32 kept, max 29.4% Star Wars 2-day €170→120) |
 | Price rises (Standard) | 0 |
-| Price rises (VIP) | 1: Monastir Ribat VIP €39→49, from the client's line (see the questions below) |
+| Price rises (VIP) | 1: Monastir Ribat VIP €39→49, proposed from the client's "authentique Monastir" line and pending confirmation |
 
 Consistency checks (unit-tested): VIP is above Standard in every town and option, longer circuits cost more than shorter ones, Carthage with lunch costs no more than the Tunis full day, and every package saving is between 5% and 10%.
 
-## Open questions for the operator
+## Package review (20 December 2026)
 
-1. **Tunis €50 vs €55.** The PDF prices "Tunis, Carthage & SBS group" at €50 and "Tunis Medina/Carthage/SBS group" at €55. Both match `tunis-medina-carthage-sidi-bou-said`. €50 is applied.
-2. **"Privée" lines read as VIP prices.** This gives Monastir Ribat half-day VIP €49 (a rise from €39) and Sahel tri-city VIP €39. The PDF line names Hergla, but the tri-city route has no Hergla stop.
-3. **"Sousse & Monastir Cultural Tour €80"** matches no product, so it was not applied.
-4. **"Shah" (−€20: camp €120, hotel €100)**: the product could not be identified, so nothing was applied. The nearest guess is the Sahara Express.
-5. **Ghilane hotel and Star Wars camp:** offer them only if they really exist.
-6. **Zaghouan eco-farm €55** is set on its private-only (VIP) variant, because the product has no group version.
-7. **8-day indicative €950** for `eight-day-deep-south-ksour-and-oases` and `eight-day-roman-north-west-bizerte-dougga-sbeitla`, based on the PDF rule "7 to 8 days: 900 to 950".
-8. **3-day Grand Sahara:** the PDF links it without an instruction, so the generic 12.5% rule was used.
-9. **Page-1 activity link list:** ambiguous, so it was treated as the generic rule.
-10. **All VIP prices** not written by the client are indicative.
-11. **Package line-up and discounts** (5–10%) are proposals.
-12. **Testour & Dougga from Hammamet only:** the first and last stop times now follow the Hammamet schedule (07:30–18:00).
+Each package was checked for repeated sights, the towns every excursion leaves from, the holiday days it needs, the season, and the saving.
+
+| Package | Towns | Days | Season | Saving | Verdict |
+|---|---|---|---|---|---|
+| Essential Tunisia | all six | 4 | all year | €23 (10%) | Sound: north, Sahel heritage and the desert, with no repeated sight. The Sahara Express is titled "El Jem, …" but its itinerary has no El Jem stop; it passes Kairouan only as a short break on the way back. Operator to confirm the title. |
+| Roman Tunisia | Hammamet only | 3 | all year | €12 (8%) | Sound: Dougga is sold from Hammamet only, so the package is too. El Jem from Hammamet is a 6.5 h "half-day" (07:45–14:15). |
+| Family Getaway | Monastir, Mahdia, Sousse, Port El Kantaoui | 3 | **May–October** | €6 (7%) | Sound, but seasonal: the pirate ship runs May–October only. The package now shows "Runs: May–Oct". |
+| Authentic Tunisia | Monastir, Sousse, Port El Kantaoui | 3 | all year | €8 (7%) | Sound: three different Sahel experiences. |
+| Sahara & Beyond | Monastir, Mahdia, Sousse, Port El Kantaoui | 4 | all year | €17 (8%) | Sound, no repeated sight. |
+| Short Escapes | Monastir, Mahdia, Sousse, Port El Kantaoui | 3 | **April–October** | €4 (5%) | Sound, but seasonal (the pirate boat runs April–October); now labelled. The saving is small in euros because the items are cheap half-days. |
+| Grand Tunisia Experience | Monastir, Mahdia, Sousse, Port El Kantaoui | 6 | all year | €30 (10%) | Sound: Tunis, the Sahel, the desert, Mahdia and Friguia. |
+
+No package mixes an excursion with itself or with an unchanged client price, and every saving is computed from today's individual prices.
+
+## The two unmatched "privée" lines (page 3)
+
+| PDF line | Price | Closest catalogue product | Why it is not applied |
+|---|---|---|---|
+| Excursion Privée Demi Journée Sousse Médina, Kantaoui et Hergla | €39 | `sahel-tricity-monastir-sousse-kantaoui` (Monastir Ribat, Sousse Medina, Port El Kantaoui) | Its stops are Monastir, Sousse and Port El Kantaoui; **it has no Hergla stop**. Hergla appears only in `hergla-zriba-el-oulia` (a full day with Zriba El Oulia). No product is this half-day. The tri-city VIP keeps the general revision (€39 from Monastir, proposed). It equals the line's price only by coincidence of the rule. |
+| Excursion Privée : Circuit Culturel à Sousse et Monastir | €80 | The tri-city tour also covers Sousse and Monastir | The line names a cultural circuit with no itinerary in the PDF. Matching it to the tri-city tour would assign a price to a route nobody confirmed. Not applied. |
+| Excursion privée d'une demi-journée à l'authentique Monastir | €49 | `monastir-ribat-medina-half-day` (private half-day in Monastir) | Matched to the VIP version, but **proposed, not approved**, because the match is our reading and it raises the VIP price from €39. |
+
+## Operator confirmation table
+
+| # | Topic | What the site shows now | Decision needed |
+|---|---|---|---|
+| 1 | Tunis, Carthage & Sidi Bou Saïd | €50 Standard from Tunis (client-confirmed) | The PDF says "50 eur grupno" (p.1) and "55 eura grupna putovanja" (p.3) for the same product. Which is it: €50 or €55? |
+| 2 | Sahara Express | Hotel night €120, camp night €140 (client); VIP €179 / €209 (proposed) | Confirm the VIP prices. |
+| 3 | Ksar Ghilane & Matmata | Camp night only, €140 | Is a hotel night offered? If yes, at €120? |
+| 4 | Star Wars & Desert Oases | Hotel night only, €120 | Is a camp night offered? If yes, at €140? |
+| 5 | "Shah" (−€20: camp €120, hotel €100) | Not applied | Which product is "Shah"? It matches no title in the catalogue. |
+| 6 | Private desert camp (2 days) | On request | Should the camp €140 rule apply to it, or does it stay on request? |
+| 7 | Sousse Médina, Kantaoui et Hergla, €39 | Not applied | Which route is this? No product has this itinerary. |
+| 8 | Circuit Culturel Sousse et Monastir, €80 | Not applied | Which route is this? Is it the tri-city tour (Monastir, Sousse, Port El Kantaoui)? |
+| 9 | Authentic Monastir half-day, €49 | Monastir Ribat VIP €49 (proposed; was €39) | Confirm the match and the VIP rise. |
+| 10 | Zaghouan eco-farm, €55 | €55, private version only | Confirm it is a private (VIP) price, since the product has no group version. |
+| 11 | 8-day circuits (Deep South, Roman North-West) | €950 Standard (proposed) | Confirm €950. The PDF names only the Coast & Oasis 8-day, with the rule "7 to 8 days: 900 to 950". |
+| 12 | 3-day Grand Sahara | €229–255 (proposed, about 12.5% off) | The PDF links it with no price. Confirm or set one. |
+| 13 | Page-1 activity list (parasailing, fishing, horseback, camel caravan, buggy, quad) | About 12.5% off each (proposed) | Did the list mean anything other than the general reduction? |
+| 14 | All other VIP prices | Proposed, at each product's own VIP/Standard ratio | Confirm or replace. |
+| 15 | Seven packages and their 5–10% discounts | Proposed | Approve the line-up and discounts. |
+| 16 | Sahara Express title | "El Jem, Matmata, Douz Dunes & Chott El Jerid" | The itinerary has no El Jem stop. Rename, or add the stop? |
+| 17 | Circuit VIP prices for the 8-, 10- and 11-day circuits | On request | Provide VIP prices or keep on request. |
+
+## Technical corrections (20 December 2026)
+
+- **Plan Your Own placement (`platform.spec.ts:350`):** a real application defect, not an outdated test. When a collection or saved plan was sent to the planner, trips were placed back to back, so the Ksar Ghilane trip (06:45) landed the morning after the Sahara Express returned (19:30). The planner then flagged its own placement as a tight turnaround. The shared placement now applies the same rule as the conflict check (back at or after 19:00, away at or before 07:30) and never makes that clash. A trip that leaves later can still use that morning. This applies when loading a collection, saved plan or package, and when adding one trip.
+- **Package season:** Family Getaway and Short Escapes show the months they run.
+- **VIP status:** VIP prices matched from "privée" lines are marked proposed. The only client-confirmed VIP price is the eco-farm, whose only version is private.
+- **Price consistency:** a new e2e test checks that four revised prices are the same on the card, the detail page, checkout, Compare, Saved and Plan Your Own.
 
 ## Verification
 

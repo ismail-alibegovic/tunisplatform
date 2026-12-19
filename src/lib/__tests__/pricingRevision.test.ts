@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   discountFor,
   PACKAGES,
+  packageMonths,
   pricePlan,
   quotePackage,
   unitPrice,
@@ -212,7 +213,9 @@ describe("Standard and VIP", () => {
   });
 
   it("mark every VIP price not set by the client as indicative", () => {
-    const clientVip = new Set(["monastir-ribat-medina-half-day", "sahel-tricity-monastir-sousse-kantaoui", "zaghouan-countryside-farm-culinary-day"]);
+    // The eco-farm has only a private version and the client priced the product
+    // (€55). Prices matched from "privée" lines (Monastir €49) stay proposed.
+    const clientVip = new Set(["zaghouan-countryside-farm-culinary-day"]);
     for (const t of tours) {
       if (clientVip.has(t.slug)) continue;
       for (const v of variants(t, "vip")) {
@@ -332,6 +335,22 @@ describe("packages", () => {
     expect(wrongTown.package?.issues.map((i) => i.issue)).toContain("city");
     const vip = run({ tier: "vip", trips: [{ id: "v", slug: "nine-day-unesco-heritage-journey", city }, ...trips()] });
     expect(vip.onRequest).toBe(1);
+  });
+
+  it("say when a package only runs in season", () => {
+    const months = (slug: string) => packageMonths(PACKAGES.find((p) => p.slug === slug)!, bySlug);
+    expect(months("family-getaway")).toEqual([5, 6, 7, 8, 9, 10]);
+    expect(months("short-escapes")).toEqual([4, 5, 6, 7, 8, 9, 10]);
+    expect(months("essential-tunisia")).toHaveLength(12);
+  });
+
+  it("never take a price from an excursion whose itinerary does not match", () => {
+    // "Sousse Médina, Kantaoui et Hergla" (€39): the tri-city tour has no Hergla stop.
+    const tricity = tour("sahel-tricity-monastir-sousse-kantaoui");
+    for (const v of tricity.departureOptions.flatMap((o) => o.variants)) {
+      expect(v.priceRule.priceStatus).not.toBe("client-confirmed");
+    }
+    expect(tricity.checkpoints.some((c) => c.attractionId === "hergla")).toBe(false);
   });
 
   it("are written in Polish too", () => {

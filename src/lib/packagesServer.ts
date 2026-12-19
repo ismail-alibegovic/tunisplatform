@@ -1,9 +1,11 @@
+import { formatOperatingMonths } from "@/components/tour-detail/tourDetailFormat";
 import type { ActiveLocale } from "@/config/locales";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import {
   PACKAGES,
   packageCities,
   packageDays,
+  packageMonths,
   quotePackage,
   type ExcursionPackage,
   type PackageQuote,
@@ -17,10 +19,15 @@ export interface PackageView {
   quotes: PackageQuote[];
   cities: DepartureHubSlug[];
   days: number;
+  /** When it runs, if not all year (e.g. a boat trip in summer only). */
+  season: string | null;
   titles: string[];
   tours: Tour[];
   photo: { src: string; alt: string };
 }
+
+const seasonOf = (months: number[], locale: ActiveLocale) =>
+  months.length === 12 ? null : formatOperatingMonths(months, locale);
 
 /** Every package that can be priced from at least one town, in the reader's language. */
 export async function getPackageViews(locale: ActiveLocale): Promise<PackageView[]> {
@@ -41,6 +48,7 @@ export async function getPackageViews(locale: ActiveLocale): Promise<PackageView
         quotes,
         cities,
         days: packageDays(pkg, tours),
+        season: seasonOf(packageMonths(pkg, tours), locale),
         titles: included.map((tour) => tour.title),
         tours: included,
         photo: photo(pkg.image),
