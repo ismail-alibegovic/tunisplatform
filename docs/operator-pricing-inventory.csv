@@ -1,0 +1,497 @@
+product,slug,type,days,town,tier,option,adult_price_eur,child_price_eur_internal_not_published,status
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Monastir,Standard,,49,24.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Monastir,VIP,,75,37.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Mahdia,Standard,,55,27.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Mahdia,VIP,,85,42.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Sousse,Standard,,49,24.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Sousse,VIP,,75,37.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Port El Kantaoui,Standard,,55,27.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Port El Kantaoui,VIP,,85,42.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Hammamet,Standard,,55,27.5,PROPOSED
+"El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",el-jem-kairouan-monastir-heritage,excursion,1,Hammamet,VIP,,85,42.5,PROPOSED
+"Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",monastir-ribat-medina-half-day,excursion,1,Monastir,Standard,,25,12.5,PROPOSED
+"Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",monastir-ribat-medina-half-day,excursion,1,Monastir,VIP,,49,24.5,PROPOSED
+"Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",monastir-ribat-medina-half-day,excursion,1,Sousse,Standard,,29,14.5,PROPOSED
+"Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",monastir-ribat-medina-half-day,excursion,1,Sousse,VIP,,58,27,PROPOSED
+"Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",monastir-ribat-medina-half-day,excursion,1,Port El Kantaoui,Standard,,29,14.5,PROPOSED
+"Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",monastir-ribat-medina-half-day,excursion,1,Port El Kantaoui,VIP,,61,27,PROPOSED
+"Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",monastir-ribat-medina-half-day,excursion,1,Mahdia,Standard,,29,14.5,PROPOSED
+"Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",monastir-ribat-medina-half-day,excursion,1,Mahdia,VIP,,64,26.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Monastir,Standard,,25,12.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Monastir,VIP,,39,19.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Sousse,Standard,,25,12.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Sousse,VIP,,39,19.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Port El Kantaoui,Standard,,25,12.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Port El Kantaoui,VIP,,39,19.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Mahdia,Standard,,29,14.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Mahdia,VIP,,45,22.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Hammamet,Standard,,29,14.5,PROPOSED
+"Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",sahel-tricity-monastir-sousse-kantaoui,excursion,1,Hammamet,VIP,,45,22.5,PROPOSED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Monastir,Standard,,60,30,APPROVED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Monastir,VIP,,89,44.5,PROPOSED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Tunis,Standard,,50,25,APPROVED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Tunis,VIP,,75,37.5,PROPOSED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Hammamet,Standard,,55,27.5,APPROVED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Hammamet,VIP,,85,42.5,PROPOSED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Sousse,Standard,,58,29,APPROVED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Sousse,VIP,,89,44.5,PROPOSED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Port El Kantaoui,Standard,,58,29,APPROVED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Port El Kantaoui,VIP,,89,44.5,PROPOSED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Mahdia,Standard,,64,32,APPROVED
+"Tunis, Carthage & Sidi Bou Saïd",tunis-medina-carthage-sidi-bou-said,excursion,1,Mahdia,VIP,,95,47.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Monastir,Standard,,29,14.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Monastir,VIP,,45,22.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Mahdia,Standard,,25,12.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Mahdia,VIP,,39,19.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Sousse,Standard,,29,14.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Sousse,VIP,,45,22.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Port El Kantaoui,Standard,,35,17.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Port El Kantaoui,VIP,,55,27.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Hammamet,Standard,,39,19.5,PROPOSED
+El Jem Roman Amphitheatre & Mosaic Museum Half-Day,el-jem-roman-amphitheatre-half-day,excursion,1,Hammamet,VIP,,59,29.5,PROPOSED
+Testour & Dougga,dougga-testour-heritage-day,excursion,1,Hammamet,Standard,,79,39.5,APPROVED
+Testour & Dougga,dougga-testour-heritage-day,excursion,1,Hammamet,VIP,,119,59.5,PROPOSED
+"Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",mahdia-fatimid-medina-cape-africa,excursion,1,Mahdia,Standard,,25,12.5,PROPOSED
+"Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",mahdia-fatimid-medina-cape-africa,excursion,1,Mahdia,VIP,,39,19.5,PROPOSED
+"Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",mahdia-fatimid-medina-cape-africa,excursion,1,Monastir,Standard,,29,14.5,PROPOSED
+"Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",mahdia-fatimid-medina-cape-africa,excursion,1,Monastir,VIP,,45,22.5,PROPOSED
+"Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",mahdia-fatimid-medina-cape-africa,excursion,1,Sousse,Standard,,35,17.5,PROPOSED
+"Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",mahdia-fatimid-medina-cape-africa,excursion,1,Sousse,VIP,,55,27.5,PROPOSED
+"Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",mahdia-fatimid-medina-cape-africa,excursion,1,Port El Kantaoui,Standard,,35,17.5,PROPOSED
+"Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",mahdia-fatimid-medina-cape-africa,excursion,1,Port El Kantaoui,VIP,,55,27.5,PROPOSED
+"Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",cap-bon-punic-coast-nabeul-kelibia,excursion,1,Hammamet,Standard,,39,19.5,PROPOSED
+"Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",cap-bon-punic-coast-nabeul-kelibia,excursion,1,Hammamet,VIP,,59,29.5,PROPOSED
+"Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",cap-bon-punic-coast-nabeul-kelibia,excursion,1,Tunis,Standard,,45,22.5,PROPOSED
+"Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",cap-bon-punic-coast-nabeul-kelibia,excursion,1,Tunis,VIP,,69,34.5,PROPOSED
+"Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",cap-bon-punic-coast-nabeul-kelibia,excursion,1,Sousse,Standard,,49,24.5,PROPOSED
+"Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",cap-bon-punic-coast-nabeul-kelibia,excursion,1,Sousse,VIP,,75,37.5,PROPOSED
+"Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",cap-bon-punic-coast-nabeul-kelibia,excursion,1,Port El Kantaoui,Standard,,49,24.5,PROPOSED
+"Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",cap-bon-punic-coast-nabeul-kelibia,excursion,1,Port El Kantaoui,VIP,,75,37.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Monastir,Standard,Hotel night,120,60,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Monastir,Standard,Desert camp night,140,70,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Monastir,VIP,Hotel night,179,89.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Monastir,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Mahdia,Standard,Hotel night,120,60,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Mahdia,Standard,Desert camp night,140,70,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Mahdia,VIP,Hotel night,179,89.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Mahdia,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Sousse,Standard,Hotel night,120,60,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Sousse,Standard,Desert camp night,140,70,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Sousse,VIP,Hotel night,179,89.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Sousse,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Port El Kantaoui,Standard,Hotel night,120,60,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Port El Kantaoui,Standard,Desert camp night,140,70,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Port El Kantaoui,VIP,Hotel night,179,89.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Port El Kantaoui,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Hammamet,Standard,Hotel night,120,60,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Hammamet,Standard,Desert camp night,140,70,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Hammamet,VIP,Hotel night,179,89.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Hammamet,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Tunis,Standard,Hotel night,120,60,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Tunis,Standard,Desert camp night,140,70,APPROVED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Tunis,VIP,Hotel night,179,89.5,PROPOSED
+"2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",two-day-sahara-express,excursion,2,Tunis,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Monastir,Standard,Desert camp night,140,70,APPROVED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Monastir,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Mahdia,Standard,Desert camp night,140,70,APPROVED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Mahdia,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Sousse,Standard,Desert camp night,140,70,APPROVED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Sousse,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Port El Kantaoui,Standard,Desert camp night,140,70,APPROVED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Port El Kantaoui,VIP,Desert camp night,209,104.5,PROPOSED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Hammamet,Standard,Desert camp night,140,70,APPROVED
+"2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",two-day-ksar-ghilane-matmata,excursion,2,Hammamet,VIP,Desert camp night,209,104.5,PROPOSED
+2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa,two-day-star-wars-desert-oases,excursion,2,Monastir,Standard,Hotel night,120,60,APPROVED
+2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa,two-day-star-wars-desert-oases,excursion,2,Monastir,VIP,Hotel night,179,89.5,PROPOSED
+2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa,two-day-star-wars-desert-oases,excursion,2,Sousse,Standard,Hotel night,120,60,APPROVED
+2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa,two-day-star-wars-desert-oases,excursion,2,Sousse,VIP,Hotel night,179,89.5,PROPOSED
+2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa,two-day-star-wars-desert-oases,excursion,2,Hammamet,Standard,Hotel night,120,60,APPROVED
+2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa,two-day-star-wars-desert-oases,excursion,2,Hammamet,VIP,Hotel night,179,89.5,PROPOSED
+2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa,two-day-star-wars-desert-oases,excursion,2,Tunis,Standard,Hotel night,120,60,APPROVED
+2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa,two-day-star-wars-desert-oases,excursion,2,Tunis,VIP,Hotel night,179,89.5,PROPOSED
+2-Day Private Desert Camp under the Stars,two-day-private-desert-camp-starlight,excursion,2,Monastir,VIP,,,,ON REQUEST
+2-Day Private Desert Camp under the Stars,two-day-private-desert-camp-starlight,excursion,2,Tunis,VIP,,,,ON REQUEST
+2-Day Private Desert Camp under the Stars,two-day-private-desert-camp-starlight,excursion,2,Hammamet,VIP,,,,ON REQUEST
+2-Day Private Desert Camp under the Stars,two-day-private-desert-camp-starlight,excursion,2,Sousse,VIP,,,,ON REQUEST
+Kuriat Islands Marine Reserve Boat & Snorkeling Day,kuriat-islands-sea-escape,excursion,1,Monastir,Standard,,49,24.5,PROPOSED
+Kuriat Islands Marine Reserve Boat & Snorkeling Day,kuriat-islands-sea-escape,excursion,1,Sousse,Standard,,55,27.5,PROPOSED
+Kuriat Islands Marine Reserve Boat & Snorkeling Day,kuriat-islands-sea-escape,excursion,1,Port El Kantaoui,Standard,,55,27.5,PROPOSED
+Kuriat Islands Marine Reserve Boat & Snorkeling Day,kuriat-islands-sea-escape,excursion,1,Mahdia,Standard,,59,29.5,PROPOSED
+Kuriat Islands Marine Reserve Boat & Snorkeling Day,kuriat-islands-sea-escape,excursion,1,Hammamet,Standard,,65,32.5,PROPOSED
+Sahel Coast Wooden Pirate Boat Cruise & Open-Sea Swim,sahel-pirate-boat-coastal-cruise,excursion,1,Monastir,Standard,,25,12.5,PROPOSED
+Sahel Coast Wooden Pirate Boat Cruise & Open-Sea Swim,sahel-pirate-boat-coastal-cruise,excursion,1,Mahdia,Standard,,25,12.5,PROPOSED
+Sahel Coast Wooden Pirate Boat Cruise & Open-Sea Swim,sahel-pirate-boat-coastal-cruise,excursion,1,Sousse,Standard,,25,12.5,PROPOSED
+Sahel Coast Wooden Pirate Boat Cruise & Open-Sea Swim,sahel-pirate-boat-coastal-cruise,excursion,1,Port El Kantaoui,Standard,,25,12.5,PROPOSED
+Sahel Coast Wooden Pirate Boat Cruise & Open-Sea Swim,sahel-pirate-boat-coastal-cruise,excursion,1,Hammamet,Standard,,29,14.5,PROPOSED
+Mahdia Traditional Sea Fishing & Cove Swim,mahdia-traditional-fishing-cove-swim,excursion,1,Mahdia,Standard,,65,32.5,PROPOSED
+Mahdia Traditional Sea Fishing & Cove Swim,mahdia-traditional-fishing-cove-swim,excursion,1,Mahdia,VIP,,99,49.5,PROPOSED
+Mahdia Traditional Sea Fishing & Cove Swim,mahdia-traditional-fishing-cove-swim,excursion,1,Monastir,Standard,,69,34.5,PROPOSED
+Mahdia Traditional Sea Fishing & Cove Swim,mahdia-traditional-fishing-cove-swim,excursion,1,Monastir,VIP,,105,52.5,PROPOSED
+Mahdia Traditional Sea Fishing & Cove Swim,mahdia-traditional-fishing-cove-swim,excursion,1,Sousse,Standard,,69,34.5,PROPOSED
+Mahdia Traditional Sea Fishing & Cove Swim,mahdia-traditional-fishing-cove-swim,excursion,1,Sousse,VIP,,105,52.5,PROPOSED
+Mahdia Traditional Sea Fishing & Cove Swim,mahdia-traditional-fishing-cove-swim,excursion,1,Port El Kantaoui,Standard,,65,32.5,PROPOSED
+Mahdia Traditional Sea Fishing & Cove Swim,mahdia-traditional-fishing-cove-swim,excursion,1,Port El Kantaoui,VIP,,99,49.5,PROPOSED
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Monastir,Standard,,29,14.5,PROPOSED
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Monastir,Standard,,,,ON REQUEST
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Port El Kantaoui,Standard,,29,14.5,PROPOSED
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Port El Kantaoui,Standard,,,,ON REQUEST
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Sousse,Standard,,29,14.5,PROPOSED
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Sousse,Standard,,,,ON REQUEST
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Mahdia,Standard,,35,17.5,PROPOSED
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Mahdia,Standard,,,,ON REQUEST
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Hammamet,Standard,,35,17.5,PROPOSED
+Sahel Olive Groves & Chott Mariem Quad Bike Safari,sahel-olive-groves-quad-safari,excursion,1,Hammamet,Standard,,,,ON REQUEST
+Camel Caravan Sunset Experience & Tabouna Bread Tasting,camel-caravan-sunset-experience,excursion,1,Monastir,Standard,,25,12.5,PROPOSED
+Camel Caravan Sunset Experience & Tabouna Bread Tasting,camel-caravan-sunset-experience,excursion,1,Sousse,Standard,,25,12.5,PROPOSED
+Camel Caravan Sunset Experience & Tabouna Bread Tasting,camel-caravan-sunset-experience,excursion,1,Port El Kantaoui,Standard,,29,14.5,PROPOSED
+Camel Caravan Sunset Experience & Tabouna Bread Tasting,camel-caravan-sunset-experience,excursion,1,Mahdia,Standard,,29,14.5,PROPOSED
+Camel Caravan Sunset Experience & Tabouna Bread Tasting,camel-caravan-sunset-experience,excursion,1,Hammamet,Standard,,29,14.5,PROPOSED
+Coastal Horseback Riding Along Sahel Pines & Shoreline,coastal-horseback-riding,excursion,1,Monastir,Standard,,35,17.5,PROPOSED
+Coastal Horseback Riding Along Sahel Pines & Shoreline,coastal-horseback-riding,excursion,1,Monastir,VIP,,55,27.5,PROPOSED
+Coastal Horseback Riding Along Sahel Pines & Shoreline,coastal-horseback-riding,excursion,1,Sousse,Standard,,39,19.5,PROPOSED
+Coastal Horseback Riding Along Sahel Pines & Shoreline,coastal-horseback-riding,excursion,1,Sousse,VIP,,59,29.5,PROPOSED
+Coastal Horseback Riding Along Sahel Pines & Shoreline,coastal-horseback-riding,excursion,1,Port El Kantaoui,Standard,,39,19.5,PROPOSED
+Coastal Horseback Riding Along Sahel Pines & Shoreline,coastal-horseback-riding,excursion,1,Port El Kantaoui,VIP,,59,29.5,PROPOSED
+Coastal Horseback Riding Along Sahel Pines & Shoreline,coastal-horseback-riding,excursion,1,Hammamet,Standard,,39,19.5,PROPOSED
+Coastal Horseback Riding Along Sahel Pines & Shoreline,coastal-horseback-riding,excursion,1,Hammamet,VIP,,59,29.5,PROPOSED
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Monastir,Standard,,55,27.5,APPROVED (unchanged)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Monastir,VIP,,83,41.5,UNCHANGED (not confirmed)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Sousse,Standard,,54,27,APPROVED (unchanged)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Sousse,VIP,,81,40.5,UNCHANGED (not confirmed)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Port El Kantaoui,Standard,,54,27,APPROVED (unchanged)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Port El Kantaoui,VIP,,81,40.5,UNCHANGED (not confirmed)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Hammamet,Standard,,52,26,APPROVED (unchanged)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Hammamet,VIP,,78,39,UNCHANGED (not confirmed)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Tunis,Standard,,54,27,APPROVED (unchanged)
+"Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",zaghouan-zriba-el-oulia-mountain-hike,excursion,1,Tunis,VIP,,81,40.5,UNCHANGED (not confirmed)
+"Port El Kantaoui, Hergla Cliff, Camel & Quad Coastal Combo",quad-camel-coastal-hergla-combo,excursion,1,Monastir,Standard,,59,29.5,PROPOSED
+"Port El Kantaoui, Hergla Cliff, Camel & Quad Coastal Combo",quad-camel-coastal-hergla-combo,excursion,1,Sousse,Standard,,59,29.5,PROPOSED
+"Port El Kantaoui, Hergla Cliff, Camel & Quad Coastal Combo",quad-camel-coastal-hergla-combo,excursion,1,Port El Kantaoui,Standard,,55,27.5,PROPOSED
+"Port El Kantaoui, Hergla Cliff, Camel & Quad Coastal Combo",quad-camel-coastal-hergla-combo,excursion,1,Hammamet,Standard,,65,32.5,PROPOSED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Monastir,Standard,,40,20,APPROVED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Monastir,VIP,,59,29.5,PROPOSED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Sousse,Standard,,38,19,APPROVED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Sousse,VIP,,55,27.5,PROPOSED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Port El Kantaoui,Standard,,38,19,APPROVED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Port El Kantaoui,VIP,,55,27.5,PROPOSED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Hammamet,Standard,,35,17.5,APPROVED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Hammamet,VIP,,55,27.5,PROPOSED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Mahdia,Standard,,44,22,APPROVED
+Friguia Animal Park Family Safari & Marine Presentations,friguia-animal-park-family-safari,excursion,1,Mahdia,VIP,,65,32.5,PROPOSED
+Family Pirate Ship & Calm-Water Snorkeling Morning,family-pirate-ship-calm-water-snorkeling,excursion,1,Monastir,Standard,,25,12.5,PROPOSED
+Family Pirate Ship & Calm-Water Snorkeling Morning,family-pirate-ship-calm-water-snorkeling,excursion,1,Sousse,Standard,,29,14.5,PROPOSED
+Family Pirate Ship & Calm-Water Snorkeling Morning,family-pirate-ship-calm-water-snorkeling,excursion,1,Port El Kantaoui,Standard,,29,14.5,PROPOSED
+Family Pirate Ship & Calm-Water Snorkeling Morning,family-pirate-ship-calm-water-snorkeling,excursion,1,Mahdia,Standard,,29,14.5,PROPOSED
+"Zaghouan Countryside Eco-Farm, Olive Groves & Culinary Heritage",zaghouan-countryside-farm-culinary-day,excursion,1,Hammamet,VIP,,55,27.5,APPROVED
+"Zaghouan Countryside Eco-Farm, Olive Groves & Culinary Heritage",zaghouan-countryside-farm-culinary-day,excursion,1,Tunis,VIP,,55,27.5,APPROVED
+"Zaghouan Countryside Eco-Farm, Olive Groves & Culinary Heritage",zaghouan-countryside-farm-culinary-day,excursion,1,Sousse,VIP,,55,27.5,APPROVED
+"Zaghouan Countryside Eco-Farm, Olive Groves & Culinary Heritage",zaghouan-countryside-farm-culinary-day,excursion,1,Port El Kantaoui,VIP,,55,27.5,APPROVED
+"Zaghouan Countryside Eco-Farm, Olive Groves & Culinary Heritage",zaghouan-countryside-farm-culinary-day,excursion,1,Monastir,VIP,,55,27.5,APPROVED
+Sahel Family Outdoor Leisure Centre & Tunisian Craft Session,sahel-family-leisure-centre-session,excursion,1,Monastir,VIP,,,,ON REQUEST
+Sahel Family Outdoor Leisure Centre & Tunisian Craft Session,sahel-family-leisure-centre-session,excursion,1,Sousse,VIP,,,,ON REQUEST
+Sahel Family Outdoor Leisure Centre & Tunisian Craft Session,sahel-family-leisure-centre-session,excursion,1,Port El Kantaoui,VIP,,,,ON REQUEST
+Sahel Family Outdoor Leisure Centre & Tunisian Craft Session,sahel-family-leisure-centre-session,excursion,1,Mahdia,VIP,,,,ON REQUEST
+Sahel Family Outdoor Leisure Centre & Tunisian Craft Session,sahel-family-leisure-centre-session,excursion,1,Hammamet,VIP,,,,ON REQUEST
+"Hammamet Kasbah, Nabeul Ceramics & Korba Flamingo Wetlands",hammamet-medina-nabeul-korba-wetlands,excursion,1,Hammamet,VIP,,,,ON REQUEST
+"Hammamet Kasbah, Nabeul Ceramics & Korba Flamingo Wetlands",hammamet-medina-nabeul-korba-wetlands,excursion,1,Tunis,VIP,,,,ON REQUEST
+"Hammamet Kasbah, Nabeul Ceramics & Korba Flamingo Wetlands",hammamet-medina-nabeul-korba-wetlands,excursion,1,Sousse,VIP,,,,ON REQUEST
+"Hammamet Kasbah, Nabeul Ceramics & Korba Flamingo Wetlands",hammamet-medina-nabeul-korba-wetlands,excursion,1,Port El Kantaoui,VIP,,,,ON REQUEST
+"Hammamet Kasbah, Nabeul Ceramics & Korba Flamingo Wetlands",hammamet-medina-nabeul-korba-wetlands,excursion,1,Monastir,VIP,,,,ON REQUEST
+Kairouan Half-Day Discovery,kairouan-half-day-discovery,excursion,1,Monastir,Standard,,35,17.5,PROPOSED
+Kairouan Half-Day Discovery,kairouan-half-day-discovery,excursion,1,Monastir,VIP,,55,27.5,PROPOSED
+Kairouan Half-Day Discovery,kairouan-half-day-discovery,excursion,1,Sousse,Standard,,35,17.5,PROPOSED
+Kairouan Half-Day Discovery,kairouan-half-day-discovery,excursion,1,Sousse,VIP,,55,27.5,PROPOSED
+Kairouan Half-Day Discovery,kairouan-half-day-discovery,excursion,1,Port El Kantaoui,Standard,,35,17.5,PROPOSED
+Kairouan Half-Day Discovery,kairouan-half-day-discovery,excursion,1,Port El Kantaoui,VIP,,55,27.5,PROPOSED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Monastir,Standard,,45,22.5,APPROVED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Monastir,VIP,,69,34.5,PROPOSED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Sousse,Standard,,45,22.5,APPROVED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Sousse,VIP,,69,34.5,PROPOSED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Port El Kantaoui,Standard,,46,23,APPROVED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Port El Kantaoui,VIP,,69,34.5,PROPOSED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Mahdia,Standard,,49,24.5,APPROVED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Mahdia,VIP,,75,37.5,PROPOSED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Hammamet,Standard,,53,26.5,APPROVED
+Kairouan & Monastir,kairouan-monastir-day,excursion,1,Hammamet,VIP,,79,39.5,PROPOSED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Monastir,Standard,,40,20,APPROVED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Monastir,VIP,,59,29.5,PROPOSED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Mahdia,Standard,,40,20,APPROVED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Mahdia,VIP,,59,29.5,PROPOSED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Sousse,Standard,,42,21,APPROVED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Sousse,VIP,,65,32.5,PROPOSED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Port El Kantaoui,Standard,,43,21.5,APPROVED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Port El Kantaoui,VIP,,65,32.5,PROPOSED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Hammamet,Standard,,50,25,APPROVED
+El Jem & Monastir,el-jem-monastir-day,excursion,1,Hammamet,VIP,,75,37.5,PROPOSED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Monastir,Standard,,45,22.5,APPROVED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Monastir,VIP,,69,34.5,PROPOSED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Sousse,Standard,,45,22.5,APPROVED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Sousse,VIP,,69,34.5,PROPOSED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Port El Kantaoui,Standard,,46,23,APPROVED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Port El Kantaoui,VIP,,69,34.5,PROPOSED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Mahdia,Standard,,45,22.5,APPROVED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Mahdia,VIP,,69,34.5,PROPOSED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Hammamet,Standard,,52,26,APPROVED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Hammamet,VIP,,79,39.5,PROPOSED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Tunis,Standard,,59,29.5,APPROVED
+El Jem & Kairouan,el-jem-kairouan-day,excursion,1,Tunis,VIP,,89,44.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Monastir,Standard,,45,22.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Monastir,VIP,,69,34.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Sousse,Standard,,39,19.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Sousse,VIP,,59,29.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Port El Kantaoui,Standard,,39,19.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Port El Kantaoui,VIP,,59,29.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Hammamet,Standard,,39,19.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Hammamet,VIP,,59,29.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Tunis,Standard,,45,22.5,PROPOSED
+Hergla & Zriba El Oulia,hergla-zriba-el-oulia,excursion,1,Tunis,VIP,,69,34.5,PROPOSED
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Monastir,Standard,,54,27,APPROVED (unchanged)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Monastir,VIP,,81,40.5,UNCHANGED (not confirmed)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Sousse,Standard,,52,26,APPROVED (unchanged)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Sousse,VIP,,78,39,UNCHANGED (not confirmed)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Port El Kantaoui,Standard,,51,25.5,APPROVED (unchanged)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Port El Kantaoui,VIP,,77,38.5,UNCHANGED (not confirmed)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Hammamet,Standard,,48,24,APPROVED (unchanged)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Hammamet,VIP,,72,36,UNCHANGED (not confirmed)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Tunis,Standard,,49,24.5,APPROVED (unchanged)
+Zriba El Oulia & Zaghouan,zriba-el-oulia-zaghouan,excursion,1,Tunis,VIP,,74,37,UNCHANGED (not confirmed)
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Hammamet,Standard,,29,14.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Hammamet,VIP,,45,22.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Tunis,Standard,,35,17.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Tunis,VIP,,55,27.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Sousse,Standard,,35,17.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Sousse,VIP,,55,27.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Port El Kantaoui,Standard,,35,17.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Port El Kantaoui,VIP,,55,27.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Monastir,Standard,,39,19.5,PROPOSED
+Hammamet & Nabeul,hammamet-nabeul-cap-bon,excursion,1,Monastir,VIP,,59,29.5,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Monastir,Standard,,229,114.5,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Monastir,VIP,,410,205,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Sousse,Standard,,229,114.5,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Sousse,VIP,,410,205,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Port El Kantaoui,Standard,,229,114.5,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Port El Kantaoui,VIP,,410,205,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Mahdia,Standard,,229,114.5,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Mahdia,VIP,,410,205,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Hammamet,Standard,,245,122.5,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Hammamet,VIP,,430,215,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Tunis,Standard,,255,127.5,PROPOSED
+"3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",three-day-grand-sahara-tozeur-oases-circuit,circuit,3,Tunis,VIP,,440,220,PROPOSED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Monastir,Standard,,350,175,APPROVED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Monastir,VIP,,600,300,PROPOSED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Sousse,Standard,,350,175,APPROVED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Sousse,VIP,,600,300,PROPOSED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Port El Kantaoui,Standard,,350,175,APPROVED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Port El Kantaoui,VIP,,600,300,PROPOSED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Mahdia,Standard,,350,175,APPROVED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Mahdia,VIP,,600,300,PROPOSED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Hammamet,Standard,,370,185,APPROVED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Hammamet,VIP,,630,315,PROPOSED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Tunis,Standard,,380,190,APPROVED
+"4-Day Berber Villages, Tataouine & Ksar Ghilane",four-day-berber-ksour-tataouine-ghilane-circuit,circuit,4,Tunis,VIP,,640,320,PROPOSED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Monastir,Standard,,370,185,APPROVED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Monastir,VIP,,650,325,PROPOSED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Sousse,Standard,,370,185,APPROVED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Sousse,VIP,,650,325,PROPOSED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Port El Kantaoui,Standard,,370,185,APPROVED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Port El Kantaoui,VIP,,650,325,PROPOSED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Hammamet,Standard,,370,185,APPROVED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Hammamet,VIP,,650,325,PROPOSED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Tunis,Standard,,360,180,APPROVED
+"4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",four-day-northern-roman-coral-coast-unesco-circuit,circuit,4,Tunis,VIP,,630,315,PROPOSED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Monastir,Standard,,440,220,APPROVED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Monastir,VIP,,710,355,PROPOSED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Sousse,Standard,,440,220,APPROVED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Sousse,VIP,,710,355,PROPOSED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Port El Kantaoui,Standard,,440,220,APPROVED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Port El Kantaoui,VIP,,710,355,PROPOSED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Mahdia,Standard,,440,220,APPROVED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Mahdia,VIP,,710,355,PROPOSED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Hammamet,Standard,,460,230,APPROVED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Hammamet,VIP,,740,370,PROPOSED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Tunis,Standard,,470,235,APPROVED
+"5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",five-day-star-wars-unesco-grand-tunisia-circuit,circuit,5,Tunis,VIP,,750,375,PROPOSED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Monastir,Standard,,900,450,APPROVED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Monastir,VIP,,1230,615,PROPOSED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Sousse,Standard,,900,450,APPROVED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Sousse,VIP,,1230,615,PROPOSED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Port El Kantaoui,Standard,,900,450,APPROVED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Port El Kantaoui,VIP,,1230,615,PROPOSED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Mahdia,Standard,,900,450,APPROVED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Mahdia,VIP,,1230,615,PROPOSED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Hammamet,Standard,,900,450,APPROVED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Hammamet,VIP,,1230,615,PROPOSED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Tunis,Standard,,900,450,APPROVED
+7-Day Tunisia from North to South,seven-day-north-to-south-grand-circuit,circuit,7,Tunis,VIP,,1230,615,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Monastir,Standard,,340,170,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Monastir,VIP,,490,245,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Sousse,Standard,,340,170,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Sousse,VIP,,490,245,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Port El Kantaoui,Standard,,340,170,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Port El Kantaoui,VIP,,490,245,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Mahdia,Standard,,340,170,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Mahdia,VIP,,490,245,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Hammamet,Standard,,370,185,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Hammamet,VIP,,520,260,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Tunis,Standard,,370,185,PROPOSED
+3-Day Sahara Walk with Camels & Dune Camps,three-day-sahara-camel-bivouac-trek,circuit,3,Tunis,VIP,,520,260,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Monastir,Standard,Without lunch,42,21,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Monastir,Standard,With lunch,55,27.5,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Monastir,VIP,Without lunch,65,32.5,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Monastir,VIP,With lunch,78,39,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Sousse,Standard,Without lunch,40,20,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Sousse,Standard,With lunch,53,26.5,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Sousse,VIP,Without lunch,59,29.5,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Sousse,VIP,With lunch,72,36,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Port El Kantaoui,Standard,Without lunch,40,20,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Port El Kantaoui,Standard,With lunch,53,26.5,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Port El Kantaoui,VIP,Without lunch,59,29.5,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Port El Kantaoui,VIP,With lunch,72,36,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Hammamet,Standard,Without lunch,37,18.5,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Hammamet,Standard,With lunch,50,25,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Hammamet,VIP,Without lunch,55,27.5,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Hammamet,VIP,With lunch,68,34,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Tunis,Standard,Without lunch,32,16,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Tunis,Standard,With lunch,45,22.5,APPROVED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Tunis,VIP,Without lunch,49,24.5,PROPOSED
+Carthage & Sidi Bou Saïd,carthage-sidi-bou-said-half-day,excursion,1,Tunis,VIP,With lunch,62,31,PROPOSED
+"Dougga, Bulla Regia & Testour",dougga-bulla-regia-testour-roman-day,excursion,1,Tunis,Standard,,85,42.5,PROPOSED
+"Dougga, Bulla Regia & Testour",dougga-bulla-regia-testour-roman-day,excursion,1,Tunis,VIP,,119,59.5,PROPOSED
+"Dougga, Bulla Regia & Testour",dougga-bulla-regia-testour-roman-day,excursion,1,Hammamet,Standard,,85,42.5,PROPOSED
+"Dougga, Bulla Regia & Testour",dougga-bulla-regia-testour-roman-day,excursion,1,Hammamet,VIP,,119,59.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Monastir,Standard,,39,19.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Monastir,VIP,,59,29.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Sousse,Standard,,39,19.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Sousse,VIP,,59,29.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Port El Kantaoui,Standard,,39,19.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Port El Kantaoui,VIP,,59,29.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Mahdia,Standard,,45,22.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Mahdia,VIP,,69,34.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Hammamet,Standard,,49,24.5,PROPOSED
+Market & Home Cooking in Sousse,market-to-table-tunisian-home-cooking-class,excursion,1,Hammamet,VIP,,75,37.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Monastir,Standard,,79,39.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Monastir,VIP,,115,57.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Sousse,Standard,,79,39.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Sousse,VIP,,115,57.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Port El Kantaoui,Standard,,79,39.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Port El Kantaoui,VIP,,115,57.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Hammamet,Standard,,69,34.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Hammamet,VIP,,99,49.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Tunis,Standard,,69,34.5,PROPOSED
+Cap Bon Vineyards & Barbecue Lunch,bou-argoub-cap-bon-wine-barbecue-day,excursion,1,Tunis,VIP,,99,49.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Port El Kantaoui,Standard,,59,29.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Port El Kantaoui,VIP,,85,42.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Sousse,Standard,,59,29.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Sousse,VIP,,85,42.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Monastir,Standard,,65,32.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Monastir,VIP,,95,47.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Mahdia,Standard,,69,34.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Mahdia,VIP,,99,49.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Hammamet,Standard,,69,34.5,PROPOSED
+Buggy Ride through the Olive Groves,sahel-buggy-offroad-olive-safari,excursion,1,Hammamet,VIP,,99,49.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Port El Kantaoui,Standard,,49,24.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Port El Kantaoui,VIP,,85,42.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Sousse,Standard,,49,24.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Sousse,VIP,,85,42.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Monastir,Standard,,49,24.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Monastir,VIP,,85,42.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Mahdia,Standard,,59,29.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Mahdia,VIP,,95,47.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Hammamet,Standard,,59,29.5,PROPOSED
+Parasailing & Jet Ski at Port El Kantaoui,mediterranean-watersports-jetski-parasail-bay,excursion,1,Hammamet,VIP,,95,47.5,PROPOSED
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Monastir,Standard,,950,475,PROPOSED
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Monastir,VIP,,,,ON REQUEST
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Sousse,Standard,,950,475,PROPOSED
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Sousse,VIP,,,,ON REQUEST
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Port El Kantaoui,Standard,,950,475,PROPOSED
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Port El Kantaoui,VIP,,,,ON REQUEST
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Mahdia,Standard,,950,475,PROPOSED
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Mahdia,VIP,,,,ON REQUEST
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Hammamet,Standard,,950,475,PROPOSED
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Hammamet,VIP,,,,ON REQUEST
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Tunis,Standard,,950,475,PROPOSED
+"8-Day Deep South: Ksour, Dunes & Mountain Oases",eight-day-deep-south-ksour-and-oases,circuit,8,Tunis,VIP,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Monastir,Standard,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Monastir,VIP,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Sousse,Standard,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Sousse,VIP,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Port El Kantaoui,Standard,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Port El Kantaoui,VIP,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Mahdia,Standard,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Mahdia,VIP,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Hammamet,Standard,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Hammamet,VIP,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Tunis,Standard,,,,ON REQUEST
+9-Day UNESCO Heritage Journey,nine-day-unesco-heritage-journey,circuit,9,Tunis,VIP,,,,ON REQUEST
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Monastir,Standard,,1150,575,APPROVED
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Monastir,VIP,,,,ON REQUEST
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Sousse,Standard,,1150,575,APPROVED
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Sousse,VIP,,,,ON REQUEST
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Port El Kantaoui,Standard,,1150,575,APPROVED
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Port El Kantaoui,VIP,,,,ON REQUEST
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Mahdia,Standard,,1150,575,APPROVED
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Mahdia,VIP,,,,ON REQUEST
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Hammamet,Standard,,1150,575,APPROVED
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Hammamet,VIP,,,,ON REQUEST
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Tunis,Standard,,1150,575,APPROVED
+10-Day Grand Tour with a Desert Camp,ten-day-grand-tour-of-tunisia,circuit,10,Tunis,VIP,,,,ON REQUEST
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Monastir,Standard,,1250,625,APPROVED
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Monastir,VIP,,,,ON REQUEST
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Sousse,Standard,,1250,625,APPROVED
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Sousse,VIP,,,,ON REQUEST
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Port El Kantaoui,Standard,,1250,625,APPROVED
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Port El Kantaoui,VIP,,,,ON REQUEST
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Mahdia,Standard,,1250,625,APPROVED
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Mahdia,VIP,,,,ON REQUEST
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Hammamet,Standard,,1250,625,APPROVED
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Hammamet,VIP,,,,ON REQUEST
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Tunis,Standard,,1250,625,APPROVED
+11-Day Coast-to-Coast Road Trip,eleven-day-coast-to-coast-road-trip,circuit,11,Tunis,VIP,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Monastir,Standard,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Monastir,VIP,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Sousse,Standard,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Sousse,VIP,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Port El Kantaoui,Standard,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Port El Kantaoui,VIP,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Mahdia,Standard,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Mahdia,VIP,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Hammamet,Standard,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Hammamet,VIP,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Tunis,Standard,,,,ON REQUEST
+"5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",five-day-authentic-tunisia-zaghouan-carthage-cap-bon,circuit,5,Tunis,VIP,,,,ON REQUEST
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Monastir,Standard,,950,475,APPROVED
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Monastir,VIP,,,,ON REQUEST
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Sousse,Standard,,950,475,APPROVED
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Sousse,VIP,,,,ON REQUEST
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Port El Kantaoui,Standard,,950,475,APPROVED
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Port El Kantaoui,VIP,,,,ON REQUEST
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Mahdia,Standard,,950,475,APPROVED
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Mahdia,VIP,,,,ON REQUEST
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Hammamet,Standard,,950,475,APPROVED
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Hammamet,VIP,,,,ON REQUEST
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Tunis,Standard,,950,475,APPROVED
+8-Day Coast & Oasis from Your Hotel,eight-day-coast-and-oasis-from-your-hotel,circuit,8,Tunis,VIP,,,,ON REQUEST
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Monastir,Standard,,1250,625,APPROVED
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Monastir,VIP,,,,ON REQUEST
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Sousse,Standard,,1250,625,APPROVED
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Sousse,VIP,,,,ON REQUEST
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Port El Kantaoui,Standard,,1250,625,APPROVED
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Port El Kantaoui,VIP,,,,ON REQUEST
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Mahdia,Standard,,1250,625,APPROVED
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Mahdia,VIP,,,,ON REQUEST
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Hammamet,Standard,,1250,625,APPROVED
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Hammamet,VIP,,,,ON REQUEST
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Tunis,Standard,,1250,625,APPROVED
+"11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",eleven-day-classic-grand-tour-cap-bon-zaghouan,circuit,11,Tunis,VIP,,,,ON REQUEST
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Monastir,Standard,,950,475,PROPOSED
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Monastir,VIP,,,,ON REQUEST
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Sousse,Standard,,950,475,PROPOSED
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Sousse,VIP,,,,ON REQUEST
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Port El Kantaoui,Standard,,950,475,PROPOSED
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Port El Kantaoui,VIP,,,,ON REQUEST
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Mahdia,Standard,,950,475,PROPOSED
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Mahdia,VIP,,,,ON REQUEST
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Hammamet,Standard,,950,475,PROPOSED
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Hammamet,VIP,,,,ON REQUEST
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Tunis,Standard,,950,475,PROPOSED
+"8-Day Roman North-West: Bizerte, Dougga & Sbeitla",eight-day-roman-north-west-bizerte-dougga-sbeitla,circuit,8,Tunis,VIP,,,,ON REQUEST

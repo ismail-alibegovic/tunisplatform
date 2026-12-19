@@ -166,6 +166,8 @@ No package mixes an excursion with itself or with an unchanged client price, and
 
 ## Operator confirmation table
 
+The master list of these questions is kept in [RELEASE-COMMERCIAL-DEMO.md](RELEASE-COMMERCIAL-DEMO.md#operator-confirmation-questions). The approval status of every price is in [OPERATOR-PRICING-INVENTORY.md](OPERATOR-PRICING-INVENTORY.md).
+
 | # | Topic | What the site shows now | Decision needed |
 |---|---|---|---|
 | 1 | Tunis, Carthage & Sidi Bou Saïd | €50 Standard from Tunis (client-confirmed) | The PDF says "50 eur grupno" (p.1) and "55 eura grupna putovanja" (p.3) for the same product. Which is it: €50 or €55? |
