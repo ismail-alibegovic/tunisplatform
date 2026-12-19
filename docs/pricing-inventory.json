@@ -1,0 +1,8837 @@
+[
+  {
+    "slug": "el-jem-kairouan-monastir-heritage",
+    "title": "El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "monastir-group",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "monastir-private",
+          "tier": "vip",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mahdia-group",
+          "tier": "standard",
+          "option": null,
+          "price": 62,
+          "child": 31
+        },
+        {
+          "id": "mahdia-private",
+          "tier": "vip",
+          "option": null,
+          "price": 93,
+          "child": 46.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sousse-group",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "sousse-private",
+          "tier": "vip",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-group",
+          "tier": "standard",
+          "option": null,
+          "price": 61,
+          "child": 30.5
+        },
+        {
+          "id": "pek-private",
+          "tier": "vip",
+          "option": null,
+          "price": 92,
+          "child": 46
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "hammamet-group",
+          "tier": "standard",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        },
+        {
+          "id": "hammamet-private",
+          "tier": "vip",
+          "option": null,
+          "price": 98,
+          "child": 49
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "monastir-group",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "monastir-private",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mahdia-group",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "mahdia-private",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sousse-group",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "sousse-private",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-group",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "pek-private",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "hammamet-group",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "hammamet-private",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "monastir-ribat-medina-half-day",
+    "title": "Monastir Ribat, Bourguiba Mausoleum & Old Medina Walk",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-vip",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point. VIP: PDF p.3 \"Excursion privée d'une demi-journée à l'authentique Monastir, 49 nova\" (private excursion read as VIP).",
+    "before": {
+      "monastir": [
+        {
+          "id": "monastir-ribat-group",
+          "tier": "standard",
+          "option": null,
+          "price": 26,
+          "child": 13
+        },
+        {
+          "id": "monastir-ribat-private",
+          "tier": "vip",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sousse-ribat-group",
+          "tier": "standard",
+          "option": null,
+          "price": 32,
+          "child": 16
+        },
+        {
+          "id": "sousse-ribat-private",
+          "tier": "vip",
+          "option": null,
+          "price": 48,
+          "child": 24
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-ribat-group",
+          "tier": "standard",
+          "option": null,
+          "price": 34,
+          "child": 17
+        },
+        {
+          "id": "pek-ribat-private",
+          "tier": "vip",
+          "option": null,
+          "price": 51,
+          "child": 25.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mahdia-ribat-group",
+          "tier": "standard",
+          "option": null,
+          "price": 36,
+          "child": 18
+        },
+        {
+          "id": "mahdia-ribat-private",
+          "tier": "vip",
+          "option": null,
+          "price": 54,
+          "child": 27
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "monastir-ribat-group",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        },
+        {
+          "id": "monastir-ribat-private",
+          "tier": "vip",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sousse-ribat-group",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "sousse-ribat-private",
+          "tier": "vip",
+          "option": null,
+          "price": 58,
+          "child": 27
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-ribat-group",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "pek-ribat-private",
+          "tier": "vip",
+          "option": null,
+          "price": 61,
+          "child": 27
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mahdia-ribat-group",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "mahdia-ribat-private",
+          "tier": "vip",
+          "option": null,
+          "price": 64,
+          "child": 26.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sahel-tricity-monastir-sousse-kantaoui",
+    "title": "Sahel Tri-City Heritage: Monastir, Sousse Medina & Port El Kantaoui",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-vip",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point. VIP: PDF p.3 \"Excursion Privé Demi Journée Sousse Médina, Kantaoui et Hergla, 39\" (private excursion read as VIP; the route has no Hergla stop).",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "mon-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 44,
+          "child": 22
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "sou-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 44,
+          "child": 22
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "pek-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 44,
+          "child": 22
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 34,
+          "child": 17
+        },
+        {
+          "id": "mah-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 51,
+          "child": 25.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 36,
+          "child": 18
+        },
+        {
+          "id": "ham-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 54,
+          "child": 27
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        },
+        {
+          "id": "mon-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 39,
+          "child": 17.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        },
+        {
+          "id": "sou-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 39,
+          "child": 17.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        },
+        {
+          "id": "pek-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 39,
+          "child": 17.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "mah-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 46,
+          "child": 20.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-tri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "ham-tri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 49,
+          "child": 20.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tunis-medina-carthage-sidi-bou-said",
+    "title": "Tunis, Carthage & Sidi Bou Saïd",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.1 \"Tunis, Carthage & Sidi Bou Saïd, 50 eur grupno\". PDF p.2 also gives 55 for the same route under a French title: flagged.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        },
+        {
+          "id": "mon-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 98,
+          "child": 49
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "tun-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 83,
+          "child": 41.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 60,
+          "child": 30
+        },
+        {
+          "id": "hammamet-private-vehicle",
+          "tier": "vip",
+          "option": null,
+          "price": 90,
+          "child": 45
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 63,
+          "child": 31.5
+        },
+        {
+          "id": "sou-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 63,
+          "child": 31.5
+        },
+        {
+          "id": "pek-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "mah-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 104,
+          "child": 52
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 60,
+          "child": 30
+        },
+        {
+          "id": "mon-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 50,
+          "child": 25
+        },
+        {
+          "id": "tun-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "hammamet-private-vehicle",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 58,
+          "child": 29
+        },
+        {
+          "id": "sou-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 58,
+          "child": 29
+        },
+        {
+          "id": "pek-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-tun-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 64,
+          "child": 32
+        },
+        {
+          "id": "mah-tun-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "el-jem-roman-amphitheatre-half-day",
+    "title": "El Jem Roman Amphitheatre & Mosaic Museum Half-Day",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 36,
+          "child": 18
+        },
+        {
+          "id": "mon-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 54,
+          "child": 27
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "mah-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 44,
+          "child": 22
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 36,
+          "child": 18
+        },
+        {
+          "id": "sou-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 54,
+          "child": 27
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "pek-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 57,
+          "child": 28.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "ham-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 68,
+          "child": 34
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "mon-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        },
+        {
+          "id": "mah-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "sou-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "pek-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-ej-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "ham-ej-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dougga-testour-heritage-day",
+    "title": "Testour & Dougga",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.1 \"Testour & Dougga €89, 79\", \"samo iz Hammamet departure\"",
+    "before": {
+      "tunis": [
+        {
+          "id": "tun-dou-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        },
+        {
+          "id": "tun-dou-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 134,
+          "child": 67
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-dou-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        },
+        {
+          "id": "ham-dou-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 143,
+          "child": 71.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-dou-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 102,
+          "child": 51
+        },
+        {
+          "id": "sou-dou-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 153,
+          "child": 76.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-dou-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 106,
+          "child": 53
+        },
+        {
+          "id": "mon-dou-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 159,
+          "child": 79.5
+        }
+      ]
+    },
+    "after": {
+      "hammamet": [
+        {
+          "id": "ham-dou-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        },
+        {
+          "id": "ham-dou-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 119,
+          "child": 59.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "mahdia-fatimid-medina-cape-africa",
+    "title": "Mahdia Fatimid Medina, Skifa El Kahla & Cape Africa Lighthouse",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "mahdia": [
+        {
+          "id": "mah-med-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 28,
+          "child": 14
+        },
+        {
+          "id": "mah-med-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 42,
+          "child": 21
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-med-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "mon-med-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 53,
+          "child": 26.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-med-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "sou-med-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 57,
+          "child": 28.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-med-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "pek-med-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ]
+    },
+    "after": {
+      "mahdia": [
+        {
+          "id": "mah-med-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        },
+        {
+          "id": "mah-med-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-med-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "mon-med-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-med-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "sou-med-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-med-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "pek-med-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cap-bon-punic-coast-nabeul-kelibia",
+    "title": "Cap Bon Peninsula: Nabeul Pottery, Kerkouane & Kelibia Fort",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "hammamet": [
+        {
+          "id": "ham-cb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "ham-cb-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 68,
+          "child": 34
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-cb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 52,
+          "child": 26
+        },
+        {
+          "id": "tun-cb-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 78,
+          "child": 39
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 56,
+          "child": 28
+        },
+        {
+          "id": "sou-cb-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 84,
+          "child": 42
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 58,
+          "child": 29
+        },
+        {
+          "id": "pek-cb-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 87,
+          "child": 43.5
+        }
+      ]
+    },
+    "after": {
+      "hammamet": [
+        {
+          "id": "ham-cb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "ham-cb-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-cb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "tun-cb-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "sou-cb-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "pek-cb-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "two-day-sahara-express",
+    "title": "2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",
+    "days": 2,
+    "category": "sahara-desert",
+    "status": "client-confirmed",
+    "reason": "Client rule for two-day Sahara trips: hotel night €120, desert camp night €140 (PDF p.2). Offered here: hotel and camp. VIP keeps this product's existing ratio, indicative.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-sah-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 155,
+          "child": 77.5
+        },
+        {
+          "id": "mon-sah-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 233,
+          "child": 116.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-sah-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 159,
+          "child": 79.5
+        },
+        {
+          "id": "mah-sah-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 239,
+          "child": 119.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-sah-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 155,
+          "child": 77.5
+        },
+        {
+          "id": "sou-sah-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 233,
+          "child": 116.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-sah-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 159,
+          "child": 79.5
+        },
+        {
+          "id": "pek-sah-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 239,
+          "child": 119.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-sah-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 168,
+          "child": 84
+        },
+        {
+          "id": "ham-sah-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 252,
+          "child": 126
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-sah-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 178,
+          "child": 89
+        },
+        {
+          "id": "tun-sah-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 267,
+          "child": 133.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-sah-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "mon-sah-grp-camp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "mon-sah-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        },
+        {
+          "id": "mon-sah-pvt-camp",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-sah-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "mah-sah-grp-camp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "mah-sah-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        },
+        {
+          "id": "mah-sah-pvt-camp",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-sah-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "sou-sah-grp-camp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "sou-sah-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        },
+        {
+          "id": "sou-sah-pvt-camp",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-sah-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "pek-sah-grp-camp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "pek-sah-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        },
+        {
+          "id": "pek-sah-pvt-camp",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-sah-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "ham-sah-grp-camp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "ham-sah-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        },
+        {
+          "id": "ham-sah-pvt-camp",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-sah-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "tun-sah-grp-camp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "tun-sah-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        },
+        {
+          "id": "tun-sah-pvt-camp",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "two-day-ksar-ghilane-matmata",
+    "title": "2-Day Ksar Ghilane Oasis, Matmata & Berber Ksour",
+    "days": 2,
+    "category": "sahara-desert",
+    "status": "client-confirmed",
+    "reason": "Client rule for two-day Sahara trips: hotel night €120, desert camp night €140 (PDF p.2). Offered here: camp. VIP keeps this product's existing ratio, indicative.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-kgm-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 175,
+          "child": 87.5
+        },
+        {
+          "id": "mon-kgm-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 263,
+          "child": 131.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-kgm-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 175,
+          "child": 87.5
+        },
+        {
+          "id": "mah-kgm-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 263,
+          "child": 131.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-kgm-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 179,
+          "child": 89.5
+        },
+        {
+          "id": "sou-kgm-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 269,
+          "child": 134.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-kgm-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 179,
+          "child": 89.5
+        },
+        {
+          "id": "pek-kgm-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 269,
+          "child": 134.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-kgm-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 189,
+          "child": 94.5
+        },
+        {
+          "id": "ham-kgm-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 284,
+          "child": 142
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-kgm-grp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "mon-kgm-pvt",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-kgm-grp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "mah-kgm-pvt",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-kgm-grp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "sou-kgm-pvt",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-kgm-grp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "pek-kgm-pvt",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-kgm-grp",
+          "tier": "standard",
+          "option": "camp",
+          "price": 140,
+          "child": 70
+        },
+        {
+          "id": "ham-kgm-pvt",
+          "tier": "vip",
+          "option": "camp",
+          "price": 209,
+          "child": 104.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "two-day-star-wars-desert-oases",
+    "title": "2-Day Star Wars Sets & Mountain Oases: Tozeur and Mos Espa",
+    "days": 2,
+    "category": "sahara-desert",
+    "status": "client-confirmed",
+    "reason": "Client rule for two-day Sahara trips: hotel night €120, desert camp night €140 (PDF p.2). Offered here: hotel. VIP keeps this product's existing ratio, indicative.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-sw-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 170,
+          "child": 85
+        },
+        {
+          "id": "mon-sw-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 255,
+          "child": 127.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-sw-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 170,
+          "child": 85
+        },
+        {
+          "id": "sou-sw-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 255,
+          "child": 127.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-sw-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 178,
+          "child": 89
+        },
+        {
+          "id": "ham-sw-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 267,
+          "child": 133.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-sw-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 184,
+          "child": 92
+        },
+        {
+          "id": "tun-sw-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 276,
+          "child": 138
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-sw-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "mon-sw-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-sw-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "sou-sw-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-sw-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "ham-sw-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-sw-grp",
+          "tier": "standard",
+          "option": "hotel",
+          "price": 120,
+          "child": 60
+        },
+        {
+          "id": "tun-sw-pvt",
+          "tier": "vip",
+          "option": "hotel",
+          "price": 179,
+          "child": 89.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "two-day-private-desert-camp-starlight",
+    "title": "2-Day Private Desert Camp under the Stars",
+    "days": 2,
+    "category": "sahara-desert",
+    "status": "on-request",
+    "reason": "No operator price yet; stays on request.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-starlight-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-starlight-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-starlight-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-starlight-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-starlight-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-starlight-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-starlight-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-starlight-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kuriat-islands-sea-escape",
+    "title": "Kuriat Islands Marine Reserve Boat & Snorkeling Day",
+    "days": 1,
+    "category": "mediterranean-coastal",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 58,
+          "child": 29
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 62,
+          "child": 31
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 64,
+          "child": 32
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 66,
+          "child": 33
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 72,
+          "child": 36
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-kur-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sahel-pirate-boat-coastal-cruise",
+    "title": "Sahel Coast Wooden Pirate Boat Cruise & Open-Sea Swim",
+    "days": 1,
+    "category": "mediterranean-coastal",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 28,
+          "child": 14
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 30,
+          "child": 15
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 34,
+          "child": 17
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-pir-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "mediterranean-catamaran-sailing",
+    "title": "Mediterranean Catamaran Sailing & Dolphin Watch",
+    "days": 1,
+    "status": "removed",
+    "reason": "Client: remove the half-day excursion shown on PDF p.1 (Port El Kantaoui, 2h 30m, out 10:00, back 12:30, spring to autumn, Standard & VIP)",
+    "before": {
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cat-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 32,
+          "child": 16
+        },
+        {
+          "id": "pek-cat-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 48,
+          "child": 24
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cat-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 34,
+          "child": 17
+        },
+        {
+          "id": "sou-cat-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 51,
+          "child": 25.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-cat-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 36,
+          "child": 18
+        },
+        {
+          "id": "mon-cat-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 54,
+          "child": 27
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-cat-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 36,
+          "child": 18
+        },
+        {
+          "id": "ham-cat-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 54,
+          "child": 27
+        }
+      ]
+    },
+    "after": null
+  },
+  {
+    "slug": "private-mediterranean-yacht-charter",
+    "title": "VIP Yacht Day to the Kuriat Islands",
+    "days": 1,
+    "status": "removed",
+    "reason": "Client: remove (PDF p.1, \"Izbaciti\")",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-yacht-charter",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-yacht-charter",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-yacht-charter",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-yacht-charter",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-yacht-charter",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": null
+  },
+  {
+    "slug": "mahdia-traditional-fishing-cove-swim",
+    "title": "Mahdia Traditional Sea Fishing & Cove Swim",
+    "days": 1,
+    "category": "mediterranean-coastal",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "mahdia": [
+        {
+          "id": "mah-fsh-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        },
+        {
+          "id": "mah-fsh-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 113,
+          "child": 56.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-fsh-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 78,
+          "child": 39
+        },
+        {
+          "id": "mon-fsh-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 117,
+          "child": 58.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-fsh-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 78,
+          "child": 39
+        },
+        {
+          "id": "sou-fsh-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 117,
+          "child": 58.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-fsh-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 76,
+          "child": 38
+        },
+        {
+          "id": "pek-fsh-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 114,
+          "child": 57
+        }
+      ]
+    },
+    "after": {
+      "mahdia": [
+        {
+          "id": "mah-fsh-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        },
+        {
+          "id": "mah-fsh-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-fsh-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "mon-fsh-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 105,
+          "child": 52.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-fsh-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "sou-fsh-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 105,
+          "child": 52.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-fsh-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        },
+        {
+          "id": "pek-fsh-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sahel-olive-groves-quad-safari",
+    "title": "Sahel Olive Groves & Chott Mariem Quad Bike Safari",
+    "days": 1,
+    "category": "adventure-outdoor",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 34,
+          "child": 17
+        },
+        {
+          "id": "mon-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 32,
+          "child": 16
+        },
+        {
+          "id": "pek-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 34,
+          "child": 17
+        },
+        {
+          "id": "sou-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "mah-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "ham-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "mon-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "pek-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "sou-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "mah-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-quad-single",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "ham-quad-double",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "camel-caravan-sunset-experience",
+    "title": "Camel Caravan Sunset Experience & Tabouna Bread Tasting",
+    "days": 1,
+    "category": "adventure-outdoor",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 31,
+          "child": 15.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 32,
+          "child": 16
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-cam-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "coastal-horseback-riding",
+    "title": "Coastal Horseback Riding Along Sahel Pines & Shoreline",
+    "days": 1,
+    "category": "adventure-outdoor",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-hrs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 42,
+          "child": 21
+        },
+        {
+          "id": "mon-hrs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 63,
+          "child": 31.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-hrs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 44,
+          "child": 22
+        },
+        {
+          "id": "sou-hrs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 66,
+          "child": 33
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-hrs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "pek-hrs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 68,
+          "child": 34
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-hrs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 46,
+          "child": 23
+        },
+        {
+          "id": "ham-hrs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-hrs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "mon-hrs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-hrs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "sou-hrs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-hrs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "pek-hrs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-hrs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "ham-hrs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "zaghouan-zriba-el-oulia-mountain-hike",
+    "title": "Zaghouan Water Temple, Zriba El Oulia Ridge Hike & Takrouna",
+    "days": 1,
+    "category": "adventure-outdoor",
+    "status": "client-unchanged",
+    "reason": "PDF p.2 \"Ostaviti ovo dvoje ovako\" (€52)",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "mon-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 83,
+          "child": 41.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "sou-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "pek-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 52,
+          "child": 26
+        },
+        {
+          "id": "ham-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 78,
+          "child": 39
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "tun-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "mon-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 83,
+          "child": 41.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "sou-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "pek-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 52,
+          "child": 26
+        },
+        {
+          "id": "ham-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 78,
+          "child": 39
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-zag-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "tun-zag-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "quad-camel-coastal-hergla-combo",
+    "title": "Port El Kantaoui, Hergla Cliff, Camel & Quad Coastal Combo",
+    "days": 1,
+    "category": "adventure-outdoor",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-cmb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 68,
+          "child": 34
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cmb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 66,
+          "child": 33
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cmb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 64,
+          "child": 32
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-cmb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 74,
+          "child": 37
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-cmb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cmb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cmb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-cmb-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "friguia-animal-park-family-safari",
+    "title": "Friguia Animal Park Family Safari & Marine Presentations",
+    "days": 1,
+    "category": "family",
+    "status": "client-confirmed",
+    "reason": "PDF p.3 \"35 nova cijena\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 44,
+          "child": 22
+        },
+        {
+          "id": "mon-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 66,
+          "child": 33
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 42,
+          "child": 21
+        },
+        {
+          "id": "sou-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 63,
+          "child": 31.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 42,
+          "child": 21
+        },
+        {
+          "id": "pek-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 63,
+          "child": 31.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "ham-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 48,
+          "child": 24
+        },
+        {
+          "id": "mah-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 72,
+          "child": 36
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 40,
+          "child": 20
+        },
+        {
+          "id": "mon-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "sou-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "pek-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "ham-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-fri-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 44,
+          "child": 22
+        },
+        {
+          "id": "mah-fri-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "family-pirate-ship-calm-water-snorkeling",
+    "title": "Family Pirate Ship & Calm-Water Snorkeling Morning",
+    "days": 1,
+    "category": "family",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-fps-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-fps-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 31,
+          "child": 15.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-fps-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 31,
+          "child": 15.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-fps-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 32,
+          "child": 16
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-fps-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 25,
+          "child": 12.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-fps-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-fps-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-fps-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "zaghouan-countryside-farm-culinary-day",
+    "title": "Zaghouan Countryside Eco-Farm, Olive Groves & Culinary Heritage",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.1 \"55 eur cijena\"",
+    "before": {
+      "hammamet": [
+        {
+          "id": "zagfarm-ham-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "zagfarm-tun-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "zagfarm-sou-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "zagfarm-pek-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "monastir": [
+        {
+          "id": "zagfarm-mon-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "hammamet": [
+        {
+          "id": "zagfarm-ham-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "zagfarm-tun-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "zagfarm-sou-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "zagfarm-pek-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "zagfarm-mon-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sahel-family-leisure-centre-session",
+    "title": "Sahel Family Outdoor Leisure Centre & Tunisian Craft Session",
+    "days": 1,
+    "category": "family",
+    "status": "on-request",
+    "reason": "No operator price yet; stays on request.",
+    "before": {
+      "monastir": [
+        {
+          "id": "sahelfam-mon-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sahelfam-sou-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "sahelfam-pek-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "sahelfam-mah-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "sahelfam-ham-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "sahelfam-mon-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sahelfam-sou-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "sahelfam-pek-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "sahelfam-mah-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "sahelfam-ham-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hammamet-medina-nabeul-korba-wetlands",
+    "title": "Hammamet Kasbah, Nabeul Ceramics & Korba Flamingo Wetlands",
+    "days": 1,
+    "category": "mediterranean-coastal",
+    "status": "on-request",
+    "reason": "No operator price yet; stays on request.",
+    "before": {
+      "hammamet": [
+        {
+          "id": "hamkor-ham-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "hamkor-tun-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "hamkor-sou-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "hamkor-pek-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "monastir": [
+        {
+          "id": "hamkor-mon-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "hammamet": [
+        {
+          "id": "hamkor-ham-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "hamkor-tun-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "hamkor-sou-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "hamkor-pek-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "monastir": [
+        {
+          "id": "hamkor-mon-private-onreq",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kairouan-half-day-discovery",
+    "title": "Kairouan Half-Day Discovery",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "khd-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "khd-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "khd-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "khd-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 57,
+          "child": 28.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "khd-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "khd-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "khd-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "khd-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "khd-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "khd-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "khd-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "khd-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kairouan-monastir-day",
+    "title": "Kairouan & Monastir",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.1 \"Kairouan & Monastir €53, nova cijena 45\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "kmo-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "kmo-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 74,
+          "child": 37
+        }
+      ],
+      "sousse": [
+        {
+          "id": "kmo-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "kmo-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 74,
+          "child": 37
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "kmo-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 50,
+          "child": 25
+        },
+        {
+          "id": "kmo-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "kmo-mahdia-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 53,
+          "child": 26.5
+        },
+        {
+          "id": "kmo-mahdia-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 80,
+          "child": 40
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "kmo-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 57,
+          "child": 28.5
+        },
+        {
+          "id": "kmo-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 86,
+          "child": 43
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "kmo-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "kmo-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "kmo-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "kmo-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "kmo-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 46,
+          "child": 23
+        },
+        {
+          "id": "kmo-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "kmo-mahdia-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "kmo-mahdia-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "kmo-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 53,
+          "child": 26.5
+        },
+        {
+          "id": "kmo-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "el-jem-monastir-day",
+    "title": "El Jem & Monastir",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.1 \"El Jem & Monastir €44, nova 40\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "ejm-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 44,
+          "child": 22
+        },
+        {
+          "id": "ejm-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 66,
+          "child": 33
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "ejm-mahdia-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 44,
+          "child": 22
+        },
+        {
+          "id": "ejm-mahdia-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 66,
+          "child": 33
+        }
+      ],
+      "sousse": [
+        {
+          "id": "ejm-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 46,
+          "child": 23
+        },
+        {
+          "id": "ejm-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "ejm-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 47,
+          "child": 23.5
+        },
+        {
+          "id": "ejm-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 71,
+          "child": 35.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ejm-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "ejm-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "ejm-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 40,
+          "child": 20
+        },
+        {
+          "id": "ejm-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "ejm-mahdia-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 40,
+          "child": 20
+        },
+        {
+          "id": "ejm-mahdia-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "ejm-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 42,
+          "child": 21
+        },
+        {
+          "id": "ejm-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "ejm-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 43,
+          "child": 21.5
+        },
+        {
+          "id": "ejm-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ejm-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 50,
+          "child": 25
+        },
+        {
+          "id": "ejm-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "el-jem-kairouan-day",
+    "title": "El Jem & Kairouan",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.1 \"El Jem & Kairouan €55, neka bude 45\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "ejk-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "ejk-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 83,
+          "child": 41.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "ejk-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "ejk-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 83,
+          "child": 41.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "ejk-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 56,
+          "child": 28
+        },
+        {
+          "id": "ejk-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 84,
+          "child": 42
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "ejk-mahdia-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "ejk-mahdia-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 83,
+          "child": 41.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ejk-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 62,
+          "child": 31
+        },
+        {
+          "id": "ejk-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 93,
+          "child": 46.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "ejk-tunis-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "ejk-tunis-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 104,
+          "child": 52
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "ejk-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "ejk-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "ejk-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "ejk-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "ejk-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 46,
+          "child": 23
+        },
+        {
+          "id": "ejk-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "ejk-mahdia-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "ejk-mahdia-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ejk-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 52,
+          "child": 26
+        },
+        {
+          "id": "ejk-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "ejk-tunis-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "ejk-tunis-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hergla-zriba-el-oulia",
+    "title": "Hergla & Zriba El Oulia",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "hzr-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "hzr-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 74,
+          "child": 37
+        }
+      ],
+      "sousse": [
+        {
+          "id": "hzr-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 46,
+          "child": 23
+        },
+        {
+          "id": "hzr-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "hzr-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "hzr-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 68,
+          "child": 34
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "hzr-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 46,
+          "child": 23
+        },
+        {
+          "id": "hzr-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "hzr-tunis-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 52,
+          "child": 26
+        },
+        {
+          "id": "hzr-tunis-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 78,
+          "child": 39
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "hzr-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "hzr-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "hzr-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "hzr-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "hzr-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "hzr-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "hzr-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "hzr-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "hzr-tunis-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "hzr-tunis-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "zriba-el-oulia-zaghouan",
+    "title": "Zriba El Oulia & Zaghouan",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-unchanged",
+    "reason": "PDF p.2 \"Ostaviti ovo dvoje ovako\" (€48)",
+    "before": {
+      "monastir": [
+        {
+          "id": "zza-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "zza-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "zza-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 52,
+          "child": 26
+        },
+        {
+          "id": "zza-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 78,
+          "child": 39
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "zza-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 51,
+          "child": 25.5
+        },
+        {
+          "id": "zza-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 77,
+          "child": 38.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "zza-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 48,
+          "child": 24
+        },
+        {
+          "id": "zza-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 72,
+          "child": 36
+        }
+      ],
+      "tunis": [
+        {
+          "id": "zza-tunis-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "zza-tunis-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 74,
+          "child": 37
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "zza-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 54,
+          "child": 27
+        },
+        {
+          "id": "zza-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 81,
+          "child": 40.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "zza-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 52,
+          "child": 26
+        },
+        {
+          "id": "zza-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 78,
+          "child": 39
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "zza-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 51,
+          "child": 25.5
+        },
+        {
+          "id": "zza-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 77,
+          "child": 38.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "zza-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 48,
+          "child": 24
+        },
+        {
+          "id": "zza-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 72,
+          "child": 36
+        }
+      ],
+      "tunis": [
+        {
+          "id": "zza-tunis-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "zza-tunis-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 74,
+          "child": 37
+        }
+      ]
+    }
+  },
+  {
+    "slug": "hammamet-nabeul-cap-bon",
+    "title": "Hammamet & Nabeul",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "hammamet": [
+        {
+          "id": "hna-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 32,
+          "child": 16
+        },
+        {
+          "id": "hna-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 48,
+          "child": 24
+        }
+      ],
+      "tunis": [
+        {
+          "id": "hna-tunis-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "hna-tunis-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 57,
+          "child": 28.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "hna-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "hna-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "hna-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "hna-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 57,
+          "child": 28.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "hna-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 43,
+          "child": 21.5
+        },
+        {
+          "id": "hna-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        }
+      ]
+    },
+    "after": {
+      "hammamet": [
+        {
+          "id": "hna-hammamet-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 29,
+          "child": 14.5
+        },
+        {
+          "id": "hna-hammamet-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "hna-tunis-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "hna-tunis-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "hna-sousse-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "hna-sousse-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "hna-port-el-kantaoui-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 35,
+          "child": 17.5
+        },
+        {
+          "id": "hna-port-el-kantaoui-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "hna-monastir-standard",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "hna-monastir-vip",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "three-day-grand-sahara-tozeur-oases-circuit",
+    "title": "3-Day Grand Sahara: Douz, Chott El Jerid & the Tozeur Oases",
+    "days": 3,
+    "category": "sahara-desert",
+    "status": "proposed",
+    "reason": "3 to 6-day circuit: about 12.5% off, rounded to a commercial price.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 260,
+          "child": 130
+        },
+        {
+          "id": "mon-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 460,
+          "child": 230
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 260,
+          "child": 130
+        },
+        {
+          "id": "sou-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 460,
+          "child": 230
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 260,
+          "child": 130
+        },
+        {
+          "id": "pek-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 460,
+          "child": 230
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 260,
+          "child": 130
+        },
+        {
+          "id": "mah-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 460,
+          "child": 230
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 279,
+          "child": 139.5
+        },
+        {
+          "id": "ham-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 485,
+          "child": 242.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 289,
+          "child": 144.5
+        },
+        {
+          "id": "tun-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 499,
+          "child": 249.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 229,
+          "child": 114.5
+        },
+        {
+          "id": "mon-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 410,
+          "child": 205
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 229,
+          "child": 114.5
+        },
+        {
+          "id": "sou-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 410,
+          "child": 205
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 229,
+          "child": 114.5
+        },
+        {
+          "id": "pek-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 410,
+          "child": 205
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 229,
+          "child": 114.5
+        },
+        {
+          "id": "mah-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 410,
+          "child": 205
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 245,
+          "child": 122.5
+        },
+        {
+          "id": "ham-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 430,
+          "child": 215
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-gs3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 255,
+          "child": 127.5
+        },
+        {
+          "id": "tun-gs3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 440,
+          "child": 220
+        }
+      ]
+    }
+  },
+  {
+    "slug": "four-day-berber-ksour-tataouine-ghilane-circuit",
+    "title": "4-Day Berber Villages, Tataouine & Ksar Ghilane",
+    "days": 4,
+    "category": "sahara-desert",
+    "status": "client-confirmed",
+    "reason": "PDF p.2 \"350 nova\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 380,
+          "child": 190
+        },
+        {
+          "id": "mon-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 650,
+          "child": 325
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 380,
+          "child": 190
+        },
+        {
+          "id": "sou-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 650,
+          "child": 325
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 380,
+          "child": 190
+        },
+        {
+          "id": "pek-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 650,
+          "child": 325
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 380,
+          "child": 190
+        },
+        {
+          "id": "mah-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 650,
+          "child": 325
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 399,
+          "child": 199.5
+        },
+        {
+          "id": "ham-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 675,
+          "child": 337.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 409,
+          "child": 204.5
+        },
+        {
+          "id": "tun-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 689,
+          "child": 344.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 350,
+          "child": 175
+        },
+        {
+          "id": "mon-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 600,
+          "child": 300
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 350,
+          "child": 175
+        },
+        {
+          "id": "sou-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 600,
+          "child": 300
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 350,
+          "child": 175
+        },
+        {
+          "id": "pek-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 600,
+          "child": 300
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 350,
+          "child": 175
+        },
+        {
+          "id": "mah-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 600,
+          "child": 300
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 370,
+          "child": 185
+        },
+        {
+          "id": "ham-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 630,
+          "child": 315
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-bk4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 380,
+          "child": 190
+        },
+        {
+          "id": "tun-bk4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 640,
+          "child": 320
+        }
+      ]
+    }
+  },
+  {
+    "slug": "four-day-northern-roman-coral-coast-unesco-circuit",
+    "title": "4-Day Green North: Dougga, Bulla Regia & the Tabarka Coast",
+    "days": 4,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.2 \"4 day green north 360\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 390,
+          "child": 195
+        },
+        {
+          "id": "mon-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 680,
+          "child": 340
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 390,
+          "child": 195
+        },
+        {
+          "id": "sou-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 680,
+          "child": 340
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 390,
+          "child": 195
+        },
+        {
+          "id": "pek-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 680,
+          "child": 340
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 390,
+          "child": 195
+        },
+        {
+          "id": "ham-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 680,
+          "child": 340
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 379,
+          "child": 189.5
+        },
+        {
+          "id": "tun-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 665,
+          "child": 332.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 370,
+          "child": 185
+        },
+        {
+          "id": "mon-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 650,
+          "child": 325
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 370,
+          "child": 185
+        },
+        {
+          "id": "sou-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 650,
+          "child": 325
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 370,
+          "child": 185
+        },
+        {
+          "id": "pek-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 650,
+          "child": 325
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 370,
+          "child": 185
+        },
+        {
+          "id": "ham-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 650,
+          "child": 325
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-nr4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 360,
+          "child": 180
+        },
+        {
+          "id": "tun-nr4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 630,
+          "child": 315
+        }
+      ]
+    }
+  },
+  {
+    "slug": "five-day-star-wars-unesco-grand-tunisia-circuit",
+    "title": "5-Day Desert, Ksour & Carthage: Star Wars Sites and UNESCO Cities",
+    "days": 5,
+    "category": "sahara-desert",
+    "status": "client-confirmed",
+    "reason": "PDF p.2 \"5 day desert south i Carthage 440\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 490,
+          "child": 245
+        },
+        {
+          "id": "mon-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 790,
+          "child": 395
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 490,
+          "child": 245
+        },
+        {
+          "id": "sou-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 790,
+          "child": 395
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 490,
+          "child": 245
+        },
+        {
+          "id": "pek-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 790,
+          "child": 395
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 490,
+          "child": 245
+        },
+        {
+          "id": "mah-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 790,
+          "child": 395
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 509,
+          "child": 254.5
+        },
+        {
+          "id": "ham-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 815,
+          "child": 407.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 519,
+          "child": 259.5
+        },
+        {
+          "id": "tun-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 829,
+          "child": 414.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 440,
+          "child": 220
+        },
+        {
+          "id": "mon-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 710,
+          "child": 355
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 440,
+          "child": 220
+        },
+        {
+          "id": "sou-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 710,
+          "child": 355
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 440,
+          "child": 220
+        },
+        {
+          "id": "pek-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 710,
+          "child": 355
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 440,
+          "child": 220
+        },
+        {
+          "id": "mah-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 710,
+          "child": 355
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 460,
+          "child": 230
+        },
+        {
+          "id": "ham-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 740,
+          "child": 370
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-gt5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 470,
+          "child": 235
+        },
+        {
+          "id": "tun-gt5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 750,
+          "child": 375
+        }
+      ]
+    }
+  },
+  {
+    "slug": "seven-day-north-to-south-grand-circuit",
+    "title": "7-Day Tunisia from North to South",
+    "days": 7,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.2 \"7 day north south 900\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1090,
+          "child": 545
+        },
+        {
+          "id": "mon-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1490,
+          "child": 745
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1090,
+          "child": 545
+        },
+        {
+          "id": "sou-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1490,
+          "child": 745
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1090,
+          "child": 545
+        },
+        {
+          "id": "pek-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1490,
+          "child": 745
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1090,
+          "child": 545
+        },
+        {
+          "id": "mah-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1490,
+          "child": 745
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1090,
+          "child": 545
+        },
+        {
+          "id": "ham-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1490,
+          "child": 745
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1090,
+          "child": 545
+        },
+        {
+          "id": "tun-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1490,
+          "child": 745
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 900,
+          "child": 450
+        },
+        {
+          "id": "mon-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1230,
+          "child": 615
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 900,
+          "child": 450
+        },
+        {
+          "id": "sou-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1230,
+          "child": 615
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 900,
+          "child": 450
+        },
+        {
+          "id": "pek-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1230,
+          "child": 615
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 900,
+          "child": 450
+        },
+        {
+          "id": "mah-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1230,
+          "child": 615
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 900,
+          "child": 450
+        },
+        {
+          "id": "ham-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1230,
+          "child": 615
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-ns7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 900,
+          "child": 450
+        },
+        {
+          "id": "tun-ns7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 1230,
+          "child": 615
+        }
+      ]
+    }
+  },
+  {
+    "slug": "three-day-sahara-camel-bivouac-trek",
+    "title": "3-Day Sahara Walk with Camels & Dune Camps",
+    "days": 3,
+    "category": "adventure-outdoor",
+    "status": "proposed",
+    "reason": "3 to 6-day circuit: about 12.5% off, rounded to a commercial price.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 390,
+          "child": 195
+        },
+        {
+          "id": "mon-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 560,
+          "child": 280
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 390,
+          "child": 195
+        },
+        {
+          "id": "sou-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 560,
+          "child": 280
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 390,
+          "child": 195
+        },
+        {
+          "id": "pek-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 560,
+          "child": 280
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 390,
+          "child": 195
+        },
+        {
+          "id": "mah-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 560,
+          "child": 280
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 420,
+          "child": 210
+        },
+        {
+          "id": "ham-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 595,
+          "child": 297.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 420,
+          "child": 210
+        },
+        {
+          "id": "tun-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 595,
+          "child": 297.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 340,
+          "child": 170
+        },
+        {
+          "id": "mon-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 490,
+          "child": 245
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 340,
+          "child": 170
+        },
+        {
+          "id": "sou-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 490,
+          "child": 245
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 340,
+          "child": 170
+        },
+        {
+          "id": "pek-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 490,
+          "child": 245
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 340,
+          "child": 170
+        },
+        {
+          "id": "mah-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 490,
+          "child": 245
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 370,
+          "child": 185
+        },
+        {
+          "id": "ham-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 520,
+          "child": 260
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-cb3-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 370,
+          "child": 185
+        },
+        {
+          "id": "tun-cb3-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 520,
+          "child": 260
+        }
+      ]
+    }
+  },
+  {
+    "slug": "carthage-sidi-bou-said-half-day",
+    "title": "Carthage & Sidi Bou Saïd",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.1 \"bez hrane 32, a 45 sa hranom\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-chs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 58,
+          "child": 29
+        },
+        {
+          "id": "mon-chs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 98,
+          "child": 49
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-chs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 58,
+          "child": 29
+        },
+        {
+          "id": "sou-chs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 98,
+          "child": 49
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-chs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 58,
+          "child": 29
+        },
+        {
+          "id": "pek-chs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 98,
+          "child": 49
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-chs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 38,
+          "child": 19
+        },
+        {
+          "id": "ham-chs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-chs-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 32,
+          "child": 16
+        },
+        {
+          "id": "tun-chs-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 68,
+          "child": 34
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-chs-grp",
+          "tier": "standard",
+          "option": "without-meal",
+          "price": 42,
+          "child": 21
+        },
+        {
+          "id": "mon-chs-grp-with-meal",
+          "tier": "standard",
+          "option": "with-meal",
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "mon-chs-pvt",
+          "tier": "vip",
+          "option": "without-meal",
+          "price": 65,
+          "child": 32.5
+        },
+        {
+          "id": "mon-chs-pvt-with-meal",
+          "tier": "vip",
+          "option": "with-meal",
+          "price": 78,
+          "child": 39
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-chs-grp",
+          "tier": "standard",
+          "option": "without-meal",
+          "price": 40,
+          "child": 20
+        },
+        {
+          "id": "sou-chs-grp-with-meal",
+          "tier": "standard",
+          "option": "with-meal",
+          "price": 53,
+          "child": 26.5
+        },
+        {
+          "id": "sou-chs-pvt",
+          "tier": "vip",
+          "option": "without-meal",
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "sou-chs-pvt-with-meal",
+          "tier": "vip",
+          "option": "with-meal",
+          "price": 72,
+          "child": 36
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-chs-grp",
+          "tier": "standard",
+          "option": "without-meal",
+          "price": 40,
+          "child": 20
+        },
+        {
+          "id": "pek-chs-grp-with-meal",
+          "tier": "standard",
+          "option": "with-meal",
+          "price": 53,
+          "child": 26.5
+        },
+        {
+          "id": "pek-chs-pvt",
+          "tier": "vip",
+          "option": "without-meal",
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "pek-chs-pvt-with-meal",
+          "tier": "vip",
+          "option": "with-meal",
+          "price": 72,
+          "child": 36
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-chs-grp",
+          "tier": "standard",
+          "option": "without-meal",
+          "price": 37,
+          "child": 18.5
+        },
+        {
+          "id": "ham-chs-grp-with-meal",
+          "tier": "standard",
+          "option": "with-meal",
+          "price": 50,
+          "child": 25
+        },
+        {
+          "id": "ham-chs-pvt",
+          "tier": "vip",
+          "option": "without-meal",
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "ham-chs-pvt-with-meal",
+          "tier": "vip",
+          "option": "with-meal",
+          "price": 68,
+          "child": 34
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-chs-grp",
+          "tier": "standard",
+          "option": "without-meal",
+          "price": 32,
+          "child": 16
+        },
+        {
+          "id": "tun-chs-grp-with-meal",
+          "tier": "standard",
+          "option": "with-meal",
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "tun-chs-pvt",
+          "tier": "vip",
+          "option": "without-meal",
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "tun-chs-pvt-with-meal",
+          "tier": "vip",
+          "option": "with-meal",
+          "price": 62,
+          "child": 31
+        }
+      ]
+    }
+  },
+  {
+    "slug": "dougga-bulla-regia-testour-roman-day",
+    "title": "Dougga, Bulla Regia & Testour",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "tunis": [
+        {
+          "id": "tun-dbr-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        },
+        {
+          "id": "tun-dbr-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 135,
+          "child": 67.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-dbr-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        },
+        {
+          "id": "ham-dbr-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 139,
+          "child": 69.5
+        }
+      ]
+    },
+    "after": {
+      "tunis": [
+        {
+          "id": "tun-dbr-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        },
+        {
+          "id": "tun-dbr-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 119,
+          "child": 59.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-dbr-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        },
+        {
+          "id": "ham-dbr-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 119,
+          "child": 59.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "market-to-table-tunisian-home-cooking-class",
+    "title": "Market & Home Cooking in Sousse",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 48,
+          "child": 24
+        },
+        {
+          "id": "mon-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 48,
+          "child": 24
+        },
+        {
+          "id": "sou-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 48,
+          "child": 24
+        },
+        {
+          "id": "pek-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 52,
+          "child": 26
+        },
+        {
+          "id": "mah-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 56,
+          "child": 28
+        },
+        {
+          "id": "ham-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "mon-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "sou-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 39,
+          "child": 19.5
+        },
+        {
+          "id": "pek-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 45,
+          "child": 22.5
+        },
+        {
+          "id": "mah-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-mtc-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "ham-mtc-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 75,
+          "child": 37.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bou-argoub-cap-bon-wine-barbecue-day",
+    "title": "Cap Bon Vineyards & Barbecue Lunch",
+    "days": 1,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        },
+        {
+          "id": "mon-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 129,
+          "child": 64.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        },
+        {
+          "id": "sou-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 129,
+          "child": 64.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 89,
+          "child": 44.5
+        },
+        {
+          "id": "pek-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 129,
+          "child": 64.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        },
+        {
+          "id": "ham-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 115,
+          "child": 57.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        },
+        {
+          "id": "tun-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 115,
+          "child": 57.5
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        },
+        {
+          "id": "mon-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 115,
+          "child": 57.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        },
+        {
+          "id": "sou-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 115,
+          "child": 57.5
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "pek-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        },
+        {
+          "id": "pek-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 115,
+          "child": 57.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "ham-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-wbq-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "tun-wbq-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sahel-buggy-offroad-olive-safari",
+    "title": "Buggy Ride through the Olive Groves",
+    "days": 1,
+    "category": "adventure-outdoor",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "port-el-kantaoui": [
+        {
+          "id": "pek-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "pek-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "sou-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 72,
+          "child": 36
+        },
+        {
+          "id": "mon-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 105,
+          "child": 52.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        },
+        {
+          "id": "mah-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 115,
+          "child": 57.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 79,
+          "child": 39.5
+        },
+        {
+          "id": "ham-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 115,
+          "child": 57.5
+        }
+      ]
+    },
+    "after": {
+      "port-el-kantaoui": [
+        {
+          "id": "pek-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "pek-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "sou-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 65,
+          "child": 32.5
+        },
+        {
+          "id": "mon-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "mah-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-bug-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "ham-bug-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "mediterranean-watersports-jetski-parasail-bay",
+    "title": "Parasailing & Jet Ski at Port El Kantaoui",
+    "days": 1,
+    "category": "mediterranean-coastal",
+    "status": "proposed",
+    "reason": "Day excursion: about 12.5% off, rounded to a commercial price point.",
+    "before": {
+      "port-el-kantaoui": [
+        {
+          "id": "pek-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "pek-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 55,
+          "child": 27.5
+        },
+        {
+          "id": "sou-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "mon-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 99,
+          "child": 49.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "mah-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 109,
+          "child": 54.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 69,
+          "child": 34.5
+        },
+        {
+          "id": "ham-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 109,
+          "child": 54.5
+        }
+      ]
+    },
+    "after": {
+      "port-el-kantaoui": [
+        {
+          "id": "pek-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "pek-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "sou-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ],
+      "monastir": [
+        {
+          "id": "mon-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 49,
+          "child": 24.5
+        },
+        {
+          "id": "mon-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 85,
+          "child": 42.5
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "mah-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-wsp-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 59,
+          "child": 29.5
+        },
+        {
+          "id": "ham-wsp-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": 95,
+          "child": 47.5
+        }
+      ]
+    }
+  },
+  {
+    "slug": "seven-day-sahara-camel-expedition",
+    "title": "7-Day Sahara Camel Expedition",
+    "days": 7,
+    "status": "removed",
+    "reason": "Client: remove (PDF p.2, \"ovo nista, izbaciti\")",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-cx7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-cx7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-cx7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-cx7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-cx7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-cx7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-cx7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-cx7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-cx7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-cx7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-cx7-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-cx7-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": null
+  },
+  {
+    "slug": "eight-day-deep-south-ksour-and-oases",
+    "title": "8-Day Deep South: Ksour, Dunes & Mountain Oases",
+    "days": 8,
+    "category": "sahara-desert",
+    "status": "proposed",
+    "reason": "PDF p.2 \"Od 7 do 8: 900 do 950\" (8-day circuits at 950)",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "mon-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "sou-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "por-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "mah-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "ham-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-so8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "tun-so8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "nine-day-unesco-heritage-journey",
+    "title": "9-Day UNESCO Heritage Journey",
+    "days": 9,
+    "category": "cultural-historical",
+    "status": "on-request",
+    "reason": "No operator price yet; stays on request.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-un9-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-un9-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ten-day-grand-tour-of-tunisia",
+    "title": "10-Day Grand Tour with a Desert Camp",
+    "days": 10,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.2 \"1150 eur\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1150,
+          "child": 575
+        },
+        {
+          "id": "mon-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1150,
+          "child": 575
+        },
+        {
+          "id": "sou-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1150,
+          "child": 575
+        },
+        {
+          "id": "por-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1150,
+          "child": 575
+        },
+        {
+          "id": "mah-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1150,
+          "child": 575
+        },
+        {
+          "id": "ham-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-gt10-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1150,
+          "child": 575
+        },
+        {
+          "id": "tun-gt10-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "eleven-day-coast-to-coast-road-trip",
+    "title": "11-Day Coast-to-Coast Road Trip",
+    "days": 11,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.2 \"1250 eur\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "mon-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "sou-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "por-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "mah-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "ham-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-rt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "tun-rt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "five-day-authentic-tunisia-zaghouan-carthage-cap-bon",
+    "title": "5-Day Authentic Tunisia: Zaghouan, Carthage & Cap Bon",
+    "days": 5,
+    "category": "cultural-historical",
+    "status": "on-request",
+    "reason": "No operator price yet; stays on request.",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-au5-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-au5-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "eight-day-coast-and-oasis-from-your-hotel",
+    "title": "8-Day Coast & Oasis from Your Hotel",
+    "days": 8,
+    "category": "sahara-desert",
+    "status": "client-confirmed",
+    "reason": "PDF p.2 \"po 950\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "mon-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "sou-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "por-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "mah-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "ham-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-co8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "tun-co8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "eleven-day-classic-grand-tour-cap-bon-zaghouan",
+    "title": "11-Day Classic Grand Tour: Cap Bon, Zaghouan & the Oases",
+    "days": 11,
+    "category": "cultural-historical",
+    "status": "client-confirmed",
+    "reason": "PDF p.2 \"1250 eur\"",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "mon-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "sou-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "por-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "mah-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "ham-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-gt11-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 1250,
+          "child": 625
+        },
+        {
+          "id": "tun-gt11-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  },
+  {
+    "slug": "four-day-new-year-in-the-sahara",
+    "title": "4-Day New Year in the Sahara",
+    "days": 4,
+    "status": "removed",
+    "reason": "Client: remove (PDF p.2, \"4 day new year izbaciti\")",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-ny4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-ny4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-ny4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-ny4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-ny4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-ny4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-ny4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-ny4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-ny4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-ny4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-ny4-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-ny4-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": null
+  },
+  {
+    "slug": "eight-day-roman-north-west-bizerte-dougga-sbeitla",
+    "title": "8-Day Roman North-West: Bizerte, Dougga & Sbeitla",
+    "days": 8,
+    "category": "cultural-historical",
+    "status": "proposed",
+    "reason": "PDF p.2 \"Od 7 do 8: 900 do 950\" (8-day circuits at 950)",
+    "before": {
+      "monastir": [
+        {
+          "id": "mon-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mon-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "sou-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "por-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "mah-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "ham-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": null,
+          "child": null
+        },
+        {
+          "id": "tun-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    },
+    "after": {
+      "monastir": [
+        {
+          "id": "mon-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "mon-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "sousse": [
+        {
+          "id": "sou-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "sou-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "port-el-kantaoui": [
+        {
+          "id": "por-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "por-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "mahdia": [
+        {
+          "id": "mah-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "mah-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "hammamet": [
+        {
+          "id": "ham-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "ham-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ],
+      "tunis": [
+        {
+          "id": "tun-nw8-grp",
+          "tier": "standard",
+          "option": null,
+          "price": 950,
+          "child": 475
+        },
+        {
+          "id": "tun-nw8-pvt",
+          "tier": "vip",
+          "option": null,
+          "price": null,
+          "child": null
+        }
+      ]
+    }
+  }
+]

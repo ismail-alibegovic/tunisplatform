@@ -10,8 +10,6 @@ const MAX_SNAP_METRES = 2500;
 const SEA = new Set([
   "kuriat-islands-sea-escape",
   "sahel-pirate-boat-coastal-cruise",
-  "mediterranean-catamaran-sailing",
-  "private-mediterranean-yacht-charter",
   "mahdia-traditional-fishing-cove-swim",
   "family-pirate-ship-calm-water-snorkeling",
 ]);

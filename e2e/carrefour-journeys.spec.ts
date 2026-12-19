@@ -6,7 +6,6 @@ import excursions from "../data/excursions.json";
 const NEW = excursions.filter((tour) => "circuit" in tour && tour.circuit);
 const AUTHENTIC = "five-day-authentic-tunisia-zaghouan-carthage-cap-bon";
 const COAST = "eight-day-coast-and-oasis-from-your-hotel";
-const NEW_YEAR = "four-day-new-year-in-the-sahara";
 const SEVEN = "seven-day-north-to-south-grand-circuit";
 
 const fillContact = async (page: Page, prefix: string) => {
@@ -27,12 +26,11 @@ const noOverflow = async (page: Page, label: string) => {
 };
 
 test.describe("Journeys from the catalogue review", () => {
-  test("there are five, all proposed and priced on request", () => {
+  test("there are four, all proposed", () => {
     expect(NEW.map((tour) => tour.slug).sort()).toEqual(
       [
         AUTHENTIC,
         COAST,
-        NEW_YEAR,
         "eleven-day-classic-grand-tour-cap-bon-zaghouan",
         // Added after the full Carrefour and FRAM re-review.
         "eight-day-roman-north-west-bizerte-dougga-sbeitla",
@@ -171,13 +169,6 @@ test.describe("Finding a journey", () => {
     await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(2);
     await page.getByTestId("circuit-budget").selectOption("to-500");
     await expect(page.getByTestId("circuits-none")).toBeVisible();
-  });
-
-  test("winter shows the New Year departure, summer does not", async ({ page }) => {
-    await page.goto("/en/circuits?season=winter");
-    await expect(page.getByTestId(`circuit-card-${NEW_YEAR}`)).toBeVisible();
-    await page.goto("/en/circuits?season=summer");
-    await expect(page.getByTestId(`circuit-card-${NEW_YEAR}`)).toHaveCount(0);
   });
 
   test("a new journey can be compared with an older one", async ({ page }) => {

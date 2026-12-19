@@ -53,7 +53,6 @@ const COVERS: Record<string, string> = {
   "five-day-authentic-tunisia-zaghouan-carthage-cap-bon": "zriba-village-above",
   "eight-day-coast-and-oasis-from-your-hotel": "chebika-mountain-oasis",
   "eleven-day-classic-grand-tour-cap-bon-zaghouan": "zaghouan-temple-nymphaeum",
-  "four-day-new-year-in-the-sahara": "douz-desert-dunes",
   "five-day-star-wars-unesco-grand-tunisia-circuit": "tataouine-ksar-ouled-soltane",
   "seven-day-north-to-south-grand-circuit": "sidi-bou-said-rooftops",
   "three-day-grand-sahara-tozeur-oases-circuit": "chott-el-jerid-salt-lake",

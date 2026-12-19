@@ -16,6 +16,7 @@ import {
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { cn } from "@/lib/utils";
@@ -61,6 +62,7 @@ export function Footer() {
         { label: journeys.nav.tailorMade, href: "/tailor-made" },
         { label: nav.plan, href: "/build-your-trip" },
         { label: nav.collections, href: "/collections" },
+        { label: getPackagesCopy(locale).eyebrow, href: "/packages" },
         { label: getDiscoverCopy(locale).mapPage.metaTitle, href: "/map" },
         { label: getDiscoverCopy(locale).guide.nav, href: "/guide" },
         {

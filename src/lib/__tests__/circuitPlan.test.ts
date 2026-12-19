@@ -23,9 +23,14 @@ const NEW = [
   "five-day-authentic-tunisia-zaghouan-carthage-cap-bon",
   "eight-day-coast-and-oasis-from-your-hotel",
   "eleven-day-classic-grand-tour-cap-bon-zaghouan",
-  "four-day-new-year-in-the-sahara",
   "eight-day-roman-north-west-bizerte-dougga-sbeitla",
 ];
+
+const PRICED_NEW: Record<string, number> = {
+  "eight-day-coast-and-oasis-from-your-hotel": 950,
+  "eleven-day-classic-grand-tour-cap-bon-zaghouan": 1250,
+  "eight-day-roman-north-west-bizerte-dougga-sbeitla": 950,
+};
 
 const raw = JSON.parse(
   readFileSync(path.join(process.cwd(), "data/excursions.json"), "utf8"),
@@ -77,9 +82,15 @@ describe("circuit plans", () => {
       }
       for (const x of tour.circuit!.optionalExperiences) expect(x.price).toBeNull();
       expect(tour.circuit!.pricing.singleSupplement).toBeNull();
+      // Standard is priced only where the client set a price (or an 8-day rule);
+      // VIP stays on request on every new journey.
       for (const variant of tour.departureOptions.flatMap((o) => o.variants)) {
-        expect(variant.priceRule.basis).toBe("on-request");
-        expect(variant.priceRule.adultPrice).toBeNull();
+        if (variant.tourType === "private" || !PRICED_NEW[slug]) {
+          expect(variant.priceRule.basis).toBe("on-request");
+          expect(variant.priceRule.adultPrice).toBeNull();
+        } else {
+          expect(variant.priceRule.adultPrice).toBe(PRICED_NEW[slug]);
+        }
       }
       const text = JSON.stringify({ en: tour, pl: overlays[slug] });
       // A disclaimer such as "not a guaranteed departure" is fine; a promise is not.
@@ -154,7 +165,6 @@ describe("circuit discovery", () => {
   it("finds journeys by start point, kind of night and budget", () => {
     const fromAirport = filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, start: "enfidha-airport" });
     expect(fromAirport.map((c) => c.slug)).toContain(NEW[0]);
-    expect(fromAirport.map((c) => c.slug)).not.toContain(NEW[3]);
     const guesthouses = filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, stay: "guesthouse" });
     expect(guesthouses.map((c) => c.slug).sort()).toEqual([NEW[0], NEW[2]].sort());
     expect(filterCircuits(summaries, { ...NO_CIRCUIT_FILTERS, stay: "camp" }).length).toBeGreaterThan(0);

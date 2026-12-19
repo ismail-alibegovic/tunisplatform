@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import excursions from "../data/excursions.json";
 
 const circuits = excursions.filter((tour) => tour.durationDays >= 3);
-const publicTour = "mediterranean-catamaran-sailing";
+const publicTour = "monastir-ribat-medina-half-day";
 const hubs = ["monastir", "tunis", "hammamet", "mahdia", "sousse", "port-el-kantaoui"];
 
 /** The requests behind this page: book at once, by season, with the map. */
@@ -124,7 +124,7 @@ test.describe("Homepage booking card, season planner and map", () => {
       .getByTestId("season-pick")
       .getByRole("link")
       .evaluateAll((links) => links.map((a) => a.getAttribute("href")).join());
-    expect(winter).toMatch(/sahara|desert/);
+    expect(winter).toMatch(/sahara|desert|star-wars|berber/);
   });
 
   test("the map draws a two-day Sahara trip with its stops and opens the trip", async ({

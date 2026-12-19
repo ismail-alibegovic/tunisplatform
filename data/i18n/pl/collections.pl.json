@@ -6,9 +6,6 @@
     "idealFor": "Dla par, rodzin i małych grup",
     "durationBadge": "Opcje VIP",
     "items": {
-      "private-mediterranean-yacht-charter": {
-        "editorialNote": "Dzień VIP na łodzi dla Twojej grupy, wycena na zapytanie."
-      },
       "tunis-medina-carthage-sidi-bou-said": {
         "editorialNote": "Suki, ruiny nad morzem i biało-niebieska wioska."
       },
@@ -29,9 +26,6 @@
     "items": {
       "monastir-ribat-medina-half-day": {
         "editorialNote": "Twierdza, mauzoleum i stare miasto pieszo."
-      },
-      "mediterranean-catamaran-sailing": {
-        "editorialNote": "Kilka godzin pod żaglami z przerwą na kąpiel."
       },
       "sahel-olive-groves-quad-safari": {
         "editorialNote": "Piaszczyste drogi między drzewami oliwnymi."
@@ -165,14 +159,14 @@
       "kuriat-islands-sea-escape": {
         "editorialNote": "Cały dzień na łodzi i dwie płaskie, piaszczyste wyspy."
       },
-      "private-mediterranean-yacht-charter": {
-        "editorialNote": "Dzień VIP na łodzi dla Twojej grupy, wycena na zapytanie."
-      },
-      "mediterranean-catamaran-sailing": {
-        "editorialNote": "Kilka godzin pod żaglami z przerwą na kąpiel."
-      },
       "mahdia-traditional-fishing-cove-swim": {
         "editorialNote": "Poranek z miejscowymi rybakami, potem kąpiel."
+      },
+      "sahel-pirate-boat-coastal-cruise": {
+        "editorialNote": "Drewniana łódź wzdłuż wybrzeża, z kąpielą na otwartym morzu."
+      },
+      "mediterranean-watersports-jetski-parasail-bay": {
+        "editorialNote": "Skuter wodny i parasailing w zatoce Port El Kantaoui."
       }
     }
   },
@@ -329,9 +323,6 @@
       },
       "camel-caravan-sunset-experience": {
         "editorialNote": "Spokojna przejażdżka przed kolacją, z ciepłym chlebem."
-      },
-      "mediterranean-catamaran-sailing": {
-        "editorialNote": "Kilka godzin pod żaglami z przerwą na kąpiel."
       },
       "coastal-horseback-riding": {
         "editorialNote": "Przez sosny i wzdłuż plaży."

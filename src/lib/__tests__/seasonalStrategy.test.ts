@@ -23,7 +23,6 @@ const twoDay = excursions.filter((t) => t.durationDays === 2);
 const routes = [...twoDay, ...circuits].map(toCircuitSummary);
 
 const PROPOSED = [
-  "seven-day-sahara-camel-expedition",
   "eight-day-deep-south-ksour-and-oases",
   "nine-day-unesco-heritage-journey",
   "ten-day-grand-tour-of-tunisia",
@@ -39,7 +38,15 @@ describe("multi-day catalogue", () => {
     }
   });
 
-  it("marks the new routes as proposals, priced on request, from the six towns only", () => {
+  // After the 2026 commercial revision: 10 and 11 days carry the client's price,
+  // 8 days an indicative proposal; the 9-day route stays on request.
+  const PRICED: Record<string, number> = {
+    "eight-day-deep-south-ksour-and-oases": 950,
+    "ten-day-grand-tour-of-tunisia": 1150,
+    "eleven-day-coast-to-coast-road-trip": 1250,
+  };
+
+  it("marks the new routes as proposals from the six towns only, VIP on request", () => {
     for (const slug of PROPOSED) {
       const tour = circuits.find((c) => c.slug === slug)!;
       expect(tour, slug).toBeDefined();
@@ -48,11 +55,15 @@ describe("multi-day catalogue", () => {
       expect(tour.departureCitySlugs.sort()).toEqual(
         ["hammamet", "mahdia", "monastir", "port-el-kantaoui", "sousse", "tunis"],
       );
-      expect(getStartingPriceForTour(tour, "monastir", "en").isOnRequest).toBe(true);
+      expect(getStartingPriceForTour(tour, "monastir", "en").isOnRequest).toBe(!PRICED[slug]);
       for (const option of tour.departureOptions) {
         expect(option.availability.instantConfirmation).toBe(false);
         for (const variant of option.variants) {
-          expect(variant.priceRule.basis).toBe("on-request");
+          if (variant.tourType === "private" || !PRICED[slug]) {
+            expect(variant.priceRule.basis).toBe("on-request");
+          } else {
+            expect(variant.priceRule.adultPrice).toBe(PRICED[slug]);
+          }
         }
       }
     }
@@ -123,18 +134,18 @@ describe("seasonal strategy", () => {
 describe("circuit discovery", () => {
   it("narrows by recommended season without closing routes that still run", () => {
     const winter = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, season: "winter" });
-    expect(winter.map((c) => c.slug)).toContain("seven-day-sahara-camel-expedition");
+    expect(winter.map((c) => c.slug)).toContain("three-day-sahara-camel-bivouac-trek");
     expect(winter.map((c) => c.slug)).not.toContain("eleven-day-coast-to-coast-road-trip");
 
-    const camel = routes.find((c) => c.slug === "seven-day-sahara-camel-expedition")!;
-    // The camel expedition is proposed for October to April only.
+    const camel = routes.find((c) => c.slug === "three-day-sahara-camel-bivouac-trek")!;
+    // The camel trek runs from October to April only.
     expect(getCircuitDateFit(camel, "2027-07-15")).toBe("closed");
     expect(getCircuitDateFit(camel, "2027-01-15")).toBe("best");
     const grand = routes.find((c) => c.slug === "ten-day-grand-tour-of-tunisia")!;
     expect(getCircuitDateFit(grand, "2027-07-15")).toBe("runs");
     expect(
       filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, date: "2027-07-15" }).map((c) => c.slug),
-    ).not.toContain("seven-day-sahara-camel-expedition");
+    ).not.toContain("three-day-sahara-camel-bivouac-trek");
   });
 
   it("finds routes by interest, tier and price", () => {
@@ -145,9 +156,10 @@ describe("circuit discovery", () => {
     const trek = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, theme: "trek" });
     expect(trek.every((c) => /camel|trek/.test(c.slug))).toBe(true);
     const onRequest = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, price: "on-request" });
-    expect(onRequest.map((c) => c.slug)).toEqual(expect.arrayContaining(PROPOSED));
+    expect(onRequest.map((c) => c.slug)).toContain("nine-day-unesco-heritage-journey");
+    expect(onRequest.every((c) => c.standard === null && c.vip === null)).toBe(true);
     const priced = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, price: "priced" });
-    expect(priced.some((c) => c.proposed)).toBe(false);
+    expect(priced.map((c) => c.slug)).toContain("ten-day-grand-tour-of-tunisia");
     expect(filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, format: "vip" }).length).toBeGreaterThan(0);
   });
 

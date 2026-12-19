@@ -1,0 +1,236 @@
+import { z } from "zod";
+import rawPackages from "../../data/packages.json";
+import {
+  DEPARTURE_HUB_SLUGS,
+  type DepartureHubSlug,
+  type Tour,
+  type TourVariant,
+  type VariantOption,
+} from "@/types/domain";
+
+/**
+ * Excursion packages: several excursions booked together for less. Prices are
+ * never stored here; they are summed from the current catalogue, so a price
+ * change reaches every package. The discount is a proposal until the operator
+ * approves it.
+ */
+const Localized = z.object({ en: z.string().min(1), pl: z.string().min(1) });
+export const PackageDiscountSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("percent"), value: z.number().positive().max(30) }),
+  /** Euros off per person. */
+  z.object({ type: z.literal("fixed"), amount: z.number().positive() }),
+]);
+export type PackageDiscount = z.infer<typeof PackageDiscountSchema>;
+
+export const ExcursionPackageSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  image: z.string().min(1),
+  tours: z.array(z.string().min(1)).min(2),
+  discount: PackageDiscountSchema,
+  status: z.enum(["proposed", "operator-confirmed"]),
+  title: Localized,
+  summary: Localized,
+});
+export type ExcursionPackage = z.infer<typeof ExcursionPackageSchema>;
+
+export const PACKAGES: ExcursionPackage[] = z
+  .array(ExcursionPackageSchema)
+  .parse(rawPackages);
+
+export const getPackage = (slug: string) => PACKAGES.find((p) => p.slug === slug);
+
+export type Tier = "standard" | "vip";
+const tourType = (tier: Tier) => (tier === "vip" ? "private" : "group");
+
+const cents = (euros: number) => Math.round(euros * 100);
+const euros = (value: number) => value / 100;
+
+const pricedVariants = (tour: Tour, city: DepartureHubSlug, tier: Tier): TourVariant[] => {
+  const option = tour.departureOptions.find((o) => o.citySlug === city && o.isAvailable);
+  if (!option) return [];
+  return option.variants.filter(
+    (v) =>
+      v.tourType === tourType(tier) &&
+      v.priceRule.basis === "per-person" &&
+      (v.priceRule.adultPrice ?? 0) > 0,
+  );
+};
+
+/** The options (night or meal) a tour offers in this tier and town, cheapest first. */
+export function variantChoices(tour: Tour, city: DepartureHubSlug, tier: Tier) {
+  return pricedVariants(tour, city, tier)
+    .filter((v) => v.option)
+    .sort((a, b) => a.priceRule.adultPrice! - b.priceRule.adultPrice!);
+}
+
+/**
+ * Adult price per person: the base is the cheapest option, the supplement is
+ * what the chosen option adds. Null when the tour is on request here.
+ */
+export function unitPrice(
+  tour: Tour,
+  city: DepartureHubSlug,
+  tier: Tier,
+  option?: VariantOption | null,
+): { base: number; supplement: number } | null {
+  const variants = pricedVariants(tour, city, tier);
+  if (variants.length === 0) return null;
+  const base = Math.min(...variants.map((v) => v.priceRule.adultPrice!));
+  const chosen = option ? variants.find((v) => v.option === option) : undefined;
+  return { base, supplement: chosen ? chosen.priceRule.adultPrice! - base : 0 };
+}
+
+/** Euros off one person's combined price; whole euros, never more than the price. */
+export function discountFor(discount: PackageDiscount, combined: number): number {
+  if (combined <= 0) return 0;
+  const off =
+    discount.type === "percent"
+      ? Math.round((cents(combined) * discount.value) / 100 / 100) * 100
+      : cents(discount.amount);
+  return euros(Math.min(off, cents(combined)));
+}
+
+export interface PackageQuote {
+  city: DepartureHubSlug;
+  tier: Tier;
+  items: { slug: string; price: number }[];
+  combined: number;
+  saving: number;
+  price: number;
+  savingPercent: number;
+}
+
+/** The package from one town, or null if any excursion is not priced there. */
+export function quotePackage(
+  pkg: ExcursionPackage,
+  tours: Map<string, Tour>,
+  city: DepartureHubSlug,
+  tier: Tier = "standard",
+): PackageQuote | null {
+  const items: PackageQuote["items"] = [];
+  for (const slug of pkg.tours) {
+    const tour = tours.get(slug);
+    const unit = tour && unitPrice(tour, city, tier);
+    if (!unit) return null;
+    items.push({ slug, price: unit.base });
+  }
+  const combined = euros(items.reduce((sum, item) => sum + cents(item.price), 0));
+  const saving = discountFor(pkg.discount, combined);
+  return {
+    city,
+    tier,
+    items,
+    combined,
+    saving,
+    price: euros(cents(combined) - cents(saving)),
+    savingPercent: Math.round((saving / combined) * 100),
+  };
+}
+
+/** Towns every excursion of the package leaves from, with a price. */
+export function packageCities(pkg: ExcursionPackage, tours: Map<string, Tour>): DepartureHubSlug[] {
+  return DEPARTURE_HUB_SLUGS.filter((city) => quotePackage(pkg, tours, city) !== null);
+}
+
+/** Days of the holiday the package fills: one per excursion day. */
+export function packageDays(pkg: ExcursionPackage, tours: Map<string, Tour>): number {
+  return pkg.tours.reduce((sum, slug) => sum + (tours.get(slug)?.durationDays ?? 1), 0);
+}
+
+// ───────────── the planner ─────────────
+
+export interface PlanTrip {
+  id: string;
+  slug: string;
+  city: DepartureHubSlug;
+  option?: VariantOption | null;
+}
+
+export type PackageIssue = "missing" | "city" | "on-request" | "clash";
+
+export interface PlanPricing {
+  /** Per adult. */
+  subtotal: number;
+  supplements: number;
+  discount: number;
+  perPerson: number;
+  party: number;
+  onRequest: number;
+  pricedCount: number;
+  package: null | {
+    slug: string;
+    eligible: boolean;
+    issues: { issue: PackageIssue; slug?: string }[];
+    tripIds: string[];
+  };
+}
+
+/**
+ * Prices a plan per adult and for the party. The package discount applies
+ * once, to the base price of the package's own excursions: never to
+ * supplements, never to a second copy of an excursion, never with a second package.
+ */
+export function pricePlan(input: {
+  trips: PlanTrip[];
+  tours: Map<string, Tour>;
+  tier: Tier;
+  adults: number;
+  packageSlug?: string | null;
+  /** Trip ids caught in a date clash. */
+  clashing?: Set<string>;
+}): PlanPricing {
+  let subtotal = 0;
+  let supplements = 0;
+  let onRequest = 0;
+  const units = new Map<string, { base: number; supplement: number } | null>();
+  for (const trip of input.trips) {
+    const tour = input.tours.get(trip.slug);
+    const unit = tour ? unitPrice(tour, trip.city, input.tier, trip.option) : null;
+    units.set(trip.id, unit);
+    if (!unit) {
+      onRequest += 1;
+      continue;
+    }
+    subtotal += cents(unit.base);
+    supplements += cents(unit.supplement);
+  }
+
+  let discount = 0;
+  let pkgResult: PlanPricing["package"] = null;
+  const pkg = input.packageSlug ? getPackage(input.packageSlug) : undefined;
+  if (pkg) {
+    const issues: { issue: PackageIssue; slug?: string }[] = [];
+    const tripIds: string[] = [];
+    let base = 0;
+    for (const slug of pkg.tours) {
+      // Only the first copy of each excursion counts.
+      const trip = input.trips.find((t) => t.slug === slug);
+      if (!trip) {
+        issues.push({ issue: "missing", slug });
+        continue;
+      }
+      tripIds.push(trip.id);
+      const tour = input.tours.get(slug);
+      if (!tour?.departureCitySlugs.includes(trip.city)) issues.push({ issue: "city", slug });
+      const unit = units.get(trip.id);
+      if (!unit) issues.push({ issue: "on-request", slug });
+      else base += cents(unit.base);
+      if (input.clashing?.has(trip.id)) issues.push({ issue: "clash", slug });
+    }
+    const eligible = issues.length === 0;
+    if (eligible) discount = cents(discountFor(pkg.discount, euros(base)));
+    pkgResult = { slug: pkg.slug, eligible, issues, tripIds };
+  }
+
+  const perPerson = subtotal + supplements - discount;
+  return {
+    subtotal: euros(subtotal),
+    supplements: euros(supplements),
+    discount: euros(discount),
+    perPerson: euros(perPerson),
+    party: euros(perPerson * input.adults),
+    onRequest,
+    pricedCount: input.trips.length - onRequest,
+    package: pkgResult,
+  };
+}

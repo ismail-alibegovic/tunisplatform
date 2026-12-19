@@ -1296,7 +1296,7 @@
     "title": "Testur i Dugga",
     "subtitle": "Wjedź do najlepiej zachowanego rzymskiego miasta na wzgórzu przez moryski meczet w Testurze, z opcją rozszerzenia o Bulla Regia.",
     "destinationRegion": "Testur, Dugga i Bulla Regia",
-    "durationLabel": "Cały dzień · 9 godz. 30 min",
+    "durationLabel": "Cały dzień · 10 godz. 30 min",
     "summary": "Odkryj andaluzyjskie miasteczko Testur ze słynnym zegarem biegnącym wspak, a następnie spędź dwie spokojne godziny wśród wzgórzowych ruin rzymskiego Kapitolu i teatru w Dugdze.",
     "editorialDescription": "Położona na zielonym grzbiecie zbożowej doliny w północno-zachodniej Tunezji Dugga (starożytna Thugga) zachwyca brakiem współczesnej zabudowy. Jej teatr rzymski na 3 500 miejsc, świątynia Kapitolu w porządku korynckim, Termy Licyniusza i libijsko-punickie mauzoleum górują nad dolinami srebrzystozielonych gajów oliwnych.\n\nPo drodze w dolinie rzeki Medjerda zatrzymujemy się w XVII-wiecznym Testurze — założonym przez wygnańców moryskich z Andaluzji, których Wielki Meczet łączy hiszpański styl mudéjar ze słynnym zegarem obracającym się przeciwnie do ruchu wskazówek. Goście w opcji VIP mogą przedłużyć popołudnie o przejazd na zachód do Bulla Regia, by zobaczyć jedyne w Tunezji dwukondygnacyjne podziemne wille rzymskie.",
     "highlights": [
@@ -1330,8 +1330,8 @@
     "checkpoints": {
       "cp-dt-1": {
         "title": "Poranny wyjazd na zachód",
-        "locationName": "Tunis / wybrane miasto",
-        "illustrativeTime": "~08:00",
+        "locationName": "Hammamet / Twój hotel",
+        "illustrativeTime": "~07:30",
         "summary": "Malownicza trasa w głąb lądu doliną rzeki Medjerda w kierunku Testuru.",
         "expandableNotes": "Zielone pofałdowane wzgórza wyraźnie kontrastują z nadmorskim krajobrazem Sahelu."
       },
@@ -1352,7 +1352,7 @@
       "cp-dt-5": {
         "title": "Wieczorny powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~17:30",
+        "illustrativeTime": "~18:00",
         "summary": "Transfer powrotny do miejsca zakwaterowania.",
         "expandableNotes": "Powrót do miast Sahelu następuje około 60–75 minut później."
       }
@@ -1374,39 +1374,6 @@
       }
     ],
     "departureOptions": {
-      "tunis": {
-        "cityName": "Tunis",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "tun-dou-grp": {
-            "title": "Wycieczka standardowa: objazd archeologiczny w małej grupie",
-            "description": "Całodniowa wycieczka z przewodnikiem z Tunisu do Testuru i Duggi.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "tun-dou-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
       "hammamet": {
         "cityName": "Hammamet",
         "schedule": {
@@ -1425,72 +1392,6 @@
             ]
           },
           "ham-dou-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-dou-grp": {
-            "title": "Wycieczka standardowa: objazd archeologiczny w małej grupie",
-            "description": "Poranny wyjazd przez wnętrze kraju z Sousse.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "sou-dou-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-dou-grp": {
-            "title": "Wycieczka standardowa: objazd archeologiczny w małej grupie",
-            "description": "Całodniowa trasa lądowa po zabytkach z Monastyru.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mon-dou-pvt": {
             "title": "Wycieczka VIP",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
@@ -2065,8 +1966,8 @@
         },
         "variants": {
           "mon-sah-grp": {
-            "title": "Wycieczka standardowa: 2-dniowy objazd autokar / 4x4 + obóz pustynny",
-            "description": "Nocleg w obozie lub hotelu w oazie, 4 posiłki, El Dżem, Matmata, Douz, Chott El Jerid i Chebika.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany autokar + transfer pustynny 4x4",
             "languages": [
               "angielski",
@@ -2076,7 +1977,32 @@
             ]
           },
           "mon-sah-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "mon-sah-grp-camp": {
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
+            "vehicleLabel": "Klimatyzowany autokar + transfer pustynny 4x4",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "mon-sah-pvt-camp": {
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2098,8 +2024,8 @@
         },
         "variants": {
           "mah-sah-grp": {
-            "title": "Wycieczka standardowa: 2-dniowy objazd + obóz pustynny",
-            "description": "Odbiór ze strefy turystycznej w Mahdii i spod medyny.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2109,7 +2035,32 @@
             ]
           },
           "mah-sah-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "mah-sah-grp-camp": {
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "mah-sah-pvt-camp": {
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2131,8 +2082,8 @@
         },
         "variants": {
           "sou-sah-grp": {
-            "title": "Wycieczka standardowa: 2-dniowy objazd + obóz pustynny",
-            "description": "Odbiór z hoteli w strefie Boujaffar i medyny w Sousse.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2142,7 +2093,32 @@
             ]
           },
           "sou-sah-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "sou-sah-grp-camp": {
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "sou-sah-pvt-camp": {
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2164,8 +2140,8 @@
         },
         "variants": {
           "pek-sah-grp": {
-            "title": "Wycieczka standardowa: 2-dniowy objazd + obóz pustynny",
-            "description": "Odbiór z mariny Port El Kantaoui i strefy Tantana.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2175,7 +2151,32 @@
             ]
           },
           "pek-sah-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "pek-sah-grp-camp": {
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "pek-sah-pvt-camp": {
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2197,8 +2198,8 @@
         },
         "variants": {
           "ham-sah-grp": {
-            "title": "Wycieczka standardowa: 2-dniowy objazd + obóz pustynny",
-            "description": "Wczesny odbiór z Hammametu i Yasmine na południowy ekspres.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2208,7 +2209,32 @@
             ]
           },
           "ham-sah-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "ham-sah-grp-camp": {
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "ham-sah-pvt-camp": {
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2230,8 +2256,8 @@
         },
         "variants": {
           "tun-sah-grp": {
-            "title": "Wycieczka standardowa: 2-dniowy objazd + obóz pustynny",
-            "description": "Wczesny odbiór z centrum Tunisu i dzielnicy Lac.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2241,7 +2267,32 @@
             ]
           },
           "tun-sah-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "tun-sah-grp-camp": {
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "tun-sah-pvt-camp": {
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2366,8 +2417,8 @@
         },
         "variants": {
           "mon-kgm-grp": {
-            "title": "Wycieczka standardowa: 2-dniowe safari do oazy w małej grupie",
-            "description": "Obejmuje nocleg w obozie berberyjskim, posiłki oraz kąpiel w źródle termalnym Ksar Ghilane.",
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minivan + transfer 4x4 do obozu",
             "languages": [
               "angielski",
@@ -2377,7 +2428,7 @@
             ]
           },
           "mon-kgm-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2399,8 +2450,8 @@
         },
         "variants": {
           "mah-kgm-grp": {
-            "title": "Wycieczka standardowa: 2-dniowe safari do oazy w małej grupie",
-            "description": "Bezpośredni wyjazd na południe z Mahdii.",
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2410,7 +2461,7 @@
             ]
           },
           "mah-kgm-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2432,8 +2483,8 @@
         },
         "variants": {
           "sou-kgm-grp": {
-            "title": "Wycieczka standardowa: 2-dniowe safari do oazy w małej grupie",
-            "description": "Odbiór w strefie Sousse Boujaffar.",
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2443,7 +2494,7 @@
             ]
           },
           "sou-kgm-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2465,8 +2516,8 @@
         },
         "variants": {
           "pek-kgm-grp": {
-            "title": "Wycieczka standardowa: 2-dniowe safari do oazy w małej grupie",
-            "description": "Odbiór przy marinie w Port El Kantaoui.",
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2476,7 +2527,7 @@
             ]
           },
           "pek-kgm-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2498,8 +2549,8 @@
         },
         "variants": {
           "ham-kgm-grp": {
-            "title": "Wycieczka standardowa: 2-dniowe safari do oazy w małej grupie",
-            "description": "Wczesny wyjazd z Hammametu autostradą A1.",
+            "title": "Nocleg w obozie na pustyni",
+            "description": "Nocleg w obozie na pustyni; obóz potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2509,7 +2560,7 @@
             ]
           },
           "ham-kgm-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w obozie na pustyni",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2627,8 +2678,8 @@
         },
         "variants": {
           "mon-sw-grp": {
-            "title": "Wycieczka standardowa: 2 dni, hotel 4* w Tozeur i szlak filmowy 4x4",
-            "description": "Wspólna trasa z noclegiem HB w hotelu 4* w Tozeur oraz zwiedzaniem 4x4 Mos Espa i kanionów.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2638,7 +2689,7 @@
             ]
           },
           "mon-sw-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2660,8 +2711,8 @@
         },
         "variants": {
           "sou-sw-grp": {
-            "title": "Wycieczka standardowa: 2 dni, hotel 4* w Tozeur i szlak filmowy 4x4",
-            "description": "Odbiór w Sousse z przejazdem przez Kairuan i Gafsę.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2671,7 +2722,7 @@
             ]
           },
           "sou-sw-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2693,8 +2744,8 @@
         },
         "variants": {
           "ham-sw-grp": {
-            "title": "Wycieczka standardowa: 2 dni, hotel 4* w Tozeur i szlak filmowy 4x4",
-            "description": "Wczesny odbiór z Hammametu.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2704,7 +2755,7 @@
             ]
           },
           "ham-sw-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -2726,8 +2777,8 @@
         },
         "variants": {
           "tun-sw-grp": {
-            "title": "Wycieczka standardowa: 2 dni, hotel 4* w Tozeur i szlak filmowy 4x4",
-            "description": "Wczesny wyjazd ze stolicy przez Kairuan.",
+            "title": "Nocleg w hotelu",
+            "description": "Nocleg w hotelu; hotel potwierdza organizator.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -2737,7 +2788,7 @@
             ]
           },
           "tun-sw-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Nocleg w hotelu",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -3298,411 +3349,6 @@
               "niemiecki",
               "polski"
             ]
-          }
-        }
-      }
-    }
-  },
-  "mediterranean-catamaran-sailing": {
-    "title": "Rejs katamaranem po Morzu Śródziemnym i wypatrywanie delfinów",
-    "subtitle": "Krótka 2,5-godzinna żegluga po otwartych wodach Sahelu z relaksem na przednich siatkach, przerwą na kąpiel i opcją czarteru VIP.",
-    "destinationRegion": "Zatoka Port El Kantaoui, Sousse i Monastyru",
-    "durationLabel": "Krótka · 2 godz. 30 min",
-    "summary": "Odpocznij na dziobowych siatkach pod białymi żaglami podczas 2,5-godzinnego rejsu przez otwarte wody zatoki, z postojem na kąpiel w przejrzystej wodzie i wypatrywaniem delfinów.",
-    "editorialDescription": "Stworzony dla podróżników szukających cichej żeglugi napędzanej wiatrem zamiast głośnych łodzi imprezowych — nasz dwukadłubowy katamaran wypływa z Port El Kantaoui (lub Yasmine Hammamet) na błękit otwartego morza. Rozłóż się na dziobowych siatkach, gdy kapitan stawia żagle i wypatruje stad dzikich delfinów butlonosych na horyzoncie.\n\nW połowie rejsu katamaran staje na kotwicy w spokojnej zatoce na dwudziestominutową kąpiel, po której na pokładzie czekają schłodzone napoje bezalkoholowe oraz świeże owoce sezonowe przed powrotem do mariny.",
-    "highlights": [
-      "Cicha żegluga wspomagana wiatrem na pokładzie nowoczesnego katamaranu",
-      "Relaks na siatkach dziobowych z niczym nieprzesłoniętym widokiem na Morze Śródziemne",
-      "Szansa na wypatrzenie dzikich delfinów butlonosych na otwartym morzu",
-      "20-minutowa przerwa na pływanie w głębszej wodzie z chłodnymi owocami i napojami"
-    ],
-    "included": [
-      "Transfer w obie strony z hotelu do mariny",
-      "Rejs żaglowym katamaranem po Morzu Śródziemnym z załogą",
-      "Schłodzone napoje bezalkoholowe, woda mineralna i owoce sezonowe"
-    ],
-    "excluded": [
-      "Obiad (krótki format rejsu)",
-      "Napiwki i własny sprzęt do zdjęć podwodnych"
-    ],
-    "goodToKnow": [
-      "Delfiny obserwuje się często podczas spokojnych porannych rejsów, jednak ich pojawienie się w naturze nie może być zagwarantowane.",
-      "Popołudniowe rejsy o 15:00 można zgłaszać w uwagach do rezerwacji.",
-      "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
-    ],
-    "cancellationPolicy": "Rejsy zależą od siły wiatru i stanu morza; ostateczne warunki anulacji oraz zmian terminu z powodu pogody są potwierdzane przez organizatora przed rezerwacją.",
-    "seasonalNote": "Orientacyjny sezon żeglugowy (kwiecień–październik) — nie kursuje zimą. Wymaga potwierdzenia organizatora.",
-    "weatherDependency": {
-      "note": "Rejsy żaglowym katamaranem zależą od prognoz wiatru i fali przybrzeżnej; godziny wypłynięcia mogą zostać przesunięte na spokojniejszą porę."
-    },
-    "languages": [
-      "angielski",
-      "francuski"
-    ],
-    "checkpoints": {
-      "cp-cat-1": {
-        "title": "Zaokrętowanie w marinie",
-        "locationName": "Marina Port El Kantaoui",
-        "illustrativeTime": "~10:00",
-        "summary": "Wejście na pokład katamaranu żaglowego tuż przy bielonym kapitanacie mariny.",
-        "expandableNotes": "Na pokładzie chodzimy boso; obuwie odkładane jest do specjalnych koszy."
-      },
-      "cp-cat-2": {
-        "title": "Żegluga i wypatrywanie delfinów",
-        "locationName": "Zatoka Sousse–Kantaoui",
-        "illustrativeTime": "~10:20",
-        "summary": "Postawienie żagli na otwartych wodach zatoki i obserwacja horyzontu w poszukiwaniu delfinów.",
-        "expandableNotes": "Łagodna poranna bryza termiczna zapewnia płynny, stabilny ślizg katamaranu."
-      },
-      "cp-cat-3": {
-        "title": "Kąpiel w morzu i poczęstunek",
-        "locationName": "Otwarta zatoka",
-        "illustrativeTime": "~11:25",
-        "summary": "Postój na kąpiel z zejściem po drabince rufowej, a następnie świeże owoce na pokładzie.",
-        "expandableNotes": "Koła ratunkowe i wygodne drabinki ułatwiają wejście i wyjście z wody."
-      },
-      "cp-cat-4": {
-        "title": "Powrót do portu",
-        "locationName": "Marina Port El Kantaoui",
-        "illustrativeTime": "~12:30",
-        "summary": "Spokojny powrót pod żaglami do basenu portowego.",
-        "expandableNotes": "Busy transferowe czekają tuż przy nabrzeżu."
-      }
-    },
-    "optionalExtras": {
-      "catamaran-sunset-tea": {
-        "title": "Taca z herbatą miętową i ciasteczkami o zachodzie słońca",
-        "description": "Rozszerzenie rejsów popołudniowych lub czarterów VIP o schłodzony napar z hibiskusa, herbatę miętową i ciasteczka."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Jak wyceniana jest opcja VIP?",
-        "answer": "Za osobę, tak jak wycieczka standardowa. Wielkość grupy i ustalenia potwierdza organizator."
-      }
-    ],
-    "departureOptions": {
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-cat-grp": {
-            "title": "Wycieczka standardowa: wspólny 2,5-godzinny rejs katamaranem",
-            "description": "Poranny rejs pod żaglami z napojami bezalkoholowymi, owocami i przerwą na kąpiel.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "pek-cat-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-cat-grp": {
-            "title": "Wycieczka standardowa: wspólny 2,5-godzinny rejs katamaranem",
-            "description": "Cena obejmuje transfer z hotelu w Sousse do mariny Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "sou-cat-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-cat-grp": {
-            "title": "Wycieczka standardowa: wspólny 2,5-godzinny rejs katamaranem",
-            "description": "Cena obejmuje transfer między Monastyrem a nabrzeżem mariny.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mon-cat-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "hammamet": {
-        "cityName": "Hammamet",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "ham-cat-grp": {
-            "title": "Wycieczka standardowa: wspólny 2,5-godzinny rejs katamaranem",
-            "description": "Wypłynięcie z mariny Yasmine Hammamet.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "ham-cat-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      }
-    }
-  },
-  "private-mediterranean-yacht-charter": {
-    "title": "Dzień VIP na jachcie: Wyspy Kuriat",
-    "subtitle": "Dzień na łodzi z Cap Marina w Monastyrze ze snorkelingiem nad wrakiem i obiadem na plaży, wyceniany na zapytanie.",
-    "destinationRegion": "Cap Marina w Monastyrze i Wyspy Kuriat",
-    "durationLabel": "Cały dzień · 7 godz.",
-    "summary": "Dzień na łodzi ze sternikiem z Cap Marina w Monastyrze: snorkeling przy wraku, postój w turkusowej lagunie i obiad w cieniu na plaży. Cena VIP za osobę na zapytanie.",
-    "editorialDescription": "W przeciwieństwie do dużych 50-osobowych statków wycieczkowych ten czarter VIP z mariny pozwala spędzić cały dzień według własnego rytmu. Wypłynięcie z Cap Marina w Monastyrze o 10:00 z dedykowanym sternikiem, który w 20 minut pokonuje szlak delfinów, by dotrzeć na Grande i Petite Kuriat przed większymi jednostkami.\n\nZanurkuj z maską nad płytkim zatopionym wrakiem przy rafie, odpocznij w szmaragdowej lagunie między wyspami i zejdź na brzeg do przygotowanego w cieniu stołu z grillowaną doradą, sałatkami, tunezyjskim brikiem i schłodzonymi owocami — poznając też działalność stowarzyszenia Notre Grand Bleu na rzecz ochrony żółwi morskich.",
-    "highlights": [
-      "Łódź ze sternikiem dla Twojej grupy do 7 osób",
-      "Wcześniejsze przypłynięcie na snorkeling przy wraku na Grande Kuriat przed większymi łodziami",
-      "Kameralny stolik w cieniu na plaży z grillowaną doradą i tunezyjskimi sałatkami",
-      "Wprowadzenie do prac nad ochroną lęgowisk żółwi karetta w rezerwacie Kuriat"
-    ],
-    "included": [
-      "Transfer VIP w obie strony z hotelu do Cap Marina w Monastyrze",
-      "Czarter łodzi VIP ze sternikiem i paliwem",
-      "Maski i fajki do snorkelingu oraz rozstawienie parasola i stolika na plaży",
-      "Orientacyjny obiad z grillowanych owoców morza, napoje bezalkoholowe i woda mineralna (potwierdzane przez organizatora)"
-    ],
-    "excluded": [
-      "Napoje alkoholowe (goście mogą zabrać własne na pokład)",
-      "Napiwki dla sternika"
-    ],
-    "goodToKnow": [
-      "Cenę VIP podajemy za osobę. Napisz, ile osób płynie i kiedy, a organizator prześle wycenę.",
-      "Na pokładzie znajdują się kamizelki ratunkowe w rozmiarach dla dzieci i dorosłych.",
-      "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
-    ],
-    "cancellationPolicy": "Czartery VIP zależą od warunków na morzu; ostateczne warunki anulacji i zmiany terminu z powodu pogody są potwierdzane przez organizatora przed rezerwacją.",
-    "seasonalNote": "Orientacyjny sezon morski dla czarterów (maj–październik) — nie kursuje zimą. Wymaga potwierdzenia organizatora.",
-    "weatherDependency": {
-      "note": "Rejsy VIP na wyspy zależą od wiatru i wysokości fali; trasa może zostać skierowana do osłoniętych zatok przybrzeżnych lub przełożona."
-    },
-    "languages": [
-      "angielski",
-      "francuski"
-    ],
-    "checkpoints": {
-      "cp-ych-1": {
-        "title": "Transfer VIP i zaokrętowanie w marinie w Monastyrze",
-        "locationName": "Cap Marina, Monastyr",
-        "illustrativeTime": "~09:30",
-        "summary": "Spotkanie ze sternikiem na nabrzeżu jednostek czarterowych w Cap Marina w Monastyrze.",
-        "expandableNotes": "Sprawne wypłynięcie pozwala minąć falochron w zaledwie kilka minut."
-      },
-      "cp-ych-2": {
-        "title": "Snorkeling przy wraku u wybrzeży Grande Kuriat",
-        "locationName": "Wybrzeże Grande Kuriat",
-        "illustrativeTime": "~10:45",
-        "summary": "Opłynięcie Grande Kuriat i snorkeling nad przejrzystym, płytkim stanowiskiem wrakowym.",
-        "expandableNotes": "Maski i fajki są zapewnione dla każdego uczestnika."
-      },
-      "cp-ych-3": {
-        "title": "Turkusowa laguna między wyspami",
-        "locationName": "Laguna Petite Kuriat",
-        "illustrativeTime": "~12:15",
-        "summary": "Kotwiczenie w szmaragdowej wodzie do pasa na pływanie oraz kameralny obiad z owoców morza przy stoliku na plaży.",
-        "expandableNotes": "Popołudniowa prezentacja przy sezonowej stacji ochrony żółwi Notre Grand Bleu."
-      },
-      "cp-ych-4": {
-        "title": "Powrót VIP do Monastyru",
-        "locationName": "Cap Marina, Monastyr",
-        "illustrativeTime": "~16:30",
-        "summary": "Spokojny popołudniowy powrót do Cap Marina i transfer VIP do hotelu.",
-        "expandableNotes": "Łączny czas spędzony na morzu wynosi 6,5 godziny."
-      }
-    },
-    "optionalExtras": {
-      "yacht-sunset-hour": {
-        "title": "Dodatkowa godzina rejsu o złotej godzinie (+1 godz.)",
-        "description": "Wydłużenie powrotu do 17:30 z widokiem na zachód słońca przy ribacie w Monastyrze."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Jak wyceniany jest ten rejs?",
-        "answer": "Cenę VIP za osobę podajemy, gdy organizator zna termin i liczbę uczestników."
-      }
-    ],
-    "departureOptions": {
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-yacht-charter": {
-            "title": "Wycieczka VIP",
-            "description": "Cała jednostka wyłącznie dla Państwa grupy ze sternikiem, sprzętem do snorkelingu i obiadem na plaży.",
-            "vehicleLabel": "Łódź motorowa / jacht 10 m na wyłączność (opcja VIP)",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-yacht-charter": {
-            "title": "Wycieczka VIP",
-            "description": "Obejmuje transfer VIP minivanem w obie strony z Sousse do mariny w Monastyrze.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
-            }
-          }
-        }
-      },
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-yacht-charter": {
-            "title": "Wycieczka VIP",
-            "description": "Obejmuje transfer VIP w obie strony z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
-            }
-          }
-        }
-      },
-      "mahdia": {
-        "cityName": "Mahdia",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mah-yacht-charter": {
-            "title": "Wycieczka VIP",
-            "description": "Obejmuje transfer VIP z Mahdii na północ do Cap Marina w Monastyrze.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
-            }
-          }
-        }
-      },
-      "hammamet": {
-        "cityName": "Hammamet",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "ham-yacht-charter": {
-            "title": "Wycieczka VIP",
-            "description": "Obejmuje transfer VIP autostradą A1 z Hammametu.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Stawkę VIP za osobę wyceniamy na zapytanie."
-            }
           }
         }
       }
@@ -10099,8 +9745,8 @@
         },
         "variants": {
           "mon-chs-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólny wyjazd z przewodnikiem.",
+            "title": "Bez obiadu",
+            "description": "Zwiedzanie i transport, bez obiadu.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -10110,7 +9756,33 @@
             ]
           },
           "mon-chs-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Bez obiadu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki",
+              "arabski"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "mon-chs-grp-with-meal": {
+            "title": "Z obiadem",
+            "description": "Zwiedzanie i transport, z obiadem.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "mon-chs-pvt-with-meal": {
+            "title": "Z obiadem",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -10133,8 +9805,8 @@
         },
         "variants": {
           "sou-chs-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólny wyjazd z przewodnikiem.",
+            "title": "Bez obiadu",
+            "description": "Zwiedzanie i transport, bez obiadu.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -10144,7 +9816,33 @@
             ]
           },
           "sou-chs-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Bez obiadu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki",
+              "arabski"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "sou-chs-grp-with-meal": {
+            "title": "Z obiadem",
+            "description": "Zwiedzanie i transport, z obiadem.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "sou-chs-pvt-with-meal": {
+            "title": "Z obiadem",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -10167,8 +9865,8 @@
         },
         "variants": {
           "pek-chs-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólny wyjazd z przewodnikiem.",
+            "title": "Bez obiadu",
+            "description": "Zwiedzanie i transport, bez obiadu.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -10178,7 +9876,33 @@
             ]
           },
           "pek-chs-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Bez obiadu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki",
+              "arabski"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "pek-chs-grp-with-meal": {
+            "title": "Z obiadem",
+            "description": "Zwiedzanie i transport, z obiadem.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "pek-chs-pvt-with-meal": {
+            "title": "Z obiadem",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -10201,8 +9925,8 @@
         },
         "variants": {
           "ham-chs-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólny wyjazd z przewodnikiem.",
+            "title": "Bez obiadu",
+            "description": "Zwiedzanie i transport, bez obiadu.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -10212,7 +9936,33 @@
             ]
           },
           "ham-chs-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Bez obiadu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki",
+              "arabski"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "ham-chs-grp-with-meal": {
+            "title": "Z obiadem",
+            "description": "Zwiedzanie i transport, z obiadem.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "ham-chs-pvt-with-meal": {
+            "title": "Z obiadem",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -10235,8 +9985,8 @@
         },
         "variants": {
           "tun-chs-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólny wyjazd z przewodnikiem.",
+            "title": "Bez obiadu",
+            "description": "Zwiedzanie i transport, bez obiadu.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -10246,7 +9996,33 @@
             ]
           },
           "tun-chs-pvt": {
-            "title": "Wycieczka VIP",
+            "title": "Bez obiadu",
+            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
+            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "włoski",
+              "niemiecki",
+              "arabski"
+            ],
+            "priceRule": {
+              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
+            }
+          },
+          "tun-chs-grp-with-meal": {
+            "title": "Z obiadem",
+            "description": "Zwiedzanie i transport, z obiadem.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ]
+          },
+          "tun-chs-pvt-with-meal": {
+            "title": "Z obiadem",
             "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
             "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
             "languages": [
@@ -11417,336 +11193,6 @@
             ],
             "priceRule": {
               "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      }
-    }
-  },
-  "seven-day-sahara-camel-expedition": {
-    "title": "Siedmiodniowa wyprawa z karawaną przez Saharę",
-    "subtitle": "Pięć dni pieszo z karawaną wielbłądów, z Douz przez wydmy do źródła w Ksar Ghilane.",
-    "destinationRegion": "Matmata, Douz, Wielki Erg Wschodni i Ksar Ghilane",
-    "durationLabel": "7 dni / 6 nocy",
-    "summary": "Spokojny tydzień na Saharze: dzień jazdy na południe, cztery noce w obozach na wydmach z karawaną niosącą bagaż i ostatnia noc przy ciepłym źródle w Ksar Ghilane.",
-    "editorialDescription": "To wyprawa piesza, a nie objazd. Po drodze do Douz wielbłądy niosą namioty, wodę i jedzenie, a Ty idziesz z karawaną cztery do pięciu godzin dziennie, głównie w porannym chłodzie. Popołudnia należą do obozu: herbata, chleb pieczony w piasku i niebo bez żadnych świateł. Trekking kończy się w Ksar Ghilane, gdzie ciepłe źródło wpływa do gaju palmowego.",
-    "highlights": [
-      "Cztery noce w obozach na wydmach, z dala od dróg",
-      "Marsz z karawaną wielbłądów, która niesie bagaż",
-      "Chleb pieczony w piasku i noce pod gwiazdami",
-      "Na koniec ciepłe źródło w Ksar Ghilane"
-    ],
-    "included": [
-      "Transport do Douz i powrót z Ksar Ghilane",
-      "Karawana wielbłądów i poganiacze na czas trekkingu",
-      "Wyposażenie obozu na noce na wydmach",
-      "Licencjonowany przewodnik"
-    ],
-    "excluded": [
-      "Własny śpiwór, jeśli wolisz swój",
-      "Loty międzynarodowe i ubezpieczenie podróżne",
-      "Napoje, napiwki i zakupy osobiste",
-      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
-    ],
-    "goodToKnow": [
-      "Idziesz 4–5 godzin dziennie po miękkim piasku. Potrzebna jest przyzwoita kondycja.",
-      "Od listopada do lutego noce na pustyni bywają bliskie zera. Zabierz ciepłe warstwy.",
-      "Posiłki w obozie zapewnia zespół trekkingowy; organizator potwierdza je w ofercie.",
-      "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
-    ],
-    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Proponowany termin to październik–kwiecień. Od maja do września na wydmach jest za gorąco na marsz, więc wyprawa nie jest wtedy oferowana. Organizator potwierdza każdy wyjazd.",
-    "weatherDependency": {
-      "note": "Silny wiatr lub burza piaskowa mogą skrócić dzień marszu albo zmienić miejsce obozu."
-    },
-    "languages": [
-      "angielski",
-      "francuski",
-      "niemiecki",
-      "polski"
-    ],
-    "checkpoints": {
-      "cx7-dep": {
-        "title": "Odbiór z hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
-        "summary": "Przewodnik odbiera Cię z hotelu.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
-      },
-      "cx7-mat": {
-        "title": "Matmata",
-        "locationName": "Matmata",
-        "illustrativeTime": "~11:27",
-        "summary": "Przerwa na obiad przy domach w jaskiniach.",
-        "expandableNotes": "Obiad płatny na miejscu."
-      },
-      "cx7-douz": {
-        "title": "Noc w Douz",
-        "locationName": "Douz",
-        "illustrativeTime": "~15:00",
-        "summary": "Spotkanie z zespołem trekkingowym i pakowanie na wydmy.",
-        "expandableNotes": "Hotel lub obóz na skraju miasta, potwierdzany przez organizatora."
-      },
-      "cx7-c1": {
-        "title": "Pierwszy obóz na wydmach",
-        "locationName": "Wielki Erg Wschodni",
-        "illustrativeTime": "~15:00",
-        "summary": "Karawana rusza w głąb ergu.",
-        "expandableNotes": "Około 4 godzin marszu."
-      },
-      "cx7-c2": {
-        "title": "Drugi obóz na wydmach",
-        "locationName": "Wielki Erg Wschodni",
-        "illustrativeTime": "~15:00",
-        "summary": "Wysokie wydmy i daleki widok z grzbietów.",
-        "expandableNotes": "Około 5 godzin marszu."
-      },
-      "cx7-c3": {
-        "title": "Trzeci obóz na wydmach",
-        "locationName": "Wielki Erg Wschodni",
-        "illustrativeTime": "~15:00",
-        "summary": "Spokojniejszy dzień przy pustynnej studni.",
-        "expandableNotes": "Około 4 godzin marszu."
-      },
-      "cx7-c4": {
-        "title": "Czwarty obóz na wydmach",
-        "locationName": "Wielki Erg Wschodni",
-        "illustrativeTime": "~15:00",
-        "summary": "Ostatnia noc wśród otwartych wydm.",
-        "expandableNotes": "Około 5 godzin marszu."
-      },
-      "cx7-kg": {
-        "title": "Ksar Ghilane",
-        "locationName": "Ksar Ghilane",
-        "illustrativeTime": "~15:00",
-        "summary": "Koniec trekkingu przy ciepłym źródle.",
-        "expandableNotes": "Obóz z prysznicami, potwierdzany przez organizatora."
-      },
-      "cx7-ret": {
-        "title": "Powrót do hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~15:07",
-        "summary": "Wieczorem z powrotem w hotelu.",
-        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Czy jedziemy na wielbłądach?",
-        "answer": "Przeważnie idzie się obok nich. Można poprosić o wielbłąda do jazdy; organizator to potwierdza."
-      },
-      {
-        "question": "Czy jest krótsza wersja?",
-        "answer": "Tak. Trzydniowy trekking z Douz obejmuje dwie noce na wydmach."
-      }
-    ],
-    "departureOptions": {
-      "monastir": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "mon-cx7-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "mon-cx7-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "sou-cx7-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "sou-cx7-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "port-el-kantaoui": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "por-cx7-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "por-cx7-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "mahdia": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "mah-cx7-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "mah-cx7-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "hammamet": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "ham-cx7-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "ham-cx7-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "tunis": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "tun-cx7-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "tun-cx7-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
             }
           }
         }
@@ -14645,335 +14091,6 @@
       {
         "question": "Czy możemy zakończyć na lotnisku?",
         "answer": "Tak. Wybierz lotnisko jako miejsce zakończenia w zapytaniu."
-      }
-    ]
-  },
-  "four-day-new-year-in-the-sahara": {
-    "title": "Cztery dni: Sylwester na Saharze",
-    "subtitle": "Od 30 grudnia do 2 stycznia: El Dżem i Matmata, sylwestrowa kolacja w namiocie na wydmach Duzu, potem oazy Tozeuru.",
-    "destinationRegion": "El Dżem, Matmata, Duz, Szott el-Dżerid, Tozeur, Szebika i Kairuan",
-    "durationLabel": "4 dni / 3 noce",
-    "summary": "Wyjazd w stałym terminie zimowym: dwie noce w Duzie z sylwestrem w beduińskim namiocie na skraju Wielkiego Ergu, noc w Tozeurze i górskie oazy w Nowy Rok.",
-    "editorialDescription": "Na przełomie roku wybrzeże jest spokojne, a Sahara w najlepszej formie: chłodne, przejrzyste dni i zimne, gwiaździste noce.\nTa krótka podróż rusza 30 grudnia przez El Dżem i Matmatę i dociera do Duzu na zachód słońca. Sylwestra spędzasz na pustyni: rano solne jezioro, obiad w gaju palmowym, o zmierzchu przejażdżka na wielbłądzie lub bryczką przez wydmy, a wieczorem kolacja z muzyką w dużym beduińskim namiocie. Chętni mogą przenocować w obozie na pustyni.\nW Nowy Rok przejeżdżasz przez Szott el-Dżerid do Tozeuru i oaz Szebika i Tamerza, a 2 stycznia wracasz przez Kairuan.",
-    "highlights": [
-      "Sylwestrowa kolacja w beduińskim namiocie na wydmach",
-      "Przejażdżka na wielbłądzie lub bryczką przez wydmy o zachodzie",
-      "El Dżem i podziemne domy Matmaty",
-      "Nowy Rok w oazach Szebika i Tamerza"
-    ],
-    "included": [
-      "Klimatyzowany transport na całej trasie",
-      "3 noclegów jak w planie, potwierdzanych przez organizatora",
-      "Posiłki oznaczone w planie dnia jako wliczone",
-      "Licencjonowany przewodnik",
-      "Kolacja sylwestrowa z muzyką",
-      "Przejażdżka na wielbłądzie lub bryczką 31 grudnia"
-    ],
-    "excluded": [
-      "Loty międzynarodowe i ubezpieczenie podróżne",
-      "Napoje, napiwki i zakupy osobiste",
-      "Doświadczenia dodatkowe",
-      "Lokalna opłata turystyczna, płatna w recepcji hotelu",
-      "Noc w obozie na pustyni zamiast w hotelu"
-    ],
-    "goodToKnow": [
-      "Zimowe noce na pustyni są zimne, często bliskie zera; weź ciepłą warstwę.",
-      "Dni 1 i 4 to około sześciu godzin w drodze, z postojami po drodze.",
-      "Terminy są stałe; inne zimowe terminy są możliwe jako podróż prywatna.",
-      "To proponowany wyjazd. Odbędzie się tylko po potwierdzeniu przez organizatora; nie jest to wyjazd gwarantowany."
-    ],
-    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Odbywa się raz w roku, od 30 grudnia do 2 stycznia. Ta sama trasa sprawdza się w inne zimowe terminy, bez kolacji sylwestrowej.",
-    "weatherDependency": {
-      "note": "Wiatr może odwołać przejażdżkę po wydmach; kolacja odbywa się w każdym przypadku."
-    },
-    "languages": [
-      "angielski",
-      "francuski",
-      "niemiecki",
-      "polski"
-    ],
-    "checkpoints": {
-      "ny4-dep": {
-        "title": "Odbiór z hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "summary": "30 grudnia, wczesnym rankiem."
-      },
-      "ny4-eljem": {
-        "title": "Amfiteatr w El Dżem",
-        "locationName": "El Dżem",
-        "summary": "Rzymska arena."
-      },
-      "ny4-matm": {
-        "title": "Matmata",
-        "locationName": "Matmata",
-        "summary": "Obiad przy podziemnych domach."
-      },
-      "ny4-douz1": {
-        "title": "Noc w Duzie",
-        "locationName": "Duz",
-        "summary": "Zachód słońca na wydmach.",
-        "expandableNotes": "Hotel potwierdza organizator."
-      },
-      "ny4-chott": {
-        "title": "Szott el-Dżerid",
-        "locationName": "Szott el-Dżerid",
-        "summary": "Solne jezioro w porannym świetle."
-      },
-      "ny4-tent": {
-        "title": "Wydmy i namiot sylwestrowy",
-        "locationName": "Wydmy koło Duzu",
-        "summary": "O zmierzchu wielbłąd lub bryczka, potem kolacja i muzyka w namiocie."
-      },
-      "ny4-douz2": {
-        "title": "Noc w Duzie",
-        "locationName": "Duz",
-        "summary": "Powrót do hotelu albo noc w obozie.",
-        "expandableNotes": "Hotel lub obóz potwierdza organizator."
-      },
-      "ny4-cheb": {
-        "title": "Szebika i Tamerza",
-        "locationName": "Szebika",
-        "summary": "Górskie oazy w Nowy Rok."
-      },
-      "ny4-toz": {
-        "title": "Noc w Tozeurze",
-        "locationName": "Tozeur",
-        "summary": "Spokojny wieczór przy gaju palmowym.",
-        "expandableNotes": "Hotel potwierdza organizator."
-      },
-      "ny4-kair": {
-        "title": "Kairuan",
-        "locationName": "Kairuan",
-        "summary": "Wielki Meczet w drodze powrotnej.",
-        "expandableNotes": "Zakryte ramiona i kolana."
-      },
-      "ny4-ret": {
-        "title": "Powrót do hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "summary": "2 stycznia, późnym popołudniem."
-      }
-    },
-    "departureOptions": {
-      "monastir": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "mon-ny4-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "mon-ny4-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "sou-ny4-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "sou-ny4-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "port-el-kantaoui": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "por-ny4-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "por-ny4-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "mahdia": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "mah-ny4-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "mah-ny4-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "hammamet": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "ham-ny4-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "ham-ny4-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      },
-      "tunis": {
-        "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
-        },
-        "variants": {
-          "tun-ny4-grp": {
-            "title": "Podróż standardowa (propozycja)",
-            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
-            "vehicleLabel": "Pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
-            }
-          },
-          "tun-ny4-pvt": {
-            "title": "Wersja VIP",
-            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
-            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
-            }
-          }
-        }
-      }
-    },
-    "faqs": [
-      {
-        "question": "Czy wyjazd jest gwarantowany?",
-        "answer": "Nie. To proponowany wyjazd; organizator potwierdza, czy się odbędzie i w jakiej cenie."
-      },
-      {
-        "question": "Czy możemy przejechać tę trasę w innym terminie?",
-        "answer": "Tak, jako podróż prywatna zimą, bez kolacji sylwestrowej. Zapytaj przez Dostosuj tę podróż."
       }
     ]
   },

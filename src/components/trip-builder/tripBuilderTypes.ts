@@ -1,6 +1,6 @@
 import { kmBetween } from "@/lib/geo";
 import type { Photo } from "@/lib/photos";
-import type { Attraction, DepartureHubSlug, Tour } from "@/types/domain";
+import type { Attraction, DepartureHubSlug, Tour, VariantOption } from "@/types/domain";
 
 export interface BuilderAttraction {
   id: string;
@@ -21,6 +21,8 @@ export interface BuilderLineItem {
   tourSlug: string;
   assignedDate: string;
   departureCitySlug: DepartureHubSlug;
+  /** Night or meal chosen where the excursion offers one. */
+  option?: VariantOption | null;
 }
 
 export interface BuilderAttractionItem {

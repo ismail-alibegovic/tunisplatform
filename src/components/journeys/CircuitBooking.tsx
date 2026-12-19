@@ -33,6 +33,7 @@ import { fill } from "@/lib/i18n/pages";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
 import { useToday } from "@/lib/useToday";
+import { priceStatusLabel } from "@/lib/i18n/packages";
 import { cn } from "@/lib/utils";
 import type {
   CircuitEndpoint,
@@ -191,6 +192,11 @@ function TripOptions({
             );
           })}
         </div>
+        {priceStatusLabel(booking.variantFor(booking.tier)?.priceRule.priceStatus, locale) && (
+          <p data-testid={`${idPrefix}-price-status`} className="mt-1.5 text-[13px] text-slate">
+            {priceStatusLabel(booking.variantFor(booking.tier)?.priceRule.priceStatus, locale)}
+          </p>
+        )}
       </fieldset>
       <div>
         <label htmlFor={`${idPrefix}-city`} className={label}>

@@ -216,7 +216,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     // 11. Switch departure city on detail page and verify dynamic pricing & pickup update
     const citySelect = page.getByTestId("booking-city-select");
     await citySelect.selectOption("monastir");
-    await expect(page.getByTestId("price-base-subtotal")).toContainText("€310");
+    await expect(page.getByTestId("price-base-subtotal")).toContainText("€240");
     const pickupTextMonastir = await page
       .getByTestId("booking-pickup-select")
       .textContent();
@@ -226,7 +226,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     );
 
     await citySelect.selectOption("mahdia");
-    await expect(page.getByTestId("price-base-subtotal")).toContainText("€318");
+    await expect(page.getByTestId("price-base-subtotal")).toContainText("€240");
     const pickupTextMahdia = await page
       .getByTestId("booking-pickup-select")
       .textContent();
@@ -239,40 +239,40 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await citySelect.selectOption("monastir");
 
     // 12 & 13. Change traveller count and verify per-person pricing calculation
-    // Monastir shared group: €155 per adult. Child rates are not set, so a child
+    // Monastir shared group: €120 per adult (hotel night). Child rates are not set, so a child
     // is not priced: the total stays the adults' and a line says so.
     await expect(page.getByTestId("adults-count")).toHaveText("2");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€310");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€240");
 
     await page.getByTestId("adults-increment").click();
     await expect(page.getByTestId("adults-count")).toHaveText("3");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€465");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€360");
 
     await page.getByTestId("adults-decrement").click();
     await expect(page.getByTestId("adults-count")).toHaveText("2");
 
     await page.getByTestId("children-increment").click();
     await expect(page.getByTestId("children-count")).toHaveText("1");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€310");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€240");
     await expect(page.getByTestId("price-child-pending")).toContainText(/rate with your quote/);
 
     await page.getByTestId("children-decrement").click();
     await expect(page.getByTestId("children-count")).toHaveText("0");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€310");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€240");
 
     // 15. Select optional extras and verify total updates
     // camel-sunset-douz: €18 per-person => +€36 for 2 adults
     // single-tent-supplement: €25 per-booking => +€25 flat
     await page.getByTestId("extra-checkbox-camel-sunset-douz").check();
     await expect(page.getByTestId("price-extras-subtotal")).toContainText("€36");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€346");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€276");
 
     await page.getByTestId("extra-checkbox-single-tent-supplement").check();
     await expect(page.getByTestId("price-extras-subtotal")).toContainText("€61");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€371");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€301");
 
-    // 14. Verify on-request VIP yacht charter stays "Price on request" as adult count changes
-    await page.goto("/tours/private-mediterranean-yacht-charter");
+    // 14. Verify the on-request private desert camp stays "Price on request" as adult count changes
+    await page.goto("/tours/two-day-private-desert-camp-starlight");
     await page.getByTestId("booking-city-select").selectOption("monastir");
     await expect(page.getByTestId("booking-total-price")).toContainText(/Price on request/i);
 

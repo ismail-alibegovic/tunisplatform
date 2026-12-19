@@ -44,6 +44,7 @@ import { quoteService } from "@/lib/services/quoteService";
 import {
   getExperienceTierLabel,
 } from "@/lib/terminology";
+import { priceStatusLabel } from "@/lib/i18n/packages";
 import { cn, parseIsoDate, toIsoDateString } from "@/lib/utils";
 import type {
   CheckoutDraft,
@@ -711,7 +712,7 @@ export function StickyBookingModule({
         key: variant.id,
         testId: `booking-variant-${variant.id}`,
         tourType: variant.tourType,
-        title: sameType > 1 ? `${tier}: ${variant.title}` : tier,
+        title: sameType > 1 || variant.option ? `${tier}: ${variant.title}` : tier,
         price:
           variant.priceRule.basis === "per-person" && amount && amount > 0
             ? money(amount)
@@ -997,6 +998,11 @@ export function StickyBookingModule({
         </div>
         {transportNote && (
           <p className="mt-2 text-[13px] text-slate">{transportNote}</p>
+        )}
+        {!effectiveVipEnquiryMode && priceStatusLabel(activeVariant.priceRule.priceStatus, locale) && (
+          <p data-testid="booking-price-status" className="mt-2 text-[13px] text-slate">
+            {priceStatusLabel(activeVariant.priceRule.priceStatus, locale)}
+          </p>
         )}
       </fieldset>
 
