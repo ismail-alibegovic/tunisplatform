@@ -7,7 +7,8 @@ const proposed = excursions.filter(
 );
 const GRAND = "ten-day-grand-tour-of-tunisia";
 const UNESCO = "nine-day-unesco-heritage-journey";
-const CAMEL = "seven-day-sahara-camel-expedition";
+// Runs October to April only.
+const CAMEL = "three-day-sahara-camel-bivouac-trek";
 
 const picks = (page: Page) =>
   page
@@ -55,8 +56,11 @@ test.describe("Seasonal homepage", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/pl");
     await page.getByTestId("season-tab-spring").click();
+    // Wait for the picks to re-render after the tab change.
+    await expect
+      .poll(async () => (await picks(page)).filter((href) => href.includes("/circuits/")).length)
+      .toBe(2);
     const hrefs = await picks(page);
-    expect(hrefs.filter((href) => href.includes("/circuits/")).length).toBe(2);
     expect(hrefs.filter((href) => !href.includes("/circuits/")).length).toBe(2);
     await expect(page.getByTestId("season-other")).toHaveAttribute("href", /\/pl\/circuits/);
     await noOverflow(page, "pl home 390");
@@ -130,7 +134,13 @@ test.describe("Proposed journey pages", () => {
         await expect(page.locator(".leaflet-container, [data-testid*='map']").first()).toBeVisible();
         const wide = page.viewportSize()!.width >= 1024;
         if (wide) {
-          await expect(page.getByTestId("panel-total")).toContainText(lang === "pl" ? /zapytanie/i : /request/i);
+          // Since the 2026 revision some proposals carry an indicative Standard price.
+          const priced = tour.departureOptions.some((o) =>
+            o.variants.some((v) => v.tourType === "group" && v.priceRule.adultPrice),
+          );
+          await expect(page.getByTestId("panel-total")).toContainText(
+            priced ? /€/ : lang === "pl" ? /zapytanie/i : /request/i,
+          );
           await expect(page.getByTestId("circuit-request")).toBeVisible();
         } else {
           await expect(page.getByTestId("circuit-request-mobile")).toBeVisible();

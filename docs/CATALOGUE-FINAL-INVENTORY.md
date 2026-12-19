@@ -2,6 +2,8 @@
 
 Branch `feature/catalogue-ux-quality`, 16 December 2026. Generated from `data/excursions.json` and `data/collections.json`. Every product is a demonstration or proposal; none is a confirmed departure, price or availability.
 
+> **Update, 19 December 2026 (commercial pricing revision):** four products were removed: `private-mediterranean-yacht-charter`, `mediterranean-catamaran-sailing`, `four-day-new-year-in-the-sahara` and `seven-day-sahara-camel-expedition`. The catalogue now has **52** products: **38** excursions and **14** circuits (the circuits page lists 18 routes, with the four two-day trips), and **4** VIP-only products. Rows for the removed products below are kept as history. Prices: see [COMMERCIAL-PRICING-REVISION.md](COMMERCIAL-PRICING-REVISION.md).
+
 ## Totals
 
 | | Count |

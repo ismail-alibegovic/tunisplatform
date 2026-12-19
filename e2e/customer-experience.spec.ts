@@ -129,9 +129,9 @@ test.describe("comparing and remembering", () => {
   test("the comparison shows the same prices and times as the excursion", async ({ page }) => {
     await page.goto(`/en/compare?tours=${HERITAGE},${SAHARA}`);
     const view = page.getByTestId("compare-view");
-    await expect(view.getByTestId("compare-row-adult")).toContainText("€59");
-    await expect(view.getByTestId("compare-row-child")).toContainText("€29.50");
-    await expect(view.getByTestId("compare-row-tiers")).toContainText("€89");
+    await expect(view.getByTestId("compare-row-adult")).toContainText("€49");
+    await expect(view.getByTestId("compare-row-child")).toContainText("€24.50");
+    await expect(view.getByTestId("compare-row-tiers")).toContainText("€75");
     await expect(view.getByTestId("compare-row-back")).toContainText("17:15");
     for (const width of [320, 768, 1440]) {
       await page.setViewportSize({ width, height: 800 });
@@ -172,10 +172,11 @@ test.describe("map page", () => {
     await page.setViewportSize(PHONE);
     await page.goto("/en/map");
     await expect(page.getByTestId("map-marker-monastir")).toBeVisible({ timeout: 12_000 });
-    await page.getByTestId("map-place").selectOption("dougga");
-    await expect(page).toHaveURL(/place=dougga/);
+    // Dougga is now reached from Hammamet only, so the Monastir map uses El Jem.
+    await page.getByTestId("map-place").selectOption("el-jem-amphitheatre");
+    await expect(page).toHaveURL(/place=el-jem-amphitheatre/);
     const card = page.getByTestId("map-place-card");
-    await expect(card).toContainText("Dougga");
+    await expect(card).toContainText("El Jem");
     const trips = page.locator('[data-testid^="map-trip-"]:not([data-testid="map-trip-count"])');
     expect(await trips.count()).toBeGreaterThan(0);
     await trips.first().click();

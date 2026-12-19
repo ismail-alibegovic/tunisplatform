@@ -268,7 +268,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
         width: viewport.width,
         height: viewport.height,
       });
-      await page.goto("/tours/zaghouan-countryside-farm-culinary-day");
+      await page.goto("/tours/sahel-family-leisure-centre-session");
 
       await expect(page.getByTestId("sample-unconfirmed-notice")).toBeVisible();
       const bodyText = await page.locator("body").innerText();
@@ -371,28 +371,28 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await assertNoHorizontalOverflow(page, "el-jem detail mobile");
   });
 
-  test("09. Shared per-person scales with adults; VIP scales too; the yacht day is quoted on request", async ({
+  test("09. Shared per-person scales with adults; VIP scales too; the private camp is quoted on request", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    // Shared group on El Jem (€59 / adult)
+    // Shared group on El Jem (€49 / adult from Monastir)
     await page.goto("/tours/el-jem-kairouan-monastir-heritage");
     const mod = page.getByTestId("desktop-booking-module");
     await mod.getByTestId("booking-date-input").fill(SUMMER_DATE);
-    // Default is 2 adults = €118
-    await expect(mod.getByTestId("booking-total-price")).toContainText("€118");
-    await mod.getByTestId("adults-increment").click(); // 3 adults = €177
-    await expect(mod.getByTestId("booking-total-price")).toContainText("€177");
+    // Default is 2 adults = €98
+    await expect(mod.getByTestId("booking-total-price")).toContainText("€98");
+    await mod.getByTestId("adults-increment").click(); // 3 adults = €147
+    await expect(mod.getByTestId("booking-total-price")).toContainText("€147");
 
-    // VIP is also per person (€89 / adult): 3 adults = €267
+    // VIP is also per person (€75 / adult): 3 adults = €225
     await mod.locator('[data-tour-type="private"]').first().click();
-    await expect(mod.getByTestId("booking-total-price")).toContainText("€267");
+    await expect(mod.getByTestId("booking-total-price")).toContainText("€225");
 
-    // The yacht day has no confirmed per-person rate and is never priced at zero
-    await page.goto("/tours/private-mediterranean-yacht-charter");
+    // The private camp has no confirmed per-person rate and is never priced at zero
+    await page.goto("/tours/two-day-private-desert-camp-starlight");
     await expect(mod).toContainText("Price on request");
-    expect(await mod.innerText()).not.toMatch(/€0\b|€590/);
+    expect(await mod.innerText()).not.toMatch(/€0\b/);
   });
 
   test("10. Build Your Trip: 2-day Sahara overlap conflict & partial-total honesty with on-request tour", async ({
@@ -418,6 +418,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
 
     // Also add an on-request tour -> verify partial-total honesty
     await page
+      // The eco-farm is VIP-only: in a Standard plan it is on request.
       .getByTestId("tb-add-zaghouan-countryside-farm-culinary-day")
       .click();
     const estimate = page.getByTestId("tb-price-estimate");

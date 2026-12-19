@@ -636,6 +636,11 @@ export function CheckoutFlow({
 
     const matchingVariant =
       nextOption.variants.find(
+        (v) =>
+          v.tourType === resolved.variant.tourType &&
+          v.option === resolved.variant.option,
+      ) ??
+      nextOption.variants.find(
         (v) => v.tourType === resolved.variant.tourType,
       ) ?? nextOption.variants[0];
     const nextPickups = resolvePickupLocationsForOption(

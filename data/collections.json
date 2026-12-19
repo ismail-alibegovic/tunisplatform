@@ -152,12 +152,12 @@
         "editorialNote": "A full day by boat to two flat, sandy islands."
       },
       {
-        "tourSlug": "private-mediterranean-yacht-charter",
-        "editorialNote": "A VIP boat day for your own party, quoted on request."
+        "tourSlug": "sahel-pirate-boat-coastal-cruise",
+        "editorialNote": "A wooden boat along the coast, with a swim in the open sea."
       },
       {
-        "tourSlug": "mediterranean-catamaran-sailing",
-        "editorialNote": "A few hours under sail with a swim stop."
+        "tourSlug": "mediterranean-watersports-jetski-parasail-bay",
+        "editorialNote": "Jet ski and parasailing in the bay at Port El Kantaoui."
       },
       {
         "tourSlug": "mahdia-traditional-fishing-cove-swim",
@@ -320,11 +320,6 @@
     "filteredToursHref": "/tours?format=vip",
     "items": [
       {
-        "tourSlug": "private-mediterranean-yacht-charter",
-        "recommendedDay": 1,
-        "editorialNote": "A VIP boat day for your own party, quoted on request."
-      },
-      {
         "tourSlug": "tunis-medina-carthage-sidi-bou-said",
         "recommendedDay": 2,
         "editorialNote": "Souks, ruins by the sea and the blue-and-white village."
@@ -366,10 +361,6 @@
       {
         "tourSlug": "camel-caravan-sunset-experience",
         "editorialNote": "An easy ride before dinner, with warm bread."
-      },
-      {
-        "tourSlug": "mediterranean-catamaran-sailing",
-        "editorialNote": "A few hours under sail with a swim stop."
       },
       {
         "tourSlug": "el-jem-roman-amphitheatre-half-day",
@@ -480,10 +471,6 @@
       {
         "tourSlug": "camel-caravan-sunset-experience",
         "editorialNote": "An easy ride before dinner, with warm bread."
-      },
-      {
-        "tourSlug": "mediterranean-catamaran-sailing",
-        "editorialNote": "A few hours under sail with a swim stop."
       },
       {
         "tourSlug": "coastal-horseback-riding",

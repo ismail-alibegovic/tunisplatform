@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "essential-tunisia",
+    "image": "sidi-bou-said-rooftops",
+    "tours": ["el-jem-kairouan-day", "tunis-medina-carthage-sidi-bou-said", "two-day-sahara-express"],
+    "discount": { "type": "percent", "value": 10 },
+    "status": "proposed",
+    "title": { "en": "Essential Tunisia", "pl": "Tunezja w pigułce" },
+    "summary": {
+      "en": "The amphitheatre and the holy city, the capital and Carthage, then two days in the Sahara.",
+      "pl": "Amfiteatr i święte miasto, stolica i Kartagina, potem dwa dni na Saharze."
+    }
+  },
+  {
+    "slug": "roman-tunisia",
+    "image": "el-jem-arena",
+    "tours": ["dougga-testour-heritage-day", "carthage-sidi-bou-said-half-day", "el-jem-roman-amphitheatre-half-day"],
+    "discount": { "type": "percent", "value": 8 },
+    "status": "proposed",
+    "title": { "en": "Roman Tunisia", "pl": "Rzymska Tunezja" },
+    "summary": {
+      "en": "Dougga, Carthage and El Jem: the three great Roman sites, from Hammamet.",
+      "pl": "Dougga, Kartagina i El Dżem: trzy wielkie rzymskie miejsca, z Hammametu."
+    }
+  },
+  {
+    "slug": "family-getaway",
+    "image": "friguia-park-giraffes",
+    "tours": ["friguia-animal-park-family-safari", "family-pirate-ship-calm-water-snorkeling", "camel-caravan-sunset-experience"],
+    "discount": { "type": "percent", "value": 7 },
+    "status": "proposed",
+    "title": { "en": "Family Getaway", "pl": "Wakacje z dziećmi" },
+    "summary": {
+      "en": "Animals at Friguia, a calm morning at sea and a camel ride at sunset. Short days, easy for children.",
+      "pl": "Zwierzęta we Friguii, spokojny poranek na morzu i wielbłądy o zachodzie słońca. Krótkie dni, łatwe dla dzieci."
+    }
+  },
+  {
+    "slug": "authentic-tunisia",
+    "image": "zaghouan-zriba-el-oulia",
+    "tours": ["hergla-zriba-el-oulia", "market-to-table-tunisian-home-cooking-class", "mahdia-fatimid-medina-cape-africa"],
+    "discount": { "type": "percent", "value": 7 },
+    "status": "proposed",
+    "title": { "en": "Authentic Tunisia", "pl": "Prawdziwa Tunezja" },
+    "summary": {
+      "en": "A village in the hills, a market and a home kitchen, and the old town of Mahdia.",
+      "pl": "Wioska na wzgórzach, targ i domowa kuchnia oraz stare miasto Mahdii."
+    }
+  },
+  {
+    "slug": "sahara-and-beyond",
+    "image": "hero-sahara-dunes",
+    "tours": ["two-day-ksar-ghilane-matmata", "kairouan-monastir-day", "mahdia-fatimid-medina-cape-africa"],
+    "discount": { "type": "percent", "value": 8 },
+    "status": "proposed",
+    "title": { "en": "Sahara & Beyond", "pl": "Sahara i nie tylko" },
+    "summary": {
+      "en": "A night in a desert camp at Ksar Ghilane, then Kairouan, Monastir and Mahdia on the coast.",
+      "pl": "Noc w obozie na pustyni w Ksar Ghilane, potem Kairuan, Monastyr i Mahdia na wybrzeżu."
+    }
+  },
+  {
+    "slug": "short-escapes",
+    "image": "monastir-ribat-walls",
+    "tours": ["monastir-ribat-medina-half-day", "el-jem-roman-amphitheatre-half-day", "sahel-pirate-boat-coastal-cruise"],
+    "discount": { "type": "percent", "value": 5 },
+    "status": "proposed",
+    "title": { "en": "Short Escapes", "pl": "Krótkie wypady" },
+    "summary": {
+      "en": "Three half days: the Monastir ribat, the El Jem amphitheatre and a boat along the coast.",
+      "pl": "Trzy półdniowe wyjazdy: ribat w Monastyrze, amfiteatr w El Dżem i rejs wzdłuż wybrzeża."
+    }
+  },
+  {
+    "slug": "grand-tunisia-experience",
+    "image": "carthage-antonine-sea",
+    "tours": [
+      "tunis-medina-carthage-sidi-bou-said",
+      "el-jem-kairouan-monastir-heritage",
+      "two-day-sahara-express",
+      "mahdia-fatimid-medina-cape-africa",
+      "friguia-animal-park-family-safari"
+    ],
+    "discount": { "type": "percent", "value": 10 },
+    "status": "proposed",
+    "title": { "en": "Grand Tunisia Experience", "pl": "Wielka podróż po Tunezji" },
+    "summary": {
+      "en": "A week of excursions from your hotel: the capital, the Sahel heritage, the Sahara, Mahdia and Friguia.",
+      "pl": "Tydzień wycieczek z hotelu: stolica, zabytki Sahelu, Sahara, Mahdia i Friguia."
+    }
+  }
+]

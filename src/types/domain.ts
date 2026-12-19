@@ -205,8 +205,13 @@ export const TourPriceRuleSchema = z.object({
   maxParticipants: z.number().int().min(1).default(50),
   depositPercentage: z.number().min(0).max(100).default(30),
   priceNote: z.string().optional(),
+  /** Who set this price: the client, a proposal awaiting the operator, or nobody yet. */
+  priceStatus: z.enum(["client-confirmed", "proposed", "on-request"]).optional(),
 });
 export type TourPriceRule = z.infer<typeof TourPriceRuleSchema>;
+
+export const VariantOptionSchema = z.enum(["hotel", "camp", "without-meal", "with-meal"]);
+export type VariantOption = z.infer<typeof VariantOptionSchema>;
 
 export const TourVariantSchema = z.object({
   id: z.string().min(1),
@@ -216,6 +221,8 @@ export const TourVariantSchema = z.object({
   vehicleLabel: z.string().optional(),
   languages: z.array(z.string()).min(1),
   priceRule: TourPriceRuleSchema,
+  /** Set when several variants of one tier differ only by the night or the meal. */
+  option: VariantOptionSchema.optional(),
 });
 export type TourVariant = z.infer<typeof TourVariantSchema>;
 
@@ -890,6 +897,22 @@ export const CustomTripRequestSchema = z.object({
     .default("comfort"),
   pickupHotel: z.string().trim().optional(),
   journey: JourneyDetailsSchema.optional(),
+  /** Night or meal chosen per excursion, where one is offered. */
+  selectedOptions: z
+    .array(z.object({ tourSlug: z.string().min(1), option: VariantOptionSchema }))
+    .optional(),
+  /** The package the plan was built from, and its price per adult at the time. */
+  packageOffer: z
+    .object({
+      slug: z.string().min(1),
+      eligible: z.boolean(),
+      subtotalPerAdult: z.number().nonnegative(),
+      supplementsPerAdult: z.number().nonnegative(),
+      discountPerAdult: z.number().nonnegative(),
+      totalPerAdult: z.number().nonnegative(),
+      status: z.enum(["proposed", "operator-confirmed"]),
+    })
+    .optional(),
   leadTraveller: LeadTravellerSchema,
   notes: z.string().trim().max(2000).optional(),
   status: z

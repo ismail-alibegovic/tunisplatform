@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { addDaysToIsoDate, parseIsoDate } from "@/lib/utils";
-import { DEPARTURE_HUB_SLUGS, type DepartureHubSlug } from "@/types/domain";
+import {
+  DEPARTURE_HUB_SLUGS,
+  VariantOptionSchema,
+  type DepartureHubSlug,
+} from "@/types/domain";
 
 /** The planner covers two weeks at most. */
 export const MAX_PLAN_DAYS = 14;
@@ -23,10 +27,20 @@ export const TripPlanSchema = z.object({
   hotel: z.string().max(120).default(""),
   pickupId: z.string().max(80).default(""),
   trips: z
-    .array(z.object({ slug, date: isoDate, city: z.enum(DEPARTURE_HUB_SLUGS) }))
+    .array(
+      z.object({
+        slug,
+        date: isoDate,
+        city: z.enum(DEPARTURE_HUB_SLUGS),
+        /** Night or meal chosen where the excursion offers one. */
+        option: VariantOptionSchema.optional(),
+      }),
+    )
     .max(MAX_ENTRIES),
   places: z.array(z.object({ id: slug, date: isoDate })).max(MAX_ENTRIES),
   freeDates: z.array(isoDate).max(MAX_PLAN_DAYS).default([]),
+  /** The excursion package the plan was started from, if any. */
+  package: slug.optional(),
 });
 export type TripPlan = z.infer<typeof TripPlanSchema>;
 
@@ -73,7 +87,7 @@ export function encodePlan(plan: TripPlan): URLSearchParams {
       plan.trips
         .map(
           (trip) =>
-            `${trip.slug}.${day(trip.date)}${trip.city === plan.city ? "" : `.${trip.city}`}`,
+            `${trip.slug}.${day(trip.date)}${trip.city === plan.city && !trip.option ? "" : `.${trip.city}`}${trip.option ? `.${trip.option}` : ""}`,
         )
         .join("_"),
     );
@@ -84,6 +98,7 @@ export function encodePlan(plan: TripPlan): URLSearchParams {
       plan.places.map((place) => `${place.id}.${day(place.date)}`).join("_"),
     );
   }
+  if (plan.package) params.set("pkg", plan.package);
   if (plan.freeDates.length > 0) {
     params.set("free", plan.freeDates.filter((date) => date >= start).map(day).join("_"));
   }
@@ -116,14 +131,20 @@ export function decodePlan(params: URLSearchParams): TripPlan | null {
     children: Number(params.get("children") ?? 0),
     tier: params.get("format") === "vip" ? "vip" : "standard",
     trips: list("trips").map((entry) => {
-      const [tripSlug, offset, tripCity] = entry.split(".");
-      return { slug: tripSlug, date: at(offset), city: tripCity ?? city };
+      const [tripSlug, offset, tripCity, option] = entry.split(".");
+      return {
+        slug: tripSlug,
+        date: at(offset),
+        city: tripCity ?? city,
+        ...(option ? { option } : {}),
+      };
     }),
     places: list("places").map((entry) => {
       const [id, offset] = entry.split(".");
       return { id, date: at(offset) };
     }),
     freeDates: list("free").map(at),
+    ...(params.get("pkg") ? { package: params.get("pkg") } : {}),
   });
   return parsed.success ? parsed.data : null;
 }

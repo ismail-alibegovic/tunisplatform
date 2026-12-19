@@ -52,7 +52,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (56 tours: 40 excursions, 16 circuits), destinations.json (6 cities), and collections.json (15 collections)", async () => {
+  it("validates excursions.json (52 tours: 38 excursions, 14 circuits), destinations.json (6 cities), and collections.json (15 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -63,12 +63,12 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(56);
+    expect(tours).toHaveLength(52);
     expect(destinations).toHaveLength(6);
     expect(collections).toHaveLength(15);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(56);
+    expect(dataset.tours).toHaveLength(52);
     expect(dataset.departureCities).toHaveLength(6);
     expect(dataset.collections).toHaveLength(15);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
@@ -94,7 +94,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(40);
+    expect(slugs.size).toBe(38);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -165,8 +165,8 @@ describe("catalogue data integrity & schema conformance", () => {
       expect(tour.weatherDependency.note.length).toBeGreaterThan(5);
     }
 
+    // The eco-farm now has the client's price (December 2026 revision).
     const expectedSampleSlugs = [
-      "zaghouan-countryside-farm-culinary-day",
       "sahel-family-leisure-centre-session",
       "hammamet-medina-nabeul-korba-wetlands",
     ];
@@ -215,9 +215,9 @@ describe("catalogue data integrity & schema conformance", () => {
     const archived = (await loadCatalogDatasetFromDisk()).tours.filter(
       (tour) => tour.durationDays >= 3,
     );
-    expect(archived).toHaveLength(16);
+    expect(archived).toHaveLength(14);
     expect(archived.map((tour) => catalog.getTourBySlug(tour.slug))).toEqual(
-      Array(16).fill(undefined),
+      Array(14).fill(undefined),
     );
   });
 
@@ -353,16 +353,8 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(onRequestCount).toBeGreaterThanOrEqual(4);
     expect(blackoutCount).toBeGreaterThanOrEqual(1);
 
-    // The yacht day has no confirmed per-person rate, so it is quoted
-    const yachtTour = catalog.getTourBySlug(
-      "private-mediterranean-yacht-charter",
-    );
-    expect(yachtTour).toBeDefined();
-    for (const option of yachtTour!.departureOptions) {
-      for (const variant of option.variants) {
-        expect(variant.priceRule.basis).toBe("on-request");
-      }
-    }
+    // The yacht day was removed by the client in the December 2026 revision.
+    expect(catalog.getTourBySlug("private-mediterranean-yacht-charter")).toBeUndefined();
 
     // On-request tour starting price must return isOnRequest=true and null amount (never 0)
     const starlightTour = catalog.getTourBySlug(
@@ -474,7 +466,7 @@ describe("catalogue data integrity & schema conformance", () => {
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
     expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(6);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(40);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(38);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
       "ADM-2026-MON01",

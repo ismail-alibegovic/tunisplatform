@@ -24,12 +24,12 @@ for (const locale of ["en", "pl"]) {
     const tourLink = `h3 a[href*="/tours/${excursion}"]`;
     const title = catalogue.locator(tourLink);
     const card = catalogue.locator("article").filter({ has: page.locator(tourLink) });
-    await expect(card.getByTestId("tour-card-price")).toContainText("26");
+    await expect(card.getByTestId("tour-card-price")).toContainText("25");
     await title.click();
     await expect(page).toHaveURL(/tier=standard.*city=monastir/);
     const comparison = page.getByTestId("tour-option-comparison");
-    await expect(comparison).toContainText("26");
-    await expect(comparison).toContainText("39");
+    await expect(comparison).toContainText("25");
+    await expect(comparison).toContainText("49");
     await expect(comparison.getByRole("listitem")).toHaveCount(2);
 
     await page.getByTestId("tour-add-to-plan").click();
@@ -50,9 +50,9 @@ test("VIP cards show the VIP fare and the homepage links open the planner and tr
   const tourLink = `h3 a[href*="/tours/${excursion}"]`;
   const title = catalogue.locator(tourLink);
   const card = catalogue.locator("article").filter({ has: page.locator(tourLink) });
-  await expect(card.getByTestId("tour-card-price")).toContainText("39");
+  await expect(card.getByTestId("tour-card-price")).toContainText("49");
   await title.click();
-  await expect(page.getByTestId("mobile-key-facts-strip")).toContainText("39");
+  await expect(page.getByTestId("mobile-key-facts-strip")).toContainText("49");
   await expect(page.getByTestId("tour-add-to-plan")).toHaveAttribute(
     "href",
     /format=vip$/,

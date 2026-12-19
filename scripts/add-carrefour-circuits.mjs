@@ -457,104 +457,6 @@ const CIRCUITS = [
     ],
   },
 
-  {
-    slug: "four-day-new-year-in-the-sahara",
-    code: "ny4",
-    title: T("4-Day New Year in the Sahara", "Cztery dni: Sylwester na Saharze"),
-    subtitle: T(
-      "From 30 December to 2 January: El Jem and Matmata, New Year's Eve dinner in a tent at the dunes of Douz, then the oases of Tozeur.",
-      "Od 30 grudnia do 2 stycznia: El Dżem i Matmata, sylwestrowa kolacja w namiocie na wydmach Duzu, potem oazy Tozeuru.",
-    ),
-    region: T("El Jem, Matmata, Douz, Chott el Jerid, Tozeur, Chebika & Kairouan", "El Dżem, Matmata, Duz, Szott el-Dżerid, Tozeur, Szebika i Kairuan"),
-    category: "sahara-desert",
-    secondary: ["cultural-historical"],
-    days: 4,
-    featured: false,
-    seasons: ["winter"],
-    months: [12, 1],
-    difficulty: "easy",
-    family: true,
-    summary: T(
-      "A dated winter departure: two nights in Douz with New Year's Eve in a Bedouin tent at the edge of the Grand Erg, a night in Tozeur and the mountain oases on New Year's Day.",
-      "Wyjazd w stałym terminie zimowym: dwie noce w Duzie z sylwestrem w beduińskim namiocie na skraju Wielkiego Ergu, noc w Tozeurze i górskie oazy w Nowy Rok.",
-    ),
-    editorial: T(
-      "The coast is quiet at the turn of the year, and the Sahara is at its best: cool, clear days and cold, starry nights.\nThis short journey leaves on 30 December by El Jem and Matmata and reaches Douz in time for sunset. New Year's Eve is spent in the desert: the salt flat in the morning, lunch in the palm grove, a camel or carriage ride across the dunes at dusk and dinner with music in a large Bedouin tent. Those who wish can sleep at a desert camp.\nOn New Year's Day you cross the Chott el Jerid to Tozeur and the oases of Chebika and Tamerza, and on 2 January you return by Kairouan.",
-      "Na przełomie roku wybrzeże jest spokojne, a Sahara w najlepszej formie: chłodne, przejrzyste dni i zimne, gwiaździste noce.\nTa krótka podróż rusza 30 grudnia przez El Dżem i Matmatę i dociera do Duzu na zachód słońca. Sylwestra spędzasz na pustyni: rano solne jezioro, obiad w gaju palmowym, o zmierzchu przejażdżka na wielbłądzie lub bryczką przez wydmy, a wieczorem kolacja z muzyką w dużym beduińskim namiocie. Chętni mogą przenocować w obozie na pustyni.\nW Nowy Rok przejeżdżasz przez Szott el-Dżerid do Tozeuru i oaz Szebika i Tamerza, a 2 stycznia wracasz przez Kairuan.",
-    ),
-    highlights: [
-      T("New Year's Eve dinner in a Bedouin tent at the dunes", "Sylwestrowa kolacja w beduińskim namiocie na wydmach"),
-      T("Camel or carriage ride across the dunes at sunset", "Przejażdżka na wielbłądzie lub bryczką przez wydmy o zachodzie"),
-      T("El Jem and the underground houses of Matmata", "El Dżem i podziemne domy Matmaty"),
-      T("New Year's Day in the oases of Chebika and Tamerza", "Nowy Rok w oazach Szebika i Tamerza"),
-    ],
-    included: stdIncluded(3, [T("New Year's Eve dinner with music", "Kolacja sylwestrowa z muzyką"), T("Camel or carriage ride on 31 December", "Przejażdżka na wielbłądzie lub bryczką 31 grudnia")]),
-    excluded: [...stdExcluded, T("A night at the desert camp instead of the hotel", "Noc w obozie na pustyni zamiast w hotelu")],
-    goodToKnow: [
-      T("Desert nights in winter are cold, often near freezing; bring a warm layer.", "Zimowe noce na pustyni są zimne, często bliskie zera; weź ciepłą warstwę."),
-      T("Days 1 and 4 have about six hours on the road, with stops between.", "Dni 1 i 4 to około sześciu godzin w drodze, z postojami po drodze."),
-      T("The dates are fixed; other dates in winter are possible as a private journey.", "Terminy są stałe; inne zimowe terminy są możliwe jako podróż prywatna."),
-      T("This is a proposed departure. It runs only if the operator confirms it; it is not a guaranteed departure.", "To proponowany wyjazd. Odbędzie się tylko po potwierdzeniu przez organizatora; nie jest to wyjazd gwarantowany."),
-    ],
-    seasonalNote: T(
-      "Runs once a year, from 30 December to 2 January. The same route works on other winter dates without the New Year's dinner.",
-      "Odbywa się raz w roku, od 30 grudnia do 2 stycznia. Ta sama trasa sprawdza się w inne zimowe terminy, bez kolacji sylwestrowej.",
-    ),
-    weather: T("Wind can cancel the dune ride; the dinner takes place in any case.", "Wiatr może odwołać przejażdżkę po wydmach; kolacja odbywa się w każdym przypadku."),
-    images: ["activity-desert-camp-stars", "douz-desert-dunes", "activity-camel-caravan", "el-jem-exterior", "matmata-troglodyte-pit", "chott-el-jerid-horizon", "chebika-mountain-oasis", "kairouan-great-mosque"],
-    cover: "activity-desert-camp-stars",
-    checkpoints: [
-      ["dep", 1, "departure", T("Hotel pickup", "Odbiór z hotelu"), T("Selected departure city", "Wybrane miasto wyjazdu"), [35.7643, 10.8113], 0, "douz-desert-gateway", T("30 December, early morning.", "30 grudnia, wczesnym rankiem.")],
-      ["eljem", 1, "attraction", T("El Jem amphitheatre", "Amfiteatr w El Dżem"), T("El Jem", "El Dżem"), [35.2964, 10.7069], 50, "el-jem-exterior", T("The Roman arena.", "Rzymska arena."), null, "el-jem-amphitheatre"],
-      ["matm", 1, "attraction", T("Matmata", "Matmata"), T("Matmata", "Matmata"), [33.5446, 9.967], 75, "matmata-troglodyte-pit", T("Lunch near the underground houses.", "Obiad przy podziemnych domach."), null, "matmata"],
-      ["douz1", 1, "overnight", T("Night in Douz", "Noc w Duzie"), T("Douz", "Duz"), [33.4663, 9.0203], 30, "douz-desert-dunes", T("Sunset at the dunes.", "Zachód słońca na wydmach."), T("Hotel confirmed by the operator.", "Hotel potwierdza organizator."), "douz"],
-      ["chott", 2, "attraction", T("Chott el Jerid", "Szott el-Dżerid"), T("Chott el Jerid", "Szott el-Dżerid"), [33.9328, 8.47], 40, "chott-el-jerid-horizon", T("The salt flat in the morning light.", "Solne jezioro w porannym świetle."), null, "chott-el-jerid"],
-      ["tent", 2, "attraction", T("Dunes and New Year's Eve tent", "Wydmy i namiot sylwestrowy"), T("Dunes near Douz", "Wydmy koło Duzu"), [33.43, 9.02], 240, "activity-camel-caravan", T("Camel or carriage ride at dusk, then dinner and music in the tent.", "O zmierzchu wielbłąd lub bryczka, potem kolacja i muzyka w namiocie.")],
-      ["douz2", 2, "overnight", T("Night in Douz", "Noc w Duzie"), T("Douz", "Duz"), [33.4663, 9.0203], 30, "activity-desert-camp-stars", T("Back to the hotel, or a night at the camp.", "Powrót do hotelu albo noc w obozie."), T("Hotel or camp confirmed by the operator.", "Hotel lub obóz potwierdza organizator."), "douz"],
-      ["cheb", 3, "attraction", T("Chebika and Tamerza", "Szebika i Tamerza"), T("Chebika", "Szebika"), [34.3231, 7.941], 90, "chebika-mountain-oasis", T("The mountain oases on New Year's Day.", "Górskie oazy w Nowy Rok."), null, "chebika"],
-      ["toz", 3, "overnight", T("Night in Tozeur", "Noc w Tozeurze"), T("Tozeur", "Tozeur"), [33.9197, 8.1335], 45, "tozeur-oasis-palms", T("A quiet evening by the palm grove.", "Spokojny wieczór przy gaju palmowym."), T("Hotel confirmed by the operator.", "Hotel potwierdza organizator."), "tozeur"],
-      ["kair", 4, "attraction", T("Kairouan", "Kairuan"), T("Kairouan", "Kairuan"), [35.6815, 10.1039], 60, "kairouan-great-mosque", T("The Great Mosque on the way home.", "Wielki Meczet w drodze powrotnej."), T("Shoulders and knees covered.", "Zakryte ramiona i kolana."), "kairouan-great-mosque"],
-      ["ret", 4, "return", T("Return to your hotel", "Powrót do hotelu"), T("Selected departure city", "Wybrane miasto wyjazdu"), [35.7643, 10.8113], 0, "monastir-coast", T("2 January, late afternoon.", "2 stycznia, późnym popołudniem.")],
-    ],
-    plan: {
-      nights: 3,
-      arrival: ["hotel"],
-      departure: ["hotel"],
-      endpointNote: T(
-        "This dated departure starts and ends at your hotel in one of our six towns. Airport transfers are not part of it.",
-        "Ten wyjazd w stałym terminie zaczyna się i kończy w Twoim hotelu w jednym z naszych sześciu miast. Transfery lotniskowe nie są jego częścią.",
-      ),
-      days: [
-        { day: 1, title: T("30 December: El Jem, Matmata and Douz", "30 grudnia: El Dżem, Matmata i Duz"), summary: T("South through the Sahel to the edge of the dunes.", "Na południe przez Sahel na skraj wydm."), meals: { breakfast: "not-included", lunch: "included", dinner: "included" }, accommodationId: "douz" },
-        { day: 2, title: T("31 December: New Year's Eve in the desert", "31 grudnia: sylwester na pustyni"), summary: T("The salt flat, lunch in the palm grove, a ride at dusk and dinner in the tent.", "Solne jezioro, obiad w gaju palmowym, przejażdżka o zmierzchu i kolacja w namiocie."), meals: MEALS.BLD, accommodationId: "douz" },
-        { day: 3, title: T("1 January: Tozeur and the mountain oases", "1 stycznia: Tozeur i górskie oazy"), summary: T("A late start, then Chebika and Tamerza.", "Późny start, potem Szebika i Tamerza."), meals: MEALS.BLD, accommodationId: "tozeur" },
-        { day: 4, title: T("2 January: Kairouan and home", "2 stycznia: Kairuan i powrót"), summary: T("The holy city on the way back to the coast.", "Święte miasto w drodze na wybrzeże."), meals: MEALS.BL, accommodationId: null },
-      ],
-      accommodations: [
-        { id: "douz", type: "hotel", place: T("Douz", "Duz"), category: T("4-star hotel", "Hotel 4*"), vipCategory: T("Private tent at a desert camp, or the best hotel", "Prywatny namiot w obozie na pustyni albo najlepszy hotel"), status: "illustrative", description: T("Nights 1 and 2. On New Year's Eve you may sleep at the desert camp instead, if places remain.", "Noce 1 i 2. W sylwestra możesz zamiast tego spać w obozie na pustyni, jeśli będą miejsca."), roomTypes: ["single", "double", "twin", "triple"], imageId: "douz-desert-gateway", imageIllustrative: true },
-        { id: "camp", type: "desert-camp", place: T("Dunes near Douz", "Wydmy koło Duzu"), category: T("Fixed desert camp (optional)", "Stały obóz na pustyni (opcja)"), status: "illustrative", description: T("Tents with beds and shared washrooms, for the night of 31 December.", "Namioty z łóżkami i wspólne łazienki, na noc 31 grudnia."), roomTypes: ["double", "twin", "triple"], imageId: "activity-desert-camp-stars", imageIllustrative: true },
-        { id: "tozeur", type: "hotel", place: T("Tozeur", "Tozeur"), category: T("4-star hotel", "Hotel 4*"), vipCategory: T("5-star hotel", "Hotel 5*"), status: "illustrative", description: T("Night 3.", "Noc 3."), roomTypes: ["single", "double", "twin", "triple"], imageId: "tozeur-oasis-palms", imageIllustrative: true },
-      ],
-      optionalExperiences: [
-        { id: "camp-night", day: 2, title: T("New Year's night at the desert camp", "Noc sylwestrowa w obozie na pustyni"), description: T("Sleep in a tent at the dunes instead of the hotel.", "Nocleg w namiocie na wydmach zamiast w hotelu.") },
-        { id: "quad", day: 1, title: T("Quad ride on the dunes", "Quady na wydmach"), description: T("About an hour before sunset on 30 December.", "Około godziny przed zachodem słońca 30 grudnia.") },
-      ],
-      tierComparison: STANDARD_VS_VIP(T("4-star hotels; shared table at the New Year's dinner", "Hotele 4*; wspólny stół na kolacji sylwestrowej"), T("Best hotels or a private tent; your own table", "Najlepsze hotele lub prywatny namiot; własny stół")),
-      guideLanguages: LANGS,
-      groupSize: { min: 2, max: 16 },
-      familySuitability: { level: "all-ages", note: T("Children are welcome; the night at the camp is cold for the very young.", "Dzieci są mile widziane; noc w obozie jest zimna dla najmłodszych.") },
-      pricing: { ...PRICING, occupancy: T("Prices are per person in a double or twin room. Travelling alone requires a single room with a supplement.", "Ceny dotyczą osoby w pokoju dwuosobowym. Osoba podróżująca sama potrzebuje pokoju jednoosobowego z dopłatą.") },
-      importantInfo: COMMON_INFO,
-      sources: [
-        { label: "Carrefour Voyages: Réveillon au cœur du désert tunisien (from Sousse)", url: `${CAR}/tunis/circuit-reveillon-au-coeur-du-desert-tunisien-au-depart-de-sousse?pageType=product&s_pid=700318`, productIds: ["700318"] },
-      ],
-    },
-    faqs: [
-      [T("Is the departure guaranteed?", "Czy wyjazd jest gwarantowany?"), T("No. It is a proposed departure; the operator confirms whether it runs and at what price.", "Nie. To proponowany wyjazd; organizator potwierdza, czy się odbędzie i w jakiej cenie.")],
-      [T("Can we do this route on other dates?", "Czy możemy przejechać tę trasę w innym terminie?"), T("Yes, as a private journey in winter, without the New Year's dinner. Ask through Customize this journey.", "Tak, jako podróż prywatna zimą, bez kolacji sylwestrowej. Zapytaj przez Dostosuj tę podróż.")],
-    ],
-  },
-
   // ── Added after the Carrefour + FRAM full review (docs/CARREFOUR-FRAM-FULL-AUDIT.md) ──
 
   {
@@ -848,7 +750,7 @@ function buildOverlay(c, record) {
 // Illustrative local times from the road legs: +10% on driving, an hour for
 // lunch, overnight arrivals not before 15:00. A guide, never a timetable.
 // Stops that happen at a set hour, whatever the road: sunsets and dinners.
-const FIXED = { "au5-zriba": 16 * 60 + 30, "gt11-zriba": 16 * 60, "ny4-tent": 16 * 60 + 30 };
+const FIXED = { "au5-zriba": 16 * 60 + 30, "gt11-zriba": 16 * 60 };
 
 function addTimes(tour, routes) {
   const clock = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(Math.round(m % 60)).padStart(2, "0")}`;

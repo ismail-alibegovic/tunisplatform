@@ -1,6 +1,7 @@
 "use client";
 
 import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { getPackagesCopy } from "@/lib/i18n/packages";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -402,6 +403,13 @@ export function Header() {
                         {nav.collections} <ArrowRight className="h-4 w-4" />
                       </LocaleLink>
                       <LocaleLink
+                        href="/packages"
+                        onClick={closePanel}
+                        className="inline-flex items-center gap-2 hover:text-accent"
+                      >
+                        {getPackagesCopy(locale).eyebrow} <ArrowRight className="h-4 w-4" />
+                      </LocaleLink>
+                      <LocaleLink
                         href="/map"
                         onClick={closePanel}
                         className="inline-flex items-center gap-2 hover:text-accent"
@@ -618,6 +626,7 @@ export function Header() {
                   {[
                     { href: "/experiences", label: messages.nav.experiences },
                     { href: "/collections", label: nav.collections },
+                    { href: "/packages", label: getPackagesCopy(locale).eyebrow },
                     { href: "/map", label: discover.mapPage.metaTitle },
                     { href: "/guide", label: discover.guide.nav },
                     { href: "/about", label: nav.about },

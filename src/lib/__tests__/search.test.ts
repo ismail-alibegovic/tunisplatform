@@ -52,7 +52,7 @@ describe("booking card search", () => {
     expect(days("full-day")).toEqual(new Set([1]));
     expect(days("multi-day")).toEqual(new Set([1, 2]));
     expect(search(tours, { duration: "half-day" })).toContain(
-      "mediterranean-catamaran-sailing",
+      "monastir-ribat-medina-half-day",
     );
   });
 

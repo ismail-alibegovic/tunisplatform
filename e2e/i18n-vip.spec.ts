@@ -216,8 +216,8 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
         await expect(cards.first()).toBeVisible();
         if (duration === "half-day") {
           await expect(cards.filter({
-            has: page.locator('h3 a[href*="mediterranean-catamaran-sailing"]'),
-          }).getByTestId("tour-card-duration")).toHaveText(locale === "pl" ? "3 godz. 45 min" : "3h 45m");
+            has: page.locator('h3 a[href*="monastir-ribat-medina-half-day"]'),
+          }).getByTestId("tour-card-duration")).toHaveText(locale === "pl" ? "3 godz. 30 min" : "3h 30m");
         }
       }
     }
@@ -321,23 +321,23 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     const mod = page.getByTestId("desktop-booking-module");
     await mod.getByTestId("booking-date-input").fill(SUMMER_DATE);
 
-    // Default Standard Experience (Wycieczka standardowa): €59 x 2 = €118
+    // Default Standard Experience (Wycieczka standardowa): €49 x 2 = €98
     const standardBtn = mod.locator('[data-tour-type="group"]').first();
     const vipBtn = mod.locator('[data-tour-type="private"]').first();
     await expect(standardBtn).toContainText("Wycieczka standardowa");
     await expect(vipBtn).toContainText("Wycieczka VIP");
-    await expect(mod.getByTestId("booking-total-price")).toContainText("118 €");
+    await expect(mod.getByTestId("booking-total-price")).toContainText("98 €");
 
-    // Switch to VIP Experience: €89 per person, so 2 adults = €178 and 3 = €267
+    // Switch to VIP Experience: €75 per person, so 2 adults = €150 and 3 = €225
     await vipBtn.click();
     await expect(vipBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(mod.getByTestId("booking-total-price")).toContainText("178 €");
+    await expect(mod.getByTestId("booking-total-price")).toContainText("150 €");
     await mod.getByTestId("adults-increment").click();
-    await expect(mod.getByTestId("booking-total-price")).toContainText("267 €");
+    await expect(mod.getByTestId("booking-total-price")).toContainText("225 €");
 
-    // Switch back to Standard Experience: €59 x 3 = €177 (no EUR->PLN conversion!)
+    // Switch back to Standard Experience: €49 x 3 = €147 (no EUR->PLN conversion!)
     await standardBtn.click();
-    await expect(mod.getByTestId("booking-total-price")).toContainText("177 €");
+    await expect(mod.getByTestId("booking-total-price")).toContainText("147 €");
     expect(await mod.innerText()).not.toMatch(/\bPLN\b|\bzł\b/i);
 
     // 15. Interactive map & checkpoints in PL and EN
@@ -349,7 +349,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     );
 
     // 13. VIP Quote Request when VIP pricing is "Cena na zapytanie" / "Price on request" (never €0)
-    await page.goto("/pl/tours/zaghouan-countryside-farm-culinary-day");
+    await page.goto("/pl/tours/sahel-family-leisure-centre-session");
     const zagMod = page.getByTestId("desktop-booking-module");
     await expect(zagMod.getByTestId("booking-total-price")).toContainText(
       "Cena na zapytanie",
