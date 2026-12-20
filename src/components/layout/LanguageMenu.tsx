@@ -63,6 +63,8 @@ export function LanguageMenu({
   };
 
   const onButtonKey = (event: KeyboardEvent<HTMLButtonElement>) => {
+    // Tab before focus has moved into the menu still closes it.
+    if (event.key === "Tab" && open) setOpen(false);
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       openMenu(
@@ -110,7 +112,15 @@ export function LanguageMenu({
   };
 
   return (
-    <div ref={rootRef} data-testid={testId} className={cn("relative", className)}>
+    <div
+      ref={rootRef}
+      data-testid={testId}
+      className={cn("relative", className)}
+      // Whatever moves focus out of the button and its menu closes the menu.
+      onBlur={(event) => {
+        if (open && !event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"

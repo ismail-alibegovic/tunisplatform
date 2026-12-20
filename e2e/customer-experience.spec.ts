@@ -288,12 +288,19 @@ test.describe("planner", () => {
   test("someone else's link does not push out the plan in progress", async ({ page }) => {
     await page.goto(`/en/build-your-trip?tours=${RIBAT}`);
     await expect(page.getByTestId(`tb-item-${RIBAT}`)).toBeVisible();
+    // The plan is stored once the page is interactive, not when it is first drawn.
+    await waitForInteractive(page);
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("adaymore_trip_draft_v1"))).toContain(RIBAT);
     await page.goto(
       `/en/build-your-trip?plan=1&start=2027-05-03&days=4&city=sousse&adults=3&format=vip&trips=${HERITAGE}.1`,
     );
     await expect(page.getByTestId(`tb-item-${HERITAGE}`)).toBeVisible();
+    await waitForInteractive(page);
     await expect(page.getByTestId("tb-departure-city")).toHaveValue("sousse");
+    // The plan in progress was kept aside under its own name.
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("adaymore_saved_plans_v1") ?? "")).toContain(RIBAT);
     await page.goto("/en/saved");
+    await waitForInteractive(page);
     await page.locator('[data-testid^="plan-open-"]').first().click();
     await expect(page.getByTestId(`tb-item-${RIBAT}`)).toBeVisible();
     await page.goto("/en/build-your-trip?plan=1&start=nonsense");

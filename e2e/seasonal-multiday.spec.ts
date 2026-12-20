@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import excursions from "../data/excursions.json";
+import { waitForInteractive } from "./helpers/ready";
 
 // Seasonal emphasis on the homepage and the longer, proposed journeys.
 const proposed = excursions.filter(
@@ -55,7 +56,10 @@ test.describe("Seasonal homepage", () => {
   test("spring mixes both, in Polish on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/pl");
+    // The tabs are server-rendered; a click before the page is interactive is lost.
+    await waitForInteractive(page);
     await page.getByTestId("season-tab-spring").click();
+    await expect(page.getByTestId("season-tab-spring")).toHaveAttribute("aria-pressed", "true");
     // Wait for the picks to re-render after the tab change.
     await expect
       .poll(async () => (await picks(page)).filter((href) => href.includes("/circuits/")).length)
