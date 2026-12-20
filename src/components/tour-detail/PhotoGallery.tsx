@@ -105,6 +105,12 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
     setCarouselIndex(clamped);
   }, [totalCount]);
 
+  // A swipe made before the page became interactive fired no handler: read the
+  // real position once, so the counter never names the wrong photo.
+  useEffect(() => {
+    handleCarouselScroll();
+  }, [handleCarouselScroll]);
+
   const scrollCarouselTo = useCallback(
     (index: number) => {
       const el = carouselRef.current;

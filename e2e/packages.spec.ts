@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForInteractive } from "./helpers/ready";
 import excursions from "../data/excursions.json";
 import packages from "../data/packages.json";
 
@@ -50,6 +51,7 @@ test.describe("Excursion packages", () => {
 
   test("booking a package fills the planner and takes the discount off once", async ({ page }) => {
     await page.goto(`/en/build-your-trip?package=${ESSENTIAL.slug}&city=monastir`);
+    await waitForInteractive(page);
     for (const slug of ESSENTIAL.tours) await expect(visible(page, `tb-item-${slug}`)).toBeVisible();
     await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "true");
     await expect(visible(page, "tb-breakdown-subtotal")).toHaveText(euro(combined));

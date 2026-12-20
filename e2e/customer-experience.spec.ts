@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
+import { waitForInteractive } from "./helpers/ready";
 
 const HERITAGE = "el-jem-kairouan-monastir-heritage";
 const SAHARA = "two-day-sahara-express";
@@ -142,8 +143,11 @@ test.describe("comparing and remembering", () => {
   test("recently viewed keeps the order, one can go, and all can go", async ({ page }) => {
     await page.goto(`/en/tours/${HERITAGE}`);
     await expect(page.getByTestId("related-tours")).toBeVisible();
+    // The visit is remembered once the page is interactive; leave only then.
+    await waitForInteractive(page);
     await page.goto(`/en/tours/${RIBAT}`);
     await expect(page.getByTestId("related-tours")).toBeVisible();
+    await waitForInteractive(page);
     await page.goto("/pl");
     // The list is read from this device after the page is live; act once it is.
     await page.waitForLoadState("networkidle");

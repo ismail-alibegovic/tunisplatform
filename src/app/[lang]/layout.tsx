@@ -6,6 +6,7 @@ import { CompareTray } from "@/components/compare/CompareTray";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { HydrationMarker } from "@/components/layout/HydrationMarker";
 import { brandConfig } from "@/config/brand";
 import {
   ACTIVE_LOCALES,
@@ -121,6 +122,7 @@ export default async function LocaleRootLayout({
             <Footer />
             <CompareTray />
             <MobileTabBar />
+            <HydrationMarker />
           </TravelPreferencesProvider>
         </LocaleProvider>
       </body>
