@@ -167,8 +167,8 @@
   "en": "Why do prices vary slightly depending on my departure city?",
   "pl": true
  },
- "26ufulasuuw": {
-  "en": "Transfer distance and motorway tolls differ across our six departure cities. For example, reaching El Jem from Mahdia or Monastir takes under an hour, whereas departing from Hammamet or Tunis involves a longer A1 motorway transfer. Selecting your departure city updates starting prices accordingly.",
+ "2503zbi8mcb": {
+  "en": "Transfer distance and motorway tolls differ across our six mainland departure cities. For example, reaching El Jem from Mahdia or Monastir takes under an hour, whereas departing from Hammamet or Tunis involves a longer A1 motorway transfer. Selecting your departure city updates starting prices accordingly.",
   "pl": true
  },
  "1dwl0696g9r": {
@@ -215,16 +215,16 @@
   "en": "Pickups & Departures",
   "pl": true
  },
- "b547d4sbii": {
-  "en": "Hotel, riad, marina, and cruise-port pickups across our six Tunisian departure cities.",
+ "1hy589a2dss": {
+  "en": "Hotel, riad, marina, and cruise-port pickups in our six mainland towns, plus a separate island programme on Djerba.",
   "pl": true
  },
  "e7wi4ikx4y": {
   "en": "Which Tunisian cities do excursions depart from?",
   "pl": true
  },
- "24j6a0btda8": {
-  "en": "Excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui.",
+ "zmwomn5l8o": {
+  "en": "Mainland excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui. Djerba has its own short list of island excursions with pickups on the island; they cannot be combined with mainland trips in one plan.",
   "pl": true
  },
  "po2im4lu3l": {
@@ -1881,6 +1881,66 @@
   "en": "Show all {0}",
   "pl": true
  },
+ "101k0yaoxwa": {
+  "en": "Move “{title}” to {date}",
+  "pl": true
+ },
+ "74i830ez20": {
+  "en": "Switch departure to {city}",
+  "pl": true
+ },
+ "1yrt9l5r4s9": {
+  "en": "Try “{title}” ({date})",
+  "pl": true
+ },
+ "1q7ii77ei6m": {
+  "en": "“{title}” does not leave from {city}.",
+  "pl": true
+ },
+ "q7802wp9xk": {
+  "en": "“{title}” does not run in this season on {date}.",
+  "pl": true
+ },
+ "15x4nb5wwuh": {
+  "en": "“{title}” has no departure on {date} (calendar exception).",
+  "pl": true
+ },
+ "zdeurm9z31": {
+  "en": "“{title}” does not run on the chosen weekday ({date}).",
+  "pl": true
+ },
+ "21ql8wj3uwh": {
+  "en": "“{title}” is planned twice on {date}.",
+  "pl": true
+ },
+ "1my34blduwc": {
+  "en": "“{multi}” ({days}-day programme) takes up days 1–{days} and overlaps “{other}” ({dates}).",
+  "pl": true
+ },
+ "1hc1yjxt8z2": {
+  "en": "You cannot leave from both {a} and {b} on the same day ({date}).",
+  "pl": true
+ },
+ "vzmnft78o7": {
+  "en": "The departure towns are in two different regions ({a} and {b}). Check where your hotel is.",
+  "pl": true
+ },
+ "1ecv8k47cp3": {
+  "en": "“{title}” leaves from {city}, but your stay is in {stay}. Djerba and the mainland cannot be combined, because no transfer links them. Remove it or change where you stay.",
+  "pl": true
+ },
+ "1jnua2y7ekn": {
+  "en": "“{island}” leaves from Djerba and “{mainland}” from {city}. Djerba and the mainland cannot be combined in one plan, because no transfer links them. Remove one of them.",
+  "pl": true
+ },
+ "1ka7n227kyj": {
+  "en": "“{a}” and “{b}” overlap on {date}, or leave too short a gap between them.",
+  "pl": true
+ },
+ "1flx2etrrv2": {
+  "en": "“{a}” returns late ({back}), leaving little time before “{b}” leaves the next morning ({leave}).",
+  "pl": true
+ },
  "6kdai589vg": {
   "en": "{title} added on {date}, the first free day of your stay when it runs.",
   "pl": true
@@ -2251,6 +2311,18 @@
  },
  "w2doz58ofk": {
   "en": "Andalusian-style marina with pirate-boat cruises, parasailing, quad trails and cultural tours close by.",
+  "pl": true
+ },
+ "1m3ipwifr9": {
+  "en": "Djerba",
+  "pl": true
+ },
+ "65niahierx": {
+  "en": "Island hub · Djerba excursions only",
+  "pl": true
+ },
+ "oawjqptnve": {
+  "en": "Island departures for Djerba's own excursions, with pickup from Midoun, Houmt Souk and Aghir hotels. Not combined with mainland trips.",
   "pl": true
  },
  "1w3y3ratcvr": {
