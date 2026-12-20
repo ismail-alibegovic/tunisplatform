@@ -58,6 +58,10 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     expect([...DJERBA_PRODUCT_SLUGS].sort()).toEqual([...AUTHORISED_DJERBA].sort());
     const fromDjerba = tours.filter((t) => t.departureCitySlugs.includes("djerba")).map((t) => t.slug);
     expect(fromDjerba.sort()).toEqual([...AUTHORISED_DJERBA].sort());
+    for (const slug of EXCLUDED_DJERBA) {
+      expect(tours.map((t) => t.slug), slug).not.toContain(slug);
+      expect(plOverlays[slug], slug).toBeUndefined();
+    }
   });
 
   it("offers only Monastir, Enfidha-Hammamet and Tunis-Carthage airports, and never starts a circuit on Djerba", () => {

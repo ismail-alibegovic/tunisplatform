@@ -1,5 +1,11 @@
 # Djerba supplier research: Tours Sans Soucis
 
+> **Superseded on 21 December 2026** by `docs/DJERBA-SUPPLIER-INVENTORY.md`. The offer is
+> now six excursions, not three. The buggy product described below was **removed**: buggy,
+> quad, horse, jet-ski, parasailing and boat activities need contractors the operator has
+> not secured and are no longer offered. The text below is kept as the record of the first
+> research round.
+
 Researched 20 December 2026 for the operator update that authorises Djerba
 **only** on the basis of the Tours Sans Soucis offer on GetYourGuide
 (<https://www.getyourguide.com/en-gb/tours-sans-soucis-s410907/>).
@@ -32,7 +38,7 @@ listing is linked from the supplier profile in the search index.
 | # | Listing (GetYourGuide ID) | Category | Duration | Format | What the listing states | Price snapshots (unverified) | Used |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S1 | Djerba Crocodile Park & Museum Tour with Hotel Pickup (t869054) | Family / culture | 2.5 h | Group | Entry to the crocodile park and the Lalla Hadria museum (both at Djerba Explore, Midoun); round-trip hotel pickup in Djerba | From USD 26, 28, 29 per person | **Yes**, on request |
-| S3 | Djerba: 1.5h Buggy Tour with Beach Ride & Off-Road Fun (t841243) | Adventure | 1.5 h | Per buggy (up to 2) | Hotel pickup and drop-off, buggy, guide; children ride as passengers from 6 | USD 64, 65, 76 **per group up to 2** | **Yes**, on request; priced per buggy, never per person |
+| S3 (removed 21 Dec) | Djerba: 1.5h Buggy Tour with Beach Ride & Off-Road Fun (t841243) | Adventure | 1.5 h | Per buggy (up to 2) | Hotel pickup and drop-off, buggy, guide; children ride as passengers from 6 | USD 64, 65, 76 **per group up to 2** | **Yes**, on request; priced per buggy, never per person |
 | S4 | Explore Djerba Differently: Cultural and Berber Tour (t1068195) | Culture | 1 day | Private | Pickup; Guellala pottery with a local artisan, Guellala museum, an old caravanserai, Djerbahood street art, El Ghriba synagogue, an underground mosque, sunset | From USD 103, 106, 107, 141 | **Yes**, on request, VIP (private) only |
 
 ## Listings not implemented

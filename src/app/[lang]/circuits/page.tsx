@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
+import { isIslandTour } from "@/lib/hubRegion";
 import { toCircuitSummary } from "@/lib/circuitView";
 import { formatDaysCount, formatPriceEur } from "@/lib/i18n/formatting";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
@@ -39,8 +40,12 @@ export default async function CircuitsPage({ params }: { params: Params }) {
     getLocalizedTours(lang),
     getPhotoLookup(lang),
   ]);
-  // The two-day Sahara routes stay excursions; here they are only listed.
-  const routes = [...tours.filter((t) => t.durationDays === 2), ...circuits].map(
+  // The two-day Sahara routes stay excursions; here they are only listed. The
+  // island's two-day trips belong to Djerba and are never listed with them.
+  const routes = [
+    ...tours.filter((t) => t.durationDays === 2 && !isIslandTour(t)),
+    ...circuits,
+  ].map(
     toCircuitSummary,
   );
   // The header features the longest route the operator has already seen,

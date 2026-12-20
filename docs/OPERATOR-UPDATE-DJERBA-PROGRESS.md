@@ -1,5 +1,12 @@
 # Operator update (Djerba, circuit season, logistics, extras): progress notes
 
+> **Update, 21 December 2026.** The Djerba offer was completed in a second release: six
+> excursions (the buggy was removed), the operator's hotel pickup timetable as structured
+> data with a searchable hotel selector, and a Chromium, WebKit and iPhone-emulation test
+> run (WebKit is now installed, so the earlier "WebKit not run" blocker no longer applies).
+> See `docs/DJERBA-SUPPLIER-INVENTORY.md` and `docs/MAINLAND-PRICING-REVIEW.md`. The notes
+> below describe the first release.
+
 Brief: `Adaymore_Operator_Updates_Djerba.md` (Master Finalization V2).
 Branch: `claude/practical-hawking-ufy0df`, continued from `claude/upbeat-einstein-78ggaj`.
 Website only. No PDF catalogues, workbooks or brochures were produced.
