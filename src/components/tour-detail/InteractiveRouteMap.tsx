@@ -119,9 +119,13 @@ export function InteractiveRouteMap({
           data-testid="map-active-checkpoint-banner"
           className="mt-4 text-lg font-bold leading-snug"
         >
-          <span className="tabular-nums text-accent">
-            {active.illustrativeTime}
-          </span>{" "}
+          {active.illustrativeTime && (
+            <>
+              <span className="tabular-nums text-accent">
+                {active.illustrativeTime}
+              </span>{" "}
+            </>
+          )}
           {active.title}
           <span className="font-medium text-slate">
             {" "}

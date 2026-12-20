@@ -24,6 +24,11 @@ describe("itinerary by departure city", () => {
         expect(stops, label).toHaveLength(tour.checkpoints.length);
         expect(stops.map((s) => s.order)).toEqual(stops.map((_, i) => i + 1));
         expect(stops[0].locationName, label).toBe(city.name);
+        if (tour.durationDays >= 3) {
+          // Circuits: timings are coordinated with the guide, so no stop has a clock time.
+          expect(stops.every((s) => s.illustrativeTime === undefined), label).toBe(true);
+          continue;
+        }
         const minutes = stops.map(
           (s) => (s.day - 1) * 1440 + parseClock(s.illustrativeTime)!,
         );

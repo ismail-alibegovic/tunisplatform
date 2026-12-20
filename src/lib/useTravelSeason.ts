@@ -20,12 +20,12 @@ function subscribe(onChange: () => void) {
 
 // A string, so React can compare snapshots without new objects each render.
 function snapshot(): string {
-  const { season, source } = resolveTravelSeason({
+  const { season, source, month } = resolveTravelSeason({
     chosen: getTravelSeasonChoice(),
     travelFrom: getTravelDates()?.from ?? null,
     today: toIsoDateString(new Date()),
   });
-  return `${season}|${source}`;
+  return `${season}|${source}|${month ?? ""}`;
 }
 
 /**
@@ -35,10 +35,12 @@ function snapshot(): string {
 export function useTravelSeason(serverSeason: Season = "spring"): {
   season: Season;
   source: SeasonSource | null;
+  /** The month of the holiday or of today, when the season came from a date. */
+  month: number | null;
   choose: (season: Season) => void;
 } {
-  const value = useSyncExternalStore(subscribe, snapshot, () => `${serverSeason}|`);
-  const [season, source] = value.split("|") as [Season, SeasonSource | ""];
+  const value = useSyncExternalStore(subscribe, snapshot, () => `${serverSeason}||`);
+  const [season, source, month] = value.split("|") as [Season, SeasonSource | "", string];
   const choose = useCallback((next: Season) => setTravelSeasonChoice(next), []);
-  return { season, source: source || null, choose };
+  return { season, source: source || null, month: month ? Number(month) : null, choose };
 }

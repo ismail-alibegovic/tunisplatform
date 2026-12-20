@@ -80,7 +80,7 @@ describe("circuit plans", () => {
         expect(stay.status).not.toBe("operator-confirmed");
         expect(stay.name).toBeNull();
       }
-      for (const x of tour.circuit!.optionalExperiences) expect(x.price).toBeNull();
+      expect(tour.circuit).not.toHaveProperty("optionalExperiences");
       expect(tour.circuit!.pricing.singleSupplement).toBeNull();
       // Standard is priced only where the client set a price (or an 8-day rule);
       // VIP stays on request on every new journey.

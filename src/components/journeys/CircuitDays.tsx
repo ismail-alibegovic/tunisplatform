@@ -179,11 +179,16 @@ export function CircuitDays({
                               setOnMap(day);
                               setFocusTick((tick) => tick + 1);
                             }}
-                            className="grid min-h-11 w-full cursor-pointer grid-cols-[3.4rem_1fr] items-baseline gap-x-2 py-1.5 text-left hover:text-accent"
+                            className={cn(
+                              "grid min-h-11 w-full cursor-pointer items-baseline gap-x-2 py-1.5 text-left hover:text-accent",
+                              stop.illustrativeTime ? "grid-cols-[3.4rem_1fr]" : "grid-cols-1",
+                            )}
                           >
-                            <span className="font-extrabold tabular-nums">
-                              {formatClock(stop.illustrativeTime)}
-                            </span>
+                            {stop.illustrativeTime && (
+                              <span className="font-extrabold tabular-nums">
+                                {formatClock(stop.illustrativeTime)}
+                              </span>
+                            )}
                             <span>
                               <span
                                 className={cn(

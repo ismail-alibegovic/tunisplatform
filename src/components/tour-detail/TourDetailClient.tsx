@@ -706,7 +706,7 @@ export function TourDetailClient({
             <h2 className="type-display-section">
               <SplitTitle parts={copy.priceTitle} />
             </h2>
-            <div className={cn("mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2", tour.optionalExtras.length > 0 && "lg:grid-cols-3")}>
+            <div className="mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2">
               {[
                 {
                   title: td.includedTitle,
@@ -745,37 +745,6 @@ export function TourDetailClient({
                   </ul>
                 </div>
               ))}
-            {tour.optionalExtras.length > 0 && (
-              <div>
-                <h3 className="border-t border-ink/15 pt-3 text-xl">
-                  {td.optionalExtrasTitle}
-                </h3>
-                <p className="mt-1 text-[15px] text-slate">{copy.extrasBody}</p>
-                <ul>
-                  {tour.optionalExtras.map((extra) => (
-                    <li
-                      key={extra.id}
-                      className="flex items-start justify-between gap-6 border-b border-ink/10 py-3"
-                    >
-                      <span>
-                        <span className="font-bold">{extra.title}</span>
-                        <span className="block text-[15px] text-slate">
-                          {extra.description}
-                        </span>
-                      </span>
-                      <span className="shrink-0 text-right font-bold">
-                        +{formatPrice(extra.price, extra.currency, { locale })}
-                        <span className="block text-[13px] font-normal text-slate">
-                          {extra.pricingBasis === "per-person"
-                            ? messages.terminology.perPerson
-                            : copy.perBooking}
-                        </span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
             </div>
           </section>
 

@@ -207,7 +207,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await expect(page.getByTestId("checkpoint-notes-cp-2se-5")).toBeVisible();
   });
 
-  test("11-15: Dynamic city pricing, pickup updates, per-person vs per-group pricing, and extras", async ({
+  test("11-15: Dynamic city pricing, pickup updates, per-person vs per-group pricing, and no optional extras", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -260,16 +260,12 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await expect(page.getByTestId("children-count")).toHaveText("0");
     await expect(page.getByTestId("booking-total-price")).toContainText("€240");
 
-    // 15. Select optional extras and verify total updates
-    // camel-sunset-douz: €18 per-person => +€36 for 2 adults
-    // single-tent-supplement: €25 per-booking => +€25 flat
-    await page.getByTestId("extra-checkbox-camel-sunset-douz").check();
-    await expect(page.getByTestId("price-extras-subtotal")).toContainText("€36");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€276");
-
-    await page.getByTestId("extra-checkbox-single-tent-supplement").check();
-    await expect(page.getByTestId("price-extras-subtotal")).toContainText("€61");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€301");
+    // 15. Optional extras were withdrawn: no add-on control, no extras line,
+    // and the total stays the excursion price alone.
+    await expect(page.locator("[data-testid^='extra-checkbox-']")).toHaveCount(0);
+    await expect(page.getByTestId("price-extras-subtotal")).toHaveCount(0);
+    await expect(page.getByText(/optional extras/i)).toHaveCount(0);
+    await expect(page.getByTestId("booking-total-price")).toContainText("€240");
 
     // 14. Verify the on-request private desert camp stays "Price on request" as adult count changes
     await page.goto("/tours/two-day-private-desert-camp-starlight");

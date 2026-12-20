@@ -8,7 +8,12 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { LOCALE_REGISTRY, type ActiveLocale } from "@/config/locales";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { tx } from "@/lib/i18n/catalog";
-import { formatDateLocalized, formatDurationLocalized, formatPriceEur } from "@/lib/i18n/formatting";
+import {
+  circuitSeasonLabel,
+  formatDateLocalized,
+  formatDurationLocalized,
+  formatPriceEur,
+} from "@/lib/i18n/formatting";
 import {
   datesBetween,
   departureDates,
@@ -202,6 +207,12 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
     return `${item.row.path}?${query.toString()}`;
   };
 
+  /** Clock times for excursions; circuits are timed with the guide instead. */
+  const timesText = (item: { row: PriceListRow; entry: CityEntry }) =>
+    item.row.circuit
+      ? `${circuitSeasonLabel(locale)} · ${tx(locale, "Timings arranged with your guide", "Godziny ustalasz z przewodnikiem")}`
+      : tx(locale, "Leaves {0} · back {1}", "Wyjazd {0} · powrót {1}", item.entry.departure, item.entry.back);
+
   const daysText = (weekdays: number[]) =>
     weekdays.length === 7
       ? tx(locale, "Daily", "Codziennie")
@@ -304,7 +315,7 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                       {item.row.title}
                     </LocaleLink>
                     <p className="mt-1 text-[13px] font-normal text-slate tabular-nums">
-                      {tx(locale, "Leaves {0} · back {1}", "Wyjazd {0} · powrót {1}", item.entry.departure, item.entry.back)}
+                      {timesText(item)}
                     </p>
                   </th>
                   <td className="py-3 pr-4">{formatDurationLocalized(item.row.durationHours, item.row.durationDays, locale)}</td>
@@ -336,7 +347,7 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
               </h3>
               <p className="mt-1 text-[14px] text-slate">
                 {formatDurationLocalized(item.row.durationHours, item.row.durationDays, locale)} ·{" "}
-                {tx(locale, "Leaves {0} · back {1}", "Wyjazd {0} · powrót {1}", item.entry.departure, item.entry.back)}
+                {timesText(item)}
               </p>
               <p className="mt-1 text-[14px]">
                 <span className="text-slate">{tx(locale, "Departure days", "Dni wyjazdów")}: </span>
@@ -604,7 +615,11 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                           .filter((p): p is number => typeof p === "number");
                         return (
                           <li key={item.row.slug} className="text-[13px] leading-snug">
-                            <span className="tabular-nums text-slate">{item.entry.departure}</span>{" "}
+                            {!item.row.circuit && (
+                              <>
+                                <span className="tabular-nums text-slate">{item.entry.departure}</span>{" "}
+                              </>
+                            )}
                             <LocaleLink href={bookHref(item)} className="font-semibold hover:text-accent">
                               {item.row.title}
                             </LocaleLink>

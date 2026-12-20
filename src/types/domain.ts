@@ -250,7 +250,7 @@ export const TourCheckpointSchema = z.object({
   title: z.string().min(1),
   locationName: z.string().min(1),
   coordinates: z.tuple([z.number(), z.number()]),
-  illustrativeTime: z.string().min(1),
+  illustrativeTime: z.string().min(1).optional(),
   durationMinutes: z.number().int().min(0),
   imageId: z.string().optional(),
   summary: z.string().min(1),
@@ -258,17 +258,6 @@ export const TourCheckpointSchema = z.object({
   attractionId: z.string().optional(),
 });
 export type TourCheckpoint = z.infer<typeof TourCheckpointSchema>;
-
-export const OptionalExtraSchema = z.object({
-  id: z.string().min(1),
-  title: z.string().min(1),
-  description: z.string().min(1),
-  pricingBasis: z.enum(["per-person", "per-booking"]),
-  price: z.number().nonnegative(),
-  currency: CurrencyCodeSchema.default("EUR"),
-  maxQuantity: z.number().int().positive().optional(),
-});
-export type OptionalExtra = z.infer<typeof OptionalExtraSchema>;
 
 export const GUIDE_LANGUAGES = [
   "en",
@@ -365,17 +354,6 @@ export const CircuitDaySchema = z.object({
 });
 export type CircuitDay = z.infer<typeof CircuitDaySchema>;
 
-export const OptionalExperienceSchema = z.object({
-  id: z.string().min(1),
-  day: z.number().int().min(1).max(MAX_TOUR_DURATION_DAYS).optional(),
-  title: LocalizedTextSchema,
-  description: LocalizedTextSchema,
-  /** Null until the operator sets a price: shown as "on request". */
-  price: z.number().positive().nullable().default(null),
-  pricingBasis: z.enum(["per-person", "per-booking"]).default("per-person"),
-});
-export type OptionalExperience = z.infer<typeof OptionalExperienceSchema>;
-
 export const CircuitEndpointSchema = z.enum([
   "hotel",
   "monastir-airport",
@@ -401,7 +379,6 @@ export const CircuitPlanSchema = z.object({
   endpointNote: LocalizedTextSchema,
   days: z.array(CircuitDaySchema).min(1),
   accommodations: z.array(CircuitAccommodationSchema).min(1),
-  optionalExperiences: z.array(OptionalExperienceSchema).default([]),
   tierComparison: z
     .array(
       z.object({
@@ -464,7 +441,6 @@ export const TourSchema = z.object({
   familyFriendly: z.boolean().default(true),
   images: z.array(TourImageSchema).min(1),
   checkpoints: z.array(TourCheckpointSchema).min(2),
-  optionalExtras: z.array(OptionalExtraSchema).default([]),
   cancellationPolicy: z.string().min(1),
   availableSeasons: z
     .array(SeasonSchema)
@@ -695,18 +671,6 @@ export const PaymentSchema = z.object({
 });
 export type Payment = z.infer<typeof PaymentSchema>;
 
-export const SelectedExtraSelectionSchema = z.object({
-  extraId: z.string().min(1),
-  title: z.string().min(1),
-  pricingBasis: z.enum(["per-person", "per-booking"]),
-  unitPrice: z.number().nonnegative(),
-  quantity: z.number().int().min(1),
-  lineTotal: z.number().nonnegative(),
-});
-export type SelectedExtraSelection = z.infer<
-  typeof SelectedExtraSelectionSchema
->;
-
 export const BookingStatusSchema = z.enum([
   "confirmed",
   "pending-confirmation",
@@ -721,7 +685,6 @@ export const BookingPricingSummarySchema = z.object({
   currency: CurrencyCodeSchema.default("EUR"),
   isOnRequest: z.boolean(),
   baseTotal: z.number().nonnegative().nullable(),
-  extrasTotal: z.number().nonnegative(),
   promoCode: z.string().optional(),
   discountAmount: z.number().nonnegative().optional(),
   discountLabel: z.string().optional(),
@@ -748,7 +711,6 @@ export const BookingSchema = z.object({
   adults: z.number().int().min(1),
   children: z.number().int().min(0),
   infants: z.number().int().min(0),
-  selectedExtras: z.array(SelectedExtraSelectionSchema).default([]),
   pickupLocationId: z.string().optional(),
   pickupHotel: z.string().trim().min(1),
   hotelName: z.string().trim().optional(),
@@ -782,7 +744,6 @@ export const CheckoutDraftSchema = z.object({
   infants: z.number().int().min(0).default(0),
   childAges: z.array(z.number().int().min(0).max(17)).default([]),
   guidingLanguage: GuideLanguageSchema.optional(),
-  selectedExtraIds: z.array(z.string()).default([]),
   pickupLocationId: z.string().optional(),
   pickupHotel: z.string().default(""),
   hotelName: z.string().optional(),
@@ -865,8 +826,6 @@ export const JourneyDetailsSchema = z.object({
     })
     .optional(),
   guideLanguage: GuideLanguageSchema.optional(),
-  /** Optional experiences of the circuit the traveller would like. */
-  experiences: z.array(z.string().max(80)).max(30).optional(),
   /** Nights added at a beach hotel after the circuit. */
   beachNights: z.number().int().min(0).max(13).optional(),
   /** Free days added along the route. */

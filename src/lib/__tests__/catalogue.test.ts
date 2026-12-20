@@ -116,10 +116,8 @@ describe("catalogue data integrity & schema conformance", () => {
       ).toBeCloseTo(primaryOption!.schedule.durationHours, 2);
 
       // Verify first and last checkpoint illustrative times align with primary departure/return
-      const firstCpTime = tour.checkpoints[0].illustrativeTime.replace(/^~/, "");
-      const lastCpTime = tour.checkpoints[
-        tour.checkpoints.length - 1
-      ].illustrativeTime.replace(/^~/, "");
+      const firstCpTime = (tour.checkpoints[0].illustrativeTime ?? "").replace(/^~/, "");
+      const lastCpTime = (tour.checkpoints[tour.checkpoints.length - 1].illustrativeTime ?? "").replace(/^~/, "");
       const primaryReturnClock = primaryOption!.schedule.returnTime.replace(
         /\s*\(\+\d+ days?\)\s*/i,
         "",
@@ -318,9 +316,8 @@ describe("catalogue data integrity & schema conformance", () => {
       const faqs = await getTourFaqs(tour.slug);
       expect(faqs.length).toBeGreaterThanOrEqual(1);
 
-      for (const extra of tour.optionalExtras) {
-        expect(extra.price).toBeGreaterThan(0);
-      }
+      // Optional extras were withdrawn from sale: none may come back.
+      expect(tour).not.toHaveProperty("optionalExtras");
 
       for (const opt of tour.departureOptions) {
         if (opt.availability.blackoutDates.length > 0) {

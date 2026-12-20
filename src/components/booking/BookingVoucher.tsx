@@ -524,7 +524,7 @@ export function BookingVoucher({
               </div>
             </div>
 
-            {/* Extras, Promo Discount & Payment Breakdown */}
+            {/* Promo Discount & Payment Breakdown */}
             <div className="rounded-[1.25rem] bg-linen p-4 sm:p-5 space-y-4">
               <h3 className="tabular-nums text-[13px] text-petrol">
                 {v.paymentBreakdownTitle}
@@ -593,21 +593,6 @@ export function BookingVoucher({
                       </span>
                     </div>
                   )}
-
-                {resolved.displayExtras.map((extra) => (
-                  <div
-                    key={extra.extraId}
-                    className="flex justify-between gap-3 text-sm"
-                  >
-                    <span className="text-slate">
-                      {extra.title} ({extra.quantity} ×{" "}
-                      {formatPriceEur(extra.unitPrice, locale)})
-                    </span>
-                    <span className="tabular-nums text-ink">
-                      {formatPriceEur(extra.lineTotal, locale)}
-                    </span>
-                  </div>
-                ))}
 
                 {!booking.pricingSummary.isOnRequest && discountAmount > 0 && (
                   <div

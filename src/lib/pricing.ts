@@ -6,12 +6,10 @@ import {
   DEFAULT_CHILD_MAX_AGE,
   type CurrencyCode,
   type DepartureHubSlug,
-  type OptionalExtra,
   type PaymentMode,
   type PricingBasis,
   type PromoCodeValidationResult,
   type PromoDiscountSummary,
-  type SelectedExtraSelection,
   type Tour,
   type TourPriceRule,
 } from "@/types/domain";
@@ -51,7 +49,7 @@ export const PROMO_CODES: Record<string, PromoCodeRule> = {
 
 export interface ValidatePromoCodeContext {
   isOnRequest: boolean;
-  basePlusExtrasTotal: number | null;
+  subtotal: number | null;
   tourDurationHours?: number;
   tourDurationDays?: number;
   locale?: ActiveLocale;
@@ -65,7 +63,6 @@ export interface CalculateBookingPriceInput {
   children?: number;
   infants?: number;
   childAges?: number[];
-  selectedExtras?: OptionalExtra[];
   paymentMode?: PaymentMode;
   depositPercentageOverride?: number;
   promoCode?: string;
@@ -107,8 +104,6 @@ export interface CalculateBookingPriceResult {
   childUnitPrice: number | null;
   adultSubtotal: number | null;
   childSubtotal: number | null;
-  extrasBreakdown: SelectedExtraSelection[];
-  extrasTotal: number;
   discount: PromoDiscountSummary | null;
   promoValidation: PromoCodeValidationResult | null;
   total: number | null;
@@ -239,36 +234,6 @@ function resolveChargeableChildren(
   };
 }
 
-export function calculateExtrasBreakdown(
-  selectedExtras: OptionalExtra[],
-  billableParticipants: number,
-): { extrasBreakdown: SelectedExtraSelection[]; extrasTotal: number } {
-  const safeCount = Math.max(1, billableParticipants);
-  const extrasBreakdown: SelectedExtraSelection[] = selectedExtras.map(
-    (extra) => {
-      const quantity = extra.pricingBasis === "per-person" ? safeCount : 1;
-      const clampedQuantity = extra.maxQuantity
-        ? Math.min(quantity, extra.maxQuantity)
-        : quantity;
-      const lineTotal = fromCents(toCents(extra.price) * clampedQuantity);
-      return {
-        extraId: extra.id,
-        title: extra.title,
-        pricingBasis: extra.pricingBasis,
-        unitPrice: extra.price,
-        quantity: clampedQuantity,
-        lineTotal,
-      };
-    },
-  );
-
-  const extrasTotal = fromCents(
-    extrasBreakdown.reduce((sum, item) => sum + toCents(item.lineTotal), 0),
-  );
-
-  return { extrasBreakdown, extrasTotal };
-}
-
 export function calculateDepositBreakdown(
   total: number | null,
   paymentMode: PaymentMode,
@@ -335,8 +300,8 @@ export function validatePromoCode(
 
   if (
     context.isOnRequest ||
-    context.basePlusExtrasTotal === null ||
-    context.basePlusExtrasTotal <= 0
+    context.subtotal === null ||
+    context.subtotal <= 0
   ) {
     return {
       valid: false,
@@ -364,7 +329,7 @@ export function validatePromoCode(
 
   if (
     rule.minTotal !== undefined &&
-    context.basePlusExtrasTotal < rule.minTotal
+    context.subtotal < rule.minTotal
   ) {
     return {
       valid: false,
@@ -411,11 +376,11 @@ export function validatePromoCode(
   }
 
   const rawDiscount = roundCurrency(
-    context.basePlusExtrasTotal * (rule.percentage / 100),
+    context.subtotal * (rule.percentage / 100),
   );
   const discountAmount = Math.min(
     rawDiscount,
-    Math.max(0, roundCurrency(context.basePlusExtrasTotal - 0.01)),
+    Math.max(0, roundCurrency(context.subtotal - 0.01)),
   );
   const label =
     tx(locale, "{0}% off ({1})", "{0}% zniżki ({1})", rule.percentage, rule.code);
@@ -439,7 +404,6 @@ export function calculateBookingPrice(
     children = 0,
     infants = 0,
     childAges,
-    selectedExtras = [],
     paymentMode = "deposit",
     depositPercentageOverride,
     promoCode,
@@ -464,8 +428,6 @@ export function calculateBookingPrice(
       priceRule.freeUnderAge,
       effectiveChildMaxAge,
     );
-  const billableParticipants =
-    safeAdults + adultRateChildren + chargeableChildren;
 
   const capacityExceeded = totalParticipants > priceRule.maxParticipants;
   const belowMinimumParticipants =
@@ -480,11 +442,6 @@ export function calculateBookingPrice(
       tx(locale, "Minimum {0} participants required.", "Minimalna wymagana liczba uczestników: {0}.", priceRule.minParticipants);
   }
 
-  const { extrasBreakdown, extrasTotal } = calculateExtrasBreakdown(
-    selectedExtras,
-    billableParticipants,
-  );
-
   const effectiveDepositPct =
     depositPercentageOverride ?? priceRule.depositPercentage ?? 30;
 
@@ -497,7 +454,7 @@ export function calculateBookingPrice(
     const promoValidation = promoCode?.trim()
       ? validatePromoCode(promoCode, {
           isOnRequest: true,
-          basePlusExtrasTotal: null,
+          subtotal: null,
           tourDurationHours,
           tourDurationDays,
           locale,
@@ -529,8 +486,6 @@ export function calculateBookingPrice(
       childUnitPrice: null,
       adultSubtotal: null,
       childSubtotal: null,
-      extrasBreakdown,
-      extrasTotal,
       discount: null,
       promoValidation,
       total: null,
@@ -542,7 +497,7 @@ export function calculateBookingPrice(
     };
   }
 
-  // Total = adult subtotal + child subtotal (50% off for children <= 12) + extras - discount.
+  // Total = adult subtotal + child subtotal - discount. There are no optional extras.
   // Children aged > 12 (if passed in childAges) are billed at the adult rate; infants under freeUnderAge are €0.
   const adultUnitPrice = priceRule.adultPrice!;
   const childUnitPrice = childRatesConfirmed
@@ -555,11 +510,11 @@ export function calculateBookingPrice(
     childUnitPrice === null ? null : fromCents(chargeableChildren * toCents(childUnitPrice));
   const baseTotal = roundCurrency(adultSubtotal + (childSubtotal ?? 0));
 
-  const subtotal = roundCurrency(baseTotal + extrasTotal);
+  const subtotal = baseTotal;
   const promoValidation = promoCode?.trim()
     ? validatePromoCode(promoCode, {
         isOnRequest: false,
-        basePlusExtrasTotal: subtotal,
+        subtotal: subtotal,
         tourDurationHours,
         tourDurationDays,
         locale,
@@ -605,8 +560,6 @@ export function calculateBookingPrice(
     childUnitPrice,
     adultSubtotal,
     childSubtotal,
-    extrasBreakdown,
-    extrasTotal,
     discount,
     promoValidation,
     total,

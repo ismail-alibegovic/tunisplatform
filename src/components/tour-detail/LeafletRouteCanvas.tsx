@@ -219,7 +219,9 @@ export default function LeafletRouteCanvas({
       popup(
         departureCity.name,
         tx(locale, "Departure and return", "Wyjazd i powrót"),
-        `${stops[0]?.illustrativeTime} – ${stops.at(-1)?.illustrativeTime}`,
+        stops[0]?.illustrativeTime && stops.at(-1)?.illustrativeTime
+          ? `${stops[0].illustrativeTime} – ${stops.at(-1)!.illustrativeTime}`
+          : undefined,
       ),
     );
     layerGroup.addLayer(hubMarker);

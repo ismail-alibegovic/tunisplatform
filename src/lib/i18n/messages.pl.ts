@@ -246,7 +246,7 @@ export const plMessages: Messages = {
         {
           step: "03",
           title: "Przejrzyj trasę i świadczenia",
-          body: "Sprawdź kolejne przystanki na mapie, listę świadczeń w cenie i poza nią oraz dostępne dodatki opcjonalne.",
+          body: "Sprawdź kolejne przystanki na mapie, oraz listę świadczeń w cenie i poza nią.",
         },
         {
           step: "04",
@@ -413,7 +413,6 @@ export const plMessages: Messages = {
     includedTitle: "W cenie",
     excludedTitle: "Cena nie obejmuje",
     goodToKnowTitle: "Warto wiedzieć przed wyjazdem",
-    optionalExtrasTitle: "Dodatki opcjonalne",
     cancellationTitle: "Zasady anulacji",
     faqTitle: "Najczęstsze pytania",
     relatedTitle: "Podobne wycieczki",
@@ -433,7 +432,6 @@ export const plMessages: Messages = {
       childDiscountNote: "Ceny dla dzieci organizator potwierdza w wycenie",
       adultAgeHint: "Wiek 13+",
       childAgeHint: "Wiek 0–12 lat · cena w wycenie",
-      optionalExtras: "Dodatki opcjonalne",
       totalLabel: "Szacowana suma",
       depositLabel: "Zaliczka teraz",
       priceOnRequestNote:
@@ -621,9 +619,8 @@ export const plMessages: Messages = {
       nationality: "Narodowość",
       participants: "Uczestnicy",
       specialRequests: "Uwagi specjalne",
-      paymentBreakdownTitle: "Rozliczenie i dodatki",
+      paymentBreakdownTitle: "Cena",
       excursionBase: "Cena bazowa wycieczki",
-      optionalExtrasNone: "Brak wybranych dodatków opcjonalnych",
       totalValue: "Łączna wartość rezerwacji",
       discountLabel: "Zniżka",
       paymentMode: "Forma płatności",

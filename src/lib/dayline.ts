@@ -6,14 +6,16 @@ export const DAY_START_MINUTES = 6 * 60;
 export const DAY_END_MINUTES = 22 * 60;
 
 /** Reads the leading HH:MM of a schedule string ("19:30 (+1 day)" → 1170). */
-export function parseClock(value: string): number | null {
+export function parseClock(value: string | undefined): number | null {
+  if (!value) return null;
   const match = /(\d{1,2}):(\d{2})/.exec(value);
   if (!match) return null;
   return Number(match[1]) * 60 + Number(match[2]);
 }
 
 /** "07:45" → "7:45". Drops any "(+1 day)" suffix. */
-export function formatClock(value: string): string {
+export function formatClock(value: string | undefined): string {
+  if (!value) return "";
   const minutes = parseClock(value);
   if (minutes === null) return value;
   return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;

@@ -175,7 +175,7 @@ export function ItineraryTimeline({
                       active ? "text-accent" : "text-ink hover:text-accent",
                     )}
                   >
-                    {cp.illustrativeTime.replace(/^0/, "")}
+                    {cp.illustrativeTime?.replace(/^0/, "")}
                   </button>
                   <span
                     aria-hidden="true"

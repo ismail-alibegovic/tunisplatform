@@ -1,3 +1,4 @@
+import { circuitSeasonLabel } from "@/lib/i18n/formatting";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CompareButton } from "@/components/compare/CompareButton";
@@ -148,6 +149,10 @@ export function CircuitCard({
           </p>
         )}
         <p data-testid="circuit-best" className="mt-2 text-[13px] text-slate">
+          <span data-testid="circuit-season-label" className="font-semibold text-ink">
+            {circuitSeasonLabel(locale)}
+          </span>
+          {" · "}
           {copy.bestIn}{" "}
           {[...new Set(circuit.recommendedSeasons.map((season) => (season === "peak-summer" ? "summer" : season)))]
             .map((season) => copy.seasons[season as keyof typeof copy.seasons].toLowerCase())

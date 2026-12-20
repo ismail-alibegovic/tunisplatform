@@ -36,11 +36,6 @@ export function translateTour(tour: Tour, t: TextFn): Tour {
       expandableNotes: opt(cp.expandableNotes, t) as typeof cp.expandableNotes,
       illustrativeTime: opt(cp.illustrativeTime, t) as typeof cp.illustrativeTime,
     })),
-    optionalExtras: tour.optionalExtras.map((extra) => ({
-      ...extra,
-      title: t(extra.title),
-      description: opt(extra.description, t) as typeof extra.description,
-    })),
     departureOptions: tour.departureOptions.map((opt_) => ({
       ...opt_,
       cityName: t(opt_.cityName),

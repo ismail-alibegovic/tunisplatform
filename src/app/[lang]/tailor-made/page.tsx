@@ -85,10 +85,6 @@ export default async function TailorMadePage({ params }: { params: Params }) {
           .map(({ title }) => title),
       ),
     ],
-    experiences: getCircuitPlan(tour, lang).experiences.map(({ id, title }) => ({
-      id,
-      title,
-    })),
     beachMax: getCircuitPlan(tour, lang).beachNights?.max ?? 0,
     regions: [
       ...new Set(

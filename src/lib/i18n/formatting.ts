@@ -304,6 +304,47 @@ export function formatSeasonLabel(
   return short ? msg.availability.seasonShort[season] : msg.availability.seasons[season];
 }
 
+/** The circuit-season refusal in the page language. */
+export function circuitSeasonReason(
+  violation: "starts-out-of-season" | "ends-out-of-season",
+  locale: ActiveLocale = "en",
+): string {
+  return violation === "ends-out-of-season"
+    ? tx(
+        locale,
+        "Circuits run from November to April only, and this date would end the circuit after 30 April.",
+        "Objazdy odbywają się wyłącznie od listopada do kwietnia, a przy tej dacie objazd kończyłby się po 30 kwietnia.",
+      )
+    : tx(
+        locale,
+        "Circuits run from November to April only.",
+        "Objazdy odbywają się wyłącznie od listopada do kwietnia.",
+      );
+}
+
+/** Circuits: who arranges pickup and the day's timings. */
+export function guidePickupText(locale: ActiveLocale = "en"): string {
+  return tx(
+    locale,
+    "Pickup arrangements and daily timings will be coordinated directly with your guide.",
+    "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+  );
+}
+
+/** Circuits: meals included stay as listed; when and where lunch is taken is agreed on the road. */
+export function guideMealsText(locale: ActiveLocale = "en"): string {
+  return tx(
+    locale,
+    "Meal arrangements and lunch stops will be discussed with your guide.",
+    "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+  );
+}
+
+/** The short season label every circuit carries. */
+export function circuitSeasonLabel(locale: ActiveLocale = "en"): string {
+  return tx(locale, "Available November–April", "Dostępne od listopada do kwietnia");
+}
+
 export function localizeAvailabilityResult(
   result: DateValidationResult,
   locale: ActiveLocale = "en",
@@ -330,7 +371,9 @@ export function localizeAvailabilityResult(
         reason = msg.pastDate;
         break;
       case "OUT_OF_SEASON":
-        reason = date
+        reason = result.circuitSeason
+          ? circuitSeasonReason(result.circuitSeason, locale)
+          : date
           ? tx(
               locale,
               "This excursion does not run in this season ({0}).",

@@ -21,6 +21,7 @@ import type {
   TourDepartureOption,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
+import { circuitSeasonViolation, isCircuitDuration, type CircuitSeasonViolation } from "@/lib/circuitSeason";
 
 export {
   calculateTripSummaryTotal,
@@ -191,6 +192,12 @@ export type AvailabilityStatus =
   | "to-be-confirmed"
   | "sold-out";
 
+/** Why a circuit date is refused (English; the booking UI shows its own translated copy). */
+export const CIRCUIT_SEASON_MESSAGES = {
+  outside: "Circuits run from November to April only.",
+  endsAfterApril: "Circuits run from November to April only, and this date would end the circuit after 30 April.",
+} as const;
+
 export const AVAILABILITY_STATUS_MESSAGES: Record<AvailabilityStatus, string> =
   {
     available: "Available",
@@ -220,6 +227,8 @@ export interface DateValidationResult {
   reason?: string;
   remainingSeats?: number | null;
   dateSeason?: Season | null;
+  /** Set when a circuit date breaks the November–April circuit season. */
+  circuitSeason?: CircuitSeasonViolation;
 }
 
 export type AvailabilityResult = DateValidationResult;
@@ -238,6 +247,11 @@ export interface ValidateAvailabilityOptions {
    * will status resolve to "sold-out".
    */
   remainingSeats?: number | null;
+  /**
+   * Length of the trip in days. With three days or more the trip is a circuit
+   * and every day of it must fall in the circuit season (November–April).
+   */
+  durationDays?: number;
 }
 
 function makeStatusResult(
@@ -248,6 +262,7 @@ function makeStatusResult(
     reason?: string;
     remainingSeats?: number | null;
     dateSeason?: Season | null;
+    circuitSeason?: CircuitSeasonViolation;
   },
 ): AvailabilityResult {
   return {
@@ -271,6 +286,7 @@ export function validateAvailabilityForDate({
   isOnRequest = false,
   isUnconfirmed = false,
   remainingSeats,
+  durationDays = 1,
 }: ValidateAvailabilityOptions): AvailabilityResult {
   const targetDate = parseIsoDate(date);
   if (!targetDate) {
@@ -291,6 +307,22 @@ export function validateAvailabilityForDate({
       reason: "Selected date is in the past.",
       dateSeason,
     });
+  }
+
+  // (a2) The operator's circuit season, for the whole length of the trip.
+  if (isCircuitDuration(durationDays)) {
+    const violation = circuitSeasonViolation(date, durationDays);
+    if (violation) {
+      return makeStatusResult(false, "out-of-season", {
+        code: "OUT_OF_SEASON",
+        reason:
+          violation === "ends-out-of-season"
+            ? CIRCUIT_SEASON_MESSAGES.endsAfterApril
+            : CIRCUIT_SEASON_MESSAGES.outside,
+        dateSeason,
+        circuitSeason: violation,
+      });
+    }
   }
 
   // (b) Check operating season & months (annual MM-DD window so recurring seasonal tours work across calendar years)
@@ -460,7 +492,7 @@ export type AvailabilityCheckTour = Pick<Tour, "departureOptions"> &
   Partial<
     Pick<
       Tour,
-      "availableSeasons" | "operatingMonths" | "confirmationStatus"
+      "availableSeasons" | "operatingMonths" | "confirmationStatus" | "durationDays"
     >
   >;
 
@@ -659,6 +691,7 @@ export function isDateAvailableForTour(
     isOnRequest: allVariantsOnRequest,
     isUnconfirmed,
     remainingSeats,
+    durationDays: tour.durationDays ?? option.schedule.durationDays ?? 1,
   });
 }
 

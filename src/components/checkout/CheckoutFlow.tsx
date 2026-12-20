@@ -160,7 +160,7 @@ export function CheckoutFlow({
 
   const quickDemoPresets: QuickDemoPreset[] = useMemo(
     () =>
-      [{ tourSlug: "el-jem-kairouan-monastir-heritage", citySlug: "monastir", variantPreference: "group", label: tx(locale, "Sahel Heritage · Standard", "Dziedzictwo Sahelu · Standard"), note: tx(locale, "Monastir departure · Per-person pricing · 30% deposit eligible", "Wyjazd z Monastiru · Cena za osobę · Zaliczka 30%") }, { tourSlug: "two-day-sahara-express", citySlug: "monastir", variantPreference: "group", label: tx(locale, "2-Day Sahara Express", "2-dniowy Sahara Express"), note: tx(locale, "Monastir departure · Overnight desert camp · Optional extras", "Wyjazd z Monastiru · Nocleg na pustyni · Dodatki opcjonalne") }, { tourSlug: "tunis-medina-carthage-sidi-bou-said", citySlug: "hammamet", variantPreference: "private", label: tx(locale, "Tunis & Carthage · VIP Option", "Tunis i Kartagina · Opcja VIP"), note: tx(locale, "Hammamet departure · VIP price per person", "Wyjazd z Hammametu · Cena VIP za osobę") }, { tourSlug: "two-day-private-desert-camp-starlight", citySlug: "monastir", variantPreference: "private", label: tx(locale, "VIP Desert Camp · On Request", "Obóz VIP na pustyni · Na zapytanie"), note: tx(locale, "Tailored confirmation request · Zero card charge", "Zapytanie o wycenę indywidualną · Bez opłat") }],
+      [{ tourSlug: "el-jem-kairouan-monastir-heritage", citySlug: "monastir", variantPreference: "group", label: tx(locale, "Sahel Heritage · Standard", "Dziedzictwo Sahelu · Standard"), note: tx(locale, "Monastir departure · Per-person pricing · 30% deposit eligible", "Wyjazd z Monastiru · Cena za osobę · Zaliczka 30%") }, { tourSlug: "two-day-sahara-express", citySlug: "monastir", variantPreference: "group", label: tx(locale, "2-Day Sahara Express", "2-dniowy Sahara Express"), note: tx(locale, "Monastir departure · Overnight desert camp", "Wyjazd z Monastiru · Nocleg na pustyni") }, { tourSlug: "tunis-medina-carthage-sidi-bou-said", citySlug: "hammamet", variantPreference: "private", label: tx(locale, "Tunis & Carthage · VIP Option", "Tunis i Kartagina · Opcja VIP"), note: tx(locale, "Hammamet departure · VIP price per person", "Wyjazd z Hammametu · Cena VIP za osobę") }, { tourSlug: "two-day-private-desert-camp-starlight", citySlug: "monastir", variantPreference: "private", label: tx(locale, "VIP Desert Camp · On Request", "Obóz VIP na pustyni · Na zapytanie"), note: tx(locale, "Tailored confirmation request · Zero card charge", "Zapytanie o wycenę indywidualną · Bez opłat") }],
     [locale],
   );
 
@@ -342,13 +342,6 @@ export function CheckoutFlow({
     );
   }, [resolved]);
 
-  const selectedExtras = useMemo(() => {
-    if (!resolved || !checkoutDraft) return [];
-    return resolved.tour.optionalExtras.filter((extra) =>
-      checkoutDraft.selectedExtraIds.includes(extra.id),
-    );
-  }, [resolved, checkoutDraft]);
-
   const pricing = useMemo(() => {
     if (!resolved || !checkoutDraft) return null;
     return calculateBookingPrice({
@@ -357,14 +350,13 @@ export function CheckoutFlow({
       children: checkoutDraft.children,
       infants: checkoutDraft.infants,
       childAges: checkoutDraft.childAges,
-      selectedExtras,
       paymentMode: checkoutDraft.paymentMode,
       promoCode: checkoutDraft.promoCode,
       tourDurationHours: resolved.departureOption.schedule.durationHours,
       tourDurationDays: resolved.departureOption.schedule.durationDays,
       locale,
     });
-  }, [resolved, checkoutDraft, selectedExtras, locale]);
+  }, [resolved, checkoutDraft, locale]);
 
   const promoInput = promoInputOverride ?? checkoutDraft?.promoCode ?? "";
 
@@ -543,7 +535,6 @@ export function CheckoutFlow({
       children: 0,
       infants: 0,
       childAges: [],
-      selectedExtraIds: [],
       pickupLocationId: pickups[0]?.id,
       pickupHotel: "",
       hotelName: "",
@@ -678,15 +669,6 @@ export function CheckoutFlow({
     const total = checkoutDraft.adults + checkoutDraft.children + nextInfants;
     if (delta > 0 && total > maxP) return;
     updateDraft({ infants: nextInfants });
-  };
-
-  const handleToggleExtra = (extraId: string) => {
-    if (!checkoutDraft) return;
-    const exists = checkoutDraft.selectedExtraIds.includes(extraId);
-    const nextIds = exists
-      ? checkoutDraft.selectedExtraIds.filter((id) => id !== extraId)
-      : [...checkoutDraft.selectedExtraIds, extraId];
-    updateDraft({ selectedExtraIds: nextIds });
   };
 
   const handleContinueFromStep1 = () => {
@@ -888,13 +870,9 @@ export function CheckoutFlow({
   const handleApplyPromo = () => {
     if (!resolved || !checkoutDraft || !pricing) return;
     setPromoError(null);
-    const basePlusExtras =
-      pricing.baseTotal !== null
-        ? pricing.baseTotal + pricing.extrasTotal
-        : null;
     const result = validatePromoCode(promoInput, {
       isOnRequest: pricing.isOnRequest,
-      basePlusExtrasTotal: basePlusExtras,
+      subtotal: pricing.baseTotal,
       tourDurationHours: resolved.departureOption.schedule.durationHours,
       tourDurationDays: resolved.departureOption.schedule.durationDays,
       locale,
@@ -964,7 +942,6 @@ export function CheckoutFlow({
           children: checkoutDraft.children,
           infants: checkoutDraft.infants,
           childAges: checkoutDraft.childAges,
-          selectedExtraIds: checkoutDraft.selectedExtraIds,
           pickupLocationId:
             checkoutDraft.pickupLocationId ?? selectedPickupLocation?.id,
           pickupHotel: customer.pickupHotel,
@@ -1213,30 +1190,6 @@ export function CheckoutFlow({
             <dd className="tabular-nums shrink-0">
               {tx(locale, "{0} free", "{0} gratis", pricing.freeChildren)}
             </dd>
-          </div>
-        )}
-
-        {pricing.extrasBreakdown.length > 0 && (
-          <div className="border-t border-ink/10 pt-2.5 space-y-2">
-            <dt className="tabular-nums text-[13px] text-slate">
-              {messages.tourDetail.optionalExtrasTitle}
-            </dt>
-            {pricing.extrasBreakdown.map((extra) => (
-              <div
-                key={extra.extraId}
-                className="flex items-start justify-between gap-2 text-sm"
-              >
-                <span className="text-ink min-w-0">
-                  {extra.title}{" "}
-                  <span className="text-slate">
-                    ({extra.quantity} × {formatPriceEur(extra.unitPrice, locale)})
-                  </span>
-                </span>
-                <span className="tabular-nums font-medium text-ink shrink-0">
-                  {formatPriceEur(extra.lineTotal, locale)}
-                </span>
-              </div>
-            ))}
           </div>
         )}
 
@@ -1528,7 +1481,7 @@ export function CheckoutFlow({
                       {tx(locale, "Your excursion", "Sprawdź i dostosuj szczegóły wycieczki")}
                     </h3>
                     <p className="mt-0.5 text-sm text-slate">
-                      {tx(locale, "Adjust departure city, travel date, Standard vs VIP variant, traveller count, and optional extras.", "Dostosuj miasto wyjazdu, datę, wariant (Standard lub VIP), liczbę uczestników oraz dodatki opcjonalne.")}
+                      {tx(locale, "Adjust departure city, travel date, Standard vs VIP variant and traveller count.", "Dostosuj miasto wyjazdu, datę, wariant (Standard lub VIP) i liczbę uczestników.")}
                     </p>
                   </div>
 
@@ -1930,59 +1883,6 @@ export function CheckoutFlow({
                       {copy.guidingLanguageNote}
                     </p>
                   </div>
-
-                  {/* Optional Extras */}
-                  {tour.optionalExtras.length > 0 && (
-                    <div>
-                      <span className="block tabular-nums text-[13px] text-slate mb-2">
-                        {messages.tourDetail.optionalExtrasTitle}
-                      </span>
-                      <div className="space-y-2.5">
-                        {tour.optionalExtras.map((extra) => {
-                          const checked =
-                            checkoutDraft.selectedExtraIds.includes(extra.id);
-                          return (
-                            <label
-                              key={extra.id}
-                              className={cn(
-                                "flex min-h-[48px] items-start justify-between gap-3 rounded-2xl border p-3.5 cursor-pointer transition-colors",
-                                checked
-                                  ? "border-petrol bg-ivory"
-                                  : "border-ink/15 bg-paper/65 hover:bg-ivory",
-                              )}
-                            >
-                              <div className="flex items-start gap-3 min-w-0">
-                                <input
-                                  type="checkbox"
-                                  checked={checked}
-                                  onChange={() => handleToggleExtra(extra.id)}
-                                  className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta rounded-lg"
-                                />
-                                <div className="min-w-0">
-                                  <p className="text-sm font-medium text-ink">
-                                    {extra.title}
-                                  </p>
-                                  <p className="mt-0.5 text-sm text-slate leading-relaxed">
-                                    {extra.description}
-                                  </p>
-                                </div>
-                              </div>
-                              <div className="shrink-0 text-right">
-                                <span className="tabular-nums text-sm font-semibold text-ink">
-                                  +{formatPriceEur(extra.price, locale)}
-                                </span>
-                                <span className="block text-[13px] text-slate">
-                                  {extra.pricingBasis === "per-person"
-                                    ? messages.pricing.perPerson
-                                    : tx(locale, "per booking", "za rezerwację")}
-                                </span>
-                              </div>
-                            </label>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
 
                   <div className="flex flex-wrap items-center justify-end gap-3 border-t border-ink/10 pt-5">
                     <Button

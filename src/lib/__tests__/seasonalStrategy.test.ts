@@ -88,12 +88,33 @@ describe("multi-day catalogue", () => {
 });
 
 describe("seasonal strategy", () => {
-  it("puts excursions first in summer, journeys in autumn and winter, both in spring", () => {
+  it("puts journeys first from November to April and excursions from May to October", () => {
+    for (const month of [11, 12, 1, 2, 3, 4]) {
+      expect(getSeasonFocus("spring", month)).toBe("journeys");
+      expect(getSeasonFocus("autumn", month)).toBe("journeys");
+    }
+    for (const month of [5, 6, 7, 8, 9, 10]) {
+      expect(getSeasonFocus("autumn", month)).toBe("excursions");
+      expect(getSeasonFocus("spring", month)).toBe("excursions");
+    }
+    // A season tab with no month: winter journeys, summer excursions, and the
+    // two seasons that straddle the circuit season are balanced.
     expect(getSeasonFocus("summer")).toBe("excursions");
     expect(getSeasonFocus("peak-summer")).toBe("excursions");
-    expect(getSeasonFocus("autumn")).toBe("journeys");
     expect(getSeasonFocus("winter")).toBe("journeys");
+    expect(getSeasonFocus("autumn")).toBe("balanced");
     expect(getSeasonFocus("spring")).toBe("balanced");
+  });
+
+  it("keeps an eligible two-day Sahara trip among the summer picks, never a circuit", () => {
+    for (const month of [6, 7, 8, 9, 10]) {
+      const season = month === 9 || month === 10 ? "autumn" : "summer";
+      const picks = pickSeasonalTrips(excursions, circuits, season, "monastir", 4, month);
+      expect(picks.some(isCircuit)).toBe(false);
+      expect(picks.some((t) => t.durationDays === 2)).toBe(true);
+    }
+    const december = pickSeasonalTrips(excursions, circuits, "winter", "monastir", 4, 12);
+    expect(december.filter(isCircuit)).toHaveLength(3);
   });
 
   it("recommends hotel excursions in summer and circuits in winter", () => {
@@ -118,16 +139,16 @@ describe("seasonal strategy", () => {
   it("follows a chosen season, then the travel dates, then today", () => {
     expect(
       resolveTravelSeason({ chosen: "winter", travelFrom: "2027-07-10", today: "2027-04-01" }),
-    ).toEqual({ season: "winter", source: "chosen" });
+    ).toEqual({ season: "winter", source: "chosen", month: null });
     expect(
       resolveTravelSeason({ chosen: null, travelFrom: "2027-07-10", today: "2027-04-01" }),
-    ).toEqual({ season: "peak-summer", source: "dates" });
+    ).toEqual({ season: "peak-summer", source: "dates", month: 7 });
     expect(
       resolveTravelSeason({ chosen: null, travelFrom: null, today: "2027-11-03" }),
-    ).toEqual({ season: "autumn", source: "today" });
+    ).toEqual({ season: "autumn", source: "today", month: 11 });
     expect(
       resolveTravelSeason({ chosen: "monsoon", travelFrom: "bad", today: null }),
-    ).toEqual({ season: "spring", source: "default" });
+    ).toEqual({ season: "spring", source: "default", month: null });
   });
 });
 
@@ -138,11 +159,16 @@ describe("circuit discovery", () => {
     expect(winter.map((c) => c.slug)).not.toContain("eleven-day-coast-to-coast-road-trip");
 
     const camel = routes.find((c) => c.slug === "three-day-sahara-camel-bivouac-trek")!;
-    // The camel trek runs from October to April only.
+    // Every circuit runs November–April only (operator rule, December 2026).
     expect(getCircuitDateFit(camel, "2027-07-15")).toBe("closed");
     expect(getCircuitDateFit(camel, "2027-01-15")).toBe("best");
     const grand = routes.find((c) => c.slug === "ten-day-grand-tour-of-tunisia")!;
-    expect(getCircuitDateFit(grand, "2027-07-15")).toBe("runs");
+    expect(getCircuitDateFit(grand, "2027-07-15")).toBe("closed");
+    expect(getCircuitDateFit(grand, "2027-10-31")).toBe("closed");
+    expect(getCircuitDateFit(grand, "2027-11-01")).not.toBe("closed");
+    // Ten days from 21 April end on 30 April; from 22 April they would end in May.
+    expect(getCircuitDateFit(grand, "2027-04-21")).not.toBe("closed");
+    expect(getCircuitDateFit(grand, "2027-04-22")).toBe("closed");
     expect(
       filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, date: "2027-07-15" }).map((c) => c.slug),
     ).not.toContain("three-day-sahara-camel-bivouac-trek");
@@ -165,15 +191,18 @@ describe("circuit discovery", () => {
 
   it("reads and writes its choices in the address", () => {
     const parsed = parseCircuitFilters(
-      new URLSearchParams("days=9&season=peak-summer&theme=heritage&format=vip&price=on-request&date=2027-02-01&x=1"),
+      new URLSearchParams("days=9&season=winter&theme=heritage&format=vip&price=on-request&date=2027-02-01&x=1"),
     );
     expect(parsed).toEqual({
-      days: 9, season: "summer", theme: "heritage", format: "vip", price: "on-request", date: "2027-02-01",
+      days: 9, season: "winter", theme: "heritage", format: "vip", price: "on-request", date: "2027-02-01",
       start: null, stay: null, budget: null, collection: null,
     });
     expect(serializeCircuitFilters(parsed)).toBe(
-      "days=9&season=summer&theme=heritage&format=vip&price=on-request&date=2027-02-01",
+      "days=9&season=winter&theme=heritage&format=vip&price=on-request&date=2027-02-01",
     );
     expect(parseCircuitFilters(new URLSearchParams("days=99&season=x&date=soon"))).toEqual(NO_CIRCUIT_FILTERS);
+    // Summer is outside the circuit season: an old summer link shows every route.
+    expect(parseCircuitFilters(new URLSearchParams("season=peak-summer")).season).toBeNull();
+    expect(parseCircuitFilters(new URLSearchParams("season=summer")).season).toBeNull();
   });
 });

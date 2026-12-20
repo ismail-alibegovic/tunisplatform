@@ -697,7 +697,6 @@ function buildRecord(c, template, manifest) {
     familyFriendly: c.family,
     images,
     checkpoints: cps,
-    optionalExtras: [],
     cancellationPolicy: "Cancellation terms are set by the operator with the offer for this proposed route.",
     verificationStatus: "requires-client-confirmation",
     sourceUrls: c.plan.sources.map((s) => s.url),

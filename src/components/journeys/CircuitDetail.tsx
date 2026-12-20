@@ -1,5 +1,6 @@
 "use client";
 
+import { circuitSeasonLabel } from "@/lib/i18n/formatting";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Check, TriangleAlert, X } from "lucide-react";
@@ -11,6 +12,7 @@ import {
   CircuitMobileBar,
   CircuitPanel,
   CircuitRequestSheet,
+  GuideLogisticsNote,
   useCircuitBooking,
 } from "@/components/journeys/CircuitBooking";
 import { CircuitDays } from "@/components/journeys/CircuitDays";
@@ -18,7 +20,6 @@ import {
   EndpointsSection,
   ImportantSection,
   MealsSection,
-  OptionsSection,
   StaySection,
   TierTable,
 } from "@/components/journeys/CircuitStay";
@@ -267,6 +268,7 @@ export function CircuitDetail({
               photos={photos}
               plan={plan}
             />
+            <GuideLogisticsNote className="mt-6" />
           </section>
 
           <StaySection plan={plan} />
@@ -303,8 +305,6 @@ export function CircuitDetail({
               {text.unconfirmed}
             </p>
           </section>
-
-          <OptionsSection plan={plan} />
 
           <section className="pb-12 sm:pb-16">
             <h2 className="type-display-section">
@@ -346,6 +346,12 @@ export function CircuitDetail({
             <h2 className="type-display-section">
               <SplitTitle parts={text.seasonTitle} />
             </h2>
+            <p
+              data-testid="circuit-season-label"
+              className="mt-4 inline-flex rounded-full bg-petrol px-4 py-1.5 text-sm font-bold text-ivory"
+            >
+              {circuitSeasonLabel(locale)}
+            </p>
             <div className="mt-6">
               <MonthStrip
                 locale={locale}

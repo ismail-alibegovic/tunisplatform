@@ -82,7 +82,6 @@ export interface ResolvedBookingDisplay {
   displayTourTitle: string;
   displayVariantTitle: string;
   displayExperienceTier: string;
-  displayExtras: Booking["selectedExtras"];
   statusMeta: { label: string; tone: BadgeTone };
   paymentStatusMeta: { label: string; tone: BadgeTone };
   paymentModeLabel: string;
@@ -125,17 +124,6 @@ export function resolveBookingDisplayData(
     booking.locale === locale && booking.experienceTierLabel
       ? normalizeVipDisplayCopy(booking.experienceTierLabel, locale)
       : getExperienceTierLabel(booking.tourType, locale);
-
-  const displayExtras = booking.selectedExtras.map((extra) => {
-    const localizedExtra = localizedTour?.optionalExtras.find(
-      (item) => item.id === extra.extraId,
-    );
-    return {
-      ...extra,
-      title:
-        localizedExtra?.title ?? normalizeVipDisplayCopy(extra.title, locale),
-    };
-  });
 
   const cityName =
     getDepartureHubMeta(booking.departureCitySlug, locale)?.name ??
@@ -187,7 +175,6 @@ export function resolveBookingDisplayData(
     displayTourTitle,
     displayVariantTitle,
     displayExperienceTier,
-    displayExtras,
     statusMeta: getBookingStatusMeta(booking.status, locale),
     paymentStatusMeta: getPaymentStatusMeta(booking.payment.status, locale),
     paymentModeLabel: getPaymentModeLabel(
@@ -253,23 +240,6 @@ export function buildDownloadableVoucherHtml(
       : `<p><strong>${escapeHtml(v.htmlOperatorContact)}:</strong> ${escapeHtml(
           brand.demoContactNotice,
         )}</p>`;
-
-  const extrasRows =
-    resolved.displayExtras.length > 0
-      ? resolved.displayExtras
-          .map(
-            (ex) => `
-          <tr>
-            <td>${escapeHtml(ex.title)} (${ex.quantity} × ${escapeHtml(
-              formatPriceEur(ex.unitPrice, displayLocale),
-            )})</td>
-            <td class="mono right">${escapeHtml(
-              formatPriceEur(ex.lineTotal, displayLocale),
-            )}</td>
-          </tr>`,
-          )
-          .join("")
-      : `<tr><td colspan="2" class="muted">${escapeHtml(v.optionalExtrasNone)}</td></tr>`;
 
   const discountAmount =
     booking.discountAmount ?? booking.pricingSummary.discountAmount ?? 0;
@@ -571,7 +541,6 @@ export function buildDownloadableVoucherHtml(
           </tr>`
               : ""
           }
-          ${extrasRows}
           ${discountRowHtml}
           <tr class="total-row">
             <td>${escapeHtml(v.totalValue)}</td>

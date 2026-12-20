@@ -18,7 +18,9 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { isCircuitDuration } from "@/lib/circuitSeason";
 import { getCircuitCover } from "@/lib/circuitView";
+import { circuitSeasonLabel } from "@/lib/i18n/formatting";
 import {
   formatDaysCount,
   formatNightsCount,
@@ -255,8 +257,10 @@ export function CircuitCompareView({ circuits }: { circuits: Tour[] }) {
       label: text.rows.season,
       value: ({ tour }) => (
         <>
-          <span className="block">
-            {!tour.operatingMonths || tour.operatingMonths.length === 12
+          <span className="block" data-testid={isCircuitDuration(tour.durationDays) ? "circuit-season-label" : undefined}>
+            {isCircuitDuration(tour.durationDays)
+              ? circuitSeasonLabel(locale)
+              : !tour.operatingMonths || tour.operatingMonths.length === 12
               ? shared.allYear
               : (formatOperatingMonths(tour.operatingMonths, locale) ??
                 shared.allYear)}

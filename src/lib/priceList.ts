@@ -113,8 +113,9 @@ export function buildPriceListRows(tours: Tour[]): PriceListRow[] {
       const vip = tierPrices(option.variants, "vip");
       if (!standard && !vip) continue;
       cities[option.citySlug] = {
-        departure: option.schedule.departureTime,
-        back: option.schedule.returnTime,
+        // Circuits have no fixed clock times: the guide arranges them.
+        departure: circuit ? "" : option.schedule.departureTime,
+        back: circuit ? "" : option.schedule.returnTime,
         availability: trimAvailability(option.availability),
         standard,
         vip,
@@ -173,6 +174,7 @@ export function departureDates(
         operatingMonths: row.months,
         isOnRequest: onRequest,
         isUnconfirmed: row.unconfirmed,
+        durationDays: row.durationDays,
       }).available,
   );
 }

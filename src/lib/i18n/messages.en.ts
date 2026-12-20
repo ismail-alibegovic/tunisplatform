@@ -325,7 +325,6 @@ export interface Messages {
     includedTitle: string;
     excludedTitle: string;
     goodToKnowTitle: string;
-    optionalExtrasTitle: string;
     cancellationTitle: string;
     faqTitle: string;
     relatedTitle: string;
@@ -344,7 +343,6 @@ export interface Messages {
       childDiscountNote: string;
       adultAgeHint: string;
       childAgeHint: string;
-      optionalExtras: string;
       totalLabel: string;
       depositLabel: string;
       priceOnRequestNote: string;
@@ -521,7 +519,6 @@ export interface Messages {
       specialRequests: string;
       paymentBreakdownTitle: string;
       excursionBase: string;
-      optionalExtrasNone: string;
       totalValue: string;
       discountLabel: string;
       paymentMode: string;
@@ -1125,7 +1122,7 @@ export const enMessages: Messages = {
         {
           step: "03",
           title: "Review the route & inclusions",
-          body: "Inspect the stop-by-stop itinerary, route map, included and excluded services, and any optional extras before deciding.",
+          body: "Inspect the stop-by-stop itinerary, route map, and included and excluded services before deciding.",
         },
         {
           step: "04",
@@ -1291,7 +1288,6 @@ export const enMessages: Messages = {
     includedTitle: "What's included",
     excludedTitle: "Not included",
     goodToKnowTitle: "Practical Information & Good to Know",
-    optionalExtrasTitle: "Optional extras",
     cancellationTitle: "Cancellation policy",
     faqTitle: "Frequently asked questions",
     relatedTitle: "Related excursions",
@@ -1311,7 +1307,6 @@ export const enMessages: Messages = {
       childDiscountNote: "Child rates are confirmed with your quote",
       adultAgeHint: "Age 13+",
       childAgeHint: "Ages 0–12 · rate with your quote",
-      optionalExtras: "Optional extras",
       totalLabel: "Estimated total",
       depositLabel: "Deposit due now",
       priceOnRequestNote:
@@ -1498,7 +1493,6 @@ export const enMessages: Messages = {
       specialRequests: "Requests",
       paymentBreakdownTitle: "Price",
       excursionBase: "Excursion",
-      optionalExtrasNone: "No optional extras selected",
       totalValue: "Total",
       discountLabel: "Discount",
       paymentMode: "How you pay",

@@ -26,11 +26,6 @@ export interface TravlineReservationPayload {
   totalAmount: number | null;
   amountCollected: number | null;
   paymentMode: "full" | "deposit" | "pay-later";
-  extras: {
-    code: string;
-    quantity: number;
-    amount: number;
-  }[];
   notes?: string;
 }
 
@@ -85,11 +80,6 @@ export function mapBookingToTravlinePayload(
     totalAmount: booking.pricingSummary.total,
     amountCollected: booking.payment.amountDueNow,
     paymentMode: booking.payment.mode,
-    extras: booking.selectedExtras.map((extra) => ({
-      code: extra.extraId,
-      quantity: extra.quantity,
-      amount: extra.lineTotal,
-    })),
     notes: booking.specialRequests,
   };
 }

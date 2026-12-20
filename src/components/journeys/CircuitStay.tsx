@@ -232,39 +232,6 @@ export function EndpointsSection({ plan }: { plan: CircuitPlanView }) {
   );
 }
 
-export function OptionsSection({ plan }: { plan: CircuitPlanView }) {
-  const { locale } = useLocale();
-  const copy = getCircuitPlanCopy(locale);
-  if (plan.experiences.length === 0) return null;
-  return (
-    <Section id="options" title={copy.optionsTitle}>
-      <p className="mb-6 mt-3 max-w-2xl text-slate">{copy.optionsBody}</p>
-      <ul className="divide-y divide-ink/10 border-y border-ink/15">
-        {plan.experiences.map((x) => (
-          <li key={x.id} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[1fr_auto]">
-            <div>
-              <p className="font-bold leading-snug">
-                {x.day && (
-                  <span className="mr-2 text-[13px] font-semibold text-slate">
-                    {fill(copy.dayN, { day: x.day })}
-                  </span>
-                )}
-                {x.title}
-              </p>
-              <p className="text-[15px] leading-snug text-slate">{x.description}</p>
-            </div>
-            <p className="font-bold tabular-nums sm:text-right">
-              {x.price !== null
-                ? `${formatPriceEur(x.price, locale)} ${x.basis === "per-person" ? copy.perPerson : copy.perBooking}`
-                : copy.onRequest}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-
 /** Rows comparing the two formats; shown under the price cards. */
 export function TierTable({ plan }: { plan: CircuitPlanView }) {
   const { locale } = useLocale();

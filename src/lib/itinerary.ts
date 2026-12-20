@@ -1,4 +1,5 @@
 import { parseClock } from "@/lib/dayline";
+import { isCircuitDuration } from "@/lib/circuitSeason";
 import type {
   DepartureCity,
   RoadRoute,
@@ -114,14 +115,18 @@ export function getCityItinerary(
   const start = parseClock(option.schedule.departureTime);
   const end = parseClock(option.schedule.returnTime);
 
-  const timeFor = (cp: TourCheckpoint): string => {
+  // Circuits: pickup and daily timings are coordinated with the guide, so no stop carries a clock time.
+  const guideTimed = isCircuitDuration(tour.durationDays);
+
+  const timeFor = (cp: TourCheckpoint): string | undefined => {
+    if (guideTimed) return undefined;
     const own = option.checkpointTimes?.[cp.id];
     if (own) return own.replace("~", "");
     if (cp.type === "departure" && start !== null) return toClock(start);
     if (cp.type === "return" && end !== null) return toClock(end);
     const at = parseClock(cp.illustrativeTime);
     if (at === null || baseStart === null || start === null) {
-      return cp.illustrativeTime.replace("~", "");
+      return cp.illustrativeTime?.replace("~", "");
     }
     if (tour.durationDays > 1) {
       return toClock(cp.day === 1 ? at + (start - baseStart) : at);

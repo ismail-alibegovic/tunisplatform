@@ -77,16 +77,6 @@
         "expandableNotes": "Godziny powrotu mogą się nieznacznie różnić w zależności od odległości kurortu na wybrzeżu Sahelu."
       }
     },
-    "optionalExtras": {
-      "el-jem-museum-audio": {
-        "title": "Muzeum Mozaik w El Dżem z audioprzewodnikiem",
-        "description": "Rozszerzony wstęp i przygotowany komentarz audio podczas zwiedzania Muzeum Archeologicznego w El Dżem."
-      },
-      "private-licensed-guide": {
-        "title": "Dedykowany licencjonowany przewodnik po zabytkach (opcja VIP)",
-        "description": "Całodniowa opieka licencjonowanego przewodnika po zabytkach."
-      }
-    },
     "faqs": [
       {
         "question": "Czy program obejmuje wejście do wnętrza amfiteatru w El Dżem i Wielkiego Meczetu?",
@@ -342,12 +332,6 @@
         "expandableNotes": "Goście chcący zostać dłużej na obiad w Cap Marina mogą zrezygnować z powrotnego transferu."
       }
     },
-    "optionalExtras": {
-      "monastir-mint-tea-tray": {
-        "title": "Herbata miętowa z orzeszkami piniowymi i makroudh w Cap Marina",
-        "description": "Serwis herbaciany na tarasie z tradycyjnymi ciasteczkami migdałowymi i widokiem na jachty."
-      }
-    },
     "faqs": [
       {
         "question": "Czy można dołączyć do tej wycieczki, nocując w strefie Skanes?",
@@ -563,16 +547,6 @@
         "illustrativeTime": "~14:45",
         "summary": "Popołudniowy powrót wzdłuż wybrzeża do hotelu.",
         "expandableNotes": "Elastyczne godziny wysiadania w strefach Boujaffar i Skanes."
-      }
-    },
-    "optionalExtras": {
-      "kantaoui-harbour-lunch": {
-        "title": "Obiad w porcie: grillowana ryba i sałatka",
-        "description": "Dwudaniowy obiad nad wodą z widokiem na marinę Port El Kantaoui."
-      },
-      "sousse-mosaic-museum-stop": {
-        "title": "Zwiedzanie Muzeum Mozaik w kasbie w Sousse",
-        "description": "Cena obejmuje bilet wstępu oraz 45-minutowe zwiedzanie galerii mozaik rzymskich."
       }
     },
     "faqs": [
@@ -824,16 +798,6 @@
         "illustrativeTime": "~18:00",
         "summary": "Wieczorny przejazd powrotny do recepcji hotelowej.",
         "expandableNotes": "Powroty do Hammametu i Tunisu kończą się wcześniej, około 16:30–17:15."
-      }
-    },
-    "optionalExtras": {
-      "bardo-museum-curator-add": {
-        "title": "Wizyta w Muzeum Narodowym Bardo (mozaiki rzymskie)",
-        "description": "Obejmuje bilet wstępu do Muzeum Bardo oraz 60-minutowe zwiedzanie galerii mozaik z przewodnikiem (wt.–niedz.)."
-      },
-      "dar-medina-lunch-upgrade": {
-        "title": "Podwyższenie standardu obiadu w zabytkowym pałacyku medyny",
-        "description": "Trzydaniowy obiad serwowany na dziedzińcu odrestaurowanego XVIII-wiecznego domu dar w Tunisie."
       }
     },
     "faqs": [
@@ -1112,12 +1076,6 @@
         "expandableNotes": "Przyjazd do hotelu w idealnej porze na spokojne popołudnie nad morzem."
       }
     },
-    "optionalExtras": {
-      "el-jem-archaeologist-briefing": {
-        "title": "Dedykowany lokalny przewodnik po dziedzictwie (El Dżem)",
-        "description": "90-minutowe indywidualne oprowadzanie ze specjalistą czekającym przy wejściu do El Dżem."
-      }
-    },
     "faqs": [
       {
         "question": "Czy półdniowa wycieczka obejmuje także Muzeum Mozaik?",
@@ -1357,16 +1315,6 @@
         "expandableNotes": "Powrót do miast Sahelu następuje około 60–75 minut później."
       }
     },
-    "optionalExtras": {
-      "bulla-regia-extension": {
-        "title": "Rozszerzenie o podziemne wille w Bulla Regia",
-        "description": "Dodaje zwiedzanie podziemnych rzymskich willi mozaikowych w Bulla Regia dla wyjazdów VIP lub w małej grupie."
-      },
-      "testour-farmhouse-lunch": {
-        "title": "Wiejski obiad w posiadłości oliwnej w Teboursouk",
-        "description": "Trzydaniowy sezonowy obiad z lokalnych produktów."
-      }
-    },
     "faqs": [
       {
         "question": "Czy możemy włączyć Bulla Regia w tym samym dniu?",
@@ -1481,12 +1429,6 @@
         "illustrativeTime": "~13:00",
         "summary": "Przejazd powrotny do recepcji hotelowej.",
         "expandableNotes": "Transfery do Monastyru i Sousse docierają z powrotem około 13:30–13:45."
-      }
-    },
-    "optionalExtras": {
-      "mahdia-harbour-seafood": {
-        "title": "Grillowana dorada z widokiem na port",
-        "description": "Obiad ze świeżego połowu z tunezyjskim brikiem i sałatką mechouia przy porcie rybackim."
       }
     },
     "faqs": [
@@ -1704,12 +1646,6 @@
         "illustrativeTime": "~16:00",
         "summary": "Późnopopołudniowy powrót do hotelu.",
         "expandableNotes": "Powroty do Sousse i Tunisu kończą się około 30–45 minut później."
-      }
-    },
-    "optionalExtras": {
-      "cap-bon-vineyard-tasting": {
-        "title": "Degustacja win i oliwy w winnicy na Cap Bon",
-        "description": "Komentowana degustacja trzech nadmorskich roczników z regionu Cap Bon w parze z lokalnymi serami."
       }
     },
     "faqs": [
@@ -1936,20 +1872,6 @@
         "illustrativeTime": "~19:30",
         "summary": "Popołudniowy powrót autostradą przez Gafsę i okolice Kairuanu do hotelu.",
         "expandableNotes": "Rozwiezienie do recepcji hotelowych w godzinach wieczornych."
-      }
-    },
-    "optionalExtras": {
-      "camel-sunset-douz": {
-        "title": "Karawana wielbłądów o zachodzie słońca na wydmach Douz",
-        "description": "45-minutowa przejażdżka na dromaderze z przewodnikiem po złotych wydmach przed kolacją."
-      },
-      "douz-dune-quad": {
-        "title": "Godzinna wyprawa quadami po wydmach Sahary",
-        "description": "Pętla quadami z przewodnikiem po piaszczystych wydmach ergu Sabria."
-      },
-      "single-tent-supplement": {
-        "title": "Dopłata do namiotu lub pokoju jednoosobowego",
-        "description": "Osobny namiot lub pokój hotelowy w oazie dla osób podróżujących w pojedynkę, potwierdzany przez organizatora."
       }
     },
     "faqs": [
@@ -2393,16 +2315,6 @@
         "expandableNotes": "Godziny powrotu mogą się nieznacznie różnić między Mahdią, Monastyrem i Hammametem."
       }
     },
-    "optionalExtras": {
-      "tisavar-sunset-quad": {
-        "title": "Quady o zachodzie słońca do rzymskiego fortu Tisavar",
-        "description": "Godzinna jazda quadem z przewodnikiem przez czerwone wydmy do Castellum Tisavar (wycieczka standardowa)."
-      },
-      "ksar-ghilane-camel": {
-        "title": "Poranna przejażdżka na dromaderze w Ksar Ghilane",
-        "description": "45-minutowa poranna wyprawa na wielbłądzie z obozu wzdłuż skraju oazy."
-      }
-    },
     "faqs": [
       {
         "question": "Czy dzieci mogą kąpać się w źródle w oazie Ksar Ghilane?",
@@ -2658,12 +2570,6 @@
         "expandableNotes": "Bezpośredni odcinek drogowy z Gafsy na północ."
       }
     },
-    "optionalExtras": {
-      "tozeur-caleche-ride": {
-        "title": "Przejażdżka konną bryczką (calèche) po gajach palmowych Tozeur",
-        "description": "45-minutowa przejażdżka w cieniu palm wzdłuż historycznych kanałów nawadniających oazę Tozeur."
-      }
-    },
     "faqs": [
       {
         "question": "Czy ta wycieczka obejmuje również hotel Sidi Driss w Matmacie?",
@@ -2880,12 +2786,6 @@
         "expandableNotes": "Odwiezienie bezpośrednio pod recepcję hotelu lub adres pobytu."
       }
     },
-    "optionalExtras": {
-      "private-astronomer-telescope": {
-        "title": "Sesja z teleskopem i specjalistą ds. obserwacji nieba",
-        "description": "Dedykowane stanowisko z teleskopem głębokiego nieba w obozie pod opieką lokalnego przewodnika astronomicznego."
-      }
-    },
     "faqs": [
       {
         "question": "Dlaczego przy tej wycieczce widnieje informacja „Cena na zapytanie”?",
@@ -3063,12 +2963,6 @@
         "expandableNotes": "Busy odjeżdżają z nabrzeża od razu w stronę Sousse, Mahdii i Hammametu."
       }
     },
-    "optionalExtras": {
-      "kuriat-snorkel-set": {
-        "title": "Wypożyczenie zdezynfekowanego zestawu do snorkelingu (maska i fajka)",
-        "description": "Całodniowy zestaw maski i rurki przygotowany na pokładzie."
-      }
-    },
     "faqs": [
       {
         "question": "Dlaczego niektóre terminy w czerwcu, lipcu i sierpniu są zablokowane?",
@@ -3242,12 +3136,6 @@
         "illustrativeTime": "~13:00",
         "summary": "Powrót do portu i odwiezienie busem pod hotel.",
         "expandableNotes": "Powrót następuje komfortowo przed największym popołudniowym upałem."
-      }
-    },
-    "optionalExtras": {
-      "pirate-photo-pack": {
-        "title": "Cyfrowy pakiet zdjęć od fotografa pokładowego",
-        "description": "Zestaw zdjęć cyfrowych wykonanych przez fotografa statku podczas rejsu."
       }
     },
     "faqs": [
@@ -3424,12 +3312,6 @@
         "locationName": "Hotele w Mahdii",
         "illustrativeTime": "~13:00",
         "summary": "Orientacyjny popołudniowy powrót pod hotel w Mahdii lub punkt zbiórki wybranego miasta."
-      }
-    },
-    "optionalExtras": {
-      "fishing-cold-drinks-pack": {
-        "title": "Napoje chłodzące i herbata miętowa do obiadu w porcie",
-        "description": "Schłodzone napoje gazowane, woda gazowana i herbata miętowa serwowane do obiadu."
       }
     },
     "faqs": [
@@ -3640,16 +3522,6 @@
         "illustrativeTime": "~11:30",
         "summary": "Powrót pętlą do bazy i przejazd busem do hotelu.",
         "expandableNotes": "Na zapytanie dostępne są także popołudniowe tury o 15:00."
-      }
-    },
-    "optionalExtras": {
-      "quad-cheche-scarf": {
-        "title": "Tradycyjna bawełniana chusta cheche i gogle",
-        "description": "Skuteczna ochrona przed kurzem podczas przejazdów suchymi letnimi szlakami."
-      },
-      "quad-action-photos": {
-        "title": "Galeria zdjęć z jazdy w terenie",
-        "description": "Cyfrowe fotografie wykonane na trasie przez fotografa."
       }
     },
     "faqs": [
@@ -3907,12 +3779,6 @@
         "expandableNotes": "Powrót idealnie przed porą kolacji w hotelu."
       }
     },
-    "optionalExtras": {
-      "camel-costume-photo": {
-        "title": "Sesja zdjęciowa w tradycyjnym stroju berberyjskim",
-        "description": "Drukowane i cyfrowe zdjęcie pamiątkowe w tradycyjnym tunezyjskim turbanie cheche i burnusie."
-      }
-    },
     "faqs": [
       {
         "question": "Czy małe dzieci mogą wziąć udział w karawanie na wielbłądach?",
@@ -4081,12 +3947,6 @@
         "illustrativeTime": "~11:30",
         "summary": "Rozstępowanie koni na ranczu z przerwą na wodę lub herbatę przed odwiezieniem do hotelu.",
         "expandableNotes": "Na zapytanie dostępna także popołudniowa tura o 16:30 w świetle złotej godziny."
-      }
-    },
-    "optionalExtras": {
-      "equestrian-private-photographer": {
-        "title": "Sesja fotograficzna podczas jazdy po plaży",
-        "description": "Cyfrowe ujęcia z jazdy brzegiem morza wykonane podczas odcinka plażowego."
       }
     },
     "faqs": [
@@ -4302,12 +4162,6 @@
         "illustrativeTime": "~15:30",
         "summary": "Popołudniowy przejazd powrotny do hotelu.",
         "expandableNotes": "Powroty do Hammametu i Tunisu kończą się około 30 minut wcześniej."
-      }
-    },
-    "optionalExtras": {
-      "zaghouan-organic-farm-lunch": {
-        "title": "Obiad w ekologicznym gospodarstwie Douar Laroussi",
-        "description": "Domowy chleb berberyjski, ekologiczna harissa, wolno duszony gulasz i degustacja regionalnych specjałów."
       }
     },
     "faqs": [
@@ -4551,16 +4405,6 @@
         "expandableNotes": "Powrót pozostawia dużo czasu na popołudniowy relaks na plaży."
       }
     },
-    "optionalExtras": {
-      "combo-single-quad-upgrade": {
-        "title": "Gwarantowany quad pojedynczy (1 osoba)",
-        "description": "Jazda samodzielnie na własnym quadzie zamiast dzielenia maszyny dwuosobowej."
-      },
-      "hergla-harbour-lunch": {
-        "title": "Obiad z owoców morza i sałatką na klifie w Hergli",
-        "description": "Spokojny obiad nad morzem po spacerze po miasteczku Hergla."
-      }
-    },
     "faqs": [
       {
         "question": "Czy w cenie podstawowej zawarta jest zarówno jazda quadem, jak i na wielbłądzie?",
@@ -4714,16 +4558,6 @@
         "illustrativeTime": "~13:15",
         "summary": "Popołudniowy powrót do hotelu w idealnej porze na drzemkę lub basen.",
         "expandableNotes": "Goście wybierający wieczorne rozszerzenie z kolacją Zulusów wyjeżdżają w turze późnopopołudniowej."
-      }
-    },
-    "optionalExtras": {
-      "friguia-zulu-dinner-show": {
-        "title": "Posiłek w restauracji z folklorystycznym pokazem Zulusów",
-        "description": "Obiad lub kolacja z grilla w krytym strzechą pawilonie Friguia połączona z pokazem bębnów i tańca."
-      },
-      "friguia-feeding-pack": {
-        "title": "Pakiet kuponów na karmienie zwierząt (żyrafy i lemury)",
-        "description": "Koszyczki ze smakołykami pod nadzorem opiekuna zwierząt dla dzieci i dorosłych."
       }
     },
     "faqs": [
@@ -4969,12 +4803,6 @@
         "expandableNotes": "Idealna pora przed popołudniową drzemką lub odpoczynkiem."
       }
     },
-    "optionalExtras": {
-      "family-pirate-kit": {
-        "title": "Pamiątkowa bandana małego pirata i luneta",
-        "description": "Zabawna bawełniana bandana oraz drewniana luneta czekające na pokładzie."
-      }
-    },
     "faqs": [
       {
         "question": "Czym ten rejs różni się od standardowego rejsu statkiem pirackim po Sahelu?",
@@ -5128,7 +4956,6 @@
         "summary": "Orientacyjny popołudniowy powrót do hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy ta wycieczka wiejska ma potwierdzoną stałą cenę?",
@@ -5323,7 +5150,6 @@
         "summary": "Orientacyjny powrót w porze obiadowej do hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Jakie zajęcia są wliczone dla dzieci?",
@@ -5524,7 +5350,6 @@
         "summary": "Orientacyjny powrót wczesnym popołudniem do hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy na lagunie w Korbie na pewno zobaczymy flamingi?",
@@ -7571,13 +7396,15 @@
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Od listopada do marca zabierz ciepłą odzież, bo noce na pustyni są zimne.",
       "Odcinki 4x4 są wyboiste i nie są zalecane w ciąży ani przy problemach z kręgosłupem.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Najlepiej od października do kwietnia. W lipcu i sierpniu popołudniowe temperatury na pustyni regularnie przekraczają 40 °C. Spacery i pobyt na wydmach przenosimy na wczesny ranek i wieczór, a klimatyzowany hotel jest lepszym wyborem niż namiot. Letnie ustalenia potwierdza organizator.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -7591,89 +7418,76 @@
       "gs3-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
         "summary": "Na południe wśród gajów oliwnych w stronę El Jem.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "gs3-eljem": {
         "title": "Amfiteatr w El Jem",
         "locationName": "El Jem",
-        "illustrativeTime": "~08:10",
         "summary": "Spacer po arenie i podziemnych korytarzach.",
         "expandableNotes": "Rano jest tu najspokojniej."
       },
       "gs3-matmata": {
         "title": "Podziemne domy w Matmacie",
         "locationName": "Matmata",
-        "illustrativeTime": "~12:55",
         "summary": "Domy wykute w zboczu wzgórza i przerwa na obiad.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "gs3-douz": {
         "title": "Wydmy i obóz niedaleko Douz",
         "locationName": "Douz",
-        "illustrativeTime": "~15:50",
         "summary": "Wieczór na piasku, kolacja i noc w obozie.",
         "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
       },
       "gs3-chott": {
         "title": "Chott El Jerid",
         "locationName": "Chott El Jerid",
-        "illustrativeTime": "~09:40",
         "summary": "Przejazd przez słone jezioro i postój na zdjęcia.",
         "expandableNotes": "Kolory zmieniają się z porą roku i poziomem wody."
       },
       "gs3-chebika": {
         "title": "Oaza Chebika",
         "locationName": "Chebika",
-        "illustrativeTime": "~11:30",
         "summary": "Krótki spacer do źródła i niewielkiego wodospadu.",
         "expandableNotes": "Załóż buty z dobrą podeszwą."
       },
       "gs3-tamerza": {
         "title": "Kanion Tamerzy",
         "locationName": "Tamerza",
-        "illustrativeTime": "~12:45",
         "summary": "Widoki na kanion i przerwa obiadowa.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "gs3-mides": {
         "title": "Wąwóz Mides",
         "locationName": "Mides",
-        "illustrativeTime": "~14:00",
         "summary": "Widok w głąb krętego wąwozu obok starej wioski.",
         "expandableNotes": "Z dziećmi trzymaj się z dala od krawędzi."
       },
       "gs3-ong": {
         "title": "Ong Jemel i Mos Espa",
         "locationName": "Okolice Nefty",
-        "illustrativeTime": "~16:50",
         "summary": "Samochodem 4x4 do skały w kształcie wielbłąda i na plan filmowy.",
         "expandableNotes": "Przyda się chusta na wiatr."
       },
       "gs3-tozeur": {
         "title": "Noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~18:40",
         "summary": "Kolacja i nocleg w hotelu przy gaju palmowym.",
         "expandableNotes": "Stara ceglana dzielnica jest blisko, pieszo lub taksówką."
       },
       "gs3-kairouan": {
         "title": "Kairuan",
         "locationName": "Kairuan",
-        "illustrativeTime": "~14:25",
         "summary": "Wielki Meczet i spacer po medynie.",
         "expandableNotes": "Zakryj ramiona i kolana. W porze modlitwy zwiedzanie jest wstrzymane."
       },
       "gs3-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~17:00",
         "summary": "Wieczorny powrót na wybrzeże.",
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy to lepszy wybór niż dwudniowa Sahara?",
@@ -7684,7 +7498,7 @@
       "monastir": {
         "cityName": "Monastyr",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-gs3-grp": {
@@ -7718,7 +7532,7 @@
       "sousse": {
         "cityName": "Sousse",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-gs3-grp": {
@@ -7752,7 +7566,7 @@
       "port-el-kantaoui": {
         "cityName": "Port El Kantaoui",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "pek-gs3-grp": {
@@ -7786,7 +7600,7 @@
       "mahdia": {
         "cityName": "Mahdia",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-gs3-grp": {
@@ -7820,7 +7634,7 @@
       "hammamet": {
         "cityName": "Hammamet",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-gs3-grp": {
@@ -7854,7 +7668,7 @@
       "tunis": {
         "cityName": "Tunis",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-gs3-grp": {
@@ -7913,13 +7727,15 @@
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "W wioskach są strome, nierówne ścieżki.",
       "Zabierz strój kąpielowy do źródła i ciepłą odzież na zimowe noce.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Najlepiej od października do kwietnia. W lipcu i sierpniu popołudniowe temperatury na pustyni regularnie przekraczają 40 °C. Spacery i pobyt na wydmach przenosimy na wczesny ranek i wieczór, a klimatyzowany hotel jest lepszym wyborem niż namiot. Letnie ustalenia potwierdza organizator.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -7933,110 +7749,94 @@
       "bk4-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
         "summary": "Wczesny wyjazd na południe.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "bk4-eljem": {
         "title": "Amfiteatr w El Jem",
         "locationName": "El Jem",
-        "illustrativeTime": "~08:10",
         "summary": "Wielka rzymska arena, zanim zrobi się tłoczno.",
         "expandableNotes": "Wstęp potwierdzamy przy rezerwacji."
       },
       "bk4-toujane": {
         "title": "Toujane",
         "locationName": "Toujane",
-        "illustrativeTime": "~13:25",
         "summary": "Kamienna wioska przy górskiej drodze i przerwa obiadowa.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "bk4-tat": {
         "title": "Noc w Tataouine",
         "locationName": "Tataouine",
-        "illustrativeTime": "~16:25",
         "summary": "Kolacja i nocleg w lokalnym pensjonacie lub hotelu.",
         "expandableNotes": "Obiekt potwierdza organizator."
       },
       "bk4-kos": {
         "title": "Ksar Ouled Soltane",
         "locationName": "Ksar Ouled Soltane",
-        "illustrativeTime": "~08:40",
         "summary": "Sklepione spichlerze spiętrzone wokół dwóch dziedzińców.",
         "expandableNotes": "Najlepsze światło jest rano."
       },
       "bk4-douiret": {
         "title": "Douiret",
         "locationName": "Douiret",
-        "illustrativeTime": "~10:35",
         "summary": "Spacer wzdłuż tarasu dawnych domów skalnych.",
         "expandableNotes": "Nierówne podłoże."
       },
       "bk4-chenini": {
         "title": "Chenini",
         "locationName": "Chenini",
-        "illustrativeTime": "~12:15",
         "summary": "Wejście do białego meczetu nad wioską i przerwa obiadowa.",
         "expandableNotes": "Strome, ale krótkie podejście."
       },
       "bk4-khad": {
         "title": "Ksar Hadada",
         "locationName": "Ksar Hadada",
-        "illustrativeTime": "~14:35",
         "summary": "Dawne spichlerze, które stały się planem filmowym.",
         "expandableNotes": "Znane z „Gwiezdnych wojen: Części I”."
       },
       "bk4-kg": {
         "title": "Oaza Ksar Ghilane",
         "locationName": "Ksar Ghilane",
-        "illustrativeTime": "~18:05",
         "summary": "Kąpiel w ciepłym źródle, kolacja i noc przy wydmach.",
         "expandableNotes": "Zabierz strój kąpielowy i ręcznik."
       },
       "bk4-matmata": {
         "title": "Matmata",
         "locationName": "Matmata",
-        "illustrativeTime": "~10:50",
         "summary": "Podziemne domy i przerwa obiadowa.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "bk4-chott": {
         "title": "Chott El Jerid",
         "locationName": "Chott El Jerid",
-        "illustrativeTime": "~15:45",
         "summary": "Popołudniowe światło nad słonym jeziorem.",
         "expandableNotes": "Krótki postój przy drodze."
       },
       "bk4-tozeur": {
         "title": "Noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~17:00",
         "summary": "Kolacja i nocleg w hotelu przy palmach.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "bk4-chebika": {
         "title": "Chebika",
         "locationName": "Chebika",
-        "illustrativeTime": "~09:00",
         "summary": "Krótki spacer do źródła wśród skał.",
         "expandableNotes": "Załóż buty z dobrą podeszwą."
       },
       "bk4-tamerza": {
         "title": "Tamerza",
         "locationName": "Tamerza",
-        "illustrativeTime": "~10:15",
         "summary": "Widoki na kanion przed drogą na północ.",
         "expandableNotes": "Ostatni dłuższy postój przed wybrzeżem."
       },
       "bk4-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~17:55",
         "summary": "Na północ obok Kairuanu i z powrotem na wybrzeże.",
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Ile jest chodzenia?",
@@ -8047,7 +7847,7 @@
       "monastir": {
         "cityName": "Monastyr",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-bk4-grp": {
@@ -8081,7 +7881,7 @@
       "sousse": {
         "cityName": "Sousse",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-bk4-grp": {
@@ -8115,7 +7915,7 @@
       "port-el-kantaoui": {
         "cityName": "Port El Kantaoui",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "pek-bk4-grp": {
@@ -8149,7 +7949,7 @@
       "mahdia": {
         "cityName": "Mahdia",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-bk4-grp": {
@@ -8183,7 +7983,7 @@
       "hammamet": {
         "cityName": "Hammamet",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-bk4-grp": {
@@ -8217,7 +8017,7 @@
       "tunis": {
         "cityName": "Tunis",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-bk4-grp": {
@@ -8276,13 +8076,15 @@
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Na rzymskich stanowiskach jest mało cienia, więc zabierz nakrycie głowy i wodę.",
       "Górskie drogi wokół Aïn Draham są kręte.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Dobry wybór od marca do listopada i najlepsza dłuższa trasa na lato: północny zachód jest bardziej zielony, a morze blisko. Zimą na wzgórzach bywa mokro i chłodno.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -8296,114 +8098,99 @@
       "nr4-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
         "summary": "W stronę Zatoki Tuniskiej.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "nr4-carth": {
         "title": "Kartagina",
         "locationName": "Kartagina",
-        "illustrativeTime": "~10:00",
         "summary": "Termy Antoninusza nad samym morzem.",
         "expandableNotes": "Jeden bilet obejmuje kilka stanowisk."
       },
       "nr4-sbs": {
         "title": "Sidi Bou Saïd",
         "locationName": "Sidi Bou Saïd",
-        "illustrativeTime": "~11:25",
         "summary": "Niebieskie drzwi, białe uliczki i obiad z widokiem.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "nr4-tunis": {
         "title": "Medyna w Tunisie i nocleg",
         "locationName": "Tunis",
-        "illustrativeTime": "~13:15",
         "summary": "Spacer po sukach, potem kolacja i hotel.",
         "expandableNotes": "Hotel może znajdować się na przedmieściach."
       },
       "nr4-testour": {
         "title": "Testour",
         "locationName": "Testour",
-        "illustrativeTime": "~09:40",
         "summary": "Andaluzyjskie miasteczko z zegarem chodzącym wstecz.",
         "expandableNotes": "Kawa na głównym placu."
       },
       "nr4-dougga": {
         "title": "Dougga",
         "locationName": "Dougga",
-        "illustrativeTime": "~11:05",
         "summary": "Kapitol, teatr i brukowane rzymskie ulice.",
         "expandableNotes": "Mało cienia."
       },
       "nr4-bulla": {
         "title": "Bulla Regia",
         "locationName": "Bulla Regia",
-        "illustrativeTime": "~14:25",
         "summary": "Zejście do chłodnych rzymskich domów z mozaikami.",
         "expandableNotes": "Niektóre stopnie są nierówne."
       },
       "nr4-tabarka": {
         "title": "Tabarka",
         "locationName": "Tabarka",
-        "illustrativeTime": "~16:55",
         "summary": "Port, fort i noc na wybrzeżu.",
         "expandableNotes": "Przy porcie są restauracje rybne."
       },
       "nr4-kef": {
         "title": "El Kef",
         "locationName": "El Kef",
-        "illustrativeTime": "~10:55",
         "summary": "Kasba i stare miasto oraz przerwa obiadowa.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "nr4-makthar": {
         "title": "Makthar",
         "locationName": "Makthar",
-        "illustrativeTime": "~13:55",
         "summary": "Łuk Trajana i rzymskie ruiny, często bez innych turystów.",
         "expandableNotes": "Otwarty, wietrzny teren."
       },
       "nr4-kai": {
         "title": "Noc w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~16:45",
         "summary": "Kolacja i noc w dawnym świętym mieście.",
         "expandableNotes": "Spróbuj ciepłego makroudh z piekarni."
       },
       "nr4-mosque": {
         "title": "Wielki Meczet w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~09:05",
         "summary": "Rozległy dziedziniec w porannym świetle.",
         "expandableNotes": "Zakryj ramiona i kolana."
       },
       "nr4-basins": {
         "title": "Baseny Aghlabidów",
         "locationName": "Kairuan",
-        "illustrativeTime": "~10:10",
         "summary": "Zbiorniki z IX wieku na skraju miasta.",
         "expandableNotes": "Krótki postój."
       },
       "nr4-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~11:50",
         "summary": "Spokojny powrót i wolne popołudnie.",
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy w Tabarce jest czas na kąpiel?",
-        "answer": "Zwykle wczesnym wieczorem od czerwca do września, jeśli morze jest spokojne."
+        "answer": "Objazdy odbywają się od listopada do kwietnia, gdy morze jest zwykle za chłodne na kąpiel; postój w Tabarce to stary port i wybrzeże."
       }
     ],
     "departureOptions": {
       "monastir": {
         "cityName": "Monastyr",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-nr4-grp": {
@@ -8437,7 +8224,7 @@
       "sousse": {
         "cityName": "Sousse",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-nr4-grp": {
@@ -8471,7 +8258,7 @@
       "port-el-kantaoui": {
         "cityName": "Port El Kantaoui",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "pek-nr4-grp": {
@@ -8505,7 +8292,7 @@
       "hammamet": {
         "cityName": "Hammamet",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-nr4-grp": {
@@ -8539,7 +8326,7 @@
       "tunis": {
         "cityName": "Tunis",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-nr4-grp": {
@@ -8598,13 +8385,15 @@
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Niektóre dni mają długie przejazdy z regularnymi postojami.",
       "Plany filmowe stoją na otwartym terenie i zmieniają się pod wpływem wiatru i piasku.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Najlepiej od października do kwietnia. W lipcu i sierpniu popołudniowe temperatury na pustyni regularnie przekraczają 40 °C. Spacery i pobyt na wydmach przenosimy na wczesny ranek i wieczór, a klimatyzowany hotel jest lepszym wyborem niż namiot. Letnie ustalenia potwierdza organizator.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -8618,117 +8407,100 @@
       "gt5-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:30",
         "summary": "W głąb lądu, do Kairuanu.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "gt5-kai": {
         "title": "Kairuan",
         "locationName": "Kairuan",
-        "illustrativeTime": "~08:35",
         "summary": "Wielki Meczet i stara medyna.",
         "expandableNotes": "Zakryj ramiona i kolana."
       },
       "gt5-toz": {
         "title": "Noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~15:30",
         "summary": "Spacer po ceglanej dzielnicy, kolacja i hotel.",
         "expandableNotes": "Sezon na daktyle zaczyna się w październiku."
       },
       "gt5-ong": {
         "title": "Ong Jemel i Mos Espa",
         "locationName": "Okolice Nefty",
-        "illustrativeTime": "~08:50",
         "summary": "Kopuły planu filmowego, dojazd 4x4.",
         "expandableNotes": "Najlepiej wcześnie, przed upałem i wiatrem."
       },
       "gt5-chott": {
         "title": "Chott El Jerid",
         "locationName": "Chott El Jerid",
-        "illustrativeTime": "~11:50",
         "summary": "Słone jezioro, w pobliżu którego kręcono sceny farmy Larsów.",
         "expandableNotes": "Postój na zdjęcia przy drodze."
       },
       "gt5-douz": {
         "title": "Wydmy niedaleko Douz",
         "locationName": "Douz",
-        "illustrativeTime": "~14:00",
         "summary": "Zachód słońca na piasku, kolacja i noc w obozie.",
         "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
       },
       "gt5-mat": {
         "title": "Sidi Driss w Matmacie",
         "locationName": "Matmata",
-        "illustrativeTime": "~10:15",
         "summary": "Podziemny hotel, który zagrał dom Larsów.",
-        "expandableNotes": "W pobliżu przerwa obiadowa."
+        "expandableNotes": "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem."
       },
       "gt5-khad": {
         "title": "Ksar Hadada",
         "locationName": "Ksar Hadada",
-        "illustrativeTime": "~13:20",
         "summary": "Dawne spichlerze znane z Części I.",
         "expandableNotes": "Krótka wizyta."
       },
       "gt5-tat": {
         "title": "Noc w Tataouine",
         "locationName": "Tataouine",
-        "illustrativeTime": "~14:25",
         "summary": "Kolacja i noc w mieście, od którego pochodzi nazwa Tatooine.",
         "expandableNotes": "Obiekt potwierdza organizator."
       },
       "gt5-kos": {
         "title": "Ksar Ouled Soltane",
         "locationName": "Ksar Ouled Soltane",
-        "illustrativeTime": "~08:10",
         "summary": "Cztery kondygnacje sklepionych spichlerzy.",
         "expandableNotes": "Najładniej w porannym świetle."
       },
       "gt5-eljem": {
         "title": "Amfiteatr w El Jem",
         "locationName": "El Jem",
-        "illustrativeTime": "~14:45",
         "summary": "Rzymska arena po południu.",
         "expandableNotes": "Wcześniej długi przejazd na północ."
       },
       "gt5-sou": {
         "title": "Noc w Sousse",
         "locationName": "Sousse",
-        "illustrativeTime": "~16:45",
         "summary": "Kolacja i hotel nad morzem.",
         "expandableNotes": "Otoczona murami medyna jest blisko."
       },
       "gt5-carth": {
         "title": "Kartagina",
         "locationName": "Kartagina",
-        "illustrativeTime": "~10:20",
         "summary": "Rzymskie termy nad morzem.",
         "expandableNotes": "Jeden bilet obejmuje kilka stanowisk."
       },
       "gt5-sbs": {
         "title": "Sidi Bou Saïd",
         "locationName": "Sidi Bou Saïd",
-        "illustrativeTime": "~11:45",
         "summary": "Obiad i spacer po biało-niebieskiej wiosce.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "gt5-tun": {
         "title": "Medyna w Tunisie",
         "locationName": "Tunis",
-        "illustrativeTime": "~13:20",
         "summary": "Kryte suki wokół meczetu Zitouna.",
         "expandableNotes": "Wiele sklepów jest zamkniętych w niedzielę."
       },
       "gt5-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~16:55",
         "summary": "Wieczorny powrót do hotelu.",
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy zobaczymy wszystkie miejsca z „Gwiezdnych wojen”?",
@@ -8739,7 +8511,7 @@
       "monastir": {
         "cityName": "Monastyr",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-gt5-grp": {
@@ -8773,7 +8545,7 @@
       "sousse": {
         "cityName": "Sousse",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-gt5-grp": {
@@ -8807,7 +8579,7 @@
       "port-el-kantaoui": {
         "cityName": "Port El Kantaoui",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "pek-gt5-grp": {
@@ -8841,7 +8613,7 @@
       "mahdia": {
         "cityName": "Mahdia",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-gt5-grp": {
@@ -8875,7 +8647,7 @@
       "hammamet": {
         "cityName": "Hammamet",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-gt5-grp": {
@@ -8909,7 +8681,7 @@
       "tunis": {
         "cityName": "Tunis",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-gt5-grp": {
@@ -8968,13 +8740,15 @@
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Spakuj się i na wybrzeże, i na pustynię. Zimą noce na południu są zimne.",
       "Na odcinki 4x4 wygodniej zabrać małą torbę.",
       "Ceny dla dzieci organizator potwierdza w wycenie.",
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Najlepiej od marca do maja oraz w październiku i listopadzie, gdy i północ, i południe są przyjemne. W lipcu i sierpniu popołudniowe temperatury na pustyni regularnie przekraczają 40 °C. Spacery i pobyt na wydmach przenosimy na wczesny ranek i wieczór, a klimatyzowany hotel jest lepszym wyborem niż namiot. Letnie ustalenia potwierdza organizator.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -8988,152 +8762,130 @@
       "ns7-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
         "summary": "W stronę Zatoki Tuniskiej.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "ns7-carth": {
         "title": "Kartagina",
         "locationName": "Kartagina",
-        "illustrativeTime": "~10:00",
         "summary": "Rzymskie termy nad morzem.",
         "expandableNotes": "Jeden bilet obejmuje kilka stanowisk."
       },
       "ns7-sbs": {
         "title": "Sidi Bou Saïd",
         "locationName": "Sidi Bou Saïd",
-        "illustrativeTime": "~11:25",
         "summary": "Obiad i widok na zatokę.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "ns7-tun": {
         "title": "Medyna w Tunisie i nocleg",
         "locationName": "Tunis",
-        "illustrativeTime": "~13:15",
         "summary": "Suki, potem kolacja i hotel.",
         "expandableNotes": "Hotel może znajdować się na przedmieściach."
       },
       "ns7-test": {
         "title": "Testour",
         "locationName": "Testour",
-        "illustrativeTime": "~09:40",
         "summary": "Andaluzyjskie miasteczko i zegar chodzący wstecz.",
         "expandableNotes": "Kawa na placu."
       },
       "ns7-doug": {
         "title": "Dougga",
         "locationName": "Dougga",
-        "illustrativeTime": "~11:05",
         "summary": "Całe rzymskie miasto na zboczu wzgórza.",
         "expandableNotes": "Mało cienia."
       },
       "ns7-kai": {
         "title": "Noc w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~16:30",
         "summary": "Kolacja i noc w starym mieście.",
         "expandableNotes": "Medyna jest przyjemna po zmroku."
       },
       "ns7-mosque": {
         "title": "Wielki Meczet w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~08:35",
         "summary": "Dziedziniec i wejście do sali modlitw.",
         "expandableNotes": "Zakryj ramiona i kolana."
       },
       "ns7-sbei": {
         "title": "Sbeitla",
         "locationName": "Sbeitla",
-        "illustrativeTime": "~11:30",
         "summary": "Trzy rzymskie świątynie stojące obok siebie.",
-        "expandableNotes": "W pobliżu przerwa obiadowa."
+        "expandableNotes": "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem."
       },
       "ns7-toz1": {
         "title": "Pierwsza noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~16:50",
         "summary": "Kolacja i pierwsza z dwóch nocy.",
         "expandableNotes": "Jutro bez pakowania."
       },
       "ns7-cheb": {
         "title": "Chebika",
         "locationName": "Chebika",
-        "illustrativeTime": "~09:30",
         "summary": "Spacer do źródła wśród skał.",
         "expandableNotes": "Załóż buty z dobrą podeszwą."
       },
       "ns7-tam": {
         "title": "Tamerza",
         "locationName": "Tamerza",
-        "illustrativeTime": "~10:45",
         "summary": "Widoki na kanion i obiad.",
         "expandableNotes": "Obiad płatny na miejscu."
       },
       "ns7-ong": {
         "title": "Ong Jemel",
         "locationName": "Okolice Nefty",
-        "illustrativeTime": "~14:00",
         "summary": "Widoki na pustynię i plan filmowy Mos Espa.",
         "expandableNotes": "Dojazd samochodem 4x4."
       },
       "ns7-toz2": {
         "title": "Druga noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~16:10",
         "summary": "Wolny wieczór wśród palm.",
         "expandableNotes": "Kolacja w hotelu."
       },
       "ns7-chott": {
         "title": "Chott El Jerid",
         "locationName": "Chott El Jerid",
-        "illustrativeTime": "~09:40",
         "summary": "Przez słone jezioro.",
         "expandableNotes": "Postój na zdjęcia."
       },
       "ns7-douz": {
         "title": "Douz",
         "locationName": "Douz",
-        "illustrativeTime": "~11:50",
         "summary": "Targowe miasteczko na skraju piasków.",
         "expandableNotes": "Dzień targowy to czwartek."
       },
       "ns7-kg": {
         "title": "Ksar Ghilane",
         "locationName": "Ksar Ghilane",
-        "illustrativeTime": "~16:25",
         "summary": "Ciepłe źródło, kolacja i noc przy wydmach.",
         "expandableNotes": "Zabierz strój kąpielowy."
       },
       "ns7-chen": {
         "title": "Chenini",
         "locationName": "Chenini",
-        "illustrativeTime": "~11:30",
         "summary": "Wioska na wzgórzu i jej biały meczet.",
         "expandableNotes": "Strome, ale krótkie podejście."
       },
       "ns7-mat": {
         "title": "Noc w Matmacie",
         "locationName": "Matmata",
-        "illustrativeTime": "~16:00",
         "summary": "Domy skalne, kolacja i noc w pensjonacie.",
         "expandableNotes": "Obiekt potwierdza organizator."
       },
       "ns7-elj": {
         "title": "Amfiteatr w El Jem",
         "locationName": "El Jem",
-        "illustrativeTime": "~12:15",
         "summary": "Ostatni wielki rzymski zabytek tygodnia.",
-        "expandableNotes": "W pobliżu przerwa obiadowa."
+        "expandableNotes": "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem."
       },
       "ns7-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~14:25",
         "summary": "Powrót na wybrzeże i do hotelu.",
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy można skrócić trasę?",
@@ -9144,7 +8896,7 @@
       "monastir": {
         "cityName": "Monastyr",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-ns7-grp": {
@@ -9178,7 +8930,7 @@
       "sousse": {
         "cityName": "Sousse",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-ns7-grp": {
@@ -9212,7 +8964,7 @@
       "port-el-kantaoui": {
         "cityName": "Port El Kantaoui",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "pek-ns7-grp": {
@@ -9246,7 +8998,7 @@
       "mahdia": {
         "cityName": "Mahdia",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-ns7-grp": {
@@ -9280,7 +9032,7 @@
       "hammamet": {
         "cityName": "Hammamet",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-ns7-grp": {
@@ -9314,7 +9066,7 @@
       "tunis": {
         "cityName": "Tunis",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-ns7-grp": {
@@ -9353,12 +9105,12 @@
     "destinationRegion": "Douz i wydmy na południe od miasta",
     "durationLabel": "3 dni / 2 noce",
     "summary": "Trzy dni z karawaną wielbłądów na południe od Douz. Cztery do pięciu godzin spokojnego marszu lub jazdy dziennie, chleb pieczony w piasku i dwie noce w obozach na wydmach.",
-    "editorialDescription": "To spokojny sposób na poznanie pustyni. Za Douz zostawiasz drogę i idziesz z przewodnikami karawany, a gdy masz ochotę, jedziesz na wielbłądzie. Obóz staje tam, gdzie wydmy dają osłonę.\n\nDni są proste: herbata, kilka godzin w drodze, długi obiad i znów piasek, aż zmieni się światło. Trasa działa tylko od października do kwietnia, gdy temperatury sprzyjają i ludziom, i zwierzętom.",
+    "editorialDescription": "To spokojny sposób na poznanie pustyni. Za Douz zostawiasz drogę i idziesz z przewodnikami karawany, a gdy masz ochotę, jedziesz na wielbłądzie. Obóz staje tam, gdzie wydmy dają osłonę.\n\nDni są proste: herbata, kilka godzin w drodze, długi obiad i znów piasek, aż zmieni się światło. Trasa działa tylko od listopada do kwietnia, gdy temperatury sprzyjają i ludziom, i zwierzętom.",
     "highlights": [
       "Dwie noce w prostych obozach wśród wydm",
       "Chleb pieczony w gorącym piasku i herbata z ogniska",
       "Marsz lub jazda, jak wolisz",
-      "Tylko w chłodnym sezonie, od października do kwietnia"
+      "Tylko w chłodnym sezonie, od listopada do kwietnia"
     ],
     "included": [
       "Transport do Douz i z powrotem",
@@ -9372,6 +9124,8 @@
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "W obozach na wydmach nie ma pryszniców ani toalet.",
       "Potrzebna jest kondycja na cztery do pięciu godzin marszu po piasku dziennie.",
       "Sugerowany wiek: od 10 lat.",
@@ -9379,7 +9133,7 @@
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Tylko od października do kwietnia. W gorących miesiącach trasa nie działa, z troski o gości i zwierzęta.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -9393,54 +9147,46 @@
       "cb3-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
         "summary": "Na południe, na skraj pustyni.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "cb3-douz": {
         "title": "Douz, spotkanie z karawaną",
         "locationName": "Douz",
-        "illustrativeTime": "~13:15",
         "summary": "Poznanie przewodników karawany i pakowanie juków.",
         "expandableNotes": "Ciężki bagaż zostaje w samochodzie."
       },
       "cb3-camp1": {
         "title": "Pierwszy obóz na wydmach",
         "locationName": "Na południe od Douz",
-        "illustrativeTime": "~16:00",
         "summary": "Krótki marsz, kolacja z ogniska i pierwsza noc.",
         "expandableNotes": "Miejsce obozu zależy od wiatru."
       },
       "cb3-dunes": {
         "title": "W głąb wydm",
         "locationName": "Wydmy na południe od Douz",
-        "illustrativeTime": "~11:00",
         "summary": "Cały dzień pieszo lub na wielbłądzie, z długim obiadem w cieniu.",
         "expandableNotes": "Łącznie cztery do pięciu godzin w drodze."
       },
       "cb3-camp2": {
         "title": "Drugi obóz na wydmach",
         "locationName": "Wydmy na południe od Douz",
-        "illustrativeTime": "~16:00",
         "summary": "Chleb z piasku, herbata i gwiazdy.",
         "expandableNotes": "Zimą temperatura w nocy może spaść blisko zera."
       },
       "cb3-back": {
         "title": "Powrót do Douz",
         "locationName": "Douz",
-        "illustrativeTime": "~11:20",
         "summary": "Poranny marsz powrotny i obiad przed drogą na północ.",
         "expandableNotes": "Przyda się ubranie na zmianę."
       },
       "cb3-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~18:40",
         "summary": "Wieczorny powrót na wybrzeże.",
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy potrzebne jest doświadczenie w jeździe?",
@@ -9451,7 +9197,7 @@
       "monastir": {
         "cityName": "Monastyr",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-cb3-grp": {
@@ -9485,7 +9231,7 @@
       "sousse": {
         "cityName": "Sousse",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-cb3-grp": {
@@ -9519,7 +9265,7 @@
       "port-el-kantaoui": {
         "cityName": "Port El Kantaoui",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "pek-cb3-grp": {
@@ -9553,7 +9299,7 @@
       "mahdia": {
         "cityName": "Mahdia",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-cb3-grp": {
@@ -9587,7 +9333,7 @@
       "hammamet": {
         "cityName": "Hammamet",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-cb3-grp": {
@@ -9621,7 +9367,7 @@
       "tunis": {
         "cityName": "Tunis",
         "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-cb3-grp": {
@@ -9730,7 +9476,6 @@
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy w programie jest Muzeum Bardo?",
@@ -10115,7 +9860,6 @@
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Jak długi jest przejazd?",
@@ -10262,7 +10006,6 @@
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy można ugotować dania wegetariańskie lub wegańskie?",
@@ -10518,7 +10261,6 @@
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy to dobry wybór dla dzieci?",
@@ -10768,7 +10510,6 @@
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Czy cena jest za osobę, czy za buggy?",
@@ -11019,7 +10760,6 @@
         "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
       }
     },
-    "optionalExtras": {},
     "faqs": [
       {
         "question": "Co się stanie, gdy będzie wietrznie?",
@@ -11226,13 +10966,15 @@
       "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Kilka nocy spędza się w prostych miejscach: w hotelu w jaskini i w obozach na pustyni.",
       "Drogi na południu są długie, ale utwardzone; najdłuższy jest dzień powrotu z Tozeur.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Polecany od października do kwietnia. Wyjazdy latem są możliwe na zapytanie, z wczesnymi startami, ale potwierdza je organizator.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Upał, wiatr lub rzadka ulewa mogą zmienić kolejność postojów."
     },
@@ -11246,145 +10988,123 @@
       "so8-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
         "summary": "Przewodnik odbiera Cię z hotelu.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "so8-elj": {
         "title": "Amfiteatr w El Dżem",
         "locationName": "El Dżem",
-        "illustrativeTime": "~08:09",
         "summary": "Rzymska arena w drodze na południe.",
         "expandableNotes": "Obiad po drodze, płatny na miejscu."
       },
       "so8-mat": {
         "title": "Noc w Matmacie",
         "locationName": "Matmata",
-        "illustrativeTime": "~15:00",
         "summary": "Domy wykopane w zboczach.",
         "expandableNotes": "Możliwy hotel w jaskini; nocleg potwierdza organizator."
       },
       "so8-touj": {
         "title": "Toujane",
         "locationName": "Toujane",
-        "illustrativeTime": "~08:58",
         "summary": "Berberyjska wioska przy górskiej drodze.",
         "expandableNotes": "Krótki spacer na punkt widokowy."
       },
       "so8-had": {
         "title": "Ksar Hadada",
         "locationName": "Ksar Hadada",
-        "illustrativeTime": "~11:07",
         "summary": "Sklepione spichlerze wokół dziedzińca."
       },
       "so8-tat1": {
         "title": "Pierwsza noc w Tatawinie",
         "locationName": "Tatawin",
-        "illustrativeTime": "~15:00",
         "summary": "Kolacja i spokojny wieczór.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "so8-chen": {
         "title": "Chenini",
         "locationName": "Chenini",
-        "illustrativeTime": "~09:04",
         "summary": "Wioska na grzbiecie i jej biały meczet.",
         "expandableNotes": "Strome ścieżki; przydadzą się dobre buty."
       },
       "so8-dou": {
         "title": "Douiret",
         "locationName": "Douiret",
-        "illustrativeTime": "~11:14",
         "summary": "Opuszczona wioska na wzgórzu."
       },
       "so8-ouled": {
         "title": "Ksar Ouled Soltane",
         "locationName": "Ksar Ouled Soltane",
-        "illustrativeTime": "~14:22",
         "summary": "Spichlerze na cztery piętra, najładniejsze w późnym świetle."
       },
       "so8-tat2": {
         "title": "Druga noc w Tatawinie",
         "locationName": "Tatawin",
-        "illustrativeTime": "~15:47",
         "summary": "Powrót do miasta na kolację."
       },
       "so8-kg": {
         "title": "Ksar Ghilane",
         "locationName": "Ksar Ghilane",
-        "illustrativeTime": "~15:00",
         "summary": "Ciepłe źródło i wydmy tuż obok.",
         "expandableNotes": "Obóz na pustyni, potwierdzany przez organizatora."
       },
       "so8-douz": {
         "title": "Douz",
         "locationName": "Douz",
-        "illustrativeTime": "~11:32",
         "summary": "Miasteczko targowe na skraju wydm.",
         "expandableNotes": "Można dodać przejażdżkę na wielbłądzie o zachodzie."
       },
       "so8-camp": {
         "title": "Obóz pod Douz",
         "locationName": "Okolice Douz",
-        "illustrativeTime": "~15:00",
         "summary": "Noc wśród wydm.",
         "expandableNotes": "Obóz potwierdza organizator."
       },
       "so8-chott": {
         "title": "Szott el-Dżerid",
         "locationName": "Szott el-Dżerid",
-        "illustrativeTime": "~10:33",
         "summary": "Droga prosto przez słone jezioro."
       },
       "so8-toz1": {
         "title": "Pierwsza noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~15:00",
         "summary": "Ceglane uliczki starego miasta i gaj palmowy."
       },
       "so8-cheb": {
         "title": "Chebika",
         "locationName": "Chebika",
-        "illustrativeTime": "~09:29",
         "summary": "Źródło spadające skalnym wąwozem."
       },
       "so8-tam": {
         "title": "Tamerza",
         "locationName": "Tamerza",
-        "illustrativeTime": "~10:45",
         "summary": "Kanion i stara wioska."
       },
       "so8-mid": {
         "title": "Mides",
         "locationName": "Mides",
-        "illustrativeTime": "~11:46",
         "summary": "Wąwóz na skraju przygranicznych wzgórz."
       },
       "so8-ong": {
         "title": "Ong Jemel",
         "locationName": "Ong Jemel",
-        "illustrativeTime": "~15:34",
         "summary": "Skalne formy i dawny plan filmowy."
       },
       "so8-toz2": {
         "title": "Druga noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~17:27",
         "summary": "Wolny wieczór w mieście."
       },
       "so8-kai": {
         "title": "Wielki Meczet w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~15:03",
         "summary": "Dziedziniec wielkiego meczetu.",
         "expandableNotes": "Zakryte ramiona i kolana."
       },
       "so8-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~16:58",
         "summary": "Wieczorem z powrotem w hotelu.",
-        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       }
     },
     "faqs": [
@@ -11393,14 +11113,14 @@
         "answer": "Tak. Z Tunisu pierwszy i ostatni dzień są dłuższe; organizator może zaproponować nocleg po drodze."
       },
       {
-        "question": "Czy latem nie jest za gorąco?",
-        "answer": "Lipiec i sierpień są na południu bardzo gorące. Zwiedzanie przenosi się na rano i wieczór, a obozy zastępują hotele."
+        "question": "Kiedy odbywa się ten objazd?",
+        "answer": "Wyłącznie od listopada do kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Dni na południu są wtedy łagodne, a noce na pustyni zimne, więc zabierz ciepłe warstwy."
       }
     ],
     "departureOptions": {
       "monastir": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-so8-grp": {
@@ -11435,7 +11155,7 @@
       },
       "sousse": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-so8-grp": {
@@ -11470,7 +11190,7 @@
       },
       "port-el-kantaoui": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "por-so8-grp": {
@@ -11505,7 +11225,7 @@
       },
       "mahdia": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-so8-grp": {
@@ -11540,7 +11260,7 @@
       },
       "hammamet": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-so8-grp": {
@@ -11575,7 +11295,7 @@
       },
       "tunis": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-so8-grp": {
@@ -11637,13 +11357,15 @@
       "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Większość dni to dwie–trzy godziny w drodze.",
       "Stanowiska archeologiczne mają mało cienia; wiosną i jesienią zabierz kapelusz.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Polecana od października do maja. Sprawdza się też zimą, gdy północ jest zielona. W lipcu i sierpniu w południe na stanowiskach jest gorąco, więc zwiedzanie zaczyna się wcześnie.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Zimowy deszcz może skrócić czas na otwartych stanowiskach."
     },
@@ -11657,152 +11379,129 @@
       "un9-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~08:30",
         "summary": "Przewodnik odbiera Cię z hotelu.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "un9-mosq": {
         "title": "Wielki Meczet w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~09:35",
         "summary": "Najstarszy wielki meczet w Afryce Północnej.",
         "expandableNotes": "Zakryte ramiona i kolana."
       },
       "un9-bas": {
         "title": "Baseny Aghlabidów",
         "locationName": "Kairuan",
-        "illustrativeTime": "~10:30",
         "summary": "Zbiorniki wodne z IX wieku."
       },
       "un9-kai": {
         "title": "Noc w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~15:00",
         "summary": "Wieczorny spacer po medynie.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "un9-mak": {
         "title": "Makthar",
         "locationName": "Makthar",
-        "illustrativeTime": "~10:24",
         "summary": "Rzymskie miasto na wysokim płaskowyżu."
       },
       "un9-kef": {
         "title": "Noc w El Kef",
         "locationName": "El Kef",
-        "illustrativeTime": "~15:00",
         "summary": "Kasba nad starym miastem.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "un9-bul": {
         "title": "Bulla Regia",
         "locationName": "Bulla Regia",
-        "illustrativeTime": "~09:35",
         "summary": "Wille budowane pod ziemią dla ochrony przed upałem."
       },
       "un9-teb": {
         "title": "Noc w pobliżu Dougga",
         "locationName": "Teboursouk",
-        "illustrativeTime": "~15:00",
         "summary": "Spokojna noc wśród wzgórz.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "un9-doug": {
         "title": "Dougga",
         "locationName": "Dougga",
-        "illustrativeTime": "~08:48",
         "summary": "Całe rzymskie miasto na zboczu, w porannym świetle.",
         "expandableNotes": "Mało cienia."
       },
       "un9-test": {
         "title": "Testour",
         "locationName": "Testour",
-        "illustrativeTime": "~11:47",
         "summary": "Andaluzyjskie miasteczko i zegar chodzący wstecz."
       },
       "un9-tun1": {
         "title": "Pierwsza noc w Tunisie",
         "locationName": "Tunis",
-        "illustrativeTime": "~15:00",
         "summary": "Przyjazd do stolicy.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "un9-med": {
         "title": "Medyna Tunisu",
         "locationName": "Tunis",
-        "illustrativeTime": "~08:34",
         "summary": "Suki, meczet Az-Zajtuna i dawne pałace."
       },
       "un9-bardo": {
         "title": "Muzeum Bardo",
         "locationName": "Tunis",
-        "illustrativeTime": "~10:43",
         "summary": "Rzymskie mozaiki z całego kraju.",
         "expandableNotes": "Dni otwarcia potwierdza organizator."
       },
       "un9-tun2": {
         "title": "Druga noc w Tunisie",
         "locationName": "Tunis",
-        "illustrativeTime": "~15:00",
         "summary": "Wolny wieczór."
       },
       "un9-carth": {
         "title": "Kartagina",
         "locationName": "Kartagina",
-        "illustrativeTime": "~08:53",
         "summary": "Termy Antoninusa i porty punickie.",
         "expandableNotes": "Jeden bilet obejmuje kilka stanowisk."
       },
       "un9-sbs": {
         "title": "Sidi Bou Saïd",
         "locationName": "Sidi Bou Saïd",
-        "illustrativeTime": "~10:34",
         "summary": "Niebiesko-białe uliczki nad zatoką."
       },
       "un9-tun3": {
         "title": "Trzecia noc w Tunisie",
         "locationName": "Tunis",
-        "illustrativeTime": "~15:00",
         "summary": "Kolacja w mieście."
       },
       "un9-nab": {
         "title": "Nabul",
         "locationName": "Nabul",
-        "illustrativeTime": "~09:38",
         "summary": "Warsztaty garncarskie w drodze na przylądek."
       },
       "un9-kerk": {
         "title": "Kerkouane",
         "locationName": "Kerkouane",
-        "illustrativeTime": "~11:35",
         "summary": "Punickie miasto nad morzem, nigdy nieprzebudowane przez Rzymian."
       },
       "un9-kel": {
         "title": "Noc w Kelibii",
         "locationName": "Kelibia",
-        "illustrativeTime": "~15:00",
         "summary": "Fort nad portem o zachodzie słońca.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "un9-sou": {
         "title": "Medyna Susy",
         "locationName": "Susa",
-        "illustrativeTime": "~15:00",
         "summary": "Ribat, wielki meczet i noc w mieście.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "un9-elj": {
         "title": "Amfiteatr w El Dżem",
         "locationName": "El Dżem",
-        "illustrativeTime": "~09:29",
         "summary": "Wielka rzymska arena, a potem mozaiki w muzeum."
       },
       "un9-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~11:53",
         "summary": "Wieczorem z powrotem w hotelu.",
-        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       }
     },
     "faqs": [
@@ -11818,7 +11517,7 @@
     "departureOptions": {
       "monastir": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-un9-grp": {
@@ -11853,7 +11552,7 @@
       },
       "sousse": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-un9-grp": {
@@ -11888,7 +11587,7 @@
       },
       "port-el-kantaoui": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "por-un9-grp": {
@@ -11923,7 +11622,7 @@
       },
       "mahdia": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-un9-grp": {
@@ -11958,7 +11657,7 @@
       },
       "hammamet": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-un9-grp": {
@@ -11993,7 +11692,7 @@
       },
       "tunis": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-un9-grp": {
@@ -12055,13 +11754,15 @@
       "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Spakuj się i na wybrzeże, i na pustynię; zimą noce na południu są zimne.",
       "Dwie noce spędza się w obozach na pustyni z prostymi warunkami.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Polecana wiosną (marzec–maj) i jesienią (październik–listopad). Zimą sprawdza się z ciepłymi ubraniami na noce na pustyni. W lipcu i sierpniu popołudnia na pustyni przekraczają 40 °C, a obozy zastępują hotele.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -12075,190 +11776,161 @@
       "gt10-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
         "summary": "Przewodnik odbiera Cię z hotelu.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "gt10-zag": {
         "title": "Świątynia wód w Zaghouanie",
         "locationName": "Zaghouan",
-        "illustrativeTime": "~09:03",
         "summary": "Tu zaczynał się akwedukt Kartaginy."
       },
       "gt10-tun1": {
         "title": "Pierwsza noc w Tunisie",
         "locationName": "Tunis",
-        "illustrativeTime": "~15:00",
         "summary": "Wieczór w stolicy.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "gt10-med": {
         "title": "Medyna Tunisu",
         "locationName": "Tunis",
-        "illustrativeTime": "~08:34",
         "summary": "Suki i meczet Az-Zajtuna."
       },
       "gt10-bardo": {
         "title": "Muzeum Bardo",
         "locationName": "Tunis",
-        "illustrativeTime": "~10:28",
         "summary": "Wielka kolekcja rzymskich mozaik.",
         "expandableNotes": "Dni otwarcia potwierdza organizator."
       },
       "gt10-carth": {
         "title": "Kartagina",
         "locationName": "Kartagina",
-        "illustrativeTime": "~12:13",
         "summary": "Termy Antoninusa nad morzem."
       },
       "gt10-tun2": {
         "title": "Sidi Bou Saïd, druga noc w Tunisie",
         "locationName": "Sidi Bou Saïd",
-        "illustrativeTime": "~15:00",
         "summary": "Herbata miętowa nad zatoką, potem powrót do hotelu."
       },
       "gt10-test": {
         "title": "Testour",
         "locationName": "Testour",
-        "illustrativeTime": "~09:59",
         "summary": "Kawa na andaluzyjskim placu."
       },
       "gt10-doug": {
         "title": "Dougga",
         "locationName": "Dougga",
-        "illustrativeTime": "~11:21",
         "summary": "Kapitol i teatr na zboczu.",
         "expandableNotes": "Mało cienia."
       },
       "gt10-kai": {
         "title": "Noc w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~17:28",
         "summary": "Kolacja w starym mieście.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "gt10-mosq": {
         "title": "Wielki Meczet w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~08:34",
         "summary": "Dziedziniec w najcichszej porze.",
         "expandableNotes": "Zakryte ramiona i kolana."
       },
       "gt10-sbei": {
         "title": "Sbeitla",
         "locationName": "Sbeitla",
-        "illustrativeTime": "~11:19",
         "summary": "Trzy rzymskie świątynie obok siebie."
       },
       "gt10-toz1": {
         "title": "Pierwsza noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~17:19",
         "summary": "Przyjazd do miasta-oazy.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "gt10-cheb": {
         "title": "Chebika",
         "locationName": "Chebika",
-        "illustrativeTime": "~09:29",
         "summary": "Źródlana woda w skalnym wąwozie."
       },
       "gt10-tam": {
         "title": "Tamerza",
         "locationName": "Tamerza",
-        "illustrativeTime": "~10:45",
         "summary": "Kanion i opuszczona wioska."
       },
       "gt10-ong": {
         "title": "Ong Jemel i Mos Espa",
         "locationName": "Ong Jemel",
-        "illustrativeTime": "~14:29",
         "summary": "Skalne formy i plan filmowy w piasku."
       },
       "gt10-toz2": {
         "title": "Druga noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~16:21",
         "summary": "Wolny wieczór w gaju palmowym."
       },
       "gt10-chott": {
         "title": "Szott el-Dżerid",
         "locationName": "Szott el-Dżerid",
-        "illustrativeTime": "~09:12",
         "summary": "Słone jezioro w porannym świetle."
       },
       "gt10-douz": {
         "title": "Douz",
         "locationName": "Douz",
-        "illustrativeTime": "~11:23",
         "summary": "Brama do wydm.",
         "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
       },
       "gt10-camp": {
         "title": "Obóz na wydmach pod Douz",
         "locationName": "Okolice Douz",
-        "illustrativeTime": "~15:00",
         "summary": "Kolacja i noc pod gwiazdami.",
         "expandableNotes": "Obóz potwierdza organizator."
       },
       "gt10-kg": {
         "title": "Ksar Ghilane",
         "locationName": "Ksar Ghilane",
-        "illustrativeTime": "~15:00",
         "summary": "Popołudnie przy ciepłym źródle.",
         "expandableNotes": "Obóz potwierdza organizator."
       },
       "gt10-chen": {
         "title": "Chenini",
         "locationName": "Chenini",
-        "illustrativeTime": "~11:08",
         "summary": "Wioska na grzbiecie nad doliną.",
         "expandableNotes": "Strome ścieżki."
       },
       "gt10-ouled": {
         "title": "Ksar Ouled Soltane",
         "locationName": "Ksar Ouled Soltane",
-        "illustrativeTime": "~14:44",
         "summary": "Spichlerze na cztery piętra."
       },
       "gt10-tat": {
         "title": "Noc w Tatawinie",
         "locationName": "Tatawin",
-        "illustrativeTime": "~16:09",
         "summary": "Kolacja w mieście.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "gt10-had": {
         "title": "Ksar Hadada",
         "locationName": "Ksar Hadada",
-        "illustrativeTime": "~09:08",
         "summary": "Sklepione spichlerze wokół dziedzińca."
       },
       "gt10-touj": {
         "title": "Toujane",
         "locationName": "Toujane",
-        "illustrativeTime": "~11:13",
         "summary": "Górska droga i jej wioska."
       },
       "gt10-mat": {
         "title": "Noc w Matmacie",
         "locationName": "Matmata",
-        "illustrativeTime": "~15:00",
         "summary": "Domy w jaskiniach wśród wzgórz.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "gt10-elj": {
         "title": "Amfiteatr w El Dżem",
         "locationName": "El Dżem",
-        "illustrativeTime": "~11:55",
         "summary": "Rzymska arena przed drogą do domu."
       },
       "gt10-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~15:18",
         "summary": "Wieczorem z powrotem w hotelu.",
-        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       }
     },
     "faqs": [
@@ -12274,7 +11946,7 @@
     "departureOptions": {
       "monastir": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-gt10-grp": {
@@ -12309,7 +11981,7 @@
       },
       "sousse": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-gt10-grp": {
@@ -12344,7 +12016,7 @@
       },
       "port-el-kantaoui": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "por-gt10-grp": {
@@ -12379,7 +12051,7 @@
       },
       "mahdia": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-gt10-grp": {
@@ -12414,7 +12086,7 @@
       },
       "hammamet": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-gt10-grp": {
@@ -12449,7 +12121,7 @@
       },
       "tunis": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-gt10-grp": {
@@ -12511,13 +12183,15 @@
       "Lokalna opłata turystyczna, płatna w recepcji hotelu"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Północny zachód jest zielony i chłodniejszy; poza latem zabierz lekką kurtkę.",
       "Najdłuższy przejazd to Kairuan–Tozeur, z postojem w Sbeitli.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Polecana wiosną i jesienią, gdy i północne wybrzeże, i Sahara są przyjemne. Latem wybrzeże jest najpiękniejsze, ale na południu bardzo gorąco; zimą na północy bywa deszczowo.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Deszcz na północy lub upał na południu mogą zmienić kolejność postojów."
     },
@@ -12531,195 +12205,165 @@
       "rt11-dep": {
         "title": "Odbiór z hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~07:00",
         "summary": "Przewodnik odbiera Cię z hotelu.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       },
       "rt11-nab": {
         "title": "Nabul",
         "locationName": "Nabul",
-        "illustrativeTime": "~08:51",
         "summary": "Miasto garncarzy na początku przylądka."
       },
       "rt11-kerk": {
         "title": "Kerkouane",
         "locationName": "Kerkouane",
-        "illustrativeTime": "~10:48",
         "summary": "Punickie miasto nad morzem."
       },
       "rt11-kel": {
         "title": "Noc w Kelibii",
         "locationName": "Kelibia",
-        "illustrativeTime": "~15:00",
         "summary": "Rybna kolacja przy porcie.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "rt11-fort": {
         "title": "Fort w Kelibii",
         "locationName": "Kelibia",
-        "illustrativeTime": "~08:37",
         "summary": "Widok na przylądek z murów."
       },
       "rt11-sbs": {
         "title": "Sidi Bou Saïd",
         "locationName": "Sidi Bou Saïd",
-        "illustrativeTime": "~11:37",
         "summary": "Niebieskie drzwi i kawiarnia nad zatoką."
       },
       "rt11-tun1": {
         "title": "Pierwsza noc w Tunisie",
         "locationName": "Tunis",
-        "illustrativeTime": "~15:00",
         "summary": "Przyjazd do stolicy.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "rt11-med": {
         "title": "Medyna Tunisu",
         "locationName": "Tunis",
-        "illustrativeTime": "~08:34",
         "summary": "Suki i dawne pałace."
       },
       "rt11-carth": {
         "title": "Kartagina",
         "locationName": "Kartagina",
-        "illustrativeTime": "~10:45",
         "summary": "Termy, porty i wzgórze Byrsa."
       },
       "rt11-tun2": {
         "title": "Druga noc w Tunisie",
         "locationName": "Tunis",
-        "illustrativeTime": "~15:00",
         "summary": "Wolny wieczór."
       },
       "rt11-bul": {
         "title": "Bulla Regia",
         "locationName": "Bulla Regia",
-        "illustrativeTime": "~10:44",
         "summary": "Podziemne rzymskie wille."
       },
       "rt11-tab": {
         "title": "Noc w Tabarce",
         "locationName": "Tabarka",
-        "illustrativeTime": "~15:00",
         "summary": "Genueński fort i koralowy port.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "rt11-doug": {
         "title": "Dougga",
         "locationName": "Dougga",
-        "illustrativeTime": "~11:10",
         "summary": "Rzymskie miasto na zboczu.",
         "expandableNotes": "Mało cienia."
       },
       "rt11-kef": {
         "title": "Noc w El Kef",
         "locationName": "El Kef",
-        "illustrativeTime": "~15:26",
         "summary": "Kasba o zmierzchu.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "rt11-mak": {
         "title": "Makthar",
         "locationName": "Makthar",
-        "illustrativeTime": "~09:47",
         "summary": "Rzymski łuk na płaskowyżu."
       },
       "rt11-kai": {
         "title": "Noc w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~15:00",
         "summary": "Medyna i jej sprzedawcy dywanów.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "rt11-mosq": {
         "title": "Wielki Meczet w Kairuanie",
         "locationName": "Kairuan",
-        "illustrativeTime": "~08:34",
         "summary": "Dziedziniec o poranku.",
         "expandableNotes": "Zakryte ramiona i kolana."
       },
       "rt11-sbei": {
         "title": "Sbeitla",
         "locationName": "Sbeitla",
-        "illustrativeTime": "~11:19",
         "summary": "Trzy świątynie obok siebie."
       },
       "rt11-toz1": {
         "title": "Pierwsza noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~17:19",
         "summary": "Przyjazd do oazy.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "rt11-cheb": {
         "title": "Chebika",
         "locationName": "Chebika",
-        "illustrativeTime": "~09:29",
         "summary": "Źródło w wąwozie."
       },
       "rt11-tam": {
         "title": "Tamerza",
         "locationName": "Tamerza",
-        "illustrativeTime": "~10:45",
         "summary": "Spacer kanionem."
       },
       "rt11-ong": {
         "title": "Ong Jemel",
         "locationName": "Ong Jemel",
-        "illustrativeTime": "~14:29",
         "summary": "Skała w kształcie wielbłąda i plan filmowy."
       },
       "rt11-toz2": {
         "title": "Druga noc w Tozeur",
         "locationName": "Tozeur",
-        "illustrativeTime": "~16:21",
         "summary": "Wolny wieczór."
       },
       "rt11-chott": {
         "title": "Szott el-Dżerid",
         "locationName": "Szott el-Dżerid",
-        "illustrativeTime": "~09:12",
         "summary": "Przez słone jezioro."
       },
       "rt11-douz": {
         "title": "Douz",
         "locationName": "Douz",
-        "illustrativeTime": "~11:23",
         "summary": "Miasteczko targowe i pierwsze wydmy.",
         "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
       },
       "rt11-camp": {
         "title": "Obóz na wydmach pod Douz",
         "locationName": "Okolice Douz",
-        "illustrativeTime": "~15:00",
         "summary": "Noc na wydmach.",
         "expandableNotes": "Obóz potwierdza organizator."
       },
       "rt11-touj": {
         "title": "Toujane",
         "locationName": "Toujane",
-        "illustrativeTime": "~10:58",
         "summary": "Górska droga nad równiną."
       },
       "rt11-mat": {
         "title": "Noc w Matmacie",
         "locationName": "Matmata",
-        "illustrativeTime": "~15:00",
         "summary": "Domy w jaskiniach i wolne popołudnie.",
         "expandableNotes": "Hotel potwierdza organizator."
       },
       "rt11-elj": {
         "title": "Amfiteatr w El Dżem",
         "locationName": "El Dżem",
-        "illustrativeTime": "~11:55",
         "summary": "Arena w drodze do domu."
       },
       "rt11-ret": {
         "title": "Powrót do hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~15:18",
         "summary": "Wieczorem z powrotem w hotelu.",
-        "expandableNotes": "Godzina powrotu zależy od ruchu i ostatniego postoju."
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
       }
     },
     "faqs": [
@@ -12735,7 +12379,7 @@
     "departureOptions": {
       "monastir": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-rt11-grp": {
@@ -12770,7 +12414,7 @@
       },
       "sousse": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-rt11-grp": {
@@ -12805,7 +12449,7 @@
       },
       "port-el-kantaoui": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "por-rt11-grp": {
@@ -12840,7 +12484,7 @@
       },
       "mahdia": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-rt11-grp": {
@@ -12875,7 +12519,7 @@
       },
       "hammamet": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-rt11-grp": {
@@ -12910,7 +12554,7 @@
       },
       "tunis": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-rt11-grp": {
@@ -12974,13 +12618,15 @@
       "Bilety wstępu, chyba że oferta je obejmuje"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Żaden dzień nie ma więcej niż około trzech i pół godziny w drodze; najdłuższy jest dzień 4 wzdłuż wybrzeża Cap Bon.",
       "Ścieżka do Zriby El Oulia jest miejscami stroma i nierówna; przydadzą się wygodne buty.",
       "Goście mieszkający już w Hammamecie mogą zostać w swoim hotelu w noce 1 i 4.",
       "To proponowana podróż. Terminy, pensjonat, hotele, posiłki i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Najlepiej od września do czerwca. Zimą i wiosną Zaghouan jest zielony i chłodny; w lipcu i sierpniu spacer pod górę lepiej zostawić na wieczór.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Zimowy deszcz może sprawić, że ścieżka do Zriby będzie śliska; przewodnik może ją skrócić."
     },
@@ -13038,7 +12684,7 @@
         "title": "Medyna Tunisu",
         "locationName": "Tunis",
         "summary": "Kryte suki wokół meczetu Az-Zajtuna.",
-        "expandableNotes": "Obiad w tradycyjnej restauracji."
+        "expandableNotes": "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem."
       },
       "au5-gh2": {
         "title": "Druga noc w pensjonacie",
@@ -13078,7 +12724,7 @@
     "departureOptions": {
       "monastir": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-au5-grp": {
@@ -13113,7 +12759,7 @@
       },
       "sousse": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-au5-grp": {
@@ -13148,7 +12794,7 @@
       },
       "port-el-kantaoui": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "por-au5-grp": {
@@ -13183,7 +12829,7 @@
       },
       "mahdia": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-au5-grp": {
@@ -13218,7 +12864,7 @@
       },
       "hammamet": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-au5-grp": {
@@ -13253,7 +12899,7 @@
       },
       "tunis": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-au5-grp": {
@@ -13329,13 +12975,15 @@
       "Talasoterapia i zabiegi spa"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Dni na pustyni są długie: około sześciu godzin w drodze w dniach 2 i 4, z postojami po drodze.",
       "Na dwie noce na południu zatrzymujesz pokój w swoim hotelu; poinformuj hotel albo poproś nas o organizację.",
       "Dwie wycieczki jednodniowe mogą zamienić się dniami, zależnie od wydarzeń w hotelu lub pogody.",
       "To proponowany program. Terminy, hotele na południu, posiłki i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Najlepiej od października do maja, gdy dni na pustyni są przyjemne, a wybrzeże spokojne. Latem dni na południu zaczynają się przed świtem.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Wiosenny wiatr z piaskiem może zamknąć trasę terenową; przewodnik wybiera wtedy drogę asfaltową."
     },
@@ -13448,7 +13096,7 @@
     "departureOptions": {
       "monastir": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-co8-grp": {
@@ -13483,7 +13131,7 @@
       },
       "sousse": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-co8-grp": {
@@ -13518,7 +13166,7 @@
       },
       "port-el-kantaoui": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "por-co8-grp": {
@@ -13553,7 +13201,7 @@
       },
       "mahdia": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-co8-grp": {
@@ -13588,7 +13236,7 @@
       },
       "hammamet": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-co8-grp": {
@@ -13623,7 +13271,7 @@
       },
       "tunis": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-co8-grp": {
@@ -13697,13 +13345,15 @@
       "Bilety do zabytków i muzeów, chyba że oferta je obejmuje"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Dzień 6, z Zaghouanu do Tozeuru przez Kairuan, jest najdłuższy: około sześciu godzin w drodze.",
       "Goście mieszkający w Hammamecie lub Susie mogą zostać w swoim hotelu w te noce.",
       "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
       "To proponowana podróż. Terminy, hotele, pensjonat, posiłki i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Polecana wiosną i jesienią, dobra zimą. W lipcu i sierpniu dni na południu są bardzo gorące, a zwiedzanie zaczyna się wcześnie.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Zimowy deszcz na północy może skrócić zwiedzanie na otwartym powietrzu."
     },
@@ -13874,7 +13524,7 @@
     "departureOptions": {
       "monastir": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-gt11-grp": {
@@ -13909,7 +13559,7 @@
       },
       "sousse": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-gt11-grp": {
@@ -13944,7 +13594,7 @@
       },
       "port-el-kantaoui": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "por-gt11-grp": {
@@ -13979,7 +13629,7 @@
       },
       "mahdia": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-gt11-grp": {
@@ -14014,7 +13664,7 @@
       },
       "hammamet": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-gt11-grp": {
@@ -14049,7 +13699,7 @@
       },
       "tunis": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-gt11-grp": {
@@ -14124,13 +13774,15 @@
       "Bilety wstępu, chyba że oferta je obejmuje"
     ],
     "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
       "Dzień 2 to najdłuższy przejazd, około pięciu godzin z miast Sahelu, krócej z Hammametu lub Tunisu.",
       "Hotele w El Kef i Sbeitli są skromniejsze niż na wybrzeżu; organizator podaje je w ofercie.",
       "Północny zachód jest zielony, zimą bywa zimno i mokro; zabierz ciepłą warstwę.",
       "To proponowana podróż. Terminy, hotele, posiłki i ceny potwierdza organizator przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Najlepiej od października do maja. W lipcu i sierpniu stanowiska w głębi lądu są w południe bardzo gorące; wtedy wyruszamy o świcie.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Deszcz na północnym zachodzie może zamknąć leśną drogę do Ajn Darahim; przewodnik wybiera wtedy drogę doliną."
     },
@@ -14235,7 +13887,7 @@
     "departureOptions": {
       "monastir": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mon-nw8-grp": {
@@ -14270,7 +13922,7 @@
       },
       "sousse": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "sou-nw8-grp": {
@@ -14305,7 +13957,7 @@
       },
       "port-el-kantaoui": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "por-nw8-grp": {
@@ -14340,7 +13992,7 @@
       },
       "mahdia": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "mah-nw8-grp": {
@@ -14375,7 +14027,7 @@
       },
       "hammamet": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "ham-nw8-grp": {
@@ -14410,7 +14062,7 @@
       },
       "tunis": {
         "schedule": {
-          "scheduleNote": "Orientacyjny plan od drzwi do drzwi dla proponowanej trasy. Terminy i godziny potwierdza organizator."
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
         },
         "variants": {
           "tun-nw8-grp": {

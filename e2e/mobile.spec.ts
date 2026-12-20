@@ -127,7 +127,7 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       }
       await expect(page.getByTestId("map-active-checkpoint-banner")).toBeVisible();
 
-      // 7. Open mobile booking sheet -> change city -> pick date & travellers -> extras -> verify price changes
+      // 7. Open mobile booking sheet -> change city -> pick date & travellers -> verify price changes
       await expect(page.getByTestId("mobile-booking-bar")).toBeVisible();
       await page.getByTestId("mobile-booking-open-btn").click();
       const sheet = page.getByTestId("mobile-booking-sheet");
@@ -143,11 +143,9 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       await expect(priceEl).not.toHaveText(initialPriceText);
       const afterAdultsPrice = (await priceEl.textContent())?.trim() ?? "";
 
-      const extraCheckbox = sheet.locator("[data-testid^='extra-checkbox-']").first();
-      if (await extraCheckbox.isVisible().catch(() => false)) {
-        await extraCheckbox.check();
-        await expect(priceEl).not.toHaveText(afterAdultsPrice);
-      }
+      // Optional extras were withdrawn: the sheet offers none.
+      await expect(sheet.locator("[data-testid^='extra-checkbox-']")).toHaveCount(0);
+      await expect(priceEl).toHaveText(afterAdultsPrice);
 
       // Submit to /checkout
       await sheet.getByTestId("booking-submit-btn").click();

@@ -181,7 +181,6 @@ export function StickyBookingModule({
     "",
   );
   const [specialRequests, setSpecialRequests] = useState<string>("");
-  const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>([]);
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
 
   // Promotional code state
@@ -306,14 +305,6 @@ export function StickyBookingModule({
     [tour, activeOption.citySlug, referenceDate],
   );
 
-  const selectedExtras = useMemo(
-    () =>
-      tour.optionalExtras.filter((extra) =>
-        selectedExtraIds.includes(extra.id),
-      ),
-    [tour.optionalExtras, selectedExtraIds],
-  );
-
   const priceResult = useMemo(
     () =>
       calculateBookingPrice({
@@ -321,7 +312,6 @@ export function StickyBookingModule({
         adults,
         children,
         childAges,
-        selectedExtras,
         paymentMode: "deposit",
         promoCode:
           !effectiveVipEnquiryMode && appliedPromoCode
@@ -336,7 +326,6 @@ export function StickyBookingModule({
       adults,
       children,
       childAges,
-      selectedExtras,
       effectiveVipEnquiryMode,
       appliedPromoCode,
       activeOption.schedule.durationHours,
@@ -443,14 +432,11 @@ export function StickyBookingModule({
       : null);
 
   const handleApplyPromo = () => {
-    const subtotalBeforeDiscount =
-      priceResult.baseTotal !== null
-        ? priceResult.baseTotal + priceResult.extrasTotal
-        : null;
+    const subtotalBeforeDiscount = priceResult.baseTotal;
 
     const validation = validatePromoCode(promoInput, {
       isOnRequest: effectiveIsOnRequest,
-      basePlusExtrasTotal: subtotalBeforeDiscount,
+      subtotal: subtotalBeforeDiscount,
       tourDurationHours: activeOption.schedule.durationHours,
       tourDurationDays: activeOption.schedule.durationDays,
       locale,
@@ -537,14 +523,6 @@ export function StickyBookingModule({
     });
   };
 
-  const toggleExtra = (extraId: string) => {
-    setSelectedExtraIds((prev) =>
-      prev.includes(extraId)
-        ? prev.filter((id) => id !== extraId)
-        : [...prev, extraId],
-    );
-  };
-
   const handleProceedToCheckout = () => {
     if (!canSubmitBooking) return;
 
@@ -574,7 +552,6 @@ export function StickyBookingModule({
       children,
       infants: 0,
       childAges: childAges.slice(0, children),
-      selectedExtraIds,
       pickupLocationId: selectedPickupId || undefined,
       pickupHotel: trimmedHotel,
       hotelName: trimmedHotel || undefined,
@@ -1062,39 +1039,6 @@ export function StickyBookingModule({
         )}
       </fieldset>
 
-      {tour.optionalExtras.length > 0 && (
-        <fieldset>
-          <legend className={labelClass}>{bp.optionalExtras}</legend>
-          <div className="mt-1 divide-y divide-ink/10">
-            {tour.optionalExtras.map((extra) => (
-              <label
-                key={extra.id}
-                className="flex cursor-pointer items-start gap-3 py-3"
-              >
-                <input
-                  type="checkbox"
-                  data-testid={`extra-checkbox-${extra.id}`}
-                  checked={selectedExtraIds.includes(extra.id)}
-                  onChange={() => toggleExtra(extra.id)}
-                  className="mt-0.5 h-5 w-5 shrink-0 accent-petrol"
-                />
-                <span className="min-w-0 flex-1 font-semibold leading-snug">
-                  {extra.title}
-                </span>
-                <span className="shrink-0 text-right font-bold">
-                  +{formatPrice(extra.price, extra.currency, { locale })}
-                  <span className="block text-[13px] font-normal text-slate">
-                    {extra.pricingBasis === "per-person"
-                      ? messages.terminology.perPerson
-                      : getPageCopy(locale).detail.perBooking}
-                  </span>
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
       {/* Everything that can wait */}
       <details className="group border-y border-ink/15 [&[open]]:pb-5">
         <summary
@@ -1288,12 +1232,6 @@ export function StickyBookingModule({
                   "price-base-subtotal",
                 )
               )}
-              {priceResult.extrasTotal > 0 &&
-                priceRow(
-                  bp.optionalExtras,
-                  money(priceResult.extrasTotal),
-                  "price-extras-subtotal",
-                )}
               {activeDiscount && activeDiscount.amount > 0 && (
                 <div data-testid="booking-discount-row">
                   {priceRow(

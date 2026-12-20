@@ -11,7 +11,6 @@ import { RequestReceipt } from "@/components/journeys/RequestReceipt";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { SEASON_MONTHS } from "@/components/ui/MonthStrip";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { getNextAvailableDates } from "@/lib/availability";
@@ -43,6 +42,24 @@ import type {
   Tour,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
+import { circuitSeasonLabel, guideMealsText, guidePickupText } from "@/lib/i18n/formatting";
+
+/** Circuits: pickup, daily timings and lunch stops are agreed with the guide, not fixed online. */
+export function GuideLogisticsNote({ className }: { className?: string }) {
+  const { locale } = useLocale();
+  return (
+    <div
+      data-testid="guide-logistics-note"
+      className={cn("flex items-start gap-3 rounded-2xl bg-linen px-4 py-3 text-[14px] leading-snug", className)}
+    >
+      <Info className="mt-0.5 h-4 w-4 shrink-0 text-petrol" aria-hidden />
+      <div className="space-y-1">
+        <p>{guidePickupText(locale)}</p>
+        <p>{guideMealsText(locale)}</p>
+      </div>
+    </div>
+  );
+}
 
 export type StayWish = "standard" | "upgrade" | "traditional";
 type Tier = "standard" | "vip";
@@ -65,7 +82,7 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     plan.guideLanguages.includes(locale) ? locale : plan.guideLanguages[0],
   );
   const [stayWish, setStayWish] = useState<StayWish>("standard");
-  const [experiences, setExperiences] = useState<string[]>([]);
+  const [pickupLocation, setPickupLocation] = useState("");
   const [beachNights, setBeachNights] = useState(0);
   // Rooms follow the party until the guest changes them.
   const rooms = ownRooms ?? defaultRooms(adults, children);
@@ -94,9 +111,6 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     locale,
   });
   const total = price.capacityExceeded ? null : price.total;
-  const bestMonths = tour.recommendedSeasons.flatMap(
-    (season) => SEASON_MONTHS[season],
-  );
 
   return {
     tour,
@@ -107,14 +121,14 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     roomsShort: countBeds(rooms) < adults + children,
     language,
     stayWish,
-    experiences,
+    pickupLocation,
     beachNights,
     setArrival,
     setDeparture,
     setRooms,
     setLanguage,
     setStayWish,
-    setExperiences,
+    setPickupLocation,
     setBeachNights,
     option,
     options: open,
@@ -123,9 +137,6 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     variantFor,
     dates,
     date: chosenDate,
-    outOfSeason:
-      chosenDate !== DATE_OPEN &&
-      !bestMonths.includes(Number(chosenDate.slice(5, 7))),
     adults,
     children,
     total,
@@ -235,11 +246,15 @@ function TripOptions({
           ))}
           <option value={DATE_OPEN}>{copy.booking.dateOther}</option>
         </select>
-        {booking.outOfSeason && (
-          <p className="mt-2 text-[13px] leading-snug text-accent">
-            {copy.booking.heat}
-          </p>
-        )}
+        <p data-testid={`${idPrefix}-season`} className="mt-2 text-[13px] leading-snug text-slate">
+          <span className="font-semibold text-ink">{circuitSeasonLabel(locale)}</span>
+          {". "}
+          {tx(
+            locale,
+            "The whole circuit must end by 30 April.",
+            "Cały objazd musi zakończyć się do 30 kwietnia.",
+          )}
+        </p>
       </div>
       <div>
         <Counter
@@ -379,38 +394,29 @@ function JourneyOptions({ booking }: { booking: Booking }) {
           </select>
         </div>
       </div>
-      {plan.experiences.length > 0 && (
-        <fieldset>
-          <legend className={label}>{copy.booking.experiences}</legend>
-          <ul className="mt-1.5 space-y-1">
-            {plan.experiences.map((x) => (
-              <li key={x.id}>
-                <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5 leading-snug">
-                  <input
-                    type="checkbox"
-                    data-testid={`sheet-experience-${x.id}`}
-                    checked={booking.experiences.includes(x.id)}
-                    onChange={(event) =>
-                      booking.setExperiences(
-                        event.target.checked
-                          ? [...booking.experiences, x.id]
-                          : booking.experiences.filter((id) => id !== x.id),
-                      )
-                    }
-                    className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-petrol)]"
-                  />
-                  <span>
-                    {x.title}
-                    <span className="block text-[13px] text-slate">
-                      {x.price !== null ? formatPriceEur(x.price, locale) : copy.onRequest}
-                    </span>
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </fieldset>
-      )}
+      <div className="min-w-0">
+        <label htmlFor="sheet-pickup" className={label}>
+          {tx(locale, "Pickup location (hotel or address)", "Miejsce odbioru (hotel lub adres)")}
+        </label>
+        <input
+          id="sheet-pickup"
+          data-testid="sheet-pickup"
+          type="text"
+          autoComplete="off"
+          maxLength={200}
+          value={booking.pickupLocation}
+          onChange={(event) => booking.setPickupLocation(event.target.value)}
+          className="field mt-1.5"
+        />
+        <p className="mt-1.5 text-[13px] leading-snug text-slate">
+          {tx(
+            locale,
+            "No pickup time is needed: your guide arranges it with you.",
+            "Godzina odbioru nie jest potrzebna: przewodnik ustali ją z Tobą.",
+          )}
+        </p>
+      </div>
+      <GuideLogisticsNote />
       {plan.beachNights && (
         <Counter
           id="sheet-beach"
@@ -542,7 +548,6 @@ export function CircuitRequestSheet({
           departure: booking.departure === "hotel" ? "hotel" : booking.departure,
           rooms: booking.rooms,
           guideLanguage: booking.language,
-          experiences: booking.experiences,
           beachNights: booking.beachNights,
           stay:
             booking.stayWish === "upgrade"
@@ -551,6 +556,7 @@ export function CircuitRequestSheet({
                 ? "simple"
                 : undefined,
         },
+        pickupHotel: booking.pickupLocation.trim() || undefined,
         leadTraveller: contact.lead,
         notes: contact.values.notes.trim() || undefined,
         locale,
@@ -605,11 +611,8 @@ export function CircuitRequestSheet({
               }[booking.stayWish],
             ],
             [
-              planCopy.booking.experiences,
-              booking.plan.experiences
-                .filter((x) => booking.experiences.includes(x.id))
-                .map((x) => x.title)
-                .join(", ") || planCopy.booking.none,
+              tx(locale, "Pickup location", "Miejsce odbioru"),
+              booking.pickupLocation.trim() || planCopy.booking.none,
             ],
             ...(booking.plan.beachNights
               ? [[planCopy.booking.beachNights, String(booking.beachNights)] as [string, string]]

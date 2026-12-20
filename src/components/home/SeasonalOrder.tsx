@@ -16,8 +16,8 @@ export function SeasonalOrder({
   className?: string;
   children: ReactNode;
 }) {
-  const { season, source } = useTravelSeason();
-  const journeysFirst = source !== null && getSeasonFocus(season) === "journeys";
+  const { season, source, month } = useTravelSeason();
+  const journeysFirst = source !== null && getSeasonFocus(season, month) === "journeys";
   return (
     <div
       data-testid="journey-split-order"

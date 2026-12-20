@@ -45,14 +45,14 @@ export function SeasonPlanner({
   const copy = site.seasons;
   const { preferredDepartureCity: city } = useTravelPreferences();
   const today = useToday();
-  const { season, source, choose } = useTravelSeason();
+  const { season, source, month, choose } = useTravelSeason();
 
   const now = today
     ? getRecommendedSeasonsForMonth(Number(today.slice(5, 7)))[0]
     : null;
   const guide = copy.guide[season];
-  const focus = getSeasonFocus(season);
-  const picks = pickSeasonalTrips(tours, circuits, season, city);
+  const focus = getSeasonFocus(season, month);
+  const picks = pickSeasonalTrips(tours, circuits, season, city, 4, month);
   const limits = countSeasonLimits(tours, season, city);
   const cityName = getDepartureHubMeta(city, locale)?.name ?? city;
 

@@ -84,13 +84,13 @@ const en = {
       spring: {
         title: ["Ruins, oases", "and the sea."],
         support:
-          "Spring is mild from the north to the Sahara: a day out from your hotel, or a journey of several days.",
+          "Spring is mild from the north to the Sahara: a day out from your hotel, or a journey of several days until the end of April.",
         cta: { label: "Spring journeys of 3 to 11 days", href: "/circuits?season={season}" },
       },
       autumn: {
         title: ["Autumn,", "coast to desert."],
         support:
-          "The heat has gone from the Sahara and the Roman sites are quiet. Journeys of three to eleven days, or a day out from your hotel.",
+          "The heat has gone from the Sahara and the Roman sites are quiet. Days out from your hotel, and journeys of three to eleven days from November.",
         cta: { label: "Autumn journeys", href: "/circuits?season={season}" },
       },
       winter: {
@@ -202,9 +202,9 @@ const en = {
     now: "now",
     yourDates: "your dates",
     focus: {
-      excursions: "Summer is for days out from your hotel: boats, beaches, old towns and one night in the Sahara.",
-      balanced: "Spring suits both: culture and nature days from the hotel, and the first circuits of the year.",
-      journeys: "The season for journeys: multi-day circuits, the Sahara and Roman Tunisia without the heat.",
+      excursions: "May to October is for days out from your hotel: old towns, beaches, family days and one night in the Sahara. Circuits run from November to April.",
+      balanced: "This season straddles the change: days out from the hotel all season, circuits from November to April.",
+      journeys: "November to April is the season for journeys: multi-day circuits, culture, the Sahara and Roman Tunisia without the heat.",
     },
     allJourneys: "See the circuits for this season",
     allDays: "Or day trips from your hotel",
@@ -423,13 +423,13 @@ const pl: SiteCopy = {
       spring: {
         title: ["Ruiny, oazy", "i morze."],
         support:
-          "Wiosną jest łagodnie od północy po Saharę: dzień poza hotelem albo podróż na kilka dni.",
+          "Wiosną jest łagodnie od północy po Saharę: dzień poza hotelem albo, do końca kwietnia, podróż na kilka dni.",
         cta: { label: "Wiosenne podróże od 3 do 11 dni", href: "/circuits?season={season}" },
       },
       autumn: {
         title: ["Jesień,", "od wybrzeża po pustynię."],
         support:
-          "Upał zszedł z Sahary, a rzymskie stanowiska są spokojne. Podróże od trzech do jedenastu dni albo dzień poza hotelem.",
+          "Upał zszedł z Sahary, a rzymskie stanowiska są spokojne. Dni poza hotelem, a od listopada podróże od trzech do jedenastu dni.",
         cta: { label: "Podróże na jesień", href: "/circuits?season={season}" },
       },
       winter: {
@@ -541,9 +541,9 @@ const pl: SiteCopy = {
     now: "teraz",
     yourDates: "Twoje daty",
     focus: {
-      excursions: "Lato to czas na wycieczki z hotelu: łodzie, plaże, stare miasta i jedna noc na Saharze.",
-      balanced: "Wiosna pasuje do obu: dni z kulturą i przyrodą z hotelu oraz pierwsze objazdy w roku.",
-      journeys: "Pora na podróże: wielodniowe objazdy, Sahara i rzymska Tunezja bez upału.",
+      excursions: "Od maja do października liczą się wycieczki z hotelu: stare miasta, plaże, dni dla rodzin i jedna noc na Saharze. Objazdy odbywają się od listopada do kwietnia.",
+      balanced: "Ta pora roku łączy oba sezony: wycieczki z hotelu przez cały czas, objazdy od listopada do kwietnia.",
+      journeys: "Od listopada do kwietnia trwa pora podróży: wielodniowe objazdy, kultura, Sahara i rzymska Tunezja bez upału.",
     },
     allJourneys: "Zobacz objazdy na tę porę roku",
     allDays: "Albo wycieczki jednodniowe z hotelu",

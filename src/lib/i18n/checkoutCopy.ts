@@ -42,7 +42,6 @@ const en = {
     adultsSubtotal: "Adults",
     childrenSubtotal: "Children 0–12",
     subtotalLabel: "Subtotal",
-    extrasLabel: "Optional extras",
   },
   voucher: {
     title: ["Your booking", "voucher."],
@@ -95,7 +94,6 @@ const pl: CheckoutCopy = {
     adultsSubtotal: "Dorośli",
     childrenSubtotal: "Dzieci 0–12 lat",
     subtotalLabel: "Suma częściowa",
-    extrasLabel: "Dodatki opcjonalne",
   },
   voucher: {
     title: ["Twój voucher", "rezerwacji."],

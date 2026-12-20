@@ -22,7 +22,6 @@ export function toTourIndex(tours: Tour[]): Tour[] {
     excluded: [],
     goodToKnow: [],
     checkpoints: [],
-    optionalExtras: [],
     cancellationPolicy: "",
     sourceUrls: [],
     faqs: [],

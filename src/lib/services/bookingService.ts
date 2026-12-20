@@ -31,7 +31,6 @@ export interface CreateBookingInput {
   children?: number;
   infants?: number;
   childAges?: number[];
-  selectedExtraIds?: string[];
   pickupLocationId?: string;
   pickupHotel: string;
   hotelName?: string;
@@ -117,10 +116,6 @@ export class LocalBookingService implements BookingService {
       );
     }
 
-    const selectedExtras = input.tour.optionalExtras.filter((extra) =>
-      (input.selectedExtraIds ?? []).includes(extra.id),
-    );
-
     const paymentMode: PaymentMode = input.paymentMode ?? "deposit";
     const pricing = calculateBookingPrice({
       priceRule: variant.priceRule,
@@ -128,7 +123,6 @@ export class LocalBookingService implements BookingService {
       children: input.children ?? 0,
       infants: input.infants ?? 0,
       childAges: input.childAges,
-      selectedExtras,
       paymentMode,
       promoCode: input.promoCode,
       tourDurationHours: departureOption.schedule.durationHours,
@@ -175,7 +169,6 @@ export class LocalBookingService implements BookingService {
       adults: pricing.adults,
       children: pricing.children,
       infants: pricing.infants,
-      selectedExtras: pricing.extrasBreakdown,
       pickupLocationId: input.pickupLocationId,
       pickupHotel: input.pickupHotel.trim(),
       hotelName: input.hotelName?.trim() || input.pickupHotel.trim(),
@@ -189,7 +182,6 @@ export class LocalBookingService implements BookingService {
         currency: pricing.currency,
         isOnRequest: pricing.isOnRequest,
         baseTotal: pricing.baseTotal,
-        extrasTotal: pricing.extrasTotal,
         promoCode: pricing.discount?.code,
         discountAmount: pricing.discount?.amount ?? 0,
         discountLabel: pricing.discount?.label,

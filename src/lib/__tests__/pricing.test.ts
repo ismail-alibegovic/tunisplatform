@@ -5,7 +5,7 @@ import {
   getStartingPriceForTour,
   validatePromoCode,
 } from "@/lib/pricing";
-import type { OptionalExtra, Tour, TourPriceRule } from "@/types/domain";
+import type { Tour, TourPriceRule } from "@/types/domain";
 
 const perPersonRule: TourPriceRule = {
   id: "rule-per-person",
@@ -46,23 +46,10 @@ const onRequestRule: TourPriceRule = {
   depositPercentage: 30,
 };
 
-const sampleExtras: OptionalExtra[] = [
-  {
-    id: "extra-camel",
-    title: "Camel Ride",
-    description: "45-minute sunset dune ride",
-    pricingBasis: "per-person",
-    price: 18,
-    currency: "EUR",
-  },
-  {
-    id: "extra-photo",
-    title: "Private Photographer",
-    description: "Dedicated photo package for the group",
-    pricingBasis: "per-booking",
-    price: 45,
-    currency: "EUR",
-  },
+/** The shape a browser saved before optional extras were withdrawn. */
+const legacyExtras = [
+  { id: "extra-camel", pricingBasis: "per-person", price: 18, currency: "EUR" },
+  { id: "extra-photo", pricingBasis: "per-booking", price: 45, currency: "EUR" },
 ];
 
 describe("pricing engine - calculateBookingPrice", () => {
@@ -163,7 +150,6 @@ describe("pricing engine - calculateBookingPrice", () => {
       priceRule: onRequestRule,
       adults: 4,
       children: 2,
-      selectedExtras: sampleExtras,
       paymentMode: "deposit",
     });
 
@@ -181,24 +167,26 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(zeroGuard.total).toBeNull();
   });
 
-  it("computes per-person and per-booking optional extras accurately", () => {
-    const result = calculateBookingPrice({ childRatesConfirmed: true,
+  it("ignores optional extras carried over from a legacy saved selection", () => {
+    const input = {
+      childRatesConfirmed: true,
       priceRule: perPersonRule,
       adults: 2,
       children: 2,
-      childAges: [3, 9], // 1 free child -> 3 billable participants
-      selectedExtras: sampleExtras,
+      childAges: [3, 9], // 1 free child -> 1 billable child
+      selectedExtras: legacyExtras,
       paymentMode: "pay-later",
-    });
+    } as unknown as Parameters<typeof calculateBookingPrice>[0];
+    const result = calculateBookingPrice(input);
 
-    // baseTotal: 2*65 + 1*32.5 = 162.5
-    // extras: (3 * 18) + (1 * 45) = 54 + 45 = 99
+    // Only the excursion itself: 2*65 + 1*32.5 = 162.5, no extra charge.
     expect(result.baseTotal).toBe(162.5);
-    expect(result.extrasTotal).toBe(99);
-    expect(result.total).toBe(261.5);
+    expect(result.total).toBe(162.5);
+    expect(result).not.toHaveProperty("extrasTotal");
+    expect(result).not.toHaveProperty("extrasBreakdown");
     expect(result.deposit.mode).toBe("pay-later");
     expect(result.deposit.amountDueNow).toBe(0);
-    expect(result.deposit.amountRemaining).toBe(261.5);
+    expect(result.deposit.amountRemaining).toBe(162.5);
   });
 
   it("applies DAYMORE10 (10%) and HOTEL5 (5%) promo codes before deposit computation and enforces guards", () => {
@@ -255,7 +243,7 @@ describe("pricing engine - calculateBookingPrice", () => {
     // DAYMORE10 requires minTotal €30
     const belowMin = validatePromoCode("DAYMORE10", {
       isOnRequest: false,
-      basePlusExtrasTotal: 25,
+      subtotal: 25,
       locale: "en",
     });
     expect(belowMin.valid).toBe(false);
@@ -264,7 +252,7 @@ describe("pricing engine - calculateBookingPrice", () => {
     // Invalid promo code
     const unknown = validatePromoCode("NOPE99", {
       isOnRequest: false,
-      basePlusExtrasTotal: 100,
+      subtotal: 100,
       locale: "pl",
     });
     expect(unknown.valid).toBe(false);

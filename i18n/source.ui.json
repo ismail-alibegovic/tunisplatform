@@ -565,8 +565,8 @@
   "en": "2-Day Sahara Express",
   "pl": true
  },
- "246ip3qr3qg": {
-  "en": "Monastir departure · Overnight desert camp · Optional extras",
+ "syw7b9u3rd": {
+  "en": "Monastir departure · Overnight desert camp",
   "pl": true
  },
  "r5ytfxl3jn": {
@@ -667,8 +667,8 @@
   "en": "Your excursion",
   "pl": true
  },
- "1c7by298med": {
-  "en": "Adjust departure city, travel date, Standard vs VIP variant, traveller count, and optional extras.",
+ "lwq1feaqi2": {
+  "en": "Adjust departure city, travel date, Standard vs VIP variant and traveller count.",
   "pl": true
  },
  "228tw9d2w94": {
@@ -729,10 +729,6 @@
  },
  "185tzi1v5qv": {
   "en": "{0} yrs",
-  "pl": true
- },
- "1k3urncvbz5": {
-  "en": "per booking",
   "pl": true
  },
  "8ujy70jy2p": {
@@ -1131,8 +1127,24 @@
   "en": "Reset FAQ Filter",
   "pl": true
  },
+ "1urz4b5ikkw": {
+  "en": "The whole circuit must end by 30 April.",
+  "pl": true
+ },
  "q9ayulyf9n": {
   "en": "The total covers the adults. Child rates are confirmed with your quote.",
+  "pl": true
+ },
+ "1yacsinzn6g": {
+  "en": "Pickup location (hotel or address)",
+  "pl": true
+ },
+ "1hx0ywu5tvn": {
+  "en": "No pickup time is needed: your guide arranges it with you.",
+  "pl": true
+ },
+ "1b2mo7i4zvy": {
+  "en": "Pickup location",
   "pl": true
  },
  "2fp2r4eera4": {
@@ -1195,6 +1207,14 @@
   "en": "VIP",
   "pl": true
  },
+ "v9rl2579ar": {
+  "en": "Timings arranged with your guide",
+  "pl": true
+ },
+ "98m4yy3lwt": {
+  "en": "Leaves {0} · back {1}",
+  "pl": true
+ },
  "3mkvsgpyv7": {
   "en": "Daily",
   "pl": true
@@ -1237,10 +1257,6 @@
  },
  "2927ug81zpk": {
   "en": "Booking",
-  "pl": true
- },
- "98m4yy3lwt": {
-  "en": "Leaves {0} · back {1}",
   "pl": true
  },
  "12mv3tej89a": {
@@ -2397,6 +2413,26 @@
   "en": "Quick stop",
   "pl": true
  },
+ "hna8d2dwso": {
+  "en": "Circuits run from November to April only, and this date would end the circuit after 30 April.",
+  "pl": true
+ },
+ "25sid06ea9h": {
+  "en": "Circuits run from November to April only.",
+  "pl": true
+ },
+ "15who6u5fvo": {
+  "en": "Pickup arrangements and daily timings will be coordinated directly with your guide.",
+  "pl": true
+ },
+ "4qhojjsp2p": {
+  "en": "Meal arrangements and lunch stops will be discussed with your guide.",
+  "pl": true
+ },
+ "7ga2rxnd0d": {
+  "en": "Available November–April",
+  "pl": true
+ },
  "1jbj4e7ikdl": {
   "en": "This excursion does not run in this season ({0}).",
   "pl": true
@@ -3018,8 +3054,8 @@
   "en": "Review the route & inclusions",
   "pl": true
  },
- "20snapenvkx": {
-  "en": "Inspect the stop-by-stop itinerary, route map, included and excluded services, and any optional extras before deciding.",
+ "bx83td9f8h": {
+  "en": "Inspect the stop-by-stop itinerary, route map, and included and excluded services before deciding.",
   "pl": true
  },
  "gpo1tji4zb": {
@@ -3372,10 +3408,6 @@
  },
  "ja65d8iq52": {
   "en": "Practical Information & Good to Know",
-  "pl": true
- },
- "2db7gvgf7jg": {
-  "en": "Optional extras",
   "pl": true
  },
  "bepimhtcf7": {
@@ -3844,10 +3876,6 @@
  },
  "y1pwm3fsro": {
   "en": "Price",
-  "pl": true
- },
- "23qhl5rsfzl": {
-  "en": "No optional extras selected",
   "pl": true
  },
  "1i2mfrn2642": {
@@ -5046,8 +5074,8 @@
   "en": "and the sea.",
   "pl": true
  },
- "152ngk5idce": {
-  "en": "Spring is mild from the north to the Sahara: a day out from your hotel, or a journey of several days.",
+ "6qa8ysvijp": {
+  "en": "Spring is mild from the north to the Sahara: a day out from your hotel, or a journey of several days until the end of April.",
   "pl": true
  },
  "eeg2nqivrq": {
@@ -5062,8 +5090,8 @@
   "en": "coast to desert.",
   "pl": true
  },
- "1amjytlqldk": {
-  "en": "The heat has gone from the Sahara and the Roman sites are quiet. Journeys of three to eleven days, or a day out from your hotel.",
+ "1w9c5cxeulx": {
+  "en": "The heat has gone from the Sahara and the Roman sites are quiet. Days out from your hotel, and journeys of three to eleven days from November.",
   "pl": true
  },
  "94k6tftax0": {
@@ -5366,16 +5394,16 @@
   "en": "your dates",
   "pl": true
  },
- "1x0w4c16ig2": {
-  "en": "Summer is for days out from your hotel: boats, beaches, old towns and one night in the Sahara.",
+ "1h1gh8joyxd": {
+  "en": "May to October is for days out from your hotel: old towns, beaches, family days and one night in the Sahara. Circuits run from November to April.",
   "pl": true
  },
- "1vyjrzg0em": {
-  "en": "Spring suits both: culture and nature days from the hotel, and the first circuits of the year.",
+ "dw9onofli5": {
+  "en": "This season straddles the change: days out from the hotel all season, circuits from November to April.",
   "pl": true
  },
- "xok3qmqgzp": {
-  "en": "The season for journeys: multi-day circuits, the Sahara and Roman Tunisia without the heat.",
+ "13mlmbhz8qh": {
+  "en": "November to April is the season for journeys: multi-day circuits, culture, the Sahara and Roman Tunisia without the heat.",
   "pl": true
  },
  "108lkrh6d1u": {
@@ -7858,8 +7886,8 @@
   "en": "Proposed, to be confirmed",
   "pl": true
  },
- "54ezxcu9cf": {
-  "en": "Add them in the booking panel.",
+ "1k3urncvbz5": {
+  "en": "per booking",
   "pl": true
  },
  "2d4pio3o0t5": {
@@ -8398,14 +8426,6 @@
   "en": "International flights are not part of the price.",
   "pl": true
  },
- "j1gsu2hskl": {
-  "en": "experiences.",
-  "pl": true
- },
- "285v77tot6w": {
-  "en": "Ask for any of these with your request. They are priced with the offer.",
-  "pl": true
- },
  "omtnfw9c": {
   "en": "Standard and VIP compared",
   "pl": true
@@ -8542,10 +8562,6 @@
   "en": "Traditional houses where possible",
   "pl": true
  },
- "1truvvwhzan": {
-  "en": "Optional experiences",
-  "pl": true
- },
  "15ywrpq363q": {
   "en": "Beach nights after the circuit",
   "pl": true
@@ -8608,10 +8624,6 @@
  },
  "kxlojdi1uo": {
   "en": "Add: {places}",
-  "pl": true
- },
- "hefqd54x1i": {
-  "en": "Options: {list}",
   "pl": true
  },
  "x4lq40qffb": {
@@ -9384,10 +9396,6 @@
  },
  "1uxm4jbuhb6": {
   "en": "selected",
-  "pl": true
- },
- "2dnj50xxqkt": {
-  "en": "per person, before extras",
   "pl": true
  },
  "22gs50cs2x7": {

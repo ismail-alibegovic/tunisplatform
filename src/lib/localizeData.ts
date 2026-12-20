@@ -41,12 +41,6 @@ interface LocalizedCheckpointOverlay {
   illustrativeTime?: string;
 }
 
-interface LocalizedExtraOverlay {
-  title?: string;
-  name?: string;
-  description?: string;
-}
-
 interface LocalizedVariantOverlay {
   title?: string;
   name?: string;
@@ -91,7 +85,6 @@ export interface LocalizedTourOverlay {
     note?: string;
   };
   checkpoints?: Record<string, LocalizedCheckpointOverlay>;
-  optionalExtras?: Record<string, LocalizedExtraOverlay>;
   faqs?: FaqItem[];
   departureOptions?: Record<string, LocalizedDepartureOverlay>;
 }
@@ -294,15 +287,6 @@ function applyTourOverlay(
         summary: cpOverlay.summary ?? cpOverlay.description ?? cp.summary,
         expandableNotes: cpOverlay.expandableNotes ?? cp.expandableNotes,
         illustrativeTime: cpOverlay.illustrativeTime ?? cp.illustrativeTime,
-      };
-    }),
-    optionalExtras: tour.optionalExtras.map((extra) => {
-      const extraOverlay = overlay.optionalExtras?.[extra.id];
-      if (!extraOverlay) return extra;
-      return {
-        ...extra,
-        title: extraOverlay.title ?? extraOverlay.name ?? extra.title,
-        description: extraOverlay.description ?? extra.description,
       };
     }),
     departureOptions: tour.departureOptions.map((opt) => {

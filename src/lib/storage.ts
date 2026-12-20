@@ -79,16 +79,6 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     adults: 2,
     children: 0,
     infants: 0,
-    selectedExtras: [
-      {
-        extraId: "el-jem-museum-audio",
-        title: "El Jem Mosaic Museum Guided Audio Pass",
-        pricingBasis: "per-person",
-        unitPrice: 8,
-        quantity: 2,
-        lineTotal: 16,
-      },
-    ],
     pickupLocationId: "monastir-skanes-hotels",
     pickupHotel: "Iberostar Selection Kuriat Palace, Skanes",
     leadTraveller: {
@@ -109,9 +99,8 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       currency: "EUR",
       isOnRequest: false,
       baseTotal: 118,
-      extrasTotal: 16,
       discountAmount: 0,
-      total: 134,
+      total: 118,
       adultsCount: 2,
       childrenCount: 0,
       infantsCount: 0,
@@ -122,9 +111,9 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       mode: "deposit",
       currency: "EUR",
       depositPercentage: 30,
-      totalAmount: 134,
-      amountDueNow: 40.2,
-      amountRemaining: 93.8,
+      totalAmount: 118,
+      amountDueNow: 35.4,
+      amountRemaining: 82.6,
       status: "deposit-paid",
       paidAt: "2026-05-12T09:15:00.000Z",
       transactionReference: "DEMO-TXN-MON01",
@@ -152,16 +141,6 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     adults: 2,
     children: 1,
     infants: 0,
-    selectedExtras: [
-      {
-        extraId: "camel-sunset-douz",
-        title: "Sunset Camel Caravan in Douz Dunes",
-        pricingBasis: "per-person",
-        unitPrice: 18,
-        quantity: 3,
-        lineTotal: 54,
-      },
-    ],
     pickupLocationId: "monastir-marina-zone",
     pickupHotel: "Royal Thalassa Monastir",
     leadTraveller: {
@@ -182,9 +161,8 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       currency: "EUR",
       isOnRequest: false,
       baseTotal: 387.5,
-      extrasTotal: 54,
       discountAmount: 0,
-      total: 441.5,
+      total: 387.5,
       adultsCount: 2,
       childrenCount: 1,
       infantsCount: 0,
@@ -195,8 +173,8 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       mode: "full",
       currency: "EUR",
       depositPercentage: 100,
-      totalAmount: 441.5,
-      amountDueNow: 441.5,
+      totalAmount: 387.5,
+      amountDueNow: 387.5,
       amountRemaining: 0,
       status: "paid",
       paidAt: "2026-05-14T14:30:00.000Z",
@@ -226,7 +204,6 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     adults: 4,
     children: 0,
     infants: 0,
-    selectedExtras: [],
     pickupLocationId: "hammamet-yasmine-marina",
     pickupHotel: "La Badira Hammamet",
     leadTraveller: {
@@ -248,7 +225,6 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       currency: "EUR",
       isOnRequest: false,
       baseTotal: 360,
-      extrasTotal: 0,
       discountAmount: 0,
       total: 360,
       adultsCount: 4,
@@ -522,6 +498,54 @@ export function getStoredBookings(): Booking[] {
 }
 
 /**
+ * Optional extras were withdrawn from sale. A booking saved before that still
+ * carries their charge inside its totals: read how much it was so the charge
+ * can be taken out rather than silently kept.
+ */
+export function legacyExtrasTotal(entry: unknown): number {
+  if (!entry || typeof entry !== "object") return 0;
+  const record = entry as {
+    pricingSummary?: { extrasTotal?: unknown };
+    selectedExtras?: unknown;
+  };
+  const summary = record.pricingSummary?.extrasTotal;
+  if (typeof summary === "number" && Number.isFinite(summary) && summary > 0) {
+    return summary;
+  }
+  if (!Array.isArray(record.selectedExtras)) return 0;
+  return record.selectedExtras.reduce((sum: number, item: unknown) => {
+    const line = (item as { lineTotal?: unknown } | null)?.lineTotal;
+    return typeof line === "number" && Number.isFinite(line) && line > 0 ? sum + line : sum;
+  }, 0);
+}
+
+const roundCents = (value: number) => Math.round(value * 100) / 100;
+
+/** The same booking with the withdrawn extras' charge taken out of every total. */
+export function withoutLegacyExtras(booking: Booking, extras: number): Booking {
+  const total =
+    booking.pricingSummary.total === null
+      ? null
+      : Math.max(0, roundCents(booking.pricingSummary.total - extras));
+  if (total === null) return booking;
+  const paidInFull =
+    booking.payment.mode === "full" && booking.payment.amountRemaining === 0;
+  const dueNow = paidInFull
+    ? total
+    : Math.min(booking.payment.amountDueNow ?? 0, total);
+  return {
+    ...booking,
+    pricingSummary: { ...booking.pricingSummary, total },
+    payment: {
+      ...booking.payment,
+      totalAmount: total,
+      amountDueNow: dueNow,
+      amountRemaining: roundCents(Math.max(0, total - dueNow)),
+    },
+  };
+}
+
+/**
  * Browsers that used the earlier demo still hold bookings priced per vehicle or
  * with legacy non-50% child demo totals. Sample bookings are refreshed from the
  * seed; anything else that no longer matches the booking schema is dropped
@@ -533,6 +557,11 @@ export function migrateStoredBookings(stored: unknown[]): Booking[] {
   return stored.flatMap((entry) => {
     const parsed = BookingSchema.safeParse(entry);
     if (parsed.success) {
+      const legacyExtras = legacyExtrasTotal(entry);
+      if (legacyExtras > 0) {
+        const seed = parsed.data.isDemoSeed ? seeds.get(parsed.data.id) : undefined;
+        return [seed ?? withoutLegacyExtras(parsed.data, legacyExtras)];
+      }
       const data = parsed.data;
       if (
         data.isDemoSeed &&

@@ -1,3 +1,4 @@
+import { circuitSeasonViolation } from "@/lib/circuitSeason";
 import type { CircuitSummary } from "@/components/journeys/CircuitCard";
 import { getRecommendedSeasonsForMonth } from "@/lib/availability";
 import { CIRCUIT_THEMES, type CircuitTheme } from "@/lib/circuitView";
@@ -71,7 +72,8 @@ function inBudget(c: CircuitSummary, budget: CircuitBudget): boolean {
   return price > 1000;
 }
 
-export const CIRCUIT_SEASONS = ["spring", "summer", "autumn", "winter"] as const;
+/** Circuits run November–April, so summer is not offered as a circuit season. */
+export const CIRCUIT_SEASONS = ["autumn", "winter", "spring"] as const;
 export type CircuitSeason = (typeof CIRCUIT_SEASONS)[number];
 
 export interface CircuitFilters {
@@ -122,6 +124,8 @@ export function getCircuitDateFit(
 ): "best" | "runs" | "closed" | null {
   if (!ISO_DATE.test(date)) return null;
   if (!circuit.operatingMonths.includes(Number(date.slice(5, 7)))) return "closed";
+  // November–April for every day of the trip, not only the first.
+  if (circuitSeasonViolation(date, circuit.days)) return "closed";
   return seasonsOfDate(date).some((s) =>
     circuit.recommendedSeasons.includes(s as CircuitSummary["recommendedSeasons"][number]),
   )
@@ -131,7 +135,7 @@ export function getCircuitDateFit(
 
 function bestIn(circuit: CircuitSummary, season: CircuitSeason): boolean {
   return circuit.recommendedSeasons.some(
-    (s) => s === season || (season === "summer" && s === "peak-summer"),
+    (s) => s === season,
   );
 }
 
@@ -167,13 +171,10 @@ export function parseCircuitFilters(params: URLSearchParams): CircuitFilters {
     (list as readonly string[]).includes(params.get(key) ?? "") ? (params.get(key) as T) : null;
   return {
     days: Number.isInteger(days) && days >= 2 && days <= 14 ? days : null,
-    // The homepage links with peak-summer too; the list knows it as summer.
-    season:
-      season === "peak-summer"
-        ? "summer"
-        : (CIRCUIT_SEASONS as readonly string[]).includes(season ?? "")
-          ? (season as CircuitSeason)
-          : null,
+    // Summer is outside the circuit season (November–April): an old summer link shows every route.
+    season: (CIRCUIT_SEASONS as readonly string[]).includes(season ?? "")
+      ? (season as CircuitSeason)
+      : null,
     theme: (CIRCUIT_THEMES as readonly string[]).includes(theme ?? "")
       ? (theme as CircuitTheme)
       : null,

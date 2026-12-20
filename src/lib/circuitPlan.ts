@@ -41,15 +41,6 @@ export interface PlanDay {
   leisure: boolean;
 }
 
-export interface PlanExperience {
-  id: string;
-  day: number | null;
-  title: string;
-  description: string;
-  price: number | null;
-  basis: "per-person" | "per-booking";
-}
-
 /** Everything a circuit page needs about nights, meals and options, in one language. */
 export interface CircuitPlanView {
   /** False when the plan was worked out from the stops: meals and stays then await the operator. */
@@ -60,7 +51,6 @@ export interface CircuitPlanView {
   endpointNote: string;
   days: PlanDay[];
   stays: PlanStay[];
-  experiences: PlanExperience[];
   tiers: { label: string; standard: string; vip: string }[];
   guideLanguages: GuideLanguage[];
   groupSize: { min: number; max: number };
@@ -176,14 +166,6 @@ export function getCircuitPlan(
         leisure: day.leisure,
       })),
       stays,
-      experiences: plan.optionalExperiences.map((x) => ({
-        id: x.id,
-        day: x.day ?? null,
-        title: t(x.title),
-        description: t(x.description),
-        price: x.price,
-        basis: x.pricingBasis,
-      })),
       tiers: plan.tierComparison.map((row) => ({
         label: t(row.label),
         standard: t(row.standard),
@@ -279,14 +261,6 @@ export function getCircuitPlan(
     endpointNote: copy.derived.endpointNote,
     days,
     stays,
-    experiences: tour.optionalExtras.map((x) => ({
-      id: x.id,
-      day: null,
-      title: x.title,
-      description: x.description,
-      price: x.price > 0 ? x.price : null,
-      basis: x.pricingBasis,
-    })),
     tiers: [],
     guideLanguages: languages.length > 0 ? languages : ["en"],
     groupSize,

@@ -79,8 +79,6 @@ export interface CircuitStart {
   /** Its main sights in route order, offered to keep or skip. */
   stops: string[];
   regions: JourneyRegion[];
-  /** Optional experiences of the circuit, offered as add-ons. */
-  experiences: { id: string; title: string }[];
   /** Most beach nights that still fit the 14-day maximum. */
   beachMax: number;
 }
@@ -129,7 +127,6 @@ export function TailorMadeForm({
   const [leisureDays, setLeisureDays] = useState(0);
   const [beachNights, setBeachNights] = useState(0);
   const [addPlaces, setAddPlaces] = useState("");
-  const [extras, setExtras] = useState<string[]>([]);
   const planCopy = getCircuitPlanCopy(locale).tailor;
   const [arrival, setArrival] = useState<JourneyPoint>("open");
   const [departure, setDeparture] = useState<JourneyPoint>("open");
@@ -219,7 +216,6 @@ export function TailorMadeForm({
             ? {
                 leisureDays,
                 beachNights,
-                experiences: extras,
                 addPlaces: addPlaces.trim() || undefined,
               }
             : {}),
@@ -266,7 +262,7 @@ export function TailorMadeForm({
       ? [[copy.skipped, skip.join(", ")] as const]
       : []),
     ...(circuit &&
-    (leisureDays > 0 || beachNights > 0 || addPlaces.trim() || extras.length > 0)
+    (leisureDays > 0 || beachNights > 0 || addPlaces.trim())
       ? [
           [
             planCopy.changesTitle,
@@ -274,13 +270,6 @@ export function TailorMadeForm({
               leisureDays > 0 && fill(planCopy.summaryLeisure, { count: leisureDays }),
               beachNights > 0 && fill(planCopy.summaryBeach, { count: beachNights }),
               addPlaces.trim() && fill(planCopy.summaryAdd, { places: addPlaces.trim() }),
-              extras.length > 0 &&
-                fill(planCopy.summaryExperiences, {
-                  list: circuit.experiences
-                    .filter(({ id }) => extras.includes(id))
-                    .map(({ title }) => title)
-                    .join(", "),
-                }),
             ]
               .filter(Boolean)
               .join("; "),
@@ -518,22 +507,6 @@ export function TailorMadeForm({
                     placeholder={planCopy.addPlacesHint}
                     className="field mt-1.5"
                   />
-                  {circuit.experiences.length > 0 && (
-                    <>
-                      <p className={`${label} mt-4`}>{planCopy.experiences}</p>
-                      <div className="mt-1.5 flex flex-wrap gap-2">
-                        {circuit.experiences.map((x) => (
-                          <Pill
-                            key={x.id}
-                            on={extras.includes(x.id)}
-                            onClick={() => setExtras(toggle(extras, x.id))}
-                          >
-                            {x.title}
-                          </Pill>
-                        ))}
-                      </div>
-                    </>
-                  )}
                   <dl
                     data-testid="journey-compare"
                     className="mt-5 grid gap-3 rounded-2xl bg-linen p-4 text-[15px] leading-snug sm:grid-cols-2"
