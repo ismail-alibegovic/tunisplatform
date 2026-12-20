@@ -142,6 +142,13 @@ function NavTrigger({
   );
 }
 
+/**
+ * "Book my plan" is shown in full only on wide screens and only where it is
+ * short enough (en, pl) to sit beside the navigation; longer translations and
+ * narrower screens show "Book", with the full name kept for screen readers.
+ */
+const BOOK_PLAN_FITS = 14;
+
 export function Header() {
   const pathname = usePathname() ?? "";
   const { locale, messages, buildLocalizedPath } = useLocale();
@@ -288,7 +295,7 @@ export function Header() {
             <LocaleLink
               href="/saved"
               aria-label={`${nav.saved} (${savedCount})`}
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-linen max-[25rem]:hidden"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-linen max-[26.5rem]:hidden"
             >
               <Heart
                 className={cn(
@@ -315,15 +322,17 @@ export function Header() {
             <LocaleLink
               href={hasPlan ? "/build-your-trip?request=1" : "/tours"}
               data-testid="header-book"
+              // The short label is part of the full name, so speech input still finds it.
+              aria-label={hasPlan ? nav.bookPlan : undefined}
               className={cn(
                 buttonVariants({ variant: "primary", size: "sm" }),
-                "min-h-11 px-3 text-[15px] min-[25rem]:px-4 lg:min-h-10",
+                "min-h-11 whitespace-nowrap px-3 text-[15px] min-[25rem]:px-4 lg:min-h-10",
               )}
             >
-              {hasPlan ? (
+              {hasPlan && nav.bookPlan.length <= BOOK_PLAN_FITS ? (
                 <>
-                  <span className="max-[24rem]:hidden">{nav.bookPlan}</span>
-                  <span className="min-[24.01rem]:hidden">{nav.book}</span>
+                  <span className="hidden xl:inline">{nav.bookPlan}</span>
+                  <span className="xl:hidden">{nav.book}</span>
                 </>
               ) : (
                 nav.book

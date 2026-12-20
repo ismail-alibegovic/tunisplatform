@@ -3,7 +3,9 @@ import excursions from "../data/excursions.json";
 
 const circuits = excursions.filter((tour) => tour.durationDays >= 3);
 const publicTour = "monastir-ribat-medina-half-day";
-const hubs = ["monastir", "tunis", "hammamet", "mahdia", "sousse", "port-el-kantaoui"];
+// Six mainland towns and, separately, Djerba (island excursions only).
+const hubs = ["monastir", "tunis", "hammamet", "mahdia", "sousse", "port-el-kantaoui", "djerba"];
+const twoDay = new Set(excursions.filter((tour) => tour.durationDays === 2).map((tour) => tour.slug));
 
 /** The requests behind this page: book at once, by season, with the map. */
 test.describe("Homepage booking card, season planner and map", () => {
@@ -104,7 +106,7 @@ test.describe("Homepage booking card, season planner and map", () => {
     });
   });
 
-  test("season planner offers sea trips in peak summer and the Sahara in winter", async ({
+  test("season planner keeps peak summer to hotel days with a two-day Sahara trip, and winter to the desert", async ({
     page,
   }) => {
     await page.goto("/en");
@@ -113,12 +115,16 @@ test.describe("Homepage booking card, season planner and map", () => {
     await expect(page.getByTestId("season-guide")).toContainText(
       "very hot",
     );
-    for (const link of await page
+    // Circuits run November–April; in summer the only desert trips offered are
+    // the two-day Sahara trips, which keep their own (summer) availability.
+    const summer = await page
       .getByTestId("season-pick")
       .getByRole("link")
-      .all()) {
-      expect(await link.getAttribute("href")).not.toMatch(/sahara|desert/);
-    }
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+    expect(summer.filter((href) => href.includes("/circuits/"))).toEqual([]);
+    const desert = summer.filter((href) => /sahara|desert|ghilane|star-wars/.test(href));
+    expect(desert.length).toBeGreaterThan(0);
+    for (const href of desert) expect(twoDay.has(href.split("/").pop()!), href).toBe(true);
     await page.getByTestId("season-tab-winter").click();
     const winter = await page
       .getByTestId("season-pick")
@@ -167,7 +173,7 @@ test.describe("Homepage booking card, season planner and map", () => {
     await expect(page.getByTestId("itinerary-timeline")).toContainText("Matmata");
   });
   for (const lang of ["en", "pl"]) {
-    test(`all six departure cities show the same count in the hero and results (${lang})`, async ({ page }) => {
+    test(`every departure point shows the same count in the hero and results (${lang})`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(`/${lang}`);
       const city = page.getByTestId("hero-city-select");

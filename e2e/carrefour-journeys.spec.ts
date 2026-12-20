@@ -90,7 +90,7 @@ test.describe("Journeys from the catalogue review", () => {
 });
 
 test.describe("Requesting a whole journey", () => {
-  test("arrival, rooms, language, options and beach nights reach the request", async ({ page }) => {
+  test("arrival, rooms, language, stay, pickup place and beach nights reach the request, with no optional extras", async ({ page }) => {
     const wide = (page.viewportSize()?.width ?? 1280) >= 1024;
     await page.goto(`/en/circuits/${AUTHENTIC}`);
     if (wide) {
@@ -107,7 +107,10 @@ test.describe("Requesting a whole journey", () => {
     await expect(sheet.getByTestId("sheet-rooms-hint")).toContainText("Beds: 3");
     await sheet.locator("#sheet-language").selectOption("pl");
     await sheet.locator("#sheet-stay").selectOption("upgrade");
-    await sheet.getByTestId("sheet-experience-pottery").check();
+    // Optional extras are withdrawn; the pickup is a place, and the guide sets the time.
+    await expect(sheet.locator("[data-testid^='sheet-experience-']")).toHaveCount(0);
+    await expect(sheet.locator("input[type='time']")).toHaveCount(0);
+    await sheet.getByTestId("sheet-pickup").fill("Hotel Royal Thalassa, Monastir");
     await plus(page, "sheet-beach");
     await plus(page, "sheet-beach");
     await fillContact(page, "circuit");
@@ -115,14 +118,16 @@ test.describe("Requesting a whole journey", () => {
     const receipt = page.getByTestId("journey-receipt");
     await expect(receipt).toContainText(/ADQ-\d{4}-/);
     await expect(receipt).toContainText("Enfidha airport / Tunis airport");
-    await expect(receipt).toContainText("Pottery wheel session in Nabeul");
+    await expect(receipt).toContainText("Hotel Royal Thalassa, Monastir");
+    await expect(receipt).not.toContainText(/pottery|optional extra/i);
     const quote = await storedQuote(page);
+    expect(quote.pickupHotel).toBe("Hotel Royal Thalassa, Monastir");
+    expect(quote.journey.experiences).toBeUndefined();
     expect(quote.journey).toMatchObject({
       kind: "circuit",
       arrival: "enfidha-airport",
       departure: "tunis-airport",
       guideLanguage: "pl",
-      experiences: ["pottery"],
       beachNights: 2,
       stay: "finest",
       rooms: { double: 1, twin: 0, single: 1, triple: 0 },

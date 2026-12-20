@@ -256,6 +256,8 @@ test.describe("planner", () => {
     );
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto(`/en/build-your-trip?tours=${HERITAGE}`);
+    // The button is in the server-rendered page before it can open the sheet.
+    await waitForInteractive(page);
     await page.getByTestId("tb-estimate-request").click();
     await page.getByTestId("tb-request-sheet").getByTestId("tb-hotel-name").fill("Private Palace");
     await page.goBack();
@@ -274,6 +276,7 @@ test.describe("planner", () => {
     const other = await browser.newContext();
     const guest = await other.newPage();
     await guest.goto(link);
+    await waitForInteractive(guest);
     await expect(guest.getByTestId(`tb-item-${HERITAGE}`)).toBeVisible();
     await expect(guest.getByTestId("plan-notice")).toContainText("shared link");
     await expect(guest.getByTestId("tb-price-estimate")).toContainText("1 Child");

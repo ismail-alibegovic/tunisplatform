@@ -43,7 +43,7 @@ const en = {
     planCta: "Plan your week",
   },
   towns: {
-    metaTitle: "Where you stay: six departure towns in Tunisia",
+    metaTitle: "Where you stay: departure towns in Tunisia",
     title: ["Where are", "you staying?"],
     body: "Choose the town closest to your hotel. You then see only the excursions that leave from there, with their own times and prices.",
     from: "from",
@@ -273,7 +273,7 @@ const pl: Copy<typeof en> = {
     planCta: "Zaplanuj tydzień",
   },
   towns: {
-    metaTitle: "Gdzie mieszkasz: sześć miast wyjazdu w Tunezji",
+    metaTitle: "Gdzie mieszkasz: miasta wyjazdu w Tunezji",
     title: ["Gdzie", "mieszkasz?"],
     body: "Wybierz miasto najbliżej hotelu. Zobaczysz tylko wycieczki, które stamtąd ruszają, z właściwymi godzinami i cenami.",
     from: "od",

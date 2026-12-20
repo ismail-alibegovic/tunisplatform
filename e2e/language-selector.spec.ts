@@ -111,6 +111,17 @@ test.describe("Compact language selector", () => {
     await page.waitForURL(/\/it(\/|$)/);
   });
 
+  test("on a phone, switching language keeps the filters and the menu stays reachable", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en/tours?city=sousse&duration=full-day");
+    await waitForInteractive(page);
+    await trigger(page).click();
+    await menu(page).getByRole("menuitemradio", { name: "Deutsch" }).click();
+    await page.waitForURL((url) => url.pathname === "/de/tours" && url.searchParams.get("city") === "sousse" && url.searchParams.get("duration") === "full-day");
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
   test("fits a phone header without overflow and stays one line in every language", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
     for (const code of Object.keys(NAMES)) {

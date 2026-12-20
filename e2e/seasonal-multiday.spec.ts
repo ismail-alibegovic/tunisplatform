@@ -7,7 +7,7 @@ const proposed = excursions.filter(
 );
 const GRAND = "ten-day-grand-tour-of-tunisia";
 const UNESCO = "nine-day-unesco-heritage-journey";
-// Runs October to April only.
+// A three-day circuit: like every circuit it runs November to April only.
 const CAMEL = "three-day-sahara-camel-bivouac-trek";
 
 const picks = (page: Page) =>
@@ -79,10 +79,10 @@ test.describe("Finding a longer journey", () => {
     }
     await page.getByTestId("circuit-days-all").click();
 
-    await page.getByTestId("circuit-season-summer").click();
-    await expect(page).toHaveURL(/season=summer/);
-    await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toHaveCount(0);
+    // Circuits run November–April, so summer is not offered as a circuit season.
+    await expect(page.getByTestId("circuit-season-summer")).toHaveCount(0);
     await page.getByTestId("circuit-season-winter").click();
+    await expect(page).toHaveURL(/season=winter/);
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();
 
     await page.getByTestId("circuit-more").click();
@@ -93,11 +93,17 @@ test.describe("Finding a longer journey", () => {
     await page.getByTestId("circuit-clear").click();
     await expect(page).toHaveURL(/\/en\/circuits(#.*)?$/);
     await page.getByTestId("circuit-more").click();
+    // A July start is outside the circuit season for every route of three days or more.
     await page.getByTestId("circuit-date").fill("2027-07-15");
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toHaveCount(0);
-    await expect(page.getByTestId(`circuit-card-${GRAND}`)).toBeVisible();
+    await expect(page.getByTestId(`circuit-card-${GRAND}`)).toHaveCount(0);
+    // The whole trip must fit: ten days from 25 April end in May, three days do not.
+    await page.getByTestId("circuit-date").fill("2027-04-25");
+    await expect(page.getByTestId(`circuit-card-${GRAND}`)).toHaveCount(0);
+    await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();
     await page.getByTestId("circuit-date").fill("2027-01-15");
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();
+    await expect(page.getByTestId(`circuit-card-${GRAND}`)).toBeVisible();
 
     await page.goto("/en/circuits?days=10&season=autumn");
     await expect(page.getByTestId(`circuit-card-${GRAND}`)).toBeVisible();
@@ -105,7 +111,8 @@ test.describe("Finding a longer journey", () => {
   });
 
   test("filters that match nothing offer a tailor-made journey", async ({ page }) => {
-    await page.goto("/en/circuits?days=2&season=summer&price=on-request");
+    // Eleven days in July: outside the November–April circuit season.
+    await page.goto("/en/circuits?days=11&date=2027-07-15");
     const none = page.getByTestId("circuits-none");
     await expect(none).toBeVisible();
     await expect(none.getByRole("link")).toHaveAttribute("href", /\/en\/tailor-made/);

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForInteractive } from "./helpers/ready";
 
 const DAY_TRIP = "el-jem-kairouan-monastir-heritage";
 const SAHARA = "two-day-sahara-express";
@@ -113,7 +114,12 @@ test.describe("Booking straight from the planner's price", () => {
   test("Book in the header opens the same request from any page", async ({ page }) => {
     await page.goto(`/en/build-your-trip?tours=${DAY_TRIP}`);
     await expect(page.getByTestId(`tb-item-${DAY_TRIP}`)).toBeVisible();
+    // The trip from the link is in the server-rendered page; the plan is only
+    // kept once the page is interactive. Leave after it is stored.
+    await waitForInteractive(page);
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("adaymore_trip_draft_v1"))).not.toBeNull();
     await page.goto("/en/tours");
+    await waitForInteractive(page);
     const book = page.getByTestId("header-book");
     await expect(book).toHaveText(/Book my plan/);
     await book.click();
