@@ -1,0 +1,256 @@
+{
+  "competitor": "Tunezja.travel.pl (trading brand of the Tunisian agency Sahel Voyages, per its own About page)",
+  "accessed": "2026-12-20",
+  "accessMethod": "Public HTTPS pages and the four public Google Drive price-list PDFs embedded on the price-list page, downloaded with export=download. No login, no access restriction bypassed.",
+  "currency": "EUR (prices are published in euros; payment also accepted in USD, GBP and TND at the day's rate, per the price-list page)",
+  "sources": {
+    "priceListPage": {
+      "url": "https://tunezja.travel.pl/wycieczki/ceny/aktualny-cennik/",
+      "datePublished": "2023-04-02",
+      "dateModified": "2024-03-25",
+      "note": "Page text is old, but it embeds the 2026 regional PDFs below, which carry their own validity dates."
+    },
+    "pdfs": [
+      {
+        "region": "Sousse - Kantaoui - Skanes - Monastir",
+        "title": "Sousse-aktualny -Cennik-2026",
+        "driveId": "1UYE4SaqF78uLKI3yLAq4gRYtqxHaaSOG",
+        "url": "https://drive.google.com/file/d/1UYE4SaqF78uLKI3yLAq4gRYtqxHaaSOG/preview",
+        "validFrom": "2026-04-08",
+        "pdfCreated": "2026-04-08",
+        "pages": 5
+      },
+      {
+        "region": "Hammamet - Nabeul",
+        "title": "Hammmet aktualny -Cennik-2026",
+        "driveId": "1y506D1gUkrvSfXH46lXqiXmxxJRRB6Kc",
+        "url": "https://drive.google.com/file/d/1y506D1gUkrvSfXH46lXqiXmxxJRRB6Kc/preview",
+        "validFrom": "2026-03-30",
+        "pdfCreated": "2026-04-08",
+        "pages": 5
+      },
+      {
+        "region": "Mahdia",
+        "title": "Mahdia-aktualny -Cennik-2026",
+        "driveId": "1X33TFI_AAR47VMAmR5DmKuvYy_ZljFIX",
+        "url": "https://drive.google.com/file/d/1X33TFI_AAR47VMAmR5DmKuvYy_ZljFIX/preview",
+        "validFrom": "2026-04-08",
+        "pdfCreated": "2026-04-08",
+        "pages": 5
+      },
+      {
+        "region": "Djerba - Zarzis (out of scope: Adaymore does not serve Djerba or Zarzis)",
+        "title": "Djerba-Aktualny -Cennik-2026",
+        "driveId": "1o8G5MWh1eE7PSiTlHhQr6rVKmdebccpi",
+        "url": "https://drive.google.com/file/d/1o8G5MWh1eE7PSiTlHhQr6rVKmdebccpi/preview",
+        "validFrom": "2026-03-30",
+        "pdfCreated": "2026-03-30",
+        "pages": 5
+      }
+    ],
+    "edition2027": "Not found. The price-list page embeds only the 2026 PDFs (checked 2026-12-20)."
+  },
+  "regionMapping": {
+    "Sousse - Kantaoui - Skanes - Monastir": ["sousse", "port-el-kantaoui", "monastir"],
+    "Hammamet - Nabeul": ["hammamet"],
+    "Mahdia": ["mahdia"],
+    "note": "The competitor publishes one price for Sousse, Kantaoui, Skanes and Monastir. Adaymore prices Monastir, Sousse and Port El Kantaoui separately, so one competitor price is compared with each. Skanes is a hotel zone of Monastir on the competitor list; Adaymore has no separate Skanes town and does not invent one. Tunis is not a competitor departure."
+  },
+  "generalTerms": {
+    "childRate": "Published for children up to 12. Infant rule not published.",
+    "hotelPickup": "Pickup from the hotel on every excursion (stated on every PDF page).",
+    "payment": "Cash in Tunisia is the default (every booking button reads 'reservation - cash payment in Tunisia'); prepayment to a bank account in PLN, EUR, USD or GBP possible; details sent after booking.",
+    "booking": "Online form, then confirmation and price by email. Contact channels named: phone, WhatsApp, two Messenger accounts, email. Comments on the site are read weekly.",
+    "pricePolicy": "'Lowest price' policy: the list price is a maximum; the operator matches a lower price from the guest's tour-operator representative on proof (photo of the rep's leaflet).",
+    "groupsAndPrivate": "Group discount on request (note 'group booking' in the form) and private departures on request (note 'private trip'); the price is sent by reply. No published private price.",
+    "insurance": "Accident insurance stated as included in the price.",
+    "licence": "States it operates under a licensed Tunisian agency (Sahel Voyages) and links a licence and insurance documents. Not independently verified.",
+    "experience": "Claims activity since 2001 and more than 10,000 Polish guests. Not independently verified.",
+    "guideLanguage": "Polish guide on the cultural and Sahara trips; English-speaking attendant on Friguia and the catamaran.",
+    "cancellation": "No cancellation terms found on the pages reviewed (price lists, product pages, booking, groups, why-us, about).",
+    "reviews": "Customer comments are published under product pages (both positive and negative). Not audited.",
+    "notSoldByReps": "Several trips are labelled 'you will not buy this from your rep'.",
+    "weeklyLayout": "Each regional price list is organised by weekday (Thursday to Wednesday), with Friday reserved for groups and private trips."
+  },
+  "products": [
+    {
+      "id": "tz-safari-express",
+      "originalName": "Safari Express",
+      "english": "Safari Express (one-day Sahara)",
+      "duration": "1 day, about 20 hours (departure about 04:00, back after midnight)",
+      "route": "Ksar Ghilane oasis, edge of the Grand Erg Oriental, Matmata underground house, Star Wars set, mountain villages, thermal spring; camel/quad ride optional and paid extra",
+      "days": "Monday, Thursday",
+      "departures": ["Hammamet", "Nabeul", "Sousse", "Kantaoui", "Skanes", "Monastir", "Mahdia"],
+      "includes": ["guide (Polish flag icon)", "full board (meals)", "entrance fees"],
+      "type": "group",
+      "isNew2026": true,
+      "prices": { "sousse-region": { "adult": 90, "child": 65 }, "hammamet": { "adult": 95, "child": 70 }, "mahdia": { "adult": 90, "child": 65 } },
+      "sourcePages": ["Sousse PDF p.1 and p.3", "Hammamet PDF p.1 and p.3", "Mahdia PDF p.1 and p.3", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/safari-z-sousse/safari-express-maksimum-przygody-w-jeden-dzien/"]
+    },
+    {
+      "id": "tz-sahara-explorer",
+      "originalName": "Sahara Explorer",
+      "english": "Sahara Explorer (two days, hotel night)",
+      "duration": "2 days, 1 night in a 4-star hotel at the edge of the Sahara",
+      "route": "El Jem amphitheatre, Kairouan mosque (outside), Matmata cave homes, Chott el Jerid at sunrise, Star Wars sets (Sidi Driss, Mos Espa), dune and salt-lake off-road driving (more than 3 hours), Ong Jemel, Chebika mountain oasis, oasis carriage ride; camel/quad optional",
+      "days": "Monday, Thursday",
+      "departures": ["Sousse", "Kantaoui", "Skanes", "Monastir", "Hammamet", "Nabeul", "Mahdia"],
+      "includes": ["guide (Polish flag icon)", "4-star hotel", "full board", "4x4 jeep", "entrance fees", "UNESCO sites"],
+      "type": "group",
+      "prices": { "sousse-region": { "adult": 130, "child": 85 }, "hammamet": { "adult": 135, "child": 90 }, "mahdia": { "adult": 135, "child": 90 } },
+      "sourcePages": ["Sousse PDF p.1 and p.4", "Hammamet PDF p.1 and p.4", "Mahdia PDF p.1 and p.3", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/safari-z-sousse/sahara-explorer-2/"]
+    },
+    {
+      "id": "tz-sahara-i-ksary",
+      "originalName": "Sahara i Ksary",
+      "english": "Sahara and Ksour (two days, Berber tent night)",
+      "duration": "2 full days, breakfast-time departure, back for dinner the next day; 1 night in a Berber tent in the Ksar Ghilane oasis",
+      "route": "Ksar Ghilane oasis, Grand Erg edge, Matmata underground house, Chenini hilltop Berber village, ksour granaries, thermal spring; camel/quad optional",
+      "days": "Monday, Thursday (the product page also says it runs only a few times a year and needs a group to form)",
+      "departures": ["Hammamet", "Nabeul", "Sousse", "Kantaoui", "Skanes", "Monastir", "Mahdia"],
+      "includes": ["guide (Polish flag icon)", "tent night", "full board", "entrance fees"],
+      "type": "group (small groups)",
+      "prices": { "sousse-region": { "adult": 110, "child": 75 }, "hammamet": { "adult": 115, "child": 80 }, "mahdia": { "adult": 115, "child": 80 } },
+      "sourcePages": ["Sousse PDF p.1 and p.4", "Hammamet PDF p.1 and p.4", "Mahdia PDF p.1 and p.3", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/safari-z-sousse/sahara-i-ksary/"]
+    },
+    {
+      "id": "tz-tunis-carthage-sbs",
+      "originalName": "Tunis - Kartagina - Sidi Bou Said + nowa medina",
+      "english": "Tunis, Carthage, Sidi Bou Said and the new medina (in Hammamet)",
+      "duration": "1 day",
+      "route": "Carthage (Byrsa hill, Antonine Baths), Sidi Bou Said (about 2 hours, Dar el Annabi museum entry paid extra), drive along Tunis main avenue, shopping at the new medina in Hammamet (not the Tunis medina)",
+      "days": "Saturday, Tuesday",
+      "departures": ["Sousse", "Kantaoui", "Skanes", "Monastir", "Hammamet", "Mahdia"],
+      "includes": ["Polish guide", "entrance fees", "lunch"],
+      "type": "group",
+      "prices": { "sousse-region": { "adult": 60, "child": 45 }, "hammamet": { "adult": 60, "child": 45 }, "mahdia": { "adult": 65, "child": 50 } },
+      "sourcePages": ["Sousse PDF p.2 and p.4", "Hammamet PDF p.2 and p.4", "Mahdia PDF p.2 and p.4", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/tunis-kartagina-klasyczny/"]
+    },
+    {
+      "id": "tz-3w1",
+      "originalName": "3 w 1 - El Djem - Monastir - Sousse",
+      "english": "3 in 1: El Jem, Monastir and Sousse",
+      "duration": "1 day (approximate times: Kantaoui 07:00-17:30, Sousse 06:30-17:15, Skanes 06:00-18:15, Monastir 05:45-18:30, Hammamet 06:30-18:30)",
+      "route": "El Jem amphitheatre, Bourguiba mausoleum in Monastir, Sousse medina, souks, Great Mosque, El Kobba museum, free time at a shopping centre",
+      "days": "Sunday, Wednesday",
+      "departures": ["Sousse", "Kantaoui", "Skanes", "Monastir", "Hammamet", "Mahdia"],
+      "includes": ["Polish guide", "entrance fees"],
+      "excludes": ["lunch (at own expense)", "souvenirs", "tips"],
+      "type": "group",
+      "prices": { "sousse-region": { "adult": 45, "child": 35 }, "hammamet": { "adult": 50, "child": 40 }, "mahdia": { "adult": 50, "child": 40 } },
+      "sourcePages": ["Sousse PDF p.2 and p.5", "Hammamet PDF p.2 and p.4", "Mahdia PDF p.2 and p.4", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/3-w-1-el-djem-monastir-sousse/"]
+    },
+    {
+      "id": "tz-3x-unesco",
+      "originalName": "3x UNESCO - El Djem - Kairouan - Sousse",
+      "english": "Three UNESCO sites: El Jem, Kairouan and Sousse",
+      "duration": "1 day",
+      "route": "Kairouan medina and Great Mosque, El Jem amphitheatre, Sousse medina",
+      "days": "Sunday, Wednesday",
+      "departures": ["Sousse", "Kantaoui", "Skanes", "Monastir", "Hammamet", "Mahdia"],
+      "includes": ["Polish guide", "entrance fees", "lunch"],
+      "type": "group",
+      "prices": { "sousse-region": { "adult": 60, "child": 45 }, "hammamet": { "adult": 65, "child": 50 }, "mahdia": { "adult": 65, "child": 50 } },
+      "sourcePages": ["Sousse PDF p.2 and p.5", "Hammamet PDF p.2 and p.5", "Mahdia PDF p.2 and p.4", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/3x-unesco-el-djem-kairuan-sousse/"]
+    },
+    {
+      "id": "tz-sbs-el-djem",
+      "originalName": "Sidi Bou Said - El Djem (INSTAGRAM)",
+      "english": "Sidi Bou Said and El Jem (photography-paced)",
+      "duration": "1 day (approximate departure Hammamet 06:30, Sousse 05:30; back at dinner time)",
+      "route": "Sidi Bou Said (about 2.5 hours), El Jem amphitheatre",
+      "days": "Wednesday, Sunday",
+      "departures": ["Hammamet", "Nabeul", "Sousse", "Kantaoui", "Skanes", "Monastir"],
+      "includes": ["Polish guide", "entrance fees", "lunch"],
+      "type": "group",
+      "isNew2026": true,
+      "prices": { "sousse-region": { "adult": 65, "child": 50 }, "hammamet": { "adult": 65, "child": 50 }, "mahdia": { "adult": 65, "child": 50 } },
+      "notes": "Listed on the Mahdia PDF, but Mahdia is not among the departure towns on the product page.",
+      "sourcePages": ["Sousse PDF p.3 and p.5", "Hammamet PDF p.2 and p.5", "Mahdia PDF p.3 and p.5", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/sidi-bou-said-el-djem-instagram/"]
+    },
+    {
+      "id": "tz-sbs-half",
+      "originalName": "Sidi Bou Said (INSTAGRAM) 1/2 dnia",
+      "english": "Sidi Bou Said half-day (photography-paced)",
+      "duration": "Half day, early departure before breakfast, back for lunch; about 2.5 hours in Sidi Bou Said, Dar el Annabi house",
+      "route": "Sidi Bou Said only",
+      "days": "Sunday, Wednesday",
+      "departures": ["Hammamet", "Nabeul"],
+      "includes": ["Polish guide"],
+      "type": "group",
+      "prices": { "hammamet": { "adult": 35, "child": 25 } },
+      "sourcePages": ["Hammamet PDF p.3 and p.5", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-hammametu/sidi-bou-said-instagram/"]
+    },
+    {
+      "id": "tz-friguia",
+      "originalName": "Friguia zoo",
+      "english": "Friguia animal park",
+      "duration": "Half day",
+      "route": "Friguia safari-style park (walkways); lemur photos and camel ride paid extra",
+      "days": "Sunday (on both the Sousse and Hammamet lists)",
+      "departures": ["Sousse", "Kantaoui", "Skanes", "Monastir", "Hammamet"],
+      "includes": ["entrance fees", "English-speaking attendant", "transfers"],
+      "type": "group",
+      "prices": { "sousse-region": { "adult": 35, "child": 25 }, "hammamet": { "adult": 30, "child": 20 } },
+      "sourcePages": ["Sousse PDF p.3", "Hammamet PDF p.3", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/wycieczki-poldniowe/friguia-zoo/"]
+    },
+    {
+      "id": "tz-catamaran",
+      "originalName": "Rejs katamaranem",
+      "english": "Catamaran cruise",
+      "duration": "Half day",
+      "route": "Not published (no product page found)",
+      "days": "Sunday",
+      "departures": ["Sousse region", "Hammamet"],
+      "includes": ["drinks and snacks", "transfers", "English-speaking service"],
+      "type": "group",
+      "prices": { "sousse-region": { "adult": 35, "child": 25 }, "hammamet": { "adult": 35, "child": 25 } },
+      "sourcePages": ["Sousse PDF p.3", "Hammamet PDF p.3"]
+    },
+    {
+      "id": "tz-kuriat",
+      "originalName": "Rejs jachtem na wyspę Kuriat",
+      "english": "Yacht cruise to the Kuriat islands",
+      "duration": "1 day, about 07:30-17:00",
+      "route": "Cruise from Monastir with a swim stop, beach time on Kuriat; a published customer comment mentions a transfer from the yacht to motorboats",
+      "days": "Tuesday",
+      "departures": ["Kantaoui", "Sousse", "Skanes", "Monastir"],
+      "includes": ["grilled lunch with seasonal fruit", "transfers", "sunbeds and umbrellas on the island", "service", "accident insurance"],
+      "excludes": ["drinks", "souvenir photos", "tips"],
+      "type": "group",
+      "prices": { "sousse-region": { "adult": 50, "child": 25 } },
+      "sourcePages": ["Sousse PDF p.4", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/rejs-na-wyspe-kuriat/"]
+    },
+    {
+      "id": "tz-jeep-3d",
+      "originalName": "Jeep safari 4x4 3 dni",
+      "english": "Three-day 4x4 jeep safari",
+      "duration": "3 days, 2 nights (one hotel night at an oasis, one Berber-tent night at Ksar Ghilane); flexible date set for the group, a few times a year",
+      "route": "Ksar Ghilane, Chenini, ksour, Matmata, three Star Wars sites (Sidi Driss, Ksar Hadada, Mos Espa), Chott el Jerid, Ong Jemel, Chebika and Tamerza, oasis carriage, El Jem, Kairouan (outside)",
+      "days": "Flexible date, agreed with the group",
+      "departures": ["Sousse region", "Hammamet", "Mahdia"],
+      "includes": ["tent night", "full board", "4x4 jeep", "entrance fees", "Polish guide"],
+      "type": "group",
+      "prices": { "sousse-region": { "adult": 250, "child": 200 }, "hammamet": { "adult": 250, "child": 200 }, "mahdia": { "adult": 250, "child": 200 } },
+      "sourcePages": ["Sousse PDF p.5", "Hammamet PDF p.5", "Mahdia PDF p.5", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-sousse-monastiru-skanes-kantaoui/safari-z-sousse/3-dniowe-jeep-safari-2/"]
+    },
+    {
+      "id": "tz-el-djem-half",
+      "originalName": "El Djem - amfiteatr 1/2 dnia",
+      "english": "El Jem amphitheatre half-day",
+      "duration": "Half day (approximate: Mahdia 07:30-11:00, Sousse 07:00-11:30, Skanes 06:45-12:00, Monastir 06:30-11:45, Kantaoui 07:15-11:45)",
+      "route": "El Jem amphitheatre",
+      "days": "Mahdia: Monday (product page) / Thursday and Tuesday (Mahdia PDF); Sousse region: Wednesday and Sunday (product page)",
+      "departures": ["Mahdia", "Sousse", "Monastir", "Skanes", "Kantaoui"],
+      "includes": ["Polish guide", "entrance fees", "transport", "hotel pickup and drop-off", "accident insurance"],
+      "type": "group",
+      "prices": { "mahdia": { "adult": 25, "child": 15 }, "sousse-region-page-only": { "adult": 25, "child": 15 } },
+      "notes": "The Mahdia PDF lists it at 25/15. The Sousse PDF does not list it; the product page shows one price (25/15) and names the Sousse-region towns as departures. Treated as lower-confidence evidence for Monastir, Sousse and Port El Kantaoui. The weekday differs between the product page and the PDF for Mahdia.",
+      "sourcePages": ["Mahdia PDF p.1 and p.3", "https://tunezja.travel.pl/wycieczki/hammamet-sousse-mahdia/wycieczki-z-mahdiji/el-djem/"]
+    }
+  ],
+  "outOfScopeProducts": {
+    "reason": "Djerba and Zarzis departures: Adaymore does not serve Djerba or Zarzis (agreed exclusion).",
+    "names": ["Djerba w pigułce", "Djerba max", "Djerba Explore Parc", "Sahara i Ksary z Djerby", "Chenini i ksary", "Wyspa flamingów", "Sahara Explorer + Oaza Ksar Ghilane", "Sahara Explorer z Djerby", "Oaza Ksar Ghilane (1 day)", "Sahara Express (1 day, from Djerba)", "Berberowie i nomadzi"]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "about": "Like-for-like mapping of Tunezja.travel.pl 2026 prices to Adaymore Standard (group) adult prices. Inputs to scripts/build-competitor-matrix.mjs. A proposal of null keeps the current price. Every proposal is PROPOSED (competitive), awaiting operator approval; none changes the live catalogue.",
+  "targets": "Equivalent Standard trips: about 3-7% below the competitor (EUR 1-3 half-day, EUR 2-5 full day, EUR 5-10 two-day); longer circuits about 3-5%. Already cheaper: keep. Materially different inclusions: explain, do not force.",
+  "comparability": {
+    "exact": "Same route core, same night type and the same main inclusions.",
+    "close": "Same main sights and inclusions; one stop differs.",
+    "partial": "Overlapping route or different inclusions; shown for context, a price change needs care.",
+    "page-evidence": "Competitor price taken from the product page because the regional PDF does not list the trip; lower confidence."
+  },
+  "products": [
+    {
+      "competitor": "tz-tunis-carthage-sbs",
+      "adaymore": "tunis-medina-carthage-sidi-bou-said",
+      "option": null,
+      "comparability": "close",
+      "differences": "Both include entrance fees and lunch. Adaymore visits the Tunis medina; the competitor visits the new medina in Hammamet instead. Adaymore also departs from Tunis (no competitor departure).",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": 58, "rationale": "Equal today (EUR 60). EUR 58 is 3.3% below. The operator wrote only the EUR 50 'from' price; town supplements were derived, so this is a proposed alternative, not an override." },
+        { "town": "sousse", "region": "sousse-region", "proposed": null, "rationale": "Already 3.3% below (EUR 58 vs 60). Keep." },
+        { "town": "port-el-kantaoui", "region": "sousse-region", "proposed": null, "rationale": "Already 3.3% below (EUR 58 vs 60). Keep." },
+        { "town": "hammamet", "region": "hammamet", "proposed": null, "rationale": "Already 8.3% below (EUR 55 vs 60). Keep." },
+        { "town": "mahdia", "region": "mahdia", "proposed": 62, "rationale": "Only 1.5% below today (EUR 64 vs 65). EUR 62 is 4.6% below. Derived town price, proposed alternative." }
+      ]
+    },
+    {
+      "competitor": "tz-sahara-i-ksary",
+      "adaymore": "two-day-ksar-ghilane-matmata",
+      "option": "camp",
+      "comparability": "exact",
+      "differences": "Same route core (Matmata, Ksar Ghilane tent night, Chenini, ksour) and both include all meals and entrance fees. The competitor says it runs only a few times a year and needs a group to form; Adaymore shows Monday, Wednesday and Friday (illustrative). Adaymore adds a 4x4 transfer to the camp.",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": 105, "rationale": "Adaymore EUR 140 is the operator's explicit two-day camp rule (approved) and is 27% above the competitor's EUR 110. EUR 105 is 4.5% below. Conflicts with the approved rule: operator decision required; costs unknown." },
+        { "town": "sousse", "region": "sousse-region", "proposed": 105, "rationale": "As Monastir." },
+        { "town": "port-el-kantaoui", "region": "sousse-region", "proposed": 105, "rationale": "As Monastir." },
+        { "town": "hammamet", "region": "hammamet", "proposed": 109, "rationale": "EUR 140 approved vs competitor EUR 115 (+22%). EUR 109 is 5.2% below. Operator decision required." },
+        { "town": "mahdia", "region": "mahdia", "proposed": 109, "rationale": "As Hammamet." }
+      ]
+    },
+    {
+      "competitor": "tz-sahara-explorer",
+      "adaymore": "two-day-sahara-express",
+      "option": "hotel",
+      "comparability": "partial",
+      "differences": "Both have a 4-star hotel night, 4x4 sections and four meals. The competitor adds El Jem, two Star Wars sets and more off-road time; Adaymore adds Chebika by 4x4 and a Kairouan break. Adaymore's title names El Jem, which its itinerary does not visit (open question 16).",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": null, "rationale": "Already 7.7% below (EUR 120 vs 130). Keep." },
+        { "town": "sousse", "region": "sousse-region", "proposed": null, "rationale": "Already 7.7% below. Keep." },
+        { "town": "port-el-kantaoui", "region": "sousse-region", "proposed": null, "rationale": "Already 7.7% below. Keep." },
+        { "town": "hammamet", "region": "hammamet", "proposed": null, "rationale": "Already 11.1% below (EUR 120 vs 135). Keep." },
+        { "town": "mahdia", "region": "mahdia", "proposed": null, "rationale": "Already 11.1% below. Keep." }
+      ]
+    },
+    {
+      "competitor": "tz-sahara-explorer",
+      "adaymore": "two-day-star-wars-desert-oases",
+      "option": "hotel",
+      "comparability": "partial",
+      "differences": "Both visit Mos Espa, Ong Jemel and Chebika with a 4-star hotel night. Adaymore includes dinner and breakfast only (lunches extra) and adds Tamerza; the competitor includes full board and adds Matmata, Chott el Jerid and El Jem.",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": null, "rationale": "Already 7.7% below (EUR 120 vs 130), though with fewer meals. Keep." },
+        { "town": "sousse", "region": "sousse-region", "proposed": null, "rationale": "As Monastir." },
+        { "town": "hammamet", "region": "hammamet", "proposed": null, "rationale": "Already 11.1% below (EUR 120 vs 135). Keep." }
+      ]
+    },
+    {
+      "competitor": "tz-3w1",
+      "adaymore": "el-jem-monastir-day",
+      "option": null,
+      "comparability": "partial",
+      "differences": "Both visit El Jem and Monastir; the competitor adds the Sousse medina and El Kobba museum. The competitor includes entrance fees; Adaymore's listing excludes entry tickets unless the operator confirms them (new question). Lunch is extra on both.",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": null, "rationale": "Already 11.1% below (EUR 40 vs 45), but entry fees differ. Keep." },
+        { "town": "sousse", "region": "sousse-region", "proposed": null, "rationale": "Already 6.7% below (EUR 42 vs 45). Keep." },
+        { "town": "port-el-kantaoui", "region": "sousse-region", "proposed": null, "rationale": "Already 4.4% below (EUR 43 vs 45). Keep." },
+        { "town": "hammamet", "region": "hammamet", "proposed": 48, "rationale": "Equal today (EUR 50) while Adaymore may exclude entry fees. EUR 48 is 4% below, and only meaningful once entry inclusion is confirmed." },
+        { "town": "mahdia", "region": "mahdia", "proposed": null, "rationale": "Already 20% below (EUR 40 vs 50). Keep." }
+      ]
+    },
+    {
+      "competitor": "tz-3x-unesco",
+      "adaymore": "el-jem-kairouan-monastir-heritage",
+      "option": null,
+      "comparability": "close",
+      "differences": "Three UNESCO-calibre sites with entrance fees and lunch on both. Adaymore's third stop is Monastir; the competitor's is the Sousse medina.",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": null, "rationale": "Already 18.3% below (EUR 49 vs 60). Keep." },
+        { "town": "sousse", "region": "sousse-region", "proposed": null, "rationale": "Already 18.3% below. Keep." },
+        { "town": "port-el-kantaoui", "region": "sousse-region", "proposed": null, "rationale": "Already 8.3% below (EUR 55 vs 60). Keep." },
+        { "town": "hammamet", "region": "hammamet", "proposed": null, "rationale": "Already 15.4% below (EUR 55 vs 65). Keep." },
+        { "town": "mahdia", "region": "mahdia", "proposed": null, "rationale": "Already 15.4% below. Keep." }
+      ]
+    },
+    {
+      "competitor": "tz-friguia",
+      "adaymore": "friguia-animal-park-family-safari",
+      "option": null,
+      "comparability": "exact",
+      "differences": "Same park, entrance fees and transfers on both. Adaymore adds the marine and birds-of-prey presentations and bottled water. Competitor has no Mahdia departure.",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": 33, "rationale": "Adaymore EUR 40 vs EUR 35 (+14%). EUR 33 is 5.7% below. The operator wrote EUR 35 for Friguia (applied as the Hammamet 'from' price): proposed alternative only." },
+        { "town": "sousse", "region": "sousse-region", "proposed": 33, "rationale": "EUR 38 vs 35 (+8.6%). EUR 33 is 5.7% below. Proposed alternative only." },
+        { "town": "port-el-kantaoui", "region": "sousse-region", "proposed": 33, "rationale": "As Sousse." },
+        { "town": "hammamet", "region": "hammamet", "proposed": 29, "rationale": "EUR 35 (operator-written) vs EUR 30 (+16.7%). EUR 29 is 3.3% below. Conflicts with the operator's EUR 35: decision required." }
+      ]
+    },
+    {
+      "competitor": "tz-kuriat",
+      "adaymore": "kuriat-islands-sea-escape",
+      "option": null,
+      "comparability": "exact",
+      "differences": "Full-day boat trip from Monastir to Kuriat with a grilled lunch on both. Adaymore includes water and soft drinks and a 25 m yacht; the competitor includes sunbeds and runs on Tuesdays only.",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": 47, "rationale": "Already 2% below (EUR 49 vs 50). EUR 47 only so that the departure town stays the cheapest when Sousse and Port El Kantaoui move to EUR 48 (documented exception to 'already cheaper: keep')." },
+        { "town": "sousse", "region": "sousse-region", "proposed": 48, "rationale": "EUR 55 vs 50 (+10%). EUR 48 is 4% below." },
+        { "town": "port-el-kantaoui", "region": "sousse-region", "proposed": 48, "rationale": "As Sousse." }
+      ]
+    },
+    {
+      "competitor": "tz-el-djem-half",
+      "adaymore": "el-jem-roman-amphitheatre-half-day",
+      "option": null,
+      "comparability": "exact",
+      "differences": "El Jem amphitheatre with entrance fees and hotel transfers on both; Adaymore names the archaeological museum too (the El Jem ticket covers both). The competitor has a Polish guide; Adaymore a driver-guide or monument escort.",
+      "rows": [
+        { "town": "mahdia", "region": "mahdia", "proposed": 24, "rationale": "Equal today (EUR 25, Mahdia PDF). EUR 24 is 4% below." },
+        { "town": "monastir", "region": "sousse-region-page-only", "comparability": "page-evidence", "proposed": 24, "rationale": "EUR 29 vs EUR 25 on the product page (not on the Sousse PDF). EUR 24 is 4% below if the EUR 25 applies to this region (to confirm)." },
+        { "town": "sousse", "region": "sousse-region-page-only", "comparability": "page-evidence", "proposed": 24, "rationale": "As Monastir." },
+        { "town": "port-el-kantaoui", "region": "sousse-region-page-only", "comparability": "page-evidence", "proposed": 24, "rationale": "EUR 35 vs EUR 25 (page). A drop to EUR 24 is 31%: costs unknown, operator decision required." }
+      ]
+    },
+    {
+      "competitor": "tz-sbs-half",
+      "adaymore": "carthage-sidi-bou-said-half-day",
+      "option": "without-meal",
+      "comparability": "partial",
+      "differences": "Adaymore adds Carthage (Punic Ports, Antonine Baths; entry ticket extra). The competitor spends about 2.5 hours in Sidi Bou Said only. The extra content explains the EUR 2.",
+      "rows": [
+        { "town": "hammamet", "region": "hammamet", "proposed": null, "rationale": "EUR 37 vs EUR 35 (+5.7%), with Carthage added. Explain the difference; no change proposed." }
+      ]
+    },
+    {
+      "competitor": "tz-jeep-3d",
+      "adaymore": "three-day-grand-sahara-tozeur-oases-circuit",
+      "option": null,
+      "comparability": "partial",
+      "differences": "Both are three-day southern circuits with a camp and a hotel night and 4x4 sections. The competitor includes full board and Ksar Ghilane, Chenini and the ksour; Adaymore includes breakfasts and dinners (lunches extra) and visits Douz, Tozeur, Tamerza and Mides.",
+      "rows": [
+        { "town": "monastir", "region": "sousse-region", "proposed": null, "rationale": "Already 8.4% below (EUR 229 vs 250), with fewer meals. Keep." },
+        { "town": "sousse", "region": "sousse-region", "proposed": null, "rationale": "As Monastir." },
+        { "town": "port-el-kantaoui", "region": "sousse-region", "proposed": null, "rationale": "As Monastir." },
+        { "town": "hammamet", "region": "hammamet", "proposed": null, "rationale": "Already 2% below (EUR 245 vs 250), with fewer meals and a different route. Not forced." },
+        { "town": "mahdia", "region": "mahdia", "proposed": null, "rationale": "Already 8.4% below. Keep." }
+      ]
+    }
+  ],
+  "unmatched": [
+    { "competitor": "tz-safari-express", "status": "gap", "note": "No one-day Sahara at Adaymore. About 20 hours and roughly 900 km in a day; candidate only (see the proposal document), not added." },
+    { "competitor": "tz-sbs-el-djem", "status": "gap", "note": "No Sidi Bou Said + El Jem day at Adaymore. Candidate only, not added." },
+    { "competitor": "tz-catamaran", "status": "unsuitable", "note": "The operator removed the Port El Kantaoui catamaran (PDF p.1). Not restored." }
+  ]
+}
