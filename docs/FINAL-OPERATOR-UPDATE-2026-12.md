@@ -87,7 +87,12 @@ against the photos. Raw spellings are kept as `sourceLabel`; display names are n
 | `npm audit` | 0 vulnerabilities |
 | Hydration specs, Chromium + WebKit, local build | 16/16 |
 | Focused e2e (packages, Djerba, pickup, journeys, prices, season, calendar) | pass |
-| Full Playwright regression (Chromium, WebKit, iPhone) | see the release note in the pull request |
+| Full Playwright regression (Chromium, WebKit, iPhone), local build | 497 passed, 1 skipped (clipboard test, not possible in WebKit) |
+| Viewports 320, 360, 390, 768, 1024, 1440 px | No horizontal overflow (overflow sweeps in `mobile.spec.ts`, `platform.spec.ts`, `i18n-vip.spec.ts`) |
+
+The first full run found 31 failures, all fixed before the run above:
+- **Phone overflow (fixed):** the new package cards' hidden labels widened the homepage to 540–660 px on phones.
+- **Hotel field (intended change):** towns with an operator pickup sheet now ask for the hotel in the hotel picker, so the specs were updated. The checkout's demo autofill now fills the picker as well.
 
 ## Questions for the operator
 
