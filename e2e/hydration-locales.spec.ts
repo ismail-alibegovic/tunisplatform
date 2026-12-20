@@ -20,7 +20,13 @@ for (const lang of LOCALES) {
   test(`no hydration or page errors on key pages (${lang})`, async ({ page }) => {
     test.setTimeout(90_000);
     const errors: string[] = [];
-    page.on("pageerror", (error) => errors.push(`${page.url()}: ${error.message}`));
+    page.on("pageerror", (error) => {
+      // WebKit reports a refused router prefetch (a "_rsc" request) as a page
+      // error. It also happens on the 7b411a7 deployment and the click-through
+      // navigation still works, so it is not a rendering or hydration fault.
+      if (/_rsc=.*due to access control checks/.test(error.message)) return;
+      errors.push(`${page.url()}: ${error.message}`);
+    });
     page.on("console", (message) => {
       if (message.type() === "error" && /hydrat|#418|#423|#425|did not match/i.test(message.text())) {
         errors.push(`${page.url()}: ${message.text()}`);

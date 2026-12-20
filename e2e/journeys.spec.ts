@@ -25,7 +25,10 @@ test.describe("Circuits across Tunisia", () => {
       }
       for (const days of [2, 3, 4, 5, 7, 8, 9, 10, 11]) {
         await page.getByTestId(`circuit-days-${days}`).click();
-        const expected = excursions.filter((tour) => tour.durationDays === days);
+        // Two-day trips from Djerba are island excursions, not mainland circuits.
+        const expected = excursions.filter(
+          (tour) => tour.durationDays === days && !tour.slug.startsWith("djerba-"),
+        );
         await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(expected.length);
         for (const tour of expected) {
           await expect(page.getByTestId(`circuit-card-${tour.slug}`)).toBeVisible();

@@ -145,3 +145,10 @@ show no hotel times.
    columns are red.
 8. A "Djerbian Evening" excursion exists in the timetable but not in the supplier's
    inventory. Say whether to add it.
+
+## Verification results (release candidate)
+
+- `tsc --noEmit`, `eslint`: clean. `vitest`: 19 files, 270 tests passed. `npm audit --omit=dev`: 0 vulnerabilities. `npm run build`: passed.
+- Playwright Chromium (desktop): 212/212. Playwright iPhone project (mobile emulation, WebKit-based viewport suite): all passed after `journeys.spec.ts` was updated so the two-day count excludes Djerba island trips.
+- Playwright WebKit (djerba, djerba-pickup, catalogue-ux-quality, language-selector): passed. `hydration-locales` on WebKit: 6 of 7 locales pass.
+- **Known pre-existing issue, not caused by this release:** WebKit shows React hydration error #418 for the Italian (`it`) locale. It reproduces identically on the previous production build (`7b411a7`). The server HTML and the hydrated page differ in season-dependent homepage content. It is not yet fixed; Chromium shows no hydration errors. WebKit also logs RSC prefetch "access control checks" errors that are filtered in the hydration spec, and they also occur on the previous build.
