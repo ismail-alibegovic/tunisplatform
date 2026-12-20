@@ -91,7 +91,7 @@
       },
       {
         "question": "Do Kuriat Islands boats depart directly from Monastir Marina?",
-        "answer": "Yes. Both shared 25m yachts and private VIP vessels embark directly from Monastir Cap Marina, with complimentary road transfers included from Skanes, Sousse, Mahdia, and Hammamet."
+        "answer": "Yes. The Kuriat Islands boat day embarks directly from Monastir Cap Marina, with road transfers included from Skanes, Sousse, Mahdia and Hammamet."
       },
       {
         "question": "Are hotel pickups included in Skanes and near Monastir Airport?",
@@ -338,7 +338,7 @@
       },
       {
         "question": "Do Kuriat Islands and Sahara tours also pick up in Mahdia?",
-        "answer": "Yes. Scheduled shuttles collect guests in Mahdia Zone Touristique for Monastir Marina Kuriat yacht sailings as well as 2-day Sahara departures."
+        "answer": "Yes. Scheduled shuttles collect guests in Mahdia Zone Touristique for the Kuriat Islands boat day from Monastir Marina as well as 2-day Sahara departures."
       }
     ]
   },
@@ -404,7 +404,7 @@
       {
         "name": "Port El Kantaoui Harbour",
         "distanceLabel": "10 km north (~15 min)",
-        "summary": "Andalusian-inspired marina hosting sailing catamarans, fishing trips, and waterfront dining."
+        "summary": "Andalusian-inspired marina hosting pleasure boats, fishing trips, and waterfront dining."
       }
     ],
     "faqs": [
@@ -428,11 +428,11 @@
       35.8931,
       10.5942
     ],
-    "description": "Tunisia's purpose-built Andalusian yacht harbour specializing in catamaran sails, open-sea fishing, private charters, Chott Mariem quad trails, and seamless Sahel excursions.",
+    "description": "Tunisia's purpose-built Andalusian marina, base for pirate-boat cruises, open-sea fishing, parasailing, Chott Mariem quad trails and easy Sahel excursions.",
     "heroImageId": "port-el-kantaoui-marina",
     "heroImagePath": "/images/destinations/port-el-kantaoui-marina.webp",
     "pickupNotes": "Pickups cover all Port El Kantaoui marina hotels, Tantana / Chott Mariem beachfront resorts, and the main Marina Captaincy quay.",
-    "editorialIntro": "Designed in classic whitewashed Andalusian style around a 340-berth yacht harbour just north of Sousse, Port El Kantaoui is the Sahel's dedicated marina base for maritime recreation and countryside adventure. Sailing catamarans, wooden pirate galleons, and traditional line-fishing boats cast off directly from the central basin, while five minutes inland lie the ancient olive groves of Chott Mariem and the cliffside fishing village of Hergla — ideal terrain for quad bikes, horseback rides, and coastal combos.",
+    "editorialIntro": "Designed in classic whitewashed Andalusian style around a 340-berth yacht harbour just north of Sousse, Port El Kantaoui is the Sahel's dedicated marina base for maritime recreation and countryside adventure. Wooden pirate galleons and traditional line-fishing boats cast off directly from the central basin, while five minutes inland lie the ancient olive groves of Chott Mariem and the cliffside fishing village of Hergla — ideal terrain for quad bikes, horseback rides, and coastal combos.",
     "galleryImageIds": [
       "port-el-kantaoui-marina",
       "port-el-kantaoui-harbour",
@@ -470,7 +470,7 @@
       {
         "name": "Port El Kantaoui Yacht Harbour",
         "distanceLabel": "Marina centre",
-        "summary": "Arched whitewashed quayside hosting sailing catamarans, pirate ships, and fresh-catch harbour restaurants."
+        "summary": "Arched whitewashed quayside hosting pleasure boats, pirate ships, and fresh-catch harbour restaurants."
       },
       {
         "name": "Chott Mariem Olive Trails",
@@ -486,7 +486,7 @@
     "faqs": [
       {
         "question": "Which maritime excursions depart directly from Port El Kantaoui harbour?",
-        "answer": "Our 2-hour Mediterranean catamaran sail, traditional open-sea fishing trip, and coastal pirate boat all board directly at Port El Kantaoui Marina, while Kuriat Islands boats include a shuttle to Monastir Marina."
+        "answer": "Our parasailing and jet ski session, traditional open-sea fishing trip and coastal pirate boat all board directly at Port El Kantaoui Marina, while Kuriat Islands boats include a shuttle to Monastir Marina."
       },
       {
         "question": "Are Chott Mariem quad tours close to Port El Kantaoui hotels?",

@@ -86,7 +86,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
       {
         question: "Are Kuriat Islands and sea trips available year-round?",
         answer:
-          "Most coastal swimming and boat excursions — including Kuriat Islands yachts, catamarans, and shallow-water family boats — are modelled for the warm sailing season (generally April/May through October) and do not operate in winter. Seasonal calendars shown here are illustrative and subject to operator confirmation.",
+          "Most coastal swimming and boat excursions — including the Kuriat Islands boat day, pirate-boat cruises and shallow-water family boats — are modelled for the warm sailing season (generally April/May through October) and do not operate in winter. Seasonal calendars shown here are illustrative and subject to operator confirmation.",
       },
     ],
   },
@@ -160,7 +160,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
     id: "boat-weather",
     title: "Boat & Weather",
     description:
-      "Kuriat Islands sailings, Port El Kantaoui catamarans, and sea conditions.",
+      "Kuriat Islands boat days, pirate-boat cruises and sea conditions.",
     items: [
       {
         question: "What happens if coastal wind or swell affects a boat trip?",

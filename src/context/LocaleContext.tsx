@@ -130,9 +130,10 @@ export function LocaleProvider({
       persistLocalePreference(nextLocale);
 
       const nextPath = swapPathnameLocale(pathname, nextLocale);
-      const search =
-        typeof window !== "undefined" ? window.location.search : "";
-      const targetUrl = search ? `${nextPath}${search}` : nextPath;
+      // Keep the page state: query (town, dates, tier, filters) and anchor.
+      const search = typeof window !== "undefined" ? window.location.search : "";
+      const hash = typeof window !== "undefined" ? window.location.hash : "";
+      const targetUrl = `${nextPath}${search}${hash}`;
 
       router.push(targetUrl);
     },

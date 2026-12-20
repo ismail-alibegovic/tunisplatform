@@ -79,7 +79,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
     regionLabel: "Sousse Marina Resort",
     isPrimary: false,
     shortDescription:
-      "Andalusian-style yacht harbour specializing in catamaran sails, VIP boat charters, quad trails, and cultural tours.",
+      "Andalusian-style marina with pirate-boat cruises, parasailing, quad trails and cultural tours close by.",
     coordinates: [35.8931, 10.5942],
   },
 ];
@@ -104,7 +104,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategoryMeta[] = [
     name: "Mediterranean & Coastal",
     shortName: "Coastal",
     description:
-      "Kuriat Islands sailings, wooden boat cruises, VIP yacht charters, and turquoise lagoon escapes.",
+      "Kuriat Islands boat days, wooden boat cruises, sea fishing and turquoise lagoon swims.",
   },
   {
     slug: "adventure-outdoor",
@@ -201,7 +201,7 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       name: "Port El Kantaoui",
       regionLabel: "Sousse Marina Resort",
       shortDescription:
-        "Andalusian-style yacht harbour specializing in catamaran sails, VIP boat charters, quad trails, and cultural tours.",
+        "Andalusian-style marina with pirate-boat cruises, parasailing, quad trails and cultural tours close by.",
     },
   },
   pl: {
@@ -239,7 +239,7 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       name: "Port El Kantaoui",
       regionLabel: "Kurort i marina w okolicach Sousse",
       shortDescription:
-        "Andaluzyjski port jachtowy słynący z rejsów katamaranem, czarterów VIP, tras quadowych i wycieczek kulturowych.",
+        "Andaluzyjska marina z rejsami statkiem pirackim, parasailingiem, trasami quadowymi i wycieczkami kulturowymi w pobliżu.",
     },
   },
 };
@@ -268,7 +268,7 @@ export const EXPERIENCE_CATEGORIES_BY_LOCALE: Record<
       name: "Mediterranean & Coastal",
       shortName: "Coastal",
       description:
-        "Kuriat Islands sailings, wooden boat cruises, VIP yacht charters, and turquoise lagoon escapes.",
+        "Kuriat Islands boat days, wooden boat cruises, sea fishing and turquoise lagoon swims.",
     },
     "adventure-outdoor": {
       name: "Adventure & Outdoor",
@@ -300,7 +300,7 @@ export const EXPERIENCE_CATEGORIES_BY_LOCALE: Record<
       name: "Morze i wybrzeże",
       shortName: "Wybrzeże",
       description:
-        "Rejsy na Wyspy Kuriat, drewniane łodzie wycieczkowe, czartery VIP jachtem i kąpiele w turkusowych lagunach.",
+        "Rejsy na Wyspy Kuriat, drewniane łodzie wycieczkowe, połowy na morzu i kąpiele w turkusowych lagunach.",
     },
     "adventure-outdoor": {
       name: "Przygoda i plener",

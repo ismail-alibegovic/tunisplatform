@@ -35,6 +35,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLocale } from "@/context/LocaleContext";
+import { tx } from "@/lib/i18n/catalog";
 import { getCircuitCover, isProposedJourney } from "@/lib/circuitView";
 import type { FaqItem } from "@/lib/data";
 import {
@@ -135,7 +136,7 @@ export function CircuitDetail({
     ],
     [
       planCopy.facts.languages,
-      plan.guideLanguages.map((code) => planCopy.languages[code]).join(", "),
+      `${plan.guideLanguages.map((code) => planCopy.languages[code]).join(", ")} (${tx(locale, "to be confirmed with the booking", "do potwierdzenia przy rezerwacji")})`,
     ],
     [planCopy.facts.family, planCopy.familyLevel[plan.family.level]],
   ];

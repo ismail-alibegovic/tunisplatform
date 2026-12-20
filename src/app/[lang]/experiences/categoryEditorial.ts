@@ -60,9 +60,9 @@ export const CATEGORY_EDITORIAL_MAP: Record<
       "Clear turquoise shallows and sandy shoreline on the protected Kuriat Islands off Monastir",
     eyebrow: "Sahel Waters & Island Escapes",
     editorialLead:
-      "Set sail from Monastir Cap Marina, Port El Kantaoui, and Mahdia harbour aboard yachts, catamarans, and wooden boats.",
+      "Set out from Monastir Cap Marina, Port El Kantaoui and Mahdia harbour on wooden boats, island boat days and fishing trips.",
     pacingNote: "Short (2.5h) sails to Full-day (6.5h) island escapes",
-    idealFor: "Swimmers, snorkelers, couples & small VIP charter groups",
+    idealFor: "Swimmers, snorkelers, couples & families",
     seasonalHighlight:
       "Peak season runs from late spring through summer and early autumn; sea excursions depend on calm marine conditions.",
     recommendedSeasons: ["summer", "spring", "autumn"],

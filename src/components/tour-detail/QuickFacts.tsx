@@ -120,7 +120,11 @@ export function QuickFacts({
     ],
     [td.groupType, inferTourTypeLabel(tour, locale)],
     [tx(locale, "Transport", "Transport"), activeVariant.vehicleLabel],
-    [td.languages, languagesList],
+    [
+      td.languages,
+      languagesList &&
+        `${languagesList} (${tx(locale, "to be confirmed with the booking", "do potwierdzenia przy rezerwacji")})`,
+    ],
     [tx(locale, "Meals", "Wyżywienie"), inferMealsLabel(tour, locale)],
     [td.difficulty, td.difficultyLevels[tour.difficulty]],
     [

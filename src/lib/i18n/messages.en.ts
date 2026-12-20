@@ -1025,14 +1025,14 @@ export const enMessages: Messages = {
       eyebrow: "Short & Half-Day Escapes",
       title: "A little adventure. Plenty of time to relax.",
       subtitle:
-        "You don't need to give up a whole resort day to experience Tunisia. Choose 2.5 to 5-hour outings — from Monastir's Ribat and Sahel olive-grove quads to afternoon catamaran sails — and be back in time for dinner.",
+        "You don't need to give up a whole resort day to experience Tunisia. Choose 2.5 to 5-hour outings — from Monastir's Ribat and Sahel olive-grove quads to an afternoon pirate-boat cruise — and be back in time for dinner.",
       cta: "Browse Half-Day Outings",
       viewCollectionCta: "Perfect for Your Hotel Holiday",
     },
     manifesto: {
       eyebrow: "The Hotel Holiday Manifesto",
       title: "Unhurried days between coastline and heritage.",
-      body: "A great holiday leaves space to breathe. Every adaymore itinerary is timed around real hotel breakfasts, coastal distances, and golden-hour returns — whether you choose a 2.5-hour catamaran sail, a half-day Roman arena walk, or a 2-day Sahara crossing.",
+      body: "A great holiday leaves space to breathe. Every adaymore itinerary is timed around real hotel breakfasts, coastal distances, and golden-hour returns — whether you choose a morning boat cruise, a half-day Roman arena walk, or a 2-day Sahara crossing.",
       highlight: "Pickup from your resort lobby · Back in time to unwind",
     },
     featured: {
@@ -1070,7 +1070,7 @@ export const enMessages: Messages = {
         "See what shines in high summer and why autumn, winter, and spring unlock Tunisia's heritage and Sahara landscapes.",
       summerTitle: "Summer Experiences",
       summerSubtitle:
-        "Kuriat Islands sailings, catamaran breezes, and shallow-water family swims during the warm Mediterranean months (Jun–Aug).",
+        "Kuriat Islands boat days, pirate-boat cruises and shallow-water family swims during the warm Mediterranean months (Jun–Aug).",
       offSeasonTitle: "Autumn, Winter & Spring Experiences",
       offSeasonSubtitle:
         "Mild temperatures for El Jem, Kairouan, Carthage, Dougga, Zaghouan ridges, and 2-day Sahara crossings (Sep–May).",
@@ -1710,7 +1710,7 @@ export const enMessages: Messages = {
     comparisonRows: [
       {
         feature: "Vehicle / Vessel",
-        standard: "Shared air-conditioned coach, minibus, or passenger yacht",
+        standard: "Shared air-conditioned coach, minibus, or excursion boat",
         vip: "Arrangements tailored to your party and confirmed by the operator",
       },
       {
@@ -1734,7 +1734,7 @@ export const enMessages: Messages = {
       "Honest about what is confirmed: the operator agrees the details of your VIP day with you.",
     fleetPoints: [
       {
-        title: "Dedicated Vehicles & Boat Charters",
+        title: "A Day Arranged Around You",
         body: "Tell us who is travelling and what matters to you. The operator confirms how your day can be arranged.",
       },
       {

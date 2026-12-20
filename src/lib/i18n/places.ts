@@ -99,7 +99,7 @@ const en = {
       },
       "mediterranean-coastal": {
         title: ["The sea,", "from the other side."],
-        body: "Island beaches, catamarans, wooden boats and harbour towns. Sea days depend on wind and waves.",
+        body: "Island beaches, wooden boats, sea fishing and harbour towns. Sea days depend on wind and waves.",
         photo: "activity-pirate-ship",
         places: ["kuriat-islands", "port-el-kantaoui-marina", "mahdia-cape-africa", "hergla"],
       },
@@ -329,7 +329,7 @@ const pl: Copy<typeof en> = {
       },
       "mediterranean-coastal": {
         title: ["Morze", "z drugiej strony."],
-        body: "Wyspy z plażami, katamarany, drewniane łodzie i portowe miasteczka. Rejsy zależą od wiatru i fal.",
+        body: "Wyspy z plażami, drewniane łodzie, połowy na morzu i portowe miasteczka. Rejsy zależą od wiatru i fal.",
         photo: "activity-pirate-ship",
         places: ["kuriat-islands", "port-el-kantaoui-marina", "mahdia-cape-africa", "hergla"],
       },

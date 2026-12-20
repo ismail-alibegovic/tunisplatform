@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { PACKAGES, quotePackage, unitPrice, variantChoices } from "@/lib/packages";
@@ -176,6 +176,36 @@ describe("operator PDF: removed products stay removed", () => {
       for (const file of files) expect(readFileSync(path.join(root, file), "utf8"), file).not.toContain(slug);
     });
   }
+});
+
+describe("operator PDF: removed boat products are not advertised (PDF-02, PDF-05)", () => {
+  // Catamaran sailing and the private yacht charter were removed. Copy may still
+  // describe boats moored in a marina, but must not offer those products.
+  const OFFERS = /catamaran|katamaran|catamarano|katamaran|yacht charter|boat charter|czarter|charter de yacht|yachtcharter|noleggio (?:di )?yacht|čarter/i;
+  const walk = (dir: string, out: string[] = []): string[] => {
+    for (const name of readdirSync(path.join(root, dir))) {
+      const rel = path.join(dir, name);
+      if (name === "__tests__" || name === "node_modules") continue;
+      if (statSync(path.join(root, rel)).isDirectory()) walk(rel, out);
+      else if (/\.(tsx?|json)$/.test(name)) out.push(rel);
+    }
+    return out;
+  };
+  const files = [
+    ...walk("src"),
+    "data/destinations.json",
+    "data/collections.json",
+    "data/attractions.json",
+    ...walk("data/i18n").filter((f) => !/media\.|text\./.test(f) || /text\./.test(f)),
+  ].filter((f) => !/media/.test(f));
+
+  it("no customer copy offers catamarans or yacht charters", () => {
+    for (const file of files) {
+      const text = readFileSync(path.join(root, file), "utf8").replace(/activity-catamaran-sailing|activity-private-yacht/g, "");
+      const match = OFFERS.exec(text);
+      expect(match ? `${file}: …${text.slice(Math.max(0, match.index - 60), match.index + 60)}…` : null).toBeNull();
+    }
+  });
 });
 
 describe("operator PDF: packages (PDF-01, PDF-33)", () => {

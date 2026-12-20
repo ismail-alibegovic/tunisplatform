@@ -72,7 +72,7 @@
       },
       {
         "question": "Czy statki na Wyspy Kuriat wypływają bezpośrednio z mariny w Monastyrze?",
-        "answer": "Tak. Zarówno 25-metrowe jachty w rejsach grupowych, jak i jednostki czarterowane w ramach opcji VIP wypływają bezpośrednio z portu Monastyr Cap Marina, z zapewnionym transportem powrotnym ze Skanes, Susy, Mahdii i Hammametu."
+        "answer": "Tak. Całodniowy rejs na Wyspy Kuriat wypływa bezpośrednio z portu Monastyr Cap Marina, z zapewnionym transportem ze Skanes, Susy, Mahdii i Hammametu."
       },
       {
         "question": "Czy odbiór z hoteli w Skanes i w pobliżu lotniska w Monastyrze jest wliczony w cenę?",
@@ -322,8 +322,8 @@
       {
         "name": "Port El Kantaoui",
         "distanceLabel": "10 km na północ (~15 min)",
-        "summary": "Marina w stylu andaluzyjskim będąca bazą dla katamaranów żaglowych, rejsów wędkarskich i nadmorskich restauracji.",
-        "description": "Marina w stylu andaluzyjskim będąca bazą dla katamaranów żaglowych, rejsów wędkarskich i nadmorskich restauracji."
+        "summary": "Marina w stylu andaluzyjskim z łodziami rekreacyjnymi, rejsami wędkarskimi i nadmorskimi restauracjami.",
+        "description": "Marina w stylu andaluzyjskim z łodziami rekreacyjnymi, rejsami wędkarskimi i nadmorskimi restauracjami."
       }
     ],
     "faqs": [
@@ -341,10 +341,10 @@
     "name": "Port El Kantaoui",
     "region": "Kurort portowy przy Susie",
     "regionLabel": "Kurort portowy przy Susie",
-    "tagline": "Andaluzyjski port jachtowy stworzony dla rejsów katamaranem, połowów morskich i tras po gajach oliwnych",
-    "description": "Zbudowany w andaluzyjskim stylu port jachtowy w Tunezji specjalizujący się w rejsach katamaranem, połowach na otwartym morzu, czarterach jachtów VIP, trasach quadami w Chott Mariem i wygodnych wyjazdach po Sahelu.",
-    "shortIntro": "Zbudowany w andaluzyjskim stylu port jachtowy w Tunezji specjalizujący się w rejsach katamaranem, połowach na otwartym morzu, czarterach jachtów VIP, trasach quadami w Chott Mariem i wygodnych wyjazdach po Sahelu.",
-    "editorialIntro": "Zaprojektowany w klasycznej bieli stylu andaluzyjskiego wokół przystani na 340 miejsc tuż na północ od Susy, Port El Kantaoui jest wyspecjalizowaną nadmorską bazą Sahelu dla rekreacji morskiej i aktywnego wypoczynku w okolicy. Katamarany żaglowe, drewniane galeony i tradycyjne łodzie wędkarskie odbijają wprost z głównego basenu portowego, a zaledwie pięć minut w głąb lądu rozciągają się stare gaje oliwne Chott Mariem oraz klifowa wioska rybacka Hergla — idealny teren na quady, jazdę konną i wyprawy łączone.",
+    "tagline": "Andaluzyjska marina: rejsy statkiem pirackim, połowy morskie i trasy po gajach oliwnych",
+    "description": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim, połowów na otwartym morzu, parasailingu, tras quadami w Chott Mariem i wygodnych wyjazdów po Sahelu.",
+    "shortIntro": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim, połowów na otwartym morzu, parasailingu, tras quadami w Chott Mariem i wygodnych wyjazdów po Sahelu.",
+    "editorialIntro": "Zaprojektowany w klasycznej bieli stylu andaluzyjskiego wokół przystani na 340 miejsc tuż na północ od Susy, Port El Kantaoui jest wyspecjalizowaną nadmorską bazą Sahelu dla rekreacji morskiej i aktywnego wypoczynku w okolicy. Drewniane galeony i tradycyjne łodzie wędkarskie odbijają wprost z głównego basenu portowego, a zaledwie pięć minut w głąb lądu rozciągają się stare gaje oliwne Chott Mariem oraz klifowa wioska rybacka Hergla — idealny teren na quady, jazdę konną i wyprawy łączone.",
     "pickupNotes": "Odbiory obejmują wszystkie hotele przy marinie Port El Kantaoui, nadmorskie kurorty w Tantanie i Chott Mariem oraz główne nabrzeże kapitanatu portu.",
     "pickupOverview": "Odbiory obejmują wszystkie hotele przy marinie Port El Kantaoui, nadmorskie kurorty w Tantanie i Chott Mariem oraz główne nabrzeże kapitanatu portu.",
     "airportTransferNote": "Lotnisko w Monastyrze (MIR) oddalone jest o około 30–35 minut, a lotnisko Enfidha-Hammamet (NBE) o około 30–35 minut drogi na północ. Transfer VIP wyceniany jest indywidualnie na zapytanie.",
@@ -372,8 +372,8 @@
       {
         "name": "Port jachtowy Port El Kantaoui",
         "distanceLabel": "Centrum mariny",
-        "summary": "Arkadowe bielone nabrzeże goszczące katamarany żaglowe, stylizowane statki wycieczkowe i restauracje serwujące świeże ryby.",
-        "description": "Arkadowe bielone nabrzeże goszczące katamarany żaglowe, stylizowane statki wycieczkowe i restauracje serwujące świeże ryby."
+        "summary": "Arkadowe bielone nabrzeże z łodziami rekreacyjnymi, stylizowanymi statkami wycieczkowymi i restauracjami serwującymi świeże ryby.",
+        "description": "Arkadowe bielone nabrzeże z łodziami rekreacyjnymi, stylizowanymi statkami wycieczkowymi i restauracjami serwującymi świeże ryby."
       },
       {
         "name": "Oliwne szlaki w Chott Mariem",
@@ -391,7 +391,7 @@
     "faqs": [
       {
         "question": "Które wycieczki morskie wypływają bezpośrednio z portu Port El Kantaoui?",
-        "answer": "Dwugodzinny rejs katamaranem po Morzu Śródziemnym, tradycyjny połów ryb na pełnym morzu oraz przybrzeżny rejs stylizowanym statkiem wypływają wprost z mariny Port El Kantaoui, natomiast rejsy na Wyspy Kuriat obejmują transfer do mariny w Monastyrze."
+        "answer": "Parasailing i skutery wodne, tradycyjny połów ryb na pełnym morzu oraz przybrzeżny rejs stylizowanym statkiem wypływają wprost z mariny Port El Kantaoui, natomiast rejsy na Wyspy Kuriat obejmują transfer do mariny w Monastyrze."
       },
       {
         "question": "Czy trasy quadami w Chott Mariem znajdują się blisko hoteli w Port El Kantaoui?",

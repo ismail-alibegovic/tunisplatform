@@ -146,14 +146,14 @@ export const plMessages: Messages = {
       eyebrow: "Krótkie wypady na pół dnia",
       title: "Odrobina przygody. Mnóstwo czasu na relaks.",
       subtitle:
-        "Nie musisz rezygnować z całego dnia na plaży czy przy basenie, aby poznać Tunezję. Wybierz 2,5–5-godzinne wypady — od Ribatu w Monastyrze i quadów wśród gajów oliwnych po popołudniowy rejs katamaranem — i wróć przed kolacją.",
+        "Nie musisz rezygnować z całego dnia na plaży czy przy basenie, aby poznać Tunezję. Wybierz 2,5–5-godzinne wypady — od Ribatu w Monastyrze i quadów wśród gajów oliwnych po popołudniowy rejs statkiem pirackim — i wróć przed kolacją.",
       cta: "Zobacz krótkie wycieczki",
       viewCollectionCta: "Idealne uzupełnienie wakacji",
     },
     manifesto: {
       eyebrow: "Manifest hotelowych wakacji",
       title: "Niespieszne dni między wybrzeżem a historią.",
-      body: "Udany urlop zostawia przestrzeń na oddech. Każdy program adaymore układamy pod hotelowe śniadania, realne odległości na wybrzeżu i spokojne powroty przed wieczorem — niezależnie od tego, czy wybierzesz 2,5-godzinny rejs katamaranem, półdniowe El Dżem, czy dwudniową Saharę.",
+      body: "Udany urlop zostawia przestrzeń na oddech. Każdy program adaymore układamy pod hotelowe śniadania, realne odległości na wybrzeżu i spokojne powroty przed wieczorem — niezależnie od tego, czy wybierzesz poranny rejs, półdniowe El Dżem, czy dwudniową Saharę.",
       highlight: "Odbiór spod recepcji hotelu · Powrót z zapasem czasu na relaks",
     },
     featured: {
@@ -191,7 +191,7 @@ export const plMessages: Messages = {
         "Sprawdź, co najlepiej wybrać w środku lata oraz dlaczego jesień, zima i wiosna idealnie sprzyjają zwiedzaniu zabytków i Sahary.",
       summerTitle: "Wycieczki letnie",
       summerSubtitle:
-        "Rejsy na Wyspy Kuriat, wyprawy katamaranem i kąpiele w spokojnych zatokach w ciepłych miesiącach letnich (czerwiec–sierpień).",
+        "Rejsy na Wyspy Kuriat, rejsy statkiem pirackim i kąpiele w spokojnych zatokach w ciepłych miesiącach letnich (czerwiec–sierpień).",
       offSeasonTitle: "Wycieczki jesienne, zimowe i wiosenne",
       offSeasonSubtitle:
         "Łagodniejsze temperatury sprzyjające zwiedzaniu El Dżem, Kairuan, Kartaginy, Duggi, gór Zaghouan i dwudniowej Sahary (wrzesień–maj).",

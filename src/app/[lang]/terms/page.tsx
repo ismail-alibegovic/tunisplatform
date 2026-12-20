@@ -209,7 +209,7 @@ export default async function TermsPage({
             </h2>
             <p className="max-w-[65ch] text-base text-slate leading-[1.72]">
               {termsEd.weatherSection?.body ??
-                tx(locale, "Coastal and marine excursions (such as Kuriat Islands boats, catamarans, and harbour fishing trips) operate seasonally and depend on safe sea and wind conditions. When weather prevents a departure, rescheduling or refund terms are confirmed directly by the local operator.")}
+                tx(locale, "Coastal and marine excursions (such as Kuriat Islands boats, pirate-boat cruises and harbour fishing trips) operate seasonally and depend on safe sea and wind conditions. When weather prevents a departure, rescheduling or refund terms are confirmed directly by the local operator.")}
             </p>
           </article>
 

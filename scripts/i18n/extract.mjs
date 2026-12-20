@@ -81,7 +81,7 @@ function add(store, en, { pl = false, fn, file, key } = {}) {
 
 // ── 1. static pass over src/ ────────────────────────────────────────────────
 function walkDir(dir, out = []) {
-  for (const name of readdirSync(dir)) {
+  for (const name of readdirSync(dir).sort()) {
     const full = path.join(dir, name);
     if (name === "node_modules" || name === "__tests__") continue;
     if (statSync(full).isDirectory()) walkDir(full, out);
@@ -272,9 +272,11 @@ function stringLeavesOfValue(value, out = []) {
 }
 
 // ── output ──────────────────────────────────────────────────────────────────
+// Kept in the order the texts were found (file by file, product by product), so
+// translators read them in context.
 function serialize(map) {
   const obj = {};
-  for (const [key, entry] of [...map].sort((a, b) => a[0].localeCompare(b[0]))) {
+  for (const [key, entry] of map) {
     obj[key] = { en: entry.en, ...(entry.pl ? { pl: true } : {}), ...(entry.fn ? { fn: entry.fn } : {}) };
   }
   return JSON.stringify(obj, null, 1) + "\n";

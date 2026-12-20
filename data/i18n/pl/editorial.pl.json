@@ -39,16 +39,16 @@
     "mediterranean-coastal": {
       "title": "Morze Śródziemne i rejsy",
       "shortTitle": "Wybrzeże",
-      "tagline": "Wyspy Kuriat, katamarany i kameralne rejsy",
+      "tagline": "Wyspy Kuriat, drewniane łodzie i kameralne rejsy",
       "eyebrow": "Wody Sahelu i morskie wyprawy",
-      "intro": "Wypłyń z mariny w Monastyrze, portu Port El Kantaoui lub przystani w Mahdii jachtem, katamaranem albo drewnianym statkiem.",
+      "intro": "Wypłyń z mariny w Monastyrze, portu Port El Kantaoui lub przystani w Mahdii drewnianą łodzią, na całodniowy rejs na wyspy albo na połów ryb.",
       "highlights": [
         "Całodniowe rejsy na chronione Wyspy Kuriat — rezerwat żółwi morskich karetta",
-        "Żegluga katamaranem z Port El Kantaoui z postojami na kąpiel i obserwacją delfinów",
+        "Rejs statkiem pirackim wzdłuż wybrzeża Sahelu z kąpielą na otwartym morzu",
         "Poranne połowy przy rafach Mahdii i relaks w osłoniętych zatokach",
-        "Czarter całej łodzi w opcji VIP dla małych grup do 7 osób"
+        "Rodzinny poranek na statku pirackim ze snorkelingiem w spokojnej wodzie"
       ],
-      "bestFor": "Miłośników pływania i snorkelingu, par i kameralnych grup",
+      "bestFor": "Miłośników pływania i snorkelingu, par i rodzin",
       "pacingNote": "Od krótkich rejsów (2,5 godz.) po całodniowe wyprawy na wyspy (6,5–7,5 godz.)",
       "seasonalHighlight": "Główny sezon żeglarski trwa od późnej wiosny przez lato do wczesnej jesieni; realizacja rejsów zależy od spokojnego stanu morza.",
       "featuredCollectionTitle": "Lato w Tunezji",
@@ -119,7 +119,7 @@
       "points": [
         {
           "feature": "Transport i towarzystwo",
-          "standard": "Wspólny bus, autokar lub jacht z innymi uczestnikami z hoteli w okolicy.",
+          "standard": "Wspólny bus, autokar lub łódź wycieczkowa z innymi uczestnikami z hoteli w okolicy.",
           "vip": "Ustalenia dopasowane do Twojej grupy i potwierdzone przez organizatora."
         },
         {
@@ -362,7 +362,7 @@
           },
           {
             "question": "Czy rejsy na Wyspy Kuriat i wyprawy morskie działają przez cały rok?",
-            "answer": "Większość rejsów kąpielowych i morskich — w tym jachty na Wyspy Kuriat, katamarany oraz rodzinne rejsy po spokojnych zatokach — planowana jest na ciepły sezon żeglarski (zazwyczaj od kwietnia/maja do października) i nie odbywa się zimą. Kalendarze prezentowane w serwisie mają charakter poglądowy i podlegają potwierdzeniu przez operatora."
+            "answer": "Większość rejsów kąpielowych i morskich — w tym rejs na Wyspy Kuriat, rejsy statkiem pirackim oraz rodzinne rejsy po spokojnych zatokach — planowana jest na ciepły sezon żeglarski (zazwyczaj od kwietnia/maja do października) i nie odbywa się zimą. Kalendarze prezentowane w serwisie mają charakter poglądowy i podlegają potwierdzeniu przez operatora."
           }
         ]
       },
@@ -422,7 +422,7 @@
       {
         "id": "boat-weather",
         "title": "Rejsy i pogoda",
-        "description": "Żegluga na Wyspy Kuriat, katamarany z Port El Kantaoui i warunki na morzu.",
+        "description": "Rejsy na Wyspy Kuriat, statki pirackie i warunki na morzu.",
         "items": [
           {
             "question": "Co się dzieje, gdy silniejszy wiatr lub fala uniemożliwią rejs?",
@@ -487,7 +487,7 @@
     },
     "weatherSection": {
       "title": "2. Harmonogramy sezonowe i warunki pogodowe",
-      "body": "Wycieczki nadmorskie i morskie (takie jak rejsy na Wyspy Kuriat, wyprawy katamaranem czy poranne połowy z przystani) odbywają się sezonowo i zależą od bezpiecznych warunków wiatrowych oraz stanu morza. Gdy pogoda uniemożliwia wypłynięcie, zasady przełożenia terminu lub zwrotu ustalane są bezpośrednio przez lokalnego operatora."
+      "body": "Wycieczki nadmorskie i morskie (takie jak rejsy na Wyspy Kuriat, rejsy statkiem pirackim czy poranne połowy z przystani) odbywają się sezonowo i zależą od bezpiecznych warunków wiatrowych oraz stanu morza. Gdy pogoda uniemożliwia wypłynięcie, zasady przełożenia terminu lub zwrotu ustalane są bezpośrednio przez lokalnego operatora."
     },
     "pricingSection": {
       "title": "3. Ceny w EUR, wyceny i rezerwacje w podglądzie",
