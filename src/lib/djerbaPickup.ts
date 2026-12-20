@@ -1,4 +1,5 @@
 import raw from "../../data/djerba-pickup.json";
+import { buildHotelIndex } from "@/lib/hotelSearch";
 
 /**
  * Hotel pickup times for Djerba excursions.
@@ -124,28 +125,9 @@ export const getListedHotel = (id: string | undefined | null): PickupHotel | und
 
 // --- search ---------------------------------------------------------------
 
-const normalise = (value: string): string =>
-  value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-
-/** Words so common in hotel names that on their own they say little. */
-const GENERIC = new Set(["hotel", "resort", "djerba", "jerba", "beach", "club", "palace", "the", "de", "des", "les", "le", "la", "el", "and", "d", "r", "v"]);
-
-interface Indexed {
-  hotel: PickupHotel;
-  label: string;
-  tokens: string[];
-}
-
-const index: Indexed[] = LISTED_HOTELS.map((hotel) => {
+const hotelIndex = buildHotelIndex(LISTED_HOTELS, (hotel) => {
   const raw = rawHotelById.get(hotel.id)!;
-  const names = [hotel.display, hotel.sourceLabel, ...raw.spellingVariants, ...raw.confirmedAliases];
-  const joined = names.map(normalise);
-  return { hotel, label: normalise(hotel.display), tokens: [...new Set(joined.flatMap((n) => n.split(" ")))] };
+  return [hotel.display, hotel.sourceLabel, ...raw.spellingVariants, ...raw.confirmedAliases];
 });
 
 export interface HotelMatch {
@@ -155,40 +137,11 @@ export interface HotelMatch {
 }
 
 /**
- * Finds listed hotels for what the guest typed. Accent and punctuation
- * insensitive; each typed word has to start a word of the hotel name. When
- * nothing matches on every word, hotels sharing a distinctive word are offered
- * as "partial" so the guest can pick one deliberately. Nothing is ever chosen
- * for the guest.
+ * Finds listed hotels for what the guest typed (see buildHotelIndex). Nothing
+ * is ever chosen for the guest.
  */
 export function searchPickupHotels(query: string, limit = 8): HotelMatch[] {
-  const q = normalise(query);
-  if (!q) {
-    return [...LISTED_HOTELS]
-      .sort((a, b) => a.display.localeCompare(b.display))
-      .slice(0, limit)
-      .map((hotel) => ({ hotel, kind: "listed" as const }));
-  }
-  const words = q.split(" ");
-  const significant = words.filter((w) => !GENERIC.has(w));
-  const needles = significant.length > 0 ? significant : words;
-  const rank = (item: Indexed) => (item.label === q ? 0 : item.label.startsWith(q) ? 1 : 2);
-
-  const full = index
-    .filter((item) => needles.every((w) => item.tokens.some((t) => t.startsWith(w))))
-    .sort((a, b) => rank(a) - rank(b) || a.hotel.display.localeCompare(b.hotel.display))
-    .map((item) => ({ hotel: item.hotel, kind: "listed" as const }));
-  if (full.length > 0) return full.slice(0, limit);
-
-  const partial = index
-    .map((item) => ({
-      item,
-      hits: needles.filter((w) => w.length >= 3 && item.tokens.some((t) => t.startsWith(w))).length,
-    }))
-    .filter((x) => x.hits > 0)
-    .sort((a, b) => b.hits - a.hits || a.item.hotel.display.localeCompare(b.item.hotel.display))
-    .map((x) => ({ hotel: x.item.hotel, kind: "partial" as const }));
-  return partial.slice(0, limit);
+  return hotelIndex.search(query, limit);
 }
 
 // --- products and sessions --------------------------------------------------
@@ -318,9 +271,7 @@ export function describePickupSelection(
  * case and punctuation aside). Nothing is guessed: a near match is not a match.
  */
 export function findListedHotelByName(text: string | undefined | null): PickupHotel | undefined {
-  const q = normalise(text ?? "");
-  if (!q) return undefined;
-  return index.find((item) => item.label === q || normalise(item.hotel.sourceLabel) === q)?.hotel;
+  return hotelIndex.exact(text);
 }
 
 /**

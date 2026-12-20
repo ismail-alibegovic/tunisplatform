@@ -20,7 +20,7 @@ import type {
   TourVariant,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
-import { pickupRangeFor } from "@/lib/djerbaPickup";
+import { pickupRangeFor } from "@/lib/hotelPickup";
 import { formatPickupRanges } from "@/lib/pickupDisplay";
 
 export interface QuickFactsProps {
@@ -103,7 +103,7 @@ export function QuickFacts({
   const { pickupWindowStart, pickupWindowEnd, departureTime, returnTime } =
     activeOption.schedule;
 
-  const hotelRanges = activeOption.citySlug === "djerba" ? pickupRangeFor(tour.slug) : [];
+  const hotelRanges = pickupRangeFor(tour.slug, activeOption.citySlug);
 
   const facts: [string, string | undefined][] = [
     [td.duration, formatActiveDuration(tour, activeOption, locale)],

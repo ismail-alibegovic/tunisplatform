@@ -92,7 +92,7 @@ import type {
 import { tx } from "@/lib/i18n/catalog";
 import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
-import { hasPickupSchedule, type PickupSelection } from "@/lib/djerbaPickup";
+import { hasPickupSchedule, type PickupSelection } from "@/lib/hotelPickup";
 import { RichText } from "@/lib/i18n/rich";
 
 export interface CheckoutFlowProps {
@@ -497,7 +497,7 @@ export function CheckoutFlow({
 
   // Djerba excursions with a timetable choose a listed hotel, and its pickup
   // time follows from it. The form still holds the hotel name as text.
-  const hasHotelSchedule = checkoutDraft ? hasPickupSchedule(checkoutDraft.tourSlug) : false;
+  const hasHotelSchedule = checkoutDraft ? hasPickupSchedule(checkoutDraft.tourSlug, checkoutDraft.departureCitySlug) : false;
   const handleHotelPickupChange = (next: PickupSelection) => {
     const name = next.hotelText?.trim() ?? "";
     setPickupField("pickupHotel", name, { shouldValidate: name.length > 0 });
@@ -2389,6 +2389,7 @@ export function CheckoutFlow({
                     <div>
                       <HotelPickupPicker
                         tourSlug={checkoutDraft.tourSlug}
+                        city={checkoutDraft.departureCitySlug}
                         testId="checkout"
                         value={{
                           hotelId: checkoutDraft.pickupHotelId,
