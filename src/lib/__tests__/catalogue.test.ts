@@ -53,7 +53,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (55 tours: 41 excursions, 14 circuits), destinations.json (6 mainland towns + Djerba), and collections.json (15 collections)", async () => {
+  it("validates excursions.json (58 tours: 44 excursions, 14 circuits), destinations.json (6 mainland towns + Djerba), and collections.json (15 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -64,12 +64,12 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(55);
+    expect(tours).toHaveLength(58);
     expect(destinations).toHaveLength(7);
     expect(collections).toHaveLength(15);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(55);
+    expect(dataset.tours).toHaveLength(58);
     expect(dataset.departureCities).toHaveLength(7);
     expect(dataset.collections).toHaveLength(15);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
@@ -77,7 +77,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(destinations.every((d) => d.countrySlug === "tunisia")).toBe(true);
   });
 
-  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), Djerba only on its 3 authorised products, and zero Zarzis", async () => {
+  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), Djerba only on its 6 authorised products, and zero Zarzis", async () => {
     const catalog = await getServerCatalogService();
     const cities = catalog.getAllDepartureCities();
     const citySlugs = cities.map((c) => c.slug);
@@ -96,7 +96,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(41);
+    expect(slugs.size).toBe(44);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -466,7 +466,7 @@ describe("catalogue data integrity & schema conformance", () => {
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
     expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(7);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(41);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(44);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
       "ADM-2026-MON01",

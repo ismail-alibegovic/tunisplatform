@@ -34,6 +34,10 @@ export interface CreateBookingInput {
   pickupLocationId?: string;
   pickupHotel: string;
   hotelName?: string;
+  pickupHotelId?: string;
+  pickupSession?: "morning" | "afternoon";
+  pickupTime?: string;
+  pickupTimeStatus?: "scheduled" | "guide-confirmed";
   leadTraveller: LeadTraveller;
   travellers?: Traveller[];
   promoCode?: string;
@@ -172,6 +176,10 @@ export class LocalBookingService implements BookingService {
       pickupLocationId: input.pickupLocationId,
       pickupHotel: input.pickupHotel.trim(),
       hotelName: input.hotelName?.trim() || input.pickupHotel.trim(),
+      pickupHotelId: input.pickupHotelId,
+      pickupSession: input.pickupSession,
+      pickupTime: input.pickupTime,
+      pickupTimeStatus: input.pickupTimeStatus,
       leadTraveller: validatedLead,
       travellers: input.travellers ?? [],
       promoCode: pricing.discount?.code,

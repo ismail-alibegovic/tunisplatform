@@ -503,10 +503,10 @@
       33.8756,
       10.8575
     ],
-    "description": "Tunisia's largest island, with its own short excursions: a crocodile park and heritage museum, buggy rides on sand and beach, and a private day of Berber, Jewish and Arab heritage.",
+    "description": "Tunisia's largest island, with its own excursions: a crocodile park and heritage museum, a half-day island tour, a private heritage day, a full-day 4x4 trip to Matmata and Ksar Ghilane, and two-day journeys into the south. Your pickup time depends on your hotel.",
     "heroImageId": "djerba-dome-shrine",
     "heroImagePath": "/images/destinations/djerba-dome-shrine.webp",
-    "pickupNotes": "Pickups from hotels in the Midoun tourist zone, Houmt Souk and Aghir. Djerba excursions cannot be combined with mainland pickups.",
+    "pickupNotes": "Pickups from hotels across Djerba. Choose your hotel to see its pickup time; if it is not listed, the guide confirms the pickup. Djerba excursions cannot be combined with mainland pickups.",
     "editorialIntro": "Djerba lies off the south coast, well over 300 km from the Sahel towns, so its excursions run separately from the rest of the catalogue. Whitewashed houses and domed mosques sit among olive and palm groves, Guellala still makes pottery from local clay, and the village of Erriadh is home to El Ghriba synagogue and the Djerbahood murals. Each Djerba excursion starts and ends at your hotel on the island.",
     "galleryImageIds": [
       "djerba-dome-shrine",
@@ -573,6 +573,10 @@
       {
         "question": "Can I join a Djerba excursion from Monastir, Sousse or Hammamet?",
         "answer": "No. Djerba excursions start and end at hotels on the island, and no transfer from the mainland is offered. Mainland trips start from the six mainland towns."
+      },
+      {
+        "question": "How do I find my pickup time?",
+        "answer": "Choose your hotel on the excursion page and the planned pickup time appears. If your hotel is not in the list, the guide confirms the pickup with you. Times come from the operator's schedule and are reconfirmed before your trip."
       },
       {
         "question": "Why are Djerba prices on request?",

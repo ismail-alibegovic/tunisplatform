@@ -5,6 +5,7 @@
  * the browser by town, dates and tier.
  */
 import { validateAvailabilityForDate } from "@/lib/availability";
+import { pickupRangeFor } from "@/lib/djerbaPickup";
 import { isCircuit } from "@/lib/publicCatalogue";
 import { addDaysToIsoDate, parseIsoDate } from "@/lib/utils";
 import type {
@@ -32,6 +33,11 @@ export interface TierPrices {
 export interface CityEntry {
   departure: string;
   back: string;
+  /**
+   * Djerba excursions with an operator timetable: the earliest and latest hotel
+   * pickup, per session. Their departure and back times are not shown.
+   */
+  hotelPickup?: { from: string; to: string; session: "morning" | "afternoon" | null }[];
   availability: TourAvailability;
   standard: TierPrices | null;
   vip: TierPrices | null;
@@ -112,10 +118,12 @@ export function buildPriceListRows(tours: Tour[]): PriceListRow[] {
       const standard = tierPrices(option.variants, "standard");
       const vip = tierPrices(option.variants, "vip");
       if (!standard && !vip) continue;
+      const hotelPickup = !circuit ? pickupRangeFor(tour.slug) : [];
       cities[option.citySlug] = {
         // Circuits have no fixed clock times: the guide arranges them.
         departure: circuit ? "" : option.schedule.departureTime,
         back: circuit ? "" : option.schedule.returnTime,
+        ...(hotelPickup.length > 0 && option.citySlug === "djerba" ? { hotelPickup } : {}),
         availability: trimAvailability(option.availability),
         standard,
         vip,

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPickupRanges } from "@/lib/pickupDisplay";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { Copy, MessageCircle, Printer } from "lucide-react";
 import { guideLanguageLabel } from "@/components/tours/CatalogueFilterFields";
@@ -208,10 +209,18 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
   };
 
   /** Clock times for excursions; circuits are timed with the guide instead. */
-  const timesText = (item: { row: PriceListRow; entry: CityEntry }) =>
-    item.row.circuit
-      ? `${circuitSeasonLabel(locale)} · ${tx(locale, "Timings arranged with your guide", "Godziny ustalasz z przewodnikiem")}`
-      : tx(locale, "Leaves {0} · back {1}", "Wyjazd {0} · powrót {1}", item.entry.departure, item.entry.back);
+  const timesText = (item: { row: PriceListRow; entry: CityEntry }) => {
+    if (item.row.circuit) {
+      return `${circuitSeasonLabel(locale)} · ${tx(locale, "Timings arranged with your guide", "Godziny ustalasz z przewodnikiem")}`;
+    }
+    if (item.entry.hotelPickup) return hotelPickupText(item.entry);
+    return tx(locale, "Leaves {0} · back {1}", "Wyjazd {0} · powrót {1}", item.entry.departure, item.entry.back);
+  };
+
+  /** Djerba: the pickup depends on the hotel, so the list gives the range and says so. */
+  const hotelPickupText = (entry: CityEntry) => {
+    return tx(locale, "Hotel pickup {0} · exact time for your hotel", "Odbiór z hotelu {0} · dokładna godzina dla Twojego hotelu", formatPickupRanges(locale, entry.hotelPickup ?? []));
+  };
 
   const daysText = (weekdays: number[]) =>
     weekdays.length === 7
@@ -617,7 +626,11 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                           <li key={item.row.slug} className="text-[13px] leading-snug">
                             {!item.row.circuit && (
                               <>
-                                <span className="tabular-nums text-slate">{item.entry.departure}</span>{" "}
+                                <span className="tabular-nums text-slate">
+                                  {item.entry.hotelPickup
+                                    ? formatPickupRanges(locale, item.entry.hotelPickup, { labels: false })
+                                    : item.entry.departure}
+                                </span>{" "}
                               </>
                             )}
                             <LocaleLink href={bookHref(item)} className="font-semibold hover:text-accent">

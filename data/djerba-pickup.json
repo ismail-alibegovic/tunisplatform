@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "document": "PIKEUP TIME S 2025.doc",
+    "heading": "PICK UP TIME DES EXCURSIONS",
+    "footer": "NB:PICK UP TIME 2025 / PRIMA TOURS DJERBA",
+    "season": 2025,
+    "receivedOn": "2026-12-20",
+    "provenance": "operator-supplied",
+    "confirmation": "unconfirmed-for-next-season",
+    "note": "Operator-supplied reference timetable labelled 2025. Times are shown as the planned pickup and are reconfirmed by the guide before the trip. Hotel-to-column mapping is exactly as printed; nothing is inferred from geography.",
+    "redMarked": "Columns 11 to 14 are printed with red times on some rows; the document does not say why."
+  },
+  "groups": [
+    {
+      "id": "g01",
+      "column": 1,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g01-sun-club",
+          "sourceLabel": "SUN CLUB",
+          "display": "Sun Club",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g01-holiday-beach",
+          "sourceLabel": "Holiday beach",
+          "display": "Holiday Beach",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g01-radisson",
+          "sourceLabel": "RADISON",
+          "display": "Radisson",
+          "spellingVariants": [
+            "radison"
+          ],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g01-ulysse",
+          "sourceLabel": "ULYSSE",
+          "display": "Ulysse",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "column": 2,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g02-petit-palais",
+          "sourceLabel": "PETIT PALAIS",
+          "display": "Petit Palais",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g02-caribbean-world",
+          "sourceLabel": "CARIBBEN WORLD",
+          "display": "Caribbean World",
+          "spellingVariants": [
+            "caribben world"
+          ],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g02-les-dunes",
+          "sourceLabel": "LES DUNES",
+          "display": "Les Dunes",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g02-fiesta",
+          "sourceLabel": "FIESTA",
+          "display": "Fiesta",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "column": 3,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g03-v-resort-baya-b",
+          "sourceLabel": "V.RESORT BAYA B",
+          "display": "V. Resort Baya B",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g03-v-dar-midoun",
+          "sourceLabel": "V.DAR MIDOUN",
+          "display": "V. Dar Midoun",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g03-ksar",
+          "sourceLabel": "KSAR",
+          "display": "Ksar",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "column": 4,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g04-cedriana",
+          "sourceLabel": "CEDRIANA",
+          "display": "Cedriana",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g04-djerba-beach",
+          "sourceLabel": "DJERBA BEACH",
+          "display": "Djerba Beach",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g04-venice",
+          "sourceLabel": "VENICE",
+          "display": "Venice",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g04-meninx",
+          "sourceLabel": "MENINX",
+          "display": "Meninx",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g04-riadh-meninx",
+          "sourceLabel": "RIADH MENINX",
+          "display": "Riadh Meninx",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g04-aldiana",
+          "sourceLabel": "ALDIANA",
+          "display": "Aldiana",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "column": 5,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g05-d-aqua-resort",
+          "sourceLabel": "D.AQUA RESORT",
+          "display": "D. Aqua Resort",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g05-cesar-palace",
+          "sourceLabel": "CESAR PALACE",
+          "display": "Cesar Palace",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g05-palais-des-iles",
+          "sourceLabel": "PALAIS DES ILES",
+          "display": "Palais des Iles",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "column": 6,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g06-royal-garden",
+          "sourceLabel": "ROYAL GARDEN",
+          "display": "Royal Garden",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g06-yadis",
+          "sourceLabel": "YADIS",
+          "display": "Yadis",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g06-mahari",
+          "sourceLabel": "MAHARI",
+          "display": "Mahari",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g06-golf",
+          "sourceLabel": "GOLF",
+          "display": "Golf",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "column": 7,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g07-dar-jerba",
+          "sourceLabel": "DAR JERBA",
+          "display": "Dar Jerba",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "column": 8,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g08-calimera",
+          "sourceLabel": "CALIMERA",
+          "display": "Calimera",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g08-rim-beach",
+          "sourceLabel": "RIM BEACH",
+          "display": "Rim Beach",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g08-helios-beach",
+          "sourceLabel": "HELIOS BEACH",
+          "display": "Helios Beach",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g08-ilyade",
+          "sourceLabel": "ILYADE",
+          "display": "Ilyade",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g09",
+      "column": 9,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g09-mouradi-menzel",
+          "sourceLabel": "MOURADI MENZEL",
+          "display": "Mouradi Menzel",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g09-golf-beach",
+          "sourceLabel": "GOLF BEACH",
+          "display": "Golf Beach",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g09-hari",
+          "sourceLabel": "HARI",
+          "display": "Hari",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g09-r-kartago",
+          "sourceLabel": "R.KARTAGO",
+          "display": "R. Kartago",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "column": 10,
+      "status": "active",
+      "hotels": [
+        {
+          "id": "g10-palma-zur",
+          "sourceLabel": "PALMA ZUR",
+          "display": "Palma Zur",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g10-catille",
+          "sourceLabel": "CATILLE",
+          "display": "Catille",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "column": 11,
+      "status": "held",
+      "hotels": [
+        {
+          "id": "g11-odysse",
+          "sourceLabel": "ODYSSE",
+          "display": "Odysse",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g11-oasis-marine",
+          "sourceLabel": "OASIS MARINE",
+          "display": "Oasis Marine",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g11-sango-zarzis",
+          "sourceLabel": "SANGO ZARZIS",
+          "display": "Sango Zarzis",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g11-jektis",
+          "sourceLabel": "JEKTIS",
+          "display": "Jektis",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ],
+      "holdReason": "zarzis-named-hotels"
+    },
+    {
+      "id": "g12",
+      "column": 12,
+      "status": "held",
+      "hotels": [
+        {
+          "id": "g12-eden-star",
+          "sourceLabel": "EDEN STAR",
+          "display": "Eden Star",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g12-lella-mariem",
+          "sourceLabel": "LELLA MARIEM",
+          "display": "Lella Mariem",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ],
+      "holdReason": "red-marked-block-with-zarzis-groups"
+    },
+    {
+      "id": "g13",
+      "column": 13,
+      "status": "held",
+      "hotels": [
+        {
+          "id": "g13-diana-beach",
+          "sourceLabel": "DIANA BEACH",
+          "display": "Diana Beach",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ],
+      "holdReason": "red-marked-block-with-zarzis-groups"
+    },
+    {
+      "id": "g14",
+      "column": 14,
+      "status": "held",
+      "hotels": [
+        {
+          "id": "g14-zephir-zarzis",
+          "sourceLabel": "ZEPHIR ZARZIS",
+          "display": "Zephir Zarzis",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g14-zita-beach",
+          "sourceLabel": "ZITA BEACH",
+          "display": "Zita Beach",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        }
+      ],
+      "holdReason": "zarzis-named-hotels"
+    }
+  ],
+  "excursionTypes": [
+    {
+      "id": "island-tour-morning",
+      "sourceLabel": "TOUR DE L'ILE",
+      "daypart": "morning",
+      "status": "active",
+      "productSlugs": [
+        "djerba-hidden-gems-half-day"
+      ],
+      "match": "probable"
+    },
+    {
+      "id": "island-tour-afternoon",
+      "sourceLabel": "TOUR DE L'ILE AFTERNOO[N]",
+      "daypart": "afternoon",
+      "status": "active",
+      "productSlugs": [
+        "djerba-hidden-gems-half-day"
+      ],
+      "match": "probable"
+    },
+    {
+      "id": "djerba-explore-morning",
+      "sourceLabel": "DJERBA EXPLORE MORNING",
+      "daypart": "morning",
+      "status": "active",
+      "productSlugs": [
+        "djerba-crocodile-park-heritage-museum"
+      ],
+      "match": "itinerary-named"
+    },
+    {
+      "id": "djerba-explore-afternoon",
+      "sourceLabel": "D.EXPLORE AFTERNOON",
+      "daypart": "afternoon",
+      "status": "active",
+      "productSlugs": [
+        "djerba-crocodile-park-heritage-museum"
+      ],
+      "match": "itinerary-named"
+    },
+    {
+      "id": "south-two-day",
+      "sourceLabel": "SUD 02 JOURS",
+      "daypart": "early",
+      "status": "active",
+      "productSlugs": [
+        "djerba-south-tunisia-two-day"
+      ],
+      "match": "probable"
+    },
+    {
+      "id": "matmata-douz",
+      "sourceLabel": "MATMATA DOUZ",
+      "daypart": "early",
+      "status": "active",
+      "productSlugs": [
+        "djerba-tozeur-matmata-douz-two-day"
+      ],
+      "match": "probable"
+    },
+    {
+      "id": "ksar-ghilane",
+      "sourceLabel": "KSAR GHILENE",
+      "daypart": "early",
+      "status": "active",
+      "productSlugs": [
+        "djerba-ksar-ghilane-matmata-jeep-day"
+      ],
+      "match": "probable"
+    },
+    {
+      "id": "djerbian-evening",
+      "sourceLabel": "SOIREE DJERBIENNE",
+      "daypart": "evening",
+      "status": "unmatched",
+      "productSlugs": [],
+      "match": "no-supplier-listing-found"
+    },
+    {
+      "id": "boat-excursion",
+      "sourceLabel": "BALADE EN MER",
+      "daypart": "morning",
+      "status": "excluded",
+      "productSlugs": [],
+      "match": "excluded-boat-trip"
+    }
+  ],
+  "times": {
+    "island-tour-morning": [
+      "07:00",
+      "07:05",
+      "07:10",
+      "07:15",
+      "07:20",
+      "07:25",
+      "07:30",
+      "07:35",
+      "07:45",
+      "07:50",
+      "07:40",
+      "07:30",
+      "07:25",
+      "07:15"
+    ],
+    "island-tour-afternoon": [
+      "13:15",
+      "13:20",
+      "13:25",
+      "13:30",
+      "13:35",
+      "13:40",
+      "13:45",
+      "13:55",
+      "14:05",
+      "14:15",
+      "13:35",
+      "13:25",
+      "13:20",
+      "13:15"
+    ],
+    "djerba-explore-morning": [
+      "09:00",
+      "09:05",
+      "09:10",
+      "09:15",
+      "09:20",
+      "09:25",
+      "09:30",
+      "09:40",
+      "09:50",
+      "10:00",
+      "09:30",
+      "09:20",
+      "09:10",
+      "09:00"
+    ],
+    "djerba-explore-afternoon": [
+      "13:50",
+      "13:55",
+      "14:00",
+      "14:05",
+      "14:05",
+      "14:10",
+      "14:15",
+      "14:20",
+      "14:25",
+      "14:35",
+      "14:15",
+      "14:05",
+      "14:05",
+      "14:00"
+    ],
+    "south-two-day": [
+      "05:55",
+      "06:00",
+      "06:10",
+      "06:15",
+      "06:20",
+      "06:30",
+      "06:35",
+      "06:45",
+      "06:55",
+      "07:00",
+      "06:45",
+      "06:40",
+      "06:35",
+      "06:15"
+    ],
+    "matmata-douz": [
+      "05:55",
+      "06:00",
+      "06:10",
+      "06:15",
+      "06:20",
+      "06:30",
+      "06:35",
+      "06:45",
+      "06:55",
+      "07:00",
+      "06:45",
+      "06:40",
+      "06:35",
+      "06:15"
+    ],
+    "ksar-ghilane": [
+      "05:55",
+      "06:00",
+      "06:10",
+      "06:15",
+      "06:20",
+      "06:30",
+      "06:35",
+      "06:45",
+      "06:55",
+      "07:00",
+      "06:45",
+      "06:40",
+      "06:35",
+      "06:15"
+    ],
+    "djerbian-evening": [
+      "17:55",
+      "18:00",
+      "18:05",
+      "18:10",
+      "18:15",
+      "18:20",
+      "18:25",
+      "18:30",
+      "18:40",
+      "18:45",
+      "18:20",
+      "18:15",
+      "18:10",
+      "18:00"
+    ],
+    "boat-excursion": [
+      "08:30",
+      "08:25",
+      "08:20",
+      "08:15",
+      "08:10",
+      "08:05",
+      "08:00",
+      "07:50",
+      "07:45",
+      "07:35",
+      "07:45",
+      "07:35",
+      "07:30",
+      "07:25"
+    ]
+  }
+}

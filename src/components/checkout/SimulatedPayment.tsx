@@ -1,5 +1,6 @@
 "use client";
 
+import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -216,6 +217,10 @@ export function SimulatedPayment({
         pickupLocationId: checkoutDraft.pickupLocationId ?? pickupLocation?.id,
         pickupHotel: customer.pickupHotel,
         hotelName: customer.pickupHotel,
+        pickupHotelId: checkoutDraft.pickupHotelId,
+        pickupSession: checkoutDraft.pickupSession,
+        pickupTime: checkoutDraft.pickupTime,
+        pickupTimeStatus: checkoutDraft.pickupTimeStatus,
         leadTraveller: {
           firstName: customer.firstName,
           lastName: customer.lastName,
@@ -403,6 +408,14 @@ export function SimulatedPayment({
             <dt>{messages.booking.voucher.hotelAddress}</dt>
             <dd className="text-ink text-right min-w-0 break-words">
               {customer.pickupHotel}
+            </dd>
+          </div>
+        )}
+        {customer && pickupTimeLine(locale, checkoutDraft) && (
+          <div className="flex justify-between gap-2" data-testid="payment-summary-pickup-time">
+            <dt>{tx(locale, "Pickup time", "Godzina odbioru")}</dt>
+            <dd className="text-ink text-right min-w-0 break-words">
+              {pickupTimeLine(locale, checkoutDraft)}
             </dd>
           </div>
         )}

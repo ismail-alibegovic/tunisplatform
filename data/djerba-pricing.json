@@ -4,7 +4,7 @@
     "name": "Tours Sans Soucis",
     "profileUrl": "https://www.getyourguide.com/en-gb/tours-sans-soucis-s410907/"
   },
-  "researchedOn": "2026-12-20",
+  "researchedOn": "2026-12-21",
   "products": [
     {
       "slug": "djerba-crocodile-park-heritage-museum",
@@ -15,18 +15,24 @@
       "verifiedPriceEur": null,
       "verifiedOn": null,
       "status": "pending-verification",
-      "note": "Search-index snapshots show USD 26–29 per person; the listing page returned HTTP 403 and no euro price was read."
+      "providerEvidence": "Index snapshot of the listing names Tours sans soucis as activity provider (4.9 from 34 reviews).",
+      "usdSnapshots": "USD 26-29 per person (several snapshots)",
+      "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR.",
+      "note": "Group tour, 2.5 h, hotel pickup, entry to the crocodile park and the Lalla Hadria museum. Equivalent unit: per person."
     },
     {
-      "slug": "djerba-buggy-beach-and-off-road",
-      "variantId": "djb-buggy-two",
-      "listingId": "t841243",
-      "listingUrl": "https://www.getyourguide.com/tunisia-l169186/djerba-15h-buggy-tour-with-beach-ride-off-road-fun-t841243/",
-      "unit": "per-vehicle",
+      "slug": "djerba-hidden-gems-half-day",
+      "variantId": "djb-gems-grp",
+      "listingId": "t805773",
+      "listingUrl": "https://www.getyourguide.com/houmt-souk-l142890/discover-djerba-s-hidden-gems-half-day-island-adventure-t805773/",
+      "unit": "per-person",
       "verifiedPriceEur": null,
       "verifiedOn": null,
       "status": "pending-verification",
-      "note": "Priced per buggy (group of up to 2). Search-index snapshots show USD 64–76 per buggy; never compare with a per-person price."
+      "providerEvidence": "Index snapshot of the listing names Tours sans soucis as activity provider.",
+      "usdSnapshots": "USD 41 per person (from-price), about 4 h",
+      "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR.",
+      "note": "Half-day island tour (pottery workshop, Djerbahood, fortress, El Ghriba, Houmt Souk). The listing snapshot mentions pickup in Midoun; the operator timetable covers all island hotels. Equivalent unit: per person."
     },
     {
       "slug": "djerba-cultural-and-berber-heritage-day",
@@ -37,7 +43,52 @@
       "verifiedPriceEur": null,
       "verifiedOn": null,
       "status": "pending-verification",
-      "note": "Private tour. Search-index snapshots show USD 103–141 per person and disagree by 35%; the unit (per person or per group) must be confirmed on the page."
+      "providerEvidence": "Index snapshot of the listing names Tours sans soucis as provider.",
+      "usdSnapshots": "USD 103-141 per person (snapshots disagree by 35%)",
+      "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR. The unit (per person or per private group) and group size must also be confirmed on the page.",
+      "note": "Private day. Must not be compared with a shared per-person price."
+    },
+    {
+      "slug": "djerba-ksar-ghilane-matmata-jeep-day",
+      "variantId": "djb-jeep-grp",
+      "listingId": "t804696",
+      "listingUrl": "https://www.getyourguide.com/matmata-l142646/full-day-star-wars-jeep-safari-ksar-ghilane-matmata-t804696/",
+      "unit": "per-person",
+      "verifiedPriceEur": null,
+      "verifiedOn": null,
+      "status": "pending-verification",
+      "providerEvidence": "Index snapshot quotes 'Activity provider: Tours sans soucis' (4.8 from 313 reviews, English guide).",
+      "usdSnapshots": "USD 67-79 per person",
+      "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR.",
+      "note": "One-day 4x4 trip. Equivalent unit: per person; the supplier's lunch and entry inclusions must be read on the page before comparing."
+    },
+    {
+      "slug": "djerba-south-tunisia-two-day",
+      "variantId": "djb-south2-grp",
+      "listingId": "t1058220",
+      "listingUrl": "https://www.getyourguide.com/djerba-l302/djerba-ksar-ghilane-2-day-1-night-tour-in-a-private-tent-with-a-berber-show-t1058220/",
+      "unit": "per-person",
+      "verifiedPriceEur": null,
+      "verifiedOn": null,
+      "status": "pending-verification",
+      "providerEvidence": "Index snapshots of the listing name Tours sans soucis as activity provider (4.8 from 23 reviews).",
+      "usdSnapshots": "USD 133-158 per person",
+      "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR. The night's accommodation differs between snapshots (cave dwelling or private tent): read it on the page and compare like with like.",
+      "note": "Two days, one night. Itinerary in the snapshot: Tataouine, Chenini, Ksar Hadada, sunset; Matmata, Toujane."
+    },
+    {
+      "slug": "djerba-tozeur-matmata-douz-two-day",
+      "variantId": "djb-tozeur2-grp",
+      "listingId": "t875556",
+      "listingUrl": "https://www.getyourguide.com/tozeur-l115147/from-djerba-2day-tour-to-tozeur-the-mountain-oasis-matmata-t875556/",
+      "unit": "per-person",
+      "verifiedPriceEur": null,
+      "verifiedOn": null,
+      "status": "pending-verification",
+      "providerEvidence": "Index snapshot of the listing names Tours sans soucis as provider.",
+      "usdSnapshots": "none found",
+      "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR. No snapshot showed any price, even in USD.",
+      "note": "Two days, one night in Tozeur. Itinerary in the snapshot: ferry from Djerba, El Hamma, Matmata, Douz, Chott el Djerid, Tozeur medina, Chebika, Tamerza, film sets."
     }
   ]
 }

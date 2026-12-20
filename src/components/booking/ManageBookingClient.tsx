@@ -1,5 +1,6 @@
 "use client";
 
+import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import {
   AlertCircle,
@@ -620,7 +621,7 @@ export function ManageBookingClient({
                           {activeResolved.cityName}
                         </dd>
                       </div>
-                      {activePickup && (
+                      {activePickup && !activeBooking.pickupTimeStatus && (
                         <div className="flex justify-between gap-2">
                           <dt className="text-slate">{v.pickupZone}</dt>
                           <dd className="text-ink text-right">
@@ -634,6 +635,17 @@ export function ManageBookingClient({
                           {activeBooking.hotelName ?? activeBooking.pickupHotel}
                         </dd>
                       </div>
+                      {pickupTimeLine(locale, activeBooking) && (
+                        <div
+                          data-testid="manage-pickup-time"
+                          className="flex justify-between gap-2 border-t border-ink/10 pt-1.5"
+                        >
+                          <dt className="text-slate">{tx(locale, "Pickup time", "Godzina odbioru")}</dt>
+                          <dd className="font-medium text-ink text-right">
+                            {pickupTimeLine(locale, activeBooking)}
+                          </dd>
+                        </div>
+                      )}
                       {activeResolved.guidingLanguageLabel && (
                         <div
                           data-testid="manage-guiding-language"

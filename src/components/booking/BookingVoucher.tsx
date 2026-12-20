@@ -1,5 +1,6 @@
 "use client";
 
+import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { useMemo, useSyncExternalStore } from "react";
 import Image from "next/image";
 import {
@@ -426,7 +427,7 @@ export function BookingVoucher({
                       {resolved.cityName}
                     </dd>
                   </div>
-                  {pickupLocation && (
+                  {pickupLocation && !booking.pickupTimeStatus && (
                     <div className="flex justify-between gap-3">
                       <dt className="text-slate">{v.pickupZone}</dt>
                       <dd className="text-ink text-right">
@@ -444,6 +445,17 @@ export function BookingVoucher({
                       {booking.hotelName ?? booking.pickupHotel}
                     </dd>
                   </div>
+                  {pickupTimeLine(locale, booking) && (
+                    <div
+                      data-testid="voucher-pickup-time"
+                      className="flex justify-between gap-3 border-t border-ink/10 pt-2"
+                    >
+                      <dt className="text-slate shrink-0">{tx(locale, "Pickup time", "Godzina odbioru")}</dt>
+                      <dd className="font-medium text-ink text-right min-w-0 break-words">
+                        {pickupTimeLine(locale, booking)}
+                      </dd>
+                    </div>
+                  )}
                   {resolved.guidingLanguageLabel && (
                     <div
                       data-testid="voucher-guiding-language"

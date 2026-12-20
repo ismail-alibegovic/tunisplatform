@@ -24,7 +24,7 @@ describe("regional price list", () => {
 
   it("lists Djerba prices on request, or as a proposal awaiting the operator", () => {
     const djerba = rows.filter((row) => Object.keys(row.cities).includes("djerba"));
-    expect(djerba).toHaveLength(3);
+    expect(djerba).toHaveLength(6);
     for (const row of djerba) {
       const entry = row.cities.djerba!;
       for (const tier of ["standard", "vip"] as const) {

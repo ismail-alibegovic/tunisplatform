@@ -3,20 +3,23 @@ import { waitForInteractive } from "./helpers/ready";
 
 const DJERBA = [
   "djerba-crocodile-park-heritage-museum",
-  "djerba-buggy-beach-and-off-road",
+  "djerba-hidden-gems-half-day",
   "djerba-cultural-and-berber-heritage-day",
+  "djerba-ksar-ghilane-matmata-jeep-day",
+  "djerba-south-tunisia-two-day",
+  "djerba-tozeur-matmata-douz-two-day",
 ];
 
 test.describe("Djerba island hub", () => {
   for (const lang of ["en", "pl"]) {
-    test(`Djerba lists only its three island excursions (${lang})`, async ({ page }) => {
+    test(`Djerba lists only its six island excursions (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/tours?city=djerba`);
       const cards = page.getByTestId("catalogue-results-grid").locator("article");
-      await expect(cards).toHaveCount(3);
+      await expect(cards).toHaveCount(6);
       for (const slug of DJERBA) {
         await expect(cards.locator(`h3 a[href*="${slug}"]`)).toHaveCount(1);
       }
-      await expect(page.locator("main")).not.toContainText(/zarzis/i);
+      await expect(page.locator("main")).not.toContainText(/zarzis|buggy|quad/i);
     });
 
     test(`the Djerba page and a Djerba excursion are on request, never priced at EUR 0 (${lang})`, async ({ page }) => {

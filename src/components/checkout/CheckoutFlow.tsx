@@ -90,6 +90,9 @@ import type {
   Traveller,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
+import { pickupTimeLine } from "@/lib/pickupDisplay";
+import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
+import { hasPickupSchedule, type PickupSelection } from "@/lib/djerbaPickup";
 import { RichText } from "@/lib/i18n/rich";
 
 export interface CheckoutFlowProps {
@@ -490,6 +493,22 @@ export function CheckoutFlow({
     if (hasAnyValue) {
       saveCheckoutCustomerDraft(combined);
     }
+  };
+
+  // Djerba excursions with a timetable choose a listed hotel, and its pickup
+  // time follows from it. The form still holds the hotel name as text.
+  const hasHotelSchedule = checkoutDraft ? hasPickupSchedule(checkoutDraft.tourSlug) : false;
+  const handleHotelPickupChange = (next: PickupSelection) => {
+    const name = next.hotelText?.trim() ?? "";
+    setPickupField("pickupHotel", name, { shouldValidate: name.length > 0 });
+    updateDraft({
+      pickupHotel: name,
+      hotelName: name || undefined,
+      pickupHotelId: next.hotelId,
+      pickupSession: next.session,
+      pickupTime: next.time,
+      pickupTimeStatus: next.time ? "scheduled" : "guide-confirmed",
+    });
   };
 
   const updateDraft = (patch: Partial<CheckoutDraft>) => {
@@ -946,6 +965,10 @@ export function CheckoutFlow({
             checkoutDraft.pickupLocationId ?? selectedPickupLocation?.id,
           pickupHotel: customer.pickupHotel,
           hotelName: customer.pickupHotel,
+          pickupHotelId: checkoutDraft.pickupHotelId,
+          pickupSession: checkoutDraft.pickupSession,
+          pickupTime: checkoutDraft.pickupTime,
+          pickupTimeStatus: checkoutDraft.pickupTimeStatus,
           leadTraveller: {
             firstName: customer.firstName,
             lastName: customer.lastName,
@@ -2324,6 +2347,7 @@ export function CheckoutFlow({
                   noValidate
                   className="space-y-5"
                 >
+                  {!hasHotelSchedule && (
                   <div>
                     <label
                       htmlFor="checkout-pickup-zone"
@@ -2359,7 +2383,28 @@ export function CheckoutFlow({
                       </p>
                     )}
                   </div>
+                  )}
 
+                  {hasHotelSchedule && checkoutDraft ? (
+                    <div>
+                      <HotelPickupPicker
+                        tourSlug={checkoutDraft.tourSlug}
+                        testId="checkout"
+                        value={{
+                          hotelId: checkoutDraft.pickupHotelId,
+                          hotelText: checkoutDraft.hotelName ?? checkoutDraft.pickupHotel,
+                          session: checkoutDraft.pickupSession,
+                          time: checkoutDraft.pickupTime,
+                        }}
+                        onChange={handleHotelPickupChange}
+                      />
+                      {pickupErrors.pickupHotel && (
+                        <p role="alert" className="mt-1 text-sm font-medium text-accent">
+                          {pickupErrors.pickupHotel.message}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
                   <div>
                     <label
                       htmlFor="pickupHotel"
@@ -2400,6 +2445,7 @@ export function CheckoutFlow({
                       </p>
                     )}
                   </div>
+                  )}
 
                   <div>
                     <label
@@ -2598,6 +2644,17 @@ export function CheckoutFlow({
                               {savedCustomer.pickupHotel}
                             </dd>
                           </div>
+                          {pickupTimeLine(locale, checkoutDraft) && (
+                            <div
+                              data-testid="checkout-summary-pickup-time"
+                              className="flex justify-between gap-2"
+                            >
+                              <dt>{tx(locale, "Pickup time", "Godzina odbioru")}</dt>
+                              <dd className="text-ink text-right">
+                                {pickupTimeLine(locale, checkoutDraft)}
+                              </dd>
+                            </div>
+                          )}
                         </dl>
                       ) : (
                         <p className="text-sm text-slate">

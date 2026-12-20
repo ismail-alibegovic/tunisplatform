@@ -23,6 +23,13 @@ import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
 import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
 import { pickupWindowText } from "@/lib/pickupTime";
+import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
+import {
+  describePickupSelection,
+  hasPickupSchedule,
+  pickupSessionsFor,
+  type PickupSelection,
+} from "@/lib/djerbaPickup";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   getNextAvailableDates,
@@ -178,6 +185,12 @@ export function StickyBookingModule({
   const [childAges, setChildAges] = useState<number[]>([]);
   const [customPickupId, setCustomPickupId] = useState<string>("");
   const [hotelName, setHotelName] = useState<string>("");
+  const [pickup, setPickup] = useState<PickupSelection>({});
+  // Djerba excursions with a timetable pick a hotel from the list instead of
+  // typing one; the time follows from the hotel (and morning or afternoon).
+  const hasHotelSchedule = hasPickupSchedule(tour.slug);
+  const needsPickupSession = pickupSessionsFor(tour.slug).filter((s) => s.session !== null).length > 1;
+  const pickupIncomplete = hasHotelSchedule && needsPickupSession && !pickup.session;
   const [guidingLanguage, setGuidingLanguage] = useState<GuideLanguage | "">(
     "",
   );
@@ -365,7 +378,8 @@ export function StickyBookingModule({
     ? dateValidation.available && totalGuests >= 1 && totalGuests <= 12
     : dateValidation.available &&
       !priceResult.capacityExceeded &&
-      !priceResult.belowMinimumParticipants;
+      !priceResult.belowMinimumParticipants &&
+      !pickupIncomplete;
 
   const effectiveAvailabilityStatus: AvailabilityStatus =
     !dateValidation.available
@@ -545,8 +559,11 @@ export function StickyBookingModule({
     if (effectiveVipEnquiryMode) {
       setVipFormError(null);
       setVipReceiptRef(null);
-      if (!vipHotel && hotelName.trim()) {
-        setVipHotel(hotelName.trim());
+      const vipHotelSeed = hasHotelSchedule
+        ? describePickupSelection(tour.slug, pickup).hotel
+        : hotelName.trim();
+      if (!vipHotel && vipHotelSeed) {
+        setVipHotel(vipHotelSeed);
       }
       if (!vipNotes && specialRequests.trim()) {
         setVipNotes(specialRequests.trim());
@@ -556,7 +573,10 @@ export function StickyBookingModule({
       return;
     }
 
-    const trimmedHotel = hotelName.trim();
+    const described = hasHotelSchedule
+      ? describePickupSelection(tour.slug, pickup)
+      : null;
+    const trimmedHotel = described ? described.hotel.trim() : hotelName.trim();
 
     const draft: CheckoutDraft = {
       countrySlug: tour.countrySlug ?? "tunisia",
@@ -571,6 +591,14 @@ export function StickyBookingModule({
       pickupLocationId: selectedPickupId || undefined,
       pickupHotel: trimmedHotel,
       hotelName: trimmedHotel || undefined,
+      ...(hasHotelSchedule
+        ? {
+            pickupHotelId: pickup.hotelId,
+            pickupSession: pickup.session,
+            pickupTime: described?.time ?? undefined,
+            pickupTimeStatus: described?.time ? ("scheduled" as const) : ("guide-confirmed" as const),
+          }
+        : {}),
       promoCode: activeDiscount?.code,
       discountAmount: activeDiscount?.amount,
       discountLabel: activeDiscount?.label,
@@ -1055,6 +1083,17 @@ export function StickyBookingModule({
         )}
       </fieldset>
 
+      {hasHotelSchedule && (
+        <div className="border-t border-ink/15 py-5" data-testid="booking-pickup-section">
+          <HotelPickupPicker tourSlug={tour.slug} value={pickup} onChange={setPickup} testId="booking" />
+          {pickupIncomplete && (
+            <p className="mt-2 text-[13px] text-slate" data-testid="booking-pickup-incomplete">
+              {tx(locale, "Choose morning or afternoon to continue.", "Wybierz rano lub po południu, aby kontynuować.")}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* Everything that can wait */}
       <details className="group border-y border-ink/15 [&[open]]:pb-5">
         <summary
@@ -1065,6 +1104,7 @@ export function StickyBookingModule({
           <Plus className="h-4 w-4 text-accent transition-transform group-open:rotate-45" />
         </summary>
         <div className="space-y-5 pt-2">
+          {!hasHotelSchedule && (
           <label className={labelClass}>
             {copy.hotel}
             <input
@@ -1077,7 +1117,8 @@ export function StickyBookingModule({
               className={fieldClass}
             />
           </label>
-          {pickupOptions.length > 0 && (
+          )}
+          {!hasHotelSchedule && pickupOptions.length > 0 && (
             <label className={labelClass}>
               {copy.pickup}
               <select

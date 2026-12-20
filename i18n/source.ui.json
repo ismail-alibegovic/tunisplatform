@@ -473,6 +473,10 @@
   "en": "Browse {0}'s catalogue of Standard and VIP Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.",
   "pl": true
  },
+ "2426gh9fu82": {
+  "en": "Pickup time",
+  "pl": true
+ },
  "od4czmiox9": {
   "en": "Travellers",
   "pl": true
@@ -1191,6 +1195,74 @@
   "en": "Checkpoint {0}: {1}",
   "pl": true
  },
+ "smel537sc3": {
+  "en": "Find your pickup time",
+  "pl": true
+ },
+ "bqozszou7d": {
+  "en": "Excursion",
+  "pl": true
+ },
+ "1j25cy6x3hc": {
+  "en": "Morning",
+  "pl": true
+ },
+ "1poq06sci18": {
+  "en": "Afternoon",
+  "pl": true
+ },
+ "1hev7tznyal": {
+  "en": "Departure",
+  "pl": true
+ },
+ "25a5eeovnbs": {
+  "en": "Your hotel",
+  "pl": true
+ },
+ "h7l0tbt58g": {
+  "en": "Type your hotel name",
+  "pl": true
+ },
+ "d0xyf6hvjl": {
+  "en": "Closest matches. Pick one only if it is yours.",
+  "pl": true
+ },
+ "2954fg2a8lm": {
+  "en": "No listed hotel matches.",
+  "pl": true
+ },
+ "1y7sguzdkcj": {
+  "en": "My hotel isn't listed",
+  "pl": true
+ },
+ "21ryu0p7zgt": {
+  "en": "{0} hotels found",
+  "pl": true
+ },
+ "2070dfoz6oq": {
+  "en": "Choose morning or afternoon to see your pickup time.",
+  "pl": true
+ },
+ "ar01xj4pi6": {
+  "en": "Pickup times appear next to each excursion in your plan.",
+  "pl": true
+ },
+ "1d6qxmc2nxl": {
+  "en": "Planned pickup",
+  "pl": true
+ },
+ "nejwtd9vtq": {
+  "en": "Based on the operator's {0} timetable. Your guide reconfirms the time before your trip.",
+  "pl": true
+ },
+ "fw6l6k5mwb": {
+  "en": "Your hotel is not on the operator's list. Your guide will confirm your pickup time. No time is assumed.",
+  "pl": true
+ },
+ "6hsmqht7eu": {
+  "en": "Choose your hotel to see your pickup time.",
+  "pl": true
+ },
  "cx2rqeopr3": {
   "en": "Copy this link:",
   "pl": true
@@ -1215,6 +1287,10 @@
   "en": "Leaves {0} · back {1}",
   "pl": true
  },
+ "3klm7xwpdj": {
+  "en": "Hotel pickup {0} · exact time for your hotel",
+  "pl": true
+ },
  "3mkvsgpyv7": {
   "en": "Daily",
   "pl": true
@@ -1237,10 +1313,6 @@
  },
  "72khrn1mkg": {
   "en": "Proposed: {0}",
-  "pl": true
- },
- "bqozszou7d": {
-  "en": "Excursion",
   "pl": true
  },
  "14zcq6wvmrz": {
@@ -1509,6 +1581,10 @@
   "en": "Returns",
   "pl": true
  },
+ "1g78q1irth4": {
+  "en": "depends on your hotel",
+  "pl": true
+ },
  "26gq2mujb4v": {
   "en": "Season",
   "pl": true
@@ -1545,6 +1621,10 @@
   "en": "Enjoy a more personal experience with arrangements tailored to your preferences.",
   "pl": true
  },
+ "2dexwu2c7qv": {
+  "en": "Choose morning or afternoon to continue.",
+  "pl": true
+ },
  "1lbormup2c9": {
   "en": "VIP request saved",
   "pl": true
@@ -1559,6 +1639,10 @@
  },
  "21mhsdlzlqh": {
   "en": "Breadcrumb",
+  "pl": true
+ },
+ "yf2qn8dyev": {
+  "en": "Your pickup time depends on your hotel. Find it below.",
   "pl": true
  },
  "14s4zsp34pb": {
@@ -1951,6 +2035,14 @@
  },
  "2c21tajqrxj": {
   "en": "We found no departure of {title} on a free day. It is set for {date}; change the day beside it.",
+  "pl": true
+ },
+ "1vtelg5k6o6": {
+  "en": "Pickup time confirmed by your guide",
+  "pl": true
+ },
+ "1enxufosd2s": {
+  "en": "Planned pickup {0}",
   "pl": true
  },
  "213wfygqt2k": {
@@ -2511,6 +2603,18 @@
  },
  "lf5p86ob20": {
   "en": "Indicative price, pending operator approval.",
+  "pl": true
+ },
+ "16izzxi9j91": {
+  "en": "morning departure",
+  "pl": true
+ },
+ "quhhtlhszm": {
+  "en": "afternoon departure",
+  "pl": true
+ },
+ "ftd3pt05o7": {
+  "en": "Times follow the operator's timetable and are reconfirmed before your trip.",
   "pl": true
  },
  "6mg21na6se": {
@@ -7206,10 +7310,6 @@
   "en": "Close place",
   "pl": true
  },
- "25a5eeovnbs": {
-  "en": "Your hotel",
-  "pl": true
- },
  "2cuxkoapr03": {
   "en": "For your own plan and the enquiry. It is never added to a shared link.",
   "pl": true
@@ -9763,10 +9863,6 @@
  },
  "ogmv9meyjx": {
   "en": "Move to day",
-  "pl": true
- },
- "1hev7tznyal": {
-  "en": "Departure",
   "pl": true
  },
  "18pxmgm9fc7": {

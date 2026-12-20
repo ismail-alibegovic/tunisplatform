@@ -20,6 +20,8 @@ import type {
   TourVariant,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
+import { pickupRangeFor } from "@/lib/djerbaPickup";
+import { formatPickupRanges } from "@/lib/pickupDisplay";
 
 export interface QuickFactsProps {
   tour: Tour;
@@ -101,14 +103,22 @@ export function QuickFacts({
   const { pickupWindowStart, pickupWindowEnd, departureTime, returnTime } =
     activeOption.schedule;
 
+  const hotelRanges = activeOption.citySlug === "djerba" ? pickupRangeFor(tour.slug) : [];
+
   const facts: [string, string | undefined][] = [
     [td.duration, formatActiveDuration(tour, activeOption, locale)],
     [td.departureCity, activeOption.cityName],
-    [tx(locale, "Leaves", "Wyjazd"), departureTime],
-    [tx(locale, "Returns", "Powrót"), formatReturnTime(returnTime, locale)],
+    ...(hotelRanges.length === 0
+      ? ([
+          [tx(locale, "Leaves", "Wyjazd"), departureTime],
+          [tx(locale, "Returns", "Powrót"), formatReturnTime(returnTime, locale)],
+        ] as [string, string | undefined][])
+      : []),
     [
       tx(locale, "Hotel pickup", "Odbiór z hotelu"),
-      pickupWindowStart
+      hotelRanges.length > 0
+        ? `${formatPickupRanges(locale, hotelRanges)} (${tx(locale, "depends on your hotel", "zależy od hotelu")})`
+        : pickupWindowStart
         ? `${pickupWindowStart}–${pickupWindowEnd ?? departureTime}`
         : pickupLocations[0]
           ? pickupWindowText(pickupLocations[0].pickupWindow, departureTime, locale)

@@ -44902,12 +44902,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "09:30",
-          "returnTime": "12:00",
-          "durationHours": 2.5,
+          "departureTime": "09:00",
+          "returnTime": "12:30",
+          "durationHours": 3.5,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Pickup time depends on your hotel and is shown when you choose it. Times follow the operator's schedule and are reconfirmed before your trip."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -44958,7 +44958,7 @@
             "id": "djb-croc-grp",
             "tourType": "group",
             "title": "Standard visit",
-            "description": "Shared transfer from your Djerba hotel to the park and back.",
+            "description": "Shared transfer from your Djerba hotel to the park and back. Morning and afternoon departures.",
             "vehicleLabel": "Air-conditioned minibus",
             "languages": [
               "English",
@@ -44982,8 +44982,8 @@
         "transferNote": "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
       }
     ],
-    "durationLabel": "Half-Day · 2h 30m",
-    "durationHours": 2.5,
+    "durationLabel": "Half-Day · 3h 30m",
+    "durationHours": 3.5,
     "tourTypes": [
       "group"
     ],
@@ -45004,6 +45004,7 @@
       "Personal expenses"
     ],
     "goodToKnow": [
+      "Morning and afternoon departures are offered. Choose yours when you book; the pickup time depends on your hotel.",
       "Feeding times are set by the park and may not fall during your visit.",
       "Guide languages are confirmed by the operator when your request is accepted.",
       "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
@@ -45072,10 +45073,10 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "09:30",
+        "illustrativeTime": "09:00",
         "durationMinutes": 20,
         "imageId": "djerba-blue-door",
-        "summary": "Pickup from your hotel in the Midoun, Houmt Souk or Aghir area."
+        "summary": "Pickup from your hotel at the time shown for it."
       },
       {
         "id": "cp-djb-croc-2",
@@ -45120,7 +45121,7 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~12:00",
+        "illustrativeTime": "~12:30",
         "durationMinutes": 0,
         "imageId": "djerba-dome-shrine",
         "summary": "Transfer back to your hotel."
@@ -45150,15 +45151,13 @@
     }
   },
   {
-    "id": "tour-djerba-buggy-beach-offroad",
-    "slug": "djerba-buggy-beach-and-off-road",
-    "title": "Djerba Buggy Ride: Beach & Off-Road Tracks",
-    "subtitle": "Ninety minutes at the wheel of a buggy on Djerba's sandy tracks and beach, with a guide leading and hotel transfers included.",
-    "category": "adventure-outdoor",
-    "secondaryCategories": [
-      "mediterranean-coastal"
-    ],
-    "destinationRegion": "Djerba",
+    "id": "tour-djerba-hidden-gems-half-day",
+    "slug": "djerba-hidden-gems-half-day",
+    "title": "Djerba Island Half-Day: Potters, Fortress & Souk",
+    "subtitle": "A half-day round of Djerba's heritage: a Guellala pottery workshop, Djerbahood street art, El Ghriba synagogue, the Spanish fortress and the Houmt Souk markets.",
+    "category": "cultural-historical",
+    "secondaryCategories": [],
+    "destinationRegion": "Guellala, Erriadh & Houmt Souk, Djerba",
     "countrySlug": "tunisia",
     "featured": false,
     "primaryDepartureCity": "djerba",
@@ -45197,12 +45196,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "10:00",
-          "returnTime": "11:30",
-          "durationHours": 1.5,
+          "departureTime": "07:00",
+          "returnTime": "12:30",
+          "durationHours": 5.5,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Pickup time depends on your hotel and is shown when you choose it. Times follow the operator's schedule and are reconfirmed before your trip."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -45250,26 +45249,26 @@
         ],
         "variants": [
           {
-            "id": "djb-buggy-two",
+            "id": "djb-gems-grp",
             "tourType": "group",
-            "title": "One buggy, up to 2 riders",
-            "description": "The price is for the buggy, shared by one or two riders, with a guide leading the group.",
-            "vehicleLabel": "Two-seat buggy",
+            "title": "Standard tour",
+            "description": "A shared tour with a guide, collected from your Djerba hotel. Morning and afternoon departures.",
+            "vehicleLabel": "Air-conditioned minibus",
             "languages": [
               "English",
               "French"
             ],
             "priceRule": {
-              "id": "r-djb-buggy-two",
+              "id": "r-djb-gems-grp",
               "basis": "on-request",
               "currency": "EUR",
               "adultPrice": null,
               "childPrice": null,
               "childMaxAge": 12,
               "minParticipants": 1,
-              "maxParticipants": 2,
+              "maxParticipants": 16,
               "depositPercentage": 30,
-              "priceNote": "Priced per buggy (one or two riders), not per person. Price on request until the operator approves a proposed price.",
+              "priceNote": "Price on request. A proposed price is published only after the operator approves it.",
               "priceStatus": "on-request"
             }
           }
@@ -45277,31 +45276,33 @@
         "transferNote": "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
       }
     ],
-    "durationLabel": "Half-Day · 1h 30m",
-    "durationHours": 1.5,
+    "durationLabel": "Half-Day · about 5h 30m",
+    "durationHours": 5.5,
     "tourTypes": [
       "group"
     ],
-    "summary": "Drive a two-seat buggy behind your guide on sandy inland tracks and along the beach. The price is per buggy, for one or two riders, with hotel transfers included.",
-    "editorialDescription": "After a short safety briefing you take the wheel and follow your guide out of the base onto sandy tracks between palms and low island fields. The route then opens onto the beach, where the ride runs along the water's edge before heading back.\n\nEach buggy takes one or two people. Children from six can ride as passengers next to an adult driver. Expect sand and dust: sunglasses and clothes you do not mind getting dirty are a good idea.",
+    "summary": "Meet a potter in Guellala, walk the Djerbahood murals, visit El Ghriba synagogue and the Spanish fortress, and finish in the Houmt Souk markets. Hotel pickup and return are included.",
+    "editorialDescription": "This is the island in half a day. The tour starts in Guellala, the pottery village, where a local potter shows how the clay is worked. It continues to Erriadh, whose lanes became the open-air street-art gallery known as Djerbahood, and to El Ghriba, one of the oldest synagogues in Africa.\n\nThe last stops are in the north: the Spanish fortress by the harbour in Houmt Souk, then the covered markets of the old town, where there is time to browse. You can choose a morning or an afternoon departure, and you are back at your hotel in about four hours.",
     "highlights": [
-      "Drive your own buggy behind a guide",
-      "Sandy inland tracks and a stretch along the beach",
-      "Hotel pickup and drop-off on Djerba"
+      "A pottery workshop with a Guellala artisan",
+      "The Djerbahood murals and El Ghriba synagogue in Erriadh",
+      "The Spanish fortress and the markets of Houmt Souk",
+      "Morning or afternoon departure from your hotel"
     ],
     "included": [
-      "Hotel pickup and drop-off on Djerba",
-      "Buggy for one or two riders, with fuel",
-      "Guide leading the ride"
+      "Hotel pickup and return on Djerba",
+      "Guide for the tour",
+      "Visit to a pottery workshop"
     ],
     "excluded": [
+      "Entry fees, unless the operator confirms them as included",
       "Food and drinks",
-      "Personal expenses"
+      "Purchases from artisans and in the markets"
     ],
     "goodToKnow": [
-      "The price is per buggy, not per person. One buggy carries one or two riders.",
-      "Children aged 6 and over can ride as passengers with an adult driver.",
-      "Drivers need to be adults; the operator confirms any licence requirement with your booking.",
+      "Choose a morning or an afternoon departure when you book. Your pickup time depends on your hotel.",
+      "Modest clothing covering shoulders and knees is needed at El Ghriba.",
+      "El Ghriba may close for religious holidays and pilgrimage days; the operator adjusts the route if so.",
       "Guide languages are confirmed by the operator when your request is accepted.",
       "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
     ],
@@ -45309,38 +45310,27 @@
       "English",
       "French"
     ],
-    "difficulty": "active",
+    "difficulty": "easy",
     "familyFriendly": true,
     "images": [
       {
-        "id": "activity-beach-buggy",
-        "src": "/images/activities/activity-beach-buggy.webp",
-        "alt": "Red open buggy with two riders driving along a sandy beach",
-        "caption": "An open buggy on a sandy beach. Illustrative photo, not taken on Djerba.",
+        "id": "djerba-blue-windows",
+        "src": "/images/destinations/djerba-blue-windows.webp",
+        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
+        "caption": "Blue shutters and an iron balcony on Djerba.",
         "width": 1440,
         "height": 960,
-        "credit": "Iago Yoshimi Seo",
+        "credit": "Anes mchayaa",
         "license": "Unsplash License",
         "isPrimary": true
       },
       {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy Djerba beach with parasols and turquoise shallows",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "id": "djerba-dome-shrine",
+        "src": "/images/destinations/djerba-dome-shrine.webp",
+        "alt": "Whitewashed domed shrine and mosque standing on open ground on Djerba",
+        "caption": "A domed whitewashed shrine on Djerba.",
         "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
-        "width": 1440,
-        "height": 808,
+        "height": 960,
         "credit": "Anes mchayaa",
         "license": "Unsplash License",
         "isPrimary": false
@@ -45355,11 +45345,22 @@
         "credit": "Anes mchayaa",
         "license": "Unsplash License",
         "isPrimary": false
+      },
+      {
+        "id": "djerba-fishing-boat",
+        "src": "/images/destinations/djerba-fishing-boat.webp",
+        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
+        "caption": "A small fishing boat on the calm water around Djerba.",
+        "width": 1440,
+        "height": 808,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
       }
     ],
     "checkpoints": [
       {
-        "id": "cp-djb-buggy-1",
+        "id": "cp-djb-gems-1",
         "order": 1,
         "day": 1,
         "type": "departure",
@@ -45369,46 +45370,62 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "10:00",
-        "durationMinutes": 15,
+        "illustrativeTime": "07:00",
+        "durationMinutes": 45,
         "imageId": "djerba-blue-door",
-        "summary": "Transfer from your hotel to the buggy base."
+        "summary": "Pickup from your hotel at the time shown for it."
       },
       {
-        "id": "cp-djb-buggy-2",
+        "id": "cp-djb-gems-2",
         "order": 2,
         "day": 1,
         "type": "attraction",
-        "title": "Off-road tracks",
-        "locationName": "Inland tracks on Djerba",
+        "title": "Guellala pottery workshop",
+        "locationName": "Guellala",
         "coordinates": [
-          33.8105,
-          10.9802
+          33.7272,
+          10.8628
         ],
-        "illustrativeTime": "~10:15",
-        "durationMinutes": 35,
-        "imageId": "activity-beach-buggy",
-        "summary": "Safety briefing, then sandy tracks between palms and fields."
+        "illustrativeTime": "~08:00",
+        "durationMinutes": 60,
+        "imageId": "djerba-blue-windows",
+        "summary": "A local potter shows how the island's clay is worked."
       },
       {
-        "id": "cp-djb-buggy-3",
+        "id": "cp-djb-gems-3",
         "order": 3,
         "day": 1,
         "type": "attraction",
-        "title": "Beach ride",
-        "locationName": "Djerba east coast beach",
+        "title": "Djerbahood and El Ghriba",
+        "locationName": "Erriadh",
         "coordinates": [
-          33.7905,
-          11.0315
+          33.8165,
+          10.8575
         ],
-        "illustrativeTime": "~10:50",
-        "durationMinutes": 30,
-        "imageId": "djerba-beach",
-        "summary": "The ride continues along the beach before heading back to the base."
+        "illustrativeTime": "~09:15",
+        "durationMinutes": 75,
+        "imageId": "djerba-dome-shrine",
+        "summary": "The street-art lanes of Djerbahood, then El Ghriba synagogue."
       },
       {
-        "id": "cp-djb-buggy-4",
+        "id": "cp-djb-gems-4",
         "order": 4,
+        "day": 1,
+        "type": "attraction",
+        "title": "Spanish fortress and Houmt Souk markets",
+        "locationName": "Houmt Souk",
+        "coordinates": [
+          33.8756,
+          10.8575
+        ],
+        "illustrativeTime": "~10:45",
+        "durationMinutes": 75,
+        "imageId": "djerba-fishing-boat",
+        "summary": "The fortress by the harbour, then the covered markets of the old town."
+      },
+      {
+        "id": "cp-djb-gems-5",
+        "order": 5,
         "day": 1,
         "type": "return",
         "title": "Back at your hotel",
@@ -45417,20 +45434,20 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~11:30",
+        "illustrativeTime": "~12:30",
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "djerba-beach",
         "summary": "Transfer back to your hotel."
       }
     ],
     "faqs": [
       {
-        "question": "Is the price per person?",
-        "answer": "No. The price is for one buggy, which carries one or two riders. Two people sharing a buggy pay one buggy price."
+        "question": "Can I choose a morning or an afternoon tour?",
+        "answer": "Yes. Both are offered. Pick one when you book; the pickup time then follows from your hotel."
       },
       {
-        "question": "Can children take part?",
-        "answer": "Children aged 6 and over can ride as passengers next to an adult driver."
+        "question": "Is lunch included?",
+        "answer": "No. The tour lasts about four hours, so there is no lunch stop; the operator confirms any snack arrangements with your booking."
       }
     ],
     "recommendedSeasons": [
@@ -45438,10 +45455,10 @@
       "autumn",
       "winter"
     ],
-    "seasonalNote": "Runs all year on request. In summer, an early slot avoids the midday heat.",
+    "seasonalNote": "Runs all year on request. In July and August choose the morning departure for the cooler hours.",
     "weatherDependency": {
-      "level": "moderate",
-      "note": "Open vehicles on sand: strong wind or rain can move or cancel a ride."
+      "level": "low",
+      "note": "Short walks between the vehicle and each stop."
     }
   },
   {
@@ -45781,6 +45798,974 @@
     "weatherDependency": {
       "level": "low",
       "note": "Mostly short walks between the car and each site."
+    }
+  },
+  {
+    "id": "tour-djerba-ksar-ghilane-matmata-jeep-day",
+    "slug": "djerba-ksar-ghilane-matmata-jeep-day",
+    "title": "Matmata & Ksar Ghilane by 4x4: Full-Day Desert Safari from Djerba",
+    "subtitle": "A long day by 4x4 from Djerba: the cave dwellings of Matmata, film locations in the hills and the palm oasis of Ksar Ghilane at the edge of the Sahara.",
+    "category": "sahara-desert",
+    "secondaryCategories": [
+      "cultural-historical"
+    ],
+    "destinationRegion": "Matmata & Ksar Ghilane",
+    "countrySlug": "tunisia",
+    "featured": false,
+    "primaryDepartureCity": "djerba",
+    "departureCitySlugs": [
+      "djerba"
+    ],
+    "durationDays": 1,
+    "cancellationPolicy": "Cancellation and rescheduling terms are confirmed by the operator prior to booking.",
+    "verificationStatus": "inferred-demo",
+    "confirmationStatus": "demo-illustrative",
+    "sourceUrls": [],
+    "availableSeasons": [
+      "spring",
+      "summer",
+      "peak-summer",
+      "autumn",
+      "winter"
+    ],
+    "operatingMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "departureOptions": [
+      {
+        "citySlug": "djerba",
+        "cityName": "Djerba",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "05:55",
+          "returnTime": "19:00",
+          "durationHours": 13.08,
+          "durationDays": 1,
+          "overnightIncluded": false,
+          "scheduleNote": "Pickup time depends on your hotel and is shown when you choose it. Times follow the operator's schedule and are reconfirmed before your trip."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "dateExceptions": [],
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "peak-summer",
+            "autumn",
+            "winter"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "minAdvanceHours": 24,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availabilityStatusOverride": "on-request",
+          "availabilityNote": "Days and times are confirmed by the operator for each request."
+        },
+        "pickupLocationIds": [
+          "djerba-midoun-zone",
+          "djerba-houmt-souk",
+          "djerba-aghir"
+        ],
+        "variants": [
+          {
+            "id": "djb-jeep-grp",
+            "tourType": "group",
+            "title": "Standard day",
+            "description": "A shared 4x4 day with a driver-guide, collected from your Djerba hotel.",
+            "vehicleLabel": "4x4 vehicle",
+            "languages": [
+              "English",
+              "French"
+            ],
+            "priceRule": {
+              "id": "r-djb-jeep-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 1,
+              "maxParticipants": 12,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. A proposed price is published only after the operator approves it.",
+              "priceStatus": "on-request"
+            }
+          }
+        ],
+        "transferNote": "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+      }
+    ],
+    "durationLabel": "Full-Day",
+    "durationHours": 13.08,
+    "tourTypes": [
+      "group"
+    ],
+    "summary": "Leave Djerba early for Matmata's cave dwellings, then cross the desert tracks to Ksar Ghilane, an oasis of palms around a warm spring. Hotel pickup and return are included.",
+    "editorialDescription": "This is a long day, and it starts early. A 4x4 takes you from your Djerba hotel across the mainland to Matmata, where families have lived in dwellings dug into the hillside for centuries. Some of these courtyards have appeared in films, and your driver-guide points out the locations.\n\nThe road then turns to desert tracks and runs south to Ksar Ghilane, an oasis of date palms around a warm spring at the edge of the Sahara. After time at the oasis you drive back to Djerba. The route can change with the weather and the state of the tracks.",
+    "highlights": [
+      "The cave dwellings of Matmata and their sunken courtyards",
+      "Desert tracks by 4x4 to the Ksar Ghilane oasis",
+      "Film locations in the southern hills",
+      "Hotel pickup and return on Djerba"
+    ],
+    "included": [
+      "Hotel pickup and return on Djerba",
+      "4x4 vehicle with driver-guide"
+    ],
+    "excluded": [
+      "Entry fees, unless the operator confirms them as included",
+      "Personal expenses"
+    ],
+    "goodToKnow": [
+      "This is a full day with early pickup and long drives. Your pickup time depends on your hotel.",
+      "Lunch arrangements are confirmed by the operator when your request is accepted.",
+      "The route can change with the weather and the state of the tracks.",
+      "Guide languages are confirmed by the operator when your request is accepted.",
+      "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+    ],
+    "languages": [
+      "English",
+      "French"
+    ],
+    "difficulty": "moderate",
+    "familyFriendly": false,
+    "images": [
+      {
+        "id": "ksar-ghilane-oasis",
+        "src": "/images/destinations/ksar-ghilane-oasis.webp",
+        "alt": "Date palms surrounding the desert oasis of Ksar Ghilane amid orange Sahara dunes",
+        "caption": "Palm groves framing the Saharan oasis spring of Ksar Ghilane.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Jérôme Prax jeromeprax",
+        "license": "CC0",
+        "isPrimary": true
+      },
+      {
+        "id": "matmata-berber-interior",
+        "src": "/images/destinations/matmata-berber-interior.webp",
+        "alt": "Whitewashed arches and earthen caves of Hotel Sidi Driss in Matmata",
+        "caption": "Subterranean Berber courtyard and film heritage site in Matmata.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Habib M'henni",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-troglodyte-pit",
+        "src": "/images/destinations/matmata-troglodyte-pit.webp",
+        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
+        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "Yamen",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "douz-desert-dunes",
+        "src": "/images/destinations/douz-desert-dunes.webp",
+        "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
+        "caption": "Saharan sand ridges rising beyond the oasis town of Douz.",
+        "width": 1440,
+        "height": 960,
+        "credit": "McKay Savage from London, UK",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-djb-jeep-1",
+        "order": 1,
+        "day": 1,
+        "type": "departure",
+        "title": "Early pickup at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "05:55",
+        "durationMinutes": 65,
+        "imageId": "djerba-blue-door",
+        "summary": "Pickup from your hotel at the time shown for it, then the road to the mainland."
+      },
+      {
+        "id": "cp-djb-jeep-2",
+        "order": 2,
+        "day": 1,
+        "type": "attraction",
+        "title": "Matmata cave dwellings",
+        "locationName": "Matmata",
+        "coordinates": [
+          33.5446,
+          9.967
+        ],
+        "illustrativeTime": "~10:00",
+        "durationMinutes": 90,
+        "imageId": "matmata-troglodyte-pit",
+        "summary": "A sunken courtyard home, and film locations in the hills."
+      },
+      {
+        "id": "cp-djb-jeep-3",
+        "order": 3,
+        "day": 1,
+        "type": "attraction",
+        "title": "Ksar Ghilane oasis",
+        "locationName": "Ksar Ghilane",
+        "coordinates": [
+          32.9886,
+          9.6394
+        ],
+        "illustrativeTime": "~13:30",
+        "durationMinutes": 150,
+        "imageId": "ksar-ghilane-oasis",
+        "summary": "Desert tracks by 4x4 to the palm oasis and its warm spring."
+      },
+      {
+        "id": "cp-djb-jeep-4",
+        "order": 4,
+        "day": 1,
+        "type": "return",
+        "title": "Back at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "~19:00",
+        "durationMinutes": 0,
+        "imageId": "djerba-beach",
+        "summary": "The drive back to Djerba and your hotel."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is this suitable for young children?",
+        "answer": "It is a very long day with early pickup and rough tracks, so it suits older children and adults better. Ask the operator about your party."
+      },
+      {
+        "question": "Why is the pickup so early?",
+        "answer": "The oasis is a long way from Djerba. Pickups start at about 06:00, and the time depends on your hotel."
+      }
+    ],
+    "recommendedSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "seasonalNote": "Runs all year on request. In July and August the desert is very hot and the operator may adjust the route.",
+    "weatherDependency": {
+      "level": "moderate",
+      "note": "Desert tracks can close after heavy rain or in strong wind."
+    }
+  },
+  {
+    "id": "tour-djerba-south-tunisia-two-day",
+    "slug": "djerba-south-tunisia-two-day",
+    "title": "South Tunisia in Two Days: Tataouine, Matmata & a Berber Night",
+    "subtitle": "Two days from Djerba through the Berber south: Tataouine, Chenini and the granary of Ksar Hadada, a night in the desert hills, then Matmata and Toujane.",
+    "category": "sahara-desert",
+    "secondaryCategories": [
+      "cultural-historical"
+    ],
+    "destinationRegion": "Tataouine, Chenini & Matmata",
+    "countrySlug": "tunisia",
+    "featured": false,
+    "primaryDepartureCity": "djerba",
+    "departureCitySlugs": [
+      "djerba"
+    ],
+    "durationDays": 2,
+    "cancellationPolicy": "Cancellation and rescheduling terms are confirmed by the operator prior to booking.",
+    "verificationStatus": "inferred-demo",
+    "confirmationStatus": "demo-illustrative",
+    "sourceUrls": [],
+    "availableSeasons": [
+      "spring",
+      "summer",
+      "peak-summer",
+      "autumn",
+      "winter"
+    ],
+    "operatingMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "departureOptions": [
+      {
+        "citySlug": "djerba",
+        "cityName": "Djerba",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "05:55",
+          "returnTime": "20:00 (+1 day)",
+          "durationHours": 38.08,
+          "durationDays": 2,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup time depends on your hotel and is shown when you choose it. Times follow the operator's schedule and are reconfirmed before your trip."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "dateExceptions": [],
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "peak-summer",
+            "autumn",
+            "winter"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "minAdvanceHours": 24,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availabilityStatusOverride": "on-request",
+          "availabilityNote": "Days and times are confirmed by the operator for each request."
+        },
+        "pickupLocationIds": [
+          "djerba-midoun-zone",
+          "djerba-houmt-souk",
+          "djerba-aghir"
+        ],
+        "variants": [
+          {
+            "id": "djb-south2-grp",
+            "tourType": "group",
+            "title": "Standard two-day trip",
+            "description": "A shared two-day trip with a guide and one night away, collected from your Djerba hotel.",
+            "vehicleLabel": "Air-conditioned minibus or 4x4",
+            "languages": [
+              "English",
+              "French"
+            ],
+            "priceRule": {
+              "id": "r-djb-south2-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 1,
+              "maxParticipants": 12,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. A proposed price is published only after the operator approves it.",
+              "priceStatus": "on-request"
+            }
+          }
+        ],
+        "transferNote": "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+      }
+    ],
+    "durationLabel": "2 Days / 1 Night",
+    "durationHours": 38.08,
+    "tourTypes": [
+      "group"
+    ],
+    "summary": "Visit Tataouine, the hill village of Chenini and the granary of Ksar Hadada, spend the night in the Berber south, then see Matmata and Toujane on the way back. Hotel pickup and return are included.",
+    "editorialDescription": "The first day heads inland from Djerba to the Tataouine region, where Berber villages sit on the hilltops and communities stored their harvests in vaulted granaries. You visit Chenini and Ksar Hadada, one of the best-known granaries, and the day ends with a sunset over the desert.\n\nThe night is spent in the Berber south, with dinner and an evening of Berber music. On the second day the trip goes on to Matmata, known for its cave dwellings, and to the hill village of Toujane before the drive back to Djerba. The operator confirms where the night is spent, a cave-style dwelling or a camp.",
+    "highlights": [
+      "Chenini hill village and the vaulted granary of Ksar Hadada",
+      "Sunset over the desert and a night in the Berber south",
+      "Matmata's cave dwellings and the village of Toujane",
+      "Hotel pickup and return on Djerba"
+    ],
+    "included": [
+      "Hotel pickup and return on Djerba",
+      "Guide and transport for both days",
+      "One night's accommodation with dinner and breakfast"
+    ],
+    "excluded": [
+      "Entry fees, unless the operator confirms them as included",
+      "Lunches and drinks",
+      "Personal expenses"
+    ],
+    "goodToKnow": [
+      "Two long days with early pickup. Your pickup time depends on your hotel.",
+      "The operator confirms the night's accommodation, a cave-style dwelling or a camp, with your request.",
+      "Pack for a cool night in the desert hills in winter.",
+      "Guide languages are confirmed by the operator when your request is accepted.",
+      "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+    ],
+    "languages": [
+      "English",
+      "French"
+    ],
+    "difficulty": "moderate",
+    "familyFriendly": true,
+    "images": [
+      {
+        "id": "chenini-village",
+        "src": "/images/places/chenini-village.webp",
+        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
+        "caption": "The hilltop village of Chenini.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": true
+      },
+      {
+        "id": "ksar-hadada",
+        "src": "/images/places/ksar-hadada.webp",
+        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
+        "caption": "The old granaries of Ksar Hadada.",
+        "width": 1440,
+        "height": 882,
+        "credit": "Smailtn",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-berber-interior",
+        "src": "/images/destinations/matmata-berber-interior.webp",
+        "alt": "Whitewashed arches and earthen caves of Hotel Sidi Driss in Matmata",
+        "caption": "Subterranean Berber courtyard and film heritage site in Matmata.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Habib M'henni",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "activity-desert-camp-stars",
+        "src": "/images/activities/activity-desert-camp-stars.webp",
+        "alt": "Woven Berber desert camp tents nestled amid golden Sahara dunes at dusk",
+        "caption": "Overnight Saharan camp nestled in the tranquil sand dunes.",
+        "width": 1440,
+        "height": 960,
+        "credit": "cattan2011",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-djb-south2-1",
+        "order": 1,
+        "day": 1,
+        "type": "departure",
+        "title": "Early pickup at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "05:55",
+        "durationMinutes": 65,
+        "imageId": "djerba-blue-door",
+        "summary": "Pickup from your hotel at the time shown for it, then the road inland."
+      },
+      {
+        "id": "cp-djb-south2-2",
+        "order": 2,
+        "day": 1,
+        "type": "attraction",
+        "title": "Tataouine and Chenini",
+        "locationName": "Tataouine region",
+        "coordinates": [
+          32.9102,
+          10.2486
+        ],
+        "illustrativeTime": "~10:00",
+        "durationMinutes": 120,
+        "imageId": "chenini-village",
+        "summary": "Berber hill villages and their stone houses."
+      },
+      {
+        "id": "cp-djb-south2-3",
+        "order": 3,
+        "day": 1,
+        "type": "attraction",
+        "title": "Ksar Hadada and desert sunset",
+        "locationName": "Ksar Hadada",
+        "coordinates": [
+          32.8964,
+          10.2253
+        ],
+        "illustrativeTime": "~15:00",
+        "durationMinutes": 150,
+        "imageId": "ksar-hadada",
+        "summary": "A vaulted granary used as a film location, then the sunset over the desert."
+      },
+      {
+        "id": "cp-djb-south2-4",
+        "order": 4,
+        "day": 1,
+        "type": "overnight",
+        "title": "Night in the Berber south",
+        "locationName": "Confirmed by the operator",
+        "coordinates": [
+          33.2,
+          10.1
+        ],
+        "illustrativeTime": "~19:30",
+        "durationMinutes": 0,
+        "imageId": "activity-desert-camp-stars",
+        "summary": "Dinner, Berber music and a night in a cave-style dwelling or a camp."
+      },
+      {
+        "id": "cp-djb-south2-5",
+        "order": 5,
+        "day": 2,
+        "type": "attraction",
+        "title": "Matmata cave dwellings",
+        "locationName": "Matmata",
+        "coordinates": [
+          33.5446,
+          9.967
+        ],
+        "illustrativeTime": "~09:30",
+        "durationMinutes": 90,
+        "imageId": "matmata-berber-interior",
+        "summary": "Courtyard homes dug into the hillside."
+      },
+      {
+        "id": "cp-djb-south2-6",
+        "order": 6,
+        "day": 2,
+        "type": "return",
+        "title": "Toujane and the return to Djerba",
+        "locationName": "Toujane, then your hotel on Djerba",
+        "coordinates": [
+          33.5,
+          10.1
+        ],
+        "illustrativeTime": "~20:00",
+        "durationMinutes": 0,
+        "imageId": "djerba-beach",
+        "summary": "The hill village of Toujane, then the drive back to your hotel."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Where do we sleep?",
+        "answer": "The operator confirms the accommodation with your request: a cave-style dwelling or a desert camp."
+      },
+      {
+        "question": "Can I leave luggage at my hotel?",
+        "answer": "Yes. Take a small bag for one night; the rest stays at your Djerba hotel."
+      }
+    ],
+    "recommendedSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "seasonalNote": "Runs all year on request. In July and August the south is very hot and the operator may adjust the route.",
+    "weatherDependency": {
+      "level": "moderate",
+      "note": "Desert and hill roads can close after heavy rain or in strong wind."
+    }
+  },
+  {
+    "id": "tour-djerba-tozeur-matmata-douz-two-day",
+    "slug": "djerba-tozeur-matmata-douz-two-day",
+    "title": "Djerba to Tozeur in Two Days: Matmata, Douz & the Salt Lake",
+    "subtitle": "Two days from Djerba to the oasis city of Tozeur: Matmata, the dunes at Douz, the Chott el Djerid salt lake, then the mountain oases and film sets.",
+    "category": "sahara-desert",
+    "secondaryCategories": [
+      "cultural-historical"
+    ],
+    "destinationRegion": "Matmata, Douz & Tozeur",
+    "countrySlug": "tunisia",
+    "featured": false,
+    "primaryDepartureCity": "djerba",
+    "departureCitySlugs": [
+      "djerba"
+    ],
+    "durationDays": 2,
+    "cancellationPolicy": "Cancellation and rescheduling terms are confirmed by the operator prior to booking.",
+    "verificationStatus": "inferred-demo",
+    "confirmationStatus": "demo-illustrative",
+    "sourceUrls": [],
+    "availableSeasons": [
+      "spring",
+      "summer",
+      "peak-summer",
+      "autumn",
+      "winter"
+    ],
+    "operatingMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "departureOptions": [
+      {
+        "citySlug": "djerba",
+        "cityName": "Djerba",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "05:55",
+          "returnTime": "21:00 (+1 day)",
+          "durationHours": 39.08,
+          "durationDays": 2,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup time depends on your hotel and is shown when you choose it. Times follow the operator's schedule and are reconfirmed before your trip."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "dateExceptions": [],
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "peak-summer",
+            "autumn",
+            "winter"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "minAdvanceHours": 24,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availabilityStatusOverride": "on-request",
+          "availabilityNote": "Days and times are confirmed by the operator for each request."
+        },
+        "pickupLocationIds": [
+          "djerba-midoun-zone",
+          "djerba-houmt-souk",
+          "djerba-aghir"
+        ],
+        "variants": [
+          {
+            "id": "djb-tozeur2-grp",
+            "tourType": "group",
+            "title": "Standard two-day trip",
+            "description": "A shared two-day trip with a guide and a hotel night in Tozeur, collected from your Djerba hotel.",
+            "vehicleLabel": "Air-conditioned minibus or 4x4",
+            "languages": [
+              "English",
+              "French"
+            ],
+            "priceRule": {
+              "id": "r-djb-tozeur2-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 1,
+              "maxParticipants": 12,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. A proposed price is published only after the operator approves it.",
+              "priceStatus": "on-request"
+            }
+          }
+        ],
+        "transferNote": "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+      }
+    ],
+    "durationLabel": "2 Days / 1 Night",
+    "durationHours": 39.08,
+    "tourTypes": [
+      "group"
+    ],
+    "summary": "Cross to the mainland for Matmata and the dunes at Douz, drive over the Chott el Djerid salt lake to Tozeur, and see its medina and the mountain oases the next day. Hotel pickup and return are included.",
+    "editorialDescription": "The first day starts early with the crossing from Djerba, then the road west to the cave dwellings of Matmata and on to Douz, the gateway to the Sahara, where the dunes begin. In the afternoon the road runs across the Chott el Djerid, a vast salt flat, to the palm oasis of Tozeur, where you spend the night.\n\nThe second day begins with a walk through Tozeur's old brick-patterned medina. Then come the mountain oases of Chebika and Tamerza and the desert sets used in film-making, before the long drive back to Djerba. The exact order and stops are confirmed by the operator.",
+    "highlights": [
+      "Matmata's cave dwellings and the dunes at Douz",
+      "A drive across the Chott el Djerid salt lake",
+      "Tozeur's brick medina and palm oasis",
+      "The mountain oases of Chebika and Tamerza"
+    ],
+    "included": [
+      "Hotel pickup and return on Djerba",
+      "Guide and transport for both days",
+      "One night in a hotel in Tozeur with breakfast"
+    ],
+    "excluded": [
+      "Entry fees, unless the operator confirms them as included",
+      "Lunches, dinner and drinks",
+      "Personal expenses"
+    ],
+    "goodToKnow": [
+      "Two long days with early pickup. Your pickup time depends on your hotel.",
+      "The exact order and stops are confirmed by the operator and can change with the weather.",
+      "Guide languages are confirmed by the operator when your request is accepted.",
+      "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+    ],
+    "languages": [
+      "English",
+      "French"
+    ],
+    "difficulty": "moderate",
+    "familyFriendly": true,
+    "images": [
+      {
+        "id": "chott-el-jerid-salt-lake",
+        "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
+        "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
+        "caption": "Mineral salt crusts glistening across the Chott El Jerid basin.",
+        "width": 1440,
+        "height": 962,
+        "credit": "Benmahjoub mohamed",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": true
+      },
+      {
+        "id": "tozeur-oasis-palms",
+        "src": "/images/destinations/tozeur-oasis-palms.webp",
+        "alt": "Warm sunset light filtering through dense date palm groves in the Tozeur oasis",
+        "caption": "Golden hour over the historic date-palm oasis of Tozeur.",
+        "width": 1440,
+        "height": 955,
+        "credit": "Cyril Romier",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "douz-desert-dunes",
+        "src": "/images/destinations/douz-desert-dunes.webp",
+        "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
+        "caption": "Saharan sand ridges rising beyond the oasis town of Douz.",
+        "width": 1440,
+        "height": 960,
+        "credit": "McKay Savage from London, UK",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "chebika-mountain-oasis",
+        "src": "/images/destinations/chebika-mountain-oasis.webp",
+        "alt": "Spring-fed waterfall cascading into emerald pools among palm trees in Chebika gorge",
+        "caption": "The mountain spring waterfall hidden inside Chebika oasis.",
+        "width": 1160,
+        "height": 770,
+        "credit": "Dennis G. Jarvis",
+        "license": "CC BY-SA 2.0",
+        "isPrimary": false
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-djb-toz2-1",
+        "order": 1,
+        "day": 1,
+        "type": "departure",
+        "title": "Early pickup at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "05:55",
+        "durationMinutes": 65,
+        "imageId": "djerba-blue-door",
+        "summary": "Pickup from your hotel at the time shown for it, then the crossing to the mainland."
+      },
+      {
+        "id": "cp-djb-toz2-2",
+        "order": 2,
+        "day": 1,
+        "type": "attraction",
+        "title": "Matmata cave dwellings",
+        "locationName": "Matmata",
+        "coordinates": [
+          33.5446,
+          9.967
+        ],
+        "illustrativeTime": "~10:30",
+        "durationMinutes": 75,
+        "imageId": "matmata-troglodyte-pit",
+        "summary": "A sunken courtyard home in the hills."
+      },
+      {
+        "id": "cp-djb-toz2-3",
+        "order": 3,
+        "day": 1,
+        "type": "attraction",
+        "title": "Douz, gateway to the Sahara",
+        "locationName": "Douz",
+        "coordinates": [
+          33.4574,
+          9.0206
+        ],
+        "illustrativeTime": "~13:00",
+        "durationMinutes": 90,
+        "imageId": "douz-desert-dunes",
+        "summary": "Time at the edge of the dunes."
+      },
+      {
+        "id": "cp-djb-toz2-4",
+        "order": 4,
+        "day": 1,
+        "type": "overnight",
+        "title": "Chott el Djerid and night in Tozeur",
+        "locationName": "Tozeur",
+        "coordinates": [
+          33.9197,
+          8.1335
+        ],
+        "illustrativeTime": "~18:30",
+        "durationMinutes": 0,
+        "imageId": "tozeur-oasis-palms",
+        "summary": "The road across the salt lake to the oasis city, and a hotel night."
+      },
+      {
+        "id": "cp-djb-toz2-5",
+        "order": 5,
+        "day": 2,
+        "type": "attraction",
+        "title": "Tozeur medina",
+        "locationName": "Tozeur",
+        "coordinates": [
+          33.9197,
+          8.1335
+        ],
+        "illustrativeTime": "~09:00",
+        "durationMinutes": 75,
+        "imageId": "tozeur-medina-bricks",
+        "summary": "A walk through the old quarter with its patterned brickwork."
+      },
+      {
+        "id": "cp-djb-toz2-6",
+        "order": 6,
+        "day": 2,
+        "type": "attraction",
+        "title": "Chebika and Tamerza oases",
+        "locationName": "Chebika and Tamerza",
+        "coordinates": [
+          34.3,
+          7.95
+        ],
+        "illustrativeTime": "~11:00",
+        "durationMinutes": 150,
+        "imageId": "chebika-mountain-oasis",
+        "summary": "Spring-fed pools and palm groves in the mountains, and the desert film sets."
+      },
+      {
+        "id": "cp-djb-toz2-7",
+        "order": 7,
+        "day": 2,
+        "type": "return",
+        "title": "Return to Djerba",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "~21:00",
+        "durationMinutes": 0,
+        "imageId": "djerba-beach",
+        "summary": "The long drive back to Djerba and your hotel."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Where is the night spent?",
+        "answer": "In a hotel in Tozeur. The operator confirms the hotel with your request."
+      },
+      {
+        "question": "Is the second day very long?",
+        "answer": "Yes. After the mountain oases there is a long drive back to Djerba, so you return late in the evening."
+      }
+    ],
+    "recommendedSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "seasonalNote": "Runs all year on request. In July and August the south is very hot and the operator may adjust the route.",
+    "weatherDependency": {
+      "level": "moderate",
+      "note": "Desert roads can close after heavy rain or in strong wind."
     }
   }
 ]

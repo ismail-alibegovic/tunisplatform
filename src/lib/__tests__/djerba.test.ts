@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { detectTripConflicts, type PlannedTripItem } from "@/lib/availability";
 import {
@@ -12,6 +14,7 @@ import { PACKAGES, packageCities } from "@/lib/packages";
 import { getPlaceIds, recommendTours } from "@/lib/recommend";
 import { MAINLAND_HUB_SLUGS } from "@/types/domain";
 
+const readRawJson = (file: string) => JSON.parse(readFileSync(path.join(process.cwd(), file), "utf8")) as unknown;
 const catalog = await getLocalizedCatalogService("en");
 const tours = catalog.getAllTours();
 const bySlug = new Map(tours.map((t) => [t.slug, t]));
@@ -77,16 +80,27 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
     }
   });
 
-  it("records the buggy per vehicle, never per person, and the cultural day as private only", () => {
-    const buggy = DJERBA_PRODUCTS.find((p) => p.slug === "djerba-buggy-beach-and-off-road")!;
-    expect(buggy.unit).toBe("per-vehicle");
-    const buggyVariant = bySlug.get(buggy.slug)!.departureOptions[0].variants[0];
-    expect(buggyVariant.priceRule.maxParticipants).toBe(2);
-    expect(buggyVariant.priceRule.priceNote).toMatch(/per buggy/i);
+  it("keeps every Djerba product group-only on request, the cultural day private, and excludes specialist activities", () => {
     expect(bySlug.get("djerba-cultural-and-berber-heritage-day")!.tourTypes).toEqual(["private"]);
+    expect(DJERBA_PRODUCTS).toHaveLength(6);
     for (const product of DJERBA_PRODUCTS) {
       expect(product.listingUrl, product.slug).toMatch(/^https:\/\/www\.getyourguide\.com\/.+-t\d+\/$/);
+      expect(product.status, product.slug).toBe("pending-verification");
+      expect(product.missing?.length ?? 0, product.slug).toBeGreaterThan(0);
     }
+    // Buggy, quad, boat and other specialist activities are not sold on any surface.
+    const plExcursions = readRawJson("data/i18n/pl/excursions.pl.json") as Record<string, unknown>;
+    const hub = (readRawJson("data/destinations.json") as { slug: string }[]).find((d) => d.slug === "djerba");
+    const plHub = (readRawJson("data/i18n/pl/destinations.pl.json") as Record<string, unknown>).djerba;
+    const surfaces = JSON.stringify([
+      djerbaTours,
+      hub,
+      plHub,
+      Object.entries(plExcursions).filter(([slug]) => slug.startsWith("djerba-")),
+      readRawJson("data/djerba-pricing.json"),
+    ]);
+    expect(Object.keys(plExcursions)).not.toContain("djerba-buggy-beach-and-off-road");
+    expect(surfaces).not.toMatch(/buggy|quad|jet-?ski|parasail|horse/i);
   });
 });
 
@@ -94,7 +108,7 @@ describe("Djerba stays geographically separate", () => {
   it("treats Djerba as the island and the six towns as the mainland", () => {
     expect(hubRegion("djerba")).toBe("island");
     for (const city of MAINLAND_HUB_SLUGS) expect(hubRegion(city)).toBe("mainland");
-    expect(djerbaTours).toHaveLength(3);
+    expect(djerbaTours).toHaveLength(6);
     for (const tour of djerbaTours) expect(isIslandTour(tour), tour.slug).toBe(true);
     for (const tour of tours.filter((t) => !djerbaTours.includes(t))) {
       for (const city of MAINLAND_HUB_SLUGS) {

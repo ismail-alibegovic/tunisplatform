@@ -54,6 +54,12 @@ export interface DjerbaProductRecord {
   verifiedOn: string | null;
   status: string;
   note: string;
+  /** How the supplier identity was established for this listing. */
+  providerEvidence?: string;
+  /** Unverified index snapshots in USD, for the operator's reference only. */
+  usdSnapshots?: string;
+  /** Exactly what is still needed to publish a price. */
+  missing?: string;
 }
 
 /** The only Djerba products the operator has authorised, from one supplier offer. */

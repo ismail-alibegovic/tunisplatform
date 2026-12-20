@@ -403,12 +403,12 @@
     "name": "Dżerba",
     "region": "Wyspa · tylko wycieczki po Dżerbie",
     "regionLabel": "Wyspa · tylko wycieczki po Dżerbie",
-    "tagline": "Wyspa z własnymi wycieczkami: krokodyle, buggy i dziedzictwo",
-    "description": "Największa wyspa Tunezji z własnymi krótkimi wycieczkami: park krokodyli i muzeum dziedzictwa, buggy po piasku i plaży oraz prywatny dzień z dziedzictwem berberyjskim, żydowskim i arabskim.",
-    "shortIntro": "Największa wyspa Tunezji z własnymi krótkimi wycieczkami: park krokodyli i muzeum dziedzictwa, buggy po piasku i plaży oraz prywatny dzień z dziedzictwem berberyjskim, żydowskim i arabskim.",
+    "tagline": "Wyspa z własnymi wycieczkami: krokodyle, dziedzictwo i pustynia",
+    "description": "Największa wyspa Tunezji z własnymi wycieczkami: park krokodyli i muzeum dziedzictwa, półdniowa wycieczka po wyspie, prywatny dzień z dziedzictwem, całodniowa wyprawa terenówką do Matmaty i Ksar Ghilane oraz dwudniowe wyjazdy na południe. Godzina odbioru zależy od Twojego hotelu.",
+    "shortIntro": "Największa wyspa Tunezji z własnymi wycieczkami: park krokodyli i muzeum dziedzictwa, półdniowa wycieczka po wyspie, prywatny dzień z dziedzictwem, całodniowa wyprawa terenówką do Matmaty i Ksar Ghilane oraz dwudniowe wyjazdy na południe. Godzina odbioru zależy od Twojego hotelu.",
     "editorialIntro": "Dżerba leży u południowego wybrzeża, ponad 300 km od miast Sahelu, dlatego jej wycieczki działają oddzielnie od reszty katalogu. Bielone domy i meczety z kopułami stoją wśród gajów oliwnych i palmowych, w Guellali wciąż wyrabia się ceramikę z miejscowej gliny, a w wiosce Erriadh znajdują się synagoga El Ghriba i murale Djerbahood. Każda wycieczka po Dżerbie zaczyna się i kończy w Twoim hotelu na wyspie.",
-    "pickupNotes": "Odbiory z hoteli w strefie turystycznej Midoun, w Houmt Souk i w Aghir. Wycieczek po Dżerbie nie można łączyć z odbiorem na kontynencie.",
-    "pickupOverview": "Odbiory z hoteli w strefie turystycznej Midoun, w Houmt Souk i w Aghir. Wycieczek po Dżerbie nie można łączyć z odbiorem na kontynencie.",
+    "pickupNotes": "Odbiory z hoteli na całej Dżerbie. Wybierz swój hotel, aby zobaczyć godzinę odbioru; jeśli hotelu nie ma na liście, odbiór potwierdza przewodnik. Wycieczek po Dżerbie nie można łączyć z odbiorem na kontynencie.",
+    "pickupOverview": "Odbiory z hoteli na całej Dżerbie. Wybierz swój hotel, aby zobaczyć godzinę odbioru; jeśli hotelu nie ma na liście, odbiór potwierdza przewodnik. Wycieczek po Dżerbie nie można łączyć z odbiorem na kontynencie.",
     "pickupZones": [
       {
         "id": "djerba-midoun-zone",
@@ -459,6 +459,10 @@
       {
         "question": "Czy mogę dołączyć do wycieczki po Dżerbie z Monastyru, Sousse lub Hammametu?",
         "answer": "Nie. Wycieczki po Dżerbie zaczynają się i kończą w hotelach na wyspie i nie oferujemy transferu z kontynentu. Wycieczki na kontynencie startują z sześciu miast na lądzie."
+      },
+      {
+        "question": "Jak poznać godzinę odbioru?",
+        "answer": "Wybierz swój hotel na stronie wycieczki, a pojawi się planowana godzina odbioru. Jeśli hotelu nie ma na liście, odbiór potwierdza przewodnik. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
       },
       {
         "question": "Dlaczego ceny na Dżerbie są na zapytanie?",

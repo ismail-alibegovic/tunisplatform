@@ -97,7 +97,7 @@ describe("booking card search", () => {
 });
 
 describe("season planner", () => {
-  it("offers four fitting trips from every mainland town in every season, and every fitting Djerba trip on the island", async () => {
+  it("offers four fitting trips from every mainland town in every season, and up to four fitting Djerba trips on the island", async () => {
     const tours = await getTours();
     for (const city of DEPARTURE_HUB_SLUGS) {
       for (const season of SEASONS) {
@@ -108,7 +108,7 @@ describe("season planner", () => {
             ["ideal", "available"].includes(getSeasonSuitability(t, season, city)),
         );
         expect(picks, `${city} ${season}`).toHaveLength(
-          city === "djerba" ? fitting.length : 4,
+          city === "djerba" ? Math.min(fitting.length, 4) : 4,
         );
         expect(picks.length, `${city} ${season}`).toBeGreaterThan(0);
         for (const tour of picks) {

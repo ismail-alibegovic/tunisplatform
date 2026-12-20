@@ -1,5 +1,8 @@
 "use client";
 
+import { PickupFinder } from "@/components/pickup/PickupFinder";
+import { pickupRangeFor } from "@/lib/djerbaPickup";
+import { formatPickupRanges } from "@/lib/pickupDisplay";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { CalendarPlus, Check, ChevronDown, Clock3, MapPin, Tag, Undo2, X } from "lucide-react";
 import { InteractiveRouteMap } from "@/components/tour-detail/InteractiveRouteMap";
@@ -321,20 +324,32 @@ export function TourDetailClient({
     tour.familyFriendly ? copy.familyYes : copy.familyNo,
   ].filter(Boolean);
 
+  const hotelRanges = activeOption.citySlug === "djerba" ? pickupRangeFor(tour.slug) : [];
   const keyFacts = [
     { Icon: Clock3, label: td.duration, value: durationText, note: undefined },
-    {
-      Icon: MapPin,
-      label: fill(copy.leaves, { city: activeOption.cityName }),
-      value: schedule.departureTime,
-      note: undefined,
-    },
-    {
-      Icon: Undo2,
-      label: copy.back,
-      value: formatReturnTime(schedule.returnTime, locale),
-      note: undefined,
-    },
+    ...(hotelRanges.length > 0
+      ? [
+          {
+            Icon: MapPin,
+            label: tx(locale, "Hotel pickup", "Odbiór z hotelu"),
+            value: formatPickupRanges(locale, hotelRanges),
+            note: tx(locale, "depends on your hotel", "zależy od hotelu"),
+          },
+        ]
+      : [
+          {
+            Icon: MapPin,
+            label: fill(copy.leaves, { city: activeOption.cityName }),
+            value: schedule.departureTime,
+            note: undefined,
+          },
+          {
+            Icon: Undo2,
+            label: copy.back,
+            value: formatReturnTime(schedule.returnTime, locale),
+            note: undefined,
+          },
+        ]),
     {
       Icon: Tag,
       label: hasPrice ? copy.priceFrom : copy.price,
@@ -853,7 +868,15 @@ export function TourDetailClient({
           <p className="mt-7 border-t border-ink/15 pt-3 text-xl font-bold">
             {copy.pickup}, {activeOption.cityName}
           </p>
-          {activeCityPickups.length > 0 && (
+          {hotelRanges.length > 0 && (
+            <div data-testid="pickup-hotel-finder">
+              <p className="mt-2 max-w-[36rem] text-slate">
+                {tx(locale, "Your pickup time depends on your hotel. Find it below.", "Godzina odbioru zależy od hotelu. Sprawdź ją poniżej.")}
+              </p>
+              <PickupFinder tourSlug={tour.slug} />
+            </div>
+          )}
+          {hotelRanges.length === 0 && activeCityPickups.length > 0 && (
             <ul className="mt-1">
               {activeCityPickups.map((loc) => (
                 <li

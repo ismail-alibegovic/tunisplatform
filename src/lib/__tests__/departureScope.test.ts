@@ -25,9 +25,15 @@ const MAINLAND = ["monastir", "sousse", "port-el-kantaoui", "mahdia", "hammamet"
 const AIRPORTS = ["monastir-airport", "enfidha-airport", "tunis-airport"];
 const AUTHORISED_DJERBA = [
   "djerba-crocodile-park-heritage-museum",
-  "djerba-buggy-beach-and-off-road",
+  "djerba-hidden-gems-half-day",
   "djerba-cultural-and-berber-heritage-day",
+  "djerba-ksar-ghilane-matmata-jeep-day",
+  "djerba-south-tunisia-two-day",
+  "djerba-tozeur-matmata-douz-two-day",
 ];
+// Excluded as specialist activities that need contractors the operator has
+// not secured (docs/DJERBA-SUPPLIER-INVENTORY.md). They must never appear.
+const EXCLUDED_DJERBA = ["djerba-buggy-beach-and-off-road"];
 // The Djerba-start programme removed on 19 December must never be restored.
 const REMOVED = ["five-day-troglodytes-ksour-and-grand-erg"];
 
@@ -48,7 +54,7 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     expect(destinations.map((d) => d.slug).sort()).toEqual([...MAINLAND, "djerba"].sort());
   });
 
-  it("authorises exactly the three Djerba products from the one supplier offer", () => {
+  it("authorises exactly the six Djerba products from the one supplier offer", () => {
     expect([...DJERBA_PRODUCT_SLUGS].sort()).toEqual([...AUTHORISED_DJERBA].sort());
     const fromDjerba = tours.filter((t) => t.departureCitySlugs.includes("djerba")).map((t) => t.slug);
     expect(fromDjerba.sort()).toEqual([...AUTHORISED_DJERBA].sort());
@@ -72,7 +78,7 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
       if (isDjerbaProduct(tour.slug)) {
         expect(tour.primaryDepartureCity, tour.slug).toBe("djerba");
         expect(tour.departureCitySlugs, tour.slug).toEqual(["djerba"]);
-        expect(tour.durationDays, tour.slug).toBe(1);
+        expect([1, 2], tour.slug).toContain(tour.durationDays);
         for (const option of tour.departureOptions) {
           expect(option.citySlug, tour.slug).toBe("djerba");
           expect(option.pickupLocationIds.every((id) => id.startsWith("djerba-")), tour.slug).toBe(true);

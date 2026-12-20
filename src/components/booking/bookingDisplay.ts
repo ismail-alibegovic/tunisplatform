@@ -1,6 +1,7 @@
 import { formatGuideLanguages } from "@/components/about/GuideCard";
 import type { BadgeTone } from "@/components/ui/Badge";
 import { brandConfig, getBrandCopy } from "@/config/brand";
+import { pickupTimeLine } from "@/lib/pickupDisplay";
 import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { getMessages } from "@/lib/i18n";
@@ -496,8 +497,9 @@ export function buildDownloadableVoucherHtml(
           <div class="row"><span class="muted">${escapeHtml(v.travelDate)}</span><span class="mono">${escapeHtml(resolved.formattedDate)}</span></div>
           <div class="row"><span class="muted">${escapeHtml(v.departureCity)}</span><span>${escapeHtml(resolved.cityName)}</span></div>
           <div class="row"><span class="muted">${escapeHtml(v.departureReturn)}</span><span class="mono">${escapeHtml(booking.departureTime)} – ${escapeHtml(booking.returnTime)}${durationLabel ? ` (${escapeHtml(durationLabel)})` : ""}</span></div>
-          ${pickupLocation ? `<div class="row"><span class="muted">${escapeHtml(v.pickupZone)}</span><span>${escapeHtml(pickupLocation.name)} (${escapeHtml(pickupLocation.pickupWindow)})</span></div>` : ""}
+          ${pickupLocation && !booking.pickupTimeStatus ? `<div class="row"><span class="muted">${escapeHtml(v.pickupZone)}</span><span>${escapeHtml(pickupLocation.name)} (${escapeHtml(pickupLocation.pickupWindow)})</span></div>` : ""}
           <div class="row"><span class="muted">${escapeHtml(v.hotelAddress)}</span><span>${escapeHtml(booking.hotelName ?? booking.pickupHotel)}</span></div>
+          ${pickupTimeLine(displayLocale, booking) ? `<div class="row"><span class="muted">${escapeHtml(tx(displayLocale, "Pickup time", "Godzina odbioru"))}</span><span>${escapeHtml(pickupTimeLine(displayLocale, booking) ?? "")}</span></div>` : ""}
           ${resolved.guidingLanguageLabel ? `<div class="row"><span class="muted">${escapeHtml(vCopy.guidingLanguageLabel)}</span><span>${escapeHtml(resolved.guidingLanguageLabel)}</span></div>` : ""}
         </div>
 

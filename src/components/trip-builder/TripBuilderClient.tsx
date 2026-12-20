@@ -1,5 +1,12 @@
 "use client";
 
+import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
+import {
+  findListedHotelByName,
+  getListedHotel,
+  hasPickupSchedule,
+  pickupTimesForHotel,
+} from "@/lib/djerbaPickup";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -573,6 +580,8 @@ export function TripBuilderClient({
     () => shared?.package ?? urlPackage?.slug ?? null,
   );
   const [hotelName, setHotelName] = useState<string>("");
+  const [pickedHotelId, setPickedHotelId] = useState<string | undefined>(undefined);
+  const [hotelTouched, setHotelTouched] = useState(false);
   const [specialRequests, setSpecialRequests] = useState<string>("");
 
   const toLineItems = (plan: TripPlan): BuilderLineItem[] =>
@@ -798,6 +807,30 @@ export function TripBuilderClient({
       ? targetAttractionDate
       : (tripDays[0] ?? startDate);
 
+  // Djerba plans choose a listed hotel; each excursion then shows its planned pickup.
+  // The hotel picked in the list; a name restored from a saved plan counts only
+  // when it is exactly a listed name and the guest has not edited it since.
+  const planHotel =
+    departureCitySlug !== "djerba"
+      ? undefined
+      : hotelTouched
+        ? getListedHotel(pickedHotelId)
+        : (getListedHotel(pickedHotelId) ?? findListedHotelByName(hotelName));
+  const planPickupText = (tourSlug: string): string => {
+    const times = pickupTimesForHotel(tourSlug, planHotel?.id);
+    if (times.length === 0) {
+      return tx(locale, "Pickup time confirmed by your guide", "Godzinę odbioru potwierdzi przewodnik");
+    }
+    return times
+      .map((t) =>
+        t.session === "morning"
+          ? `${tx(locale, "Morning", "Rano")} ${t.time}`
+          : t.session === "afternoon"
+            ? `${tx(locale, "Afternoon", "Po południu")} ${t.time}`
+            : tx(locale, "Planned pickup {0}", "Planowany odbiór {0}", t.time),
+      )
+      .join(" · ");
+  };
   const cityPickups = useMemo(
     () => pickupLocations.filter((loc) => loc.citySlug === departureCitySlug),
     [pickupLocations, departureCitySlug],
@@ -1708,8 +1741,17 @@ export function TripBuilderClient({
         ].join("; ")}`
       : "";
 
+    const pickupSummary =
+      departureCitySlug === "djerba"
+        ? items
+            .filter((item) => hasPickupSchedule(item.tourSlug))
+            .map((item) => `${tourBySlug.get(item.tourSlug)?.title ?? item.tourSlug}: ${planPickupText(item.tourSlug)}`)
+            .join("; ")
+        : "";
+
     const combinedNotes = [
       specialRequests.trim(),
+      pickupSummary ? `Hotel pickup: ${pickupSummary}` : "",
       attractionSummary,
       datesToCheck,
     ]
@@ -1925,6 +1967,7 @@ export function TripBuilderClient({
         <legend className="mb-3 text-base font-bold">
           {tx(locale, "Pickup from your hotel", "Odbiór z hotelu")}
         </legend>
+                    {departureCitySlug !== "djerba" && (
                     <div className="min-w-0 ">
                       <label
                         htmlFor="tb-pickup-zone"
@@ -1950,6 +1993,22 @@ export function TripBuilderClient({
                         ))}
                       </select>
                     </div>
+                    )}
+                    {departureCitySlug === "djerba" ? (
+                    <div className="min-w-0 sm:col-span-2" data-testid="tb-hotel-picker">
+                      <HotelPickupPicker
+                        testId="tb"
+                        value={{ hotelId: planHotel?.id, hotelText: hotelName }}
+                        onChange={(next) => {
+                          const name = next.hotelText ?? "";
+                          setHotelTouched(true);
+                          setPickedHotelId(next.hotelId);
+                          setHotelName(name);
+                          setStay({ pickupId: selectedPickupId, hotel: name });
+                        }}
+                      />
+                    </div>
+                    ) : (
                     <div className="min-w-0 ">
                       <label
                         htmlFor="tb-hotel-name"
@@ -1975,6 +2034,7 @@ export function TripBuilderClient({
                         className="field mt-1.5"
                       />
                     </div>
+                    )}
         <p className="text-[13px] leading-snug text-slate sm:col-span-2">
           {discover.stay.note} {discover.plan.hotelNote}
         </p>
@@ -3152,6 +3212,14 @@ export function TripBuilderClient({
                                           item.departureCitySlug,
                                       })}
                                     </p>
+                                    {item.departureCitySlug === "djerba" && hasPickupSchedule(item.tourSlug) && (
+                                      <p
+                                        className="mt-0.5 text-[13px] font-semibold leading-snug text-ink"
+                                        data-testid={`tb-item-pickup-${item.tourSlug}`}
+                                      >
+                                        {planPickupText(item.tourSlug)}
+                                      </p>
+                                    )}
                                   </div>
                                   <p className="text-right leading-tight">
                                     <span className="block text-[15px] font-extrabold tabular-nums">
