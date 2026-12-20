@@ -10,8 +10,16 @@ export function formatGuideLanguages(
   codes: readonly string[],
   locale: ActiveLocale,
 ): string {
-  const names = new Intl.DisplayNames([LOCALE_REGISTRY[locale].intlLocale], { type: "language" });
-  return codes.map((code) => names.of(code) ?? code).join(", ");
+  const tag = LOCALE_REGISTRY[locale].intlLocale;
+  const names = new Intl.DisplayNames([tag], { type: "language" });
+  // Engines disagree on case (Safari: "Polacco", Node and Chrome: "polacco"),
+  // which broke hydration; one capitalised form everywhere.
+  return codes
+    .map((code) => {
+      const name = names.of(code) ?? code;
+      return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
+    })
+    .join(", ");
 }
 
 /**

@@ -1,5 +1,6 @@
 "use client";
 
+import { useToday } from "@/lib/useToday";
 import {
   useEffect,
   useMemo,
@@ -290,9 +291,12 @@ export function StickyBookingModule({
     onVariantChange?.(activeVariant);
   }, [activeVariant, onVariantChange]);
 
+  // The page is prerendered, possibly days earlier: the default date and its
+  // availability wait for the browser's today, so server and client agree.
+  const today = useToday();
   const selectedDate = useMemo(
-    () => customDate ?? getDefaultDateForOption(tour, activeOption),
-    [customDate, tour, activeOption],
+    () => customDate ?? (today ? getDefaultDateForOption(tour, activeOption) : ""),
+    [customDate, today, tour, activeOption],
   );
 
   const pickupOptions = useMemo(() => {
@@ -315,8 +319,9 @@ export function StickyBookingModule({
   }, [customPickupId, pickupOptions]);
 
   const { referenceDate, isDemoSeasonFallback } = useMemo(
-    () => getEffectiveReferenceDate(activeOption),
-    [activeOption],
+    // `today` only re-runs this once the browser's date is known.
+    () => (today ? getEffectiveReferenceDate(activeOption) : { referenceDate: new Date(0), isDemoSeasonFallback: false }),
+    [activeOption, today],
   );
 
   const dateValidation = useMemo(() => {
@@ -877,7 +882,9 @@ export function StickyBookingModule({
       </div>
 
       <div className="!mt-4">
-        {dateValidation.available ? (
+        {!today ? (
+          <p className="min-h-[1.5rem]" aria-hidden />
+        ) : dateValidation.available ? (
           <p className="text-[15px]">
             <span
               data-testid="booking-availability-status"
@@ -923,7 +930,7 @@ export function StickyBookingModule({
             )}
           </div>
         )}
-        {dateValidation.available && heatCaution && (
+        {today && dateValidation.available && heatCaution && (
           <p
             data-testid="booking-heat-notice"
             className="mt-2 border-l-4 border-terracotta pl-3 text-[15px]"
@@ -931,7 +938,7 @@ export function StickyBookingModule({
             {messages.availability.suitability.heatCaution}
           </p>
         )}
-        {isDemoSeasonFallback && activeOption.availability.seasonStart && (
+        {today && isDemoSeasonFallback && activeOption.availability.seasonStart && (
           <p className="mt-1 text-[13px] text-slate">
             {copy.season}:{" "}
             {formatDateLocalized(activeOption.availability.seasonStart, locale)}

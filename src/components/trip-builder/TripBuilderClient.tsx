@@ -9,6 +9,7 @@ import {
   pickupTimesForHotel,
 } from "@/lib/hotelPickup";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useToday } from "@/lib/useToday";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import {
@@ -461,7 +462,20 @@ function localizeTripConflict(
   };
 }
 
-export function TripBuilderClient({
+/**
+ * The plan's dates, defaults and availability all start from today. The page
+ * is prerendered, possibly days earlier, so the planner mounts only once the
+ * browser knows today's date: server HTML and first client render then agree.
+ */
+export function TripBuilderClient(props: TripBuilderClientProps) {
+  const today = useToday();
+  if (!today) {
+    return <div data-testid="tb-loading" aria-busy="true" className="min-h-[70vh]" />;
+  }
+  return <TripBuilderPlanner {...props} />;
+}
+
+function TripBuilderPlanner({
   tours,
   attractions,
   collections,
