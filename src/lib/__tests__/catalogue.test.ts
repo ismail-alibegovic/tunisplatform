@@ -318,7 +318,8 @@ describe("catalogue data integrity & schema conformance", () => {
       const faqs = await getTourFaqs(tour.slug);
       expect(faqs.length).toBeGreaterThanOrEqual(1);
 
-      // Optional extras were withdrawn from sale: none may come back.
+      // Optional extras were withdrawn from sale: none may come back, and
+      // no text may still offer one (English or Polish).
       expect(tour).not.toHaveProperty("optionalExtras");
 
       for (const opt of tour.departureOptions) {
@@ -611,3 +612,25 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(guides.every((g) => g.tourSlugs.length === 0)).toBe(true);
   });
 });
+
+describe("withdrawn optional extras", () => {
+  const EXTRA_WORDING = /optional extra|\badd-ons?\b|\bextra at checkout|opcja dodatkowa|opcjonalny dodatek|można dokupić/i;
+  const texts = (value: unknown): string[] =>
+    typeof value === "string"
+      ? [value]
+      : Array.isArray(value)
+        ? value.flatMap(texts)
+        : value && typeof value === "object"
+          ? Object.values(value).flatMap(texts)
+          : [];
+
+  it("no excursion or circuit text still offers an extra, in English or Polish", () => {
+    for (const file of ["data/excursions.json", "data/i18n/pl/excursions.pl.json"]) {
+      const offending = texts(JSON.parse(readFileSync(path.join(process.cwd(), file), "utf8"))).filter((t) =>
+        EXTRA_WORDING.test(t),
+      );
+      expect(offending, file).toEqual([]);
+    }
+  });
+});
+

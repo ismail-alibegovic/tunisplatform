@@ -742,12 +742,12 @@
       "Bilet do Parku Archeologicznego w Kartaginie oraz tunezyjski obiad (wycieczka standardowa)"
     ],
     "excluded": [
-      "Bilet do Muzeum Narodowego Bardo (dostępny jako opcja dodatkowa)",
+      "Bilet do Muzeum Narodowego Bardo (płatny na miejscu, jeśli je zwiedzasz)",
       "Herbata miętowa i zamówienia w Café des Nattes / Café des Délices",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
-      "Muzeum Narodowe Bardo jest nieczynne w poniedziałki; od wtorku do niedzieli można dodać opcję zwiedzania galerii mozaik.",
+      "Muzeum Narodowe Bardo jest nieczynne w poniedziałki. Od wtorku do niedzieli przewodnik może na życzenie włączyć wizytę w Bardo, a bilet opłaca się na miejscu.",
       "Na strome brukowane uliczki Sidi Bou Said warto zabrać okulary przeciwsłoneczne i wygodne buty.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
@@ -803,7 +803,7 @@
     "faqs": [
       {
         "question": "Czy Muzeum Bardo jest wliczone w cenę podstawową?",
-        "answer": "Aby dzień pozostał spokojny i komfortowy dla wszystkich uczestników, Muzeum Narodowe Bardo oferowane jest jako opcjonalny dodatek od wtorku do niedzieli."
+        "answer": "Aby dzień pozostał spokojny dla wszystkich, Muzeum Narodowe Bardo zwiedzamy tylko na życzenie, od wtorku do niedzieli, a bilet opłaca się na miejscu."
       }
     ],
     "departureOptions": {
@@ -1376,7 +1376,7 @@
       "Wstęp do twierdzy Borj El Kebir i przerwa na herbatę miętową"
     ],
     "excluded": [
-      "Obiad z owoców morza w porcie (opcja dodatkowa)",
+      "Obiad z owoców morza w porcie (płatny na miejscu)",
       "Zakupy lokalnych tekstyliów rzemieślniczych i napiwki"
     ],
     "goodToKnow": [
@@ -2906,7 +2906,7 @@
     ],
     "excluded": [
       "Napoje alkoholowe",
-      "Wypożyczenie maski i fajki (dostępne jako opcja dodatkowa)",
+      "Wypożyczenie maski i fajki (płatne na miejscu)",
       "Napiwki dla załogi"
     ],
     "goodToKnow": [
@@ -3477,7 +3477,7 @@
       "Przerwa na herbatę miętową lub napój bezalkoholowy"
     ],
     "excluded": [
-      "Tradycyjna chusta cheche chroniąca przed kurzem (dostępna jako opcja dodatkowa)",
+      "Tradycyjna chusta cheche chroniąca przed kurzem (można kupić na miejscu)",
       "Pakiet zdjęć z trasy i napiwki"
     ],
     "goodToKnow": [
@@ -4109,7 +4109,7 @@
       "Przerwa na górską herbatę/kawę oraz wstęp na teren osady"
     ],
     "excluded": [
-      "Pełny ekologiczny obiad wiejski (dostępny jako opcja dodatkowa)",
+      "Pełny ekologiczny obiad wiejski (płatny na miejscu)",
       "Napiwki i własne przekąski"
     ],
     "goodToKnow": [
@@ -4357,7 +4357,7 @@
       "Degustacja chleba tabouna, oliwy z oliwek i herbaty miętowej"
     ],
     "excluded": [
-      "Pełny obiad (dostępny jako opcjonalny obiad z owoców morza w Hergli)",
+      "Pełny obiad (obiad z owoców morza w Hergli płatny na miejscu)",
       "Dopłata do quada pojedynczego, chusta na kurz oraz napiwki"
     ],
     "goodToKnow": [
@@ -4496,7 +4496,7 @@
     "destinationRegion": "Bouficha (Rezerwat Friguia)",
     "durationLabel": "Pół dnia · 5 godz.",
     "summary": "Przejdź podwyższonymi drewnianymi pomostami przez 36-hektarowy park Friguia, by zobaczyć lwy, żyrafy, flamingi oraz pokazy zwierząt morskich.",
-    "editorialDescription": "Położony w połowie drogi między Hammametem a Sousse Park Przyrodniczy Friguia zapewnia rodzinom spokojny poranek wśród ponad 60 gatunków afrykańskich zwierząt żyjących na przestronnych półotwartych wybiegach. Podwyższone drewniane pomosty prowadzą wygodnie obok lwów afrykańskich, żyraf, gepardów, strusi oraz lagun pełnych różowych flamingów, dzięki czemu cała pętla jest komfortowa zarówno dla wózków dziecięcych, jak i seniorów.\n\nPrzed południem odbywają się pokazy lwów morskich i ptaków drapieżnych, a opcjonalnie można dokupić karmienie żyraf pod okiem opiekuna lub wieczorny posiłek w pawilonie z folklorystycznym pokazem tańca Zulusów.",
+    "editorialDescription": "Położony w połowie drogi między Hammametem a Sousse Park Przyrodniczy Friguia zapewnia rodzinom spokojny poranek wśród ponad 60 gatunków afrykańskich zwierząt żyjących na przestronnych półotwartych wybiegach. Podwyższone drewniane pomosty prowadzą wygodnie obok lwów afrykańskich, żyraf, gepardów, strusi oraz lagun pełnych różowych flamingów, dzięki czemu cała pętla jest komfortowa zarówno dla wózków dziecięcych, jak i seniorów.\n\nPrzed południem odbywają się pokazy lwów morskich i ptaków drapieżnych, a na miejscu można opłacić karmienie żyraf pod okiem opiekuna lub wieczorny posiłek z pokazem tańca Zulusów.",
     "highlights": [
       "Wygodne dla wózków dziecięcych podwyższone drewniane pomosty na 36 hektarach parku",
       "Obserwacja lwów afrykańskich, żyraf, gepardów, strusi i różowych flamingów",
@@ -4510,7 +4510,7 @@
     ],
     "excluded": [
       "Opcjonalne żetony na karmienie żyraf / lemurów",
-      "Opcjonalny posiłek i pokaz kulturowy Zulusów",
+      "Posiłek i pokaz w stylu Zulusów (płatne na miejscu)",
       "Bilet wstępu do parku w opcji VIP, o ile organizator nie potwierdzi inaczej"
     ],
     "goodToKnow": [
@@ -5107,7 +5107,7 @@
       "Proponowany wstęp do nadzorowanego ośrodka rekreacyjnego oraz rodzinna przerwa na poczęstunek (dokładne atrakcje potwierdzane przez organizatora)"
     ],
     "excluded": [
-      "Dodatkowe atrakcje zmotoryzowane (np. przejazdy buggy lub quadem), limity wiekowe i finalna cena za rodzinę (potwierdzane na zapytanie)",
+      "Atrakcje zmotoryzowane, np. przejazdy buggy lub quadem, limity wiekowe i finalna cena za rodzinę (potwierdzane na zapytanie)",
       "Wydatki własne i napiwki"
     ],
     "goodToKnow": [
