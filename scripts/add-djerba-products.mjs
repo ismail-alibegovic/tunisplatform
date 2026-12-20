@@ -210,7 +210,7 @@ const crocodile = {
       ],
     }),
   ],
-  durationLabel: "Half-Day · 3h 30m",
+  durationLabel: "Half-Day · about 2h 30m visit, 3h 30m with hotel transfers",
   durationHours: 3.5,
   tourTypes: ["group"],
   summary:
@@ -316,7 +316,7 @@ const culture = {
   id: "tour-djerba-cultural-berber-day",
   slug: "djerba-cultural-and-berber-heritage-day",
   title: "Djerba Cultural & Berber Heritage Day",
-  subtitle: "A private day across the island: Guellala's potters, a caravanserai, Djerbahood street art, El Ghriba and an underground mosque, ending at sunset.",
+  subtitle: "A day across the island: Guellala's potters, a caravanserai, Djerbahood street art, El Ghriba and an underground mosque, ending at sunset. The crocodile park is not included.",
   category: "cultural-historical",
   secondaryCategories: [],
   destinationRegion: "Guellala, Erriadh & Houmt Souk, Djerba",
@@ -328,39 +328,40 @@ const culture = {
       durationHours: 8,
       variants: [
         {
-          id: "djb-culture-pvt",
-          tourType: "private",
-          title: "VIP Experience",
-          description: "A private vehicle and guide for your party only, with the order of stops arranged with you.",
-          vehicleLabel: "Private air-conditioned vehicle",
+          id: "djb-culture-day",
+          tourType: "group",
+          title: "Day tour",
+          description: "Hotel pickup and return on Djerba with a guide for the day. The operator confirms whether the vehicle is shared or private when your booking is accepted.",
+          vehicleLabel: "Air-conditioned vehicle",
           languages: ["English", "French"],
-          priceRule: onRequest("r-djb-culture-pvt", { min: 1, max: 6 }),
+          priceRule: onRequest("r-djb-culture-day", { min: 1, max: 16 }),
         },
       ],
     }),
   ],
   durationLabel: "Full-Day · about 8h",
   durationHours: 8,
-  tourTypes: ["private"],
+  tourTypes: ["group"],
   summary:
-    "A private island day with your own guide: meet a potter in Guellala, see its heritage museum, an old caravanserai, the murals of Djerbahood, El Ghriba synagogue and an underground mosque, then finish with the sunset.",
+    "An island day with a guide: meet a potter in Guellala, see its heritage museum, an old caravanserai, the murals of Djerbahood, El Ghriba synagogue and an underground mosque, then finish with the sunset. The crocodile park is not part of this day.",
   editorialDescription:
-    "Djerba's culture is a mix of Amazigh (Berber), Arab, Jewish and Mediterranean roots, and this private day moves through it at your own pace. In Guellala, the island's pottery village, a local potter shows how the clay is worked, and the heritage museum on the hill explains island customs and crafts.\n\nThe route continues to an old caravanserai, where traders once stored goods and rested their animals, and to Erriadh, whose lanes became the open-air street-art gallery known as Djerbahood. Nearby stands El Ghriba, one of the oldest synagogues in Africa. An underground mosque, built low into the ground, shows how islanders adapted their buildings to the climate. The day ends with the sunset before you are driven back to your hotel.",
+    "Djerba's culture is a mix of Amazigh (Berber), Arab, Jewish and Mediterranean roots, and this day moves through it at an easy pace. In Guellala, the island's pottery village, a local potter shows how the clay is worked, and the heritage museum on the hill explains island customs and crafts.\n\nThe route continues to an old caravanserai, where traders once stored goods and rested their animals, and to Erriadh, whose lanes became the open-air street-art gallery known as Djerbahood. Nearby stands El Ghriba, one of the oldest synagogues in Africa. An underground mosque, built low into the ground, shows how islanders adapted their buildings to the climate. The day ends with the sunset before you are driven back to your hotel.",
   highlights: [
     "Watch a Guellala potter at work and visit the heritage museum",
     "Walk the Djerbahood murals in Erriadh and visit El Ghriba synagogue",
     "An old caravanserai and an underground mosque",
-    "Private guide and vehicle, ending with the sunset",
+    "A guide for the whole day, ending with the sunset",
   ],
   included: [
-    "Private vehicle with hotel pickup and return on Djerba",
-    "Private guide for the day",
+    "Transport with hotel pickup and return on Djerba",
+    "Guide for the day",
     "Pottery visit with a local artisan",
   ],
   excluded: [
     "Entry fees, unless the operator confirms them as included",
     "Food and drinks",
     "Purchases from artisans",
+    "The crocodile park (a separate excursion)",
   ],
   goodToKnow: [
     "Modest clothing covering shoulders and knees is needed at El Ghriba and the mosque.",
@@ -456,12 +457,12 @@ const culture = {
   ],
   faqs: [
     {
-      question: "Can we change the order of the stops?",
-      answer: "Yes. The day is private, so the guide arranges the order with you.",
+      question: "Does this day include the crocodile park?",
+      answer: "No. The crocodile park and heritage museum is a separate half-day excursion. You can book it on its own or together with this day.",
     },
     {
-      question: "Is there a group version?",
-      answer: "No. This day is offered as a private VIP Experience only.",
+      question: "Is the day shared or private?",
+      answer: "The price is per adult. The operator confirms whether your vehicle is shared or private when your booking is accepted.",
     },
   ],
   recommendedSeasons: ["spring", "autumn", "winter"],
@@ -1110,7 +1111,7 @@ const DESTINATION = {
   isPrimaryHub: false,
   coordinates: HOUMT_SOUK,
   description:
-    "Tunisia's largest island, with its own excursions: a crocodile park and heritage museum, a half-day island tour, a private heritage day, a full-day 4x4 trip to Matmata and Ksar Ghilane, and two-day journeys into the south. Your pickup time depends on your hotel.",
+    "Tunisia's largest island, with its own excursions: a crocodile park and heritage museum, a half-day island tour, a cultural and Berber heritage day, a full-day 4x4 trip to Matmata and Ksar Ghilane, a day in the Tataouine villages, and two-day journeys into the south. Your pickup time depends on your hotel.",
   heroImageId: "djerba-dome-shrine",
   heroImagePath: "/images/destinations/djerba-dome-shrine.webp",
   pickupNotes:
@@ -1176,9 +1177,9 @@ const DESTINATION = {
         "Choose your hotel on the excursion page and the planned pickup time appears. If your hotel is not in the list, the guide confirms the pickup with you. Times come from the operator's schedule and are reconfirmed before your trip.",
     },
     {
-      question: "Why are Djerba prices on request?",
+      question: "Why are some Djerba prices on request?",
       answer:
-        "Djerba prices are being reviewed. Each excursion is quoted on request until the operator approves a published price.",
+        "The operator has set prices for the crocodile park and the cultural day. The other Djerba excursions are quoted on request until the operator approves a published price.",
     },
   ],
 };
@@ -1196,7 +1197,7 @@ const PL = {
     title: "Park krokodyli i muzeum dziedzictwa na Dżerbie",
     subtitle: "Krótka rodzinna wycieczka do parku krokodyli i muzeum dziedzictwa wyspy koło Midoun, z odbiorem z hotelu na Dżerbie.",
     destinationRegion: "Midoun, Dżerba",
-    durationLabel: "Pół dnia · 3 godz. 30 min",
+    durationLabel: "Pół dnia · ok. 2 godz. 30 min zwiedzania, 3 godz. 30 min z transferami",
     summary:
       "Zobacz krokodyle z bliska, a potem przejdź przez sale ze strojami, biżuterią i rękodziełem wyspy w sąsiednim muzeum. Wstęp do obu miejsc i transfer z hotelu są w cenie.",
     editorialDescription:
@@ -1252,28 +1253,29 @@ const PL = {
   },
   [culture.slug]: {
     title: "Kultura i dziedzictwo berberyjskie Dżerby",
-    subtitle: "Prywatny dzień na wyspie: garncarze z Guellali, karawanseraj, murale Djerbahood, El Ghriba i podziemny meczet, na koniec zachód słońca.",
+    subtitle: "Dzień na wyspie: garncarze z Guellali, karawanseraj, murale Djerbahood, El Ghriba i podziemny meczet, na koniec zachód słońca. Park krokodyli nie jest w programie.",
     destinationRegion: "Guellala, Erriadh i Houmt Souk, Dżerba",
     durationLabel: "Cały dzień · około 8 godz.",
     summary:
-      "Prywatny dzień na wyspie z własnym przewodnikiem: garncarz w Guellali, muzeum dziedzictwa, stary karawanseraj, murale Djerbahood, synagoga El Ghriba i podziemny meczet, a na koniec zachód słońca.",
+      "Dzień na wyspie z przewodnikiem: garncarz w Guellali, muzeum dziedzictwa, stary karawanseraj, murale Djerbahood, synagoga El Ghriba i podziemny meczet, a na koniec zachód słońca. Park krokodyli nie jest częścią tego dnia.",
     editorialDescription:
-      "Kultura Dżerby łączy korzenie amazigskie (berberyjskie), arabskie, żydowskie i śródziemnomorskie, a ten prywatny dzień prowadzi przez nie w Twoim tempie. W Guellali, garncarskiej wiosce wyspy, miejscowy garncarz pokazuje pracę z gliną, a muzeum dziedzictwa na wzgórzu opowiada o zwyczajach i rzemiośle wyspy.\n\nTrasa prowadzi dalej do starego karawanseraju, gdzie kupcy przechowywali towary i dawali odpocząć zwierzętom, oraz do Erriadh, którego uliczki stały się galerią sztuki ulicznej Djerbahood. Nieopodal stoi El Ghriba, jedna z najstarszych synagog w Afryce. Podziemny meczet, zbudowany nisko w ziemi, pokazuje, jak mieszkańcy dostosowali budownictwo do klimatu. Dzień kończy zachód słońca, po którym wracasz do hotelu.",
+      "Kultura Dżerby łączy korzenie amazigskie (berberyjskie), arabskie, żydowskie i śródziemnomorskie, a ten dzień prowadzi przez nie w spokojnym tempie. W Guellali, garncarskiej wiosce wyspy, miejscowy garncarz pokazuje pracę z gliną, a muzeum dziedzictwa na wzgórzu opowiada o zwyczajach i rzemiośle wyspy.\n\nTrasa prowadzi dalej do starego karawanseraju, gdzie kupcy przechowywali towary i dawali odpocząć zwierzętom, oraz do Erriadh, którego uliczki stały się galerią sztuki ulicznej Djerbahood. Nieopodal stoi El Ghriba, jedna z najstarszych synagog w Afryce. Podziemny meczet, zbudowany nisko w ziemi, pokazuje, jak mieszkańcy dostosowali budownictwo do klimatu. Dzień kończy zachód słońca, po którym wracasz do hotelu.",
     highlights: [
       "Garncarz z Guellali przy pracy i muzeum dziedzictwa",
       "Murale Djerbahood w Erriadh i synagoga El Ghriba",
       "Stary karawanseraj i podziemny meczet",
-      "Prywatny przewodnik i samochód, na koniec zachód słońca",
+      "Przewodnik przez cały dzień, na koniec zachód słońca",
     ],
     included: [
-      "Prywatny samochód z odbiorem z hotelu i powrotem na Dżerbie",
-      "Prywatny przewodnik na cały dzień",
+      "Transport z odbiorem z hotelu i powrotem na Dżerbie",
+      "Przewodnik na cały dzień",
       "Wizyta u miejscowego garncarza",
     ],
     excluded: [
       "Bilety wstępu, chyba że organizator potwierdzi je w cenie",
       "Jedzenie i napoje",
       "Zakupy u rzemieślników",
+      "Park krokodyli (osobna wycieczka)",
     ],
     goodToKnow: [
       "W El Ghriba i w meczecie potrzebny jest skromny strój zakrywający ramiona i kolana.",
@@ -1296,8 +1298,8 @@ const PL = {
       "cp-djb-cul-6": { title: "Zachód słońca i powrót", locationName: "Twój hotel na Dżerbie", summary: "Postój na zachód słońca wybrany przez przewodnika, potem powrót do hotelu." },
     },
     faqs: [
-      { question: "Czy możemy zmienić kolejność miejsc?", answer: "Tak. Dzień jest prywatny, więc przewodnik ustala kolejność razem z Wami." },
-      { question: "Czy jest wersja grupowa?", answer: "Nie. Ten dzień oferujemy wyłącznie jako prywatną wycieczkę VIP." },
+      { question: "Czy ten dzień obejmuje park krokodyli?", answer: "Nie. Park krokodyli z muzeum dziedzictwa to osobna półdniowa wycieczka. Możesz ją zarezerwować osobno albo razem z tym dniem." },
+      { question: "Czy wycieczka jest wspólna czy prywatna?", answer: "Cena jest za osobę dorosłą. Organizator potwierdza po przyjęciu rezerwacji, czy samochód jest wspólny czy prywatny." },
     ],
     departureOptions: {
       djerba: {
@@ -1306,10 +1308,10 @@ const PL = {
         schedule: { scheduleNote: PL_SCHEDULE },
         availability: { availabilityNote: "Dni i godziny potwierdza organizator dla każdego zapytania." },
         variants: {
-          "djb-culture-pvt": {
-            title: "Wycieczka VIP",
-            description: "Prywatny samochód i przewodnik tylko dla Waszej grupy, z kolejnością miejsc ustaloną z Wami.",
-            vehicleLabel: "Prywatny klimatyzowany samochód",
+          "djb-culture-day": {
+            title: "Wycieczka dzienna",
+            description: "Odbiór z hotelu i powrót na Dżerbie, z przewodnikiem przez cały dzień. Organizator potwierdza po przyjęciu rezerwacji, czy samochód jest wspólny czy prywatny.",
+            vehicleLabel: "Klimatyzowany samochód",
             languages: ["angielski", "francuski"],
             priceRule: { priceNote: PL_PRICE },
           },
@@ -1524,9 +1526,9 @@ const PL_DESTINATION = {
   regionLabel: "Wyspa · tylko wycieczki po Dżerbie",
   tagline: "Wyspa z własnymi wycieczkami: krokodyle, dziedzictwo i pustynia",
   description:
-    "Największa wyspa Tunezji z własnymi wycieczkami: park krokodyli i muzeum dziedzictwa, półdniowa wycieczka po wyspie, prywatny dzień z dziedzictwem, całodniowa wyprawa terenówką do Matmaty i Ksar Ghilane oraz dwudniowe wyjazdy na południe. Godzina odbioru zależy od Twojego hotelu.",
+    "Największa wyspa Tunezji z własnymi wycieczkami: park krokodyli i muzeum dziedzictwa, półdniowa wycieczka po wyspie, dzień kultury i dziedzictwa berberyjskiego, całodniowa wyprawa terenówką do Matmaty i Ksar Ghilane, dzień w wioskach Tataouine oraz dwudniowe wyjazdy na południe. Godzina odbioru zależy od Twojego hotelu.",
   shortIntro:
-    "Największa wyspa Tunezji z własnymi wycieczkami: park krokodyli i muzeum dziedzictwa, półdniowa wycieczka po wyspie, prywatny dzień z dziedzictwem, całodniowa wyprawa terenówką do Matmaty i Ksar Ghilane oraz dwudniowe wyjazdy na południe. Godzina odbioru zależy od Twojego hotelu.",
+    "Największa wyspa Tunezji z własnymi wycieczkami: park krokodyli i muzeum dziedzictwa, półdniowa wycieczka po wyspie, dzień kultury i dziedzictwa berberyjskiego, całodniowa wyprawa terenówką do Matmaty i Ksar Ghilane, dzień w wioskach Tataouine oraz dwudniowe wyjazdy na południe. Godzina odbioru zależy od Twojego hotelu.",
   editorialIntro:
     "Dżerba leży u południowego wybrzeża, ponad 300 km od miast Sahelu, dlatego jej wycieczki działają oddzielnie od reszty katalogu. Bielone domy i meczety z kopułami stoją wśród gajów oliwnych i palmowych, w Guellali wciąż wyrabia się ceramikę z miejscowej gliny, a w wiosce Erriadh znajdują się synagoga El Ghriba i murale Djerbahood. Każda wycieczka po Dżerbie zaczyna się i kończy w Twoim hotelu na wyspie.",
   pickupNotes:
@@ -1546,11 +1548,135 @@ const PL_DESTINATION = {
   faqs: [
     { question: "Czy mogę dołączyć do wycieczki po Dżerbie z Monastyru, Sousse lub Hammametu?", answer: "Nie. Wycieczki po Dżerbie zaczynają się i kończą w hotelach na wyspie i nie oferujemy transferu z kontynentu. Wycieczki na kontynencie startują z sześciu miast na lądzie." },
     { question: "Jak poznać godzinę odbioru?", answer: "Wybierz swój hotel na stronie wycieczki, a pojawi się planowana godzina odbioru. Jeśli hotelu nie ma na liście, odbiór potwierdza przewodnik. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem." },
-    { question: "Dlaczego ceny na Dżerbie są na zapytanie?", answer: "Ceny na Dżerbie są w trakcie weryfikacji. Każdą wycieczkę wyceniamy na zapytanie, dopóki organizator nie zatwierdzi ceny." },
+    { question: "Dlaczego niektóre ceny na Dżerbie są na zapytanie?", answer: "Organizator ustalił ceny parku krokodyli i dnia kultury. Pozostałe wycieczki po Dżerbie wyceniamy na zapytanie, dopóki organizator nie zatwierdzi ceny." },
   ],
 };
 
-const TOURS = [crocodile, hiddenGems, culture, jeepDay, southTwoDay, tozeurTwoDay];
+
+// --- Added 21 December 2026 from the supplier's own programme list ----------
+// "Visite d'une journée aux villages de Tataouine et Chenini" (Tours Sans Soucis
+// website, observed starting price EUR 59 per adult in a search index; the page
+// itself could not be read). Distinct from the two-day south trip: one day, no
+// night. Stops are those the supplier lists; inclusions stay to be confirmed,
+// and the price stays on request until the operator approves one.
+const tataouineDay = {
+  id: "tour-djerba-tataouine-chenini-day",
+  slug: "djerba-tataouine-chenini-berber-villages-day",
+  title: "Tataouine & Chenini: Berber Villages Day from Djerba",
+  subtitle: "A full day from Djerba to the Berber south: the Roman causeway, the Chahbania salt flat, Tataouine, the hilltop village of Chenini and the granary of Ksar Hadada.",
+  category: "cultural-historical",
+  secondaryCategories: ["sahara-desert"],
+  destinationRegion: "Tataouine, Chenini & Ksar Hadada",
+  ...COMMON,
+  departureOptions: [
+    option({
+      departureTime: "07:00",
+      returnTime: "18:30",
+      durationHours: 11.5,
+      variants: [
+        {
+          id: "djb-tataouine-grp",
+          tourType: "group",
+          title: "Standard day",
+          description: "A shared day with a guide, collected from your Djerba hotel.",
+          vehicleLabel: "Air-conditioned minibus or 4x4",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-tataouine-grp", { max: 16 }),
+        },
+      ],
+    }),
+  ],
+  durationLabel: "Full-Day",
+  durationHours: 11.5,
+  tourTypes: ["group"],
+  summary:
+    "Cross the Roman causeway to the mainland, pass the Chahbania salt flat and spend the day among the Berber villages of the south: Tataouine, Chenini on its ridge and the vaulted granary of Ksar Hadada. Hotel pickup and return on Djerba.",
+  editorialDescription:
+    "The day starts on the old causeway that has joined Djerba to the mainland since Roman times. The road then runs past the Chahbania salt flat towards Tataouine, the market town of the Berber south.\n\nIn the hills around it, villages were built on ridges for defence and grain was kept in vaulted storerooms called ghorfas. Chenini, still lived in, climbs its ridge above an old mosque, and Ksar Hadada is one of the best-known granaries of the region. You are back on Djerba in the evening.",
+  highlights: [
+    "The Roman causeway and the Chahbania salt flat",
+    "Chenini, a Berber village on a ridge",
+    "The vaulted granary of Ksar Hadada and the town of Tataouine",
+    "Hotel pickup and return on Djerba",
+  ],
+  included: ["Hotel pickup and return on Djerba", "Guide and transport for the day"],
+  excluded: ["Entry fees, unless the operator confirms them as included", "Lunch and drinks, unless the operator confirms them as included", "Personal expenses"],
+  goodToKnow: [
+    "This is a full day with long drives. The operator confirms the pickup time for your hotel when your request is accepted.",
+    "The order of the stops can change on the day.",
+    "Guide languages are confirmed by the operator when your request is accepted.",
+    ISLAND_NOTE,
+  ],
+  languages: ["English", "French"],
+  difficulty: "easy",
+  familyFriendly: true,
+  images: [reuse("chenini-village", true), reuse("ksar-hadada"), reuse("tataouine-ksar-ouled-soltane")],
+  checkpoints: [
+    { id: "cp-djb-tat-1", order: 1, day: 1, type: "departure", title: "Pickup at your hotel", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "07:00", durationMinutes: 30, imageId: "djerba-blue-door", summary: "The guide collects you at your hotel." },
+    { id: "cp-djb-tat-2", order: 2, day: 1, type: "transit", title: "Roman causeway and Chahbania salt flat", locationName: "El Kantara causeway", coordinates: [33.6603, 11.0077], illustrativeTime: "~07:45", durationMinutes: 60, imageId: "chott-el-jerid-salt-lake", summary: "The causeway to the mainland, then the road past the salt flat." },
+    { id: "cp-djb-tat-3", order: 3, day: 1, type: "attraction", title: "Chenini", locationName: "Chenini", coordinates: [32.9113, 10.2622], illustrativeTime: "~10:00", durationMinutes: 90, imageId: "chenini-village", summary: "A Berber village climbing its ridge above an old mosque." },
+    { id: "cp-djb-tat-4", order: 4, day: 1, type: "attraction", title: "Tataouine", locationName: "Tataouine", coordinates: [32.9297, 10.4518], illustrativeTime: "~12:00", durationMinutes: 90, imageId: "tataouine-ksar-ouled-soltane", summary: "The market town of the south, with a break in the middle of the day." },
+    { id: "cp-djb-tat-5", order: 5, day: 1, type: "attraction", title: "Ksar Hadada", locationName: "Ksar Hadada", coordinates: [33.1083, 10.3356], illustrativeTime: "~14:30", durationMinutes: 60, imageId: "ksar-hadada", summary: "Vaulted ghorfa granaries stacked around a courtyard." },
+    { id: "cp-djb-tat-6", order: 6, day: 1, type: "return", title: "Back at your hotel", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "~18:30", durationMinutes: 0, imageId: "djerba-beach", summary: "The drive back to Djerba and your hotel." },
+  ],
+  faqs: [
+    { question: "How is this different from the two-day South Tunisia trip?", answer: "This is one day with no night away. The two-day trip adds a night in the south, a sunset and Matmata on the second day." },
+    { question: "Is lunch included?", answer: "The operator confirms the lunch arrangements when your request is accepted." },
+  ],
+  recommendedSeasons: ["spring", "autumn", "winter"],
+  seasonalNote: "Runs all year on request. In July and August the south is very hot and the operator may shorten the walks.",
+  weatherDependency: { level: "low", note: "Short walks in villages; hot in summer." },
+};
+
+Object.assign(PL, {
+  [tataouineDay.slug]: {
+    title: "Tataouine i Chenini: dzień w berberyjskich wioskach z Dżerby",
+    subtitle: "Cały dzień z Dżerby na berberyjskie południe: rzymska grobla, solnisko Chahbania, Tataouine, wioska Chenini na grzbiecie i spichlerz Ksar Hadada.",
+    destinationRegion: "Tataouine, Chenini i Ksar Hadada",
+    durationLabel: "Cały dzień",
+    summary:
+      "Przejedź rzymską groblą na kontynent, mijając solnisko Chahbania, i spędź dzień wśród berberyjskich wiosek południa: Tataouine, Chenini na grzbiecie i sklepiony spichlerz Ksar Hadada. Odbiór z hotelu i powrót na Dżerbie.",
+    editorialDescription:
+      "Dzień zaczyna się na starej grobli, która od czasów rzymskich łączy Dżerbę z kontynentem. Droga prowadzi dalej obok solniska Chahbania do Tataouine, miasta targowego berberyjskiego południa.\n\nNa okolicznych wzgórzach wioski budowano na grzbietach dla obrony, a zboże trzymano w sklepionych spichlerzach zwanych ghorfami. Chenini, wciąż zamieszkane, wspina się po grzbiecie nad starym meczetem, a Ksar Hadada to jeden z najbardziej znanych spichlerzy regionu. Wieczorem wracasz na Dżerbę.",
+    highlights: [
+      "Rzymska grobla i solnisko Chahbania",
+      "Chenini, berberyjska wioska na grzbiecie",
+      "Sklepiony spichlerz Ksar Hadada i miasto Tataouine",
+      "Odbiór z hotelu i powrót na Dżerbie",
+    ],
+    included: ["Odbiór z hotelu i powrót na Dżerbie", "Przewodnik i transport przez cały dzień"],
+    excluded: [PL_ENTRY, "Lunch i napoje, chyba że organizator potwierdzi je w cenie", "Wydatki osobiste"],
+    goodToKnow: [
+      "To cały dzień z długimi przejazdami. Organizator potwierdza godzinę odbioru z Twojego hotelu po przyjęciu zapytania.",
+      "Kolejność miejsc może się zmienić w dniu wycieczki.",
+      PL_LANG,
+      PL_ISLAND,
+    ],
+    cancellationPolicy: PL_CANCEL,
+    seasonalNote: "Odbywa się cały rok na zapytanie. W lipcu i sierpniu na południu jest bardzo gorąco i organizator może skrócić spacery.",
+    weatherDependency: { note: "Krótkie spacery po wioskach; latem gorąco." },
+    languages: ["angielski", "francuski"],
+    checkpoints: {
+      "cp-djb-tat-1": { title: "Odbiór z hotelu", locationName: "Twój hotel na Dżerbie", summary: "Przewodnik odbiera Cię z hotelu." },
+      "cp-djb-tat-2": { title: "Rzymska grobla i solnisko Chahbania", locationName: "Grobla El Kantara", summary: "Grobla na kontynent, potem droga obok solniska." },
+      "cp-djb-tat-3": { title: "Chenini", locationName: "Chenini", summary: "Berberyjska wioska wspinająca się po grzbiecie nad starym meczetem." },
+      "cp-djb-tat-4": { title: "Tataouine", locationName: "Tataouine", summary: "Miasto targowe południa, z przerwą w środku dnia." },
+      "cp-djb-tat-5": { title: "Ksar Hadada", locationName: "Ksar Hadada", summary: "Sklepione spichlerze ghorfa wokół dziedzińca." },
+      "cp-djb-tat-6": { title: "Powrót do hotelu", locationName: "Twój hotel na Dżerbie", summary: "Droga powrotna na Dżerbę i do hotelu." },
+    },
+    faqs: [
+      { question: "Czym różni się od dwudniowej wycieczki na południe?", answer: "To jeden dzień bez noclegu. Wycieczka dwudniowa dodaje noc na południu, zachód słońca i Matmatę drugiego dnia." },
+      { question: "Czy lunch jest w cenie?", answer: "Organizator potwierdza organizację lunchu po przyjęciu zapytania." },
+    ],
+    departureOptions: plOption("djb-tataouine-grp", {
+      title: "Dzień standardowy",
+      description: "Wspólny dzień z przewodnikiem, z odbiorem z hotelu na Dżerbie.",
+      vehicleLabel: "Klimatyzowany minibus lub terenówka 4x4",
+    }),
+  },
+});
+
+const TOURS = [crocodile, hiddenGems, culture, jeepDay, southTwoDay, tozeurTwoDay, tataouineDay];
 const REMOVED_SLUGS = ["djerba-buggy-beach-and-off-road"];
 
 // --- EUR 10 rule --------------------------------------------------------------
@@ -1571,7 +1697,23 @@ const proposal = (product) => {
 };
 
 const pricing = read("data/djerba-pricing.json");
+const OPERATOR_NOTE = "Price per adult, set by the operator.";
+const PL_OPERATOR_NOTE = "Cena za osobę dorosłą, ustalona przez organizatora.";
 for (const product of pricing.products) {
+  // A price the operator gave directly wins over the EUR 10 rule.
+  if (typeof product.operatorPriceEur === "number" && product.operatorPriceEur > 0) {
+    const tour = TOURS.find((t) => t.slug === product.slug);
+    const variant = tour?.departureOptions[0].variants.find((v) => v.id === product.variantId);
+    if (!variant) throw new Error(`Unknown Djerba variant ${product.variantId}`);
+    Object.assign(variant.priceRule, {
+      basis: "per-person",
+      adultPrice: product.operatorPriceEur,
+      priceStatus: "client-confirmed",
+      priceNote: OPERATOR_NOTE,
+    });
+    PL[product.slug].departureOptions.djerba.variants[product.variantId].priceRule = { priceNote: PL_OPERATOR_NOTE };
+    continue;
+  }
   const amount = proposal(product);
   if (amount === null) continue;
   const tour = TOURS.find((t) => t.slug === product.slug);
