@@ -162,3 +162,17 @@ Which photo each new journey uses, and as what, is in [CIRCUIT-PHOTO-REGISTER.md
 
 - The `zaghouan-water-temple` attraction now uses `zaghouan-temple-nymphaeum` as its cover, because the old `zaghouan-water-temple` file showed a car park in front of the site. The old file stays in the repository but nothing references it.
 - The `tunis-medina` attraction cover is now `tunis-zitouna-mosque`, already listed above. The souk image stays in its gallery.
+
+## Photos added for the Djerba hub (20 December 2026)
+
+Downloaded through the Unsplash API, which records each download. The Unsplash License allows commercial use without attribution; credit is given anyway. The crocodile and buggy photos are illustrative and were not taken on Djerba, and their captions say so. No supplier photo is used.
+
+| Photo | Author | Licence | Source |
+|---|---|---|---|
+| Domed shrine on Djerba (`djerba-dome-shrine`) | Anes mchayaa | Unsplash License | [Unsplash](https://unsplash.com/photos/EeKhGQ0_mRs) |
+| Djerba beach from above (`djerba-beach`) | Khalil Yamoun | Unsplash License | [Unsplash](https://unsplash.com/photos/nEkkyuW8zas) |
+| Fisherman's boat off Djerba (`djerba-fishing-boat`) | Anes mchayaa | Unsplash License | [Unsplash](https://unsplash.com/photos/KHEyuutXap8) |
+| Blue shutters and balcony on Djerba (`djerba-blue-windows`) | Anes mchayaa | Unsplash License | [Unsplash](https://unsplash.com/photos/XAE0mZsTtpc) |
+| White house with blue door (`djerba-blue-door`) | Anes mchayaa | Unsplash License | [Unsplash](https://unsplash.com/photos/Zv483oXK97M) |
+| Crocodile close-up (`activity-crocodile-profile`) | Gaetano Cessati | Unsplash License | [Unsplash](https://unsplash.com/photos/YOX8ZMTo7hk) |
+| Buggy on a sandy beach (`activity-beach-buggy`) | Iago Yoshimi Seo | Unsplash License | [Unsplash](https://unsplash.com/photos/47fhp_xrSBw) |

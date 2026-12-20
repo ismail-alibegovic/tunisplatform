@@ -201,7 +201,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     );
   });
 
-  test("07-09: Duration filters, 6 departure cities (no Djerba/Zarzis), and seasonal filtering work in EN and PL", async ({
+  test("07-09: Duration filters, 6 mainland cities plus the Djerba island hub (no Zarzis), and seasonal filtering work in EN and PL", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -227,16 +227,17 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/pl/tours");
 
-    // 8. 6 departure cities (Monastir default, no Djerba/Zarzis)
+    // 8. 6 mainland cities plus the Djerba island hub (Monastir default, never Zarzis)
     const cityOptions = await page
       .getByTestId("filter-city")
       .filter({ visible: true })
       .locator("option")
       .allTextContents();
     expect(cityOptions.join(" ")).toMatch(/Monastir|Monastyr/);
-    expect(cityOptions.join(" ")).not.toMatch(/Djerba|Zarzis/i);
-    // All 6 hubs + "All cities" = 7 options
-    expect(cityOptions.length).toBe(7);
+    expect(cityOptions.join(" ")).toMatch(/Dżerba/);
+    expect(cityOptions.join(" ")).not.toMatch(/Zarzis/i);
+    // 6 mainland hubs + Djerba + "All cities" = 8 options
+    expect(cityOptions.length).toBe(8);
 
     // 9. Seasonal filtering in EN and PL
     await page.goto("/en/tours");

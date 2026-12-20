@@ -369,11 +369,11 @@
       {
         "id": "pickups-departures",
         "title": "Odbiory i wyjazdy",
-        "description": "Odbiory z hoteli, riadów, marin i portu wycieczkowców w sześciu miastach wyjazdowych w Tunezji.",
+        "description": "Odbiory z hoteli, riadów, marin i portu wycieczkowców w sześciu miastach na lądzie stałym oraz osobny program wyspiarski na Dżerbie.",
         "items": [
           {
             "question": "Z których tunezyjskich miast wyruszają wycieczki?",
-            "answer": "Wycieczki zorganizowane są wokół sześciu miast wyjazdowych: Monastyr (nasza główna baza w Sahelu wraz ze strefą Skanes i Cap Marina), Tunis, Hammamet (w tym Yasmine Hammamet), Mahdia, Sousse oraz Port El Kantaoui."
+            "answer": "Wycieczki na lądzie stałym zorganizowane są wokół sześciu miast wyjazdowych: Monastyr (nasza główna baza w Sahelu wraz ze strefą Skanes i Cap Marina), Tunis, Hammamet (w tym Yasmine Hammamet), Mahdia, Sousse oraz Port El Kantaoui. Dżerba ma własną krótką listę wycieczek wyspiarskich z odbiorem na wyspie; nie można ich łączyć z wycieczkami z lądu w jednym planie."
           },
           {
             "question": "Kiedy potwierdzana jest dokładna godzina odbioru spod hotelu?",

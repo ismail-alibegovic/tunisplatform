@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { DJERBA_PRODUCT_SLUGS } from "@/lib/djerbaPricing";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { resolveBrandConfig } from "@/config/brand";
@@ -52,7 +53,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (52 tours: 38 excursions, 14 circuits), destinations.json (6 cities), and collections.json (15 collections)", async () => {
+  it("validates excursions.json (55 tours: 41 excursions, 14 circuits), destinations.json (6 mainland towns + Djerba), and collections.json (15 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -63,20 +64,20 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(52);
-    expect(destinations).toHaveLength(6);
+    expect(tours).toHaveLength(55);
+    expect(destinations).toHaveLength(7);
     expect(collections).toHaveLength(15);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(52);
-    expect(dataset.departureCities).toHaveLength(6);
+    expect(dataset.tours).toHaveLength(55);
+    expect(dataset.departureCities).toHaveLength(7);
     expect(dataset.collections).toHaveLength(15);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
     expect(tours.every((t) => t.countrySlug === "tunisia")).toBe(true);
     expect(destinations.every((d) => d.countrySlug === "tunisia")).toBe(true);
   });
 
-  it("enforces strictly 6 authorized departure cities with Monastir as primary (>= 19 excursions) and zero Djerba/Zarzis", async () => {
+  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), Djerba only on its 3 authorised products, and zero Zarzis", async () => {
     const catalog = await getServerCatalogService();
     const cities = catalog.getAllDepartureCities();
     const citySlugs = cities.map((c) => c.slug);
@@ -87,14 +88,15 @@ describe("catalogue data integrity & schema conformance", () => {
     ]);
 
     const serialized = JSON.stringify(catalog.getAllTours()).toLowerCase();
-    expect(serialized).not.toContain('"djerba"');
     expect(serialized).not.toContain('"zarzis"');
+    const fromDjerba = catalog.getToursByDepartureCity("djerba").map((t) => t.slug).sort();
+    expect(fromDjerba).toEqual([...DJERBA_PRODUCT_SLUGS].sort());
 
     const monastirTours = catalog.getToursByDepartureCity("monastir");
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(38);
+    expect(slugs.size).toBe(41);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -457,13 +459,13 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(getCountryBySlug("tunisia")?.regionSlugs).toEqual(
       Array.from(DEPARTURE_HUB_SLUGS),
     );
-    expect(getRegionsForCountry("tunisia")).toHaveLength(6);
+    expect(getRegionsForCountry("tunisia")).toHaveLength(7);
     expect(getRegionsForCountry("greece")).toEqual([]);
 
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
-    expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(6);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(38);
+    expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(7);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(41);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
       "ADM-2026-MON01",

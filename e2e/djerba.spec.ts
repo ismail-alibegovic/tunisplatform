@@ -1,0 +1,59 @@
+import { expect, test } from "@playwright/test";
+import { waitForInteractive } from "./helpers/ready";
+
+const DJERBA = [
+  "djerba-crocodile-park-heritage-museum",
+  "djerba-buggy-beach-and-off-road",
+  "djerba-cultural-and-berber-heritage-day",
+];
+
+test.describe("Djerba island hub", () => {
+  for (const lang of ["en", "pl"]) {
+    test(`Djerba lists only its three island excursions (${lang})`, async ({ page }) => {
+      await page.goto(`/${lang}/tours?city=djerba`);
+      const cards = page.getByTestId("catalogue-results-grid").locator("article");
+      await expect(cards).toHaveCount(3);
+      for (const slug of DJERBA) {
+        await expect(cards.locator(`h3 a[href*="${slug}"]`)).toHaveCount(1);
+      }
+      await expect(page.locator("main")).not.toContainText(/zarzis/i);
+    });
+
+    test(`the Djerba page and a Djerba excursion are on request, never priced at EUR 0 (${lang})`, async ({ page }) => {
+      const hub = await page.goto(`/${lang}/destinations/djerba`);
+      expect(hub?.status()).toBe(200);
+      await expect(page.locator("h1")).toContainText(lang === "pl" ? "Dżerba" : "Djerba");
+
+      const tour = await page.goto(`/${lang}/tours/${DJERBA[0]}`);
+      expect(tour?.status()).toBe(200);
+      await expect(page.locator("main")).toContainText(lang === "pl" ? /na zapytanie/i : /on request/i);
+      await expect(page.locator("main")).not.toContainText(/€\s?0(?![\d,.])|EUR\s?0(?![\d,.])/);
+    });
+  }
+
+  test("mainland catalogues never offer a Djerba excursion", async ({ page }) => {
+    for (const city of ["monastir", "sousse", "hammamet", "tunis", "mahdia", "port-el-kantaoui"]) {
+      await page.goto(`/en/tours?city=${city}`);
+      await expect(page.getByTestId("catalogue-results-grid").locator("article").first()).toBeVisible();
+      for (const slug of DJERBA) {
+        await expect(page.locator(`main a[href*="${slug}"]`), `${city}: ${slug}`).toHaveCount(0);
+      }
+    }
+  });
+
+  test("the planner refuses a Djerba excursion for a mainland stay", async ({ page }) => {
+    await page.goto(`/en/build-your-trip?city=monastir&tours=${DJERBA[0]}`);
+    await waitForInteractive(page);
+    const conflict = page.getByTestId(`tb-item-conflict-${DJERBA[0]}`);
+    await expect(conflict).toBeVisible();
+    await expect(conflict).toContainText(/Djerba/);
+    await expect(conflict).toContainText(/mainland/i);
+  });
+
+  test("a Djerba stay plans a Djerba excursion without the island warning", async ({ page }) => {
+    await page.goto(`/en/build-your-trip?city=djerba&tours=${DJERBA[0]}`);
+    await waitForInteractive(page);
+    await expect(page.getByTestId(`tb-item-${DJERBA[0]}`)).toBeVisible();
+    await expect(page.getByTestId(`tb-item-conflict-${DJERBA[0]}`).filter({ hasText: /mainland/i })).toHaveCount(0);
+  });
+});

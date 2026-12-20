@@ -58,7 +58,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
       {
         question: "Why do prices vary slightly depending on my departure city?",
         answer:
-          "Transfer distance and motorway tolls differ across our six departure cities. For example, reaching El Jem from Mahdia or Monastir takes under an hour, whereas departing from Hammamet or Tunis involves a longer A1 motorway transfer. Selecting your departure city updates starting prices accordingly.",
+          "Transfer distance and motorway tolls differ across our six mainland departure cities. For example, reaching El Jem from Mahdia or Monastir takes under an hour, whereas departing from Hammamet or Tunis involves a longer A1 motorway transfer. Selecting your departure city updates starting prices accordingly.",
       },
       {
         question: "Are real payments charged on this preview platform?",
@@ -94,12 +94,12 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
     id: "pickups-departures",
     title: "Pickups & Departures",
     description:
-      "Hotel, riad, marina, and cruise-port pickups across our six Tunisian departure cities.",
+      "Hotel, riad, marina, and cruise-port pickups in our six mainland towns, plus a separate island programme on Djerba.",
     items: [
       {
         question: "Which Tunisian cities do excursions depart from?",
         answer:
-          "Excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui.",
+          "Mainland excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui. Djerba has its own short list of island excursions with pickups on the island; they cannot be combined with mainland trips in one plan.",
       },
       {
         question: "When is my exact hotel pickup time confirmed?",

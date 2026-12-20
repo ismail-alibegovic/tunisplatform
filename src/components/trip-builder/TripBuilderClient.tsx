@@ -123,6 +123,7 @@ import {
   type VariantOption,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
+import { hubRegion, tourServesRegion } from "@/lib/hubRegion";
 import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getPackage, pricePlan, unitPrice, variantChoices } from "@/lib/packages";
 
@@ -270,6 +271,7 @@ function localizeTripConflict(
   locale: ActiveLocale,
   plannedById: Map<string, PlannedTripItem>,
   tourBySlug: Map<string, Tour>,
+  stayCity: DepartureHubSlug,
 ): TripConflict {
   if (locale === "en") {
     const readable = (text: string) =>
@@ -288,99 +290,158 @@ function localizeTripConflict(
   const secondItem = conflict.itemIds[1]
     ? plannedById.get(conflict.itemIds[1])
     : undefined;
+  const day = (iso: string | undefined) => (iso ? formatDateLocalized(iso, locale) : "");
+  const cityName = (slug: string) => getDepartureHubMeta(slug, locale)?.name ?? slug;
 
   const localizedSuggestions = conflict.suggestions?.map((sug) => {
     const targetItem = plannedById.get(sug.itemId);
     if (sug.type === "reschedule-date" && sug.date) {
       return {
         ...sug,
-        label: `Przenieś „${targetItem?.tourTitle ?? ""}” na ${formatDateLocalized(sug.date, "pl")}`,
+        label: fill(tx(locale, "Move “{title}” to {date}", "Przenieś „{title}” na {date}"), {
+          title: targetItem?.tourTitle ?? "",
+          date: day(sug.date),
+        }),
       };
     }
     if (sug.type === "switch-departure-city" && sug.citySlug) {
-      const cityName =
-        getDepartureHubMeta(sug.citySlug, "pl")?.name ?? sug.citySlug;
       return {
         ...sug,
-        label: `Zmień wyjazd na: ${cityName}`,
+        label: fill(tx(locale, "Switch departure to {city}", "Zmień wyjazd na: {city}"), {
+          city: cityName(sug.citySlug),
+        }),
       };
     }
     if (sug.type === "alternative-tour" && sug.tourSlug) {
       const altTour = tourBySlug.get(sug.tourSlug);
       return {
         ...sug,
-        label: `Wypróbuj „${altTour?.title ?? sug.tourSlug}” (${targetItem ? formatDateLocalized(targetItem.date, "pl") : ""})`,
+        label: fill(tx(locale, "Try “{title}” ({date})", "Wypróbuj „{title}” ({date})"), {
+          title: altTour?.title ?? sug.tourSlug,
+          date: day(targetItem?.date),
+        }),
       };
     }
     return sug;
   });
 
   let message = conflict.message;
-  const dateStr = conflict.affectedDates[0]
-    ? formatDateLocalized(conflict.affectedDates[0], "pl")
-    : "";
+  const dateStr = day(conflict.affectedDates[0]);
 
   switch (conflict.code) {
     case "CITY_NOT_SUPPORTED":
       if (firstItem) {
-        const cityName =
-          getDepartureHubMeta(firstItem.departureCitySlug, "pl")?.name ??
-          firstItem.departureCitySlug;
-        message = `„${firstItem.tourTitle}” nie wyrusza z miasta ${cityName}.`;
+        message = fill(tx(locale, "“{title}” does not leave from {city}.", "„{title}” nie wyrusza z miasta {city}."), {
+          title: firstItem.tourTitle,
+          city: cityName(firstItem.departureCitySlug),
+        });
       }
       break;
     case "OUT_OF_SEASON":
       if (firstItem) {
-        message = `„${firstItem.tourTitle}” nie kursuje w tym sezonie w dniu ${dateStr}.`;
+        message = fill(tx(locale, "“{title}” does not run in this season on {date}.", "„{title}” nie kursuje w tym sezonie w dniu {date}."), {
+          title: firstItem.tourTitle,
+          date: dateStr,
+        });
       }
       break;
     case "BLACKOUT_DATE":
       if (firstItem) {
-        message = `„${firstItem.tourTitle}” nie ma zaplanowanego wyjazdu w dniu ${dateStr} (wyjątek w kalendarzu).`;
+        message = fill(tx(locale, "“{title}” has no departure on {date} (calendar exception).", "„{title}” nie ma zaplanowanego wyjazdu w dniu {date} (wyjątek w kalendarzu)."), {
+          title: firstItem.tourTitle,
+          date: dateStr,
+        });
       }
       break;
     case "DAY_OF_WEEK_UNAVAILABLE":
       if (firstItem) {
-        message = `„${firstItem.tourTitle}” nie kursuje w wybrany dzień tygodnia (${dateStr}).`;
+        message = fill(tx(locale, "“{title}” does not run on the chosen weekday ({date}).", "„{title}” nie kursuje w wybrany dzień tygodnia ({date})."), {
+          title: firstItem.tourTitle,
+          date: dateStr,
+        });
       }
       break;
     case "DUPLICATE_TOUR_SAME_DAY":
       if (firstItem) {
-        message = `Wycieczka „${firstItem.tourTitle}” została zaplanowana dwukrotnie na dzień ${dateStr}.`;
+        message = fill(tx(locale, "“{title}” is planned twice on {date}.", "Wycieczka „{title}” została zaplanowana dwukrotnie na dzień {date}."), {
+          title: firstItem.tourTitle,
+          date: dateStr,
+        });
       }
       break;
     case "MULTI_DAY_OVERLAP":
       if (firstItem && secondItem) {
         const multi = firstItem.durationDays > 1 ? firstItem : secondItem;
         const other = firstItem.durationDays > 1 ? secondItem : firstItem;
-        const overlapFormatted = conflict.affectedDates
-          .map((d) => formatDateLocalized(d, "pl"))
-          .join(", ");
-        message = `„${multi.tourTitle}” (program ${multi.durationDays}-dniowy) zajmuje ${multi.durationDays === 2 ? "zarówno Dzień 1, jak i Dzień 2" : `dni 1–${multi.durationDays}`}, nakładając się na „${other.tourTitle}” (${overlapFormatted}).`;
+        message = fill(
+          tx(
+            locale,
+            "“{multi}” ({days}-day programme) takes up days 1–{days} and overlaps “{other}” ({dates}).",
+            "„{multi}” (program {days}-dniowy) zajmuje dni 1–{days}, nakładając się na „{other}” ({dates}).",
+          ),
+          {
+            multi: multi.tourTitle,
+            other: other.tourTitle,
+            days: String(multi.durationDays),
+            dates: conflict.affectedDates.map(day).join(", "),
+          },
+        );
       }
       break;
     case "INCOMPATIBLE_DEPARTURE_CITY":
       if (firstItem && secondItem) {
-        const cityA =
-          getDepartureHubMeta(firstItem.departureCitySlug, "pl")?.name ??
-          firstItem.departureCitySlug;
-        const cityB =
-          getDepartureHubMeta(secondItem.departureCitySlug, "pl")?.name ??
-          secondItem.departureCitySlug;
+        const values = {
+          a: cityName(firstItem.departureCitySlug),
+          b: cityName(secondItem.departureCitySlug),
+          date: dateStr,
+        };
         message =
           conflict.severity === "error"
-            ? `Nie można wyruszyć jednocześnie z miasta ${cityA} i ${cityB} tego samego dnia (${dateStr}).`
-            : `Wybrane miasta wyjazdu obejmują dwa różne regiony (${cityA} i ${cityB}) — potwierdź lokalizację swojego hotelu.`;
+            ? fill(tx(locale, "You cannot leave from both {a} and {b} on the same day ({date}).", "Nie można wyruszyć jednocześnie z miasta {a} i {b} tego samego dnia ({date})."), values)
+            : fill(tx(locale, "The departure towns are in two different regions ({a} and {b}). Check where your hotel is.", "Wybrane miasta wyjazdu obejmują dwa różne regiony ({a} i {b}) — potwierdź lokalizację swojego hotelu."), values);
+      }
+      break;
+    case "ISLAND_MAINLAND_MIX":
+      if (firstItem && !secondItem) {
+        message = fill(
+          tx(
+            locale,
+            "“{title}” leaves from {city}, but your stay is in {stay}. Djerba and the mainland cannot be combined, because no transfer links them. Remove it or change where you stay.",
+            "„{title}” wyrusza z miasta {city}, a Twój pobyt jest w miejscowości {stay}. Dżerby i kontynentu nie można łączyć, bo nie ma między nimi transferu. Usuń wycieczkę albo zmień miejsce pobytu.",
+          ),
+          { title: firstItem.tourTitle, city: cityName(firstItem.departureCitySlug), stay: cityName(stayCity) },
+        );
+      }
+      if (firstItem && secondItem) {
+        const island = hubRegion(firstItem.departureCitySlug) === "island" ? firstItem : secondItem;
+        const mainland = island === firstItem ? secondItem : firstItem;
+        message = fill(
+          tx(
+            locale,
+            "“{island}” leaves from Djerba and “{mainland}” from {city}. Djerba and the mainland cannot be combined in one plan, because no transfer links them. Remove one of them.",
+            "„{island}” wyrusza z Dżerby, a „{mainland}” z miasta {city}. Dżerby i kontynentu nie można łączyć w jednym planie, bo nie ma między nimi transferu. Usuń jedną z wycieczek.",
+          ),
+          { island: island.tourTitle, mainland: mainland.tourTitle, city: cityName(mainland.departureCitySlug) },
+        );
       }
       break;
     case "SAME_DAY_OVERLAP":
       if (firstItem && secondItem) {
-        message = `Godziny wycieczek „${firstItem.tourTitle}” oraz „${secondItem.tourTitle}” w dniu ${dateStr} nakładają się na siebie lub mają zbyt krótką przerwę.`;
+        message = fill(tx(locale, "“{a}” and “{b}” overlap on {date}, or leave too short a gap between them.", "Godziny wycieczek „{a}” oraz „{b}” w dniu {date} nakładają się na siebie lub mają zbyt krótką przerwę."), {
+          a: firstItem.tourTitle,
+          b: secondItem.tourTitle,
+          date: dateStr,
+        });
       }
       break;
     case "TIGHT_TRANSFER_WINDOW":
       if (firstItem && secondItem) {
-        message = `„${firstItem.tourTitle}” wraca późnym wieczorem (${firstItem.returnTime ?? ""}), co zostawia mało czasu przed porannym wyjazdem „${secondItem.tourTitle}” (${secondItem.departureTime ?? ""}) następnego dnia.`;
+        message = fill(tx(locale, "“{a}” returns late ({back}), leaving little time before “{b}” leaves the next morning ({leave}).", "„{a}” wraca późnym wieczorem ({back}), co zostawia mało czasu przed porannym wyjazdem „{b}” ({leave}) następnego dnia."), {
+          a: firstItem.tourTitle,
+          b: secondItem.tourTitle,
+          back: firstItem.returnTime ?? "",
+          leave: secondItem.departureTime ?? "",
+        });
       }
       break;
   }
@@ -1174,7 +1235,8 @@ export function TripBuilderClient({
       tours,
       referenceDate,
       range: { start: startDate, end: endDate },
-    }).map((c) => localizeTripConflict(c, locale, plannedById, tourBySlug));
+      stayCity: departureCitySlug,
+    }).map((c) => localizeTripConflict(c, locale, plannedById, tourBySlug, departureCitySlug));
 
     const totalSummary = calculateTripSummaryTotal(pricedItems, locale);
 
@@ -2593,8 +2655,11 @@ export function TripBuilderClient({
                       const here = filteredTours.filter((tour) =>
                         tour.departureCitySlugs.includes(departureCitySlug),
                       );
+                      // Other towns of the same region only: Djerba and the mainland are never mixed.
                       const elsewhere = filteredTours.filter(
-                        (tour) => !tour.departureCitySlugs.includes(departureCitySlug),
+                        (tour) =>
+                          !tour.departureCitySlugs.includes(departureCitySlug) &&
+                          tourServesRegion(tour, departureCitySlug),
                       );
                       // Trips that run during the stay first; the rest stay listed, marked.
                       const byRuns = (list: Tour[]) => [

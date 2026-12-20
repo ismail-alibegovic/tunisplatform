@@ -6,4 +6,5 @@ export const TOWN_PHOTOS: Record<string, string> = {
   mahdia: "mahdia-fishing-port",
   sousse: "sousse-ribat-medina",
   "port-el-kantaoui": "port-el-kantaoui-marina",
+  djerba: "djerba-dome-shrine",
 };

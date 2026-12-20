@@ -2,21 +2,33 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CIRCUIT_STARTS } from "@/lib/circuitFilters";
+import { DJERBA_PRODUCT_SLUGS } from "@/lib/djerbaPricing";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import {
   CircuitEndpointSchema,
   DEPARTURE_HUB_SLUGS,
   JourneyPointSchema,
+  MAINLAND_HUB_SLUGS,
   TourSchema,
 } from "@/types/domain";
 
-// Adaymore only departs from six mainland towns and three airports. Djerba and
-// Zarzis (and places on Djerba) must never come back as a start, stop, pickup,
-// airport or source programme. See docs/DJERBA-ZARZIS-REMOVAL.md.
-const FORBIDDEN = /djerba|jerba|d[żz]erb|zarzis|houmt|midoun|guellala|ajim\b/i;
-const HUBS = ["monastir", "sousse", "port-el-kantaoui", "mahdia", "hammamet", "tunis"];
+// Adaymore departs from six mainland towns and three airports. Since the
+// operator update of 20 December 2026, Djerba is a separate island hub with
+// only the three products taken from the Tours Sans Soucis offer
+// (docs/DJERBA-SUPPLIER-RESEARCH.md). Zarzis stays out everywhere, and the
+// Djerba catalogue removed on 19 December (docs/DJERBA-ZARZIS-REMOVAL.md) must
+// not come back.
+const DJERBA = /djerba|jerba|d[żz]erb|houmt|midoun|guellala|ajim\b/i;
+const ZARZIS = /zarzis|jarjis/i;
+const MAINLAND = ["monastir", "sousse", "port-el-kantaoui", "mahdia", "hammamet", "tunis"];
 const AIRPORTS = ["monastir-airport", "enfidha-airport", "tunis-airport"];
+const AUTHORISED_DJERBA = [
+  "djerba-crocodile-park-heritage-museum",
+  "djerba-buggy-beach-and-off-road",
+  "djerba-cultural-and-berber-heritage-day",
+];
+// The Djerba-start programme removed on 19 December must never be restored.
 const REMOVED = ["five-day-troglodytes-ksour-and-grand-erg"];
 
 const root = process.cwd();
@@ -24,34 +36,54 @@ const readJson = (file: string) =>
   JSON.parse(readFileSync(path.join(root, file), "utf8")) as unknown;
 const tours = (readJson("data/excursions.json") as unknown[]).map((t) => TourSchema.parse(t));
 const plOverlays = readJson("data/i18n/pl/excursions.pl.json") as Record<string, Record<string, unknown>>;
-// FAQs may explain that Djerba is outside the area served; everything else is checked.
+const isDjerbaProduct = (slug: string) => AUTHORISED_DJERBA.includes(slug);
+// FAQs may explain that Djerba is outside the mainland area; everything else is checked.
 const withoutFaqs = (record: Record<string, unknown>) => ({ ...record, faqs: undefined });
 
-describe("departure scope: no Djerba or Zarzis", () => {
-  it("keeps exactly the six mainland departure towns", () => {
-    expect([...DEPARTURE_HUB_SLUGS].sort()).toEqual([...HUBS].sort());
+describe("departure scope: six mainland towns and the separate Djerba hub", () => {
+  it("keeps the six mainland towns plus Djerba, and nothing else", () => {
+    expect([...MAINLAND_HUB_SLUGS].sort()).toEqual([...MAINLAND].sort());
+    expect([...DEPARTURE_HUB_SLUGS].sort()).toEqual([...MAINLAND, "djerba"].sort());
     const destinations = readJson("data/destinations.json") as { slug: string }[];
-    expect(destinations.map((d) => d.slug).sort()).toEqual([...HUBS].sort());
+    expect(destinations.map((d) => d.slug).sort()).toEqual([...MAINLAND, "djerba"].sort());
   });
 
-  it("offers only Monastir, Enfidha-Hammamet and Tunis-Carthage airports", () => {
+  it("authorises exactly the three Djerba products from the one supplier offer", () => {
+    expect([...DJERBA_PRODUCT_SLUGS].sort()).toEqual([...AUTHORISED_DJERBA].sort());
+    const fromDjerba = tours.filter((t) => t.departureCitySlugs.includes("djerba")).map((t) => t.slug);
+    expect(fromDjerba.sort()).toEqual([...AUTHORISED_DJERBA].sort());
+  });
+
+  it("offers only Monastir, Enfidha-Hammamet and Tunis-Carthage airports, and never starts a circuit on Djerba", () => {
     const airports = (list: readonly string[]) => list.filter((p) => p.endsWith("-airport")).sort();
     expect(airports(JourneyPointSchema.options)).toEqual([...AIRPORTS].sort());
     expect(airports(CircuitEndpointSchema.options)).toEqual([...AIRPORTS].sort());
     expect(airports(CIRCUIT_STARTS)).toEqual([...AIRPORTS].sort());
+    expect(CIRCUIT_STARTS).not.toContain("djerba");
     for (const locale of ["en", "pl"] as const) {
       const copy = JSON.stringify([getJourneysCopy(locale), getCircuitPlanCopy(locale)]);
-      expect(copy, locale).not.toMatch(FORBIDDEN);
+      expect(copy, locale).not.toMatch(DJERBA);
+      expect(copy, locale).not.toMatch(ZARZIS);
     }
   });
 
-  it("starts every tour, departure option and pickup in a supported town", () => {
+  it("keeps Djerba products on the island and mainland products off it", () => {
     for (const tour of tours) {
-      expect(HUBS, tour.slug).toContain(tour.primaryDepartureCity);
-      for (const city of tour.departureCitySlugs) expect(HUBS, tour.slug).toContain(city);
+      if (isDjerbaProduct(tour.slug)) {
+        expect(tour.primaryDepartureCity, tour.slug).toBe("djerba");
+        expect(tour.departureCitySlugs, tour.slug).toEqual(["djerba"]);
+        expect(tour.durationDays, tour.slug).toBe(1);
+        for (const option of tour.departureOptions) {
+          expect(option.citySlug, tour.slug).toBe("djerba");
+          expect(option.pickupLocationIds.every((id) => id.startsWith("djerba-")), tour.slug).toBe(true);
+        }
+        continue;
+      }
+      expect(MAINLAND, tour.slug).toContain(tour.primaryDepartureCity);
+      for (const city of tour.departureCitySlugs) expect(MAINLAND, tour.slug).toContain(city);
       for (const option of tour.departureOptions) {
-        expect(HUBS, tour.slug).toContain(option.citySlug);
-        expect(JSON.stringify(option), tour.slug).not.toMatch(FORBIDDEN);
+        expect(MAINLAND, tour.slug).toContain(option.citySlug);
+        expect(JSON.stringify(option), tour.slug).not.toMatch(DJERBA);
       }
       for (const end of [...(tour.circuit?.arrival ?? []), ...(tour.circuit?.departure ?? [])]) {
         expect(["hotel", ...AIRPORTS], tour.slug).toContain(end);
@@ -59,17 +91,26 @@ describe("departure scope: no Djerba or Zarzis", () => {
     }
   });
 
-  it("never names Djerba or Zarzis in a programme's itinerary, text or sources (EN and PL)", () => {
+  it("never names Djerba in a mainland programme, and Zarzis nowhere (EN and PL)", () => {
     for (const tour of tours) {
       const record = tour as unknown as Record<string, unknown>;
-      expect(JSON.stringify(withoutFaqs(record)), tour.slug).not.toMatch(FORBIDDEN);
+      expect(JSON.stringify(record), tour.slug).not.toMatch(ZARZIS);
       const pl = plOverlays[tour.slug];
-      if (pl) expect(JSON.stringify(withoutFaqs(pl)), `${tour.slug} (pl)`).not.toMatch(FORBIDDEN);
+      if (pl) expect(JSON.stringify(pl), `${tour.slug} (pl)`).not.toMatch(ZARZIS);
+      if (isDjerbaProduct(tour.slug)) continue;
+      expect(JSON.stringify(withoutFaqs(record)), tour.slug).not.toMatch(DJERBA);
+      if (pl) expect(JSON.stringify(withoutFaqs(pl)), `${tour.slug} (pl)`).not.toMatch(DJERBA);
     }
-    expect(JSON.stringify(readJson("data/routes.json"))).not.toMatch(FORBIDDEN);
+    expect(JSON.stringify(readJson("data/routes.json"))).not.toMatch(DJERBA);
+    expect(JSON.stringify(readJson("data/routes.json"))).not.toMatch(ZARZIS);
   });
 
-  it("keeps removed Djerba-origin programmes out of every data file", () => {
+  it("keeps Djerba out of packages and collections", () => {
+    expect(JSON.stringify(readJson("data/packages.json"))).not.toMatch(DJERBA);
+    expect(JSON.stringify(readJson("data/collections.json"))).not.toMatch(DJERBA);
+  });
+
+  it("keeps removed programmes out of every data file", () => {
     for (const file of readdirSync(path.join(root, "data"), { recursive: true }) as string[]) {
       const full = path.join(root, "data", file);
       if (!file.endsWith(".json") || !statSync(full).isFile()) continue;
@@ -78,7 +119,7 @@ describe("departure scope: no Djerba or Zarzis", () => {
     }
   });
 
-  it("keeps Djerba and Zarzis out of all application code and copy", () => {
+  it("keeps Zarzis out of all application code and copy", () => {
     const walk = (dir: string): string[] =>
       readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
         const full = path.join(dir, entry.name);
@@ -86,7 +127,7 @@ describe("departure scope: no Djerba or Zarzis", () => {
         return /\.(ts|tsx|json)$/.test(entry.name) ? [full] : [];
       });
     for (const file of walk(path.join(root, "src"))) {
-      expect(readFileSync(file, "utf8"), path.relative(root, file)).not.toMatch(FORBIDDEN);
+      expect(readFileSync(file, "utf8"), path.relative(root, file)).not.toMatch(ZARZIS);
     }
   });
 });

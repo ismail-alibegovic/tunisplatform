@@ -1,4 +1,5 @@
 import { isDateAvailableForTour, isTourAvailableInSeason } from "@/lib/availability";
+import { tourServesRegion } from "@/lib/hubRegion";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { getPublicDuration } from "@/lib/publicCatalogue";
 import type { DepartureHubSlug, Season, Tour } from "@/types/domain";
@@ -53,7 +54,8 @@ export function recommendTours(
   );
 
   return candidates
-    .filter((tour) => tour.slug !== base.slug)
+    // Djerba and the mainland are never suggested to each other's guests.
+    .filter((tour) => tour.slug !== base.slug && tourServesRegion(tour, context.city))
     .map((tour): Recommendation => {
       const reasons: RecommendReason[] = [];
       let score = 0;

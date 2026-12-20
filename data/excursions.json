@@ -4286,7 +4286,7 @@
     "faqs": [
       {
         "question": "Can we include Bulla Regia on the same day?",
-        "answer": "Yes, select the Bulla Regia extension extra at checkout; it adds ~1.5 hours to the itinerary."
+        "answer": "On the private VIP tour, yes: mention Bulla Regia in your booking request and the operator confirms it with your quote. It adds about 1.5 hours to the day."
       }
     ],
     "confirmationStatus": "demo-illustrative",
@@ -44852,6 +44852,935 @@
           ]
         }
       ]
+    }
+  },
+  {
+    "id": "tour-djerba-crocodile-park-museum",
+    "slug": "djerba-crocodile-park-heritage-museum",
+    "title": "Djerba Crocodile Park & Heritage Museum",
+    "subtitle": "A short family outing to the crocodile park and the island heritage museum near Midoun, with hotel pickup on Djerba.",
+    "category": "family",
+    "secondaryCategories": [
+      "cultural-historical"
+    ],
+    "destinationRegion": "Midoun, Djerba",
+    "countrySlug": "tunisia",
+    "featured": false,
+    "primaryDepartureCity": "djerba",
+    "departureCitySlugs": [
+      "djerba"
+    ],
+    "durationDays": 1,
+    "cancellationPolicy": "Cancellation and rescheduling terms are confirmed by the operator prior to booking.",
+    "verificationStatus": "inferred-demo",
+    "confirmationStatus": "demo-illustrative",
+    "sourceUrls": [],
+    "availableSeasons": [
+      "spring",
+      "summer",
+      "peak-summer",
+      "autumn",
+      "winter"
+    ],
+    "operatingMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "departureOptions": [
+      {
+        "citySlug": "djerba",
+        "cityName": "Djerba",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "09:30",
+          "returnTime": "12:00",
+          "durationHours": 2.5,
+          "durationDays": 1,
+          "overnightIncluded": false,
+          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "dateExceptions": [],
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "peak-summer",
+            "autumn",
+            "winter"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "minAdvanceHours": 24,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availabilityStatusOverride": "on-request",
+          "availabilityNote": "Days and times are confirmed by the operator for each request."
+        },
+        "pickupLocationIds": [
+          "djerba-midoun-zone",
+          "djerba-houmt-souk",
+          "djerba-aghir"
+        ],
+        "variants": [
+          {
+            "id": "djb-croc-grp",
+            "tourType": "group",
+            "title": "Standard visit",
+            "description": "Shared transfer from your Djerba hotel to the park and back.",
+            "vehicleLabel": "Air-conditioned minibus",
+            "languages": [
+              "English",
+              "French"
+            ],
+            "priceRule": {
+              "id": "r-djb-croc-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 1,
+              "maxParticipants": 20,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. A proposed price is published only after the operator approves it.",
+              "priceStatus": "on-request"
+            }
+          }
+        ],
+        "transferNote": "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+      }
+    ],
+    "durationLabel": "Half-Day · 2h 30m",
+    "durationHours": 2.5,
+    "tourTypes": [
+      "group"
+    ],
+    "summary": "See the crocodiles up close, then walk through rooms of island costume, jewellery and crafts in the heritage museum next door. Entry to both and the hotel transfer are included.",
+    "editorialDescription": "Djerba's crocodile park sits inside a leisure complex on the road between Midoun and the hotel zone. Walkways and viewing points run around the pools, and children can watch the animals at feeding time when it falls during the visit.\n\nThe heritage museum in the same complex gathers traditional island life under one roof: wedding costumes, silver jewellery, pottery and reconstructed interiors. It is a compact visit that suits a morning or a hot afternoon, and you are back at the hotel within about two and a half hours.",
+    "highlights": [
+      "Watch the crocodiles from the park's walkways",
+      "Island costume, jewellery and craft collections in the heritage museum",
+      "Round-trip transfer from your Djerba hotel"
+    ],
+    "included": [
+      "Round-trip transfer from your hotel on Djerba",
+      "Entry to the crocodile park",
+      "Entry to the heritage museum"
+    ],
+    "excluded": [
+      "Food and drinks",
+      "Personal expenses"
+    ],
+    "goodToKnow": [
+      "Feeding times are set by the park and may not fall during your visit.",
+      "Guide languages are confirmed by the operator when your request is accepted.",
+      "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+    ],
+    "languages": [
+      "English",
+      "French"
+    ],
+    "difficulty": "easy",
+    "familyFriendly": true,
+    "images": [
+      {
+        "id": "activity-crocodile-profile",
+        "src": "/images/activities/activity-crocodile-profile.webp",
+        "alt": "Side profile of a young crocodile with textured scales",
+        "caption": "A young crocodile in close-up. Illustrative photo, not taken at the park.",
+        "width": 1440,
+        "height": 957,
+        "credit": "Gaetano Cessati",
+        "license": "Unsplash License",
+        "isPrimary": true
+      },
+      {
+        "id": "djerba-blue-windows",
+        "src": "/images/destinations/djerba-blue-windows.webp",
+        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
+        "caption": "Blue shutters and an iron balcony on Djerba.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-blue-door",
+        "src": "/images/destinations/djerba-blue-door.webp",
+        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
+        "caption": "Whitewashed walls, a blue door and palms.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-dome-shrine",
+        "src": "/images/destinations/djerba-dome-shrine.webp",
+        "alt": "Whitewashed domed shrine and mosque standing on open ground on Djerba",
+        "caption": "A domed whitewashed shrine on Djerba.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-djb-croc-1",
+        "order": 1,
+        "day": 1,
+        "type": "departure",
+        "title": "Pickup at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "09:30",
+        "durationMinutes": 20,
+        "imageId": "djerba-blue-door",
+        "summary": "Pickup from your hotel in the Midoun, Houmt Souk or Aghir area."
+      },
+      {
+        "id": "cp-djb-croc-2",
+        "order": 2,
+        "day": 1,
+        "type": "attraction",
+        "title": "Crocodile park",
+        "locationName": "Leisure complex near Midoun",
+        "coordinates": [
+          33.8392,
+          11.0029
+        ],
+        "illustrativeTime": "~09:50",
+        "durationMinutes": 60,
+        "imageId": "activity-crocodile-profile",
+        "summary": "Walk the viewing paths around the crocodile pools."
+      },
+      {
+        "id": "cp-djb-croc-3",
+        "order": 3,
+        "day": 1,
+        "type": "attraction",
+        "title": "Heritage museum",
+        "locationName": "Leisure complex near Midoun",
+        "coordinates": [
+          33.8395,
+          11.0035
+        ],
+        "illustrativeTime": "~10:50",
+        "durationMinutes": 50,
+        "imageId": "djerba-blue-windows",
+        "summary": "Costume, jewellery and crafts from traditional island life."
+      },
+      {
+        "id": "cp-djb-croc-4",
+        "order": 4,
+        "day": 1,
+        "type": "return",
+        "title": "Back at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "~12:00",
+        "durationMinutes": 0,
+        "imageId": "djerba-dome-shrine",
+        "summary": "Transfer back to your hotel."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is this suitable for young children?",
+        "answer": "Yes. The visit is short, on level paths, and the transfer collects you at your hotel. Child prices are confirmed with the quote."
+      },
+      {
+        "question": "Can guests staying on the mainland join?",
+        "answer": "No. This excursion starts from hotels on Djerba only, and no transfer from the mainland is offered."
+      }
+    ],
+    "recommendedSeasons": [
+      "spring",
+      "summer",
+      "peak-summer",
+      "autumn",
+      "winter"
+    ],
+    "seasonalNote": "Runs all year on request. The museum is a cool option on hot summer afternoons.",
+    "weatherDependency": {
+      "level": "low",
+      "note": "Mostly outdoors on paths in the park; the museum is indoors."
+    }
+  },
+  {
+    "id": "tour-djerba-buggy-beach-offroad",
+    "slug": "djerba-buggy-beach-and-off-road",
+    "title": "Djerba Buggy Ride: Beach & Off-Road Tracks",
+    "subtitle": "Ninety minutes at the wheel of a buggy on Djerba's sandy tracks and beach, with a guide leading and hotel transfers included.",
+    "category": "adventure-outdoor",
+    "secondaryCategories": [
+      "mediterranean-coastal"
+    ],
+    "destinationRegion": "Djerba",
+    "countrySlug": "tunisia",
+    "featured": false,
+    "primaryDepartureCity": "djerba",
+    "departureCitySlugs": [
+      "djerba"
+    ],
+    "durationDays": 1,
+    "cancellationPolicy": "Cancellation and rescheduling terms are confirmed by the operator prior to booking.",
+    "verificationStatus": "inferred-demo",
+    "confirmationStatus": "demo-illustrative",
+    "sourceUrls": [],
+    "availableSeasons": [
+      "spring",
+      "summer",
+      "peak-summer",
+      "autumn",
+      "winter"
+    ],
+    "operatingMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "departureOptions": [
+      {
+        "citySlug": "djerba",
+        "cityName": "Djerba",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "10:00",
+          "returnTime": "11:30",
+          "durationHours": 1.5,
+          "durationDays": 1,
+          "overnightIncluded": false,
+          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "dateExceptions": [],
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "peak-summer",
+            "autumn",
+            "winter"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "minAdvanceHours": 24,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availabilityStatusOverride": "on-request",
+          "availabilityNote": "Days and times are confirmed by the operator for each request."
+        },
+        "pickupLocationIds": [
+          "djerba-midoun-zone",
+          "djerba-houmt-souk",
+          "djerba-aghir"
+        ],
+        "variants": [
+          {
+            "id": "djb-buggy-two",
+            "tourType": "group",
+            "title": "One buggy, up to 2 riders",
+            "description": "The price is for the buggy, shared by one or two riders, with a guide leading the group.",
+            "vehicleLabel": "Two-seat buggy",
+            "languages": [
+              "English",
+              "French"
+            ],
+            "priceRule": {
+              "id": "r-djb-buggy-two",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 1,
+              "maxParticipants": 2,
+              "depositPercentage": 30,
+              "priceNote": "Priced per buggy (one or two riders), not per person. Price on request until the operator approves a proposed price.",
+              "priceStatus": "on-request"
+            }
+          }
+        ],
+        "transferNote": "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+      }
+    ],
+    "durationLabel": "Half-Day · 1h 30m",
+    "durationHours": 1.5,
+    "tourTypes": [
+      "group"
+    ],
+    "summary": "Drive a two-seat buggy behind your guide on sandy inland tracks and along the beach. The price is per buggy, for one or two riders, with hotel transfers included.",
+    "editorialDescription": "After a short safety briefing you take the wheel and follow your guide out of the base onto sandy tracks between palms and low island fields. The route then opens onto the beach, where the ride runs along the water's edge before heading back.\n\nEach buggy takes one or two people. Children from six can ride as passengers next to an adult driver. Expect sand and dust: sunglasses and clothes you do not mind getting dirty are a good idea.",
+    "highlights": [
+      "Drive your own buggy behind a guide",
+      "Sandy inland tracks and a stretch along the beach",
+      "Hotel pickup and drop-off on Djerba"
+    ],
+    "included": [
+      "Hotel pickup and drop-off on Djerba",
+      "Buggy for one or two riders, with fuel",
+      "Guide leading the ride"
+    ],
+    "excluded": [
+      "Food and drinks",
+      "Personal expenses"
+    ],
+    "goodToKnow": [
+      "The price is per buggy, not per person. One buggy carries one or two riders.",
+      "Children aged 6 and over can ride as passengers with an adult driver.",
+      "Drivers need to be adults; the operator confirms any licence requirement with your booking.",
+      "Guide languages are confirmed by the operator when your request is accepted.",
+      "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+    ],
+    "languages": [
+      "English",
+      "French"
+    ],
+    "difficulty": "active",
+    "familyFriendly": true,
+    "images": [
+      {
+        "id": "activity-beach-buggy",
+        "src": "/images/activities/activity-beach-buggy.webp",
+        "alt": "Red open buggy with two riders driving along a sandy beach",
+        "caption": "An open buggy on a sandy beach. Illustrative photo, not taken on Djerba.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Iago Yoshimi Seo",
+        "license": "Unsplash License",
+        "isPrimary": true
+      },
+      {
+        "id": "djerba-beach",
+        "src": "/images/destinations/djerba-beach.webp",
+        "alt": "Aerial view of a long sandy Djerba beach with parasols and turquoise shallows",
+        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Khalil Yamoun",
+        "license": "Unsplash License",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-fishing-boat",
+        "src": "/images/destinations/djerba-fishing-boat.webp",
+        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
+        "caption": "A small fishing boat on the calm water around Djerba.",
+        "width": 1440,
+        "height": 808,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-blue-door",
+        "src": "/images/destinations/djerba-blue-door.webp",
+        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
+        "caption": "Whitewashed walls, a blue door and palms.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-djb-buggy-1",
+        "order": 1,
+        "day": 1,
+        "type": "departure",
+        "title": "Pickup at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "10:00",
+        "durationMinutes": 15,
+        "imageId": "djerba-blue-door",
+        "summary": "Transfer from your hotel to the buggy base."
+      },
+      {
+        "id": "cp-djb-buggy-2",
+        "order": 2,
+        "day": 1,
+        "type": "attraction",
+        "title": "Off-road tracks",
+        "locationName": "Inland tracks on Djerba",
+        "coordinates": [
+          33.8105,
+          10.9802
+        ],
+        "illustrativeTime": "~10:15",
+        "durationMinutes": 35,
+        "imageId": "activity-beach-buggy",
+        "summary": "Safety briefing, then sandy tracks between palms and fields."
+      },
+      {
+        "id": "cp-djb-buggy-3",
+        "order": 3,
+        "day": 1,
+        "type": "attraction",
+        "title": "Beach ride",
+        "locationName": "Djerba east coast beach",
+        "coordinates": [
+          33.7905,
+          11.0315
+        ],
+        "illustrativeTime": "~10:50",
+        "durationMinutes": 30,
+        "imageId": "djerba-beach",
+        "summary": "The ride continues along the beach before heading back to the base."
+      },
+      {
+        "id": "cp-djb-buggy-4",
+        "order": 4,
+        "day": 1,
+        "type": "return",
+        "title": "Back at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "~11:30",
+        "durationMinutes": 0,
+        "imageId": "djerba-fishing-boat",
+        "summary": "Transfer back to your hotel."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is the price per person?",
+        "answer": "No. The price is for one buggy, which carries one or two riders. Two people sharing a buggy pay one buggy price."
+      },
+      {
+        "question": "Can children take part?",
+        "answer": "Children aged 6 and over can ride as passengers next to an adult driver."
+      }
+    ],
+    "recommendedSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "seasonalNote": "Runs all year on request. In summer, an early slot avoids the midday heat.",
+    "weatherDependency": {
+      "level": "moderate",
+      "note": "Open vehicles on sand: strong wind or rain can move or cancel a ride."
+    }
+  },
+  {
+    "id": "tour-djerba-cultural-berber-day",
+    "slug": "djerba-cultural-and-berber-heritage-day",
+    "title": "Djerba Cultural & Berber Heritage Day",
+    "subtitle": "A private day across the island: Guellala's potters, a caravanserai, Djerbahood street art, El Ghriba and an underground mosque, ending at sunset.",
+    "category": "cultural-historical",
+    "secondaryCategories": [],
+    "destinationRegion": "Guellala, Erriadh & Houmt Souk, Djerba",
+    "countrySlug": "tunisia",
+    "featured": false,
+    "primaryDepartureCity": "djerba",
+    "departureCitySlugs": [
+      "djerba"
+    ],
+    "durationDays": 1,
+    "cancellationPolicy": "Cancellation and rescheduling terms are confirmed by the operator prior to booking.",
+    "verificationStatus": "inferred-demo",
+    "confirmationStatus": "demo-illustrative",
+    "sourceUrls": [],
+    "availableSeasons": [
+      "spring",
+      "summer",
+      "peak-summer",
+      "autumn",
+      "winter"
+    ],
+    "operatingMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "departureOptions": [
+      {
+        "citySlug": "djerba",
+        "cityName": "Djerba",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "09:00",
+          "returnTime": "17:00",
+          "durationHours": 8,
+          "durationDays": 1,
+          "overnightIncluded": false,
+          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "dateExceptions": [],
+          "availableSeasons": [
+            "spring",
+            "summer",
+            "peak-summer",
+            "autumn",
+            "winter"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "minAdvanceHours": 24,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availabilityStatusOverride": "on-request",
+          "availabilityNote": "Days and times are confirmed by the operator for each request."
+        },
+        "pickupLocationIds": [
+          "djerba-midoun-zone",
+          "djerba-houmt-souk",
+          "djerba-aghir"
+        ],
+        "variants": [
+          {
+            "id": "djb-culture-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private vehicle and guide for your party only, with the order of stops arranged with you.",
+            "vehicleLabel": "Private air-conditioned vehicle",
+            "languages": [
+              "English",
+              "French"
+            ],
+            "priceRule": {
+              "id": "r-djb-culture-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 1,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. A proposed price is published only after the operator approves it.",
+              "priceStatus": "on-request"
+            }
+          }
+        ],
+        "transferNote": "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+      }
+    ],
+    "durationLabel": "Full-Day · about 8h",
+    "durationHours": 8,
+    "tourTypes": [
+      "private"
+    ],
+    "summary": "A private island day with your own guide: meet a potter in Guellala, see its heritage museum, an old caravanserai, the murals of Djerbahood, El Ghriba synagogue and an underground mosque, then finish with the sunset.",
+    "editorialDescription": "Djerba's culture is a mix of Amazigh (Berber), Arab, Jewish and Mediterranean roots, and this private day moves through it at your own pace. In Guellala, the island's pottery village, a local potter shows how the clay is worked, and the heritage museum on the hill explains island customs and crafts.\n\nThe route continues to an old caravanserai, where traders once stored goods and rested their animals, and to Erriadh, whose lanes became the open-air street-art gallery known as Djerbahood. Nearby stands El Ghriba, one of the oldest synagogues in Africa. An underground mosque, built low into the ground, shows how islanders adapted their buildings to the climate. The day ends with the sunset before you are driven back to your hotel.",
+    "highlights": [
+      "Watch a Guellala potter at work and visit the heritage museum",
+      "Walk the Djerbahood murals in Erriadh and visit El Ghriba synagogue",
+      "An old caravanserai and an underground mosque",
+      "Private guide and vehicle, ending with the sunset"
+    ],
+    "included": [
+      "Private vehicle with hotel pickup and return on Djerba",
+      "Private guide for the day",
+      "Pottery visit with a local artisan"
+    ],
+    "excluded": [
+      "Entry fees, unless the operator confirms them as included",
+      "Food and drinks",
+      "Purchases from artisans"
+    ],
+    "goodToKnow": [
+      "Modest clothing covering shoulders and knees is needed at El Ghriba and the mosque.",
+      "El Ghriba may close for religious holidays and pilgrimage days; the operator adjusts the route if so.",
+      "Which underground mosque is visited is confirmed by the operator.",
+      "The day ends at sunset, so the return is later in summer than the illustrative time shown. There is a free lunch break in the middle of the day.",
+      "Guide languages are confirmed by the operator when your request is accepted.",
+      "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
+    ],
+    "languages": [
+      "English",
+      "French"
+    ],
+    "difficulty": "easy",
+    "familyFriendly": true,
+    "images": [
+      {
+        "id": "djerba-dome-shrine",
+        "src": "/images/destinations/djerba-dome-shrine.webp",
+        "alt": "Whitewashed domed shrine and mosque standing on open ground on Djerba",
+        "caption": "A domed whitewashed shrine on Djerba.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": true
+      },
+      {
+        "id": "djerba-blue-windows",
+        "src": "/images/destinations/djerba-blue-windows.webp",
+        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
+        "caption": "Blue shutters and an iron balcony on Djerba.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-blue-door",
+        "src": "/images/destinations/djerba-blue-door.webp",
+        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
+        "caption": "Whitewashed walls, a blue door and palms.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-fishing-boat",
+        "src": "/images/destinations/djerba-fishing-boat.webp",
+        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
+        "caption": "A small fishing boat on the calm water around Djerba.",
+        "width": 1440,
+        "height": 808,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-beach",
+        "src": "/images/destinations/djerba-beach.webp",
+        "alt": "Aerial view of a long sandy Djerba beach with parasols and turquoise shallows",
+        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Khalil Yamoun",
+        "license": "Unsplash License",
+        "isPrimary": false
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-djb-cul-1",
+        "order": 1,
+        "day": 1,
+        "type": "departure",
+        "title": "Pickup at your hotel",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "09:00",
+        "durationMinutes": 30,
+        "imageId": "djerba-blue-door",
+        "summary": "Your guide meets you at your hotel."
+      },
+      {
+        "id": "cp-djb-cul-2",
+        "order": 2,
+        "day": 1,
+        "type": "attraction",
+        "title": "Guellala potters and heritage museum",
+        "locationName": "Guellala",
+        "coordinates": [
+          33.7272,
+          10.8628
+        ],
+        "illustrativeTime": "~09:30",
+        "durationMinutes": 100,
+        "imageId": "djerba-blue-windows",
+        "summary": "A local potter at the wheel, then the heritage museum on the hill."
+      },
+      {
+        "id": "cp-djb-cul-3",
+        "order": 3,
+        "day": 1,
+        "type": "attraction",
+        "title": "Underground mosque",
+        "locationName": "Southern Djerba",
+        "coordinates": [
+          33.77,
+          10.905
+        ],
+        "illustrativeTime": "~11:20",
+        "durationMinutes": 30,
+        "imageId": "djerba-dome-shrine",
+        "summary": "A mosque built low into the ground, kept cool by the earth around it."
+      },
+      {
+        "id": "cp-djb-cul-4",
+        "order": 4,
+        "day": 1,
+        "type": "attraction",
+        "title": "El Ghriba and Djerbahood",
+        "locationName": "Erriadh",
+        "coordinates": [
+          33.8165,
+          10.8575
+        ],
+        "illustrativeTime": "~13:00",
+        "durationMinutes": 100,
+        "imageId": "djerba-blue-door",
+        "summary": "El Ghriba synagogue, then the street-art lanes of Djerbahood."
+      },
+      {
+        "id": "cp-djb-cul-5",
+        "order": 5,
+        "day": 1,
+        "type": "attraction",
+        "title": "Old caravanserai",
+        "locationName": "Houmt Souk",
+        "coordinates": [
+          33.8756,
+          10.8575
+        ],
+        "illustrativeTime": "~14:50",
+        "durationMinutes": 45,
+        "imageId": "djerba-fishing-boat",
+        "summary": "An old courtyard inn where traders once rested and stored goods."
+      },
+      {
+        "id": "cp-djb-cul-6",
+        "order": 6,
+        "day": 1,
+        "type": "return",
+        "title": "Sunset and return",
+        "locationName": "Your hotel on Djerba",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "illustrativeTime": "~17:00",
+        "durationMinutes": 0,
+        "imageId": "djerba-beach",
+        "summary": "A sunset stop chosen by your guide, then back to your hotel."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can we change the order of the stops?",
+        "answer": "Yes. The day is private, so the guide arranges the order with you."
+      },
+      {
+        "question": "Is there a group version?",
+        "answer": "No. This day is offered as a private VIP Experience only."
+      }
+    ],
+    "recommendedSeasons": [
+      "spring",
+      "autumn",
+      "winter"
+    ],
+    "seasonalNote": "Runs all year on request. In July and August the guide plans indoor stops for the hottest hours.",
+    "weatherDependency": {
+      "level": "low",
+      "note": "Mostly short walks between the car and each site."
     }
   }
 ]

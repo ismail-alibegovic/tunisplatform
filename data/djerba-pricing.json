@@ -1,0 +1,43 @@
+{
+  "rule": "Adaymore price = verified competitor price in EUR minus EUR 10, for the same pricing unit. Never zero or negative, no second discount. Proposed prices stay pending until the operator approves them.",
+  "supplier": {
+    "name": "Tours Sans Soucis",
+    "profileUrl": "https://www.getyourguide.com/en-gb/tours-sans-soucis-s410907/"
+  },
+  "researchedOn": "2026-12-20",
+  "products": [
+    {
+      "slug": "djerba-crocodile-park-heritage-museum",
+      "variantId": "djb-croc-grp",
+      "listingId": "t869054",
+      "listingUrl": "https://www.getyourguide.com/midoun-l126473/djerba-crocodile-park-museum-tour-with-hotel-pickup-t869054/",
+      "unit": "per-person",
+      "verifiedPriceEur": null,
+      "verifiedOn": null,
+      "status": "pending-verification",
+      "note": "Search-index snapshots show USD 26–29 per person; the listing page returned HTTP 403 and no euro price was read."
+    },
+    {
+      "slug": "djerba-buggy-beach-and-off-road",
+      "variantId": "djb-buggy-two",
+      "listingId": "t841243",
+      "listingUrl": "https://www.getyourguide.com/tunisia-l169186/djerba-15h-buggy-tour-with-beach-ride-off-road-fun-t841243/",
+      "unit": "per-vehicle",
+      "verifiedPriceEur": null,
+      "verifiedOn": null,
+      "status": "pending-verification",
+      "note": "Priced per buggy (group of up to 2). Search-index snapshots show USD 64–76 per buggy; never compare with a per-person price."
+    },
+    {
+      "slug": "djerba-cultural-and-berber-heritage-day",
+      "variantId": "djb-culture-pvt",
+      "listingId": "t1068195",
+      "listingUrl": "https://www.getyourguide.com/souk-de-houmt-l142890/explorez-djerba-autrement-tour-culturel-et-berbere-excursion-privee-t1068195/",
+      "unit": "per-person",
+      "verifiedPriceEur": null,
+      "verifiedOn": null,
+      "status": "pending-verification",
+      "note": "Private tour. Search-index snapshots show USD 103–141 per person and disagree by 35%; the unit (per person or per group) must be confirmed on the page."
+    }
+  ]
+}

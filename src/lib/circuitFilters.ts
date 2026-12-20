@@ -2,11 +2,11 @@ import { circuitSeasonViolation } from "@/lib/circuitSeason";
 import type { CircuitSummary } from "@/components/journeys/CircuitCard";
 import { getRecommendedSeasonsForMonth } from "@/lib/availability";
 import { CIRCUIT_THEMES, type CircuitTheme } from "@/lib/circuitView";
-import { DEPARTURE_HUB_SLUGS } from "@/types/domain";
+import { MAINLAND_HUB_SLUGS } from "@/types/domain";
 
-/** Where a journey can start: one of the six towns, or an airport. */
+/** Where a journey can start: one of the six mainland towns, or an airport. Djerba is never a start. */
 export const CIRCUIT_STARTS = [
-  ...DEPARTURE_HUB_SLUGS,
+  ...MAINLAND_HUB_SLUGS,
   "monastir-airport",
   "enfidha-airport",
   "tunis-airport",

@@ -492,5 +492,92 @@
         "answer": "Yes — the quad and camel ranch in Chott Mariem is only a 10 to 15 minute transfer from Port El Kantaoui hotels."
       }
     ]
+  },
+  {
+    "slug": "djerba",
+    "countrySlug": "tunisia",
+    "name": "Djerba",
+    "region": "Island hub · Djerba excursions only",
+    "isPrimaryHub": false,
+    "coordinates": [
+      33.8756,
+      10.8575
+    ],
+    "description": "Tunisia's largest island, with its own short excursions: a crocodile park and heritage museum, buggy rides on sand and beach, and a private day of Berber, Jewish and Arab heritage.",
+    "heroImageId": "djerba-dome-shrine",
+    "heroImagePath": "/images/destinations/djerba-dome-shrine.webp",
+    "pickupNotes": "Pickups from hotels in the Midoun tourist zone, Houmt Souk and Aghir. Djerba excursions cannot be combined with mainland pickups.",
+    "editorialIntro": "Djerba lies off the south coast, well over 300 km from the Sahel towns, so its excursions run separately from the rest of the catalogue. Whitewashed houses and domed mosques sit among olive and palm groves, Guellala still makes pottery from local clay, and the village of Erriadh is home to El Ghriba synagogue and the Djerbahood murals. Each Djerba excursion starts and ends at your hotel on the island.",
+    "galleryImageIds": [
+      "djerba-dome-shrine",
+      "djerba-beach",
+      "djerba-fishing-boat",
+      "djerba-blue-windows"
+    ],
+    "pickupZones": [
+      {
+        "id": "djerba-midoun-zone",
+        "citySlug": "djerba",
+        "name": "Midoun & Tourist Zone",
+        "zone": "East coast hotels",
+        "pickupWindow": "Confirmed with your booking",
+        "coordinates": [
+          33.83,
+          10.998
+        ],
+        "notes": "Hotel reception pickup along the tourist zone and in Midoun."
+      },
+      {
+        "id": "djerba-houmt-souk",
+        "citySlug": "djerba",
+        "name": "Houmt Souk",
+        "zone": "North coast & town",
+        "pickupWindow": "Confirmed with your booking",
+        "coordinates": [
+          33.8756,
+          10.8575
+        ],
+        "notes": "Hotel pickup in and around Houmt Souk."
+      },
+      {
+        "id": "djerba-aghir",
+        "citySlug": "djerba",
+        "name": "Aghir",
+        "zone": "South-east coast hotels",
+        "pickupWindow": "Confirmed with your booking",
+        "coordinates": [
+          33.765,
+          11.023
+        ],
+        "notes": "Hotel reception pickup on the Aghir coast."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Guellala",
+        "distanceLabel": "South coast",
+        "summary": "The island's pottery village, with workshops and a heritage museum on the hill."
+      },
+      {
+        "name": "Erriadh",
+        "distanceLabel": "Centre of the island",
+        "summary": "Home to El Ghriba synagogue and the Djerbahood street-art lanes."
+      },
+      {
+        "name": "Houmt Souk",
+        "distanceLabel": "North coast",
+        "summary": "The island's main town, with covered markets and old caravanserais."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I join a Djerba excursion from Monastir, Sousse or Hammamet?",
+        "answer": "No. Djerba excursions start and end at hotels on the island, and no transfer from the mainland is offered. Mainland trips start from the six mainland towns."
+      },
+      {
+        "question": "Why are Djerba prices on request?",
+        "answer": "Djerba prices are being reviewed. Each excursion is quoted on request until the operator approves a published price."
+      }
+    ]
   }
 ]

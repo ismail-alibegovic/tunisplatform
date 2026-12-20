@@ -10,6 +10,18 @@ export const DEPARTURE_HUB_SLUGS = [
   "mahdia",
   "sousse",
   "port-el-kantaoui",
+  // Island hub: only Djerba products leave from it (see docs/DJERBA-SUPPLIER-RESEARCH.md).
+  "djerba",
+] as const;
+
+/** The six mainland towns: their products never mix with Djerba's. */
+export const MAINLAND_HUB_SLUGS = [
+  "monastir",
+  "tunis",
+  "hammamet",
+  "mahdia",
+  "sousse",
+  "port-el-kantaoui",
 ] as const;
 
 export const DepartureHubSlugSchema = z.enum(DEPARTURE_HUB_SLUGS);

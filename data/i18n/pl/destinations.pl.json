@@ -398,5 +398,72 @@
         "answer": "Tak — baza quadów i karawany wielbłądów w Chott Mariem znajduje się zaledwie 10–15 minut przejazdu od hoteli w Port El Kantaoui."
       }
     ]
+  },
+  "djerba": {
+    "name": "Dżerba",
+    "region": "Wyspa · tylko wycieczki po Dżerbie",
+    "regionLabel": "Wyspa · tylko wycieczki po Dżerbie",
+    "tagline": "Wyspa z własnymi wycieczkami: krokodyle, buggy i dziedzictwo",
+    "description": "Największa wyspa Tunezji z własnymi krótkimi wycieczkami: park krokodyli i muzeum dziedzictwa, buggy po piasku i plaży oraz prywatny dzień z dziedzictwem berberyjskim, żydowskim i arabskim.",
+    "shortIntro": "Największa wyspa Tunezji z własnymi krótkimi wycieczkami: park krokodyli i muzeum dziedzictwa, buggy po piasku i plaży oraz prywatny dzień z dziedzictwem berberyjskim, żydowskim i arabskim.",
+    "editorialIntro": "Dżerba leży u południowego wybrzeża, ponad 300 km od miast Sahelu, dlatego jej wycieczki działają oddzielnie od reszty katalogu. Bielone domy i meczety z kopułami stoją wśród gajów oliwnych i palmowych, w Guellali wciąż wyrabia się ceramikę z miejscowej gliny, a w wiosce Erriadh znajdują się synagoga El Ghriba i murale Djerbahood. Każda wycieczka po Dżerbie zaczyna się i kończy w Twoim hotelu na wyspie.",
+    "pickupNotes": "Odbiory z hoteli w strefie turystycznej Midoun, w Houmt Souk i w Aghir. Wycieczek po Dżerbie nie można łączyć z odbiorem na kontynencie.",
+    "pickupOverview": "Odbiory z hoteli w strefie turystycznej Midoun, w Houmt Souk i w Aghir. Wycieczek po Dżerbie nie można łączyć z odbiorem na kontynencie.",
+    "pickupZones": [
+      {
+        "id": "djerba-midoun-zone",
+        "name": "Midoun i strefa turystyczna",
+        "zone": "Hotele na wschodnim wybrzeżu",
+        "pickupWindow": "Potwierdzane przy rezerwacji",
+        "pickupWindowNote": "Potwierdzane przy rezerwacji",
+        "notes": "Odbiór spod recepcji hoteli w strefie turystycznej i w Midoun.",
+        "description": "Odbiór spod recepcji hoteli w strefie turystycznej i w Midoun."
+      },
+      {
+        "id": "djerba-houmt-souk",
+        "name": "Houmt Souk",
+        "zone": "Północne wybrzeże i miasto",
+        "pickupWindow": "Potwierdzane przy rezerwacji",
+        "pickupWindowNote": "Potwierdzane przy rezerwacji",
+        "notes": "Odbiór z hoteli w Houmt Souk i okolicy.",
+        "description": "Odbiór z hoteli w Houmt Souk i okolicy."
+      },
+      {
+        "id": "djerba-aghir",
+        "name": "Aghir",
+        "zone": "Hotele na południowo-wschodnim wybrzeżu",
+        "pickupWindow": "Potwierdzane przy rezerwacji",
+        "pickupWindowNote": "Potwierdzane przy rezerwacji",
+        "notes": "Odbiór spod recepcji hoteli na wybrzeżu Aghir.",
+        "description": "Odbiór spod recepcji hoteli na wybrzeżu Aghir."
+      }
+    ],
+    "nearbyAttractions": [
+      {
+        "name": "Guellala",
+        "distanceLabel": "Południowe wybrzeże",
+        "summary": "Garncarska wioska wyspy z pracowniami i muzeum dziedzictwa na wzgórzu."
+      },
+      {
+        "name": "Erriadh",
+        "distanceLabel": "Środek wyspy",
+        "summary": "Tu stoją synagoga El Ghriba i uliczki ze sztuką Djerbahood."
+      },
+      {
+        "name": "Houmt Souk",
+        "distanceLabel": "Północne wybrzeże",
+        "summary": "Główne miasto wyspy z krytymi targami i starymi karawanserajami."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Czy mogę dołączyć do wycieczki po Dżerbie z Monastyru, Sousse lub Hammametu?",
+        "answer": "Nie. Wycieczki po Dżerbie zaczynają się i kończą w hotelach na wyspie i nie oferujemy transferu z kontynentu. Wycieczki na kontynencie startują z sześciu miast na lądzie."
+      },
+      {
+        "question": "Dlaczego ceny na Dżerbie są na zapytanie?",
+        "answer": "Ceny na Dżerbie są w trakcie weryfikacji. Każdą wycieczkę wyceniamy na zapytanie, dopóki organizator nie zatwierdzi ceny."
+      }
+    ]
   }
 }

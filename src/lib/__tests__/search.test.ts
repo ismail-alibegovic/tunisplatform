@@ -97,12 +97,20 @@ describe("booking card search", () => {
 });
 
 describe("season planner", () => {
-  it("offers four fitting trips from every town in every season", async () => {
+  it("offers four fitting trips from every mainland town in every season, and every fitting Djerba trip on the island", async () => {
     const tours = await getTours();
     for (const city of DEPARTURE_HUB_SLUGS) {
       for (const season of SEASONS) {
         const picks = pickForSeason(tours, season, city);
-        expect(picks, `${city} ${season}`).toHaveLength(4);
+        const fitting = tours.filter(
+          (t) =>
+            t.departureCitySlugs.includes(city) &&
+            ["ideal", "available"].includes(getSeasonSuitability(t, season, city)),
+        );
+        expect(picks, `${city} ${season}`).toHaveLength(
+          city === "djerba" ? fitting.length : 4,
+        );
+        expect(picks.length, `${city} ${season}`).toBeGreaterThan(0);
         for (const tour of picks) {
           expect(tour.departureCitySlugs).toContain(city);
           expect(["ideal", "available"]).toContain(

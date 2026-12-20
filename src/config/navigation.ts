@@ -82,6 +82,15 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
       "Andalusian-style marina with pirate-boat cruises, parasailing, quad trails and cultural tours close by.",
     coordinates: [35.8931, 10.5942],
   },
+  {
+    slug: "djerba",
+    name: "Djerba",
+    regionLabel: "Island hub · Djerba excursions only",
+    isPrimary: false,
+    shortDescription:
+      "Island departures for Djerba's own excursions, with pickup from Midoun, Houmt Souk and Aghir hotels. Not combined with mainland trips.",
+    coordinates: [33.8756, 10.8575],
+  },
 ];
 
 export const EXPERIENCE_CATEGORIES: ExperienceCategoryMeta[] = [
@@ -203,6 +212,12 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       shortDescription:
         "Andalusian-style marina with pirate-boat cruises, parasailing, quad trails and cultural tours close by.",
     },
+    djerba: {
+      name: "Djerba",
+      regionLabel: "Island hub · Djerba excursions only",
+      shortDescription:
+        "Island departures for Djerba's own excursions, with pickup from Midoun, Houmt Souk and Aghir hotels. Not combined with mainland trips.",
+    },
   },
   pl: {
     monastir: {
@@ -240,6 +255,12 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       regionLabel: "Kurort i marina w okolicach Sousse",
       shortDescription:
         "Andaluzyjska marina z rejsami statkiem pirackim, parasailingiem, trasami quadowymi i wycieczkami kulturowymi w pobliżu.",
+    },
+    djerba: {
+      name: "Dżerba",
+      regionLabel: "Wyspa · tylko wycieczki po Dżerbie",
+      shortDescription:
+        "Wyjazdy na wycieczki po samej wyspie, z odbiorem z hoteli w Midoun, Houmt Souk i Aghir. Bez łączenia z wycieczkami na kontynencie.",
     },
   },
 };

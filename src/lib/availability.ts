@@ -22,6 +22,7 @@ import type {
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
 import { circuitSeasonViolation, isCircuitDuration, type CircuitSeasonViolation } from "@/lib/circuitSeason";
+import { hubRegion, isSameRegion } from "@/lib/hubRegion";
 
 export {
   calculateTripSummaryTotal,
@@ -747,7 +748,9 @@ export type TripConflictCode =
   | "DAY_OF_WEEK_UNAVAILABLE"
   | "BLACKOUT_DATE"
   | "CITY_NOT_SUPPORTED"
-  | "TIGHT_TRANSFER_WINDOW";
+  | "TIGHT_TRANSFER_WINDOW"
+  /** A Djerba pickup and a mainland pickup in one plan: no transfer links them. */
+  | "ISLAND_MAINLAND_MIX";
 
 export interface TripConflictSuggestion {
   type: "reschedule-date" | "switch-departure-city" | "alternative-tour";
@@ -773,6 +776,8 @@ export interface DetectTripConflictsOptions {
   referenceDate?: Date;
   /** The guest's holiday. A new day is looked for inside it first. */
   range?: { start: string; end: string };
+  /** Where the guest stays. A trip from the other side of the Djerba–mainland divide is refused. */
+  stayCity?: DepartureHubSlug;
 }
 
 /** A multi-day trip back at or after this time (minutes)... */
@@ -961,6 +966,22 @@ export function detectTripConflicts(
     }
   }
 
+  // 0. Djerba and the mainland are never combined, with each other or with the stay.
+  const stayCity = options?.stayCity;
+  if (stayCity) {
+    for (const item of items) {
+      if (isSameRegion(item.departureCitySlug, stayCity)) continue;
+      conflicts.push({
+        id: `island-mainland-stay-${item.id}`,
+        code: "ISLAND_MAINLAND_MIX",
+        severity: "error",
+        message: `"${item.tourTitle}" leaves from ${formatCityLabel(item.departureCitySlug)}, but your stay is in ${formatCityLabel(stayCity)}. Djerba and the mainland cannot be combined: no transfer links them.`,
+        itemIds: [item.id],
+        affectedDates: [item.date],
+      });
+    }
+  }
+
   // 1. Per-item availability checks when catalog tour data is provided
   if (toursBySlug.size > 0) {
     for (const item of items) {
@@ -1080,6 +1101,22 @@ export function detectTripConflicts(
     for (let j = i + 1; j < items.length; j += 1) {
       const a = items[i];
       const b = items[j];
+
+      if (!isSameRegion(a.departureCitySlug, b.departureCitySlug)) {
+        // With a stay town given, the item on the far side is already refused above.
+        if (stayCity) continue;
+        const island = hubRegion(a.departureCitySlug) === "island" ? a : b;
+        const mainland = island === a ? b : a;
+        conflicts.push({
+          id: `island-mainland-${a.id}-${b.id}`,
+          code: "ISLAND_MAINLAND_MIX",
+          severity: "error",
+          message: `"${island.tourTitle}" leaves from ${formatCityLabel(island.departureCitySlug)} and "${mainland.tourTitle}" from ${formatCityLabel(mainland.departureCitySlug)}. Djerba and the mainland cannot be combined in one plan: no transfer links them.`,
+          itemIds: [a.id, b.id],
+          affectedDates: [a.date, b.date].sort(),
+        });
+        continue;
+      }
 
       const aDates = getCoveredDates(a.date, a.durationDays);
       const bDates = getCoveredDates(b.date, b.durationDays);

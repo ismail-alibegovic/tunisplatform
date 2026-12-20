@@ -12,11 +12,29 @@ const tours: Tour[] = (excursions as unknown as { tours?: unknown[] }).tours
 const rows = buildPriceListRows(tours);
 
 describe("regional price list", () => {
-  it("covers the six mainland towns only (no Djerba or Zarzis)", () => {
+  it("covers the six mainland towns and Djerba, with Djerba only on its own products (no Zarzis)", () => {
     const towns = new Set(rows.flatMap((row) => Object.keys(row.cities)));
     expect([...towns].sort()).toEqual(DEPARTURE_HUBS.map((hub) => hub.slug).sort());
-    expect(towns.has("djerba" as never)).toBe(false);
     expect(towns.has("zarzis" as never)).toBe(false);
+    for (const row of rows) {
+      const cities = Object.keys(row.cities);
+      if (cities.includes("djerba")) expect(cities, row.slug).toEqual(["djerba"]);
+    }
+  });
+
+  it("lists Djerba prices on request, or as a proposal awaiting the operator", () => {
+    const djerba = rows.filter((row) => Object.keys(row.cities).includes("djerba"));
+    expect(djerba).toHaveLength(3);
+    for (const row of djerba) {
+      const entry = row.cities.djerba!;
+      for (const tier of ["standard", "vip"] as const) {
+        const prices = entry[tier];
+        if (!prices) continue;
+        // A per-person Djerba price appears only as a proposal awaiting the operator.
+        if (prices.from === null) expect(prices.status, row.slug).toBe("on-request");
+        else expect(prices.status, row.slug).toBe("proposed");
+      }
+    }
   });
 
   it("shows the same per-person prices as the booking engine, and never EUR 0", () => {

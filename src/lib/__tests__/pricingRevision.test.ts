@@ -236,7 +236,7 @@ describe("removed products", () => {
       expect(routes[slug], slug).toBeUndefined();
       expect(text).not.toContain(slug);
     }
-    expect(tours).toHaveLength(52);
+    expect(tours).toHaveLength(55);
   });
 });
 

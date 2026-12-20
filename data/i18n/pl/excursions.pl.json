@@ -1318,7 +1318,7 @@
     "faqs": [
       {
         "question": "Czy możemy włączyć Bulla Regia w tym samym dniu?",
-        "answer": "Tak, wystarczy wybrać rozszerzenie Bulla Regia na etapie rezerwacji — wydłuża ono program o około 1,5 godziny."
+        "answer": "W prywatnej wycieczce VIP tak: wspomnij o Bulla Regia w zapytaniu rezerwacyjnym, a operator potwierdzi to w wycenie. Wydłuża to dzień o około 1,5 godziny."
       }
     ],
     "departureOptions": {
@@ -14106,5 +14106,304 @@
         "answer": "Tak. Poproś o samą pętlę (dni 2–5) przez Dostosuj tę podróż."
       }
     ]
+  },
+  "djerba-crocodile-park-heritage-museum": {
+    "title": "Park krokodyli i muzeum dziedzictwa na Dżerbie",
+    "subtitle": "Krótka rodzinna wycieczka do parku krokodyli i muzeum dziedzictwa wyspy koło Midoun, z odbiorem z hotelu na Dżerbie.",
+    "destinationRegion": "Midoun, Dżerba",
+    "durationLabel": "Pół dnia · 2 godz. 30 min",
+    "summary": "Zobacz krokodyle z bliska, a potem przejdź przez sale ze strojami, biżuterią i rękodziełem wyspy w sąsiednim muzeum. Wstęp do obu miejsc i transfer z hotelu są w cenie.",
+    "editorialDescription": "Park krokodyli na Dżerbie leży w kompleksie rekreacyjnym przy drodze z Midoun do strefy hotelowej. Wokół basenów biegną kładki i punkty widokowe, a dzieci mogą zobaczyć karmienie, jeśli wypada w czasie wizyty.\n\nMuzeum dziedzictwa w tym samym kompleksie pokazuje tradycyjne życie wyspy: stroje ślubne, srebrną biżuterię, ceramikę i odtworzone wnętrza. To krótka wizyta na przedpołudnie lub upalne popołudnie; po około dwóch i pół godzinie jesteś z powrotem w hotelu.",
+    "highlights": [
+      "Krokodyle oglądane z kładek parku",
+      "Stroje, biżuteria i rękodzieło wyspy w muzeum dziedzictwa",
+      "Transfer z hotelu na Dżerbie i z powrotem"
+    ],
+    "included": [
+      "Transfer z hotelu na Dżerbie i z powrotem",
+      "Wstęp do parku krokodyli",
+      "Wstęp do muzeum dziedzictwa"
+    ],
+    "excluded": [
+      "Jedzenie i napoje",
+      "Wydatki osobiste"
+    ],
+    "goodToKnow": [
+      "Godziny karmienia ustala park i mogą nie przypaść na czas wizyty.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie. Muzeum to chłodna opcja na upalne letnie popołudnia.",
+    "weatherDependency": {
+      "note": "Głównie na zewnątrz, na ścieżkach parku; muzeum jest w budynku."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-croc-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Odbiór z hotelu w rejonie Midoun, Houmt Souk lub Aghir."
+      },
+      "cp-djb-croc-2": {
+        "title": "Park krokodyli",
+        "locationName": "Kompleks rekreacyjny koło Midoun",
+        "summary": "Spacer po ścieżkach widokowych wokół basenów z krokodylami."
+      },
+      "cp-djb-croc-3": {
+        "title": "Muzeum dziedzictwa",
+        "locationName": "Kompleks rekreacyjny koło Midoun",
+        "summary": "Stroje, biżuteria i rękodzieło z tradycyjnego życia wyspy."
+      },
+      "cp-djb-croc-4": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Transfer z powrotem do hotelu."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy wycieczka nadaje się dla małych dzieci?",
+        "answer": "Tak. Wizyta jest krótka, ścieżki są płaskie, a transfer odbiera Was z hotelu. Ceny dla dzieci potwierdzamy w wycenie."
+      },
+      {
+        "question": "Czy mogą dołączyć goście mieszkający na kontynencie?",
+        "answer": "Nie. Wycieczka startuje tylko z hoteli na Dżerbie i nie oferujemy transferu z kontynentu."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godziny orientacyjne. Organizator potwierdza godzinę odbioru z hotelu po przyjęciu zapytania."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-croc-grp": {
+            "title": "Wizyta standardowa",
+            "description": "Wspólny transfer z hotelu na Dżerbie do parku i z powrotem.",
+            "vehicleLabel": "Klimatyzowany minibus",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Proponowaną cenę publikujemy dopiero po zatwierdzeniu przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-buggy-beach-and-off-road": {
+    "title": "Buggy na Dżerbie: plaża i bezdroża",
+    "subtitle": "Półtorej godziny za kierownicą buggy po piaszczystych drogach i plaży Dżerby, z przewodnikiem na czele i transferem z hotelu.",
+    "destinationRegion": "Dżerba",
+    "durationLabel": "Pół dnia · 1 godz. 30 min",
+    "summary": "Prowadzisz dwuosobowe buggy za przewodnikiem po piaszczystych drogach w głębi wyspy i wzdłuż plaży. Cena dotyczy jednego buggy dla jednej lub dwóch osób, z transferem z hotelu.",
+    "editorialDescription": "Po krótkim instruktażu bezpieczeństwa siadasz za kierownicą i jedziesz za przewodnikiem piaszczystymi drogami między palmami i niskimi polami wyspy. Potem trasa wychodzi na plażę i biegnie wzdłuż brzegu, zanim wróci do bazy.\n\nJednym buggy jadą jedna lub dwie osoby. Dzieci od 6 lat mogą jechać jako pasażerowie obok dorosłego kierowcy. Będzie piasek i kurz: przydadzą się okulary przeciwsłoneczne i ubranie, którego nie szkoda pobrudzić.",
+    "highlights": [
+      "Własne buggy za przewodnikiem",
+      "Piaszczyste drogi w głębi wyspy i odcinek wzdłuż plaży",
+      "Odbiór z hotelu i powrót na Dżerbie"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Buggy dla jednej lub dwóch osób, z paliwem",
+      "Przewodnik prowadzący przejazd"
+    ],
+    "excluded": [
+      "Jedzenie i napoje",
+      "Wydatki osobiste"
+    ],
+    "goodToKnow": [
+      "Cena dotyczy jednego buggy, nie osoby. Jedno buggy zabiera jedną lub dwie osoby.",
+      "Dzieci od 6 lat mogą jechać jako pasażerowie z dorosłym kierowcą.",
+      "Kierowca musi być pełnoletni; ewentualne wymagania co do prawa jazdy organizator potwierdza przy rezerwacji.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie. Latem wczesny termin pozwala uniknąć południowego upału.",
+    "weatherDependency": {
+      "note": "Otwarte pojazdy na piasku: silny wiatr lub deszcz mogą przesunąć lub odwołać przejazd."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-buggy-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Transfer z hotelu do bazy buggy."
+      },
+      "cp-djb-buggy-2": {
+        "title": "Bezdroża",
+        "locationName": "Drogi w głębi Dżerby",
+        "summary": "Instruktaż bezpieczeństwa, potem piaszczyste drogi między palmami i polami."
+      },
+      "cp-djb-buggy-3": {
+        "title": "Przejazd plażą",
+        "locationName": "Plaża na wschodnim wybrzeżu Dżerby",
+        "summary": "Przejazd wzdłuż plaży, potem powrót do bazy."
+      },
+      "cp-djb-buggy-4": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Transfer z powrotem do hotelu."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy cena jest za osobę?",
+        "answer": "Nie. Cena dotyczy jednego buggy, którym jadą jedna lub dwie osoby. Dwie osoby w jednym buggy płacą jedną cenę."
+      },
+      {
+        "question": "Czy dzieci mogą wziąć udział?",
+        "answer": "Dzieci od 6 lat mogą jechać jako pasażerowie obok dorosłego kierowcy."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godziny orientacyjne. Organizator potwierdza godzinę odbioru z hotelu po przyjęciu zapytania."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-buggy-two": {
+            "title": "Jedno buggy, do 2 osób",
+            "description": "Cena dotyczy buggy dla jednej lub dwóch osób; grupę prowadzi przewodnik.",
+            "vehicleLabel": "Dwuosobowe buggy",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena za jedno buggy (jedna lub dwie osoby), nie za osobę. Cena na zapytanie do czasu zatwierdzenia proponowanej ceny przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-cultural-and-berber-heritage-day": {
+    "title": "Kultura i dziedzictwo berberyjskie Dżerby",
+    "subtitle": "Prywatny dzień na wyspie: garncarze z Guellali, karawanseraj, murale Djerbahood, El Ghriba i podziemny meczet, na koniec zachód słońca.",
+    "destinationRegion": "Guellala, Erriadh i Houmt Souk, Dżerba",
+    "durationLabel": "Cały dzień · około 8 godz.",
+    "summary": "Prywatny dzień na wyspie z własnym przewodnikiem: garncarz w Guellali, muzeum dziedzictwa, stary karawanseraj, murale Djerbahood, synagoga El Ghriba i podziemny meczet, a na koniec zachód słońca.",
+    "editorialDescription": "Kultura Dżerby łączy korzenie amazigskie (berberyjskie), arabskie, żydowskie i śródziemnomorskie, a ten prywatny dzień prowadzi przez nie w Twoim tempie. W Guellali, garncarskiej wiosce wyspy, miejscowy garncarz pokazuje pracę z gliną, a muzeum dziedzictwa na wzgórzu opowiada o zwyczajach i rzemiośle wyspy.\n\nTrasa prowadzi dalej do starego karawanseraju, gdzie kupcy przechowywali towary i dawali odpocząć zwierzętom, oraz do Erriadh, którego uliczki stały się galerią sztuki ulicznej Djerbahood. Nieopodal stoi El Ghriba, jedna z najstarszych synagog w Afryce. Podziemny meczet, zbudowany nisko w ziemi, pokazuje, jak mieszkańcy dostosowali budownictwo do klimatu. Dzień kończy zachód słońca, po którym wracasz do hotelu.",
+    "highlights": [
+      "Garncarz z Guellali przy pracy i muzeum dziedzictwa",
+      "Murale Djerbahood w Erriadh i synagoga El Ghriba",
+      "Stary karawanseraj i podziemny meczet",
+      "Prywatny przewodnik i samochód, na koniec zachód słońca"
+    ],
+    "included": [
+      "Prywatny samochód z odbiorem z hotelu i powrotem na Dżerbie",
+      "Prywatny przewodnik na cały dzień",
+      "Wizyta u miejscowego garncarza"
+    ],
+    "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi je w cenie",
+      "Jedzenie i napoje",
+      "Zakupy u rzemieślników"
+    ],
+    "goodToKnow": [
+      "W El Ghriba i w meczecie potrzebny jest skromny strój zakrywający ramiona i kolana.",
+      "El Ghriba bywa zamknięta w święta i dni pielgrzymki; wtedy organizator zmienia trasę.",
+      "Który podziemny meczet odwiedzamy, potwierdza organizator.",
+      "Dzień kończy się o zachodzie słońca, więc latem powrót jest później niż pokazana orientacyjna godzina. W środku dnia jest przerwa na obiad we własnym zakresie.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie. W lipcu i sierpniu przewodnik planuje miejsca pod dachem na najgorętsze godziny.",
+    "weatherDependency": {
+      "note": "Głównie krótkie spacery między samochodem a kolejnymi miejscami."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-cul-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Przewodnik odbiera Cię z hotelu."
+      },
+      "cp-djb-cul-2": {
+        "title": "Garncarze z Guellali i muzeum dziedzictwa",
+        "locationName": "Guellala",
+        "summary": "Miejscowy garncarz przy kole, potem muzeum dziedzictwa na wzgórzu."
+      },
+      "cp-djb-cul-3": {
+        "title": "Podziemny meczet",
+        "locationName": "Południe Dżerby",
+        "summary": "Meczet zbudowany nisko w ziemi, chłodzony przez otaczający grunt."
+      },
+      "cp-djb-cul-4": {
+        "title": "El Ghriba i Djerbahood",
+        "locationName": "Erriadh",
+        "summary": "Synagoga El Ghriba, potem uliczki ze sztuką Djerbahood."
+      },
+      "cp-djb-cul-5": {
+        "title": "Stary karawanseraj",
+        "locationName": "Houmt Souk",
+        "summary": "Dawny zajazd z dziedzińcem, gdzie kupcy odpoczywali i przechowywali towary."
+      },
+      "cp-djb-cul-6": {
+        "title": "Zachód słońca i powrót",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Postój na zachód słońca wybrany przez przewodnika, potem powrót do hotelu."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy możemy zmienić kolejność miejsc?",
+        "answer": "Tak. Dzień jest prywatny, więc przewodnik ustala kolejność razem z Wami."
+      },
+      {
+        "question": "Czy jest wersja grupowa?",
+        "answer": "Nie. Ten dzień oferujemy wyłącznie jako prywatną wycieczkę VIP."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godziny orientacyjne. Organizator potwierdza godzinę odbioru z hotelu po przyjęciu zapytania."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-culture-pvt": {
+            "title": "Wycieczka VIP",
+            "description": "Prywatny samochód i przewodnik tylko dla Waszej grupy, z kolejnością miejsc ustaloną z Wami.",
+            "vehicleLabel": "Prywatny klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Proponowaną cenę publikujemy dopiero po zatwierdzeniu przez organizatora."
+            }
+          }
+        }
+      }
+    }
   }
 }
