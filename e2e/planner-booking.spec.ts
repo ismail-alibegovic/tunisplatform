@@ -34,7 +34,7 @@ test.describe("Booking straight from the planner's price", () => {
       await expect(sheet).toBeVisible();
       await expect(page).toHaveURL(/request=1/);
       // The hotel and pickup are asked for with the request, not on the plan.
-      await sheet.getByTestId("tb-hotel-name").fill(hotel);
+      await sheet.getByTestId("tb-hotel-input").fill(hotel);
       await expect(sheet.getByTestId("tb-request-recap")).toContainText(
         lang === "pl" ? "El D" : "El Jem",
       );

@@ -1,5 +1,10 @@
 # Djerba: Tours Sans Soucis inventory, price comparison and hotel pickup coverage
 
+> **Update, 21 December 2026 (final operator update).** Seven products now: the operator set
+> EUR 45 for the crocodile park and EUR 35 for the cultural day (no crocodile park, no
+> longer "private"), and a Tataouine & Chenini day was added on request. The current decision
+> matrix is in `docs/FINAL-OPERATOR-UPDATE-2026-12.md`; the tables below are the earlier snapshot.
+
 Prepared 21 December 2026 for the "Djerba offer completion and hotel pickup system"
 release (baseline `7b411a7`). It supersedes the three-product list in
 `docs/DJERBA-SUPPLIER-RESEARCH.md`.

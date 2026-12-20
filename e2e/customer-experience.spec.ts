@@ -97,7 +97,7 @@ test.describe("finding a day", () => {
     await page.getByTestId("stay-hotel").fill("Test Resort");
     await page.goto(`/en/build-your-trip?tours=${HERITAGE}`);
     await page.getByTestId("tb-estimate-request").click();
-    await expect(page.getByTestId("tb-request-sheet").getByTestId("tb-hotel-name")).toHaveValue("Test Resort");
+    await expect(page.getByTestId("tb-request-sheet").getByTestId("tb-hotel-input")).toHaveValue("Test Resort");
     await page.goto(`/en/tours/${HERITAGE}`);
     await page.getByTestId("assist-hotel-pickup").click();
     await expect(page.locator("#contact-topic")).toHaveValue("hotel-pickup");
@@ -259,7 +259,7 @@ test.describe("planner", () => {
     // The button is in the server-rendered page before it can open the sheet.
     await waitForInteractive(page);
     await page.getByTestId("tb-estimate-request").click();
-    await page.getByTestId("tb-request-sheet").getByTestId("tb-hotel-name").fill("Private Palace");
+    await page.getByTestId("tb-request-sheet").getByTestId("tb-hotel-input").fill("Private Palace");
     await page.goBack();
     await expect(page.getByTestId("tb-request-sheet")).toHaveCount(0);
     await page.getByTestId("tb-children-increment").click();
@@ -281,7 +281,7 @@ test.describe("planner", () => {
     await expect(guest.getByTestId("plan-notice")).toContainText("shared link");
     await expect(guest.getByTestId("tb-price-estimate")).toContainText("1 Child");
     await guest.getByTestId("tb-estimate-request").click();
-    await expect(guest.getByTestId("tb-request-sheet").getByTestId("tb-hotel-name")).toHaveValue("");
+    await expect(guest.getByTestId("tb-request-sheet").getByTestId("tb-hotel-input")).toHaveValue("");
     await other.close();
   });
 

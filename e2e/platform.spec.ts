@@ -102,7 +102,8 @@ async function completeCheckoutSteps1to5(page: Page) {
   await page.getByTestId("checkout-continue-step3").click();
 
   await expect(page.getByTestId("checkout-step-4")).toBeVisible();
-  await expect(page.getByTestId("input-pickup-hotel")).not.toHaveValue("");
+  // A town with an operator pickup sheet asks for the hotel in the hotel picker.
+  await expect(page.getByTestId("input-pickup-hotel").or(page.getByTestId("checkout-hotel-input"))).not.toHaveValue("");
   await page.getByTestId("checkout-continue-step5").click();
 
   await expect(page.getByTestId("checkout-step-5")).toBeVisible();
@@ -217,20 +218,16 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     const citySelect = page.getByTestId("booking-city-select");
     await citySelect.selectOption("monastir");
     await expect(page.getByTestId("price-base-subtotal")).toContainText("€240");
-    const pickupTextMonastir = await page
-      .getByTestId("booking-pickup-select")
-      .textContent();
-    expect(pickupTextMonastir).toContain("Monastir");
+    // Monastir has an operator pickup sheet: the hotel picker replaces the zone list.
+    await expect(page.getByTestId("booking-picker")).toBeVisible();
     await expect(page.getByTestId("pickup-meeting-section")).toContainText(
       "Monastir",
     );
 
     await citySelect.selectOption("mahdia");
     await expect(page.getByTestId("price-base-subtotal")).toContainText("€240");
-    const pickupTextMahdia = await page
-      .getByTestId("booking-pickup-select")
-      .textContent();
-    expect(pickupTextMahdia).toContain("Mahdia");
+    // Mahdia has an operator pickup sheet: the hotel picker replaces the zone list.
+    await expect(page.getByTestId("booking-picker")).toBeVisible();
     await expect(page.getByTestId("pickup-meeting-section")).toContainText(
       "Mahdia",
     );

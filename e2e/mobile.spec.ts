@@ -166,7 +166,8 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       await page.getByTestId("checkout-continue-step3").click();
 
       await expect(page.getByTestId("checkout-step-4")).toBeVisible();
-      await expect(page.getByTestId("input-pickup-hotel")).not.toHaveValue("");
+      // A town with an operator pickup sheet asks for the hotel in the hotel picker.
+  await expect(page.getByTestId("input-pickup-hotel").or(page.getByTestId("checkout-hotel-input"))).not.toHaveValue("");
       await page.getByTestId("checkout-continue-step5").click();
 
       await expect(page.getByTestId("checkout-step-5")).toBeVisible();

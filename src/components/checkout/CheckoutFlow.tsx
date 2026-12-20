@@ -92,7 +92,7 @@ import type {
 import { tx } from "@/lib/i18n/catalog";
 import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
-import { hasPickupSchedule, type PickupSelection } from "@/lib/hotelPickup";
+import { findListedHotelByName, hasPickupSchedule, resolvePickup, type PickupSelection } from "@/lib/hotelPickup";
 import { RichText } from "@/lib/i18n/rich";
 
 export interface CheckoutFlowProps {
@@ -763,6 +763,22 @@ export function CheckoutFlow({
     });
     setLeadNotesStep3Override(sample.leadTravellerNotes ?? "");
     saveCheckoutCustomerDraft(sample);
+    // Towns with a pickup sheet take the hotel through the picker, which reads the draft.
+    if (hasHotelSchedule && checkoutDraft) {
+      const listed = findListedHotelByName(checkoutDraft.departureCitySlug, sample.pickupHotel);
+      const res = resolvePickup({
+        tourSlug: checkoutDraft.tourSlug,
+        city: checkoutDraft.departureCitySlug,
+        hotelId: listed?.id,
+        session: checkoutDraft.pickupSession,
+      });
+      handleHotelPickupChange({
+        hotelId: listed?.id,
+        hotelText: listed?.display ?? sample.pickupHotel,
+        session: checkoutDraft.pickupSession,
+        time: res.kind === "scheduled" ? res.time : undefined,
+      });
+    }
   };
 
   const handleContactInvalid = (errors: FieldErrors<CheckoutContactInfo>) => {

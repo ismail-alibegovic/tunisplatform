@@ -28,7 +28,7 @@ export function PackageCard({ pkg, locale, quote, cities, days, season, titles, 
   return (
     <article
       data-testid={`package-card-${pkg.slug}`}
-      className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] bg-linen"
+      className="relative flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] bg-linen"
     >
       <div className="relative aspect-[16/10] bg-ink/10">
         <Image
