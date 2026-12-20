@@ -22,12 +22,27 @@ export const PackageDiscountSchema = z.discriminatedUnion("type", [
 ]);
 export type PackageDiscount = z.infer<typeof PackageDiscountSchema>;
 
+/**
+ * Smallest party the package price applies to. "proposed" is a demo value
+ * shown with its status until the operator confirms it; null means the
+ * minimum is still to be set, so the package is quoted on request. Only
+ * adults count towards it until the operator says how children count.
+ */
+export const PackageMinimumSchema = z
+  .object({
+    value: z.number().int().min(1).max(30),
+    status: z.enum(["proposed", "operator-confirmed"]),
+  })
+  .nullable();
+export type PackageMinimum = z.infer<typeof PackageMinimumSchema>;
+
 export const ExcursionPackageSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   image: z.string().min(1),
   tours: z.array(z.string().min(1)).min(2),
   discount: PackageDiscountSchema,
   status: z.enum(["proposed", "operator-confirmed"]),
+  minGuests: PackageMinimumSchema,
   title: Localized,
   summary: Localized,
 });
@@ -142,6 +157,11 @@ export function packageMonths(pkg: ExcursionPackage, tours: Map<string, Tour>): 
   );
 }
 
+/** Whether a party of this many adults reaches the package minimum. */
+export function meetsMinimum(pkg: ExcursionPackage, adults: number): boolean {
+  return pkg.minGuests !== null && adults >= pkg.minGuests.value;
+}
+
 /** Days of the holiday the package fills: one per excursion day. */
 export function packageDays(pkg: ExcursionPackage, tours: Map<string, Tour>): number {
   return pkg.tours.reduce((sum, slug) => sum + (tours.get(slug)?.durationDays ?? 1), 0);
@@ -156,7 +176,7 @@ export interface PlanTrip {
   option?: VariantOption | null;
 }
 
-export type PackageIssue = "missing" | "city" | "on-request" | "clash";
+export type PackageIssue = "missing" | "city" | "on-request" | "clash" | "minimum" | "minimum-unset";
 
 export interface PlanPricing {
   /** Per adult. */
@@ -227,6 +247,9 @@ export function pricePlan(input: {
       else base += cents(unit.base);
       if (input.clashing?.has(trip.id)) issues.push({ issue: "clash", slug });
     }
+    // The package price needs the party to reach the package minimum (adults).
+    if (pkg.minGuests === null) issues.push({ issue: "minimum-unset" });
+    else if (input.adults < pkg.minGuests.value) issues.push({ issue: "minimum" });
     const eligible = issues.length === 0;
     if (eligible) discount = cents(discountFor(pkg.discount, euros(base)));
     pkgResult = { slug: pkg.slug, eligible, issues, tripIds };

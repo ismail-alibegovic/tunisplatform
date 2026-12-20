@@ -30,6 +30,8 @@ const AUTHORISED_DJERBA = [
   "djerba-ksar-ghilane-matmata-jeep-day",
   "djerba-south-tunisia-two-day",
   "djerba-tozeur-matmata-douz-two-day",
+  // Added 21 December 2026 from the supplier's own programme list, on request.
+  "djerba-tataouine-chenini-berber-villages-day",
 ];
 // Excluded as specialist activities that need contractors the operator has
 // not secured (docs/DJERBA-SUPPLIER-INVENTORY.md). They must never appear.
@@ -54,7 +56,7 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     expect(destinations.map((d) => d.slug).sort()).toEqual([...MAINLAND, "djerba"].sort());
   });
 
-  it("authorises exactly the six Djerba products from the one supplier offer", () => {
+  it("authorises exactly the seven Djerba products from the one supplier offer", () => {
     expect([...DJERBA_PRODUCT_SLUGS].sort()).toEqual([...AUTHORISED_DJERBA].sort());
     const fromDjerba = tours.filter((t) => t.departureCitySlugs.includes("djerba")).map((t) => t.slug);
     expect(fromDjerba.sort()).toEqual([...AUTHORISED_DJERBA].sort());
@@ -115,8 +117,13 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     expect(JSON.stringify(readJson("data/routes.json"))).not.toMatch(ZARZIS);
   });
 
-  it("keeps Djerba out of packages and collections", () => {
-    expect(JSON.stringify(readJson("data/packages.json"))).not.toMatch(DJERBA);
+  it("never mixes Djerba and the mainland in a package, and keeps Djerba out of collections", () => {
+    const packages = readJson("data/packages.json") as { slug: string; tours: string[] }[];
+    for (const pkg of packages) {
+      const island = pkg.tours.filter(isDjerbaProduct).length;
+      expect([0, pkg.tours.length], pkg.slug).toContain(island);
+      if (island === 0) expect(JSON.stringify(pkg), pkg.slug).not.toMatch(DJERBA);
+    }
     expect(JSON.stringify(readJson("data/collections.json"))).not.toMatch(DJERBA);
   });
 

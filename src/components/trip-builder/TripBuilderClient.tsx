@@ -3614,7 +3614,17 @@ export function TripBuilderClient({
                                       const title = issueTour?.title ?? issueSlug ?? "";
                                       return (
                                         <li key={`${issue}-${issueSlug}`} className="flex flex-wrap items-center gap-x-2">
-                                          {packagesCopy.issue[issue](title)}
+                                          {packagesCopy.issue[issue](issue === "minimum" ? String(activePackage.minGuests?.value ?? "") : title)}
+                                          {issue === "minimum" && activePackage.minGuests && (
+                                            <button
+                                              type="button"
+                                              data-testid="tb-package-set-minimum"
+                                              onClick={() => setAdults(activePackage.minGuests!.value)}
+                                              className="min-h-11 cursor-pointer font-bold underline underline-offset-4 hover:text-accent"
+                                            >
+                                              {packagesCopy.setMinimum(activePackage.minGuests.value)}
+                                            </button>
+                                          )}
                                           {issue === "missing" && issueTour && (
                                             <button
                                               type="button"

@@ -57,7 +57,7 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
     expect(proposeDjerbaPrice({ amountEur: 40, unit: "per-person", verifiedOn: "" }, "per-person").status).toBe("pending");
   });
 
-  it("publishes a Djerba price only as an approved-pending proposal, in its own unit", () => {
+  it("publishes a Djerba price as the operator's own price, or only as an approved-pending proposal in its own unit", () => {
     for (const { product, proposal } of djerbaProposals()) {
       if (product.verifiedPriceEur === null) expect(proposal, product.slug).toEqual({ status: "pending", reason: "no-verified-price" });
       const variant = bySlug
@@ -66,7 +66,11 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
         .find((v) => v.id === product.variantId);
       expect(variant, product.variantId).toBeDefined();
       const rule = variant!.priceRule;
-      if (proposal.status === "proposed" && product.unit === "per-person") {
+      if (product.operatorPriceEur) {
+        expect(rule.basis, product.slug).toBe("per-person");
+        expect(rule.adultPrice, product.slug).toBe(product.operatorPriceEur);
+        expect(rule.priceStatus, product.slug).toBe("client-confirmed");
+      } else if (proposal.status === "proposed" && product.unit === "per-person") {
         expect(rule.basis).toBe("per-person");
         expect(rule.adultPrice).toBe(proposal.amountEur);
         expect(rule.priceStatus).toBe("proposed");
@@ -80,14 +84,29 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
     }
   });
 
-  it("keeps every Djerba product group-only on request, the cultural day private, and excludes specialist activities", () => {
-    expect(bySlug.get("djerba-cultural-and-berber-heritage-day")!.tourTypes).toEqual(["private"]);
-    expect(DJERBA_PRODUCTS).toHaveLength(6);
+  it("prices only the two operator-confirmed Djerba products, never promises private transport, and excludes specialist activities", () => {
+    expect(bySlug.get("djerba-cultural-and-berber-heritage-day")!.tourTypes).toEqual(["group"]);
+    expect(DJERBA_PRODUCTS).toHaveLength(7);
+    const operatorPriced = Object.fromEntries(
+      DJERBA_PRODUCTS.filter((p) => p.operatorPriceEur).map((p) => [p.slug, p.operatorPriceEur]),
+    );
+    expect(operatorPriced).toEqual({
+      "djerba-crocodile-park-heritage-museum": 45,
+      "djerba-cultural-and-berber-heritage-day": 35,
+    });
     for (const product of DJERBA_PRODUCTS) {
-      expect(product.listingUrl, product.slug).toMatch(/^https:\/\/www\.getyourguide\.com\/.+-t\d+\/$/);
-      expect(product.status, product.slug).toBe("pending-verification");
-      expect(product.missing?.length ?? 0, product.slug).toBeGreaterThan(0);
+      expect(product.listingUrl, product.slug).toMatch(/^https:\/\/(www\.getyourguide\.com\/.+-t\d+|tours-sans-soucis\.com\/voyage\/[a-z0-9-]+)\/$/);
+      if (product.operatorPriceEur) {
+        expect(product.status, product.slug).toBe("operator-confirmed");
+        expect(product.operatorConfirmedOn, product.slug).toBeTruthy();
+      } else {
+        expect(product.status, product.slug).toBe("pending-verification");
+        expect(product.missing?.length ?? 0, product.slug).toBeGreaterThan(0);
+      }
     }
+    expect(JSON.stringify(djerbaTours.find((t) => t.slug === "djerba-cultural-and-berber-heritage-day"))).not.toMatch(
+      /private (transport|tour|vehicle|driver)/i,
+    );
     // Buggy, quad, boat and other specialist activities are not sold on any surface.
     const plExcursions = readRawJson("data/i18n/pl/excursions.pl.json") as Record<string, unknown>;
     const hub = (readRawJson("data/destinations.json") as { slug: string }[]).find((d) => d.slug === "djerba");
@@ -108,7 +127,7 @@ describe("Djerba stays geographically separate", () => {
   it("treats Djerba as the island and the six towns as the mainland", () => {
     expect(hubRegion("djerba")).toBe("island");
     for (const city of MAINLAND_HUB_SLUGS) expect(hubRegion(city)).toBe("mainland");
-    expect(djerbaTours).toHaveLength(6);
+    expect(djerbaTours).toHaveLength(7);
     for (const tour of djerbaTours) expect(isIslandTour(tour), tour.slug).toBe(true);
     for (const tour of tours.filter((t) => !djerbaTours.includes(t))) {
       for (const city of MAINLAND_HUB_SLUGS) {
@@ -160,9 +179,15 @@ describe("Djerba stays geographically separate", () => {
     expect(mainlandOnly.filter((c) => c.code === "ISLAND_MAINLAND_MIX")).toHaveLength(0);
   });
 
-  it("adds no Djerba trip to any package, so no package is offered from Djerba", () => {
+  it("keeps packages on one side of the water: Djerba packages hold only island trips", () => {
     for (const pkg of PACKAGES) {
-      expect(packageCities(pkg, bySlug), pkg.slug).not.toContain("djerba");
+      const cities = packageCities(pkg, bySlug);
+      if (cities.includes("djerba")) expect(cities, pkg.slug).toEqual(["djerba"]);
+      const island = pkg.tours.map((slug) => isIslandTour(bySlug.get(slug)!));
+      expect(new Set(island).size, pkg.slug).toBe(1);
     }
+    expect(PACKAGES.filter((p) => packageCities(p, bySlug).includes("djerba")).map((p) => p.slug)).toEqual([
+      "djerba-culture-and-crocodiles",
+    ]);
   });
 });

@@ -1610,7 +1610,7 @@ const tataouineDay = {
   languages: ["English", "French"],
   difficulty: "easy",
   familyFriendly: true,
-  images: [reuse("chenini-village", true), reuse("ksar-hadada"), reuse("tataouine-ksar-ouled-soltane")],
+  images: [reuse("chenini-village", true), reuse("ksar-hadada"), reuse("tataouine-ksar-ouled-soltane"), IMG.door()],
   checkpoints: [
     { id: "cp-djb-tat-1", order: 1, day: 1, type: "departure", title: "Pickup at your hotel", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "07:00", durationMinutes: 30, imageId: "djerba-blue-door", summary: "The guide collects you at your hotel." },
     { id: "cp-djb-tat-2", order: 2, day: 1, type: "transit", title: "Roman causeway and Chahbania salt flat", locationName: "El Kantara causeway", coordinates: [33.6603, 11.0077], illustrativeTime: "~07:45", durationMinutes: 60, imageId: "chott-el-jerid-salt-lake", summary: "The causeway to the mainland, then the road past the salt flat." },

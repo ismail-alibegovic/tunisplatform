@@ -46981,6 +46981,17 @@
         "credit": "Majbri wael",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
+      },
+      {
+        "id": "djerba-blue-door",
+        "src": "/images/destinations/djerba-blue-door.webp",
+        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
+        "caption": "Whitewashed walls, a blue door and palms.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Anes mchayaa",
+        "license": "Unsplash License",
+        "isPrimary": false
       }
     ],
     "checkpoints": [

@@ -9,9 +9,20 @@ const en = {
   homeTitle: "Discover more. Pay less.",
   homeBody: "Excursions that fit together in one holiday, for less than booking them one by one.",
   homeCta: "All packages",
-  excursions: (n: number) => `${n} excursions`,
-  days: (n: number) => `at least ${n} days`,
-  from: "From",
+  /** Card subtitle: how many excursions the one package price covers. */
+  countLine: (n: number) => `${n} excursions · one package`,
+  /** Next to the package price, so it never reads as the price of one trip. */
+  allIncluded: (n: number) => `all ${n} excursions included`,
+  separatelyLine: (combined: string, saving: string) => `${combined} booked separately · Save ${saving}`,
+  minimum: (n: number) => `Minimum ${n} guests`,
+  minimumProposed: "Proposed minimum, to be confirmed by the operator. Adults count towards it.",
+  minimumUnset: "Minimum group size to be confirmed. Send a request for a quote.",
+  stay: (n: number) => `Recommended stay: at least ${n} days, one excursion per day`,
+  departing: (city: string) => `Departing from ${city}`,
+  alsoFrom: (cities: string) => `also from ${cities}`,
+  minimumLabel: "Minimum group",
+  setMinimum: (n: number) => `Plan for ${n} adults`,
+  stayLabel: "Recommended stay",
   separately: "Separately",
   packagePrice: "Package",
   save: "You save",
@@ -21,7 +32,6 @@ const en = {
   included: "Included excursions",
   cities: "Departure towns",
   season: "Runs",
-  priceFrom: (city: string) => `Prices from ${city}`,
   byTown: "Price by town",
   town: "Town",
   proposed: "Proposed package and discount, pending operator approval. Prices are the current individual prices, per adult, Standard.",
@@ -36,6 +46,8 @@ const en = {
     city: (title: string) => `${title} does not leave from the town chosen for it.`,
     "on-request": (title: string) => `${title} is on request from this town.`,
     clash: (title: string) => `${title} clashes with another trip.`,
+    minimum: (n: string) => `The package price needs at least ${n} adults. With fewer, send a request and the operator quotes your party.`,
+    "minimum-unset": () => "The package's minimum group size is still to be confirmed, so it is quoted on request.",
   },
   remove: "Remove package",
   restore: "Add the missing excursions",
@@ -48,6 +60,18 @@ const en = {
   planNote: "Proposed package discount, pending operator approval. It applies once, to the package's own excursions, not to options.",
 };
 
+/** Polish plural of "wycieczka" (1 wycieczka, 2–4 wycieczki, 5+ wycieczek, 22 wycieczki). */
+function plWycieczka(n: number): string {
+  if (n === 1) return "wycieczka";
+  const d = n % 10, t = n % 100;
+  return d >= 2 && d <= 4 && (t < 12 || t > 14) ? "wycieczki" : "wycieczek";
+}
+function plOsoba(n: number): string {
+  if (n === 1) return "osoba";
+  const d = n % 10, t = n % 100;
+  return d >= 2 && d <= 4 && (t < 12 || t > 14) ? "osoby" : "osób";
+}
+
 const pl: typeof en = {
   metaTitle: "Pakiety wycieczek",
   eyebrow: "Pakiety wycieczek",
@@ -56,9 +80,18 @@ const pl: typeof en = {
   homeTitle: "Zobacz więcej. Zapłać mniej.",
   homeBody: "Wycieczki, które pasują do jednego urlopu, taniej niż rezerwowane osobno.",
   homeCta: "Wszystkie pakiety",
-  excursions: (n: number) => `wycieczki: ${n}`,
-  days: (n: number) => `co najmniej ${n} dni`,
-  from: "Od",
+  countLine: (n: number) => `${n} ${plWycieczka(n)} · jeden pakiet`,
+  allIncluded: (n: number) => `${n < 5 ? "wszystkie" : "wszystkich"} ${n} ${plWycieczka(n)} w cenie`,
+  separatelyLine: (combined: string, saving: string) => `${combined} przy rezerwacji osobno · Oszczędzasz ${saving}`,
+  minimum: (n: number) => `Minimum ${n} ${plOsoba(n)}`,
+  minimumProposed: "Proponowane minimum, czeka na potwierdzenie organizatora. Liczą się osoby dorosłe.",
+  minimumUnset: "Minimalna liczba osób do potwierdzenia. Wyślij zapytanie o wycenę.",
+  stay: (n: number) => `Zalecany pobyt: co najmniej ${n} dni, jedna wycieczka dziennie`,
+  departing: (city: string) => `Wyjazd z: ${city}`,
+  alsoFrom: (cities: string) => `także z: ${cities}`,
+  minimumLabel: "Minimalna grupa",
+  setMinimum: (n: number) => `Zaplanuj dla ${n} ${n === 1 ? "osoby dorosłej" : "osób dorosłych"}`,
+  stayLabel: "Zalecany pobyt",
   separately: "Osobno",
   packagePrice: "Pakiet",
   save: "Oszczędzasz",
@@ -68,7 +101,6 @@ const pl: typeof en = {
   included: "Wycieczki w pakiecie",
   cities: "Miasta wyjazdu",
   season: "Termin",
-  priceFrom: (city: string) => `Ceny z: ${city}`,
   byTown: "Cena według miasta",
   town: "Miasto",
   proposed: "Proponowany pakiet i rabat, czekają na akceptację organizatora. Ceny to aktualne ceny wycieczek, za osobę dorosłą, Standard.",
@@ -82,6 +114,8 @@ const pl: typeof en = {
     city: (title: string) => `${title}: brak wyjazdu z wybranego miasta.`,
     "on-request": (title: string) => `${title}: cena na zapytanie z tego miasta.`,
     clash: (title: string) => `${title}: koliduje z inną wycieczką.`,
+    minimum: (n: string) => `Cena pakietu wymaga co najmniej ${n} osób dorosłych. Przy mniejszej liczbie wyślij zapytanie, a organizator wyceni Waszą grupę.`,
+    "minimum-unset": () => "Minimalna liczba osób w pakiecie czeka na potwierdzenie, dlatego wyceniamy go na zapytanie.",
   },
   remove: "Usuń pakiet",
   restore: "Dodaj brakujące wycieczki",

@@ -60,6 +60,10 @@ export interface DjerbaProductRecord {
   usdSnapshots?: string;
   /** Exactly what is still needed to publish a price. */
   missing?: string;
+  /** A per-adult price the operator set directly; it wins over the EUR 10 rule. */
+  operatorPriceEur?: number;
+  operatorConfirmedOn?: string;
+  operatorSource?: string;
 }
 
 /** The only Djerba products the operator has authorised, from one supplier offer. */
