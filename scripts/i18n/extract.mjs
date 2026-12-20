@@ -37,30 +37,10 @@ const { createJiti } = require("jiti");
 const check = process.argv.includes("--check");
 const LOCALE_KEYS = new Set(["en", "pl", "fr", "de", "it", "bs", "sr", "ar"]);
 const PLACEHOLDER = "zz";
-// Kept in step with CODE_KEY in src/lib/i18n/catalog.ts.
-const CODE_KEY = /^(?:id|ids|slug|href|places|recommendedSeasons|icon|tone|kind|photoId)$|(?:Id|Ids|Slug|Href|Url)$/;
-
-// ── shared helpers (kept in step with src/lib/i18n/catalog.ts) ──────────────
-function textKey(text) {
-  let h1 = 0xdeadbeef;
-  let h2 = 0x41c6ce57;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761);
-    h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
-}
-
-function isTranslatable(value) {
-  if (!/\p{L}/u.test(value)) return false;
-  if (/^(?:https?:|mailto:|tel:)/.test(value) || /^[/#]\S*$/.test(value)) return false;
-  if (/^[a-z0-9]+(?:[-_.:/][a-z0-9]+)+$/.test(value)) return false;
-  if (/^[A-Z0-9]+(?:_[A-Z0-9]+)+$/.test(value)) return false;
-  return true;
-}
+// The helpers are the site's own, so the extractor and the runtime agree on
+// what is a text and how it is keyed.
+const helperJiti = createJiti(import.meta.url, { alias: { "@": path.join(ROOT, "src") } });
+const { textKey, isTranslatable, CODE_KEY } = await helperJiti.import(path.join(ROOT, "src/lib/i18n/catalog.ts"));
 
 /** key -> { en, pl: boolean (Polish inline everywhere), fn?, files: Set } */
 const stores = { ui: new Map(), data: new Map() };

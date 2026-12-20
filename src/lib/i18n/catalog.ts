@@ -186,7 +186,7 @@ const localizedCache = new Map<string, WeakMap<object, unknown>>();
 type Store = "ui" | "data";
 
 /** Properties of copy objects that hold ids, slugs and links, never text. */
-const CODE_KEY = /^(?:id|ids|slug|href|places|recommendedSeasons|icon|tone|kind|photoId)$|(?:Id|Ids|Slug|Href|Url)$/;
+export const CODE_KEY = /^(?:id|ids|slug|href|places|recommendedSeasons|icon|tone|kind|photoId|className|intlLocale|ogLocale|direction)$|(?:Id|Ids|Slug|Href|Url|Class)$/;
 
 /**
  * Whether a string in a copy object is text to translate rather than an id,
@@ -197,8 +197,15 @@ export function isTranslatable(value: string): boolean {
   if (/^(?:https?:|mailto:|tel:)/.test(value) || /^[/#]\S*$/.test(value)) return false;
   if (/^[a-z0-9]+(?:[-_.:/][a-z0-9]+)+$/.test(value)) return false;
   if (/^[A-Z0-9]+(?:_[A-Z0-9]+)+$/.test(value)) return false;
+  // Locale tags, text direction and two-letter codes ("en_US", "ltr", "EN").
+  if (/^(?:ltr|rtl|[a-z]{2}[_-][A-Z]{2}|[A-Z]{2})$/.test(value)) return false;
+  // Tailwind class lists ("border-olive/35 bg-olive/10 text-olive").
+  if (value.split(/\s+/).every((token) => CLASS_TOKEN.test(token))) return false;
   return true;
 }
+
+const CLASS_TOKEN =
+  /^(?:[a-z]+:)*-?(?:bg|text|border|rounded|p[xytrbl]?|m[xytrbl]?|flex|grid|gap|w|h|min-w|min-h|max-w|max-h|font|leading|tracking|shadow|ring|opacity|z|top|left|right|bottom|inset|block|inline|hidden|items|justify|self|place|space|divide|from|via|to|fill|stroke)(?:-[\w.\/\[\](),%#-]+|\[[^\]]+\])$/;
 
 function localizeValue(value: unknown, locale: string, namespace: string, path: string, store: Store): unknown {
   if (typeof value === "string") return isTranslatable(value) ? (lookup(locale, value, value, store) ?? value) : value;

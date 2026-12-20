@@ -9659,17 +9659,6 @@
         "isPrimary": false
       },
       {
-        "id": "activity-catamaran-sailing",
-        "src": "/images/activities/activity-catamaran-sailing.webp",
-        "alt": "White sailing catamaran gliding across bright blue Mediterranean waters",
-        "caption": "Sailing catamaran cruising the open turquoise waters of the Mediterranean.",
-        "width": 1160,
-        "height": 773,
-        "credit": "Josegallegom",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "monastir-coast",
         "src": "/images/destinations/monastir-coast.webp",
         "alt": "Clear shallow waters along the sandy Mediterranean shoreline of Monastir",

@@ -196,6 +196,11 @@ describe("operator PDF: removed boat products are not advertised (PDF-02, PDF-05
     "data/destinations.json",
     "data/collections.json",
     "data/attractions.json",
+    "data/excursions.json",
+    "data/packages.json",
+    "data/routes.json",
+    "data/guides.json",
+    "data/countries.json",
     ...walk("data/i18n").filter((f) => !/media\.|text\./.test(f) || /text\./.test(f)),
   ].filter((f) => !/media/.test(f));
 
