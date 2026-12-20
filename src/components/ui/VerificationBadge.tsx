@@ -1,10 +1,11 @@
 "use client";
 
 import { Clock, Info, ShieldCheck } from "lucide-react";
-import type { ActiveLocale } from "@/config/locales";
+import type { InlineLocale } from "@/config/locales";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import type { ConfirmationStatus, VerificationStatus } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 export interface VerificationBadgeProps {
   confirmationStatus?: ConfirmationStatus;
@@ -15,7 +16,7 @@ export interface VerificationBadgeProps {
 }
 
 const CONFIRMATION_META_BY_LOCALE: Record<
-  ActiveLocale,
+  InlineLocale,
   Record<
     ConfirmationStatus,
     {
@@ -101,7 +102,7 @@ export function VerificationBadge({
   const { locale } = useLocale();
   const resolved = resolveConfirmationStatus(confirmationStatus, status);
   const meta =
-    CONFIRMATION_META_BY_LOCALE[locale]?.[resolved] ??
+    pickLocalized(CONFIRMATION_META_BY_LOCALE, locale)[resolved] ??
     CONFIRMATION_META_BY_LOCALE.en[resolved];
   const Icon = meta.Icon;
 

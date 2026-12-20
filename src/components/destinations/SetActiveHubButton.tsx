@@ -7,6 +7,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import type { DepartureHubSlug } from "@/types/domain";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface SetActiveHubButtonProps {
   citySlug: DepartureHubSlug;
@@ -29,7 +30,6 @@ export function SetActiveHubButton({
   const [justSelected, setJustSelected] = useState(false);
 
   const isActive = isHydrated && preferredDepartureCity === citySlug;
-  const isPl = locale === "pl";
 
   const handleSelect = () => {
     setPreferredDepartureCity(citySlug);
@@ -57,21 +57,15 @@ export function SetActiveHubButton({
           <Check className="h-4 w-4 shrink-0" strokeWidth={2} />
           <span>
             {justSelected
-              ? isPl
-                ? `Ustawiono miasto wyjazdu: ${cityName}`
-                : `${cityName} is now your departure town`
-              : isPl
-                ? `Twoje miasto wyjazdu: ${cityName}`
-                : `${cityName} is your departure town`}
+              ? tx(locale, "{0} is now your departure town", "Ustawiono miasto wyjazdu: {0}", cityName)
+              : tx(locale, "{0} is your departure town", "Twoje miasto wyjazdu: {0}", cityName)}
           </span>
         </>
       ) : (
         <>
           <MapPin className="h-4 w-4 shrink-0" strokeWidth={1.75} />
           <span>
-            {isPl
-              ? `Wyjeżdżam z miasta ${cityName}`
-              : `I am staying near ${cityName}`}
+            {tx(locale, "I am staying near {0}", "Wyjeżdżam z miasta {0}", cityName)}
           </span>
         </>
       )}

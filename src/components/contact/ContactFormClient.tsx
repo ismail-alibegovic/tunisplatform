@@ -19,6 +19,8 @@ import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { cn, generateBookingReference } from "@/lib/utils";
+import { tx } from "@/lib/i18n/catalog";
+import { RichText } from "@/lib/i18n/rich";
 
 export const CONTACT_TOPICS = [
   "excursion-question",
@@ -44,24 +46,19 @@ interface ContactFormValues {
 }
 
 function createContactSchema(locale: ActiveLocale) {
-  const isPl = locale === "pl";
   return z.object({
     fullName: z
       .string()
       .trim()
       .min(
         2,
-        isPl
-          ? "Podaj imię i nazwisko (min. 2 znaki)."
-          : "Please enter your full name.",
+        tx(locale, "Please enter your full name.", "Podaj imię i nazwisko (min. 2 znaki)."),
       ),
     email: z
       .string()
       .trim()
       .email(
-        isPl
-          ? "Podaj poprawny adres e-mail."
-          : "Please enter a valid email address.",
+        tx(locale, "Please enter a valid email address.", "Podaj poprawny adres e-mail."),
       ),
     phone: z.string().trim().optional(),
     departureHub: z.string().min(1),
@@ -71,9 +68,7 @@ function createContactSchema(locale: ActiveLocale) {
       .trim()
       .min(
         10,
-        isPl
-          ? "Opisz krótko swoje zapytanie (min. 10 znaków)."
-          : "Please share at least a few details (10+ characters).",
+        tx(locale, "Please share at least a few details (10+ characters).", "Opisz krótko swoje zapytanie (min. 10 znaków)."),
       ),
   });
 }
@@ -99,38 +94,14 @@ export interface ContactContext {
 export function ContactFormClient({ context = {} }: { context?: ContactContext }) {
   const { locale, messages } = useLocale();
   const { stay, isHydrated } = useTravelPreferences();
-  const isPl = locale === "pl";
   const copy = getPageCopy(locale).contact;
   const hubs = useMemo(() => getLocalizedDepartureHubs(locale), [locale]);
   const schema = useMemo(() => createContactSchema(locale), [locale]);
 
   const topicLabels: Record<ContactTopic, string> = useMemo(
     () =>
-      isPl
-        ? {
-            "excursion-question": "Ogólne pytanie o wycieczki",
-            "private-charter":
-              "Własny przejazd lub rejs na wyspy Kuriat",
-            "sahara-2-day": "Dwudniowa Sahara / Obóz VIP na pustyni",
-            "hotel-pickup": "Odbiór spod hotelu i okno godzinowe",
-            vip: "Dzień w opcji VIP",
-            "personal-package": "Własny pakiet wycieczek",
-            group: "Wyjazd grupowy lub firmowy",
-            "longer-journey": "Dłuższa podróż po Tunezji",
-            "booking-change": "Pytanie o istniejącą rezerwację",
-          }
-        : {
-            "excursion-question": "General Excursion Question",
-            "private-charter": "Own Transport or Kuriat Boat Charter",
-            "sahara-2-day": "2-Day Sahara Express / VIP Desert Camp",
-            "hotel-pickup": "Hotel Pickup & Marina Boarding Window",
-            vip: "A VIP Day",
-            "personal-package": "Personal Package",
-            group: "Group or Company Outing",
-            "longer-journey": "Longer Journey in Tunisia",
-            "booking-change": "Existing Booking Question",
-          },
-    [isPl],
+      ({ "excursion-question": tx(locale, "General Excursion Question", "Ogólne pytanie o wycieczki"), "private-charter": tx(locale, "Own Transport or Kuriat Boat Charter", "Własny przejazd lub rejs na wyspy Kuriat"), "sahara-2-day": tx(locale, "2-Day Sahara Express / VIP Desert Camp", "Dwudniowa Sahara / Obóz VIP na pustyni"), "hotel-pickup": tx(locale, "Hotel Pickup & Marina Boarding Window", "Odbiór spod hotelu i okno godzinowe"), vip: tx(locale, "A VIP Day", "Dzień w opcji VIP"), "personal-package": tx(locale, "Personal Package", "Własny pakiet wycieczek"), group: tx(locale, "Group or Company Outing", "Wyjazd grupowy lub firmowy"), "longer-journey": tx(locale, "Longer Journey in Tunisia", "Dłuższa podróż po Tunezji"), "booking-change": tx(locale, "Existing Booking Question", "Pytanie o istniejącą rezerwację") }),
+    [locale],
   );
 
   const startingMessage = context.tourTitle
@@ -258,34 +229,20 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
             {copy.receiptBadge}
           </p>
           <p className="text-base text-ink/85 leading-relaxed">
-            {isPl ? (
-              <>
-                Dziękujemy, <strong>{receipt.values.fullName}</strong>. Twoje
-                zgłoszenie w sprawie:{" "}
-                <strong>{topicLabels[receipt.values.topic]}</strong> (miasto
-                wyjazdu:{" "}
-                <strong>
-                  {receipt.values.departureHub === "undecided"
-                    ? copy.undecidedCityPhrase
-                    : getDepartureHubMeta(receipt.values.departureHub, "pl")
-                        ?.name ?? receipt.values.departureHub}
-                </strong>
-                ) zostało zapisane lokalnie w tej sesji przeglądarki.
-              </>
-            ) : (
-              <>
-                Thank you, <strong>{receipt.values.fullName}</strong>. Your
-                preview enquiry regarding{" "}
-                <strong>{topicLabels[receipt.values.topic]}</strong> for{" "}
-                <strong>
-                  {receipt.values.departureHub === "undecided"
-                    ? copy.undecidedCityPhrase
-                    : getDepartureHubMeta(receipt.values.departureHub, "en")
-                        ?.name ?? receipt.values.departureHub}
-                </strong>{" "}
-                has been saved locally in this browser session.
-              </>
-            )}
+            <RichText
+              locale={locale}
+              en="Thank you, <0>{0}</0>. Your preview enquiry regarding <0>{1}</0> for <0>{2}</0> has been saved locally in this browser session."
+              pl="Dziękujemy, <0>{0}</0>. Twoje zgłoszenie w sprawie: <0>{1}</0> (miasto wyjazdu: <0>{2}</0>) zostało zapisane lokalnie w tej sesji przeglądarki."
+              tags={{ 0: (children) => <strong>{children}</strong> }}
+              args={[
+                receipt.values.fullName,
+                topicLabels[receipt.values.topic],
+                receipt.values.departureHub === "undecided"
+                  ? copy.undecidedCityPhrase
+                  : getDepartureHubMeta(receipt.values.departureHub, locale)?.name ??
+                    receipt.values.departureHub,
+              ]}
+            />
           </p>
           <p className="rounded-2xl border border-petrol/20 bg-ivory p-4 text-sm text-ink/85 leading-relaxed">
             <strong>{copy.receiptDemoStrong}</strong> {copy.receiptDemoBody}{" "}

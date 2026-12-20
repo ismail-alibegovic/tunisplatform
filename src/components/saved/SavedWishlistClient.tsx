@@ -19,6 +19,7 @@ import { formatToursCount, pluralizePl } from "@/lib/i18n/formatting";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import type { Tour } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface SavedWishlistClientProps {
   tours: Tour[];
@@ -35,7 +36,6 @@ export function SavedWishlistClient({
   circuits = [],
 }: SavedWishlistClientProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const copy = getPageCopy(locale).saved;
   const {
     savedTourSlugs,
@@ -126,9 +126,10 @@ export function SavedWishlistClient({
     );
   }
 
-  const savedCollectionsSummary = isPl
-    ? `${savedCollections.length} ${pluralizePl(savedCollections.length, "zapisana kolekcja", "zapisane kolekcje", "zapisanych kolekcji")}`
-    : `${savedCollections.length} ${savedCollections.length === 1 ? "collection" : "collections"}`;
+  const savedCollectionsSummary =
+    locale === "pl"
+      ? `${savedCollections.length} ${pluralizePl(savedCollections.length, "zapisana kolekcja", "zapisane kolekcje", "zapisanych kolekcji")}`
+      : tx(locale, "{0, plural, one {# collection} other {# collections}}", undefined, savedCollections.length);
 
   return (
     <div className="space-y-16">

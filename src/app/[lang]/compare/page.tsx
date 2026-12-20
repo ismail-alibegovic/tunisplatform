@@ -4,7 +4,7 @@ import { CircuitCompareView } from "@/components/compare/CircuitCompareView";
 import { CompareKinds } from "@/components/compare/CompareKinds";
 import { CompareView } from "@/components/compare/CompareView";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import {
@@ -27,6 +27,7 @@ export async function generateMetadata({
   const copy = getDiscoverCopy(locale).compare;
   const routes = getJourneysCopy(locale).compare;
   return {
+    alternates: localeAlternates(lang, "/compare"),
     title: circuits ? routes.title.join(" ") : copy.open,
     description: circuits ? routes.intro : copy.intro,
     robots: { index: false, follow: false },

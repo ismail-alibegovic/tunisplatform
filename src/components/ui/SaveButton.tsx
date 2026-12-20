@@ -4,6 +4,7 @@ import { Heart } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface SaveButtonProps {
   slug: string;
@@ -47,22 +48,15 @@ export function SaveButton({
   };
 
   const fallbackTarget =
-    locale === "pl"
-      ? itemType === "collection"
-        ? "tę kolekcję"
-        : itemType === "circuit"
-          ? "ten objazd"
-          : "tę wycieczkę"
-      : `this ${itemType}`;
+    itemType === "collection"
+      ? tx(locale, "this collection", "tę kolekcję")
+      : itemType === "circuit"
+        ? tx(locale, "this circuit", "ten objazd")
+        : tx(locale, "this tour", "tę wycieczkę");
   const targetName = itemTitle ? itemTitle : fallbackTarget;
-  const ariaLabel =
-    locale === "pl"
-      ? saved
-        ? `Usuń ${targetName} z zapisanych`
-        : `Zapisz ${targetName} na liście`
-      : saved
-        ? `Remove ${targetName} from saved list`
-        : `Save ${targetName} to wishlist`;
+  const ariaLabel = saved
+    ? tx(locale, "Remove {0} from saved list", "Usuń {0} z zapisanych", targetName)
+    : tx(locale, "Save {0} to wishlist", "Zapisz {0} na liście", targetName);
 
   const variantClasses =
     variant === "overlay"

@@ -20,6 +20,7 @@ import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/catalog";
 
 export function Footer() {
   const { locale, messages, switchLocale } = useLocale();
@@ -190,7 +191,7 @@ export function Footer() {
             <p>
               © {new Date().getFullYear()} {brandConfig.name}. {footer.rights}
             </p>
-            <OperatorCredentialsLine pl={locale === "pl"} />
+            <OperatorCredentialsLine locale={locale} />
           </div>
         </div>
       </div>
@@ -207,12 +208,12 @@ export function Footer() {
 }
 
 /** Shown only for the facts the operator has supplied; nothing is assumed. */
-function OperatorCredentialsLine({ pl }: { pl: boolean }) {
+function OperatorCredentialsLine({ locale }: { locale: string }) {
   const { legalEntity, licence, insurance } = brandConfig.operatorCredentials;
   const parts = [
-    legalEntity && `${pl ? "Organizator" : "Operated by"}: ${legalEntity}`,
-    licence && `${pl ? "Licencja" : "Licence"}: ${licence}`,
-    insurance && `${pl ? "Ubezpieczenie OC" : "Liability insurance"}: ${insurance}`,
+    legalEntity && tx(locale, "Operated by: {0}", "Organizator: {0}", legalEntity),
+    licence && tx(locale, "Licence: {0}", "Licencja: {0}", licence),
+    insurance && tx(locale, "Liability insurance: {0}", "Ubezpieczenie OC: {0}", insurance),
   ].filter(Boolean);
   if (parts.length === 0) return null;
   return <p data-testid="operator-credentials">{parts.join(" · ")}</p>;

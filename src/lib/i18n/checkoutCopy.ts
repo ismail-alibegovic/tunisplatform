@@ -1,5 +1,6 @@
 import type { ActiveLocale } from "@/config/locales";
 import type { GuideLanguage } from "@/types/domain";
+import { pickCopy } from "./catalog";
 
 /** Languages the team guides in — shared across booking panel & checkout. */
 export const CHECKOUT_GUIDE_LANGUAGES: readonly GuideLanguage[] = [
@@ -115,8 +116,6 @@ const pl: CheckoutCopy = {
   },
 };
 
-const BY_LOCALE: Record<ActiveLocale, CheckoutCopy> = { en, pl };
-
 export function getCheckoutCopy(locale: ActiveLocale): CheckoutCopy {
-  return BY_LOCALE[locale];
+  return pickCopy(locale, en, pl, "checkout");
 }

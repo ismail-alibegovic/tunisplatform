@@ -1,6 +1,7 @@
 import type { DepartureHubSlug } from "@/types/domain";
 import type { SupportedCurrency } from "@/lib/currency";
-import type { ActiveLocale, SupportedLocale } from "@/config/locales";
+import type { ActiveLocale, InlineLocale, SupportedLocale } from "@/config/locales";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 export type BrandKey = "adaymore" | "tuniway" | "zayra";
 
@@ -72,7 +73,7 @@ function resolveContactChannels(): Pick<
 }
 
 const BRAND_COPY_BY_LOCALE: Record<
-  ActiveLocale,
+  InlineLocale,
   {
     tagline: string;
     workingBrandNote: string;
@@ -104,7 +105,7 @@ const BRAND_COPY_BY_LOCALE: Record<
 };
 
 export function getBrandCopy(locale: ActiveLocale = "en") {
-  return BRAND_COPY_BY_LOCALE[locale] ?? BRAND_COPY_BY_LOCALE.en;
+  return pickLocalized(BRAND_COPY_BY_LOCALE, locale);
 }
 
 const DEFAULT_DEMO_DISCLAIMER = BRAND_COPY_BY_LOCALE.en.demoDisclaimer;

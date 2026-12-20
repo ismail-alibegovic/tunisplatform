@@ -6,7 +6,7 @@ import { Crumbs } from "@/components/ui/Crumbs";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { PlaceStrip } from "@/components/ui/PlaceStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import {
   EXPERIENCE_CATEGORIES,
   getCategoryMeta,
@@ -16,6 +16,7 @@ import { getAttractions } from "@/lib/data";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -32,6 +33,7 @@ export async function generateMetadata({
   const locale = isActiveLocale(lang) ? lang : "en";
   const theme = getCategoryMeta(slug, locale);
   return {
+    alternates: localeAlternates(lang, `/experiences/${slug}`),
     title: theme?.name,
     description: theme?.description,
     robots: { index: false, follow: false },
@@ -64,7 +66,7 @@ export default async function ExperienceThemePage({
   const places = text.places.flatMap((id) => {
     const place = attractions.find((a) => a.id === id);
     return place
-      ? [{ id, ...place[lang], image: photo(place.coverImageId) }]
+      ? [{ id, ...pickLocalized(place, lang), image: photo(place.coverImageId) }]
       : [];
   });
   const hero = photo(text.photo);

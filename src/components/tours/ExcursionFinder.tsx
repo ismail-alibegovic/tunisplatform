@@ -28,6 +28,7 @@ import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour, TourType } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 const EMPTY: CatalogueFilters = parseInitialCatalogueFilters({});
 const SEASONS: CatalogueSeasonFilter[] = [
@@ -194,7 +195,7 @@ export function ExcursionFinder({
             ["", messages.catalogue.anyPrice],
             ...["50", "100", "180", "300"].map((p): [string, string] => [
               p,
-              locale === "pl" ? `Do ${p} €` : `Up to €${p}`,
+              tx(locale, "Up to €{0}", "Do {0} €", p),
             ]),
           ],
           (maxPrice) => patch({ maxPrice }),

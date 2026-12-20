@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { VipEnquiryForm } from "@/components/vip/VipEnquiryForm";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { getMessages } from "@/lib/i18n";
 import { formatPriceEur } from "@/lib/i18n/formatting";
@@ -32,10 +32,7 @@ export async function generateMetadata({
   return {
     title: copy.metaTitle,
     description: copy.body,
-    alternates: {
-      canonical: `/${lang}/vip`,
-      languages: { en: "/en/vip", pl: "/pl/vip" },
-    },
+    alternates: localeAlternates(lang, "/vip"),
     robots: { index: false, follow: false },
   };
 }

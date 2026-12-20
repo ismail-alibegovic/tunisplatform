@@ -89,6 +89,8 @@ import type {
   Tour,
   Traveller,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
+import { RichText } from "@/lib/i18n/rich";
 
 export interface CheckoutFlowProps {
   tours: Tour[];
@@ -146,7 +148,6 @@ export function CheckoutFlow({
   pickupLocations,
 }: CheckoutFlowProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const mc = messages.checkout;
   const copy = getCheckoutCopy(locale).checkout;
   const router = useRouter();
@@ -159,68 +160,8 @@ export function CheckoutFlow({
 
   const quickDemoPresets: QuickDemoPreset[] = useMemo(
     () =>
-      isPl
-        ? [
-            {
-              tourSlug: "el-jem-kairouan-monastir-heritage",
-              citySlug: "monastir",
-              variantPreference: "group",
-              label: "Dziedzictwo Sahelu · Standard",
-              note: "Wyjazd z Monastiru · Cena za osobę · Zaliczka 30%",
-            },
-            {
-              tourSlug: "two-day-sahara-express",
-              citySlug: "monastir",
-              variantPreference: "group",
-              label: "2-dniowy Sahara Express",
-              note: "Wyjazd z Monastiru · Nocleg na pustyni · Dodatki opcjonalne",
-            },
-            {
-              tourSlug: "tunis-medina-carthage-sidi-bou-said",
-              citySlug: "hammamet",
-              variantPreference: "private",
-              label: "Tunis i Kartagina · Opcja VIP",
-              note: "Wyjazd z Hammametu · Cena VIP za osobę",
-            },
-            {
-              tourSlug: "two-day-private-desert-camp-starlight",
-              citySlug: "monastir",
-              variantPreference: "private",
-              label: "Obóz VIP na pustyni · Na zapytanie",
-              note: "Zapytanie o wycenę indywidualną · Bez opłat",
-            },
-          ]
-        : [
-            {
-              tourSlug: "el-jem-kairouan-monastir-heritage",
-              citySlug: "monastir",
-              variantPreference: "group",
-              label: "Sahel Heritage · Standard",
-              note: "Monastir departure · Per-person pricing · 30% deposit eligible",
-            },
-            {
-              tourSlug: "two-day-sahara-express",
-              citySlug: "monastir",
-              variantPreference: "group",
-              label: "2-Day Sahara Express",
-              note: "Monastir departure · Overnight desert camp · Optional extras",
-            },
-            {
-              tourSlug: "tunis-medina-carthage-sidi-bou-said",
-              citySlug: "hammamet",
-              variantPreference: "private",
-              label: "Tunis & Carthage · VIP Option",
-              note: "Hammamet departure · VIP price per person",
-            },
-            {
-              tourSlug: "two-day-private-desert-camp-starlight",
-              citySlug: "monastir",
-              variantPreference: "private",
-              label: "VIP Desert Camp · On Request",
-              note: "Tailored confirmation request · Zero card charge",
-            },
-          ],
-    [isPl],
+      [{ tourSlug: "el-jem-kairouan-monastir-heritage", citySlug: "monastir", variantPreference: "group", label: tx(locale, "Sahel Heritage · Standard", "Dziedzictwo Sahelu · Standard"), note: tx(locale, "Monastir departure · Per-person pricing · 30% deposit eligible", "Wyjazd z Monastiru · Cena za osobę · Zaliczka 30%") }, { tourSlug: "two-day-sahara-express", citySlug: "monastir", variantPreference: "group", label: tx(locale, "2-Day Sahara Express", "2-dniowy Sahara Express"), note: tx(locale, "Monastir departure · Overnight desert camp · Optional extras", "Wyjazd z Monastiru · Nocleg na pustyni · Dodatki opcjonalne") }, { tourSlug: "tunis-medina-carthage-sidi-bou-said", citySlug: "hammamet", variantPreference: "private", label: tx(locale, "Tunis & Carthage · VIP Option", "Tunis i Kartagina · Opcja VIP"), note: tx(locale, "Hammamet departure · VIP price per person", "Wyjazd z Hammametu · Cena VIP za osobę") }, { tourSlug: "two-day-private-desert-camp-starlight", citySlug: "monastir", variantPreference: "private", label: tx(locale, "VIP Desert Camp · On Request", "Obóz VIP na pustyni · Na zapytanie"), note: tx(locale, "Tailored confirmation request · Zero card charge", "Zapytanie o wycenę indywidualną · Bez opłat") }],
+    [locale],
   );
 
   const [stepOverride, setStepOverride] = useState<CheckoutPageStep | null>(
@@ -778,7 +719,7 @@ export function CheckoutFlow({
       checkoutDraft?.pickupHotel.trim() ||
       "Iberostar Selection Kuriat Palace, Skanes";
 
-    const sample: CheckoutCustomerInfo = isPl
+    const sample: CheckoutCustomerInfo = locale === "pl"
       ? {
           firstName: "Marek",
           lastName: "Kowalski",
@@ -800,10 +741,10 @@ export function CheckoutFlow({
           whatsapp: "+44 7700 900112",
           nationality: "United Kingdom",
           pickupHotel: sampleHotel,
-          leadTravellerNotes: "No mobility restrictions.",
+          leadTravellerNotes: tx(locale, "No mobility restrictions."),
           specialRequests:
             checkoutDraft?.specialRequests.trim() ||
-            "Prefer English-speaking guide.",
+            tx(locale, "Prefer English-speaking guide."),
         };
 
     resetContactForm({
@@ -861,23 +802,17 @@ export function CheckoutFlow({
     const extras: Traveller[] = syncedAdditionalGuests.map((guest, idx) => {
       const defaultFirst =
         guest.type === "child"
-          ? isPl
-            ? `Dziecko ${idx + 1}`
-            : `Child ${idx + 1}`
+          ? tx(locale, "Child {0}", "Dziecko {0}", idx + 1)
           : guest.type === "infant"
-            ? isPl
-              ? `Niemowlę ${idx + 1}`
-              : `Infant ${idx + 1}`
-            : isPl
-              ? `Uczestnik ${idx + 2}`
-              : `Guest ${idx + 2}`;
+            ? tx(locale, "Infant {0}", "Niemowlę {0}", idx + 1)
+            : tx(locale, "Guest {0}", "Uczestnik {0}", idx + 2);
       return {
         firstName: guest.firstName.trim() || defaultFirst,
         lastName:
           guest.lastName.trim() ||
           c.lastName.trim() ||
           savedCustomer?.lastName ||
-          (isPl ? "Towarzysz" : "Party"),
+          (tx(locale, "Party", "Towarzysz")),
         type: guest.type,
         age: guest.age,
         dietaryOrAccessibilityNotes: guest.notes?.trim() || undefined,
@@ -994,9 +929,7 @@ export function CheckoutFlow({
 
     if (!termsAccepted) {
       setTermsError(
-        isPl
-          ? "Potwierdź zapoznanie się z podsumowaniem rezerwacji i warunkami trybu podglądu przed przejściem dalej."
-          : "Please confirm that you have reviewed the booking summary and demo terms before continuing.",
+        tx(locale, "Please confirm that you have reviewed the booking summary and demo terms before continuing.", "Potwierdź zapoznanie się z podsumowaniem rezerwacji i warunkami trybu podglądu przed przejściem dalej."),
       );
       if (termsCheckboxRef.current) {
         termsCheckboxRef.current.scrollIntoView({
@@ -1066,9 +999,7 @@ export function CheckoutFlow({
         setSubmitError(
           err instanceof Error
             ? err.message
-            : isPl
-              ? "Nie udało się zapisać zapytania o potwierdzenie."
-              : "Unable to create your confirmation request.",
+            : tx(locale, "Unable to create your confirmation request.", "Nie udało się zapisać zapytania o potwierdzenie."),
         );
         setIsSubmitting(false);
       }
@@ -1115,20 +1046,16 @@ export function CheckoutFlow({
         >
           <div className="border-b border-ink/10 pb-4">
             <p className="tabular-nums text-[13px] text-petrol">
-              {isPl ? "Pomocnik podglądu" : "Demo"}
+              {tx(locale, "Demo", "Pomocnik podglądu")}
             </p>
             <h2
               id="quick-demo-drafts-heading"
               className="mt-1 text-2xl leading-tight text-ink sm:text-3xl"
             >
-              {isPl
-                ? "Rozpocznij rezerwację od przykładowej wycieczki"
-                : "Start with a sample excursion"}
+              {tx(locale, "Start with a sample excursion", "Rozpocznij rezerwację od przykładowej wycieczki")}
             </h2>
             <p className="mt-1 text-sm text-slate">
-              {isPl
-                ? "Wybierz dowolny przykład, aby wypełnić szkic rezerwacji najbliższym dostępnym terminem i przetestować kalkulację cen."
-                : "Select any preset to populate your booking draft with the next valid departure date and inspect illustrative pricing rules."}
+              {tx(locale, "Select any preset to populate your booking draft with the next valid departure date and inspect illustrative pricing rules.", "Wybierz dowolny przykład, aby wypełnić szkic rezerwacji najbliższym dostępnym terminem i przetestować kalkulację cen.")}
             </p>
           </div>
 
@@ -1154,7 +1081,7 @@ export function CheckoutFlow({
                   </p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 tabular-nums text-[13px] font-semibold text-petrol">
-                  {isPl ? "Wczytaj do rezerwacji" : "Load into Checkout"}
+                  {tx(locale, "Load into Checkout", "Wczytaj do rezerwacji")}
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </span>
               </button>
@@ -1273,7 +1200,7 @@ export function CheckoutFlow({
           >
             <dt>{copy.childrenSubtotal}</dt>
             <dd className="shrink-0 text-right font-medium text-ink">
-              {isPl ? "cena w wycenie" : "rate with your quote"}
+              {tx(locale, "rate with your quote", "cena w wycenie")}
             </dd>
           </div>
         )}
@@ -1281,14 +1208,10 @@ export function CheckoutFlow({
         {pricing.freeChildren > 0 && (
           <div className="flex items-center justify-between gap-2 text-sm text-olive">
             <dt>
-              {isPl
-                ? `Bezpłatny udział dzieci (poniżej ${variant.priceRule.freeUnderAge} lat)`
-                : `Free child allowance (under ${variant.priceRule.freeUnderAge} yrs)`}
+              {tx(locale, "Free child allowance (under {0} yrs)", "Bezpłatny udział dzieci (poniżej {0} lat)", variant.priceRule.freeUnderAge)}
             </dt>
             <dd className="tabular-nums shrink-0">
-              {isPl
-                ? `${pricing.freeChildren} gratis`
-                : `${pricing.freeChildren} free`}
+              {tx(locale, "{0} free", "{0} gratis", pricing.freeChildren)}
             </dd>
           </div>
         )}
@@ -1391,16 +1314,10 @@ export function CheckoutFlow({
             strokeWidth={1.75}
           />
           {pricing.isOnRequest
-            ? isPl
-              ? "Zapytanie o wycenę (na zapytanie)"
-              : "Demo quote request (on request)"
+            ? tx(locale, "Demo quote request (on request)", "Zapytanie o wycenę (na zapytanie)")
             : departureOption.availability.instantConfirmation
-              ? isPl
-                ? "Podgląd potwierdzenia rezerwacji"
-                : "Demo confirmation preview"
-              : isPl
-                ? "Zgłoszenie do potwierdzenia organizatora"
-                : "Demo confirmation request"}
+              ? tx(locale, "Demo confirmation preview", "Podgląd potwierdzenia rezerwacji")
+              : tx(locale, "Demo confirmation request", "Zgłoszenie do potwierdzenia organizatora")}
         </p>
         <p className="flex items-start gap-1.5 leading-relaxed">
           <Info
@@ -1411,9 +1328,7 @@ export function CheckoutFlow({
         </p>
         <p className="flex items-center gap-1.5 text-olive">
           <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          {isPl
-            ? "W komplecie podgląd vouchera adaymore do wydruku i pobrania."
-            : "Printable adaymore demo voucher included."}
+          {tx(locale, "Printable adaymore demo voucher included.", "W komplecie podgląd vouchera adaymore do wydruku i pobrania.")}
         </p>
       </div>
     </>
@@ -1475,12 +1390,8 @@ export function CheckoutFlow({
             <span className="flex items-center gap-2 min-w-0">
               <span className="text-sm font-semibold text-ink">
                 {mobileSummaryOpen
-                  ? isPl
-                    ? "Ukryj podsumowanie"
-                    : "Hide summary"
-                  : isPl
-                    ? "Pokaż podsumowanie"
-                    : "Show summary"}
+                  ? tx(locale, "Hide summary", "Ukryj podsumowanie")
+                  : tx(locale, "Show summary", "Pokaż podsumowanie")}
               </span>
               <span className="text-slate" aria-hidden="true">
                 ·
@@ -1614,14 +1525,10 @@ export function CheckoutFlow({
                 <div className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6">
                   <div className="border-b border-ink/10 pb-4">
                     <h3 className="mt-1 text-2xl leading-tight text-ink">
-                      {isPl
-                        ? "Sprawdź i dostosuj szczegóły wycieczki"
-                        : "Your excursion"}
+                      {tx(locale, "Your excursion", "Sprawdź i dostosuj szczegóły wycieczki")}
                     </h3>
                     <p className="mt-0.5 text-sm text-slate">
-                      {isPl
-                        ? "Dostosuj miasto wyjazdu, datę, wariant (Standard lub VIP), liczbę uczestników oraz dodatki opcjonalne."
-                        : "Adjust departure city, travel date, Standard vs VIP variant, traveller count, and optional extras."}
+                      {tx(locale, "Adjust departure city, travel date, Standard vs VIP variant, traveller count, and optional extras.", "Dostosuj miasto wyjazdu, datę, wariant (Standard lub VIP), liczbę uczestników oraz dodatki opcjonalne.")}
                     </p>
                   </div>
 
@@ -1770,9 +1677,7 @@ export function CheckoutFlow({
                             {v.vehicleLabel && (
                               <p className="mt-0.5 text-sm text-slate">
                                 {v.vehicleLabel} ·{" "}
-                                {isPl
-                                  ? `Do ${rule.maxParticipants} os.`
-                                  : `Up to ${rule.maxParticipants} guests`}
+                                {tx(locale, "Up to {0} guests", "Do {0} os.", rule.maxParticipants)}
                               </p>
                             )}
                           </button>
@@ -1786,14 +1691,12 @@ export function CheckoutFlow({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="tabular-nums text-[13px] text-slate">
                         {mc.travellersSectionTitle} ·{" "}
-                        {isPl ? "maks." : "up to"}{" "}
+                        {tx(locale, "up to", "maks.")}{" "}
                         {variant.priceRule.maxParticipants}
                       </span>
                       {pricing.childRatePending && (
                           <span className="text-sm text-olive font-medium">
-                            {isPl
-                              ? "Ceny dla dzieci organizator potwierdza w wycenie"
-                              : "Child rates are confirmed with your quote"}
+                            {tx(locale, "Child rates are confirmed with your quote", "Ceny dla dzieci organizator potwierdza w wycenie")}
                           </span>
                         )}
                     </div>
@@ -1806,18 +1709,14 @@ export function CheckoutFlow({
                             {mc.adultLabel}
                           </p>
                           <p className="text-sm text-slate">
-                            {isPl
-                              ? `Wiek ${variant.priceRule.childMaxAge + 1}+`
-                              : `Age ${variant.priceRule.childMaxAge + 1}+`}
+                            {tx(locale, "Age {0}+", "Wiek {0}+", variant.priceRule.childMaxAge + 1)}
                           </p>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             type="button"
                             aria-label={
-                              isPl
-                                ? "Zmniejsz liczbę dorosłych"
-                                : "Decrease adults"
+                              tx(locale, "Decrease adults", "Zmniejsz liczbę dorosłych")
                             }
                             onClick={() => handleAdultsChange(-1)}
                             disabled={checkoutDraft.adults <= 1}
@@ -1834,9 +1733,7 @@ export function CheckoutFlow({
                           <button
                             type="button"
                             aria-label={
-                              isPl
-                                ? "Zwiększ liczbę dorosłych"
-                                : "Increase adults"
+                              tx(locale, "Increase adults", "Zwiększ liczbę dorosłych")
                             }
                             data-testid="checkout-adults-plus"
                             onClick={() => handleAdultsChange(1)}
@@ -1858,18 +1755,14 @@ export function CheckoutFlow({
                             {mc.childLabel}
                           </p>
                           <p className="text-sm text-slate">
-                            {isPl
-                              ? `Wiek 0–${variant.priceRule.childMaxAge}`
-                              : `Ages 0–${variant.priceRule.childMaxAge}`}
+                            {tx(locale, "Ages 0–{0}", "Wiek 0–{0}", variant.priceRule.childMaxAge)}
                           </p>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             type="button"
                             aria-label={
-                              isPl
-                                ? "Zmniejsz liczbę dzieci"
-                                : "Decrease children"
+                              tx(locale, "Decrease children", "Zmniejsz liczbę dzieci")
                             }
                             onClick={() => handleChildrenChange(-1)}
                             disabled={checkoutDraft.children <= 0}
@@ -1886,9 +1779,7 @@ export function CheckoutFlow({
                           <button
                             type="button"
                             aria-label={
-                              isPl
-                                ? "Zwiększ liczbę dzieci"
-                                : "Increase children"
+                              tx(locale, "Increase children", "Zwiększ liczbę dzieci")
                             }
                             data-testid="checkout-children-plus"
                             onClick={() => handleChildrenChange(1)}
@@ -1910,16 +1801,14 @@ export function CheckoutFlow({
                             {mc.infantLabel}
                           </p>
                           <p className="text-sm text-slate">
-                            {isPl ? "Poniżej 2 lat · bezpłatnie" : "Under 2 · free"}
+                            {tx(locale, "Under 2 · free", "Poniżej 2 lat · bezpłatnie")}
                           </p>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             type="button"
                             aria-label={
-                              isPl
-                                ? "Zmniejsz liczbę niemowląt"
-                                : "Decrease infants"
+                              tx(locale, "Decrease infants", "Zmniejsz liczbę niemowląt")
                             }
                             onClick={() => handleInfantsChange(-1)}
                             disabled={checkoutDraft.infants <= 0}
@@ -1933,9 +1822,7 @@ export function CheckoutFlow({
                           <button
                             type="button"
                             aria-label={
-                              isPl
-                                ? "Zwiększ liczbę niemowląt"
-                                : "Increase infants"
+                              tx(locale, "Increase infants", "Zwiększ liczbę niemowląt")
                             }
                             onClick={() => handleInfantsChange(1)}
                             disabled={
@@ -1954,9 +1841,7 @@ export function CheckoutFlow({
                     {checkoutDraft.children > 0 && (
                       <div className="rounded-2xl bg-paper p-3.5">
                         <p className="text-sm font-medium text-ink mb-2">
-                          {isPl
-                            ? "Podaj wiek dzieci do poprawnej kalkulacji ceny:"
-                            : "Specify child age(s) for accurate pricing:"}
+                          {tx(locale, "Specify child age(s) for accurate pricing:", "Podaj wiek dzieci do poprawnej kalkulacji ceny:")}
                         </p>
                         <div className="flex flex-wrap gap-3">
                           {Array.from({ length: checkoutDraft.children }).map(
@@ -1968,9 +1853,7 @@ export function CheckoutFlow({
                                   className="flex items-center gap-2 text-sm text-slate"
                                 >
                                   <span>
-                                    {isPl
-                                      ? `Dziecko ${idx + 1}:`
-                                      : `Child ${idx + 1}:`}
+                                    {tx(locale, "Child {0}:", "Dziecko {0}:", idx + 1)}
                                   </span>
                                   <select
                                     value={age}
@@ -1989,7 +1872,7 @@ export function CheckoutFlow({
                                       },
                                       (__, a) => (
                                         <option key={a} value={a}>
-                                          {isPl ? `${a} lat` : `${a} yrs`}
+                                          {tx(locale, "{0} yrs", "{0} lat", a)}
                                         </option>
                                       ),
                                     )}
@@ -2091,9 +1974,7 @@ export function CheckoutFlow({
                                 <span className="block text-[13px] text-slate">
                                   {extra.pricingBasis === "per-person"
                                     ? messages.pricing.perPerson
-                                    : isPl
-                                      ? "za rezerwację"
-                                      : "per booking"}
+                                    : tx(locale, "per booking", "za rezerwację")}
                                 </span>
                               </div>
                             </label>
@@ -2112,9 +1993,7 @@ export function CheckoutFlow({
                       onClick={handleContinueFromStep1}
                       className="w-full sm:w-auto min-h-[44px] whitespace-normal text-center"
                     >
-                      {isPl
-                        ? "Przejdź do danych kontaktowych"
-                        : "Next: your details"}
+                      {tx(locale, "Next: your details", "Przejdź do danych kontaktowych")}
                       <ArrowRight
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
@@ -2143,9 +2022,7 @@ export function CheckoutFlow({
                       {mc.contactSectionTitle}
                     </h2>
                     <p className="mt-1 text-sm text-slate">
-                      {isPl
-                        ? "Potrzebne do vouchera. Wersja demo: dane zostają w tej przeglądarce."
-                        : "For your voucher. Demo: your details stay in this browser."}
+                      {tx(locale, "For your voucher. Demo: your details stay in this browser.", "Potrzebne do vouchera. Wersja demo: dane zostają w tej przeglądarce.")}
                     </p>
                   </div>
                   <Button
@@ -2155,9 +2032,7 @@ export function CheckoutFlow({
                     onClick={handleAutofillDemoCustomer}
                     className="min-h-[44px] sm:min-h-[36px]"
                   >
-                    {isPl
-                      ? "Wypełnij przykładowe dane"
-                      : "Autofill demo guest"}
+                    {tx(locale, "Autofill demo guest", "Wypełnij przykładowe dane")}
                   </Button>
                 </div>
 
@@ -2262,9 +2137,7 @@ export function CheckoutFlow({
                         autoComplete="email"
                         enterKeyHint="next"
                         placeholder={
-                          isPl
-                            ? "podrozny@example.test"
-                            : "traveller@example.test"
+                          tx(locale, "traveller@example.test", "podrozny@example.test")
                         }
                         aria-invalid={Boolean(contactErrors.email)}
                         aria-describedby={
@@ -2304,7 +2177,7 @@ export function CheckoutFlow({
                         autoComplete="tel"
                         enterKeyHint="next"
                         placeholder={
-                          isPl ? "+48 500 120 340" : "+44 7700 900112"
+                          tx(locale, "+44 7700 900112", "+48 500 120 340")
                         }
                         aria-invalid={Boolean(contactErrors.phone)}
                         aria-describedby={
@@ -2345,9 +2218,7 @@ export function CheckoutFlow({
                         autoComplete="tel"
                         enterKeyHint="next"
                         placeholder={
-                          isPl
-                            ? "Opcjonalnie (tryb podglądu)"
-                            : "Optional"
+                          tx(locale, "Optional", "Opcjonalnie (tryb podglądu)")
                         }
                         {...registerContact("whatsapp")}
                         className="field"
@@ -2369,9 +2240,7 @@ export function CheckoutFlow({
                         autoComplete="country-name"
                         enterKeyHint="done"
                         placeholder={
-                          isPl
-                            ? "np. Polska, Wielka Brytania, Francja"
-                            : "e.g. United Kingdom, Poland, France"
+                          tx(locale, "e.g. United Kingdom, Poland, France", "np. Polska, Wielka Brytania, Francja")
                         }
                         aria-invalid={Boolean(contactErrors.nationality)}
                         aria-describedby={
@@ -2404,9 +2273,7 @@ export function CheckoutFlow({
                     className="group rounded-2xl bg-paper p-4 sm:p-5"
                   >
                     <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                      {isPl
-                        ? "Imiona pozostałych osób i uwagi (opcjonalnie)"
-                        : "Names of the others and notes (optional)"}
+                      {tx(locale, "Names of the others and notes (optional)", "Imiona pozostałych osób i uwagi (opcjonalnie)")}
                       <ArrowRight
                         aria-hidden="true"
                         className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90"
@@ -2419,9 +2286,7 @@ export function CheckoutFlow({
                             htmlFor="step3-lead-notes"
                             className="block text-[13px] font-medium text-slate mb-1.5"
                           >
-                            {isPl
-                              ? "Uwagi o diecie lub dostępności (opcjonalnie)"
-                              : "Dietary or mobility notes (optional)"}
+                            {tx(locale, "Dietary or mobility notes (optional)", "Uwagi o diecie lub dostępności (opcjonalnie)")}
                           </label>
                           <input
                             id="step3-lead-notes"
@@ -2429,9 +2294,7 @@ export function CheckoutFlow({
                             value={leadNotesStep3}
                             onChange={(e) => setLeadNotesStep3Override(e.target.value)}
                             placeholder={
-                              isPl
-                                ? "np. posiłek wegetariański, wózek dziecięcy"
-                                : "e.g. vegetarian meal, folding stroller"
+                              tx(locale, "e.g. vegetarian meal, folding stroller", "np. posiłek wegetariański, wózek dziecięcy")
                             }
                             className="field"
                           />
@@ -2440,24 +2303,16 @@ export function CheckoutFlow({
                       {expectedAdditionalCount > 0 ? (
                         <div className="space-y-3">
                           <p className="tabular-nums text-[13px] text-slate">
-                            {isPl
-                              ? `Dodatkowi uczestnicy (${expectedAdditionalCount}) — imiona opcjonalne`
-                              : `Additional Travellers (${expectedAdditionalCount}) — names optional`}
+                            {tx(locale, "Additional Travellers ({0}) — names optional", "Dodatkowi uczestnicy ({0}) — imiona opcjonalne", expectedAdditionalCount)}
                           </p>
                           <div className="space-y-3">
                             {syncedAdditionalGuests.map((guest, idx) => {
                               const roleLabel =
                                 guest.type === "child"
-                                  ? isPl
-                                    ? `Dziecko (${guest.age ?? 8} lat)`
-                                    : `Child (${guest.age ?? 8} yrs)`
+                                  ? tx(locale, "Child ({0} yrs)", "Dziecko ({0} lat)", guest.age ?? 8)
                                   : guest.type === "infant"
-                                    ? isPl
-                                      ? "Niemowlę (<2 lata)"
-                                      : "Infant (<2 yrs)"
-                                    : isPl
-                                      ? `Dorosły ${idx + 2}`
-                                      : `Adult ${idx + 2}`;
+                                    ? tx(locale, "Infant (<2 yrs)", "Niemowlę (<2 lata)")
+                                    : tx(locale, "Adult {0}", "Dorosły {0}", idx + 2);
                               return (
                                 <div
                                   key={idx}
@@ -2470,7 +2325,7 @@ export function CheckoutFlow({
                                     <input
                                       type="text"
                                       aria-label={`${roleLabel} ${mc.firstName}`}
-                                      placeholder={`${mc.firstName} (${isPl ? "opcjonalnie" : "optional"})`}
+                                      placeholder={`${mc.firstName} (${tx(locale, "optional", "opcjonalnie")})`}
                                       value={guest.firstName}
                                       onChange={(e) => {
                                         const next = [...syncedAdditionalGuests];
@@ -2485,7 +2340,7 @@ export function CheckoutFlow({
                                     <input
                                       type="text"
                                       aria-label={`${roleLabel} ${mc.lastName}`}
-                                      placeholder={`${mc.lastName} (${isPl ? "opcjonalnie" : "optional"})`}
+                                      placeholder={`${mc.lastName} (${tx(locale, "optional", "opcjonalnie")})`}
                                       value={guest.lastName}
                                       onChange={(e) => {
                                         const next = [...syncedAdditionalGuests];
@@ -2521,9 +2376,7 @@ export function CheckoutFlow({
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
                       />
-                      {isPl
-                        ? "Wróć do przeglądu wycieczki"
-                        : "Back"}
+                      {tx(locale, "Back", "Wróć do przeglądu wycieczki")}
                     </Button>
                     <Button
                       type="submit"
@@ -2532,7 +2385,7 @@ export function CheckoutFlow({
                       data-testid="checkout-continue-step3"
                       className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                     >
-                      {isPl ? "Dalej: odbiór z hotelu" : "Next: hotel pickup"}
+                      {tx(locale, "Next: hotel pickup", "Dalej: odbiór z hotelu")}
                       <ArrowRight
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
@@ -2560,9 +2413,7 @@ export function CheckoutFlow({
                     {mc.pickupSectionTitle}
                   </h2>
                   <p className="mt-1 text-sm text-slate">
-                    {isPl
-                      ? `Wybierz strefę odbioru w mieście ${hubMeta?.name ?? departureOption.cityName} oraz wpisz nazwę hotelu lub apartamentu.`
-                      : `Choose your pickup zone in ${hubMeta?.name ?? departureOption.cityName} and provide your hotel or residence name.`}
+                    {tx(locale, "Choose your pickup zone in {0} and provide your hotel or residence name.", "Wybierz strefę odbioru w mieście {0} oraz wpisz nazwę hotelu lub apartamentu.", hubMeta?.name ?? departureOption.cityName)}
                   </p>
                 </div>
 
@@ -2596,7 +2447,7 @@ export function CheckoutFlow({
                           {pickupWindowText(
                             loc.pickupWindow,
                             departureOption.schedule.departureTime,
-                            isPl ? "pl" : "en",
+                            locale,
                           )}
                           )
                         </option>
@@ -2682,7 +2533,7 @@ export function CheckoutFlow({
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
                       />
-                      {isPl ? "Wróć do danych kontaktowych" : "Back to your details"}
+                      {tx(locale, "Back to your details", "Wróć do danych kontaktowych")}
                     </Button>
                     <Button
                       type="submit"
@@ -2691,9 +2542,7 @@ export function CheckoutFlow({
                       data-testid="checkout-continue-step5"
                       className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                     >
-                      {isPl
-                        ? "Przejdź do podsumowania i warunków"
-                        : "Next: summary"}
+                      {tx(locale, "Next: summary", "Przejdź do podsumowania i warunków")}
                       <ArrowRight
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
@@ -2719,14 +2568,10 @@ export function CheckoutFlow({
                       id="step5-heading"
                       className="mt-1 text-2xl leading-tight text-ink"
                     >
-                      {isPl
-                        ? "Podsumowanie i cena"
-                        : "Summary and price"}
+                      {tx(locale, "Summary and price", "Podsumowanie i cena")}
                     </h2>
                     <p className="mt-1 text-sm text-slate">
-                      {isPl
-                        ? "Sprawdź dane i ceny. Formę płatności wybierzesz w następnym kroku."
-                        : "Check the details and the price. You choose how to pay on the next step."}
+                      {tx(locale, "Check the details and the price. You choose how to pay on the next step.", "Sprawdź dane i ceny. Formę płatności wybierzesz w następnym kroku.")}
                     </p>
                   </div>
 
@@ -2856,9 +2701,7 @@ export function CheckoutFlow({
                         </dl>
                       ) : (
                         <p className="text-sm text-slate">
-                          {isPl
-                            ? "Uzupełnij dane kontaktowe i hotel."
-                            : "Please complete contact & hotel details."}
+                          {tx(locale, "Please complete contact & hotel details.", "Uzupełnij dane kontaktowe i hotel.")}
                         </p>
                       )}
                     </div>
@@ -2875,7 +2718,7 @@ export function CheckoutFlow({
                     >
                       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[15px] font-semibold text-petrol [&::-webkit-details-marker]:hidden">
                         <Tag className="h-4 w-4" strokeWidth={1.75} />
-                        {isPl ? "Masz kod rabatowy?" : "Have a promo code?"}
+                        {tx(locale, "Have a promo code?", "Masz kod rabatowy?")}
                       </summary>
                       <div className="mt-3 space-y-3">
                       <label htmlFor="checkout-promo-input" className="sr-only">
@@ -2955,9 +2798,7 @@ export function CheckoutFlow({
                         className="rounded-2xl bg-aqua/45 p-4 text-sm text-ink space-y-1.5"
                       >
                         <p className="font-semibold text-petrol">
-                          {isPl
-                            ? "Zapytanie o wycenę (bez płatności)"
-                            : "Request a price (nothing is charged)"}
+                          {tx(locale, "Request a price (nothing is charged)", "Zapytanie o wycenę (bez płatności)")}
                         </p>
                         <p className="leading-relaxed">
                           {mc.onRequestSubmitDesc} (
@@ -2976,30 +2817,24 @@ export function CheckoutFlow({
                         strokeWidth={1.75}
                       />
                       <h3 className="text-sm font-semibold text-ink">
-                        {isPl
-                          ? "Warunki anulacji i odbioru (orientacyjne)"
-                          : "Cancellation and pickup"}
+                        {tx(locale, "Cancellation and pickup", "Warunki anulacji i odbioru (orientacyjne)")}
                       </h3>
                     </div>
                     <p className="text-sm text-slate leading-relaxed">
                       {tour.cancellationPolicy}
                     </p>
                     <p className="text-sm text-slate leading-relaxed">
-                      {isPl
-                        ? "Orientacyjne okno odbioru: "
-                        : "Illustrative pickup window: "}
+                      {tx(locale, "Illustrative pickup window: ", "Orientacyjne okno odbioru: ")}
                       <span className="tabular-nums text-ink">
                         {selectedPickupLocation
                           ? pickupWindowText(
                               selectedPickupLocation.pickupWindow,
                               departureOption.schedule.departureTime,
-                              isPl ? "pl" : "en",
+                              locale,
                             )
                           : departureOption.schedule.departureTime}
                       </span>
-                      {isPl
-                        ? ". Dokładną godzinę odbioru oraz zasady anulacji potwierdza lokalny organizator."
-                        : ". Final pickup time and cancellation terms are confirmed by the local operator."}
+                      {tx(locale, ". Final pickup time and cancellation terms are confirmed by the local operator.", ". Dokładną godzinę odbioru oraz zasady anulacji potwierdza lokalny organizator.")}
                     </p>
                     <p className="text-[13px] text-slate border-t border-ink/10 pt-2">
                       {messages.brand.demoDisclaimer}
@@ -3025,36 +2860,21 @@ export function CheckoutFlow({
                         className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
                       />
                       <span className="text-sm text-ink leading-relaxed">
-                        {isPl ? (
-                          <>
-                            Zapoznałem/am się z orientacyjnymi zasadami
-                            anulacji oraz{" "}
-                            <LocaleLink
-                              href="/terms"
-                              className="font-semibold text-petrol underline underline-offset-2 hover:text-accent"
-                            >
-                              Regulaminem rezerwacji
-                            </LocaleLink>{" "}
-                            i rozumiem, że ta rezerwacja podglądowa zapisywana
-                            jest wyłącznie w mojej przeglądarce — żadna płatność
-                            nie zostanie pobrana ani wysłana do organizatora.
-                          </>
-                        ) : (
-                          <>
-                            I acknowledge the illustrative cancellation
-                            conditions and{" "}
-                            <LocaleLink
-                              href="/terms"
-                              className="font-semibold text-petrol underline underline-offset-2 hover:text-accent"
-                            >
-                              Booking Terms &amp; Conditions
-                            </LocaleLink>
-                            , and understand that this demo reservation is saved
-                            only in this browser — no payment will be charged
-                            and no booking or email will be sent to the
-                            operator.
-                          </>
-                        )}
+                        <RichText
+                          locale={locale}
+                          en="I acknowledge the illustrative cancellation conditions and <0>Booking Terms & Conditions</0>, and understand that this demo reservation is saved only in this browser — no payment will be charged and no booking or email will be sent to the operator."
+                          pl="Zapoznałem/am się z orientacyjnymi zasadami anulacji oraz <0>Regulaminem rezerwacji</0> i rozumiem, że ta rezerwacja podglądowa zapisywana jest wyłącznie w mojej przeglądarce — żadna płatność nie zostanie pobrana ani wysłana do organizatora."
+                          tags={{
+                            0: (children) => (
+                              <LocaleLink
+                                href="/terms"
+                                className="font-semibold text-petrol underline underline-offset-2 hover:text-accent"
+                              >
+                                {children}
+                              </LocaleLink>
+                            ),
+                          }}
+                        />
                       </span>
                     </label>
                     {termsError && (
@@ -3091,9 +2911,7 @@ export function CheckoutFlow({
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
                       />
-                      {isPl
-                        ? "Wróć do odbioru i hotelu"
-                        : "Back"}
+                      {tx(locale, "Back", "Wróć do odbioru i hotelu")}
                     </Button>
                     <Button
                       variant="primary"
@@ -3105,9 +2923,7 @@ export function CheckoutFlow({
                     >
                       {pricing.isOnRequest
                         ? isSubmitting
-                          ? isPl
-                            ? "Zapisywanie zapytania..."
-                            : "Saving your request…"
+                          ? tx(locale, "Saving your request…", "Zapisywanie zapytania...")
                           : mc.submitQuoteRequest
                         : mc.continueToPayment}
                       <ArrowRight
@@ -3166,7 +2982,7 @@ export function CheckoutFlow({
               onClick={handleContinueFromStep1}
               className="min-h-[44px] shrink-0"
             >
-              {isPl ? "Dalej" : "Continue"}
+              {tx(locale, "Continue", "Dalej")}
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </Button>
           )}
@@ -3178,7 +2994,7 @@ export function CheckoutFlow({
               onClick={() => contactFormRef.current?.requestSubmit()}
               className="min-h-[44px] shrink-0"
             >
-              {isPl ? "Odbiór" : "Pickup"}
+              {tx(locale, "Pickup", "Odbiór")}
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </Button>
           )}
@@ -3190,7 +3006,7 @@ export function CheckoutFlow({
               onClick={() => pickupFormRef.current?.requestSubmit()}
               className="min-h-[44px] shrink-0"
             >
-              {isPl ? "Podsumowanie" : "Summary"}
+              {tx(locale, "Summary", "Podsumowanie")}
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </Button>
           )}
@@ -3205,15 +3021,9 @@ export function CheckoutFlow({
             >
               {pricing.isOnRequest
                 ? isSubmitting
-                  ? isPl
-                    ? "Zapisywanie..."
-                    : "Submitting..."
-                  : isPl
-                    ? "Wyślij zapytanie"
-                    : "Send request"
-                : isPl
-                  ? "Do płatności"
-                  : "Continue to payment"}
+                  ? tx(locale, "Submitting...", "Zapisywanie...")
+                  : tx(locale, "Send request", "Wyślij zapytanie")
+                : tx(locale, "Continue to payment", "Do płatności")}
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
             </Button>
           )}

@@ -8,10 +8,11 @@ import { ExploreCatalogue } from "@/components/tours/ExploreCatalogue";
 import { parseInitialCatalogueFilters } from "@/components/tours/catalogueFilters";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { brandConfig } from "@/config/brand";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { tx } from "@/lib/i18n/catalog";
 
 export async function generateMetadata({
   params,
@@ -23,11 +24,10 @@ export async function generateMetadata({
   const messages = getMessages(locale);
 
   return {
+    alternates: localeAlternates(lang, "/tours"),
     title: messages.catalogue.title,
     description:
-      locale === "pl"
-        ? `Przeglądaj katalog ${brandConfig.name}: wycieczki standardowe i VIP po Tunezji z wyjazdami z Monastiru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.`
-        : `Browse ${brandConfig.name}'s catalogue of Standard and VIP Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.`,
+      tx(locale, "Browse {0}'s catalogue of Standard and VIP Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.", "Przeglądaj katalog {0}: wycieczki standardowe i VIP po Tunezji z wyjazdami z Monastiru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.", brandConfig.name),
     robots: {
       index: false,
       follow: false,

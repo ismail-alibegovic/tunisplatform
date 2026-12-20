@@ -27,6 +27,7 @@ import {
   type TransferDirection,
   type TransferRequest,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface TransferEnquiryFormProps {
   compact?: boolean;
@@ -47,7 +48,6 @@ export function TransferEnquiryForm({
   className,
 }: TransferEnquiryFormProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const tf = messages.tripBuilder.transferForm;
   const { isHydrated } = useTravelPreferences();
 
@@ -65,18 +65,8 @@ export function TransferEnquiryForm({
 
   const airportPresets = useMemo(
     () =>
-      isPl
-        ? [
-            "Lotnisko Monastir Habib Bourguiba (MIR)",
-            "Lotnisko Enfidha-Hammamet (NBE)",
-            "Lotnisko Tunis-Kartagina (TUN)",
-          ]
-        : [
-            "Monastir Habib Bourguiba (MIR)",
-            "Enfidha-Hammamet (NBE)",
-            "Tunis-Carthage (TUN)",
-          ],
-    [isPl],
+      [tx(locale, "Monastir Habib Bourguiba (MIR)", "Lotnisko Monastir Habib Bourguiba (MIR)"), tx(locale, "Enfidha-Hammamet (NBE)", "Lotnisko Enfidha-Hammamet (NBE)"), tx(locale, "Tunis-Carthage (TUN)", "Lotnisko Tunis-Kartagina (TUN)")],
+    [locale],
   );
 
   const [direction, setDirection] =
@@ -125,24 +115,25 @@ export function TransferEnquiryForm({
   };
 
   const getLocalizedError = (key: string, fallback: string): string => {
-    if (!isPl) return fallback;
     switch (key) {
       case "airport":
-        return "Podaj lotnisko lub miejsce odbioru.";
+        return tx(locale, "Airport or pickup point is required", "Podaj lotnisko lub miejsce odbioru.");
       case "destinationOrHotel":
-        return "Podaj miasto docelowe lub nazwę hotelu.";
+        return tx(locale, "Destination city or hotel is required", "Podaj miasto docelowe lub nazwę hotelu.");
       case "date":
-        return "Wybierz prawidłową datę (RRRR-MM-DD).";
+        return locale === "en"
+          ? fallback
+          : tx(locale, "Choose a valid date (YYYY-MM-DD).", "Wybierz prawidłową datę (RRRR-MM-DD).");
       case "time":
-        return "Podaj godzinę lotu lub odbioru.";
+        return tx(locale, "Pickup or flight time is required", "Podaj godzinę lotu lub odbioru.");
       case "customerName":
-        return "Podaj imię i nazwisko.";
+        return tx(locale, "Full name is required", "Podaj imię i nazwisko.");
       case "email":
-        return "Podaj poprawny adres e-mail.";
+        return tx(locale, "Valid email address is required", "Podaj poprawny adres e-mail.");
       case "phone":
-        return "Podaj numer telefonu lub WhatsApp (min. 6 znaków).";
+        return tx(locale, "Phone or WhatsApp number is required", "Podaj numer telefonu lub WhatsApp (min. 6 znaków).");
       default:
-        return fallback;
+        return locale === "en" ? fallback : tx(locale, "Please check this field.", "Sprawdź to pole.");
     }
   };
 
@@ -202,9 +193,9 @@ export function TransferEnquiryForm({
       ?.label ?? tf.directions.vipTransfer;
 
   const formatLuggageCount = (count: number) =>
-    isPl
+    locale === "pl"
       ? `${count} ${pluralizePl(count, "sztuka bagażu", "sztuki bagażu", "sztuk bagażu")}`
-      : `${count} bag${count === 1 ? "" : "s"}`;
+      : tx(locale, "{0, plural, one {# bag} other {# bags}}", undefined, count);
 
   return (
     <div className={cn("space-y-6", className)}>
@@ -241,7 +232,7 @@ export function TransferEnquiryForm({
             </div>
             <div>
               <dt className="tabular-nums text-slate">
-                {isPl ? "Data i godzina" : "Date & Time"}
+                {tx(locale, "Date & Time", "Data i godzina")}
               </dt>
               <dd className="mt-0.5 tabular-nums font-medium text-ink">
                 {formatDateLocalized(receipt.date, locale)} · {receipt.time}
@@ -250,12 +241,8 @@ export function TransferEnquiryForm({
             <div>
               <dt className="tabular-nums text-slate">
                 {receipt.direction === "private-transfer"
-                  ? isPl
-                    ? "Miejsce odbioru"
-                    : "Pickup Point"
-                  : isPl
-                    ? "Lotnisko"
-                    : "Airport"}
+                  ? tx(locale, "Pickup Point", "Miejsce odbioru")
+                  : tx(locale, "Airport", "Lotnisko")}
               </dt>
               <dd className="mt-0.5 font-medium text-ink">{receipt.airport}</dd>
             </div>
@@ -269,7 +256,7 @@ export function TransferEnquiryForm({
             </div>
             <div>
               <dt className="tabular-nums text-slate">
-                {isPl ? "Pasażerowie i bagaż" : "Travellers & Luggage"}
+                {tx(locale, "Travellers & Luggage", "Pasażerowie i bagaż")}
               </dt>
               <dd className="mt-0.5 font-medium text-ink">
                 {formatAdultsCount(receipt.adults, locale)}
@@ -282,7 +269,7 @@ export function TransferEnquiryForm({
             {receipt.flightNumber && (
               <div>
                 <dt className="tabular-nums text-slate">
-                  {isPl ? "Numer lotu" : "Flight Number"}
+                  {tx(locale, "Flight Number", "Numer lotu")}
                 </dt>
                 <dd className="mt-0.5 tabular-nums font-medium text-ink">
                   {receipt.flightNumber}
@@ -303,9 +290,7 @@ export function TransferEnquiryForm({
               onClick={resetForm}
               className="min-h-[44px]"
             >
-              {isPl
-                ? "Wyślij kolejne zapytanie o transfer"
-                : "Submit Another Transfer Enquiry"}
+              {tx(locale, "Submit Another Transfer Enquiry", "Wyślij kolejne zapytanie o transfer")}
             </Button>
           </div>
         </div>
@@ -327,12 +312,10 @@ export function TransferEnquiryForm({
                 <span>{messages.terminology.vipTransfer}</span>
               </p>
               <h2 className="mt-1.5 font-display text-2xl sm:text-3xl tracking-[-0.03em] text-ivory">
-                {isPl ? "Zapytanie o Transfer VIP" : "VIP Transfer Enquiry"}
+                {tx(locale, "VIP Transfer Enquiry", "Zapytanie o Transfer VIP")}
               </h2>
               <p className="mt-1.5 text-sm text-ivory/80 leading-relaxed max-w-xl">
-                {isPl
-                  ? "Zamów odbiór z lotniska, dowóz na lotnisko lub indywidualny Transfer VIP między miastami w Tunezji. Wszystkie transfery wyceniane są indywidualnie (Cena na zapytanie) i potwierdzane przez lokalnego organizatora."
-                  : "Request an airport pickup, airport drop-off, or city-to-city VIP transfer in Tunisia. All transfers are priced on request and confirmed directly by the local operator."}
+                {tx(locale, "Request an airport pickup, airport drop-off, or city-to-city VIP transfer in Tunisia. All transfers are priced on request and confirmed directly by the local operator.", "Zamów odbiór z lotniska, dowóz na lotnisko lub indywidualny Transfer VIP między miastami w Tunezji. Wszystkie transfery wyceniane są indywidualnie (Cena na zapytanie) i potwierdzane przez lokalnego organizatora.")}
               </p>
             </div>
             <Badge
@@ -391,9 +374,7 @@ export function TransferEnquiryForm({
                   className="block tabular-nums text-[13px] text-slate"
                 >
                   {direction === "private-transfer"
-                    ? isPl
-                      ? "Miasto odbioru lub lotnisko *"
-                      : "Pickup City or Airport *"
+                    ? tx(locale, "Pickup City or Airport *", "Miasto odbioru lub lotnisko *")
                     : `${tf.airportLabel} *`}
                 </label>
                 {direction !== "private-transfer" && (
@@ -412,9 +393,7 @@ export function TransferEnquiryForm({
                       </option>
                     ))}
                     <option value={CUSTOM_PICKUP_VALUE}>
-                      {isPl
-                        ? "Inne lotnisko / własne miejsce odbioru"
-                        : "Other airport / custom pickup point"}
+                      {tx(locale, "Other airport / custom pickup point", "Inne lotnisko / własne miejsce odbioru")}
                     </option>
                   </select>
                 )}
@@ -454,9 +433,7 @@ export function TransferEnquiryForm({
                   className="block tabular-nums text-[13px] text-slate"
                 >
                   {direction === "hotel-to-airport"
-                    ? isPl
-                      ? "Hotel lub kurort odbioru *"
-                      : "Pickup Hotel or Resort *"
+                    ? tx(locale, "Pickup Hotel or Resort *", "Hotel lub kurort odbioru *")
                     : `${tf.destinationLabel} *`}
                 </label>
                 <input
@@ -551,7 +528,7 @@ export function TransferEnquiryForm({
                     onClick={() => setAdults((a) => Math.max(1, a - 1))}
                     disabled={adults <= 1}
                     aria-label={
-                      isPl ? "Zmniejsz liczbę dorosłych" : "Decrease adults"
+                      tx(locale, "Decrease adults", "Zmniejsz liczbę dorosłych")
                     }
                     className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
@@ -576,7 +553,7 @@ export function TransferEnquiryForm({
                     onClick={() => setAdults((a) => Math.min(50, a + 1))}
                     disabled={adults >= 50}
                     aria-label={
-                      isPl ? "Zwiększ liczbę dorosłych" : "Increase adults"
+                      tx(locale, "Increase adults", "Zwiększ liczbę dorosłych")
                     }
                     className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
@@ -598,7 +575,7 @@ export function TransferEnquiryForm({
                     onClick={() => setChildren((c) => Math.max(0, c - 1))}
                     disabled={children <= 0}
                     aria-label={
-                      isPl ? "Zmniejsz liczbę dzieci" : "Decrease children"
+                      tx(locale, "Decrease children", "Zmniejsz liczbę dzieci")
                     }
                     className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
@@ -623,7 +600,7 @@ export function TransferEnquiryForm({
                     onClick={() => setChildren((c) => Math.min(50, c + 1))}
                     disabled={children >= 50}
                     aria-label={
-                      isPl ? "Zwiększ liczbę dzieci" : "Increase children"
+                      tx(locale, "Increase children", "Zwiększ liczbę dzieci")
                     }
                     className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
@@ -645,7 +622,7 @@ export function TransferEnquiryForm({
                     onClick={() => setLuggage((l) => Math.max(0, l - 1))}
                     disabled={luggage <= 0}
                     aria-label={
-                      isPl ? "Zmniejsz liczbę bagaży" : "Decrease luggage count"
+                      tx(locale, "Decrease luggage count", "Zmniejsz liczbę bagaży")
                     }
                     className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
@@ -670,7 +647,7 @@ export function TransferEnquiryForm({
                     onClick={() => setLuggage((l) => Math.min(50, l + 1))}
                     disabled={luggage >= 50}
                     aria-label={
-                      isPl ? "Zwiększ liczbę bagaży" : "Increase luggage count"
+                      tx(locale, "Increase luggage count", "Zwiększ liczbę bagaży")
                     }
                     className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
                   >
@@ -696,7 +673,7 @@ export function TransferEnquiryForm({
                   value={flightNumber}
                   onChange={(e) => setFlightNumber(e.target.value)}
                   placeholder={
-                    isPl ? "np. TU 721 / LO 531" : "e.g. TU 721 / LO 531"
+                    tx(locale, "e.g. TU 721 / LO 531", "np. TU 721 / LO 531")
                   }
                   className={cn(FIELD_CLASS, "border-sand")}
                 />
@@ -800,9 +777,7 @@ export function TransferEnquiryForm({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={
-                  isPl
-                    ? "Wpisz np. zapotrzebowanie na fotelik dziecięcy, większy bagaż lub wskazówki odbioru…"
-                    : "Share any child seat requests, oversized luggage, or pickup instructions…"
+                  tx(locale, "Share any child seat requests, oversized luggage, or pickup instructions…", "Wpisz np. zapotrzebowanie na fotelik dziecięcy, większy bagaż lub wskazówki odbioru…")
                 }
                 className={cn(FIELD_CLASS, "min-h-[84px] border-sand")}
               />
@@ -813,9 +788,7 @@ export function TransferEnquiryForm({
                 <strong className="text-ink">
                   {messages.terminology.priceOnRequest}.
                 </strong>{" "}
-                {isPl
-                  ? "Wysłanie formularza zapisuje zgłoszenie wyłącznie lokalnie w tej przeglądarce — żadna wiadomość nie jest wysyłana do organizatora."
-                  : "Submitting saves a local preview enquiry in your browser — no email is sent to the operator."}
+                {tx(locale, "Submitting saves a local preview enquiry in your browser — no email is sent to the operator.", "Wysłanie formularza zapisuje zgłoszenie wyłącznie lokalnie w tej przeglądarce — żadna wiadomość nie jest wysyłana do organizatora.")}
               </p>
               <Button
                 type="submit"
@@ -838,9 +811,7 @@ export function TransferEnquiryForm({
           <div className="flex items-center gap-2">
             <FileCheck2 className="h-4 w-4 shrink-0 text-petrol" />
             <h3 className="font-display text-lg text-ink">
-              {isPl
-                ? `Zapisane zapytania o Transfer VIP (${savedTransfers.length})`
-                : `Saved Local Transfer Enquiries (${savedTransfers.length})`}
+              {tx(locale, "Saved Local Transfer Enquiries ({0})", "Zapisane zapytania o Transfer VIP ({0})", savedTransfers.length)}
             </h3>
           </div>
           <ul className="space-y-2 text-xs">

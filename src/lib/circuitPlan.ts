@@ -14,6 +14,7 @@ import {
   type RoomType,
   type Tour,
 } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 export interface PlanStay {
   id: string;
@@ -133,7 +134,7 @@ export function getCircuitPlan(
   locale: ActiveLocale,
   photo: (id: string) => Photo | null = () => null,
 ): CircuitPlanView {
-  const t = (text: LocalizedText) => text[locale];
+  const t = (text: LocalizedText) => pickLocalized(text, locale);
   const copy = getCircuitPlanCopy(locale);
   const plan = tour.circuit;
   const variants = tour.departureOptions.flatMap((o) => o.variants);

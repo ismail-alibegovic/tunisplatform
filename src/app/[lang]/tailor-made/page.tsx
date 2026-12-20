@@ -11,7 +11,7 @@ import {
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getCircuitPlan } from "@/lib/circuitPlan";
 import { toCircuitSummary } from "@/lib/circuitView";
 import { getAttractions } from "@/lib/data";
@@ -59,10 +59,7 @@ export async function generateMetadata({
   return {
     title: tailor.metaTitle,
     description: tailor.body,
-    alternates: {
-      canonical: `/${lang}/tailor-made`,
-      languages: { en: "/en/tailor-made", pl: "/pl/tailor-made" },
-    },
+    alternates: localeAlternates(lang, "/tailor-made"),
     robots: { index: false, follow: false },
   };
 }

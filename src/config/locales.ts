@@ -1,12 +1,22 @@
-export const SUPPORTED_LOCALES = ["en", "pl", "bs", "fr", "de", "it"] as const;
+// Order is the order of the language selector. Serbian ("sr") and Arabic ("ar",
+// right-to-left) can be added here and to LOCALE_REGISTRY once their catalogues
+// are complete; Arabic is not enabled without the operator's agreement.
+export const SUPPORTED_LOCALES = ["en", "pl", "fr", "de", "it", "bs"] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
-export const ACTIVE_LOCALES = ["en", "pl"] as const;
+/**
+ * Locales published on the site. A locale is listed here only when its
+ * catalogues are complete: the i18n completeness tests fail otherwise.
+ */
+export const ACTIVE_LOCALES = ["en", "pl", "fr", "de", "it", "bs"] as const;
 
 export type ActiveLocale = (typeof ACTIVE_LOCALES)[number];
 
 export const DEFAULT_LOCALE: ActiveLocale = "en";
+
+/** Languages written inline in the code (English source, Polish); the others use catalogues. */
+export type InlineLocale = "en" | "pl";
 
 export const ACTIVE_LOCALE: ActiveLocale = "en";
 
@@ -55,7 +65,7 @@ export const LOCALE_REGISTRY: Record<SupportedLocale, LocaleDefinition> = {
     intlLocale: "bs-BA",
     ogLocale: "bs_BA",
     direction: "ltr",
-    enabled: false,
+    enabled: true,
   },
   fr: {
     code: "fr",
@@ -65,7 +75,7 @@ export const LOCALE_REGISTRY: Record<SupportedLocale, LocaleDefinition> = {
     intlLocale: "fr-FR",
     ogLocale: "fr_FR",
     direction: "ltr",
-    enabled: false,
+    enabled: true,
   },
   de: {
     code: "de",
@@ -75,7 +85,7 @@ export const LOCALE_REGISTRY: Record<SupportedLocale, LocaleDefinition> = {
     intlLocale: "de-DE",
     ogLocale: "de_DE",
     direction: "ltr",
-    enabled: false,
+    enabled: true,
   },
   it: {
     code: "it",
@@ -85,7 +95,7 @@ export const LOCALE_REGISTRY: Record<SupportedLocale, LocaleDefinition> = {
     intlLocale: "it-IT",
     ogLocale: "it_IT",
     direction: "ltr",
-    enabled: false,
+    enabled: true,
   },
 };
 
@@ -99,7 +109,7 @@ export function isActiveLocale(value: string | undefined | null): value is Activ
 }
 
 /**
- * Resolves the best active locale ('en' | 'pl') from an HTTP Accept-Language header.
+ * Resolves the best active locale from an HTTP Accept-Language header.
  * Respects explicit quality weights (q=...) and defaults safely to 'en'.
  */
 export function parseAcceptLanguageLocale(
@@ -127,9 +137,26 @@ export function parseAcceptLanguageLocale(
 
   for (const candidate of candidates) {
     const primary = candidate.tag.split("-")[0];
-    if (primary === "pl") return "pl";
-    if (primary === "en") return "en";
+    // Croatian and Serbian (Latin) readers understand Bosnian best of the six.
+    const mapped = primary === "hr" || primary === "sr" ? "bs" : primary;
+    if (isActiveLocale(mapped)) return mapped;
   }
 
   return DEFAULT_LOCALE;
+}
+
+/**
+ * Canonical URL and hreflang alternates for one page, across every published
+ * locale. `path` is the route after the locale segment ("" for the home page,
+ * "/tours" for the catalogue). The site stays noindex while in demo mode; the
+ * alternates still tell crawlers and tools which pages are translations.
+ */
+export function localeAlternates(locale: string, path = "") {
+  return {
+    canonical: `/${locale}${path}`,
+    languages: {
+      ...Object.fromEntries(ACTIVE_LOCALES.map((code) => [code, `/${code}${path}`])),
+      "x-default": `/${DEFAULT_LOCALE}${path}`,
+    },
+  };
 }

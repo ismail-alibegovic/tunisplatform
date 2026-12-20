@@ -9,6 +9,7 @@ import {
   type CountryDefinition,
 } from "@/types/domain";
 import rawCountries from "../../data/countries.json";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 export const DEFAULT_COUNTRY_SLUG = "tunisia";
 
@@ -40,9 +41,10 @@ export function getLocalizedCountryCopy(
   country: CountryDefinition,
   locale: ActiveLocale = "en",
 ): { name: string; tagline: string } {
-  return locale === "pl"
-    ? { name: country.plName, tagline: country.plTagline }
-    : { name: country.name, tagline: country.tagline };
+  return {
+    name: pickLocalized({ en: country.name, pl: country.plName }, locale),
+    tagline: pickLocalized({ en: country.tagline, pl: country.plTagline }, locale),
+  };
 }
 
 export function getRegionsForCountry(

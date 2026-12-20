@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE, type ActiveLocale, type SupportedLocale } from "@/config/locales";
+import { pickCopy } from "./catalog";
 import { enMessages, type Messages } from "./messages.en";
 import { plMessages } from "./messages.pl";
 
@@ -6,17 +7,12 @@ export type { Messages } from "./messages.en";
 export { enMessages } from "./messages.en";
 export { plMessages } from "./messages.pl";
 export * from "./formatting";
-
-const MESSAGE_MAP: Record<ActiveLocale, Messages> = {
-  en: enMessages,
-  pl: plMessages,
-};
+export { tx, pickCopy, localizeCopy } from "./catalog";
 
 export function getMessages(
   locale: SupportedLocale | ActiveLocale = DEFAULT_LOCALE,
 ): Messages {
-  if (locale === "pl") return MESSAGE_MAP.pl;
-  return MESSAGE_MAP.en;
+  return pickCopy(locale, enMessages, plMessages, "messages");
 }
 
 export function createTranslator(locale: SupportedLocale | ActiveLocale = DEFAULT_LOCALE) {

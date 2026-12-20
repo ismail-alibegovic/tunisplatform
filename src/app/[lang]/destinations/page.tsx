@@ -6,7 +6,7 @@ import { TunisiaMasterMap } from "@/components/maps/TunisiaMasterMap";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { DemoNote } from "@/components/ui/DemoNote";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
 import { formatPriceEur, formatToursCount } from "@/lib/i18n/formatting";
@@ -27,6 +27,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const copy = getPlacesCopy(isActiveLocale(lang) ? lang : "en").towns;
   return {
+    alternates: localeAlternates(lang, "/destinations"),
     title: copy.metaTitle,
     description: copy.body,
     robots: { index: false, follow: false },

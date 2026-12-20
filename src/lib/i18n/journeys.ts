@@ -1,4 +1,5 @@
 import type { ActiveLocale } from "@/config/locales";
+import { pickCopy } from "./catalog";
 import type {
   JourneyBudget,
   JourneyPace,
@@ -710,5 +711,5 @@ const pl: JourneysCopy = {
 };
 
 export function getJourneysCopy(locale: ActiveLocale): JourneysCopy {
-  return locale === "pl" ? pl : en;
+  return pickCopy(locale, en, pl, "journeys");
 }

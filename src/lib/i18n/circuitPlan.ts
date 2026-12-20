@@ -1,4 +1,5 @@
 import type { ActiveLocale } from "@/config/locales";
+import { pickCopy } from "./catalog";
 import type {
   AccommodationStatus,
   AccommodationType,
@@ -315,5 +316,5 @@ const pl: CircuitPlanCopy = {
 };
 
 export function getCircuitPlanCopy(locale: ActiveLocale): CircuitPlanCopy {
-  return locale === "pl" ? pl : en;
+  return pickCopy(locale, en, pl, "circuitPlan");
 }

@@ -10,6 +10,7 @@ import { DAY_COLOURS, dayColour, getItineraryDays } from "@/lib/itinerary";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { cn } from "@/lib/utils";
 import type { Attraction, RoadRoute, TourCheckpoint } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 export interface CheckpointThumbnail {
   src: string;
@@ -249,7 +250,7 @@ export function ItineraryTimeline({
                       className="mt-3 space-y-2 border-l-2 border-terracotta pl-4 text-[15px] leading-relaxed"
                     >
                       {cp.expandableNotes && <p>{cp.expandableNotes}</p>}
-                      {place && <p>{place[locale].description}</p>}
+                      {place && <p>{pickLocalized(place, locale).description}</p>}
                       {notes.length > 0 && (
                         <p className="font-semibold">
                           {notes.map((n) => n.replace(/\.?$/, ".")).join(" ")}
@@ -260,7 +261,7 @@ export function ItineraryTimeline({
                           href={`/guide/${place.id}`}
                           className="inline-flex min-h-11 items-center gap-1.5 font-bold underline decoration-terracotta decoration-2 underline-offset-[5px]"
                         >
-                          {fill(copy.guideLink, { place: place[locale].name })}
+                          {fill(copy.guideLink, { place: pickLocalized(place, locale).name })}
                         </LocaleLink>
                       )}
                     </div>

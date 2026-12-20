@@ -35,6 +35,7 @@ import {
 } from "@/lib/i18n/formatting";
 import { bookingService } from "@/lib/services/bookingService";
 import type { PickupLocation, Tour } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface BookingVoucherProps {
   reference: string;
@@ -59,7 +60,6 @@ export function BookingVoucher({
 }: BookingVoucherProps) {
   const isHydrated = useIsClientHydrated();
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const v = messages.booking.voucher;
   const vCopy = getCheckoutCopy(locale).voucher;
   const brand = getBrandCopy(locale);
@@ -503,7 +503,7 @@ export function BookingVoucher({
                   {companionNames && (
                     <div className="flex justify-between gap-3 text-sm">
                       <dt className="text-slate shrink-0">
-                        {isPl ? "Uczestnicy" : "Travellers"}
+                        {tx(locale, "Travellers", "Uczestnicy")}
                       </dt>
                       <dd className="text-ink text-right min-w-0 break-words">
                         {companionNames}
@@ -589,7 +589,7 @@ export function BookingVoucher({
                     >
                       <span>{vCopy.childrenSubtotal}</span>
                       <span className="text-ink">
-                        {locale === "pl" ? "cena w wycenie" : "rate with your quote"}
+                        {tx(locale, "rate with your quote", "cena w wycenie")}
                       </span>
                     </div>
                   )}

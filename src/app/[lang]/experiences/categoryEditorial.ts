@@ -1,6 +1,7 @@
 import type { ActiveLocale } from "@/config/locales";
 import type { LocalizedEditorialData } from "@/lib/localizeData";
 import type { ExperienceCategorySlug, Season } from "@/types/domain";
+import { localizeCopy } from "@/lib/i18n/catalog";
 
 export interface CategoryEditorialGuide {
   slug: ExperienceCategorySlug;
@@ -19,7 +20,7 @@ export interface CategoryEditorialGuide {
 export const CATEGORY_EDITORIAL_MAP: Record<
   ExperienceCategorySlug,
   CategoryEditorialGuide
-> = {
+> = /* i18n-source */ {
   "cultural-historical": {
     slug: "cultural-historical",
     heroImage: "/images/hero/hero-el-jem.webp",
@@ -108,7 +109,9 @@ export function getCategoryEditorial(
   editorialData?: LocalizedEditorialData,
 ): CategoryEditorialGuide {
   const base = CATEGORY_EDITORIAL_MAP[slug];
-  if (locale === "en" || !editorialData?.categories?.[slug]) {
+  if (locale === "en") return base;
+  if (locale !== "pl") return localizeCopy(base, locale, "categoryEditorial");
+  if (!editorialData?.categories?.[slug]) {
     return base;
   }
 

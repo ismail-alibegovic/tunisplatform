@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const ActiveLocaleSchema = z.enum(["en", "pl"]);
+export const ActiveLocaleSchema = z.enum(["en", "pl", "fr", "de", "it", "bs"]);
 export type DomainActiveLocale = z.infer<typeof ActiveLocaleSchema>;
 
 export const DEPARTURE_HUB_SLUGS = [

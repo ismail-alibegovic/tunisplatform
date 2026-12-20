@@ -1,4 +1,5 @@
 import type { ActiveLocale } from "@/config/locales";
+import { pickCopy } from "./catalog";
 
 /** Copy for the inner pages. Same rule as site.ts: `pl` is typed against `en`. */
 const en = {
@@ -435,10 +436,8 @@ const pl: PageCopy = {
   },
 };
 
-export const pageCopy: Record<ActiveLocale, PageCopy> = { en, pl };
-
 export function getPageCopy(locale: ActiveLocale): PageCopy {
-  return pageCopy[locale];
+  return pickCopy(locale, en, pl, "pages");
 }
 
 /** Fills {placeholders} in a copy line. */

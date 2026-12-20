@@ -1,6 +1,7 @@
 import L from "leaflet";
 import { dayColour, decodePolyline, splitLineAtStops } from "@/lib/itinerary";
 import type { RoadRoute, TourCheckpoint } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 /** Shared by the map on each tour page and the map of every trip. */
 export const PETROL = "#073D45";
@@ -79,14 +80,14 @@ export function buildPin({
 export function checkpointPin(
   cp: TourCheckpoint,
   active: boolean,
-  isPl: boolean,
+  locale: string,
   multiDay: boolean,
 ): L.DivIcon {
   const night = cp.type === "overnight";
   const later = multiDay && cp.day > 1;
   return buildPin({
     testId: `map-marker-${escapeHtml(cp.id)}`,
-    label: `${isPl ? "Przystanek" : "Checkpoint"} ${cp.order}: ${escapeHtml(cp.title)}`,
+    label: tx(locale, "Checkpoint {0}: {1}", "Przystanek {0}: {1}", cp.order, escapeHtml(cp.title)),
     text: String(cp.order),
     background: night
       ? PETROL_NIGHT

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ManageBookingClient } from "@/components/booking/ManageBookingClient";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
 import {
   getLocalizedDestinations,
@@ -17,6 +17,7 @@ export async function generateMetadata({
   const messages = getMessages(locale);
 
   return {
+    alternates: localeAlternates(lang, "/booking/manage"),
     title: messages.booking.manage.title,
     description: messages.booking.manage.subtitle,
     robots: {

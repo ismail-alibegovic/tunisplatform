@@ -15,6 +15,7 @@ import {
   type Tour,
   type TourPriceRule,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export { CHILD_DISCOUNT_FACTOR, DEFAULT_CHILD_MAX_AGE };
 
@@ -328,7 +329,7 @@ export function validatePromoCode(
       discountAmount: 0,
       label: null,
       reason:
-        locale === "pl" ? "Wpisz kod promocyjny." : "Enter a promo code.",
+        tx(locale, "Enter a promo code.", "Wpisz kod promocyjny."),
     };
   }
 
@@ -344,9 +345,7 @@ export function validatePromoCode(
       discountAmount: 0,
       label: null,
       reason:
-        locale === "pl"
-          ? "Kody promocyjne nie dotyczą wycieczek wycenianych indywidualnie (na zapytanie)."
-          : "Promo codes cannot be applied to on-request quoted excursions.",
+        tx(locale, "Promo codes cannot be applied to on-request quoted excursions.", "Kody promocyjne nie dotyczą wycieczek wycenianych indywidualnie (na zapytanie)."),
     };
   }
 
@@ -359,9 +358,7 @@ export function validatePromoCode(
       discountAmount: 0,
       label: null,
       reason:
-        locale === "pl"
-          ? "Nieznany lub wygasły kod promocyjny."
-          : "Promo code not recognized or expired.",
+        tx(locale, "Promo code not recognized or expired.", "Nieznany lub wygasły kod promocyjny."),
     };
   }
 
@@ -376,9 +373,7 @@ export function validatePromoCode(
       discountAmount: 0,
       label: null,
       reason:
-        locale === "pl"
-          ? `Kod ${rule.code} obowiązuje przy wartości zamówienia od ${rule.minTotal} €.`
-          : `${rule.code} applies to excursions with a subtotal of at least €${rule.minTotal}.`,
+        tx(locale, "{0} applies to excursions with a subtotal of at least €{1}.", "Kod {0} obowiązuje przy wartości zamówienia od {1} €.", rule.code, rule.minTotal),
     };
   }
 
@@ -404,7 +399,13 @@ export function validatePromoCode(
         reason:
           locale === "pl"
             ? `Kod ${rule.code} dotyczy wyłącznie krótkich wycieczek półdniowych (do ${rule.maxDurationHours.toString().replace(".", ",")} godz.).`
-            : `${rule.code} is valid only on short or half-day hotel excursions (up to ${rule.maxDurationHours} hours).`,
+            : tx(
+                locale,
+                "{0} is valid only on short or half-day hotel excursions (up to {1} hours).",
+                undefined,
+                rule.code,
+                rule.maxDurationHours,
+              ),
       };
     }
   }
@@ -417,9 +418,7 @@ export function validatePromoCode(
     Math.max(0, roundCurrency(context.basePlusExtrasTotal - 0.01)),
   );
   const label =
-    locale === "pl"
-      ? `${rule.percentage}% zniżki (${rule.code})`
-      : `${rule.percentage}% off (${rule.code})`;
+    tx(locale, "{0}% off ({1})", "{0}% zniżki ({1})", rule.percentage, rule.code);
 
   return {
     valid: true,
@@ -475,14 +474,10 @@ export function calculateBookingPrice(
   let capacityWarning: string | null = null;
   if (capacityExceeded) {
     capacityWarning =
-      locale === "pl"
-        ? `Maksymalna liczba uczestników dla tego wariantu to ${priceRule.maxParticipants}.`
-        : `Maximum capacity for this option is ${priceRule.maxParticipants} participants.`;
+      tx(locale, "Maximum capacity for this option is {0} participants.", "Maksymalna liczba uczestników dla tego wariantu to {0}.", priceRule.maxParticipants);
   } else if (belowMinimumParticipants) {
     capacityWarning =
-      locale === "pl"
-        ? `Minimalna wymagana liczba uczestników: ${priceRule.minParticipants}.`
-        : `Minimum ${priceRule.minParticipants} participants required.`;
+      tx(locale, "Minimum {0} participants required.", "Minimalna wymagana liczba uczestników: {0}.", priceRule.minParticipants);
   }
 
   const { extrasBreakdown, extrasTotal } = calculateExtrasBreakdown(
@@ -710,12 +705,8 @@ export function getStartingPriceForTour(
     const cityLabel = formatCityName(bestFixed.citySlug, locale);
     const priceScopeLabel =
       citySlug && matchesRequestedCity && cityLabel
-        ? locale === "pl"
-          ? `Z: ${cityLabel}`
-          : `From ${cityLabel}`
-        : locale === "pl"
-          ? "Najniższa cena spośród miast wyjazdu"
-          : "Lowest across departure cities";
+        ? tx(locale, "From {0}", "Z: {0}", cityLabel)
+        : tx(locale, "Lowest across departure cities", "Najniższa cena spośród miast wyjazdu");
     return {
       ...bestFixed,
       priceScopeLabel,
@@ -726,7 +717,7 @@ export function getStartingPriceForTour(
     return {
       ...fallbackOnRequest,
       priceScopeLabel:
-        locale === "pl" ? "Cena na zapytanie" : "Price on request",
+        tx(locale, "Price on request", "Cena na zapytanie"),
     };
   }
 
@@ -738,7 +729,7 @@ export function getStartingPriceForTour(
     citySlug,
     requestedCitySlug: citySlug,
     matchesRequestedCity,
-    priceScopeLabel: locale === "pl" ? "Cena na zapytanie" : "Price on request",
+    priceScopeLabel: tx(locale, "Price on request", "Cena na zapytanie"),
   };
 }
 
@@ -781,9 +772,7 @@ export function calculateTripSummaryTotal(
       isCompleteTotal: true,
       hasOnRequestItems: false,
       displayLabel:
-        locale === "pl"
-          ? "Nie wybrano jeszcze wycieczek"
-          : "No excursions selected",
+        tx(locale, "No excursions selected", "Nie wybrano jeszcze wycieczek"),
       note: null,
     };
   }
@@ -798,11 +787,16 @@ export function calculateTripSummaryTotal(
       isCompleteTotal: false,
       hasOnRequestItems: true,
       displayLabel:
-        locale === "pl" ? "Cena na zapytanie" : "Price on request",
+        tx(locale, "Price on request", "Cena na zapytanie"),
       note:
         locale === "pl"
           ? `Wszystkie wybrane wycieczki (${onRequestCount}) wymagają indywidualnej wyceny organizatora.`
-          : `All ${onRequestCount} selected ${onRequestCount === 1 ? "experience requires" : "experiences require"} an operator quote.`,
+          : tx(
+              locale,
+              "{0, plural, one {All # selected experience requires an operator quote.} other {All # selected experiences require an operator quote.}}",
+              undefined,
+              onRequestCount,
+            ),
     };
   }
 
@@ -816,13 +810,17 @@ export function calculateTripSummaryTotal(
       isCompleteTotal: false,
       hasOnRequestItems: true,
       displayLabel:
-        locale === "pl"
-          ? "Częściowa wycena (bez pozycji na zapytanie)"
-          : "Partial estimate (excludes on-request experiences)",
+        tx(locale, "Partial estimate (excludes on-request experiences)", "Częściowa wycena (bez pozycji na zapytanie)"),
       note:
         locale === "pl"
           ? `Suma obejmuje ${pricedItemCount} wycenione wycieczki; ${onRequestCount} pozycje na zapytanie wycenia indywidualnie organizator.`
-          : `Subtotal covers ${pricedItemCount} priced ${pricedItemCount === 1 ? "excursion" : "excursions"}; ${onRequestCount} on-request ${onRequestCount === 1 ? "experience is" : "experiences are"} quoted separately by the operator.`,
+          : tx(
+              locale,
+              "{0, plural, one {Subtotal covers # priced excursion;} other {Subtotal covers # priced excursions;}} {1, plural, one {# on-request experience is quoted separately by the operator.} other {# on-request experiences are quoted separately by the operator.}}",
+              undefined,
+              pricedItemCount,
+              onRequestCount,
+            ),
     };
   }
 
@@ -835,9 +833,7 @@ export function calculateTripSummaryTotal(
     isCompleteTotal: true,
     hasOnRequestItems: false,
     displayLabel:
-      locale === "pl"
-        ? "Orientacyjna suma planu podróży"
-        : "Illustrative trip subtotal",
+      tx(locale, "Illustrative trip subtotal", "Orientacyjna suma planu podróży"),
     note: null,
   };
 }

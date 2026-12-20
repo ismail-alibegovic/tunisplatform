@@ -4,7 +4,7 @@ import { RecentlyViewed } from "@/components/discover/RecentlyViewed";
 import { SavedPlansSection } from "@/components/saved/SavedPlansSection";
 import { SavedWishlistClient } from "@/components/saved/SavedWishlistClient";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getMediaManifest } from "@/lib/data";
 import { getMessages } from "@/lib/i18n";
 import { getPageCopy } from "@/lib/i18n/pages";
@@ -27,6 +27,7 @@ export async function generateMetadata({
   const messages = getMessages(locale);
 
   return {
+    alternates: localeAlternates(lang, "/saved"),
     title: messages.saved.title,
     description: messages.saved.subtitle,
     robots: { index: false, follow: false },

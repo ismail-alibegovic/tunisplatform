@@ -1,5 +1,6 @@
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import type { ActiveLocale } from "@/config/locales";
+import { tx } from "@/lib/i18n/catalog";
 
 export function Crumbs({
   items,
@@ -12,7 +13,7 @@ export function Crumbs({
 }) {
   return (
     <nav
-      aria-label={locale === "pl" ? "Ścieżka nawigacji" : "Breadcrumb"}
+      aria-label={tx(locale, "Breadcrumb", "Ścieżka nawigacji")}
       className="flex flex-wrap items-center gap-x-2 text-sm text-slate"
     >
       {items.map((item) => (

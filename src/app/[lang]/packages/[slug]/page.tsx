@@ -6,12 +6,13 @@ import { buttonVariants } from "@/components/ui/Button";
 import { Crumbs } from "@/components/ui/Crumbs";
 import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getPackagesCopy } from "@/lib/i18n/packages";
 import { PACKAGES } from "@/lib/packages";
 import { getPackageViews } from "@/lib/packagesServer";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -27,8 +28,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const pkg = PACKAGES.find((p) => p.slug === slug);
   if (!pkg) return {};
   return {
-    title: `${pkg.title[locale]} · ${getPackagesCopy(locale).metaTitle}`,
-    description: pkg.summary[locale],
+    alternates: localeAlternates(lang, `/packages/${slug}`),
+    title: `${pickLocalized(pkg.title, locale)} · ${getPackagesCopy(locale).metaTitle}`,
+    description: pickLocalized(pkg.summary, locale),
     robots: { index: false, follow: false },
   };
 }
@@ -45,12 +47,12 @@ export default async function PackagePage({ params }: { params: Params }) {
   return (
     <>
       <header className="page-shell pt-8 sm:pt-10">
-        <Crumbs locale={lang} items={[{ label: copy.back, href: "/packages" }]} current={pkg.title[lang]} />
+        <Crumbs locale={lang} items={[{ label: copy.back, href: "/packages" }]} current={pickLocalized(pkg.title, lang)} />
         <div className="mt-7 grid gap-x-14 gap-y-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div className="lg:pb-4">
             <p className="text-sm font-bold uppercase tracking-[0.12em] text-accent">{copy.eyebrow}</p>
-            <h1 className="type-display-page mt-2">{pkg.title[lang]}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate">{pkg.summary[lang]}</p>
+            <h1 className="type-display-page mt-2">{pickLocalized(pkg.title, lang)}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate">{pickLocalized(pkg.summary, lang)}</p>
             <p className="mt-4 font-bold">
               {copy.excursions(tours.length)} · {copy.days(days)}
             </p>

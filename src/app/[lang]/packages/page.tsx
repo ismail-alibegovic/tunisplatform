@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PackageCard } from "@/components/packages/PackageCard";
 import { DemoNote } from "@/components/ui/DemoNote";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getPackageViews } from "@/lib/packagesServer";
 
@@ -12,6 +12,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { lang } = await params;
   const copy = getPackagesCopy(isActiveLocale(lang) ? lang : "en");
   return {
+    alternates: localeAlternates(lang, "/packages"),
     title: copy.metaTitle,
     description: copy.body,
     robots: { index: false, follow: false },

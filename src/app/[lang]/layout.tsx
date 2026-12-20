@@ -16,6 +16,7 @@ import {
 import { LocaleProvider } from "@/context/LocaleContext";
 import { TravelPreferencesProvider } from "@/context/TravelPreferencesContext";
 import { getMessages } from "@/lib/i18n";
+import { getUiCatalog } from "@/lib/i18n/catalogs.server";
 import "../globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -62,10 +63,7 @@ export async function generateMetadata({
     description: messages.meta.defaultDescription,
     alternates: {
       canonical: `/${activeLocale}`,
-      languages: {
-        en: "/en",
-        pl: "/pl",
-      },
+      languages: Object.fromEntries(ACTIVE_LOCALES.map((code) => [code, `/${code}`])),
     },
     robots: {
       index: false,
@@ -107,7 +105,7 @@ export default async function LocaleRootLayout({
       className={`${instrumentSerif.variable} ${manrope.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-ink font-sans antialiased">
-        <LocaleProvider locale={lang}>
+        <LocaleProvider locale={lang} catalog={getUiCatalog(lang)}>
           <TravelPreferencesProvider>
             <a
               href="#main-content"

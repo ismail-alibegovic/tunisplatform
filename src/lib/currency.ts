@@ -1,4 +1,5 @@
-import type { ActiveLocale } from "@/config/locales";
+import { LOCALE_REGISTRY, type ActiveLocale } from "@/config/locales";
+import { tx } from "@/lib/i18n/catalog";
 
 export const SUPPORTED_CURRENCIES = ["EUR", "PLN", "TND"] as const;
 
@@ -64,7 +65,7 @@ export function formatPrice(
     convertFromBaseEur = false,
     showDecimals,
     locale = "en",
-    onRequestLabel = locale === "pl" ? "Cena na zapytanie" : "On request",
+    onRequestLabel = tx(locale, "On request", "Cena na zapytanie"),
   } = options;
 
   if (amount === null || amount === undefined || Number.isNaN(amount)) {
@@ -76,7 +77,7 @@ export function formatPrice(
     : amount;
   const hasFraction = Math.abs(converted % 1) > 0.001;
   const useDecimals = showDecimals ?? hasFraction;
-  const intlLocale = locale === "pl" ? "pl-PL" : "en-IE";
+  const intlLocale = locale === "en" ? "en-IE" : LOCALE_REGISTRY[locale].intlLocale;
 
   return new Intl.NumberFormat(intlLocale, {
     style: "currency",

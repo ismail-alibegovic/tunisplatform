@@ -2,7 +2,7 @@ import type { TripMapData } from "@/components/maps/tripMapData";
 import {
   ACTIVE_LOCALES,
   isActiveLocale,
-  type ActiveLocale,
+  type InlineLocale,
 } from "@/config/locales";
 import { getAllRoadRoutes, getAttractions } from "@/lib/data";
 import { getPhotoLookup } from "@/lib/photos";
@@ -10,9 +10,10 @@ import {
   getLocalizedCatalogService,
   getLocalizedDestinations,
 } from "@/lib/localizeData";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 /** Short names for a few places that help people find their way on the map. */
-const LABELS: Record<string, Record<ActiveLocale, string>> = {
+const LABELS: Record<string, Record<InlineLocale, string>> = {
   "kairouan-great-mosque": { en: "Kairouan", pl: "Kairuan" },
   "el-jem-amphitheatre": { en: "El Jem", pl: "El Dżem" },
   dougga: { en: "Dougga", pl: "Dugga" },
@@ -54,10 +55,10 @@ export async function GET(
     ),
     sights: attractions.map((place) => ({
       id: place.id,
-      name: place[lang].name,
-      description: place[lang].description,
+      name: pickLocalized(place, lang).name,
+      description: pickLocalized(place, lang).description,
       image: photo(place.coverImageId),
-      label: LABELS[place.id]?.[lang],
+      label: LABELS[place.id] ? pickLocalized(LABELS[place.id], lang) : undefined,
       coordinates: place.coordinates,
     })),
     trips: Object.fromEntries(

@@ -163,7 +163,7 @@ export default function TunisiaMasterMapCanvas({
       for (const stop of selected.stops) {
         if (atHotel(stop)) continue;
         const marker = L.marker(stop.coordinates, {
-          icon: checkpointPin(stop, false, locale === "pl", multiDay),
+          icon: checkpointPin(stop, false, locale, multiDay),
           zIndexOffset: 300,
         })
           .bindPopup(popup(stop.title, stop.locationName, stop.illustrativeTime))
@@ -271,7 +271,7 @@ export default function TunisiaMasterMapCanvas({
       if (!marker) continue;
       const active = stop.id === activeStopId;
       marker.setIcon(
-        checkpointPin(stop, active, locale === "pl", selected.days > 1),
+        checkpointPin(stop, active, locale, selected.days > 1),
       );
       marker.setZIndexOffset(active ? 600 : 300);
       if (active) {

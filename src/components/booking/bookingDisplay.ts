@@ -28,6 +28,7 @@ import type {
   PricingBasis,
   Tour,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export const PRICING_BASIS_DISPLAY_LABELS: Record<PricingBasis, string> = {
   "per-person": "per person",
@@ -224,7 +225,7 @@ export function buildDownloadableVoucherHtml(
   options?: { locale?: ActiveLocale; localizedTour?: Tour },
 ): string {
   const displayLocale: ActiveLocale =
-    options?.locale ?? (booking.locale === "pl" ? "pl" : "en");
+    options?.locale ?? booking.locale ?? "en";
   const messages = getMessages(displayLocale);
   const v = messages.booking.voucher;
   const vCopy = getCheckoutCopy(displayLocale).voucher;
@@ -537,7 +538,7 @@ export function buildDownloadableVoucherHtml(
           <div class="row"><span class="muted">${escapeHtml(v.phone)}</span><span class="mono">${escapeHtml(booking.leadTraveller.phone)}</span></div>
           ${booking.leadTraveller.nationality ? `<div class="row"><span class="muted">${escapeHtml(v.nationality)}</span><span>${escapeHtml(booking.leadTraveller.nationality)}</span></div>` : ""}
           <div class="row"><span class="muted">${escapeHtml(v.participants)}</span><span>${escapeHtml(resolved.partySummary)}</span></div>
-          ${companionsText ? `<div class="row"><span class="muted">${displayLocale === "pl" ? "Lista osób" : "Travellers"}</span><span>${escapeHtml(companionsText)}</span></div>` : ""}
+          ${companionsText ? `<div class="row"><span class="muted">${tx(displayLocale, "Travellers", "Lista osób")}</span><span>${escapeHtml(companionsText)}</span></div>` : ""}
           ${booking.specialRequests ? `<div class="row"><span class="muted">${escapeHtml(v.specialRequests)}</span><span>${escapeHtml(booking.specialRequests)}</span></div>` : ""}
         </div>
       </div>

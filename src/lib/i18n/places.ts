@@ -1,4 +1,5 @@
 import type { ActiveLocale } from "@/config/locales";
+import { pickCopy } from "./catalog";
 
 /** Copy for the landing pages: towns, themes, seasons, VIP, collections, team. */
 const en = {
@@ -453,8 +454,6 @@ const pl: Copy<typeof en> = {
 
 export type PlacesCopy = Copy<typeof en>;
 
-const COPY: Record<ActiveLocale, PlacesCopy> = { en, pl };
-
 export function getPlacesCopy(locale: ActiveLocale): PlacesCopy {
-  return COPY[locale];
+  return pickCopy(locale, en as PlacesCopy, pl, "places");
 }

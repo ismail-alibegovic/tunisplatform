@@ -8,6 +8,7 @@ import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getPackagesCopy } from "@/lib/i18n/packages";
 import type { ExcursionPackage, PackageQuote } from "@/lib/packages";
 import type { DepartureHubSlug } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 export interface PackageCardProps {
   pkg: ExcursionPackage;
@@ -43,7 +44,7 @@ export function PackageCard({ pkg, locale, quote, cities, days, season, titles, 
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-xl font-extrabold leading-tight tracking-[-0.03em]">
-          {pkg.title[locale]}
+          {pickLocalized(pkg.title, locale)}
         </h3>
         <p className="mt-1 text-[13px] text-slate">
           {copy.excursions(titles.length)} · {copy.days(days)}

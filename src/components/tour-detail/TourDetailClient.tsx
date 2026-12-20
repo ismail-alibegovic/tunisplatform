@@ -63,6 +63,7 @@ import type {
   Tour,
   TourVariant,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface TourDetailClientProps {
   tour: Tour;
@@ -88,7 +89,6 @@ export function TourDetailClient({
   attractions,
 }: TourDetailClientProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const td = messages.tourDetail;
   const copy = getPageCopy(locale).detail;
 
@@ -357,7 +357,7 @@ export function TourDetailClient({
       <div className="page-shell relative grid gap-x-14 gap-y-12 max-md:-mt-7 max-md:rounded-t-[1.75rem] max-md:bg-ivory max-md:pt-5 md:mt-8 lg:grid-cols-[minmax(0,1fr)_25rem] xl:gap-x-20 xl:grid-cols-[minmax(0,1fr)_27rem]">
         <div className="min-w-0">
           <nav
-            aria-label={isPl ? "Ścieżka nawigacji" : "Breadcrumb"}
+            aria-label={tx(locale, "Breadcrumb", "Ścieżka nawigacji")}
             className="flex flex-wrap items-center gap-x-2 text-[13px] text-slate md:text-sm"
           >
             <LocaleLink href="/" className="py-1 hover:text-ink">

@@ -12,7 +12,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useFocusTrap } from "@/components/ui/useFocusTrap";
 import { useScrollLock } from "@/components/ui/useScrollLock";
 import { getAllCountries, getLocalizedCountryCopy } from "@/config/countries";
-import { ACTIVE_LOCALES, type ActiveLocale } from "@/config/locales";
+import { ACTIVE_LOCALES, LOCALE_REGISTRY, type ActiveLocale } from "@/config/locales";
 import {
   getDepartureHubMeta,
   getLocalizedDepartureHubs,
@@ -24,13 +24,13 @@ import { getSiteCopy, type SiteCopy } from "@/lib/i18n/site";
 import { isPlanEmpty } from "@/lib/tripPlan";
 import { useToday } from "@/lib/useToday";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/catalog";
 
 type PanelKey = "excursions" | "stay" | "journeys";
 
-const LOCALE_NAMES: Record<ActiveLocale, string> = {
-  en: "English",
-  pl: "Polski",
-};
+const LOCALE_NAMES = Object.fromEntries(
+  ACTIVE_LOCALES.map((code) => [code, LOCALE_REGISTRY[code].nativeName]),
+) as Record<ActiveLocale, string>;
 
 function getExcursionGroups(nav: SiteCopy["nav"]) {
   return [
@@ -235,7 +235,7 @@ export function Header() {
 
           <nav
             aria-label={
-              locale === "pl" ? "Główna nawigacja" : "Primary navigation"
+              tx(locale, "Primary navigation", "Główna nawigacja")
             }
             className="hidden items-center gap-0.5 lg:flex"
           >
@@ -546,7 +546,7 @@ export function Header() {
           data-testid="mobile-nav-drawer"
           role="dialog"
           aria-modal="true"
-          aria-label={locale === "pl" ? "Menu nawigacji" : "Navigation menu"}
+          aria-label={tx(locale, "Navigation menu", "Menu nawigacji")}
           className="fixed inset-0 z-50 lg:hidden"
         >
           <div
@@ -576,7 +576,7 @@ export function Header() {
             <div className="page-shell min-h-0 flex-1 overflow-y-auto overscroll-contain pb-8">
               <nav
                 aria-label={
-                  locale === "pl" ? "Nawigacja mobilna" : "Mobile navigation"
+                  tx(locale, "Mobile navigation", "Nawigacja mobilna")
                 }
               >
                 <ul className="pt-3">

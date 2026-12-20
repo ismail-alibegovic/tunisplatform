@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CircuitDetail } from "@/components/journeys/CircuitDetail";
-import { ACTIVE_LOCALES, isActiveLocale } from "@/config/locales";
+import { ACTIVE_LOCALES, isActiveLocale, localeAlternates } from "@/config/locales";
 import { getCircuitPlan } from "@/lib/circuitPlan";
 import { getCircuitCover, toCircuitSummary } from "@/lib/circuitView";
 import { getRoadRoutes } from "@/lib/data";
@@ -36,10 +36,7 @@ export async function generateMetadata({
   return {
     title: tour.title,
     description: tour.subtitle,
-    alternates: {
-      canonical: `/${lang}/circuits/${slug}`,
-      languages: { en: `/en/circuits/${slug}`, pl: `/pl/circuits/${slug}` },
-    },
+    alternates: localeAlternates(lang, `/circuits/${slug}`),
     robots: { index: false, follow: false },
     openGraph: {
       title: tour.title,

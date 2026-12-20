@@ -6,6 +6,8 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useFocusTrap } from "@/components/ui/useFocusTrap";
 import { useScrollLock } from "@/components/ui/useScrollLock";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/context/LocaleContext";
+import { tx } from "@/lib/i18n/catalog";
 
 export type ModalVariant = "dialog" | "sheet" | "fullscreen";
 
@@ -42,6 +44,7 @@ export function Modal({
   contentClassName,
   dataTestId,
 }: ModalProps) {
+  const { locale } = useLocale();
   const titleId = useId();
   const descriptionId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -122,7 +125,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close dialog"
+            aria-label={tx(locale, "Close dialog", "Zamknij okno")}
             className="-mr-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-linen text-ink transition-colors hover:bg-sand cursor-pointer"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />

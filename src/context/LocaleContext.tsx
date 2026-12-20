@@ -17,6 +17,7 @@ import {
   type ActiveLocale,
 } from "@/config/locales";
 import { createTranslator, getMessages, type Messages } from "@/lib/i18n";
+import { registerCatalog, type Catalog } from "@/lib/i18n/catalog";
 
 export interface LocaleContextValue {
   locale: ActiveLocale;
@@ -100,11 +101,17 @@ function persistLocalePreference(nextLocale: ActiveLocale): void {
 
 export function LocaleProvider({
   locale,
+  catalog = null,
   children,
 }: {
   locale: ActiveLocale;
+  /** The page language's catalogue, from the server (null for English). */
+  catalog?: Catalog | null;
   children: ReactNode;
 }) {
+  // Registered while rendering, before any child reads a translation. The
+  // registry is idempotent: the same catalogue object is kept as it is.
+  if (catalog) registerCatalog(locale, catalog);
   const router = useRouter();
   const pathname = usePathname() ?? `/${locale}`;
 

@@ -42,6 +42,7 @@ import type {
   GuideLanguage,
   Tour,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export type StayWish = "standard" | "upgrade" | "traditional";
 type Tier = "standard" | "vip";
@@ -273,9 +274,7 @@ function TripOptions({
       </div>
       {booking.children > 0 && booking.total !== null && (
         <p data-testid={`${idPrefix}-child-note`} className="text-[13px] leading-snug text-slate">
-          {locale === "pl"
-            ? "Suma dotyczy osób dorosłych. Ceny dla dzieci organizator potwierdza w wycenie."
-            : "The total covers the adults. Child rates are confirmed with your quote."}
+          {tx(locale, "The total covers the adults. Child rates are confirmed with your quote.", "Suma dotyczy osób dorosłych. Ceny dla dzieci organizator potwierdza w wycenie.")}
         </p>
       )}
       {booking.maxTravellers !== null && (

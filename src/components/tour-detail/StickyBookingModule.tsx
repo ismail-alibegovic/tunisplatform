@@ -55,6 +55,7 @@ import type {
   TourDepartureOption,
   TourVariant,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface StickyBookingModuleProps {
   tour: Tour;
@@ -136,7 +137,6 @@ export function StickyBookingModule({
 }: StickyBookingModuleProps) {
   const router = useRouter();
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const bp = messages.tourDetail.bookingPanel;
   const promoMessages = messages.checkout.promo;
   const copy = getPageCopy(locale).booking;
@@ -600,9 +600,7 @@ export function StickyBookingModule({
 
     if (!vipFirstName.trim() || !vipLastName.trim()) {
       setVipFormError(
-        isPl
-          ? "Podaj imię i nazwisko osoby kontaktowej."
-          : "Please enter your first and last name.",
+        tx(locale, "Please enter your first and last name.", "Podaj imię i nazwisko osoby kontaktowej."),
       );
       return;
     }
@@ -654,9 +652,7 @@ export function StickyBookingModule({
       setVipFormError(
         error instanceof Error
           ? error.message
-          : isPl
-            ? "Nie udało się zapisać zapytania. Sprawdź dane i spróbuj ponownie."
-            : "Could not save your VIP request. Please check your details and try again.",
+          : tx(locale, "Could not save your VIP request. Please check your details and try again.", "Nie udało się zapisać zapytania. Sprawdź dane i spróbuj ponownie."),
       );
     }
   };
@@ -682,13 +678,9 @@ export function StickyBookingModule({
         ? messages.common.requestQuote
         : bp.reserveNow;
 
-  const standardTierDesc = isPl
-    ? "Weź udział w wycieczce grupowej i odkrywaj Tunezję razem z innymi podróżnymi."
-    : "Join a shared excursion and discover Tunisia together with other travellers.";
+  const standardTierDesc = tx(locale, "Join a shared excursion and discover Tunisia together with other travellers.", "Weź udział w wycieczce grupowej i odkrywaj Tunezję razem z innymi podróżnymi.");
 
-  const vipTierDesc = isPl
-    ? "Skorzystaj z bardziej indywidualnej formy zwiedzania, dopasowanej do Twoich oczekiwań."
-    : "Enjoy a more personal experience with arrangements tailored to your preferences.";
+  const vipTierDesc = tx(locale, "Enjoy a more personal experience with arrangements tailored to your preferences.", "Skorzystaj z bardziej indywidualnej formy zwiedzania, dopasowanej do Twoich oczekiwań.");
 
   const money = (amount: number) =>
     formatPrice(amount, priceResult.currency, {
@@ -1016,9 +1008,7 @@ export function StickyBookingModule({
           adults,
           handleAdultsChange,
           1,
-          isPl
-            ? ["Zmniejsz liczbę dorosłych", "Zwiększ liczbę dorosłych"]
-            : ["Decrease adults", "Increase adults"],
+          [tx(locale, "Decrease adults", "Zmniejsz liczbę dorosłych"), tx(locale, "Increase adults", "Zwiększ liczbę dorosłych")],
         )}
         {stepper(
           "children",
@@ -1027,9 +1017,7 @@ export function StickyBookingModule({
           children,
           handleChildrenChange,
           0,
-          isPl
-            ? ["Zmniejsz liczbę dzieci", "Zwiększ liczbę dzieci"]
-            : ["Decrease children", "Increase children"],
+          [tx(locale, "Decrease children", "Zmniejsz liczbę dzieci"), tx(locale, "Increase children", "Zwiększ liczbę dzieci")],
         )}
         {children > 0 && (
           <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-3">
@@ -1286,7 +1274,7 @@ export function StickyBookingModule({
                   {priceResult.childRatePending &&
                     priceRow(
                       `${copy.children}, ${children}`,
-                      isPl ? "cena w wycenie" : "rate with your quote",
+                      tx(locale, "rate with your quote", "cena w wycenie"),
                       "price-child-pending",
                     )}
                   <span data-testid="price-base-subtotal" className="sr-only">
@@ -1484,15 +1472,13 @@ export function StickyBookingModule({
           <div data-testid="vip-request-confirmation">
             <Check className="h-9 w-9 text-olive" strokeWidth={2.5} />
             <h3 className="mt-3 text-2xl">
-              {isPl ? "Zapytanie VIP zapisane" : "VIP request saved"}
+              {tx(locale, "VIP request saved", "Zapytanie VIP zapisane")}
             </h3>
             <p className="mt-2 text-slate">
-              {isPl
-                ? "Zapisaliśmy je w tej przeglądarce. Nie pobraliśmy żadnej płatności."
-                : "It is saved in this browser. No payment has been taken."}
+              {tx(locale, "It is saved in this browser. No payment has been taken.", "Zapisaliśmy je w tej przeglądarce. Nie pobraliśmy żadnej płatności.")}
             </p>
             <p className="mt-4 text-lg">
-              {isPl ? "Numer" : "Reference"}:{" "}
+              {tx(locale, "Reference", "Numer")}:{" "}
               <strong className="tabular-nums">{vipReceiptRef}</strong>
             </p>
             <Button

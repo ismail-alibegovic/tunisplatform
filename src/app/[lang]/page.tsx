@@ -18,7 +18,7 @@ import { ShortDayChart } from "@/components/home/ShortDayChart";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getAttractions, getGuides, getMediaManifest } from "@/lib/data";
 import { formatClock, getDaySpan } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
@@ -93,10 +93,7 @@ export async function generateMetadata({
   return {
     title: { absolute: messages.meta.defaultTitle },
     description: messages.meta.defaultDescription,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { en: "/en", pl: "/pl" },
-    },
+    alternates: localeAlternates(lang, ""),
   };
 }
 

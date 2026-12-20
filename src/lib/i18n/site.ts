@@ -1,4 +1,5 @@
 import type { ActiveLocale } from "@/config/locales";
+import { pickCopy } from "./catalog";
 
 /**
  * Copy for the shell and the homepage. `pl` is typed against `en`, so a missing
@@ -680,8 +681,6 @@ const pl: SiteCopy = {
   },
 };
 
-export const siteCopy: Record<ActiveLocale, SiteCopy> = { en, pl };
-
 export function getSiteCopy(locale: ActiveLocale): SiteCopy {
-  return siteCopy[locale];
+  return pickCopy(locale, en, pl, "site");
 }

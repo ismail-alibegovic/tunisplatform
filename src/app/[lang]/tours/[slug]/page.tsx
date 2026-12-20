@@ -4,12 +4,7 @@ import type { RelatedPool } from "@/components/tour-detail/RelatedTours";
 import { TourDetailClient } from "@/components/tour-detail/TourDetailClient";
 import type { CheckpointThumbnail } from "@/components/tour-detail/ItineraryTimeline";
 import { brandConfig } from "@/config/brand";
-import {
-  ACTIVE_LOCALES,
-  isActiveLocale,
-  LOCALE_REGISTRY,
-  type ActiveLocale,
-} from "@/config/locales";
+import { ACTIVE_LOCALES, isActiveLocale, LOCALE_REGISTRY, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getCategoryMeta } from "@/config/navigation";
 import { getAttractions, getMediaManifest, getRoadRoutes } from "@/lib/data";
 import {
@@ -23,6 +18,8 @@ import { getStartingPriceForTour } from "@/lib/pricing";
 import { getPlaceIds, recommendTours } from "@/lib/recommend";
 import { toTourIndex } from "@/lib/tourIndex";
 import type { PickupLocation } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
+import { tx } from "@/lib/i18n/catalog";
 
 export const dynamicParams = false;
 
@@ -50,9 +47,7 @@ export async function generateMetadata({
   if (!tour) {
     return {
       title:
-        activeLocale === "pl"
-          ? "Nie znaleziono wycieczki"
-          : "Excursion Not Found",
+        tx(activeLocale, "Excursion Not Found", "Nie znaleziono wycieczki"),
       robots: { index: false, follow: false },
     };
   }
@@ -64,13 +59,7 @@ export async function generateMetadata({
   return {
     title: tour.title,
     description: tour.subtitle || tour.summary,
-    alternates: {
-      canonical: `/${activeLocale}/tours/${tour.slug}`,
-      languages: {
-        en: `/en/tours/${tour.slug}`,
-        pl: `/pl/tours/${tour.slug}`,
-      },
-    },
+    alternates: localeAlternates(lang, `/tours/${tour.slug}`),
     robots: {
       index: false,
       follow: false,
@@ -146,7 +135,7 @@ export default async function TourDetailPage({
     placeNames: Object.fromEntries(
       allAttractions
         .filter(({ id }) => places[slug].includes(id))
-        .map((place) => [place.id, place[lang].name]),
+        .map((place) => [place.id, pickLocalized(place, lang).name]),
     ),
   };
   const departureCities = catalog.getAllDepartureCities();

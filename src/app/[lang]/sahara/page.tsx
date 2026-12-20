@@ -9,7 +9,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip } from "@/components/ui/MonthStrip";
 import { PlaceStrip } from "@/components/ui/PlaceStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getAttractions, getRoadRoutes } from "@/lib/data";
 import { formatClock } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
@@ -20,6 +20,7 @@ import { getPlacesCopy } from "@/lib/i18n/places";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { toTourView } from "@/lib/tourView";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 type Params = Promise<{ lang: string }>;
 
@@ -42,6 +43,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const copy = getPlacesCopy(isActiveLocale(lang) ? lang : "en").sahara;
   return {
+    alternates: localeAlternates(lang, "/sahara"),
     title: copy.metaTitle,
     description: copy.body,
     robots: { index: false, follow: false },
@@ -75,7 +77,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
   const places = PLACES.flatMap((id) => {
     const place = attractions.find((a) => a.id === id);
     return place
-      ? [{ id, ...place[lang], image: photo(place.coverImageId) }]
+      ? [{ id, ...pickLocalized(place, lang), image: photo(place.coverImageId) }]
       : [];
   });
   const priceText = (offered: boolean, amount: number | null) =>

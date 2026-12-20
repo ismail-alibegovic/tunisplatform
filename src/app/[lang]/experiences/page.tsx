@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getLocalizedExperienceCategories } from "@/config/navigation";
 import { formatToursCount } from "@/lib/i18n/formatting";
 import { getPlacesCopy } from "@/lib/i18n/places";
@@ -22,6 +22,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const copy = getPlacesCopy(isActiveLocale(lang) ? lang : "en").themes;
   return {
+    alternates: localeAlternates(lang, "/experiences"),
     title: copy.metaTitle,
     description: copy.body,
     robots: { index: false, follow: false },

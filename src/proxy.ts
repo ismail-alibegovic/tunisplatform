@@ -61,11 +61,11 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  // 2. Legacy localized aliases: /(en|pl)/private, /(en|pl)/private-tours, /(en|pl)/collections/private-experiences
+  // 2. Legacy localized aliases: /{locale}/private, /{locale}/private-tours, /{locale}/collections/private-experiences
   const localizedPrivateMatch = pathname.match(
-    /^\/(en|pl)\/(private|private-tours)$/,
+    /^\/([a-z]{2})\/(private|private-tours)$/,
   );
-  if (localizedPrivateMatch) {
+  if (localizedPrivateMatch && isActiveLocale(localizedPrivateMatch[1])) {
     const lang = localizedPrivateMatch[1];
     return NextResponse.redirect(
       buildRedirectUrl(request, `/${lang}/vip`),
@@ -74,9 +74,9 @@ export function proxy(request: NextRequest) {
   }
 
   const localizedCollectionMatch = pathname.match(
-    /^\/(en|pl)\/collections\/private-experiences$/,
+    /^\/([a-z]{2})\/collections\/private-experiences$/,
   );
-  if (localizedCollectionMatch) {
+  if (localizedCollectionMatch && isActiveLocale(localizedCollectionMatch[1])) {
     const lang = localizedCollectionMatch[1];
     return NextResponse.redirect(
       buildRedirectUrl(request, `/${lang}/collections/the-vip-collection`),
@@ -92,7 +92,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Disabled supported locales (bs, fr, de, it) pass through to [lang] layout so notFound() handles 404 cleanly
+  // Supported locales that are not published pass through to the [lang] layout, so notFound() answers 404 cleanly
   if (firstSegment && isSupportedLocale(firstSegment)) {
     return NextResponse.next();
   }

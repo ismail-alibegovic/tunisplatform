@@ -19,6 +19,7 @@ import type {
   TourDepartureOption,
   TourVariant,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface QuickFactsProps {
   tour: Tour;
@@ -28,11 +29,8 @@ export interface QuickFactsProps {
 }
 
 function inferMealsLabel(tour: Tour, locale: ActiveLocale): string {
-  const isPl = locale === "pl";
   if (tour.confirmationStatus === "sample-unconfirmed") {
-    return isPl
-      ? "Potwierdzane przez organizatora przy zapytaniu"
-      : "Confirmed by operator on inquiry";
+    return tx(locale, "Confirmed by operator on inquiry", "Potwierdzane przez organizatora przy zapytaniu");
   }
 
   const includedText = tour.included.join(" ").toLowerCase();
@@ -47,19 +45,13 @@ function inferMealsLabel(tour: Tour, locale: ActiveLocale): string {
     includedText.includes("dinner") || includedText.includes("kolacj");
 
   if (hasBreakfast && hasLunch && hasDinner) {
-    return isPl
-      ? "Śniadanie, obiad i kolacja w cenie"
-      : "Breakfast, lunch and dinner included";
+    return tx(locale, "Breakfast, lunch and dinner included", "Śniadanie, obiad i kolacja w cenie");
   }
   if (hasLunch && hasDinner) {
-    return isPl
-      ? "Obiad i kolacja w cenie"
-      : "Lunch and dinner included";
+    return tx(locale, "Lunch and dinner included", "Obiad i kolacja w cenie");
   }
   if (hasLunch) {
-    return isPl
-      ? "Obiad w cenie"
-      : "Lunch included";
+    return tx(locale, "Lunch included", "Obiad w cenie");
   }
   if (
     includedText.includes("tea") ||
@@ -69,26 +61,21 @@ function inferMealsLabel(tour: Tour, locale: ActiveLocale): string {
     includedText.includes("water") ||
     includedText.includes("woda")
   ) {
-    return isPl
-      ? "Lekki poczęstunek w cenie"
-      : "Light refreshments included";
+    return tx(locale, "Light refreshments included", "Lekki poczęstunek w cenie");
   }
-  return isPl
-    ? "Nie są w cenie, jest czas na jedzenie po drodze"
-    : "Not included, there is time to eat on the way";
+  return tx(locale, "Not included, there is time to eat on the way", "Nie są w cenie, jest czas na jedzenie po drodze");
 }
 
 function inferTourTypeLabel(tour: Tour, locale: ActiveLocale): string {
   const hasGroup = tour.tourTypes.includes("group");
   const hasPrivate = tour.tourTypes.includes("private");
-  const isPl = locale === "pl";
   if (hasGroup && hasPrivate) {
-    return isPl ? "Standard lub VIP" : "Standard or VIP";
+    return tx(locale, "Standard or VIP", "Standard lub VIP");
   }
   if (hasPrivate) {
-    return isPl ? "Wycieczka VIP" : "VIP Experience";
+    return tx(locale, "VIP Experience", "Wycieczka VIP");
   }
-  return isPl ? "Wycieczka standardowa" : "Standard Experience";
+  return tx(locale, "Standard Experience", "Wycieczka standardowa");
 }
 
 export function QuickFacts({
@@ -98,7 +85,6 @@ export function QuickFacts({
   pickupLocations,
 }: QuickFactsProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const td = messages.tourDetail;
 
   const languagesList = localizeGuideLanguages(
@@ -110,9 +96,7 @@ export function QuickFacts({
     getEffectiveSeasonsAndMonths(tour, activeOption);
   const months = formatOperatingMonths(operatingMonths, locale);
   const season = isYearRound
-    ? isPl
-      ? "Cały rok"
-      : "All year"
+    ? tx(locale, "All year", "Cały rok")
     : formatSeasonList(availableSeasons, { locale });
   const { pickupWindowStart, pickupWindowEnd, departureTime, returnTime } =
     activeOption.schedule;
@@ -120,10 +104,10 @@ export function QuickFacts({
   const facts: [string, string | undefined][] = [
     [td.duration, formatActiveDuration(tour, activeOption, locale)],
     [td.departureCity, activeOption.cityName],
-    [isPl ? "Wyjazd" : "Leaves", departureTime],
-    [isPl ? "Powrót" : "Returns", formatReturnTime(returnTime, locale)],
+    [tx(locale, "Leaves", "Wyjazd"), departureTime],
+    [tx(locale, "Returns", "Powrót"), formatReturnTime(returnTime, locale)],
     [
-      isPl ? "Odbiór z hotelu" : "Hotel pickup",
+      tx(locale, "Hotel pickup", "Odbiór z hotelu"),
       pickupWindowStart
         ? `${pickupWindowStart}–${pickupWindowEnd ?? departureTime}`
         : pickupLocations[0]
@@ -131,13 +115,13 @@ export function QuickFacts({
           : undefined,
     ],
     [
-      isPl ? "Sezon" : "Season",
+      tx(locale, "Season", "Sezon"),
       months && !isYearRound ? `${season} (${months})` : season,
     ],
     [td.groupType, inferTourTypeLabel(tour, locale)],
-    [isPl ? "Transport" : "Transport", activeVariant.vehicleLabel],
+    [tx(locale, "Transport", "Transport"), activeVariant.vehicleLabel],
     [td.languages, languagesList],
-    [isPl ? "Wyżywienie" : "Meals", inferMealsLabel(tour, locale)],
+    [tx(locale, "Meals", "Wyżywienie"), inferMealsLabel(tour, locale)],
     [td.difficulty, td.difficultyLevels[tour.difficulty]],
     [
       td.weatherDependency,
@@ -148,7 +132,7 @@ export function QuickFacts({
   return (
     <section data-testid="quick-facts" aria-labelledby="quick-facts-title">
       <h2 id="quick-facts-title" className="text-2xl">
-        {isPl ? "Szczegóły wycieczki" : "Tour details"}
+        {tx(locale, "Tour details", "Szczegóły wycieczki")}
       </h2>
       <p className="sr-only">{getPageCopy(locale).detail.facts}</p>
       <dl className="mt-4 grid border-t border-ink/15 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">

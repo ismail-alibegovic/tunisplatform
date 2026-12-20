@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, Check, Clock, MapPin, Printer } from "lucide-react"
 import { Button } from "@/components/ui/Button";
 import { DayLine } from "@/components/ui/DayLine";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import type { ActiveLocale } from "@/config/locales";
+import type { ActiveLocale, InlineLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { formatDateLocalized } from "@/lib/i18n/formatting";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
@@ -19,6 +19,7 @@ import type {
   BuilderLineItem,
   DayOverloadWarning,
 } from "./tripBuilderTypes";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 export interface VisualDayEntry {
   date: string;
@@ -65,7 +66,7 @@ export function getDayKind(
   return freeDates.includes(day.date) ? "free" : "open";
 }
 
-export const DAY_KIND_LABEL: Record<ActiveLocale, Record<DayKind, string>> = {
+export const DAY_KIND_LABEL: Record<InlineLocale, Record<DayKind, string>> = {
   en: {
     arrival: "Arrival day",
     departure: "Departure day",
@@ -178,9 +179,9 @@ export function VisualTripReview({
                       // Arrival and departure still show on a day with an excursion.
                       const edge =
                         stay && kind !== "outside" && day.date === stay.start && kind !== "arrival"
-                          ? DAY_KIND_LABEL[locale].arrival
+                          ? pickLocalized(DAY_KIND_LABEL, locale).arrival
                           : stay && kind !== "outside" && day.date === stay.end && kind !== "departure"
-                            ? DAY_KIND_LABEL[locale].departure
+                            ? pickLocalized(DAY_KIND_LABEL, locale).departure
                             : null;
                       return (
                         <p
@@ -191,7 +192,7 @@ export function VisualTripReview({
                             kind === "outside" ? "text-accent" : kind === "open" || kind === "free" ? "text-slate" : "text-petrol",
                           )}
                         >
-                          {DAY_KIND_LABEL[locale][kind]}
+                          {pickLocalized(DAY_KIND_LABEL, locale)[kind]}
                           {multi && ` · ${multi.tourDay}/${multi.tour.durationDays}`}
                           {edge && ` · ${edge}`}
                         </p>

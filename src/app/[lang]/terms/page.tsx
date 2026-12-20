@@ -5,10 +5,11 @@ import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getBrandCopy } from "@/config/brand";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getLocalizedEditorial } from "@/lib/localizeData";
+import { localizeCopy, tx } from "@/lib/i18n/catalog";
 
 interface EditorialTermsData {
   badges?: string[];
@@ -55,13 +56,14 @@ export async function generateMetadata({
   const messages = getMessages(locale);
 
   return {
+    alternates: localeAlternates(lang, "/terms"),
     title: messages.terms.title,
     description: messages.terms.subtitle,
     robots: { index: false, follow: false },
   };
 }
 
-const EN_CANCELLATION_TIERS = [
+const EN_CANCELLATION_TIERS = /* i18n-source */ [
   {
     type: "Standard Half-Day & Full-Day Excursions",
     window: "Illustrative: up to 24 hours before departure",
@@ -97,7 +99,7 @@ export default async function TermsPage({
   const tiers =
     isPl && termsEd.cancellationSection?.tiers?.length
       ? termsEd.cancellationSection.tiers
-      : EN_CANCELLATION_TIERS;
+      : localizeCopy(EN_CANCELLATION_TIERS, locale, "terms");
 
   return (
     <>
@@ -128,7 +130,7 @@ export default async function TermsPage({
                 </p>
                 <p className="text-slate">
                   {termsEd.previewNotice?.body ??
-                    `${brandCopy.demoDisclaimer} All cancellation deadlines, deposit rules, and weather policies below are illustrative guidelines prepared for this preview and will be confirmed by the local operator before live commercial bookings open.`}
+                    `${brandCopy.demoDisclaimer} ${tx(locale, "All cancellation deadlines, deposit rules, and weather policies below are illustrative guidelines prepared for this preview and will be confirmed by the local operator before live commercial bookings open.")}`}
                 </p>
               </div>
             </div>
@@ -142,9 +144,7 @@ export default async function TermsPage({
               </h2>
               <span className="text-sm font-semibold text-petrol">
                 {termsEd.cancellationSection?.badge ??
-                  (isPl
-                    ? "Do potwierdzenia przez operatora"
-                    : "Subject to operator confirmation")}
+                  (tx(locale, "Subject to operator confirmation", "Do potwierdzenia przez operatora"))}
               </span>
             </div>
 
@@ -205,11 +205,11 @@ export default async function TermsPage({
           <article className="space-y-3 border-t border-ink/10 pt-8">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
               {termsEd.weatherSection?.title ??
-                "2. Seasonal Schedules & Weather Conditions"}
+                tx(locale, "2. Seasonal Schedules & Weather Conditions")}
             </h2>
             <p className="max-w-[65ch] text-base text-slate leading-[1.72]">
               {termsEd.weatherSection?.body ??
-                "Coastal and marine excursions (such as Kuriat Islands boats, catamarans, and harbour fishing trips) operate seasonally and depend on safe sea and wind conditions. When weather prevents a departure, rescheduling or refund terms are confirmed directly by the local operator."}
+                tx(locale, "Coastal and marine excursions (such as Kuriat Islands boats, catamarans, and harbour fishing trips) operate seasonally and depend on safe sea and wind conditions. When weather prevents a departure, rescheduling or refund terms are confirmed directly by the local operator.")}
             </p>
           </article>
 
@@ -217,7 +217,7 @@ export default async function TermsPage({
           <article className="space-y-4 border-t border-ink/10 pt-8">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
               {termsEd.pricingSection?.title ??
-                "3. Pricing, Quotes & Preview Bookings"}
+                tx(locale, "3. Pricing, Quotes & Preview Bookings")}
             </h2>
             <dl className="border-t border-ink/15">
               {isPl && termsEd.pricingSection?.items?.length ? (
@@ -236,41 +236,34 @@ export default async function TermsPage({
                 <>
                   <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
-                      Standard and VIP prices
+                      {tx(locale, "Standard and VIP prices")}
                     </dt>
                     <dd className="leading-relaxed text-slate">
-                      Both are quoted per person in EUR. VIP costs more than the
-                      matching Standard Experience.
+                      {tx(locale, "Both are quoted per person in EUR. VIP costs more than the matching Standard Experience.")}
                     </dd>
                   </div>
                   <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
-                      Children
+                      {tx(locale, "Children")}
                     </dt>
                     <dd className="leading-relaxed text-slate">
-                      Prices are per adult. Child rates are not set yet: the
-                      operator confirms them with your quote. The age on the day
-                      of travel counts.
+                      {tx(locale, "Prices are per adult. Child rates are not set yet: the operator confirms them with your quote. The age on the day of travel counts.")}
                     </dd>
                   </div>
                   <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
-                      On-request &amp; VIP transfers
+                      {tx(locale, "On-request & VIP transfers")}
                     </dt>
                     <dd className="leading-relaxed text-slate">
-                      Custom trip plans, sample itineraries, and VIP transfer
-                      enquiries are priced on request and require confirmation by
-                      the local operator.
+                      {tx(locale, "Custom trip plans, sample itineraries, and VIP transfer enquiries are priced on request and require confirmation by the local operator.")}
                     </dd>
                   </div>
                   <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">
                     <dt className="text-base font-extrabold leading-snug tracking-[-0.02em] text-ink">
-                      Local browser preview
+                      {tx(locale, "Local browser preview")}
                     </dt>
                     <dd className="leading-relaxed text-slate">
-                      Checkout, quote, and transfer forms in this preview store
-                      entries locally in your browser only — no payment is
-                      processed and no external message is sent.
+                      {tx(locale, "Checkout, quote, and transfer forms in this preview store entries locally in your browser only — no payment is processed and no external message is sent.")}
                     </dd>
                   </div>
                 </>
@@ -284,12 +277,12 @@ export default async function TermsPage({
               <ShieldCheck className="mt-1 sm:mt-0 h-5 w-5 shrink-0 text-olive" />
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-ink">
                 {termsEd.pickupConductSection?.title ??
-                  "4. Pickup Windows & Heritage Site Guidelines"}
+                  tx(locale, "4. Pickup Windows & Heritage Site Guidelines")}
               </h2>
             </div>
             <p className="max-w-[65ch] text-base text-slate leading-[1.72]">
               {termsEd.pickupConductSection?.body ??
-                "Guests are generally asked to wait at their hotel reception or confirmed medina gate 10 minutes before the confirmed pickup time. Modest attire covering shoulders and knees is required when visiting active religious sites such as the Great Mosque of Kairouan or Al-Zaytuna Mosque in Tunis."}
+                tx(locale, "Guests are generally asked to wait at their hotel reception or confirmed medina gate 10 minutes before the confirmed pickup time. Modest attire covering shoulders and knees is required when visiting active religious sites such as the Great Mosque of Kairouan or Al-Zaytuna Mosque in Tunis.")}
             </p>
           </article>
         </div>

@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/Button";
 import { Crumbs } from "@/components/ui/Crumbs";
 import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { ACTIVE_LOCALES, isActiveLocale } from "@/config/locales";
+import { ACTIVE_LOCALES, isActiveLocale, localeAlternates } from "@/config/locales";
 import { getAttractions } from "@/lib/data";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { formatMinutesLocalized } from "@/lib/i18n/formatting";
@@ -16,6 +16,7 @@ import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { getPlaceIds } from "@/lib/recommend";
 import { toTourIndex } from "@/lib/tourIndex";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 type Params = Promise<{ lang: string; place: string }>;
 
@@ -37,12 +38,9 @@ export async function generateMetadata({
   const place = (await getAttractions()).find((p) => p.id === id);
   if (!place || !isActiveLocale(lang)) return {};
   return {
-    title: place[lang].name,
-    description: place[lang].description,
-    alternates: {
-      canonical: `/${lang}/guide/${id}`,
-      languages: { en: `/en/guide/${id}`, pl: `/pl/guide/${id}` },
-    },
+    title: pickLocalized(place, lang).name,
+    description: pickLocalized(place, lang).description,
+    alternates: localeAlternates(lang, `/guide/${id}`),
   };
 }
 
@@ -79,7 +77,7 @@ export default async function PlacePage({ params }: { params: Params }) {
             { label: detail.home, href: "/" },
             { label: copy.nav, href: "/guide" },
           ]}
-          current={place[lang].name}
+          current={pickLocalized(place, lang).name}
         />
         <div className="mt-5 grid gap-x-14 gap-y-8 lg:grid-cols-[1.15fr_1fr]">
           <div className="lg:order-2 lg:self-center">
@@ -88,10 +86,10 @@ export default async function PlacePage({ params }: { params: Params }) {
               {region}
             </p>
             <h1 className="type-display-page mt-2 !text-[clamp(2.3rem,5.4vw,4.4rem)]">
-              {place[lang].name}
+              {pickLocalized(place, lang).name}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed">
-              {place[lang].description}
+              {pickLocalized(place, lang).description}
             </p>
             <h2 className="mt-7 border-t border-ink/15 pt-3 text-xl">
               {copy.know}

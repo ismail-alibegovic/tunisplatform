@@ -45,6 +45,7 @@ import {
   type SeasonFilter,
   type Tour,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export type HeroDuration = DurationFilter;
 
@@ -271,9 +272,7 @@ export function HomeHero({
         <div className="page-shell pt-7 max-sm:px-5 sm:pt-11 lg:pt-[clamp(2rem,5.5svh,3.5rem)]">
           <h1
             className={cn(
-                            locale === "pl"
-                ? "text-[clamp(2rem,10vw,4.4rem)]"
-                : "text-[clamp(2.4rem,12.2vw,4.8rem)]",
+                            tx(locale, "text-[clamp(2.4rem,12.2vw,4.8rem)]", "text-[clamp(2rem,10vw,4.4rem)]"),
               "font-extrabold leading-[0.94] tracking-[-0.06em] lg:text-[clamp(3.6rem,min(5.9vw,11svh),6.1rem)] lg:leading-[0.94]",
             )}
           >

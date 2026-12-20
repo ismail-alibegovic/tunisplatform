@@ -78,6 +78,7 @@ import {
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { fill } from "@/lib/i18n/pages";
 import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
+import { pickLocalized } from "@/lib/i18n/catalog";
 import {
   calculateBookingPrice,
   calculateTripSummaryTotal,
@@ -121,6 +122,7 @@ import {
   type Tour,
   type VariantOption,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getPackage, pricePlan, unitPrice, variantChoices } from "@/lib/packages";
 
@@ -152,12 +154,12 @@ function ShowWholeList({
   total,
   shown,
   onShow,
-  isPl,
+  locale,
 }: {
   total: number;
   shown: boolean;
   onShow: () => void;
-  isPl: boolean;
+  locale: ActiveLocale;
 }) {
   if (shown || total <= PICKER_PAGE) return null;
   return (
@@ -167,7 +169,7 @@ function ShowWholeList({
       onClick={onShow}
       className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink/20 px-5 text-[15px] font-bold hover:border-petrol"
     >
-      {isPl ? `Pokaż wszystkie (${total})` : `Show all ${total}`}
+      {tx(locale, "Show all {0}", "Pokaż wszystkie ({0})", total)}
     </button>
   );
 }
@@ -398,22 +400,7 @@ export function TripBuilderClient({
   pickupLocations,
 }: TripBuilderClientProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
-  const placementCopy: Record<Placement["kind"], string> = isPl
-    ? {
-        "in-range": "Dodano „{title}” na {date}: pierwszy wolny dzień pobytu, w którym się odbywa.",
-        "after-range":
-          "„{title}” nie odbywa się w żaden wolny dzień pobytu. Ustawiono {date}, po ostatnim dniu: zmień dzień albo przedłuż pobyt.",
-        "no-departure":
-          "Nie znaleźliśmy wyjazdu „{title}” w wolny dzień. Ustawiono {date}; zmień dzień przy tej wycieczce.",
-      }
-    : {
-        "in-range": "{title} added on {date}, the first free day of your stay when it runs.",
-        "after-range":
-          "{title} does not run on a free day of your stay. It is set for {date}, after your last day: change the day or extend your stay.",
-        "no-departure":
-          "We found no departure of {title} on a free day. It is set for {date}; change the day beside it.",
-      };
+  const placementCopy: Record<Placement["kind"], string> = { "in-range": tx(locale, "{title} added on {date}, the first free day of your stay when it runs.", "Dodano „{title}” na {date}: pierwszy wolny dzień pobytu, w którym się odbywa."), "after-range": tx(locale, "{title} does not run on a free day of your stay. It is set for {date}, after your last day: change the day or extend your stay.", "„{title}” nie odbywa się w żaden wolny dzień pobytu. Ustawiono {date}, po ostatnim dniu: zmień dzień albo przedłuż pobyt."), "no-departure": tx(locale, "We found no departure of {title} on a free day. It is set for {date}; change the day beside it.", "Nie znaleźliśmy wyjazdu „{title}” w wolny dzień. Ustawiono {date}; zmień dzień przy tej wycieczce.") };
   const tb = messages.tripBuilder;
   const copy = useMemo(() => getTripBuilderCopy(locale), [locale]);
   const hubs = useMemo(() => getLocalizedDepartureHubs(locale), [locale]);
@@ -825,7 +812,7 @@ export function TripBuilderClient({
         [tour.slug]: placed.kind === "after-range" ? placed.date : null,
       }));
       setPlacementAnnouncement(
-        fill(isPl ? "{title}: nie kursuje w Twoich dniach." : "{title} does not run during your dates.", {
+        fill(tx(locale, "{title} does not run during your dates.", "{title}: nie kursuje w Twoich dniach."), {
           title: tour.title,
         }),
       );
@@ -1095,9 +1082,7 @@ export function TripBuilderClient({
           date: item.assignedDate,
           reason:
             avail.reason ??
-            (isPl
-              ? "Brak dostępności w wybranym terminie."
-              : "Unavailable on selected date."),
+            (tx(locale, "Unavailable on selected date.", "Brak dostępności w wybranym terminie.")),
           nextAvailableDate: nextDates[0] ?? null,
         });
       }
@@ -1222,7 +1207,6 @@ export function TripBuilderClient({
     freeDates,
     referenceDate,
     locale,
-    isPl,
   ]);
 
   // Sorted dates spanning tripDays plus every day of every multi-day tour
@@ -1877,7 +1861,7 @@ export function TripBuilderClient({
 
       <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <legend className="mb-3 text-base font-bold">
-          {isPl ? "Odbiór z hotelu" : "Pickup from your hotel"}
+          {tx(locale, "Pickup from your hotel", "Odbiór z hotelu")}
         </legend>
                     <div className="min-w-0 ">
                       <label
@@ -2330,7 +2314,7 @@ export function TripBuilderClient({
                       onClick={() => setAdults((a) => Math.max(1, a - 1))}
                       disabled={adults <= 1}
                       aria-label={
-                        isPl ? "Zmniejsz liczbę dorosłych" : "Decrease adults"
+                        tx(locale, "Decrease adults", "Zmniejsz liczbę dorosłych")
                       }
                       className={ROUND_BTN}
                     >
@@ -2345,7 +2329,7 @@ export function TripBuilderClient({
                       onClick={() => setAdults((a) => Math.min(30, a + 1))}
                       disabled={adults >= 30}
                       aria-label={
-                        isPl ? "Zwiększ liczbę dorosłych" : "Increase adults"
+                        tx(locale, "Increase adults", "Zwiększ liczbę dorosłych")
                       }
                       className={ROUND_BTN}
                     >
@@ -2359,7 +2343,7 @@ export function TripBuilderClient({
                   <span className={LABEL}>
                     {copy.setup.childrenLabel}{" "}
                     <span className="whitespace-nowrap text-xs">
-                      {isPl ? "3–12 lat" : "3–12"}
+                      {tx(locale, "3–12", "3–12 lat")}
                     </span>
                   </span>
                                     <div className="-ml-2.5 flex items-center">
@@ -2369,7 +2353,7 @@ export function TripBuilderClient({
                       onClick={() => setChildren((c) => Math.max(0, c - 1))}
                       disabled={children <= 0}
                       aria-label={
-                        isPl ? "Zmniejsz liczbę dzieci" : "Decrease children"
+                        tx(locale, "Decrease children", "Zmniejsz liczbę dzieci")
                       }
                       className={ROUND_BTN}
                     >
@@ -2384,7 +2368,7 @@ export function TripBuilderClient({
                       onClick={() => setChildren((c) => Math.min(20, c + 1))}
                       disabled={children >= 20}
                       aria-label={
-                        isPl ? "Zwiększ liczbę dzieci" : "Increase children"
+                        tx(locale, "Increase children", "Zwiększ liczbę dzieci")
                       }
                       className={ROUND_BTN}
                     >
@@ -2395,10 +2379,10 @@ export function TripBuilderClient({
 
                 {/* Infants: free on some Standard excursions, half price on the rest */}
                 <div className="min-w-0">
-                  <span className={LABEL} title={isPl ? "Bezpłatnie na wycieczkach, które to przewidują; na pozostałych i w VIP stawka dziecięca. Do potwierdzenia przez organizatora." : "Free on excursions that allow it; the child rate on the others and on VIP. To be confirmed by the operator."}>
-                    {isPl ? "Dzieci do 3 lat" : "Under 3"}{" "}
+                  <span className={LABEL} title={tx(locale, "Free on excursions that allow it; the child rate on the others and on VIP. To be confirmed by the operator.", "Bezpłatnie na wycieczkach, które to przewidują; na pozostałych i w VIP stawka dziecięca. Do potwierdzenia przez organizatora.")}>
+                    {tx(locale, "Under 3", "Dzieci do 3 lat")}{" "}
                     <span className="whitespace-nowrap text-xs">
-                      {isPl ? "cena w wycenie" : "rate with the quote"}
+                      {tx(locale, "rate with the quote", "cena w wycenie")}
                     </span>
                   </span>
                   <div className="-ml-2.5 flex items-center">
@@ -2407,7 +2391,7 @@ export function TripBuilderClient({
                       data-testid="tb-infants-decrement"
                       onClick={() => setInfants((c) => Math.max(0, c - 1))}
                       disabled={infants <= 0}
-                      aria-label={isPl ? "Zmniejsz liczbę dzieci do 3 lat" : "Fewer children under 3"}
+                      aria-label={tx(locale, "Fewer children under 3", "Zmniejsz liczbę dzieci do 3 lat")}
                       className={ROUND_BTN}
                     >
                       <Minus className="h-4 w-4" />
@@ -2420,7 +2404,7 @@ export function TripBuilderClient({
                       data-testid="tb-infants-increment"
                       onClick={() => setInfants((c) => Math.min(10, c + 1))}
                       disabled={infants >= 10}
-                      aria-label={isPl ? "Więcej dzieci do 3 lat" : "More children under 3"}
+                      aria-label={tx(locale, "More children under 3", "Więcej dzieci do 3 lat")}
                       className={ROUND_BTN}
                     >
                       <Plus className="h-4 w-4" />
@@ -2481,9 +2465,7 @@ export function TripBuilderClient({
 
               </div>
               <p className="px-2 pt-2.5 text-[13px] leading-snug text-slate">
-                {isPl
-                  ? "Miejsce odbioru i hotel podasz w zapytaniu."
-                  : "You give your hotel and pickup point with the request."}
+                {tx(locale, "You give your hotel and pickup point with the request.", "Miejsce odbioru i hotel podasz w zapytaniu.")}
               </p>
             </div>
           </section>
@@ -2672,7 +2654,7 @@ export function TripBuilderClient({
                                         {!supportsCity && (
                                           <span className="text-accent">
                                             {" · "}
-                                            {fill(isPl ? "z: {city}" : "from {city}", {
+                                            {fill(tx(locale, "from {city}", "z: {city}"), {
                                               city:
                                                 getDepartureHubMeta(tour.primaryDepartureCity, locale)?.name ??
                                                 tour.primaryDepartureCity,
@@ -2713,14 +2695,10 @@ export function TripBuilderClient({
                                         >
                                           {nextDate
                                             ? fill(
-                                                isPl
-                                                  ? "Nie kursuje w Twoich dniach. Najbliżej: {date}."
-                                                  : "Does not run during your dates. Next: {date}.",
+                                                tx(locale, "Does not run during your dates. Next: {date}.", "Nie kursuje w Twoich dniach. Najbliżej: {date}."),
                                                 { date: formatDateLocalized(nextDate, locale) },
                                               )
-                                            : isPl
-                                              ? "Nie kursuje w Twoich dniach."
-                                              : "Does not run during your dates."}
+                                            : tx(locale, "Does not run during your dates.", "Nie kursuje w Twoich dniach.")}
                                         </p>
                                       )}
                                     </div>
@@ -2733,9 +2711,7 @@ export function TripBuilderClient({
                                         title={
                                           runs
                                             ? copy.picker.addExcursion
-                                            : isPl
-                                              ? "Nie kursuje w Twoich dniach"
-                                              : "Does not run during your dates"
+                                            : tx(locale, "Does not run during your dates", "Nie kursuje w Twoich dniach")
                                         }
                                         disabled={!runs}
                                         onClick={() => addTourToTrip(tour)}
@@ -2773,15 +2749,11 @@ export function TripBuilderClient({
                                 >
                                   {showOtherTowns
                                     ? fill(
-                                        isPl
-                                          ? "Pokaż tylko wyjazdy z: {city}"
-                                          : "Show only trips from {city}",
+                                        tx(locale, "Show only trips from {city}", "Pokaż tylko wyjazdy z: {city}"),
                                         { city: activeCityMeta?.name ?? "" },
                                       )
                                     : fill(
-                                        isPl
-                                          ? "Jeszcze {count} z innych miast (dojazd do zbiórki potwierdza organizator)"
-                                          : "{count} more leave from other towns (the operator confirms how you get there)",
+                                        tx(locale, "{count} more leave from other towns (the operator confirms how you get there)", "Jeszcze {count} z innych miast (dojazd do zbiórki potwierdza organizator)"),
                                         { count: elsewhere.length },
                                       )}
                                 </button>
@@ -2793,7 +2765,7 @@ export function TripBuilderClient({
                               total={shown.length}
                               shown={showWholeList}
                               onShow={() => setWholeListFor(pickerListKey)}
-                              isPl={isPl}
+                              locale={locale}
                             />
                           </div>
                         </>
@@ -2942,7 +2914,7 @@ export function TripBuilderClient({
                       total={filteredAttractions.length}
                       shown={showWholeList}
                       onShow={() => setWholeListFor(pickerListKey)}
-                      isPl={isPl}
+                      locale={locale}
                     />
                   </div>
                 )}
@@ -3032,7 +3004,7 @@ export function TripBuilderClient({
                                 kind === "outside" ? "text-accent" : "text-petrol",
                               )}
                             >
-                              {DAY_KIND_LABEL[locale][kind]}
+                              {pickLocalized(DAY_KIND_LABEL, locale)[kind]}
                             </span>
                           </div>
 
@@ -3085,9 +3057,7 @@ export function TripBuilderClient({
                             // Outside when it starts before the stay or is not back before it ends.
                             const outside = item.assignedDate < startDate || lastDay > endDate;
                             const fromOtherTown = item.departureCitySlug !== departureCitySlug;
-                            const blockedLabel: Record<NonNullable<DayChoice["blocked"]>, string> = isPl
-                              ? { busy: "zajęty", "not-running": "nie kursuje", "past-stay": "kończy się po pobycie" }
-                              : { busy: "busy", "not-running": "does not run", "past-stay": "ends after your stay" };
+                            const blockedLabel: Record<NonNullable<DayChoice["blocked"]>, string> = { busy: tx(locale, "busy", "zajęty"), "not-running": tx(locale, "does not run", "nie kursuje"), "past-stay": tx(locale, "ends after your stay", "kończy się po pobycie") };
                             return (
                               <article
                                 key={item.id}
@@ -3111,7 +3081,7 @@ export function TripBuilderClient({
                                         ? ` · ${formatClock(departureTime)}–${formatClock(returnTime)}`
                                         : ""}
                                       {" · "}
-                                      {fill(isPl ? "z: {city}" : "from {city}", {
+                                      {fill(tx(locale, "from {city}", "z: {city}"), {
                                         city:
                                           hubs.find((h) => h.slug === item.departureCitySlug)?.name ??
                                           item.departureCitySlug,
@@ -3229,14 +3199,10 @@ export function TripBuilderClient({
                                       <p className="font-semibold text-ink">
                                         {lastDay > endDate
                                           ? fill(
-                                              isPl
-                                                ? "Kończy się {date}, po ostatnim dniu Twojego pobytu. Wybierz inny dzień albo przedłuż pobyt."
-                                                : "It ends on {date}, after the last day of your stay. Choose another day or extend your stay.",
+                                              tx(locale, "It ends on {date}, after the last day of your stay. Choose another day or extend your stay.", "Kończy się {date}, po ostatnim dniu Twojego pobytu. Wybierz inny dzień albo przedłuż pobyt."),
                                               { date: formatDateLocalized(lastDay, locale) },
                                             )
-                                          : isPl
-                                            ? "Zaczyna się przed pierwszym dniem pobytu. Wybierz inny dzień."
-                                            : "It starts before the first day of your stay. Choose another day."}
+                                          : tx(locale, "It starts before the first day of your stay. Choose another day.", "Zaczyna się przed pierwszym dniem pobytu. Wybierz inny dzień.")}
                                       </p>
                                     )}
                                     {placed && placed.kind !== "in-range" && (
@@ -3261,7 +3227,7 @@ export function TripBuilderClient({
                                         }}
                                         className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-petrol/30 bg-linen/70 px-3 text-[13px] font-bold text-petrol hover:bg-petrol hover:text-ivory"
                                       >
-                                        {fill(isPl ? "Przedłuż pobyt do {date}" : "Extend my stay to {date}", {
+                                        {fill(tx(locale, "Extend my stay to {date}", "Przedłuż pobyt do {date}"), {
                                           date: formatDateLocalized(lastDay, locale),
                                         })}
                                       </button>
@@ -3269,9 +3235,7 @@ export function TripBuilderClient({
                                     {fromOtherTown && (
                                       <p className="text-slate">
                                         {fill(
-                                          isPl
-                                            ? "Ta wycieczka nie wyrusza z: {home}. Dojazd do miejsca zbiórki potwierdzi organizator."
-                                            : "This trip does not leave from {home}. The operator confirms how you reach the meeting point.",
+                                          tx(locale, "This trip does not leave from {home}. The operator confirms how you reach the meeting point.", "Ta wycieczka nie wyrusza z: {home}. Dojazd do miejsca zbiórki potwierdzi organizator."),
                                           { home: activeCityMeta?.name ?? departureCitySlug },
                                         )}
                                       </p>
@@ -3338,7 +3302,7 @@ export function TripBuilderClient({
                               className="mt-2 rounded-xl bg-paper/70 px-3 py-2 text-sm leading-snug"
                             >
                               <span className="font-semibold">
-                                {fill(isPl ? "Dzień {n} z {of}" : "Day {n} of {of}", {
+                                {fill(tx(locale, "Day {n} of {of}", "Dzień {n} z {of}"), {
                                   n: tourDay,
                                   of: tour.durationDays,
                                 })}
@@ -3346,7 +3310,7 @@ export function TripBuilderClient({
                               </span>
                               {tour.title}
                               {tourDay === tour.durationDays && returnTime
-                                ? fill(isPl ? " · powrót ok. {time}" : " · back about {time}", {
+                                ? fill(tx(locale, " · back about {time}", " · powrót ok. {time}"), {
                                     time: formatClock(returnTime),
                                   })
                                 : ""}
@@ -3399,12 +3363,8 @@ export function TripBuilderClient({
                             <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
                               <p className="text-sm text-slate">
                                 {kind === "free"
-                                  ? isPl
-                                    ? "Wolne: bez wycieczek tego dnia."
-                                    : "Kept free: no trips on this day."
-                                  : isPl
-                                    ? "Wolny dzień: plaża, hotel albo nic."
-                                    : "Free day: beach, hotel or nothing at all."}
+                                  ? tx(locale, "Kept free: no trips on this day.", "Wolne: bez wycieczek tego dnia.")
+                                  : tx(locale, "Free day: beach, hotel or nothing at all.", "Wolny dzień: plaża, hotel albo nic.")}
                               </p>
                               <button
                                 type="button"
@@ -3422,7 +3382,7 @@ export function TripBuilderClient({
                                 >
                                   {freeDates.includes(day.date) && <Check className="h-3 w-3" strokeWidth={3} />}
                                 </span>
-                                {isPl ? "Zostaw wolny" : "Keep free"}
+                                {tx(locale, "Keep free", "Zostaw wolny")}
                               </button>
                             </div>
                           )}
@@ -3445,9 +3405,7 @@ export function TripBuilderClient({
                   {totalPlannedCount === 0 ? (
                     <div className="space-y-3">
                       <p className="text-sm text-slate">
-                        {isPl
-                          ? "Dodaj wycieczkę, aby zobaczyć cenę za osobę i za całą grupę."
-                          : "Add an excursion to see the price per person and for your party."}
+                        {tx(locale, "Add an excursion to see the price per person and for your party.", "Dodaj wycieczkę, aby zobaczyć cenę za osobę i za całą grupę.")}
                       </p>
                       <a
                         href="#trip-picker"
@@ -3463,9 +3421,9 @@ export function TripBuilderClient({
                         <p className="text-[13px] font-semibold text-slate">
                           {transportPreference === "private" ? copy.setup.tierVip : copy.setup.tierStandard}
                           {" · "}
-                          {fill(isPl ? "wycieczki: {n}" : "{n} trips", { n: items.length })}
+                          {fill(tx(locale, "{n} trips", "wycieczki: {n}"), { n: items.length })}
                           {attractionItems.length > 0
-                            ? fill(isPl ? ", miejsca: {n}" : ", {n} places", { n: attractionItems.length })
+                            ? fill(tx(locale, ", {n} places", ", miejsca: {n}"), { n: attractionItems.length })
                             : ""}
                         </p>
                         {perPerson.chosen !== null ? (
@@ -3481,7 +3439,7 @@ export function TripBuilderClient({
                             </p>
                             <p data-testid="tb-party-total" className="text-[15px]">
                               <strong className="tabular-nums">{formatPriceEur(perPerson.party!, locale)}</strong>{" "}
-                              {fill(isPl ? "razem: {who}" : "for {who}", {
+                              {fill(tx(locale, "for {who}", "razem: {who}"), {
                                 who: formatAdultsCount(adults, locale),
                               })}
                             </p>
@@ -3499,7 +3457,7 @@ export function TripBuilderClient({
                               >
                                 <p className="flex flex-wrap items-center justify-between gap-x-3 text-[15px] font-bold">
                                   <span>
-                                    {packagesCopy.planTitle}: {activePackage.title[locale]}
+                                    {packagesCopy.planTitle}: {pickLocalized(activePackage.title, locale)}
                                   </span>
                                   <button
                                     type="button"
@@ -3566,9 +3524,7 @@ export function TripBuilderClient({
                         {perPerson.onRequest > 0 && perPerson.chosen !== null && (
                           <p className="text-[13px] text-slate">
                             {fill(
-                              isPl
-                                ? "+ wycieczki na zapytanie: {n}, wycenia je organizator."
-                                : "+ {n} on request, priced by the operator.",
+                              tx(locale, "+ {n} on request, priced by the operator.", "+ wycieczki na zapytanie: {n}, wycenia je organizator."),
                               { n: perPerson.onRequest },
                             )}
                           </p>
@@ -3582,9 +3538,7 @@ export function TripBuilderClient({
                               .filter(Boolean)
                               .join(", ")}
                             {": "}
-                            {isPl
-                              ? "ceny dla dzieci organizator potwierdza w wycenie."
-                              : "child rates are confirmed with your quote."}
+                            {tx(locale, "child rates are confirmed with your quote.", "ceny dla dzieci organizator potwierdza w wycenie.")}
                           </p>
                         )}
                         {perPerson.standard !== null && perPerson.vip !== null && perPerson.vip > perPerson.standard && (
@@ -3593,7 +3547,7 @@ export function TripBuilderClient({
                               ? `${copy.setup.tierStandard}: ${formatPriceEur(perPerson.standard, locale)}`
                               : `${copy.setup.tierVip}: ${formatPriceEur(perPerson.vip, locale)}`}
                             {" "}{copy.picker.perPerson}
-                            {perPerson.comparedAll ? "" : isPl ? " (wycieczki z obiema opcjami)" : " (trips offering both)"}
+                            {perPerson.comparedAll ? "" : tx(locale, " (trips offering both)", " (wycieczki z obiema opcjami)")}
                           </p>
                         )}
                       </div>
@@ -3601,9 +3555,7 @@ export function TripBuilderClient({
                         {hasBlockingIssues && !submittedQuote && (
                           <p className="flex gap-2 text-[13px] leading-snug">
                             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                            {isPl
-                              ? "Część wycieczek wymaga zmiany dnia; zobacz uwagi w planie."
-                              : "Some trips need another day; see the notes in the plan."}
+                            {tx(locale, "Some trips need another day; see the notes in the plan.", "Część wycieczek wymaga zmiany dnia; zobacz uwagi w planie.")}
                           </p>
                         )}
                         <Button
@@ -3797,7 +3749,7 @@ export function TripBuilderClient({
                         <span className="text-[13px] text-slate">{copy.picker.perPerson}</span>
                       </p>
                       <p className="truncate text-xs font-semibold tabular-nums text-slate">
-                        {fill(isPl ? "{total} razem" : "{total} in all", {
+                        {fill(tx(locale, "{total} in all", "{total} razem"), {
                           total: formatPriceEur(perPerson.party!, locale),
                         })}
                         {" · "}

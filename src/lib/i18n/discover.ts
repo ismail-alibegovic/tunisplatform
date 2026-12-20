@@ -1,4 +1,5 @@
 import type { ActiveLocale } from "@/config/locales";
+import { pickCopy } from "./catalog";
 
 /** Copy for discovery, comparison, the tab bar, the map page and plan sharing. */
 const en = {
@@ -515,5 +516,5 @@ const pl: typeof en = {
 export type DiscoverCopy = typeof en;
 
 export function getDiscoverCopy(locale: ActiveLocale): DiscoverCopy {
-  return locale === "pl" ? pl : en;
+  return pickCopy(locale, en, pl, "discover");
 }

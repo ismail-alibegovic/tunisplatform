@@ -54,6 +54,7 @@ import type {
   PickupLocation,
   Tour,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface SimulatedPaymentProps {
   tours: Tour[];
@@ -67,7 +68,6 @@ export function SimulatedPayment({
   pickupLocations,
 }: SimulatedPaymentProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const mp = messages.checkout.paymentPage;
   const mc = messages.checkout;
   const copy = getCheckoutCopy(locale).payment;
@@ -162,35 +162,9 @@ export function SimulatedPayment({
   };
 
   const handleLoadFallbackGuest = () => {
-    const fallbackGuest: CheckoutCustomerInfo = isPl
-      ? {
-          firstName: "Marek",
-          lastName: "Kowalski",
-          email: "marek.kowalski@example.test",
-          phone: "+48 500 120 340",
-          whatsapp: "+48 500 120 340",
-          nationality: "Polska",
-          pickupHotel:
-            checkoutDraft?.hotelName?.trim() ||
+    const fallbackGuest: CheckoutCustomerInfo = { firstName: tx(locale, "Claire", "Marek"), lastName: tx(locale, "Bennett", "Kowalski"), email: tx(locale, "claire.bennett@example.test", "marek.kowalski@example.test"), phone: tx(locale, "+44 7700 900112", "+48 500 120 340"), whatsapp: tx(locale, "+44 7700 900112", "+48 500 120 340"), nationality: tx(locale, "United Kingdom", "Polska"), pickupHotel: checkoutDraft?.hotelName?.trim() ||
             checkoutDraft?.pickupHotel.trim() ||
-            "Iberostar Selection Kuriat Palace, Skanes",
-          leadTravellerNotes: "",
-          specialRequests: checkoutDraft?.specialRequests ?? "",
-        }
-      : {
-          firstName: "Claire",
-          lastName: "Bennett",
-          email: "claire.bennett@example.test",
-          phone: "+44 7700 900112",
-          whatsapp: "+44 7700 900112",
-          nationality: "United Kingdom",
-          pickupHotel:
-            checkoutDraft?.hotelName?.trim() ||
-            checkoutDraft?.pickupHotel.trim() ||
-            "Iberostar Selection Kuriat Palace, Skanes",
-          leadTravellerNotes: "",
-          specialRequests: checkoutDraft?.specialRequests ?? "",
-        };
+            "Iberostar Selection Kuriat Palace, Skanes", leadTravellerNotes: tx(locale, "", ""), specialRequests: checkoutDraft?.specialRequests ?? "" };
     saveCheckoutCustomer(fallbackGuest);
     setCustomerOverride(fallbackGuest);
   };
@@ -267,9 +241,7 @@ export function SimulatedPayment({
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : isPl
-            ? "Nie udało się zapisać rezerwacji podglądowej."
-            : "Unable to complete simulated booking.",
+          : tx(locale, "Unable to complete simulated booking.", "Nie udało się zapisać rezerwacji podglądowej."),
       );
       setIsProcessing(false);
     }
@@ -473,7 +445,7 @@ export function SimulatedPayment({
         {!pricing.isOnRequest && pricing.discount && (
           <>
             <div className="flex justify-between gap-2 text-sm text-slate">
-              <span>{isPl ? "Suma częściowa" : "Subtotal"}</span>
+              <span>{tx(locale, "Subtotal", "Suma częściowa")}</span>
               <span className="tabular-nums text-ink shrink-0">
                 {formatPriceEur(subtotalBeforeDiscount, locale)}
               </span>
@@ -580,9 +552,7 @@ export function SimulatedPayment({
             />
             <div className="space-y-0.5 min-w-0">
               <p className="tabular-nums text-[13px] font-semibold text-petrol">
-                {isPl
-                  ? "Tylko demo · nic nie jest pobierane"
-                  : "Demo only · nothing is charged"}
+                {tx(locale, "Demo only · nothing is charged", "Tylko demo · nic nie jest pobierane")}
               </p>
               <p className="text-sm text-ink leading-relaxed">
                 {mp.demoNotice}
@@ -604,18 +574,14 @@ export function SimulatedPayment({
             <span className="flex items-center gap-2 min-w-0">
               <span className="text-sm font-semibold text-ink">
                 {mobileSummaryOpen
-                  ? isPl
-                    ? "Ukryj podsumowanie"
-                    : "Hide summary"
-                  : isPl
-                    ? "Pokaż podsumowanie"
-                    : "Show summary"}
+                  ? tx(locale, "Hide summary", "Ukryj podsumowanie")
+                  : tx(locale, "Show summary", "Pokaż podsumowanie")}
               </span>
               <span className="text-slate" aria-hidden="true">
                 ·
               </span>
               <span className="tabular-nums text-sm font-semibold text-accent truncate">
-                {dueNowDisplayLabel} {isPl ? "teraz" : "due now"}
+                {dueNowDisplayLabel} {tx(locale, "due now", "teraz")}
               </span>
             </span>
             {mobileSummaryOpen ? (
@@ -654,14 +620,10 @@ export function SimulatedPayment({
           <div className="mt-5 rounded-2xl bg-terracotta/15 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="space-y-1">
               <p className="text-sm font-semibold text-ink">
-                {isPl
-                  ? "Brak zapisanych danych uczestnika w tej sesji"
-                  : "Lead traveller details not found in current session"}
+                {tx(locale, "Lead traveller details not found in current session", "Brak zapisanych danych uczestnika w tej sesji")}
               </p>
               <p className="text-sm text-slate">
-                {isPl
-                  ? "Wróć do formularza rezerwacji lub użyj przykładowych danych gościa, aby przetestować symulację."
-                  : "Return to Checkout to enter guest details, or populate a demo guest record for quick simulation."}
+                {tx(locale, "Return to Checkout to enter guest details, or populate a demo guest record for quick simulation.", "Wróć do formularza rezerwacji lub użyj przykładowych danych gościa, aby przetestować symulację.")}
               </p>
             </div>
             <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 shrink-0">
@@ -682,9 +644,7 @@ export function SimulatedPayment({
                 onClick={handleLoadFallbackGuest}
                 className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto whitespace-normal text-center"
               >
-                {isPl
-                  ? "Użyj danych przykładowych"
-                  : "Use a sample guest and continue"}
+                {tx(locale, "Use a sample guest and continue", "Użyj danych przykładowych")}
               </Button>
             </div>
           </div>
@@ -722,7 +682,7 @@ export function SimulatedPayment({
                       </p>
                       <p className="mt-0.5 tabular-nums text-sm text-accent font-semibold">
                         {formatPriceEur(pricing.total, locale)}{" "}
-                        {isPl ? "teraz" : "now"}
+                        {tx(locale, "now", "teraz")}
                       </p>
                     </div>
                     <span
@@ -770,7 +730,7 @@ export function SimulatedPayment({
                               : null,
                             locale,
                           )}{" "}
-                          {isPl ? "teraz" : "now"}
+                          {tx(locale, "now", "teraz")}
                         </p>
                       </div>
                       <span
@@ -806,7 +766,7 @@ export function SimulatedPayment({
                         {messages.booking.paymentModes.payLater}
                       </p>
                       <p className="mt-0.5 tabular-nums text-sm text-olive font-semibold">
-                        {formatPriceEur(0, locale)} {isPl ? "teraz" : "due now"}
+                        {formatPriceEur(0, locale)} {tx(locale, "due now", "teraz")}
                       </p>
                     </div>
                     <span
@@ -842,9 +802,7 @@ export function SimulatedPayment({
                   />
                   <div className="space-y-1.5 min-w-0">
                     <h2 className="font-display text-lg text-ink">
-                      {isPl
-                        ? "Płatność demo odrzucona"
-                        : "Demo payment declined"}
+                      {tx(locale, "Demo payment declined", "Płatność demo odrzucona")}
                     </h2>
                     <p className="text-sm text-ink/90 leading-relaxed">
                       {mp.failedNotice}
@@ -870,9 +828,7 @@ export function SimulatedPayment({
                     onClick={handleSwitchToPayLater}
                     className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
                   >
-                    {isPl
-                      ? "Przełącz na płatność później"
-                      : "Switch to Pay Later / Request Confirmation"}
+                    {tx(locale, "Switch to Pay Later / Request Confirmation", "Przełącz na płatność później")}
                   </Button>
                 </div>
               </div>
@@ -889,18 +845,14 @@ export function SimulatedPayment({
                     />
                     <div className="min-w-0">
                       <h2 className="font-display text-lg sm:text-xl text-ink">
-                        {isPl
-                          ? "Karta (demo)"
-                          : "Card (demo)"}
+                        {tx(locale, "Card (demo)", "Karta (demo)")}
                       </h2>
                       <p className="text-sm text-slate">{mp.cardHint}</p>
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-1.5 tabular-nums text-[13px] text-olive shrink-0">
                     <Lock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                    {isPl
-                      ? "Podgląd tylko do odczytu"
-                      : "Sample details, not editable"}
+                    {tx(locale, "Sample details, not editable", "Podgląd tylko do odczytu")}
                   </span>
                 </div>
 
@@ -912,9 +864,7 @@ export function SimulatedPayment({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="tabular-nums text-[13px] sm:text-[13px] text-aqua">
                       {brandConfig.name} ·{" "}
-                      {isPl
-                        ? "Przykładowa karta"
-                        : "Sample card"}
+                      {tx(locale, "Sample card", "Przykładowa karta")}
                     </span>
                     <Badge
                       tone="aqua"
@@ -936,9 +886,7 @@ export function SimulatedPayment({
                       <span className="mt-0.5 block tabular-nums text-sm text-ivory truncate">
                         {customer
                           ? `${customer.firstName} ${customer.lastName}`.toUpperCase()
-                          : isPl
-                            ? "PODRÓŻNY TESTOWY"
-                            : "DEMO TRAVELLER"}
+                          : tx(locale, "DEMO TRAVELLER", "PODRÓŻNY TESTOWY")}
                       </span>
                     </div>
                     <div>
@@ -973,9 +921,7 @@ export function SimulatedPayment({
                 {/* Explicit Simulation Actions */}
                 <div className="space-y-3 border-t border-ink/10 pt-5">
                   <p className="tabular-nums text-[13px] text-slate">
-                    {isPl
-                      ? "Demo: wybierz, co ma się stać"
-                      : "Demo: choose what happens"}
+                    {tx(locale, "Demo: choose what happens", "Demo: wybierz, co ma się stać")}
                   </p>
                   <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                     <Button
@@ -1018,14 +964,10 @@ export function SimulatedPayment({
                     {messages.booking.paymentModes.payLater}
                   </span>
                   <h2 className="mt-1 text-2xl leading-tight text-ink">
-                    {isPl
-                      ? "Rezerwacja z płatnością później (podgląd)"
-                      : "Reserve now, pay later"}
+                    {tx(locale, "Reserve now, pay later", "Rezerwacja z płatnością później (podgląd)")}
                   </h2>
                   <p className="mt-1 text-sm text-slate leading-relaxed">
-                    {isPl
-                      ? "Nie wymaga symulacji karty. Rezerwacja zostanie zapisana wyłącznie lokalnie w tej przeglądarce — bez płatności i bez wysyłki do organizatora."
-                      : "No card simulation required. Your demo reservation will be saved locally in this browser — no payment is charged and no seat, email, or message is sent to the operator."}
+                    {tx(locale, "No card simulation required. Your demo reservation will be saved locally in this browser — no payment is charged and no seat, email, or message is sent to the operator.", "Nie wymaga symulacji karty. Rezerwacja zostanie zapisana wyłącznie lokalnie w tej przeglądarce — bez płatności i bez wysyłki do organizatora.")}
                   </p>
                 </div>
 
@@ -1050,9 +992,7 @@ export function SimulatedPayment({
                   <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                   {isProcessing
                     ? mp.processing
-                    : isPl
-                      ? "Zapisz rezerwację z płatnością później"
-                      : "Reserve (demo)"}
+                    : tx(locale, "Reserve (demo)", "Zapisz rezerwację z płatnością później")}
                 </Button>
               </div>
             )}
@@ -1105,12 +1045,8 @@ export function SimulatedPayment({
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               {isProcessing
-                ? isPl
-                  ? "Zapisywanie..."
-                  : "Processing..."
-                : isPl
-                  ? "Potwierdź (podgląd)"
-                  : "Pay (demo)"}
+                ? tx(locale, "Processing...", "Zapisywanie...")
+                : tx(locale, "Pay (demo)", "Potwierdź (podgląd)")}
             </Button>
           ) : (
             <Button
@@ -1123,12 +1059,8 @@ export function SimulatedPayment({
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               {isProcessing
-                ? isPl
-                  ? "Zapisywanie..."
-                  : "Saving..."
-                : isPl
-                  ? "Zapisz rezerwację"
-                  : "Save booking (demo)"}
+                ? tx(locale, "Saving...", "Zapisywanie...")
+                : tx(locale, "Save booking (demo)", "Zapisz rezerwację")}
             </Button>
           )}
         </div>

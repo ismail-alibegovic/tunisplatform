@@ -44,6 +44,7 @@ import {
 } from "@/lib/terminology";
 import { cn } from "@/lib/utils";
 import type { Booking, PickupLocation, Tour } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface ManageBookingClientProps {
   initialReference?: string;
@@ -72,7 +73,6 @@ export function ManageBookingClient({
   const v = messages.booking.voucher;
   const mCopy = getCheckoutCopy(locale).manage;
   const brand = getBrandCopy(locale);
-  const isPl = locale === "pl";
 
   const [referenceInput, setReferenceInput] = useState(
     initialReference?.trim().toUpperCase() ?? "",
@@ -170,18 +170,14 @@ export function ManageBookingClient({
     const normalized = referenceInput.trim().toUpperCase();
     if (!normalized) {
       setLookupError(
-        isPl
-          ? "Wpisz numer rezerwacji (np. ADM-2026-MON01)."
-          : "Please enter a booking reference (e.g. ADM-2026-MON01).",
+        tx(locale, "Please enter a booking reference (e.g. ADM-2026-MON01).", "Wpisz numer rezerwacji (np. ADM-2026-MON01)."),
       );
       return;
     }
 
     if (requireEmailVerification && !verificationQuery.trim()) {
       setLookupError(
-        isPl
-          ? "Wpisz adres e-mail lub nazwisko głównego uczestnika, aby zweryfikować rezerwację."
-          : "Please enter the lead traveller email or last name to verify.",
+        tx(locale, "Please enter the lead traveller email or last name to verify.", "Wpisz adres e-mail lub nazwisko głównego uczestnika, aby zweryfikować rezerwację."),
       );
       return;
     }
@@ -195,9 +191,7 @@ export function ManageBookingClient({
       setActiveRef(null);
       setLookupError(
         requireEmailVerification
-          ? isPl
-            ? `Nie znaleziono rezerwacji „${normalized}” pasującej do podanego adresu e-mail lub nazwiska.`
-            : `No booking matched reference "${normalized}" with that email or last name.`
+          ? tx(locale, "No booking matched reference \"{0}\" with that email or last name.", "Nie znaleziono rezerwacji „{0}” pasującej do podanego adresu e-mail lub nazwiska.", normalized)
           : m.notFoundMsg,
       );
       return;
@@ -222,9 +216,7 @@ export function ManageBookingClient({
       ).label;
       setActionMessage({
         type: "success",
-        text: isPl
-          ? `Anulacja podglądowa zapisana w tej przeglądarce dla ${updated.reference}. Status rezerwacji: ${updatedStatusLabel}; status płatności: ${updatedPaymentLabel}. Nie dokonano prawdziwego zwrotu ani nie wysłano wiadomości.`
-          : `Demo cancellation saved in this browser for ${updated.reference}. Status is now ${updatedStatusLabel} and simulated payment status is ${updatedPaymentLabel}. No real refund or operator email was sent.`,
+        text: tx(locale, "Demo cancellation saved in this browser for {0}. Status is now {1} and simulated payment status is {2}. No real refund or operator email was sent.", "Anulacja podglądowa zapisana w tej przeglądarce dla {0}. Status rezerwacji: {1}; status płatności: {2}. Nie dokonano prawdziwego zwrotu ani nie wysłano wiadomości.", updated.reference, updatedStatusLabel, updatedPaymentLabel),
       });
     }
   };
@@ -250,9 +242,7 @@ export function ManageBookingClient({
           type: "error",
           text:
             localized.reason ??
-            (isPl
-              ? "Wybrana data nie jest dostępna dla tej wycieczki."
-              : "Selected date is not available for this excursion."),
+            (tx(locale, "Selected date is not available for this excursion.", "Wybrana data nie jest dostępna dla tej wycieczki.")),
         });
         return;
       }
@@ -270,17 +260,13 @@ export function ManageBookingClient({
         const formattedNewDate = formatDateLocalized(updated.date, locale);
         setActionMessage({
           type: "success",
-          text: isPl
-            ? `Data wyjazdu w podglądzie została zmieniona na ${formattedNewDate} wyłącznie w tej przeglądarce — nie zaktualizowano harmonogramu organizatora ani nie wysłano e-maila.`
-            : `Demo departure date updated to ${formattedNewDate} in this browser only — no operator schedule or email was updated.`,
+          text: tx(locale, "Demo departure date updated to {0} in this browser only — no operator schedule or email was updated.", "Data wyjazdu w podglądzie została zmieniona na {0} wyłącznie w tej przeglądarce — nie zaktualizowano harmonogramu organizatora ani nie wysłano e-maila.", formattedNewDate),
         });
       }
     } catch {
       setActionMessage({
         type: "error",
-        text: isPl
-          ? "Wybrana data nie jest dostępna dla tej wycieczki."
-          : "Selected date is not available for this excursion.",
+        text: tx(locale, "Selected date is not available for this excursion.", "Wybrana data nie jest dostępna dla tej wycieczki."),
       });
     }
   };
@@ -290,9 +276,7 @@ export function ManageBookingClient({
     setRefreshTick((t) => t + 1);
     setActionMessage({
       type: "success",
-      text: isPl
-        ? "Przywrócono 3 przykładowe rezerwacje podglądowe."
-        : "Restored the 3 pre-seeded fictional demo bookings.",
+      text: tx(locale, "Restored the 3 pre-seeded fictional demo bookings.", "Przywrócono 3 przykładowe rezerwacje podglądowe."),
     });
   };
 
@@ -434,9 +418,7 @@ export function ManageBookingClient({
                 className="h-5 w-5 shrink-0 accent-petrol"
               />
               <span>
-                {isPl
-                  ? "Wymagaj weryfikacji e-mailem lub nazwiskiem"
-                  : "Require email or last name verification"}
+                {tx(locale, "Require email or last name verification", "Wymagaj weryfikacji e-mailem lub nazwiskiem")}
               </span>
             </label>
           </form>
@@ -800,9 +782,7 @@ export function ManageBookingClient({
                 <div className="rounded-[1.25rem] bg-linen p-4 sm:p-5 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="tabular-nums text-[13px] text-ink">
-                      {isPl
-                        ? "Symulowane akcje zarządzania"
-                        : "Simulated Management Actions"}
+                      {tx(locale, "Simulated Management Actions", "Symulowane akcje zarządzania")}
                     </h3>
                     {activeTour && (
                       <LocaleLink
@@ -872,9 +852,7 @@ export function ManageBookingClient({
                           {m.cancelBookingBtn}
                         </p>
                         <p className="mt-0.5 text-sm text-slate">
-                          {isPl
-                            ? "Symuluje anulację tej rezerwacji lokalnie w Twojej przeglądarce."
-                            : "Simulates cancelling this reservation locally in your browser."}
+                          {tx(locale, "Simulates cancelling this reservation locally in your browser.", "Symuluje anulację tej rezerwacji lokalnie w Twojej przeglądarce.")}
                         </p>
                       </div>
                       {activeBooking.status === "cancelled" ? (
@@ -883,9 +861,7 @@ export function ManageBookingClient({
                             className="h-4 w-4 shrink-0"
                             strokeWidth={1.75}
                           />
-                          {isPl
-                            ? "Już anulowano w sesji podglądowej"
-                            : "Already cancelled in demo session"}
+                          {tx(locale, "Already cancelled in demo session", "Już anulowano w sesji podglądowej")}
                         </span>
                       ) : confirmingCancel ? (
                         <div className="flex flex-col sm:flex-row flex-wrap gap-2">
@@ -904,7 +880,7 @@ export function ManageBookingClient({
                             onClick={() => setConfirmingCancel(false)}
                             className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto"
                           >
-                            {isPl ? "Zachowaj rezerwację" : "Keep Booking"}
+                            {tx(locale, "Keep Booking", "Zachowaj rezerwację")}
                           </Button>
                         </div>
                       ) : (
@@ -936,13 +912,11 @@ export function ManageBookingClient({
             ) : (
               <EmptyState
                 title={
-                  isPl
-                    ? "Wybierz lub wyszukaj rezerwację"
-                    : "Select or search a reservation"
+                  tx(locale, "Select or search a reservation", "Wybierz lub wyszukaj rezerwację")
                 }
                 description={m.lookupSubtitle}
                 actionLabel={
-                  isPl ? "Wczytaj ADM-2026-MON01" : "Load ADM-2026-MON01"
+                  tx(locale, "Load ADM-2026-MON01", "Wczytaj ADM-2026-MON01")
                 }
                 onAction={() => selectBooking("ADM-2026-MON01")}
                 secondaryAction={
@@ -950,9 +924,7 @@ export function ManageBookingClient({
                     href="/checkout"
                     className={buttonVariants({ variant: "outline", size: "md" })}
                   >
-                    {isPl
-                      ? "Nowa rezerwacja podglądowa"
-                      : "Start New Demo Checkout"}
+                    {tx(locale, "Start New Demo Checkout", "Nowa rezerwacja podglądowa")}
                   </LocaleLink>
                 }
               />
@@ -964,7 +936,7 @@ export function ManageBookingClient({
             <div className="rounded-[1.25rem] bg-linen overflow-hidden">
               <div className="bg-petrol px-5 py-4 text-ivory">
                 <p className="tabular-nums text-[13px] text-aqua">
-                  {isPl ? "Twoja sesja przeglądarki" : "Your Browser Session"}
+                  {tx(locale, "Your Browser Session", "Twoja sesja przeglądarki")}
                 </p>
                 <h2 className="mt-1 text-xl text-ivory">
                   {m.bookingsListTitle} ({sessionBookings.length})
@@ -975,9 +947,7 @@ export function ManageBookingClient({
                 {sessionBookings.length === 0 ? (
                   <div className="space-y-3 text-sm text-slate">
                     <p className="leading-relaxed">
-                      {isPl
-                        ? "W tej sesji przeglądarki nie utworzono jeszcze żadnych nowych rezerwacji. Dokończ symulowaną rezerwację w formularzu, aby pojawiła się na liście."
-                        : "No new reservations have been created in this browser session yet. Complete a simulated booking in Checkout to see it listed here."}
+                      {tx(locale, "No new reservations have been created in this browser session yet. Complete a simulated booking in Checkout to see it listed here.", "W tej sesji przeglądarki nie utworzono jeszcze żadnych nowych rezerwacji. Dokończ symulowaną rezerwację w formularzu, aby pojawiła się na liście.")}
                     </p>
                     <LocaleLink
                       href="/checkout"
@@ -987,7 +957,7 @@ export function ManageBookingClient({
                         className: "w-full",
                       })}
                     >
-                      {isPl ? "Przejdź do rezerwacji" : "Open Checkout"}
+                      {tx(locale, "Open Checkout", "Przejdź do rezerwacji")}
                     </LocaleLink>
                   </div>
                 ) : (

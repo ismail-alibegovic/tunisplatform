@@ -1,4 +1,4 @@
-import type { ActiveLocale } from "@/config/locales";
+import { LOCALE_REGISTRY, type ActiveLocale, type InlineLocale } from "@/config/locales";
 import { getSeasonShortLabel } from "@/lib/availability";
 import { formatDaysCount, formatNightsCount } from "@/lib/i18n/formatting";
 import type {
@@ -8,6 +8,8 @@ import type {
   TourDepartureOption,
   WeatherDependencyLevel,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
+import { languageName } from "@/lib/i18n/languageNames";
 
 const CANONICAL_SEASON_ORDER: readonly Season[] = [
   "spring",
@@ -16,7 +18,7 @@ const CANONICAL_SEASON_ORDER: readonly Season[] = [
   "winter",
 ];
 
-const SHORT_MONTH_NAMES_BY_LOCALE: Record<ActiveLocale, readonly string[]> = {
+const SHORT_MONTH_NAMES_BY_LOCALE: Record<InlineLocale, readonly string[]> = {
   en: [
     "Jan",
     "Feb",
@@ -56,17 +58,21 @@ export const UNCONFIRMED_CANCELLATION_NOTICE =
 export function getIllustrativeSeasonalNotice(
   locale: ActiveLocale = "en",
 ): string {
-  return locale === "pl"
-    ? "Orientacyjna dostępność sezonowa — wymaga potwierdzenia przez lokalnego organizatora."
-    : ILLUSTRATIVE_SEASONAL_NOTICE;
+  return tx(
+    locale,
+    "Illustrative seasonal availability — subject to operator confirmation.",
+    "Orientacyjna dostępność sezonowa — wymaga potwierdzenia przez lokalnego organizatora.",
+  );
 }
 
 export function getUnconfirmedCancellationNotice(
   locale: ActiveLocale = "en",
 ): string {
-  return locale === "pl"
-    ? "Warunki anulacji są potwierdzane przez organizatora przed dokonaniem rezerwacji."
-    : UNCONFIRMED_CANCELLATION_NOTICE;
+  return tx(
+    locale,
+    "Cancellation terms are confirmed by the operator prior to booking.",
+    "Warunki anulacji są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+  );
 }
 
 export { formatReturnDayOffset as formatReturnTime } from "@/lib/i18n/formatting";
@@ -115,14 +121,16 @@ export function formatActiveDuration(
   }
 
   const timePart =
-    adjustedMins > 0 ? `${adjustedHours}h ${adjustedMins}m` : `${adjustedHours}h`;
+    adjustedMins > 0
+      ? tx(locale, "{0}h {1}m", undefined, adjustedHours, adjustedMins)
+      : tx(locale, "{0}h", undefined, adjustedHours);
 
   const band =
     durationHours >= 6.5
-      ? "Full-Day"
+      ? tx(locale, "Full-Day")
       : durationHours >= 3.5
-        ? "Half-Day"
-        : "Short";
+        ? tx(locale, "Half-Day")
+        : tx(locale, "Short");
 
   return `${band} · ${timePart}`;
 }
@@ -137,7 +145,14 @@ export function formatOperatingMonths(
 ): string | null {
   if (!months || months.length === 0) return null;
 
-  const shortMonthNames = SHORT_MONTH_NAMES_BY_LOCALE[locale];
+  const shortMonthNames =
+    locale === "en" || locale === "pl"
+      ? SHORT_MONTH_NAMES_BY_LOCALE[locale]
+      : Array.from({ length: 12 }, (_, i) =>
+          new Intl.DateTimeFormat(LOCALE_REGISTRY[locale].intlLocale, { month: "short", timeZone: "UTC" })
+            .format(new Date(Date.UTC(2026, i, 15)))
+            .replace(/\.$/, ""),
+        );
   const uniqueSorted = Array.from(
     new Set(months.filter((m) => Number.isInteger(m) && m >= 1 && m <= 12)),
   ).sort((a, b) => a - b);
@@ -185,12 +200,10 @@ export function formatSeasonList(
   const locale = options.locale ?? "en";
   const unique = CANONICAL_SEASON_ORDER.filter((s) => seasons.includes(s));
   if (unique.length === 0) {
-    return locale === "pl" ? "Sezonowo" : "Seasonal";
+    return tx(locale, "Seasonal", "Sezonowo");
   }
   if (unique.length === 4 && options.condenseAll) {
-    return locale === "pl"
-      ? "Cały rok (wszystkie 4 pory roku)"
-      : "Year-round (all 4 seasons)";
+    return tx(locale, "Year-round (all 4 seasons)", "Cały rok (wszystkie 4 pory roku)");
   }
   return unique.map((s) => getSeasonShortLabel(s, locale)).join(", ");
 }
@@ -255,22 +268,22 @@ export function getWeatherDependencyMeta(
   switch (level) {
     case "high":
       return {
-        label: "High weather dependency",
-        shortLabel: "High (weather & sea sensitive)",
+        label: tx(locale, "High weather dependency"),
+        shortLabel: tx(locale, "High (weather & sea sensitive)"),
         toneClass: "border-terracotta/40 bg-terracotta/10 text-terracotta-hover",
       };
     case "moderate":
       return {
-        label: "Moderate weather dependency",
-        shortLabel: "Moderate",
+        label: tx(locale, "Moderate weather dependency"),
+        shortLabel: tx(locale, "Moderate"),
         toneClass:
           "border-petrol/30 bg-petrol/8 text-petrol",
       };
     case "low":
     default:
       return {
-        label: "Low weather dependency",
-        shortLabel: "Low",
+        label: tx(locale, "Low weather dependency"),
+        shortLabel: tx(locale, "Low"),
         toneClass: "border-olive/35 bg-olive/10 text-olive",
       };
   }
@@ -325,22 +338,22 @@ export function getConfirmationBadgeMeta(
   switch (status) {
     case "sample-unconfirmed":
       return {
-        label: "Sample itinerary · Operator confirmation required",
-        shortLabel: "Sample · To be confirmed",
+        label: tx(locale, "Sample itinerary · Operator confirmation required"),
+        shortLabel: tx(locale, "Sample · To be confirmed"),
         toneClass:
           "border-petrol/30 bg-petrol/8 text-petrol",
       };
     case "operator-confirmed":
       return {
-        label: "Operator confirmed",
-        shortLabel: "Operator confirmed",
+        label: tx(locale, "Operator confirmed"),
+        shortLabel: tx(locale, "Operator confirmed"),
         toneClass: "border-olive/35 bg-olive/10 text-olive",
       };
     case "demo-illustrative":
     default:
       return {
-        label: "Illustrative schedule & pricing",
-        shortLabel: "Illustrative preview",
+        label: tx(locale, "Illustrative schedule & pricing"),
+        shortLabel: tx(locale, "Illustrative preview"),
         toneClass: "border-sand bg-limestone text-slate",
       };
   }
@@ -377,7 +390,12 @@ export function localizeGuideLanguages(
     const trimmed = raw.trim();
     if (!trimmed) continue;
     const mapped = LANGUAGE_MAP[trimmed.toLowerCase()];
-    const display = mapped ? mapped[locale] : trimmed;
+    const display =
+      locale === "en" || locale === "pl"
+        ? mapped
+          ? mapped[locale]
+          : trimmed
+        : (languageName(mapped?.en ?? trimmed, locale) ?? trimmed);
     const dedupeKey = display.toLowerCase();
     if (!seen.has(dedupeKey)) {
       seen.add(dedupeKey);

@@ -5,9 +5,10 @@ import { parseIsoDate } from "@/lib/utils";
 import type { Season, SeasonFilter, Tour } from "@/types/domain";
 import { enMessages } from "./messages.en";
 import { plMessages } from "./messages.pl";
+import { pickCopy, tx } from "@/lib/i18n/catalog";
 
 function getMessagesForLocale(locale: ActiveLocale) {
-  return locale === "pl" ? plMessages : enMessages;
+  return pickCopy(locale, enMessages, plMessages, "messages");
 }
 
 /**
@@ -51,7 +52,7 @@ export function formatPriceEur(
 
   const hasFraction = Math.abs(amount % 1) > 0.001;
   const useDecimals = showDecimals ?? hasFraction;
-  const intlLocale = locale === "pl" ? "pl-PL" : "en-IE";
+  const intlLocale = locale === "en" ? "en-IE" : LOCALE_REGISTRY[locale].intlLocale;
 
   return new Intl.NumberFormat(intlLocale, {
     style: "currency",
@@ -95,7 +96,8 @@ export function formatAdultsCount(
   if (locale === "pl") {
     return `${count} ${pluralizePl(count, "osoba dorosła", "osoby dorosłe", "osób dorosłych")}`;
   }
-  return `${count} ${pluralizeEn(count, "Adult", "Adults")}`;
+  if (locale === "en") return `${count} ${pluralizeEn(count, "Adult", "Adults")}`;
+  return tx(locale, "{0, plural, one {# Adult} other {# Adults}}", undefined, count);
 }
 
 export function formatChildrenCount(
@@ -105,7 +107,8 @@ export function formatChildrenCount(
   if (locale === "pl") {
     return `${count} ${pluralizePl(count, "dziecko", "dzieci", "dzieci")}`;
   }
-  return `${count} ${pluralizeEn(count, "Child", "Children")}`;
+  if (locale === "en") return `${count} ${pluralizeEn(count, "Child", "Children")}`;
+  return tx(locale, "{0, plural, one {# Child} other {# Children}}", undefined, count);
 }
 
 export function formatInfantsCount(
@@ -115,7 +118,8 @@ export function formatInfantsCount(
   if (locale === "pl") {
     return `${count} ${pluralizePl(count, "niemowlę", "niemowlęta", "niemowląt")}`;
   }
-  return `${count} ${pluralizeEn(count, "Infant", "Infants")}`;
+  if (locale === "en") return `${count} ${pluralizeEn(count, "Infant", "Infants")}`;
+  return tx(locale, "{0, plural, one {# Infant} other {# Infants}}", undefined, count);
 }
 
 export function formatToursCount(
@@ -125,7 +129,8 @@ export function formatToursCount(
   if (locale === "pl") {
     return `${count} ${pluralizePl(count, "wycieczka", "wycieczki", "wycieczek")}`;
   }
-  return `${count} ${pluralizeEn(count, "excursion", "excursions")}`;
+  if (locale === "en") return `${count} ${pluralizeEn(count, "excursion", "excursions")}`;
+  return tx(locale, "{0, plural, one {# excursion} other {# excursions}}", undefined, count);
 }
 
 export function formatHoursCount(
@@ -138,7 +143,8 @@ export function formatHoursCount(
     }
     return `${hours} ${pluralizePl(hours, "godzina", "godziny", "godzin")}`;
   }
-  return `${hours} ${pluralizeEn(hours, "hour", "hours")}`;
+  if (locale === "en") return `${hours} ${pluralizeEn(hours, "hour", "hours")}`;
+  return tx(locale, "{0, plural, one {# hour} other {# hours}}", undefined, hours);
 }
 
 export function formatDaysCount(
@@ -148,7 +154,8 @@ export function formatDaysCount(
   if (locale === "pl") {
     return `${days} ${pluralizePl(days, "dzień", "dni", "dni")}`;
   }
-  return `${days} ${pluralizeEn(days, "day", "days")}`;
+  if (locale === "en") return `${days} ${pluralizeEn(days, "day", "days")}`;
+  return tx(locale, "{0, plural, one {# day} other {# days}}", undefined, days);
 }
 
 export function formatNightsCount(
@@ -158,7 +165,8 @@ export function formatNightsCount(
   if (locale === "pl") {
     return `${nights} ${pluralizePl(nights, "noc", "noce", "nocy")}`;
   }
-  return `${nights} ${pluralizeEn(nights, "night", "nights")}`;
+  if (locale === "en") return `${nights} ${pluralizeEn(nights, "night", "nights")}`;
+  return tx(locale, "{0, plural, one {# night} other {# nights}}", undefined, nights);
 }
 
 export function formatStopsCount(
@@ -168,7 +176,8 @@ export function formatStopsCount(
   if (locale === "pl") {
     return `${stops} ${pluralizePl(stops, "przystanek", "przystanki", "przystanków")}`;
   }
-  return `${stops} ${pluralizeEn(stops, "stop", "stops")}`;
+  if (locale === "en") return `${stops} ${pluralizeEn(stops, "stop", "stops")}`;
+  return tx(locale, "{0, plural, one {# stop} other {# stops}}", undefined, stops);
 }
 
 export function formatPartySummary(
@@ -205,6 +214,13 @@ export function formatDurationLocalized(
     const mins = Math.round((hours - whole) * 60);
     return `${whole} godz. ${mins} min`;
   }
+  if (locale !== "en") {
+    const number = new Intl.NumberFormat(LOCALE_REGISTRY[locale].intlLocale, { maximumFractionDigits: 1 });
+    if (hours >= 8) return tx(locale, "Full day · ~{0}h", undefined, number.format(about));
+    if (Number.isInteger(hours)) return tx(locale, "{0}h", undefined, hours);
+    const whole = Math.floor(hours);
+    return tx(locale, "{0}h {1}m", undefined, whole, Math.round((hours - whole) * 60));
+  }
   if (hours >= 8) {
     return `Full day · ~${about}h`;
   }
@@ -228,15 +244,15 @@ export function formatDurationBadge(
     if (tour.category && tour.category !== "sahara-desert") {
       return formatDaysCount(2, locale);
     }
-    return locale === "pl" ? "Dwudniowa Sahara" : "Two-Day Sahara";
+    return tx(locale, "Two-Day Sahara", "Dwudniowa Sahara");
   }
   if (tour.durationHours <= 3) {
-    return locale === "pl" ? "1–3 godziny" : "1–3 Hours";
+    return tx(locale, "1–3 Hours", "1–3 godziny");
   }
   if (tour.durationHours <= HALF_DAY_MAX_HOURS) {
-    return locale === "pl" ? "Pół dnia" : "Half Day";
+    return tx(locale, "Half Day", "Pół dnia");
   }
-  return locale === "pl" ? "Cały dzień" : "Full Day";
+  return tx(locale, "Full Day", "Cały dzień");
 }
 
 /**
@@ -246,10 +262,10 @@ export function formatReturnDayOffset(
   returnTime: string,
   locale: ActiveLocale = "en",
 ): string {
-  if (locale !== "pl") return returnTime;
+  if (locale === "en") return returnTime;
   return returnTime.replace(/\(\+(\d+)\s*days?\)/gi, (_, rawDays: string) => {
     const n = Number(rawDays);
-    return `(+${formatDaysCount(n, "pl")})`;
+    return `(+${formatDaysCount(n, locale)})`;
   });
 }
 
@@ -257,9 +273,7 @@ export function formatChildDiscountLabel(
   locale: ActiveLocale = "en",
   maxAge = 12,
 ): string {
-  return locale === "pl"
-    ? `Dzieci do ${maxAge} lat: cena w wycenie`
-    : `Children up to ${maxAge}: rate with your quote`;
+  return tx(locale, "Children up to {0}: rate with your quote", "Dzieci do {0} lat: cena w wycenie", maxAge);
 }
 
 export function formatMinutesLocalized(
@@ -267,7 +281,7 @@ export function formatMinutesLocalized(
   locale: ActiveLocale = "en",
 ): string {
   if (minutes <= 0) {
-    return locale === "pl" ? "Krótki postój" : "Quick stop";
+    return tx(locale, "Quick stop", "Krótki postój");
   }
   if (minutes < 60) {
     return `${minutes} min`;
@@ -277,6 +291,7 @@ export function formatMinutesLocalized(
   if (locale === "pl") {
     return m === 0 ? `${h} godz.` : `${h} godz. ${m} min`;
   }
+  if (locale !== "en") return m === 0 ? tx(locale, "{0}h", undefined, h) : tx(locale, "{0}h {1}m", undefined, h, m);
   return m === 0 ? `${h}h` : `${h}h ${m}m`;
 }
 
@@ -296,7 +311,7 @@ export function localizeAvailabilityResult(
 ): DateValidationResult {
   if (locale === "en") return result;
 
-  const msg = plMessages.availability;
+  const msg = getMessagesForLocale(locale).availability;
 
   let statusLabel = msg.available;
   if (result.status === "out-of-season") statusLabel = msg.outOfSeason;
@@ -316,7 +331,12 @@ export function localizeAvailabilityResult(
         break;
       case "OUT_OF_SEASON":
         reason = date
-          ? `Wycieczka nie kursuje w tym sezonie (${formatDateLocalized(date, "pl")}).`
+          ? tx(
+              locale,
+              "This excursion does not run in this season ({0}).",
+              "Wycieczka nie kursuje w tym sezonie ({0}).",
+              formatDateLocalized(date, locale),
+            )
           : msg.outOfSeason;
         break;
       case "BLACKOUT_DATE":

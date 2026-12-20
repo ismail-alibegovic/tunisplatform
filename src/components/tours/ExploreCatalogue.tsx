@@ -54,6 +54,7 @@ import { PUBLIC_DURATIONS } from "@/lib/publicCatalogue";
 import { setTravelDates } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, SeasonFilter, Tour } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface ExploreCatalogueProps {
   tours: Tour[];
@@ -147,9 +148,7 @@ export function ExploreCatalogue({
       if (dateSeason !== "summer") return none;
       return {
         dateSeason,
-        message: pl
-          ? `Wybrana data (${formatDateLocalized(state.date, locale)}) wypada latem, a filtr pokazuje wyjazdy poza sezonem letnim.`
-          : `${formatDateLocalized(state.date, locale)} falls in summer, while the filter shows off-season excursions.`,
+        message: tx(locale, "{0} falls in summer, while the filter shows off-season excursions.", "Wybrana data ({0}) wypada latem, a filtr pokazuje wyjazdy poza sezonem letnim.", formatDateLocalized(state.date, locale)),
       };
     }
     const check = checkDateSeasonContradiction(
@@ -161,7 +160,16 @@ export function ExploreCatalogue({
       dateSeason,
       message: pl
         ? `Wybrana data (${formatDateLocalized(state.date, locale)}) wypada w sezonie: ${getSeasonLabel(dateSeason, locale)}, a filtr jest ustawiony na: ${getSeasonShortLabel(state.season as SeasonFilter, locale)}.`
-        : `${formatDateLocalized(state.date, locale)} falls in ${getSeasonLabel(dateSeason, locale).toLowerCase()}, while the filter is set to ${getSeasonShortLabel(state.season as SeasonFilter, locale).toLowerCase()}.`,
+        : tx(
+            locale,
+            "{0} falls in {1}, while the filter is set to {2}.",
+            undefined,
+            formatDateLocalized(state.date, locale),
+            locale === "de" ? getSeasonLabel(dateSeason, locale) : getSeasonLabel(dateSeason, locale).toLowerCase(),
+            locale === "de"
+              ? getSeasonShortLabel(state.season as SeasonFilter, locale)
+              : getSeasonShortLabel(state.season as SeasonFilter, locale).toLowerCase(),
+          ),
     };
   }, [state.date, state.season, locale, pl]);
 
@@ -205,7 +213,7 @@ export function ExploreCatalogue({
         { category: "all" },
       ],
       state.maxPrice && [
-        pl ? `Do ${state.maxPrice} €` : `Up to €${state.maxPrice}`,
+        tx(locale, "Up to €{0}", "Do {0} €", state.maxPrice),
         { maxPrice: "", includeOnRequest: false },
       ],
       state.tourType !== "all" && [
@@ -231,9 +239,7 @@ export function ExploreCatalogue({
               0,
               locale,
             )
-          : pl
-            ? `Osoby: ${state.travellers}+`
-            : `${state.travellers}+ travellers`,
+          : tx(locale, "{0}+ travellers", "Osoby: {0}+", state.travellers),
         { travellers: "", adults: "", children: "" },
       ],
       state.q.trim() && [`“${state.q.trim()}”`, { q: "" }],
@@ -407,7 +413,7 @@ export function ExploreCatalogue({
               data-testid="contradiction-switch-season"
               onClick={() => update({ season: contradiction.dateSeason! })}
             >
-              {pl ? "Pokaż sezon:" : "Switch to"}{" "}
+              {tx(locale, "Switch to", "Pokaż sezon:")}{" "}
               {getSeasonShortLabel(contradiction.dateSeason, locale)}
             </Button>
             <Button
@@ -424,7 +430,7 @@ export function ExploreCatalogue({
               data-testid="contradiction-clear-date"
               onClick={() => update({ date: "" })}
             >
-              {pl ? "Wyczyść datę" : "Clear the date"}
+              {tx(locale, "Clear the date", "Wyczyść datę")}
             </Button>
           </div>
         </div>
@@ -447,11 +453,11 @@ export function ExploreCatalogue({
                 "wycieczki",
                 "wycieczek",
               )
-            : `excursion${availableTours.length === 1 ? "" : "s"}`}
+            : tx(locale, "{0, plural, one {excursion} other {excursions}}", undefined, availableTours.length)}
           {cityName && (
             <span className="max-sm:hidden">
               {" "}
-              {pl ? "· wyjazd:" : "from"} {cityName}
+              {tx(locale, "from", "· wyjazd:")} {cityName}
             </span>
           )}
           {state.date && (
@@ -487,7 +493,7 @@ export function ExploreCatalogue({
         </select>
         <div
           role="group"
-          aria-label={pl ? "Widok katalogu" : "Catalogue view"}
+          aria-label={tx(locale, "Catalogue view", "Widok katalogu")}
           className="flex shrink-0 rounded-full bg-linen p-0.5"
         >
           {(["grid", "list"] as const).map((view) => {
@@ -524,7 +530,7 @@ export function ExploreCatalogue({
               key={label}
               type="button"
               onClick={() => update(patch)}
-              aria-label={`${pl ? "Usuń filtr" : "Remove filter"}: ${label}`}
+              aria-label={`${tx(locale, "Remove filter", "Usuń filtr")}: ${label}`}
               className={cn(
                 "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-linen px-4 text-sm font-semibold transition-colors hover:bg-linen-deep",
                 ("city" in patch || "duration" in patch) && "max-lg:hidden",
@@ -558,13 +564,18 @@ export function ExploreCatalogue({
         <p data-testid="on-request-price-note" className="mt-4 text-slate">
           {pl
             ? `Poza tym limitem: ${formatToursCount(hiddenOnRequestCount, "pl")} z ceną na zapytanie.`
-            : `${formatToursCount(hiddenOnRequestCount, "en")} with a price on request ${hiddenOnRequestCount === 1 ? "is" : "are"} hidden.`}{" "}
+            : tx(
+                locale,
+                "{0, plural, one {# excursion with a price on request is hidden.} other {# excursions with a price on request are hidden.}}",
+                undefined,
+                hiddenOnRequestCount,
+              )}{" "}
           <button
             type="button"
             onClick={() => update({ includeOnRequest: true })}
             className="min-h-11 cursor-pointer font-bold text-accent"
           >
-            {pl ? "Pokaż je" : "Show them"}
+            {tx(locale, "Show them", "Pokaż je")}
           </button>
         </p>
       )}
@@ -581,7 +592,7 @@ export function ExploreCatalogue({
             <Button onClick={clearAll}>{messages.catalogue.clearFilters}</Button>
             {state.date && (
               <Button variant="outline" onClick={() => update({ date: "", until: "" })}>
-                {pl ? "Wyczyść datę" : "Clear the date"}
+                {tx(locale, "Clear the date", "Wyczyść datę")}
               </Button>
             )}
             {state.city !== "all" && (
@@ -663,9 +674,7 @@ export function ExploreCatalogue({
             <h2 className="text-2xl">
               {stayEnd
                 ? `${copy.notDuringStay} (${unavailableOnDate.length})`
-                : pl
-                  ? `Nie odbywają się ${formatDateLocalized(state.date, locale)} (${unavailableOnDate.length})`
-                  : `Not running on ${formatDateLocalized(state.date, locale)} (${unavailableOnDate.length})`}
+                : tx(locale, "Not running on {0} ({1})", "Nie odbywają się {0} ({1})", formatDateLocalized(state.date, locale), unavailableOnDate.length)}
             </h2>
             <ChevronDown
               className={cn(
@@ -707,7 +716,7 @@ export function ExploreCatalogue({
                         }
                         className="self-start"
                       >
-                        {pl ? "Sprawdź" : "Try"}{" "}
+                        {tx(locale, "Try", "Sprawdź")}{" "}
                         {formatDateLocalized(nextAvailableDate, locale)}
                       </Button>
                     )}
@@ -747,7 +756,7 @@ export function ExploreCatalogue({
               data-testid="mobile-filters-clear"
               onClick={() => setDraft(EMPTY)}
             >
-              {pl ? "Wyczyść" : "Clear"}
+              {tx(locale, "Clear", "Wyczyść")}
             </Button>
             <Button
               data-testid="mobile-filters-apply"

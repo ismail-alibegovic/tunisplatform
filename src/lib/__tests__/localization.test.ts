@@ -69,25 +69,22 @@ function collectLeafPaths(obj: unknown, prefix = ""): Map<string, string> {
 }
 
 describe("locale configuration & Accept-Language parsing", () => {
-  it("enables only EN and PL while keeping bs/fr/de/it disabled in registry", () => {
-    expect(ACTIVE_LOCALES).toEqual(["en", "pl"]);
-    expect(isActiveLocale("en")).toBe(true);
-    expect(isActiveLocale("pl")).toBe(true);
-    expect(isActiveLocale("bs")).toBe(false);
-    expect(isActiveLocale("fr")).toBe(false);
-
-    expect(LOCALE_REGISTRY.en.enabled).toBe(true);
-    expect(LOCALE_REGISTRY.pl.enabled).toBe(true);
-    expect(LOCALE_REGISTRY.bs.enabled).toBe(false);
-    expect(LOCALE_REGISTRY.fr.enabled).toBe(false);
-    expect(LOCALE_REGISTRY.de.enabled).toBe(false);
-    expect(LOCALE_REGISTRY.it.enabled).toBe(false);
+  it("publishes the six release languages and keeps Serbian and Arabic unpublished", () => {
+    expect(ACTIVE_LOCALES).toEqual(["en", "pl", "fr", "de", "it", "bs"]);
+    for (const code of ["en", "pl", "fr", "de", "it", "bs"]) {
+      expect(isActiveLocale(code)).toBe(true);
+      expect(LOCALE_REGISTRY[code as keyof typeof LOCALE_REGISTRY].enabled).toBe(true);
+    }
+    expect(isActiveLocale("sr")).toBe(false);
+    expect(isActiveLocale("ar")).toBe(false);
   });
 
   it("resolves Accept-Language header weights cleanly", () => {
     expect(parseAcceptLanguageLocale("pl-PL,pl;q=0.9,en-US;q=0.8")).toBe("pl");
     expect(parseAcceptLanguageLocale("en-GB,en;q=0.9,pl;q=0.4")).toBe("en");
-    expect(parseAcceptLanguageLocale("de-DE,fr;q=0.8")).toBe("en");
+    expect(parseAcceptLanguageLocale("de-DE,fr;q=0.8")).toBe("de");
+    expect(parseAcceptLanguageLocale("hr-HR,en;q=0.5")).toBe("bs");
+    expect(parseAcceptLanguageLocale("es-ES,pt;q=0.8")).toBe("en");
     expect(parseAcceptLanguageLocale(null)).toBe("en");
   });
 });

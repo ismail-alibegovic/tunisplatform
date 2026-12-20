@@ -1,4 +1,5 @@
 import type { ActiveLocale } from "@/config/locales";
+import { pickCopy } from "./catalog";
 
 /** UK government travel advice for Tunisia, read on 14 December 2026. */
 const TRAVEL_ADVICE =
@@ -190,6 +191,6 @@ export function getGuideTopics(locale: ActiveLocale) {
     places,
     tripsHref,
     sourceUrl,
-    ...text[locale],
+    ...pickCopy(locale, text.en, text.pl, `guide.${id}`),
   }));
 }

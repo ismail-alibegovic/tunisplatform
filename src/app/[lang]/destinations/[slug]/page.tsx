@@ -11,7 +11,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Crumbs } from "@/components/ui/Crumbs";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { DEPARTURE_HUBS, getLocalizedDepartureHubs } from "@/config/navigation";
 import { getAttractions } from "@/lib/data";
 import { kmBetween } from "@/lib/geo";
@@ -23,6 +23,7 @@ import {
 } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import type { DepartureHubSlug } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -40,6 +41,7 @@ export async function generateMetadata({
   const town = await getLocalizedDestinationBySlug(slug, locale);
   if (!town) return { robots: { index: false, follow: false } };
   return {
+    alternates: localeAlternates(lang, `/destinations/${slug}`),
     title: getPlacesCopy(locale)
       .town.title.map((part) => fill(part, { city: town.name }))
       .join(" ")
@@ -109,8 +111,8 @@ export default async function DestinationDetailPage({
     ...near.map(
       (place): DestinationMapMarker => ({
         id: place.id,
-        label: place[lang].name,
-        subtitle: place[lang].description,
+        label: pickLocalized(place, lang).name,
+        subtitle: pickLocalized(place, lang).description,
         kind: "attraction",
         coordinates: place.coordinates,
       }),
@@ -237,11 +239,11 @@ export default async function DestinationDetailPage({
                       href={`/guide/${place.id}`}
                       className="hover:text-accent"
                     >
-                      {place[lang].name}
+                      {pickLocalized(place, lang).name}
                     </LocaleLink>
                   </h3>
                   <p className="mt-1.5 leading-relaxed text-slate">
-                    {place[lang].description}
+                    {pickLocalized(place, lang).description}
                   </p>
                 </li>
               );

@@ -14,6 +14,7 @@ import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { recommendTours, type RecommendReason } from "@/lib/recommend";
 import { useToday } from "@/lib/useToday";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface RelatedPool {
   tours: Tour[];
@@ -85,7 +86,7 @@ export function RelatedTours({
             href="/tours"
             className="inline-flex min-h-11 items-center font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
           >
-            {locale === "pl" ? "Wszystkie wycieczki" : "All excursions"}
+            {tx(locale, "All excursions", "Wszystkie wycieczki")}
           </LocaleLink>
         </div>
         <div className="rail-bleed mt-6 flex snap-x gap-4 overflow-x-auto md:mt-9 md:grid md:grid-cols-3 md:gap-x-7 md:overflow-visible">

@@ -20,6 +20,7 @@ import { useScrollLock } from "@/components/ui/useScrollLock";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import type { TourImage } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface PhotoGalleryProps {
   images: TourImage[];
@@ -44,7 +45,6 @@ function getMdServerSnapshot(): boolean {
 
 export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const td = messages.tourDetail;
 
   const orderedImages = useMemo(
@@ -163,7 +163,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
 
   return (
     <section
-      aria-label={isPl ? "Zdjęcia z wycieczki" : "Excursion photography"}
+      aria-label={tx(locale, "Excursion photography", "Zdjęcia z wycieczki")}
     >
       {/* Phones: edge to edge, with the page laid over its foot */}
       <div className="relative bg-linen md:hidden">
@@ -173,7 +173,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
           data-testid="gallery-mobile-carousel"
           role="region"
           aria-roledescription="carousel"
-          aria-label={isPl ? `${tourTitle} — zdjęcia` : `${tourTitle} photos`}
+          aria-label={tx(locale, "{0} photos", "{0} — zdjęcia", tourTitle)}
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
         >
           {orderedImages.map((img, idx) => (
@@ -187,9 +187,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                   : `gallery-mobile-slide-${idx}`
               }
               aria-label={
-                isPl
-                  ? `Otwórz zdjęcie ${idx + 1} z ${totalCount} na pełnym ekranie: ${img.alt}`
-                  : `Open photo ${idx + 1} of ${totalCount} in fullscreen: ${img.alt}`
+                tx(locale, "Open photo {0} of {1} in fullscreen: {2}", "Otwórz zdjęcie {0} z {1} na pełnym ekranie: {2}", idx + 1, totalCount, img.alt)
               }
               className="relative block aspect-[1/1] w-full shrink-0 cursor-pointer snap-center snap-always overflow-hidden sm:aspect-[3/2]"
             >
@@ -211,9 +209,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
           onClick={() => openAt(carouselIndex)}
           data-testid={!isMdUp ? "gallery-view-all-btn" : undefined}
           aria-label={
-            isPl
-              ? `Zobacz wszystkie zdjęcia (${totalCount}) na pełnym ekranie`
-              : `View all ${totalCount} photos in fullscreen`
+            tx(locale, "View all {0} photos in fullscreen", "Zobacz wszystkie zdjęcia ({0}) na pełnym ekranie", totalCount)
           }
           className="absolute right-4 top-4 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-paper text-ink"
         >
@@ -232,7 +228,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
           <div
             className="absolute bottom-11 left-3 flex items-center rounded-full bg-petrol-deep/60 px-1"
             role="tablist"
-            aria-label={isPl ? "Slajdy zdjęć" : "Photo slides"}
+            aria-label={tx(locale, "Photo slides", "Slajdy zdjęć")}
           >
             {orderedImages.map((img, idx) => {
               const isCurrent = idx === carouselIndex;
@@ -243,7 +239,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                   role="tab"
                   aria-selected={isCurrent}
                   aria-label={
-                    isPl ? `Przejdź do zdjęcia ${idx + 1}` : `Go to photo ${idx + 1}`
+                    tx(locale, "Go to photo {0}", "Przejdź do zdjęcia {0}", idx + 1)
                   }
                   onClick={() => scrollCarouselTo(idx)}
                   className="grid h-7 w-6 cursor-pointer place-items-center"
@@ -287,9 +283,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                       : undefined
                 }
                 aria-label={
-                  isPl
-                    ? `Otwórz zdjęcie ${idx + 1}: ${img.alt}`
-                    : `Open photo ${idx + 1}: ${img.alt}`
+                  tx(locale, "Open photo {0}: {1}", "Otwórz zdjęcie {0}: {1}", idx + 1, img.alt)
                 }
                 className={cn(
                   "group relative cursor-pointer overflow-hidden bg-linen focus-visible:z-10 focus-visible:-outline-offset-4",
@@ -451,7 +445,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                 </p>
                 {currentImage.credit && (
                   <p className="tabular-nums text-[13px] text-aqua/85 shrink-0">
-                    {isPl ? "Zdjęcie:" : "Photo:"} {currentImage.credit}
+                    {tx(locale, "Photo:", "Zdjęcie:")} {currentImage.credit}
                     {currentImage.license ? ` (${currentImage.license})` : ""}
                   </p>
                 )}
@@ -465,7 +459,7 @@ export function PhotoGallery({ images, tourTitle }: PhotoGalleryProps) {
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-label={
-                        isPl ? `Wybierz zdjęcie ${idx + 1}` : `Select photo ${idx + 1}`
+                        tx(locale, "Select photo {0}", "Wybierz zdjęcie {0}", idx + 1)
                       }
                       className={cn(
                         "relative h-11 w-16 shrink-0 overflow-hidden rounded-lg border transition-opacity cursor-pointer",

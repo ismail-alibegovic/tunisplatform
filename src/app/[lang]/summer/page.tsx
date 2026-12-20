@@ -9,7 +9,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip } from "@/components/ui/MonthStrip";
 import { DemoNote } from "@/components/ui/DemoNote";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import {
   getLocalizedCatalogService,
@@ -31,10 +31,7 @@ export async function generateMetadata({
   return {
     title: copy.metaTitle,
     description: copy.body,
-    alternates: {
-      canonical: `/${lang}/summer`,
-      languages: { en: "/en/summer", pl: "/pl/summer" },
-    },
+    alternates: localeAlternates(lang, "/summer"),
     robots: { index: false, follow: false },
   };
 }

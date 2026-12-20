@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css";
 import { addBaseTiles } from "@/components/maps/baseTiles";
 import { Hand, Lock } from "lucide-react";
 import { prefixHrefWithLocale, useLocale } from "@/context/LocaleContext";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface DestinationMapMarker {
   id: string;
@@ -131,23 +132,15 @@ export default function DestinationMapInner({
 
       const kindLabel =
         marker.kind === "hub"
-          ? isPl
-            ? "Miasto wyjazdu"
-            : "Departure town"
+          ? tx(locale, "Departure town", "Miasto wyjazdu")
           : marker.kind === "pickup"
-            ? isPl
-              ? "Strefa odbioru z hotelu"
-              : "Hotel pickup area"
-            : isPl
-              ? "Miejsce w pobliżu"
-              : "Place nearby";
+            ? tx(locale, "Hotel pickup area", "Strefa odbioru z hotelu")
+            : tx(locale, "Place nearby", "Miejsce w pobliżu");
 
       const localizedHref = marker.href
         ? prefixHrefWithLocale(marker.href, locale)
         : undefined;
-      const viewCta = isPl
-        ? "Wycieczki z tego miasta"
-        : "Excursions from this town";
+      const viewCta = tx(locale, "Excursions from this town", "Wycieczki z tego miasta");
 
       const linkHtml = localizedHref
         ? `<div style="margin-top:8px;"><a href="${escapeHtml(localizedHref)}" style="display:inline-block;padding:4px 0;color:#073D45;font-weight:600;text-decoration:underline;font-size:14px;">${escapeHtml(viewCta)}</a></div>`
@@ -250,9 +243,7 @@ export default function DestinationMapInner({
             isTouchGuardActive && !isInteractive ? "pan-y" : "none",
         }}
         aria-label={
-          isPl
-            ? "Interaktywna mapa miast wyjazdu i stref odbioru z hoteli"
-            : "Interactive departure city and hotel pickup area map"
+          tx(locale, "Interactive departure city and hotel pickup area map", "Interaktywna mapa miast wyjazdu i stref odbioru z hoteli")
         }
       />
 
@@ -264,7 +255,7 @@ export default function DestinationMapInner({
             className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ivory px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-linen cursor-pointer"
           >
             <Hand className="h-4 w-4 text-accent" strokeWidth={1.75} />
-            <span>{isPl ? "Dotknij, aby przeglądać mapę" : "Tap to explore map"}</span>
+            <span>{tx(locale, "Tap to explore map", "Dotknij, aby przeglądać mapę")}</span>
           </button>
         </div>
       )}
@@ -277,7 +268,7 @@ export default function DestinationMapInner({
             className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ivory px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-linen cursor-pointer"
           >
             <Lock className="h-3.5 w-3.5 text-petrol" strokeWidth={1.75} />
-            <span>{isPl ? "Zablokuj przewijanie" : "Lock scroll"}</span>
+            <span>{tx(locale, "Lock scroll", "Zablokuj przewijanie")}</span>
           </button>
         </div>
       )}

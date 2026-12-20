@@ -9,7 +9,7 @@ import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getExtendedCollections } from "@/lib/data";
 import { formatToursCount } from "@/lib/i18n/formatting";
 import { getPlacesCopy } from "@/lib/i18n/places";
@@ -40,6 +40,7 @@ export async function generateMetadata({
   const collection = collections.find((c) => c.slug === slug);
   if (!collection) return {};
   return {
+    alternates: localeAlternates(lang, `/collections/${slug}`),
     title: collection.title,
     description: collection.description,
     robots: { index: false, follow: false },

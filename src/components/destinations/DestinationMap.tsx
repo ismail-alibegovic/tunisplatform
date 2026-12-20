@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { DestinationMapMarker } from "@/components/destinations/DestinationMapInner";
 import { useLocale } from "@/context/LocaleContext";
+import { tx } from "@/lib/i18n/catalog";
 
 function MapLoadingFallback() {
   const { locale } = useLocale();
   return (
     <div className="flex h-full w-full items-center justify-center rounded-[1.5rem] bg-linen px-4 text-center text-[15px] text-slate">
-      {locale === "pl"
-        ? "Ładowanie mapy…"
-        : "Loading the map…"}
+      {tx(locale, "Loading the map…", "Ładowanie mapy…")}
     </div>
   );
 }
@@ -36,7 +35,6 @@ export function DestinationMap({
   ...rest
 }: DestinationMapProps) {
   const { locale } = useLocale();
-  const isPl = locale === "pl";
   const hostRef = useRef<HTMLDivElement>(null);
   const [shouldMount, setShouldMount] = useState(
     () =>
@@ -76,20 +74,18 @@ export function DestinationMap({
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm">
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-3 shrink-0 rounded-full bg-terracotta" />
-          {isPl ? "Miasto wyjazdu" : "Departure town"}
+          {tx(locale, "Departure town", "Miasto wyjazdu")}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-3 shrink-0 rounded-full bg-petrol" />
-          {isPl ? "Strefa odbioru z hotelu" : "Hotel pickup area"}
+          {tx(locale, "Hotel pickup area", "Strefa odbioru z hotelu")}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-3 shrink-0 rounded-full border-2 border-petrol bg-ivory" />
-          {isPl ? "Miejsce w pobliżu" : "Place nearby"}
+          {tx(locale, "Place nearby", "Miejsce w pobliżu")}
         </span>
         <span className="basis-full leading-snug">
-          {isPl
-            ? "Położenie jest przybliżone."
-            : "Positions are approximate."}
+          {tx(locale, "Positions are approximate.", "Położenie jest przybliżone.")}
         </span>
       </div>
     </div>

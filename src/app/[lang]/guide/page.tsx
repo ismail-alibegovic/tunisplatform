@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { Crumbs } from "@/components/ui/Crumbs";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getAttractions } from "@/lib/data";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getGuideTopics } from "@/lib/i18n/guideContent";
@@ -15,6 +15,7 @@ import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { getPlaceIds } from "@/lib/recommend";
 import { SEASONS } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 type Params = Promise<{ lang: string }>;
 
@@ -29,10 +30,7 @@ export async function generateMetadata({
   return {
     title: copy.metaTitle,
     description: copy.metaBody,
-    alternates: {
-      canonical: `/${locale}/guide`,
-      languages: { en: "/en/guide", pl: "/pl/guide" },
-    },
+    alternates: localeAlternates(lang, "/guide"),
   };
 }
 
@@ -52,7 +50,7 @@ export default async function GuidePage({ params }: { params: Params }) {
       tripCounts.set(id, (tripCounts.get(id) ?? 0) + 1);
     }
   }
-  const nameOf = (id: string) => places.find((p) => p.id === id)?.[lang].name;
+  const nameOf = (id: string) => (() => { const p = places.find((item) => item.id === id); return p ? pickLocalized(p, lang).name : undefined; })();
   const regions = Object.entries(copy.regions).filter(([key]) => key !== "all");
 
   return (
@@ -220,7 +218,7 @@ export default async function GuidePage({ params }: { params: Params }) {
                             />
                           </span>
                           <span className="mt-3 block text-lg font-extrabold leading-tight tracking-[-0.03em] group-hover:text-accent">
-                            {place[lang].name}
+                            {pickLocalized(place, lang).name}
                           </span>
                           {count > 0 && (
                             <span className="mt-1 block text-sm text-slate">

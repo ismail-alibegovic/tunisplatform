@@ -7,6 +7,7 @@ import type {
   Tour,
   Traveller,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export const CHECKOUT_CUSTOMER_STORAGE_KEY = "adaymore_checkout_customer_v1";
 export const CHECKOUT_CUSTOMER_DRAFT_STORAGE_KEY =
@@ -23,7 +24,6 @@ export type CheckoutPageStep = 1 | 2 | 3 | 4 | 5;
 
 export function createCheckoutContactSchema(locale: ActiveLocale = "en") {
   const v = getMessages(locale).checkout.validation;
-  const isPl = locale === "pl";
   return z.object({
     firstName: z.string().trim().min(1, v.firstNameRequired),
     lastName: z.string().trim().min(1, v.lastNameRequired),
@@ -35,9 +35,7 @@ export function createCheckoutContactSchema(locale: ActiveLocale = "en") {
       .trim()
       .min(
         2,
-        isPl
-          ? "Podaj kraj / narodowość."
-          : "Country / nationality is required.",
+        tx(locale, "Country / nationality is required.", "Podaj kraj / narodowość."),
       ),
   });
 }

@@ -6,7 +6,7 @@ import { CircuitsBrowser } from "@/components/journeys/CircuitsBrowser";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { toCircuitSummary } from "@/lib/circuitView";
 import { formatDaysCount, formatPriceEur } from "@/lib/i18n/formatting";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
@@ -25,10 +25,7 @@ export async function generateMetadata({
   return {
     title: circuits.metaTitle,
     description: circuits.body,
-    alternates: {
-      canonical: `/${lang}/circuits`,
-      languages: { en: "/en/circuits", pl: "/pl/circuits" },
-    },
+    alternates: localeAlternates(lang, "/circuits"),
     robots: { index: false, follow: false },
   };
 }

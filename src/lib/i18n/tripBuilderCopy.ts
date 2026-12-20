@@ -1,5 +1,6 @@
 import type { ActiveLocale } from "@/config/locales";
 import type { Attraction } from "@/types/domain";
+import { pickCopy } from "./catalog";
 
 export interface TripBuilderCopy {
   crumbHome: string;
@@ -577,5 +578,5 @@ const PL_COPY: TripBuilderCopy = {
 };
 
 export function getTripBuilderCopy(locale: ActiveLocale): TripBuilderCopy {
-  return locale === "pl" ? PL_COPY : EN_COPY;
+  return pickCopy(locale, EN_COPY, PL_COPY, "tripBuilder");
 }

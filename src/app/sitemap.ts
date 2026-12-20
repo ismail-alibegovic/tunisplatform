@@ -16,10 +16,9 @@ function buildLocalizedEntries(
     changeFrequency,
     priority,
     alternates: {
-      languages: {
-        en: `${baseUrl}/en${path}`,
-        pl: `${baseUrl}/pl${path}`,
-      },
+      languages: Object.fromEntries(
+        ACTIVE_LOCALES.map((locale) => [locale, `${baseUrl}/${locale}${path}`]),
+      ),
     },
   }));
 }

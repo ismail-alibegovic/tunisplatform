@@ -5,7 +5,7 @@ import { GuideCard } from "@/components/about/GuideCard";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale } from "@/config/locales";
+import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { getGuides } from "@/lib/data";
 import { getPlacesCopy } from "@/lib/i18n/places";
@@ -22,6 +22,7 @@ export async function generateMetadata({
   const { lang } = await params;
   const copy = getPlacesCopy(isActiveLocale(lang) ? lang : "en").about;
   return {
+    alternates: localeAlternates(lang, "/about"),
     title: copy.metaTitle,
     description: copy.body,
     robots: { index: false, follow: false },

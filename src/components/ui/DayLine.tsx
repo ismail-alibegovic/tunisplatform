@@ -2,6 +2,7 @@ import { getSiteCopy } from "@/lib/i18n/site";
 import type { ActiveLocale } from "@/config/locales";
 import { getDaySpan } from "@/lib/dayline";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface DayLineProps {
   departure: string;
@@ -25,18 +26,12 @@ export function describeDay(
   const span = getDaySpan(departure, back);
   if (!span) return `${departure} – ${back}`;
   if (days > 2) {
-    return locale === "pl"
-      ? `Wyjazd ${span.out}, powrót ${days}. dnia o ${span.back}`
-      : `Out at ${span.out}, back on day ${days} at ${span.back}`;
+    return tx(locale, "Out at {0}, back on day {1} at {2}", "Wyjazd {0}, powrót {1}. dnia o {2}", span.out, days, span.back);
   }
   if (days > 1) {
-    return locale === "pl"
-      ? `Wyjazd ${span.out}, powrót następnego dnia o ${span.back}`
-      : `Out at ${span.out}, back the next day at ${span.back}`;
+    return tx(locale, "Out at {0}, back the next day at {1}", "Wyjazd {0}, powrót następnego dnia o {1}", span.out, span.back);
   }
-  return locale === "pl"
-    ? `Wyjazd ${span.out}, powrót ${span.back}`
-    : `Out at ${span.out}, back by ${span.back}`;
+  return tx(locale, "Out at {0}, back by {1}", "Wyjazd {0}, powrót {1}", span.out, span.back);
 }
 
 /** Each hotel day from 6:00 to 22:00, with the part spent on the excursion. */

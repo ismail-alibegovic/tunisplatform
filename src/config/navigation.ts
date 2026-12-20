@@ -1,8 +1,9 @@
-import type { ActiveLocale } from "@/config/locales";
+import type { ActiveLocale, InlineLocale } from "@/config/locales";
 import type {
   DepartureHubSlug,
   ExperienceCategorySlug,
 } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 export interface NavLink {
   label: string;
@@ -159,7 +160,7 @@ export const FOOTER_LINK_GROUPS: { title: string; links: NavLink[] }[] = [
 ];
 
 export const DEPARTURE_HUBS_BY_LOCALE: Record<
-  ActiveLocale,
+  InlineLocale,
   Record<
     DepartureHubSlug,
     { name: string; regionLabel: string; shortDescription: string }
@@ -244,7 +245,7 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
 };
 
 export const EXPERIENCE_CATEGORIES_BY_LOCALE: Record<
-  ActiveLocale,
+  InlineLocale,
   Record<
     ExperienceCategorySlug,
     { name: string; shortName: string; description: string }
@@ -322,8 +323,9 @@ export function getDepartureHubMeta(
 ): DepartureHubMeta | undefined {
   const base = DEPARTURE_HUBS.find((hub) => hub.slug === slug);
   if (!base) return undefined;
-  const localized = DEPARTURE_HUBS_BY_LOCALE[locale]?.[base.slug];
-  if (!localized || locale === "en") return base;
+  if (locale === "en") return base;
+  const localized = pickLocalized(DEPARTURE_HUBS_BY_LOCALE, locale)[base.slug];
+  if (!localized) return base;
   return {
     ...base,
     name: localized.name,
@@ -344,8 +346,9 @@ export function getCategoryMeta(
 ): ExperienceCategoryMeta | undefined {
   const base = EXPERIENCE_CATEGORIES.find((cat) => cat.slug === slug);
   if (!base) return undefined;
-  const localized = EXPERIENCE_CATEGORIES_BY_LOCALE[locale]?.[base.slug];
-  if (!localized || locale === "en") return base;
+  if (locale === "en") return base;
+  const localized = pickLocalized(EXPERIENCE_CATEGORIES_BY_LOCALE, locale)[base.slug];
+  if (!localized) return base;
   return {
     ...base,
     name: localized.name,

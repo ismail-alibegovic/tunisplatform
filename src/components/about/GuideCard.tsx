@@ -2,6 +2,7 @@ import type { ActiveLocale } from "@/config/locales";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { cn } from "@/lib/utils";
 import type { Guide } from "@/types/domain";
+import { pickLocalized } from "@/lib/i18n/catalog";
 
 /** Names of languages in the reader's language, e.g. "Polish, German". */
 export function formatGuideLanguages(
@@ -26,7 +27,7 @@ export function GuideCard({
   size?: "sm" | "lg";
 }) {
   const copy = getSiteCopy(locale).team;
-  const text = guide[locale];
+  const text = pickLocalized(guide, locale);
   const large = size === "lg";
   return (
     <article

@@ -18,6 +18,7 @@ import {
   type TransferDirection,
   type TransferRequest,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface VipEnquiryFormProps {
   vipTours: Tour[];
@@ -34,7 +35,6 @@ function getDefaultStartDate(): string {
 
 export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const { preferredDepartureCity, setPreferredDepartureCity, isHydrated } =
     useTravelPreferences();
 
@@ -65,9 +65,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
   const [transferDirection, setTransferDirection] =
     useState<TransferDirection>("airport-to-hotel");
   const [airport, setAirport] = useState<string>(
-    isPl
-      ? "Lotnisko Monastir Habib Bourguiba (MIR)"
-      : "Monastir Habib Bourguiba Airport (MIR)",
+    tx(locale, "Monastir Habib Bourguiba Airport (MIR)", "Lotnisko Monastir Habib Bourguiba (MIR)"),
   );
   const [destinationOrHotel, setDestinationOrHotel] = useState<string>("");
   const [transferDate, setTransferDate] = useState<string>(getDefaultStartDate);
@@ -186,9 +184,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
     const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
     const nextErrors: Record<string, string> = {};
     if (!airport.trim()) {
-      nextErrors.airport = isPl
-        ? "Podaj lotnisko lub punkt odbioru."
-        : "Please enter an airport or pickup point.";
+      nextErrors.airport = tx(locale, "Please enter an airport or pickup point.", "Podaj lotnisko lub punkt odbioru.");
     }
     if (!destinationOrHotel.trim()) {
       nextErrors.destinationOrHotel = messages.checkout.validation.hotelRequired;
@@ -241,9 +237,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
     setListVersion((v) => v + 1);
   };
 
-  const localDemoNotice = isPl
-    ? "Zapisano lokalnie w tej przeglądarce (tryb podglądu) — żadne środki nie zostały pobrane, a zgłoszenie nie zostało wysłane do zewnętrznego serwera."
-    : "Saved locally in this browser (preview mode) — no payment was charged and no request was sent to an external server.";
+  const localDemoNotice = tx(locale, "Saved locally in this browser (preview mode) — no payment was charged and no request was sent to an external server.", "Zapisano lokalnie w tej przeglądarce (tryb podglądu) — żadne środki nie zostały pobrane, a zgłoszenie nie zostało wysłane do zewnętrznego serwera.");
 
   return (
     <section
@@ -344,7 +338,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       setTransferReceipt(null);
                     }}
                   >
-                    {isPl ? "Wyślij kolejne zapytanie" : "Submit another enquiry"}
+                    {tx(locale, "Submit another enquiry", "Wyślij kolejne zapytanie")}
                   </Button>
                   <LocaleLink
                     href="/build-your-trip"
@@ -420,9 +414,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                         className={INPUT_CLASS}
                       >
                         <option value="">
-                          {isPl
-                            ? "Trasa indywidualna / kilka przystanków"
-                            : "Custom / multi-stop itinerary"}
+                          {tx(locale, "Custom / multi-stop itinerary", "Trasa indywidualna / kilka przystanków")}
                         </option>
                         {vipTours.map((tour) => (
                           <option key={tour.slug} value={tour.slug}>
@@ -459,7 +451,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                           htmlFor="vip-duration"
                           className="block truncate text-sm text-slate"
                         >
-                          {isPl ? "Dni" : "Days"}
+                          {tx(locale, "Days", "Dni")}
                         </label>
                         <input
                           id="vip-duration"
@@ -859,9 +851,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder={
-                        isPl
-                          ? "Preferowana godzina wyjazdu, przystanki, język przewodnika..."
-                          : "Preferred departure time, photo stops, guide language..."
+                        tx(locale, "Preferred departure time, photo stops, guide language...", "Preferowana godzina wyjazdu, przystanki, język przewodnika...")
                       }
                       className={INPUT_CLASS}
                     />
@@ -870,9 +860,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
 
                 <div className="flex flex-col gap-5 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
                   <p className="max-w-sm text-sm leading-relaxed text-slate">
-                    {isPl
-                      ? "Wyceny VIP przygotowywane są indywidualnie — brak automatycznego obciążenia."
-                      : "VIP requests are quoted personally — zero automatic charge."}
+                    {tx(locale, "VIP requests are quoted personally — zero automatic charge.", "Wyceny VIP przygotowywane są indywidualnie — brak automatycznego obciążenia.")}
                   </p>
                   <Button
                     type="submit"
@@ -894,9 +882,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
             {recentQuotes.length > 0 && (
               <div className="mt-8">
                 <p className="font-bold">
-                  {isPl
-                    ? "Zapisane zapytania w tej przeglądarce"
-                    : "Enquiries saved in this browser"}
+                  {tx(locale, "Enquiries saved in this browser", "Zapisane zapytania w tej przeglądarce")}
                 </p>
                 <ul className="mt-2 border-t border-ink/20">
                   {recentQuotes.map((q) => (

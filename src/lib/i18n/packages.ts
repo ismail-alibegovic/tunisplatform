@@ -1,4 +1,5 @@
 import type { ActiveLocale } from "@/config/locales";
+import { pickCopy, tx } from "./catalog";
 
 const en = {
   metaTitle: "Excursion packages",
@@ -96,7 +97,7 @@ const pl: typeof en = {
 export type PackagesCopy = typeof en;
 
 export function getPackagesCopy(locale: ActiveLocale): PackagesCopy {
-  return locale === "pl" ? pl : en;
+  return pickCopy(locale, en, pl, "packages");
 }
 
 /** Shown beside a price: who set it. */
@@ -105,7 +106,9 @@ export function priceStatusLabel(
   locale: ActiveLocale,
 ): string | null {
   if (status !== "proposed") return null;
-  return locale === "pl"
-    ? "Cena orientacyjna, czeka na akceptację organizatora."
-    : "Indicative price, pending operator approval.";
+  return tx(
+    locale,
+    "Indicative price, pending operator approval.",
+    "Cena orientacyjna, czeka na akceptację organizatora.",
+  );
 }

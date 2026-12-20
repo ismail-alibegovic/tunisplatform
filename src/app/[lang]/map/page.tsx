@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TunisiaMasterMap } from "@/components/maps/TunisiaMasterMap";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { toTourIndex } from "@/lib/tourIndex";
@@ -17,10 +17,7 @@ export async function generateMetadata({
   return {
     title: copy.metaTitle,
     description: copy.metaBody,
-    alternates: {
-      canonical: `/${locale}/map`,
-      languages: { en: "/en/map", pl: "/pl/map", "x-default": "/en/map" },
-    },
+    alternates: localeAlternates(lang, "/map"),
   };
 }
 

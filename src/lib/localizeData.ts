@@ -6,6 +6,9 @@ import plEditorial from "../../data/i18n/pl/editorial.pl.json";
 import plExcursions from "../../data/i18n/pl/excursions.pl.json";
 import plMedia from "../../data/i18n/pl/media.pl.json";
 import type { ActiveLocale } from "@/config/locales";
+import "@/lib/i18n/catalogs.server";
+import { dataTextFn, hasDataCatalog } from "@/lib/i18n/dataCatalogs.server";
+import { addInlineTranslations, translateCollection, translateDestination, translateFaqs, translateTour } from "@/lib/i18n/dataText";
 import {
   getDestinationDossiers,
   getExtendedCollections,
@@ -188,6 +191,13 @@ export async function getLocalizedMediaMap(
   }
 
   if (locale === "en") return baseMap;
+  if (hasDataCatalog(locale)) {
+    const t = dataTextFn(locale);
+    for (const id of Object.keys(baseMap)) {
+      baseMap[id] = { alt: t(baseMap[id].alt), caption: t(baseMap[id].caption) };
+    }
+    return baseMap;
+  }
 
   const overlay = await readOptionalJson<LocalizedMediaOverlay>(
     `data/i18n/${locale}/media.${locale}.json`,
@@ -350,6 +360,14 @@ async function localizeTours(
   if (locale === "en") {
     return tours.map((t) => applyTourOverlay(t, undefined, mediaMap));
   }
+  if (hasDataCatalog(locale)) {
+    // Guide languages stay as English names in the data (filters and the
+    // circuit planner match on them); the components name them per locale.
+    const text = dataTextFn(locale);
+    return tours.map((tour) =>
+      addInlineTranslations(applyTourOverlay(translateTour(tour, text), undefined, mediaMap), locale, text),
+    );
+  }
 
   const overlays = await readOptionalJson<Record<string, LocalizedTourOverlay>>(
     `data/i18n/${locale}/excursions.${locale}.json`,
@@ -390,6 +408,7 @@ export async function getLocalizedTourFaqs(
 ): Promise<FaqItem[]> {
   const baseFaqs = await getTourFaqs(slug);
   if (locale === "en") return baseFaqs;
+  if (hasDataCatalog(locale)) return translateFaqs(baseFaqs, dataTextFn(locale));
 
   const overlays = await readOptionalJson<Record<string, LocalizedTourOverlay>>(
     `data/i18n/${locale}/excursions.${locale}.json`,
@@ -408,6 +427,10 @@ export async function getLocalizedDestinations(
 ): Promise<DestinationDossier[]> {
   const dossiers = await getDestinationDossiers();
   if (locale === "en") return dossiers;
+  if (hasDataCatalog(locale)) {
+    const t = dataTextFn(locale);
+    return dossiers.map((d) => translateDestination(d, t));
+  }
 
   const overlays = await readOptionalJson<
     Record<string, LocalizedDestinationOverlay>
@@ -475,6 +498,10 @@ export async function getLocalizedCollections(
 ): Promise<ExtendedCollection[]> {
   const collections = await getExtendedCollections();
   if (locale === "en") return collections;
+  if (hasDataCatalog(locale)) {
+    const t = dataTextFn(locale);
+    return collections.map((c) => translateCollection(c, t));
+  }
 
   const overlays = await readOptionalJson<
     Record<string, LocalizedCollectionOverlay>

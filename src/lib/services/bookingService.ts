@@ -1,3 +1,4 @@
+import type { ActiveLocale } from "@/config/locales";
 import { isDateAvailableForTour } from "@/lib/availability";
 import { calculateBookingPrice } from "@/lib/pricing";
 import {
@@ -18,6 +19,7 @@ import {
   type Tour,
   type Traveller,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface CreateBookingInput {
   countrySlug?: string;
@@ -39,7 +41,7 @@ export interface CreateBookingInput {
   paymentMode?: PaymentMode;
   specialRequests?: string;
   guidingLanguage?: GuideLanguage;
-  locale?: "en" | "pl";
+  locale?: ActiveLocale;
   experienceTierLabel?: string;
 }
 
@@ -228,12 +230,8 @@ export class LocalBookingService implements BookingService {
       experienceTierLabel:
         input.experienceTierLabel ??
         (variant.tourType === "private"
-          ? input.locale === "pl"
-            ? "Wycieczka VIP"
-            : "VIP Experience"
-          : input.locale === "pl"
-            ? "Wycieczka standardowa"
-            : "Standard Experience"),
+          ? tx(input.locale, "VIP Experience", "Wycieczka VIP")
+          : tx(input.locale, "Standard Experience", "Wycieczka standardowa")),
       createdAt: now,
       updatedAt: now,
       isDemoSeed: false,

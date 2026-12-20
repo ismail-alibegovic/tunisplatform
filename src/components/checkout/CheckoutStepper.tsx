@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { Check } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/catalog";
 
 export type CheckoutStepNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
@@ -19,7 +20,6 @@ export function CheckoutStepper({
   maxReachableStep = currentStep,
 }: CheckoutStepperProps) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const s7 = messages.checkout.stepper.steps7;
 
   const steps: {
@@ -29,84 +29,8 @@ export function CheckoutStepper({
     fullLabel: string;
   }[] = useMemo(
     () =>
-      isPl
-        ? [
-            {
-              step: 1,
-              num: "01",
-              label: s7.step1.replace(/^01\s*/, ""),
-              fullLabel: "Przegląd rezerwacji",
-            },
-            {
-              step: 2,
-              num: "02",
-              label: s7.step2.replace(/^02\s*/, ""),
-              fullLabel: "Dane kontaktowe",
-            },
-            {
-              step: 4,
-              num: "04",
-              label: s7.step4.replace(/^04\s*/, ""),
-              fullLabel: "Odbiór i hotel",
-            },
-            {
-              step: 5,
-              num: "05",
-              label: s7.step5.replace(/^05\s*/, ""),
-              fullLabel: "Podsumowanie i warunki",
-            },
-            {
-              step: 6,
-              num: "06",
-              label: s7.step6.replace(/^06\s*/, ""),
-              fullLabel: "Płatność (demo)",
-            },
-            {
-              step: 7,
-              num: "07",
-              label: s7.step7.replace(/^07\s*/, ""),
-              fullLabel: "Potwierdzenie i voucher",
-            },
-          ]
-        : [
-            {
-              step: 1,
-              num: "01",
-              label: s7.step1.replace(/^01\s*/, ""),
-              fullLabel: "Your excursion",
-            },
-            {
-              step: 2,
-              num: "02",
-              label: s7.step2.replace(/^02\s*/, ""),
-              fullLabel: "Your details",
-            },
-            {
-              step: 4,
-              num: "04",
-              label: s7.step4.replace(/^04\s*/, ""),
-              fullLabel: "Hotel pickup",
-            },
-            {
-              step: 5,
-              num: "05",
-              label: s7.step5.replace(/^05\s*/, ""),
-              fullLabel: "Summary and terms",
-            },
-            {
-              step: 6,
-              num: "06",
-              label: s7.step6.replace(/^06\s*/, ""),
-              fullLabel: "Payment (demo)",
-            },
-            {
-              step: 7,
-              num: "07",
-              label: s7.step7.replace(/^07\s*/, ""),
-              fullLabel: "Confirmation and voucher",
-            },
-          ],
-    [isPl, s7],
+      [{ step: 1, num: "01", label: s7.step1.replace(/^01\s*/, ""), fullLabel: tx(locale, "Your excursion", "Przegląd rezerwacji") }, { step: 2, num: "02", label: s7.step2.replace(/^02\s*/, ""), fullLabel: tx(locale, "Your details", "Dane kontaktowe") }, { step: 4, num: "04", label: s7.step4.replace(/^04\s*/, ""), fullLabel: tx(locale, "Hotel pickup", "Odbiór i hotel") }, { step: 5, num: "05", label: s7.step5.replace(/^05\s*/, ""), fullLabel: tx(locale, "Summary and terms", "Podsumowanie i warunki") }, { step: 6, num: "06", label: s7.step6.replace(/^06\s*/, ""), fullLabel: tx(locale, "Payment (demo)", "Płatność (demo)") }, { step: 7, num: "07", label: s7.step7.replace(/^07\s*/, ""), fullLabel: tx(locale, "Confirmation and voucher", "Potwierdzenie i voucher") }],
+    [locale, s7],
   );
 
   // Numbers follow the position in the list, so a step that was folded into
@@ -120,7 +44,7 @@ export function CheckoutStepper({
 
   return (
     <nav
-      aria-label={isPl ? "Postęp rezerwacji" : "Checkout progress"}
+      aria-label={tx(locale, "Checkout progress", "Postęp rezerwacji")}
       className="w-full"
     >
       {/* Compact mobile progress indicator (< md) */}
@@ -130,9 +54,7 @@ export function CheckoutStepper({
       >
         <div className="flex items-baseline justify-between gap-3">
           <span className="tabular-nums text-sm font-semibold text-accent">
-            {isPl
-              ? `Krok ${position} z ${steps.length}`
-              : `Step ${position} of ${steps.length}`}
+            {tx(locale, "Step {0} of {1}", "Krok {0} z {1}", position, steps.length)}
           </span>
           <span className="text-sm font-medium text-ink truncate">
             {currentItem.fullLabel}
@@ -144,9 +66,7 @@ export function CheckoutStepper({
           aria-valuemin={1}
           aria-valuemax={steps.length}
           aria-label={
-            isPl
-              ? `Krok ${position} z ${steps.length}: ${currentItem.fullLabel}`
-              : `Step ${position} of ${steps.length}: ${currentItem.fullLabel}`
+            tx(locale, "Step {0} of {1}: {2}", "Krok {0} z {1}: {2}", position, steps.length, currentItem.fullLabel)
           }
           className="h-1.5 w-full overflow-hidden rounded-full bg-sand/70"
         >

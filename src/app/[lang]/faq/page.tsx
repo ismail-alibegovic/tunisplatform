@@ -7,10 +7,11 @@ import {
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getLocalizedEditorial } from "@/lib/localizeData";
+import { localizeCopy } from "@/lib/i18n/catalog";
 
 interface EditorialFaqData {
   badge?: string;
@@ -30,13 +31,14 @@ export async function generateMetadata({
   const messages = getMessages(locale);
 
   return {
+    alternates: localeAlternates(lang, "/faq"),
     title: messages.faq.title,
     description: messages.faq.subtitle,
     robots: { index: false, follow: false },
   };
 }
 
-const EN_FAQ_GROUPS: FaqCategoryGroup[] = [
+const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
   {
     id: "booking-pricing",
     title: "Booking & Pricing",
@@ -202,7 +204,7 @@ export default async function FaqPage({
   const faqEd = (editorial.faq ?? {}) as EditorialFaqData;
 
   const groups =
-    isPl && faqEd.groups?.length ? faqEd.groups : EN_FAQ_GROUPS;
+    isPl && faqEd.groups?.length ? faqEd.groups : localizeCopy(EN_FAQ_GROUPS, locale, "faq");
 
   return (
     <>

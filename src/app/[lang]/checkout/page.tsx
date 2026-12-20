@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CheckoutFlow } from "@/components/checkout/CheckoutFlow";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
 import {
   getLocalizedDestinations,
@@ -17,6 +17,7 @@ export async function generateMetadata({
   const messages = getMessages(locale);
 
   return {
+    alternates: localeAlternates(lang, "/checkout"),
     title: messages.checkout.title,
     description: messages.checkout.subtitle,
     robots: {

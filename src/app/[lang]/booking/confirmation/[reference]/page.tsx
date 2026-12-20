@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BookingVoucher } from "@/components/booking/BookingVoucher";
-import { isActiveLocale, type ActiveLocale } from "@/config/locales";
+import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
 import {
   getLocalizedDestinations,
@@ -18,6 +18,7 @@ export async function generateMetadata({
   const decodedRef = decodeURIComponent(reference).toUpperCase();
 
   return {
+    alternates: localeAlternates(lang, `/booking/confirmation/${reference}`),
     title: `${messages.booking.voucher.htmlTitlePrefix} ${decodedRef}`,
     description: messages.booking.voucher.descConfirmed,
     robots: {

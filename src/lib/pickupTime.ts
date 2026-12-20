@@ -1,3 +1,4 @@
+import { tx } from "@/lib/i18n/catalog";
 /**
  * Pickup zones carry one generic window per town ("06:15 – 09:15 (tour
  * dependent)"), written for morning departures. Shown next to an afternoon
@@ -39,9 +40,7 @@ export function pickupWindowFor(
 }
 
 export function pickupConfirmedLabel(locale: string): string {
-  return locale === "pl"
-    ? "Godzina potwierdzana przy rezerwacji"
-    : "Time confirmed with your booking";
+  return tx(locale, "Time confirmed with your booking", "Godzina potwierdzana przy rezerwacji");
 }
 
 /** The window to show, or the "confirmed with your booking" line. */

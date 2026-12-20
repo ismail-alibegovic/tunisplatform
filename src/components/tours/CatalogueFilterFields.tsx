@@ -31,6 +31,8 @@ import type {
   Tour,
   TourType,
 } from "@/types/domain";
+import { tx } from "@/lib/i18n/catalog";
+import { languageName } from "@/lib/i18n/languageNames";
 
 const GUIDE_LANGUAGE_LABELS_PL: Record<string, string> = {
   English: "angielski",
@@ -47,9 +49,9 @@ export function guideLanguageLabel(
   language: string,
   locale: ActiveLocale,
 ): string {
-  return locale === "pl"
-    ? (GUIDE_LANGUAGE_LABELS_PL[language] ?? language)
-    : language;
+  if (locale === "en") return language;
+  if (locale === "pl") return GUIDE_LANGUAGE_LABELS_PL[language] ?? language;
+  return languageName(language, locale) ?? language;
 }
 
 export function durationLabel(
@@ -75,8 +77,8 @@ export function catalogueSeasonLabel(
   locale: ActiveLocale,
 ): string {
   if (value === "all") return messages.catalogue.allSeasons;
-  if (value === "off-season") return locale === "pl" ? "Poza latem" : "Outside summer";
-  if (value === "year-round") return locale === "pl" ? "Cały rok" : "All year";
+  if (value === "off-season") return tx(locale, "Outside summer", "Poza latem");
+  if (value === "year-round") return tx(locale, "All year", "Cały rok");
   return getSeasonShortLabel(value, locale);
 }
 
@@ -131,7 +133,6 @@ interface FieldsProps {
 export function MainFields({ filters, onChange, prefix = "" }: FieldsProps) {
   const { locale, messages } = useLocale();
   const copy = getPageCopy(locale).catalogue;
-  const pl = locale === "pl";
   const id = (name: string) => `${prefix}filter-${name}`;
 
   return (
@@ -235,7 +236,7 @@ export function MainFields({ filters, onChange, prefix = "" }: FieldsProps) {
           <option value="">{messages.catalogue.anyPrice}</option>
           {PRICES.map((value) => (
             <option key={value} value={value}>
-              {pl ? `Do ${value} €` : `Up to €${value}`}
+              {tx(locale, "Up to €{0}", "Do {0} €", value)}
             </option>
           ))}
         </select>

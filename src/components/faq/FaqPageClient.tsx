@@ -6,6 +6,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/catalog";
 
 export interface FaqCategoryGroup {
   id: string;
@@ -16,7 +17,6 @@ export interface FaqCategoryGroup {
 
 export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
   const { locale, messages } = useLocale();
-  const isPl = locale === "pl";
   const [activeGroupId, setActiveGroupId] = useState<string>("all");
   const [query, setQuery] = useState<string>("");
 
@@ -58,7 +58,7 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
             <button
               type="button"
               onClick={() => setQuery("")}
-              aria-label={isPl ? "Wyczyść wyszukiwanie" : "Clear search query"}
+              aria-label={tx(locale, "Clear search query", "Wyczyść wyszukiwanie")}
               className="absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-[44px] w-[44px] items-center justify-center text-slate hover:text-ink cursor-pointer"
             >
               <X className="h-4 w-4" />
@@ -70,7 +70,7 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
           className="rail-bleed flex snap-x gap-2 overflow-x-auto pb-1 lg:mx-0 lg:flex-col lg:items-start lg:gap-1 lg:overflow-visible lg:px-0"
           role="group"
           aria-label={
-            isPl ? "Filtruj pytania według tematu" : "Filter FAQ by topic"
+            tx(locale, "Filter FAQ by topic", "Filtruj pytania według tematu")
           }
         >
           <button
@@ -110,11 +110,9 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
         <EmptyState
           title={messages.faq.noMatches}
           description={
-            isPl
-              ? "Spróbuj wyczyścić wyszukiwane słowo lub wrócić do wszystkich tematów."
-              : "Try clearing your search term or switching back to All Topics."
+            tx(locale, "Try clearing your search term or switching back to All Topics.", "Spróbuj wyczyścić wyszukiwane słowo lub wrócić do wszystkich tematów.")
           }
-          actionLabel={isPl ? "Wyczyść filtr FAQ" : "Reset FAQ Filter"}
+          actionLabel={tx(locale, "Reset FAQ Filter", "Wyczyść filtr FAQ")}
           onAction={() => {
             setQuery("");
             setActiveGroupId("all");
