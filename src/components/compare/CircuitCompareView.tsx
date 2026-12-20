@@ -1,5 +1,7 @@
 "use client";
 
+import { LOCALE_REGISTRY } from "@/config/locales";
+
 import { useEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Columns3, Plus, X } from "lucide-react";
@@ -151,7 +153,7 @@ export function CircuitCompareView({ circuits }: { circuits: Tour[] }) {
     );
     if (days.length === 7) return text.daily;
     // 7 January 2024 was a Sunday, day 0.
-    const name = new Intl.DateTimeFormat(locale, { weekday: "long" });
+    const name = new Intl.DateTimeFormat(LOCALE_REGISTRY[locale].intlLocale, { weekday: "long" });
     return days.map((d) => name.format(new Date(2024, 0, 7 + d))).join(", ");
   };
 

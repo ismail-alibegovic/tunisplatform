@@ -90,7 +90,8 @@ export function MobileTabBar() {
                     </span>
                   )}
                 </span>
-                <span className="max-w-full truncate leading-[1.35]">{copy[key]}</span>
+                {/* Long labels (Moje putovanje, Il mio viaggio) take two short lines rather than being cut. */}
+                <span className="line-clamp-2 max-w-full text-center leading-[1.15]">{copy[key]}</span>
               </LocaleLink>
             </li>
           );

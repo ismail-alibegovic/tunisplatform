@@ -634,3 +634,13 @@ describe("withdrawn optional extras", () => {
   });
 });
 
+
+describe("Bosnian formatting locale", () => {
+  it("formats Bosnian dates and amounts with a tag every runtime supports", async () => {
+    const { LOCALE_REGISTRY } = await import("@/config/locales");
+    const tag = LOCALE_REGISTRY.bs.intlLocale;
+    expect(tag).toBe("sr-Latn-BA");
+    expect(new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 2, 1)))).toBe("mart");
+    expect(new Intl.DateTimeFormat(tag, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 10)))).toBe("srijeda");
+  });
+});

@@ -45,3 +45,20 @@ test("with a plan, Book keeps the full name for assistive technology", async ({ 
   await expect(book).toHaveAccessibleName("Réserver mon programme");
   await expect(book).toHaveText("Réserver");
 });
+
+test("phone tab bar labels are never cut off, in six languages", async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const lang of LOCALES) {
+    for (const width of [320, 360, 390, 430]) {
+      await page.setViewportSize({ width, height: 760 });
+      await page.goto(`/${lang}/tours`);
+      await waitForInteractive(page);
+      const cut = await page.getByTestId("mobile-tab-bar").locator("li > a > span:last-child").evaluateAll((labels) =>
+        labels
+          .filter((label) => label.scrollWidth > label.clientWidth + 0.5 || label.scrollHeight > label.clientHeight + 1)
+          .map((label) => label.textContent),
+      );
+      expect(cut, `${lang} ${width}px`).toEqual([]);
+    }
+  }
+});

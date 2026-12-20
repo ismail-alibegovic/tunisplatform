@@ -62,7 +62,11 @@ export const LOCALE_REGISTRY: Record<SupportedLocale, LocaleDefinition> = {
     nativeName: "Bosanski",
     englishName: "Bosnian",
     shortLabel: "BS",
-    intlLocale: "bs-BA",
+    // Chrome ships no Bosnian date or number data and falls back to generic
+    // output ("2026 M12 27", "€ 1,234.50") that differs from the server's, a
+    // hydration mismatch. Serbian Latin for Bosnia and Herzegovina gives the
+    // same Bosnian forms (nedjelja, decembar, 1.234,50 €) in Node and every browser.
+    intlLocale: "sr-Latn-BA",
     ogLocale: "bs_BA",
     direction: "ltr",
     enabled: true,

@@ -89,7 +89,7 @@ function pluralCategory(locale: string, n: number): string {
   return rules.select(n);
 }
 
-const INTL_TAGS: Record<string, string> = { en: "en-GB", pl: "pl-PL", fr: "fr-FR", de: "de-DE", it: "it-IT", bs: "bs-BA" };
+const INTL_TAGS: Record<string, string> = { en: "en-GB", pl: "pl-PL", fr: "fr-FR", de: "de-DE", it: "it-IT", bs: "sr-Latn-BA" };
 function formatCount(locale: string, n: number, raw: unknown): string {
   if (!Number.isFinite(n) || Number.isInteger(n)) return String(raw);
   return new Intl.NumberFormat(INTL_TAGS[locale] ?? locale, { useGrouping: false, maximumFractionDigits: 2 }).format(n);

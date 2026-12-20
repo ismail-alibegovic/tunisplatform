@@ -1,3 +1,4 @@
+import { LOCALE_REGISTRY } from "@/config/locales";
 import type { ActiveLocale } from "@/config/locales";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { cn } from "@/lib/utils";
@@ -9,7 +10,7 @@ export function formatGuideLanguages(
   codes: readonly string[],
   locale: ActiveLocale,
 ): string {
-  const names = new Intl.DisplayNames([locale], { type: "language" });
+  const names = new Intl.DisplayNames([LOCALE_REGISTRY[locale].intlLocale], { type: "language" });
   return codes.map((code) => names.of(code) ?? code).join(", ");
 }
 

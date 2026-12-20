@@ -1,3 +1,4 @@
+import { LOCALE_REGISTRY } from "@/config/locales";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import type { ActiveLocale } from "@/config/locales";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,7 @@ export function MonthStrip({
   // between server and Safari.
   const name = (month: number, style: "narrow" | "long") => {
     const text = new Date(Date.UTC(2026, month - 1, 15)).toLocaleDateString(
-      locale,
+      LOCALE_REGISTRY[locale].intlLocale,
       { month: style, timeZone: "UTC" },
     );
     return style === "narrow" ? text.toLocaleUpperCase(locale) : text;
