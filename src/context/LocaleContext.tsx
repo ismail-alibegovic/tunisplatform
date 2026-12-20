@@ -68,6 +68,14 @@ export function prefixHrefWithLocale(
   return `/${locale}/${href}`;
 }
 
+/** Fired just before the language changes, so a page can keep its choices. */
+export const LOCALE_SWITCH_EVENT = "adaymore:locale-switch";
+
+export interface LocaleSwitchDetail {
+  /** The query the next page opens with; listeners may add to it. */
+  params: URLSearchParams;
+}
+
 export function swapPathnameLocale(
   pathname: string,
   nextLocale: ActiveLocale,
@@ -131,9 +139,20 @@ export function LocaleProvider({
 
       const nextPath = swapPathnameLocale(pathname, nextLocale);
       // Keep the page state: query (town, dates, tier, filters) and anchor.
-      const search = typeof window !== "undefined" ? window.location.search : "";
+      // Open booking panels add the choices made on this page to the query.
+      const params = new URLSearchParams(
+        typeof window !== "undefined" ? window.location.search : "",
+      );
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent<LocaleSwitchDetail>(LOCALE_SWITCH_EVENT, {
+            detail: { params },
+          }),
+        );
+      }
+      const query = params.toString();
       const hash = typeof window !== "undefined" ? window.location.hash : "";
-      const targetUrl = `${nextPath}${search}${hash}`;
+      const targetUrl = `${nextPath}${query ? `?${query}` : ""}${hash}`;
 
       router.push(targetUrl);
     },

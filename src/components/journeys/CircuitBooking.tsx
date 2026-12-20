@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, Info } from "lucide-react";
 import {
   ContactFields,
@@ -31,6 +31,7 @@ import {
 import { fill } from "@/lib/i18n/pages";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
+import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
 import { useToday } from "@/lib/useToday";
 import { priceStatusLabel } from "@/lib/i18n/packages";
 import { cn } from "@/lib/utils";
@@ -61,6 +62,8 @@ export function GuideLogisticsNote({ className }: { className?: string }) {
   );
 }
 
+const noSubscription = () => () => {};
+
 export type StayWish = "standard" | "upgrade" | "traditional";
 type Tier = "standard" | "vip";
 const DATE_OPEN = "open";
@@ -86,6 +89,43 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
   const [beachNights, setBeachNights] = useState(0);
   // Rooms follow the party until the guest changes them.
   const rooms = ownRooms ?? defaultRooms(adults, children);
+
+  // Town, date, format and party can arrive in the URL (a link, or the same
+  // page in another language); choices made here go with a language change.
+  const search = useSyncExternalStore(
+    noSubscription,
+    () => window.location.search,
+    () => "",
+  );
+  const [seenSearch, setSeenSearch] = useState("");
+  if (search !== seenSearch) {
+    setSeenSearch(search);
+    const params = new URLSearchParams(search);
+    const city = params.get("city");
+    const known = tour.departureOptions.find(
+      (o) => o.isAvailable && o.citySlug === city,
+    );
+    if (known) setCitySlug(known.citySlug);
+    const wantedTier = params.get("tier");
+    if (wantedTier === "vip" || wantedTier === "standard") setTier(wantedTier);
+    const wantedDate = params.get("date");
+    if (wantedDate && /^\d{4}-\d{2}-\d{2}$/.test(wantedDate)) setDate(wantedDate);
+    const count = (key: string, min: number) => {
+      const raw = params.get(key);
+      return raw && /^\d{1,2}$/.test(raw) ? Math.max(min, Math.min(16, Number(raw))) : null;
+    };
+    const wantedAdults = count("adults", 1);
+    if (wantedAdults !== null) setAdults(wantedAdults);
+    const wantedChildren = count("children", 0);
+    if (wantedChildren !== null) setChildren(wantedChildren);
+  }
+  useLocaleSwitchCarry({
+    city: citySlug,
+    tier: tier === "vip" ? "vip" : null,
+    date: date && date !== DATE_OPEN ? date : null,
+    adults: adults !== 2 ? String(adults) : null,
+    children: children > 0 ? String(children) : null,
+  });
 
   const open = tour.departureOptions.filter((option) => option.isAvailable);
   const option =

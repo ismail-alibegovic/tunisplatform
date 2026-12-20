@@ -21,6 +21,7 @@ import { Modal } from "@/components/ui/Modal";
 import { DayLine } from "@/components/ui/DayLine";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
+import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
 import { pickupWindowText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
@@ -223,6 +224,21 @@ export function StickyBookingModule({
       setSelectedVariantType(type);
     }
   }
+
+  // Choices made here go with the page when the language changes.
+  const defaultAdults = Math.max(2, activeOption.variants[0]?.priceRule.minParticipants ?? 1);
+  const defaultTier = activeOption.variants[0]?.tourType ?? "group";
+  useLocaleSwitchCarry({
+    date: customDate,
+    adults: adults !== defaultAdults ? String(adults) : null,
+    children: children > 0 ? String(children) : null,
+    tier:
+      selectedVariantType !== defaultTier
+        ? selectedVariantType === "private"
+          ? "vip"
+          : "standard"
+        : null,
+  });
 
   // Dedicated VIP Experience Request modal state (when a tour/city has no fixed VIP variant)
   const [isVipModalOpen, setIsVipModalOpen] = useState(false);

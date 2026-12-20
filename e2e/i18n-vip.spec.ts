@@ -111,9 +111,10 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
 
     for (const enUrl of routesToTest) {
       await page.goto(enUrl);
+      await page.getByTestId("lang-switcher-desktop-button").click();
       await page
         .getByTestId("lang-switcher-desktop")
-        .getByRole("button", { name: "Polski" })
+        .getByRole("menuitemradio", { name: "Polski" })
         .click();
 
       const expectedPlUrl = enUrl.replace(/^\/en/, "/pl");
@@ -121,9 +122,10 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
       await expect(page.locator("html")).toHaveAttribute("lang", "pl");
 
       // Switch back to EN and verify exact route & query preservation
+      await page.getByTestId("lang-switcher-desktop-button").click();
       await page
         .getByTestId("lang-switcher-desktop")
-        .getByRole("button", { name: "English" })
+        .getByRole("menuitemradio", { name: "English" })
         .click();
       await page.waitForURL((url) => `${url.pathname}${url.search}` === enUrl);
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -131,9 +133,10 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
 
     // 4. Persistence across page.reload() and unprefixed "/" via adaymore_locale cookie
     await page.goto("/en/tours?city=monastir");
+    await page.getByTestId("lang-switcher-desktop-button").click();
     await page
       .getByTestId("lang-switcher-desktop")
-      .getByRole("button", { name: "Polski" })
+      .getByRole("menuitemradio", { name: "Polski" })
       .click();
     await page.waitForURL(/\/pl\/tours\?city=monastir/);
 

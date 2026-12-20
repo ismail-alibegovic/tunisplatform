@@ -33,6 +33,7 @@ import { MonthStrip, SEASON_MONTHS } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
+import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
 import { pickupWindowText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { formatPrice } from "@/lib/currency";
@@ -154,6 +155,9 @@ export function TourDetailClient({
     availableOptions,
     defaultCitySlug,
   ]);
+
+  // A town picked on this page goes with it when the language changes.
+  useLocaleSwitchCarry({ city: manualCitySlug });
 
   const preferredCityUnsupported =
     isHydrated &&

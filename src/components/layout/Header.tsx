@@ -25,6 +25,7 @@ import { isPlanEmpty } from "@/lib/tripPlan";
 import { useToday } from "@/lib/useToday";
 import { cn } from "@/lib/utils";
 import { tx } from "@/lib/i18n/catalog";
+import { LanguageMenu } from "@/components/layout/LanguageMenu";
 
 type PanelKey = "excursions" | "stay" | "journeys";
 
@@ -226,12 +227,12 @@ export function Header() {
         ref={headerRef}
         className="no-print sticky top-0 z-40 bg-ivory pt-safe"
       >
-        <div className="page-shell flex h-14 items-center justify-between gap-3 sm:h-16 lg:h-[4.75rem]">
+        <div className="page-shell flex h-14 items-center justify-between gap-2 sm:h-16 sm:gap-3 lg:h-[4.75rem]">
           <LocaleLink
             href="/"
             className="inline-flex min-h-11 shrink-0 items-center"
           >
-            <BrandLogo className="text-[1.65rem] xl:text-[1.85rem]" />
+            <BrandLogo className="text-[1.4rem] min-[25rem]:text-[1.65rem] xl:text-[1.85rem]" />
           </LocaleLink>
 
           <nav
@@ -282,10 +283,8 @@ export function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            <LanguageSwitcher
-              testId="lang-switcher-desktop"
-              className="hidden sm:flex"
-            />
+            {/* On the narrowest phones the language list is in the menu drawer. */}
+            <LanguageMenu testId="lang-switcher-desktop" className="max-[21.5rem]:hidden" />
             <LocaleLink
               href="/saved"
               aria-label={`${nav.saved} (${savedCount})`}
@@ -318,7 +317,7 @@ export function Header() {
               data-testid="header-book"
               className={cn(
                 buttonVariants({ variant: "primary", size: "sm" }),
-                "min-h-11 px-4 text-[15px] lg:min-h-10",
+                "min-h-11 px-3 text-[15px] min-[25rem]:px-4 lg:min-h-10",
               )}
             >
               {hasPlan ? (
