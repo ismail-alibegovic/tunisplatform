@@ -6,7 +6,6 @@ import type { BuilderAttraction } from "@/components/trip-builder/tripBuilderTyp
 import { Crumbs } from "@/components/ui/Crumbs";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
-import { getAttractions } from "@/lib/data";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { getMessages } from "@/lib/i18n";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
@@ -14,8 +13,7 @@ import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
 import {
   getLocalizedCollections,
   getLocalizedDestinations,
-  getLocalizedTours,
-} from "@/lib/localizeData";
+  getLocalizedTours, getLocalizedAttractions } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { pickLocalized } from "@/lib/i18n/catalog";
 
@@ -60,7 +58,7 @@ export default async function BuildYourTripPage({
       getLocalizedTours(locale),
       getLocalizedCollections(locale),
       getLocalizedDestinations(locale),
-      getAttractions(),
+      getLocalizedAttractions(lang),
       getPhotoLookup(locale),
     ]);
 

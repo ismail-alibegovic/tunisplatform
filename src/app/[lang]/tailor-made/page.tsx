@@ -14,9 +14,8 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getCircuitPlan } from "@/lib/circuitPlan";
 import { toCircuitSummary } from "@/lib/circuitView";
-import { getAttractions } from "@/lib/data";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
-import { getLocalizedCircuits } from "@/lib/localizeData";
+import { getLocalizedCircuits, getLocalizedAttractions } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import {
   JourneyRegionSchema,
@@ -70,7 +69,7 @@ export default async function TailorMadePage({ params }: { params: Params }) {
   const copy = getJourneysCopy(lang).tailor;
   const [circuits, attractions, photo] = await Promise.all([
     getLocalizedCircuits(lang),
-    getAttractions(),
+    getLocalizedAttractions(lang),
     getPhotoLookup(lang),
   ]);
 

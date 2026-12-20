@@ -12,7 +12,7 @@ import { getAttractions } from "@/lib/data";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { formatMinutesLocalized } from "@/lib/i18n/formatting";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
-import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { getLocalizedCatalogService, getLocalizedAttractions } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { getPlaceIds } from "@/lib/recommend";
 import { toTourIndex } from "@/lib/tourIndex";
@@ -48,7 +48,7 @@ export default async function PlacePage({ params }: { params: Params }) {
   const { lang, place: id } = await params;
   if (!isActiveLocale(lang)) notFound();
   const [places, catalog, photo] = await Promise.all([
-    getAttractions(),
+    getLocalizedAttractions(lang),
     getLocalizedCatalogService(lang),
     getPhotoLookup(lang),
   ]);

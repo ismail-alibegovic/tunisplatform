@@ -19,7 +19,7 @@ import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
-import { getAttractions, getGuides, getMediaManifest } from "@/lib/data";
+import { getGuides, getMediaManifest } from "@/lib/data";
 import { formatClock, getDaySpan } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
 import { formatPriceEur } from "@/lib/i18n/formatting";
@@ -32,8 +32,7 @@ import {
   getLocalizedCatalogService,
   getLocalizedCircuits,
   getLocalizedDestinations,
-  getLocalizedMediaMap,
-} from "@/lib/localizeData";
+  getLocalizedMediaMap, getLocalizedAttractions } from "@/lib/localizeData";
 import { toTourIndex } from "@/lib/tourIndex";
 import { toTourView, type TourView } from "@/lib/tourView";
 import { resolveTravelSeason } from "@/lib/seasonalStrategy";
@@ -121,7 +120,7 @@ export default async function HomePage({
       getLocalizedMediaMap(locale),
       getGuides(),
       getLocalizedDestinations(locale),
-      getAttractions(),
+      getLocalizedAttractions(lang),
       getLocalizedCircuits(locale),
       getPackageViews(locale),
     ]);

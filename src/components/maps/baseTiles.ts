@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { pickLocalized, tx } from "@/lib/i18n/catalog";
 
 const TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 /** Long enough for a slow phone connection, short enough not to leave people guessing. */
@@ -23,8 +24,9 @@ const TEXT = {
  * page itself, so they stay usable either way.
  */
 export function addBaseTiles(map: L.Map, attribution: string): L.TileLayer {
-  const text =
-    TEXT[document.documentElement.lang.startsWith("pl") ? "pl" : "en"];
+  const locale = document.documentElement.lang.slice(0, 2) || "en";
+  const text = pickLocalized(TEXT, locale);
+  localizeZoomControl(map, locale);
   const status = L.DomUtil.create("p", "map-tile-status", map.getContainer());
   status.setAttribute("role", "status");
   status.setAttribute("data-testid", "map-tile-status");
@@ -54,4 +56,19 @@ export function addBaseTiles(map: L.Map, attribution: string): L.TileLayer {
     status.remove();
   });
   return layer.addTo(map);
+}
+
+/** Leaflet's zoom buttons carry English titles; give them the page language. */
+function localizeZoomControl(map: L.Map, locale: string) {
+  const control = map.getContainer().querySelector(".leaflet-control-zoom");
+  if (!control) return;
+  const titles: [string, string][] = [
+    [".leaflet-control-zoom-in", tx(locale, "Zoom in", "Powiększ")],
+    [".leaflet-control-zoom-out", tx(locale, "Zoom out", "Pomniejsz")],
+  ];
+  for (const [selector, title] of titles) {
+    const button = control.querySelector(selector);
+    button?.setAttribute("title", title);
+    button?.setAttribute("aria-label", title);
+  }
 }

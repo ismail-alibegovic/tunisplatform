@@ -194,7 +194,7 @@ const CODE_KEY = /^(?:id|ids|slug|href|places|recommendedSeasons|icon|tone|kind|
  */
 export function isTranslatable(value: string): boolean {
   if (!/\p{L}/u.test(value)) return false;
-  if (/^(?:https?:|mailto:|tel:|\/|#)/.test(value)) return false;
+  if (/^(?:https?:|mailto:|tel:)/.test(value) || /^[/#]\S*$/.test(value)) return false;
   if (/^[a-z0-9]+(?:[-_.:/][a-z0-9]+)+$/.test(value)) return false;
   if (/^[A-Z0-9]+(?:_[A-Z0-9]+)+$/.test(value)) return false;
   return true;

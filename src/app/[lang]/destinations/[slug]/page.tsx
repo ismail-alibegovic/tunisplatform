@@ -13,14 +13,12 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { DEPARTURE_HUBS, getLocalizedDepartureHubs } from "@/config/navigation";
-import { getAttractions } from "@/lib/data";
 import { kmBetween } from "@/lib/geo";
 import { fill } from "@/lib/i18n/pages";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import {
   getLocalizedCatalogService,
-  getLocalizedDestinationBySlug,
-} from "@/lib/localizeData";
+  getLocalizedDestinationBySlug, getLocalizedAttractions } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import type { DepartureHubSlug } from "@/types/domain";
 import { pickLocalized } from "@/lib/i18n/catalog";
@@ -65,7 +63,7 @@ export default async function DestinationDetailPage({
   const [town, catalog, attractions, photo] = await Promise.all([
     getLocalizedDestinationBySlug(slug, lang),
     getLocalizedCatalogService(lang),
-    getAttractions(),
+    getLocalizedAttractions(lang),
     getPhotoLookup(lang),
   ]);
   if (!town) notFound();

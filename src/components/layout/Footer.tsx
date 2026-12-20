@@ -35,6 +35,7 @@ export function Footer() {
       title: footer.explore,
       links: [
         { label: nav.all, href: "/tours" },
+        { label: tx(locale, "Price list", "Cennik"), href: "/price-list" },
         { label: nav.halfDay, href: "/tours?duration=half-day" },
         { label: nav.summer, href: "/summer" },
         { label: nav.sahara, href: "/sahara" },

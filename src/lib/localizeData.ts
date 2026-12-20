@@ -11,6 +11,7 @@ import { dataTextFn, hasDataCatalog } from "@/lib/i18n/dataCatalogs.server";
 import { addInlineTranslations, translateCollection, translateDestination, translateFaqs, translateTour } from "@/lib/i18n/dataText";
 import {
   getDestinationDossiers,
+  getAttractions,
   getExtendedCollections,
   getMediaManifest,
   getTourFaqs,
@@ -24,6 +25,7 @@ import {
   loadPublicCatalogDataset,
 } from "@/lib/services/catalogServer";
 import type {
+  Attraction,
   DepartureHubSlug,
   ExperienceCategorySlug,
   Tour,
@@ -564,4 +566,15 @@ export async function getLocalizedCatalogService(
     departureCities: destinations,
     pickupLocations,
   });
+}
+
+/**
+ * Attractions with the page language's own text added for the languages that
+ * have a data catalogue, so client components (the itinerary, the planner)
+ * show it without that catalogue.
+ */
+export async function getLocalizedAttractions(locale: ActiveLocale = "en"): Promise<Attraction[]> {
+  const attractions = await getAttractions();
+  if (!hasDataCatalog(locale)) return attractions;
+  return addInlineTranslations(attractions, locale, dataTextFn(locale));
 }

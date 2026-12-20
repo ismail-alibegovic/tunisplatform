@@ -6,14 +6,13 @@ import type { CheckpointThumbnail } from "@/components/tour-detail/ItineraryTime
 import { brandConfig } from "@/config/brand";
 import { ACTIVE_LOCALES, isActiveLocale, LOCALE_REGISTRY, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getCategoryMeta } from "@/config/navigation";
-import { getAttractions, getMediaManifest, getRoadRoutes } from "@/lib/data";
+import { getMediaManifest, getRoadRoutes } from "@/lib/data";
 import {
   getLocalizedCatalogService,
   getLocalizedMediaMap,
   getLocalizedTourBySlug,
   getLocalizedTourFaqs,
-  getLocalizedTours,
-} from "@/lib/localizeData";
+  getLocalizedTours, getLocalizedAttractions } from "@/lib/localizeData";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { getPlaceIds, recommendTours } from "@/lib/recommend";
 import { toTourIndex } from "@/lib/tourIndex";
@@ -105,7 +104,7 @@ export default async function TourDetailPage({
     getLocalizedMediaMap(lang),
     getMediaManifest(),
     getRoadRoutes(slug),
-    getAttractions(),
+    getLocalizedAttractions(lang),
   ]);
 
   const tour = catalog.getTourBySlug(slug);

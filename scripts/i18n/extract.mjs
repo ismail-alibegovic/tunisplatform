@@ -56,7 +56,7 @@ function textKey(text) {
 
 function isTranslatable(value) {
   if (!/\p{L}/u.test(value)) return false;
-  if (/^(?:https?:|mailto:|tel:|\/|#)/.test(value)) return false;
+  if (/^(?:https?:|mailto:|tel:)/.test(value) || /^[/#]\S*$/.test(value)) return false;
   if (/^[a-z0-9]+(?:[-_.:/][a-z0-9]+)+$/.test(value)) return false;
   if (/^[A-Z0-9]+(?:_[A-Z0-9]+)+$/.test(value)) return false;
   return true;
@@ -124,7 +124,11 @@ function stringLeaves(node, out = []) {
 }
 
 function hasSourceMarker(node, sourceText) {
-  const ranges = ts.getLeadingCommentRanges(sourceText, node.pos) ?? [];
+  // A comment on the same line as the `=` counts as trailing trivia of that token.
+  const ranges = [
+    ...(ts.getLeadingCommentRanges(sourceText, node.pos) ?? []),
+    ...(ts.getTrailingCommentRanges(sourceText, node.pos) ?? []),
+  ];
   return ranges.some((r) => sourceText.slice(r.pos, r.end).includes("i18n-source"));
 }
 

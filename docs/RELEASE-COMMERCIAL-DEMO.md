@@ -33,7 +33,7 @@ To roll back, promote the matching earlier deployment in Vercel (instant), or re
 
 ## Operator confirmation questions
 
-Every PROPOSED or unresolved item depends on one of these 17 questions. Until they are answered, the site keeps showing the current value as indicative.
+Every PROPOSED or unresolved item depends on one of these 24 questions (Q18–Q24 were added by the Tunezja.travel competitor review, see `docs/COMPETITIVE-PRICING-PROPOSAL.md`). Until they are answered, the site keeps showing the current value as indicative.
 
 | # | Topic | What the site shows now | Decision needed |
 |---|---|---|---|
@@ -54,6 +54,13 @@ Every PROPOSED or unresolved item depends on one of these 17 questions. Until th
 | 15 | Seven packages and their 5–10% discounts | Proposed | Approve the line-up and discounts. |
 | 16 | Sahara Express title | "El Jem, Matmata, Douz Dunes & Chott El Jerid" | The itinerary has no El Jem stop. Rename, or add the stop? |
 | 17 | Circuit VIP prices for the 8-, 10- and 11-day circuits | On request | Provide VIP prices or keep on request. |
+| 18 | Competitive proposals P1–P19 | Current prices; the proposals appear only on the Price List page with "Show proposed competitive prices" ticked, labelled "Proposed" and never used in booking totals | Approve, reject or amend each proposal (one answer per line is enough). |
+| 19 | Entry tickets, El Jem & Monastir and El Jem & Kairouan | "Unless the operator confirms" | Are entry tickets included, as in the competitor's "3 in 1"? |
+| 20 | Ksar Ghilane camp night | €140 (your two-day camp rule); proposal €105 | Keep €140 or match the competitor's €110–115 with €105–109? |
+| 21 | Friguia | €35 note; €38 from the Sousse region in the data; proposals €29 / €33 | Keep €35, or €29 from Hammamet and €33 from the Sousse region? |
+| 22 | Candidate products: one-day Sahara (about 20 hours), Sidi Bou Saïd + El Jem in one day | Not on sale | Add them? They stay unavailable until itinerary, price and rest rule are confirmed. |
+| 23 | El Jem half day from the Sousse region | €29; proposal €24 | The competitor's €25 is on its product page only. Accept €24, or keep €29 / €35? |
+| 24 | Guide languages per product (group and private) | The draft programme languages, marked "to be confirmed" on the Price List and confirmed with each booking | Which languages can you actually provide per product? |
 
 **How to record an answer:** note the decision next to the question number. Prices are then changed in `scripts/apply-pricing-revision.mjs`, re-run from the base data, checked by the unit tests, and the inventory is regenerated.
 

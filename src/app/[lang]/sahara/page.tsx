@@ -10,14 +10,14 @@ import { MonthStrip } from "@/components/ui/MonthStrip";
 import { PlaceStrip } from "@/components/ui/PlaceStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
-import { getAttractions, getRoadRoutes } from "@/lib/data";
+import { getRoadRoutes } from "@/lib/data";
 import { formatClock } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getPlacesCopy } from "@/lib/i18n/places";
-import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { getLocalizedCatalogService, getLocalizedAttractions } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { toTourView } from "@/lib/tourView";
 import { pickLocalized } from "@/lib/i18n/catalog";
@@ -57,7 +57,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
   const messages = getMessages(lang);
   const [catalog, attractions, photo] = await Promise.all([
     getLocalizedCatalogService(lang),
-    getAttractions(),
+    getLocalizedAttractions(lang),
     getPhotoLookup(lang),
   ]);
   const tours = catalog

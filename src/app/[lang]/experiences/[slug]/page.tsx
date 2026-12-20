@@ -12,9 +12,8 @@ import {
   getCategoryMeta,
   getLocalizedExperienceCategories,
 } from "@/config/navigation";
-import { getAttractions } from "@/lib/data";
 import { getPlacesCopy } from "@/lib/i18n/places";
-import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { getLocalizedCatalogService, getLocalizedAttractions } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { pickLocalized } from "@/lib/i18n/catalog";
 
@@ -54,7 +53,7 @@ export default async function ExperienceThemePage({
   const text = copy.items[theme.slug];
   const [catalog, attractions, photo] = await Promise.all([
     getLocalizedCatalogService(lang),
-    getAttractions(),
+    getLocalizedAttractions(lang),
     getPhotoLookup(lang),
   ]);
   const tours = catalog

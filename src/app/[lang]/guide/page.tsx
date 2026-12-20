@@ -6,12 +6,11 @@ import { Crumbs } from "@/components/ui/Crumbs";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
-import { getAttractions } from "@/lib/data";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getGuideTopics } from "@/lib/i18n/guideContent";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
-import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { getLocalizedCatalogService, getLocalizedAttractions } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { getPlaceIds } from "@/lib/recommend";
 import { SEASONS } from "@/types/domain";
@@ -38,7 +37,7 @@ export default async function GuidePage({ params }: { params: Params }) {
   const { lang } = await params;
   if (!isActiveLocale(lang)) notFound();
   const [places, catalog, photo] = await Promise.all([
-    getAttractions(),
+    getLocalizedAttractions(lang),
     getLocalizedCatalogService(lang),
     getPhotoLookup(lang),
   ]);
