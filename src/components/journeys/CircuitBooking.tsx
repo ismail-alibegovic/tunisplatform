@@ -7,6 +7,7 @@ import {
   useContact,
 } from "@/components/journeys/ContactFields";
 import { Counter } from "@/components/journeys/Counter";
+import { DepartureCalendar } from "@/components/journeys/DepartureCalendar";
 import { RequestReceipt } from "@/components/journeys/RequestReceipt";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button, buttonVariants } from "@/components/ui/Button";
@@ -138,7 +139,8 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     );
   const variant = variantFor(tier) ?? option.variants[0];
   // The page may have been built days ago, so dates wait for today's date.
-  const dates = today ? getNextAvailableDates(tour, option.citySlug, 14) : [];
+  // Every bookable start in the next year: the calendar shows them by month.
+  const dates = today ? getNextAvailableDates(tour, option.citySlug, 400) : [];
   const chosenDate =
     date === DATE_OPEN || dates.includes(date) ? date : (dates[0] ?? DATE_OPEN);
 
@@ -270,22 +272,21 @@ function TripOptions({
         </select>
       </div>
       <div>
-        <label htmlFor={`${idPrefix}-date`} className={label}>
+        <p id={`${idPrefix}-date-label`} className={label}>
           {copy.booking.date}
-        </label>
-        <select
-          id={`${idPrefix}-date`}
-          value={booking.date}
-          onChange={(event) => booking.setDate(event.target.value)}
-          className="field mt-1.5"
-        >
-          {booking.dates.map((date) => (
-            <option key={date} value={date}>
-              {formatDateLocalized(date, locale)}
-            </option>
-          ))}
-          <option value={DATE_OPEN}>{copy.booking.dateOther}</option>
-        </select>
+        </p>
+        <div role="group" aria-labelledby={`${idPrefix}-date-label`}>
+          <DepartureCalendar
+            id={`${idPrefix}-date`}
+            locale={locale}
+            dates={booking.dates}
+            value={booking.date}
+            durationDays={booking.tour.durationDays ?? 1}
+            openSelected={booking.date === DATE_OPEN}
+            onSelect={booking.setDate}
+            onSuggestOther={() => booking.setDate(DATE_OPEN)}
+          />
+        </div>
         <p data-testid={`${idPrefix}-season`} className="mt-2 text-[13px] leading-snug text-slate">
           <span className="font-semibold text-ink">{circuitSeasonLabel(locale)}</span>
           {". "}
