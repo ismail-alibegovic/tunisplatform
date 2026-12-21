@@ -21,3 +21,23 @@ export const supplierCatalogueCopy = {
   it: ["Catalogo del fornitore", "Vedi tutte le offerte del fornitore ({n})", "Offerte di riferimento di Tours Sans Soucis. Non tutte sono offerte confermate di Adaymore. Disponibilità, prezzo e servizi inclusi sono da confermare.", "Su richiesta", "Vedi l’escursione Adaymore", "Vedi l’offerta originale", "Torna a Djerba", "Dettagli dell’offerta", "Partenza", "Durata", "Categoria"],
   bs: ["Katalog dobavljača", "Pogledaj svih {n} oglasa dobavljača", "Referentni oglasi Tours Sans Soucis. Nisu svi potvrđena ponuda Adaymorea. Dostupnost, cijenu i uključene usluge potrebno je potvrditi.", "Na upit", "Pogledaj izlet na Adaymoreu", "Pogledaj originalni oglas", "Nazad na Džerbu", "Detalji oglasa", "Polazak", "Trajanje", "Kategorija"],
 } as const satisfies Record<ActiveLocale, readonly string[]>;
+
+export interface SupplierReferenceCardData {
+  cardId: string;
+  sourceId: string;
+  title: string;
+  duration: string;
+  departure: string;
+  group: "island" | "days" | "journeys";
+  sourceUrl: string;
+  href?: string;
+  requestLabel: string;
+  detailsLabel: string;
+  sourceLabel: string;
+  departureLabel: string;
+}
+
+export interface DestinationSupplierCards {
+  primary: Record<string, { id: string; cardId: string }>;
+  extra: SupplierReferenceCardData[];
+}

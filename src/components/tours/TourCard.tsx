@@ -58,6 +58,7 @@ export interface TourCardProps {
   note?: string;
   /** Off where the page puts its own booking button under the card. */
   action?: boolean;
+  supplierSource?: { id: string; cardId: string };
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -94,6 +95,7 @@ export function TourCard({
   pinCity = false,
   note,
   action = true,
+  supplierSource,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
@@ -306,7 +308,13 @@ export function TourCard({
   }
 
   return (
-    <article className={cn("group flex flex-col", className)}>
+    <article
+      className={cn("group flex flex-col", className)}
+      data-testid={supplierSource && "supplier-card"}
+      data-source-id={supplierSource?.id}
+      data-card-id={supplierSource?.cardId}
+      data-linked={supplierSource ? true : undefined}
+    >
       <div
         className={cn(
           "relative overflow-hidden rounded-[1.5rem] bg-linen",

@@ -16,6 +16,7 @@ import {
   type CatalogueSeasonFilter,
   type DurationFilter,
 } from "@/components/tours/catalogueFilters";
+import type { DestinationSupplierCards } from "@/lib/supplierCatalogue";
 import { TourSpread } from "@/components/tours/TourSpread";
 import { Button } from "@/components/ui/Button";
 import { DemoNote } from "@/components/ui/DemoNote";
@@ -55,6 +56,7 @@ export function ExcursionFinder({
   testId = "finder",
   moreHref = "/tours",
   groups,
+  supplierCards,
 }: {
   tours: Tour[];
   /** Set when the page is about one town. */
@@ -66,6 +68,7 @@ export function ExcursionFinder({
   moreHref?: string;
   /** Splits the list under headings, in this order. Empty groups are left out. */
   groups?: { id: string; title: string; body: string; slugs: string[] }[];
+  supplierCards?: DestinationSupplierCards;
 }) {
   const { locale, messages } = useLocale();
   const { setPreferredDepartureCity } = useTravelPreferences();
@@ -87,11 +90,17 @@ export function ExcursionFinder({
     );
   const shown = run(state);
   const listed = all || shown.length <= 10 ? shown : shown.slice(0, 7);
+  const changed =
+    JSON.stringify(state) !==
+    JSON.stringify({ ...EMPTY, city: lockedCity ?? "all" });
+  // Unconfirmed listings cannot safely match filters like tier, season or price.
+  const references = !changed ? supplierCards?.extra ?? [] : [];
   const sections = (groups ?? []).flatMap((group) => {
     const members = shown.filter((tour) => group.slugs.includes(tour.slug));
-    if (members.length === 0) return [];
-    const open = opened.includes(group.id) || members.length <= GROUP_LIMIT + 1;
-    return [{ ...group, members, listed: open ? members : members.slice(0, GROUP_LIMIT) }];
+    const extra = references.filter((card) => card.group === group.id);
+    if (members.length + extra.length === 0) return [];
+    const open = Boolean(supplierCards) || opened.includes(group.id) || members.length <= GROUP_LIMIT + 1;
+    return [{ ...group, members, extra, listed: open ? members : members.slice(0, GROUP_LIMIT) }];
   });
   const durations = DURATION_FILTERS.filter(
     (duration) =>
@@ -101,9 +110,7 @@ export function ExcursionFinder({
   const cities = getLocalizedDepartureHubs(locale).filter((hub) =>
     tours.some((tour) => tour.departureCitySlugs.includes(hub.slug)),
   );
-  const changed =
-    JSON.stringify(state) !==
-    JSON.stringify({ ...EMPTY, city: lockedCity ?? "all" });
+
 
   const select = <T extends string>(
     name: string,
@@ -219,7 +226,7 @@ export function ExcursionFinder({
         className="mt-4 flex min-h-11 flex-wrap items-center gap-x-5 text-lg"
       >
         <span className="font-extrabold">
-          {formatToursCount(shown.length, locale)}
+          {formatToursCount(shown.length + references.length, locale)}
         </span>
         {changed && (
           <button
@@ -243,13 +250,15 @@ export function ExcursionFinder({
               <h3 className="text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-tight tracking-[-0.04em]">
                 {section.title}{" "}
                 <span data-testid={`${testId}-group-count-${section.id}`} className="font-semibold tabular-nums text-slate">
-                  {section.members.length}
+                  {section.members.length + section.extra.length}
                 </span>
               </h3>
               <p className="mt-1.5 max-w-2xl text-slate">{section.body}</p>
               <TourSpread
                 className="mt-6"
                 tours={section.listed}
+                supplierReferences={section.extra}
+                cardProps={supplierCards ? (tour) => ({ supplierSource: supplierCards.primary[tour.slug] }) : undefined}
                 photos={photos}
                 city={state.city === "all" ? undefined : state.city}
               />

@@ -1,5 +1,7 @@
 "use client";
 
+import { SupplierReferenceCard } from "@/components/tours/SupplierReferenceCard";
+import type { SupplierReferenceCardData } from "@/lib/supplierCatalogue";
 import { TourCard, type TourCardProps } from "@/components/tours/TourCard";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
@@ -50,6 +52,7 @@ export function TourSpread({
   photos,
   className,
   cardProps,
+  supplierReferences = [],
   ...rest
 }: {
   tours: Tour[];
@@ -59,8 +62,9 @@ export function TourSpread({
   className?: string;
   cardProps?: (tour: Tour, index: number) => Partial<TourCardProps>;
   "data-testid"?: string;
+  supplierReferences?: SupplierReferenceCardData[];
 }) {
-  const frames = getSpreadFrames(tours.length);
+  const frames = getSpreadFrames(tours.length + supplierReferences.length);
   return (
     <div
       {...rest}
@@ -80,6 +84,9 @@ export function TourSpread({
           photo={photos?.[tour.slug]}
           {...cardProps?.(tour, i)}
         />
+      ))}
+      {supplierReferences.map((card, index) => (
+        <SupplierReferenceCard key={card.cardId} card={card} className={frames[tours.length + index].item} />
       ))}
     </div>
   );

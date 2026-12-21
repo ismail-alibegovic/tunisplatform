@@ -22,6 +22,7 @@ import { fill } from "@/lib/i18n/pages";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import {
   getLocalizedDestinationBySlug,
+  getLocalizedCircuits,
   getLocalizedAttractions,
   getTownOffer,
 } from "@/lib/localizeData";
@@ -32,7 +33,7 @@ import { getPackagesCopy } from "@/lib/i18n/packages";
 import { cn } from "@/lib/utils";
 import { ISLAND_HUB, OFFER_GROUPS, offerGroup, type OfferGroup } from "@/lib/hubRegion";
 import { getPackageViews } from "@/lib/packagesServer";
-import { supplierCardCount, supplierCatalogueCopy } from "@/lib/supplierCatalogue";
+import { getSupplierCards, supplierCatalogueCopy, type DestinationSupplierCards } from "@/lib/supplierCatalogue";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -109,8 +110,45 @@ export default async function DestinationDetailPage({
     body: groupText[id][1],
     slugs: tours.filter((tour) => offerGroup(tour) === id).map((tour) => tour.slug),
   }));
+  let supplierCards: DestinationSupplierCards | undefined;
+  if (grouped) {
+    const [, , , requestLabel, detailsLabel, sourceLabel, , , departureLabel] = supplierCatalogueCopy[lang];
+    supplierCards = { primary: {}, extra: [] };
+    const existing = new Map(tours.map((tour) => [tour.slug, tour]));
+    const circuits = new Set((await getLocalizedCircuits(lang)).map((tour) => tour.slug));
+    for (const card of getSupplierCards()) {
+      const tour = card.slug ? existing.get(card.slug) : undefined;
+      if (tour && !supplierCards.primary[tour.slug]) {
+        supplierCards.primary[tour.slug] = { id: card.id, cardId: card.cardId };
+        continue;
+      }
+      // These cards are informational, not synthetic bookable Tour records.
+      const isJourney = /(?:two|three|six)-day|circuit|^[2-9]\s*days?\b/i.test(card.type + " " + card.duration)
+        || /^([2-9]|1[0-9])\s*days?\b/i.test(card.duration);
+      const onIsland = card.departsFrom.every((city) => city === "Djerba") &&
+        /island|evening walk|craft|cooking|restaurant|boat|jet ski|buggy|quad$|swincar|horse|scuba|transfer/i.test(card.type);
+      supplierCards.extra.push({
+        cardId: card.cardId,
+        sourceId: card.id,
+        title: card.title,
+        duration: card.duration,
+        departure: card.departsFrom.join(", "),
+        group: tour ? offerGroup(tour) : isJourney ? "journeys" : onIsland ? "island" : "days",
+        sourceUrl: card.url,
+        href: card.slug ? `/${circuits.has(card.slug) ? "circuits" : "tours"}/${card.slug}` : undefined,
+        requestLabel,
+        detailsLabel,
+        sourceLabel,
+        departureLabel,
+      });
+    }
+  }
+
   const jumps = [
-    ...groups.map(({ id, title, slugs }) => ({ id: `dest-${id}`, title, count: slugs.length })),
+    ...groups.map(({ id, title, slugs }) => ({
+      id: `dest-${id}`, title,
+      count: slugs.length + (supplierCards?.extra.filter((card) => card.group === id).length ?? 0),
+    })),
     { id: "dest-packages", title: getPackagesCopy(lang).metaTitle, count: packages.length },
   ].filter(({ count }) => count > 0);
 
@@ -184,16 +222,6 @@ export default async function DestinationDetailPage({
               cityName={town.name}
               className="mt-5"
             />
-            {grouped && (
-              <LocaleLink
-                href="/supplier-catalogue"
-                data-testid="open-supplier-catalogue"
-                className="mt-3 flex min-h-11 w-fit items-center gap-2 font-bold underline decoration-terracotta underline-offset-4"
-              >
-                {supplierCatalogueCopy[lang][1].replace("{n}", String(supplierCardCount))}
-                <ArrowRight size={16} aria-hidden="true" />
-              </LocaleLink>
-            )}
           </div>
         </div>
         <div className="mt-9 grid grid-cols-2 gap-3 sm:h-[clamp(18rem,34vw,31rem)] sm:grid-cols-[1.9fr_1fr_0.8fr]">
@@ -242,6 +270,7 @@ export default async function DestinationDetailPage({
         )}
         <ExcursionFinder
           groups={grouped ? groups : undefined}
+          supplierCards={supplierCards}
           testId="dest"
           tours={tours}
           city={citySlug}

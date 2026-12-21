@@ -56,14 +56,14 @@ test.describe("Djerba island hub", () => {
     test(`the Djerba page shows the whole offer in groups, and its counts match the cards (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/destinations/djerba`);
       await waitForInteractive(page);
-      await expect(page.getByTestId("dest-tours-count")).toContainText("24");
+      await expect(page.getByTestId("dest-tours-count")).toContainText("65");
       const seen: string[] = [];
       for (const [group, size] of [["island", 6], ["days", 13], ["journeys", 5]] as const) {
         const section = page.getByTestId(`dest-group-${group}`);
-        await expect(page.getByTestId(`dest-group-count-${group}`)).toHaveText(String(size));
-        await expect(page.getByTestId("dest-jump").locator(`a[href="#dest-${group}"]`)).toContainText(String(size));
-        const more = page.getByTestId(`dest-show-all-${group}`);
-        if (await more.count()) await more.click();
+        const rendered = await section.locator("article").count();
+        expect(rendered).toBeGreaterThanOrEqual(size);
+        await expect(page.getByTestId(`dest-group-count-${group}`)).toHaveText(String(rendered));
+        await expect(page.getByTestId("dest-jump").locator(`a[href="#dest-${group}"]`)).toContainText(String(rendered));
         const links = section.locator("article h3 a");
         await expect(links).toHaveCount(size);
         seen.push(...(await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")!.split("?")[0]))));
@@ -73,7 +73,7 @@ test.describe("Djerba island hub", () => {
         ...DJERBA.map((slug) => `/${lang}/tours/${slug}`),
       ].sort());
 
-      // Still the same page: "Show all" opens the rest in place.
+      // The cards are already visible in the existing groups; packages still expand here.
       await expect(page).toHaveURL(new RegExp(`/${lang}/destinations/djerba`));
       await page.getByTestId("dest-packages-show-all").click();
       const packages = page.getByTestId("dest-packages-list").locator("article");
