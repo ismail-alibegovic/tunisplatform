@@ -1,6 +1,6 @@
 # Adaymore: paketi, rezervacija i katalog — dizajn
 
-Datum: 21. 12. 2026. Status: dopunjen poslije Ismailovih primjedbi, čeka odobrenje.
+Datum: 21. 12. 2026. Status: odobren uz izmjene Ismaila.
 
 Oznake: **[Ismail]** = zadano; **[prijedlog]** = izbor izvođača koji Ismail može promijeniti;
 **[čeka]** = poslovni podatak bez kojeg se radi dalje, uz oznaku da nije potvrđen.
@@ -157,22 +157,20 @@ opis od 112 do 213 znakova i jednu generičku uključenu stavku.
 bili su samo kandidati. Ostaju, jer ih nudi i Depart. Provjera obuhvata katalog, kolekcije, početnu, cjenovnik, pretragu,
 mapu, planer, spremljeno, poređenje i pakete. Direktan URL daje 404.
 
-### Sve što nudi Depart [Ismail]
+### Dva nova Circuita po uzoru na Depart [Ismail]
 
-Uporedno je pregledano svih 90 zapisa njihove ponude i engleski dio sajta (21. 12. 2026). Isti izlet se
-kod njih ponavlja po gradu i tipu. Adaymore pokriva većinu; nedostaje šest programa:
+Pregledana je cijela ponuda konkurenta (21. 12. 2026). Ismail je od programa kojih Adaymore nema
+izabrao dva:
 
-| Depart | Njihova cijena | Adaymore |
+| Program | Cijena kod Departa | Adaymore |
 |---|---|---|
-| Pijaca u Houmt Souku i riba s roštilja | 29 € | novi izlet, Djerba |
-| Pijaca u Midounu fijakerom | 25 € | novi izlet, Djerba |
-| Noć u Ksar Jouamaa | 150 € | novi dvodnevni izlet |
-| Noć u beduinskim šatorima u Sabriji s Djerbe | 160 € | novi dvodnevni izlet |
-| Pješačenje po jugu, 7 dana | 750–1150 €, po broju osoba i sezoni | novi Circuit |
-| Cijeli Tunis, 13 dana | nije objavljena | novi Circuit |
+| Pješačenje po jugu, 7 dana | 750–1150 €, po broju osoba i sezoni | novi Circuit, na upit |
+| Cijeli Tunis, 13 dana | nije objavljena | novi Circuit, na upit |
 
-- Novi programi imaju vlastiti tekst i licencirane slike. Konkurentski tekst, fotografije i brend se ne
-  preuzimaju. Do cijene i potvrde operatera idu „na upit“.
+- Oba imaju program po danima, mapu, kalendar od 1. novembra do 30. aprila, vlastiti tekst na šest
+  jezika i licencirane slike. Konkurentski tekst, fotografije i brend se ne preuzimaju.
+- Cijenu daje operator. Do tada nema iznosa na stranici.
+- Pijaca u Houmt Souku, fijaker u Midounu, Ksar Jouamaa i Sabria se **ne dodaju [Ismail]**.
 - **Ne vraćaju se** quad, buggy, jahanje kamile i konja, jet ski i parasailing, uključujući sedmodnevni
   put s kamilama. Depart ih ima, ali ih je operator izričito tražio da se uklone.
 - Hoteli, najam smještaja i organizacija događaja su zasebne usluge i ne ulaze u ovaj posao. Transfer i
@@ -204,7 +202,7 @@ kod njih ponavlja po gradu i tipu. Adaymore pokriva većinu; nedostaje šest pro
 
 1. **Preview 1:** osnova i preuzeti commitovi, pravilo o minimumu, stranica paketa, početna, tokovi
    rezervacije.
-2. **Preview 2:** 26 stranica s podacima, 7 označenih, 6 programa po uzoru na Depart, povlačenja, pickup, prijevodi, evidencija.
+2. **Preview 2:** 26 stranica s podacima, 7 označenih, 2 nova Circuita, povlačenja, pickup, prijevodi, evidencija.
 3. Završni izvještaj: commit, URL, šta je preuzeto, šta je provjereno na previewu a šta samo lokalno.
 
 ## 12. Čeka Ismaila ili Zohajra
@@ -212,7 +210,7 @@ kod njih ponavlja po gradu i tipu. Adaymore pokriva većinu; nedostaje šest pro
 Ništa od ovoga ne zaustavlja rad.
 
 1. Iznos doplate kad nema 4 osobe.
-2. Cijene za šest novih programa i otvorene cijene iz dijela 9.
+2. Cijene za dva nova Circuita i otvorene cijene iz dijela 9.
 3. Popusti 5–10% po paketu su u podacima još označeni kao prijedlog.
 4. Djerba pickup tabela za novu sezonu; dva naziva Meliá u Mahdiji.
 5. Sedam GetYourGuide stranica iz dijela 8.
