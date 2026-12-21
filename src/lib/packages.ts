@@ -1,7 +1,7 @@
 import { z } from "zod";
 import plPackages from "../../data/i18n/pl/packages.pl.json";
 import rawPackages from "../../data/packages.json";
-import { partyTotal } from "@/lib/pricing";
+import { getChildUnitPrice, partyTotal } from "@/lib/pricing";
 import {
   DEPARTURE_HUB_SLUGS,
   type DepartureHubSlug,
@@ -155,6 +155,26 @@ export function quotePackage(
   };
 }
 
+/** What a party pays for the package: children up to 12 at half. */
+export function packagePartyTotal(
+  quote: Pick<PackageQuote, "price">,
+  adults: number,
+  children: number,
+): { perAdult: number; perChild: number; total: number } {
+  return {
+    perAdult: quote.price,
+    perChild: getChildUnitPrice(quote.price) ?? 0,
+    total: partyTotal(quote.price, adults, children),
+  };
+}
+
+/** The largest package whose excursions are all among these. */
+export function matchingPackage(tourSlugs: readonly string[]): ExcursionPackage | undefined {
+  return PACKAGES.filter((pkg) => pkg.tours.every((slug) => tourSlugs.includes(slug))).sort(
+    (a, b) => b.tours.length - a.tours.length,
+  )[0];
+}
+
 /** Towns every excursion of the package leaves from, with a price. */
 export function packageCities(pkg: ExcursionPackage, tours: Map<string, Tour>): DepartureHubSlug[] {
   return DEPARTURE_HUB_SLUGS.filter((city) => quotePackage(pkg, tours, city) !== null);
@@ -176,7 +196,7 @@ export function meetsMinimum(pkg: ExcursionPackage, adults: number): boolean {
 }
 
 /** Days of the holiday the package fills: one per excursion day. */
-export function packageDays(pkg: ExcursionPackage, tours: Map<string, Tour>): number {
+export function packageDays(pkg: ExcursionPackage, tours: ReadonlyMap<string, Tour>): number {
   return pkg.tours.reduce((sum, slug) => sum + (tours.get(slug)?.durationDays ?? 1), 0);
 }
 

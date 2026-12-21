@@ -2518,6 +2518,14 @@
   "en": "Your selected date ({0}) is in {1}, while your season filter is set to {2}. Availability is checked for your exact date without changing it.",
   "pl": true
  },
+ "21081s2yief": {
+  "en": "Departures need at least {0} people. Other travellers may join you in the vehicle.",
+  "pl": true
+ },
+ "13k28o5jqj6": {
+  "en": "If fewer than {0} people book, the trip can go for a supplement or is cancelled.",
+  "pl": true
+ },
  "1enxufosd2s": {
   "en": "Planned pickup {0}",
   "pl": true
