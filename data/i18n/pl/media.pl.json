@@ -196,8 +196,8 @@
     "caption": "Tarasowa kamienna zabudowa Zriba El Oulia u podnóża masywu Djebel Zaghouan."
   },
   "takrouna-berber-village": {
-    "alt": "Dawna kamienna wioska na szczycie skalistego wzgórza z widokiem na równinę Sahelu w Takrounie",
-    "caption": "Położona na skale berberyjska wioska Takrouna między Hammametem a Sousse."
+    "alt": "Meczet z kopułą w Zriba El Oulia widziany przez szczelinę w ciemnym murze",
+    "caption": "Zriba El Oulia. Plik źródłowy nosi nazwę Takrouna, ale zdjęcie przedstawia Zriba El Oulia."
   },
   "matmata-troglodyte-pit": {
     "alt": "Wkopany w ziemię kolisty dziedziniec wykuty w piaskowcowych wzgórzach Matmaty",
@@ -510,5 +510,81 @@
   "ksar-zammour": {
     "alt": "Sklepione kamienne spichrze Ksar Zammour na skalistym wzgórzu",
     "caption": "Spichrze Ksar Zammour."
+  },
+  "guellala-potter-workshop": {
+    "alt": "Garncarz formuje glinę na kole w ciemnym kamiennym warsztacie w Guellali",
+    "caption": "Warsztat garncarski w Guellali na Dżerbie."
+  },
+  "guellala-pottery-yard": {
+    "alt": "Gliniane dzbany ustawione przy bielonej ścianie i starych drewnianych drzwiach w Guellali",
+    "caption": "Dzbany przed warsztatem w Guellali."
+  },
+  "guellala-museum-dome": {
+    "alt": "Białe mury i kopuła muzeum w Guellali na tle błękitnego nieba",
+    "caption": "Muzeum na wzgórzu w Guellali."
+  },
+  "djerba-sidi-yati-dusk": {
+    "alt": "Palmy i czerwona ziemia koło Sidi Yati na Dżerbie o zmierzchu",
+    "caption": "Wieczorne światło koło Sidi Yati na południowym wybrzeżu Dżerby."
+  },
+  "houmt-souk-arcade": {
+    "alt": "Białe sklepione przejście z niebieskimi drzwiami w Houmt Souk",
+    "caption": "Kryta uliczka w Houmt Souk."
+  },
+  "houmt-souk-spices": {
+    "alt": "Gliniane misy z kolorowymi przyprawami na targu w Houmt Souk",
+    "caption": "Przyprawy na targu w Houmt Souk."
+  },
+  "houmt-souk-borj-el-kebir": {
+    "alt": "Kamienne mury i dziedziniec twierdzy Borj El Kebir w Houmt Souk",
+    "caption": "Twierdza Borj El Kebir, nazywana też Borj Ghazi Mustapha."
+  },
+  "djerba-el-ghriba": {
+    "alt": "Biały budynek synagogi El Ghriba z niebieskimi okiennicami i rzeźbionymi drzwiami",
+    "caption": "Synagoga El Ghriba w Erriadh."
+  },
+  "djerba-crocodile-park-pool": {
+    "alt": "Krokodyle odpoczywające na piasku wśród palm w parku na Dżerbie",
+    "caption": "Krokodyle w parku koło Midoun."
+  },
+  "djerba-roman-causeway": {
+    "alt": "Kamienna grobla biegnąca przez płytką wodę między Dżerbą a kontynentem",
+    "caption": "Grobla między Dżerbą a kontynentem."
+  },
+  "guermessa-sunset": {
+    "alt": "Skalna wioska Guermessa pod czerwonym niebem o zachodzie słońca",
+    "caption": "Guermessa o zachodzie słońca."
+  },
+  "guermessa-village": {
+    "alt": "Biały meczet i kamienne ruiny pod szczytem w Guermessie",
+    "caption": "Stara wioska Guermessa."
+  },
+  "ksar-hallouf-courtyard": {
+    "alt": "Dwa rzędy sklepionych komór spichlerza wokół piaszczystego dziedzińca Ksar Hallouf",
+    "caption": "Spichlerze Ksar Hallouf."
+  },
+  "ksar-ghilane-camels": {
+    "alt": "Osiodłane wielbłądy czekające pod pomarańczowymi wydmami w Ksar Ghilane",
+    "caption": "Wielbłądy przy wydmach w Ksar Ghilane."
+  },
+  "ksar-ghilane-tents-sunset": {
+    "alt": "Małe namioty na wydmie w Ksar Ghilane o zachodzie słońca",
+    "caption": "Namioty na piasku w Ksar Ghilane."
+  },
+  "ksar-ghilane-evening-riders": {
+    "alt": "Jeździec i dwie osoby idące po piasku w Ksar Ghilane w niskim wieczornym słońcu",
+    "caption": "Wieczór na piaskach Ksar Ghilane."
+  },
+  "chenini-mosque-sunset": {
+    "alt": "Biały minaret na tle czerwonych kamiennych ruin Chenini o zachodzie słońca",
+    "caption": "Chenini w ostatnim świetle dnia."
+  },
+  "takrouna-on-its-rock": {
+    "alt": "Wioska Takrouna na szczycie skały nad białymi domami",
+    "caption": "Takrouna na swojej skale."
+  },
+  "matmata-sidi-driss": {
+    "alt": "Podziemny dziedziniec hotelu Sidi Driss w Matmacie widziany z góry",
+    "caption": "Dziedziniec hotelu Sidi Driss w Matmacie."
   }
 }

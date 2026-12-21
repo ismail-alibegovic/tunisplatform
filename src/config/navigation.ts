@@ -85,10 +85,10 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
   {
     slug: "djerba",
     name: "Djerba",
-    regionLabel: "Island hub · Djerba excursions only",
+    regionLabel: "Island hub · Trips from Djerba",
     isPrimary: false,
     shortDescription:
-      "Island departures for Djerba's own excursions, with pickup from Midoun, Houmt Souk and Aghir hotels. Not combined with mainland trips.",
+      "Island tours, day trips to Tataouine, Matmata and the Sahara, and journeys of two or three days, with pickup from hotels on Djerba. Not combined with trips from the mainland towns.",
     coordinates: [33.8756, 10.8575],
   },
 ];
@@ -214,9 +214,9 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
     },
     djerba: {
       name: "Djerba",
-      regionLabel: "Island hub · Djerba excursions only",
+      regionLabel: "Island hub · Trips from Djerba",
       shortDescription:
-        "Island departures for Djerba's own excursions, with pickup from Midoun, Houmt Souk and Aghir hotels. Not combined with mainland trips.",
+        "Island tours, day trips to Tataouine, Matmata and the Sahara, and journeys of two or three days, with pickup from hotels on Djerba. Not combined with trips from the mainland towns.",
     },
   },
   pl: {
@@ -258,9 +258,9 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
     },
     djerba: {
       name: "Dżerba",
-      regionLabel: "Wyspa · tylko wycieczki po Dżerbie",
+      regionLabel: "Wyspa · wycieczki z Dżerby",
       shortDescription:
-        "Wyjazdy na wycieczki po samej wyspie, z odbiorem z hoteli w Midoun, Houmt Souk i Aghir. Bez łączenia z wycieczkami na kontynencie.",
+        "Wycieczki po wyspie, całodniowe wyjazdy do Tataouine, Matmaty i na Saharę oraz podróże dwu- i trzydniowe, z odbiorem z hoteli na Dżerbie. Bez łączenia z wycieczkami z miast na kontynencie.",
     },
   },
 };

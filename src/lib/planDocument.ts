@@ -1,6 +1,7 @@
 import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { formatClock } from "@/lib/dayline";
+import { departureReturnText } from "@/lib/pickupTime";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import {
   formatAdultsCount,
@@ -101,7 +102,9 @@ export function createPlanDocument({
         return [{ title: tour.title, detail: copy.nextDay }];
       }
       const times = option
-        ? `${cityName(trip.city)} ${formatClock(option.schedule.departureTime)}, ${copy.back} ${formatClock(option.schedule.returnTime)}${tour.durationDays > 1 ? ` (+${tour.durationDays - 1})` : ""}`
+        ? !option.schedule.departureTime
+          ? `${cityName(trip.city)}, ${departureReturnText(undefined, undefined, locale)}`
+          : `${cityName(trip.city)} ${formatClock(option.schedule.departureTime)}, ${copy.back} ${formatClock(option.schedule.returnTime)}${tour.durationDays > 1 ? ` (+${tour.durationDays - 1})` : ""}`
         : cityName(trip.city);
       const hotel = findListedHotelByName(trip.city, plan.hotel);
       const pickup =

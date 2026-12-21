@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils";
 import { tx } from "@/lib/i18n/catalog";
 
 export interface DayLineProps {
-  departure: string;
-  back: string;
+  /** Without both times nothing is drawn. */
+  departure: string | undefined;
+  back: string | undefined;
   days?: number;
   locale: ActiveLocale;
   /** Hide the text when the times are already written next to the line. */
@@ -46,7 +47,7 @@ export function DayLine({
   className,
 }: DayLineProps) {
   const span = getDaySpan(departure, back, days);
-  if (!span) return null;
+  if (!span || !departure || !back) return null;
   const dark = tone === "dark";
   const trackClass = cn(
     "relative h-[5px] rounded-full",

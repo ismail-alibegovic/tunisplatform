@@ -120,9 +120,9 @@ export function buildPriceListRows(tours: Tour[]): PriceListRow[] {
       if (!standard && !vip) continue;
       const hotelPickup = !circuit ? pickupRangeFor(tour.slug, option.citySlug) : [];
       cities[option.citySlug] = {
-        // Circuits have no fixed clock times: the guide arranges them.
-        departure: circuit ? "" : option.schedule.departureTime,
-        back: circuit ? "" : option.schedule.returnTime,
+        // Empty when no clock times are set: the guide arranges them.
+        departure: circuit ? "" : (option.schedule.departureTime ?? ""),
+        back: circuit ? "" : (option.schedule.returnTime ?? ""),
         ...(hotelPickup.length > 0 ? { hotelPickup } : {}),
         availability: trimAvailability(option.availability),
         standard,

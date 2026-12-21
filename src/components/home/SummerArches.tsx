@@ -44,7 +44,7 @@ export function SummerArches({ tours }: { tours: TourView[] }) {
                 {tour.title}
               </span>
               <span className="mt-1.5 block text-[15px] tabular-nums text-ink/80">
-                {dep && `${formatClock(dep.out)} – ${formatClock(dep.back)}, `}
+                {dep?.out && dep.back && `${formatClock(dep.out)} – ${formatClock(dep.back)}, `}
                 {price === null
                   ? messages.terminology.priceOnRequest
                   : `${copy.hero.from} ${formatPriceEur(price, locale)}`}

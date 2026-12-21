@@ -6,6 +6,82 @@
 
 ---
 
+## Catalogue completion, 21 December 2026
+
+Branch `feature/supplier-catalogue-complete`. 78 products: 62 excursions and 16 circuits; 24 start on Djerba. Every listing of the supplier has a decision in [DJERBA-SUPPLIER-INVENTORY.md](DJERBA-SUPPLIER-INVENTORY.md). **Nothing in this section is confirmed by Zohajr.**
+
+### Questions in the order they should be asked
+
+| ID | Question | What the preview does until it is answered |
+| --- | --- | --- |
+| Q-1 | Which tours from Djerba can you sell, with programme and price? In particular the sunset tours and the tent night | 24 Djerba products are shown; all prices except €35 and €45 are marked proposals |
+| Q-2 | Which pickup timetable applies on Djerba in the new season, and does it cover Zarzis? The one we have is from Prima Tours, 2025 | No hour on any Djerba page, plan, price list or checkout. Zarzis is off |
+| Q-3 | Hidden Gems at €25: are transfer, guide and the Guellala museum entry included? | €25 proposed; museum entry not promised |
+| Q-4 | Matmata and Ksar Ghilane 4x4 at €59: are the 4x4, guide, lunch and Sidi Driss entry included? | €59 proposed |
+| Q-5 | South Tunisia in two days at €128: is it a night in a Berber cave, with two lunches, dinner and breakfast? | €128 proposed; only dinner and breakfast are listed |
+| Q-6 | Tozeur, Matmata and Douz in two days at €119: is it a hotel in Tozeur with full board? | €119 proposed; only breakfast is listed |
+| Q-7 | Tataouine and Chenini at €49: are lunch and the entries to Ksar Hadada and Ouled Soltane included? | €49 proposed |
+| Q-8 | Cultural day (€35, no crocodile park) and crocodile park (€45): shared or private, and what minimum? | Both prices kept as given by you |
+| Q-9 | Packages: do you approve the table of discounts, new packages included, and a minimum of 4 adults (children not counted) for each? | Marked "proposed". Below the minimum the guest sends an enquiry |
+| Q-10 | Sahara Express: do you pass El Jem, stop for photos or go in, and for how long? | El Jem is not a stop; the page says a visit is not confirmed |
+| Q-11 | El Jem amphitheatre and museum, Kairouan mosque, Monastir ribat: is the ticket in the price? Please answer for each place | El Jem and Kairouan tickets are under "not included" on every trip that visits them |
+| Q-12 | Which exact tours are SUD 2J, MIR, Friguia Zulu, Oudhna/Uthina and Bizerte in your timetables, and do you sell them? | Not shown, and their columns give no pickup time |
+| Q-13 | Blue Beach sheet: which town is it for? | Not used in booking |
+| Q-14 | The two Meliá rows: one hotel or two? | Kept as two rows with their own times |
+| Q-15 | The 19 price reductions: same departure and same services as the compared trip, and does the new price pay? Two of them conflict with prices you approved: Ksar Ghilane camp €140 (proposal €105 to €109) and Friguia from Hammamet €35 (proposal €29) | None applied. €140 and €35 stay |
+
+### Supplier listings that wait for an answer
+
+| Listing | Question |
+| --- | --- |
+| t1536147, express safari to Ksar Ghilane and Matmata from Tunis, Hammamet and Sousse | Guests meet in Sfax, which is not one of our towns. Can you collect them at their hotels, and how long is the day? |
+| t1051058, Djerba in one day with crocodile park and lunch (€60) | Do you want one island day with the park and lunch? At what price, next to your €35 and €45? |
+| t876561, six-day jeep tour (price for a group of two) | Do you sell it, and what is the plan day by day? |
+| t1378063, fish and seafood meal by the sea | Do you sell it, and in which restaurant? |
+| t1150159, Sheherazade dinner show in Hammamet | Do you sell it, and what does the ticket cover? |
+| t1375199, beaches of Zarzis and Hessi Jerbi with lunch | It goes to Zarzis, which is off, and includes a boat. Do you want to offer it to guests on Djerba? |
+
+### Facts still open in the new products
+
+| Product | To confirm |
+| --- | --- |
+| `djerba-ksar-ghilane-sunset-4x4` | Whether the group also stops at Ksar Ghilane: the source title says so, its programme does not |
+| `djerba-ksar-ghilane-oasis-dinner-4x4-day` | Which cave village is visited |
+| `djerba-ksar-ghilane-hallouf-camel-day` | Whether the camel ride is in your price, and where the group eats |
+| `djerba-star-wars-three-day-circuit` | Whether the group stops at the Mos Espa set, and the names of the camp and the hotel |
+| `djerba-desert-camps-three-day-circuit` | The two camps, and what the price covers. Price on request |
+| `djerba-home-cooking-class` | The host family, the address and the largest group |
+| `carthage-sidi-bou-said-at-dusk` | Which Carthage sites are open late enough, per season |
+| `takrouna-zriba-el-oulia-lunch-day` | The restaurant and the length of the day from Tunis |
+| `tunis-medina-carthage-sidi-bou-said` | Whether the Carthage entry is in your price; the comparable listing leaves it out |
+
+### Samar's nine excursions
+
+The original text of the nine excursions is not in the repository and was not available. All nine exist as products. Programme, price and departures below are what the site shows, and must be compared with the original.
+
+| # | Excursion | Product | Shown now | Row to check against the original |
+| --- | --- | --- | --- | --- |
+| 1 | Kairouan, half day | `kairouan-half-day-discovery` | €35 proposed; Monastir, Sousse, Port El Kantaoui | Programme, price, departures |
+| 2 | Kairouan and Monastir | `kairouan-monastir-day` | €45 to €53, approved in the operator PDF | Programme, departures |
+| 3 | El Jem and Monastir | `el-jem-monastir-day` | €40 to €50; €40 approved for Monastir and Mahdia | Tickets, programme |
+| 4 | El Jem and Kairouan | `el-jem-kairouan-day` | €45 to €59; €45 approved for Monastir, Sousse and Mahdia | Tickets, programme |
+| 5 | Hergla and El Zriba | `hergla-zriba-el-oulia` | €39 and €45 proposed | Programme, price, departures |
+| 6 | El Zriba and Zaghouan | `zriba-el-oulia-zaghouan` | €48 to €54, approved in the operator PDF | Programme, departures |
+| 7 | Hammamet and Nabeul | `hammamet-nabeul-cap-bon` | €29 to €39 proposed | Programme, price, departures |
+| 8 | Tunis, Carthage and Sidi Bou Saïd | `tunis-medina-carthage-sidi-bou-said` | €50 to €64, approved in the operator PDF | Carthage entry, lunch |
+| 9 | Testour and Dougga | `dougga-testour-heritage-day` | €79 from Hammamet, approved in the operator PDF | Other departures, lunch |
+
+### Photos to supply
+
+No licensed photo of these was found, so the pages do without them. No generated picture is used for a real place.
+
+- The salt lakes Sebkhet el Melah and Chahbania
+- The underground mosque near Sedouikech, and the rooms of the Lalla Hadria museum
+- Dinner in the desert, and the camps in use
+- The kitchen and the host family of the cooking class
+- The film set of Mos Espa, and Ong Jemel itself
+- A painted street of Djerbahood
+
 ## Carrefour and FRAM full review, 16 December 2026
 
 Branch `feature/catalogue-ux-quality`. Two more journeys were added as **proposals, price on request**: the 8-Day Roman North-West and the 5-Day Troglodytes, Ksour & the Grand Erg. See [CARREFOUR-FRAM-FULL-AUDIT.md](CARREFOUR-FRAM-FULL-AUDIT.md). The catalogue now holds 57 products: 40 excursions and 17 circuits.

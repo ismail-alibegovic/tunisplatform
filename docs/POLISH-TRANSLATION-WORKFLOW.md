@@ -52,6 +52,11 @@ request cannot loosen the rules it is checked against.
   and `data/`. If the translator (or anyone else) must not see them, the repository
   has to become private first, and a fork then needs Read access to all of it.
 
+> **Decision of 21 December 2026.** The translator is not added as a collaborator
+> while the repository holds internal prices and documents. Until there is an
+> editor with limited access, corrections arrive in a separate document and a
+> developer enters them. The setup and the translator steps below wait until then.
+
 ## Setup steps for Ismail (once)
 
 1. Give the developer the translator's name and GitHub username, and confirm
@@ -83,6 +88,6 @@ invite the translator with the **Read** role only, never Write or Admin.
 
 - Run the check locally: `node scripts/i18n/polish-check.mjs origin/main`.
 - Apply lines from `i18n/pl-suggestions.md` to the code, then clear them.
-- `scripts/add-djerba-products.mjs` rewrites the Polish entries of the Djerba
-  excursions. Copy any translator edit to those entries into the script before
-  re-running it, or the edit is lost.
+- `scripts/add-djerba-products.mjs` is kept as history. It would overwrite later
+  corrections to the Djerba excursions, Polish text included, so it stops unless
+  it is given `--overwrite-corrections`. Edit the data files instead.

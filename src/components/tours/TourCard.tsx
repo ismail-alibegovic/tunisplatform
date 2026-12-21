@@ -22,6 +22,7 @@ import {
 } from "@/lib/i18n/formatting";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
+import { getTourPath } from "@/lib/publicCatalogue";
 import { calculateBookingPrice, getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
@@ -111,7 +112,7 @@ export function TourCard({
   }
 
   const cover = photoOverride ?? tour.images.find((i) => i.isPrimary) ?? tour.images[0];
-  const href = `/tours/${tour.slug}${params.size ? `?${params}` : ""}`;
+  const href = `${getTourPath(tour)}${params.size ? `?${params}` : ""}`;
   const season = seasonNote(tour, locale);
   const selectedTier = params.get("tier");
   const formats = option?.variants.map(({ tourType }) => tourType) ?? tour.tourTypes;
@@ -191,7 +192,14 @@ export function TourCard({
     </p>
   );
 
-  const dayLine = option && (
+  // Without set times the card says where the trip goes instead.
+  const stops = tour.checkpoints.filter((stop) => stop.type === "attraction");
+  const dayLine = option && (!option.schedule.departureTime ? (
+    <p data-testid="tour-card-stops" className="text-[15px] leading-snug text-slate">
+      {stops.slice(0, 3).map((stop) => stop.title).join(" · ")}
+      {stops.length > 3 && ` · +${stops.length - 3}`}
+    </p>
+  ) : (
     <DayLine
       departure={option.schedule.departureTime}
       back={option.schedule.returnTime}
@@ -199,7 +207,7 @@ export function TourCard({
       locale={locale}
       note={false}
     />
-  );
+  ));
 
   const badge = availabilityBadge && (
     <p

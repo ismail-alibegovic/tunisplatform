@@ -1,5 +1,6 @@
 "use client";
 
+import { departureReturnText } from "@/lib/pickupTime";
 import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import {
@@ -598,8 +599,7 @@ export function ManageBookingClient({
                           {v.departureReturn}
                         </dt>
                         <dd className="tabular-nums text-ink text-right">
-                          {activeBooking.departureTime} –{" "}
-                          {activeBooking.returnTime}
+                          {departureReturnText(activeBooking.departureTime, activeBooking.returnTime, locale)}
                           {activeDepartureOption
                             ? ` (${formatDurationLocalized(
                                 activeDepartureOption.schedule.durationHours,

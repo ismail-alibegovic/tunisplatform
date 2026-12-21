@@ -188,7 +188,7 @@ test.describe("hotel pickup", () => {
     await expect(page.getByTestId("booking-guide-confirms")).toBeVisible();
   });
 
-  test("Djerba: €35 and €45 per person and both departures on every surface", async ({ page }) => {
+  test("Djerba: €35 and €45 per person on every surface, and no pickup hour", async ({ page }) => {
     const culture = "djerba-cultural-and-berber-heritage-day";
     const park = "djerba-crocodile-park-heritage-museum";
     await open(page, "/en/price-list?region=djerba&hotel=g01-sun-club");
@@ -196,7 +196,7 @@ test.describe("hotel pickup", () => {
       const row = page.locator(`[data-slug="${slug}"]`).filter({ visible: true }).first();
       await expect(row.getByTestId("price-standard")).toHaveText(price);
     }
-    await expect(page.locator('[data-slug="djerba-hidden-gems-half-day"]').getByTestId("row-times").filter({ visible: true })).toContainText("Morning 07:00 · Afternoon 13:15");
+    await expect(page.locator('[data-slug="djerba-hidden-gems-half-day"]').getByTestId("row-times").filter({ visible: true })).not.toContainText(/\d:\d\d/);
     for (const [slug, price] of [[culture, "€35"], [park, "€45"]]) {
       await open(page, `/en/tours/${slug}`);
       await expect(page.locator("main")).toContainText(price);

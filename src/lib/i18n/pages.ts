@@ -200,7 +200,7 @@ const en = {
   },
   faq: {
     title: ["Before", "you go."],
-    body: "Practical answers on per-person EUR prices, seasons, hotel pickups across six towns, two-day Sahara routes, VIP options, and this preview.",
+    body: "Practical answers on per-person EUR prices, seasons, hotel pickups in six mainland towns and on Djerba, two-day Sahara routes, VIP options, and this preview.",
     ctaTitle: ["Still not sure", "which day fits?"],
     ctaBody: "Tell us where your hotel is and how much time you have.",
     ctaButton: "Ask the team",
@@ -419,7 +419,7 @@ const pl: PageCopy = {
   },
   faq: {
     title: ["Zanim", "wyruszysz."],
-    body: "Praktyczne odpowiedzi o cenach za osobę w EUR, porach roku, odbiorach z hoteli w sześciu miastach, dwudniowej Saharze, opcji VIP i trybie podglądu.",
+    body: "Praktyczne odpowiedzi o cenach za osobę w EUR, porach roku, odbiorach z hoteli w sześciu miastach i na Dżerbie, dwudniowej Saharze, opcji VIP i trybie podglądu.",
     ctaTitle: ["Nadal nie wiesz,", "który dzień wybrać?"],
     ctaBody: "Napisz, gdzie jest Twój hotel i ile masz czasu.",
     ctaButton: "Zapytaj zespół",

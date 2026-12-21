@@ -27,7 +27,7 @@ export async function generateMetadata({
     alternates: localeAlternates(lang, "/tours"),
     title: messages.catalogue.title,
     description:
-      tx(locale, "Browse {0}'s catalogue of Standard and VIP Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.", "Przeglądaj katalog {0}: wycieczki standardowe i VIP po Tunezji z wyjazdami z Monastiru, Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui.", brandConfig.name),
+      tx(locale, "Browse {0}'s catalogue of Standard and VIP Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, Port El Kantaoui and Djerba.", "Przeglądaj katalog {0}: wycieczki standardowe i VIP po Tunezji z wyjazdami z Monastiru, Tunisu, Hammametu, Mahdii, Susy, Port El Kantaoui i Dżerby.", brandConfig.name),
     robots: {
       index: false,
       follow: false,

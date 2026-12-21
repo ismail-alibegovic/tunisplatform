@@ -14,7 +14,8 @@ import {
   type RoomType,
   type Tour,
 } from "@/types/domain";
-import { pickLocalized } from "@/lib/i18n/catalog";
+import { isIslandTour } from "@/lib/hubRegion";
+import { pickLocalized, tx } from "@/lib/i18n/catalog";
 
 export interface PlanStay {
   id: string;
@@ -83,7 +84,8 @@ const LANGUAGE_NAMES: Record<string, GuideLanguage> = {
   włoski: "it",
 };
 
-const CAMP = /camp|bivouac|erg|dunes|obóz|biwak|wydm/i;
+// Translated stop names, so the camp words of all six languages.
+const CAMP = /camp|kamp|bivouac|bivac|(?<!\p{L})erg(?!\p{L})|dunes|obóz|biwak|wydm|(?<!\p{L})tents?(?!\p{L})|zelt|tend[ae](?!\p{L})|šator/iu;
 
 export type Rooms = { double: number; twin: number; single: number; triple: number };
 const ROOM_BEDS: Record<keyof Rooms, number> = { double: 2, twin: 2, single: 1, triple: 3 };
@@ -252,13 +254,18 @@ export function getCircuitPlan(
       }),
     ),
   ].filter((code) => (GUIDE_LANGUAGES as readonly string[]).includes(code));
-  const max = maxBeachNights(tour.durationDays);
+  // Djerba's journeys start and end at the hotel: no mainland airport or beach stay is offered with them.
+  const island = isIslandTour(tour);
+  const max = island ? 0 : maxBeachNights(tour.durationDays);
+  const endpoints: CircuitEndpoint[] = island ? ["hotel"] : ALL_ENDPOINTS;
   return {
     explicit: false,
     nights: tour.durationDays - 1,
-    arrival: ALL_ENDPOINTS,
-    departure: ALL_ENDPOINTS,
-    endpointNote: copy.derived.endpointNote,
+    arrival: endpoints,
+    departure: endpoints,
+    endpointNote: island
+      ? tx(locale, "The journey starts and ends at your hotel on Djerba. Your guide confirms the pickup time. Flights are not included.", "Podróż zaczyna się i kończy w Twoim hotelu na Dżerbie. Przewodnik potwierdza godzinę odbioru. Loty nie są wliczone.")
+      : copy.derived.endpointNote,
     days,
     stays,
     tiers: [],

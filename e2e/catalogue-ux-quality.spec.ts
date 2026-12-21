@@ -44,19 +44,14 @@ test.describe("Circuits catalogue", () => {
     });
   }
 
-  test("no circuit names Djerba or Zarzis to the guest", async ({ page }) => {
+  test("circuits start on Djerba, never in Zarzis, and tailor-made keeps the mainland airports", async ({ page }) => {
     for (const lang of ["en", "pl"]) {
       await page.goto(`/${lang}/circuits`);
-      await expect(page.locator("main")).not.toContainText(/djerba|dżerb|zarzis/i);
-    }
-  });
-
-  test("Djerba and Zarzis are never offered as a start, airport or programme", async ({ page }) => {
-    for (const lang of ["en", "pl"]) {
-      await page.goto(`/${lang}/circuits`);
+      await expect(page.locator("main")).not.toContainText(/zarzis/i);
       await page.getByTestId("circuit-more").click();
       const starts = await page.getByTestId("circuit-start").locator("option").allTextContents();
-      expect(starts.join(" ")).not.toMatch(/djerba|dżerb|zarzis/i);
+      expect(starts.join(" ")).toMatch(/djerba|dżerb/i);
+      expect(starts.join(" ")).not.toMatch(/zarzis/i);
 
       await page.goto(`/${lang}/tailor-made`);
       for (const id of ["#journey-arrival", "#journey-departure"]) {

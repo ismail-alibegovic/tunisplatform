@@ -401,14 +401,14 @@
   },
   "djerba": {
     "name": "Dżerba",
-    "region": "Wyspa · tylko wycieczki po Dżerbie",
-    "regionLabel": "Wyspa · tylko wycieczki po Dżerbie",
+    "region": "Wyspa · wycieczki z Dżerby",
+    "regionLabel": "Wyspa · wycieczki z Dżerby",
     "tagline": "Wyspa z własnymi wycieczkami: krokodyle, dziedzictwo i pustynia",
-    "description": "Największa wyspa Tunezji z własnymi wycieczkami: park krokodyli i muzeum dziedzictwa, półdniowa wycieczka po wyspie, dzień kultury i dziedzictwa berberyjskiego, całodniowa wyprawa terenówką do Matmaty i Ksar Ghilane, dzień w wioskach Tataouine oraz dwudniowe wyjazdy na południe. Godzina odbioru zależy od Twojego hotelu.",
-    "shortIntro": "Największa wyspa Tunezji z własnymi wycieczkami: park krokodyli i muzeum dziedzictwa, półdniowa wycieczka po wyspie, dzień kultury i dziedzictwa berberyjskiego, całodniowa wyprawa terenówką do Matmaty i Ksar Ghilane, dzień w wioskach Tataouine oraz dwudniowe wyjazdy na południe. Godzina odbioru zależy od Twojego hotelu.",
+    "description": "Największa wyspa Tunezji z własnymi wycieczkami: garncarze, targi i El Ghriba na wyspie, jednodniowe wyjazdy do Tataouine, Matmaty i na Saharę oraz dwu- i trzydniowe podróże dalej na południe.",
+    "shortIntro": "Największa wyspa Tunezji z własnymi wycieczkami: garncarze, targi i El Ghriba na wyspie, jednodniowe wyjazdy do Tataouine, Matmaty i na Saharę oraz dwu- i trzydniowe podróże dalej na południe.",
     "editorialIntro": "Dżerba leży u południowego wybrzeża, ponad 300 km od miast Sahelu, dlatego jej wycieczki działają oddzielnie od reszty katalogu. Bielone domy i meczety z kopułami stoją wśród gajów oliwnych i palmowych, w Guellali wciąż wyrabia się ceramikę z miejscowej gliny, a w wiosce Erriadh znajdują się synagoga El Ghriba i murale Djerbahood. Każda wycieczka po Dżerbie zaczyna się i kończy w Twoim hotelu na wyspie.",
-    "pickupNotes": "Odbiory z hoteli na całej Dżerbie. Wybierz swój hotel, aby zobaczyć godzinę odbioru; jeśli hotelu nie ma na liście, odbiór potwierdza przewodnik. Wycieczek po Dżerbie nie można łączyć z odbiorem na kontynencie.",
-    "pickupOverview": "Odbiory z hoteli na całej Dżerbie. Wybierz swój hotel, aby zobaczyć godzinę odbioru; jeśli hotelu nie ma na liście, odbiór potwierdza przewodnik. Wycieczek po Dżerbie nie można łączyć z odbiorem na kontynencie.",
+    "pickupNotes": "Odbiory z hoteli na całej Dżerbie. Podaj swój hotel, a przewodnik potwierdzi godzinę odbioru przed wyjazdem. Wycieczek z Dżerby nie można łączyć z odbiorem na kontynencie.",
+    "pickupOverview": "Odbiory z hoteli na całej Dżerbie. Podaj swój hotel, a przewodnik potwierdzi godzinę odbioru przed wyjazdem. Wycieczek z Dżerby nie można łączyć z odbiorem na kontynencie.",
     "pickupZones": [
       {
         "id": "djerba-midoun-zone",
@@ -462,11 +462,11 @@
       },
       {
         "question": "Jak poznać godzinę odbioru?",
-        "answer": "Wybierz swój hotel na stronie wycieczki, a pojawi się planowana godzina odbioru. Jeśli hotelu nie ma na liście, odbiór potwierdza przewodnik. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        "answer": "Podaj hotel w zapytaniu. Przewodnik potwierdzi z Tobą godzinę przed wyjazdem. Rozkład na nowy sezon nie jest jeszcze opublikowany."
       },
       {
         "question": "Dlaczego niektóre ceny na Dżerbie są na zapytanie?",
-        "answer": "Organizator ustalił ceny parku krokodyli i dnia kultury. Pozostałe wycieczki po Dżerbie wyceniamy na zapytanie, dopóki organizator nie zatwierdzi ceny."
+        "answer": "Organizator ustalił ceny parku krokodyli i dnia kultury. Pozostałe ceny to propozycje czekające na jego zatwierdzenie. Wyjazdy prywatne oraz te, których program nie jest jeszcze ustalony, wyceniamy na zapytanie."
       }
     ]
   }

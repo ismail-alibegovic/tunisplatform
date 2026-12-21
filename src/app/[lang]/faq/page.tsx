@@ -99,7 +99,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
       {
         question: "Which Tunisian cities do excursions depart from?",
         answer:
-          "Mainland excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui. Djerba has its own short list of island excursions with pickups on the island; they cannot be combined with mainland trips in one plan.",
+          "Mainland excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui. Djerba has its own programme with pickups on the island: island tours, day trips south and journeys of two or three days. They cannot be combined with mainland trips in one plan.",
       },
       {
         question: "When is my exact hotel pickup time confirmed?",

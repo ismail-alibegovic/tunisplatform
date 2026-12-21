@@ -85,7 +85,7 @@ export function getCircuitSignature(tour: Pick<Tour, "highlights">): string {
   return first.replace(/^(day|dzień)\s*\d+\s*[:–-]\s*/i, "").trim();
 }
 
-/** The lowest adult price for one tier across the six towns. */
+/** The lowest adult price for one tier across the departure towns. */
 function lowest(tour: Tour, tourType: "group" | "private"): number | null {
   const prices = tour.departureOptions
     .filter((option) => option.isAvailable)

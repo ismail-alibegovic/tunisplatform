@@ -130,7 +130,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
     reference: "ADM-2026-SAH02",
     countrySlug: "tunisia",
     tourSlug: "two-day-sahara-express",
-    tourTitle: "2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",
+    tourTitle: "2-Day Sahara Express: Matmata, Douz Dunes & Chott El Jerid",
     departureCitySlug: "monastir",
     variantId: "mon-sah-grp",
     variantTitle: "2-Day Shared 4x4 / Coach Circuit + Desert Camp",

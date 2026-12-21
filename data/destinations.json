@@ -497,22 +497,23 @@
     "slug": "djerba",
     "countrySlug": "tunisia",
     "name": "Djerba",
-    "region": "Island hub · Djerba excursions only",
+    "region": "Island hub · Trips from Djerba",
     "isPrimaryHub": false,
     "coordinates": [
       33.8756,
       10.8575
     ],
-    "description": "Tunisia's largest island, with its own excursions: a crocodile park and heritage museum, a half-day island tour, a cultural and Berber heritage day, a full-day 4x4 trip to Matmata and Ksar Ghilane, a day in the Tataouine villages, and two-day journeys into the south. Your pickup time depends on your hotel.",
+    "description": "Tunisia's largest island, with its own excursions: potters, markets and El Ghriba on the island, day trips to Tataouine, Matmata and the Sahara, and journeys of two or three days further south.",
     "heroImageId": "djerba-dome-shrine",
     "heroImagePath": "/images/destinations/djerba-dome-shrine.webp",
-    "pickupNotes": "Pickups from hotels across Djerba. Choose your hotel to see its pickup time; if it is not listed, the guide confirms the pickup. Djerba excursions cannot be combined with mainland pickups.",
+    "pickupNotes": "Pickup from hotels across Djerba. Tell us your hotel and the guide confirms the pickup time before the trip. Djerba excursions cannot be combined with mainland pickups.",
     "editorialIntro": "Djerba lies off the south coast, well over 300 km from the Sahel towns, so its excursions run separately from the rest of the catalogue. Whitewashed houses and domed mosques sit among olive and palm groves, Guellala still makes pottery from local clay, and the village of Erriadh is home to El Ghriba synagogue and the Djerbahood murals. Each Djerba excursion starts and ends at your hotel on the island.",
     "galleryImageIds": [
       "djerba-dome-shrine",
+      "houmt-souk-arcade",
+      "guellala-pottery-yard",
       "djerba-beach",
-      "djerba-fishing-boat",
-      "djerba-blue-windows"
+      "djerba-el-ghriba"
     ],
     "pickupZones": [
       {
@@ -576,11 +577,11 @@
       },
       {
         "question": "How do I find my pickup time?",
-        "answer": "Choose your hotel on the excursion page and the planned pickup time appears. If your hotel is not in the list, the guide confirms the pickup with you. Times come from the operator's schedule and are reconfirmed before your trip."
+        "answer": "Tell us your hotel when you send the request. The guide confirms the time with you before the trip. The timetable for the new season is not published yet."
       },
       {
         "question": "Why are some Djerba prices on request?",
-        "answer": "The operator has set prices for the crocodile park and the cultural day. The other Djerba excursions are quoted on request until the operator approves a published price."
+        "answer": "The operator has set prices for the crocodile park and the cultural day. Other prices are proposals that wait for the operator's approval. Private trips, and trips whose content is still open, are quoted on request."
       }
     ]
   }

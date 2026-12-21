@@ -18,6 +18,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { departureReturnText } from "@/lib/pickupTime";
 import { formatClock, parseClock } from "@/lib/dayline";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
@@ -132,13 +133,15 @@ export function CompareView({ tours }: { tours: Tour[] }) {
   // Facts worked out from the columns, never a recommendation.
   const adultAmount = ({ tour, option }: Column) =>
     getStartingPriceForTour(tour, option.citySlug, locale).amount;
-  const minutesAway = ({ option }: Column) => {
-    const { departureTime, returnTime, durationDays } = option.schedule;
-    return (
-      (durationDays - 1) * 1440 +
-      (parseClock(returnTime) ?? 0) -
-      (parseClock(departureTime) ?? 0)
-    );
+  // Null without a timetable, so no column is called earliest or shortest on a guess.
+  const backAt = ({ option }: Column) => {
+    const back = parseClock(option.schedule.returnTime);
+    return back === null ? null : (option.schedule.durationDays - 1) * 1440 + back;
+  };
+  const minutesAway = (column: Column) => {
+    const back = backAt(column);
+    const out = parseClock(column.option.schedule.departureTime);
+    return back === null || out === null ? null : back - out;
   };
   const only = (value: (column: Column) => number | null, pick: typeof Math.min) => {
     const values = columns.map(value);
@@ -148,12 +151,7 @@ export function CompareView({ tours }: { tours: Tour[] }) {
     return hits.length === 1 ? columns[values.indexOf(best)].tour.slug : null;
   };
   const cheapest = only(adultAmount, Math.min);
-  const earliest = only(
-    ({ option }) =>
-      (option.schedule.durationDays - 1) * 1440 +
-      (parseClock(option.schedule.returnTime) ?? 0),
-    Math.min,
-  );
+  const earliest = only(backAt, Math.min);
   const shortest = only(minutesAway, Math.min);
   const longest = only(minutesAway, Math.max);
   const marks: Record<string, [string | null, string][]> = {
@@ -261,7 +259,9 @@ export function CompareView({ tours }: { tours: Tour[] }) {
       value: ({ tour, option }) => (
         <>
           <span className="text-lg font-extrabold tabular-nums">
-            {formatClock(option.schedule.returnTime)}
+            {option.schedule.returnTime
+              ? formatClock(option.schedule.returnTime)
+              : departureReturnText(undefined, undefined, locale)}
           </span>
           <DayLine
             className="mt-1.5"

@@ -265,7 +265,7 @@ export const plMessages: Messages = {
           title: "Z jakich miast w Tunezji organizowane są wyjazdy?",
           meta: "Miasta wyjazdu",
           content:
-            "Wyjazdy odbywają się z sześciu miast wybrzeża i stolicy: Monastyru (nasza główna baza w Sahelu), Tunisu, Hammametu, Mahdii, Susy oraz Port El Kantaoui. Każda wycieczka wskazuje obsługiwane strefy odbioru.",
+            "Wyjazdy odbywają się z sześciu miast na kontynencie: Monastyru (nasza główna baza w Sahelu), Tunisu, Hammametu, Mahdii, Susy i Port El Kantaoui, oraz z wyspy Dżerba, która ma własny program. Każda wycieczka wskazuje obsługiwane strefy odbioru.",
         },
         {
           id: "faq-seasons",
@@ -973,7 +973,7 @@ export const plMessages: Messages = {
   contact: {
     title: "Kontakt i zapytania",
     subtitle:
-      "Zadaj pytanie ogólne, poproś o wycenę Wycieczki VIP lub zamów transfer lotniskowy z jednego z sześciu tunezyjskich miast wyjazdu.",
+      "Zadaj pytanie ogólne, poproś o wycenę Wycieczki VIP lub zamów transfer lotniskowy z dowolnego z naszych miast wyjazdu.",
     tabs: {
       general: "Zapytanie ogólne",
       vip: "Wycena Wycieczki VIP",

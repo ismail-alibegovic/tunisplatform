@@ -37,7 +37,7 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
-import { pickupWindowText } from "@/lib/pickupTime";
+import { departureReturnText, pickupWindowText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { formatPrice } from "@/lib/currency";
 import type { FaqItem } from "@/lib/data";
@@ -340,15 +340,19 @@ export function TourDetailClient({
           {
             Icon: MapPin,
             label: fill(copy.leaves, { city: activeOption.cityName }),
-            value: schedule.departureTime,
+            value: schedule.departureTime ?? departureReturnText(undefined, undefined, locale),
             note: undefined,
           },
-          {
-            Icon: Undo2,
-            label: copy.back,
-            value: formatReturnTime(schedule.returnTime, locale),
-            note: undefined,
-          },
+          ...(schedule.returnTime
+            ? [
+                {
+                  Icon: Undo2,
+                  label: copy.back,
+                  value: formatReturnTime(schedule.returnTime, locale),
+                  note: undefined,
+                },
+              ]
+            : []),
         ]),
     {
       Icon: Tag,
@@ -365,6 +369,11 @@ export function TourDetailClient({
 
   const dayBars = getItineraryDays(schedule.durationDays);
   const atSea = isSeaTrip(tour);
+  // No clock line without times: the stops are listed in order instead.
+  const timed = parseClock(schedule.departureTime) !== null && parseClock(schedule.returnTime) !== null;
+  // Only confirmed places go on the map; without one there is no map.
+  const mapStops = sortedCheckpoints.filter((cp) => !cp.locationPending);
+  const hasMap = mapStops.some((cp) => cp.type !== "departure" && cp.type !== "return");
   const barFrom = parseClock(schedule.departureTime) ?? DAY_START_MINUTES;
   const barTo = parseClock(schedule.returnTime) ?? DAY_END_MINUTES;
 
@@ -651,6 +660,7 @@ export function TourDetailClient({
                       {copy.day} {day}
                     </p>
                   )}
+                  {timed && (
                   <div aria-hidden="true">
                     <div className="relative h-4 rounded-full bg-ink/12">
                       <span
@@ -673,6 +683,7 @@ export function TourDetailClient({
                       ))}
                     </div>
                   </div>
+                  )}
                   <ol className="mt-6 grid gap-x-5 gap-y-1 sm:grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))]">
                     {stops.map((cp) => (
                       <li key={cp.id}>
@@ -681,9 +692,11 @@ export function TourDetailClient({
                           onClick={() => goToStop(cp.id)}
                           className="group flex min-h-11 w-full cursor-pointer items-baseline gap-3 text-left sm:block"
                         >
-                          <span className="w-14 shrink-0 text-lg font-extrabold tabular-nums tracking-[-0.03em] sm:block sm:text-xl">
-                            {formatClock(cp.illustrativeTime)}
-                          </span>
+                          {cp.illustrativeTime && (
+                            <span className="w-14 shrink-0 text-lg font-extrabold tabular-nums tracking-[-0.03em] sm:block sm:text-xl">
+                              {formatClock(cp.illustrativeTime)}
+                            </span>
+                          )}
                           <span className="text-[15px] leading-snug underline-offset-4 group-hover:underline">
                             {cp.type === "departure" || cp.type === "return"
                               ? activeOption.cityName
@@ -697,7 +710,9 @@ export function TourDetailClient({
               );
             })}
           </div>
-          <p className="mt-5 border-t border-petrol/20 pt-4 text-sm leading-relaxed">{copy.dayBody}</p>
+          <p className="mt-5 border-t border-petrol/20 pt-4 text-sm leading-relaxed">{timed
+              ? copy.dayBody
+              : tx(locale, "The stops are listed in the usual order. Your guide confirms the pickup time and the order before the trip.", "Przystanki podajemy w zwykłej kolejności. Przewodnik potwierdza godzinę odbioru i kolejność przed wyjazdem.")}</p>
       </section>
 
           </div>
@@ -789,6 +804,7 @@ export function TourDetailClient({
             {copy.routeBody}
           </p>
           <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_1.05fr]">
+            {hasMap && (
             <div
               ref={mapSectionRef}
               className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start"
@@ -796,7 +812,7 @@ export function TourDetailClient({
               <InteractiveRouteMap
                 tourTitle={tour.title}
                 departureCity={activeCityObj}
-                checkpoints={sortedCheckpoints}
+                checkpoints={mapStops}
                 road={road}
                 atSea={atSea}
                 activeDay={dayChosen ? activeDay : "all"}
@@ -806,6 +822,7 @@ export function TourDetailClient({
                 heightClassName="h-[22rem] sm:h-[28rem] lg:h-[min(36rem,calc(100vh-14rem))]"
               />
             </div>
+            )}
             <ItineraryTimeline
               checkpoints={sortedCheckpoints}
               road={road}
@@ -820,7 +837,7 @@ export function TourDetailClient({
               expandedIds={expandedCheckpointIds}
               onToggleExpanded={handleToggleCheckpointExpanded}
               onSelectCheckpoint={handleSelectFromTimeline}
-              onFocusOnMap={handleFocusOnMap}
+              onFocusOnMap={hasMap ? handleFocusOnMap : undefined}
               checkpointImagesById={checkpointImagesById}
               attractions={attractions}
             />

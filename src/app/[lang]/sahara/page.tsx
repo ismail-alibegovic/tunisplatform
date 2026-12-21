@@ -209,10 +209,10 @@ export default async function SaharaPage({ params }: { params: Params }) {
                                 {city.name}
                               </th>
                               <td className="pr-1 tabular-nums min-[22rem]:pr-2">
-                                {formatClock(dep.out)}
+                                {dep.out ? formatClock(dep.out) : "–"}
                               </td>
                               <td className="pr-1 tabular-nums min-[22rem]:pr-2">
-                                {formatClock(dep.back)}
+                                {dep.back ? formatClock(dep.back) : "–"}
                               </td>
                               <td className="pr-2 font-bold">
                                 {priceText(dep.hasStandard, dep.standard)}

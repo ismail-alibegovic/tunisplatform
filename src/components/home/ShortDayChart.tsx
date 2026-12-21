@@ -16,6 +16,7 @@ import {
   parseClock,
   type ReturnBy,
 } from "@/lib/dayline";
+import { departureReturnText } from "@/lib/pickupTime";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { getViewPrice, type TourView } from "@/lib/tourView";
@@ -113,14 +114,16 @@ export function ShortDayChart({
       />
 
       <div className="mt-6 sm:mt-10">
-        <div
-          aria-hidden="true"
-          className="mr-16 hidden justify-between border-b border-ink/15 pb-2 text-sm font-bold tabular-nums md:flex"
-        >
-          {HOURS.map((h) => (
-            <span key={h}>{h}:00</span>
-          ))}
-        </div>
+        {rows.some((tour) => tour.departures[city]?.out) && (
+          <div
+            aria-hidden="true"
+            className="mr-16 hidden justify-between border-b border-ink/15 pb-2 text-sm font-bold tabular-nums md:flex"
+          >
+            {HOURS.map((h) => (
+              <span key={h}>{h}:00</span>
+            ))}
+          </div>
+        )}
         {rows.length === 0 ? (
           <p className="py-10 text-lg text-slate">{copy.none}</p>
         ) : (
@@ -128,8 +131,9 @@ export function ShortDayChart({
             {rows.map((tour) => {
               const dep = tour.departures[city]!;
               const span = getDaySpan(dep.out, dep.back);
-              if (!span) return null;
-              const labelLeft = span.left > 55;
+              // Without times the photo stands alone, as there is no day to draw.
+              const bar = span ?? { left: 0, width: 14 };
+              const labelLeft = bar.left > 55;
               const price = getViewPrice(tour, city);
               return (
                 <li key={tour.slug} className="border-b border-ink/10">
@@ -142,8 +146,8 @@ export function ShortDayChart({
                       className="relative h-[4.5rem] overflow-hidden rounded-2xl bg-petrol md:absolute md:inset-y-3 md:left-[calc((100%-4rem)*var(--l))] md:h-auto md:w-[calc((100%-4rem)*var(--w))] md:rounded-2xl"
                       style={
                         {
-                          "--w": span.width / 100,
-                          "--l": span.left / 100,
+                          "--w": bar.width / 100,
+                          "--l": bar.left / 100,
                         } as CSSProperties
                       }
                     >
@@ -163,10 +167,10 @@ export function ShortDayChart({
                       style={
                         labelLeft
                           ? {
-                              right: `calc(100% - (100% - 4rem) * ${span.left / 100} + 1.25rem)`,
+                              right: `calc(100% - (100% - 4rem) * ${bar.left / 100} + 1.25rem)`,
                             }
                           : {
-                              left: `calc((100% - 4rem) * ${(span.left + span.width) / 100} + 1.25rem)`,
+                              left: `calc((100% - 4rem) * ${(bar.left + bar.width) / 100} + 1.25rem)`,
                             }
                       }
                     >
@@ -174,7 +178,9 @@ export function ShortDayChart({
                         {tour.title}
                       </span>
                       <span className="mt-1 block text-sm font-medium tabular-nums text-slate lg:text-[15px]">
-                        {span.out}, {copy.back} {span.back}
+                        {span
+                          ? `${span.out}, ${copy.back} ${span.back}`
+                          : departureReturnText(undefined, undefined, locale)}
                       </span>
                     </span>
                     <span className="text-right md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2">

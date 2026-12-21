@@ -10,7 +10,7 @@ describe("circuits", () => {
     for (const locale of ["en", "pl"] as const) {
       const circuits = await getLocalizedCircuits(locale);
       const short = (await getLocalizedCatalogService(locale)).getAllTours();
-      expect(circuits).toHaveLength(14);
+      expect(circuits).toHaveLength(16);
       expect(circuits.every(isCircuit)).toBe(true);
       expect(short.some(isCircuit)).toBe(false);
       const slugs = [...circuits, ...short].map(({ slug }) => slug);

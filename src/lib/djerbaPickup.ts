@@ -19,6 +19,13 @@ import { buildHotelIndex } from "@/lib/hotelSearch";
  *   reconfirmed by the guide before the trip.
  */
 
+/**
+ * The timetable is last season's. Until the operator confirms one for the new
+ * season (source.confirmation: "confirmed"), Djerba shows no pickup time.
+ */
+export const DJERBA_TIMETABLE_CONFIRMED =
+  (raw as { source: { confirmation: string } }).source.confirmation === "confirmed";
+
 export type PickupDaypart = "morning" | "afternoon" | "early" | "evening";
 /** The choice a guest makes when a product runs both morning and afternoon. */
 export type PickupSession = "morning" | "afternoon";

@@ -239,6 +239,7 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
       return `${circuitSeasonLabel(locale)} · ${tx(locale, "Timings arranged with your guide", "Godziny ustalasz z przewodnikiem")}`;
     }
     if (item.entry.hotelPickup) return hotelChosen ? pickupText(item.row.slug) : hotelPickupText(item.entry);
+    if (!item.entry.departure) return tx(locale, "Pickup time confirmed by your guide", "Godzinę odbioru potwierdzi przewodnik");
     const leaves = tx(locale, "Leaves {0} · back {1}", "Wyjazd {0} · powrót {1}", item.entry.departure, item.entry.back);
     return hotelChosen ? `${leaves} · ${pickupText(item.row.slug)}` : leaves;
   };
@@ -251,11 +252,11 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
     if (!hotelChosen) {
       return item.entry.hotelPickup
         ? formatPickupRanges(locale, item.entry.hotelPickup, { labels: false })
-        : item.entry.departure;
+        : item.entry.departure || tx(locale, "Pickup time confirmed by your guide", "Godzinę odbioru potwierdzi przewodnik");
     }
     return pickupTimesForHotel(item.row.slug, region, hotel?.id).length > 0
       ? pickupText(item.row.slug)
-      : `${item.entry.hotelPickup ? "" : `${item.entry.departure} · `}${tx(locale, "Pickup time confirmed by your guide", "Godzinę odbioru potwierdzi przewodnik")}`;
+      : `${item.entry.hotelPickup || !item.entry.departure ? "" : `${item.entry.departure} · `}${tx(locale, "Pickup time confirmed by your guide", "Godzinę odbioru potwierdzi przewodnik")}`;
   };
 
   /** Djerba: the pickup depends on the hotel, so the list gives the range and says so. */

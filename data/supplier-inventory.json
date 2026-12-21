@@ -1,0 +1,2571 @@
+{
+  "supplier": "Tours sans soucis, GetYourGuide supplier 410907",
+  "checkedOn": "2026-12-21",
+  "cardsShown": 65,
+  "listings": [
+    {
+      "id": "t804696",
+      "url": "https://www.getyourguide.com/en-gb/adjim-l219512/full-day-star-wars-jeep-safari-ksar-ghilane-matmata-t804696/",
+      "title": "Full-Day Star Wars Jeep Safari: Ksar Ghilane & Matmata",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "4x4 day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "1 day",
+      "stops": [
+        "Tamezret",
+        "Matmata",
+        "Ksar Ghilane",
+        "Toujane"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "lunch",
+        "Sidi Driss entry"
+      ],
+      "excluded": [
+        "drinks",
+        "camel ride",
+        "quad"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 69,
+        "promo": 59
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-ksar-ghilane-matmata-jeep-day",
+      "reason": "Same programme as the published 4x4 day."
+    },
+    {
+      "id": "t1058220",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/djerba-ksar-ghilane-2-days-1-night-in-a-private-tent-and-a-berber-show-t1058220/",
+      "title": "Djerba–Ksar Ghilane: 2-day Sahara adventure, Berber cave night",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "two-day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 days",
+      "stops": [
+        "Chenini",
+        "Ksar Hadada",
+        "Matmata",
+        "Toujane",
+        "night in a cave room"
+      ],
+      "included": [
+        "vehicle",
+        "guide",
+        "cave room",
+        "dinner",
+        "breakfast",
+        "2 lunches"
+      ],
+      "excluded": [
+        "drinks",
+        "camel ride",
+        "quad"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 138,
+        "promo": 104
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-south-tunisia-two-day",
+      "reason": "Same programme as the published two-day trip with a cave night."
+    },
+    {
+      "id": "t869054",
+      "url": "https://www.getyourguide.com/en-gb/midoun-l126473/djerba-crocodile-park-museum-tour-with-hotel-pick-up-t869054/",
+      "title": "Djerba Crocodile Park & Museum Tour with Hotel Pick-up",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "island half day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2.5 hours",
+      "stops": [
+        "crocodile park",
+        "Lalla Hadria museum"
+      ],
+      "included": [
+        "park and museum entry",
+        "hotel transfer",
+        "local assistance"
+      ],
+      "excluded": [
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 24,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-crocodile-park-heritage-museum",
+      "reason": "Same programme. The operator set EUR 45, which stays."
+    },
+    {
+      "id": "t875556",
+      "url": "https://www.getyourguide.com/en-gb/tozeur-l115147/from-djerba-2-day-tour-to-tozeur-the-mountain-oasis-matmata-t875556/",
+      "title": "2-Day Tour to Tozeur, the Mountain Oasis Matmata",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "two-day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 days",
+      "stops": [
+        "Matmata",
+        "Douz",
+        "Chott el Djerid",
+        "Tozeur",
+        "Chebika",
+        "Tamerza",
+        "Mides",
+        "Mos Espa",
+        "Ong Jemel"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "hotel in Tozeur",
+        "breakfast",
+        "2 lunches",
+        "dinner"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 129,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-tozeur-matmata-douz-two-day",
+      "reason": "Same programme as the published two-day trip to Tozeur."
+    },
+    {
+      "id": "t812375",
+      "url": "https://www.getyourguide.com/en-gb/chenini-l143183/djerba-full-day-tour-to-tataouine-chenini-villages-t812375/",
+      "title": "Tour to Tataouine, Chenini, Star Wars & ksours",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "9 hours",
+      "stops": [
+        "Roman causeway",
+        "salt lake",
+        "Ksar Hadada",
+        "Ksar Ouled Soltane",
+        "Chenini",
+        "desert sunset"
+      ],
+      "included": [
+        "hotel transfer",
+        "guide",
+        "lunch",
+        "two ksar entries"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 59,
+        "promo": 45
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-tataouine-chenini-berber-villages-day",
+      "reason": "Same route as the published Tataouine and Chenini day."
+    },
+    {
+      "id": "t805773",
+      "url": "https://www.getyourguide.com/en-gb/houmt-souk-l142890/discover-djerba-s-hidden-gems-half-day-island-adventure-t805773/",
+      "title": "Discover Djerba's Hidden Gems: Half-Day Island Adventure",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "island half day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "4 hours",
+      "stops": [
+        "El Ghriba",
+        "Djerbahood",
+        "Guellala pottery and museum",
+        "Houmt Souk"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "museum entry"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 35,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-hidden-gems-half-day",
+      "reason": "Same programme as the published island half day."
+    },
+    {
+      "id": "t1068195",
+      "url": "https://www.getyourguide.com/en-gb/houmt-souk-l142890/explore-djerba-differently-cultural-and-berber-tour-private-excursion-t1068195/",
+      "title": "Explore Djerba Differently: Cultural and Berber Tour",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "island day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "1 day",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 49,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-cultural-and-berber-heritage-day",
+      "reason": "Same island day. The operator set EUR 35 without the crocodile park, which stays."
+    },
+    {
+      "id": "t875481",
+      "url": "https://www.getyourguide.com/en-gb/matmata-l142646/sahara-adventure-douz-matmata-toujane-from-djerba-by-jeep-t875481/",
+      "title": "Sahara Adventure: Douz, Matmata & Toujane from Djerba by jeep",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "4x4 day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "1 day",
+      "stops": [
+        "Tamezret",
+        "Douz",
+        "Matmata",
+        "Toujane"
+      ],
+      "included": [
+        "hotel transfer",
+        "lunch",
+        "guide",
+        "Sidi Driss entry"
+      ],
+      "excluded": [
+        "drinks",
+        "camel ride",
+        "quad"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 59,
+        "promo": 50
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-douz-matmata-toujane-jeep-day",
+      "reason": "Same programme as the published Douz day."
+    },
+    {
+      "id": "t1135393",
+      "url": "https://www.getyourguide.com/en-gb/matmata-l142646/matmata-toujane-and-the-mareth-museum-between-history-and-berber-traditions-t1135393/",
+      "title": "Matmata, Toujane and Star Wars: between history and Berber traditions",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "8 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 64,
+        "promo": 45
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-matmata-toujane-berber-day",
+      "reason": "Same route as the published Matmata and Toujane day. The link of the listing also names the Mareth museum; ask before adding it."
+    },
+    {
+      "id": "t1378045",
+      "url": "https://www.getyourguide.com/en-gb/houmt-souk-l142890/djerba-night-walk-sunset-souks-street-food-experience-t1378045/",
+      "title": "Djerba Night Walk: Sunset, Souks & Street Food Experience",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "evening walk",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "4 hours",
+      "stops": [
+        "Houmt Souk old town",
+        "rooftop",
+        "street-food stops"
+      ],
+      "included": [
+        "hotel transfer",
+        "driver",
+        "local assistant",
+        "mint tea",
+        "tasting"
+      ],
+      "excluded": [
+        "licensed guide",
+        "extra drinks"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 29,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-houmt-souk-night-walk-street-food",
+      "reason": "Same evening walk through Houmt Souk."
+    },
+    {
+      "id": "t1067404",
+      "url": "https://www.getyourguide.com/en-gb/guellala-l218363/cultural-immersion-in-djerba-introduction-to-pottery-museum-berber-sunset-t1067404/",
+      "title": "Introduction to Pottery, Museum and Berber Sunset",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "craft and museum",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "4 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 48,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-guellala-pottery-museum-sunset",
+      "reason": "Same pottery, museum and sunset afternoon."
+    },
+    {
+      "id": "t1150153",
+      "url": "https://www.getyourguide.com/en-gb/tataouine-governorate-l143185/lac-sale-and-douirette-nature-culture-adventure-in-the-heart-of-tunisia-t1150153/",
+      "title": "Lac Salé and Douirette: Nature & Culture Adventure in the Heart of Tunisia",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "9 hours",
+      "stops": [
+        "salt lake",
+        "Douiret"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "photo stops"
+      ],
+      "excluded": [
+        "food",
+        "drinks"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 65,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-lac-sale-douiret-berber-day",
+      "reason": "Same route. The listing leaves food out, so lunch is not promised."
+    },
+    {
+      "id": "t813882",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/from-djerba-sunset-sunrise-desert-tour-with-tent-night-t813882/",
+      "title": "2-Day Sahara Desert Tour, 4x4 trip & Overnight Desert Camp.",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "two-day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 days",
+      "stops": [
+        "salt lake",
+        "Chenini",
+        "Ksar Ghilane camp",
+        "Matmata"
+      ],
+      "included": [
+        "4x4",
+        "guide",
+        "tent camp",
+        "2 lunches",
+        "dinner",
+        "breakfast",
+        "water"
+      ],
+      "excluded": [
+        "camel ride",
+        "quad",
+        "drinks"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 124,
+        "promo": 105
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-sahara-camp-overnight-4x4",
+      "reason": "Same tent night at Ksar Ghilane."
+    },
+    {
+      "id": "t804674",
+      "url": "https://www.getyourguide.com/en-gb/ksar-ghilane-l142645/djerba-ksar-ghilane-tataouine-chenini-desert-tour-t804674/",
+      "title": "Sunset, Matmata, Tataouine & Star Wars by 4x4",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "4x4 evening",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "10 hours",
+      "stops": [
+        "Ksar Hadada",
+        "Guermessa",
+        "desert sunset"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "dinner",
+        "visits"
+      ],
+      "excluded": [
+        "drinks",
+        "camel ride",
+        "quad"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 79,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-ksar-ghilane-sunset-4x4",
+      "reason": "Same evening route. The highlights also name Ksar Ghilane and Sidi Driss, but the programme gives no stop there, so neither is promised."
+    },
+    {
+      "id": "t1514241",
+      "url": "https://www.getyourguide.com/en-gb/tataouine-governorate-l143185/half-day-trip-to-tataouine-and-chenini-from-djerba-or-zarzis-t1514241/",
+      "title": "Half-day trip to Tataouine and Chenini from Djerba or Zarzis",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "half day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "6 hours",
+      "stops": [
+        "salt lake",
+        "dunes",
+        "Tataouine",
+        "Ksar Hadada",
+        "Chenini"
+      ],
+      "included": [
+        "hotel transfer",
+        "vehicle",
+        "licensed guide"
+      ],
+      "excluded": [
+        "food",
+        "drinks"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 39,
+        "promo": 35
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-tataouine-chenini-half-day",
+      "reason": "Same six-hour route. The Zarzis pickup is not offered."
+    },
+    {
+      "id": "t871495",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/chenini-tataouine-berber-villages-and-desert-sunset-t871495/",
+      "title": "Chenini & Tataouine: Berber villages and sunset in the desert",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "evening trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "8 hours",
+      "stops": [
+        "Sebkhet el Melah",
+        "Ksar Hadada",
+        "Chenini",
+        "desert sunset"
+      ],
+      "included": [
+        "hotel transfer",
+        "guide",
+        "Ksar Hadada entry",
+        "dinner"
+      ],
+      "excluded": [
+        "drinks",
+        "camel ride"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 55,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-tataouine-chenini-sunset-dinner",
+      "reason": "Same evening with dinner."
+    },
+    {
+      "id": "t1134738",
+      "url": "https://www.getyourguide.com/en-gb/guermassa-l244026/from-djerba-visit-to-3-tataouine-deserts-star-wars-berber-villages-t1134738/",
+      "title": "From Djerba, visit to 3 deserts of Tataouine, Star Wars & Berber villages",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "10 hours",
+      "stops": [
+        "Ksar Hadada",
+        "Guermessa",
+        "Douiret",
+        "Ksar Ouled Soltane",
+        "Chahbania"
+      ],
+      "included": [
+        "hotel transfer",
+        "driver",
+        "lunch",
+        "visits"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 52,
+        "promo": 44
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-three-deserts-tataouine-day",
+      "reason": "Same three-deserts route."
+    },
+    {
+      "id": "t869586",
+      "url": "https://www.getyourguide.com/en-gb/chenini-l143183/djerba-star-wars-tour-to-tataouine-chenini-matmata-t869586/",
+      "title": "Star Wars Tour to Tataouine, Chenini & Matmata",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "private day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "11 hours",
+      "stops": [
+        "Ksar Ouled Soltane",
+        "Chenini",
+        "Ksar Hadada",
+        "Hotel Sidi Driss"
+      ],
+      "included": [
+        "hotel transfer",
+        "guide",
+        "lunch",
+        "three entries"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per group up to 2",
+        "regular": 220,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-star-wars-tataouine-matmata-private",
+      "reason": "Same private loop. The price is for a group of two, so ours is on request."
+    },
+    {
+      "id": "t1068236",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/from-djerba-to-the-desert-day-trip-by-quad-bike-and-camel-with-sunset-t1068236/",
+      "title": "4x4 Safari in Ksar Ghilane: Dunes, Oasis & Camel included",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "4x4 day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "12 hours",
+      "stops": [
+        "Ksar Hallouf",
+        "Ksar Ghilane oasis and hot spring",
+        "camel ride"
+      ],
+      "included": [
+        "hotel transfer",
+        "4x4 with driver",
+        "local guide",
+        "camel ride"
+      ],
+      "excluded": [
+        "drinks",
+        "quad"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 84,
+        "promo": 76
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "new",
+      "slug": "djerba-ksar-ghilane-hallouf-camel-day",
+      "reason": "Ksar Hallouf and an included camel ride set it apart from the Matmata 4x4 day."
+    },
+    {
+      "id": "t1051141",
+      "url": "https://www.getyourguide.com/en-gb/tataouine-l143184/desert-adventure-2-days-in-a-private-4x4-and-a-magical-night-under-the-stars-t1051141/",
+      "title": "Sahara Dream Tour: Sunset, Matmata, Tataouine & Star Wars World in a 4x4",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "4x4 day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "12 hours",
+      "stops": [
+        "Ksar Hadada",
+        "a cave village",
+        "Ksar Ghilane oasis and hot spring",
+        "desert sunset"
+      ],
+      "included": [
+        "hotel transfer",
+        "vehicle",
+        "guide",
+        "lunch in Ksar Hadada",
+        "dinner"
+      ],
+      "excluded": [
+        "drinks",
+        "camel ride",
+        "quad"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 99,
+        "promo": 64
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "new",
+      "slug": "djerba-ksar-ghilane-oasis-dinner-4x4-day",
+      "reason": "Twelve hours with lunch, the oasis and dinner; no published trip has all three."
+    },
+    {
+      "id": "t1514286",
+      "url": "https://www.getyourguide.com/en-gb/tataouine-governorate-l143185/day-trip-to-tataouine-chenini-and-tour-of-djerba-the-must-sees-t1514286/",
+      "title": "Day trip to Tataouine, Chenini and tour of Djerba: the must-sees",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "1 day",
+      "stops": [
+        "Ksar Hadada",
+        "Chenini",
+        "Guellala",
+        "El Ghriba",
+        "Houmt Souk"
+      ],
+      "included": [
+        "hotel transfer",
+        "vehicle",
+        "guide",
+        "lunch",
+        "Ksar Hadada and synagogue entry"
+      ],
+      "excluded": [
+        "drinks",
+        "local guide in Chenini"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 59,
+        "promo": 44
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "new",
+      "slug": "djerba-tataouine-and-island-highlights-day",
+      "reason": "Joins the mainland villages and the island in one day."
+    },
+    {
+      "id": "t1355021",
+      "url": "https://www.getyourguide.com/en-gb/tozeur-l115147/in-the-footsteps-of-star-wars-in-tunisia-3-day-tour-from-djerba-t1355021/",
+      "title": "In the footsteps of Star Wars in Tunisia: 3-day tour from Djerba",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "three-day circuit",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "3 days",
+      "stops": [
+        "Tataouine ksour",
+        "Chenini",
+        "Ksar Ghilane camp",
+        "Tozeur",
+        "Chebika",
+        "Tamerza",
+        "Ong Jemel",
+        "Matmata",
+        "Toujane"
+      ],
+      "included": [
+        "vehicle",
+        "licensed guide",
+        "camp night",
+        "night in Tozeur",
+        "3 lunches",
+        "2 dinners",
+        "2 breakfasts"
+      ],
+      "excluded": [
+        "drinks",
+        "quad",
+        "camel ride"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 299,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "new",
+      "slug": "djerba-star-wars-three-day-circuit",
+      "reason": "The first three-day circuit from Djerba."
+    },
+    {
+      "id": "t809885",
+      "url": "https://www.getyourguide.com/en-gb/djerba-midun-l219564/desert-safari-3-days-2-nights-4x4-quad-camel-experience-t809885/",
+      "title": "Desert Safari 3 Days: 2 Nights, 4x4, Quad & Camel Experience",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "three-day circuit",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "3 days",
+      "stops": [
+        "Chahbania",
+        "Chenini",
+        "Ksar Ghilane camp",
+        "Matmata",
+        "sands near Douz",
+        "Tamezret",
+        "Toujane"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "tent camps",
+        "all meals"
+      ],
+      "excluded": [
+        "drinks",
+        "quad",
+        "camel ride"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 350,
+        "promo": 280
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "new",
+      "slug": "djerba-desert-camps-three-day-circuit",
+      "reason": "Two tent nights. The title counts the quad and camel ride in, the list of extras does not, so it is on request."
+    },
+    {
+      "id": "t1054570",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/djerba-cooking-class-and-tasting-with-a-local-t1054570/",
+      "title": "Cooking class and food tasting with a local",
+      "cards": 2,
+      "checkedOn": "2026-12-21",
+      "type": "cooking class",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "3 hours",
+      "stops": [
+        "a family home on the island"
+      ],
+      "included": [
+        "hotel transfer",
+        "cooking with a local host",
+        "the meal",
+        "tea"
+      ],
+      "excluded": [
+        "extra drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 48,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "new",
+      "slug": "djerba-home-cooking-class",
+      "reason": "Nothing like it was published from Djerba. The address is not known, so there is no map."
+    },
+    {
+      "id": "t1058293",
+      "url": "https://www.getyourguide.com/en-gb/tunis-l304/from-hammamet-day-in-tunis-medina-sidi-bou-said-lunch-t1058293/",
+      "title": "Carthage and Sidi Bou Saïd at dusk from Tunis, Hammamet and Sousse",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "evening trip",
+      "departsFrom": [
+        "Tunis",
+        "Hammamet",
+        "Sousse"
+      ],
+      "duration": "6 hours",
+      "stops": [
+        "Carthage",
+        "Sidi Bou Said at sunset"
+      ],
+      "included": [
+        "transport",
+        "local guide",
+        "free time"
+      ],
+      "excluded": [
+        "Carthage entry",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 45,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "new",
+      "slug": "carthage-sidi-bou-said-at-dusk",
+      "reason": "An evening trip; the published half day runs in daylight."
+    },
+    {
+      "id": "t1058355",
+      "url": "https://www.getyourguide.com/en-gb/tunis-l304/berber-takrouna-zriba-el-alia-excursion-from-tunis-or-hammamet-t1058355/",
+      "title": "Takrouna & Zriba El Alia Berber Day Trip from Tunis or Hammamet",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Tunis",
+        "Hammamet"
+      ],
+      "duration": "4 hours - 1 day",
+      "stops": [
+        "Takrouna",
+        "Zriba El Oulia"
+      ],
+      "included": [
+        "hotel transfer",
+        "vehicle",
+        "certified local guide",
+        "lunch",
+        "entry fees"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 76,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "new",
+      "slug": "takrouna-zriba-el-oulia-lunch-day",
+      "reason": "No published trip joins these two villages with lunch."
+    },
+    {
+      "id": "t873361",
+      "url": "https://www.getyourguide.com/en-gb/hammamet-l303/from-djerba-star-wars-desert-adventure-sunset-and-a-night-in-a-tent-t873361/",
+      "title": "From Hammamet, Sousse & Tunis: 2-Day Sahara Express to Douz & Tozeur",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "two-day trip",
+      "departsFrom": [
+        "Hammamet",
+        "Sousse",
+        "Tunis"
+      ],
+      "duration": "2 days",
+      "stops": [
+        "Kairouan",
+        "Matmata",
+        "Douz camp",
+        "Tozeur",
+        "Chebika"
+      ],
+      "included": [
+        "hotel transfer",
+        "vehicle",
+        "tent night",
+        "guide",
+        "breakfast",
+        "2 lunches",
+        "dinner"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 99,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "two-day-sahara-express",
+      "reason": "Same kind of two-day Sahara trip. EUR 99 buys transport only, so it is not compared with ours."
+    },
+    {
+      "id": "t874709",
+      "url": "https://www.getyourguide.com/en-gb/tunis-l304/from-tunissousse-medina-carthage-sidi-boussaid-tour-t874709/",
+      "title": "From Tunis/Sousse: Medina, Carthage, Sidi Bou Saïd Tour",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Tunis",
+        "Sousse"
+      ],
+      "duration": "8 hours - 1 day",
+      "stops": [
+        "Tunis medina",
+        "Carthage",
+        "Sidi Bou Said"
+      ],
+      "included": [
+        "hotel transfer",
+        "van",
+        "guide and lunch by option"
+      ],
+      "excluded": [
+        "Carthage and Bardo entry",
+        "drinks"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 39,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "tunis-medina-carthage-sidi-bou-said",
+      "reason": "Same three stops. The operator's EUR 50 stays."
+    },
+    {
+      "id": "t1058311",
+      "url": "https://www.getyourguide.com/en-gb/hammamet-l303/from-hammamet-carthage-sidi-bou-said-half-day-discovery-tour-t1058311/",
+      "title": "Carthage & Sidi Bou Said – Half-day discovery tour",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "half day",
+      "departsFrom": [
+        "Hammamet",
+        "Sousse",
+        "Tunis"
+      ],
+      "duration": "4 - 4.5 hours",
+      "stops": [
+        "Carthage",
+        "Sidi Bou Said"
+      ],
+      "included": [
+        "transport",
+        "certified guide",
+        "free time"
+      ],
+      "excluded": [
+        "Carthage entry",
+        "food"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 39,
+        "promo": 27
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "carthage-sidi-bou-said-half-day",
+      "reason": "Same half day. The operator's EUR 32 and EUR 45 stay."
+    },
+    {
+      "id": "t1135500",
+      "url": "https://www.getyourguide.com/en-gb/yasmine-hammamet-l231119/excursion-to-the-colosseum-of-el-jem-guided-tour-from-hammamet-sousse-tunis-t1135500/",
+      "title": "Excursion to the Colosseum of El Jem: Guided tour from Hammamet, Sousse, Tunis",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "half day",
+      "departsFrom": [
+        "Hammamet",
+        "Sousse",
+        "Tunis"
+      ],
+      "duration": "4 hours",
+      "stops": [
+        "El Jem amphitheatre",
+        "museum by option"
+      ],
+      "included": [
+        "transport",
+        "driver",
+        "ticket and guide by option"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 29,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "el-jem-roman-amphitheatre-half-day",
+      "reason": "Same visit to the amphitheatre. Our entry ticket is not confirmed."
+    },
+    {
+      "id": "t873790",
+      "url": "https://www.getyourguide.com/en-gb/kairouan-l2211/from-tunis-to-the-gates-of-the-sahara-tozeur-and-douz-t873790/",
+      "title": "From Tunis to the Gates of the Sahara: Tozeur and Douz in 3 days",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "three-day circuit",
+      "departsFrom": [
+        "Tunis"
+      ],
+      "duration": "3 days",
+      "stops": [
+        "El Jem",
+        "Matmata",
+        "Douz camp",
+        "Tozeur",
+        "Chebika",
+        "Tamerza",
+        "Ong Jemel",
+        "Kairouan"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "drivers",
+        "camp night",
+        "hotel in Tozeur",
+        "full board",
+        "entries",
+        "4x4 tour"
+      ],
+      "excluded": [
+        "drinks",
+        "quad",
+        "camel ride"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 550,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "three-day-grand-sahara-tozeur-oases-circuit",
+      "reason": "Same three-day loop from the north."
+    },
+    {
+      "id": "t1353618",
+      "url": "https://www.getyourguide.com/en-gb/kairouan-l2211/tunisia-2-days-1-night-in-the-desert-kairouan-matmata-ksar-ghilane-tataouine-t1353618/",
+      "title": "2-day Sahara tour: night in the desert, Matmata and Ksar Ghilane",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "two-day trip",
+      "departsFrom": [
+        "Tunis",
+        "Kairouan"
+      ],
+      "duration": "2 days",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 129,
+        "promo": 97
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "two-day-ksar-ghilane-matmata",
+      "reason": "Same two-day trip by its title and link. Whether it can leave from Tunis is a question for the operator."
+    },
+    {
+      "id": "t1365297",
+      "url": "https://www.getyourguide.com/en-gb/tunisia-l169186/full-tour-of-djerba-heritage-villages-street-art-and-traditions-t1365297/",
+      "title": "Full tour of Djerba: heritage, villages, street art and traditions",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "island day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "8 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 29,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-cultural-and-berber-heritage-day",
+      "reason": "A second listing of the island day."
+    },
+    {
+      "id": "t1135082",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/from-djerba-star-wars-and-sunset-in-the-tataouine-desert-t1135082/",
+      "title": "Star Wars, Tataouine, Berber and Nomad Chenini",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "8.5 hours",
+      "stops": [
+        "Ksar Hadada",
+        "Ksar Ouled Soltane",
+        "Guermessa",
+        "Chenini",
+        "rocky and sandy desert"
+      ],
+      "included": [
+        "hotel transfer",
+        "vehicle",
+        "guide",
+        "lunch"
+      ],
+      "excluded": [
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 60,
+        "promo": 45
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-three-deserts-tataouine-day",
+      "reason": "The same villages and deserts as the three-deserts day."
+    },
+    {
+      "id": "t813684",
+      "url": "https://www.getyourguide.com/en-gb/ksar-ghilane-l142645/tataouine-chenini-star-wars-locations-tour-t813684/",
+      "title": "Tataouine & Chenini: Mythical Star Wars Locations Tour",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "9 hours",
+      "stops": [
+        "Tataouine",
+        "Chenini",
+        "Ksar Hadada",
+        "ksour"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "lunch",
+        "entries"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 49,
+        "promo": 44
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-tataouine-chenini-berber-villages-day",
+      "reason": "A second listing of the Tataouine and Chenini day."
+    },
+    {
+      "id": "t817137",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/2-day-desert-adventure-ksar-ghilane-matmata-from-djerba-t817137/",
+      "title": "Sahara Escape: Ksar Ghilane & Matmata with Camp Night",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "two-day trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 days",
+      "stops": [
+        "salt lake",
+        "Tataouine",
+        "Chenini",
+        "Ksar Ghilane camp",
+        "Matmata"
+      ],
+      "included": [
+        "transport",
+        "guide",
+        "camp night",
+        "full board"
+      ],
+      "excluded": [
+        "drinks",
+        "quad",
+        "camel ride"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 129,
+        "promo": 103
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "linked",
+      "slug": "djerba-sahara-camp-overnight-4x4",
+      "reason": "The same camp trip with the days in another order."
+    },
+    {
+      "id": "t1051007",
+      "url": "https://www.getyourguide.com/en-gb/tataouine-l143184/djerba-tataouine-chenini-4x4-desert-private-tour-lunch-t1051007/",
+      "title": "Tataouine & Chenini 4x4 Desert Private Tour & Lunch",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "private 4x4 day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "8.5 hours",
+      "stops": [
+        "Chenini",
+        "Ksar Hadada",
+        "Ksar Ouled Soltane"
+      ],
+      "included": [
+        "hotel pickup",
+        "lunch",
+        "guide"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per group up to 3",
+        "regular": 270,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "variant",
+      "slug": "djerba-tataouine-chenini-berber-villages-day",
+      "reason": "Kept as the private option djb-tataouine-priv, on request, because the price is for a group of three."
+    },
+    {
+      "id": "t875987",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/djerba-zarzis-desert-bivouac-camel-ride-star-wars-adventure-t875987/",
+      "title": "Djerba & Zarzis: Desert Bivouac, Camel Ride & Star Wars Adventure",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "private two-day trip",
+      "departsFrom": [
+        "Djerba",
+        "Zarzis"
+      ],
+      "duration": "2 days",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per group up to 2",
+        "regular": 400,
+        "promo": 320
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "variant",
+      "slug": "djerba-sahara-camp-overnight-4x4",
+      "reason": "Kept as the private option djb-camp-2day-priv, on request, because the price is for a group of two. No Zarzis pickup."
+    },
+    {
+      "id": "t1536147",
+      "url": "https://www.getyourguide.com/en-gb/matmata-l142646/from-hammamet-sousse-tunis-oasis-sahara-matmata-jewels-of-the-south-in-one-day-t1536147/",
+      "title": "From Tunis, Hammamet and Sousse: Express safari to Ksar Ghilane & Matmata",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "long day trip",
+      "departsFrom": [
+        "Sfax meeting point"
+      ],
+      "duration": "1 day",
+      "stops": [
+        "Ksar Ghilane",
+        "Matmata"
+      ],
+      "included": [
+        "transport",
+        "licensed guide",
+        "lunch",
+        "visits"
+      ],
+      "excluded": [
+        "drinks",
+        "camel ride",
+        "quad"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 59,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "waiting",
+      "slug": null,
+      "reason": "The title names Tunis, Hammamet and Sousse, but guests meet in Sfax, which is not one of our towns. Can it leave from hotels, and how long is the day?"
+    },
+    {
+      "id": "t1051058",
+      "url": "https://www.getyourguide.com/en-gb/houmt-souk-l142890/djerba-in-1-day-island-tour-authentic-sites-crocodile-park-t1051058/",
+      "title": "Djerba in 1 day: island tour, authentic sites & Crocodile Park",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "island day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "8 hours",
+      "stops": [
+        "Houmt Souk",
+        "Djerbahood",
+        "pottery workshop",
+        "crocodile park"
+      ],
+      "included": [
+        "hotel transfer",
+        "guide",
+        "pottery and park entry",
+        "lunch"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 60,
+        "promo": 42
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "waiting",
+      "slug": null,
+      "reason": "At EUR 60 it conflicts with the set prices of EUR 35 and EUR 45. Is a day with the park and lunch for sale, and at what price?"
+    },
+    {
+      "id": "t876561",
+      "url": "https://www.getyourguide.com/en-gb/tozeur-l115147/6-days-of-thrills-jeep-adventure-to-the-heart-of-the-desert-t876561/",
+      "title": "6 Days of Thrills: Jeep Adventure to the Heart of the Desert",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "six-day circuit",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "6 days",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per group up to 2",
+        "regular": 1820,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "waiting",
+      "slug": null,
+      "reason": "No programme could be read, and the price is for a group of two. Is it for sale, and what is the day-by-day plan?"
+    },
+    {
+      "id": "t1378063",
+      "url": "https://www.getyourguide.com/en-gb/tunisia-l169186/djerba-seafood-experience-beachfront-fish-seafood-tasting-lunch-or-dinner-t1378063/",
+      "title": "Fish and seafood lunch or dinner by the sea",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "restaurant meal",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2.5 hours",
+      "stops": [
+        "a seafood restaurant by the sea"
+      ],
+      "included": [
+        "hotel transfer",
+        "starters",
+        "seafood menu"
+      ],
+      "excluded": [
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 39,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "waiting",
+      "slug": null,
+      "reason": "A meal, not an excursion. Is it for sale, and in which restaurant?"
+    },
+    {
+      "id": "t1150159",
+      "url": "https://www.getyourguide.com/en-gb/hammamet-l303/sheherazade-dinner-show-in-hammamet-with-hotel-transfer-t1150159/",
+      "title": "Sheherazade Dinner Show in Hammamet with Hotel Transfer",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "dinner show",
+      "departsFrom": [
+        "Hammamet"
+      ],
+      "duration": "3 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 75,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "waiting",
+      "slug": null,
+      "reason": "Only the card could be read. Is it for sale, and what does the ticket include?"
+    },
+    {
+      "id": "t1375199",
+      "url": "https://www.getyourguide.com/en-gb/zarzis-l189209/zarzis-and-hessi-jerbi-paradise-beaches-lunch-included-t1375199/",
+      "title": "Zarzis and Hessi Jerbi: paradisiacal beaches & lunch included",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "beach day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "7 hours",
+      "stops": [
+        "Zarzis",
+        "Hessi Jerbi beach",
+        "short boat ride"
+      ],
+      "included": [
+        "hotel transfer",
+        "boat ride",
+        "beach",
+        "lunch"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 59,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "waiting",
+      "slug": null,
+      "reason": "It goes to Zarzis, which is switched off, and includes a boat. Should it be offered to guests on Djerba?"
+    },
+    {
+      "id": "t811692",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/pirate-boat-trip-in-djerba-adventure-to-flamingo-island-t811692/",
+      "title": "Pirate Boat Trip in Djerba – Adventure to Flamingo Island",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "boat trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "7 hours",
+      "stops": [
+        "Flamingo Island"
+      ],
+      "included": [
+        "transport",
+        "boat",
+        "lunch",
+        "entertainment"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 20,
+        "promo": 18
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Boat trip: a proposal only, until the operator approves boats from Djerba."
+    },
+    {
+      "id": "t869617",
+      "url": "https://www.getyourguide.com/en-gb/blue-lagoon-el-haddad-l223672/luxury-catamaran-sailing-crystal-clear-swimming-in-djerba-t869617/",
+      "title": "Luxury Catamaran Sailing & Crystal-Clear Swimming in Djerba",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "boat trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "3 hours",
+      "stops": [
+        "open sea"
+      ],
+      "included": [
+        "hotel transfer",
+        "water",
+        "fruit"
+      ],
+      "excluded": [
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 70,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Catamaran: a proposal only, until the operator approves boats from Djerba."
+    },
+    {
+      "id": "t1353415",
+      "url": "https://www.getyourguide.com/en-gb/midoun-l126473/djerba-sunset-cruise-tour-dolphin-watching-drinks-t1353415/",
+      "title": "Sunset cruise tour, dolphin watching + drinks",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "boat trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "3.5 hours",
+      "stops": [
+        "coast by Borj el Kebir"
+      ],
+      "included": [
+        "boat",
+        "soft drinks",
+        "fruit",
+        "insurance",
+        "hotel transfer"
+      ],
+      "excluded": [
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 89,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Sunset boat: a proposal only, until the operator approves boats from Djerba."
+    },
+    {
+      "id": "t1346718",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/djerba-half-day-boat-trip-dolphin-watching-swimming-and-lunch-t1346718/",
+      "title": "Half-day boat trip, dolphin watching, swimming and lunch",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "boat trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "5 hours",
+      "stops": [
+        "open sea"
+      ],
+      "included": [
+        "boat",
+        "lunch",
+        "insurance",
+        "hotel transfer"
+      ],
+      "excluded": [
+        "extra drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 99,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Boat trip: a proposal only, until the operator approves boats from Djerba."
+    },
+    {
+      "id": "t1054655",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/digital-nomad-in-djerba-coworking-coliving-space-by-the-sea-t1054655/",
+      "title": "In search of dolphins – An unforgettable boat trip",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "boat trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 66,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Dolphin boat: a proposal only, until the operator approves boats from Djerba."
+    },
+    {
+      "id": "t1054623",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/djerba-dolphin-watching-boat-trip-t1054623/",
+      "title": "Dolphin-watching day trip by boat",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "boat trip",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2.5 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 68,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Dolphin boat: a proposal only, until the operator approves boats from Djerba."
+    },
+    {
+      "id": "t1058014",
+      "url": "https://www.getyourguide.com/en-gb/guellala-l218363/2-day-djerba-package-island-tour-pirate-boat-cruise-with-transfer-t1058014/",
+      "title": "2-day Djerba Package: Island Tour & Pirate Boat Cruise with Transfer",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "tour and boat",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 days",
+      "stops": [
+        "island half day",
+        "pirate boat"
+      ],
+      "included": [
+        "hotel transfer",
+        "guide",
+        "entries",
+        "boat",
+        "lunch"
+      ],
+      "excluded": [
+        "extra drinks",
+        "tips",
+        "hotel night"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 46,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "The island tour is already published; the rest is a boat trip that is not approved."
+    },
+    {
+      "id": "t810818",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/djerba-jet-ski-adventure-explore-the-coast-search-for-dolphins-t810818/",
+      "title": "Djerba Jet Ski Adventure – Explore the Coast & Search for Dolphins",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "jet ski",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "1.5 hours",
+      "stops": [
+        "coast"
+      ],
+      "included": [
+        "transport",
+        "jet ski",
+        "drinks and fruit"
+      ],
+      "excluded": [
+        "photos",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per group up to 2",
+        "regular": 110,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Jet ski: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t841243",
+      "url": "https://www.getyourguide.com/en-gb/medenine-governorate-l143190/djerba-15h-buggy-tour-with-beach-ride-off-road-fun-t841243/",
+      "title": "1.5h Buggy Tour with Beach Ride & Off-Road Fun",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "buggy",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 hours",
+      "stops": [
+        "beach and tracks"
+      ],
+      "included": [
+        "hotel transfer",
+        "buggy",
+        "guide"
+      ],
+      "excluded": [
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per group up to 2",
+        "regular": 62,
+        "promo": 56
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Buggy: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t1048555",
+      "url": "https://www.getyourguide.com/en-gb/djerba-midun-l219564/djerba-swincar-adventure-tour-with-hotel-pick-up-t1048555/",
+      "title": "Swincar Adventure Tour with Hotel Pick-up",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "swincar",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "1.5 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per group up to 2",
+        "regular": 120,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Off-road vehicle: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t814992",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/djerba-quad-tour-with-blue-lagoon-stop-15-hour-adventure-t814992/",
+      "title": "Djerba Quad Tour 2-Hour Adventure to Pink Flamingo Island",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "quad",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 hours",
+      "stops": [
+        "dunes",
+        "palm groves",
+        "lagoon"
+      ],
+      "included": [
+        "hotel transfer",
+        "quad",
+        "local guide"
+      ],
+      "excluded": [
+        "food",
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 30,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Quad: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t804712",
+      "url": "https://www.getyourguide.com/en-gb/midoun-l126473/explore-djerba-by-quad-half-day-adventure-t804712/",
+      "title": "Explore Djerba by Quad – Half-Day Adventure",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "quad",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "3.5 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per group up to 2",
+        "regular": 65,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Quad: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t1336481",
+      "url": "https://www.getyourguide.com/en-gb/ksar-hallouf-l239776/ksar-ghilane-sunset-with-quad-camel-ride-and-dinner-included-t1336481/",
+      "title": "Sunset with quad, camel ride and dinner included",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "quad and camel day",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "12 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 110,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Built around a quad ride at Ksar Ghilane: a proposal only, until the operator approves quads. The dinner trip without it is published."
+    },
+    {
+      "id": "t816473",
+      "url": "https://www.getyourguide.com/en-gb/ksar-hadada-l143930/djerba-2h-horse-ride-on-beach-berber-trails-experience-t816473/",
+      "title": "2h Horse Ride on Beach & Berber Trails Experience",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "horse riding",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2.5 hours",
+      "stops": [
+        "lagoon and villages"
+      ],
+      "included": [
+        "hotel transfer",
+        "horse ride",
+        "guide"
+      ],
+      "excluded": [
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 28,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Riding: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t808314",
+      "url": "https://www.getyourguide.com/en-gb/medenine-governorate-l143190/djerba-25-hour-horse-camel-riding-adventure-top-djerba-tour-t808314/",
+      "title": "Djerba 2.5-Hour Horse & Camel Riding Adventure – Top Djerba Tour",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "horse and camel riding",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "3 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 28,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Riding: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t816321",
+      "url": "https://www.getyourguide.com/en-gb/blue-lagoon-el-haddad-l223672/djerba-half-day-carriage-ride-seafood-lunch-at-blue-lagoon-t816321/",
+      "title": "Djerba Half-Day Carriage Ride & Seafood Lunch at Blue Lagoon",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "carriage ride",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "5 hours",
+      "stops": [],
+      "included": [],
+      "excluded": [],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 65,
+        "promo": null
+      },
+      "source": "card",
+      "unconfirmed": [
+        "stops",
+        "included",
+        "excluded",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Horse carriage and meal: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t1048528",
+      "url": "https://www.getyourguide.com/en-gb/djerba-l302/djerba-discover-scuba-diving-experience-with-instructor-t1048528/",
+      "title": "Discover Scuba Diving Experience with Instructor",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "scuba diving",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "2 hours",
+      "stops": [
+        "outer reef"
+      ],
+      "included": [
+        "equipment",
+        "theory",
+        "boat",
+        "guided dive"
+      ],
+      "excluded": [
+        "photos",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 70,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "Diving: a proposal only, until the operator approves it."
+    },
+    {
+      "id": "t1599784",
+      "url": "https://www.getyourguide.com/en-gb/tataouine-l143184/from-djerba-2-day-tour-in-the-sahara-for-new-year-s-eve-t1599784/",
+      "title": "2-day tour in the Sahara for New Year's Eve",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "New Year trip",
+      "departsFrom": [
+        "Djerba",
+        "Zarzis"
+      ],
+      "duration": "2 days",
+      "stops": [
+        "Tataouine",
+        "Chenini",
+        "desert camp",
+        "Matmata",
+        "Toujane"
+      ],
+      "included": [
+        "4x4",
+        "guide",
+        "camp night",
+        "New Year dinner",
+        "breakfast",
+        "lunch"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 236,
+        "promo": 118
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "One date only, and the operator withdrew the New Year offer."
+    },
+    {
+      "id": "t1608999",
+      "url": "https://www.getyourguide.com/en-gb/hammamet-l303/from-tunis-sousse-hammamet-new-year-s-eve-day-trip-with-an-overnight-stay-in-a-tent-t1608999/",
+      "title": "From Tunis, Sousse & Hammamet: 2 days, New Year's Eve & night under canvas",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "New Year trip",
+      "departsFrom": [
+        "Tunis",
+        "Sousse",
+        "Hammamet"
+      ],
+      "duration": "2 days",
+      "stops": [
+        "El Jem",
+        "desert camp",
+        "Chenini",
+        "Ksar Hadada",
+        "Matmata"
+      ],
+      "included": [
+        "transport",
+        "tent night",
+        "New Year dinner",
+        "breakfast",
+        "lunch"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 240,
+        "promo": 120
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "One date only, and the operator withdrew the New Year offer."
+    },
+    {
+      "id": "t1135058",
+      "url": "https://www.getyourguide.com/en-gb/zarzis-l189209/authentic-walking-tour-in-the-heart-of-djerba-history-culture-t1135058/",
+      "title": "Private transfer: Airport-Hotel and Hotel-Airport in Djerba & Zarzis",
+      "cards": 1,
+      "checkedOn": "2026-12-21",
+      "type": "transfer",
+      "departsFrom": [
+        "Djerba",
+        "Zarzis"
+      ],
+      "duration": "1 hour",
+      "stops": [
+        "airport and hotel"
+      ],
+      "included": [
+        "vehicle",
+        "driver",
+        "parking"
+      ],
+      "excluded": [
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 18,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "A transfer, not an excursion."
+    },
+    {
+      "id": "t1175598",
+      "url": "https://www.getyourguide.com/djerba-l302/pub-crawl-in-djerba-bar-tour-unforgettable-evening-t1175598/",
+      "title": "Pub Crawl in Djerba: Bar Tour & Unforgettable Evening",
+      "cards": 0,
+      "checkedOn": "2026-12-21",
+      "seenEarlier": true,
+      "type": "bar tour",
+      "departsFrom": [
+        "Djerba"
+      ],
+      "duration": "6 hours",
+      "stops": [
+        "four or five bars"
+      ],
+      "included": [
+        "local guide",
+        "entry to bars"
+      ],
+      "excluded": [
+        "drinks",
+        "tips"
+      ],
+      "price": {
+        "currency": "EUR",
+        "unit": "per person",
+        "regular": 49,
+        "promo": null
+      },
+      "source": "listing",
+      "unconfirmed": [
+        "price for our guests",
+        "departure time"
+      ],
+      "decision": "not-for-sale",
+      "slug": null,
+      "reason": "A night out with alcohol, not an excursion. The listing was gone on 21 December 2026."
+    }
+  ]
+}

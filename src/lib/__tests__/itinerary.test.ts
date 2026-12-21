@@ -24,8 +24,8 @@ describe("itinerary by departure city", () => {
         expect(stops, label).toHaveLength(tour.checkpoints.length);
         expect(stops.map((s) => s.order)).toEqual(stops.map((_, i) => i + 1));
         expect(stops[0].locationName, label).toBe(city.name);
-        if (tour.durationDays >= 3) {
-          // Circuits: timings are coordinated with the guide, so no stop has a clock time.
+        if (tour.durationDays >= 3 || !option.schedule.departureTime) {
+          // Circuits, and trips without a confirmed timetable: the guide confirms the timings, so no stop has a clock time.
           expect(stops.every((s) => s.illustrativeTime === undefined), label).toBe(true);
           continue;
         }

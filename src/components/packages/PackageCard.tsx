@@ -19,10 +19,12 @@ export interface PackageCardProps {
   season: string | null;
   titles: string[];
   photo: { src: string; alt: string };
+  /** One button, to the package page, which has the conditions and the booking. */
+  single?: boolean;
 }
 
 /** A package at a glance: what is in it, where from, and what it saves. */
-export function PackageCard({ pkg, locale, quote, cities, days, season, titles, photo }: PackageCardProps) {
+export function PackageCard({ pkg, locale, quote, cities, days, season, titles, photo, single = false }: PackageCardProps) {
   const copy = getPackagesCopy(locale);
   const town = (slug: DepartureHubSlug) => getDepartureHubMeta(slug, locale)?.name ?? slug;
   return (
@@ -107,14 +109,15 @@ export function PackageCard({ pkg, locale, quote, cities, days, season, titles, 
               </dd>
             </div>
           </dl>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className={single ? "mt-4" : "mt-4 grid grid-cols-2 gap-2"}>
             <LocaleLink
               href={`/packages/${pkg.slug}`}
               data-testid={`package-view-${pkg.slug}`}
-              className={buttonVariants({ variant: "outline", size: "md", className: "w-full" })}
+              className={buttonVariants({ variant: single ? "primary" : "outline", size: "md", className: "w-full" })}
             >
               {copy.view}
             </LocaleLink>
+            {!single && (
             <LocaleLink
               href={`/build-your-trip?package=${pkg.slug}&city=${quote.city}`}
               data-testid={`package-book-${pkg.slug}`}
@@ -122,6 +125,7 @@ export function PackageCard({ pkg, locale, quote, cities, days, season, titles, 
             >
               {copy.book} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </LocaleLink>
+            )}
           </div>
         </div>
       </div>

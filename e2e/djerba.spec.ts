@@ -20,11 +20,17 @@ const DJERBA = [
   "djerba-tataouine-chenini-sunset-dinner",
   "djerba-three-deserts-tataouine-day",
   "djerba-star-wars-tataouine-matmata-private",
+  "djerba-ksar-ghilane-hallouf-camel-day",
+  "djerba-ksar-ghilane-oasis-dinner-4x4-day",
+  "djerba-tataouine-and-island-highlights-day",
+  "djerba-home-cooking-class",
 ];
+/** Three days: listed on the Djerba page and among the circuits. */
+const CIRCUITS = ["djerba-star-wars-three-day-circuit", "djerba-desert-camps-three-day-circuit"];
 
 test.describe("Djerba island hub", () => {
   for (const lang of ["en", "pl"]) {
-    test(`Djerba lists all eighteen island excursions (${lang})`, async ({ page }) => {
+    test(`Djerba lists every excursion from the island (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/tours?city=djerba`);
       const cards = page.getByTestId("catalogue-results-grid").locator("article");
       await expect(cards).toHaveCount(DJERBA.length);
@@ -45,6 +51,63 @@ test.describe("Djerba island hub", () => {
       await expect(page.locator("main")).not.toContainText(/€\s?0(?![\d,.])|EUR\s?0(?![\d,.])/);
     });
   }
+
+  for (const lang of ["en", "bs"]) {
+    test(`the Djerba page shows the whole offer in groups, and its counts match the cards (${lang})`, async ({ page }) => {
+      await page.goto(`/${lang}/destinations/djerba`);
+      await waitForInteractive(page);
+      await expect(page.getByTestId("dest-tours-count")).toContainText("24");
+      const seen: string[] = [];
+      for (const [group, size] of [["island", 6], ["days", 13], ["journeys", 5]] as const) {
+        const section = page.getByTestId(`dest-group-${group}`);
+        await expect(page.getByTestId(`dest-group-count-${group}`)).toHaveText(String(size));
+        await expect(page.getByTestId("dest-jump").locator(`a[href="#dest-${group}"]`)).toContainText(String(size));
+        const more = page.getByTestId(`dest-show-all-${group}`);
+        if (await more.count()) await more.click();
+        const links = section.locator("article h3 a");
+        await expect(links).toHaveCount(size);
+        seen.push(...(await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")!.split("?")[0]))));
+      }
+      expect(seen.sort()).toEqual([
+        ...CIRCUITS.map((slug) => `/${lang}/circuits/${slug}`),
+        ...DJERBA.map((slug) => `/${lang}/tours/${slug}`),
+      ].sort());
+
+      // Still the same page: "Show all" opens the rest in place.
+      await expect(page).toHaveURL(new RegExp(`/${lang}/destinations/djerba`));
+      await page.getByTestId("dest-packages-show-all").click();
+      const packages = page.getByTestId("dest-packages-list").locator("article");
+      await expect(packages).toHaveCount(7);
+      for (const card of await packages.all()) await expect(card.locator("a")).toHaveCount(1);
+    });
+  }
+
+  test("the page filter hides empty groups and never leaves a wrong count", async ({ page }) => {
+    await page.goto("/en/destinations/djerba");
+    await waitForInteractive(page);
+    await page.getByTestId("dest-duration").selectOption("two-day");
+    await expect(page.getByTestId("dest-group-island")).toHaveCount(0);
+    await expect(page.getByTestId("dest-group-days")).toHaveCount(0);
+    await expect(page.getByTestId("dest-group-count-journeys")).toHaveText("3");
+    await expect(page.getByTestId("dest-tours-count")).toContainText("3");
+  });
+
+  test("three-day tours from Djerba are found among the circuits by their start", async ({ page }) => {
+    await page.goto("/en/circuits?from=djerba");
+    await waitForInteractive(page);
+    await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(CIRCUITS.length);
+    for (const slug of CIRCUITS) await expect(page.getByTestId(`circuit-card-${slug}`)).toBeVisible();
+  });
+
+  test("no Djerba tour promises an hour, and El Jem is no stop of the Sahara Express", async ({ page }) => {
+    for (const path of [`/tours/${DJERBA[0]}`, `/tours/${DJERBA[3]}`, `/circuits/${CIRCUITS[0]}`]) {
+      await page.goto(`/en${path}`);
+      await expect(page.locator("h1")).toBeVisible();
+      await expect(page.locator("main"), path).not.toContainText(/\b\d{1,2}:\d{2}\b/);
+    }
+    await page.goto("/en/tours/two-day-sahara-express");
+    await expect(page.locator("main")).toContainText("A stop at the amphitheatre is not confirmed yet");
+  });
 
   test("the operator's two Djerba prices are shown per adult", async ({ page }) => {
     for (const [slug, price] of [

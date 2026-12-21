@@ -65,7 +65,7 @@ export async function GET(
       catalog.getAllTours().map((tour) => [
         tour.slug,
         {
-          checkpoints: tour.checkpoints.map((stop) => ({
+          checkpoints: tour.checkpoints.filter((stop) => !stop.locationPending).map((stop) => ({
             id: stop.id,
             order: stop.order,
             day: stop.day,

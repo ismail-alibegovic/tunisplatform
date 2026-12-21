@@ -175,8 +175,9 @@ export const PickupLocationSchema = z.object({
 export type PickupLocation = z.infer<typeof PickupLocationSchema>;
 
 export const TourScheduleSchema = z.object({
-  departureTime: z.string().min(1),
-  returnTime: z.string().min(1),
+  /** Left out while the operator has not confirmed any times: the guide confirms them. */
+  departureTime: z.string().min(1).optional(),
+  returnTime: z.string().min(1).optional(),
   pickupWindowStart: z.string().optional(),
   pickupWindowEnd: z.string().optional(),
   durationHours: z.number().positive(),
@@ -262,6 +263,8 @@ export const TourCheckpointSchema = z.object({
   title: z.string().min(1),
   locationName: z.string().min(1),
   coordinates: z.tuple([z.number(), z.number()]),
+  /** The place is not confirmed yet, so it is never drawn on a map. */
+  locationPending: z.boolean().optional(),
   illustrativeTime: z.string().min(1).optional(),
   durationMinutes: z.number().int().min(0),
   imageId: z.string().optional(),
@@ -717,8 +720,8 @@ export const BookingSchema = z.object({
   variantTitle: z.string().min(1),
   tourType: TourTypeSchema,
   date: IsoDateStringSchema,
-  departureTime: z.string().min(1),
-  returnTime: z.string().min(1),
+  departureTime: z.string().min(1).optional(),
+  returnTime: z.string().min(1).optional(),
   adults: z.number().int().min(1),
   children: z.number().int().min(0),
   infants: z.number().int().min(0),

@@ -31,6 +31,8 @@ import type { DepartureHubSlug, Tour, TourType } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
 
 const EMPTY: CatalogueFilters = parseInitialCatalogueFilters({});
+/** Cards shown in each group before "Show all". */
+const GROUP_LIMIT = 6;
 const SEASONS: CatalogueSeasonFilter[] = [
   "all",
   "spring",
@@ -52,6 +54,7 @@ export function ExcursionFinder({
   option = true,
   testId = "finder",
   moreHref = "/tours",
+  groups,
 }: {
   tours: Tour[];
   /** Set when the page is about one town. */
@@ -61,6 +64,8 @@ export function ExcursionFinder({
   option?: boolean;
   testId?: string;
   moreHref?: string;
+  /** Splits the list under headings, in this order. Empty groups are left out. */
+  groups?: { id: string; title: string; body: string; slugs: string[] }[];
 }) {
   const { locale, messages } = useLocale();
   const { setPreferredDepartureCity } = useTravelPreferences();
@@ -71,6 +76,7 @@ export function ExcursionFinder({
     city: lockedCity ?? "all",
   });
   const [all, setAll] = useState(false);
+  const [opened, setOpened] = useState<string[]>([]);
   const patch = (next: Partial<CatalogueFilters>) =>
     setState((prev) => ({ ...prev, ...next }));
   const reset = () => setState({ ...EMPTY, city: lockedCity ?? "all" });
@@ -81,6 +87,12 @@ export function ExcursionFinder({
     );
   const shown = run(state);
   const listed = all || shown.length <= 10 ? shown : shown.slice(0, 7);
+  const sections = (groups ?? []).flatMap((group) => {
+    const members = shown.filter((tour) => group.slugs.includes(tour.slug));
+    if (members.length === 0) return [];
+    const open = opened.includes(group.id) || members.length <= GROUP_LIMIT + 1;
+    return [{ ...group, members, listed: open ? members : members.slice(0, GROUP_LIMIT) }];
+  });
   const durations = DURATION_FILTERS.filter(
     (duration) =>
       duration === "all" ||
@@ -219,7 +231,43 @@ export function ExcursionFinder({
           </button>
         )}
       </p>
-      {shown.length > 0 ? (
+      {sections.length > 0 ? (
+        <div data-testid={`${testId}-results`}>
+          {sections.map((section) => (
+            <section
+              key={section.id}
+              id={`${testId}-${section.id}`}
+              data-testid={`${testId}-group-${section.id}`}
+              className="scroll-mt-24 pt-10 first:pt-4 sm:pt-16"
+            >
+              <h3 className="text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-tight tracking-[-0.04em]">
+                {section.title}{" "}
+                <span data-testid={`${testId}-group-count-${section.id}`} className="font-semibold tabular-nums text-slate">
+                  {section.members.length}
+                </span>
+              </h3>
+              <p className="mt-1.5 max-w-2xl text-slate">{section.body}</p>
+              <TourSpread
+                className="mt-6"
+                tours={section.listed}
+                photos={photos}
+                city={state.city === "all" ? undefined : state.city}
+              />
+              {section.listed.length < section.members.length && (
+                <Button
+                  variant="petrol"
+                  size="lg"
+                  className="mt-9"
+                  data-testid={`${testId}-show-all-${section.id}`}
+                  onClick={() => setOpened((prev) => [...prev, section.id])}
+                >
+                  {fill(copy.showAll, { count: section.members.length })}
+                </Button>
+              )}
+            </section>
+          ))}
+        </div>
+      ) : shown.length > 0 ? (
         <TourSpread
           data-testid={`${testId}-results`}
           className="mt-4"
@@ -240,7 +288,7 @@ export function ExcursionFinder({
       )}
       <DemoNote locale={locale} className="mt-9" />
       <div className="mt-5 flex flex-wrap items-center gap-x-9 gap-y-3">
-        {listed.length < shown.length && (
+        {!groups && listed.length < shown.length && (
           <Button
             variant="petrol"
             size="lg"
