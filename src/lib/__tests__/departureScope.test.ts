@@ -38,6 +38,10 @@ const AUTHORISED_DJERBA = [
   "djerba-lac-sale-douiret-berber-day",
   "djerba-sahara-camp-overnight-4x4",
   "djerba-ksar-ghilane-sunset-4x4",
+  "djerba-tataouine-chenini-half-day",
+  "djerba-tataouine-chenini-sunset-dinner",
+  "djerba-three-deserts-tataouine-day",
+  "djerba-star-wars-tataouine-matmata-private",
 ];
 // Excluded as specialist activities that need contractors the operator has
 // not secured (docs/DJERBA-SUPPLIER-INVENTORY.md). They must never appear.

@@ -16,11 +16,15 @@ const DJERBA = [
   "djerba-lac-sale-douiret-berber-day",
   "djerba-sahara-camp-overnight-4x4",
   "djerba-ksar-ghilane-sunset-4x4",
+  "djerba-tataouine-chenini-half-day",
+  "djerba-tataouine-chenini-sunset-dinner",
+  "djerba-three-deserts-tataouine-day",
+  "djerba-star-wars-tataouine-matmata-private",
 ];
 
 test.describe("Djerba island hub", () => {
   for (const lang of ["en", "pl"]) {
-    test(`Djerba lists all fourteen island excursions (${lang})`, async ({ page }) => {
+    test(`Djerba lists all eighteen island excursions (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/tours?city=djerba`);
       const cards = page.getByTestId("catalogue-results-grid").locator("article");
       await expect(cards).toHaveCount(DJERBA.length);

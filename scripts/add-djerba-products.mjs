@@ -658,12 +658,21 @@ const jeepDay = {
           languages: ["English", "French"],
           priceRule: onRequest("r-djb-jeep-grp", { max: 12 }),
         },
+        {
+          id: "djb-jeep-priv",
+          tourType: "private",
+          title: "VIP 4x4 day",
+          description: "A dedicated 4x4 with driver-guide for your party only, collected from your Djerba hotel.",
+          vehicleLabel: "Dedicated 4x4 vehicle",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-jeep-priv", { min: 1, max: 6 }),
+        },
       ],
     }),
   ],
   durationLabel: "Full-Day",
   durationHours: 13.08,
-  tourTypes: ["group"],
+  tourTypes: ["group", "private"],
   summary:
     "Leave Djerba early for Matmata's cave dwellings, then cross the desert tracks to Ksar Ghilane, an oasis of palms around a warm spring. Hotel pickup and return are included.",
   editorialDescription:
@@ -829,7 +838,7 @@ const southTwoDay = {
   languages: ["English", "French"],
   difficulty: "moderate",
   familyFriendly: true,
-  images: [reuse("chenini-village", true), reuse("ksar-hadada"), reuse("matmata-berber-interior"), reuse("activity-desert-camp-stars")],
+  images: [reuse("matmata-troglodyte-pit", true), reuse("ksar-hadada"), reuse("matmata-berber-interior"), reuse("activity-desert-camp-stars")],
   checkpoints: [
     {
       id: "cp-djb-south2-1",
@@ -956,12 +965,21 @@ const tozeurTwoDay = {
           languages: ["English", "French"],
           priceRule: onRequest("r-djb-tozeur2-grp", { max: 12 }),
         },
+        {
+          id: "djb-tozeur2-priv",
+          tourType: "private",
+          title: "VIP two-day trip",
+          description: "A dedicated 4x4 and guide for your party only, with a hotel night in Tozeur.",
+          vehicleLabel: "Dedicated 4x4 vehicle",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-tozeur2-priv", { min: 1, max: 6 }),
+        },
       ],
     }),
   ],
   durationLabel: "2 Days / 1 Night",
   durationHours: 39.08,
-  tourTypes: ["group"],
+  tourTypes: ["group", "private"],
   summary:
     "Cross to the mainland for Matmata and the dunes at Douz, drive over the Chott el Djerid salt lake to Tozeur, and see its medina and the mountain oases the next day. Hotel pickup and return are included.",
   editorialDescription:
@@ -1583,12 +1601,21 @@ const tataouineDay = {
           languages: ["English", "French"],
           priceRule: onRequest("r-djb-tataouine-grp", { max: 16 }),
         },
+        {
+          id: "djb-tataouine-priv",
+          tourType: "private",
+          title: "VIP 4x4 day & Berber lunch",
+          description: "A dedicated 4x4 with guide and traditional Berber lunch in Chenini for your party only.",
+          vehicleLabel: "Dedicated 4x4 vehicle",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-tataouine-priv", { min: 1, max: 6, note: "Price on request. Confirmed by the operator for your party size." }),
+        },
       ],
     }),
   ],
   durationLabel: "Full-Day",
   durationHours: 11.5,
-  tourTypes: ["group"],
+  tourTypes: ["group", "private"],
   summary:
     "Cross the Roman causeway to the mainland, pass the Chahbania salt flat and spend the day among the Berber villages of the south: Tataouine, Chenini on its ridge and the vaulted granary of Ksar Hadada. Hotel pickup and return on Djerba.",
   editorialDescription:
@@ -2050,12 +2077,21 @@ const saharaCampOvernight = {
           languages: ["English", "French"],
           priceRule: onRequest("r-djb-camp-2day-grp", { max: 12 }),
         },
+        {
+          id: "djb-camp-2day-priv",
+          tourType: "private",
+          title: "VIP 4x4 & desert camp",
+          description: "A dedicated 4x4 and guide for your party only, with overnight stay in a Sahara tent camp.",
+          vehicleLabel: "Dedicated 4x4 vehicle",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-camp-2day-priv", { min: 1, max: 6 }),
+        },
       ],
     }),
   ],
   durationLabel: "2 Days · 1 Night",
   durationHours: 33.5,
-  tourTypes: ["group"],
+  tourTypes: ["group", "private"],
   summary:
     "Spend a night under the Sahara stars on a two-day 4x4 expedition from Djerba: pass Medenine, Toujane and Matmata on day one, swim in Ksar Ghilane's hot spring, watch sunset and sunrise over the dunes and visit Chenini on day two.",
   editorialDescription:
@@ -2475,6 +2511,463 @@ Object.assign(PL, {
   },
 });
 
+const tataouineHalfDay = {
+  id: "tour-djerba-tataouine-chenini-half-day",
+  slug: "djerba-tataouine-chenini-half-day",
+  title: "Tataouine & Chenini Express Half-Day from Djerba",
+  subtitle: "A compact six-hour morning route from Djerba to the southern salt lake, desert dunes photo stop, Tataouine, Ksar Hadada and the cliff village of Chenini.",
+  category: "cultural-historical",
+  secondaryCategories: ["sahara-desert"],
+  destinationRegion: "Tataouine, Chenini & Ksar Hadada",
+  ...COMMON,
+  departureOptions: [
+    option({
+      departureTime: "07:00",
+      returnTime: "13:00",
+      durationHours: 6,
+      scheduleNote: SCHEDULE_NOTE,
+      variants: [
+        {
+          id: "djb-tat-half-grp",
+          tourType: "group",
+          title: "Morning express (6h)",
+          description: "A focused six-hour morning trip from Djerba without lunch, back at your hotel in early afternoon.",
+          vehicleLabel: "Air-conditioned vehicle",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-tat-half-grp", { max: 16 }),
+        },
+      ],
+    }),
+  ],
+  durationLabel: "Half-Day · about 6h",
+  durationHours: 6,
+  tourTypes: ["group"],
+  summary:
+    "See the highlights of the Berber south in a single morning from Djerba: pause at the salt lake and Sahara dune edge, visit Tataouine, Ksar Hadada and hilltop Chenini, and return to your hotel by early afternoon.",
+  editorialDescription:
+    "Built for guests who want to experience the Tataouine ksour and Chenini without committing a full eleven-hour day. Departing early from your Djerba hotel, you cross to the mainland for photo stops by the sparkling salt flats (sebkha) and golden sand dunes.\n\nFrom Tataouine you continue to the vaulted granary of Ksar Hadada—famed as a desert film location—and walk the rock-cut lanes of Chenini beneath its hilltop mosque before returning to Djerba in time for a relaxed afternoon by the sea.",
+  highlights: [
+    "Salt lake (sebkha) and desert dune photo stops",
+    "Ksar Hadada, the vaulted Berber granary and film set",
+    "Guided walk in the mountain village of Chenini",
+    "Compact six-hour morning schedule returning by early afternoon",
+  ],
+  included: ["Hotel pickup and return on Djerba", "Air-conditioned vehicle and licensed guide", "Guided visits to Tataouine, Ksar Hadada and Chenini"],
+  excluded: ["Food and drinks", "Personal expenses and tips"],
+  goodToKnow: [
+    "No lunch stop is included so the itinerary fits into six hours and returns by early afternoon.",
+    "Wear comfortable walking shoes, a sun hat and sunscreen.",
+    "Guide languages are confirmed by the operator when your request is accepted.",
+    ISLAND_NOTE,
+  ],
+  languages: ["English", "French"],
+  difficulty: "easy",
+  familyFriendly: true,
+  images: [reuse("ksar-hadada", true), reuse("chenini-village"), reuse("chott-el-jerid-salt-lake"), IMG.door()],
+  checkpoints: [
+    { id: "cp-djb-th-1", order: 1, day: 1, type: "departure", title: "Early hotel pickup", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "07:00", durationMinutes: 25, imageId: "djerba-blue-door", summary: "Early morning collection from your Djerba hotel." },
+    { id: "cp-djb-th-2", order: 2, day: 1, type: "attraction", title: "Salt lake & dune photo stop", locationName: "Chahbania Sebkha", coordinates: [33.3681, 10.9022], illustrativeTime: "~08:15", durationMinutes: 30, imageId: "chott-el-jerid-salt-lake", summary: "Scenic pause by the salt flats and golden dune edge." },
+    { id: "cp-djb-th-3", order: 3, day: 1, type: "attraction", title: "Tataouine & Ksar Hadada", locationName: "Ksar Hadada", coordinates: [33.1083, 10.3356], illustrativeTime: "~09:30", durationMinutes: 55, imageId: "ksar-hadada", summary: "Discover Tataouine and the vaulted ghorfas of Ksar Hadada." },
+    { id: "cp-djb-th-4", order: 4, day: 1, type: "attraction", title: "Chenini Berber village", locationName: "Chenini", coordinates: [32.9113, 10.2622], illustrativeTime: "~10:45", durationMinutes: 60, imageId: "chenini-village", summary: "Guided walk through the rock-cut village and hilltop mosque viewpoint." },
+    { id: "cp-djb-th-5", order: 5, day: 1, type: "return", title: "Early afternoon return", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "~13:00", durationMinutes: 0, imageId: "djerba-beach", summary: "Return transfer back to your Djerba hotel." },
+  ],
+  faqs: [
+    { question: "How does this differ from the full-day Tataouine & Chenini tour?", answer: "It runs for about six hours without a lunch stop, returning you to Djerba in the early afternoon." },
+    { question: "Is lunch included?", answer: "No, food and drinks are excluded on this compact six-hour format." },
+  ],
+  recommendedSeasons: ["spring", "summer", "peak-summer", "autumn", "winter"],
+  seasonalNote: "Runs year-round; morning timing avoids peak afternoon heat in summer.",
+  weatherDependency: { level: "low", note: "Short village walks; bring sun protection." },
+};
+
+const tataouineSunsetDinner = {
+  id: "tour-djerba-tataouine-chenini-sunset-dinner",
+  slug: "djerba-tataouine-chenini-sunset-dinner",
+  title: "Chenini & Tataouine: Berber Villages, Desert Sunset & Dinner",
+  subtitle: "An eight-hour afternoon-to-evening journey from Djerba to Sebkhet el Melah, Ksar Hadada and Chenini, finishing with Sahara sunset and dinner under the stars.",
+  category: "sahara-desert",
+  secondaryCategories: ["cultural-historical"],
+  destinationRegion: "Tataouine, Chenini & Sahara Dunes",
+  ...COMMON,
+  departureOptions: [
+    option({
+      departureTime: "12:00",
+      returnTime: "20:00",
+      durationHours: 8,
+      scheduleNote: SCHEDULE_NOTE,
+      variants: [
+        {
+          id: "djb-tat-sunset-grp",
+          tourType: "group",
+          title: "Sunset & dinner outing",
+          description: "An eight-hour afternoon-to-evening Berber heritage tour ending with desert sunset and dinner under the stars.",
+          vehicleLabel: "Air-conditioned 4x4 or vehicle",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-tat-sunset-grp", { max: 14 }),
+        },
+      ],
+    }),
+  ],
+  durationLabel: "Full-Day · about 8h",
+  durationHours: 8,
+  tourTypes: ["group"],
+  summary:
+    "Trade an early wake-up for golden afternoon light: visit the colourful Sebkhet el Melah salt lake, Ksar Hadada and hillside Chenini before watching sunset over the dunes and sharing dinner under the desert sky.",
+  editorialDescription:
+    "Departing later than the standard morning excursion, this eight-hour route lets you enjoy your morning on Djerba before heading south across the Roman causeway. You pause at Sebkhet el Melah salt lake, explore Ksar Hadada's vaulted granaries and walk the ridge of Chenini in softer afternoon light.\n\nAs the day cools, the route reaches the desert dunes for a panoramic Sahara sunset followed by a traditional Tunisian dinner served under the stars before the evening drive back to Djerba.",
+  highlights: [
+    "Photo stop at Sebkhet el Melah salt lake",
+    "Ksar Hadada granary and hillside Berber village of Chenini",
+    "Golden-hour sunset over the desert dunes",
+    "Traditional dinner under the stars before returning to Djerba",
+  ],
+  included: ["Hotel pickup and return on Djerba", "Air-conditioned vehicle and tour guide", "Ksar Hadada admission and traditional dinner under the stars"],
+  excluded: ["Drinks and beverages", "Optional dune activities", "Personal expenses and tips"],
+  goodToKnow: [
+    "Departure and return times adjust slightly through the year to match sunset.",
+    "Bring a light layer for the cooler evening after sunset.",
+    "Guide languages are confirmed by the operator when your request is accepted.",
+    ISLAND_NOTE,
+  ],
+  languages: ["English", "French"],
+  difficulty: "easy",
+  familyFriendly: true,
+  images: [reuse("douz-desert-gateway", true), reuse("chenini-village"), reuse("ksar-hadada"), reuse("activity-desert-camp-stars")],
+  checkpoints: [
+    { id: "cp-djb-ts-1", order: 1, day: 1, type: "departure", title: "Midday hotel pickup", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "12:00", durationMinutes: 30, imageId: "djerba-blue-door", summary: "Midday collection from your Djerba hotel." },
+    { id: "cp-djb-ts-2", order: 2, day: 1, type: "attraction", title: "Sebkhet el Melah salt lake", locationName: "Sebkhet el Melah", coordinates: [33.3681, 10.9022], illustrativeTime: "~13:15", durationMinutes: 25, imageId: "chott-el-jerid-salt-lake", summary: "Photo pause by the shifting colours of the salt lake." },
+    { id: "cp-djb-ts-3", order: 3, day: 1, type: "attraction", title: "Ksar Hadada & Chenini", locationName: "Chenini", coordinates: [32.9113, 10.2622], illustrativeTime: "~14:45", durationMinutes: 120, imageId: "chenini-village", summary: "Guided exploration of Ksar Hadada and the hillside troglodyte village of Chenini." },
+    { id: "cp-djb-ts-4", order: 4, day: 1, type: "attraction", title: "Desert sunset & dinner under the stars", locationName: "Tataouine desert edge", coordinates: [33.015, 10.425], illustrativeTime: "~17:15", durationMinutes: 105, imageId: "douz-desert-gateway", summary: "Watch sunset over the dunes followed by a traditional desert dinner." },
+    { id: "cp-djb-ts-5", order: 5, day: 1, type: "return", title: "Evening return to your hotel", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "~20:00", durationMinutes: 0, imageId: "djerba-beach", summary: "Evening return transfer back to Djerba." },
+  ],
+  faqs: [
+    { question: "How does this differ from the morning Tataouine & Chenini day?", answer: "It starts later, avoids the midday rush and finishes with sunset over the dunes plus dinner under the stars." },
+    { question: "Is dinner included?", answer: "Yes, a traditional dinner under the stars is included; drinks are paid separately." },
+  ],
+  recommendedSeasons: ["spring", "autumn", "winter"],
+  seasonalNote: "Runs year-round; especially comfortable in late spring and autumn when sunset falls around early evening.",
+  weatherDependency: { level: "low", note: "Clear skies give the best desert sunset and starlight views." },
+};
+
+const threeDesertsTataouine = {
+  id: "tour-djerba-three-deserts-tataouine-day",
+  slug: "djerba-three-deserts-tataouine-day",
+  title: "Three Deserts of Tataouine: Salt, Rock & Sand from Djerba",
+  subtitle: "A ten-hour expedition from Djerba across three contrasting desert terrains—salt lake, Guermassa rock desert and Chahbania sand dunes—plus Ksar Haddada, Douiret, Chenini and Ksar Ouled Soltane.",
+  category: "sahara-desert",
+  secondaryCategories: ["cultural-historical"],
+  destinationRegion: "Guermassa, Tataouine & Chahbania",
+  ...COMMON,
+  departureOptions: [
+    option({
+      departureTime: "08:00",
+      returnTime: "18:00",
+      durationHours: 10,
+      scheduleNote: SCHEDULE_NOTE,
+      variants: [
+        {
+          id: "djb-3deserts-grp",
+          tourType: "group",
+          title: "Three-desert day",
+          description: "A ten-hour guided journey through salt, rock and sand deserts with traditional lunch included.",
+          vehicleLabel: "Air-conditioned vehicle",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-3deserts-grp", { max: 16 }),
+        },
+      ],
+    }),
+  ],
+  durationLabel: "Full-Day · about 10h",
+  durationHours: 10,
+  tourTypes: ["group"],
+  summary:
+    "Experience three completely different desert landscapes in one ten-hour loop from Djerba: shimmering salt flats, the stark Guermassa rock desert and the golden dunes of Chahbania, paired with Ksar Haddada, Douiret, Chenini and Ksar Ouled Soltane.",
+  editorialDescription:
+    "Southern Tunisia is not one uniform expanse of sand. This ten-hour route from Djerba is built around the contrast between three distinct desert worlds: the mineral-crusted salt basin, the lunar rocky ridges around Guermassa and the wind-sculpted sand dunes of Chahbania.\n\nAlong the circuit you explore Ksar Haddada, walk the perched Berber villages of Guermassa, Douiret and Chenini, enjoy a traditional Dahar lunch and admire the multi-tiered vaulted granaries of Ksar Ouled Soltane before catching late-afternoon light on the Chahbania dunes.",
+  highlights: [
+    "Three contrasting landscapes: salt flat, Guermassa rock desert and Chahbania sand dunes",
+    "Iconic fortified granaries: Ksar Haddada and multi-level Ksar Ouled Soltane",
+    "Berber hilltop villages of Guermassa, Douiret and Chenini",
+    "Traditional Dahar lunch included in a local restaurant",
+  ],
+  included: ["Hotel pickup and return on Djerba", "Air-conditioned vehicle with licensed driver and guide", "Traditional lunch and guided visits across all three desert stops"],
+  excluded: ["Drinks and personal expenses", "Optional local tips"],
+  goodToKnow: [
+    "Covers a wide southern loop with frequent scenic photo stops.",
+    "Bring comfortable walking shoes, a sun hat, sunscreen and a light layer for late afternoon.",
+    "Guide languages are confirmed by the operator when your request is accepted.",
+    ISLAND_NOTE,
+  ],
+  languages: ["English", "French"],
+  difficulty: "easy",
+  familyFriendly: true,
+  images: [reuse("tataouine-ksar-ouled-soltane", true), reuse("douiret-village"), reuse("ksar-hadada"), reuse("chott-el-jerid-horizon")],
+  checkpoints: [
+    { id: "cp-djb-3d-1", order: 1, day: 1, type: "departure", title: "Pickup at your hotel", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "08:00", durationMinutes: 30, imageId: "djerba-blue-door", summary: "Morning departure from your Djerba hotel." },
+    { id: "cp-djb-3d-2", order: 2, day: 1, type: "attraction", title: "Ksar Haddada & Guermassa rock desert", locationName: "Guermassa", coordinates: [32.9844, 10.2528], illustrativeTime: "~10:00", durationMinutes: 90, imageId: "ksar-hadada", summary: "Explore Ksar Haddada and the lunar stone ridges of Guermassa." },
+    { id: "cp-djb-3d-3", order: 3, day: 1, type: "attraction", title: "Chenini & Douiret with lunch", locationName: "Chenini", coordinates: [32.9113, 10.2622], illustrativeTime: "~12:00", durationMinutes: 120, imageId: "douiret-village", summary: "Berber ridge villages and traditional Dahar lunch." },
+    { id: "cp-djb-3d-4", order: 4, day: 1, type: "attraction", title: "Ksar Ouled Soltane", locationName: "Ksar Ouled Soltane", coordinates: [32.7886, 10.5144], illustrativeTime: "~14:30", durationMinutes: 60, imageId: "tataouine-ksar-ouled-soltane", summary: "Walk the dramatic multi-storey vaulted ghorfas of southern Tunisia's most famous ksar." },
+    { id: "cp-djb-3d-5", order: 5, day: 1, type: "attraction", title: "Chahbania sand desert & salt lake", locationName: "Chahbania", coordinates: [33.3681, 10.9022], illustrativeTime: "~16:15", durationMinutes: 45, imageId: "chott-el-jerid-horizon", summary: "Late-afternoon golden light over the Chahbania dunes and salt flats." },
+    { id: "cp-djb-3d-6", order: 6, day: 1, type: "return", title: "Back at your hotel", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "~18:00", durationMinutes: 0, imageId: "djerba-beach", summary: "Return drive across the Roman causeway to Djerba." },
+  ],
+  faqs: [
+    { question: "How is this different from the standard Tataouine & Chenini day?", answer: "It specifically links all three southern desert landscapes—salt flat, Guermassa rock desert and Chahbania sand dunes—adding Guermassa, Douiret and Ksar Ouled Soltane." },
+    { question: "Is lunch included?", answer: "Yes, a traditional lunch at a local restaurant is included (drinks extra)." },
+  ],
+  recommendedSeasons: ["spring", "autumn", "winter"],
+  seasonalNote: "Runs year-round on request; autumn through spring brings the clearest desert light.",
+  weatherDependency: { level: "low", note: "Open desert viewpoints; hot in July and August." },
+};
+
+const starWarsTataouineMatmataPrivate = {
+  id: "tour-djerba-star-wars-tataouine-matmata-private",
+  slug: "djerba-star-wars-tataouine-matmata-private",
+  title: "Star Wars Grand Loop: Tataouine, Chenini & Matmata (VIP)",
+  subtitle: "An eleven-hour dedicated VIP day from Djerba uniting southern Tunisia's four iconic desert film locations—Ksar Ouled Soltane, Chenini, Ksar Hadada and Matmata's Hotel Sidi Driss—with lunch and entries.",
+  category: "cultural-historical",
+  secondaryCategories: ["sahara-desert"],
+  destinationRegion: "Tataouine, Chenini & Matmata",
+  ...COMMON,
+  departureOptions: [
+    option({
+      departureTime: "07:00",
+      returnTime: "18:00",
+      durationHours: 11,
+      scheduleNote: SCHEDULE_NOTE,
+      variants: [
+        {
+          id: "djb-sw-priv",
+          tourType: "private",
+          title: "VIP Star Wars day",
+          description: "A dedicated vehicle and guide for your party only, covering both Tataouine's ksour and Matmata's Hotel Sidi Driss in one day.",
+          vehicleLabel: "Dedicated air-conditioned vehicle",
+          languages: ["English", "French"],
+          priceRule: onRequest("r-djb-sw-priv", { min: 1, max: 6 }),
+        },
+      ],
+    }),
+  ],
+  durationLabel: "Full-Day · about 11h",
+  durationHours: 11,
+  tourTypes: ["private"],
+  summary:
+    "Cover every major southern Star Wars filming location in a single dedicated eleven-hour day from Djerba: Ksar Ouled Soltane, Chenini, Ksar Hadada and Matmata's subterranean Hotel Sidi Driss, with traditional lunch and site entries included.",
+  editorialDescription:
+    "Most day trips from Djerba choose either the Tataouine ksour or Matmata. Running exclusively for your own party, this eleven-hour Star Wars grand loop connects both regions in one seamless circuit with flexible photo stops.\n\nYou begin among the 15th-century stacked granaries of Ksar Ouled Soltane, the mountain ridge of Chenini and Ksar Hadada's Mos Espa courtyard, enjoy a traditional Tunisian lunch and cross the Dahar hills to Matmata to step inside Hotel Sidi Driss, the iconic underground home of Luke Skywalker.",
+  highlights: [
+    "All four southern film icons in one dedicated day: Ksar Ouled Soltane, Chenini, Ksar Hadada and Hotel Sidi Driss",
+    "Dedicated vehicle and guide at your party's own pace",
+    "Traditional Tunisian lunch and key site entries included",
+    "Direct hotel pickup and return on Djerba",
+  ],
+  included: ["Hotel pickup and return on Djerba", "Dedicated vehicle and tour guide", "Traditional Tunisian lunch", "Entries to Ksar Hadada, Ksar Ouled Soltane and Hotel Sidi Driss"],
+  excluded: ["Drinks and personal expenses", "Tips"],
+  goodToKnow: [
+    "Quoted on request for your party (supplier reference covers up to 2 guests; larger parties quoted by the operator).",
+    "Long scenic driving day across both Tataouine and Matmata regions.",
+    "Guide languages are confirmed by the operator when your request is accepted.",
+    ISLAND_NOTE,
+  ],
+  languages: ["English", "French"],
+  difficulty: "easy",
+  familyFriendly: true,
+  images: [reuse("ong-jemel-mos-espa", true), reuse("tataouine-ksar-ouled-soltane"), reuse("ksar-hadada"), reuse("matmata-troglodyte-pit")],
+  checkpoints: [
+    { id: "cp-djb-sw-1", order: 1, day: 1, type: "departure", title: "Pickup at your hotel", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "07:00", durationMinutes: 25, imageId: "djerba-blue-door", summary: "Morning collection in a dedicated vehicle from your Djerba hotel." },
+    { id: "cp-djb-sw-2", order: 2, day: 1, type: "attraction", title: "Ksar Ouled Soltane", locationName: "Ksar Ouled Soltane", coordinates: [32.7886, 10.5144], illustrativeTime: "~09:30", durationMinutes: 55, imageId: "tataouine-ksar-ouled-soltane", summary: "15th-century multi-level Berber granary used in Episode I." },
+    { id: "cp-djb-sw-3", order: 3, day: 1, type: "attraction", title: "Chenini & Ksar Hadada", locationName: "Ksar Hadada", coordinates: [33.1083, 10.3356], illustrativeTime: "~11:00", durationMinutes: 120, imageId: "ksar-hadada", summary: "Guided walk in Chenini, Ksar Hadada film courtyard and traditional Tunisian lunch." },
+    { id: "cp-djb-sw-4", order: 4, day: 1, type: "attraction", title: "Matmata & Hotel Sidi Driss", locationName: "Matmata", coordinates: [33.5425, 9.9672], illustrativeTime: "~14:30", durationMinutes: 90, imageId: "matmata-troglodyte-pit", summary: "Explore Matmata's subterranean Berber dwellings and the original trilogy courtyard of Hotel Sidi Driss." },
+    { id: "cp-djb-sw-5", order: 5, day: 1, type: "return", title: "Back at your hotel", locationName: "Your hotel on Djerba", coordinates: MIDOUN, illustrativeTime: "~18:00", durationMinutes: 0, imageId: "djerba-beach", summary: "Evening return transfer to your Djerba hotel." },
+  ],
+  faqs: [
+    { question: "Why is this tour priced on request?", answer: "The supplier quotes this dedicated VIP loop for your party (up to 2 guests) rather than per person, so the operator confirms the exact total for your party size." },
+    { question: "Does it cover both Tataouine and Matmata?", answer: "Yes, it is the only single-day Djerba route uniting Ksar Ouled Soltane, Chenini, Ksar Hadada and Matmata's Hotel Sidi Driss." },
+  ],
+  recommendedSeasons: ["spring", "autumn", "winter"],
+  seasonalNote: "Runs year-round on request; flexible pacing for your own party.",
+  weatherDependency: { level: "low", note: "Full-day road loop across mountain and desert terrain." },
+};
+
+Object.assign(PL, {
+  [tataouineHalfDay.slug]: {
+    title: "Tataouine i Chenini: ekspresowa wycieczka półdniowa z Dżerby",
+    subtitle: "Zwarty sześciogodzinny poranny wyjazd z Dżerby nad słone jezioro, na wydmy, do Tataouine, Ksar Hadada i skalnej wioski Chenini.",
+    destinationRegion: "Tataouine, Chenini i Ksar Hadada",
+    durationLabel: "Pół dnia · ok. 6 godz.",
+    summary:
+      "Zobacz najważniejsze miejsca berberyjskiego południa w jeden poranek z Dżerby: słone jezioro, krótki postój na wydmach, Tataouine, Ksar Hadada i wioska Chenini z powrotem wczesnym popołudniem.",
+    editorialDescription:
+      "Program dla gości, którzy chcą zobaczyć spichlerze Tataouine i wioskę Chenini bez całodziennego wyjazdu. Wczesnym rankiem wyruszysz z hotelu na Dżerbie na kontynent, zatrzymując się nad solniskiem (sebkhą) i na skraju złotych wydm.\n\nZ Tataouine przejedziesz do sklepionego spichlerza Ksar Hadada — znanego z filmowych plenerów — oraz do wykutej w skale wioski Chenini, wracając na Dżerbę na popołudniowy wypoczynek.",
+    highlights: [
+      "Przystanki fotograficzne nad słonym jeziorem i wydmami",
+      "Ksar Hadada — sklepiony spichlerz berberyjski i plener filmowy",
+      "Spacer z przewodnikiem po górskiej wiosce Chenini",
+      "Zwarty sześciogodzinny program poranny z powrotem po południu",
+    ],
+    included: ["Odbiór z hotelu i powrót na Dżerbie", "Klimatyzowany transport i licencjonowany przewodnik", "Zwiedzanie Tataouine, Ksar Hadada i Chenini"],
+    excluded: ["Jedzenie i napoje", "Wydatki osobiste i napiwki"],
+    goodToKnow: [
+      "Program nie obejmuje przerwy na lunch, dzięki czemu mieści się w sześciu godzinach.",
+      "Zabierz wygodne buty, nakrycie głowy i krem z filtrem.",
+      PL_LANG,
+      PL_ISLAND,
+    ],
+    cancellationPolicy: PL_CANCEL,
+    seasonalNote: "Odbywa się cały rok; poranne godziny pozwalają uniknąć popołudniowego upału latem.",
+    weatherDependency: { note: "Krótkie spacery po wioskach; zabierz ochronę przed słońcem." },
+    languages: ["angielski", "francuski"],
+    checkpoints: {
+      "cp-djb-th-1": { title: "Wczesny odbiór z hotelu", locationName: "Twój hotel na Dżerbie", summary: "Poranny wyjazd z hotelu na Dżerbie." },
+      "cp-djb-th-2": { title: "Słone jezioro i wydmy", locationName: "Sebkha Chahbania", summary: "Przystanek fotograficzny nad solniskiem i skrajem wydm." },
+      "cp-djb-th-3": { title: "Tataouine i Ksar Hadada", locationName: "Ksar Hadada", summary: "Odkryj Tataouine i sklepione ghorfy Ksar Hadada." },
+      "cp-djb-th-4": { title: "Berberyjska wioska Chenini", locationName: "Chenini", summary: "Spacer po skalnej wiosce i punkt widokowy przy meczecie." },
+      "cp-djb-th-5": { title: "Powrót wczesnym popołudniem", locationName: "Twój hotel na Dżerbie", summary: "Transfer powrotny do hotelu na Dżerbie." },
+    },
+    faqs: [
+      { question: "Czym różni się od całodniowej wycieczki Tataouine i Chenini?", answer: "Trwa około sześciu godzin bez przerwy na lunch, z powrotem na Dżerbę wczesnym popołudniem." },
+      { question: "Czy lunch jest w cenie?", answer: "Nie, jedzenie i napoje nie są wliczone w ten krótszy sześciogodzinny wariant." },
+    ],
+    departureOptions: plOption("djb-tat-half-grp", {
+      title: "Poranny ekspres (6 godz.)",
+      description: "Sześciogodzinny poranny wyjazd z Dżerby bez lunchu, z powrotem wczesnym popołudniem.",
+      vehicleLabel: "Klimatyzowany samochód",
+    }),
+  },
+  [tataouineSunsetDinner.slug]: {
+    title: "Chenini i Tataouine: berberyjskie wioski, zachód słońca i kolacja na pustyni",
+    subtitle: "Ośmiogodzinna popołudniowo-wieczorna wyprawa z Dżerby nad Sebkhet el Melah, do Ksar Hadada i Chenini, zwieńczona zachodem słońca na wydmach i kolacją pod gwiazdami.",
+    destinationRegion: "Tataouine, Chenini i wydmy Sahary",
+    durationLabel: "Cały dzień · ok. 8 godz.",
+    summary:
+      "Zamień wczesną pobudkę na złote popołudniowe światło: odwiedź słone jezioro Sebkhet el Melah, Ksar Hadada i Chenini, a dzień zakończ zachodem słońca na wydmach i tradycyjną kolacją pod gwiazdami.",
+    editorialDescription:
+      "Wyjazd w południe pozwala spokojnie spędzić poranek na Dżerbie przed przekroczeniem rzymskiej grobli. Po przystanku nad solniskiem Sebkhet el Melah zwiedzisz spichlerz Ksar Hadada oraz skalne zaułki Chenini w miękkim popołudniowym świetle.\n\nGdy pustynia zaczyna stygnąć, zatrzymujesz się na wydmach na panoramiczny zachód słońca, po którym czeka tradycyjna tunezyjska kolacja pod rozgwieżdżonym niebem i wieczorny powrót na Dżerbę.",
+    highlights: [
+      "Przystanek fotograficzny nad słonym jeziorem Sebkhet el Melah",
+      "Spichlerz Ksar Hadada i skalna wioska Chenini",
+      "Zachód słońca nad pustynnymi wydmami",
+      "Tradycyjna kolacja pod gwiazdami przed powrotem na Dżerbę",
+    ],
+    included: ["Odbiór z hotelu i powrót na Dżerbie", "Klimatyzowany transport i przewodnik", "Wstęp do Ksar Hadada oraz tradycyjna kolacja pod gwiazdami"],
+    excluded: ["Napoje", "Opcjonalne aktywności na wydmach", "Wydatki osobiste i napiwki"],
+    goodToKnow: [
+      "Godziny wyjazdu i powrotu lekko zmieniają się w ciągu roku wraz z porą zachodu słońca.",
+      "Zabierz lekkie okrycie na chłodniejszy wieczór po zachodzie słońca.",
+      PL_LANG,
+      PL_ISLAND,
+    ],
+    cancellationPolicy: PL_CANCEL,
+    seasonalNote: "Odbywa się cały rok; szczególnie przyjemna wiosną i jesienią.",
+    weatherDependency: { note: "Bezchmurne niebo zapewnia najlepsze widoki na zachód słońca i gwiazdy." },
+    languages: ["angielski", "francuski"],
+    checkpoints: {
+      "cp-djb-ts-1": { title: "Odbiór z hotelu w południe", locationName: "Twój hotel na Dżerbie", summary: "Wyjazd z hotelu na Dżerbie w południe." },
+      "cp-djb-ts-2": { title: "Słone jezioro Sebkhet el Melah", locationName: "Sebkhet el Melah", summary: "Przystanek fotograficzny nad mieniącym się solniskiem." },
+      "cp-djb-ts-3": { title: "Ksar Hadada i Chenini", locationName: "Chenini", summary: "Zwiedzanie Ksar Hadada i skalnej wioski Chenini." },
+      "cp-djb-ts-4": { title: "Zachód słońca i kolacja pod gwiazdami", locationName: "Skraj pustyni Tataouine", summary: "Zachód słońca nad wydmami oraz tradycyjna kolacja pustynna." },
+      "cp-djb-ts-5": { title: "Wieczorny powrót do hotelu", locationName: "Twój hotel na Dżerbie", summary: "Wieczorny powrót do hotelu na Dżerbie." },
+    },
+    faqs: [
+      { question: "Czym różni się od porannej wycieczki do Tataouine i Chenini?", answer: "Wyrusza później, omija południowy pośpiech i kończy się zachodem słońca na wydmach oraz kolacją pod gwiazdami." },
+      { question: "Czy kolacja jest w cenie?", answer: "Tak, tradycyjna kolacja pod gwiazdami jest wliczona; napoje są płatne osobno." },
+    ],
+    departureOptions: plOption("djb-tat-sunset-grp", {
+      title: "Zachód słońca i kolacja",
+      description: "Ośmiogodzinna popołudniowo-wieczorna wycieczka z zachodem słońca na wydmach i kolacją pod gwiazdami.",
+      vehicleLabel: "Klimatyzowany samochód lub 4x4",
+    }),
+  },
+  [threeDesertsTataouine.slug]: {
+    title: "Trzy pustynie Tataouine: sól, skały i piasek z Dżerby",
+    subtitle: "Dziesięciogodzinna wyprawa z Dżerby przez trzy odmienne krajobrazy pustynne — słone jezioro, skalną pustynię Guermassa i wydmy Chahbania — oraz Ksar Haddada, Douiret, Chenini i Ksar Ouled Soltane.",
+    destinationRegion: "Guermassa, Tataouine i Chahbania",
+    durationLabel: "Cały dzień · ok. 10 godz.",
+    summary:
+      "Poznaj trzy zupełnie różne oblicza pustyni podczas dziesięciogodzinnej pętli z Dżerby: słone równiny, skalistą pustynię Guermassa i złote wydmy Chahbania, a także Ksar Haddada, Douiret, Chenini i Ksar Ouled Soltane.",
+    editorialDescription:
+      "Południowa Tunezja to nie tylko piasek. Ta dziesięciogodzinna trasa z Dżerby pokazuje kontrast trzech pustyń: mineralnego solniska, księżycowych skalnych grzbietów wokół Guermassy oraz piaszczystych wydm Chahbanii.\n\nPo drodze zwiedzisz Ksar Haddada, górskie wioski berberyjskie Guermassa, Douiret i Chenini, zjesz tradycyjny lunch regionu Dahar oraz zobaczysz wielopoziomowe sklepione ghorfy Ksar Ouled Soltane przed popołudniowym światłem nad wydmami Chahbanii.",
+    highlights: [
+      "Trzy kontrastujące pustynie: solnisko, skały Guermassy i wydmy Chahbanii",
+      "Słynne spichlerze warowne: Ksar Haddada i wielopoziomowy Ksar Ouled Soltane",
+      "Górskie wioski berberyjskie Guermassa, Douiret i Chenini",
+      "Tradycyjny lunch w lokalnej restauracji w cenie",
+    ],
+    included: ["Odbiór z hotelu i powrót na Dżerbie", "Klimatyzowany pojazd z kierowcą i przewodnikiem", "Tradycyjny lunch i zwiedzanie wszystkich przystanków"],
+    excluded: ["Napoje i wydatki osobiste", "Opcjonalne napiwki"],
+    goodToKnow: [
+      "Rozległa południowa pętla z częstymi przystankami fotograficznymi.",
+      "Zabierz wygodne buty, kapelusz, krem z filtrem i lekką bluzę na późne popołudnie.",
+      PL_LANG,
+      PL_ISLAND,
+    ],
+    cancellationPolicy: PL_CANCEL,
+    seasonalNote: "Odbywa się cały rok na zapytanie; od jesieni do wiosny panuje najlepsze światło.",
+    weatherDependency: { note: "Otwarte punkty widokowe; w lipcu i sierpniu gorąco." },
+    languages: ["angielski", "francuski"],
+    checkpoints: {
+      "cp-djb-3d-1": { title: "Odbiór z hotelu", locationName: "Twój hotel na Dżerbie", summary: "Poranny wyjazd z hotelu na Dżerbie." },
+      "cp-djb-3d-2": { title: "Ksar Haddada i skalna pustynia Guermassa", locationName: "Guermassa", summary: "Ksar Haddada oraz księżycowe skalne grzbiety Guermassy." },
+      "cp-djb-3d-3": { title: "Chenini, Douiret i lunch", locationName: "Chenini", summary: "Berberyjskie wioski na grzbietach i tradycyjny lunch regionu Dahar." },
+      "cp-djb-3d-4": { title: "Ksar Ouled Soltane", locationName: "Ksar Ouled Soltane", summary: "Wielopoziomowe sklepione ghorfy najsłynniejszego ksaru południa." },
+      "cp-djb-3d-5": { title: "Wydmy Chahbanii i solnisko", locationName: "Chahbania", summary: "Popołudniowe złote światło nad wydmami Chahbanii i solniskiem." },
+      "cp-djb-3d-6": { title: "Powrót do hotelu", locationName: "Twój hotel na Dżerbie", summary: "Powrót rzymską groblą na Dżerbę." },
+    },
+    faqs: [
+      { question: "Czym różni się od standardowej wycieczki do Tataouine i Chenini?", answer: "Łączy wszystkie trzy krajobrazy pustynne — solnisko, skalną Guermassę i piaski Chahbanii — dodając Guermassę, Douiret i Ksar Ouled Soltane." },
+      { question: "Czy lunch jest w cenie?", answer: "Tak, tradycyjny lunch w lokalnej restauracji jest wliczony (napoje osobno)." },
+    ],
+    departureOptions: plOption("djb-3deserts-grp", {
+      title: "Dzień trzech pustyń",
+      description: "Dziesięciogodzinna trasa przez pustynię solną, skalną i piaszczystą z tradycyjnym lunchem.",
+      vehicleLabel: "Klimatyzowany samochód",
+    }),
+  },
+  [starWarsTataouineMatmataPrivate.slug]: {
+    title: "Wielka Pętla Gwiezdnych Wojen: Tataouine, Chenini i Matmata (VIP)",
+    subtitle: "Jedenastogodzinna dedykowana wyprawa VIP z Dżerby łącząca cztery ikoniczne plenery południa — Ksar Ouled Soltane, Chenini, Ksar Hadada i hotel Sidi Driss w Matmacie — z lunchem i wstępami.",
+    destinationRegion: "Tataouine, Chenini i Matmata",
+    durationLabel: "Cały dzień · ok. 11 godz.",
+    summary:
+      "Odwiedź wszystkie główne południowe plenery Gwiezdnych Wojen w jeden dedykowany dzień z Dżerby: Ksar Ouled Soltane, Chenini, Ksar Hadada oraz podziemny hotel Sidi Driss w Matmacie, z lunchem i biletami wstępu.",
+    editorialDescription:
+      "Większość jednodniowych wycieczek z Dżerby wybiera albo ksary Tataouine, albo Matmatę. Ten dedykowany jedenastogodzinny program VIP łączy oba regiony w jedną płynną pętlę wyłącznie dla Twojej grupy.\n\nZaczniesz od XV-wiecznych spichlerzy Ksar Ouled Soltane, górskiego grzbietu Chenini oraz dziedzińca Ksar Hadada, zjesz tradycyjny tunezyjski lunch i przejedziesz przez wzgórza Dahar do Matmaty, aby zobaczyć słynny podziemny dziedziniec hotelu Sidi Driss.",
+    highlights: [
+      "Cztery ikony filmowe w jeden dzień: Ksar Ouled Soltane, Chenini, Ksar Hadada i hotel Sidi Driss",
+      "Dedykowany pojazd i przewodnik wyłącznie dla Twojej grupy",
+      "Tradycyjny tunezyjski lunch i wstępy do kluczowych miejsc w cenie",
+      "Bezpośredni odbiór i powrót do hotelu na Dżerbie",
+    ],
+    included: ["Odbiór z hotelu i powrót na Dżerbie", "Dedykowany pojazd i przewodnik", "Tradycyjny tunezyjski lunch", "Wstępy do Ksar Hadada, Ksar Ouled Soltane i hotelu Sidi Driss"],
+    excluded: ["Napoje i wydatki osobiste", "Napiwki"],
+    goodToKnow: [
+      "Wycena grupowa na zapytanie (stawka referencyjna obejmuje do 2 osób; większe grupy wycenia organizator).",
+      "Długa widokowa pętla obejmująca regiony Tataouine i Matmata.",
+      PL_LANG,
+      PL_ISLAND,
+    ],
+    cancellationPolicy: PL_CANCEL,
+    seasonalNote: "Odbywa się cały rok na zapytanie w elastycznym tempie Twojej grupy.",
+    weatherDependency: { note: "Całodniowa trasa drogami górskimi i pustynnymi." },
+    languages: ["angielski", "francuski"],
+    checkpoints: {
+      "cp-djb-sw-1": { title: "Odbiór z hotelu", locationName: "Twój hotel na Dżerbie", summary: "Poranny odbiór dedykowanym pojazdem z hotelu na Dżerbie." },
+      "cp-djb-sw-2": { title: "Ksar Ouled Soltane", locationName: "Ksar Ouled Soltane", summary: "XV-wieczny wielopoziomowy spichlerz berberyjski znany z filmów." },
+      "cp-djb-sw-3": { title: "Chenini i Ksar Hadada", locationName: "Ksar Hadada", summary: "Spacer po Chenini, dziedziniec Ksar Hadada i tradycyjny lunch." },
+      "cp-djb-sw-4": { title: "Matmata i hotel Sidi Driss", locationName: "Matmata", summary: "Podziemne domy berberyjskie i słynny dziedziniec hotelu Sidi Driss." },
+      "cp-djb-sw-5": { title: "Powrót do hotelu", locationName: "Twój hotel na Dżerbie", summary: "Wieczorny powrót do hotelu na Dżerbie." },
+    },
+    faqs: [
+      { question: "Dlaczego cena jest na zapytanie?", answer: "Dostawca wycenia ten dedykowany wyjazd grupowo (do 2 osób), dlatego organizator potwierdza dokładną kwotę dla wielkości Twojej grupy." },
+      { question: "Czy trasa obejmuje jednocześnie Tataouine i Matmatę?", answer: "Tak, to jedyna jednodniowa pętla z Dżerby łącząca Ksar Ouled Soltane, Chenini, Ksar Hadada i hotel Sidi Driss." },
+    ],
+    departureOptions: plOption("djb-sw-priv", {
+      title: "Dzień VIP Gwiezdne Wojny",
+      description: "Dedykowany pojazd i przewodnik wyłącznie dla Twojej grupy po ksarach Tataouine i Matmacie.",
+      vehicleLabel: "Dedykowany klimatyzowany pojazd",
+    }),
+  },
+});
+
 const TOURS = [
   crocodile,
   hiddenGems,
@@ -2490,8 +2983,35 @@ const TOURS = [
   lacSaleDouiretDay,
   saharaCampOvernight,
   ksarGhilaneSunset4x4,
+  tataouineHalfDay,
+  tataouineSunsetDinner,
+  threeDesertsTataouine,
+  starWarsTataouineMatmataPrivate,
 ];
 const REMOVED_SLUGS = ["djerba-buggy-beach-and-off-road"];
+
+// Polish overlays for the 4 VIP on-request variants
+PL["djerba-ksar-ghilane-matmata-jeep-day"].departureOptions.djerba.variants["djb-jeep-priv"] = {
+  title: "Dzień VIP 4x4",
+  description: "Dedykowany samochód 4x4 z kierowcą-przewodnikiem wyłącznie dla Twojej grupy, z odbiorem z hotelu na Dżerbie.",
+  vehicleLabel: "Dedykowany samochód 4x4",
+};
+PL["djerba-tozeur-matmata-douz-two-day"].departureOptions.djerba.variants["djb-tozeur2-priv"] = {
+  title: "Dwudniowa wyprawa VIP",
+  description: "Dedykowany samochód 4x4 i przewodnik wyłącznie dla Twojej grupy z noclegiem w hotelu w Tozeur.",
+  vehicleLabel: "Dedykowany samochód 4x4",
+};
+PL["djerba-tataouine-chenini-berber-villages-day"].departureOptions.djerba.variants["djb-tataouine-priv"] = {
+  title: "Dzień VIP 4x4 i berberyjski lunch",
+  description: "Dedykowany samochód 4x4 z przewodnikiem i tradycyjnym lunchem w Chenini wyłącznie dla Twojej grupy.",
+  vehicleLabel: "Dedykowany samochód 4x4",
+  priceRule: { priceNote: "Na zapytanie. Organizator potwierdza wycenę dla wielkości Twojej grupy." },
+};
+PL["djerba-sahara-camp-overnight-4x4"].departureOptions.djerba.variants["djb-camp-2day-priv"] = {
+  title: "Wyprawa VIP 4x4 i obóz pustynny",
+  description: "Dedykowany samochód 4x4 i przewodnik wyłącznie dla Twojej grupy z noclegiem w obozie namiotowym.",
+  vehicleLabel: "Dedykowany samochód 4x4",
+};
 
 // --- EUR 10 rule --------------------------------------------------------------
 // Same rule as src/lib/djerbaPricing.ts: a verified competitor price in EUR,
@@ -2499,9 +3019,9 @@ const REMOVED_SLUGS = ["djerba-buggy-beach-and-off-road"];
 // shown as a per-adult price; per-vehicle or per-group proposals stay on request
 // with the proposal written in the note, never divided into a per-person price.
 const PROPOSED_NOTE = (amount, unit) =>
-  `Proposed price: EUR ${amount} ${unit === "per-person" ? "per adult" : unit === "per-vehicle" ? "per vehicle" : "per group"}, awaiting operator approval.`;
+  `Proposed price: EUR ${amount} ${unit === "per-person" ? "per adult" : "for your party"}, awaiting operator approval.`;
 const PL_PROPOSED_NOTE = (amount, unit) =>
-  `Proponowana cena: ${amount} EUR ${unit === "per-person" ? "za osobę dorosłą" : unit === "per-vehicle" ? "za pojazd" : "za grupę"}, czeka na zatwierdzenie przez organizatora.`;
+  `Proponowana cena: ${amount} EUR ${unit === "per-person" ? "za osobę dorosłą" : "dla Twojej grupy"}, czeka na zatwierdzenie przez organizatora.`;
 
 const proposal = (product) => {
   const amount = product.verifiedPriceEur;

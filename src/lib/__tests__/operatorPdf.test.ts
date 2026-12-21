@@ -215,7 +215,7 @@ describe("operator PDF: removed boat products are not advertised (PDF-02, PDF-05
 
 describe("operator PDF: packages (PDF-01, PDF-33)", () => {
   it("keep the seven mainland packages plus the Djerba and family land proposals discounted 5-10%, computed from the actual prices", () => {
-    expect(PACKAGES).toHaveLength(9);
+    expect(PACKAGES).toHaveLength(15);
     for (const pkg of PACKAGES) {
       const discount = pkg.discount;
       if (discount.type !== "percent") throw new Error(`${pkg.slug}: expected a percent discount`);
