@@ -39,7 +39,7 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
-import { pickupWindowText } from "@/lib/pickupTime";
+import { guideConfirmsLabel, pickupWindowText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { formatPrice } from "@/lib/currency";
 import type { FaqItem } from "@/lib/data";
@@ -338,7 +338,16 @@ export function TourDetailClient({
             note: tx(locale, "depends on your hotel", "zależy od hotelu"),
           },
         ]
-      : [
+      : parseClock(schedule.departureTime) === null
+        ? [
+            {
+              Icon: MapPin,
+              label: tx(locale, "Hotel pickup", "Odbiór z hotelu"),
+              value: guideConfirmsLabel(locale),
+              note: undefined,
+            },
+          ]
+        : [
           {
             Icon: MapPin,
             label: fill(copy.leaves, { city: activeOption.cityName }),

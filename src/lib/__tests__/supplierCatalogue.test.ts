@@ -44,7 +44,8 @@ describe("Tours Sans Soucis catalogue", () => {
       expect(tour, row.listingId).toBeDefined();
       if (!tour) continue;
       expect(getTourPath(tour), row.listingId).toBe(row.route);
-      expect(tour.images.length, row.slug).toBeGreaterThanOrEqual(2);
+      // Only photos of the listing's own stops: a short gallery beats an unrelated one.
+      expect(tour.images.length, row.slug).toBeGreaterThanOrEqual(1);
       expect(tour.checkpoints.length, row.slug).toBeGreaterThanOrEqual(2);
       for (const image of tour.images) {
         expect(existsSync(path.join(process.cwd(), "public", image.src)), image.src).toBe(true);

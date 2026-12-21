@@ -36,7 +36,7 @@ const REMOVED = {
 } as const;
 
 // The operator's written Standard prices ("from", the cheapest town).
-const WRITTEN: { id: string; slug: string; price: number; town?: DepartureHubSlug }[] = [
+const WRITTEN: { id: string; slug: string; price: number; town?: DepartureHubSlug; townOnly?: boolean }[] = [
   { id: "PDF-04", slug: "tunis-medina-carthage-sidi-bou-said", price: 50, town: "tunis" },
   { id: "PDF-06", slug: "el-jem-kairouan-day", price: 45 },
   { id: "PDF-07", slug: "carthage-sidi-bou-said-half-day", price: 32, town: "tunis" },
@@ -44,7 +44,8 @@ const WRITTEN: { id: string; slug: string; price: number; town?: DepartureHubSlu
   { id: "PDF-09", slug: "el-jem-monastir-day", price: 40 },
   { id: "PDF-10", slug: "dougga-testour-heritage-day", price: 79, town: "hammamet" },
   { id: "PDF-12", slug: "zaghouan-zriba-el-oulia-mountain-hike", price: 52, town: "hammamet" },
-  { id: "PDF-13", slug: "zriba-el-oulia-zaghouan", price: 40, town: "hammamet" },
+  // Agreed 21 Dec 2026 for Hammamet only; other towns are proposals until confirmed.
+  { id: "PDF-13", slug: "zriba-el-oulia-zaghouan", price: 40, town: "hammamet", townOnly: true },
   { id: "PDF-16", slug: "four-day-berber-ksour-tataouine-ghilane-circuit", price: 350 },
   { id: "PDF-17", slug: "four-day-northern-roman-coral-coast-unesco-circuit", price: 360, town: "tunis" },
   { id: "PDF-19", slug: "five-day-star-wars-unesco-grand-tunisia-circuit", price: 440 },
@@ -62,7 +63,9 @@ describe("operator PDF: written prices", () => {
       const t = tour(row.slug);
       expect(fromStandard(t)).toBe(row.price);
       if (row.town) expect(standardIn(t, row.town)).toBe(row.price);
-      for (const v of group(t)) expect(v.priceRule.priceStatus).toBe("client-confirmed");
+      const confirmed = row.townOnly ? group(t).filter((v) => v.id.includes(`-${row.town}-`)) : group(t);
+      expect(confirmed.length).toBeGreaterThan(0);
+      for (const v of confirmed) expect(v.priceRule.priceStatus).toBe("client-confirmed");
     });
   }
 

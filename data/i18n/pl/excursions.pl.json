@@ -5850,7 +5850,7 @@
     "title": "Zriba El Oulia i Zaghouan",
     "subtitle": "Górskie powietrze, pusta wioska i źródło, które zasilało Kartaginę.",
     "destinationRegion": "Region Zaghouan",
-    "durationLabel": "Cały dzień · 8 godz. 45 min",
+    "durationLabel": "Cały dzień · 6 godz. 45 min",
     "summary": "Dzień wśród wzgórz: kamienna Zriba El Oulia, stare miasto Zaghouan i rzymska Świątynia Wód.",
     "editorialDescription": "Wystarczy na jeden dzień zostawić plażę, a zmienia się nawet powietrze. Najpierw Zriba El Oulia, wioska z ochrowego kamienia otoczona górami.\n\nZaghouan jest bardziej zielone. Ze skał wypływają tu źródła, a Rzymianie wznieśli przy jednym z nich świątynię i poprowadzili wodę 132 kilometry aż do Kartaginy. Między jednym a drugim miejscem jest czas na obiad u stóp gór.",
     "highlights": [
@@ -5891,34 +5891,34 @@
         "title": "Odbiór i wyjazd",
         "locationName": "Monastyr",
         "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
-        "illustrativeTime": "~07:45"
+        "illustrativeTime": "~08:30"
       },
       "cp-zza-2": {
         "title": "Zriba El Oulia",
         "locationName": "Zriba El Oulia",
         "summary": "Kamienne uliczki, mały meczet i widok na równinę.",
         "expandableNotes": "W dużej mierze opuszczona wioska amazyska z ochrowego kamienia, położona na przełęczy między dwoma skalnymi szczytami. Mały meczet wciąż góruje nad pustymi uliczkami i równiną.",
-        "illustrativeTime": "~09:40"
+        "illustrativeTime": "~09:25"
       },
       "cp-zza-3": {
         "title": "Zaghouan",
         "locationName": "Zaghouan",
         "summary": "Przerwa na obiad i spacer po starych uliczkach u stóp góry.",
         "expandableNotes": "Miasteczko na zboczu pod grzbietem Dżabal Zaghouan, znane ze źródeł i z róż, które jako pierwsi uprawiali tu uchodźcy z Hiszpanii.",
-        "illustrativeTime": "~11:45"
+        "illustrativeTime": "~11:30"
       },
       "cp-zza-4": {
         "title": "Świątynia Wód w Zaghouan",
         "locationName": "Świątynia Wód w Zaghouan",
         "summary": "Rzymskie sanktuarium u źródła, gdzie zaczynał się akwedukt do Kartaginy.",
         "expandableNotes": "Rzymskie sanktuarium przy źródle, które zasilało Kartaginę. Stąd akwedukt prowadził wodę przez 132 kilometry.",
-        "illustrativeTime": "~13:20"
+        "illustrativeTime": "~13:05"
       },
       "cp-zza-5": {
         "title": "Powrót w okolice hotelu",
         "locationName": "Monastyr",
         "summary": "Powrót do tej samej strefy odbioru.",
-        "illustrativeTime": "~16:30"
+        "illustrativeTime": "~15:15"
       }
     },
     "faqs": [
@@ -6055,10 +6055,7 @@
               "francuski",
               "niemiecki",
               "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
-            }
+            ]
           },
           "zza-hammamet-vip": {
             "title": "Wycieczka VIP",
@@ -12796,7 +12793,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godziny orientacyjne. Organizator potwierdza godzinę odbioru z hotelu po przyjęciu zapytania."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -13331,7 +13328,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -13446,7 +13443,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -13548,7 +13545,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -13650,7 +13647,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -13752,7 +13749,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -13854,7 +13851,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -13956,7 +13953,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14063,7 +14060,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14164,7 +14161,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14266,7 +14263,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14372,7 +14369,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14474,7 +14471,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."

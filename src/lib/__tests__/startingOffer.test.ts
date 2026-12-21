@@ -8,6 +8,8 @@ import { ALL_PACKAGES, PACKAGES, getPackage, pricePlan } from "@/lib/packages";
 import { getPackageViews } from "@/lib/packagesServer";
 import { DEMO_SEED_BOOKINGS } from "@/lib/storage";
 import { isExcludedSupplierTour } from "@/lib/supplierPricing";
+import { DJERBA_PRODUCT_SLUGS } from "@/lib/djerbaPricing";
+import { scheduleSpanText } from "@/lib/pickupTime";
 
 // Starting-offer cleanup, 2026-12-21: these offers left the public catalogue and booking.
 const root = process.cwd();
@@ -140,5 +142,35 @@ describe("catalogue refinement, 2026-12-21", () => {
         expect([rule.adultPrice, rule.priceStatus], `${locale} ${slug}`).toEqual([price, "client-confirmed"]);
       }
     }
+  });
+
+  it("confirms Zriba only at EUR 40 from Hammamet; other towns and VIP stay proposals", async () => {
+    const tour = (await getLocalizedCatalogService("en")).getTourBySlug("zriba-el-oulia-zaghouan")!;
+    expect(tour.primaryDepartureCity).toBe("hammamet");
+    for (const option of tour.departureOptions) {
+      for (const v of option.variants) {
+        const confirmed = v.id === "zza-hammamet-standard";
+        expect(v.priceRule.priceStatus, v.id).toBe(confirmed ? "client-confirmed" : "proposed");
+      }
+    }
+  });
+
+  it("shows no unconfirmed clock time on the Djerba supplier pages", async () => {
+    const catalog = await getLocalizedCatalogService("en");
+    for (const slug of DJERBA_PRODUCT_SLUGS) {
+      const tour = catalog.getTourBySlug(slug)!;
+      for (const option of tour.departureOptions) {
+        expect([option.schedule.departureTime, option.schedule.returnTime], slug).toEqual(["—", "—"]);
+        expect(option.checkpointTimes, slug).toBeUndefined();
+      }
+      expect(tour.checkpoints.filter((c) => c.illustrativeTime), slug).toEqual([]);
+    }
+    expect(scheduleSpanText("—", "—", "en")).toBe("Your guide confirms the pickup time");
+    expect(scheduleSpanText("07:45", "17:15", "en")).toBe("07:45 – 17:15");
+  });
+
+  it("keeps only the park photo on the crocodile park page", async () => {
+    const tour = (await getLocalizedCatalogService("en")).getTourBySlug("djerba-crocodile-park-heritage-museum")!;
+    expect(tour.images.map((i) => i.id)).toEqual(["djerba-crocodile-park-pool"]);
   });
 });

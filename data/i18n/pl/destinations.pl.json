@@ -410,8 +410,8 @@
         "id": "djerba-midoun-zone",
         "name": "Midoun i strefa turystyczna",
         "zone": "Hotele na wschodnim wybrzeżu",
-        "pickupWindow": "Potwierdzane przy rezerwacji",
-        "pickupWindowNote": "Potwierdzane przy rezerwacji",
+        "pickupWindow": "Godzinę odbioru potwierdza przewodnik",
+        "pickupWindowNote": "Godzinę odbioru potwierdza przewodnik",
         "notes": "Odbiór spod recepcji hoteli w strefie turystycznej i w Midoun.",
         "description": "Odbiór spod recepcji hoteli w strefie turystycznej i w Midoun."
       },
@@ -419,8 +419,8 @@
         "id": "djerba-houmt-souk",
         "name": "Houmt Souk",
         "zone": "Północne wybrzeże i miasto",
-        "pickupWindow": "Potwierdzane przy rezerwacji",
-        "pickupWindowNote": "Potwierdzane przy rezerwacji",
+        "pickupWindow": "Godzinę odbioru potwierdza przewodnik",
+        "pickupWindowNote": "Godzinę odbioru potwierdza przewodnik",
         "notes": "Odbiór z hoteli w Houmt Souk i okolicy.",
         "description": "Odbiór z hoteli w Houmt Souk i okolicy."
       },
@@ -428,8 +428,8 @@
         "id": "djerba-aghir",
         "name": "Aghir",
         "zone": "Hotele na południowo-wschodnim wybrzeżu",
-        "pickupWindow": "Potwierdzane przy rezerwacji",
-        "pickupWindowNote": "Potwierdzane przy rezerwacji",
+        "pickupWindow": "Godzinę odbioru potwierdza przewodnik",
+        "pickupWindowNote": "Godzinę odbioru potwierdza przewodnik",
         "notes": "Odbiór spod recepcji hoteli na wybrzeżu Aghir.",
         "description": "Odbiór spod recepcji hoteli na wybrzeżu Aghir."
       }

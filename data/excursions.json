@@ -18484,7 +18484,7 @@
     "destinationRegion": "Zaghouan region",
     "featured": false,
     "featuredPriority": 17,
-    "primaryDepartureCity": "monastir",
+    "primaryDepartureCity": "hammamet",
     "departureCitySlugs": [
       "monastir",
       "sousse",
@@ -18569,7 +18569,7 @@
               "maxParticipants": 28,
               "depositPercentage": 30,
               "priceNote": "Illustrative price per person, to be confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           },
           {
@@ -18682,7 +18682,7 @@
               "maxParticipants": 28,
               "depositPercentage": 30,
               "priceNote": "Illustrative price per person, to be confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           },
           {
@@ -18795,7 +18795,7 @@
               "maxParticipants": 28,
               "depositPercentage": 30,
               "priceNote": "Illustrative price per person, to be confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           },
           {
@@ -18907,7 +18907,6 @@
               "minParticipants": 1,
               "maxParticipants": 28,
               "depositPercentage": 30,
-              "priceNote": "Illustrative price per person, to be confirmed by the operator.",
               "priceStatus": "client-confirmed"
             }
           },
@@ -19022,7 +19021,7 @@
               "maxParticipants": 28,
               "depositPercentage": 30,
               "priceNote": "Illustrative price per person, to be confirmed by the operator.",
-              "priceStatus": "client-confirmed"
+              "priceStatus": "proposed"
             }
           },
           {
@@ -19068,9 +19067,9 @@
         }
       }
     ],
-    "durationLabel": "Full-Day · 8h 45m",
+    "durationLabel": "Full-Day · 6h 45m",
     "durationDays": 1,
-    "durationHours": 8.75,
+    "durationHours": 6.75,
     "tourTypes": [
       "group",
       "private"
@@ -19198,7 +19197,7 @@
           35.7643,
           10.8113
         ],
-        "illustrativeTime": "~07:45",
+        "illustrativeTime": "~08:30",
         "durationMinutes": 0,
         "summary": "The operator confirms your exact pickup time and meeting point the day before."
       },
@@ -19213,7 +19212,7 @@
           36.3422,
           10.2519
         ],
-        "illustrativeTime": "~09:40",
+        "illustrativeTime": "~09:25",
         "durationMinutes": 100,
         "summary": "Stone lanes, the small mosque and a view across the plain.",
         "imageId": "zriba-village-above",
@@ -19231,7 +19230,7 @@
           36.4056,
           10.1431
         ],
-        "illustrativeTime": "~11:45",
+        "illustrativeTime": "~11:30",
         "durationMinutes": 80,
         "summary": "Lunch break and a walk through the old streets below the mountain.",
         "imageId": "zaghouan-mountain",
@@ -19249,7 +19248,7 @@
           36.3871,
           10.1312
         ],
-        "illustrativeTime": "~13:20",
+        "illustrativeTime": "~13:05",
         "durationMinutes": 50,
         "summary": "The Roman spring sanctuary where the aqueduct to Carthage began.",
         "imageId": "zaghouan-temple-nymphaeum",
@@ -19267,7 +19266,7 @@
           35.7643,
           10.8113
         ],
-        "illustrativeTime": "~16:30",
+        "illustrativeTime": "~15:15",
         "durationMinutes": 0,
         "summary": "Drop-off at the same pickup zone."
       }
@@ -40176,8 +40175,8 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "09:00",
-          "returnTime": "12:30",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 3.5,
           "durationDays": 1,
           "overnightIncluded": false,
@@ -40291,17 +40290,6 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "activity-crocodile-profile",
-        "src": "/images/activities/activity-crocodile-profile.webp",
-        "alt": "Side profile of a young crocodile with textured scales",
-        "caption": "A young crocodile in close-up. Illustrative photo, not taken at the park.",
-        "width": 1440,
-        "height": 957,
-        "credit": "Gaetano Cessati",
-        "license": "Unsplash License",
-        "isPrimary": true
-      },
-      {
         "id": "djerba-crocodile-park-pool",
         "src": "/images/places/djerba-crocodile-park-pool.webp",
         "alt": "Crocodiles resting on sand among palm trees at the Djerba crocodile park",
@@ -40310,29 +40298,7 @@
         "height": 957,
         "credit": "Ovva olfa",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-blue-door",
-        "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
-        "caption": "Whitewashed walls, a blue door and palms.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-blue-windows",
-        "src": "/images/destinations/djerba-blue-windows.webp",
-        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
-        "caption": "Blue shutters and an iron balcony on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
+        "isPrimary": true
       }
     ],
     "checkpoints": [
@@ -40347,7 +40313,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "09:00",
         "durationMinutes": 20,
         "imageId": "djerba-blue-door",
         "summary": "Pickup from your hotel at the time shown for it."
@@ -40363,9 +40328,8 @@
           33.8392,
           11.0029
         ],
-        "illustrativeTime": "~09:50",
         "durationMinutes": 60,
-        "imageId": "activity-crocodile-profile",
+        "imageId": "djerba-crocodile-park-pool",
         "summary": "Walk the viewing paths around the crocodile pools."
       },
       {
@@ -40379,9 +40343,7 @@
           33.8395,
           11.0035
         ],
-        "illustrativeTime": "~10:50",
         "durationMinutes": 50,
-        "imageId": "djerba-blue-windows",
         "summary": "Costume, jewellery and crafts from traditional island life."
       },
       {
@@ -40395,7 +40357,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~12:30",
         "durationMinutes": 0,
         "imageId": "djerba-dome-shrine",
         "summary": "Transfer back to your hotel."
@@ -40470,8 +40431,8 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "07:00",
-          "returnTime": "12:30",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 5.5,
           "durationDays": 1,
           "overnightIncluded": false,
@@ -40655,7 +40616,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "07:00",
         "durationMinutes": 45,
         "imageId": "djerba-blue-door",
         "summary": "Pickup from your hotel at the time shown for it."
@@ -40671,7 +40631,6 @@
           33.7272,
           10.8628
         ],
-        "illustrativeTime": "~08:00",
         "durationMinutes": 60,
         "imageId": "guellala-potter-workshop",
         "summary": "A local potter shows how the island's clay is worked."
@@ -40687,7 +40646,6 @@
           33.8165,
           10.8575
         ],
-        "illustrativeTime": "~09:15",
         "durationMinutes": 75,
         "imageId": "djerba-el-ghriba",
         "summary": "The street-art lanes of Djerbahood, then El Ghriba synagogue."
@@ -40703,7 +40661,6 @@
           33.8756,
           10.8575
         ],
-        "illustrativeTime": "~10:45",
         "durationMinutes": 75,
         "imageId": "houmt-souk-borj-el-kebir",
         "summary": "The fortress by the harbour, then the covered markets of the old town."
@@ -40719,7 +40676,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~12:30",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Transfer back to your hotel."
@@ -40792,12 +40748,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "09:00",
-          "returnTime": "17:00",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 8,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -40990,7 +40946,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "09:00",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "Your guide meets you at your hotel."
@@ -41006,7 +40961,6 @@
           33.7272,
           10.8628
         ],
-        "illustrativeTime": "~09:30",
         "durationMinutes": 100,
         "imageId": "guellala-museum-dome",
         "summary": "A local potter at the wheel, then the heritage museum on the hill."
@@ -41022,9 +40976,8 @@
           33.77,
           10.905
         ],
-        "illustrativeTime": "~11:20",
         "durationMinutes": 30,
-        "imageId": "djerba-dome-shrine",
+        "imageId": "djerba-sidi-yati-dusk",
         "summary": "A mosque built low into the ground, kept cool by the earth around it."
       },
       {
@@ -41038,7 +40991,6 @@
           33.8165,
           10.8575
         ],
-        "illustrativeTime": "~13:00",
         "durationMinutes": 100,
         "imageId": "djerba-el-ghriba",
         "summary": "El Ghriba synagogue, then the street-art lanes of Djerbahood."
@@ -41054,7 +41006,6 @@
           33.8756,
           10.8575
         ],
-        "illustrativeTime": "~14:50",
         "durationMinutes": 45,
         "imageId": "houmt-souk-arcade",
         "summary": "An old courtyard inn where traders once rested and stored goods."
@@ -41070,7 +41021,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~17:00",
         "durationMinutes": 0,
         "imageId": "djerba-sidi-yati-dusk",
         "summary": "A sunset stop chosen by your guide, then back to your hotel."
@@ -41145,8 +41095,8 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "05:55",
-          "returnTime": "19:00",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 13.08,
           "durationDays": 1,
           "overnightIncluded": false,
@@ -41339,17 +41289,6 @@
         "credit": "Habib M'henni",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
-      },
-      {
-        "id": "douz-desert-dunes",
-        "src": "/images/destinations/douz-desert-dunes.webp",
-        "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
-        "caption": "Saharan sand ridges rising beyond the oasis town of Douz.",
-        "width": 1440,
-        "height": 960,
-        "credit": "McKay Savage from London, UK",
-        "license": "CC BY 2.0",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -41364,7 +41303,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "05:55",
         "durationMinutes": 65,
         "imageId": "djerba-blue-door",
         "summary": "Pickup from your hotel at the time shown for it, then the road to the mainland."
@@ -41380,7 +41318,6 @@
           33.5446,
           9.967
         ],
-        "illustrativeTime": "~10:00",
         "durationMinutes": 90,
         "imageId": "matmata-troglodyte-pit",
         "summary": "A sunken courtyard home, and film locations in the hills."
@@ -41396,7 +41333,6 @@
           32.9886,
           9.6394
         ],
-        "illustrativeTime": "~13:30",
         "durationMinutes": 150,
         "imageId": "ksar-ghilane-oasis",
         "summary": "Desert tracks by 4x4 to the palm oasis and its warm spring."
@@ -41412,7 +41348,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~19:00",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "The drive back to Djerba and your hotel."
@@ -41487,8 +41422,8 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "05:55",
-          "returnTime": "20:00 (+1 day)",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 38.08,
           "durationDays": 2,
           "overnightIncluded": true,
@@ -41649,17 +41584,6 @@
         "isPrimary": false
       },
       {
-        "id": "activity-desert-camp-stars",
-        "src": "/images/activities/activity-desert-camp-stars.webp",
-        "alt": "Woven Berber desert camp tents nestled amid golden Sahara dunes at dusk",
-        "caption": "Overnight Saharan camp nestled in the tranquil sand dunes.",
-        "width": 1440,
-        "height": 960,
-        "credit": "cattan2011",
-        "license": "CC BY 2.0",
-        "isPrimary": false
-      },
-      {
         "id": "matmata-berber-interior",
         "src": "/images/destinations/matmata-berber-interior.webp",
         "alt": "Whitewashed arches and earthen caves of Hotel Sidi Driss in Matmata",
@@ -41683,7 +41607,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "05:55",
         "durationMinutes": 65,
         "imageId": "djerba-blue-door",
         "summary": "Pickup from your hotel at the time shown for it, then the road inland."
@@ -41699,7 +41622,6 @@
           32.9102,
           10.2486
         ],
-        "illustrativeTime": "~10:00",
         "durationMinutes": 120,
         "imageId": "chenini-village",
         "summary": "Berber hill villages and their stone houses."
@@ -41715,7 +41637,6 @@
           32.8964,
           10.2253
         ],
-        "illustrativeTime": "~15:00",
         "durationMinutes": 150,
         "imageId": "ksar-hadada",
         "summary": "A vaulted granary used as a film location, then the sunset over the desert."
@@ -41731,9 +41652,7 @@
           33.2,
           10.1
         ],
-        "illustrativeTime": "~19:30",
         "durationMinutes": 0,
-        "imageId": "activity-desert-camp-stars",
         "summary": "Dinner, Berber music and a night in a cave-style dwelling or a camp."
       },
       {
@@ -41747,7 +41666,6 @@
           33.5446,
           9.967
         ],
-        "illustrativeTime": "~09:30",
         "durationMinutes": 90,
         "imageId": "matmata-berber-interior",
         "summary": "Courtyard homes dug into the hillside."
@@ -41763,7 +41681,6 @@
           33.5,
           10.1
         ],
-        "illustrativeTime": "~20:00",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "The hill village of Toujane, then the drive back to your hotel."
@@ -41838,8 +41755,8 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "05:55",
-          "returnTime": "21:00 (+1 day)",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 39.08,
           "durationDays": 2,
           "overnightIncluded": true,
@@ -42058,7 +41975,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "05:55",
         "durationMinutes": 65,
         "imageId": "djerba-blue-door",
         "summary": "Pickup from your hotel at the time shown for it, then the crossing to the mainland."
@@ -42074,7 +41990,6 @@
           33.5446,
           9.967
         ],
-        "illustrativeTime": "~10:30",
         "durationMinutes": 75,
         "imageId": "matmata-troglodyte-pit",
         "summary": "A sunken courtyard home in the hills."
@@ -42090,7 +42005,6 @@
           33.4574,
           9.0206
         ],
-        "illustrativeTime": "~13:00",
         "durationMinutes": 90,
         "imageId": "douz-desert-dunes",
         "summary": "Time at the edge of the dunes."
@@ -42106,7 +42020,6 @@
           33.9197,
           8.1335
         ],
-        "illustrativeTime": "~18:30",
         "durationMinutes": 0,
         "imageId": "tozeur-oasis-palms",
         "summary": "The road across the salt lake to the oasis city, and a hotel night."
@@ -42122,7 +42035,6 @@
           33.9197,
           8.1335
         ],
-        "illustrativeTime": "~09:00",
         "durationMinutes": 75,
         "imageId": "tozeur-medina-bricks",
         "summary": "A walk through the old quarter with its patterned brickwork."
@@ -42138,7 +42050,6 @@
           34.3,
           7.95
         ],
-        "illustrativeTime": "~11:00",
         "durationMinutes": 150,
         "imageId": "chebika-mountain-oasis",
         "summary": "Spring-fed pools and palm groves in the mountains, and the desert film sets."
@@ -42154,7 +42065,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~21:00",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "The long drive back to Djerba and your hotel."
@@ -42229,12 +42139,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "07:00",
-          "returnTime": "18:30",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 11.5,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -42381,17 +42291,6 @@
         "isPrimary": true
       },
       {
-        "id": "chott-el-jerid-salt-lake",
-        "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
-        "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
-        "caption": "Mineral salt crusts glistening across the Chott El Jerid basin.",
-        "width": 1440,
-        "height": 962,
-        "credit": "Benmahjoub mohamed",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "djerba-roman-causeway",
         "src": "/images/places/djerba-roman-causeway.webp",
         "alt": "Stone causeway crossing shallow water between Djerba and the mainland",
@@ -42448,7 +42347,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "07:00",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "The guide collects you at your hotel."
@@ -42464,9 +42362,8 @@
           33.6603,
           11.0077
         ],
-        "illustrativeTime": "~07:45",
         "durationMinutes": 60,
-        "imageId": "chott-el-jerid-salt-lake",
+        "imageId": "djerba-roman-causeway",
         "summary": "The causeway to the mainland, then the road past the salt flat."
       },
       {
@@ -42480,7 +42377,6 @@
           32.9113,
           10.2622
         ],
-        "illustrativeTime": "~10:00",
         "durationMinutes": 90,
         "imageId": "chenini-village",
         "summary": "A Berber village climbing its ridge above an old mosque."
@@ -42496,7 +42392,6 @@
           32.9297,
           10.4518
         ],
-        "illustrativeTime": "~12:00",
         "durationMinutes": 90,
         "imageId": "tataouine-ksar-ouled-soltane",
         "summary": "The market town of the south, with a break in the middle of the day."
@@ -42512,7 +42407,6 @@
           33.1083,
           10.3356
         ],
-        "illustrativeTime": "~14:30",
         "durationMinutes": 60,
         "imageId": "ksar-hadada",
         "summary": "Vaulted ghorfa granaries stacked around a courtyard."
@@ -42528,7 +42422,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~18:30",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "The drive back to Djerba and your hotel."
@@ -42603,12 +42496,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "07:00",
-          "returnTime": "18:30",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 11.5,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -42776,7 +42669,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "07:00",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "Morning collection from your Djerba hotel by 4x4."
@@ -42792,7 +42684,6 @@
           33.5386,
           9.8644
         ],
-        "illustrativeTime": "~09:30",
         "durationMinutes": 30,
         "imageId": "toujane-village",
         "summary": "Short refreshment break in a ridge-top Berber village."
@@ -42808,7 +42699,6 @@
           33.4663,
           9.0203
         ],
-        "illustrativeTime": "~11:00",
         "durationMinutes": 120,
         "imageId": "douz-desert-dunes",
         "summary": "Explore the Sahara gateway town and walk out onto the golden dunes."
@@ -42824,7 +42714,6 @@
           33.5444,
           9.9719
         ],
-        "illustrativeTime": "~14:30",
         "durationMinutes": 90,
         "imageId": "matmata-troglodyte-pit",
         "summary": "Visit sunken Berber courtyards and the famous film-set hotel."
@@ -42840,7 +42729,6 @@
           33.4636,
           10.1353
         ],
-        "illustrativeTime": "~16:15",
         "durationMinutes": 30,
         "imageId": "toujane-village",
         "summary": "Photo stop overlooking the ochre Berber village between twin peaks."
@@ -42856,7 +42744,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~18:30",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Evening return across the mainland back to Djerba."
@@ -42931,12 +42818,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "08:00",
-          "returnTime": "16:00",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 8,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -43104,7 +42991,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "08:00",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "Morning collection from your Djerba hotel."
@@ -43120,7 +43006,6 @@
           33.5444,
           9.9719
         ],
-        "illustrativeTime": "~10:30",
         "durationMinutes": 90,
         "imageId": "matmata-berber-interior",
         "summary": "Explore sunken family courtyards and learn how underground homes regulate desert heat."
@@ -43136,7 +43021,6 @@
           33.5425,
           9.9672
         ],
-        "illustrativeTime": "~12:00",
         "durationMinutes": 60,
         "imageId": "matmata-troglodyte-pit",
         "summary": "Step into the subterranean courtyard used as a classic sci-fi film set, with time for lunch nearby."
@@ -43152,7 +43036,6 @@
           33.4636,
           10.1353
         ],
-        "illustrativeTime": "~13:30",
         "durationMinutes": 60,
         "imageId": "toujane-village",
         "summary": "Walk viewpoints above the ochre mountain village known for woven rugs and thyme honey."
@@ -43168,7 +43051,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~16:00",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Return drive to Djerba in the late afternoon."
@@ -43243,12 +43125,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "18:00",
-          "returnTime": "22:00",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 4,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -43360,17 +43242,6 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "activity-tunisian-mint-tea",
-        "src": "/images/activities/activity-tunisian-mint-tea.webp",
-        "alt": "Traditional glass of amber Tunisian mint tea topped with toasted pine nuts on a silver tray",
-        "caption": "Traditional Tunisian green mint tea served with pine nuts.",
-        "width": 1200,
-        "height": 1021,
-        "credit": "Henning Leweke",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": true
-      },
-      {
         "id": "houmt-souk-arcade",
         "src": "/images/places/houmt-souk-arcade.webp",
         "alt": "Vaulted white passage with a blue door in Houmt Souk",
@@ -43379,7 +43250,7 @@
         "height": 960,
         "credit": "Houssem Abida",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
+        "isPrimary": true
       },
       {
         "id": "houmt-souk-spices",
@@ -43390,17 +43261,6 @@
         "height": 957,
         "credit": "Katina Rogers",
         "license": "CC BY 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "zriba-evening-lane",
-        "src": "/images/places/zriba-evening-lane.webp",
-        "alt": "Low sun on a cobbled lane with a blue door and an old cart in Zriba",
-        "caption": "Evening light on a cobbled lane.",
-        "width": 1800,
-        "height": 1200,
-        "credit": "Brahim Guedich",
-        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -43416,7 +43276,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "18:00",
         "durationMinutes": 25,
         "imageId": "djerba-blue-door",
         "summary": "Transfer from your Djerba hotel into Houmt Souk."
@@ -43432,7 +43291,6 @@
           33.8756,
           10.8575
         ],
-        "illustrativeTime": "~18:30",
         "durationMinutes": 60,
         "imageId": "houmt-souk-arcade",
         "summary": "Walk past St. Joseph's Church and browse the illuminated handicraft alleys."
@@ -43448,9 +43306,8 @@
           33.8768,
           10.8582
         ],
-        "illustrativeTime": "~19:30",
         "durationMinutes": 45,
-        "imageId": "activity-tunisian-mint-tea",
+        "imageId": "houmt-souk-arcade",
         "summary": "Watch sunset over the whitewashed rooftops with hot mint green tea."
       },
       {
@@ -43464,9 +43321,8 @@
           33.8749,
           10.8569
         ],
-        "illustrativeTime": "~20:20",
         "durationMinutes": 70,
-        "imageId": "zriba-evening-lane",
+        "imageId": "houmt-souk-spices",
         "summary": "Taste fricasse, melawi and brik before relaxing in a traditional local cafe."
       },
       {
@@ -43480,7 +43336,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~22:00",
         "durationMinutes": 0,
         "imageId": "djerba-dome-shrine",
         "summary": "Evening drop-off back at your hotel on Djerba."
@@ -43557,12 +43412,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "14:30",
-          "returnTime": "18:30",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 4,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -43730,7 +43585,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "14:30",
         "durationMinutes": 30,
         "imageId": "djerba-dome-shrine",
         "summary": "Transfer south across the island to Guellala."
@@ -43746,7 +43600,6 @@
           33.7261,
           10.8639
         ],
-        "illustrativeTime": "~15:10",
         "durationMinutes": 75,
         "imageId": "guellala-potter-workshop",
         "summary": "Watch a master potter work and try shaping clay on a traditional wheel."
@@ -43762,7 +43615,6 @@
           33.7294,
           10.8669
         ],
-        "illustrativeTime": "~16:30",
         "durationMinutes": 60,
         "imageId": "guellala-museum-dome",
         "summary": "Explore exhibits on traditional Djerbian weddings, crafts and island customs."
@@ -43778,7 +43630,6 @@
           33.7192,
           10.8442
         ],
-        "illustrativeTime": "~17:40",
         "durationMinutes": 35,
         "imageId": "djerba-sidi-yati-dusk",
         "summary": "Unwind along the quiet southern shoreline as the sun sets."
@@ -43794,7 +43645,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~18:30",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Return transfer back to your Djerba hotel."
@@ -43871,12 +43721,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "07:30",
-          "returnTime": "16:30",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 9,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -43997,39 +43847,6 @@
         "credit": "Skander zarrad",
         "license": "CC BY-SA 4.0",
         "isPrimary": true
-      },
-      {
-        "id": "chott-el-jerid-salt-lake",
-        "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
-        "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
-        "caption": "Mineral salt crusts glistening across the Chott El Jerid basin.",
-        "width": 1440,
-        "height": 962,
-        "credit": "Benmahjoub mohamed",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tataouine-ksar-ouled-soltane",
-        "src": "/images/landmarks/tataouine-ksar-ouled-soltane.webp",
-        "alt": "Multi-story vaulted Berber ghorfa grain silos around the courtyard of Ksar Ouled Soltane",
-        "caption": "Stacked vaulted ghorfas at Ksar Ouled Soltane in the Tataouine region.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Majbri wael",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-blue-door",
-        "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
-        "caption": "Whitewashed walls, a blue door and palms.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -44044,7 +43861,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "07:30",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "Morning collection from your Djerba hotel."
@@ -44060,9 +43876,7 @@
           33.3681,
           10.9022
         ],
-        "illustrativeTime": "~09:00",
         "durationMinutes": 35,
-        "imageId": "chott-el-jerid-salt-lake",
         "summary": "Stop along the shimmering salt flats for panoramic desert-basin views."
       },
       {
@@ -44076,7 +43890,6 @@
           32.8689,
           10.2886
         ],
-        "illustrativeTime": "~11:00",
         "durationMinutes": 150,
         "imageId": "douiret-village",
         "summary": "Guided walk through the terraced stone village, troglodyte doorways and hilltop ksar."
@@ -44092,7 +43905,6 @@
           32.9297,
           10.4518
         ],
-        "illustrativeTime": "~13:30",
         "durationMinutes": 75,
         "imageId": "tataouine-ksar-ouled-soltane",
         "summary": "Relaxed midday pause before the drive back towards the coast."
@@ -44108,7 +43920,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~16:30",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Afternoon return over the Roman causeway to your Djerba hotel."
@@ -44183,12 +43994,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "07:00",
-          "returnTime": "16:30",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 33.5,
           "durationDays": 2,
           "overnightIncluded": true,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -44325,17 +44136,6 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "activity-desert-camp-stars",
-        "src": "/images/activities/activity-desert-camp-stars.webp",
-        "alt": "Woven Berber desert camp tents nestled amid golden Sahara dunes at dusk",
-        "caption": "Overnight Saharan camp nestled in the tranquil sand dunes.",
-        "width": 1440,
-        "height": 960,
-        "credit": "cattan2011",
-        "license": "CC BY 2.0",
-        "isPrimary": true
-      },
-      {
         "id": "matmata-troglodyte-pit",
         "src": "/images/destinations/matmata-troglodyte-pit.webp",
         "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
@@ -44344,7 +44144,7 @@
         "height": 1080,
         "credit": "Yamen",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
+        "isPrimary": true
       },
       {
         "id": "ksar-ghilane-camels",
@@ -44403,7 +44203,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "07:00",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "Early departure from your Djerba hotel by 4x4."
@@ -44419,7 +44218,6 @@
           33.5444,
           9.9719
         ],
-        "illustrativeTime": "~10:30",
         "durationMinutes": 120,
         "imageId": "matmata-troglodyte-pit",
         "summary": "Mountain views at Toujane and a guided visit to Matmata's underground Berber homes."
@@ -44435,9 +44233,8 @@
           32.9875,
           9.6358
         ],
-        "illustrativeTime": "~15:00",
         "durationMinutes": 960,
-        "imageId": "activity-desert-camp-stars",
+        "imageId": "ksar-ghilane-tents-sunset",
         "summary": "Hot-spring swim, dune sunset, traditional dinner and overnight stay in a Sahara tent camp."
       },
       {
@@ -44451,7 +44248,6 @@
           32.9113,
           10.2622
         ],
-        "illustrativeTime": "~10:30",
         "durationMinutes": 90,
         "imageId": "chenini-village",
         "summary": "After Sahara sunrise and breakfast, explore the ancient cliffside village of Chenini."
@@ -44467,7 +44263,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~16:30",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Afternoon return via the Chahbania salt flat and Roman causeway to Djerba."
@@ -44542,12 +44337,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "09:30",
-          "returnTime": "19:30",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 10,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -44712,17 +44507,6 @@
         "credit": "PawNui",
         "license": "CC0",
         "isPrimary": false
-      },
-      {
-        "id": "douz-desert-dunes",
-        "src": "/images/destinations/douz-desert-dunes.webp",
-        "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
-        "caption": "Saharan sand ridges rising beyond the oasis town of Douz.",
-        "width": 1440,
-        "height": 960,
-        "credit": "McKay Savage from London, UK",
-        "license": "CC BY 2.0",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -44737,7 +44521,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "09:30",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "Mid-morning pickup from your Djerba hotel by 4x4."
@@ -44753,7 +44536,6 @@
           33.1083,
           10.3356
         ],
-        "illustrativeTime": "~11:45",
         "durationMinutes": 60,
         "imageId": "ksar-hadada",
         "summary": "Explore the vaulted Berber granary courtyard used as a desert film location."
@@ -44769,7 +44551,6 @@
           33.5444,
           9.9719
         ],
-        "illustrativeTime": "~14:00",
         "durationMinutes": 90,
         "imageId": "matmata-troglodyte-pit",
         "summary": "Visit sunken Berber dwellings and Hotel Sidi Driss."
@@ -44785,7 +44566,6 @@
           32.9875,
           9.6358
         ],
-        "illustrativeTime": "~17:00",
         "durationMinutes": 75,
         "imageId": "ksar-ghilane-fort",
         "summary": "Watch golden-hour sunset across the open Sahara dunes."
@@ -44801,7 +44581,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~19:30",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Evening drive back to Djerba and hotel drop-off."
@@ -44876,12 +44655,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "07:00",
-          "returnTime": "13:00",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 6,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -45003,17 +44782,6 @@
         "isPrimary": true
       },
       {
-        "id": "chott-el-jerid-salt-lake",
-        "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
-        "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
-        "caption": "Mineral salt crusts glistening across the Chott El Jerid basin.",
-        "width": 1440,
-        "height": 962,
-        "credit": "Benmahjoub mohamed",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "chenini-village",
         "src": "/images/places/chenini-village.webp",
         "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
@@ -45048,7 +44816,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "07:00",
         "durationMinutes": 25,
         "imageId": "djerba-blue-door",
         "summary": "Early morning collection from your Djerba hotel."
@@ -45064,9 +44831,7 @@
           33.3681,
           10.9022
         ],
-        "illustrativeTime": "~08:15",
         "durationMinutes": 30,
-        "imageId": "chott-el-jerid-salt-lake",
         "summary": "Scenic pause by the salt flats and golden dune edge."
       },
       {
@@ -45080,7 +44845,6 @@
           33.1083,
           10.3356
         ],
-        "illustrativeTime": "~09:30",
         "durationMinutes": 55,
         "imageId": "ksar-hadada",
         "summary": "Discover Tataouine and the vaulted ghorfas of Ksar Hadada."
@@ -45096,7 +44860,6 @@
           32.9113,
           10.2622
         ],
-        "illustrativeTime": "~10:45",
         "durationMinutes": 60,
         "imageId": "chenini-village",
         "summary": "Guided walk through the rock-cut village and hilltop mosque viewpoint."
@@ -45112,7 +44875,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~13:00",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Return transfer back to your Djerba hotel."
@@ -45189,12 +44951,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "12:00",
-          "returnTime": "20:00",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 8,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -45306,28 +45068,6 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "douz-desert-gateway",
-        "src": "/images/destinations/douz-desert-gateway.webp",
-        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
-        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
-        "width": 1068,
-        "height": 701,
-        "credit": "LBM1948",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": true
-      },
-      {
-        "id": "chott-el-jerid-salt-lake",
-        "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
-        "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
-        "caption": "Mineral salt crusts glistening across the Chott El Jerid basin.",
-        "width": 1440,
-        "height": 962,
-        "credit": "Benmahjoub mohamed",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "chenini-village",
         "src": "/images/places/chenini-village.webp",
         "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
@@ -45336,7 +45076,7 @@
         "height": 956,
         "credit": "Josep M. Gracia",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
+        "isPrimary": true
       },
       {
         "id": "chenini-mosque-sunset",
@@ -45359,17 +45099,6 @@
         "credit": "Smailtn",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
-      },
-      {
-        "id": "activity-desert-camp-stars",
-        "src": "/images/activities/activity-desert-camp-stars.webp",
-        "alt": "Woven Berber desert camp tents nestled amid golden Sahara dunes at dusk",
-        "caption": "Overnight Saharan camp nestled in the tranquil sand dunes.",
-        "width": 1440,
-        "height": 960,
-        "credit": "cattan2011",
-        "license": "CC BY 2.0",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -45384,7 +45113,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "12:00",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "Midday collection from your Djerba hotel."
@@ -45400,9 +45128,7 @@
           33.3681,
           10.9022
         ],
-        "illustrativeTime": "~13:15",
         "durationMinutes": 25,
-        "imageId": "chott-el-jerid-salt-lake",
         "summary": "Photo pause by the shifting colours of the salt lake."
       },
       {
@@ -45416,7 +45142,6 @@
           32.9113,
           10.2622
         ],
-        "illustrativeTime": "~14:45",
         "durationMinutes": 120,
         "imageId": "chenini-village",
         "summary": "Guided exploration of Ksar Hadada and the hillside troglodyte village of Chenini."
@@ -45432,9 +45157,7 @@
           33.015,
           10.425
         ],
-        "illustrativeTime": "~17:15",
         "durationMinutes": 105,
-        "imageId": "douz-desert-gateway",
         "summary": "Watch sunset over the dunes followed by a traditional desert dinner."
       },
       {
@@ -45448,7 +45171,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~20:00",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Evening return transfer back to Djerba."
@@ -45523,12 +45245,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "08:00",
-          "returnTime": "18:00",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 10,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -45650,17 +45372,6 @@
         "isPrimary": true
       },
       {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
-        "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "guermessa-village",
         "src": "/images/places/guermessa-village.webp",
         "alt": "White mosque and stone ruins below the peak of Guermessa",
@@ -45672,17 +45383,6 @@
         "isPrimary": false
       },
       {
-        "id": "douiret-village",
-        "src": "/images/places/douiret-village.webp",
-        "alt": "The ruined hilltop village of Douiret in evening light",
-        "caption": "Douiret at the end of the day.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Skander zarrad",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "chenini-mosque-sunset",
         "src": "/images/places/chenini-mosque-sunset.webp",
         "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
@@ -45690,17 +45390,6 @@
         "width": 1440,
         "height": 956,
         "credit": "Josep M. Gracia",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "chott-el-jerid-horizon",
-        "src": "/images/destinations/chott-el-jerid-horizon.webp",
-        "alt": "Mirror-like seasonal water and salt expanse across Chott El Jerid",
-        "caption": "Shimmering desert horizon over the Chott El Jerid salt plain.",
-        "width": 1440,
-        "height": 936,
-        "credit": "Nagaboussi",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -45717,7 +45406,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "08:00",
         "durationMinutes": 30,
         "imageId": "djerba-blue-door",
         "summary": "Morning departure from your Djerba hotel."
@@ -45733,7 +45421,6 @@
           32.9844,
           10.2528
         ],
-        "illustrativeTime": "~10:00",
         "durationMinutes": 90,
         "imageId": "ksar-hadada",
         "summary": "Explore Ksar Haddada and the lunar stone ridges of Guermassa."
@@ -45749,7 +45436,6 @@
           32.9113,
           10.2622
         ],
-        "illustrativeTime": "~12:00",
         "durationMinutes": 120,
         "imageId": "douiret-village",
         "summary": "Berber ridge villages and traditional Dahar lunch."
@@ -45765,7 +45451,6 @@
           32.7886,
           10.5144
         ],
-        "illustrativeTime": "~14:30",
         "durationMinutes": 60,
         "imageId": "tataouine-ksar-ouled-soltane",
         "summary": "Walk the dramatic multi-storey vaulted ghorfas of southern Tunisia's most famous ksar."
@@ -45781,9 +45466,7 @@
           33.3681,
           10.9022
         ],
-        "illustrativeTime": "~16:15",
         "durationMinutes": 45,
-        "imageId": "chott-el-jerid-horizon",
         "summary": "Late-afternoon golden light over the Chahbania dunes and salt flats."
       },
       {
@@ -45797,7 +45480,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~18:00",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Return drive across the Roman causeway to Djerba."
@@ -45872,12 +45554,12 @@
         "cityName": "Djerba",
         "isAvailable": true,
         "schedule": {
-          "departureTime": "07:00",
-          "returnTime": "18:00",
+          "departureTime": "—",
+          "returnTime": "—",
           "durationHours": 11,
           "durationDays": 1,
           "overnightIncluded": false,
-          "scheduleNote": "Illustrative times. The operator confirms the hotel pickup time when your request is accepted."
+          "scheduleNote": "Your guide confirms the pickup time and the timings of the day."
         },
         "availability": {
           "availableDaysOfWeek": [
@@ -45989,17 +45671,6 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "ong-jemel-mos-espa",
-        "src": "/images/landmarks/ong-jemel-mos-espa.webp",
-        "alt": "Domed desert film structures of Mos Espa standing on the windswept plains near Nefta",
-        "caption": "The Mos Espa desert film set beside Ong Jemel in southern Tunisia.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Habib M'henni",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": true
-      },
-      {
         "id": "tataouine-ksar-ouled-soltane",
         "src": "/images/landmarks/tataouine-ksar-ouled-soltane.webp",
         "alt": "Multi-story vaulted Berber ghorfa grain silos around the courtyard of Ksar Ouled Soltane",
@@ -46008,7 +45679,7 @@
         "height": 960,
         "credit": "Majbri wael",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
+        "isPrimary": true
       },
       {
         "id": "ksar-hadada",
@@ -46067,7 +45738,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "07:00",
         "durationMinutes": 25,
         "imageId": "djerba-blue-door",
         "summary": "Morning collection in a dedicated vehicle from your Djerba hotel."
@@ -46083,7 +45753,6 @@
           32.7886,
           10.5144
         ],
-        "illustrativeTime": "~09:30",
         "durationMinutes": 55,
         "imageId": "tataouine-ksar-ouled-soltane",
         "summary": "15th-century multi-level Berber granary used in Episode I."
@@ -46099,7 +45768,6 @@
           33.1083,
           10.3356
         ],
-        "illustrativeTime": "~11:00",
         "durationMinutes": 120,
         "imageId": "ksar-hadada",
         "summary": "Guided walk in Chenini, Ksar Hadada film courtyard and traditional Tunisian lunch."
@@ -46115,7 +45783,6 @@
           33.5425,
           9.9672
         ],
-        "illustrativeTime": "~14:30",
         "durationMinutes": 90,
         "imageId": "matmata-troglodyte-pit",
         "summary": "Explore Matmata's subterranean Berber dwellings and the original trilogy courtyard of Hotel Sidi Driss."
@@ -46131,7 +45798,6 @@
           33.83,
           10.998
         ],
-        "illustrativeTime": "~18:00",
         "durationMinutes": 0,
         "imageId": "djerba-beach",
         "summary": "Evening return transfer to your Djerba hotel."

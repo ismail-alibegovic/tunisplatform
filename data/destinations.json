@@ -516,7 +516,7 @@
         "citySlug": "djerba",
         "name": "Midoun & Tourist Zone",
         "zone": "East coast hotels",
-        "pickupWindow": "Confirmed with your booking",
+        "pickupWindow": "Your guide confirms the pickup time",
         "coordinates": [
           33.83,
           10.998
@@ -528,7 +528,7 @@
         "citySlug": "djerba",
         "name": "Houmt Souk",
         "zone": "North coast & town",
-        "pickupWindow": "Confirmed with your booking",
+        "pickupWindow": "Your guide confirms the pickup time",
         "coordinates": [
           33.8756,
           10.8575
@@ -540,7 +540,7 @@
         "citySlug": "djerba",
         "name": "Aghir",
         "zone": "South-east coast hotels",
-        "pickupWindow": "Confirmed with your booking",
+        "pickupWindow": "Your guide confirms the pickup time",
         "coordinates": [
           33.765,
           11.023

@@ -314,37 +314,15 @@
     "familyFriendly": false,
     "images": [
       {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
+        "id": "houmt-souk-borj-el-kebir",
+        "src": "/images/places/houmt-souk-borj-el-kebir.webp",
+        "alt": "Stone walls and courtyard of the Borj El Kebir fortress in Houmt Souk",
+        "caption": "The fortress of Borj El Kebir, also called Borj Ghazi Mustapha.",
         "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 1080,
+        "credit": "Youssefbensaad",
+        "license": "CC BY-SA 4.0",
         "isPrimary": true
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -375,7 +353,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-borj-el-kebir",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -390,7 +368,6 @@
           10.867
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-beach",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -1915,35 +1892,13 @@
       {
         "id": "djerba-blue-door",
         "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea under a pale sky",
+        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
         "caption": "Whitewashed walls, a blue door and palms.",
         "width": 1440,
         "height": 960,
         "credit": "Anes mchayaa",
         "license": "Unsplash License",
         "isPrimary": true
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -1974,7 +1929,6 @@
           10.776
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-blue-door",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -1989,7 +1943,6 @@
           10.998
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-blue-door",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -3667,17 +3620,6 @@
         "isPrimary": false
       },
       {
-        "id": "activity-crocodile-profile",
-        "src": "/images/activities/activity-crocodile-profile.webp",
-        "alt": "Side profile of a young crocodile with textured scales and a golden eye",
-        "caption": "A young crocodile in close-up. Illustrative photo, not taken at the Djerba park.",
-        "width": 1440,
-        "height": 957,
-        "credit": "Gaetano Cessati",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
         "id": "djerba-crocodile-park-pool",
         "src": "/images/places/djerba-crocodile-park-pool.webp",
         "alt": "Crocodiles resting on sand among palm trees at the Djerba crocodile park",
@@ -3732,7 +3674,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-dome-shrine",
+        "imageId": "djerba-el-ghriba",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -3747,7 +3689,7 @@
           11.0029
         ],
         "durationMinutes": 0,
-        "imageId": "activity-crocodile-profile",
+        "imageId": "djerba-crocodile-park-pool",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -4425,35 +4367,13 @@
       {
         "id": "djerba-blue-door",
         "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea under a pale sky",
+        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
         "caption": "Whitewashed walls, a blue door and palms.",
         "width": 1440,
         "height": 960,
         "credit": "Anes mchayaa",
         "license": "Unsplash License",
         "isPrimary": true
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -4484,7 +4404,6 @@
           10.998
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-blue-door",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -5212,17 +5131,6 @@
         "credit": "Khalil Yamoun",
         "license": "Unsplash License",
         "isPrimary": true
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -5688,17 +5596,6 @@
         "credit": "Khalil Yamoun",
         "license": "Unsplash License",
         "isPrimary": true
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -7227,28 +7124,6 @@
         "credit": "Khalil Yamoun",
         "license": "Unsplash License",
         "isPrimary": true
-      },
-      {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
-        "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -7279,7 +7154,6 @@
           11.113
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-beach",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -7294,7 +7168,6 @@
           11.076
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -7813,14 +7686,14 @@
     "familyFriendly": false,
     "images": [
       {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
+        "id": "houmt-souk-borj-el-kebir",
+        "src": "/images/places/houmt-souk-borj-el-kebir.webp",
+        "alt": "Stone walls and courtyard of the Borj El Kebir fortress in Houmt Souk",
+        "caption": "The fortress of Borj El Kebir, also called Borj Ghazi Mustapha.",
         "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 1080,
+        "credit": "Youssefbensaad",
+        "license": "CC BY-SA 4.0",
         "isPrimary": true
       },
       {
@@ -7831,17 +7704,6 @@
         "width": 1440,
         "height": 956,
         "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
         "license": "Unsplash License",
         "isPrimary": false
       }
@@ -7874,7 +7736,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-borj-el-kebir",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -8138,7 +8000,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-dome-shrine",
+        "imageId": "djerba-el-ghriba",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -8536,14 +8398,14 @@
     "familyFriendly": false,
     "images": [
       {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
+        "id": "houmt-souk-borj-el-kebir",
+        "src": "/images/places/houmt-souk-borj-el-kebir.webp",
+        "alt": "Stone walls and courtyard of the Borj El Kebir fortress in Houmt Souk",
+        "caption": "The fortress of Borj El Kebir, also called Borj Ghazi Mustapha.",
         "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 1080,
+        "credit": "Youssefbensaad",
+        "license": "CC BY-SA 4.0",
         "isPrimary": true
       },
       {
@@ -8554,17 +8416,6 @@
         "width": 1440,
         "height": 956,
         "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
         "license": "Unsplash License",
         "isPrimary": false
       }
@@ -8597,7 +8448,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-borj-el-kebir",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {

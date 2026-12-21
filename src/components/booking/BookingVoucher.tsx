@@ -1,5 +1,6 @@
 "use client";
 
+import { scheduleSpanText } from "@/lib/pickupTime";
 import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { useMemo, useSyncExternalStore } from "react";
 import Image from "next/image";
@@ -417,7 +418,7 @@ export function BookingVoucher({
                       {v.departureReturn}
                     </dt>
                     <dd className="tabular-nums text-ink text-right">
-                      {booking.departureTime} – {booking.returnTime}
+                      {scheduleSpanText(booking.departureTime, booking.returnTime, locale)}
                       {durationText ? ` (${durationText})` : ""}
                     </dd>
                   </div>
