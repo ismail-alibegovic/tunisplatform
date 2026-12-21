@@ -1,0 +1,38 @@
+{
+  "essential-tunisia": {
+    "title": "Tunezja w pigułce",
+    "summary": "Amfiteatr i święte miasto, stolica i Kartagina, potem dwa dni na Saharze."
+  },
+  "roman-tunisia": {
+    "title": "Rzymska Tunezja",
+    "summary": "Dougga, Kartagina i El Dżem: trzy wielkie rzymskie miejsca, z Hammametu."
+  },
+  "family-getaway": {
+    "title": "Wakacje z dziećmi",
+    "summary": "Zwierzęta we Friguii, spokojny poranek na morzu i wielbłądy o zachodzie słońca. Krótkie dni, łatwe dla dzieci."
+  },
+  "family-land-adventure": {
+    "title": "Rodzinne dni na lądzie",
+    "summary": "Zwierzęta we Friguii, arena gladiatorów w El Dżem i wielbłądy o zachodzie słońca. Trzy krótkie dni bez rejsu, przez cały rok."
+  },
+  "authentic-tunisia": {
+    "title": "Prawdziwa Tunezja",
+    "summary": "Wioska na wzgórzach, targ i domowa kuchnia oraz stare miasto Mahdii."
+  },
+  "sahara-and-beyond": {
+    "title": "Sahara i nie tylko",
+    "summary": "Noc w obozie na pustyni w Ksar Ghilane, potem Kairuan, Monastyr i Mahdia na wybrzeżu."
+  },
+  "short-escapes": {
+    "title": "Krótkie wypady",
+    "summary": "Trzy półdniowe wyjazdy: ribat w Monastyrze, amfiteatr w El Dżem i rejs wzdłuż wybrzeża."
+  },
+  "grand-tunisia-experience": {
+    "title": "Wielka podróż po Tunezji",
+    "summary": "Tydzień wycieczek z hotelu: stolica, zabytki Sahelu, Sahara, Mahdia i Friguia."
+  },
+  "djerba-culture-and-crocodiles": {
+    "title": "Dżerba: kultura i krokodyle",
+    "summary": "Cały dzień na wyspie z garncarzami, El Ghriba i Djerbahood, a innego dnia krótki poranek w parku krokodyli i muzeum dziedzictwa. Dla gości mieszkających na Dżerbie."
+  }
+}

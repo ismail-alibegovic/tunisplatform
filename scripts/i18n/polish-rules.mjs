@@ -31,6 +31,9 @@ export function tags(text) {
 }
 
 const urls = (text) => [...text.matchAll(/https?:\/\/[^\s"')]+/g)].map((m) => m[0]).sort();
+/** Amounts and clock times ("€48", "120 EUR", "07:10"): commercial facts, not wording. */
+const facts = (text) =>
+  [...text.matchAll(/€\s?\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s?(?:€|EUR|PLN|zł|%)|\b\d{1,2}:\d{2}\b/g)].map((m) => m[0].replace(/\s/g, "")).sort();
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const DANGEROUS = /<\s*(script|iframe|object|embed|style)\b|javascript:|on[a-z]+\s*=/i;
 
@@ -72,6 +75,7 @@ export function comparePolishJson(base, head, file = "file") {
     if (!same(placeholders(a), placeholders(b))) problems.push(`${file} ${at}: placeholders changed (${placeholders(a).join(", ") || "none"} expected)`);
     if (!same(tags(a), tags(b))) problems.push(`${file} ${at}: markup tags changed`);
     if (!same(urls(a), urls(b))) problems.push(`${file} ${at}: links changed`);
+    if (!same(facts(a), facts(b))) problems.push(`${file} ${at}: a price, percentage or time changed`);
     if (DANGEROUS.test(b) && !DANGEROUS.test(a)) problems.push(`${file} ${at}: executable markup is not allowed`);
     if (b.length > a.length * 3 + 200) problems.push(`${file} ${at}: text is far longer than before; check it is a translation`);
   };

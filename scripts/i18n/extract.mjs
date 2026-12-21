@@ -212,8 +212,9 @@ async function runtimePass() {
 
   // Data the browser imports: packages and countries (UI store).
   const packages = JSON.parse(readFileSync(path.join(ROOT, "data/packages.json"), "utf8"));
-  for (const pkg of packages.packages ?? packages) {
-    for (const field of ["title", "summary"]) if (pkg[field]?.en) add("ui", pkg[field].en, { pl: !!pkg[field].pl, file: "data/packages.json" });
+  const plPackages = JSON.parse(readFileSync(path.join(ROOT, "data/i18n/pl/packages.pl.json"), "utf8"));
+  for (const pkg of packages) {
+    for (const field of ["title", "summary"]) if (pkg[field]?.en) add("ui", pkg[field].en, { pl: !!plPackages[pkg.slug]?.[field], file: "data/packages.json" });
   }
   const countries = JSON.parse(readFileSync(path.join(ROOT, "data/countries.json"), "utf8"));
   for (const c of countries.countries ?? countries) {

@@ -21,6 +21,7 @@ be secure. So the Polish translator works through GitHub pull requests:
 | File | Contents |
 | --- | --- |
 | `data/i18n/pl/excursions.pl.json` | Excursion and circuit texts (titles, programmes, FAQs) |
+| `data/i18n/pl/packages.pl.json` | Package names and summaries |
 | `data/i18n/pl/destinations.pl.json` | Town pages |
 | `data/i18n/pl/collections.pl.json` | Themed collections |
 | `data/i18n/pl/editorial.pl.json` | Editorial and guide texts |
@@ -33,9 +34,23 @@ The check (`scripts/i18n/polish-check.mjs`) accepts a change only if:
 - every changed file is in the list above;
 - only existing texts are reworded: no keys added or removed, no numbers changed;
 - identifiers, links and image paths (`id`, `slug`, `src`, `href`, …) are unchanged;
+- prices, percentages and clock times inside a text are unchanged;
 - placeholders such as `{0}`, `{city}` or `{count, plural, …}` are kept;
 - HTML tags and links in a text are kept, and no script or event handler is added;
 - no text is left empty.
+
+The check and its rules are read from `main`, not from the pull request, so a pull
+request cannot loosen the rules it is checked against.
+
+**Limits to know before inviting anyone:**
+
+- Most interface texts (buttons, labels, page copy) are written in the code, not in
+  these files. For those the translator writes a line in `i18n/pl-suggestions.md` and a
+  developer applies it.
+- The check reports a failure, but GitHub blocks the merge only after step 2 below.
+- The repository is public. Anyone can already read the commercial documents in `docs/`
+  and `data/`. If the translator (or anyone else) must not see them, the repository
+  has to become private first, and a fork then needs Read access to all of it.
 
 ## Setup steps for Ismail (once)
 

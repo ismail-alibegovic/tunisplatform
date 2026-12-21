@@ -5,6 +5,40 @@
 > longer "private"), and a Tataouine & Chenini day was added on request. The current decision
 > matrix is in `docs/FINAL-OPERATOR-UPDATE-2026-12.md`; the tables below are the earlier snapshot.
 
+## Second review, 21 December 2026 (acceptance audit)
+
+**Decision: no new Djerba product, variant or price.** The catalogue stays at seven Djerba
+products. The inventory still cannot be proven complete.
+
+**Sources tried.** `tours-sans-soucis.com`: DNS failure, then HTTP 502. GetYourGuide
+supplier page 410907 and its listings: HTTP 403. easyJet holidays: 404. Musement: redirects
+to a general page. Expedia: HTTP 429. No block was bypassed. What follows comes from
+public search-index snapshots, which sometimes contradict each other.
+
+| Listing | What the snapshots show | Compared with our product | Decision | Missing |
+|---|---|---|---|---|
+| t812375 Tataouine, Chenini & sunset at desert | Names Tours sans soucis. Causeway, salt lake, Ksar Hadada, lunch, sunset ending | Same route as `djerba-tataouine-chenini-berber-villages-day`; the sunset ending differs | Pending as a variant | Departure and return time, EUR adult price |
+| t871495 Berber villages and desert sunset | 8 h, dinner under the stars, optional camel ride. Provider differs between snapshots | Different: evening programme with dinner | Pending | Provider, stops, times, EUR price |
+| t804674 Sunset, Matmata, Tataouine & Star Wars 4x4 | Provider named once. 10 h, from USD 115 | Different from the Ksar Ghilane 4x4 day (about 13 h): other route and time of day | Pending | Stops, meals, EUR price and unit |
+| t813882 Sunset & sunrise desert tour with tent night | Provider named. 4.8 (373 reviews), from USD 115 to 144 | Different from both two-day trips: one tent night, sunset to sunrise | Pending | Departure time, dinner and breakfast, accommodation, EUR price |
+| t1135082 Star Wars and sunset | 10 h | Probably the same service as t804674 | Pending | Provider, stops |
+| t1362227; t1051007 (private 4x4 with lunch) | Title only | Unknown | Pending | Provider and programme |
+| t1065335 | Benneji Travel Djerba | - | Excluded: other operator | - |
+| Musement 489673, 489426, 494810, 489319, 494812, 494808, 489501, 489504 | From GBP 70 to EUR 118, 9 to 24 h | Overlap with the southern routes | Pending | Provider is not named |
+| Expedia a51911532, a51770382, a52581772, a52127827, a52153567 | EUR 49 to 99 where in euro | Overlap with the southern routes | Pending | Provider is not named |
+| Expedia a51690995 (pirate boat); quad, buggy, jet ski, SUP, dolphin boat and Swin-car listings | - | - | Excluded by the brief | - |
+
+The earlier report called the sunset 4x4 and the tent night "variants". The snapshots do not
+support that: their times, length and meals differ. They are separate services that wait for
+the supplier's programme.
+
+**Prices.** No EUR adult price from the supplier could be confirmed, so the "EUR 10 less"
+rule was applied to nothing. EUR 49, 80, 89 and 108 stay unapproved candidates. The only
+Djerba prices on the site are the operator's own: EUR 35 (cultural day) and EUR 45
+(crocodile park).
+
+## First review
+
 Prepared 21 December 2026 for the "Djerba offer completion and hotel pickup system"
 release (baseline `7b411a7`). It supersedes the three-product list in
 `docs/DJERBA-SUPPLIER-RESEARCH.md`.

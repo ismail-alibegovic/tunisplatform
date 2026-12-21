@@ -1047,7 +1047,7 @@ export const plMessages: Messages = {
     infants: "Niemowlęta",
     departureHub: "Miasto wyjazdu",
     bookNow: "Zarezerwuj wycieczkę",
-    requestQuote: "Zapytaj o wycenę VIP",
+    requestQuote: "Poproś o wycenę",
     learnMore: "Dowiedz się więcej",
     viewAll: "Zobacz wszystkie",
     quickStop: "Krótki postój",

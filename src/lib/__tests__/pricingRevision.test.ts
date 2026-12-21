@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import {
   discountFor,
   PACKAGES,
+  packageCities,
+  packageDays,
   packageMonths,
   pricePlan,
   quotePackage,
@@ -11,6 +13,14 @@ import {
   variantChoices,
   type PlanTrip,
 } from "@/lib/packages";
+import frCatalog from "@/lib/i18n/catalogs/fr.json";
+import deCatalog from "@/lib/i18n/catalogs/de.json";
+import itCatalog from "@/lib/i18n/catalogs/it.json";
+import bsCatalog from "@/lib/i18n/catalogs/bs.json";
+import { isDateAvailableForTour } from "@/lib/availability";
+import { registerCatalog } from "@/lib/i18n/catalog";
+import { getPackagesCopy } from "@/lib/i18n/packages";
+import { spanOf } from "@/lib/planEdit";
 import { TourSchema, type DepartureHubSlug, type Tour } from "@/types/domain";
 
 // The 2026 commercial revision (docs/COMMERCIAL-PRICING-REVISION.md).
@@ -335,6 +345,75 @@ describe("packages", () => {
     expect(wrongTown.package?.issues.map((i) => i.issue)).toContain("city");
     const vip = run({ tier: "vip", trips: [{ id: "v", slug: "nine-day-unesco-heritage-journey", city }, ...trips()] });
     expect(vip.onRequest).toBe(1);
+  });
+
+  it("need one departure town for all, the one the guest stays in", () => {
+    const run = (input: Partial<Parameters<typeof pricePlan>[0]>) =>
+      pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug, stayCity: city, ...input });
+    expect(run({}).package?.eligible).toBe(true);
+    // Each excursion leaves from Sousse too, so only the mix is wrong.
+    const mixed = run({ trips: trips().map((t, i) => (i === 0 ? { ...t, city: "sousse" as const } : t)) });
+    expect(mixed.package?.issues).toEqual([{ issue: "mixed-cities" }]);
+    expect(mixed.discount).toBe(0);
+    const elsewhere = run({ stayCity: "sousse" });
+    expect(elsewhere.package?.issues).toEqual([{ issue: "mixed-cities" }]);
+    expect(run({ stayCity: "sousse", trips: trips().map((t) => ({ ...t, city: "sousse" as const })) }).package?.eligible).toBe(true);
+  });
+
+  it("withhold the discount for a day that is not possible or outside the stay", () => {
+    const late = pricePlan({
+      trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug, unavailable: new Set(["t1"]),
+    });
+    expect(late.package?.issues).toEqual([{ issue: "date", slug: essential.tours[1] }]);
+    expect(late.discount).toBe(0);
+  });
+
+  it("fit the stay they recommend: every excursion runs on its own day from every town", () => {
+    const now = new Date(2027, 0, 1);
+    for (const pkg of PACKAGES) {
+      const month = packageMonths(pkg, bySlug)[0];
+      const start = `2027-${String(month).padStart(2, "0")}-10`;
+      for (const town of packageCities(pkg, bySlug)) {
+        // Best fit over the seven weekdays a holiday can start on.
+        const place = (left: string[], busy: string[], window: string[]): boolean =>
+          left.length === 0 ||
+          left.some((slug) =>
+            window.some((date) => {
+              const span = spanOf(date, tour(slug).durationDays);
+              return (
+                span.every((day) => window.includes(day) && !busy.includes(day)) &&
+                isDateAvailableForTour(tour(slug), date, town, now).available &&
+                place(left.filter((s) => s !== slug), [...busy, ...span], window)
+              );
+            }),
+          );
+        const fits = spanOf(start, 7).some((first) => place(pkg.tours, [], spanOf(first, packageDays(pkg, bySlug))));
+        expect(fits, `${pkg.slug} from ${town}`).toBe(true);
+      }
+    }
+  });
+
+  it("offer a family combination on land all year, without a boat", () => {
+    const land = PACKAGES.find((p) => p.slug === "family-land-adventure")!;
+    expect(packageMonths(land, bySlug)).toHaveLength(12);
+    expect(packageCities(land, bySlug)).toEqual(expect.arrayContaining(["monastir", "sousse", "hammamet", "mahdia"]));
+    for (const slug of land.tours) expect(slug).not.toMatch(/pirate|boat|cruise|sea/);
+    const line = (tours: string[]) => [...tours].sort().join();
+    expect(new Set(PACKAGES.map((p) => line(p.tours))).size).toBe(PACKAGES.length);
+  });
+
+  it("say how many excursions the price covers, naturally in six languages", () => {
+    registerCatalog("fr", frCatalog);
+    registerCatalog("de", deCatalog);
+    registerCatalog("it", itCatalog);
+    registerCatalog("bs", bsCatalog);
+    const say = (l: "en" | "pl" | "fr" | "de" | "it" | "bs") => [2, 3, 5].map((n) => getPackagesCopy(l).allIncluded(n));
+    expect(say("en")).toEqual(["both excursions included", "all 3 excursions included", "all 5 excursions included"]);
+    expect(say("pl")).toEqual(["obie wycieczki w cenie", "wszystkie 3 wycieczki w cenie", "wszystkich 5 wycieczek w cenie"]);
+    expect(say("fr")).toEqual(["les deux excursions incluses", "les 3 excursions incluses", "les 5 excursions incluses"]);
+    expect(say("de")).toEqual(["beide Ausflüge inklusive", "alle 3 Ausflüge inklusive", "alle 5 Ausflüge inklusive"]);
+    expect(say("it")).toEqual(["entrambe le escursioni incluse", "tutte le 3 escursioni incluse", "tutte le 5 escursioni incluse"]);
+    expect(say("bs")).toEqual(["oba izleta uključena", "sva 3 izleta uključena", "svih 5 izleta uključeno"]);
   });
 
   it("apply the package price only from the package minimum, counting adults", () => {

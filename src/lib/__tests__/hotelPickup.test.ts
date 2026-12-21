@@ -6,7 +6,9 @@ import {
   findListedHotelByName,
   getListedHotel,
   hasPickupSchedule,
+  pickupFromQuery,
   pickupRangeFor,
+  plannedPickupText,
   resolvePickup,
   searchPickupHotels,
 } from "../hotelPickup";
@@ -204,6 +206,21 @@ describe("resolving a mainland pickup", () => {
       hotel: "Some other hotel",
       time: null,
     });
+  });
+
+  it("reads a hotel from a link only for the town it was chosen in", () => {
+    const link = "?city=monastir&hotel=monastir-habib&session=morning";
+    expect(pickupFromQuery(link, "monastir")).toEqual({ hotelId: "monastir-habib", hotelText: "Habib", session: "morning" });
+    expect(pickupFromQuery(link, "sousse")).toEqual({});
+    expect(pickupFromQuery("?city=sousse&hotel=monastir-habib", "sousse")).toEqual({});
+    expect(pickupFromQuery("?city=monastir&hotelName=Villa%20Rose", "monastir")).toEqual({ hotelText: "Villa Rose" });
+    expect(pickupFromQuery("?hotel=monastir-habib", "monastir")).toEqual({});
+  });
+
+  it("says the hotel's own time, or that the guide confirms it", () => {
+    expect(plannedPickupText("en", "friguia-animal-park-family-safari", "monastir", "monastir-habib")).toBe("Planned pickup 07:15");
+    expect(plannedPickupText("en", "friguia-animal-park-family-safari", "sousse", "monastir-habib")).toMatch(/guide/);
+    expect(plannedPickupText("en", "camel-caravan-sunset-experience", "monastir", "monastir-habib")).toMatch(/guide/);
   });
 
   it("gives a range per town for price lists", () => {

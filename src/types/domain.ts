@@ -539,7 +539,6 @@ export const GuideSchema = z.object({
   available: z.boolean(),
   /** Null until the guide supplies an approved photo. Never generated. */
   photoImageId: z.string().nullable(),
-  yearsOfExperience: z.number().int().positive(),
   languages: z.array(GuideLanguageSchema).min(1),
   specialties: z.array(z.string()).default([]),
   regions: z.array(z.string()).default([]),
@@ -891,6 +890,9 @@ export const CustomTripRequestSchema = z.object({
       discountPerAdult: z.number().nonnegative(),
       totalPerAdult: z.number().nonnegative(),
       status: z.enum(["proposed", "operator-confirmed"]),
+      /** The minimum shown to the guest, and whether the operator has confirmed it. */
+      minAdults: z.number().int().min(1).nullable().optional(),
+      minAdultsStatus: z.enum(["proposed", "operator-confirmed"]).optional(),
     })
     .optional(),
   leadTraveller: LeadTravellerSchema,

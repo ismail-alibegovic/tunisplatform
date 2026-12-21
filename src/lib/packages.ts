@@ -1,4 +1,5 @@
 import { z } from "zod";
+import plPackages from "../../data/i18n/pl/packages.pl.json";
 import rawPackages from "../../data/packages.json";
 import {
   DEPARTURE_HUB_SLUGS,
@@ -50,7 +51,13 @@ export type ExcursionPackage = z.infer<typeof ExcursionPackageSchema>;
 
 export const PACKAGES: ExcursionPackage[] = z
   .array(ExcursionPackageSchema)
-  .parse(rawPackages);
+  .parse(
+    // Polish lives in its own file, so the Polish translator can edit it (docs/POLISH-TRANSLATION-WORKFLOW.md).
+    rawPackages.map((pkg) => {
+      const pl = (plPackages as Record<string, { title: string; summary: string } | undefined>)[pkg.slug];
+      return { ...pkg, title: { ...pkg.title, pl: pl?.title }, summary: { ...pkg.summary, pl: pl?.summary } };
+    }),
+  );
 
 export const getPackage = (slug: string) => PACKAGES.find((p) => p.slug === slug);
 
@@ -176,7 +183,17 @@ export interface PlanTrip {
   option?: VariantOption | null;
 }
 
-export type PackageIssue = "missing" | "city" | "on-request" | "clash" | "minimum" | "minimum-unset";
+export type PackageIssue =
+  | "missing"
+  | "city"
+  /** The excursions do not all leave from the town the guest stays in. */
+  | "mixed-cities"
+  | "on-request"
+  | "clash"
+  /** Not bookable on its day, or outside the stay. */
+  | "date"
+  | "minimum"
+  | "minimum-unset";
 
 export interface PlanPricing {
   /** Per adult. */
@@ -192,6 +209,9 @@ export interface PlanPricing {
     eligible: boolean;
     issues: { issue: PackageIssue; slug?: string }[];
     tripIds: string[];
+    /** The package's own excursions per adult, before and after the discount; no options. */
+    combined: number;
+    price: number;
   };
 }
 
@@ -206,8 +226,12 @@ export function pricePlan(input: {
   tier: Tier;
   adults: number;
   packageSlug?: string | null;
+  /** The town the guest stays in: the package leaves from there as a whole. */
+  stayCity?: DepartureHubSlug;
   /** Trip ids caught in a date clash. */
   clashing?: Set<string>;
+  /** Trip ids that cannot run on their day or do not fit the stay. */
+  unavailable?: Set<string>;
 }): PlanPricing {
   let subtotal = 0;
   let supplements = 0;
@@ -231,6 +255,7 @@ export function pricePlan(input: {
   if (pkg) {
     const issues: { issue: PackageIssue; slug?: string }[] = [];
     const tripIds: string[] = [];
+    const towns = new Set<DepartureHubSlug>(input.stayCity ? [input.stayCity] : []);
     let base = 0;
     for (const slug of pkg.tours) {
       // Only the first copy of each excursion counts.
@@ -240,19 +265,30 @@ export function pricePlan(input: {
         continue;
       }
       tripIds.push(trip.id);
+      towns.add(trip.city);
       const tour = input.tours.get(slug);
       if (!tour?.departureCitySlugs.includes(trip.city)) issues.push({ issue: "city", slug });
       const unit = units.get(trip.id);
       if (!unit) issues.push({ issue: "on-request", slug });
       else base += cents(unit.base);
       if (input.clashing?.has(trip.id)) issues.push({ issue: "clash", slug });
+      else if (input.unavailable?.has(trip.id)) issues.push({ issue: "date", slug });
     }
+    // One package, one departure town: its price is worked out per town.
+    if (towns.size > 1) issues.push({ issue: "mixed-cities" });
     // The package price needs the party to reach the package minimum (adults).
     if (pkg.minGuests === null) issues.push({ issue: "minimum-unset" });
     else if (input.adults < pkg.minGuests.value) issues.push({ issue: "minimum" });
     const eligible = issues.length === 0;
     if (eligible) discount = cents(discountFor(pkg.discount, euros(base)));
-    pkgResult = { slug: pkg.slug, eligible, issues, tripIds };
+    pkgResult = {
+      slug: pkg.slug,
+      eligible,
+      issues,
+      tripIds,
+      combined: euros(base),
+      price: euros(base - discount),
+    };
   }
 
   const perPerson = subtotal + supplements - discount;

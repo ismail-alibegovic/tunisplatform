@@ -10,7 +10,10 @@ import {
 } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
-import { calculateBookingPrice } from "@/lib/pricing";
+import { findListedHotelByName, hasPickupSchedule, plannedPickupText } from "@/lib/hotelPickup";
+import { pickLocalized } from "@/lib/i18n/catalog";
+import { getPackagesCopy } from "@/lib/i18n/packages";
+import { getPackage, unitPrice } from "@/lib/packages";
 import { getPlaceIds } from "@/lib/recommend";
 import { daysBetween, type TripPlan } from "@/lib/tripPlan";
 import { addDaysToIsoDate } from "@/lib/utils";
@@ -35,25 +38,6 @@ export interface PlanDocument {
   pageLabel: string;
 }
 
-/** The option and Standard or VIP variant a plan uses for one excursion. */
-export function findPlanVariant(
-  tour: Tour,
-  citySlug: DepartureHubSlug,
-  tier: TripPlan["tier"],
-) {
-  const option =
-    tour.departureOptions.find(
-      (opt) => opt.citySlug === citySlug && opt.isAvailable,
-    ) ??
-    tour.departureOptions.find((opt) => opt.isAvailable) ??
-    tour.departureOptions[0];
-  if (!option) return { option: undefined, variant: undefined };
-  const desired = tier === "vip" ? "private" : "group";
-  const variant =
-    option.variants.find((v) => v.tourType === desired) ?? option.variants[0];
-  return { option, variant };
-}
-
 /**
  * Everything the text summary and the PDF say, in one place and one language.
  * It never calls a price final or a day booked, because neither is true here.
@@ -66,6 +50,7 @@ export function createPlanDocument({
   pickupName,
   locale,
   today,
+  packageDiscount = 0,
 }: {
   plan: TripPlan;
   name: string;
@@ -74,6 +59,8 @@ export function createPlanDocument({
   pickupName?: string;
   locale: ActiveLocale;
   today: string;
+  /** Euros off per adult, as the planner worked it out; 0 when the package does not qualify. */
+  packageDiscount?: number;
 }): PlanDocument {
   const copy = getDiscoverCopy(locale).doc;
   const setup = getTripBuilderCopy(locale).setup;
@@ -84,17 +71,13 @@ export function createPlanDocument({
   const trips = plan.trips.flatMap((trip) => {
     const tour = bySlug.get(trip.slug);
     if (!tour) return [];
-    const { option, variant } = findPlanVariant(tour, trip.city, plan.tier);
-    const price =
-      variant && tour.departureCitySlugs.includes(trip.city)
-        ? calculateBookingPrice({
-            priceRule: variant.priceRule,
-            adults: plan.adults,
-            children: plan.children,
-            locale,
-          })
-        : null;
-    const amount = price && !price.isOnRequest ? price.total : null;
+    const option =
+      tour.departureOptions.find((opt) => opt.citySlug === trip.city && opt.isAvailable) ??
+      tour.departureOptions.find((opt) => opt.isAvailable) ??
+      tour.departureOptions[0];
+    // The planner's own price per adult, with the option chosen.
+    const unit = unitPrice(tour, trip.city, plan.tier, trip.option);
+    const amount = unit ? (unit.base + unit.supplement) * plan.adults : null;
     return [{ trip, tour, option, amount }];
   });
 
@@ -120,11 +103,16 @@ export function createPlanDocument({
       const times = option
         ? `${cityName(trip.city)} ${formatClock(option.schedule.departureTime)}, ${copy.back} ${formatClock(option.schedule.returnTime)}${tour.durationDays > 1 ? ` (+${tour.durationDays - 1})` : ""}`
         : cityName(trip.city);
+      const hotel = findListedHotelByName(trip.city, plan.hotel);
+      const pickup =
+        hotel && hasPickupSchedule(trip.slug, trip.city)
+          ? plannedPickupText(locale, trip.slug, trip.city, hotel.id)
+          : "";
       const stops = getPlaceIds(tour)
         .flatMap((id) => placeNames[id] ?? [])
         .join(", ");
       return [
-        { title: tour.title, detail: [times, stops].filter(Boolean).join(". ") },
+        { title: tour.title, detail: [times, pickup, stops].filter(Boolean).join(". ") },
       ];
     });
     for (const place of plan.places) {
@@ -146,6 +134,8 @@ export function createPlanDocument({
   });
 
   const priced = trips.flatMap(({ amount }) => amount ?? []);
+  const pkg = packageDiscount > 0 && plan.package ? getPackage(plan.package) : undefined;
+  const discount = pkg ? packageDiscount * plan.adults : 0;
   const party = [formatAdultsCount(plan.adults, locale)];
   if (plan.children > 0) {
     party.push(formatChildrenCount(plan.children, locale));
@@ -172,22 +162,33 @@ export function createPlanDocument({
     ],
     days,
     pricesTitle: copy.estimate,
-    prices: trips.map(({ tour, amount }) => ({
-      title: tour.title,
-      amount: amount === null ? copy.onRequest : formatPriceEur(amount, locale),
-    })),
+    prices: [
+      ...trips.map(({ tour, amount }) => ({
+        title: tour.title,
+        amount: amount === null ? copy.onRequest : formatPriceEur(amount, locale),
+      })),
+      ...(pkg
+        ? [
+            {
+              title: `${getPackagesCopy(locale).discount}: ${pickLocalized(pkg.title, locale)}`,
+              amount: `-${formatPriceEur(discount, locale)}`,
+            },
+          ]
+        : []),
+    ],
     total:
       priced.length > 0
         ? {
             label: copy.estimateTotal,
             amount: formatPriceEur(
-              priced.reduce((sum, amount) => sum + amount, 0),
+              priced.reduce((sum, amount) => sum + amount, 0) - discount,
               locale,
             ),
             note:
               [
                 priced.length < trips.length ? copy.partial : null,
                 plan.children > 0 ? copy.childRates : null,
+                pkg?.status === "proposed" ? getPackagesCopy(locale).planNote : null,
               ]
                 .filter(Boolean)
                 .join(" ") || undefined,

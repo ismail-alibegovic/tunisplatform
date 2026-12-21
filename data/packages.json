@@ -17,12 +17,10 @@
       "status": "proposed"
     },
     "title": {
-      "en": "Essential Tunisia",
-      "pl": "Tunezja w pigułce"
+      "en": "Essential Tunisia"
     },
     "summary": {
-      "en": "The amphitheatre and the holy city, the capital and Carthage, then two days in the Sahara.",
-      "pl": "Amfiteatr i święte miasto, stolica i Kartagina, potem dwa dni na Saharze."
+      "en": "The amphitheatre and the holy city, the capital and Carthage, then two days in the Sahara."
     }
   },
   {
@@ -43,12 +41,10 @@
       "status": "proposed"
     },
     "title": {
-      "en": "Roman Tunisia",
-      "pl": "Rzymska Tunezja"
+      "en": "Roman Tunisia"
     },
     "summary": {
-      "en": "Dougga, Carthage and El Jem: the three great Roman sites, from Hammamet.",
-      "pl": "Dougga, Kartagina i El Dżem: trzy wielkie rzymskie miejsca, z Hammametu."
+      "en": "Dougga, Carthage and El Jem: the three great Roman sites, from Hammamet."
     }
   },
   {
@@ -69,12 +65,34 @@
       "status": "proposed"
     },
     "title": {
-      "en": "Family Getaway",
-      "pl": "Wakacje z dziećmi"
+      "en": "Family Getaway"
     },
     "summary": {
-      "en": "Animals at Friguia, a calm morning at sea and a camel ride at sunset. Short days, easy for children.",
-      "pl": "Zwierzęta we Friguii, spokojny poranek na morzu i wielbłądy o zachodzie słońca. Krótkie dni, łatwe dla dzieci."
+      "en": "Animals at Friguia, a calm morning at sea and a camel ride at sunset. Short days, easy for children."
+    }
+  },
+  {
+    "slug": "family-land-adventure",
+    "image": "activity-camel-caravan",
+    "tours": [
+      "friguia-animal-park-family-safari",
+      "el-jem-roman-amphitheatre-half-day",
+      "camel-caravan-sunset-experience"
+    ],
+    "discount": {
+      "type": "percent",
+      "value": 7
+    },
+    "status": "proposed",
+    "minGuests": {
+      "value": 4,
+      "status": "proposed"
+    },
+    "title": {
+      "en": "Family Days on Land"
+    },
+    "summary": {
+      "en": "Animals at Friguia, the gladiators' arena at El Jem and camels at sunset. Three short days without a boat, all year."
     }
   },
   {
@@ -95,12 +113,10 @@
       "status": "proposed"
     },
     "title": {
-      "en": "Authentic Tunisia",
-      "pl": "Prawdziwa Tunezja"
+      "en": "Authentic Tunisia"
     },
     "summary": {
-      "en": "A village in the hills, a market and a home kitchen, and the old town of Mahdia.",
-      "pl": "Wioska na wzgórzach, targ i domowa kuchnia oraz stare miasto Mahdii."
+      "en": "A village in the hills, a market and a home kitchen, and the old town of Mahdia."
     }
   },
   {
@@ -121,12 +137,10 @@
       "status": "proposed"
     },
     "title": {
-      "en": "Sahara & Beyond",
-      "pl": "Sahara i nie tylko"
+      "en": "Sahara & Beyond"
     },
     "summary": {
-      "en": "A night in a desert camp at Ksar Ghilane, then Kairouan, Monastir and Mahdia on the coast.",
-      "pl": "Noc w obozie na pustyni w Ksar Ghilane, potem Kairuan, Monastyr i Mahdia na wybrzeżu."
+      "en": "A night in a desert camp at Ksar Ghilane, then Kairouan, Monastir and Mahdia on the coast."
     }
   },
   {
@@ -147,12 +161,10 @@
       "status": "proposed"
     },
     "title": {
-      "en": "Short Escapes",
-      "pl": "Krótkie wypady"
+      "en": "Short Escapes"
     },
     "summary": {
-      "en": "Three half days: the Monastir ribat, the El Jem amphitheatre and a boat along the coast.",
-      "pl": "Trzy półdniowe wyjazdy: ribat w Monastyrze, amfiteatr w El Dżem i rejs wzdłuż wybrzeża."
+      "en": "Three half days: the Monastir ribat, the El Jem amphitheatre and a boat along the coast."
     }
   },
   {
@@ -175,12 +187,10 @@
       "status": "proposed"
     },
     "title": {
-      "en": "Grand Tunisia Experience",
-      "pl": "Wielka podróż po Tunezji"
+      "en": "Grand Tunisia Experience"
     },
     "summary": {
-      "en": "A week of excursions from your hotel: the capital, the Sahel heritage, the Sahara, Mahdia and Friguia.",
-      "pl": "Tydzień wycieczek z hotelu: stolica, zabytki Sahelu, Sahara, Mahdia i Friguia."
+      "en": "A week of excursions from your hotel: the capital, the Sahel heritage, the Sahara, Mahdia and Friguia."
     }
   },
   {
@@ -200,12 +210,10 @@
       "status": "proposed"
     },
     "title": {
-      "en": "Djerba Culture & Crocodiles",
-      "pl": "Dżerba: kultura i krokodyle"
+      "en": "Djerba Culture & Crocodiles"
     },
     "summary": {
-      "en": "A full island day with potters, El Ghriba and Djerbahood, then a short morning at the crocodile park and heritage museum on another day. For guests staying on Djerba.",
-      "pl": "Cały dzień na wyspie z garncarzami, El Ghriba i Djerbahood, a innego dnia krótki poranek w parku krokodyli i muzeum dziedzictwa. Dla gości mieszkających na Dżerbie."
+      "en": "A full island day with potters, El Ghriba and Djerbahood, then a short morning at the crocodile park and heritage museum on another day. For guests staying on Djerba."
     }
   }
 ]

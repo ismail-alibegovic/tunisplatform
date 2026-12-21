@@ -1323,6 +1323,10 @@
   "en": "Leaves {0} · back {1}",
   "pl": true
  },
+ "1vtelg5k6o6": {
+  "en": "Pickup time confirmed by your guide",
+  "pl": true
+ },
  "3klm7xwpdj": {
   "en": "Hotel pickup {0} · exact time for your hotel",
   "pl": true
@@ -1403,6 +1407,10 @@
   "en": "Both",
   "pl": true
  },
+ "1ytuu922wte": {
+  "en": "Your pickup time is shown with each excursion below. Tunisian time; your guide reconfirms it.",
+  "pl": true
+ },
  "8kmq5szir5": {
   "en": "The list covers up to {0} days at a time.",
   "pl": true
@@ -1466,9 +1474,6 @@
  "kmt3rnli5c": {
   "en": "Packages",
   "pl": true
- },
- "ezj4zsvf8b": {
-  "en": "{0, plural, one {# excursion} other {# excursions}}"
  },
  "r1amjd3s82": {
   "en": "Standard, per person",
@@ -2073,20 +2078,20 @@
   "en": "We found no departure of {title} on a free day. It is set for {date}; change the day beside it.",
   "pl": true
  },
- "1vtelg5k6o6": {
-  "en": "Pickup time confirmed by your guide",
-  "pl": true
- },
- "1enxufosd2s": {
-  "en": "Planned pickup {0}",
-  "pl": true
- },
  "213wfygqt2k": {
   "en": "{title} does not run during your dates.",
   "pl": true
  },
  "1g6sj2clpby": {
   "en": "Unavailable on selected date.",
+  "pl": true
+ },
+ "1e21vq8msrp": {
+  "en": "for {who}",
+  "pl": true
+ },
+ "1liafhsyyts": {
+  "en": "child rates are confirmed with your quote.",
   "pl": true
  },
  "3vbzwpmd4e": {
@@ -2201,16 +2206,8 @@
   "en": ", {n} places",
   "pl": true
  },
- "1e21vq8msrp": {
-  "en": "for {who}",
-  "pl": true
- },
  "299qqlzg1p6": {
   "en": "+ {n} on request, priced by the operator.",
-  "pl": true
- },
- "1liafhsyyts": {
-  "en": "child rates are confirmed with your quote.",
   "pl": true
  },
  "101mknll9k3": {
@@ -2561,6 +2558,10 @@
   "en": "Your selected date ({0}) is in {1}, while your season filter is set to {2}. Availability is checked for your exact date without changing it.",
   "pl": true
  },
+ "1enxufosd2s": {
+  "en": "Planned pickup {0}",
+  "pl": true
+ },
  "1au32krf91q": {
   "en": "angielski",
   "pl": true
@@ -2573,6 +2574,9 @@
  },
  "mfsnjwttzu": {
   "en": "{0, plural, one {# Infant} other {# Infants}}"
+ },
+ "ezj4zsvf8b": {
+  "en": "{0, plural, one {# excursion} other {# excursions}}"
  },
  "2dxz5fjzv9": {
   "en": "{0, plural, one {# hour} other {# hours}}"
@@ -5098,8 +5102,8 @@
   "en": "Book excursion",
   "pl": true
  },
- "1pr0lzn6i34": {
-  "en": "Request VIP quote",
+ "boa8jfs106": {
+  "en": "Request a quote",
   "pl": true
  },
  "17v5trdprpf": {
@@ -6562,10 +6566,6 @@
   "en": "Request booking",
   "pl": true
  },
- "boa8jfs106": {
-  "en": "Request a quote",
-  "pl": true
- },
  "1cf0xl0sc9x": {
   "en": "Nothing is paid now.",
   "pl": true
@@ -7722,7 +7722,7 @@
  "26x4wo7t24r": {
   "en": "ƒ packages.allIncluded",
   "pl": true,
-  "fn": "(n) => `all ${n} excursions included`"
+  "fn": "(n) => n === 2 ? \"both excursions included\" : `all ${n} excursions included`"
  },
  "22qsq00a3mz": {
   "en": "ƒ packages.separatelyLine",
@@ -7732,10 +7732,10 @@
  "189xux5jlfk": {
   "en": "ƒ packages.minimum",
   "pl": true,
-  "fn": "(n) => `Minimum ${n} guests`"
+  "fn": "(n) => `Minimum ${n} adults`"
  },
- "1l31jlcwjtu": {
-  "en": "Proposed minimum, to be confirmed by the operator. Adults count towards it.",
+ "1ed6s7lg45i": {
+  "en": "Proposed minimum, to be confirmed by the operator. Children do not count towards it.",
   "pl": true
  },
  "1ycacbfmtj7": {
@@ -7841,10 +7841,20 @@
   "pl": true,
   "fn": "(title) => `${title} is on request from this town.`"
  },
+ "1dwv3pmrbay": {
+  "en": "ƒ packages.issue.mixed-cities",
+  "pl": true,
+  "fn": "(town) => `The package price needs every excursion to leave from ${town}, the town you stay in.`"
+ },
  "1ef150bl0e4": {
   "en": "ƒ packages.issue.clash",
   "pl": true,
   "fn": "(title) => `${title} clashes with another trip.`"
+ },
+ "1pe5nwrgdsw": {
+  "en": "ƒ packages.issue.date",
+  "pl": true,
+  "fn": "(title) => `${title} cannot go on the day chosen for it, or falls outside your stay.`"
  },
  "lryls3hga5": {
   "en": "ƒ packages.issue.minimum",
@@ -7855,6 +7865,20 @@
   "en": "ƒ packages.issue.minimum-unset",
   "pl": true,
   "fn": "() => \"The package's minimum group size is still to be confirmed, so it is quoted on request.\""
+ },
+ "2cx1jkx2anv": {
+  "en": "ƒ packages.oneTown",
+  "pl": true,
+  "fn": "(town) => `Leave from ${town} for all`"
+ },
+ "9x99tglj6t": {
+  "en": "ƒ packages.notInTown",
+  "pl": true,
+  "fn": "(town) => `This package does not leave from ${town} as a whole. Choose another town or send a request.`"
+ },
+ "1g7rjauu7cp": {
+  "en": "Send a request: the operator prices this combination for you.",
+  "pl": true
  },
  "zt8nznkr2f": {
   "en": "Remove package",
@@ -10260,6 +10284,14 @@
  },
  "1rqk158zygu": {
   "en": "Animals at Friguia, a calm morning at sea and a camel ride at sunset. Short days, easy for children.",
+  "pl": true
+ },
+ "xg2axqkx9g": {
+  "en": "Family Days on Land",
+  "pl": true
+ },
+ "144ygv58j2p": {
+  "en": "Animals at Friguia, the gladiators' arena at El Jem and camels at sunset. Three short days without a boat, all year.",
   "pl": true
  },
  "1qtc3f8v4ii": {

@@ -1918,7 +1918,7 @@ export const enMessages: Messages = {
     infants: "Infants",
     departureHub: "Departure city",
     bookNow: "Book excursion",
-    requestQuote: "Request VIP quote",
+    requestQuote: "Request a quote",
     learnMore: "Learn more",
     viewAll: "View all",
     quickStop: "Quick stop",
