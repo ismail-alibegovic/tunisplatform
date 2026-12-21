@@ -30,8 +30,14 @@ const AUTHORISED_DJERBA = [
   "djerba-ksar-ghilane-matmata-jeep-day",
   "djerba-south-tunisia-two-day",
   "djerba-tozeur-matmata-douz-two-day",
-  // Added 21 December 2026 from the supplier's own programme list, on request.
   "djerba-tataouine-chenini-berber-villages-day",
+  "djerba-douz-matmata-toujane-jeep-day",
+  "djerba-matmata-toujane-berber-day",
+  "djerba-houmt-souk-night-walk-street-food",
+  "djerba-guellala-pottery-museum-sunset",
+  "djerba-lac-sale-douiret-berber-day",
+  "djerba-sahara-camp-overnight-4x4",
+  "djerba-ksar-ghilane-sunset-4x4",
 ];
 // Excluded as specialist activities that need contractors the operator has
 // not secured (docs/DJERBA-SUPPLIER-INVENTORY.md). They must never appear.
