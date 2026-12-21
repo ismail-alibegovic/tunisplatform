@@ -1,6 +1,6 @@
 # Adaymore: paketi, rezervacija i katalog — dizajn
 
-Datum: 21. 12. 2026. Status: čeka odobrenje Ismaila.
+Datum: 21. 12. 2026. Status: dopunjen poslije Ismailovih primjedbi, čeka odobrenje.
 
 Oznake: **[Ismail]** = zadano; **[prijedlog]** = izbor izvođača koji Ismail može promijeniti;
 **[čeka]** = poslovni podatak bez kojeg se radi dalje, uz oznaku da nije potvrđen.
@@ -23,7 +23,7 @@ odrasla, a popust traži 4.
 - preview je provjeren na telefonu i poznat je commit koji služi.
 
 **Van obima:** produkcija, domena, indeksiranje, stvarno plaćanje, stvarno slanje zahtjeva i
-e-mailova, novi vizuelni identitet, konačno ime, pozivanje poljskog saradnika.
+e-mailova, izmjena pravila o otkazivanju, novi vizuelni identitet, konačno ime, pozivanje poljskog saradnika.
 
 **Ne smije se desiti:** izmišljen podatak prikazan kao potvrđen; tekst ili fotografija preuzeti s
 GetYourGuidea; povučena ponuda koja se vrati kroz paket, pretragu ili stari link; nestala ranija
@@ -46,70 +46,79 @@ usklađuju s katalogom iz PR #7, ne obrnuto.
 2. Skraćeni planer: manje posla, ali gost ostaje na dugoj stranici s više od 50 izleta.
 3. Obični checkout: isti koraci kao za izlet, ali je građen za jedan datum pa traži najveću preradu.
 
-## 4. Pravilo o minimumu [Ismail]
+## 4. Pravilo o 4 osobe [Ismail]
 
-Minimum je ukupan broj putnika koji treba da **polazak ide**. Nije uslov za cijenu i ne mora ga
-ispuniti jedna rezervacija.
+Uzor su javni uslovi konkurenta Depart Travel Services
+(<https://depart-travel-services.com/en/terms-and-conditions/>, tačka 3.1, pročitano 21. 12. 2026):
+izlet ide s najmanje 4 učesnika, u vozilu mogu biti i drugi putnici, a ako ih nije 4 i gost ne
+prihvati doplatu, agencija može otkazati. Njihove cijene za pakete i Circuits su „za bazu od 4 osobe“.
+Preuzima se pravilo, ne tekst.
 
-- Cijena paketa ista je za 1, 2 ili 4 osobe. Uslov `minimum` više ne ukida popust ni u planeru
-  (`src/lib/packages.ts`, `pricePlan`). Ostali uslovi ostaju: svi izleti, isti grad, bez sudara
-  datuma, cijena poznata.
-- Paket bez zadanog minimuma zadržava cijenu, uz „minimum potvrđuje tim“.
-- Tekst: „Polazak od ukupno 4 osobe. Možete se prijaviti i sami ili u paru.“
-- Ispod minimuma u zahtjevu i potvrdi: „Ako se ne skupi dovoljno putnika, tim vam nudi drugi
-  termin, VIP ili otkazivanje bez troška.“
+- Važi za Standard izlete i pakete. VIP je zasebna vožnja, pa se na njega ne odnosi **[prijedlog]**.
+- 4 je ukupan broj putnika na polasku, uključujući djecu **[prijedlog]**. Gost može poslati zahtjev
+  za jednu ili dvije osobe.
+- Cijena paketa ista je za svaki broj putnika. Uslov `minimum` više ne ukida popust.
+- Tekst na izletu, paketu i u zahtjevu: „Polazak od najmanje 4 osobe. U vozilu vam se mogu pridružiti
+  drugi putnici.“
+- U zahtjevu ispod 4 osobe još i: „Ako se ne skupe 4 osobe, polazak je moguć uz doplatu ili se
+  otkazuje.“ Iznos doplate se ne izmišlja, javlja ga tim.
+- Sajt ne obećava drugi termin ni otkazivanje bez troška. Postojeći tekst o otkazivanju se ne mijenja.
 - Dugme „Plan for 4 adults“ se uklanja. Preporučeni boravak ostaje odvojen podatak.
-- Broj 4 i postoci popusta nose oznaku prijedloga dok ih operator ne potvrdi.
 
 ## 5. Stranica paketa i zahtjev
 
+Paket je gotova ponuda sa sniženjem. **Gost ga ne može mijenjati [Ismail].** Bira samo grad polaska,
+datume boravka i broj putnika.
+
 ```
-Osnove Tunisa
+Osnove Tunisa                                   -10%
 3 izleta u jednoj cijeni
-202 € po osobi · iz Monastira      odvojeno 225 €, ušteda 23 €
-Polazak od ukupno 4 osobe. Možete se prijaviti i sami ili u paru.
+202 € po osobi    ~~225 €~~   · iz Monastira
+Polazak od najmanje 4 osobe. U vozilu vam se mogu pridružiti drugi putnici.
+
+U cijenu ulazi
+  1  El Jem i Kairouan
+  2  Tunis, Kartaga i Sidi Bou Saïd
+  3  Dvodnevna Sahara
 
 Polazak      [ Monastir v ]        <- mijenja cijenu odmah
 Boravak      [ dolazak ] [ odlazak ]
-Putnici      odrasli 2 · djeca 3–12: 0 · do 3: 0
-Predloženi raspored
-  uto 29. 12.  El Jem i Kairouan
-  čet 31. 12.  Tunis, Kartaga i Sidi Bou Saïd
-  sub  2. 1.   Dvodnevna Sahara
-  [ Promijeni raspored u planeru ]
-Ukupno       404 € za 2 odrasla
-[ Nastavi na podatke ]
+Putnici      odrasli 2 · djeca do 12: 1
+Ukupno       505 €   (2 x 202 € + 1 x 101 €)
+[ Rezerviši paket ]
 ```
 
 - Drugi korak je jedan ekran: ime, prezime, e-mail, telefon; opcionalno WhatsApp, hotel i napomena.
-  „Hotel još ne znam“ je dovoljan izbor. Pregled s iznosom i dugmetom „Izmijeni“ ostaje vidljiv.
-- Izmjena odabira i povratak unazad čuvaju unesene podatke, uključujući dugme preglednika.
-- Raspored pravi postojeća logika planera. Ako izleti ne staju u boravak ili ne voze tih dana,
-  stranica to kaže, predloži duži boravak i dopusti slanje: „raspored potvrđuje tim“.
-- Prvo se nudi grad gosta. Ako paket iz njega ne ide, piše odakle ide.
-- Dvodnevna Sahara nudi izbor hotel ili kamp samo gdje obje opcije postoje. Doplata se vidi odmah i
-  ne ulazi u popust.
-- Standard je zadan. VIP za paket ide kao upit iz istog obrasca, bez obećane cijene paketa.
-- Djeca: 50% cijene svakog izleta iz kataloga, prikazano zasebno. Popust paketa na djecu se ne
-  računa dok ga operator ne potvrdi. Uzrast do 3 godine ostaje „uz ponudu“.
+  „Hotel još ne znam“ je dovoljan izbor. Pregled s iznosom ostaje vidljiv.
+- Promjena grada, datuma ili putnika i povratak unazad čuvaju unesene podatke.
+- Dane izleta unutar boravka određuje tim. Stranica provjerava da paket staje u boravak i da izleti
+  voze u tom periodu. Ako ne staju, to kaže i predloži duži boravak ili period u kojem paket ide.
+- Nema izmjene izleta, prelaska na VIP ni izbora noćenja unutar paketa. Noćenje na kojem se zasniva
+  cijena paketa piše u sadržaju.
+- **Djeca do 12 godina, uključujući i 12, plaćaju 50% [Ismail]**, bez izuzetaka po uzrastu i bez
+  oznake „čeka potvrdu“. U paketu je to 50% snižene cijene paketa. Isto pravilo važi za sve izlete i
+  Circuits koji imaju cijenu. Tri VIP cijene koje odstupaju i prazna dječija polja se usklađuju.
 - Na telefonu je dugme s iznosom u donjoj traci dok gost ne dođe do obrasca.
-- Zahtjev koristi postojeći servis i `packageOffer` zapis. Potvrda kaže da je ovo demo, da ništa
-  nije poslano operateru i šta bi tim potvrdio. Stari zapisi ostaju čitljivi.
-- Kartica paketa ima **jedno** dugme koje vodi na stranicu paketa. „Rezerviši“ na stranici vodi na
-  obrazac. Stari linkovi `/build-your-trip?package=…` nastavljaju raditi.
+- Zahtjev koristi postojeći servis i `packageOffer` zapis. Potvrda kaže da je ovo demo i da ništa nije
+  poslano operateru. Stari zapisi ostaju čitljivi.
+- Kartica paketa ima **jedno** dugme koje vodi na stranicu paketa.
 
-## 6. Početna
+**Plan your own ostaje zaseban [Ismail].** U njemu gost slaže šta hoće po redovnim cijenama, bez popusta
+paketa. Ako složi iste izlete kao gotov paket, planer pokaže link: „Ovo postoji kao paket za 202 €“
+**[prijedlog]**. Stari linkovi `/build-your-trip?package=…` vode na stranicu paketa.
+
+## 6. Početna: paketi su glavna reklama [Ismail]
 
 Redoslijed: hero, paketi, izbor po gradu/trajanju/sezoni, zatim postojeće sekcije.
 
-- Hero zadržava fotografiju i stil. Naslov govori o koristi: više Tunisa, a i dalje vrijeme za hotel.
-  Kratko ispod: jedna cijena za više izleta, vodiči s preko 20 godina iskustva. Glavna akcija je
-  **Pogledaj pakete**, a pretraga izleta je druga.
-- Tri kartice **[prijedlog]**: Osnove Tunisa (prvi put), Rimski Tunis (historija) i Kratki bijegovi
-  od aprila do oktobra, odnosno Sahara i dalje od novembra do marta. Ako je izabrana Djerba, idu
-  Djerba paketi.
-- Kartica: naziv, broj i nazivi izleta, cijena po osobi za cijeli paket, grad te cijene, odvojena
-  cijena i ušteda, minimum, dugme. Ušteda se računa iz stvarnih cijena i postotka paketa.
+- **Hero** zadržava fotografiju i stil, ali reklamira pakete: više izleta u jednoj cijeni, najveće
+  stvarno sniženje i najniža cijena paketa. Glavna akcija je **Pogledaj pakete**, pretraga izleta je
+  druga. Kratko ispod: kraći izleti ostavljaju vrijeme za hotel, vodiči imaju preko 20 godina iskustva.
+- **Paketi odmah ispod:** tri velike kartice, pa red sa svim ostalim aktivnim paketima i prekidač
+  Obala / Djerba. Prve tri **[prijedlog]**: Osnove Tunisa, Rimski Tunis i sezonski paket (Kratki
+  bijegovi od aprila do oktobra, Sahara i dalje od novembra do marta).
+- Kartica: postotak sniženja, naziv, broj i nazivi izleta, precrtana odvojena cijena, cijena po osobi,
+  grad te cijene, dugme. Sniženje se računa iz stvarnih cijena, pa se ne može razići sa stranicom paketa.
 - Family Getaway i Family Days on Land ostaju povučeni.
 
 ## 7. Ostali tokovi rezervacije
@@ -144,10 +153,30 @@ opis od 112 do 213 znakova i jednu generičku uključenu stavku.
   šta čeka potvrdu. Uskladi se i razlika: 64 jedinstvena ID-ja na karticama (PR #5) prema 60 (PR #7).
 - Novi tekstovi postoje na EN, PL, BS, FR, DE i IT. Naziv varijante je svuda VIP.
 
-**Povlačenje.** Popis iz zahtjeva ostaje. Povlače se i **[prijedlog]**
-`three-day-sahara-camel-bivouac-trek` (cijeli program je hod i jahanje s karavanom) i `t1048528`
-(ronjenje je jedina aktivnost). Provjera obuhvata katalog, kolekcije, početnu, cjenovnik, pretragu,
+**Povlačenje.** Popis iz zahtjeva ostaje. `three-day-sahara-camel-bivouac-trek` i ronjenje `t1048528`
+bili su samo kandidati. Ostaju, jer ih nudi i Depart. Provjera obuhvata katalog, kolekcije, početnu, cjenovnik, pretragu,
 mapu, planer, spremljeno, poređenje i pakete. Direktan URL daje 404.
+
+### Sve što nudi Depart [Ismail]
+
+Uporedno je pregledano svih 90 zapisa njihove ponude i engleski dio sajta (21. 12. 2026). Isti izlet se
+kod njih ponavlja po gradu i tipu. Adaymore pokriva većinu; nedostaje šest programa:
+
+| Depart | Njihova cijena | Adaymore |
+|---|---|---|
+| Pijaca u Houmt Souku i riba s roštilja | 29 € | novi izlet, Djerba |
+| Pijaca u Midounu fijakerom | 25 € | novi izlet, Djerba |
+| Noć u Ksar Jouamaa | 150 € | novi dvodnevni izlet |
+| Noć u beduinskim šatorima u Sabriji s Djerbe | 160 € | novi dvodnevni izlet |
+| Pješačenje po jugu, 7 dana | 750–1150 €, po broju osoba i sezoni | novi Circuit |
+| Cijeli Tunis, 13 dana | nije objavljena | novi Circuit |
+
+- Novi programi imaju vlastiti tekst i licencirane slike. Konkurentski tekst, fotografije i brend se ne
+  preuzimaju. Do cijene i potvrde operatera idu „na upit“.
+- **Ne vraćaju se** quad, buggy, jahanje kamile i konja, jet ski i parasailing, uključujući sedmodnevni
+  put s kamilama. Depart ih ima, ali ih je operator izričito tražio da se uklone.
+- Hoteli, najam smještaja i organizacija događaja su zasebne usluge i ne ulaze u ovaj posao. Transfer i
+  grupni upit već postoje.
 
 ## 9. Cijene i pickup
 
@@ -161,7 +190,7 @@ mapu, planer, spremljeno, poređenje i pakete. Direktan URL daje 404.
 
 ## 10. Provjera
 
-- Testovi prije koda za: cijenu paketa za 1, 2 i 4 osobe, raspored, djecu, zahtjev, povučene ponude,
+- Testovi prije koda za: cijenu paketa za 1, 2 i 4 osobe, djecu do 12, zahtjev, stare linkove paketa, povučene ponude,
   tabelu cijena i zadnji datum za Circuits.
 - Typecheck, lint, i18n provjera, unit i relevantni E2E. 24 ranija pada se razvrstaju: stvarna greška,
   zastarjela pretpostavka ili nestabilan test. Test se mijenja samo uz zapisan razlog.
@@ -175,18 +204,16 @@ mapu, planer, spremljeno, poređenje i pakete. Direktan URL daje 404.
 
 1. **Preview 1:** osnova i preuzeti commitovi, pravilo o minimumu, stranica paketa, početna, tokovi
    rezervacije.
-2. **Preview 2:** 26 stranica s podacima, 7 označenih, povlačenja, pickup, prijevodi, evidencija.
+2. **Preview 2:** 26 stranica s podacima, 7 označenih, 6 programa po uzoru na Depart, povlačenja, pickup, prijevodi, evidencija.
 3. Završni izvještaj: commit, URL, šta je preuzeto, šta je provjereno na previewu a šta samo lokalno.
 
 ## 12. Čeka Ismaila ili Zohajra
 
 Ništa od ovoga ne zaustavlja rad.
 
-1. Minimum 4 i popusti 5–10% po paketu; računaju li se djeca; do kada tim javlja da polazak ne ide.
-2. Smije li se gostu obećati drugi termin, VIP ili otkazivanje bez troška.
-3. Otvorene cijene iz dijela 9.
+1. Iznos doplate kad nema 4 osobe.
+2. Cijene za šest novih programa i otvorene cijene iz dijela 9.
+3. Popusti 5–10% po paketu su u podacima još označeni kao prijedlog.
 4. Djerba pickup tabela za novu sezonu; dva naziva Meliá u Mahdiji.
-5. Ostaju li na upit novogodišnji izleti `t1599784` i `t1608999`, katamaran `t869617` i brodske ture, s
-   obzirom na to da su slične Adaymore ponude povučene.
-6. Pravna provjera pravila za otkazivanje aranžmana prema gostima iz EU.
-7. GitHub ime poljskog saradnika (`docs/POLISH-TRANSLATION-WORKFLOW.md` je spreman, nije aktiviran).
+5. Sedam GetYourGuide stranica iz dijela 8.
+6. GitHub ime poljskog saradnika (`docs/POLISH-TRANSLATION-WORKFLOW.md` je spreman, nije aktiviran).
