@@ -28,6 +28,7 @@ import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import {
   describePickupSelection,
   hasPickupSchedule,
+  pickupFromQuery,
   pickupSessionsFor,
   type PickupSelection,
 } from "@/lib/hotelPickup";
@@ -187,12 +188,6 @@ export function StickyBookingModule({
   const [customPickupId, setCustomPickupId] = useState<string>("");
   const [hotelName, setHotelName] = useState<string>("");
   const [pickup, setPickup] = useState<PickupSelection>({});
-  // A hotel chosen for one town never carries over to another town's list.
-  const [pickupCity, setPickupCity] = useState(activeOption.citySlug);
-  if (pickupCity !== activeOption.citySlug) {
-    setPickupCity(activeOption.citySlug);
-    setPickup({});
-  }
   // Excursions with an operator timetable for this town pick a hotel from the
   // list instead of typing one; the time follows from the hotel (and, on
   // Djerba, morning or afternoon).
@@ -210,12 +205,18 @@ export function StickyBookingModule({
   const [appliedPromoCode, setAppliedPromoCode] = useState<string>("");
   const [promoError, setPromoError] = useState<string | null>(null);
 
-  // Party, date and tier chosen earlier (hero, catalogue) arrive in the URL.
+  // Party, date, tier and hotel chosen earlier (hero, catalogue, price list) arrive in the URL.
   const search = useSyncExternalStore(
     noSubscription,
     () => window.location.search,
     () => "",
   );
+  // A hotel chosen for one town never carries over to another town's list.
+  const [pickupCity, setPickupCity] = useState(activeOption.citySlug);
+  if (pickupCity !== activeOption.citySlug) {
+    setPickupCity(activeOption.citySlug);
+    setPickup(pickupFromQuery(search, activeOption.citySlug));
+  }
   const [seenSearch, setSeenSearch] = useState("");
   if (search !== seenSearch) {
     setSeenSearch(search);
@@ -237,6 +238,9 @@ export function StickyBookingModule({
     }
     const urlDate = params.get("date");
     if (urlDate && parseIsoDate(urlDate)) setCustomDate(urlDate);
+    const urlHotelName = params.get("hotelName")?.slice(0, 120) ?? "";
+    if (urlHotelName) setHotelName(urlHotelName);
+    setPickup(pickupFromQuery(search, activeOption.citySlug));
     const tier = params.get("tier");
     if (tier === "vip" || tier === "standard") {
       const type = tier === "vip" ? "private" : "group";
@@ -249,7 +253,13 @@ export function StickyBookingModule({
   // Choices made here go with the page when the language changes.
   const defaultAdults = Math.max(2, activeOption.variants[0]?.priceRule.minParticipants ?? 1);
   const defaultTier = activeOption.variants[0]?.tourType ?? "group";
+  const chosenHotelText = (hasHotelSchedule ? pickup.hotelText : hotelName)?.trim() ?? "";
   useLocaleSwitchCarry({
+    // The hotel counts only for the town it was chosen in, so the town goes with it.
+    city: pickup.hotelId || pickup.session || chosenHotelText ? activeOption.citySlug : null,
+    hotel: pickup.hotelId ?? "",
+    hotelName: pickup.hotelId ? "" : chosenHotelText,
+    session: pickup.session ?? "",
     date: customDate,
     adults: adults !== defaultAdults ? String(adults) : null,
     children: children > 0 ? String(children) : null,
@@ -1099,7 +1109,7 @@ export function StickyBookingModule({
 
       {hasHotelSchedule && (
         <div className="border-t border-ink/15 py-5" data-testid="booking-pickup-section">
-          <HotelPickupPicker key={activeOption.citySlug} tourSlug={tour.slug} city={activeOption.citySlug} value={pickup} onChange={setPickup} testId="booking" />
+          <HotelPickupPicker key={`${activeOption.citySlug}${seenSearch}`} tourSlug={tour.slug} city={activeOption.citySlug} value={pickup} onChange={setPickup} testId="booking" />
           {pickupIncomplete && (
             <p className="mt-2 text-[13px] text-slate" data-testid="booking-pickup-incomplete">
               {tx(locale, "Choose morning or afternoon to continue.", "Wybierz rano lub po południu, aby kontynuować.")}

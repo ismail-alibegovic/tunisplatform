@@ -24,10 +24,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      # The checker and its rules come from the target branch, so a pull request
+      # cannot loosen the rules it is checked against.
       - name: Only Polish wording changed
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: node scripts/i18n/polish-check.mjs "origin/$BASE_REF"
+        run: |
+          mkdir -p "$RUNNER_TEMP/polish"
+          git show "origin/$BASE_REF:scripts/i18n/polish-check.mjs" > "$RUNNER_TEMP/polish/polish-check.mjs"
+          git show "origin/$BASE_REF:scripts/i18n/polish-rules.mjs" > "$RUNNER_TEMP/polish/polish-rules.mjs"
+          node "$RUNNER_TEMP/polish/polish-check.mjs" "origin/$BASE_REF"
       - name: Polish files still load
         run: |
           npm ci --ignore-scripts --no-audit --no-fund

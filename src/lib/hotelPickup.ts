@@ -1,6 +1,7 @@
 import mainland from "../../data/mainland-pickup.json";
 import * as djerba from "@/lib/djerbaPickup";
 import { buildHotelIndex } from "@/lib/hotelSearch";
+import { tx } from "@/lib/i18n/catalog";
 import type { PickupSelection, PickupSession } from "@/lib/djerbaPickup";
 
 export type { PickupSelection, PickupSession } from "@/lib/djerbaPickup";
@@ -210,6 +211,46 @@ export function pickupTimesForHotel(
   if (isDjerba(city)) return djerba.pickupTimesForHotel(tourSlug, hotelId);
   const res = resolvePickup({ tourSlug, city, hotelId });
   return res.kind === "scheduled" ? [{ session: null, time: res.time }] : [];
+}
+
+/**
+ * The hotel a link brings (?city=…&hotel=… or &hotelName=…, &session=…). It
+ * counts only for the town it was chosen in; an unknown id gives nothing.
+ */
+export function pickupFromQuery(search: string, city: string): PickupSelection {
+  const params = new URLSearchParams(search);
+  if (params.get("city") !== city) return {};
+  const raw = params.get("session");
+  const session = raw === "morning" || raw === "afternoon" ? raw : undefined;
+  const hotel = getListedHotel(params.get("hotel"), city);
+  const hotelText = hotel?.display ?? params.get("hotelName")?.trim().slice(0, 120);
+  return {
+    ...(hotel ? { hotelId: hotel.id } : {}),
+    ...(hotelText ? { hotelText } : {}),
+    ...(session ? { session } : {}),
+  };
+}
+
+/** A hotel's planned pickups for a product in one line, or that the guide confirms them. */
+export function plannedPickupText(
+  locale: string | undefined,
+  tourSlug: string,
+  city: string | null | undefined,
+  hotelId: string | null | undefined,
+): string {
+  const times = pickupTimesForHotel(tourSlug, city, hotelId);
+  if (times.length === 0) {
+    return tx(locale, "Pickup time confirmed by your guide", "Godzinę odbioru potwierdzi przewodnik");
+  }
+  return times
+    .map((t) =>
+      t.session === "morning"
+        ? `${tx(locale, "Morning", "Rano")} ${t.time}`
+        : t.session === "afternoon"
+          ? `${tx(locale, "Afternoon", "Po południu")} ${t.time}`
+          : tx(locale, "Planned pickup {0}", "Planowany odbiór {0}", t.time),
+    )
+    .join(" · ");
 }
 
 /** Hotel name plus planned time (or null: the guide confirms) for summaries. */

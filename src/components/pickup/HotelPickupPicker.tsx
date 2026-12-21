@@ -22,6 +22,10 @@ interface HotelPickupPickerProps {
   city: string;
   value: PickupSelection;
   onChange: (next: PickupSelection) => void;
+  /** The guest left the field, or said the hotel is not listed, without choosing one. */
+  onUnlisted?: (hotelText: string) => void;
+  /** Without a product: what choosing a listed hotel does on this page. */
+  listedNote?: string;
   /** Prefix for ids and test ids, so two pickers on one page never clash. */
   testId?: string;
   className?: string;
@@ -37,6 +41,8 @@ export function HotelPickupPicker({
   city,
   value,
   onChange,
+  onUnlisted,
+  listedNote,
   testId = "pickup",
   className,
 }: HotelPickupPickerProps) {
@@ -83,6 +89,7 @@ export function HotelPickupPicker({
   const markNotListed = () => {
     setOpen(false);
     emit({ hotelId: undefined, hotelText: typed, session: value.session });
+    onUnlisted?.(typed);
   };
 
   const onType = (text: string) => {
@@ -169,10 +176,13 @@ export function HotelPickupPicker({
           aria-autocomplete="list"
           aria-activedescendant={showList && optionCount > 0 ? `${uid}-opt-${active}` : undefined}
           autoComplete="off"
-          value={query}
+          value={chosen ? chosen.display : query}
           onChange={(event) => onType(event.target.value)}
           onFocus={() => !chosen && setOpen(true)}
-          onBlur={() => setOpen(false)}
+          onBlur={() => {
+            setOpen(false);
+            if (!chosen) onUnlisted?.(typed);
+          }}
           onKeyDown={onKeyDown}
           placeholder={tx(locale, "Type your hotel name", "Wpisz nazwę hotelu")}
           className="field mt-1.5"
@@ -251,7 +261,8 @@ export function HotelPickupPicker({
           </p>
         ) : !tourSlug && chosen ? (
           <p className="text-[14px] text-slate" data-testid={`${testId}-listed`}>
-            {tx(locale, "Pickup times appear next to each excursion in your plan.", "Godziny odbioru zobaczysz przy każdej wycieczce w planie.")}
+            {listedNote ??
+              tx(locale, "Pickup times appear next to each excursion in your plan.", "Godziny odbioru zobaczysz przy każdej wycieczce w planie.")}
           </p>
         ) : resolution.kind === "scheduled" ? (
           <div

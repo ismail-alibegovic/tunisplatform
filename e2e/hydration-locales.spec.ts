@@ -63,7 +63,7 @@ test("no hydration error when a page is opened days after the build", async ({ p
       errors.push(`${page.url()}: ${message.text()}`);
     }
   });
-  for (const path of ["/it", "/it/tours/el-jem-kairouan-monastir-heritage", "/en/build-your-trip", "/en/circuits/ten-day-grand-tour-of-tunisia"]) {
+  for (const path of ["/it", "/it/tours/el-jem-kairouan-monastir-heritage", "/en/build-your-trip", "/en/circuits/ten-day-grand-tour-of-tunisia", "/it/price-list?region=monastir&hotel=monastir-habib", "/pl/packages/essential-tunisia"]) {
     await page.goto(path);
     await waitForInteractive(page);
   }

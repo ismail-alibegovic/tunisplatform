@@ -1798,7 +1798,7 @@
     "editorialDescription": "Zaprojektowana jako zwarta dwudniowa wyprawa z jednym noclegiem, bez długich wielodniowych objazdów, ta klasyczna pętla na południe ukazuje niezwykłą przemianę krajobrazu od śródziemnomorskich gajów oliwnych po saharyjskie morze wydm. Pierwszego dnia zatrzymujemy się w amfiteatrze w El Dżem, by następnie wjechać w ochrowe wzgórza Matmaty — tam odwiedzamy rodziny berberyjskie w wykutych w skale podziemnych domostwach i hotel Sidi Driss. Późnym popołudniem docieramy na złote piaski Douz/Sabrii na pokaz wypieku chleba w żarze piasku i kolację przy ognisku w obozie pustynnym pod gwiazdami.\n\nDrugi dzień zaczyna się o wschodzie słońca przejazdem przez lśniącą skorupę solną jeziora Chott El Jerid, po czym samochodami terenowymi 4x4 docieramy do palmowego kanionu i wodospadu w Chebice, wracając na północ przez okolice Kairuanu wczesnym wieczorem.",
     "highlights": [
       "Dzień 1: Amfiteatr w El Dżem, podziemne domy troglodytów w Matmacie i zachód słońca na wydmach w Douz",
-      "Nocleg w saharyjskim obozie pustynnym z pokazem wypieku chleba w piasku i kolacją przy ognisku",
+      "Nocleg w hotelu w oazie albo, do wyboru, w obozie na Saharze",
       "Dzień 2: Przejazd przez słone jezioro Chott El Jerid o wschodzie słońca oraz wyprawa 4x4 do górskiej oazy Chebika",
       "Powrót na północ w okolice medyny w Kairuanie i do kurortów wczesnym wieczorem drugiego dnia"
     ],
@@ -1835,7 +1835,7 @@
         "title": "Wczesny wyjazd z Sahelu",
         "locationName": "Monastyr / wybrane miasto",
         "illustrativeTime": "~06:30",
-        "summary": "Poranny odbiór z hoteli i pierwszy postój fotograficzno-zabytkowy przy amfiteatrze w El Dżem.",
+        "summary": "Poranny odbiór z hotelu, a potem droga na południe.",
         "expandableNotes": "Przejazd autostradą na południe pozwala optymalnie wykorzystać światło dzienne."
       },
       "cp-2se-2": {
@@ -1849,7 +1849,7 @@
         "title": "Obóz pustynny w Douz / Sabrii",
         "locationName": "Wydmy Douz / Sabria",
         "illustrativeTime": "~16:30",
-        "summary": "Przyjazd na skraj wydm Wielkiego Ergu Wschodniego na zachód słońca, kolację przy ognisku i nocleg.",
+        "summary": "Przyjazd na skraj wydm Wielkiego Ergu Wschodniego na zachód słońca, potem kolacja i nocleg w wybranym hotelu lub obozie.",
         "expandableNotes": "Przed zmierzchem możliwość wykupienia przejażdżki na wielbłądach lub quadami po wydmach."
       },
       "cp-2se-4": {

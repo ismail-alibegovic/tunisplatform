@@ -121,7 +121,7 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     if (wantedChildren !== null) setChildren(wantedChildren);
   }
   useLocaleSwitchCarry({
-    city: citySlug,
+    city: citySlug || null,
     tier: tier === "vip" ? "vip" : null,
     date: date && date !== DATE_OPEN ? date : null,
     adults: adults !== 2 ? String(adults) : null,

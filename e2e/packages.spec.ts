@@ -45,7 +45,7 @@ test.describe("Excursion packages", () => {
   test("a package page shows its excursions and a price per town", async ({ page }) => {
     await page.goto(`/en/packages/${ESSENTIAL.slug}`);
     await expect(page.getByTestId("package-all-included")).toContainText(`all ${ESSENTIAL.tours.length} excursions included`);
-    await expect(page.getByTestId("package-minimum")).toContainText("Minimum 4 guests");
+    await expect(page.getByTestId("package-minimum")).toContainText("Minimum 4 adults");
     await expect(page.getByTestId("package-items").locator("> li")).toHaveCount(ESSENTIAL.tours.length);
     await expect(page.getByTestId("package-town-monastir")).toContainText(euro(combined - saving));
     await expect(page.locator("main")).toContainText(/proposed/i);

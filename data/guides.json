@@ -6,7 +6,6 @@
     "order": 1,
     "available": true,
     "photoImageId": null,
-    "yearsOfExperience": 20,
     "languages": [
       "pl",
       "de",
@@ -18,11 +17,11 @@
     "tourSlugs": [],
     "en": {
       "role": "Professional Tour Guide",
-      "bio": "An experienced professional tour guide with over 20 years of experience, combining local knowledge and multilingual expertise to create memorable journeys."
+      "bio": "A professional tour guide who combines local knowledge with several languages to create memorable journeys."
     },
     "pl": {
       "role": "Profesjonalny przewodnik turystyczny",
-      "bio": "Doświadczony przewodnik turystyczny z ponad 20-letnim doświadczeniem, łączący znajomość lokalnej kultury i wielu języków, aby tworzyć niezapomniane wycieczki."
+      "bio": "Profesjonalny przewodnik, który łączy znajomość lokalnej kultury i kilku języków, aby tworzyć niezapomniane wycieczki."
     }
   },
   {
@@ -32,7 +31,6 @@
     "order": 2,
     "available": true,
     "photoImageId": null,
-    "yearsOfExperience": 20,
     "languages": [
       "bs",
       "sr",
@@ -44,11 +42,11 @@
     "tourSlugs": [],
     "en": {
       "role": "Professional Tour Guide",
-      "bio": "An experienced professional tour guide with over 20 years of experience, dedicated to sharing authentic local culture and creating memorable travel experiences."
+      "bio": "A professional tour guide dedicated to sharing authentic local culture and creating memorable travel experiences."
     },
     "pl": {
       "role": "Profesjonalny przewodnik turystyczny",
-      "bio": "Doświadczony przewodnik turystyczny z ponad 20-letnim doświadczeniem, którego pasją jest przybliżanie lokalnej kultury i tworzenie niezapomnianych przeżyć."
+      "bio": "Profesjonalny przewodnik, którego pasją jest przybliżanie lokalnej kultury i tworzenie niezapomnianych przeżyć."
     }
   }
 ]

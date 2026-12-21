@@ -1,6 +1,10 @@
 "use client";
 
+import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import { formatPickupRanges } from "@/lib/pickupDisplay";
+import { getListedHotel, hasHotelList, pickupTimesForHotel, plannedPickupText } from "@/lib/hotelPickup";
+import { getPackagesCopy } from "@/lib/i18n/packages";
+import type { PackageMinimum } from "@/lib/packages";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { Copy, MessageCircle, Printer } from "lucide-react";
 import { guideLanguageLabel } from "@/components/tours/CatalogueFilterFields";
@@ -27,6 +31,7 @@ import {
   type ProposedPrice,
   type TierPrices,
 } from "@/lib/priceList";
+import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
 import { useToday } from "@/lib/useToday";
 import { addDaysToIsoDate, cn, parseIsoDate } from "@/lib/utils";
 import type { DepartureHubSlug } from "@/types/domain";
@@ -35,6 +40,8 @@ export interface PackageRow {
   slug: string;
   title: string;
   excursions: number;
+  titles: string[];
+  minGuests: PackageMinimum;
   cities: Partial<Record<DepartureHubSlug, { price: number; combined: number; percent: number }>>;
   proposed: Partial<Record<DepartureHubSlug, number>>;
 }
@@ -162,13 +169,26 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
     };
   }, [rows, region, tier, dates, today, locale]);
 
+  // The hotel gives the exact pickup. A listed one is kept in the address (its
+  // town's list only); a typed name stays on the page and goes with links from it.
+  const hotel = getListedHotel(params.get("hotel"), region);
+  const [typedHotel, setTypedHotel] = useState<string | null>(null);
+  const [unlisted, setUnlisted] = useState<string | null>(null);
+  const linkedHotelName = params.get("hotelName")?.slice(0, 120) ?? "";
+  const unlistedHotel = hotel ? "" : (unlisted ?? linkedHotelName);
+  const hotelChosen = !!hotel || unlistedHotel !== "";
+  useLocaleSwitchCarry({ hotelName: unlistedHotel });
+
+  const packagesCopy = getPackagesCopy(locale);
   const regionPackages = packages.filter((pkg) => pkg.cities[region]);
 
   const dateLabel = (iso: string) => formatDateLocalized(iso, locale, { day: "numeric", month: "short" });
   const rangeLabel = from && to ? `${dateLabel(from)} – ${dateLabel(to)}` : "";
 
   const setRegion = (slug: DepartureHubSlug) => {
-    update({ region: slug });
+    setTypedHotel("");
+    setUnlisted("");
+    update({ region: slug, hotel: null, hotelName: null });
     setPreferredDepartureCity(slug);
   };
 
@@ -177,6 +197,9 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
     url.searchParams.set("region", region);
     if (from) url.searchParams.set("from", from);
     if (to) url.searchParams.set("to", to);
+    // A shared link should not say where someone is staying.
+    url.searchParams.delete("hotel");
+    url.searchParams.delete("hotelName");
     try {
       await navigator.clipboard.writeText(url.toString());
       setCopied(true);
@@ -205,6 +228,8 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
     const query = new URLSearchParams({ city: region });
     if (tier !== "all") query.set("tier", tier);
     if (!item.row.circuit && item.running?.[0]) query.set("date", item.running[0]);
+    if (!item.row.circuit && hotel) query.set("hotel", hotel.id);
+    else if (!item.row.circuit && unlistedHotel) query.set("hotelName", unlistedHotel);
     return `${item.row.path}?${query.toString()}`;
   };
 
@@ -213,8 +238,24 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
     if (item.row.circuit) {
       return `${circuitSeasonLabel(locale)} · ${tx(locale, "Timings arranged with your guide", "Godziny ustalasz z przewodnikiem")}`;
     }
-    if (item.entry.hotelPickup) return hotelPickupText(item.entry);
-    return tx(locale, "Leaves {0} · back {1}", "Wyjazd {0} · powrót {1}", item.entry.departure, item.entry.back);
+    if (item.entry.hotelPickup) return hotelChosen ? pickupText(item.row.slug) : hotelPickupText(item.entry);
+    const leaves = tx(locale, "Leaves {0} · back {1}", "Wyjazd {0} · powrót {1}", item.entry.departure, item.entry.back);
+    return hotelChosen ? `${leaves} · ${pickupText(item.row.slug)}` : leaves;
+  };
+
+  /** The chosen hotel's own time, or that the guide confirms it: never another hotel's. */
+  const pickupText = (slug: string) => plannedPickupText(locale, slug, region, hotel?.id);
+
+  /** The short form for the weekly table. */
+  const weekTime = (item: Listed) => {
+    if (!hotelChosen) {
+      return item.entry.hotelPickup
+        ? formatPickupRanges(locale, item.entry.hotelPickup, { labels: false })
+        : item.entry.departure;
+    }
+    return pickupTimesForHotel(item.row.slug, region, hotel?.id).length > 0
+      ? pickupText(item.row.slug)
+      : `${item.entry.hotelPickup ? "" : `${item.entry.departure} · `}${tx(locale, "Pickup time confirmed by your guide", "Godzinę odbioru potwierdzi przewodnik")}`;
   };
 
   /** Djerba: the pickup depends on the hotel, so the list gives the range and says so. */
@@ -323,7 +364,7 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                     <LocaleLink href={bookHref(item)} className="hover:text-accent">
                       {item.row.title}
                     </LocaleLink>
-                    <p className="mt-1 text-[13px] font-normal text-slate tabular-nums">
+                    <p data-testid="row-times" className="mt-1 text-[13px] font-normal text-slate tabular-nums">
                       {timesText(item)}
                     </p>
                   </th>
@@ -354,7 +395,7 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                   {item.row.title}
                 </LocaleLink>
               </h3>
-              <p className="mt-1 text-[14px] text-slate">
+              <p data-testid="row-times" className="mt-1 text-[14px] text-slate">
                 {formatDurationLocalized(item.row.durationHours, item.row.durationDays, locale)} ·{" "}
                 {timesText(item)}
               </p>
@@ -397,6 +438,11 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
         <p className="mt-1 text-xl font-semibold">
           {tx(locale, "Price list · {0}", "Cennik · {0}", regionName)} {rangeLabel && `· ${rangeLabel}`}
         </p>
+        {hotelChosen && (
+          <p className="mt-1">
+            {tx(locale, "Your hotel", "Twój hotel")}: {hotel?.display ?? unlistedHotel}
+          </p>
+        )}
       </div>
 
       <form
@@ -466,6 +512,31 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
             ))}
           </div>
         </fieldset>
+        {hasHotelList(region) && (
+          <div className="lg:col-span-4 lg:max-w-xl">
+            {/* Mounted again for each town, and once the address can be read. */}
+            <HotelPickupPicker
+              key={`${region}-${today ? "ready" : "server"}`}
+              city={region}
+              testId="price-list"
+              className="[&_label]:text-sm [&_label]:font-semibold [&_label]:text-ink"
+              value={{ hotelId: hotel?.id, hotelText: hotel?.display ?? typedHotel ?? linkedHotelName }}
+              listedNote={tx(
+                locale,
+                "Your pickup time is shown with each excursion below. Tunisian time; your guide reconfirms it.",
+                "Godzinę odbioru zobaczysz przy każdej wycieczce poniżej. Czas tunezyjski; przewodnik ją potwierdza.",
+              )}
+              onChange={(next) => {
+                setTypedHotel(next.hotelText ?? "");
+                setUnlisted("");
+                if (next.hotelId || params.has("hotel") || params.has("hotelName")) {
+                  update({ hotel: next.hotelId ?? null, hotelName: null });
+                }
+              }}
+              onUnlisted={setUnlisted}
+            />
+          </div>
+        )}
       </form>
 
       {clamped && (
@@ -576,10 +647,13 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                         </LocaleLink>
                       </h3>
                       <p className="mt-1 text-[14px] text-slate">
-                        {tx(locale, "{0, plural, one {# excursion} other {# excursions}}", undefined, pkg.excursions)} ·{" "}
-                        {tx(locale, "Standard, per person", "Standard, za osobę")}
+                        {pkg.titles.join(" · ")}
                       </p>
-                      <p className="mt-2 text-xl font-semibold tabular-nums">{formatPriceEur(quote.price, locale)}</p>
+                      <p className="mt-2 tabular-nums">
+                        <span className="text-xl font-semibold">{formatPriceEur(quote.price, locale)}</span>{" "}
+                        <span className="text-[14px]">{tx(locale, "Standard, per person", "Standard, za osobę")}</span>
+                      </p>
+                      <p className="text-[14px] font-semibold text-petrol">{packagesCopy.allIncluded(pkg.excursions)}</p>
                       <p className="text-[13px] text-slate">
                         {tx(
                           locale,
@@ -588,6 +662,10 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                           formatPriceEur(quote.combined, locale),
                           quote.percent,
                         )}
+                      </p>
+                      <p className="text-[13px] text-slate">
+                        {pkg.minGuests ? packagesCopy.minimum(pkg.minGuests.value) : packagesCopy.minimumUnset}
+                        {pkg.minGuests?.status === "proposed" && ` · ${packagesCopy.minimumProposed}`}
                       </p>
                       {proposed !== undefined && proposed !== quote.price && (
                         <p className="mt-1 text-[13px] font-semibold text-accent" data-testid="proposed-price">
@@ -626,10 +704,12 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                           <li key={item.row.slug} className="text-[13px] leading-snug">
                             {!item.row.circuit && (
                               <>
-                                <span className="tabular-nums text-slate">
-                                  {item.entry.hotelPickup
-                                    ? formatPickupRanges(locale, item.entry.hotelPickup, { labels: false })
-                                    : item.entry.departure}
+                                <span
+                                  data-testid="week-time"
+                                  data-slug={item.row.slug}
+                                  className={cn("tabular-nums text-slate", hotelChosen && "block")}
+                                >
+                                  {weekTime(item)}
                                 </span>{" "}
                               </>
                             )}
