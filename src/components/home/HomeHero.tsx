@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Minus, Plus, SlidersHorizontal } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { ArrowRight, ChevronDown, Minus, Plus, SlidersHorizontal, Users } from "lucide-react";
 import {
   evaluateCatalogue,
   type CatalogueFilters,
@@ -26,11 +26,14 @@ import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   getRecommendedSeasonsForMonth,
   getSeasonLabel,
+  isDateAvailableForTour,
   SEASON_MONTHS,
 } from "@/lib/availability";
+import { CIRCUIT_STARTS } from "@/lib/circuitFilters";
 import { RETURN_BY_VALUES, type ReturnBy } from "@/lib/dayline";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
-import { formatPriceEur, formatToursCount } from "@/lib/i18n/formatting";
+import { formatPartySummary, formatPriceEur, formatToursCount } from "@/lib/i18n/formatting";
+import { tx } from "@/lib/i18n/catalog";
 import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { getStartingPriceForTour } from "@/lib/pricing";
@@ -57,10 +60,10 @@ const MAX_ADULTS = 12;
 const MAX_CHILDREN = 8;
 const BASE = parseInitialCatalogueFilters({});
 const FIELD = "field field-bare";
-/** Hairlines between the cells: beside them, above them on phones, above the second row. */
-const SPLIT = "border-l border-sand/70";
-const WIDE = "max-sm:col-span-3 max-sm:border-l-0 max-sm:border-t max-sm:border-sand/70";
-const LOWER = "lg:mt-2 lg:border-t lg:border-t-sand/70";
+/** A hairline before a cell: beside it on a wide bar, none at the start of a phone row. */
+const SPLIT = "border-sand/70";
+/** The length list also offers the circuits, which have a page of their own. */
+type HeroChoice = HeroDuration | "circuit";
 
 /** One cell of the search bar: a small label above a value without a box. */
 function Field({
@@ -114,9 +117,9 @@ function Stepper({
       className={cn("min-w-0 px-3.5 pt-2 sm:px-4", className)}
     >
       <p className="truncate text-[13px] font-medium leading-tight text-slate">
-        {label} <span className="max-xl:sr-only">· {note}</span>
+        {label} <span className="lg:max-xl:sr-only">· {note}</span>
       </p>
-      <div className="flex h-11 items-center gap-1 max-lg:justify-between">
+      <div className="flex h-11 items-center gap-1 max-lg:gap-3">
         <button
           type="button"
           aria-label={less}
@@ -149,11 +152,14 @@ function Stepper({
 
 export function HomeHero({
   tours,
+  circuits = [],
   photos,
   seasonPhotos,
   initialSeason,
 }: {
   tours: Tour[];
+  /** Multi-day circuits: chosen from the same length list, searched on their own page. */
+  circuits?: Tour[];
   photos: Record<HeroDuration, HeroPhoto>;
   /** The opening photo for each time of year. */
   seasonPhotos: Record<Season, HeroPhoto>;
@@ -171,9 +177,12 @@ export function HomeHero({
     useTravelPreferences();
   const today = useToday();
 
-  const [duration, setDuration] = useState<HeroDuration>("all");
+  const [choice, setChoice] = useState<HeroChoice>("all");
+  const duration: HeroDuration = choice === "circuit" ? "all" : choice;
+  const isCircuit = choice === "circuit";
   const [season, setSeason] = useState<SeasonFilter>("all");
   const [moreFilters, setMoreFilters] = useState(false);
+  const [guestsOpen, setGuestsOpen] = useState(false);
   const [date, setDate] = useState("");
   const [category, setCategory] = useState<ExperienceCategorySlug | "all">(
     "all",
@@ -183,6 +192,24 @@ export function HomeHero({
   const [children, setChildren] = useState(0);
   // A photo is only requested once its length of trip has been chosen.
   const [loaded, setLoaded] = useState<HeroDuration[]>(["all"]);
+  const guestsRef = useRef<HTMLDivElement | null>(null);
+
+  // The travellers panel on phones and tablets closes on a tap outside or Escape.
+  useEffect(() => {
+    if (!guestsOpen) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!guestsRef.current?.contains(event.target as Node)) setGuestsOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setGuestsOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [guestsOpen]);
 
   const filters = useMemo(
     () => ({
@@ -201,13 +228,19 @@ export function HomeHero({
   );
 
   const { count, price } = useMemo(() => {
-    const found = evaluateCatalogue(
-      tours,
-      filters satisfies CatalogueFilters,
-      "recommended",
-      locale,
-    ).availableTours;
-    const prices = found.flatMap(({ tour }) => {
+    const found = isCircuit
+      ? circuits.filter(
+          (tour) =>
+            tour.departureOptions.some((o) => o.isAvailable && o.citySlug === city) &&
+            (!date || isDateAvailableForTour(tour, date, city).available),
+        )
+      : evaluateCatalogue(
+          tours,
+          filters satisfies CatalogueFilters,
+          "recommended",
+          locale,
+        ).availableTours.map(({ tour }) => tour);
+    const prices = found.flatMap((tour) => {
       const start = getStartingPriceForTour(tour, city, locale);
       return start.amount === null ? [] : [start.amount];
     });
@@ -215,7 +248,7 @@ export function HomeHero({
       count: found.length,
       price: prices.length > 0 ? Math.min(...prices) : null,
     };
-  }, [tours, filters, city, locale]);
+  }, [tours, circuits, isCircuit, filters, city, date, locale]);
 
   // The date and the time of year always agree: the last one changed wins.
   const chooseDate = (value: string) => {
@@ -230,13 +263,35 @@ export function HomeHero({
       setDate("");
     }
   };
+  const chooseLength = (next: HeroChoice) => {
+    setChoice(next);
+    if (next !== "circuit") {
+      setLoaded((prev) => (prev.includes(next) ? prev : [...prev, next]));
+    }
+  };
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
+    if (isCircuit) {
+      const params = new URLSearchParams();
+      if ((CIRCUIT_STARTS as readonly string[]).includes(city)) params.set("from", city);
+      if (date) params.set("date", date);
+      const query = params.toString();
+      router.push(`/${locale}/circuits${query ? `?${query}` : ""}`);
+      return;
+    }
     router.push(`/${locale}/tours?${serializeCatalogueFilters(filters)}`);
   };
 
   const discover = getDiscoverCopy(locale);
+  const countLabel = isCircuit
+    ? tx(
+        locale,
+        "{0, plural, one {# circuit} other {# circuits}}",
+        "{0, plural, one {# objazd} few {# objazdy} many {# objazdów} other {# objazdu}}",
+        count,
+      )
+    : formatToursCount(count, locale);
 
   return (
     <section className="px-2 sm:px-4">
@@ -305,7 +360,9 @@ export function HomeHero({
           onSubmit={onSubmit}
           className="-mt-9 rounded-[1.5rem] bg-paper p-2 text-ink shadow-[0_22px_50px_-26px_rgba(4,42,48,0.6)] sm:-mt-20 sm:rounded-[1.75rem] sm:p-3"
         >
-          <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_3rem] gap-x-2 sm:grid-cols-3 sm:gap-x-0 sm:gap-y-1 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto_auto_auto]">
+          {/* Where, how long, when, who, then the button: one row on a wide
+              screen, two pairs and the button on a phone. */}
+          <div className="grid grid-cols-2 gap-y-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.15fr)_minmax(0,1fr)_auto_auto_auto] lg:items-center">
             <Field label={copy.city}>
               <select
                 data-testid="hero-city-select"
@@ -322,17 +379,11 @@ export function HomeHero({
                 ))}
               </select>
             </Field>
-            <Field label={copy.duration} className={cn(SPLIT, "max-sm:col-span-2")}>
+            <Field label={copy.duration} className={cn(SPLIT, "border-l")}>
               <select
                 data-testid="hero-duration-select"
-                value={duration}
-                onChange={(e) => {
-                  const next = e.target.value as HeroDuration;
-                  setDuration(next);
-                  setLoaded((prev) =>
-                    prev.includes(next) ? prev : [...prev, next],
-                  );
-                }}
+                value={choice}
+                onChange={(e) => chooseLength(e.target.value as HeroChoice)}
                 className={FIELD}
               >
                 {DURATION_FILTERS.map((value) => (
@@ -340,71 +391,134 @@ export function HomeHero({
                     {copy.durations[value]}
                   </option>
                 ))}
+                {circuits.length > 0 && <option value="circuit">{copy.circuit}</option>}
               </select>
             </Field>
-            <button
-              type="button"
-              aria-label={copy.moreFilters}
-              aria-expanded={moreFilters}
-              aria-controls="hero-more-filters hero-extra-filters"
-              onClick={() => setMoreFilters((open) => !open)}
-              className={cn(
-                "order-2 mt-2 grid h-12 w-12 cursor-pointer place-items-center rounded-full transition-colors sm:hidden",
-                moreFilters ? "bg-petrol text-ivory" : "bg-linen text-petrol",
-              )}
+            <Field
+              label={copy.date}
+              className={cn(SPLIT, "max-lg:border-t lg:border-l")}
             >
-              <SlidersHorizontal className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <div
-              id="hero-more-filters"
-              className={cn("sm:contents", moreFilters ? "contents" : "hidden")}
-            >
-              <Field label={copy.date} className={cn(SPLIT, WIDE)}>
+              <span className="relative block">
                 <input
                   type="date"
                   data-testid="hero-date-input"
                   min={today ?? undefined}
                   value={date}
                   onChange={(e) => chooseDate(e.target.value)}
-                  className={cn(FIELD, "appearance-none text-left")}
+                  className={cn(
+                    FIELD,
+                    "peer appearance-none text-left",
+                    !date && "text-transparent focus:text-ink",
+                  )}
                 />
-              </Field>
-              <Stepper
-                label={copy.adults}
-                note={copy.adultsNote}
-                less={fill(copy.less, { who: copy.adults })}
-                more={fill(copy.more, { who: copy.adults })}
-                value={adults}
-                min={1}
-                max={MAX_ADULTS}
-                testId="hero-adults-count"
-                className="max-sm:border-t max-sm:border-sand/70 lg:border-l lg:border-sand/70"
-                onChange={setAdults}
-              />
-              <Stepper
-                label={copy.children}
-                note={copy.childrenNote}
-                less={fill(copy.less, { who: copy.children })}
-                more={fill(copy.more, { who: copy.children })}
-                value={children}
-                min={0}
-                max={MAX_CHILDREN}
-                testId="hero-children-count"
-                className="max-sm:col-span-2 max-sm:border-t max-sm:border-sand/70 sm:border-l sm:border-sand/70"
-                onChange={setChildren}
-              />
+                {!date && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-lg font-medium text-ink peer-focus:hidden"
+                  >
+                    {copy.anyDate}
+                  </span>
+                )}
+              </span>
+            </Field>
+
+            {/* Travellers: two counters in the bar on a wide screen, a field
+                that opens them on a phone or tablet. */}
+            <div
+              ref={guestsRef}
+              className={cn("relative min-w-0 lg:contents", SPLIT, "max-lg:border-l max-lg:border-t")}
+            >
+              <button
+                type="button"
+                data-testid="hero-guests-toggle"
+                aria-expanded={guestsOpen}
+                aria-controls="hero-guests-panel"
+                onClick={() => setGuestsOpen((open) => !open)}
+                className="block w-full min-w-0 cursor-pointer px-3.5 pt-2 text-left sm:px-4 lg:hidden"
+              >
+                <span className="block truncate text-[13px] font-medium leading-tight text-slate">
+                  {copy.guests}
+                </span>
+                <span className="flex h-11 items-center justify-between gap-2 text-lg font-medium">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <Users className="h-4 w-4 shrink-0 text-petrol max-[379px]:hidden" aria-hidden="true" />
+                    <span className="truncate">{formatPartySummary(adults, children, 0, locale)}</span>
+                  </span>
+                  <ChevronDown
+                    className={cn("h-4 w-4 shrink-0 text-accent transition-transform", guestsOpen && "rotate-180")}
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+              <div
+                id="hero-guests-panel"
+                className={cn(
+                  guestsOpen
+                    ? "absolute right-0 top-full z-30 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-[1.25rem] bg-paper p-2 shadow-[0_22px_50px_-20px_rgba(4,42,48,0.55)] ring-1 ring-sand"
+                    : "hidden",
+                  "lg:contents",
+                )}
+              >
+                <Stepper
+                  label={copy.adults}
+                  note={copy.adultsNote}
+                  less={fill(copy.less, { who: copy.adults })}
+                  more={fill(copy.more, { who: copy.adults })}
+                  value={adults}
+                  min={1}
+                  max={MAX_ADULTS}
+                  testId="hero-adults-count"
+                  className="lg:border-l lg:border-sand/70"
+                  onChange={setAdults}
+                />
+                <Stepper
+                  label={copy.children}
+                  note={copy.childrenNote}
+                  less={fill(copy.less, { who: copy.children })}
+                  more={fill(copy.more, { who: copy.children })}
+                  value={children}
+                  min={0}
+                  max={MAX_CHILDREN}
+                  testId="hero-children-count"
+                  className="max-lg:mt-1 max-lg:border-t max-lg:border-sand/70 lg:border-l lg:border-sand/70"
+                  onChange={setChildren}
+                />
+                <p className="px-3.5 pb-1 pt-2 text-[13px] leading-snug text-slate lg:hidden">
+                  {copy.childOffer}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setGuestsOpen(false)}
+                  className={buttonVariants({ variant: "petrol", size: "md", className: "mt-2 w-full lg:hidden" })}
+                >
+                  {copy.guestsDone}
+                </button>
+              </div>
             </div>
-            {/* Extras: behind "More filters" on every screen, so the first row
-                is where, how long, when and who. */}
+
+            <button
+              type="submit"
+              data-testid="hero-search-submit"
+              className={buttonVariants({
+                size: "lg",
+                className:
+                  "col-span-2 mt-2 text-[17px] max-sm:min-h-12 max-sm:px-3 max-sm:py-2 lg:col-span-1 lg:my-1.5 lg:ml-3 lg:mr-1 lg:mt-0 lg:rounded-[1.15rem]",
+              })}
+            >
+              {isCircuit ? copy.submitCircuit : copy.submit}
+              <ArrowRight className="h-5 w-5" strokeWidth={2.25} />
+            </button>
+
+            {/* Extras, behind "More filters" on every screen. */}
             <div
               id="hero-extra-filters"
               data-testid="hero-extra-filters"
-              className={moreFilters ? "contents" : "hidden"}
+              className={cn(
+                "col-span-full mt-2 grid-cols-1 border-t border-sand/70 pt-1 sm:grid-cols-3",
+                moreFilters && !isCircuit ? "grid" : "hidden",
+              )}
             >
-              <Field
-                label={copy.season}
-                className={cn(WIDE, LOWER, "sm:max-lg:border-l sm:max-lg:border-sand/70")}
-              >
+              <Field label={copy.season}>
                 <select
                   data-testid="hero-season-select"
                   value={season}
@@ -420,7 +534,7 @@ export function HomeHero({
               </Field>
               <Field
                 label={discover.returnBy.title}
-                className={cn(WIDE, LOWER, "lg:border-l lg:border-l-sand/70")}
+                className={cn(SPLIT, "max-sm:border-t sm:border-l")}
               >
                 <select
                   data-testid="hero-return-select"
@@ -435,7 +549,7 @@ export function HomeHero({
                   ))}
                 </select>
               </Field>
-              <Field label={copy.interest} className={cn(SPLIT, WIDE, LOWER)}>
+              <Field label={copy.interest} className={cn(SPLIT, "max-sm:border-t sm:border-l")}>
                 <select
                   data-testid="hero-category-select"
                   value={category}
@@ -454,54 +568,43 @@ export function HomeHero({
               </Field>
             </div>
 
-            <button
-              type="submit"
-              data-testid="hero-search-submit"
-              className={buttonVariants({
-                size: "lg",
-                className:
-                  "order-1 col-span-2 mt-2 text-[17px] max-sm:min-h-12 max-sm:px-3 max-sm:py-2 sm:order-none sm:col-span-1 sm:m-2 lg:col-start-6 lg:row-start-1 lg:my-1.5 lg:ml-3 lg:mr-1 lg:rounded-[1.15rem]",
-              })}
-            >
-              {copy.submit}
-              <ArrowRight className="h-5 w-5" strokeWidth={2.25} />
-            </button>
-
-            <div className="order-3 col-span-3 flex flex-wrap items-center justify-center gap-x-4 px-2 pb-1 pt-2 text-center text-[13px] font-medium leading-snug sm:justify-between sm:px-4 sm:text-left sm:order-none lg:col-span-3 lg:mt-2 lg:w-0 lg:min-w-full lg:border-l lg:border-t lg:border-sand/70 lg:pt-3">
-              <p data-testid="hero-results-preview" aria-live="polite">
+            {/* What the search finds now, and the way to the extras. */}
+            <div className="col-span-full mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-sand/70 px-2 pt-2 text-[13px] font-medium leading-snug sm:px-4">
+              <p data-testid="hero-results-preview" aria-live="polite" className="min-w-0 py-1.5">
                 {count === 0 ? (
-                  copy.none
+                  isCircuit && city === "djerba" ? copy.circuitsNone : copy.none
                 ) : (
                   <>
-                    <span className="font-bold">
-                      {formatToursCount(count, locale)}
-                    </span>
+                    <span className="font-bold">{countLabel}</span>
                     {price !== null && (
                       <>
                         {" "}
-                        {copy.from} {formatPriceEur(price, locale)} {copy.perAdult} · {demo.rates}
+                        {copy.from} {formatPriceEur(price, locale)} {copy.perAdult}
+                        <span className="max-sm:hidden"> · {demo.rates}</span>
                       </>
                     )}
                   </>
                 )}
               </p>
-              <button
-                type="button"
-                data-testid="hero-more-toggle"
-                aria-expanded={moreFilters}
-                aria-controls="hero-extra-filters"
-                onClick={() => setMoreFilters((open) => !open)}
-                className="hidden min-h-11 cursor-pointer items-center gap-1.5 font-bold text-petrol underline decoration-sand decoration-2 underline-offset-4 hover:decoration-terracotta sm:inline-flex"
-              >
-                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                {copy.moreFilters}
-              </button>
               <p
                 data-testid="hero-child-offer"
-                className="hidden text-slate sm:block"
+                className="hidden text-slate lg:block"
               >
                 {copy.childOffer}
               </p>
+              {!isCircuit && (
+                <button
+                  type="button"
+                  data-testid="hero-more-toggle"
+                  aria-expanded={moreFilters}
+                  aria-controls="hero-extra-filters"
+                  onClick={() => setMoreFilters((open) => !open)}
+                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-bold text-petrol underline decoration-sand decoration-2 underline-offset-4 hover:decoration-terracotta"
+                >
+                  <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                  {copy.moreFilters}
+                </button>
+              )}
             </div>
           </div>
         </form>
