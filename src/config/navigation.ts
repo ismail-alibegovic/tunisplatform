@@ -79,7 +79,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
     regionLabel: "Sousse Marina Resort",
     isPrimary: false,
     shortDescription:
-      "Andalusian-style marina with pirate-boat cruises, quad trails and cultural tours close by.",
+      "Andalusian-style marina with pirate-boat cruises and cultural tours close by.",
     coordinates: [35.8931, 10.5942],
   },
   {
@@ -120,7 +120,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategoryMeta[] = [
     name: "Adventure & Outdoor",
     shortName: "Adventure",
     description:
-      "Quad and camel trails at Chott Mariem, desert 4x4 tracks, and canyon hikes.",
+      "Desert 4x4 tracks and canyon hikes.",
   },
   {
     slug: "family",
@@ -210,7 +210,7 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       name: "Port El Kantaoui",
       regionLabel: "Sousse Marina Resort",
       shortDescription:
-        "Andalusian-style marina with pirate-boat cruises, quad trails and cultural tours close by.",
+        "Andalusian-style marina with pirate-boat cruises and cultural tours close by.",
     },
     djerba: {
       name: "Djerba",
@@ -254,7 +254,7 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       name: "Port El Kantaoui",
       regionLabel: "Kurort i marina w okolicach Sousse",
       shortDescription:
-        "Andaluzyjska marina z rejsami statkiem pirackim, trasami quadowymi i wycieczkami kulturowymi w pobliżu.",
+        "Andaluzyjska marina z rejsami statkiem pirackim i wycieczkami kulturowymi w pobliżu.",
     },
     djerba: {
       name: "Dżerba",
@@ -295,7 +295,7 @@ export const EXPERIENCE_CATEGORIES_BY_LOCALE: Record<
       name: "Adventure & Outdoor",
       shortName: "Adventure",
       description:
-        "Quad and camel trails at Chott Mariem, desert 4x4 tracks, and canyon hikes.",
+        "Desert 4x4 tracks and canyon hikes.",
     },
     family: {
       name: "Family",
@@ -327,7 +327,7 @@ export const EXPERIENCE_CATEGORIES_BY_LOCALE: Record<
       name: "Przygoda i plener",
       shortName: "Przygoda",
       description:
-        "Trasy quadami i na wielbłądach w Chott Mariem, pustynne szlaki 4x4 i wędrówki górskie.",
+        "Pustynne szlaki 4x4 i wędrówki górskie.",
     },
     family: {
       name: "Dla rodzin",

@@ -231,7 +231,8 @@ export function getCircuitPlan(
     ];
     days.push({
       day,
-      title: places.join(" · ") || night?.title || onDay[0]?.title || "",
+      // A day the listing gives no stop for: the guide plans it with the guests.
+      title: places.join(" · ") || night?.title || onDay[0]?.title || copy.derived.dayWithGuide,
       summary: onDay.find((stop) => stop.type === "attraction")?.summary ?? night?.summary ?? "",
       meals: { breakfast: "to-confirm", lunch: "to-confirm", dinner: "to-confirm" },
       stayId,

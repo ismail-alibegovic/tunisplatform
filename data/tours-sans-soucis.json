@@ -107,25 +107,14 @@
         "isPrimary": true
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "id": "douz-desert-gateway",
+        "src": "/images/destinations/douz-desert-gateway.webp",
+        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
+        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
+        "width": 1068,
+        "height": 701,
+        "credit": "LBM1948",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -672,35 +661,13 @@
         "isPrimary": true
       },
       {
-        "id": "hero-sidi-bou-said",
-        "src": "/images/hero/hero-sidi-bou-said.webp",
-        "alt": "Whitewashed villas with blue shutters cascading down the cliffside of Sidi Bou Saïd above the Gulf of Tunis",
-        "caption": "Sidi Bou Saïd perched above the turquoise Gulf of Tunis.",
-        "width": 1440,
-        "height": 996,
-        "credit": "Mietek Ł",
-        "license": "CC BY-SA 3.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
-        "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
+        "id": "douz-desert-gateway",
+        "src": "/images/destinations/douz-desert-gateway.webp",
+        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
+        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
+        "width": 1068,
+        "height": 701,
+        "credit": "LBM1948",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -977,6 +944,17 @@
         "isPrimary": true
       },
       {
+        "id": "takrouna-on-its-rock",
+        "src": "/images/places/takrouna-on-its-rock.webp",
+        "alt": "The village of Takrouna on top of its rock above white houses",
+        "caption": "Takrouna on its rock.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "Rais67",
+        "license": "Public domain",
+        "isPrimary": false
+      },
+      {
         "id": "zriba-mosque-ochre",
         "src": "/images/places/zriba-mosque-ochre.webp",
         "alt": "The ochre stone mosque of Zriba El Oulia against rocky peaks",
@@ -984,39 +962,6 @@
         "width": 1800,
         "height": 1169,
         "credit": "Cheima fezzani",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "hero-sidi-bou-said",
-        "src": "/images/hero/hero-sidi-bou-said.webp",
-        "alt": "Whitewashed villas with blue shutters cascading down the cliffside of Sidi Bou Saïd above the Gulf of Tunis",
-        "caption": "Sidi Bou Saïd perched above the turquoise Gulf of Tunis.",
-        "width": 1440,
-        "height": 996,
-        "credit": "Mietek Ł",
-        "license": "CC BY-SA 3.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
-        "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -1255,25 +1200,14 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "tozeur-oasis-palms",
+        "src": "/images/destinations/tozeur-oasis-palms.webp",
+        "alt": "Warm sunset light filtering through dense date palm groves in the Tozeur oasis",
+        "caption": "Golden hour over the historic date-palm oasis of Tozeur.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "height": 955,
+        "credit": "Cyril Romier",
+        "license": "CC BY 2.0",
         "isPrimary": false
       }
     ],
@@ -1492,36 +1426,25 @@
     "familyFriendly": false,
     "images": [
       {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
+        "id": "houmt-souk-arcade",
+        "src": "/images/places/houmt-souk-arcade.webp",
+        "alt": "Vaulted white passage with a blue door in Houmt Souk",
+        "caption": "A covered lane in Houmt Souk.",
         "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 960,
+        "credit": "Houssem Abida",
+        "license": "CC BY-SA 4.0",
         "isPrimary": true
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "houmt-souk-spices",
+        "src": "/images/places/houmt-souk-spices.webp",
+        "alt": "Clay bowls heaped with coloured spices at the market in Houmt Souk",
+        "caption": "Spices at the market in Houmt Souk.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "height": 957,
+        "credit": "Katina Rogers",
+        "license": "CC BY 2.0",
         "isPrimary": false
       }
     ],
@@ -1553,7 +1476,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-arcade",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -1737,36 +1660,36 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
-        "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
         "width": 1440,
         "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "houmt-souk-arcade",
+        "src": "/images/places/houmt-souk-arcade.webp",
+        "alt": "Vaulted white passage with a blue door in Houmt Souk",
+        "caption": "A covered lane in Houmt Souk.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Houssem Abida",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "houmt-souk-spices",
+        "src": "/images/places/houmt-souk-spices.webp",
+        "alt": "Clay bowls heaped with coloured spices at the market in Houmt Souk",
+        "caption": "Spices at the market in Houmt Souk.",
+        "width": 1440,
+        "height": 957,
+        "credit": "Katina Rogers",
+        "license": "CC BY 2.0",
         "isPrimary": false
       }
     ],
@@ -1829,7 +1752,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-arcade",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -2231,25 +2154,14 @@
         "isPrimary": true
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "id": "douz-desert-gateway",
+        "src": "/images/destinations/douz-desert-gateway.webp",
+        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
+        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
+        "width": 1068,
+        "height": 701,
+        "credit": "LBM1948",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -2610,6 +2522,28 @@
         "isPrimary": true
       },
       {
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
+        "width": 1440,
+        "height": 960,
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "PawNui",
+        "license": "CC0",
+        "isPrimary": false
+      },
+      {
         "id": "matmata-troglodyte-pit",
         "src": "/images/destinations/matmata-troglodyte-pit.webp",
         "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
@@ -2617,39 +2551,6 @@
         "width": 1440,
         "height": 1080,
         "credit": "Yamen",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "hero-sidi-bou-said",
-        "src": "/images/hero/hero-sidi-bou-said.webp",
-        "alt": "Whitewashed villas with blue shutters cascading down the cliffside of Sidi Bou Saïd above the Gulf of Tunis",
-        "caption": "Sidi Bou Saïd perched above the turquoise Gulf of Tunis.",
-        "width": 1440,
-        "height": 996,
-        "credit": "Mietek Ł",
-        "license": "CC BY-SA 3.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
-        "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -2865,6 +2766,17 @@
         "isPrimary": true
       },
       {
+        "id": "tozeur-oasis-palms",
+        "src": "/images/destinations/tozeur-oasis-palms.webp",
+        "alt": "Warm sunset light filtering through dense date palm groves in the Tozeur oasis",
+        "caption": "Golden hour over the historic date-palm oasis of Tozeur.",
+        "width": 1440,
+        "height": 955,
+        "credit": "Cyril Romier",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
         "id": "douz-desert-dunes",
         "src": "/images/destinations/douz-desert-dunes.webp",
         "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
@@ -2876,35 +2788,13 @@
         "isPrimary": false
       },
       {
-        "id": "hero-sidi-bou-said",
-        "src": "/images/hero/hero-sidi-bou-said.webp",
-        "alt": "Whitewashed villas with blue shutters cascading down the cliffside of Sidi Bou Saïd above the Gulf of Tunis",
-        "caption": "Sidi Bou Saïd perched above the turquoise Gulf of Tunis.",
-        "width": 1440,
-        "height": 996,
-        "credit": "Mietek Ł",
-        "license": "CC BY-SA 3.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
-        "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
+        "id": "douz-desert-gateway",
+        "src": "/images/destinations/douz-desert-gateway.webp",
+        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
+        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
+        "width": 1068,
+        "height": 701,
+        "credit": "LBM1948",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -3265,36 +3155,25 @@
         "isPrimary": true
       },
       {
-        "id": "hammamet-kasbah-medina",
-        "src": "/images/destinations/hammamet-kasbah-medina.webp",
-        "alt": "Sunlit stone walls and seafront bastion of the 15th-century Kasbah of Hammamet",
-        "caption": "The seaside Kasbah fortress guarding the Medina of Hammamet.",
+        "id": "el-jem-arena",
+        "src": "/images/landmarks/el-jem-arena.webp",
+        "alt": "Interior seating tiers and excavated subterranean hypogeum trenches of the El Jem Amphitheatre",
+        "caption": "Inside the arena bowl and underground corridors of El Jem.",
         "width": 1440,
-        "height": 1124,
-        "credit": "Marc Ryckaert ( MJJR )",
-        "license": "CC BY 3.0",
+        "height": 958,
+        "credit": "Mrabet.amir",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
+        "id": "el-jem-arches",
+        "src": "/images/landmarks/el-jem-arches.webp",
+        "alt": "Repeating Roman sandstone arches and ambulatory passages inside the El Jem Amphitheatre",
+        "caption": "Vaulted stone corridors surrounding the arena of El Jem.",
         "width": 1280,
         "height": 850,
         "credit": "Dennis G. Jarvis",
         "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
-        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -3522,25 +3401,25 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
         "width": 1440,
         "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
         "isPrimary": false
       },
       {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
         "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "height": 1080,
+        "credit": "PawNui",
+        "license": "CC0",
         "isPrimary": false
       }
     ],
@@ -3766,25 +3645,25 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
+        "id": "houmt-souk-arcade",
+        "src": "/images/places/houmt-souk-arcade.webp",
+        "alt": "Vaulted white passage with a blue door in Houmt Souk",
+        "caption": "A covered lane in Houmt Souk.",
         "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 960,
+        "credit": "Houssem Abida",
+        "license": "CC BY-SA 4.0",
         "isPrimary": true
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "houmt-souk-spices",
+        "src": "/images/places/houmt-souk-spices.webp",
+        "alt": "Clay bowls heaped with coloured spices at the market in Houmt Souk",
+        "caption": "Spices at the market in Houmt Souk.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 957,
+        "credit": "Katina Rogers",
+        "license": "CC BY 2.0",
         "isPrimary": false
       },
       {
@@ -3799,14 +3678,14 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "id": "djerba-crocodile-park-pool",
+        "src": "/images/places/djerba-crocodile-park-pool.webp",
+        "alt": "Crocodiles resting on sand among palm trees at the Djerba crocodile park",
+        "caption": "Crocodiles at the park near Midoun.",
+        "width": 1280,
+        "height": 957,
+        "credit": "Ovva olfa",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -3838,7 +3717,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-arcade",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -4051,36 +3930,25 @@
         "isPrimary": false
       },
       {
-        "id": "hero-sidi-bou-said",
-        "src": "/images/hero/hero-sidi-bou-said.webp",
-        "alt": "Whitewashed villas with blue shutters cascading down the cliffside of Sidi Bou Saïd above the Gulf of Tunis",
-        "caption": "Sidi Bou Saïd perched above the turquoise Gulf of Tunis.",
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
         "width": 1440,
-        "height": 996,
-        "credit": "Mietek Ł",
-        "license": "CC BY-SA 3.0",
+        "height": 960,
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
         "isPrimary": false
       },
       {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
-        "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
         "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
-        "license": "CC BY-SA 4.0",
+        "height": 1080,
+        "credit": "PawNui",
+        "license": "CC0",
         "isPrimary": false
       }
     ],
@@ -4317,6 +4185,28 @@
         "isPrimary": true
       },
       {
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
+        "width": 1440,
+        "height": 960,
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "PawNui",
+        "license": "CC0",
+        "isPrimary": false
+      },
+      {
         "id": "matmata-troglodyte-pit",
         "src": "/images/destinations/matmata-troglodyte-pit.webp",
         "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
@@ -4325,28 +4215,6 @@
         "height": 1080,
         "credit": "Yamen",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
         "isPrimary": false
       }
     ],
@@ -4874,39 +4742,6 @@
         "credit": "Habib M'henni",
         "license": "CC BY 4.0",
         "isPrimary": false
-      },
-      {
-        "id": "hero-sidi-bou-said",
-        "src": "/images/hero/hero-sidi-bou-said.webp",
-        "alt": "Whitewashed villas with blue shutters cascading down the cliffside of Sidi Bou Saïd above the Gulf of Tunis",
-        "caption": "Sidi Bou Saïd perched above the turquoise Gulf of Tunis.",
-        "width": 1440,
-        "height": 996,
-        "credit": "Mietek Ł",
-        "license": "CC BY-SA 3.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
-        "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -5153,25 +4988,14 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
         "width": 1440,
         "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -5613,6 +5437,17 @@
         "isPrimary": false
       },
       {
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
         "id": "ksar-hadada",
         "src": "/images/places/ksar-hadada.webp",
         "alt": "Two rows of vaulted grain stores at Ksar Hadada",
@@ -5621,28 +5456,6 @@
         "height": 882,
         "credit": "Smailtn",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
         "isPrimary": false
       }
     ],
@@ -6082,6 +5895,17 @@
         "isPrimary": true
       },
       {
+        "id": "douz-desert-gateway",
+        "src": "/images/destinations/douz-desert-gateway.webp",
+        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
+        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
+        "width": 1068,
+        "height": 701,
+        "credit": "LBM1948",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
         "id": "tozeur-medina-bricks",
         "src": "/images/destinations/tozeur-medina-bricks.webp",
         "alt": "Geometric ochre fired-brick facade characteristic of Tozeur's Ouled El Hadef quarter",
@@ -6093,25 +5917,14 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "tozeur-oasis-palms",
+        "src": "/images/destinations/tozeur-oasis-palms.webp",
+        "alt": "Warm sunset light filtering through dense date palm groves in the Tozeur oasis",
+        "caption": "Golden hour over the historic date-palm oasis of Tozeur.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "height": 955,
+        "credit": "Cyril Romier",
+        "license": "CC BY 2.0",
         "isPrimary": false
       }
     ],
@@ -6337,25 +6150,14 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
         "width": 1440,
         "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -6705,6 +6507,17 @@
         "isPrimary": true
       },
       {
+        "id": "douz-desert-gateway",
+        "src": "/images/destinations/douz-desert-gateway.webp",
+        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
+        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
+        "width": 1068,
+        "height": 701,
+        "credit": "LBM1948",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
         "id": "tozeur-medina-bricks",
         "src": "/images/destinations/tozeur-medina-bricks.webp",
         "alt": "Geometric ochre fired-brick facade characteristic of Tozeur's Ouled El Hadef quarter",
@@ -6716,36 +6529,14 @@
         "isPrimary": false
       },
       {
-        "id": "hammamet-kasbah-medina",
-        "src": "/images/destinations/hammamet-kasbah-medina.webp",
-        "alt": "Sunlit stone walls and seafront bastion of the 15th-century Kasbah of Hammamet",
-        "caption": "The seaside Kasbah fortress guarding the Medina of Hammamet.",
+        "id": "tozeur-oasis-palms",
+        "src": "/images/destinations/tozeur-oasis-palms.webp",
+        "alt": "Warm sunset light filtering through dense date palm groves in the Tozeur oasis",
+        "caption": "Golden hour over the historic date-palm oasis of Tozeur.",
         "width": 1440,
-        "height": 1124,
-        "credit": "Marc Ryckaert ( MJJR )",
-        "license": "CC BY 3.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
-        "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
-        "license": "CC BY-SA 4.0",
+        "height": 955,
+        "credit": "Cyril Romier",
+        "license": "CC BY 2.0",
         "isPrimary": false
       }
     ],
@@ -6966,6 +6757,28 @@
         "isPrimary": true
       },
       {
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
+        "width": 1440,
+        "height": 960,
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "PawNui",
+        "license": "CC0",
+        "isPrimary": false
+      },
+      {
         "id": "matmata-troglodyte-pit",
         "src": "/images/destinations/matmata-troglodyte-pit.webp",
         "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
@@ -6974,28 +6787,6 @@
         "height": 1080,
         "credit": "Yamen",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
         "isPrimary": false
       }
     ],
@@ -7215,25 +7006,25 @@
         "isPrimary": true
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
         "width": 1440,
         "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
         "isPrimary": false
       },
       {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
         "width": 1440,
-        "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "height": 1080,
+        "credit": "PawNui",
+        "license": "CC0",
         "isPrimary": false
       }
     ],
@@ -7814,39 +7605,6 @@
         "credit": "Habib M'henni",
         "license": "CC BY 4.0",
         "isPrimary": false
-      },
-      {
-        "id": "hero-sidi-bou-said",
-        "src": "/images/hero/hero-sidi-bou-said.webp",
-        "alt": "Whitewashed villas with blue shutters cascading down the cliffside of Sidi Bou Saïd above the Gulf of Tunis",
-        "caption": "Sidi Bou Saïd perched above the turquoise Gulf of Tunis.",
-        "width": 1440,
-        "height": 996,
-        "credit": "Mietek Ł",
-        "license": "CC BY-SA 3.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
-        "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -8293,47 +8051,47 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
+        "id": "houmt-souk-arcade",
+        "src": "/images/places/houmt-souk-arcade.webp",
+        "alt": "Vaulted white passage with a blue door in Houmt Souk",
+        "caption": "A covered lane in Houmt Souk.",
         "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 960,
+        "credit": "Houssem Abida",
+        "license": "CC BY-SA 4.0",
         "isPrimary": true
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on the island of Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "houmt-souk-spices",
+        "src": "/images/places/houmt-souk-spices.webp",
+        "alt": "Clay bowls heaped with coloured spices at the market in Houmt Souk",
+        "caption": "Spices at the market in Houmt Souk.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 957,
+        "credit": "Katina Rogers",
+        "license": "CC BY 2.0",
         "isPrimary": false
       },
       {
-        "id": "djerba-blue-windows",
-        "src": "/images/destinations/djerba-blue-windows.webp",
-        "alt": "Cream façade with blue shutters and a wrought-iron balcony against a deep blue sky",
-        "caption": "Blue shutters and an iron balcony on Djerba.",
+        "id": "guellala-potter-workshop",
+        "src": "/images/places/guellala-potter-workshop.webp",
+        "alt": "A potter shaping clay at a wheel in a dark stone workshop in Guellala",
+        "caption": "A pottery workshop in Guellala, Djerba.",
         "width": 1440,
         "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "credit": "Noomen9",
+        "license": "CC0",
         "isPrimary": false
       },
       {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy beach on Djerba with a row of parasols and turquoise shallow water",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "id": "guellala-pottery-yard",
+        "src": "/images/places/guellala-pottery-yard.webp",
+        "alt": "Clay jars stacked beside a whitewashed wall and an old wooden door in Guellala",
+        "caption": "Jars outside a workshop in Guellala.",
         "width": 1440,
         "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "credit": "P. E. Dressel",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -8365,7 +8123,7 @@
           10.8575
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-arcade",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -8395,7 +8153,7 @@
           10.8628
         ],
         "durationMinutes": 0,
-        "imageId": "djerba-blue-windows",
+        "imageId": "guellala-potter-workshop",
         "summary": "Indicative map point. Confirm the exact stop with the operator."
       },
       {
@@ -8566,25 +8324,25 @@
         "isPrimary": true
       },
       {
-        "id": "tunis-medina-bab-el-bhar",
-        "src": "/images/destinations/tunis-medina-bab-el-bhar.webp",
-        "alt": "Stone arched gate of Bab El Bhar marking the entrance to the historic Medina of Tunis",
-        "caption": "Bab El Bhar (Porte de France), gateway to the UNESCO Medina of Tunis.",
+        "id": "hammamet-medina-lane",
+        "src": "/images/places/hammamet-medina-lane.webp",
+        "alt": "A narrow lane between tall old walls in the Hammamet medina",
+        "caption": "One of the narrow lanes inside the walls.",
         "width": 1280,
-        "height": 850,
-        "credit": "Dennis G. Jarvis",
-        "license": "CC BY-SA 2.0",
+        "height": 1707,
+        "credit": "RAFFA Ranya",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "tunis-medina-souks",
-        "src": "/images/destinations/tunis-medina-souks.webp",
-        "alt": "Vaulted brick arcades and traditional shopfronts inside Souk El Berka in Tunis Medina",
-        "caption": "Covered vaulted passageways inside the historic souks of Tunis.",
-        "width": 1440,
-        "height": 866,
-        "credit": "Youssefbensaad",
-        "license": "CC BY-SA 4.0",
+        "id": "hammamet-medina-rooftops",
+        "src": "/images/places/hammamet-medina-rooftops.webp",
+        "alt": "White rooftops of the Hammamet medina",
+        "caption": "Rooftops of the old town.",
+        "width": 1800,
+        "height": 833,
+        "credit": "Marc Ryckaert (MJJR)",
+        "license": "CC BY 3.0",
         "isPrimary": false
       }
     ],

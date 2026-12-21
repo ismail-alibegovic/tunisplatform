@@ -11030,549 +11030,6 @@
     }
   },
   {
-    "id": "tour-quad-camel-coastal-combo",
-    "slug": "quad-camel-coastal-hergla-combo",
-    "countrySlug": "tunisia",
-    "title": "Port El Kantaoui, Hergla Cliff, Camel & Quad Coastal Combo",
-    "subtitle": "Combine a Port El Kantaoui marina stroll, Hergla's clifftop fishing village, camel ride, quad trail, and warm tabouna tasting in one active half-day.",
-    "category": "adventure-outdoor",
-    "secondaryCategories": [
-      "cultural-historical"
-    ],
-    "destinationRegion": "Port El Kantaoui, Chott Mariem & Hergla",
-    "featured": false,
-    "primaryDepartureCity": "monastir",
-    "departureCitySlugs": [
-      "monastir",
-      "sousse",
-      "port-el-kantaoui",
-      "hammamet"
-    ],
-    "departureOptions": [
-      {
-        "citySlug": "monastir",
-        "cityName": "Monastir",
-        "isAvailable": true,
-        "schedule": {
-          "departureTime": "08:30",
-          "returnTime": "14:00",
-          "durationHours": 5.5,
-          "durationDays": 1,
-          "overnightIncluded": false,
-          "scheduleNote": "Illustrative door-to-door schedule from your selected departure city; exact hotel pickup time is confirmed by the operator."
-        },
-        "availability": {
-          "availableDaysOfWeek": [
-            1,
-            3,
-            5,
-            6
-          ],
-          "blackoutDates": [],
-          "minAdvanceHours": 12,
-          "maxAdvanceDays": 365,
-          "instantConfirmation": true,
-          "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
-          ],
-          "operatingMonths": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12
-          ],
-          "dateExceptions": []
-        },
-        "pickupLocationIds": [
-          "monastir-skanes-hotels",
-          "monastir-marina-zone",
-          "monastir-medina-bab-el-gharbi"
-        ],
-        "variants": [
-          {
-            "id": "mon-cmb-grp",
-            "tourType": "group",
-            "title": "Shared Half-Day Activity Combo & Tasting",
-            "description": "Includes marina walk, Hergla cliff stop, camel & quad loops, plus bread tasting.",
-            "vehicleLabel": "Air-conditioned minibus / coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-cmb-mon",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 59,
-              "childPrice": 29.5,
-              "freeUnderAge": 3,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 18,
-              "depositPercentage": 30,
-              "priceStatus": "proposed"
-            }
-          }
-        ]
-      },
-      {
-        "citySlug": "sousse",
-        "cityName": "Sousse",
-        "isAvailable": true,
-        "schedule": {
-          "departureTime": "08:45",
-          "returnTime": "13:45",
-          "durationHours": 5,
-          "durationDays": 1,
-          "overnightIncluded": false,
-          "scheduleNote": "Illustrative door-to-door schedule from your selected departure city; exact hotel pickup time is confirmed by the operator."
-        },
-        "availability": {
-          "availableDaysOfWeek": [
-            1,
-            3,
-            5,
-            6
-          ],
-          "blackoutDates": [],
-          "minAdvanceHours": 12,
-          "maxAdvanceDays": 365,
-          "instantConfirmation": true,
-          "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
-          ],
-          "operatingMonths": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12
-          ],
-          "dateExceptions": []
-        },
-        "pickupLocationIds": [
-          "sousse-boujaffar-corniche",
-          "sousse-medina-bab-bhar"
-        ],
-        "variants": [
-          {
-            "id": "sou-cmb-grp",
-            "tourType": "group",
-            "title": "Shared Half-Day Activity Combo & Tasting",
-            "description": "Pickup across Sousse Boujaffar.",
-            "vehicleLabel": "Air-conditioned minibus / coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-cmb-sou",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 59,
-              "childPrice": 29.5,
-              "freeUnderAge": 3,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 18,
-              "depositPercentage": 30,
-              "priceStatus": "proposed"
-            }
-          }
-        ]
-      },
-      {
-        "citySlug": "port-el-kantaoui",
-        "cityName": "Port El Kantaoui",
-        "isAvailable": true,
-        "schedule": {
-          "departureTime": "09:00",
-          "returnTime": "13:45",
-          "durationHours": 4.75,
-          "durationDays": 1,
-          "overnightIncluded": false,
-          "scheduleNote": "Illustrative door-to-door schedule from your selected departure city; exact hotel pickup time is confirmed by the operator."
-        },
-        "availability": {
-          "availableDaysOfWeek": [
-            1,
-            3,
-            5,
-            6
-          ],
-          "blackoutDates": [],
-          "minAdvanceHours": 12,
-          "maxAdvanceDays": 365,
-          "instantConfirmation": true,
-          "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
-          ],
-          "operatingMonths": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12
-          ],
-          "dateExceptions": []
-        },
-        "pickupLocationIds": [
-          "pek-marina-hotels",
-          "pek-tantana-chott-mariem"
-        ],
-        "variants": [
-          {
-            "id": "pek-cmb-grp",
-            "tourType": "group",
-            "title": "Shared Half-Day Activity Combo & Tasting",
-            "description": "Starts right beside Port El Kantaoui Marina.",
-            "vehicleLabel": "Air-conditioned minibus / coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-cmb-pek",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 55,
-              "childPrice": 27.5,
-              "freeUnderAge": 3,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 18,
-              "depositPercentage": 30,
-              "priceStatus": "proposed"
-            }
-          }
-        ]
-      },
-      {
-        "citySlug": "hammamet",
-        "cityName": "Hammamet",
-        "isAvailable": true,
-        "schedule": {
-          "departureTime": "08:15",
-          "returnTime": "14:15",
-          "durationHours": 6,
-          "durationDays": 1,
-          "overnightIncluded": false,
-          "scheduleNote": "Illustrative door-to-door schedule from your selected departure city; exact hotel pickup time is confirmed by the operator."
-        },
-        "availability": {
-          "availableDaysOfWeek": [
-            1,
-            3,
-            5,
-            6
-          ],
-          "blackoutDates": [],
-          "minAdvanceHours": 12,
-          "maxAdvanceDays": 365,
-          "instantConfirmation": true,
-          "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
-          ],
-          "operatingMonths": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12
-          ],
-          "dateExceptions": []
-        },
-        "pickupLocationIds": [
-          "hammamet-yasmine-marina",
-          "hammamet-centre-north"
-        ],
-        "variants": [
-          {
-            "id": "ham-cmb-grp",
-            "tourType": "group",
-            "title": "Shared Half-Day Activity Combo & Tasting",
-            "description": "Southbound morning transfer from Hammamet.",
-            "vehicleLabel": "Air-conditioned minibus / coach",
-            "languages": [
-              "English",
-              "French",
-              "German",
-              "Polish"
-            ],
-            "priceRule": {
-              "id": "r-cmb-ham",
-              "basis": "per-person",
-              "currency": "EUR",
-              "adultPrice": 65,
-              "childPrice": 32.5,
-              "freeUnderAge": 3,
-              "childMaxAge": 12,
-              "minParticipants": 1,
-              "maxParticipants": 18,
-              "depositPercentage": 30,
-              "priceStatus": "proposed"
-            }
-          }
-        ]
-      }
-    ],
-    "durationLabel": "Half-Day · 5h 30m",
-    "durationDays": 1,
-    "durationHours": 5.5,
-    "tourTypes": [
-      "group"
-    ],
-    "summary": "Pack four signature Sahel experiences into one cohesive half-day: Port El Kantaoui Marina, a quad bike loop, a camel ride with warm bread tasting, and the whitewashed cliffs of Hergla.",
-    "editorialDescription": "Ideal for active travellers short on holiday days, this half-day loop stitches together the northern Sahel's best countryside and coastal stops without wasted transit. Start with a guided walk along the Andalusian arches of Port El Kantaoui Marina before heading into Chott Mariem's olive tracks for back-to-back quad biking and a short dromedary ride.\n\nRefuel on hot tabouna bread and estate olive oil, then continue ten minutes north to the quiet whitewashed village of Hergla — perched above dramatic sea cliffs and renowned for woven esparto-grass crafts — before returning to your resort.",
-    "highlights": [
-      "Guided stroll through Port El Kantaoui Marina",
-      "45-minute quad bike loop + 30-minute dromedary caravan in Chott Mariem",
-      "Freshly baked tabouna bread and olive-oil tasting",
-      "Photo & craft stop at the cliffside fishing village of Hergla"
-    ],
-    "included": [
-      "Round-trip hotel transport and escort guide",
-      "Shared quad ride, helmet, and dromedary caravan",
-      "Tabouna bread, olive oil, and mint tea tasting"
-    ],
-    "excluded": [
-      "Full lunch (a seafood lunch in Hergla is paid on site)",
-      "Single-quad upgrade, dust scarf, and gratuities"
-    ],
-    "goodToKnow": [
-      "Minimum age to drive a quad independently is 18; younger guests ride as quad passengers and share camels as appropriate.",
-      "Wear closed shoes and sunglasses.",
-      "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
-    ],
-    "languages": [
-      "English",
-      "French",
-      "Polish"
-    ],
-    "difficulty": "moderate",
-    "familyFriendly": true,
-    "images": [
-      {
-        "id": "port-el-kantaoui-harbour",
-        "src": "/images/destinations/port-el-kantaoui-harbour.webp",
-        "alt": "Harbourfront walkways, moored vessels, and resort architecture at Port El Kantaoui",
-        "caption": "Harbour view across Port El Kantaoui north of Sousse.",
-        "width": 1440,
-        "height": 864,
-        "credit": "Jorge Franganillo",
-        "license": "CC BY 2.0",
-        "isPrimary": true
-      },
-      {
-        "id": "activity-quad-safari",
-        "src": "/images/activities/activity-quad-safari.webp",
-        "alt": "All-terrain quad bikes lined up on golden desert sand tracks",
-        "caption": "Guided quad bike excursion across rolling North African desert sands.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "SaharaADV",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "activity-camel-caravan",
-        "src": "/images/activities/activity-camel-caravan.webp",
-        "alt": "Line of dromedaries crossing golden Sahara dunes near Douz in warm afternoon light",
-        "caption": "Camel caravan trekking across the desert dunes of southern Tunisia.",
-        "width": 1440,
-        "height": 960,
-        "credit": "McKay Savage from London, UK",
-        "license": "CC BY 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "activity-olive-groves",
-        "src": "/images/activities/activity-olive-groves.webp",
-        "alt": "Silver-green olive trees spaced across sunlit rural hills in Tunisia",
-        "caption": "Historic Tunisian olive groves stretching across the countryside.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Skander zarrad",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "sousse-boujaffar-coast",
-        "src": "/images/destinations/sousse-boujaffar-coast.webp",
-        "alt": "Curving sandy beach and palm-fringed promenade of Boujaffar in Sousse",
-        "caption": "Boujaffar waterfront curving along the Mediterranean bay of Sousse.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Manuel G. O.",
-        "license": "CC BY 3.0",
-        "isPrimary": false
-      }
-    ],
-    "checkpoints": [
-      {
-        "id": "cp-cmb-1",
-        "order": 1,
-        "day": 1,
-        "type": "departure",
-        "title": "Port El Kantaoui Marina Walk",
-        "locationName": "Port El Kantaoui",
-        "coordinates": [
-          35.8939,
-          10.5944
-        ],
-        "illustrativeTime": "~08:30",
-        "durationMinutes": 40,
-        "imageId": "port-el-kantaoui-harbour",
-        "summary": "Morning rendezvous at the Andalusian yacht harbour.",
-        "expandableNotes": "Brief espresso or harbour stroll before heading north."
-      },
-      {
-        "id": "cp-cmb-2",
-        "order": 2,
-        "day": 1,
-        "type": "attraction",
-        "title": "Chott Mariem Quad & Camel Trails",
-        "locationName": "Chott Mariem",
-        "coordinates": [
-          35.9367,
-          10.5567
-        ],
-        "illustrativeTime": "~09:50",
-        "durationMinutes": 130,
-        "imageId": "activity-quad-safari",
-        "summary": "Consecutive quad bike loop and camel caravan through olive orchards plus tabouna tasting.",
-        "expandableNotes": "Double quads are shared 2-per-machine unless upgraded."
-      },
-      {
-        "id": "cp-cmb-3",
-        "order": 3,
-        "day": 1,
-        "type": "attraction",
-        "title": "Hergla Cliffside Village",
-        "locationName": "Hergla",
-        "coordinates": [
-          36.03,
-          10.5079
-        ],
-        "illustrativeTime": "~12:15",
-        "durationMinutes": 50,
-        "imageId": "sousse-boujaffar-coast",
-        "summary": "Explore Hergla's sea-cliff cemetery, whitewashed alleys, and esparto basket workshops.",
-        "expandableNotes": "Sweeping views across the Gulf of Hammamet.",
-        "attractionId": "hergla"
-      },
-      {
-        "id": "cp-cmb-4",
-        "order": 4,
-        "day": 1,
-        "type": "return",
-        "title": "Resort Return",
-        "locationName": "Selected Hub",
-        "coordinates": [
-          35.7643,
-          10.8113
-        ],
-        "illustrativeTime": "~14:00",
-        "durationMinutes": 0,
-        "imageId": "activity-camel-caravan",
-        "summary": "Afternoon transfer back to your hotel.",
-        "expandableNotes": "Returns comfortably for late afternoon beach time."
-      }
-    ],
-    "cancellationPolicy": "Cancellation and weather-reschedule terms are confirmed by the operator prior to booking.",
-    "verificationStatus": "inferred-demo",
-    "sourceUrls": [],
-    "faqs": [
-      {
-        "question": "Are both quad biking and camel riding included in the base price?",
-        "answer": "Yes — both the guided quad loop and camel caravan plus the bread and olive oil tasting are included."
-      }
-    ],
-    "confirmationStatus": "demo-illustrative",
-    "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
-    ],
-    "operatingMonths": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "recommendedSeasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "seasonalNote": "Illustrative year-round schedule — morning pacing keeps outdoor quad and camel sessions enjoyable across seasons. Subject to operator confirmation.",
-    "weatherDependency": {
-      "level": "moderate",
-      "note": "Outdoor trail segments and coastal viewpoints may adjust in heavy rain or strong winds."
-    }
-  },
-  {
     "id": "tour-friguia-animal-park-family-safari",
     "slug": "friguia-animal-park-family-safari",
     "countrySlug": "tunisia",
@@ -19105,8 +18562,8 @@
               "id": "r-zza-monastir-std",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 54,
-              "childPrice": 27,
+              "adultPrice": 46,
+              "childPrice": 23,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 28,
@@ -19131,8 +18588,8 @@
               "id": "r-zza-monastir-vip",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 81,
-              "childPrice": 40.5,
+              "adultPrice": 69,
+              "childPrice": 34.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 8,
@@ -19218,8 +18675,8 @@
               "id": "r-zza-sousse-std",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 52,
-              "childPrice": 26,
+              "adultPrice": 44,
+              "childPrice": 22,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 28,
@@ -19244,8 +18701,8 @@
               "id": "r-zza-sousse-vip",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 78,
-              "childPrice": 39,
+              "adultPrice": 66,
+              "childPrice": 33,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 8,
@@ -19331,8 +18788,8 @@
               "id": "r-zza-port-el-kantaoui-std",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 51,
-              "childPrice": 25.5,
+              "adultPrice": 43,
+              "childPrice": 21.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 28,
@@ -19357,8 +18814,8 @@
               "id": "r-zza-port-el-kantaoui-vip",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 77,
-              "childPrice": 38.5,
+              "adultPrice": 65,
+              "childPrice": 32.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 8,
@@ -19444,8 +18901,8 @@
               "id": "r-zza-hammamet-std",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 48,
-              "childPrice": 24,
+              "adultPrice": 40,
+              "childPrice": 20,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 28,
@@ -19470,8 +18927,8 @@
               "id": "r-zza-hammamet-vip",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 72,
-              "childPrice": 36,
+              "adultPrice": 60,
+              "childPrice": 30,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 8,
@@ -19558,8 +19015,8 @@
               "id": "r-zza-tunis-std",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 49,
-              "childPrice": 24.5,
+              "adultPrice": 41,
+              "childPrice": 20.5,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 28,
@@ -19584,8 +19041,8 @@
               "id": "r-zza-tunis-vip",
               "basis": "per-person",
               "currency": "EUR",
-              "adultPrice": 74,
-              "childPrice": 37,
+              "adultPrice": 62,
+              "childPrice": 31,
               "childMaxAge": 12,
               "minParticipants": 1,
               "maxParticipants": 8,
@@ -40845,14 +40302,14 @@
         "isPrimary": true
       },
       {
-        "id": "djerba-blue-windows",
-        "src": "/images/destinations/djerba-blue-windows.webp",
-        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
-        "caption": "Blue shutters and an iron balcony on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "id": "djerba-crocodile-park-pool",
+        "src": "/images/places/djerba-crocodile-park-pool.webp",
+        "alt": "Crocodiles resting on sand among palm trees at the Djerba crocodile park",
+        "caption": "Crocodiles at the park near Midoun.",
+        "width": 1280,
+        "height": 957,
+        "credit": "Ovva olfa",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
@@ -40867,10 +40324,10 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "djerba-blue-windows",
+        "src": "/images/destinations/djerba-blue-windows.webp",
+        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
+        "caption": "Blue shutters and an iron balcony on Djerba.",
         "width": 1440,
         "height": 960,
         "credit": "Anes mchayaa",
@@ -41131,47 +40588,58 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "djerba-blue-windows",
-        "src": "/images/destinations/djerba-blue-windows.webp",
-        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
-        "caption": "Blue shutters and an iron balcony on Djerba.",
+        "id": "guellala-potter-workshop",
+        "src": "/images/places/guellala-potter-workshop.webp",
+        "alt": "A potter shaping clay at a wheel in a dark stone workshop in Guellala",
+        "caption": "A pottery workshop in Guellala, Djerba.",
         "width": 1440,
         "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "credit": "Noomen9",
+        "license": "CC0",
         "isPrimary": true
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "guellala-pottery-yard",
+        "src": "/images/places/guellala-pottery-yard.webp",
+        "alt": "Clay jars stacked beside a whitewashed wall and an old wooden door in Guellala",
+        "caption": "Jars outside a workshop in Guellala.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 956,
+        "credit": "P. E. Dressel",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "djerba-blue-door",
-        "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
-        "caption": "Whitewashed walls, a blue door and palms.",
+        "id": "djerba-el-ghriba",
+        "src": "/images/places/djerba-el-ghriba.webp",
+        "alt": "White building of El Ghriba synagogue with blue shutters and a carved door",
+        "caption": "El Ghriba synagogue in Erriadh.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 899,
+        "credit": "Dr. Ondřej Havelka (cestovatel)",
+        "license": "CC BY 4.0",
         "isPrimary": false
       },
       {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
+        "id": "houmt-souk-borj-el-kebir",
+        "src": "/images/places/houmt-souk-borj-el-kebir.webp",
+        "alt": "Stone walls and courtyard of the Borj El Kebir fortress in Houmt Souk",
+        "caption": "The fortress of Borj El Kebir, also called Borj Ghazi Mustapha.",
         "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 1080,
+        "credit": "Youssefbensaad",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "houmt-souk-spices",
+        "src": "/images/places/houmt-souk-spices.webp",
+        "alt": "Clay bowls heaped with coloured spices at the market in Houmt Souk",
+        "caption": "Spices at the market in Houmt Souk.",
+        "width": 1440,
+        "height": 957,
+        "credit": "Katina Rogers",
+        "license": "CC BY 2.0",
         "isPrimary": false
       }
     ],
@@ -41205,7 +40673,7 @@
         ],
         "illustrativeTime": "~08:00",
         "durationMinutes": 60,
-        "imageId": "djerba-blue-windows",
+        "imageId": "guellala-potter-workshop",
         "summary": "A local potter shows how the island's clay is worked."
       },
       {
@@ -41221,7 +40689,7 @@
         ],
         "illustrativeTime": "~09:15",
         "durationMinutes": 75,
-        "imageId": "djerba-dome-shrine",
+        "imageId": "djerba-el-ghriba",
         "summary": "The street-art lanes of Djerbahood, then El Ghriba synagogue."
       },
       {
@@ -41237,7 +40705,7 @@
         ],
         "illustrativeTime": "~10:45",
         "durationMinutes": 75,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-borj-el-kebir",
         "summary": "The fortress by the harbour, then the covered markets of the old town."
       },
       {
@@ -41444,58 +40912,69 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "guellala-museum-dome",
+        "src": "/images/places/guellala-museum-dome.webp",
+        "alt": "White walls and dome of the Guellala museum under a blue sky",
+        "caption": "The museum on the hill in Guellala.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 1080,
+        "credit": "Amirmogaadi",
+        "license": "CC BY-SA 4.0",
         "isPrimary": true
       },
       {
-        "id": "djerba-blue-windows",
-        "src": "/images/destinations/djerba-blue-windows.webp",
-        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
-        "caption": "Blue shutters and an iron balcony on Djerba.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-blue-door",
-        "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
-        "caption": "Whitewashed walls, a blue door and palms.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-fishing-boat",
-        "src": "/images/destinations/djerba-fishing-boat.webp",
-        "alt": "A fisherman in a small blue and white wooden boat on calm water off Djerba",
-        "caption": "A small fishing boat on the calm water around Djerba.",
-        "width": 1440,
-        "height": 808,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
-        "isPrimary": false
-      },
-      {
-        "id": "djerba-beach",
-        "src": "/images/destinations/djerba-beach.webp",
-        "alt": "Aerial view of a long sandy Djerba beach with parasols and turquoise shallows",
-        "caption": "Sand, parasols and shallow water on the Djerba coast.",
+        "id": "guellala-pottery-yard",
+        "src": "/images/places/guellala-pottery-yard.webp",
+        "alt": "Clay jars stacked beside a whitewashed wall and an old wooden door in Guellala",
+        "caption": "Jars outside a workshop in Guellala.",
         "width": 1440,
         "height": 956,
-        "credit": "Khalil Yamoun",
-        "license": "Unsplash License",
+        "credit": "P. E. Dressel",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-el-ghriba",
+        "src": "/images/places/djerba-el-ghriba.webp",
+        "alt": "White building of El Ghriba synagogue with blue shutters and a carved door",
+        "caption": "El Ghriba synagogue in Erriadh.",
+        "width": 1440,
+        "height": 899,
+        "credit": "Dr. Ondřej Havelka (cestovatel)",
+        "license": "CC BY 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "houmt-souk-arcade",
+        "src": "/images/places/houmt-souk-arcade.webp",
+        "alt": "Vaulted white passage with a blue door in Houmt Souk",
+        "caption": "A covered lane in Houmt Souk.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Houssem Abida",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "houmt-souk-spices",
+        "src": "/images/places/houmt-souk-spices.webp",
+        "alt": "Clay bowls heaped with coloured spices at the market in Houmt Souk",
+        "caption": "Spices at the market in Houmt Souk.",
+        "width": 1440,
+        "height": 957,
+        "credit": "Katina Rogers",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-sidi-yati-dusk",
+        "src": "/images/places/djerba-sidi-yati-dusk.webp",
+        "alt": "Palm trees and red earth near Sidi Yati on Djerba at dusk",
+        "caption": "Evening light near Sidi Yati, on the south coast of Djerba.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "YayaKaufen",
+        "license": "CC BY-SA 3.0",
         "isPrimary": false
       }
     ],
@@ -41529,7 +41008,7 @@
         ],
         "illustrativeTime": "~09:30",
         "durationMinutes": 100,
-        "imageId": "djerba-blue-windows",
+        "imageId": "guellala-museum-dome",
         "summary": "A local potter at the wheel, then the heritage museum on the hill."
       },
       {
@@ -41561,7 +41040,7 @@
         ],
         "illustrativeTime": "~13:00",
         "durationMinutes": 100,
-        "imageId": "djerba-blue-door",
+        "imageId": "djerba-el-ghriba",
         "summary": "El Ghriba synagogue, then the street-art lanes of Djerbahood."
       },
       {
@@ -41577,7 +41056,7 @@
         ],
         "illustrativeTime": "~14:50",
         "durationMinutes": 45,
-        "imageId": "djerba-fishing-boat",
+        "imageId": "houmt-souk-arcade",
         "summary": "An old courtyard inn where traders once rested and stored goods."
       },
       {
@@ -41593,7 +41072,7 @@
         ],
         "illustrativeTime": "~17:00",
         "durationMinutes": 0,
-        "imageId": "djerba-beach",
+        "imageId": "djerba-sidi-yati-dusk",
         "summary": "A sunset stop chosen by your guide, then back to your hotel."
       }
     ],
@@ -41818,17 +41297,6 @@
         "isPrimary": true
       },
       {
-        "id": "matmata-berber-interior",
-        "src": "/images/destinations/matmata-berber-interior.webp",
-        "alt": "Whitewashed arches and earthen caves of Hotel Sidi Driss in Matmata",
-        "caption": "Subterranean Berber courtyard and film heritage site in Matmata.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Habib M'henni",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "matmata-troglodyte-pit",
         "src": "/images/destinations/matmata-troglodyte-pit.webp",
         "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
@@ -41836,6 +41304,39 @@
         "width": 1440,
         "height": 1080,
         "credit": "Yamen",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
+        "width": 1440,
+        "height": 960,
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "PawNui",
+        "license": "CC0",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-berber-interior",
+        "src": "/images/destinations/matmata-berber-interior.webp",
+        "alt": "Whitewashed arches and earthen caves of Hotel Sidi Driss in Matmata",
+        "caption": "Subterranean Berber courtyard and film heritage site in Matmata.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Habib M'henni",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -42115,6 +41616,28 @@
         "isPrimary": true
       },
       {
+        "id": "chenini-village",
+        "src": "/images/places/chenini-village.webp",
+        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
+        "caption": "The hilltop village of Chenini.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
         "id": "ksar-hadada",
         "src": "/images/places/ksar-hadada.webp",
         "alt": "Two rows of vaulted grain stores at Ksar Hadada",
@@ -42122,17 +41645,6 @@
         "width": 1440,
         "height": 882,
         "credit": "Smailtn",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "matmata-berber-interior",
-        "src": "/images/destinations/matmata-berber-interior.webp",
-        "alt": "Whitewashed arches and earthen caves of Hotel Sidi Driss in Matmata",
-        "caption": "Subterranean Berber courtyard and film heritage site in Matmata.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Habib M'henni",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -42145,6 +41657,17 @@
         "height": 960,
         "credit": "cattan2011",
         "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-berber-interior",
+        "src": "/images/destinations/matmata-berber-interior.webp",
+        "alt": "Whitewashed arches and earthen caves of Hotel Sidi Driss in Matmata",
+        "caption": "Subterranean Berber courtyard and film heritage site in Matmata.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Habib M'henni",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -42457,15 +41980,37 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "chott-el-jerid-salt-lake",
-        "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
-        "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
-        "caption": "Mineral salt crusts glistening across the Chott El Jerid basin.",
+        "id": "matmata-troglodyte-pit",
+        "src": "/images/destinations/matmata-troglodyte-pit.webp",
+        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
+        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
         "width": 1440,
-        "height": 962,
-        "credit": "Benmahjoub mohamed",
+        "height": 1080,
+        "credit": "Yamen",
         "license": "CC BY-SA 4.0",
         "isPrimary": true
+      },
+      {
+        "id": "douz-desert-dunes",
+        "src": "/images/destinations/douz-desert-dunes.webp",
+        "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
+        "caption": "Saharan sand ridges rising beyond the oasis town of Douz.",
+        "width": 1440,
+        "height": 960,
+        "credit": "McKay Savage from London, UK",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "douz-desert-gateway",
+        "src": "/images/destinations/douz-desert-gateway.webp",
+        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
+        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
+        "width": 1068,
+        "height": 701,
+        "credit": "LBM1948",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
       },
       {
         "id": "tozeur-oasis-palms",
@@ -42479,14 +42024,14 @@
         "isPrimary": false
       },
       {
-        "id": "douz-desert-dunes",
-        "src": "/images/destinations/douz-desert-dunes.webp",
-        "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
-        "caption": "Saharan sand ridges rising beyond the oasis town of Douz.",
-        "width": 1440,
-        "height": 960,
-        "credit": "McKay Savage from London, UK",
-        "license": "CC BY 2.0",
+        "id": "tozeur-medina-bricks",
+        "src": "/images/destinations/tozeur-medina-bricks.webp",
+        "alt": "Geometric ochre fired-brick facade characteristic of Tozeur's Ouled El Hadef quarter",
+        "caption": "Signature geometric brickwork of Tozeur's historic medina.",
+        "width": 1160,
+        "height": 870,
+        "credit": "Tsaag Valren",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
@@ -42836,13 +42381,35 @@
         "isPrimary": true
       },
       {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
+        "id": "chott-el-jerid-salt-lake",
+        "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
+        "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
+        "caption": "Mineral salt crusts glistening across the Chott El Jerid basin.",
         "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
+        "height": 962,
+        "credit": "Benmahjoub mohamed",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-roman-causeway",
+        "src": "/images/places/djerba-roman-causeway.webp",
+        "alt": "Stone causeway crossing shallow water between Djerba and the mainland",
+        "caption": "The causeway between Djerba and the mainland.",
+        "width": 1440,
+        "height": 1081,
+        "credit": "Jalo",
+        "license": "Public domain",
+        "isPrimary": false
+      },
+      {
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -42858,14 +42425,14 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-blue-door",
-        "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
-        "caption": "Whitewashed walls, a blue door and palms.",
+        "id": "ksar-hadada",
+        "src": "/images/places/ksar-hadada.webp",
+        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
+        "caption": "The old granaries of Ksar Hadada.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 882,
+        "credit": "Smailtn",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -43164,17 +42731,6 @@
         "isPrimary": true
       },
       {
-        "id": "matmata-troglodyte-pit",
-        "src": "/images/destinations/matmata-troglodyte-pit.webp",
-        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
-        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Yamen",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "toujane-village",
         "src": "/images/places/toujane-village.webp",
         "alt": "The stone village of Toujane below a long mountain ridge",
@@ -43193,6 +42749,17 @@
         "width": 1068,
         "height": 701,
         "credit": "LBM1948",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-troglodyte-pit",
+        "src": "/images/destinations/matmata-troglodyte-pit.webp",
+        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
+        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "Yamen",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -43492,17 +43059,6 @@
         "isPrimary": true
       },
       {
-        "id": "toujane-village",
-        "src": "/images/places/toujane-village.webp",
-        "alt": "The stone village of Toujane below a long mountain ridge",
-        "caption": "Toujane seen from the mountain road.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Bill.pix",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "matmata-troglodyte-pit",
         "src": "/images/destinations/matmata-troglodyte-pit.webp",
         "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
@@ -43514,14 +43070,25 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-blue-door",
-        "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
-        "caption": "Whitewashed walls, a blue door and palms.",
+        "id": "matmata-sidi-driss",
+        "src": "/images/places/matmata-sidi-driss.webp",
+        "alt": "Sunken courtyard of Hotel Sidi Driss in Matmata seen from above",
+        "caption": "A courtyard of Hotel Sidi Driss in Matmata.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "Neil Rickards from Cambridge, England",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "toujane-village",
+        "src": "/images/places/toujane-village.webp",
+        "alt": "The stone village of Toujane below a long mountain ridge",
+        "caption": "Toujane seen from the mountain road.",
         "width": 1440,
         "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "credit": "Bill.pix",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -43804,25 +43371,25 @@
         "isPrimary": true
       },
       {
-        "id": "djerba-blue-windows",
-        "src": "/images/destinations/djerba-blue-windows.webp",
-        "alt": "Cream façade with blue shutters and a wrought-iron balcony on Djerba",
-        "caption": "Blue shutters and an iron balcony on Djerba.",
+        "id": "houmt-souk-arcade",
+        "src": "/images/places/houmt-souk-arcade.webp",
+        "alt": "Vaulted white passage with a blue door in Houmt Souk",
+        "caption": "A covered lane in Houmt Souk.",
         "width": 1440,
         "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "credit": "Houssem Abida",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "djerba-blue-door",
-        "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
-        "caption": "Whitewashed walls, a blue door and palms.",
+        "id": "houmt-souk-spices",
+        "src": "/images/places/houmt-souk-spices.webp",
+        "alt": "Clay bowls heaped with coloured spices at the market in Houmt Souk",
+        "caption": "Spices at the market in Houmt Souk.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 957,
+        "credit": "Katina Rogers",
+        "license": "CC BY 2.0",
         "isPrimary": false
       },
       {
@@ -43867,7 +43434,7 @@
         ],
         "illustrativeTime": "~18:30",
         "durationMinutes": 60,
-        "imageId": "djerba-blue-windows",
+        "imageId": "houmt-souk-arcade",
         "summary": "Walk past St. Joseph's Church and browse the illuminated handicraft alleys."
       },
       {
@@ -44107,47 +43674,47 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "nabeul-potter",
-        "src": "/images/places/nabeul-potter.webp",
-        "alt": "A potter shaping a clay vessel on a wheel in Nabeul, with painted tiles behind",
-        "caption": "A potter at the wheel in Nabeul.",
-        "width": 1800,
-        "height": 1013,
-        "credit": "SouthAngel:)",
-        "license": "CC BY-SA 2.0",
+        "id": "guellala-potter-workshop",
+        "src": "/images/places/guellala-potter-workshop.webp",
+        "alt": "A potter shaping clay at a wheel in a dark stone workshop in Guellala",
+        "caption": "A pottery workshop in Guellala, Djerba.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Noomen9",
+        "license": "CC0",
         "isPrimary": true
       },
       {
-        "id": "nabeul-ceramic-painter",
-        "src": "/images/places/nabeul-ceramic-painter.webp",
-        "alt": "A ceramist in Nabeul painting a plate by hand",
-        "caption": "Painting a plate by hand in Nabeul.",
-        "width": 1800,
-        "height": 1013,
-        "credit": "SouthAngel:)",
-        "license": "CC BY-SA 2.0",
+        "id": "guellala-pottery-yard",
+        "src": "/images/places/guellala-pottery-yard.webp",
+        "alt": "Clay jars stacked beside a whitewashed wall and an old wooden door in Guellala",
+        "caption": "Jars outside a workshop in Guellala.",
+        "width": 1440,
+        "height": 956,
+        "credit": "P. E. Dressel",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "djerba-dome-shrine",
-        "src": "/images/destinations/djerba-dome-shrine.webp",
-        "alt": "Whitewashed domed shrine and mosque standing on open ground on Djerba",
-        "caption": "A domed whitewashed shrine on Djerba.",
+        "id": "guellala-museum-dome",
+        "src": "/images/places/guellala-museum-dome.webp",
+        "alt": "White walls and dome of the Guellala museum under a blue sky",
+        "caption": "The museum on the hill in Guellala.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 1080,
+        "credit": "Amirmogaadi",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "korbous-coast-sunset",
-        "src": "/images/places/korbous-coast-sunset.webp",
-        "alt": "Sunset over the Gulf of Tunis from the hills above a cove at Korbous, with fishing boats at anchor",
-        "caption": "The Cap Bon coast at Korbous, near the hot springs.",
+        "id": "djerba-sidi-yati-dusk",
+        "src": "/images/places/djerba-sidi-yati-dusk.webp",
+        "alt": "Palm trees and red earth near Sidi Yati on Djerba at dusk",
+        "caption": "Evening light near Sidi Yati, on the south coast of Djerba.",
         "width": 1440,
-        "height": 960,
-        "credit": "Smailtn",
-        "license": "CC0",
+        "height": 1080,
+        "credit": "YayaKaufen",
+        "license": "CC BY-SA 3.0",
         "isPrimary": false
       }
     ],
@@ -44181,7 +43748,7 @@
         ],
         "illustrativeTime": "~15:10",
         "durationMinutes": 75,
-        "imageId": "nabeul-potter",
+        "imageId": "guellala-potter-workshop",
         "summary": "Watch a master potter work and try shaping clay on a traditional wheel."
       },
       {
@@ -44197,7 +43764,7 @@
         ],
         "illustrativeTime": "~16:30",
         "durationMinutes": 60,
-        "imageId": "nabeul-ceramic-painter",
+        "imageId": "guellala-museum-dome",
         "summary": "Explore exhibits on traditional Djerbian weddings, crafts and island customs."
       },
       {
@@ -44213,7 +43780,7 @@
         ],
         "illustrativeTime": "~17:40",
         "durationMinutes": 35,
-        "imageId": "korbous-coast-sunset",
+        "imageId": "djerba-sidi-yati-dusk",
         "summary": "Unwind along the quiet southern shoreline as the sun sets."
       },
       {
@@ -44769,13 +44336,35 @@
         "isPrimary": true
       },
       {
-        "id": "ksar-ghilane-oasis",
-        "src": "/images/destinations/ksar-ghilane-oasis.webp",
-        "alt": "Date palms surrounding the desert oasis of Ksar Ghilane amid orange Sahara dunes",
-        "caption": "Palm groves framing the Saharan oasis spring of Ksar Ghilane.",
+        "id": "matmata-troglodyte-pit",
+        "src": "/images/destinations/matmata-troglodyte-pit.webp",
+        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
+        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "Yamen",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
         "width": 1440,
         "height": 960,
-        "credit": "Jérôme Prax jeromeprax",
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "PawNui",
         "license": "CC0",
         "isPrimary": false
       },
@@ -44791,13 +44380,13 @@
         "isPrimary": false
       },
       {
-        "id": "matmata-troglodyte-pit",
-        "src": "/images/destinations/matmata-troglodyte-pit.webp",
-        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
-        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
         "width": 1440,
-        "height": 1080,
-        "credit": "Yamen",
+        "height": 956,
+        "credit": "Josep M. Gracia",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -45103,6 +44692,28 @@
         "isPrimary": false
       },
       {
+        "id": "ksar-ghilane-camels",
+        "src": "/images/places/ksar-ghilane-camels.webp",
+        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
+        "caption": "Camels beside the dunes at Ksar Ghilane.",
+        "width": 1440,
+        "height": 960,
+        "credit": "veroyama from Meguro, Japan",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-ghilane-tents-sunset",
+        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
+        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
+        "caption": "Tents on the sand at Ksar Ghilane.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "PawNui",
+        "license": "CC0",
+        "isPrimary": false
+      },
+      {
         "id": "douz-desert-dunes",
         "src": "/images/destinations/douz-desert-dunes.webp",
         "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
@@ -45392,17 +45003,6 @@
         "isPrimary": true
       },
       {
-        "id": "chenini-village",
-        "src": "/images/places/chenini-village.webp",
-        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
-        "caption": "The hilltop village of Chenini.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Josep M. Gracia",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
         "id": "chott-el-jerid-salt-lake",
         "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
         "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
@@ -45414,14 +45014,25 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-blue-door",
-        "src": "/images/destinations/djerba-blue-door.webp",
-        "alt": "Whitewashed house with a blue door, palm trees and bougainvillea",
-        "caption": "Whitewashed walls, a blue door and palms.",
+        "id": "chenini-village",
+        "src": "/images/places/chenini-village.webp",
+        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
+        "caption": "The hilltop village of Chenini.",
         "width": 1440,
-        "height": 960,
-        "credit": "Anes mchayaa",
-        "license": "Unsplash License",
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -45706,10 +45317,32 @@
         "isPrimary": true
       },
       {
+        "id": "chott-el-jerid-salt-lake",
+        "src": "/images/destinations/chott-el-jerid-salt-lake.webp",
+        "alt": "Crystalline salt flats stretching toward distant desert mountains at Chott El Jerid",
+        "caption": "Mineral salt crusts glistening across the Chott El Jerid basin.",
+        "width": 1440,
+        "height": 962,
+        "credit": "Benmahjoub mohamed",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
         "id": "chenini-village",
         "src": "/images/places/chenini-village.webp",
         "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
         "caption": "The hilltop village of Chenini.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
         "width": 1440,
         "height": 956,
         "credit": "Josep M. Gracia",
@@ -46017,6 +45650,28 @@
         "isPrimary": true
       },
       {
+        "id": "ksar-hadada",
+        "src": "/images/places/ksar-hadada.webp",
+        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
+        "caption": "The old granaries of Ksar Hadada.",
+        "width": 1440,
+        "height": 882,
+        "credit": "Smailtn",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "guermessa-village",
+        "src": "/images/places/guermessa-village.webp",
+        "alt": "White mosque and stone ruins below the peak of Guermessa",
+        "caption": "The old village of Guermessa.",
+        "width": 1440,
+        "height": 936,
+        "credit": "Ziegler175",
+        "license": "CC BY-SA 3.0",
+        "isPrimary": false
+      },
+      {
         "id": "douiret-village",
         "src": "/images/places/douiret-village.webp",
         "alt": "The ruined hilltop village of Douiret in evening light",
@@ -46028,13 +45683,13 @@
         "isPrimary": false
       },
       {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
         "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
+        "height": 956,
+        "credit": "Josep M. Gracia",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -46367,6 +46022,17 @@
         "isPrimary": false
       },
       {
+        "id": "chenini-mosque-sunset",
+        "src": "/images/places/chenini-mosque-sunset.webp",
+        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
+        "caption": "Chenini in the last light.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
         "id": "matmata-troglodyte-pit",
         "src": "/images/destinations/matmata-troglodyte-pit.webp",
         "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
@@ -46375,6 +46041,17 @@
         "height": 1080,
         "credit": "Yamen",
         "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-sidi-driss",
+        "src": "/images/places/matmata-sidi-driss.webp",
+        "alt": "Sunken courtyard of Hotel Sidi Driss in Matmata seen from above",
+        "caption": "A courtyard of Hotel Sidi Driss in Matmata.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "Neil Rickards from Cambridge, England",
+        "license": "CC BY 2.0",
         "isPrimary": false
       }
     ],

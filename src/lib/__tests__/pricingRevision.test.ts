@@ -93,12 +93,16 @@ describe("client prices", () => {
     }
   });
 
-  it("keep the two unchanged excursions exactly as they were", () => {
+  it("keep the Water Temple hike as it was and Zriba at the agreed EUR 40", () => {
     expect(from(tour("zaghouan-zriba-el-oulia-mountain-hike"))).toBe(52);
-    expect(from(tour("zriba-el-oulia-zaghouan"))).toBe(48);
-    for (const slug of ["zaghouan-zriba-el-oulia-mountain-hike", "zriba-el-oulia-zaghouan"]) {
-      const row = inventory.find((r) => r.slug === slug)!;
-      expect(row.after).toEqual(row.before);
+    const hike = inventory.find((r) => r.slug === "zaghouan-zriba-el-oulia-mountain-hike")!;
+    expect(hike.after).toEqual(hike.before);
+    // Agreed 21 Dec 2026: EUR 40 Standard group from Hammamet; other towns keep their difference.
+    expect(from(tour("zriba-el-oulia-zaghouan"))).toBe(40);
+    const zriba = inventory.find((r) => r.slug === "zriba-el-oulia-zaghouan")!;
+    for (const [town, lines] of Object.entries(zriba.after!)) {
+      const standard = (l: Line[]) => l.find((x) => x.tier === "standard")!.price!;
+      expect(standard(lines), town).toBe(standard(zriba.before[town]) - 8);
     }
   });
 
@@ -246,7 +250,7 @@ describe("removed products", () => {
       expect(routes[slug], slug).toBeUndefined();
       expect(text).not.toContain(slug);
     }
-    expect(tours).toHaveLength(64);
+    expect(tours).toHaveLength(63);
   });
 });
 

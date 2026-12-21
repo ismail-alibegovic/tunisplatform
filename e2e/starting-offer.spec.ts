@@ -10,6 +10,7 @@ const ADAYMORE = [
   "camel-caravan-sunset-experience",
   "sahel-buggy-offroad-olive-safari",
   "sahel-olive-groves-quad-safari",
+  "quad-camel-coastal-hergla-combo",
 ];
 const SUPPLIER = [
   "djerba-jet-ski-and-dolphin-search-t810818",

@@ -24,6 +24,8 @@ export function applySupplierPricing(tour: Tour): Tour {
       variants: option.variants.map((variant) => {
         if (pricing.variantId && pricing.variantId !== variant.id) return variant;
         const rule = variant.priceRule;
+        // A price the operator set (Ismail or Zohajr) wins over the EUR 10 rule.
+        if (rule.priceStatus === "client-confirmed") return variant;
         const enquiry = unit !== "per-person" || rule.basis === "on-request";
         return {
           ...variant,

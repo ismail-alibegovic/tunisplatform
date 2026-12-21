@@ -71,16 +71,16 @@ export const CATEGORY_EDITORIAL_MAP: Record<
   },
   "adventure-outdoor": {
     slug: "adventure-outdoor",
-    heroImage: "/images/activities/activity-quad-safari.webp",
+    heroImage: "/images/landmarks/zaghouan-zriba-el-oulia.webp",
     heroAlt:
-      "Quad bikes riding along dusty olive-grove trails in the Tunisian Sahel countryside",
-    eyebrow: "Olive Trails, Ridges & Coastal Rides",
+      "Hilltop stone ruins of the abandoned Berber village of Zriba El Oulia in the Zaghouan mountains",
+    eyebrow: "Ridges, Ruins & Mountain Paths",
     editorialLead:
-      "Trade main roads for sandy Chott Mariem quad and camel tracks and Djebel Zaghouan mountain footpaths.",
-    pacingNote: "Half-day (5.5h) quad and camel combo to Full-day (7.5h) mountain hikes",
+      "Trade main roads for Djebel Zaghouan mountain footpaths and the empty hill village of Zriba El Oulia.",
+    pacingNote: "Full-day (7.5h) mountain hikes",
     idealFor: "Active travellers, outdoor explorers & photographers",
     seasonalHighlight:
-      "Great year-round for coastal rides, with autumn, winter, and spring ideal for full-day mountain hikes.",
+      "Autumn, winter and spring are ideal for full-day mountain hikes.",
     recommendedSeasons: ["spring", "autumn", "winter"],
     featuredCollectionSlug: "adventure-seekers",
     featuredCollectionTitle: "Adventure Seekers",

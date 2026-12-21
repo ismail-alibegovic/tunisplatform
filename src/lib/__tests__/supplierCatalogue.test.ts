@@ -10,7 +10,7 @@ type SupplierListing = {
   route: string | null;
   stage: "existing" | "proposed" | "operator-confirmation" | "excluded";
   exclusion?: { decidedOn: string; scope: string; reason: string };
-  pricing: { benchmarkEur: number; amountEur: number; unit: string; variantId?: string };
+  pricing: { benchmarkEur: number; amountEur: number; unit: string; variantId?: string; operatorPriceEur?: number };
 };
 const source = JSON.parse(
   readFileSync(path.join(process.cwd(), "data/tours-sans-soucis-sources.json"), "utf8"),
@@ -61,7 +61,9 @@ describe("Tours Sans Soucis catalogue", () => {
         const variants = option.variants.filter(({ id }) => !row.pricing.variantId || row.pricing.variantId === id);
         expect(variants.length, row.slug).toBeGreaterThan(0);
         for (const { priceRule } of variants) {
-          expect(priceRule.quotePrice?.amount ?? priceRule.adultPrice, row.slug).toBe(row.pricing.amountEur);
+          // An operator price (Ismail or Zohajr) wins over the EUR 10 rule.
+          const shown = row.pricing.operatorPriceEur ?? row.pricing.amountEur;
+          expect(priceRule.quotePrice?.amount ?? priceRule.adultPrice, row.slug).toBe(shown);
           if (priceRule.quotePrice) expect(priceRule.quotePrice.unit).toBe(row.pricing.unit);
           if (row.pricing.unit !== "per-person") expect(priceRule.adultPrice).toBeNull();
           if (row.stage === "operator-confirmation") {

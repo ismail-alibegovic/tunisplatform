@@ -282,7 +282,7 @@
     "tagline": "Wpisana na listę UNESCO medina z VIII-wiecznym Ribatem, bezcennymi mozaikami rzymskimi i plażą Boujaffar",
     "description": "Miasto z mediną wpisaną na listę UNESCO łączące VIII-wieczny Ribat, światowej klasy rzymskie mozaiki, nadmorskie hotele przy Boujaffar oraz codzienne wyjazdy w każdy region Tunezji.",
     "shortIntro": "Miasto z mediną wpisaną na listę UNESCO łączące VIII-wieczny Ribat, światowej klasy rzymskie mozaiki, nadmorskie hotele przy Boujaffar oraz codzienne wyjazdy w każdy region Tunezji.",
-    "editorialIntro": "Historyczna „Perła Sahelu” łączy jedną z najlepiej zachowanych w Afryce Północnej medin z listy UNESCO z rozległą półksiężycowatą plażą. Za IX-wiecznymi murami miejskimi kryją się Wielki Meczet w Susie, warowny Ribat z wieżą obserwacyjną oraz Muzeum Archeologiczne w Kazbie — ustępujące w kraju jedynie Muzeum Bardo pod względem bogactwa rzymskich mozaik. Położona centralnie między Hammametem a Monastyrem Susa oferuje niemal codzienne wyjazdy kulturowe, rejsy morskie, trasy na quadach i wielbłądach, wyjazdy rodzinne oraz dwudniowe wyprawy na Saharę.",
+    "editorialIntro": "Historyczna „Perła Sahelu” łączy jedną z najlepiej zachowanych w Afryce Północnej medin z listy UNESCO z rozległą półksiężycowatą plażą. Za IX-wiecznymi murami miejskimi kryją się Wielki Meczet w Susie, warowny Ribat z wieżą obserwacyjną oraz Muzeum Archeologiczne w Kazbie — ustępujące w kraju jedynie Muzeum Bardo pod względem bogactwa rzymskich mozaik. Położona centralnie między Hammametem a Monastyrem Susa oferuje niemal codzienne wyjazdy kulturowe, rejsy morskie, wyjazdy rodzinne oraz dwudniowe wyprawy na Saharę.",
     "pickupNotes": "Odbiory obejmują aleję Boulevard du 14 Janvier (nadmorską strefę Boujaffar), plac przy bramie Bab Bhar mediny w Susie oraz korytarze Sahloul i Hammam Sousse.",
     "pickupOverview": "Odbiory obejmują aleję Boulevard du 14 Janvier (nadmorską strefę Boujaffar), plac przy bramie Bab Bhar mediny w Susie oraz korytarze Sahloul i Hammam Sousse.",
     "airportTransferNote": "Lotnisko Monastyr (MIR) leży zaledwie 20–25 minut na południe, a lotnisko Enfidha-Hammamet (NBE) około 35–45 minut na północ. Transfer VIP można zamówić indywidualnie w sekcji zapytań o transfer (cena na zapytanie).",
@@ -342,8 +342,8 @@
     "region": "Kurort portowy przy Susie",
     "regionLabel": "Kurort portowy przy Susie",
     "tagline": "Andaluzyjska marina: rejsy statkiem pirackim, połowy morskie i trasy po gajach oliwnych",
-    "description": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim, tras quadami w Chott Mariem i wygodnych wyjazdów po Sahelu.",
-    "shortIntro": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim, tras quadami w Chott Mariem i wygodnych wyjazdów po Sahelu.",
+    "description": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim i wygodnych wyjazdów po Sahelu.",
+    "shortIntro": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim i wygodnych wyjazdów po Sahelu.",
     "editorialIntro": "Zaprojektowany w klasycznej bieli stylu andaluzyjskiego wokół przystani na 340 miejsc tuż na północ od Susy, Port El Kantaoui jest wyspecjalizowaną nadmorską bazą Sahelu dla rekreacji morskiej i aktywnego wypoczynku w okolicy. Drewniane galeony i tradycyjne łodzie wędkarskie odbijają wprost z głównego basenu portowego, a zaledwie pięć minut w głąb lądu rozciągają się stare gaje oliwne Chott Mariem oraz klifowa wioska rybacka Hergla — idealny teren na quady, jazdę konną i wyprawy łączone.",
     "pickupNotes": "Odbiory obejmują wszystkie hotele przy marinie Port El Kantaoui, nadmorskie kurorty w Tantanie i Chott Mariem oraz główne nabrzeże kapitanatu portu.",
     "pickupOverview": "Odbiory obejmują wszystkie hotele przy marinie Port El Kantaoui, nadmorskie kurorty w Tantanie i Chott Mariem oraz główne nabrzeże kapitanatu portu.",
@@ -392,10 +392,6 @@
       {
         "question": "Które wycieczki morskie wypływają bezpośrednio z portu Port El Kantaoui?",
         "answer": "Przybrzeżny rejs stylizowanym statkiem wypływa wprost z mariny Port El Kantaoui, natomiast rejsy na Wyspy Kuriat obejmują transfer do mariny w Monastyrze."
-      },
-      {
-        "question": "Czy trasy quadami w Chott Mariem znajdują się blisko hoteli w Port El Kantaoui?",
-        "answer": "Tak — baza quadów i karawany wielbłądów w Chott Mariem znajduje się zaledwie 10–15 minut przejazdu od hoteli w Port El Kantaoui."
       }
     ]
   },

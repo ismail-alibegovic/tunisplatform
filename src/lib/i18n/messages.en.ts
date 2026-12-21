@@ -1191,7 +1191,7 @@ export const enMessages: Messages = {
     filtersTitle: "Filter Excursions",
     clearFilters: "Reset filters",
     searchLabel: "Keyword search",
-    searchPlaceholder: "El Jem, Sahara, Kuriat, quad...",
+    searchPlaceholder: "El Jem, Sahara, Kuriat, Djerba...",
     departureCityLabel: "Departure city",
     allCities: "All departure cities",
     categoryLabel: "Category",

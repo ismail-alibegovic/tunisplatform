@@ -176,3 +176,29 @@ Downloaded through the Unsplash API, which records each download. The Unsplash L
 | White house with blue door (`djerba-blue-door`) | Anes mchayaa | Unsplash License | [Unsplash](https://unsplash.com/photos/Zv483oXK97M) |
 | Crocodile close-up (`activity-crocodile-profile`) | Gaetano Cessati | Unsplash License | [Unsplash](https://unsplash.com/photos/YOX8ZMTo7hk) |
 | Buggy on a sandy beach (`activity-beach-buggy`) | Iago Yoshimi Seo | Unsplash License | [Unsplash](https://unsplash.com/photos/47fhp_xrSBw) |
+
+## Photos for the supplier catalogue pages (21 December 2026)
+
+Real locations for the Djerba and southern Tunisia pages (Guellala, Houmt Souk, El Ghriba, the crocodile park, Ksar Ghilane, Chenini, Guermessa, Matmata, Takrouna).
+
+| Photo | Author | Licence | Source |
+|---|---|---|---|
+| Potter in Guellala (`guellala-potter-workshop`) | Noomen9 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Atelier_de_poterie_(50916).jpg) |
+| Pottery yard in Guellala (`guellala-pottery-yard`) | P. E. Dressel | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Guellala_2001_1.jpg) |
+| Guellala Museum (`guellala-museum-dome`) | Amirmogaadi | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Guellala_djerba.jpg) |
+| Sidi Yati at dusk (`djerba-sidi-yati-dusk`) | YayaKaufen | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coucher_du_Soleil_%C3%A0_Sidi_Yeti.jpg) |
+| Houmt Souk vaulted lane (`houmt-souk-arcade`) | Houssem Abida | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Houmt_Essouk_streets_01.jpg) |
+| Houmt Souk spices (`houmt-souk-spices`) | Katina Rogers | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Houmt_Souk-spices-1-katinalynn.jpg) |
+| Borj El Kebir (`houmt-souk-borj-el-kebir`) | Youssefbensaad | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bordj_Ghazi_Mustapha_%C3%A0_Djerba_24.jpg) |
+| El Ghriba synagogue (`djerba-el-ghriba`) | Dr. Ondřej Havelka (cestovatel) | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:El_Ghriba_Synagogue.jpg) |
+| Djerba crocodile park (`djerba-crocodile-park-pool`) | Ovva olfa | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Djerba_crocodile_farm_07.jpg) |
+| Roman causeway (`djerba-roman-causeway`) | Jalo | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Djerba_-_Romanic_stone_bridge.JPG) |
+| Guermessa at sunset (`guermessa-sunset`) | Noland architect | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Old_Village_of_Guermessa_at_Sunset,_Tataouine,_Tunisia.jpg) |
+| Guermessa (`guermessa-village`) | Ziegler175 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:KsarGuermessa.jpg) |
+| Ksar Hallouf (`ksar-hallouf-courtyard`) | Smailtn | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ksar_Hallouf_M%C3%A9denine.jpg) |
+| Camels at Ksar Ghilane (`ksar-ghilane-camels`) | veroyama from Meguro, Japan | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ksar_Ghilane_(4103846788).jpg) |
+| Tents at Ksar Ghilane (`ksar-ghilane-tents-sunset`) | PawNui | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Ksar_Ghilan.jpg) |
+| Evening at Ksar Ghilane (`ksar-ghilane-evening-riders`) | Amal bayounes | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Qibili,_Tunisia.jpg) |
+| Chenini at sunset (`chenini-mosque-sunset`) | Josep M. Gracia | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:CHE_-_Mosque_and_ruins_of_Ksar_Chenini_at_sunset,_Tunisia,_2023.jpg) |
+| Takrouna (`takrouna-on-its-rock`) | Rais67 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Tunisie_Takrouna_1.JPG) |
+| Hotel Sidi Driss (`matmata-sidi-driss`) | Neil Rickards from Cambridge, England | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hotel_Sidi_Driss-underground_view_only.jpg) |

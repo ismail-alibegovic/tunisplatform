@@ -105,8 +105,8 @@ const en = {
       },
       "adventure-outdoor": {
         title: ["Get some dust", "on your shoes."],
-        body: "Quads and camels among olive trees and a hike up to an empty village.",
-        photo: "activity-quad-safari",
+        body: "A ridge walk above Zaghouan and a hike up to an empty village.",
+        photo: "zriba-village-above",
         places: ["zriba-el-oulia", "zaghouan-water-temple", "hergla", "takrouna"],
       },
       family: {
@@ -335,8 +335,8 @@ const pl: Copy<typeof en> = {
       },
       "adventure-outdoor": {
         title: ["Trochę kurzu", "na butach."],
-        body: "Quady i wielbłądy wśród oliwek oraz wędrówka do opuszczonej wioski.",
-        photo: "activity-quad-safari",
+        body: "Spacer granią nad Zaghouanem i wędrówka do opuszczonej wioski.",
+        photo: "zriba-village-above",
         places: ["zriba-el-oulia", "zaghouan-water-temple", "hergla", "takrouna"],
       },
       family: {

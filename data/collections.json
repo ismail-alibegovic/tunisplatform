@@ -261,22 +261,18 @@
     "id": "col-adventure-seekers",
     "slug": "adventure-seekers",
     "title": "Adventure Seekers",
-    "subtitle": "Quads, camels and a ridge walk.",
-    "description": "Active outings close to the coast. Each one shows its difficulty and age limits.",
+    "subtitle": "A ridge walk to an empty village.",
+    "description": "An active day in the Zaghouan hills. The excursion shows its difficulty and age limits.",
     "idealFor": "Guests who get restless on a sunbed",
     "recommendedHub": "port-el-kantaoui",
     "durationBadge": "Short to full days",
     "collectionKind": "editorial",
-    "heroImageId": "activity-quad-safari",
+    "heroImageId": "zaghouan-zriba-el-oulia",
     "featured": false,
     "items": [
       {
         "tourSlug": "zaghouan-zriba-el-oulia-mountain-hike",
         "editorialNote": "A walk along the ridge to an empty village."
-      },
-      {
-        "tourSlug": "quad-camel-coastal-hergla-combo",
-        "editorialNote": "Quads, camels and the cliffs at Hergla."
       }
     ]
   },

@@ -220,16 +220,13 @@
   },
   "adventure-seekers": {
     "title": "Dla spragnionych przygody",
-    "subtitle": "Quady, wielbłądy i spacer granią.",
-    "description": "Aktywne wycieczki blisko wybrzeża. Przy każdej podajemy poziom trudności i limit wieku.",
+    "subtitle": "Spacer granią do opuszczonej wioski.",
+    "description": "Aktywny dzień na wzgórzach Zaghouanu. Przy wycieczce podajemy poziom trudności i limit wieku.",
     "idealFor": "Dla tych, którym trudno usiedzieć na leżaku",
     "durationBadge": "Od kilku godzin do całego dnia",
     "items": {
       "zaghouan-zriba-el-oulia-mountain-hike": {
         "editorialNote": "Spacer granią do opuszczonej wioski."
-      },
-      "quad-camel-coastal-hergla-combo": {
-        "editorialNote": "Quady, wielbłądy i klify w Hergli."
       }
     }
   },

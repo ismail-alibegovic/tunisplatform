@@ -316,7 +316,7 @@ export const plMessages: Messages = {
     filtersTitle: "Filtry wycieczek",
     clearFilters: "Wyczyść filtry",
     searchLabel: "Wyszukaj po słowach kluczowych",
-    searchPlaceholder: "El Dżem, Sahara, Kuriat, quady...",
+    searchPlaceholder: "El Dżem, Sahara, Kuriat, Dżerba...",
     departureCityLabel: "Miasto wyjazdu",
     allCities: "Wszystkie miasta wyjazdu",
     categoryLabel: "Kategoria",

@@ -356,7 +356,7 @@
     "heroImageId": "sousse-ribat-medina",
     "heroImagePath": "/images/destinations/sousse-ribat-medina.webp",
     "pickupNotes": "Pickups cover Boulevard du 14 Janvier (Boujaffar beachfront), Sousse Medina Bab Bhar square, and Sahloul / Hammam Sousse corridors.",
-    "editorialIntro": "The historic 'Pearl of the Sahel' pairs one of North Africa's most intact UNESCO-listed medinas with a sweeping crescent beachfront. Within its 9th-century ramparts stand the Great Mosque of Sousse, the watchtower Ribat, and the Kasbah Archaeological Museum — second only to the Bardo for Roman mosaic artistry. Centrally positioned between Hammamet and Monastir, Sousse supports near-daily departures across cultural heritage, coastal sailing, quad and camel tracks, family parks, and overnight Sahara expeditions.",
+    "editorialIntro": "The historic 'Pearl of the Sahel' pairs one of North Africa's most intact UNESCO-listed medinas with a sweeping crescent beachfront. Within its 9th-century ramparts stand the Great Mosque of Sousse, the watchtower Ribat, and the Kasbah Archaeological Museum — second only to the Bardo for Roman mosaic artistry. Centrally positioned between Hammamet and Monastir, Sousse supports near-daily departures across cultural heritage, coastal sailing, family parks, and overnight Sahara expeditions.",
     "galleryImageIds": [
       "sousse-ribat-medina",
       "sousse-great-mosque",
@@ -428,7 +428,7 @@
       35.8931,
       10.5942
     ],
-    "description": "Tunisia's purpose-built Andalusian marina, base for pirate-boat cruises, Chott Mariem quad trails and easy Sahel excursions.",
+    "description": "Tunisia's purpose-built Andalusian marina, base for pirate-boat cruises and easy Sahel excursions.",
     "heroImageId": "port-el-kantaoui-marina",
     "heroImagePath": "/images/destinations/port-el-kantaoui-marina.webp",
     "pickupNotes": "Pickups cover all Port El Kantaoui marina hotels, Tantana / Chott Mariem beachfront resorts, and the main Marina Captaincy quay.",
@@ -486,10 +486,6 @@
       {
         "question": "Which maritime excursions depart directly from Port El Kantaoui harbour?",
         "answer": "The coastal pirate boat boards directly at Port El Kantaoui Marina, while Kuriat Islands boats include a shuttle to Monastir Marina."
-      },
-      {
-        "question": "Are Chott Mariem quad tours close to Port El Kantaoui hotels?",
-        "answer": "Yes — the quad and camel ranch in Chott Mariem is only a 10 to 15 minute transfer from Port El Kantaoui hotels."
       }
     ]
   },

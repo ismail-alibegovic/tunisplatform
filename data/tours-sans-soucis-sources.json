@@ -15,7 +15,9 @@
         "benchmarkEur": 24,
         "amountEur": 14,
         "unit": "per-person",
-        "variantId": "djb-croc-grp"
+        "variantId": "djb-croc-grp",
+        "operatorPriceEur": 45,
+        "operatorSource": "WhatsApp, Zohajr, 19:05 and follow-up: EUR 45 per person. (2026-12-20)"
       }
     },
     {
@@ -41,7 +43,9 @@
         "benchmarkEur": 49,
         "amountEur": 39,
         "unit": "per-person",
-        "variantId": "djb-culture-day"
+        "variantId": "djb-culture-day",
+        "operatorPriceEur": 35,
+        "operatorSource": "WhatsApp, Zohajr, 19:01 'Cijena kod nas 35€' and 19:15 'Ova bez crocodile': EUR 35 per person, without the crocodile park. (2026-12-20)"
       }
     },
     {

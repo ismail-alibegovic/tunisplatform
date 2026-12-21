@@ -57,7 +57,8 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
   });
 
   it("uses the lowest observed supplier price for the competitor preview", () => {
-    for (const product of DJERBA_PRODUCTS) {
+    // Operator prices (Ismail or Zohajr) win over the EUR 10 rule; the next test checks them.
+    for (const product of DJERBA_PRODUCTS.filter((p) => !p.operatorPriceEur)) {
       const references = [product.verifiedPriceEur, product.promotionalPriceEur]
         .filter((price): price is number => typeof price === "number" && price > 0);
       expect(references.length, product.listingId).toBeGreaterThan(0);

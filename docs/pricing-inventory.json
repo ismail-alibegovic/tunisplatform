@@ -4453,8 +4453,8 @@
     "title": "Zriba El Oulia & Zaghouan",
     "days": 1,
     "category": "cultural-historical",
-    "status": "client-unchanged",
-    "reason": "PDF p.2 \"Ostaviti ovo dvoje ovako\" (€48)",
+    "status": "client-confirmed",
+    "reason": "Agreed price EUR 40, Standard group tour from Hammamet (21 Dec 2026). Other towns keep their transfer difference; VIP stays indicative.",
     "before": {
       "monastir": [
         {
@@ -4543,15 +4543,15 @@
           "id": "zza-monastir-standard",
           "tier": "standard",
           "option": null,
-          "price": 54,
-          "child": 27
+          "price": 46,
+          "child": 23
         },
         {
           "id": "zza-monastir-vip",
           "tier": "vip",
           "option": null,
-          "price": 81,
-          "child": 40.5
+          "price": 69,
+          "child": 34.5
         }
       ],
       "sousse": [
@@ -4559,15 +4559,15 @@
           "id": "zza-sousse-standard",
           "tier": "standard",
           "option": null,
-          "price": 52,
-          "child": 26
+          "price": 44,
+          "child": 22
         },
         {
           "id": "zza-sousse-vip",
           "tier": "vip",
           "option": null,
-          "price": 78,
-          "child": 39
+          "price": 66,
+          "child": 33
         }
       ],
       "port-el-kantaoui": [
@@ -4575,15 +4575,15 @@
           "id": "zza-port-el-kantaoui-standard",
           "tier": "standard",
           "option": null,
-          "price": 51,
-          "child": 25.5
+          "price": 43,
+          "child": 21.5
         },
         {
           "id": "zza-port-el-kantaoui-vip",
           "tier": "vip",
           "option": null,
-          "price": 77,
-          "child": 38.5
+          "price": 65,
+          "child": 32.5
         }
       ],
       "hammamet": [
@@ -4591,15 +4591,15 @@
           "id": "zza-hammamet-standard",
           "tier": "standard",
           "option": null,
-          "price": 48,
-          "child": 24
+          "price": 40,
+          "child": 20
         },
         {
           "id": "zza-hammamet-vip",
           "tier": "vip",
           "option": null,
-          "price": 72,
-          "child": 36
+          "price": 60,
+          "child": 30
         }
       ],
       "tunis": [
@@ -4607,15 +4607,15 @@
           "id": "zza-tunis-standard",
           "tier": "standard",
           "option": null,
-          "price": 49,
-          "child": 24.5
+          "price": 41,
+          "child": 20.5
         },
         {
           "id": "zza-tunis-vip",
           "tier": "vip",
           "option": null,
-          "price": 74,
-          "child": 37
+          "price": 62,
+          "child": 31
         }
       ]
     }

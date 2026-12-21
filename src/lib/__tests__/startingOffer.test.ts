@@ -21,6 +21,8 @@ const ADAYMORE = [
   "sahel-buggy-offroad-olive-safari",
   "sahel-olive-groves-quad-safari",
   "seven-day-sahara-camel-expedition",
+  // Withdrawn in the second PR #7 step: quad and camel riding are its main activities.
+  "quad-camel-coastal-hergla-combo",
 ];
 const SUPPLIER = ["t810818", "t841243", "t814992", "t804712", "t1048555", "t816473", "t808314", "t816321", "t1336481"];
 const WITHDRAWN = ["family-getaway", "family-land-adventure"];
@@ -111,6 +113,32 @@ describe("starting offer cleanup", () => {
     for (const locale of ACTIVE_LOCALES) {
       const view = resolveBookingDisplayData(booking, locale, undefined);
       expect(view.displayTourTitle, locale).toBe("Camel Caravan Sunset Experience");
+    }
+  });
+});
+
+describe("catalogue refinement, 2026-12-21", () => {
+  it("shows Guellala with photos of Guellala, not Nabeul pottery or the Korbous sunset", async () => {
+    const tour = (await getLocalizedCatalogService("en")).getTourBySlug("djerba-guellala-pottery-museum-sunset")!;
+    const used = [...tour.images.map((i) => i.src), ...tour.checkpoints.map((c) => c.imageId ?? "")].join(" ");
+    expect(used).not.toMatch(/nabeul|korbous/);
+    expect(used).toMatch(/guellala/);
+  });
+
+  it("gives the operator prices the same amount in every language", async () => {
+    const expected = [
+      ["djerba-crocodile-park-heritage-museum", "djerba", 45],
+      ["djerba-cultural-and-berber-heritage-day", "djerba", 35],
+      ["zriba-el-oulia-zaghouan", "hammamet", 40],
+      ["zaghouan-zriba-el-oulia-mountain-hike", "hammamet", 52],
+    ] as const;
+    for (const locale of ACTIVE_LOCALES) {
+      const catalog = await getLocalizedCatalogService(locale);
+      for (const [slug, city, price] of expected) {
+        const option = catalog.getTourBySlug(slug)!.departureOptions.find((o) => o.citySlug === city)!;
+        const rule = option.variants[0].priceRule;
+        expect([rule.adultPrice, rule.priceStatus], `${locale} ${slug}`).toEqual([price, "client-confirmed"]);
+      }
     }
   });
 });

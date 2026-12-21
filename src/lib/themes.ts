@@ -25,7 +25,6 @@ export const HIDDEN_GEM_TOURS: ReadonlySet<string> = new Set([
   "hergla-zriba-el-oulia",
   "takrouna-and-zriba-berber-villages-t1058355",
   "zriba-el-oulia-zaghouan",
-  "quad-camel-coastal-hergla-combo",
   "cap-bon-punic-coast-nabeul-kelibia",
   "dougga-testour-heritage-day",
   "dougga-bulla-regia-testour-roman-day",

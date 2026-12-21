@@ -44,7 +44,7 @@ const WRITTEN: { id: string; slug: string; price: number; town?: DepartureHubSlu
   { id: "PDF-09", slug: "el-jem-monastir-day", price: 40 },
   { id: "PDF-10", slug: "dougga-testour-heritage-day", price: 79, town: "hammamet" },
   { id: "PDF-12", slug: "zaghouan-zriba-el-oulia-mountain-hike", price: 52, town: "hammamet" },
-  { id: "PDF-13", slug: "zriba-el-oulia-zaghouan", price: 48, town: "hammamet" },
+  { id: "PDF-13", slug: "zriba-el-oulia-zaghouan", price: 40, town: "hammamet" },
   { id: "PDF-16", slug: "four-day-berber-ksour-tataouine-ghilane-circuit", price: 350 },
   { id: "PDF-17", slug: "four-day-northern-roman-coral-coast-unesco-circuit", price: 360, town: "tunis" },
   { id: "PDF-19", slug: "five-day-star-wars-unesco-grand-tunisia-circuit", price: 440 },
