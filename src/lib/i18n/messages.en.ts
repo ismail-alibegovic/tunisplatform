@@ -284,7 +284,6 @@ export interface Messages {
     multiDayBadge: string;
     familyBadge: string;
     childFrom: string;
-    childDiscountBadge: string;
     instantConfirmation: string;
     requestConfirmation: string;
     vipBadge: string;
@@ -389,10 +388,8 @@ export interface Messages {
     partialEstimateNote: string;
     maxCapacityWarning: string;
     minParticipantsWarning: string;
-    childDiscountBadge: string;
     childAgeRange: string;
     adultAgeRange: string;
-    childRateRule: string;
   };
   availability: {
     available: string;
@@ -892,7 +889,7 @@ export const enMessages: Messages = {
     workingBrandNote:
       "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
     demoDisclaimer:
-      "Preview mode: illustrative schedules, seasonal availability, prices and child rates remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
+      "Preview mode: illustrative schedules, seasonal availability and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
       "Direct phone, email, and WhatsApp details will be published once confirmed by our local operator in Tunisia. Please use the preview inquiry form in the meantime.",
     operatorRegion: "Tunisia",
@@ -1246,8 +1243,7 @@ export const enMessages: Messages = {
     allYearBadge: "Available All Year",
     multiDayBadge: "Multi-Day",
     familyBadge: "Family-friendly",
-    childFrom: "Child rates with your quote",
-    childDiscountBadge: "Child rates with your quote",
+    childFrom: "Children up to 12: half price",
     instantConfirmation: "Instant confirmation",
     requestConfirmation: "Operator confirmation",
     vipBadge: "VIP Experience",
@@ -1304,9 +1300,9 @@ export const enMessages: Messages = {
       children: "Children",
       infants: "Infants",
       childAges: "Child ages",
-      childDiscountNote: "Child rates are confirmed with your quote",
+      childDiscountNote: "Children up to 12 pay half the adult price",
       adultAgeHint: "Age 13+",
-      childAgeHint: "Ages 0–12 · rate with your quote",
+      childAgeHint: "Ages 0–12 · half price",
       totalLabel: "Estimated total",
       depositLabel: "Deposit due now",
       priceOnRequestNote:
@@ -1355,11 +1351,8 @@ export const enMessages: Messages = {
       "Subtotal covers priced excursions only; on-request experiences are quoted separately by the operator.",
     maxCapacityWarning: "Maximum capacity for this option is",
     minParticipantsWarning: "Minimum participants required:",
-    childDiscountBadge: "Child rates with your quote",
     childAgeRange: "Ages 0–12",
     adultAgeRange: "Age 13+",
-    childRateRule:
-      "Child rates are not set yet. The operator confirms them with your quote.",
   },
   availability: {
     available: "Available",
@@ -1575,9 +1568,9 @@ export const enMessages: Messages = {
     adultLabel: "Adults",
     childLabel: "Children",
     infantLabel: "Infants",
-    childDiscountNote: "Child rates are confirmed with your quote",
+    childDiscountNote: "Children up to 12 pay half the adult price",
     adultAgeHint: "Age 13+",
-    childAgeHint: "Ages 0–12 · rate with your quote",
+    childAgeHint: "Ages 0–12 · half price",
     paymentSectionTitle: "How you pay",
     payFullTitle: "Pay in full now",
     payFullDesc: "The whole amount by card. Demo: nothing is charged.",
@@ -1709,8 +1702,8 @@ export const enMessages: Messages = {
       },
       {
         feature: "Pricing Structure",
-        standard: "Per adult; child rates are confirmed with your quote",
-        vip: "Priced per adult, or on request for tailor-made routes; child rates are confirmed with your quote",
+        standard: "Per adult; children up to 12 pay half",
+        vip: "Priced per adult, or on request for tailor-made routes; children up to 12 pay half",
       },
       {
         feature: "Pickup & Pacing",

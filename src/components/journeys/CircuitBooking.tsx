@@ -334,7 +334,7 @@ function TripOptions({
       </div>
       {booking.children > 0 && booking.total !== null && (
         <p data-testid={`${idPrefix}-child-note`} className="text-[13px] leading-snug text-slate">
-          {tx(locale, "The total covers the adults. Child rates are confirmed with your quote.", "Suma dotyczy osób dorosłych. Ceny dla dzieci organizator potwierdza w wycenie.")}
+          {tx(locale, "Children up to 12 pay half the adult price.", "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.")}
         </p>
       )}
       {booking.maxTravellers !== null && (

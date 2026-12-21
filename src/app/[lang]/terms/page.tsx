@@ -247,7 +247,7 @@ export default async function TermsPage({
                       {tx(locale, "Children")}
                     </dt>
                     <dd className="leading-relaxed text-slate">
-                      {tx(locale, "Prices are per adult. Child rates are not set yet: the operator confirms them with your quote. The age on the day of travel counts.")}
+                      {tx(locale, "Prices are per adult. Children up to and including 12 pay half. The age on the day of travel counts.")}
                     </dd>
                   </div>
                   <div className="grid gap-x-8 gap-y-1 border-b border-ink/10 py-5 sm:grid-cols-[15rem_1fr]">

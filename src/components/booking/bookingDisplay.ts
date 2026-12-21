@@ -96,8 +96,6 @@ export interface ResolvedBookingDisplay {
   adultSubtotal: number | null;
   childSubtotal: number | null;
   chargeableChildren: number;
-  freeChildren: number;
-  freeUnderAge?: number;
 }
 
 export function resolveBookingDisplayData(
@@ -139,8 +137,6 @@ export function resolveBookingDisplayData(
   let adultSubtotal: number | null = null;
   let childSubtotal: number | null = null;
   let chargeableChildren = booking.children;
-  let freeChildren = 0;
-  let freeUnderAge: number | undefined;
 
   if (!booking.pricingSummary.isOnRequest) {
     if (matchedVariant) {
@@ -153,12 +149,13 @@ export function resolveBookingDisplayData(
         locale,
       });
       adultUnitPrice = calc.adultUnitPrice;
-      childUnitPrice = calc.childUnitPrice;
       adultSubtotal = calc.adultSubtotal;
-      childSubtotal = calc.childSubtotal;
+      // Saved before children had a price: its total covers the adults only.
+      if (booking.pricingSummary.baseTotal !== calc.adultSubtotal) {
+        childUnitPrice = calc.childUnitPrice;
+        childSubtotal = calc.childSubtotal;
+      }
       chargeableChildren = calc.chargeableChildren;
-      freeChildren = calc.freeChildren;
-      freeUnderAge = matchedVariant.priceRule.freeUnderAge;
     } else if (
       booking.children === 0 &&
       booking.pricingSummary.baseTotal !== null &&
@@ -201,8 +198,6 @@ export function resolveBookingDisplayData(
     adultSubtotal,
     childSubtotal,
     chargeableChildren,
-    freeChildren,
-    freeUnderAge,
   };
 }
 

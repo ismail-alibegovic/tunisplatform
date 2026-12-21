@@ -1299,17 +1299,6 @@ export function StickyBookingModule({
                       money(priceResult.childSubtotal ?? 0),
                       "price-child-subtotal",
                     )}
-                  {priceResult.freeChildren > 0 &&
-                    priceRow(
-                      `${copy.children}, ${priceResult.freeChildren}`,
-                      copy.free,
-                    )}
-                  {priceResult.childRatePending &&
-                    priceRow(
-                      `${copy.children}, ${children}`,
-                      tx(locale, "rate with your quote", "cena w wycenie"),
-                      "price-child-pending",
-                    )}
                   <span data-testid="price-base-subtotal" className="sr-only">
                     {money(priceResult.baseTotal)}
                   </span>

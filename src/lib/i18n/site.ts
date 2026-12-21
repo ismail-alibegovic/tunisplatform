@@ -9,7 +9,7 @@ const en = {
   demo: {
     rates: "Demo rates",
     times: "Illustrative times",
-    terms: "Times, prices and child rates are illustrative and pending confirmation.",
+    terms: "Times and prices are illustrative and pending confirmation.",
   },
   nav: {
     excursions: "Excursions",
@@ -102,7 +102,7 @@ const en = {
     },
     formLabel: "Find an excursion by town, time of year and group",
     cardTitle: "Find your excursion",
-    childOffer: "Prices are per adult. Child rates are confirmed with your quote.",
+    childOffer: "Prices are per adult. Children up to 12 pay half.",
     city: "Leaving from",
     season: "Time of year",
     date: "Date, if you know it",
@@ -322,7 +322,7 @@ const en = {
       },
       {
         q: "What do children pay?",
-        a: "Child rates are not set yet. Prices on the site are per adult; the operator confirms the rate for each child, Standard or VIP, with your quote.",
+        a: "Children up to and including 12 pay half the adult price, on Standard and VIP alike. From 13 the adult price applies. Enter the number of children and the total includes them.",
       },
       {
         q: "What is the difference between Standard and VIP?",
@@ -356,7 +356,7 @@ const pl: SiteCopy = {
   demo: {
     rates: "Ceny przykładowe",
     times: "Godziny orientacyjne",
-    terms: "Godziny, ceny i taryfy dla dzieci są orientacyjne i czekają na potwierdzenie.",
+    terms: "Godziny i ceny są orientacyjne i czekają na potwierdzenie.",
   },
   nav: {
     excursions: "Wycieczki",
@@ -449,7 +449,7 @@ const pl: SiteCopy = {
     },
     formLabel: "Znajdź wycieczkę według miasta, pory roku i liczby osób",
     cardTitle: "Znajdź wycieczkę",
-    childOffer: "Ceny dotyczą osób dorosłych. Ceny dla dzieci organizator potwierdza w wycenie.",
+    childOffer: "Ceny dotyczą osób dorosłych. Dzieci do 12 lat płacą połowę.",
     city: "Wyjazd z miasta",
     season: "Pora roku",
     date: "Data (opcjonalnie)",
@@ -667,7 +667,7 @@ const pl: SiteCopy = {
       },
       {
         q: "Ile płacą dzieci?",
-        a: "Ceny dla dzieci nie są jeszcze ustalone. Ceny na stronie dotyczą osób dorosłych; organizator potwierdza cenę dla każdego dziecka, w opcji standardowej i VIP, w wycenie.",
+        a: "Dzieci do 12 lat włącznie płacą połowę ceny osoby dorosłej, w opcji standardowej i VIP. Od 13 lat obowiązuje cena dla dorosłych. Podaj liczbę dzieci, a suma od razu je uwzględni.",
       },
       {
         q: "Czym różni się wycieczka standardowa od VIP?",

@@ -761,8 +761,8 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
         <p>
           {tx(
             locale,
-            "Prices are per adult in euros. Child rates are not set yet; the operator confirms them with your booking.",
-            "Ceny za osobę dorosłą w euro. Ceny dla dzieci nie są jeszcze ustalone; organizator potwierdza je przy rezerwacji.",
+            "Prices are per adult in euros. Children up to 12 pay half.",
+            "Ceny za osobę dorosłą w euro. Dzieci do 12 lat płacą połowę.",
           )}
         </p>
         <p>

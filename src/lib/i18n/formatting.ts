@@ -273,7 +273,7 @@ export function formatChildDiscountLabel(
   locale: ActiveLocale = "en",
   maxAge = 12,
 ): string {
-  return tx(locale, "Children up to {0}: rate with your quote", "Dzieci do {0} lat: cena w wycenie", maxAge);
+  return tx(locale, "Children up to {0}: half price", "Dzieci do {0} lat: połowa ceny", maxAge);
 }
 
 export function formatMinutesLocalized(

@@ -331,11 +331,11 @@
         "items": [
           {
             "question": "Jak liczona jest cena standardowa i cena VIP?",
-            "answer": "Obie ceny są za osobę, a VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa. Ceny dla dzieci organizator potwierdza w wycenie. Pozycje „Cena na zapytanie” wycenia lokalny organizator."
+            "answer": "Obie ceny są za osobę dorosłą, a VIP kosztuje więcej niż odpowiadająca jej wycieczka standardowa. Dzieci do 12 lat płacą połowę ceny osoby dorosłej. Pozycje „Cena na zapytanie” wycenia lokalny organizator."
           },
           {
             "question": "Ile płacą dzieci?",
-            "answer": "Ceny dla dzieci nie są jeszcze ustalone. Ceny na stronie dotyczą osób dorosłych; organizator potwierdza cenę dla każdego dziecka, w opcji standardowej i VIP, w wycenie."
+            "answer": "Dzieci do 12 lat włącznie płacą połowę ceny osoby dorosłej, w opcji standardowej i VIP. Od 13 lat obowiązuje cena dla dorosłych. Podaj liczbę dzieci, a suma od razu je uwzględni."
           },
           {
             "question": "Dlaczego ceny mogą różnić się nieznacznie w zależności od miasta wyjazdowego?",
@@ -498,7 +498,7 @@
         },
         {
           "label": "Dzieci:",
-          "body": "Ceny dla dzieci nie są jeszcze ustalone. Ceny na stronie dotyczą osób dorosłych; organizator potwierdza cenę dla każdego dziecka, w opcji standardowej i VIP, w wycenie."
+          "body": "Dzieci do 12 lat włącznie płacą połowę ceny osoby dorosłej, w opcji standardowej i VIP. Od 13 lat obowiązuje cena dla dorosłych. Podaj liczbę dzieci, a suma od razu je uwzględni."
         },
         {
           "label": "Usługi z wyceną Cena na zapytanie i Transfer VIP:",

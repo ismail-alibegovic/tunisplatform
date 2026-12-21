@@ -14,6 +14,7 @@ import { findListedHotelByName, hasPickupSchedule, plannedPickupText } from "@/l
 import { pickLocalized } from "@/lib/i18n/catalog";
 import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getPackage, unitPrice } from "@/lib/packages";
+import { partyTotal } from "@/lib/pricing";
 import { getPlaceIds } from "@/lib/recommend";
 import { daysBetween, type TripPlan } from "@/lib/tripPlan";
 import { addDaysToIsoDate } from "@/lib/utils";
@@ -77,7 +78,7 @@ export function createPlanDocument({
       tour.departureOptions[0];
     // The planner's own price per adult, with the option chosen.
     const unit = unitPrice(tour, trip.city, plan.tier, trip.option);
-    const amount = unit ? (unit.base + unit.supplement) * plan.adults : null;
+    const amount = unit ? partyTotal(unit.base + unit.supplement, plan.adults, plan.children) : null;
     return [{ trip, tour, option, amount }];
   });
 
@@ -135,7 +136,7 @@ export function createPlanDocument({
 
   const priced = trips.flatMap(({ amount }) => amount ?? []);
   const pkg = packageDiscount > 0 && plan.package ? getPackage(plan.package) : undefined;
-  const discount = pkg ? packageDiscount * plan.adults : 0;
+  const discount = pkg ? partyTotal(packageDiscount, plan.adults, plan.children) : 0;
   const party = [formatAdultsCount(plan.adults, locale)];
   if (plan.children > 0) {
     party.push(formatChildrenCount(plan.children, locale));

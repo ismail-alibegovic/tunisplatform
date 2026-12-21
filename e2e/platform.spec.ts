@@ -232,8 +232,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await citySelect.selectOption("monastir");
 
     // 12 & 13. Change traveller count and verify per-person pricing calculation
-    // Monastir shared group: €120 per adult (hotel night). Child rates are not set, so a child
-    // is not priced: the total stays the adults' and a line says so.
+    // Monastir shared group: €120 per adult (hotel night); a child up to 12 pays half.
     await expect(page.getByTestId("adults-count")).toHaveText("2");
     await expect(page.getByTestId("booking-total-price")).toContainText("€240");
 
@@ -246,8 +245,8 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
 
     await page.getByTestId("children-increment").click();
     await expect(page.getByTestId("children-count")).toHaveText("1");
-    await expect(page.getByTestId("booking-total-price")).toContainText("€240");
-    await expect(page.getByTestId("price-child-pending")).toContainText(/rate with your quote/);
+    await expect(page.getByTestId("booking-total-price")).toContainText("€300");
+    await expect(page.getByTestId("price-child-subtotal")).toContainText("1 × €60");
 
     await page.getByTestId("children-decrement").click();
     await expect(page.getByTestId("children-count")).toHaveText("0");

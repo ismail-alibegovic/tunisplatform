@@ -76,8 +76,8 @@ const FAMILY_ALL = {
 const PRICING = {
   singleSupplement: null,
   childRule: T(
-    "Child rates are confirmed with your quote.",
-    "Ceny dla dzieci organizator potwierdza w wycenie.",
+    "Children up to 12 pay half the adult price.",
+    "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
   ),
   occupancy: T(
     "Prices are per person in a double or twin room. Single rooms carry a supplement; triple rooms are usually a double with an extra bed.",
@@ -371,7 +371,7 @@ const CIRCUITS = [
     goodToKnow: [
       T("Day 6, Zaghouan to Tozeur by Kairouan, is the longest: about six hours on the road.", "Dzień 6, z Zaghouanu do Tozeuru przez Kairuan, jest najdłuższy: około sześciu godzin w drodze."),
       T("Guests staying in Hammamet or Sousse can keep their own hotel for those nights.", "Goście mieszkający w Hammamecie lub Susie mogą zostać w swoim hotelu w te noce."),
-      T("Children are welcome; the operator confirms child prices with the quote.", "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie."),
+      T("Children are welcome; up to 12 they pay half the adult price.", "Dzieci są mile widziane; do 12 lat płacą połowę ceny osoby dorosłej."),
       T("This is a proposed journey. Dates, hotels, the guesthouse, meals and prices are confirmed by the operator before any booking.", "To proponowana podróż. Terminy, hotele, pensjonat, posiłki i ceny organizator potwierdza przed rezerwacją."),
     ],
     seasonalNote: T(

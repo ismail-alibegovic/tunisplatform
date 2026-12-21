@@ -15,7 +15,7 @@ export const plMessages: Messages = {
     workingBrandNote:
       "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
     demoDisclaimer:
-      "Tryb podglądu: orientacyjne godziny, dostępność sezonowa, ceny i taryfy dla dzieci wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
+      "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
       "Bezpośredni numer telefonu, adres e-mail oraz WhatsApp zostaną opublikowane po potwierdzeniu przez lokalnego organizatora w Tunezji. W międzyczasie skorzystaj z formularza zapytania.",
     operatorRegion: "Tunezja",
@@ -371,8 +371,7 @@ export const plMessages: Messages = {
     allYearBadge: "Dostępne przez cały rok",
     multiDayBadge: "Wielodniowa",
     familyBadge: "Dla rodzin",
-    childFrom: "Ceny dla dzieci w wycenie",
-    childDiscountBadge: "Ceny dla dzieci w wycenie",
+    childFrom: "Dzieci do 12 lat: połowa ceny",
     instantConfirmation: "Szybkie potwierdzenie",
     requestConfirmation: "Potwierdzenie organizatora",
     vipBadge: "Wycieczka VIP",
@@ -429,9 +428,9 @@ export const plMessages: Messages = {
       children: "Dzieci",
       infants: "Niemowlęta",
       childAges: "Wiek dzieci",
-      childDiscountNote: "Ceny dla dzieci organizator potwierdza w wycenie",
+      childDiscountNote: "Dzieci do 12 lat płacą połowę ceny osoby dorosłej",
       adultAgeHint: "Wiek 13+",
-      childAgeHint: "Wiek 0–12 lat · cena w wycenie",
+      childAgeHint: "Wiek 0–12 lat · połowa ceny",
       totalLabel: "Szacowana suma",
       depositLabel: "Zaliczka teraz",
       priceOnRequestNote:
@@ -482,11 +481,8 @@ export const plMessages: Messages = {
       "Suma obejmuje wyłącznie wycieczki ze stałą ceną; pozycje oznaczone jako Cena na zapytanie wycenia organizator.",
     maxCapacityWarning: "Maksymalna liczba uczestników dla tego wariantu to",
     minParticipantsWarning: "Minimalna wymagana liczba uczestników:",
-    childDiscountBadge: "Ceny dla dzieci w wycenie",
     childAgeRange: "Wiek 0–12 lat",
     adultAgeRange: "Od 13 lat",
-    childRateRule:
-      "Ceny dla dzieci nie są jeszcze ustalone. Organizator potwierdza je w wycenie.",
   },
   availability: {
     available: "Dostępna",
@@ -703,9 +699,9 @@ export const plMessages: Messages = {
     adultLabel: "Dorośli",
     childLabel: "Dzieci",
     infantLabel: "Niemowlęta",
-    childDiscountNote: "Ceny dla dzieci organizator potwierdza w wycenie",
+    childDiscountNote: "Dzieci do 12 lat płacą połowę ceny osoby dorosłej",
     adultAgeHint: "Wiek 13+",
-    childAgeHint: "Wiek 0–12 lat · cena w wycenie",
+    childAgeHint: "Wiek 0–12 lat · połowa ceny",
     paymentSectionTitle: "Jak płacisz",
     payFullTitle: "Cała kwota teraz",
     payFullDesc:
@@ -838,8 +834,8 @@ export const plMessages: Messages = {
       },
       {
         feature: "Zasady wyceny",
-        standard: "Cena za osobę dorosłą; ceny dla dzieci organizator potwierdza w wycenie",
-        vip: "Cena za osobę dorosłą albo na zapytanie przy trasie indywidualnej; ceny dla dzieci w wycenie",
+        standard: "Cena za osobę dorosłą; dzieci do 12 lat płacą połowę",
+        vip: "Cena za osobę dorosłą albo na zapytanie przy trasie indywidualnej; dzieci do 12 lat płacą połowę",
       },
       {
         feature: "Odbiór i tempo",

@@ -151,16 +151,16 @@
   "en": "How are Standard and VIP priced?",
   "pl": true
  },
- "22usxiaha4g": {
-  "en": "Both are priced per adult, and VIP costs more than the matching Standard Experience. Child rates are confirmed with your quote. Experiences marked 'Price on request' are quoted by the local operator.",
+ "nygdk4y4ei": {
+  "en": "Both are priced per adult, and VIP costs more than the matching Standard Experience. Children up to 12 pay half the adult price. Experiences marked 'Price on request' are quoted by the local operator.",
   "pl": true
  },
  "1mmuczjmfrs": {
   "en": "What do children pay?",
   "pl": true
  },
- "8x0xijm1zg": {
-  "en": "Child rates are not set yet. Prices on the site are per adult; enter the number of children when you book or ask for a quote, and the operator confirms their rate with the quote, for Standard and VIP alike.",
+ "b4z4wf019q": {
+  "en": "Children up to and including 12 pay half the adult price, on Standard and VIP alike. From 13 the adult price applies. Enter the number of children and the total includes them.",
   "pl": true
  },
  "23rzz4gmj5a": {
@@ -444,8 +444,8 @@
  "1lglnmdikqt": {
   "en": "Children"
  },
- "fdxstwyke6": {
-  "en": "Prices are per adult. Child rates are not set yet: the operator confirms them with your quote. The age on the day of travel counts."
+ "jbyvhn7fv": {
+  "en": "Prices are per adult. Children up to and including 12 pay half. The age on the day of travel counts."
  },
  "1okflu2c1wi": {
   "en": "On-request & VIP transfers"
@@ -479,10 +479,6 @@
  },
  "od4czmiox9": {
   "en": "Travellers",
-  "pl": true
- },
- "qbl7asz5xj": {
-  "en": "rate with your quote",
   "pl": true
  },
  "1nek4yb43cm": {
@@ -635,14 +631,6 @@
   "en": "Load into Checkout",
   "pl": true
  },
- "1zrbl6jkhg8": {
-  "en": "Free child allowance (under {0} yrs)",
-  "pl": true
- },
- "19171cflsv9": {
-  "en": "{0} free",
-  "pl": true
- },
  "1th2l9bk8wp": {
   "en": "Demo quote request (on request)",
   "pl": true
@@ -683,8 +671,8 @@
   "en": "up to",
   "pl": true
  },
- "1sroz7ml89": {
-  "en": "Child rates are confirmed with your quote",
+ "18vofcwhz57": {
+  "en": "Children up to 12 pay half the adult price",
   "pl": true
  },
  "1seix1xfy4b": {
@@ -711,20 +699,8 @@
   "en": "Increase children",
   "pl": true
  },
- "6a7hgy45jb": {
-  "en": "Under 2 · free",
-  "pl": true
- },
- "25jaxdzkb0o": {
-  "en": "Decrease infants",
-  "pl": true
- },
- "26eq9x14fec": {
-  "en": "Increase infants",
-  "pl": true
- },
- "1r8im11kzch": {
-  "en": "Specify child age(s) for accurate pricing:",
+ "19ga4y6bx08": {
+  "en": "Age of each child",
   "pl": true
  },
  "2ekmf9rpwz4": {
@@ -1123,8 +1099,8 @@
   "en": "The whole circuit must end by 30 April.",
   "pl": true
  },
- "q9ayulyf9n": {
-  "en": "The total covers the adults. Child rates are confirmed with your quote.",
+ "1mcgw88ka8v": {
+  "en": "Children up to 12 pay half the adult price.",
   "pl": true
  },
  "bl0jpbyb8d": {
@@ -1495,8 +1471,8 @@
   "en": "{0, plural, one {# more trip from {1} does not run on these dates} other {# more trips from {1} do not run on these dates}}",
   "pl": true
  },
- "28l0wgv224a": {
-  "en": "Prices are per adult in euros. Child rates are not set yet; the operator confirms them with your booking.",
+ "1ucbq1rsb8": {
+  "en": "Prices are per adult in euros. Children up to 12 pay half.",
   "pl": true
  },
  "kor6nqrzw0": {
@@ -2094,32 +2070,12 @@
   "en": "for {who}",
   "pl": true
  },
- "1liafhsyyts": {
-  "en": "child rates are confirmed with your quote.",
-  "pl": true
- },
  "3vbzwpmd4e": {
   "en": "Pickup from your hotel",
   "pl": true
  },
- "hli5wuskmr": {
-  "en": "Free on excursions that allow it; the child rate on the others and on VIP. To be confirmed by the operator.",
-  "pl": true
- },
- "20cl2kj37q3": {
-  "en": "Under 3",
-  "pl": true
- },
- "23u5uzbfhix": {
-  "en": "rate with the quote",
-  "pl": true
- },
- "gxzsansx3r": {
-  "en": "Fewer children under 3",
-  "pl": true
- },
- "dtzukttt7f": {
-  "en": "More children under 3",
+ "9jzhyy074c": {
+  "en": "0–12, half price",
   "pl": true
  },
  "1jj6tjpen84": {
@@ -2613,8 +2569,8 @@
   "en": "Full Day",
   "pl": true
  },
- "16nx2ucv9cp": {
-  "en": "Children up to {0}: rate with your quote",
+ "1g76jyj6rjr": {
+  "en": "Children up to {0}: half price",
   "pl": true
  },
  "1b6ishg9eaj": {
@@ -2770,8 +2726,8 @@
   "en": "Skip to content",
   "pl": true
  },
- "1kmtus9g8m": {
-  "en": "Preview mode: illustrative schedules, seasonal availability, prices and child rates remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
+ "1w4sf683i2o": {
+  "en": "Preview mode: illustrative schedules, seasonal availability and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
   "pl": true
  },
  "251oftgp2cp": {
@@ -3538,8 +3494,8 @@
   "en": "Family-friendly",
   "pl": true
  },
- "amk6qvxs2j": {
-  "en": "Child rates with your quote",
+ "112pygi1l6z": {
+  "en": "Children up to 12: half price",
   "pl": true
  },
  "d8g6ftznr8": {
@@ -3694,8 +3650,8 @@
   "en": "Age 13+",
   "pl": true
  },
- "1lywy2ydows": {
-  "en": "Ages 0–12 · rate with your quote",
+ "rf16dvhr4t": {
+  "en": "Ages 0–12 · half price",
   "pl": true
  },
  "kx3uvbi4jd": {
@@ -3796,10 +3752,6 @@
  },
  "19fl2kwzig7": {
   "en": "Ages 0–12",
-  "pl": true
- },
- "2cbyiyfz17v": {
-  "en": "Child rates are not set yet. The operator confirms them with your quote.",
   "pl": true
  },
  "4h5gywcux1": {
@@ -4654,12 +4606,12 @@
   "en": "Pricing Structure",
   "pl": true
  },
- "1mlmmefqdi7": {
-  "en": "Per adult; child rates are confirmed with your quote",
+ "1t82caj6535": {
+  "en": "Per adult; children up to 12 pay half",
   "pl": true
  },
- "wdq8jpmmg9": {
-  "en": "Priced per adult, or on request for tailor-made routes; child rates are confirmed with your quote",
+ "2491mzhjq3f": {
+  "en": "Priced per adult, or on request for tailor-made routes; children up to 12 pay half",
   "pl": true
  },
  "1l9906x73f6": {
@@ -5154,8 +5106,8 @@
   "en": "Illustrative times",
   "pl": true
  },
- "8d7ag5hnwg": {
-  "en": "Times, prices and child rates are illustrative and pending confirmation.",
+ "n6ipvc9efa": {
+  "en": "Times and prices are illustrative and pending confirmation.",
   "pl": true
  },
  "kfy5jtbyp1": {
@@ -5366,8 +5318,8 @@
   "en": "Find your excursion",
   "pl": true
  },
- "i8y5fylsv9": {
-  "en": "Prices are per adult. Child rates are confirmed with your quote.",
+ "dcu8t19xr0": {
+  "en": "Prices are per adult. Children up to 12 pay half.",
   "pl": true
  },
  "1bwdlh57e42": {
@@ -5926,10 +5878,6 @@
   "en": "From a hotel or meeting point in the town you choose. You pick the pickup area when you book, and the exact point is confirmed with your booking.",
   "pl": true
  },
- "17y7hjdj662": {
-  "en": "Child rates are not set yet. Prices on the site are per adult; the operator confirms the rate for each child, Standard or VIP, with your quote.",
-  "pl": true
- },
  "kmm3e39hps": {
   "en": "What is the difference between Standard and VIP?",
   "pl": true
@@ -6020,10 +5968,6 @@
  },
  "2bnrxd5hvmc": {
   "en": "Children 0–12",
-  "pl": true
- },
- "qugg3rax89": {
-  "en": "Children: rate confirmed with your quote",
   "pl": true
  },
  "gcu149ghch": {
@@ -8325,10 +8269,6 @@
   "en": "Pickup {window}",
   "pl": true
  },
- "1jtwwxz0o7b": {
-  "en": "Child rates are confirmed with your quote.",
-  "pl": true
- },
  "xynmiozijk": {
   "en": "Suits families with children.",
   "pl": true
@@ -8357,8 +8297,8 @@
   "en": "Age {age} and over",
   "pl": true
  },
- "1o7pcpap8ju": {
-  "en": "Ages 0–{age} · rate with your quote",
+ "27x6ogd62pw": {
+  "en": "Ages 0–{age} · half price",
   "pl": true
  },
  "5jzzrjjhu3": {
@@ -8853,8 +8793,8 @@
   "en": "{nights}. The operator names the property in the offer.",
   "pl": true
  },
- "1x4bm820vkb": {
-  "en": "Children are welcome; the operator confirms child prices with the quote.",
+ "71onygbara": {
+  "en": "Children are welcome; up to 12 they pay half the adult price.",
   "pl": true
  },
  "i44bsi3b27": {
@@ -9077,8 +9017,8 @@
   "en": "Short days work best: six hours or less, at an easy pace, with the afternoon left for the pool.",
   "pl": true
  },
- "36nx1tb6pd": {
-  "en": "Prices are per adult; child rates are confirmed with your quote.",
+ "12t08v8qou3": {
+  "en": "Prices are per adult; children up to 12 pay half.",
   "pl": true
  },
  "1ctm7fhle76": {

@@ -110,10 +110,7 @@ const en = {
     photos: "photos",
     pickupWindow: "Pickup {window}",
     childRule:
-      "Child rates are confirmed with your quote.",
-    childFree: "",
-    childNoRate:
-      "Child rates are confirmed with your quote.",
+      "Children up to 12 pay half the adult price.",
     familyYes: "Suits families with children.",
     familyNo: "Better for adults and older teenagers.",
     paceText: {
@@ -131,8 +128,8 @@ const en = {
     runs: "Out and back",
     travellers: "Travellers",
     agesFrom: "Age {age} and over",
-    agesTo: "Ages 0–{age} · rate with your quote",
-    childDiscount: "",
+    agesTo: "Ages 0–{age} · half price",
+    childDiscount: "−50%",
     freeUnder: "",
     childAge: "Age of child {n}",
     capacity: "This option takes {min} to {max} people.",
@@ -329,10 +326,7 @@ const pl: PageCopy = {
     photos: "zdjęcia",
     pickupWindow: "Odbiór {window}",
     childRule:
-      "Ceny dla dzieci organizator potwierdza w wycenie.",
-    childFree: "",
-    childNoRate:
-      "Ceny dla dzieci organizator potwierdza w wycenie.",
+      "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
     familyYes: "Dobra dla rodzin z dziećmi.",
     familyNo: "Lepsza dla dorosłych i starszych nastolatków.",
     paceText: {
@@ -350,8 +344,8 @@ const pl: PageCopy = {
     runs: "Wyjazd i powrót",
     travellers: "Uczestnicy",
     agesFrom: "Od {age} lat",
-    agesTo: "0–{age} lat · cena w wycenie",
-    childDiscount: "",
+    agesTo: "0–{age} lat · połowa ceny",
+    childDiscount: "−50%",
     freeUnder: "",
     childAge: "Wiek dziecka {n}",
     capacity: "Ta opcja jest dla grupy od {min} do {max} osób.",

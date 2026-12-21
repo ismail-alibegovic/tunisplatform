@@ -77,7 +77,7 @@ import type { ExtendedCollection } from "@/lib/data";
 import {
   formatAdultsCount,
   formatChildrenCount,
-  formatInfantsCount,
+  formatPartySummary,
   formatDateLocalized,
   formatDaysCount,
   formatDurationLocalized,
@@ -191,9 +191,8 @@ function withoutKey<T>(record: Record<string, T>, key: string): Record<string, T
   return next;
 }
 
-/** Ages that stand for "child" and "under 3" when a price is worked out. */
+/** The age that stands for "child" when a price is worked out. */
 const CHILD_AGE_FOR_PRICING = 6;
-const INFANT_AGE_FOR_PRICING = 1;
 
 const ROUND_BTN =
   "grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-linen disabled:cursor-default disabled:opacity-30";
@@ -579,8 +578,6 @@ function TripBuilderPlanner({
   );
   const [adults, setAdults] = useState<number>(shared?.adults ?? 2);
   const [children, setChildren] = useState<number>(shared?.children ?? 0);
-  // Under 3: free where the excursion says so, otherwise the child rate.
-  const [infants, setInfants] = useState<number>(0);
   // Where each new excursion went and why, shown beside it until it moves.
   const [placements, setPlacements] = useState<Record<string, Placement>>({});
   const [placementAnnouncement, setPlacementAnnouncement] = useState("");
@@ -1110,15 +1107,11 @@ function TripBuilderPlanner({
     let standardSum = 0;
     let vipSum = 0;
     let bothTiersPricedCount = 0;
-    // Children (3 to 12) and infants (under 3) share the child rate, except
-    // where an excursion lets under-3s travel free: its own rule decides.
+    // Everyone up to 12 pays half.
     const travellerMix = {
       adults,
-      children: children + infants,
-      childAges: [
-        ...Array.from({ length: children }, () => CHILD_AGE_FOR_PRICING),
-        ...Array.from({ length: infants }, () => INFANT_AGE_FOR_PRICING),
-      ],
+      children,
+      childAges: Array.from({ length: children }, () => CHILD_AGE_FOR_PRICING),
     };
 
     const conflictHandledCodes = new Set([
@@ -1320,7 +1313,6 @@ function TripBuilderPlanner({
     departureCitySlug,
     adults,
     children,
-    infants,
     startDate,
     endDate,
     freeDates,
@@ -1603,6 +1595,7 @@ function TripBuilderPlanner({
         tours: tourBySlug,
         tier,
         adults,
+        children,
         packageSlug,
         stayCity: departureCitySlug,
         clashing: new Set(conflicts.flatMap((conflict) => conflict.itemIds)),
@@ -1616,7 +1609,7 @@ function TripBuilderPlanner({
             .map((item) => item.id),
         ]),
       }),
-    [items, tourBySlug, tier, adults, packageSlug, departureCitySlug, conflicts, availabilityWarnings, startDate, endDate],
+    [items, tourBySlug, tier, adults, children, packageSlug, departureCitySlug, conflicts, availabilityWarnings, startDate, endDate],
   );
   const activePackage = packageSlug ? getPackage(packageSlug) : undefined;
   const packagesCopy = getPackagesCopy(locale);
@@ -1634,8 +1627,7 @@ function TripBuilderPlanner({
       />
     );
 
-  // Prices per adult for the chosen format, and for the party. Child rates are
-  // not shown until the operator confirms them: they come with the quote.
+  // Prices per adult for the chosen format, and for the party with its children at half price.
   const perPerson = useMemo(() => {
     let chosen = 0;
     let standard = 0;
@@ -1813,11 +1805,10 @@ function TripBuilderPlanner({
       durationDays: Math.min(14, Math.max(1, sortedDates.length)),
       adults,
       children,
-      infants,
       preferredStyle:
         transportPreference === "private"
           ? ("private-standard" as const)
-          : children + infants > 0
+          : children > 0
             ? ("family" as const)
             : ("small-group" as const),
       interests,
@@ -1909,7 +1900,7 @@ function TripBuilderPlanner({
     : asksForQuote
       ? copy.request.quote
       : copy.request.book;
-  // The same per-adult and party prices as the plan; child rates come with the quote.
+  // The same per-adult and party prices as the plan.
   const totalText =
     perPerson.chosen === null
       ? messages.terminology.priceOnRequest
@@ -1918,18 +1909,8 @@ function TripBuilderPlanner({
     perPerson.party === null
       ? null
       : `${formatPriceEur(perPerson.party, locale)} ${fill(tx(locale, "for {who}", "razem: {who}"), {
-          who: formatAdultsCount(adults, locale),
+          who: formatPartySummary(adults, children, 0, locale),
         })}`;
-  const childNote =
-    children + infants > 0
-      ? `${[
-          children > 0 ? formatChildrenCount(children, locale) : null,
-          infants > 0 ? formatInfantsCount(infants, locale) : null,
-        ]
-          .filter(Boolean)
-          .join(", ")}: ${tx(locale, "child rates are confirmed with your quote.", "ceny dla dzieci organizator potwierdza w wycenie.")}`
-      : null;
-
   // One form, shown either at the end of the page or in the booking step.
   const requestPanel = submittedQuote ? (
     <div
@@ -1983,9 +1964,6 @@ function TripBuilderPlanner({
             {submittedQuote.children > 0
               ? `, ${formatChildrenCount(submittedQuote.children, locale)}`
               : ""}
-            {(submittedQuote.infants ?? 0) > 0
-              ? `, ${formatInfantsCount(submittedQuote.infants ?? 0, locale)}`
-              : ""}
           </dd>
         </div>
         <div>
@@ -1995,7 +1973,6 @@ function TripBuilderPlanner({
           <dd className="mt-0.5 font-bold tabular-nums text-ink">
             {totalText}
             {partyText && <span className="block font-semibold">{partyText}</span>}
-            {childNote && <span className="block font-normal text-slate">{childNote}</span>}
           </dd>
         </div>
       </dl>
@@ -2537,7 +2514,7 @@ function TripBuilderPlanner({
                   <span className={LABEL}>
                     {copy.setup.childrenLabel}{" "}
                     <span className="whitespace-nowrap text-xs">
-                      {tx(locale, "3–12", "3–12 lat")}
+                      {tx(locale, "0–12, half price", "0–12 lat, połowa ceny")}
                     </span>
                   </span>
                                     <div className="-ml-2.5 flex items-center">
@@ -2571,40 +2548,6 @@ function TripBuilderPlanner({
                   </div>
                 </div>
 
-                {/* Infants: free on some Standard excursions, half price on the rest */}
-                <div className="min-w-0">
-                  <span className={LABEL} title={tx(locale, "Free on excursions that allow it; the child rate on the others and on VIP. To be confirmed by the operator.", "Bezpłatnie na wycieczkach, które to przewidują; na pozostałych i w VIP stawka dziecięca. Do potwierdzenia przez organizatora.")}>
-                    {tx(locale, "Under 3", "Dzieci do 3 lat")}{" "}
-                    <span className="whitespace-nowrap text-xs">
-                      {tx(locale, "rate with the quote", "cena w wycenie")}
-                    </span>
-                  </span>
-                  <div className="-ml-2.5 flex items-center">
-                    <button
-                      type="button"
-                      data-testid="tb-infants-decrement"
-                      onClick={() => setInfants((c) => Math.max(0, c - 1))}
-                      disabled={infants <= 0}
-                      aria-label={tx(locale, "Fewer children under 3", "Zmniejsz liczbę dzieci do 3 lat")}
-                      className={ROUND_BTN}
-                    >
-                      <Minus className="h-4 w-4" />
-                    </button>
-                    <span data-testid="tb-infants-count" className="min-w-6 text-center text-lg font-extrabold tabular-nums">
-                      {infants}
-                    </span>
-                    <button
-                      type="button"
-                      data-testid="tb-infants-increment"
-                      onClick={() => setInfants((c) => Math.min(10, c + 1))}
-                      disabled={infants >= 10}
-                      aria-label={tx(locale, "More children under 3", "Więcej dzieci do 3 lat")}
-                      className={ROUND_BTN}
-                    >
-                      <Plus className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
               </div>
 
               {/* Standard or VIP */}
@@ -3645,7 +3588,7 @@ function TripBuilderPlanner({
                             <p data-testid="tb-party-total" className="text-[15px]">
                               <strong className="tabular-nums">{formatPriceEur(perPerson.party!, locale)}</strong>{" "}
                               {fill(tx(locale, "for {who}", "razem: {who}"), {
-                                who: formatAdultsCount(adults, locale),
+                                who: formatPartySummary(adults, children, 0, locale),
                               })}
                             </p>
                           </>
@@ -3760,7 +3703,7 @@ function TripBuilderPlanner({
                               )}
                               <dt className="font-bold">{packagesCopy.total}</dt>
                               <dd data-testid="tb-breakdown-total" className="text-right font-bold">{formatPriceEur(planPricing.perPerson, locale)}</dd>
-                              <dt className="text-slate">{packagesCopy.party(formatAdultsCount(adults, locale))}</dt>
+                              <dt className="text-slate">{packagesCopy.party(formatPartySummary(adults, children, 0, locale))}</dt>
                               <dd data-testid="tb-breakdown-party" className="text-right">{formatPriceEur(planPricing.party, locale)}</dd>
                             </dl>
                             {activePackage?.status === "proposed" && (
@@ -3775,9 +3718,6 @@ function TripBuilderPlanner({
                               { n: perPerson.onRequest },
                             )}
                           </p>
-                        )}
-                        {childNote && (
-                          <p data-testid="tb-child-note" className="text-[13px] text-slate">{childNote}</p>
                         )}
                         {perPerson.standard !== null && perPerson.vip !== null && perPerson.vip > perPerson.standard && (
                           <p className="text-[13px] tabular-nums text-slate">
@@ -3874,7 +3814,6 @@ function TripBuilderPlanner({
                     </p>
                   </div>
                   {partyText && <p data-testid="tb-recap-party" className="text-sm tabular-nums">{partyText}</p>}
-                  {childNote && <p className="text-[13px] leading-snug text-aqua">{childNote}</p>}
                   {activePackage && <div className="border-t border-ivory/20 pt-3">{packageRecap(true)}</div>}
                   <p className="text-sm leading-snug">
                     {formatDateLocalized(startDate, locale)} –{" "}
@@ -3884,7 +3823,6 @@ function TripBuilderPlanner({
                     {children > 0
                       ? `, ${formatChildrenCount(children, locale)}`
                       : ""}
-                    {infants > 0 ? `, ${formatInfantsCount(infants, locale)}` : ""}
                     {" · "}
                     {activeCityMeta?.name}
                     {" · "}

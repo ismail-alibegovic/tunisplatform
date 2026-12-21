@@ -110,9 +110,9 @@ const en = {
     dayWithGuide: "Day plan agreed with your guide",
     campCategory: "Desert camp, confirmed by the operator",
     stayDescription: "{nights}. The operator names the property in the offer.",
-    family: "Children are welcome; the operator confirms child prices with the quote.",
+    family: "Children are welcome; up to 12 they pay half the adult price.",
     familyActive: "Long days on foot or in the desert; best for older children and adults.",
-    childRule: "Child rates are confirmed with your quote.",
+    childRule: "Children up to 12 pay half the adult price.",
     occupancy: "Prices are per person in a double or twin room. Single rooms carry a supplement.",
   },
   booking: {
@@ -257,9 +257,9 @@ const pl: CircuitPlanCopy = {
     dayWithGuide: "Plan dnia ustalasz z przewodnikiem",
     campCategory: "Obóz na pustyni, potwierdzany przez organizatora",
     stayDescription: "{nights}. Organizator podaje obiekt w ofercie.",
-    family: "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
+    family: "Dzieci są mile widziane; do 12 lat płacą połowę ceny osoby dorosłej.",
     familyActive: "Długie dni pieszo lub na pustyni; najlepiej dla starszych dzieci i dorosłych.",
-    childRule: "Ceny dla dzieci organizator potwierdza w wycenie.",
+    childRule: "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.",
     occupancy: "Ceny dotyczą osoby w pokoju dwuosobowym. Pokój jednoosobowy wymaga dopłaty.",
   },
   booking: {

@@ -451,7 +451,7 @@ export function CheckoutFlow({
   const expectedAdditionalCount = checkoutDraft
     ? Math.max(
         0,
-        checkoutDraft.adults - 1 + checkoutDraft.children + checkoutDraft.infants,
+        checkoutDraft.adults - 1 + checkoutDraft.children,
       )
     : 0;
 
@@ -467,9 +467,6 @@ export function CheckoutFlow({
         type: "child",
         age: checkoutDraft.childAges[i] ?? 8,
       });
-    }
-    for (let i = 0; i < checkoutDraft.infants; i += 1) {
-      targetTypes.push({ type: "infant", age: 1 });
     }
     return targetTypes.map((meta, idx) => {
       const existing = additionalGuests[idx];
@@ -657,7 +654,7 @@ export function CheckoutFlow({
     if (!checkoutDraft || !resolved) return;
     const maxP = resolved.variant.priceRule.maxParticipants;
     const nextAdults = Math.max(1, checkoutDraft.adults + delta);
-    const total = nextAdults + checkoutDraft.children + checkoutDraft.infants;
+    const total = nextAdults + checkoutDraft.children;
     if (delta > 0 && total > maxP) return;
     updateDraft({ adults: nextAdults });
   };
@@ -666,7 +663,7 @@ export function CheckoutFlow({
     if (!checkoutDraft || !resolved) return;
     const maxP = resolved.variant.priceRule.maxParticipants;
     const nextChildren = Math.max(0, checkoutDraft.children + delta);
-    const total = checkoutDraft.adults + nextChildren + checkoutDraft.infants;
+    const total = checkoutDraft.adults + nextChildren;
     if (delta > 0 && total > maxP) return;
 
     const nextAges = [...checkoutDraft.childAges];
@@ -688,15 +685,6 @@ export function CheckoutFlow({
     const nextAges = [...checkoutDraft.childAges];
     nextAges[index] = age;
     updateDraft({ childAges: nextAges });
-  };
-
-  const handleInfantsChange = (delta: number) => {
-    if (!checkoutDraft || !resolved) return;
-    const maxP = resolved.variant.priceRule.maxParticipants;
-    const nextInfants = Math.max(0, checkoutDraft.infants + delta);
-    const total = checkoutDraft.adults + checkoutDraft.children + nextInfants;
-    if (delta > 0 && total > maxP) return;
-    updateDraft({ infants: nextInfants });
   };
 
   const handleContinueFromStep1 = () => {
@@ -1219,29 +1207,6 @@ export function CheckoutFlow({
           </div>
         )}
 
-        {pricing.childRatePending && (
-          <div
-            data-testid={withTestIds ? "checkout-child-pending" : undefined}
-            className="flex items-center justify-between gap-2 text-sm text-slate"
-          >
-            <dt>{copy.childrenSubtotal}</dt>
-            <dd className="shrink-0 text-right font-medium text-ink">
-              {tx(locale, "rate with your quote", "cena w wycenie")}
-            </dd>
-          </div>
-        )}
-
-        {pricing.freeChildren > 0 && (
-          <div className="flex items-center justify-between gap-2 text-sm text-olive">
-            <dt>
-              {tx(locale, "Free child allowance (under {0} yrs)", "Bezpłatny udział dzieci (poniżej {0} lat)", variant.priceRule.freeUnderAge)}
-            </dt>
-            <dd className="tabular-nums shrink-0">
-              {tx(locale, "{0} free", "{0} gratis", pricing.freeChildren)}
-            </dd>
-          </div>
-        )}
-
         {pricing.discount && (
           <div
             data-testid={withTestIds ? "checkout-discount-row" : undefined}
@@ -1695,14 +1660,14 @@ export function CheckoutFlow({
                         {tx(locale, "up to", "maks.")}{" "}
                         {variant.priceRule.maxParticipants}
                       </span>
-                      {pricing.childRatePending && (
-                          <span className="text-sm text-olive font-medium">
-                            {tx(locale, "Child rates are confirmed with your quote", "Ceny dla dzieci organizator potwierdza w wycenie")}
-                          </span>
-                        )}
+                      {checkoutDraft.children > 0 && (
+                        <span className="text-sm text-olive font-medium">
+                          {tx(locale, "Children up to 12 pay half the adult price", "Dzieci do 12 lat płacą połowę ceny osoby dorosłej")}
+                        </span>
+                      )}
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {/* Adults */}
                       <div className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3.5 py-2.5">
                         <div className="min-w-0">
@@ -1794,55 +1759,13 @@ export function CheckoutFlow({
                           </button>
                         </div>
                       </div>
-
-                      {/* Infants */}
-                      <div className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3.5 py-2.5">
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-ink">
-                            {mc.infantLabel}
-                          </p>
-                          <p className="text-sm text-slate">
-                            {tx(locale, "Under 2 · free", "Poniżej 2 lat · bezpłatnie")}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            aria-label={
-                              tx(locale, "Decrease infants", "Zmniejsz liczbę niemowląt")
-                            }
-                            onClick={() => handleInfantsChange(-1)}
-                            disabled={checkoutDraft.infants <= 0}
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
-                          >
-                            <Minus className="h-4 w-4" strokeWidth={1.75} />
-                          </button>
-                          <span className="w-7 text-center tabular-nums text-sm font-semibold">
-                            {checkoutDraft.infants}
-                          </span>
-                          <button
-                            type="button"
-                            aria-label={
-                              tx(locale, "Increase infants", "Zwiększ liczbę niemowląt")
-                            }
-                            onClick={() => handleInfantsChange(1)}
-                            disabled={
-                              pricing.totalParticipants >=
-                              variant.priceRule.maxParticipants
-                            }
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
-                          >
-                            <Plus className="h-4 w-4" strokeWidth={1.75} />
-                          </button>
-                        </div>
-                      </div>
                     </div>
 
                     {/* Child ages selector */}
                     {checkoutDraft.children > 0 && (
                       <div className="rounded-2xl bg-paper p-3.5">
                         <p className="text-sm font-medium text-ink mb-2">
-                          {tx(locale, "Specify child age(s) for accurate pricing:", "Podaj wiek dzieci do poprawnej kalkulacji ceny:")}
+                          {tx(locale, "Age of each child", "Wiek każdego dziecka")}
                         </p>
                         <div className="flex flex-wrap gap-3">
                           {Array.from({ length: checkoutDraft.children }).map(

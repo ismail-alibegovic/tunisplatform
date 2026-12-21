@@ -296,7 +296,7 @@ const crocodile = {
     {
       question: "Is this suitable for young children?",
       answer:
-        "Yes. The visit is short, on level paths, and the transfer collects you at your hotel. Child prices are confirmed with the quote.",
+        "Yes. The visit is short, on level paths, and the transfer collects you at your hotel. Children up to 12 pay half the adult price.",
     },
     {
       question: "Can guests staying on the mainland join?",
@@ -1248,7 +1248,7 @@ const PL = {
       "cp-djb-croc-4": { title: "Powrót do hotelu", locationName: "Twój hotel na Dżerbie", summary: "Transfer z powrotem do hotelu." },
     },
     faqs: [
-      { question: "Czy wycieczka nadaje się dla małych dzieci?", answer: "Tak. Wizyta jest krótka, ścieżki są płaskie, a transfer odbiera Was z hotelu. Ceny dla dzieci potwierdzamy w wycenie." },
+      { question: "Czy wycieczka nadaje się dla małych dzieci?", answer: "Tak. Wizyta jest krótka, ścieżki są płaskie, a transfer odbiera Was z hotelu. Dzieci do 12 lat płacą połowę ceny osoby dorosłej." },
       { question: "Czy mogą dołączyć goście mieszkający na kontynencie?", answer: "Nie. Wycieczka startuje tylko z hoteli na Dżerbie i nie oferujemy transferu z kontynentu." },
     ],
     departureOptions: {

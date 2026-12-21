@@ -219,7 +219,6 @@ export const TourPriceRuleSchema = z.object({
   currency: CurrencyCodeSchema.default("EUR"),
   adultPrice: z.number().nonnegative().nullable().default(null),
   childPrice: z.number().nonnegative().nullable().default(null),
-  freeUnderAge: z.number().int().min(0).max(12).optional(),
   childMaxAge: z.number().int().min(1).max(17).default(DEFAULT_CHILD_MAX_AGE),
   minParticipants: z.number().int().min(1).default(1),
   maxParticipants: z.number().int().min(1).default(50),
@@ -872,7 +871,7 @@ export const CustomTripRequestSchema = z.object({
   durationDays: z.number().int().min(1).max(14),
   adults: z.number().int().min(1).max(50),
   children: z.number().int().min(0).max(50).default(0),
-  /** Under 3: free on some Standard excursions, the child rate elsewhere. */
+  /** Counted apart from the children by older requests; new ones count every child up to 12 together. */
   infants: z.number().int().min(0).max(20).optional(),
   preferredStyle: z
     .enum(["private-luxury", "private-standard", "small-group", "family"])

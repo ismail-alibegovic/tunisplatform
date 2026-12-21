@@ -593,20 +593,6 @@ export function BookingVoucher({
                     </div>
                   )}
 
-                {!booking.pricingSummary.isOnRequest &&
-                  booking.children + booking.infants > 0 &&
-                  resolved.childUnitPrice === null && (
-                    <div
-                      data-testid="voucher-child-pending"
-                      className="flex justify-between gap-3 text-sm text-slate"
-                    >
-                      <span>{vCopy.childrenSubtotal}</span>
-                      <span className="text-ink">
-                        {tx(locale, "rate with your quote", "cena w wycenie")}
-                      </span>
-                    </div>
-                  )}
-
                 {!booking.pricingSummary.isOnRequest && discountAmount > 0 && (
                   <div
                     data-testid="voucher-discount-row"

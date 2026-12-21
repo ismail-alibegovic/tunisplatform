@@ -13,7 +13,6 @@ const perPersonRule: TourPriceRule = {
   currency: "EUR",
   adultPrice: 65,
   childPrice: 40,
-  freeUnderAge: 4,
   childMaxAge: 11,
   minParticipants: 1,
   maxParticipants: 30,
@@ -53,8 +52,8 @@ const legacyExtras = [
 ];
 
 describe("pricing engine - calculateBookingPrice", () => {
-  it("calculates per-person pricing for adults, children, and free infants", () => {
-    const result = calculateBookingPrice({ childRatesConfirmed: true,
+  it("calculates per-person pricing for adults, children and babies counted apart", () => {
+    const result = calculateBookingPrice({
       priceRule: perPersonRule,
       adults: 2,
       children: 2,
@@ -63,32 +62,15 @@ describe("pricing engine - calculateBookingPrice", () => {
     });
 
     expect(result.isOnRequest).toBe(false);
-    expect(result.baseTotal).toBe(2 * 65 + 2 * 32.5);
-    expect(result.total).toBe(195);
+    expect(result.baseTotal).toBe(2 * 65 + 3 * 32.5);
+    expect(result.total).toBe(227.5);
     expect(result.deposit.depositPercentage).toBe(30);
-    expect(result.deposit.amountDueNow).toBe(58.5);
-    expect(result.deposit.amountRemaining).toBe(136.5);
-  });
-
-  it("respects freeUnderAge when childAges are supplied", () => {
-    const result = calculateBookingPrice({ childRatesConfirmed: true,
-      priceRule: perPersonRule,
-      adults: 2,
-      children: 2,
-      childAges: [2, 8],
-      paymentMode: "full",
-    });
-
-    expect(result.freeChildren).toBe(1);
-    expect(result.chargeableChildren).toBe(1);
-    expect(result.baseTotal).toBe(2 * 65 + 1 * 32.5);
-    expect(result.total).toBe(162.5);
-    expect(result.deposit.amountDueNow).toBe(162.5);
-    expect(result.deposit.amountRemaining).toBe(0);
+    expect(result.deposit.amountDueNow).toBe(68.25);
+    expect(result.deposit.amountRemaining).toBe(159.25);
   });
 
   it("charges children half the adult price whatever the rule says", () => {
-    const result = calculateBookingPrice({ childRatesConfirmed: true,
+    const result = calculateBookingPrice({
       priceRule: { ...perPersonRule, childPrice: null },
       adults: 1,
       children: 1,
@@ -99,7 +81,7 @@ describe("pricing engine - calculateBookingPrice", () => {
 
   it("gives half price up to the age of 12 and the adult price from 13", () => {
     const total = (childAges: number[]) =>
-      calculateBookingPrice({ childRatesConfirmed: true,
+      calculateBookingPrice({
         priceRule: perPersonRule,
         adults: 1,
         children: childAges.length,
@@ -111,7 +93,7 @@ describe("pricing engine - calculateBookingPrice", () => {
 
   it("multiplies Standard (€59) and VIP (€89) by the number of travellers", () => {
     const totals = [standardRule, vipRule].map((priceRule) =>
-      [2, 4].map((adults) => calculateBookingPrice({ childRatesConfirmed: true, priceRule, adults }).total),
+      [2, 4].map((adults) => calculateBookingPrice({ priceRule, adults }).total),
     );
     expect(totals).toEqual([
       [118, 236],
@@ -120,7 +102,7 @@ describe("pricing engine - calculateBookingPrice", () => {
   });
 
   it("exposes adult and child subtotals that add up to the base total", () => {
-    const result = calculateBookingPrice({ childRatesConfirmed: true,
+    const result = calculateBookingPrice({
       priceRule: perPersonRule,
       adults: 2,
       children: 1,
@@ -131,14 +113,14 @@ describe("pricing engine - calculateBookingPrice", () => {
   });
 
   it("flags party sizes above the maximum instead of capping the price", () => {
-    const result = calculateBookingPrice({ childRatesConfirmed: true, priceRule: vipRule, adults: 7 });
+    const result = calculateBookingPrice({ priceRule: vipRule, adults: 7 });
     expect(result.capacityExceeded).toBe(true);
     expect(result.capacityWarning).toContain("6");
     expect(result.baseTotal).toBe(7 * 89);
   });
 
   it("stays cent-exact for decimal prices", () => {
-    const result = calculateBookingPrice({ childRatesConfirmed: true,
+    const result = calculateBookingPrice({
       priceRule: { ...perPersonRule, adultPrice: 19.99 },
       adults: 3,
     });
@@ -146,7 +128,7 @@ describe("pricing engine - calculateBookingPrice", () => {
   });
 
   it("returns null totals (never 0) for on-request pricing and zero-priced rules", () => {
-    const result = calculateBookingPrice({ childRatesConfirmed: true,
+    const result = calculateBookingPrice({
       priceRule: onRequestRule,
       adults: 4,
       children: 2,
@@ -159,7 +141,7 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(result.deposit.amountDueNow).toBeNull();
     expect(result.deposit.amountRemaining).toBeNull();
 
-    const zeroGuard = calculateBookingPrice({ childRatesConfirmed: true,
+    const zeroGuard = calculateBookingPrice({
       priceRule: { ...perPersonRule, adultPrice: 0 },
       adults: 2,
     });
@@ -169,29 +151,28 @@ describe("pricing engine - calculateBookingPrice", () => {
 
   it("ignores optional extras carried over from a legacy saved selection", () => {
     const input = {
-      childRatesConfirmed: true,
       priceRule: perPersonRule,
       adults: 2,
       children: 2,
-      childAges: [3, 9], // 1 free child -> 1 billable child
+      childAges: [3, 9],
       selectedExtras: legacyExtras,
       paymentMode: "pay-later",
     } as unknown as Parameters<typeof calculateBookingPrice>[0];
     const result = calculateBookingPrice(input);
 
-    // Only the excursion itself: 2*65 + 1*32.5 = 162.5, no extra charge.
-    expect(result.baseTotal).toBe(162.5);
-    expect(result.total).toBe(162.5);
+    // Only the excursion itself: 2*65 + 2*32.5 = 195, no extra charge.
+    expect(result.baseTotal).toBe(195);
+    expect(result.total).toBe(195);
     expect(result).not.toHaveProperty("extrasTotal");
     expect(result).not.toHaveProperty("extrasBreakdown");
     expect(result.deposit.mode).toBe("pay-later");
     expect(result.deposit.amountDueNow).toBe(0);
-    expect(result.deposit.amountRemaining).toBe(162.5);
+    expect(result.deposit.amountRemaining).toBe(195);
   });
 
   it("applies DAYMORE10 (10%) and HOTEL5 (5%) promo codes before deposit computation and enforces guards", () => {
     // DAYMORE10 on €195 subtotal -> €19.50 discount -> €175.50 total -> 30% deposit €52.65
-    const daymore = calculateBookingPrice({ childRatesConfirmed: true,
+    const daymore = calculateBookingPrice({
       priceRule: perPersonRule,
       adults: 2,
       children: 2,
@@ -213,7 +194,7 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(daymore.deposit.amountRemaining).toBe(122.85);
 
     // HOTEL5 qualifies on 1-day <= 5.5h excursions
-    const hotel5Valid = calculateBookingPrice({ childRatesConfirmed: true,
+    const hotel5Valid = calculateBookingPrice({
       priceRule: perPersonRule,
       adults: 2,
       promoCode: "HOTEL5",
@@ -228,7 +209,7 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(hotel5Valid.total).toBe(123.5);
 
     // HOTEL5 rejected on full-day (>5.5h) or 2-day excursions
-    const hotel5FullDay = calculateBookingPrice({ childRatesConfirmed: true,
+    const hotel5FullDay = calculateBookingPrice({
       priceRule: perPersonRule,
       adults: 2,
       promoCode: "HOTEL5",
@@ -259,7 +240,7 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(unknown.reason).toContain("Nieznany");
 
     // Strict guard: never apply promo codes to on-request excursions
-    const onRequestPromo = calculateBookingPrice({ childRatesConfirmed: true,
+    const onRequestPromo = calculateBookingPrice({
       priceRule: onRequestRule,
       adults: 2,
       promoCode: "DAYMORE10",
@@ -271,7 +252,7 @@ describe("pricing engine - calculateBookingPrice", () => {
     expect(onRequestPromo.promoValidation?.valid).toBe(false);
 
     // VIP is per person too, so a discount applies to the multiplied total
-    const vipDiscount = calculateBookingPrice({ childRatesConfirmed: true,
+    const vipDiscount = calculateBookingPrice({
       priceRule: vipRule,
       adults: 4,
       promoCode: "DAYMORE10",
@@ -497,33 +478,5 @@ describe("pricing engine - calculateTripSummaryTotal", () => {
     expect(summary.pricedSubtotal).toBeNull();
     expect(summary.onRequestCount).toBe(1);
     expect(summary.displayLabel).toBe("Price on request");
-  });
-});
-
-describe("child rates before the operator confirms them", () => {
-  const priceRule = {
-    id: "r",
-    basis: "per-person" as const,
-    currency: "EUR" as const,
-    adultPrice: 40,
-    childPrice: null,
-    childMaxAge: 12,
-    minParticipants: 1,
-    maxParticipants: 20,
-    depositPercentage: 30,
-  };
-
-  it("prices the adults only and says the child rate is pending", () => {
-    const result = calculateBookingPrice({ priceRule, adults: 2, children: 2, infants: 1 });
-    expect(result.total).toBe(80);
-    expect(result.childUnitPrice).toBeNull();
-    expect(result.childSubtotal).toBeNull();
-    expect(result.freeChildren).toBe(0);
-    expect(result.hasChildRate).toBe(false);
-    expect(result.childRatePending).toBe(true);
-  });
-
-  it("has nothing pending for adults alone", () => {
-    expect(calculateBookingPrice({ priceRule, adults: 2 }).childRatePending).toBe(false);
   });
 });

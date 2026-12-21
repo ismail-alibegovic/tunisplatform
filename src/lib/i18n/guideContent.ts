@@ -169,7 +169,7 @@ const TOPICS: GuideTopic[] = [
       title: "With children",
       points: [
         "Short days work best: six hours or less, at an easy pace, with the afternoon left for the pool.",
-        "Prices are per adult; child rates are confirmed with your quote.",
+        "Prices are per adult; children up to 12 pay half.",
         "Steps and uneven ground are marked on each place, so you can decide about the pushchair.",
       ],
     },
@@ -177,7 +177,7 @@ const TOPICS: GuideTopic[] = [
       title: "Z dziećmi",
       points: [
         "Najlepiej sprawdzają się krótkie dni: do sześciu godzin, w spokojnym tempie, z popołudniem na basen.",
-        "Ceny dotyczą osób dorosłych; ceny dla dzieci organizator potwierdza w wycenie.",
+        "Ceny dotyczą osób dorosłych; dzieci do 12 lat płacą połowę.",
         "Przy każdym miejscu zaznaczamy schody i nierówny teren, więc łatwiej zdecydować o wózku.",
       ],
     },

@@ -106,20 +106,14 @@ test.describe("Plan your own", () => {
     await noOverflow(page, "planner 1440");
   });
 
-  test("children are not priced until the operator sets a child rate", async ({ page }) => {
+  test("a child adds half the adult price to the party total", async ({ page }) => {
     await page.goto("/en/build-your-trip");
     await addExcursion(page, "el-jem-kairouan-monastir-heritage");
-    const estimate = page.getByTestId("tb-price-estimate");
     const perPerson = await page.getByTestId("tb-per-person").innerText();
-    const party = await page.getByTestId("tb-party-total").innerText();
-    await expect(page.getByTestId("tb-child-note")).toHaveCount(0);
-    await page.getByTestId("tb-infants-increment").click();
+    await expect(page.getByTestId("tb-party-total")).toContainText("€98 for 2 Adults");
     await page.getByTestId("tb-children-increment").click();
-    await expect(page.getByTestId("tb-child-note")).toContainText(/child rates are confirmed with your quote/i);
-    // The adult figures do not change, and no discount is advertised.
     await expect(page.getByTestId("tb-per-person")).toHaveText(perPerson);
-    await expect(page.getByTestId("tb-party-total")).toHaveText(party);
-    await expect(estimate).not.toContainText(/half|50%|free/i);
+    await expect(page.getByTestId("tb-party-total")).toContainText("€122.50 for 2 Adults, 1 Child");
   });
 
   test("a day already taken cannot be chosen for a second full-day trip", async ({ page }) => {

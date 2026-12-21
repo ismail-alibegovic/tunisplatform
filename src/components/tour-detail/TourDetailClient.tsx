@@ -312,17 +312,8 @@ export function TourDetailClient({
     format: getExperienceTierFromTourType(activeVariant.tourType),
   });
 
-  const rule = activeVariant.priceRule;
   const ageNotes = [
-    rule.childPrice === null || rule.childPrice === undefined
-      ? copy.childNoRate
-      : fill(copy.childRule, {
-          max: rule.childMaxAge,
-          next: rule.childMaxAge + 1,
-        }),
-    rule.freeUnderAge !== undefined
-      ? fill(copy.childFree, { free: rule.freeUnderAge })
-      : null,
+    copy.childRule,
     tour.familyFriendly ? copy.familyYes : copy.familyNo,
   ].filter(Boolean);
 

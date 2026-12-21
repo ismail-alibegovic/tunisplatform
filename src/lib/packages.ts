@@ -1,6 +1,7 @@
 import { z } from "zod";
 import plPackages from "../../data/i18n/pl/packages.pl.json";
 import rawPackages from "../../data/packages.json";
+import { partyTotal } from "@/lib/pricing";
 import {
   DEPARTURE_HUB_SLUGS,
   type DepartureHubSlug,
@@ -230,6 +231,7 @@ export function pricePlan(input: {
   tours: Map<string, Tour>;
   tier: Tier;
   adults: number;
+  children?: number;
   packageSlug?: string | null;
   /** The town the guest stays in: the package leaves from there as a whole. */
   stayCity?: DepartureHubSlug;
@@ -302,7 +304,7 @@ export function pricePlan(input: {
     supplements: euros(supplements),
     discount: euros(discount),
     perPerson: euros(perPerson),
-    party: euros(perPerson * input.adults),
+    party: partyTotal(euros(perPerson), input.adults, input.children),
     onRequest,
     pricedCount: input.trips.length - onRequest,
     package: pkgResult,

@@ -156,7 +156,6 @@ export function TourCard({
     </p>
   );
 
-  // Child rates are not set yet: say so when children travel, show no figure.
   const childPrice = hasPrice && childrenInParty && (
     <span
       data-testid="tour-card-child-price"

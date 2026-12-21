@@ -1,4 +1,5 @@
 import source from "../../data/tours-sans-soucis-sources.json";
+import { getChildUnitPrice } from "@/lib/pricing";
 import type { QuotePrice, Tour } from "@/types/domain";
 
 const listings = new Map(source.listings.map((listing) => [listing.slug, listing.pricing]));
@@ -33,7 +34,7 @@ export function applySupplierPricing(tour: Tour): Tour {
             ...rule,
             basis: enquiry ? "on-request" : "per-person",
             adultPrice: enquiry ? null : amount,
-            childPrice: null,
+            childPrice: enquiry ? null : getChildUnitPrice(amount),
             currency: "EUR",
             priceStatus: "proposed",
             priceNote: undefined,

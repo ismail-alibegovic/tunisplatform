@@ -622,7 +622,14 @@ export function getCheckoutDraft(): CheckoutDraft | null {
     clearCheckoutDraft();
     return null;
   }
-  return parsed.data;
+  // Older drafts counted babies apart; every child up to 12 now pays the same.
+  const { infants, children, childAges } = parsed.data;
+  return {
+    ...parsed.data,
+    infants: 0,
+    children: children + infants,
+    childAges: [...childAges, ...Array.from({ length: infants }, () => 1)],
+  };
 }
 
 export function saveCheckoutDraft(draft: CheckoutDraft): void {
