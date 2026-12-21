@@ -1525,7 +1525,7 @@ export const enMessages: Messages = {
       step7: "Voucher",
       steps7: {
         step1: "01 Review",
-        step2: "02 Contact",
+        step2: "02 Details & pickup",
         step3: "03 Travellers",
         step4: "04 Pickup",
         step5: "05 Summary",

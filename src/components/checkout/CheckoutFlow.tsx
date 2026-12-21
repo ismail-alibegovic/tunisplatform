@@ -1,7 +1,7 @@
 "use client";
 
 import { getSiteCopy } from "@/lib/i18n/site";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type BaseSyntheticEvent } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -223,6 +223,9 @@ export function CheckoutFlow({
   const restoredForSlugRef = useRef<string | null>(null);
   const contactFormRef = useRef<HTMLFormElement | null>(null);
   const pickupFormRef = useRef<HTMLFormElement | null>(null);
+  // The hotel picker keeps what was typed in its own state; the demo autofill
+  // remounts it so it shows the hotel it just filled in.
+  const [pickupPickerKey, setPickupPickerKey] = useState(0);
   const termsCheckboxRef = useRef<HTMLInputElement | null>(null);
   const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
@@ -270,9 +273,9 @@ export function CheckoutFlow({
     if (stepOverride !== null) return stepOverride;
     if (!persistedProgress) return 1;
     if (persistedProgress.step >= 3 && !hasContactReady) return 2;
-    if (persistedProgress.step === 5 && !hasPickupReady) return 4;
-    // The separate traveller step was folded into the contact step.
-    if (persistedProgress.step === 3) return 4;
+    if (persistedProgress.step === 5 && !hasPickupReady) return 2;
+    // The traveller and pickup steps were folded into the details step.
+    if (persistedProgress.step === 3 || persistedProgress.step === 4) return 2;
     return persistedProgress.step;
   }, [stepOverride, persistedProgress, hasContactReady, hasPickupReady]);
 
@@ -280,7 +283,13 @@ export function CheckoutFlow({
     if (maxReachableOverride !== null) return maxReachableOverride;
     if (!persistedProgress) return 1;
     if (persistedProgress.maxReachableStep >= 3 && !hasContactReady) return 2;
-    if (persistedProgress.maxReachableStep === 5 && !hasPickupReady) return 4;
+    if (persistedProgress.maxReachableStep === 5 && !hasPickupReady) return 2;
+    if (
+      persistedProgress.maxReachableStep === 3 ||
+      persistedProgress.maxReachableStep === 4
+    ) {
+      return 2;
+    }
     return persistedProgress.maxReachableStep;
   }, [maxReachableOverride, persistedProgress, hasContactReady, hasPickupReady]);
 
@@ -778,6 +787,7 @@ export function CheckoutFlow({
         session: checkoutDraft.pickupSession,
         time: res.kind === "scheduled" ? res.time : undefined,
       });
+      setPickupPickerKey((key) => key + 1);
     }
   };
 
@@ -796,16 +806,19 @@ export function CheckoutFlow({
     }
   };
 
-  const handleContactSubmit = handleContactFormSubmit((data) => {
-    const pickupVals = getPickupValues();
-    saveCheckoutCustomerDraft({
-      ...data,
-      ...pickupVals,
-    });
-    // Companion names and notes sit on the same step as the contact details,
-    // so they are saved here and the visitor goes straight to pickup.
-    handleContinueFromStep3();
-  }, handleContactInvalid);
+  // Contact, companions and hotel pickup share one step: the contact form is
+  // checked first, then the pickup form, and a valid pair goes to the summary.
+  const handleDetailsSubmit = (event?: BaseSyntheticEvent) => {
+    event?.preventDefault();
+    void handleContactFormSubmit((data) => {
+      saveCheckoutCustomerDraft({
+        ...data,
+        ...getPickupValues(),
+      });
+      saveTravellerDetails();
+      void handlePickupSubmit();
+    }, handleContactInvalid)();
+  };
 
   const buildTravellersList = (): Traveller[] => {
     const c = getContactValues();
@@ -839,7 +852,7 @@ export function CheckoutFlow({
     return [lead, ...extras];
   };
 
-  const handleContinueFromStep3 = () => {
+  const saveTravellerDetails = () => {
     const travellersList = buildTravellersList();
     saveCheckoutTravellers(travellersList);
     setPickupField("leadTravellerNotes", leadNotesStep3.trim(), {
@@ -849,9 +862,6 @@ export function CheckoutFlow({
       updateDraft({ travellers: travellersList });
     }
     persistSessionDraft();
-    setStep(4);
-    setMaxReachableStep((prev) => (prev < 4 ? 4 : prev));
-    scrollPageToTop();
   };
 
   const handlePickupInvalid = (errors: FieldErrors<CheckoutPickupInfo>) => {
@@ -1976,7 +1986,7 @@ export function CheckoutFlow({
 
                 <form
                   ref={contactFormRef}
-                  onSubmit={handleContactSubmit}
+                  onSubmit={handleDetailsSubmit}
                   onChange={persistSessionDraft}
                   noValidate
                   className="space-y-5"
@@ -2299,47 +2309,17 @@ export function CheckoutFlow({
                       ) : null}
                     </div>
                   </details>
-
-                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
-                    <Button
-                      variant="outline"
-                      size="md"
-                      onClick={() => {
-                        setStep(1);
-                        scrollPageToTop();
-                      }}
-                      className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                    >
-                      <ArrowLeft
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      {tx(locale, "Back", "Wróć do przeglądu wycieczki")}
-                    </Button>
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="lg"
-                      data-testid="checkout-continue-step3"
-                      className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                    >
-                      {tx(locale, "Next: hotel pickup", "Dalej: odbiór z hotelu")}
-                      <ArrowRight
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                    </Button>
-                  </div>
                 </form>
               </section>
             )}
 
             {/* ==============================================================
-                STEP 4: PICKUP & HOTEL DETAILS
+                STEP 2 (continued): HOTEL PICKUP, on the same step as the
+                contact details so the guest fills one page, not two.
                 ============================================================== */}
-            {step === 4 && (
+            {step === 2 && (
               <section
-                data-testid="checkout-step-4"
+                data-testid="checkout-pickup-section"
                 aria-labelledby="step4-heading"
                 className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6"
               >
@@ -2357,7 +2337,7 @@ export function CheckoutFlow({
 
                 <form
                   ref={pickupFormRef}
-                  onSubmit={handlePickupSubmit}
+                  onSubmit={handleDetailsSubmit}
                   onChange={persistSessionDraft}
                   noValidate
                   className="space-y-5"
@@ -2403,6 +2383,7 @@ export function CheckoutFlow({
                   {hasHotelSchedule && checkoutDraft ? (
                     <div>
                       <HotelPickupPicker
+                        key={pickupPickerKey}
                         tourSlug={checkoutDraft.tourSlug}
                         city={checkoutDraft.departureCitySlug}
                         testId="checkout"
@@ -2485,8 +2466,9 @@ export function CheckoutFlow({
                     <Button
                       variant="outline"
                       size="md"
+                      data-testid="checkout-back-review"
                       onClick={() => {
-                        setStep(2);
+                        setStep(1);
                         scrollPageToTop();
                       }}
                       className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
@@ -2495,7 +2477,7 @@ export function CheckoutFlow({
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
                       />
-                      {tx(locale, "Back to your details", "Wróć do danych kontaktowych")}
+                      {tx(locale, "Back", "Wróć do przeglądu wycieczki")}
                     </Button>
                     <Button
                       type="submit"
@@ -2874,7 +2856,7 @@ export function CheckoutFlow({
                       variant="outline"
                       size="md"
                       onClick={() => {
-                        setStep(4);
+                        setStep(2);
                         scrollPageToTop();
                       }}
                       className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
@@ -2883,7 +2865,7 @@ export function CheckoutFlow({
                         className="h-4 w-4 shrink-0"
                         strokeWidth={1.75}
                       />
-                      {tx(locale, "Back", "Wróć do odbioru i hotelu")}
+                      {tx(locale, "Back", "Wróć do danych i odbioru")}
                     </Button>
                     <Button
                       variant="primary"
@@ -2963,19 +2945,7 @@ export function CheckoutFlow({
               variant="primary"
               size="md"
               data-testid="mobile-checkout-continue"
-              onClick={() => contactFormRef.current?.requestSubmit()}
-              className="min-h-[44px] shrink-0"
-            >
-              {tx(locale, "Pickup", "Odbiór")}
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-            </Button>
-          )}
-          {step === 4 && (
-            <Button
-              variant="primary"
-              size="md"
-              data-testid="mobile-checkout-continue"
-              onClick={() => pickupFormRef.current?.requestSubmit()}
+              onClick={() => handleDetailsSubmit()}
               className="min-h-[44px] shrink-0"
             >
               {tx(locale, "Summary", "Podsumowanie")}

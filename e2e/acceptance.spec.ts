@@ -132,9 +132,8 @@ test.describe("hotel pickup", () => {
     await switchLanguage(page, "en");
 
     await page.getByTestId("booking-submit-btn").first().click();
-    await page.getByTestId("checkout-continue-step2").click();
+    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
     await page.getByTestId("autofill-demo-guest").click();
-    await page.getByTestId("checkout-continue-step3").click();
     await expect(page.getByTestId("checkout-time")).toHaveText("05:45");
     await page.getByTestId("checkout-continue-step5").click();
     await expect(page.getByTestId("checkout-summary-pickup-time")).toContainText("05:45");
