@@ -32,6 +32,7 @@ import { getPackagesCopy } from "@/lib/i18n/packages";
 import { cn } from "@/lib/utils";
 import { ISLAND_HUB, OFFER_GROUPS, offerGroup, type OfferGroup } from "@/lib/hubRegion";
 import { getPackageViews } from "@/lib/packagesServer";
+import { supplierCardCount, supplierCatalogueCopy } from "@/lib/supplierCatalogue";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -183,6 +184,16 @@ export default async function DestinationDetailPage({
               cityName={town.name}
               className="mt-5"
             />
+            {grouped && (
+              <LocaleLink
+                href="/supplier-catalogue"
+                data-testid="open-supplier-catalogue"
+                className="mt-3 flex min-h-11 w-fit items-center gap-2 font-bold underline decoration-terracotta underline-offset-4"
+              >
+                {supplierCatalogueCopy[lang][1].replace("{n}", String(supplierCardCount))}
+                <ArrowRight size={16} aria-hidden="true" />
+              </LocaleLink>
+            )}
           </div>
         </div>
         <div className="mt-9 grid grid-cols-2 gap-3 sm:h-[clamp(18rem,34vw,31rem)] sm:grid-cols-[1.9fr_1fr_0.8fr]">
