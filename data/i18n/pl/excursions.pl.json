@@ -14413,7 +14413,7 @@
               "francuski"
             ],
             "priceRule": {
-              "priceNote": "Cena na zapytanie. Proponowaną cenę publikujemy dopiero po zatwierdzeniu przez organizatora."
+              "priceNote": "Proponowana cena: 25 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
             }
           }
         }
@@ -14509,8 +14509,13 @@
               "francuski"
             ],
             "priceRule": {
-              "priceNote": "Cena na zapytanie. Proponowaną cenę publikujemy dopiero po zatwierdzeniu przez organizatora."
+              "priceNote": "Proponowana cena: 59 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
             }
+          },
+          "djb-jeep-priv": {
+            "title": "Dzień VIP 4x4",
+            "description": "Dedykowany samochód 4x4 z kierowcą-przewodnikiem wyłącznie dla Twojej grupy, z odbiorem z hotelu na Dżerbie.",
+            "vehicleLabel": "Dedykowany samochód 4x4"
           }
         }
       }
@@ -14617,7 +14622,7 @@
               "francuski"
             ],
             "priceRule": {
-              "priceNote": "Cena na zapytanie. Proponowaną cenę publikujemy dopiero po zatwierdzeniu przez organizatora."
+              "priceNote": "Proponowana cena: 128 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
             }
           }
         }
@@ -14729,8 +14734,13 @@
               "francuski"
             ],
             "priceRule": {
-              "priceNote": "Cena na zapytanie. Proponowaną cenę publikujemy dopiero po zatwierdzeniu przez organizatora."
+              "priceNote": "Proponowana cena: 119 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
             }
+          },
+          "djb-tozeur2-priv": {
+            "title": "Dwudniowa wyprawa VIP",
+            "description": "Dedykowany samochód 4x4 i przewodnik wyłącznie dla Twojej grupy z noclegiem w hotelu w Tozeur.",
+            "vehicleLabel": "Dedykowany samochód 4x4"
           }
         }
       }
@@ -14835,7 +14845,1150 @@
               "francuski"
             ],
             "priceRule": {
-              "priceNote": "Cena na zapytanie. Proponowaną cenę publikujemy dopiero po zatwierdzeniu przez organizatora."
+              "priceNote": "Proponowana cena: 49 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          },
+          "djb-tataouine-priv": {
+            "title": "Dzień VIP 4x4 i berberyjski lunch",
+            "description": "Dedykowany samochód 4x4 z przewodnikiem i tradycyjnym lunchem w Chenini wyłącznie dla Twojej grupy.",
+            "vehicleLabel": "Dedykowany samochód 4x4",
+            "priceRule": {
+              "priceNote": "Na zapytanie. Organizator potwierdza wycenę dla wielkości Twojej grupy."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-douz-matmata-toujane-jeep-day": {
+    "title": "Douz, Matmata i Toujane: całodniowa wyprawa 4x4 do bram Sahary z Dżerby",
+    "subtitle": "Całodniowa trasa 4x4 na zachód od Dżerby przez Tamazret do pustynnego Douz, podziemnych domów w Matmacie i górskiej wioski Toujane.",
+    "destinationRegion": "Douz, Matmata i Toujane",
+    "durationLabel": "Cały dzień · ok. 11 godz. 30 min",
+    "summary": "Wyrusz z Dżerby samochodem 4x4 na zachodni skraj Sahary: zatrzymaj się w górskim Tamazret, stań wśród złotych wydm Douz, zajrzyj do podziemnych dziedzińców Matmaty i wróć przez pasmo Dahar i Toujane.",
+    "editorialDescription": "Ta całodniowa trasa 4x4 prowadzi na zachód od Dżerby ku gajom palmowym i jasnym wydmom Douz, od lat nazywanego bramą Wielkiego Ergu Wschodniego. Po drodze szosa wspina się przez wzgórza Dahar do Tamazret na przerwę na kawę z widokiem na kamienne tarasy.\n\nW Douz jest czas na spacer po targu i skraju wydm przed powrotem przez Matmatę, gdzie rodziny wykuły chłodne dziedzińce i izby w zbitej ziemi, w tym dziedziniec hotelu Sidi Driss. Droga powrotna zatrzymuje się nad Toujane, ochrową wioską berberyjską ukrytą między dwoma szczytami.",
+    "highlights": [
+      "Widokowa przerwa na kawę w górskiej wiosce Tamazret",
+      "Douz, pustynna oaza u bram wydm Sahary",
+      "Podziemne domy troglodytów w Matmacie i filmowy dziedziniec",
+      "Punkt widokowy nad kamienną wioską Toujane"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany transport 4x4 z kierowcą-przewodnikiem",
+      "Zwiedzanie Matmaty, Tamazret i Toujane"
+    ],
+    "excluded": [
+      "Lunch i napoje, chyba że potwierdzono je w wybranej opcji",
+      "Opcjonalne atrakcje pustynne w Douz",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "To pełny dzień na pustynnych i górskich drogach. Dokładną godzinę odbioru organizator potwierdza po przyjęciu zapytania.",
+      "Zabierz ochronę przed słońcem, wodę i wygodne zakryte buty na piasek.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie. Najłagodniejsze temperatury w Douz panują wiosną, jesienią i zimą.",
+    "weatherDependency": {
+      "note": "Na otwartych wydmach bywa wietrznie; w lipcu i sierpniu gorąco."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-douz-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Poranny odbiór z hotelu na Dżerbie samochodem 4x4."
+      },
+      "cp-djb-douz-2": {
+        "title": "Przystanek górski Tamazret",
+        "locationName": "Tamazret",
+        "summary": "Krótka przerwa w berberyjskiej wiosce na grzbiecie."
+      },
+      "cp-djb-douz-3": {
+        "title": "Douz i skraj wydm",
+        "locationName": "Douz",
+        "summary": "Odkryj miasto u bram Sahary i przespaceruj się po złotych wydmach."
+      },
+      "cp-djb-douz-4": {
+        "title": "Domy troglodytów w Matmacie",
+        "locationName": "Matmata",
+        "summary": "Wizyta w podziemnych dziedzińcach i słynnym filmowym hotelu."
+      },
+      "cp-djb-douz-5": {
+        "title": "Panorama Toujane",
+        "locationName": "Toujane",
+        "summary": "Przystanek fotograficzny nad ochrową wioską między dwoma szczytami."
+      },
+      "cp-djb-douz-6": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Wieczorny powrót z kontynentu na Dżerbę."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się ta wycieczka od dnia w Ksar Ghilane?",
+        "answer": "Ta trasa kieruje się na zachód do Douz, Tamazret, Matmaty i Toujane zamiast na południe do gorących źródeł Ksar Ghilane."
+      },
+      {
+        "question": "Czy w Douz można dodać przejażdżkę na wielbłądzie?",
+        "answer": "Tak, opcjonalne atrakcje na wydmach można wykupić na miejscu w Douz."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-douz-jeep-grp": {
+            "title": "Standardowy dzień 4x4",
+            "description": "Całodniowy wspólny wyjazd 4x4 z kierowcą-przewodnikiem i odbiorem z hotelu na Dżerbie.",
+            "vehicleLabel": "Klimatyzowany samochód 4x4",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 49 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-matmata-toujane-berber-day": {
+    "title": "Matmata, Toujane i dziedzictwo górskich Berberów",
+    "subtitle": "Ośmiogodzinna wycieczka kulturowa z Dżerby w góry Dahar: podziemne domy w Matmacie, słynne plenery filmowe i tarasowa wioska Toujane.",
+    "destinationRegion": "Matmata i Toujane",
+    "durationLabel": "Cały dzień · ok. 8 godz.",
+    "summary": "Skondensowana ośmiogodzinna wyprawa w berberyjskie góry południowej Tunezji bez najdłuższych przejazdów pustynnych: domy troglodytów w Matmacie, hotel Sidi Driss i kamienna wioska Toujane.",
+    "editorialDescription": "Stworzona dla osób, które chcą poznać górską architekturę berberyjską i historię filmową kontynentu, wracając na Dżerbę późnym popołudniem. Po zjeździe z wyspy droga wspina się w skaliste pasmo Dahar.\n\nW Matmacie zejdziesz do tradycyjnych podziemnych domów wykutych w miękkim piaskowcu, a potem odwiedzisz hotel Sidi Driss, znany na całym świecie jako wnętrze domu Larsów. Dalej kręta górska trasa prowadzi do Toujane, słynącego z ochrowych domów, górskiego miodu i tkanych dywanów.",
+    "highlights": [
+      "Podziemne domy troglodytów w Matmacie",
+      "Hotel Sidi Driss, słynny pustynny plener filmowy",
+      "Górska wioska Toujane w paśmie Dahar",
+      "Spokojniejsze ośmiogodzinne tempo z popołudniowym powrotem na Dżerbę"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany transport i lokalny przewodnik",
+      "Zwiedzanie Matmaty i Toujane"
+    ],
+    "excluded": [
+      "Lunch i napoje, chyba że potwierdzono je w cenie",
+      "Opcjonalne bilety do muzeów",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Krótsza alternatywa wobec 12-godzinnych wypraw w głąb Sahary, z powrotem na Dżerbę późnym popołudniem.",
+      "Kolejność przystanków może się zmienić w dniu wyjazdu.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Dostępna cały rok na zapytanie. Podziemne domy pozostają naturalnie chłodne nawet latem.",
+    "weatherDependency": {
+      "note": "Głównie postoje w wioskach i górskie drogi widokowe."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-mat-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Poranny odbiór z hotelu na Dżerbie."
+      },
+      "cp-djb-mat-2": {
+        "title": "Domy troglodytów w Matmacie",
+        "locationName": "Matmata",
+        "summary": "Zwiedzanie podziemnych dziedzińców rodzinnych."
+      },
+      "cp-djb-mat-3": {
+        "title": "Hotel Sidi Driss",
+        "locationName": "Matmata",
+        "summary": "Podziemny dziedziniec znany z kultowych filmów science fiction i czas na lunch."
+      },
+      "cp-djb-mat-4": {
+        "title": "Berberyjska wioska Toujane",
+        "locationName": "Toujane",
+        "summary": "Punkty widokowe nad ochrową wioską słynącą z dywanów i miodu tymiankowego."
+      },
+      "cp-djb-mat-5": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Popołudniowy powrót na Dżerbę."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy to dobra opcja, jeśli chcę krótszego dnia niż Ksar Ghilane?",
+        "answer": "Tak. Około osiem godzin skupia się na Matmacie i Toujane bez wielogodzinnego dojazdu na głębokie wydmy."
+      },
+      {
+        "question": "Czy zwiedzanie podziemnych domów jest trudne?",
+        "answer": "Większość pomieszczeń jest dostępna przez krótkie przejścia lub kilka schodków w wygodnych butach."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-matmata-berber-grp": {
+            "title": "Standardowy dzień kulturowy",
+            "description": "Krótszy ośmiogodzinny wyjazd na kontynent z przewodnikiem i odbiorem z hotelu na Dżerbie.",
+            "vehicleLabel": "Klimatyzowany minibus lub terenówka 4x4",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 54 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-houmt-souk-night-walk-street-food": {
+    "title": "Wieczorny spacer po Houmt Souk: zachód słońca, suki i street food",
+    "subtitle": "Czterogodzinny wieczorny spacer po stolicy Dżerby: bielone uliczki, kryte bazary, zachód słońca z tarasu przy miętowej herbacie i tunezyjski street food.",
+    "destinationRegion": "Houmt Souk, Dżerba",
+    "durationLabel": "Wieczór · ok. 4 godz.",
+    "summary": "Poznaj Houmt Souk, gdy opada dzienny upał: przejdź się po tętniących życiem placach i krytych sukach, obejrzyj zachód słońca z tarasu przy miętowej herbacie, spróbuj tunezyjskiego street foodu i zakończ wieczór w lokalnej kawiarni.",
+    "editorialDescription": "Houmt Souk zmienia oblicze po zmroku, gdy mieszkańcy gromadzą się na placach, rozświetlają się stoiska z przyprawami i tkaninami, a uliczne kuchnie smażą chrupiące przekąski. Po wczesnowieczornym odbiorze z hotelu przejdziesz stare miasto z lokalnym przewodnikiem.\n\nTrasa wiedzie obok kościoła św. Józefa i krytych suków rzemieślniczych na dachowy taras, skąd przy gorącej zielonej herbacie z miętą podziwiasz złoty zachód słońca. W uliczkach skosztujesz tunezyjskich klasyków — fricasse, warstwowego placka melawi i chrupiącego brika — przed spokojnym finałem w znanej lokalnej kawiarni.",
+    "highlights": [
+      "Wieczorny spacer z przewodnikiem po starym mieście i krytych sukach Houmt Souk",
+      "Zachód słońca z dachowego tarasu przy tradycyjnej miętowej herbacie",
+      "Degustacja street foodu: fricasse, melawi i chrupiący brik",
+      "Bielone uliczki, kolorowe drzwi i klimat tradycyjnej kawiarni"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Lokalny przewodnik podczas spaceru",
+      "Herbata miętowa na tarasie i degustacje street foodu zgodnie z programem"
+    ],
+    "excluded": [
+      "Dodatkowe napoje w kawiarni na zakończenie",
+      "Zakupy osobiste i pamiątki",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Godzina wyjazdu lekko zmienia się sezonowo, aby dopasować taras do zachodu słońca.",
+      "Załóż wygodne buty do spaceru po kamiennych uliczkach i sukach.",
+      "Zgłoś wcześniej ewentualne wymagania dietetyczne.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się przez cały rok; szczególnie przyjemna w ciepłe letnie wieczory.",
+    "weatherDependency": {
+      "note": "Lekki wieczorny spacer; zimą przyda się lekka bluza."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-nw-1": {
+        "title": "Wieczorny odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Transfer z hotelu na Dżerbie do Houmt Souk."
+      },
+      "cp-djb-nw-2": {
+        "title": "Stare miasto i kryte suki",
+        "locationName": "Houmt Souk",
+        "summary": "Spacer obok kościoła św. Józefa i rozświetlonych stoisk rzemieślniczych."
+      },
+      "cp-djb-nw-3": {
+        "title": "Zachód słońca na tarasie i herbata",
+        "locationName": "Medyna Houmt Souk",
+        "summary": "Zachód słońca nad bielonymi dachami przy gorącej herbacie z miętą."
+      },
+      "cp-djb-nw-4": {
+        "title": "Degustacja street foodu i kawiarnia",
+        "locationName": "Houmt Souk",
+        "summary": "Fricasse, melawi i brik, a potem chwila w tradycyjnej kawiarni."
+      },
+      "cp-djb-nw-5": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Wieczorny powrót do hotelu na Dżerbie."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy degustacja zastępuje kolację?",
+        "answer": "Dla większości gości porcje street foodu są sycące, a po drodze mijasz również lokalne kawiarnie i stoiska."
+      },
+      {
+        "question": "Czy spacer jest odpowiedni dla dzieci?",
+        "answer": "Tak. Tempo jest spokojne, po płaskich uliczkach z częstymi przystankami."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-night-walk-grp": {
+            "title": "Wieczorny spacer",
+            "description": "Spokojny czterogodzinny spacer z przewodnikiem po Houmt Souk z transferem z hotelu na Dżerbie.",
+            "vehicleLabel": "Klimatyzowany transfer + spacer",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 19 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-guellala-pottery-museum-sunset": {
+    "title": "Warsztaty garncarskie w Guellali, muzeum i berberyjski zachód słońca",
+    "subtitle": "Czterogodzinne popołudnie na południu Dżerby: lepienie gliny z mistrzem w Guellali, muzeum dziedzictwa wyspy i zachód słońca nad wybrzeżem.",
+    "destinationRegion": "Guellala, Dżerba",
+    "durationLabel": "Pół dnia · ok. 4 godz.",
+    "summary": "Spędź niespieszne popołudnie w Guellali, starożytnej wiosce garncarzy na Dżerbie: spróbuj sił na tradycyjnym kole garncarskim pod okiem mistrza, zwiedź muzeum etnograficzne i obejrzyj zachód słońca na południowym wybrzeżu.",
+    "editorialDescription": "Od ponad dwóch tysięcy lat gliniaste wzgórza wokół Guellali zaopatrują garncarzy z całej południowej Tunezji. Po popołudniowym odbiorze z hotelu odwiedzisz tradycyjną pracownię, gdzie lokalny mistrz pokaże pracę na kole napędzanym stopą i pomoże Ci uformować własne naczynie.\n\nNastępnie udasz się do Muzeum Etnograficznego w Guellali na najwyższym wzgórzu wyspy, prezentującego dawne obrzędy weselne, tłoczenie oliwy, tkactwo i codzienne życie mieszkańców. Popołudnie kończy spokojny zachód słońca nad południowym wybrzeżem wyspy.",
+    "highlights": [
+      "Praktyczne warsztaty garncarskie z lokalnym mistrzem w Guellali",
+      "Zwiedzanie Muzeum Etnograficznego w Guellali",
+      "Zachód słońca na spokojnym południowym wybrzeżu Dżerby",
+      "Krótki czterogodzinny program popołudniowy z transferem"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Wprowadzenie do garncarstwa z przewodnikiem",
+      "Wizyta w Muzeum Guellala i przystanek na zachód słońca"
+    ],
+    "excluded": [
+      "Bilet wstępu do muzeum, jeśli nie jest wliczony w opcję",
+      "Napoje i wydatki osobiste",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Godzina popołudniowego odbioru zmienia się w zależności od pory zachodu słońca.",
+      "Załóż wygodne ubranie, które może się lekko pobrudzić gliną podczas warsztatów.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się przez cały rok; godzina wyjazdu jest dostosowana do zachodu słońca.",
+    "weatherDependency": {
+      "note": "Warsztat i muzeum pod dachem; zachód słońca na świeżym powietrzu."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-pot-1": {
+        "title": "Popołudniowy odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Przejazd na południe wyspy do Guellali."
+      },
+      "cp-djb-pot-2": {
+        "title": "Warsztat garncarski w Guellali",
+        "locationName": "Guellala",
+        "summary": "Pokaz mistrza garncarstwa i samodzielne formowanie gliny na kole."
+      },
+      "cp-djb-pot-3": {
+        "title": "Muzeum Dziedzictwa Guellala",
+        "locationName": "Muzeum Guellala",
+        "summary": "Ekspozycje tradycyjnych wesel, rzemiosła i zwyczajów Dżerby."
+      },
+      "cp-djb-pot-4": {
+        "title": "Zachód słońca na południu wyspy",
+        "locationName": "Wybrzeże Sidi Yati / Guellala",
+        "summary": "Chwila wytchnienia nad wodą przy zachodzie słońca."
+      },
+      "cp-djb-pot-5": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Transfer powrotny do hotelu na Dżerbie."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy potrzebuję doświadczenia w garncarstwie?",
+        "answer": "Nie. Mistrz prowadzi początkujących krok po kroku."
+      },
+      {
+        "question": "Czym różni się to od porannej wycieczki po Dżerbie?",
+        "answer": "Poranny objazd obejmuje pięć przystanków wokół wyspy, natomiast ten program skupia się na warsztatach w Guellali, muzeum i zachodzie słońca."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-pottery-sunset-grp": {
+            "title": "Popołudniowe rzemiosło i zachód słońca",
+            "description": "Czterogodzinne spotkanie z kulturą Guellali i transfer z hotelu na Dżerbie.",
+            "vehicleLabel": "Klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 38 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-lac-sale-douiret-berber-day": {
+    "title": "Słone Jezioro i Douiret: dzień natury i kultury berberyjskiej z Dżerby",
+    "subtitle": "Dziewięciogodzinna wycieczka z Dżerby przez południowe solniska do skalnej wioski berberyjskiej i dawnego spichlerza Douiret.",
+    "destinationRegion": "Słone Jezioro i Douiret, Tataouine",
+    "durationLabel": "Cały dzień · ok. 9 godz.",
+    "summary": "Zjedź z najpopularniejszych szlaków podczas dziewięciogodzinnej wyprawy z Dżerby: zatrzymaj się nad mieniącymi się solniskami i poznaj Douiret, opuszczoną berberyjską wioskę wykutą w skalnym zboczu.",
+    "editorialDescription": "Po przekroczeniu rzymskiej grobli El Kantara ta całodniowa trasa łączy rozległe krajobrazy solnisk z jedną z najspokojniejszych historycznych wiosek w górach Tataouine. Pierwszy większy postój przypada nad słonym jeziorem (Lac Sale), gdzie kryształy soli zmieniają barwę w porannym świetle.\n\nDalej droga wspina się do Douiret, tarasowej osady wykutej poziomo w ochrowym zboczu pod ruinami cytadeli. Spacer górną ścieżką z przewodnikiem odsłania bielone wejścia do domów troglodytów, dawną podziemną tłocznię oliwy i rozległą panoramę skalistych dolin.",
+    "highlights": [
+      "Przystanek fotograficzny nad południowym Słonym Jeziorem (Lac Sale)",
+      "Spacer z przewodnikiem po skalnej wiosce berberyjskiej Douiret",
+      "Tradycyjne spichlerze i spokojne panoramy gór Dahar",
+      "Kameralna alternatywa dla bardziej obleganych przystanków południa"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany transport w obie strony",
+      "Wielojęzyczny przewodnik i przystanki widokowe"
+    ],
+    "excluded": [
+      "Lunch i napoje, chyba że potwierdzono je w wybranej opcji",
+      "Opcjonalne bilety wstępu",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Ścieżki w Douiret bywają kamieniste i nierówne; załóż stabilne buty.",
+      "Zabierz wodę, nakrycie głowy i ochronę przed słońcem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie; najlepsze warunki na spacery od października do maja.",
+    "weatherDependency": {
+      "note": "Odsłonięte ścieżki na wzgórzu; gorąco w szczycie lata."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-douir-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Poranny odbiór z hotelu na Dżerbie."
+      },
+      "cp-djb-douir-2": {
+        "title": "Przystanek nad Słonym Jeziorem",
+        "locationName": "Sebkhet el Melah / Chahbania",
+        "summary": "Postój nad solniskami z szerokim widokiem na pustynną nieckę."
+      },
+      "cp-djb-douir-3": {
+        "title": "Skalna wioska Douiret",
+        "locationName": "Douiret",
+        "summary": "Spacer z przewodnikiem po tarasowej wiosce, domach troglodytów i spichlerzu."
+      },
+      "cp-djb-douir-4": {
+        "title": "Przerwa w górach Tataouine",
+        "locationName": "Douiret / Tataouine",
+        "summary": "Spokojna przerwa w środku dnia przed powrotem na wybrzeże."
+      },
+      "cp-djb-douir-5": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Popołudniowy powrót rzymską groblą do hotelu na Dżerbie."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym Douiret różni się od Chenini?",
+        "answer": "Obie wioski leżą na grzbietach w regionie Tataouine, ale górne tarasy Douiret są spokojniejsze i bardziej kameralne."
+      },
+      {
+        "question": "Czy lunch jest w cenie?",
+        "answer": "Organizator potwierdza szczegóły lunchu po przyjęciu zapytania."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-douiret-day-grp": {
+            "title": "Standardowy dzień",
+            "description": "Dziewięciogodzinna wycieczka przyrodniczo-kulturowa z przewodnikiem i transferem z Dżerby.",
+            "vehicleLabel": "Klimatyzowany minibus lub terenówka 4x4",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 55 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-sahara-camp-overnight-4x4": {
+    "title": "2 dni na Saharze 4x4 z noclegiem w obozie namiotowym z Dżerby",
+    "subtitle": "Dwa dni samochodem 4x4 z Dżerby do Ksar Ghilane: ghorfy w Medenine, Toujane, Matmata, noc w pustynnym obozie pod gwiazdami i Chenini drugiego dnia.",
+    "destinationRegion": "Matmata, Ksar Ghilane i Chenini",
+    "durationLabel": "2 dni · 1 noc",
+    "summary": "Spędź noc pod gwiazdami Sahary podczas dwudniowej wyprawy 4x4 z Dżerby: pierwszego dnia Medenine, Toujane, Matmata, kąpiel w gorącym źródle Ksar Ghilane i zachód słońca na wydmach, a drugiego wschód słońca i Chenini.",
+    "editorialDescription": "Po przejeździe rzymską groblą pierwszy dzień wiedzie klasycznym szlakiem berberyjskim przez sklepione ghorfy w Medenine, górskie Toujane i podziemne domy Matmaty, a następnie pustynnymi trasami do oazy Ksar Ghilane.\n\nW oazie masz czas na relaks w ciepłym naturalnym źródle, po czym na wydmach podziwiasz zachód słońca, wypiek chleba mella w piasku, tradycyjną kolację i spokojną noc w obozie namiotowym. Drugi dzień zaczyna się od wschodu słońca nad ergiem, śniadania w obozie i zwiedzania wioski Chenini przed powrotem na Dżerbę.",
+    "highlights": [
+      "Przejazd 4x4 przez ghorfy w Medenine, Toujane i Matmatę",
+      "Naturalne ciepłe źródło w oazie Ksar Ghilane",
+      "Zachód słońca na Saharze, chleb pieczony w piasku i nocleg w obozie namiotowym",
+      "Wschód słońca nad wydmami i zwiedzanie wioski Chenini drugiego dnia"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Dwa dni transportu 4x4 z kierowcą-przewodnikiem",
+      "Jedna noc w pustynnym obozie namiotowym z kolacją i śniadaniem zgodnie z potwierdzeniem"
+    ],
+    "excluded": [
+      "Napoje i obiady w ciągu dnia, chyba że potwierdzono je w cenie",
+      "Opcjonalne aktywności na wydmach w Ksar Ghilane",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Spakuj ciepłą warstwę na pustynne wieczory i poranki, szczególnie od listopada do marca.",
+      "Zabierz strój kąpielowy i ręcznik do gorącego źródła w Ksar Ghilane.",
+      "Standard namiotu i posiłki organizator potwierdza po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie; zimowe noce na pustyni są rześkie, a latem ciepłe.",
+    "weatherDependency": {
+      "note": "Pustynny wiatr lub deszcz mogą zmodyfikować odcinki terenowe."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-camp-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Wczesny wyjazd samochodem 4x4 z hotelu na Dżerbie."
+      },
+      "cp-djb-camp-2": {
+        "title": "Toujane i Matmata",
+        "locationName": "Matmata",
+        "summary": "Widoki w Toujane oraz wizyta w podziemnych domach Matmaty."
+      },
+      "cp-djb-camp-3": {
+        "title": "Oaza Ksar Ghilane i obóz na pustyni",
+        "locationName": "Ksar Ghilane",
+        "summary": "Kąpiel w gorącym źródle, zachód słońca, kolacja i nocleg w obozie namiotowym."
+      },
+      "cp-djb-camp-4": {
+        "title": "Wioska Chenini na grzbiecie",
+        "locationName": "Chenini",
+        "summary": "Po wschodzie słońca i śniadaniu zwiedzanie starożytnej wioski Chenini."
+      },
+      "cp-djb-camp-5": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Popołudniowy powrót obok solniska Chahbania i przez rzymską groblę."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się to od dwudniowej wycieczki z noclegiem w jaskini berberyjskiej?",
+        "answer": "Ten wyjazd skupia się na klasycznym obozie namiotowym z zachodem i wschodem słońca wśród wydm Ksar Ghilane."
+      },
+      {
+        "question": "Co spakować na jedną noc na pustyni?",
+        "answer": "Małą torbę na noc, strój kąpielowy do źródła, wygodne buty i ciepłą kurtkę na noc."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-camp-2day-grp": {
+            "title": "Mała grupa 4x4 i obóz pustynny",
+            "description": "Dwudniowa wyprawa 4x4 z noclegiem w obozie namiotowym i odbiorem z hotelu na Dżerbie.",
+            "vehicleLabel": "Klimatyzowany samochód 4x4",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 114 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          },
+          "djb-camp-2day-priv": {
+            "title": "Wyprawa VIP 4x4 i obóz pustynny",
+            "description": "Dedykowany samochód 4x4 i przewodnik wyłącznie dla Twojej grupy z noclegiem w obozie namiotowym.",
+            "vehicleLabel": "Dedykowany samochód 4x4"
+          }
+        }
+      }
+    }
+  },
+  "djerba-ksar-ghilane-sunset-4x4": {
+    "title": "Zachód słońca, Matmata, Tataouine i Gwiezdne Wojny 4x4",
+    "subtitle": "Dziesięciogodzinna wyprawa 4x4 z Dżerby łącząca Ksar Hadada, podziemne plenery Matmaty i złoty zachód słońca na wydmach Sahary przed wieczornym powrotem.",
+    "destinationRegion": "Tataouine, Matmata i wydmy Sahary",
+    "durationLabel": "Cały dzień · ok. 10 godz.",
+    "summary": "Połącz najsłynniejsze pustynne plenery filmowe południowej Tunezji z zachodem słońca na wydmach podczas jednej dziesięciogodzinnej trasy 4x4 z Dżerby: Ksar Hadada, Matmata i złota godzina na Saharze.",
+    "editorialDescription": "Zaplanowana tak, aby uchwycić późnopopołudniowe światło zamiast wracać przed zmierzchem, ta dziesięciogodzinna trasa 4x4 prowadzi z Dżerby rzymską groblą w stronę Tataouine i Matmaty. Zwiedzisz sklepione dziedzińce Ksar Hadada oraz podziemne domy berberyjskie w Matmacie, w tym słynny dziedziniec hotelu Sidi Driss.\n\nPóźnym popołudniem samochód 4x4 kieruje się na otwarte wydmy na skraju ergu, gdzie oglądasz zachód słońca nad horyzontem Sahary przed wieczornym powrotem do hotelu na Dżerbie.",
+    "highlights": [
+      "Sklepione spichlerze Ksar Hadada i historia filmowa",
+      "Podziemne domy w Matmacie i hotel Sidi Driss",
+      "Program zgrany ze złotą godziną i zachodem słońca na wydmach Sahary",
+      "Dziesięciogodzinna pętla 4x4 z odbiorem i wieczornym powrotem na Dżerbę"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany transport 4x4 z kierowcą-przewodnikiem",
+      "Zwiedzanie Ksar Hadada, Matmaty i przystanek na zachód słońca"
+    ],
+    "excluded": [
+      "Posiłki i napoje, chyba że potwierdzono je w wybranej opcji",
+      "Opcjonalne aktywności na wydmach",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Godziny wyjazdu i powrotu zmieniają się wraz z porą zachodu słońca.",
+      "Zabierz lekką kurtkę na chłodniejszy wieczór po zachodzie słońca.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie; harmonogram dostosowuje się do pory zachodu słońca.",
+    "weatherDependency": {
+      "note": "Bezchmurne niebo daje najlepsze widoki; wiatr może przynieść pył."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-sun-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Odbiór z hotelu na Dżerbie samochodem 4x4 przed południem."
+      },
+      "cp-djb-sun-2": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Zwiedzanie sklepionego spichlerza znanego z filmowych plenerów."
+      },
+      "cp-djb-sun-3": {
+        "title": "Domy troglodytów w Matmacie",
+        "locationName": "Matmata",
+        "summary": "Wizyta w podziemnych domach i hotelu Sidi Driss."
+      },
+      "cp-djb-sun-4": {
+        "title": "Zachód słońca na wydmach Sahary",
+        "locationName": "Wydmy Ksar Ghilane",
+        "summary": "Złota godzina i zachód słońca nad otwartymi wydmami."
+      },
+      "cp-djb-sun-5": {
+        "title": "Wieczorny powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Wieczorny powrót na Dżerbę i odwiezienie do hotelu."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od porannej wyprawy 4x4 do Ksar Ghilane?",
+        "answer": "Wyrusza później i jest zaplanowana specjalnie pod zachód słońca nad wydmami Sahary przed wieczornym powrotem."
+      },
+      {
+        "question": "Czy nocleg jest wliczony?",
+        "answer": "Nie. Po zachodzie słońca wracasz tego samego wieczoru do hotelu na Dżerbie."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-sunset-4x4-grp": {
+            "title": "Dzień 4x4 z zachodem słońca",
+            "description": "Dziesięciogodzinny wyjazd 4x4 zaplanowany na zachód słońca na wydmach z odbiorem z hotelu na Dżerbie.",
+            "vehicleLabel": "Klimatyzowany samochód 4x4",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 69 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-tataouine-chenini-half-day": {
+    "title": "Tataouine i Chenini: ekspresowa wycieczka półdniowa z Dżerby",
+    "subtitle": "Zwarty sześciogodzinny poranny wyjazd z Dżerby nad słone jezioro, na wydmy, do Tataouine, Ksar Hadada i skalnej wioski Chenini.",
+    "destinationRegion": "Tataouine, Chenini i Ksar Hadada",
+    "durationLabel": "Pół dnia · ok. 6 godz.",
+    "summary": "Zobacz najważniejsze miejsca berberyjskiego południa w jeden poranek z Dżerby: słone jezioro, krótki postój na wydmach, Tataouine, Ksar Hadada i wioska Chenini z powrotem wczesnym popołudniem.",
+    "editorialDescription": "Program dla gości, którzy chcą zobaczyć spichlerze Tataouine i wioskę Chenini bez całodziennego wyjazdu. Wczesnym rankiem wyruszysz z hotelu na Dżerbie na kontynent, zatrzymując się nad solniskiem (sebkhą) i na skraju złotych wydm.\n\nZ Tataouine przejedziesz do sklepionego spichlerza Ksar Hadada — znanego z filmowych plenerów — oraz do wykutej w skale wioski Chenini, wracając na Dżerbę na popołudniowy wypoczynek.",
+    "highlights": [
+      "Przystanki fotograficzne nad słonym jeziorem i wydmami",
+      "Ksar Hadada — sklepiony spichlerz berberyjski i plener filmowy",
+      "Spacer z przewodnikiem po górskiej wiosce Chenini",
+      "Zwarty sześciogodzinny program poranny z powrotem po południu"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany transport i licencjonowany przewodnik",
+      "Zwiedzanie Tataouine, Ksar Hadada i Chenini"
+    ],
+    "excluded": [
+      "Jedzenie i napoje",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Program nie obejmuje przerwy na lunch, dzięki czemu mieści się w sześciu godzinach.",
+      "Zabierz wygodne buty, nakrycie głowy i krem z filtrem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok; poranne godziny pozwalają uniknąć popołudniowego upału latem.",
+    "weatherDependency": {
+      "note": "Krótkie spacery po wioskach; zabierz ochronę przed słońcem."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-th-1": {
+        "title": "Wczesny odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Poranny wyjazd z hotelu na Dżerbie."
+      },
+      "cp-djb-th-2": {
+        "title": "Słone jezioro i wydmy",
+        "locationName": "Sebkha Chahbania",
+        "summary": "Przystanek fotograficzny nad solniskiem i skrajem wydm."
+      },
+      "cp-djb-th-3": {
+        "title": "Tataouine i Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Odkryj Tataouine i sklepione ghorfy Ksar Hadada."
+      },
+      "cp-djb-th-4": {
+        "title": "Berberyjska wioska Chenini",
+        "locationName": "Chenini",
+        "summary": "Spacer po skalnej wiosce i punkt widokowy przy meczecie."
+      },
+      "cp-djb-th-5": {
+        "title": "Powrót wczesnym popołudniem",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Transfer powrotny do hotelu na Dżerbie."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od całodniowej wycieczki Tataouine i Chenini?",
+        "answer": "Trwa około sześciu godzin bez przerwy na lunch, z powrotem na Dżerbę wczesnym popołudniem."
+      },
+      {
+        "question": "Czy lunch jest w cenie?",
+        "answer": "Nie, jedzenie i napoje nie są wliczone w ten krótszy sześciogodzinny wariant."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-tat-half-grp": {
+            "title": "Poranny ekspres (6 godz.)",
+            "description": "Sześciogodzinny poranny wyjazd z Dżerby bez lunchu, z powrotem wczesnym popołudniem.",
+            "vehicleLabel": "Klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 29 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-tataouine-chenini-sunset-dinner": {
+    "title": "Chenini i Tataouine: berberyjskie wioski, zachód słońca i kolacja na pustyni",
+    "subtitle": "Ośmiogodzinna popołudniowo-wieczorna wyprawa z Dżerby nad Sebkhet el Melah, do Ksar Hadada i Chenini, zwieńczona zachodem słońca na wydmach i kolacją pod gwiazdami.",
+    "destinationRegion": "Tataouine, Chenini i wydmy Sahary",
+    "durationLabel": "Cały dzień · ok. 8 godz.",
+    "summary": "Zamień wczesną pobudkę na złote popołudniowe światło: odwiedź słone jezioro Sebkhet el Melah, Ksar Hadada i Chenini, a dzień zakończ zachodem słońca na wydmach i tradycyjną kolacją pod gwiazdami.",
+    "editorialDescription": "Wyjazd w południe pozwala spokojnie spędzić poranek na Dżerbie przed przekroczeniem rzymskiej grobli. Po przystanku nad solniskiem Sebkhet el Melah zwiedzisz spichlerz Ksar Hadada oraz skalne zaułki Chenini w miękkim popołudniowym świetle.\n\nGdy pustynia zaczyna stygnąć, zatrzymujesz się na wydmach na panoramiczny zachód słońca, po którym czeka tradycyjna tunezyjska kolacja pod rozgwieżdżonym niebem i wieczorny powrót na Dżerbę.",
+    "highlights": [
+      "Przystanek fotograficzny nad słonym jeziorem Sebkhet el Melah",
+      "Spichlerz Ksar Hadada i skalna wioska Chenini",
+      "Zachód słońca nad pustynnymi wydmami",
+      "Tradycyjna kolacja pod gwiazdami przed powrotem na Dżerbę"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany transport i przewodnik",
+      "Wstęp do Ksar Hadada oraz tradycyjna kolacja pod gwiazdami"
+    ],
+    "excluded": [
+      "Napoje",
+      "Opcjonalne aktywności na wydmach",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Godziny wyjazdu i powrotu lekko zmieniają się w ciągu roku wraz z porą zachodu słońca.",
+      "Zabierz lekkie okrycie na chłodniejszy wieczór po zachodzie słońca.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok; szczególnie przyjemna wiosną i jesienią.",
+    "weatherDependency": {
+      "note": "Bezchmurne niebo zapewnia najlepsze widoki na zachód słońca i gwiazdy."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-ts-1": {
+        "title": "Odbiór z hotelu w południe",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Wyjazd z hotelu na Dżerbie w południe."
+      },
+      "cp-djb-ts-2": {
+        "title": "Słone jezioro Sebkhet el Melah",
+        "locationName": "Sebkhet el Melah",
+        "summary": "Przystanek fotograficzny nad mieniącym się solniskiem."
+      },
+      "cp-djb-ts-3": {
+        "title": "Ksar Hadada i Chenini",
+        "locationName": "Chenini",
+        "summary": "Zwiedzanie Ksar Hadada i skalnej wioski Chenini."
+      },
+      "cp-djb-ts-4": {
+        "title": "Zachód słońca i kolacja pod gwiazdami",
+        "locationName": "Skraj pustyni Tataouine",
+        "summary": "Zachód słońca nad wydmami oraz tradycyjna kolacja pustynna."
+      },
+      "cp-djb-ts-5": {
+        "title": "Wieczorny powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Wieczorny powrót do hotelu na Dżerbie."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od porannej wycieczki do Tataouine i Chenini?",
+        "answer": "Wyrusza później, omija południowy pośpiech i kończy się zachodem słońca na wydmach oraz kolacją pod gwiazdami."
+      },
+      {
+        "question": "Czy kolacja jest w cenie?",
+        "answer": "Tak, tradycyjna kolacja pod gwiazdami jest wliczona; napoje są płatne osobno."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-tat-sunset-grp": {
+            "title": "Zachód słońca i kolacja",
+            "description": "Ośmiogodzinna popołudniowo-wieczorna wycieczka z zachodem słońca na wydmach i kolacją pod gwiazdami.",
+            "vehicleLabel": "Klimatyzowany samochód lub 4x4",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 45 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-three-deserts-tataouine-day": {
+    "title": "Trzy pustynie Tataouine: sól, skały i piasek z Dżerby",
+    "subtitle": "Dziesięciogodzinna wyprawa z Dżerby przez trzy odmienne krajobrazy pustynne — słone jezioro, skalną pustynię Guermassa i wydmy Chahbania — oraz Ksar Haddada, Douiret, Chenini i Ksar Ouled Soltane.",
+    "destinationRegion": "Guermassa, Tataouine i Chahbania",
+    "durationLabel": "Cały dzień · ok. 10 godz.",
+    "summary": "Poznaj trzy zupełnie różne oblicza pustyni podczas dziesięciogodzinnej pętli z Dżerby: słone równiny, skalistą pustynię Guermassa i złote wydmy Chahbania, a także Ksar Haddada, Douiret, Chenini i Ksar Ouled Soltane.",
+    "editorialDescription": "Południowa Tunezja to nie tylko piasek. Ta dziesięciogodzinna trasa z Dżerby pokazuje kontrast trzech pustyń: mineralnego solniska, księżycowych skalnych grzbietów wokół Guermassy oraz piaszczystych wydm Chahbanii.\n\nPo drodze zwiedzisz Ksar Haddada, górskie wioski berberyjskie Guermassa, Douiret i Chenini, zjesz tradycyjny lunch regionu Dahar oraz zobaczysz wielopoziomowe sklepione ghorfy Ksar Ouled Soltane przed popołudniowym światłem nad wydmami Chahbanii.",
+    "highlights": [
+      "Trzy kontrastujące pustynie: solnisko, skały Guermassy i wydmy Chahbanii",
+      "Słynne spichlerze warowne: Ksar Haddada i wielopoziomowy Ksar Ouled Soltane",
+      "Górskie wioski berberyjskie Guermassa, Douiret i Chenini",
+      "Tradycyjny lunch w lokalnej restauracji w cenie"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany pojazd z kierowcą i przewodnikiem",
+      "Tradycyjny lunch i zwiedzanie wszystkich przystanków"
+    ],
+    "excluded": [
+      "Napoje i wydatki osobiste",
+      "Opcjonalne napiwki"
+    ],
+    "goodToKnow": [
+      "Rozległa południowa pętla z częstymi przystankami fotograficznymi.",
+      "Zabierz wygodne buty, kapelusz, krem z filtrem i lekką bluzę na późne popołudnie.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie; od jesieni do wiosny panuje najlepsze światło.",
+    "weatherDependency": {
+      "note": "Otwarte punkty widokowe; w lipcu i sierpniu gorąco."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-3d-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Poranny wyjazd z hotelu na Dżerbie."
+      },
+      "cp-djb-3d-2": {
+        "title": "Ksar Haddada i skalna pustynia Guermassa",
+        "locationName": "Guermassa",
+        "summary": "Ksar Haddada oraz księżycowe skalne grzbiety Guermassy."
+      },
+      "cp-djb-3d-3": {
+        "title": "Chenini, Douiret i lunch",
+        "locationName": "Chenini",
+        "summary": "Berberyjskie wioski na grzbietach i tradycyjny lunch regionu Dahar."
+      },
+      "cp-djb-3d-4": {
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "summary": "Wielopoziomowe sklepione ghorfy najsłynniejszego ksaru południa."
+      },
+      "cp-djb-3d-5": {
+        "title": "Wydmy Chahbanii i solnisko",
+        "locationName": "Chahbania",
+        "summary": "Popołudniowe złote światło nad wydmami Chahbanii i solniskiem."
+      },
+      "cp-djb-3d-6": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Powrót rzymską groblą na Dżerbę."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od standardowej wycieczki do Tataouine i Chenini?",
+        "answer": "Łączy wszystkie trzy krajobrazy pustynne — solnisko, skalną Guermassę i piaski Chahbanii — dodając Guermassę, Douiret i Ksar Ouled Soltane."
+      },
+      {
+        "question": "Czy lunch jest w cenie?",
+        "answer": "Tak, tradycyjny lunch w lokalnej restauracji jest wliczony (napoje osobno)."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-3deserts-grp": {
+            "title": "Dzień trzech pustyń",
+            "description": "Dziesięciogodzinna trasa przez pustynię solną, skalną i piaszczystą z tradycyjnym lunchem.",
+            "vehicleLabel": "Klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 42 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-star-wars-tataouine-matmata-private": {
+    "title": "Wielka Pętla Gwiezdnych Wojen: Tataouine, Chenini i Matmata (VIP)",
+    "subtitle": "Jedenastogodzinna dedykowana wyprawa VIP z Dżerby łącząca cztery ikoniczne plenery południa — Ksar Ouled Soltane, Chenini, Ksar Hadada i hotel Sidi Driss w Matmacie — z lunchem i wstępami.",
+    "destinationRegion": "Tataouine, Chenini i Matmata",
+    "durationLabel": "Cały dzień · ok. 11 godz.",
+    "summary": "Odwiedź wszystkie główne południowe plenery Gwiezdnych Wojen w jeden dedykowany dzień z Dżerby: Ksar Ouled Soltane, Chenini, Ksar Hadada oraz podziemny hotel Sidi Driss w Matmacie, z lunchem i biletami wstępu.",
+    "editorialDescription": "Większość jednodniowych wycieczek z Dżerby wybiera albo ksary Tataouine, albo Matmatę. Ten dedykowany jedenastogodzinny program VIP łączy oba regiony w jedną płynną pętlę wyłącznie dla Twojej grupy.\n\nZaczniesz od XV-wiecznych spichlerzy Ksar Ouled Soltane, górskiego grzbietu Chenini oraz dziedzińca Ksar Hadada, zjesz tradycyjny tunezyjski lunch i przejedziesz przez wzgórza Dahar do Matmaty, aby zobaczyć słynny podziemny dziedziniec hotelu Sidi Driss.",
+    "highlights": [
+      "Cztery ikony filmowe w jeden dzień: Ksar Ouled Soltane, Chenini, Ksar Hadada i hotel Sidi Driss",
+      "Dedykowany pojazd i przewodnik wyłącznie dla Twojej grupy",
+      "Tradycyjny tunezyjski lunch i wstępy do kluczowych miejsc w cenie",
+      "Bezpośredni odbiór i powrót do hotelu na Dżerbie"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Dedykowany pojazd i przewodnik",
+      "Tradycyjny tunezyjski lunch",
+      "Wstępy do Ksar Hadada, Ksar Ouled Soltane i hotelu Sidi Driss"
+    ],
+    "excluded": [
+      "Napoje i wydatki osobiste",
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Wycena grupowa na zapytanie (stawka referencyjna obejmuje do 2 osób; większe grupy wycenia organizator).",
+      "Długa widokowa pętla obejmująca regiony Tataouine i Matmata.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Odbywa się cały rok na zapytanie w elastycznym tempie Twojej grupy.",
+    "weatherDependency": {
+      "note": "Całodniowa trasa drogami górskimi i pustynnymi."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-sw-1": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Poranny odbiór dedykowanym pojazdem z hotelu na Dżerbie."
+      },
+      "cp-djb-sw-2": {
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "summary": "XV-wieczny wielopoziomowy spichlerz berberyjski znany z filmów."
+      },
+      "cp-djb-sw-3": {
+        "title": "Chenini i Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Spacer po Chenini, dziedziniec Ksar Hadada i tradycyjny lunch."
+      },
+      "cp-djb-sw-4": {
+        "title": "Matmata i hotel Sidi Driss",
+        "locationName": "Matmata",
+        "summary": "Podziemne domy berberyjskie i słynny dziedziniec hotelu Sidi Driss."
+      },
+      "cp-djb-sw-5": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Wieczorny powrót do hotelu na Dżerbie."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Dlaczego cena jest na zapytanie?",
+        "answer": "Dostawca wycenia ten dedykowany wyjazd grupowo (do 2 osób), dlatego organizator potwierdza dokładną kwotę dla wielkości Twojej grupy."
+      },
+      {
+        "question": "Czy trasa obejmuje jednocześnie Tataouine i Matmatę?",
+        "answer": "Tak, to jedyna jednodniowa pętla z Dżerby łącząca Ksar Ouled Soltane, Chenini, Ksar Hadada i hotel Sidi Driss."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-sw-priv": {
+            "title": "Dzień VIP Gwiezdne Wojny",
+            "description": "Dedykowany pojazd i przewodnik wyłącznie dla Twojej grupy po ksarach Tataouine i Matmacie.",
+            "vehicleLabel": "Dedykowany klimatyzowany pojazd",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 210 EUR dla Twojej grupy, czeka na zatwierdzenie przez organizatora."
             }
           }
         }

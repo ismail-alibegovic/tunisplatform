@@ -84,9 +84,9 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
     }
   });
 
-  it("prices only the two operator-confirmed Djerba products, never promises private transport, and excludes specialist activities", () => {
+  it("prices Djerba products with operator-confirmed prices or EUR 10 less than verified supplier prices, never promises private transport, and excludes specialist activities", () => {
     expect(bySlug.get("djerba-cultural-and-berber-heritage-day")!.tourTypes).toEqual(["group"]);
-    expect(DJERBA_PRODUCTS).toHaveLength(7);
+    expect(DJERBA_PRODUCTS).toHaveLength(18);
     const operatorPriced = Object.fromEntries(
       DJERBA_PRODUCTS.filter((p) => p.operatorPriceEur).map((p) => [p.slug, p.operatorPriceEur]),
     );
@@ -99,6 +99,9 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
       if (product.operatorPriceEur) {
         expect(product.status, product.slug).toBe("operator-confirmed");
         expect(product.operatorConfirmedOn, product.slug).toBeTruthy();
+      } else if (product.verifiedPriceEur !== null) {
+        expect(product.status, product.slug).toBe("proposed");
+        expect(product.verifiedOn, product.slug).toBeTruthy();
       } else {
         expect(product.status, product.slug).toBe("pending-verification");
         expect(product.missing?.length ?? 0, product.slug).toBeGreaterThan(0);
@@ -127,7 +130,7 @@ describe("Djerba stays geographically separate", () => {
   it("treats Djerba as the island and the six towns as the mainland", () => {
     expect(hubRegion("djerba")).toBe("island");
     for (const city of MAINLAND_HUB_SLUGS) expect(hubRegion(city)).toBe("mainland");
-    expect(djerbaTours).toHaveLength(7);
+    expect(djerbaTours).toHaveLength(18);
     for (const tour of djerbaTours) expect(isIslandTour(tour), tour.slug).toBe(true);
     for (const tour of tours.filter((t) => !djerbaTours.includes(t))) {
       for (const city of MAINLAND_HUB_SLUGS) {
@@ -188,6 +191,12 @@ describe("Djerba stays geographically separate", () => {
     }
     expect(PACKAGES.filter((p) => packageCities(p, bySlug).includes("djerba")).map((p) => p.slug)).toEqual([
       "djerba-culture-and-crocodiles",
+      "djerba-essential-experience",
+      "djerba-culture-and-traditions",
+      "djerba-family-discovery",
+      "djerba-sahara-adventure",
+      "djerba-star-wars-experience",
+      "djerba-grand-discovery",
     ]);
   });
 });

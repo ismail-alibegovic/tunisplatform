@@ -9,11 +9,22 @@ const DJERBA = [
   "djerba-tataouine-chenini-berber-villages-day",
   "djerba-south-tunisia-two-day",
   "djerba-tozeur-matmata-douz-two-day",
+  "djerba-douz-matmata-toujane-jeep-day",
+  "djerba-matmata-toujane-berber-day",
+  "djerba-houmt-souk-night-walk-street-food",
+  "djerba-guellala-pottery-museum-sunset",
+  "djerba-lac-sale-douiret-berber-day",
+  "djerba-sahara-camp-overnight-4x4",
+  "djerba-ksar-ghilane-sunset-4x4",
+  "djerba-tataouine-chenini-half-day",
+  "djerba-tataouine-chenini-sunset-dinner",
+  "djerba-three-deserts-tataouine-day",
+  "djerba-star-wars-tataouine-matmata-private",
 ];
 
 test.describe("Djerba island hub", () => {
   for (const lang of ["en", "pl"]) {
-    test(`Djerba lists only its seven island excursions (${lang})`, async ({ page }) => {
+    test(`Djerba lists all eighteen island excursions (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/tours?city=djerba`);
       const cards = page.getByTestId("catalogue-results-grid").locator("article");
       await expect(cards).toHaveCount(DJERBA.length);
@@ -23,14 +34,14 @@ test.describe("Djerba island hub", () => {
       await expect(page.locator("main")).not.toContainText(/zarzis|buggy|quad/i);
     });
 
-    test(`the Djerba page and a Djerba excursion are on request, never priced at EUR 0 (${lang})`, async ({ page }) => {
+    test(`the Djerba page and a Djerba excursion show valid pricing, never EUR 0 (${lang})`, async ({ page }) => {
       const hub = await page.goto(`/${lang}/destinations/djerba`);
       expect(hub?.status()).toBe(200);
       await expect(page.locator("h1")).toContainText(lang === "pl" ? "Dżerba" : "Djerba");
 
       const tour = await page.goto(`/${lang}/tours/${DJERBA[1]}`);
       expect(tour?.status()).toBe(200);
-      await expect(page.locator("main")).toContainText(lang === "pl" ? /na zapytanie/i : /on request/i);
+      await expect(page.locator("main")).toContainText(/€25|25\s*€|EUR\s*25/);
       await expect(page.locator("main")).not.toContainText(/€\s?0(?![\d,.])|EUR\s?0(?![\d,.])/);
     });
   }

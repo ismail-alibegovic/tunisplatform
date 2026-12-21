@@ -1,5 +1,178 @@
 # Djerba: Tours Sans Soucis inventory, price comparison and hotel pickup coverage
 
+> **Update, 21 December 2026 (Fourth review — Finalization on `main`).**
+> Rebased PR #4 onto `main` (PR #3 already merged at `3330db0`). Using the full 50-listing
+> GetYourGuide `supplier:410907` JSON/CSV export (full descriptions, inclusions, regular vs
+> promotional EUR prices), Djerba is finalised at **18 distinct land excursions** (+ **4 VIP
+> on-request variants** inside key excursions) and **7 Djerba packages** (1 existing + 6 new
+> proposed packages, min 4 adults). Pricing now strictly applies the **EUR 10 rule against
+> regular (non-promotional) supplier EUR prices** so temporary GYG flash discounts never
+> erode margins; operator-confirmed **EUR 35** (cultural day) and **EUR 45** (crocodile park)
+> remain preserved as `client-confirmed`. Every one of the 18 Djerba excursions has a unique,
+> location-matched primary `.webp` cover photo.
+
+## Fourth review, 21 December 2026 (Finalization: variants, duplicates, pricing, photos & packages)
+
+### 1. Re-analysis of the 5 variant listings
+| ID | Original Title | Duration & Price | Inclusions | Final Decision |
+|---|---|---|---|---|
+| `t1514241` | Half-Day Trip to Tataouine and Chenini | 6 h · €39 orig / €35 promo (pp) | Transport, guide, salt lake, dune stop, Tataouine, Ksar Hadada, Chenini (no lunch) | **Implemented as distinct product:** `djerba-tataouine-chenini-half-day` (proposed **€29** from €39 regular; Djerba-only pickup). |
+| `t871495` | Chenini & Tataouine: Berber villages and desert sunset | 8 h · €55 orig (pp) | Transport, guide, Ksar Hadada entry, Chenini, dune sunset, **dinner under the stars** | **Implemented as distinct product:** `djerba-tataouine-chenini-sunset-dinner` (proposed **€45** from €55 regular). |
+| `t869586` | Star Wars Tour to Tataouine, Chenini & Matmata | 11 h · €220 per group (up to 2) | Dedicated transport, guide, lunch, entries to Ksar Hadada, Ksar Ouled Soltane & Sidi Driss | **Implemented as distinct VIP product:** `djerba-star-wars-tataouine-matmata-private` (**on-request**, €210/group up to 2 proposal in note; never divided to per-person). |
+| `t1051007` | Tataouine & Chenini 4x4 Desert Private Tour & Lunch | 8.5 h · €270 per group (up to 3) | Dedicated 4x4, guide, Berber lunch in Chenini | **Implemented as VIP variant** (`djb-tataouine-priv`, `on-request`) inside `djerba-tataouine-chenini-berber-villages-day`. |
+| `t1051058` | Djerba in 1 Day: Island Tour, Authentic Sites & Crocodile Park | 8 h · €60 orig / €42 promo (pp) | Island tour + lunch + Crocodile Park entry | **Operator proposal (pending):** Zohajr explicitly confirmed €35 without Crocodile Park, €45 for Crocodile Park, and €72 for the 2-day combo package (`djerba-culture-and-crocodiles`). Held pending Zohajr's approval so we do not undercut his confirmed structure. |
+
+Additional VIP `on-request` variants added where the supplier supports private 4x4 groups: `djb-jeep-priv` (Ksar Ghilane 4x4 day), `djb-tozeur2-priv` (2-Day Tozeur, explicit `Private group` on `t875556`), `djb-camp-2day-priv` (2-Day Sahara Camp).
+
+### 2. Program-by-program re-check of the 8 duplicates & cooking class
+| ID | Original Title | Full Program & Inclusions | Compared With | Decision |
+|---|---|---|---|---|
+| `t1134738` | Tour of 3 Deserts in Tataouine, Star Wars & Berber villages | 10 h · €52 orig / €44 promo · Lunch incl. · Explicitly links **3 desert terrains** (Salt Lake, **Guermassa rock desert**, **Chahbania sand dunes**) + Ksar Haddada, Douiret, Chenini, Ksar Ouled Soltane | `djerba-tataouine-chenini-berber-villages-day` (does not cover Guermassa + Douiret + 3-desert narrative) | **Promoted to New Product:** `djerba-three-deserts-tataouine-day` (proposed **€42** from €52 regular). |
+| `t1514286` | Tataouine, Chenini and Djerba Day Trip: The Must-Sees | 1 day · €59 orig / €44 promo · Lunch + Ksar Hadada + Synagogue · Combines mainland Tataouine/Chenini AND island Guellala/Ghriba/Djerbahood/Houmt Souk in one rushed day | `djerba-essential-experience` package (splits island & Tataouine comfortably across separate days) | **Operator proposal / Duplicate combo:** Too rushed for a single day (and overlaps our separate island + Tataouine products and packages). |
+| `t1051141` | Sahara Dream Tour: Sunset, Matmata, Tataouine & Star Wars by 4WD | 12 h · €99 orig / €64 promo · Ksar Hadada, Matmata, Ksar Ghilane oasis/hot spring, sunset, lunch + dinner | `djerba-ksar-ghilane-sunset-4x4` (`t804674`, 10 h, €79, Ksar Hadada, Guermassa, Matmata, Ksar Ghilane, sunset, dinner) | **Duplicate of `t804674`:** Same 4x4 sunset route; `t804674` has 164 reviews and cleaner pricing. |
+| `t1068236` | 4WD Safari in Ksar Ghilane: Dunes, Oasis & Camel Ride Included | 12 h · €84 orig / €76 promo · Ksar Hallouf, Ksar Ghilane oasis/hot spring + bundled camel ride (no lunch listed) | `djerba-ksar-ghilane-matmata-jeep-day` (`t804696`, 930 reviews, lunch + Matmata + Ksar Ghilane) | **Duplicate of `t804696`:** Same Ksar Ghilane 4x4 day with camel ride pre-bundled (camel stays optional on site). |
+| `t1135082` | Star Wars, Tataouine, Berber Chenini and Nomads | 8.5 h · €60 orig / €45 promo · Lunch incl. · Ksar Haddada, Ouled Soltane, Guermassa, salt lake, Chahbania dunes | `djerba-three-deserts-tataouine-day` (`t1134738`) & `djerba-tataouine-chenini-berber-villages-day` (`t812375`) | **Duplicate:** Same sites and identical €45 live price; fully covered by `t812375` and `t1134738`. |
+| `t817137` | Sahara Escape: Ksar Ghilane & Matmata with Camp Night | 2 days · €129 orig / €103 promo · Full board + desert camp night · Day 1 Tataouine/Chenini/Ksar Ghilane, Day 2 Tamezret/Matmata/Toujane | `djerba-sahara-camp-overnight-4x4` (`t813882`, 620 reviews, exact reverse loop with camp night & full board) | **Duplicate of `t813882`:** Same stops, same tent camp + full board, reverse day order. |
+| `t813684` | Tataouine & Chenini: Mythical Star Wars Locations Tour | 9 h · €49 orig / €44 promo · Lunch + entries · Ksar Haddada, Ksar Ouled Soltane, Chenini | `djerba-tataouine-chenini-berber-villages-day` (`t812375`, 524 reviews) | **Duplicate of `t812375`:** Identical 9 h route, lunch and entries. |
+| `t1365297` | Full tour of Djerba: heritage, villages, street art and traditions | 8 h · €29 · Shared island cultural tour | `djerba-cultural-and-berber-heritage-day` (`t1068195`, operator confirmed **€35**) | **Duplicate of existing cultural day:** Operator confirmed €35 per adult for our full-day island tour without Crocodile Park. |
+| `t1054570` | Djerba: Cooking Class and Food Tasting with a Local | 3 h · 4.8★ (20 reviews) · €48 (pp) · Homestay organic Djerban cooking + full meal + tea + transfers | Land cultural experience (no mainland equivalent on Djerba) | **Structured Operator Proposal (not yet published):** Land cultural experience proposed at **€38** (€48 − €10) pending Zohajr's confirmation of local host-family capacity and hygiene/insurance clearance. |
+
+### 3. Pricing & Profitability Matrix (Regular vs Promotional vs Proposed vs Confirmed)
+All proposed prices use **Regular Supplier EUR − €10** (never temporary GYG flash discounts), preserving healthy margins where lunch, site entries, 4x4 transport, or full-board overnight stays are included:
+
+| Slug | GYG ID | Regular EUR | Promo EUR | Proposed EUR | Confirmed EUR | Key Inclusions Verified |
+|---|---|---:|---:|---:|---:|---|
+| `djerba-crocodile-park-heritage-museum` | `t869054` | €24 | — | — | **€45** | Transfers + Park & Lalla Hadria entries |
+| `djerba-cultural-and-berber-heritage-day` | `t1068195` | €49 | — | — | **€35** | Full-day island tour without Crocodile Park |
+| `djerba-hidden-gems-half-day` | `t805773` | €35 | — | **€25** | pending | Transfers + guide + Guellala museum entry |
+| `djerba-ksar-ghilane-matmata-jeep-day` | `t804696` | €69 | €59 | **€59** | pending | 4x4 + guide + lunch + Sidi Idriss entry (+ VIP on request) |
+| `djerba-south-tunisia-two-day` | `t1058220` | €138 | €104 | **€128** | pending | 4x4 + guide + Cave Suite w/ bath + 2 lunches + dinner + breakfast |
+| `djerba-tozeur-matmata-douz-two-day` | `t875556` | €129 | — | **€119** | pending | Transport + guide + Tozeur hotel night + full board (+ VIP on request) |
+| `djerba-tataouine-chenini-berber-villages-day` | `t812375` | €59 | €45 | **€49** | pending | Transport + guide + lunch + Ksar Hadada & Ouled Soltane entries (+ VIP `t1051007` on request) |
+| `djerba-douz-matmata-toujane-jeep-day` | `t875481` | €59 | €50 | **€49** | pending | 4x4 + guide + lunch + Sidi Driss entry |
+| `djerba-matmata-toujane-berber-day` | `t1135393` | €64 | €45 | **€54** | pending | Transport + guide + Matmata & Toujane visits |
+| `djerba-houmt-souk-night-walk-street-food` | `t1378045` | €29 | — | **€19** | pending | Transfers + local assistant + rooftop mint tea + street food |
+| `djerba-guellala-pottery-museum-sunset` | `t1067404` | €48 | — | **€38** | pending | Transfers + pottery workshop + Guellala museum + sunset |
+| `djerba-lac-sale-douiret-berber-day` | `t1150153` | €65 | — | **€55** | pending | Transport + multilingual guide (food excluded) |
+| `djerba-sahara-camp-overnight-4x4` | `t813882` | €124 | €105 | **€114** | pending | 4x4 + guide + tent camp night + 2 lunches + dinner + breakfast (+ VIP on request) |
+| `djerba-ksar-ghilane-sunset-4x4` | `t804674` | €79 | — | **€69** | pending | 4x4 + guide + Ksar Hadada, Guermassa, Ksar Ghilane + sunset + dinner |
+| `djerba-tataouine-chenini-half-day` | `t1514241` | €39 | €35 | **€29** | pending | 6h transport + licensed guide (no lunch) |
+| `djerba-tataouine-chenini-sunset-dinner` | `t871495` | €55 | — | **€45** | pending | 8h transport + guide + Ksar Hadada entry + sunset + dinner under the stars |
+| `djerba-three-deserts-tataouine-day` | `t1134738` | €52 | €44 | **€42** | pending | 10h transport + guide + 3 deserts + traditional lunch |
+| `djerba-star-wars-tataouine-matmata-private` | `t869586` | €220/grp | — | **on-request** | pending | Per group up to 2 (€210/grp proposal in note); lunch + 3 entries |
+
+### 4. Djerba Packages (7 total — all proposed, min 4 adults)
+1. `djerba-culture-and-crocodiles` (existing, 2 days, 10% proposed)
+2. `djerba-essential-experience` (new, 3 days: Hidden Gems + Tataouine & Chenini + Houmt Souk Night Walk, 8% proposed)
+3. `djerba-culture-and-traditions` (new, 3 days: Guellala Pottery + Houmt Souk Night Walk + Matmata & Toujane, 7% proposed)
+4. `djerba-family-discovery` (new, 3 short days: Crocodile Park + Guellala Pottery + Tataouine Express Half-Day, 7% proposed)
+5. `djerba-sahara-adventure` (new, 3 days: 2-Day Sahara Camp 4x4 + Douz/Matmata/Toujane 4x4, 8% proposed)
+6. `djerba-star-wars-experience` (new, 2 full days: Three Deserts of Tataouine + Sunset Matmata/Ksar Ghilane 4x4, 8% proposed)
+7. `djerba-grand-discovery` (new, 5 days: Djerba Cultural Day + Chenini Sunset Dinner + 2-Day Tozeur & Oases + Houmt Souk Night Walk, 10% proposed)
+
+---
+
+> **Update, 21 December 2026 (full GetYourGuide `supplier:410907` catalogue audit).**
+> Visible Google Chrome (Playwright `channel: 'chrome', headless: false`) loaded
+> `https://www.getyourguide.com/en-gb/s/?q=supplier:410907` with HTTP 200 and retrieved
+> **all 65 displayed results (62 unique GetYourGuide Activity IDs)** in EUR. Individual
+> GetYourGuide detail pages and `tours-sans-soucis-s410907` returned HTTP 403 (WAF, not
+> bypassed), and `tours-sans-soucis.com` failed DNS resolution (`ERR_NAME_NOT_RESOLVED`).
+> Individual tour itineraries and inclusions were cross-checked against public GetYourGuide
+> search-index summaries. Seven distinct new 1-day and 2-day Djerba land excursions were
+> implemented (bringing Djerba from 7 to **14 land excursions**), the EUR 10 rule was
+> applied to all 12 verified EUR per-person offerings as `proposed` prices, and the
+> operator's two confirmed prices (**EUR 35** cultural day, **EUR 45** crocodile park)
+> remain preserved as `client-confirmed`.
+
+## Third review, 21 December 2026 (Complete 65-result / 62-unique-ID audit)
+
+### Browser & source access log
+- **Chrome DevTools MCP (`browser` subagent):** Failed to connect (`DevToolsActivePort` ENOENT — Chrome remote debugging not enabled on the host).
+- **Playwright with local Google Chrome (`channel: 'chrome', headless: false`):**
+  - `https://www.getyourguide.com/en-gb/s/?q=supplier:410907` → **HTTP 200**, clicked "Show more" twice → **65 raw results, 62 unique Activity IDs**, live EUR prices (original & discounted), durations, ratings, and direct URLs.
+  - `https://www.getyourguide.com/en-gb/tours-sans-soucis-s410907/` → **HTTP 403** (not bypassed).
+  - Individual GYG detail pages (`t804696`, `t804674`) → **HTTP 403** (stopped after 2 consecutive blocks; not bypassed).
+  - `https://tours-sans-soucis.com/` and all four `/voyage/...` URLs → `net::ERR_NAME_NOT_RESOLVED`.
+- **Public search-index corroboration:** Verified stops, itineraries, inclusions, and guide languages for all newly added Djerba land tours. Unconfirmed granular fields (exact seasonal departure timestamps, exact lunch/ticket bundling per date) remain explicitly noted as confirmed by the operator on booking.
+
+### Complete 62-unique-ID classification matrix (`supplier:410907`)
+
+Summary of all 62 unique Activity IDs (from 65 displayed cards; 3 duplicate card links on the search page):
+- **Existing (7):** `t804696`, `t1058220`, `t869054`, `t875556`, `t812375`, `t805773`, `t1068195`
+- **New product (7 implemented):** `t875481`, `t1135393`, `t1378045`, `t1067404`, `t1150153`, `t813882`, `t804674`
+- **New variant (5 documented, awaiting operator confirmation):** `t869586`, `t1514241`, `t871495`, `t1051058`, `t1051007`
+- **Duplicate (7):** `t1514286`, `t1051141`, `t1134738`, `t1068236`, `t1135082`, `t817137`, `t813684`, `t1365297` (8 listings overlapping existing/new routes)
+- **Excluded (35):** boats/catamaran/dolphin cruises (7), quad/buggy/swincar/scuba/horse/carriage (9), mainland-only departures from Tunis/Hammamet/Sousse (9), Zarzis-anchored or NYE seasonal (4), 3+ day circuits outside Djerba 1–2 day scope (3), non-excursion services: cooking class, seafood meal, airport transfer (3)
+- **Pending verification:** Unconfirmed granular inclusions (exact meal/ticket bundling per option) for all 12 proposed-price tours remain marked for operator approval before publishing as `client-confirmed`.
+
+| # | Activity ID | Original Title (GYG `supplier:410907`) | Duration | GYG EUR (Orig → Live) | Unit | Classification | Concrete Reason / Mapped Slug |
+|---|---|---|---|---|---|---|---|
+| 1 | `t804696` | Full-Day Star Wars Jeep Safari: Ksar Ghilane & Matmata | 1 day | €69 → €59 | per-person | **Existing** | Mapped to `djerba-ksar-ghilane-matmata-jeep-day`; proposed €49 (€59 − €10). |
+| 2 | `t1599784` | 2-day tour in the Sahara for New Year's Eve | 2 days | €236 → €118 | per-person | **Excluded** | One-off seasonal NYE event; lists Zarzis origin. |
+| 3 | `t811692` | Pirate Boat Trip in Djerba – Adventure to Flamingo Island | 7h | €20 → €18 | per-person | **Excluded** | Boat / pirate ship excursion (excluded by brief). |
+| 4 | `t1608999` | From Tunis, Sousse & Hammamet: 2 days, New Year's Eve & night under canvas | 2 days | €240 → €120 | per-person | **Excluded** | Mainland departure (Tunis/Sousse/Hammamet) + seasonal NYE event. |
+| 5 | `t804674` | Sunset, Matmata, Tataouine & Star Wars by 4x4 | 10h | €79 | per-person | **New product** | Implemented as `djerba-ksar-ghilane-sunset-4x4`; distinct afternoon-to-sunset 4x4 route; proposed €69. |
+| 6 | `t869617` | Luxury Catamaran Sailing & Crystal-Clear Swimming in Djerba | 3h | €70 | per-person | **Excluded** | Catamaran / boat excursion (excluded by brief). |
+| 7 | `t1058220` | Djerba–Ksar Ghilane: 2-day Sahara adventure, Berber cave night | 2 days | €138 → €104 | per-person | **Existing** | Mapped to `djerba-south-tunisia-two-day`; proposed €94 (€104 − €10). |
+| 8 | `t810818` | Djerba Jet Ski Adventure – Explore the Coast & Search for Dolphins | 1.5h | €110 | per group (up to 2) | **Excluded** | Water/jet-ski specialist activity (excluded by brief). |
+| 9 | `t869054` | Djerba Crocodile Park & Museum Tour with Hotel Pick-up | 2.5h | €24 | per-person | **Existing** | Mapped to `djerba-crocodile-park-heritage-museum`; operator price **€45 preserved**. |
+| 10 | `t875556` | 2-Day Tour to Tozeur, the Mountain Oasis Matmata | 2 days | €129 | per-person | **Existing** | Mapped to `djerba-tozeur-matmata-douz-two-day`; proposed €119 (€129 − €10). |
+| 11 | `t869586` | Star Wars Tour to Tataouine, Chenini & Matmata | 11h | €220 | per group (up to 2) | **New variant** | Private per-group (up to 2) variant of Tataouine/Chenini/Matmata; kept pending operator approval (per-group unit cannot be compared to per-person). |
+| 12 | `t1514286` | Day trip to Tataouine, Chenini and tour of Djerba: the must-sees | 1 day | €59 → €44 | per-person | **Duplicate** | Overlapping repackaging of `t812375` (Tataouine & Chenini day). |
+| 13 | `t1058355` | Takrouna & Zriba El Alia Berber Day Trip from Tunis or Hammamet | 4h–1d | €76 | per-person | **Excluded** | Mainland departure (Tunis/Hammamet), not Djerba. |
+| 14 | `t1051141` | Sahara Dream Tour: Sunset, Matmata, Tataouine & Star Wars World in a 4x4 | 12h | €99 → €64 | per-person | **Duplicate** | Overlapping sunset 4x4 listing duplicating `t804674`. |
+| 15 | `t1355021` | In the footsteps of Star Wars in Tunisia: 3-day tour from Djerba | 3 days | €299 | per-person | **Excluded** | 3-day multi-day circuit; Djerba departure scope is restricted to 1-day and 2-day excursions (`departureScope.test.ts`). |
+| 16 | `t1054570` | Cooking class and food tasting with a local | 3h | €48 | per-person | **Excluded** | Specialist culinary workshop, not a land sightseeing excursion. |
+| 17 | `t874709` | From Tunis/Sousse: Medina, Carthage, Sidi Bou Saïd Tour | 8h–1d | €39 | per-person | **Excluded** | Mainland departure (Tunis/Sousse), not Djerba. |
+| 18 | `t812375` | Tour to Tataouine, Chenini, Star Wars & ksours | 9h | €59 → €45 | per-person | **Existing** | Mapped to `djerba-tataouine-chenini-berber-villages-day`; proposed €35 (€45 − €10). |
+| 19 | `t873361` | From Hammamet, Sousse & Tunis: 2-Day Sahara Express to Douz & Tozeur | 2 days | €99 | per-person | **Excluded** | Mainland departure (Hammamet/Sousse/Tunis), not Djerba. |
+| 20 | `t1134738` | From Djerba, visit to 3 deserts of Tataouine, Star Wars & Berber villages | 10h | €52 → €44 | per-person | **Duplicate** | Overlapping Tataouine/Chenini/Star Wars full-day route (`t812375`). |
+| 21 | `t813882` | 2-Day Sahara Desert Tour, 4x4 trip & Overnight Desert Camp. | 2 days | €124 → €105 | per-person | **New product** | Implemented as `djerba-sahara-camp-overnight-4x4`; distinct tent-camp overnight (620 reviews) vs cave stay; proposed €95. |
+| 22 | `t1514241` | Half-day trip to Tataouine and Chenini from Djerba or Zarzis | 6h | €39 → €35 | per-person | **New variant** | Shorter 6h variant of `djerba-tataouine-chenini-berber-villages-day`; pending operator confirmation (Zarzis pickups excluded). |
+| 23 | `t871495` | Chenini & Tataouine: Berber villages and sunset in the desert | 8h | €55 | per-person | **New variant** | Sunset-ending variant of `djerba-tataouine-chenini-berber-villages-day`; pending operator confirmation. |
+| 24 | `t1536147` | From Tunis, Hammamet and Sousse: Express safari to Ksar Ghilane & Matmata | 1 day | €59 | per-person | **Excluded** | Mainland departure (Tunis/Hammamet/Sousse), not Djerba. |
+| 25 | `t1068236` | 4x4 Safari in Ksar Ghilane: Dunes, Oasis & Camel included | 12h | €84 → €76 | per-person | **Duplicate** | Same Ksar Ghilane 4x4 day route as `t804696` with bundled camel add-on. |
+| 26 | `t873790` | From Tunis to the Gates of the Sahara: Tozeur and Douz in 3 days | 3 days | €550 | per-person | **Excluded** | Mainland departure (Tunis), 3-day circuit. |
+| 27 | `t809885` | Desert Safari 3 Days: 2 Nights, 4x4, Quad & Camel Experience | 3 days | €350 → €280 | per-person | **Excluded** | Zarzis origin + quad activity + 3-day circuit. |
+| 28 | `t841243` | 1.5h Buggy Tour with Beach Ride & Off-Road Fun | 2h | €62 → €56 | per group (up to 2) | **Excluded** | Buggy specialist activity (explicitly excluded). |
+| 29 | `t1353618` | 2-day Sahara tour: night in the desert, Matmata and Ksar Ghilane | 2 days | €129 → €97 | per-person | **Excluded** | Mainland departure (Tunis/Kairouan), not Djerba. |
+| 30 | `t1135058` | Private transfer: Airport-Hotel and Hotel-Airport in Djerba & Zarzis | 1h | €18 | per-person | **Excluded** | Airport transfer service, not an excursion (also includes Zarzis). |
+| 31 | `t1058311` | Carthage & Sidi Bou Said – Half-day discovery tour | 4–4.5h | €39 → €27 | per-person | **Excluded** | Mainland departure (Hammamet), not Djerba. |
+| 32 | `t1135500` | Excursion to the Colosseum of El Jem: Guided tour from Hammamet, Sousse, Tunis | 4h | €29 | per-person | **Excluded** | Mainland departure (Hammamet/Sousse/Tunis), not Djerba. |
+| 33 | `t1058014` | 2-day Djerba Package: Island Tour & Pirate Boat Cruise with Transfer | 2 days | €46 | per-person | **Excluded** | Bundles excluded pirate boat cruise. |
+| 34 | `t1135082` | Star Wars, Tataouine, Berber and Nomad Chenini | 8.5h | €60 → €45 | per-person | **Duplicate** | Overlapping Tataouine/Chenini Star Wars day (`t812375`). |
+| 35 | `t1051058` | Djerba in 1 day: island tour, authentic sites & Crocodile Park | 8h | €60 → €42 | per-person | **New variant** | Combined cultural day + Crocodile Park; kept pending because operator confirmed €35 without park, €45 park separately, and €72 combo package. |
+| 36 | `t875481` | Sahara Adventure: Douz, Matmata & Toujane from Djerba by jeep | 1 day | €59 → €50 | per-person | **New product** | Implemented as `djerba-douz-matmata-toujane-jeep-day`; distinct western Sahara route to Douz; proposed €40. |
+| 37 | `t1353415` | Sunset cruise tour, dolphin watching + drinks | 3.5h | €89 | per-person | **Excluded** | Boat / dolphin cruise (excluded by brief). |
+| 38 | `t1048528` | Discover Scuba Diving Experience with Instructor | 2h | €70 | per-person | **Excluded** | Specialist diving activity (excluded by brief). |
+| 39 | `t1058293` | Carthage and Sidi Bou Saïd at dusk from Tunis, Hammamet and Sousse | 6h | €45 | per-person | **Excluded** | Mainland departure (Tunis/Hammamet/Sousse), not Djerba. |
+| 40 | `t1135393` | Matmata, Toujane and Star Wars: between history and Berber traditions | 8h | €64 → €45 | per-person | **New product** | Implemented as `djerba-matmata-toujane-berber-day`; distinct 8h Matmata/Toujane cultural day; proposed €35. |
+| 41 | `t1346718` | Half-day boat trip, dolphin watching, swimming and lunch | 5h | €99 | per-person | **Excluded** | Boat / dolphin trip (excluded by brief). |
+| 42 | `t1150153` | Lac Salé and Douirette: Nature & Culture Adventure in the Heart of Tunisia | 9h | €65 | per-person | **New product** | Implemented as `djerba-lac-sale-douiret-berber-day`; distinct salt-lake + Douiret cliff-village route; proposed €55. |
+| 43 | `t876561` | 6 Days of Thrills: Jeep Adventure to the Heart of the Desert | 6 days | €1,820 | per group (up to 2) | **Excluded** | 6-day circuit; outside Djerba 1–2 day excursion scope. |
+| 44 | `t1378063` | Fish and seafood lunch or dinner by the sea | 2.5h | €39 | per-person | **Excluded** | Beachfront restaurant meal, not a sightseeing excursion. |
+| 45 | `t817137` | Sahara Escape: Ksar Ghilane & Matmata with Camp Night | 2 days | €129 → €103 | per-person | **Duplicate** | Overlapping 2-day Ksar Ghilane camp tour (`t813882` / `t1058220`). |
+| 46 | `t813684` | Tataouine & Chenini: Mythical Star Wars Locations Tour | 9h | €49 → €44 | per-person | **Duplicate** | Overlapping Tataouine & Chenini Star Wars day (`t812375`). |
+| 47 | `t805773` | Discover Djerba's Hidden Gems: Half-Day Island Adventure | 4h | €35 | per-person | **Existing** | Mapped to `djerba-hidden-gems-half-day`; proposed €25 (€35 − €10). |
+| 48 | `t875987` | Djerba & Zarzis: Desert Bivouac, Camel Ride & Star Wars Adventure | 2 days | €400 → €320 | per group (up to 2) | **Excluded** | Zarzis departure + per-group duplicate of 2-day camp. |
+| 49 | `t1051007` | Tataouine & Chenini 4x4 Desert Private Tour & Lunch | 8.5h | €270 | per group (up to 3) | **New variant** | Private per-group (up to 3) variant of Tataouine & Chenini; pending operator confirmation. |
+| 50 | `t1378045` | Djerba Night Walk: Sunset, Souks & Street Food Experience | 4h | €29 | per-person | **New product** | Implemented as `djerba-houmt-souk-night-walk-street-food`; distinct evening souk & street-food walk; proposed €19. |
+| 51 | `t816473` | 2h Horse Ride on Beach & Berber Trails Experience | 2.5h | €28 | per-person | **Excluded** | Horse riding specialist activity (excluded by brief). |
+| 52 | `t1067404` | Introduction to Pottery, Museum and Berber Sunset | 4h | €48 | per-person | **New product** | Implemented as `djerba-guellala-pottery-museum-sunset`; distinct Guellala craft & sunset immersion; proposed €38. |
+| 53 | `t1054655` | In search of dolphins – An unforgettable boat trip | 2h | €66 | per-person | **Excluded** | Boat / dolphin excursion (excluded by brief). |
+| 54 | `t1054623` | Dolphin-watching day trip by boat | 2.5h | €68 | per-person | **Excluded** | Boat / dolphin excursion (excluded by brief). |
+| 55 | `t1365297` | Full tour of Djerba: heritage, villages, street art and traditions | 8h | €29 | per-person | **Duplicate** | Shared full-day island tour overlapping `djerba-cultural-and-berber-heritage-day` (`t1068195`, operator confirmed at €35). |
+| 56 | `t1068195` | Explore Djerba Differently: Cultural and Berber Tour | 1 day | €49 | per-person | **Existing** | Mapped to `djerba-cultural-and-berber-heritage-day`; operator price **€35 preserved**. |
+| 57 | `t1048555` | Swincar Adventure Tour with Hotel Pick-up | 1.5h | €120 | per group (up to 2) | **Excluded** | Off-road Swincar specialist vehicle activity (excluded by brief). |
+| 58 | `t808314` | Djerba 2.5-Hour Horse & Camel Riding Adventure – Top Djerba Tour | 3h | €28 | per-person | **Excluded** | Horse & camel riding specialist activity (excluded by brief). |
+| 59 | `t1375199` | Zarzis and Hessi Jerbi: paradisiacal beaches & lunch included | 7h | €59 | per-person | **Excluded** | Zarzis destination / departure (Zarzis not activated). |
+| 60 | `t816321` | Djerba Half-Day Carriage Ride & Seafood Lunch at Blue Lagoon | 5h | €65 | per-person | **Excluded** | Horse carriage specialist activity (excluded by brief). |
+| 61 | `t814992` | Djerba Quad Tour 2-Hour Adventure to Pink Flamingo Island | 2h | €30 | per-person | **Excluded** | Quad specialist activity (excluded by brief). |
+| 62 | `t804712` | Explore Djerba by Quad – Half-Day Adventure | 3.5h | €65 | per group (up to 2) | **Excluded** | Quad specialist activity (excluded by brief). |
+
+---
+
 > **Update, 21 December 2026 (final operator update).** Seven products now: the operator set
 > EUR 45 for the crocodile park and EUR 35 for the cultural day (no crocodile park, no
 > longer "private"), and a Tataouine & Chenini day was added on request. The current decision
