@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import inventory from "../data/supplier-inventory.json";
+import { waitForInteractive } from "./helpers/ready";
 
 test("Djerba shows all 65 cards in its existing excursion groups", async ({ page }) => {
   await page.goto("/en/destinations/djerba");
@@ -30,6 +31,7 @@ test("Bosnian Djerba page has the same cards and preserves the filters", async (
   await expect(page).toHaveURL(/\/bs\/destinations\/djerba$/);
   await expect(page.getByTestId("supplier-card")).toHaveCount(65);
   await expect(page.getByTestId("supplier-on-request").first()).toHaveText("Na upit");
+  await waitForInteractive(page);
   await page.getByTestId("dest-price").selectOption("50");
   await expect(page.getByTestId("supplier-on-request")).toHaveCount(0);
   await page.getByTestId("dest-price").selectOption("");
