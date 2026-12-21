@@ -146,7 +146,7 @@ export const plMessages: Messages = {
       eyebrow: "Krótkie wypady na pół dnia",
       title: "Odrobina przygody. Mnóstwo czasu na relaks.",
       subtitle:
-        "Nie musisz rezygnować z całego dnia na plaży czy przy basenie, aby poznać Tunezję. Wybierz 2,5–5-godzinne wypady — od Ribatu w Monastyrze i quadów wśród gajów oliwnych po popołudniowy rejs statkiem pirackim — i wróć przed kolacją.",
+        "Nie musisz rezygnować z całego dnia na plaży czy przy basenie, aby poznać Tunezję. Wybierz 2,5–5-godzinne wypady — od Ribatu w Monastyrze po popołudniowy rejs statkiem pirackim — i wróć przed kolacją.",
       cta: "Zobacz krótkie wycieczki",
       viewCollectionCta: "Idealne uzupełnienie wakacji",
     },
@@ -316,7 +316,7 @@ export const plMessages: Messages = {
     filtersTitle: "Filtry wycieczek",
     clearFilters: "Wyczyść filtry",
     searchLabel: "Wyszukaj po słowach kluczowych",
-    searchPlaceholder: "El Dżem, Sahara, Kuriat, quady...",
+    searchPlaceholder: "El Dżem, Sahara, Kuriat, Dżerba...",
     departureCityLabel: "Miasto wyjazdu",
     allCities: "Wszystkie miasta wyjazdu",
     categoryLabel: "Kategoria",

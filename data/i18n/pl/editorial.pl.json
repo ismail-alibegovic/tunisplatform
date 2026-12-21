@@ -41,7 +41,7 @@
       "shortTitle": "Wybrzeże",
       "tagline": "Wyspy Kuriat, drewniane łodzie i kameralne rejsy",
       "eyebrow": "Wody Sahelu i morskie wyprawy",
-      "intro": "Wypłyń z mariny w Monastyrze, portu Port El Kantaoui lub przystani w Mahdii drewnianą łodzią, na całodniowy rejs na wyspy albo na połów ryb.",
+      "intro": "Wypłyń z mariny w Monastyrze, portu Port El Kantaoui lub przystani w Mahdii drewnianą łodzią, na całodniowy rejs na wyspy albo wzdłuż wybrzeża.",
       "highlights": [
         "Całodniowe rejsy na chronione Wyspy Kuriat — rezerwat żółwi morskich karetta",
         "Rejs statkiem pirackim wzdłuż wybrzeża Sahelu z kąpielą na otwartym morzu",
@@ -58,8 +58,8 @@
       "title": "Przygoda i aktywny wypoczynek",
       "shortTitle": "Przygoda",
       "tagline": "Gaje oliwne na quadach, jazda konna i górskie grzbiety",
-      "eyebrow": "Oliwne szlaki, grzbiety górskie i przejażdżki wybrzeżem",
-      "intro": "Zamień główne drogi na piaszczyste ścieżki wśród drzew oliwnych Chott Mariem, nadmorskie trasy konne, karawany wielbłądów o zachodzie słońca oraz górskie szlaki masywu Djebel Zaghouan.",
+      "eyebrow": "Grzbiety, ruiny i górskie ścieżki",
+      "intro": "Zamień główne drogi na górskie szlaki masywu Djebel Zaghouan i opuszczoną wioskę Zriba El Oulia na zboczu.",
       "highlights": [
         "Dwugodzinne przejazdy quadami jedno- i dwuosobowymi w okolicach Chott Mariem",
         "Nadmorska jazda konna na koniach berberyjskich i arabskich wzdłuż sosen i plaży",
@@ -67,10 +67,10 @@
         "Wyprawy łączone łączące quady, wielbłądy, marinę oraz klify Hergli"
       ],
       "bestFor": "Aktywnych podróżników, miłośników przyrody i fotografii w terenie",
-      "pacingNote": "Od 2-godzinnych sesji w terenie po całodniowe wędrówki górskie (7,5 godz.)",
-      "seasonalHighlight": "Nadmorskie przejażdżki odbywają się przez cały rok, natomiast jesień, zima i wiosna są idealne na całodniowe wędrówki górskie.",
+      "pacingNote": "Całodniowe wędrówki górskie (7,5 godz.)",
+      "seasonalHighlight": "Jesień, zima i wiosna są idealne na całodniowe wędrówki górskie.",
       "featuredCollectionTitle": "Dla spragnionych przygody",
-      "heroAlt": "Quady jadące piaszczystym szlakiem wśród gajów oliwnych na tunezyjskim wybrzeżu Sahelu"
+      "heroAlt": "Kamienne ruiny opuszczonej berberyjskiej osady Zriba El Oulia w górach Zaghouan"
     },
     "family": {
       "title": "Dla rodzin",

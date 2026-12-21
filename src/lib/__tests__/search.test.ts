@@ -128,7 +128,8 @@ describe("season planner", () => {
     );
     expect(winter.map((t) => t.slug)).toContain("kuriat-islands-sea-escape");
     for (const tour of tours.filter((t) => t.category === "sahara-desert")) {
-      expect(getSeasonSuitability(tour, 7), tour.slug).toBe("heat-caution");
+      const july = tour.operatingMonths?.includes(7) ?? true;
+      expect(getSeasonSuitability(tour, 7), tour.slug).toBe(july ? "heat-caution" : "out-of-season");
     }
     expect(countSeasonLimits(tours, "peak-summer", "monastir").heat).toBeGreaterThan(0);
     expect(countSeasonLimits(tours, "winter", "monastir").resting).toBeGreaterThan(0);

@@ -3247,854 +3247,6 @@
       }
     }
   },
-  "mahdia-traditional-fishing-cove-swim": {
-    "title": "Tradycyjny połów ryb w Mahdii i kąpiel w zatoce",
-    "subtitle": "Wypłyń z Mahdii lub Port El Kantaoui z lokalnymi rybakami na tradycyjny połów na żyłkę, kąpiel w osłoniętej zatoczce i obiad ze świeżego połowu w porcie.",
-    "destinationRegion": "Wody przybrzeżne Mahdii i Sahelu",
-    "durationLabel": "Pół dnia · 5 godz.",
-    "summary": "Dołącz do doświadczonych szyprów Sahelu na tradycyjnej drewnianej łodzi na poranny połów nad skalistymi rafami, spokojną kąpiel w zatoce oraz grillowanie porannego połowu na brzegu.",
-    "editorialDescription": "Rybołówstwo wciąż wyznacza rytm życia w Mahdii i na wybrzeżu Sahelu. W chłodnym porannym powietrzu wejdź na pokład tradycyjnej drewnianej łodzi, którą lokalni szyprowie prowadzą nad wapienne progi rafowe bogate w dorady, barweny i pagrusy.\n\nWcześniejsze doświadczenie nie jest potrzebne — wędki, żyłki i przynęta czekają na pokładzie pod cierpliwym okiem załogi. Przed powrotem do nabrzeża rzucamy kotwicę w spokojnej zatoczce na orzeźwiającą kąpiel, a następnie siadamy w portowej restauracji, gdzie kucharz grilluje poranny połów z ciepłym chlebem tabouna i tunezyjską sałatką.",
-    "highlights": [
-      "Autentyczny poranny połów na żyłkę z doświadczonymi tunezyjskimi szyprami",
-      "Wszystkie wędki, żyłki i naturalne przynęty zapewnione na pokładzie",
-      "Postój na kąpiel w osłoniętej nadmorskiej zatoczce przed południem",
-      "Obiad przy porcie ze świeżych ryb złowionych podczas porannego rejsu"
-    ],
-    "included": [
-      "Transfer w obie strony z hotelu do portu",
-      "Tradycyjna łódź rybacka z załogą, wędki i przynęta",
-      "Świeżo grillowany obiad z owoców morza w restauracji portowej"
-    ],
-    "excluded": [
-      "Napoje i woda w restauracji",
-      "Napiwki dla załogi"
-    ],
-    "goodToKnow": [
-      "Zalecany minimalny wiek do aktywnego łowienia wynosi 10 lat.",
-      "Warto zabrać okulary przeciwsłoneczne, nakrycie głowy, strój kąpielowy oraz tabletki przeciw chorobie morskiej w razie wrażliwości na kołysanie na kotwicy.",
-      "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
-    ],
-    "cancellationPolicy": "Wypłynięcia łodzi zależą od codziennych warunków na morzu; ostateczne warunki anulacji i zmiany terminu z powodu pogody są potwierdzane przez organizatora przed rezerwacją.",
-    "seasonalNote": "Orientacyjny morski sezon ciepły (od połowy kwietnia do października) — nie kursuje zimą. Wymaga potwierdzenia organizatora.",
-    "weatherDependency": {
-      "note": "Połów na otwartym morzu oraz kąpiel w zatoce wymagają spokojnego porannego morza i zgody kapitanatu portu."
-    },
-    "languages": [
-      "angielski",
-      "francuski"
-    ],
-    "checkpoints": {
-      "cp-fsh-1": {
-        "title": "Zaokrętowanie na nabrzeżu portowym",
-        "locationName": "Mahdia / Port El Kantaoui",
-        "illustrativeTime": "~08:00",
-        "summary": "Spotkanie z szyprem przy tradycyjnych drewnianych łodziach rybackich.",
-        "expandableNotes": "Krótkie omówienie lokalnych gatunków ryb rafowych oraz sprzętu."
-      },
-      "cp-fsh-2": {
-        "title": "Połów na żyłkę nad przybrzeżnymi rafami",
-        "locationName": "Rafy przybrzeżne Sahelu",
-        "illustrativeTime": "~08:40",
-        "summary": "Kotwiczenie nad przybrzeżnymi progami skalnymi na dwie godziny połowu na żyłkę i wędkę.",
-        "expandableNotes": "Szyper zmienia dwa łowiska w zależności od prądu morskiego i brań."
-      },
-      "cp-fsh-3": {
-        "title": "Kąpiel w osłoniętej zatoczce",
-        "locationName": "Cap Afrique / zatoka przybrzeżna",
-        "illustrativeTime": "~10:45",
-        "summary": "Orzeźwiająca kąpiel w spokojnych wodach Morza Śródziemnego u stóp nadmorskich klifów.",
-        "expandableNotes": "Na pokładzie dostępny jest prysznic ze słodką wodą."
-      },
-      "cp-fsh-4": {
-        "title": "Obiad ze świeżego połowu w porcie",
-        "locationName": "Nabrzeże portowe",
-        "illustrativeTime": "~11:45",
-        "summary": "Zejście na brzeg na świeżo przyrządzony obiad z owoców morza przed transferem do hotelu.",
-        "expandableNotes": "Osoby na diecie wegetariańskiej lub niejedzące ryb mogą wcześniej zamówić kurczaka lub omlet."
-      },
-      "mah-fsh-cp5": {
-        "title": "Transfer powrotny do hotelu",
-        "locationName": "Hotele w Mahdii",
-        "illustrativeTime": "~13:00",
-        "summary": "Orientacyjny popołudniowy powrót pod hotel w Mahdii lub punkt zbiórki wybranego miasta."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Co się stanie, jeśli nie złowimy wystarczająco dużo ryb na obiad?",
-        "answer": "Restauracja portowa zawsze uzupełnia poranny połów świeżymi rybami z tego samego dnia od miejscowych rybaków, więc każdy zje syty posiłek."
-      }
-    ],
-    "departureOptions": {
-      "mahdia": {
-        "cityName": "Mahdia",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mah-fsh-grp": {
-            "title": "Wycieczka standardowa: wspólny połów tradycyjną łodzią z obiadem",
-            "description": "Obejmuje wędki, przynętę, postój na pływanie i obiad ze świeżego połowu nad portem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Minimalny wiek do połowu na wędkę wynosi 10 lat."
-            }
-          },
-          "mah-fsh-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-fsh-grp": {
-            "title": "Wycieczka standardowa: wspólny połów tradycyjną łodzią z obiadem",
-            "description": "Obejmuje transfer na nabrzeże rybackie w Port El Kantaoui / Mahdii.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mon-fsh-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-fsh-grp": {
-            "title": "Wycieczka standardowa: wspólny połów tradycyjną łodzią z obiadem",
-            "description": "Transfer hotelowy na nabrzeże rybackie w Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "sou-fsh-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-fsh-grp": {
-            "title": "Wycieczka standardowa: wspólny połów tradycyjną łodzią z obiadem",
-            "description": "Bezpośrednie zaokrętowanie na nabrzeżu w Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "pek-fsh-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany samochód osobowy lub minivan VIP",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      }
-    }
-  },
-  "sahel-olive-groves-quad-safari": {
-    "title": "Safari quadami przez gaje oliwne Sahelu i Chott Mariem",
-    "subtitle": "Dwugodzinna wyprawa terenowa quadami z przewodnikiem przez wielowiekowe sady oliwne Sahelu, piaszczyste szlaki i nadmorskie wzgórza.",
-    "destinationRegion": "Chott Mariem i okolice Sahelu",
-    "durationLabel": "Krótka · 2 godz. 30 min",
-    "summary": "Zostaw kurortowe bulwary za sobą podczas dwugodzinnej jazdy quadami piaszczystymi traktami, przez stare gaje oliwne Sahelu i nadmorskie wzgórza Chott Mariem.",
-    "editorialDescription": "Zaledwie pięć minut w głąb lądu od linii brzegowej Morza Śródziemnego rozciąga się mozaika polnych dróg z czerwonej ziemi, żywopłotów z opuncji i srebrzystozielonych gajów oliwnych rosnących na dawnych rzymskich tarasach. Po starannym dopasowaniu kasku i rundzie próbnej na automatycznych quadach ruszą Państwo za przewodnikiem na czele i na końcu kolumny.\n\nW połowie trasy czeka przystanek na wzgórzu z widokiem na Zatokę Hammamet na herbatę miętową, a następnie powrót zacienionymi ścieżkami oliwnymi — wygodnie do wyboru w wariancie dla 1 osoby lub 2 osób na quadzie w ramach jednej oferty.",
-    "highlights": [
-      "Przejrzysty wybór pojedynczego lub dwuosobowego quada z automatyczną skrzynią w jednej rezerwacji",
-      "Trasy terenowe z przewodnikiem przez sady oliwne Chott Mariem i piaszczyste szlaki",
-      "Panoramiczny przystanek na nadmorskim wzgórzu z przerwą na herbatę miętową",
-      "Transfer hotelowy w obie strony wliczony ze wszystkich miast Sahelu i Hammametu"
-    ],
-    "included": [
-      "Transfer hotelowy w obie strony",
-      "Automatyczny quad, kask ochronny oraz opieka przewodników z przodu i z tyłu grupy",
-      "Przerwa na herbatę miętową lub napój bezalkoholowy"
-    ],
-    "excluded": [
-      "Tradycyjna chusta cheche chroniąca przed kurzem (można kupić na miejscu)",
-      "Pakiet zdjęć z trasy i napiwki"
-    ],
-    "goodToKnow": [
-      "Minimalny wiek do samodzielnego prowadzenia quada to 18 lat; dzieci i młodzież w wieku 8–17 lat mogą jechać jako pasażerowie na quadzie dwuosobowym z dorosłym.",
-      "Zdecydowanie zalecamy pełne, zakryte buty i okulary przeciwsłoneczne.",
-      "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
-    ],
-    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu ze względu na pogodę są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Orientacyjny całoroczny harmonogram plenerowy — latem poranne wyjazdy zapewniają przyjemny komfort jazdy, a wiosna i jesień oferują łagodną pogodę na szlaku. Wymaga potwierdzenia organizatora.",
-    "weatherDependency": {
-      "note": "Nieutwardzone ścieżki w gajach oliwnych mogą stać się błotniste po ulewnych deszczach; w czasie burz wyjazdy mogą zostać przełożone."
-    },
-    "languages": [
-      "angielski",
-      "francuski"
-    ],
-    "checkpoints": {
-      "cp-qd-1": {
-        "title": "Przyjazd do bazy i instruktaż bezpieczeństwa",
-        "locationName": "Baza Chott Mariem / Sahel",
-        "illustrativeTime": "~09:00",
-        "summary": "Dopasowanie kasków, próbna pętla jazdy i omówienie zasad poruszania się w kolumnie.",
-        "expandableNotes": "Automatyczna skrzynia biegów nie wymaga ręcznej zmiany przełożeń."
-      },
-      "cp-qd-2": {
-        "title": "Gaje oliwne i szlaki z czerwonej ziemi",
-        "locationName": "Wiejskie okolice Sahelu",
-        "illustrativeTime": "~09:40",
-        "summary": "Jazda przez historyczne sady oliwne i wiejskie ścieżki wśród opuncji.",
-        "expandableNotes": "Przewodnicy dostosowują tempo przejazdu do komfortu uczestników."
-      },
-      "cp-qd-3": {
-        "title": "Punkt widokowy na wzgórzu i herbata",
-        "locationName": "Wzgórze Chott Mariem",
-        "illustrativeTime": "~10:35",
-        "summary": "Krótka przerwa na herbatę miętową z widokiem na wybrzeże Morza Śródziemnego.",
-        "expandableNotes": "Możliwość zamiany kierowcy z pasażerem na quadach dwuosobowych."
-      },
-      "cp-qd-4": {
-        "title": "Powrót do bazy i transfer do hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~11:30",
-        "summary": "Powrót pętlą do bazy i przejazd busem do hotelu.",
-        "expandableNotes": "Na zapytanie dostępne są także popołudniowe tury o 15:00."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Czy dwie osoby mogą jechać na jednym quadzie?",
-        "answer": "Tak. Przejazd we dwoje jest możliwy, a cenę za osobę podajemy na zapytanie."
-      }
-    ],
-    "departureOptions": {
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-quad-single": {
-            "title": "Quad pojedynczy (1 osoba na maszynie)",
-            "description": "2-godzinna trasa z przewodnikiem na automatycznym quadzie z kaskiem i transferami z Monastyru.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
-            }
-          },
-          "mon-quad-double": {
-            "title": "Quad dwuosobowy (2 osoby na maszynie)",
-            "description": "Jeden automatyczny quad dla dwóch osób (kierowca + pasażer) na szlakach Sahelu.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
-            }
-          }
-        }
-      },
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-quad-single": {
-            "title": "Quad pojedynczy (1 osoba)",
-            "description": "10-minutowy transfer z Port El Kantaoui do bazy w Chott Mariem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
-            }
-          },
-          "pek-quad-double": {
-            "title": "Quad dwuosobowy (2 osoby)",
-            "description": "Dwie osoby dzielące jednego quada.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-quad-single": {
-            "title": "Quad pojedynczy (1 osoba)",
-            "description": "Cena obejmuje transfer z hotelu w Sousse.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
-            }
-          },
-          "sou-quad-double": {
-            "title": "Quad dwuosobowy (2 osoby)",
-            "description": "Cena obejmuje transfer z hotelu w Sousse dla dwóch osób.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
-            }
-          }
-        }
-      },
-      "mahdia": {
-        "cityName": "Mahdia",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mah-quad-single": {
-            "title": "Quad pojedynczy (1 osoba)",
-            "description": "Szlaki quadowe w okolicach Mahdii z odbiorem z hotelu.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
-            }
-          },
-          "mah-quad-double": {
-            "title": "Quad dwuosobowy (2 osoby)",
-            "description": "Quad dwuosobowy w okolicach Mahdii.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
-            }
-          }
-        }
-      },
-      "hammamet": {
-        "cityName": "Hammamet",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "ham-quad-single": {
-            "title": "Quad pojedynczy (1 osoba)",
-            "description": "Trasa quadowa po piaszczystych wzgórzach na południe od Hammametu.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Za osobę, jeden uczestnik na quadzie. Obowiązuje minimalny wiek kierowcy."
-            }
-          },
-          "ham-quad-double": {
-            "title": "Quad dwuosobowy (2 osoby)",
-            "description": "Dwie osoby na jednym quadzie na szlakach w okolicach Hammametu.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Quady dwuosobowe, także z dzieckiem jako pasażerem, wyceniamy na zapytanie."
-            }
-          }
-        }
-      }
-    }
-  },
-  "camel-caravan-sunset-experience": {
-    "title": "Karawana na wielbłądach o zachodzie słońca i degustacja chleba tabouna",
-    "subtitle": "Nastrojowa późnopopołudniowa wyprawa na dromaderach przez gaje palmowe i oliwne Sahelu zakończona ciepłym chlebem z glinianego pieca i herbatą miętową.",
-    "destinationRegion": "Korytarz gajów oliwnych Monastyr–Sousse",
-    "durationLabel": "Krótka · 2 godz. 30 min",
-    "summary": "Wyrusz w złotym popołudniowym świetle na spokojną karawanę wielbłądów przez wiejskie gaje oliwne, kończąc ją ciepłym chlebem tabouna, lokalną oliwą z oliwek i miodem.",
-    "editorialDescription": "Dla gości, którzy nie wybierają się na dwudniową wyprawę na Saharę, późnopopołudniowa karawana na wielbłądach jest spokojnym spotkaniem z tunezyjską gościnnością blisko wybrzeża. Doświadczeni opiekunowie pomagają każdemu bezpiecznie wsiąść w ranczu, a następnie prowadzą karawanę niespiesznym krokiem przez stare alejki oliwne i palmowe.\n\nGdy światło łagodnieje nad wzgórzami Sahelu, uczestnicy zsiadają na zacienionym dziedzińcu, by spróbować świeżo upieczonego w glinianym piecu chleba tabouna z tłoczoną na zimno oliwą z oliwek, miodem z dzikich kwiatów i gorącą herbatą miętową.",
-    "highlights": [
-      "90-minutowa karawana na dromaderach z przewodnikiem w złotej godzinie",
-      "Doświadczeni lokalni opiekunowie wielbłądów idący obok każdej grupy",
-      "Degustacja świeżego chleba tabouna z glinianego pieca, oliwy, miodu i herbaty miętowej",
-      "Krótki 2-godzinny format idealnie dopasowany do popołudniowego plażowania"
-    ],
-    "included": [
-      "Transfer hotelowy w obie strony",
-      "Przejażdżka na osiodłanym dromaderze z opiekunem",
-      "Degustacja chleba tabouna, oliwy z oliwek, miodu i herbaty miętowej"
-    ],
-    "excluded": [
-      "Opcjonalne zdjęcia w tradycyjnych strojach",
-      "Napiwki dla opiekunów"
-    ],
-    "goodToKnow": [
-      "Dzieci poniżej 10 lat dla bezpieczeństwa jadą zazwyczaj razem z rodzicem lub opiekunem na dwuosobowym siodle.",
-      "W cieplejsze letnie dni na zapytanie dostępne są również poranne tury o 09:00.",
-      "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
-    ],
-    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu ze względu na pogodę są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Orientacyjny harmonogram całoroczny — godziny późnopopołudniowych wyjazdów przesuwają się zimą nieco wcześniej, aby zdążyć przed zachodem słońca. Wymaga potwierdzenia organizatora.",
-    "weatherDependency": {
-      "note": "Plenerowa karawana w gajach oliwnych może zostać wstrzymana lub przełożona podczas ulewnego deszczu albo silnego wiatru."
-    },
-    "languages": [
-      "angielski",
-      "francuski"
-    ],
-    "checkpoints": {
-      "cp-cam-1": {
-        "title": "Powitanie na ranczu i wsiadanie",
-        "locationName": "Ranczo oliwne Sahelu",
-        "illustrativeTime": "~15:30",
-        "summary": "Instruktaż bezpieczeństwa i spokojne zajęcie miejsc z pomocą doświadczonych opiekunów.",
-        "expandableNotes": "Poręcze i podwyższone podesty sprawiają, że wsiadanie jest bardzo wygodne."
-      },
-      "cp-cam-2": {
-        "title": "Karawana przez gaje oliwne i palmowe",
-        "locationName": "Okolice Monastyr–Sousse",
-        "illustrativeTime": "~16:05",
-        "summary": "Niespieszny spacer karawany piaszczystymi wiejskimi traktami wśród gajów oliwnych.",
-        "expandableNotes": "Spokojne tempo z przerwami na zdjęcia w ciepłym popołudniowym słońcu."
-      },
-      "cp-cam-3": {
-        "title": "Degustacja chleba tabouna i oliwy z oliwek",
-        "locationName": "Dziedziniec rancza",
-        "illustrativeTime": "~17:20",
-        "summary": "Poczęstunek chlebem z glinianego pieca, oliwą extra virgin, miodem i herbatą miętową.",
-        "expandableNotes": "Chleb wypiekany jest na miejscu tuż przed podaniem."
-      },
-      "cp-cam-4": {
-        "title": "Powrót do hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~18:00",
-        "summary": "Krótki przejazd powrotny do recepcji hotelowej.",
-        "expandableNotes": "Powrót idealnie przed porą kolacji w hotelu."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Czy małe dzieci mogą wziąć udział w karawanie na wielbłądach?",
-        "answer": "Tak — zapraszamy dzieci od 2. roku życia; dzieci poniżej 10 lat jadą wygodnie wspólnie z osobą dorosłą."
-      }
-    ],
-    "departureOptions": {
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-cam-grp": {
-            "title": "Wycieczka standardowa: wspólna karawana o zachodzie słońca",
-            "description": "90-minutowa przejażdżka na dromaderze z przewodnikiem oraz degustacja chleba tabouna i oliwy z oliwek.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-cam-grp": {
-            "title": "Wycieczka standardowa: wspólna karawana o zachodzie słońca",
-            "description": "Cena obejmuje transfer z hotelu w Sousse.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          }
-        }
-      },
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-cam-grp": {
-            "title": "Wycieczka standardowa: wspólna karawana o zachodzie słońca",
-            "description": "Cena obejmuje transfer z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          }
-        }
-      },
-      "mahdia": {
-        "cityName": "Mahdia",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mah-cam-grp": {
-            "title": "Wycieczka standardowa: wspólna karawana o zachodzie słońca",
-            "description": "Wyjazd z nadmorskiego rancza w Mahdii z transferami.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          }
-        }
-      },
-      "hammamet": {
-        "cityName": "Hammamet",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "ham-cam-grp": {
-            "title": "Wycieczka standardowa: wspólna karawana o zachodzie słońca",
-            "description": "Trasa przez gaje palmowe w okolicach Hammametu.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          }
-        }
-      }
-    }
-  },
-  "coastal-horseback-riding": {
-    "title": "Nadmorska jazda konna wśród sosen i plaż Sahelu",
-    "subtitle": "Jazda na koniach berberyjskich i arabskich leśnymi ścieżkami sosnowymi oraz spokojnym brzegiem morza w tempie dopasowanym do umiejętności.",
-    "destinationRegion": "Wybrzeże Monastyr–Skanes i Południowy Hammamet",
-    "durationLabel": "Krótka · 2 godz. 30 min",
-    "summary": "Dosiądź tunezyjskich koni berberyjskich i arabskich na spokojnych ścieżkach sosnowych i niezatłoczonych odcinkach plaży — z podziałem na grupy początkujące i zaawansowane.",
-    "editorialDescription": "Rdzenne tunezyjskie konie berberyjskie słyną w całej Afryce Północnej z pewnego kroku, wytrzymałości i łagodnego usposobienia. W nadmorskiej stajni w okolicach Skanes (lub Południowego Hammametu) każdy jeździec otrzymuje konia dobranego do wzrostu i umiejętności, po czym grupa rusza zacienionymi traktami sosny alepskiej ku spokojnym odcinkom piaszczystego brzegu.\n\nOsoby początkujące jadą spokojnym stępem pod opieką instruktora idącego obok konia, natomiast doświadczeni jeźdźcy wybierający opcję VIP mogą przejść do kłusa i galopu po twardszym piasku tuż przy linii wody o poranku lub złotej godzinie.",
-    "highlights": [
-      "Jazda na pewnych i spokojnych tunezyjskich koniach berberyjskich i arabskich",
-      "Tempo dopasowane do umiejętności — oddzielne grupy dla początkujących i zaawansowanych",
-      "Szlak przez nadmorskie laski sosnowe i spokojną linię brzegową Morza Śródziemnego",
-      "Certyfikowane kaski, rząd koński i napój na ranczu w cenie"
-    ],
-    "included": [
-      "Transfer w obie strony z hotelu do nadmorskiej stajni",
-      "Indywidualnie dobrany koń, siodło oraz kask jeździecki",
-      "Opieka profesjonalnego instruktora i przerwa na chłodny napój"
-    ],
-    "excluded": [
-      "Długie spodnie oraz zakryte obuwie jeździeckie (we własnym zakresie)",
-      "Napiwki"
-    ],
-    "goodToKnow": [
-      "Minimalny wiek do samodzielnej jazdy wynosi 12 lat; maksymalna waga jeźdźca to ok. 95 kg ze względu na dobrostan koni.",
-      "Prosimy o założenie długich wygodnych spodni i zakrytych butów sportowych lub sztybletów, aby uniknąć otarć.",
-      "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
-    ],
-    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu ze względu na pogodę są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Orientacyjny harmonogram całoroczny — latem poranne jazdy zapewniają większy komfort, a od jesieni do wiosny sprzyja rześkie nadmorskie powietrze. Wymaga potwierdzenia organizatora.",
-    "weatherDependency": {
-      "note": "Szlaki sosnowe i plażowe wymagają bezpiecznego podłoża i umiarkowanego wiatru; podczas burz jazdy mogą zostać przełożone."
-    },
-    "languages": [
-      "angielski",
-      "francuski"
-    ],
-    "checkpoints": {
-      "cp-hrs-1": {
-        "title": "Przyjazd do stajni i dobór koni",
-        "locationName": "Nadmorska stajnia w Skanes / na wybrzeżu",
-        "illustrativeTime": "~09:00",
-        "summary": "Dopasowanie kasku, krótka ocena umiejętności i przydział konia.",
-        "expandableNotes": "Na ujeżdżalni jeźdźcy otrzymują krótkie wskazówki dotyczące wodzy i dosiadu."
-      },
-      "cp-hrs-2": {
-        "title": "Szlak przez las sosnowy i przy lagunie",
-        "locationName": "Pas nadmorski Sahelu",
-        "illustrativeTime": "~09:35",
-        "summary": "Przejazd piaszczystymi duktami obok nadbrzeżnych zarośli i brzegów laguny.",
-        "expandableNotes": "Spokojny odcinek rozgrzewkowy przed wyjazdem na otwartą plażę."
-      },
-      "cp-hrs-3": {
-        "title": "Odcinek wzdłuż brzegu Morza Śródziemnego",
-        "locationName": "Spokojna piaszczysta plaża",
-        "illustrativeTime": "~10:20",
-        "summary": "Jazda równolegle do łagodnych fal morskich po szerokim, spokojnym piasku.",
-        "expandableNotes": "Zaawansowane grupy w opcji VIP mogą kłusować i galopować tam, gdzie pozwala na to przestrzeń plaży."
-      },
-      "cp-hrs-4": {
-        "title": "Poczęstunek na ranczu i powrót",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~11:30",
-        "summary": "Rozstępowanie koni na ranczu z przerwą na wodę lub herbatę przed odwiezieniem do hotelu.",
-        "expandableNotes": "Na zapytanie dostępna także popołudniowa tura o 16:30 w świetle złotej godziny."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Czy osoby zupełnie początkujące mogą wziąć udział w jeździe nad morzem?",
-        "answer": "Tak — wariant standardowy (grupowy) utrzymuje spokojne tempo stępa z instruktorami prowadzącymi lub idącymi obok początkujących jeźdźców."
-      }
-    ],
-    "departureOptions": {
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-hrs-grp": {
-            "title": "Wycieczka standardowa: przejażdżka brzegiem morza (początkujący / mieszana)",
-            "description": "90-minutowa jazda z instruktorem przez piaszczyste wydmy i laski sosnowe.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mon-hrs-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-hrs-grp": {
-            "title": "Wycieczka standardowa: przejażdżka brzegiem morza",
-            "description": "Cena obejmuje transfer z hotelu w Sousse do nadmorskich stajni.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "sou-hrs-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-hrs-grp": {
-            "title": "Wycieczka standardowa: przejażdżka brzegiem morza",
-            "description": "Cena obejmuje transfer z Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "pek-hrs-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "hammamet": {
-        "cityName": "Hammamet",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "ham-hrs-grp": {
-            "title": "Wycieczka standardowa: przejażdżka brzegiem morza",
-            "description": "Szlak dziką plażą i nad laguną w południowym Hammamecie.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "ham-hrs-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      }
-    }
-  },
   "zaghouan-zriba-el-oulia-mountain-hike": {
     "title": "Świątynia Wody w Zaghouan, trekking w Zriba El Oulia i Takrouna",
     "subtitle": "Wędrówka po kamiennych wioskach górskich u stóp Djebel Zaghouan, wizyta w rzymskiej Świątyni Wody Hadriana i przystanek na klifie Takrouna.",
@@ -4338,158 +3490,6 @@
             "priceRule": {
               "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
             }
-          }
-        }
-      }
-    }
-  },
-  "quad-camel-coastal-hergla-combo": {
-    "title": "Pakiet aktywny: Port El Kantaoui, klify Hergli, wielbłądy i quady",
-    "subtitle": "Połącz spacer po marinie Port El Kantaoui, klifową wioskę rybacką Hergla, przejażdżkę na wielbłądzie, quady i degustację ciepłego chleba tabouna w jedno aktywne przedpołudnie.",
-    "destinationRegion": "Port El Kantaoui, Chott Mariem i Hergla",
-    "durationLabel": "Pół dnia · 5 godz. 30 min",
-    "summary": "Połącz cztery charakterystyczne atrakcje Sahelu w jednej spójnej półdniowej wycieczce: marinę Port El Kantaoui, pętlę quadami, przejażdżkę na wielbłądzie z degustacją chleba oraz białe klify Hergli.",
-    "editorialDescription": "Idealna propozycja dla aktywnych podróżników dysponujących ograniczoną liczbą dni urlopu — ta półdniowa pętla spina najciekawsze przystanki wiejskie i nadmorskie północnego Sahelu bez straty czasu na dojazdy. Zaczynamy od spaceru z przewodnikiem pod andaluzyjskimi łukami mariny Port El Kantaoui, a następnie na szlakach oliwnych Chott Mariem łączymy jazdę quadem z krótką przejażdżką na dromaderze.\n\nPo posileniu się gorącym chlebem tabouna i lokalną oliwą ruszamy dziesięć minut na północ do cichej, bielonej miejscowości Hergla — wzniesionej na efektownych morskich klifach i słynącej z wyrobów plecionych z trawy esparto — przed powrotem do hotelu.",
-    "highlights": [
-      "Spacer z przewodnikiem po marinie Port El Kantaoui",
-      "45-minutowa pętla quadem + 30-minutowa przejażdżka na dromaderze w Chott Mariem",
-      "Degustacja świeżo pieczonego chleba tabouna i oliwy z oliwek",
-      "Przystanek fotograficzny i rzemieślniczy w klifowej wiosce rybackiej Hergla"
-    ],
-    "included": [
-      "Transport w obie strony z hotelu oraz opieka pilota",
-      "Wspólny przejazd quadem, kask oraz karawana na dromaderach",
-      "Degustacja chleba tabouna, oliwy z oliwek i herbaty miętowej"
-    ],
-    "excluded": [
-      "Pełny obiad (obiad z owoców morza w Hergli płatny na miejscu)",
-      "Dopłata do quada pojedynczego, chusta na kurz oraz napiwki"
-    ],
-    "goodToKnow": [
-      "Minimalny wiek do samodzielnego prowadzenia quada to 18 lat; młodsi uczestnicy jadą jako pasażerowie quada i na wielbłądzie z opiekunem.",
-      "Prosimy o założenie zakrytych butów i okularów przeciwsłonecznych.",
-      "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
-    ],
-    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu ze względu na pogodę są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Orientacyjny harmonogram całoroczny — poranne godziny zapewniają przyjemne warunki do jazdy quadem i na wielbłądach o każdej porze roku. Wymaga potwierdzenia organizatora.",
-    "weatherDependency": {
-      "note": "Plenerowe odcinki tras oraz nadmorskie punkty widokowe mogą ulec korekcie w czasie ulewnego deszczu lub silnego wiatru."
-    },
-    "languages": [
-      "angielski",
-      "francuski",
-      "polski"
-    ],
-    "checkpoints": {
-      "cp-cmb-1": {
-        "title": "Spacer po marinie Port El Kantaoui",
-        "locationName": "Port El Kantaoui",
-        "illustrativeTime": "~08:30",
-        "summary": "Poranna zbiórka w andaluzyjskim porcie jachtowym.",
-        "expandableNotes": "Krótka przerwa na espresso lub przechadzkę po porcie przed wyjazdem na północ."
-      },
-      "cp-cmb-2": {
-        "title": "Quady i wielbłądy w Chott Mariem",
-        "locationName": "Chott Mariem",
-        "illustrativeTime": "~09:50",
-        "summary": "Następujące po sobie pętla quadem oraz przejażdżka na wielbłądach w gajach oliwnych z degustacją chleba tabouna.",
-        "expandableNotes": "Quady dwuosobowe są dzielone po 2 osoby na pojazd, o ile nie wybrano dopłaty do quada solo."
-      },
-      "cp-cmb-3": {
-        "title": "Klifowa miejscowość Hergla",
-        "locationName": "Hergla",
-        "illustrativeTime": "~12:15",
-        "summary": "Spacer obok nadmorskiego cmentarza na klifie, bielonych zaułków i pracowni koszykarstwa z esparto.",
-        "expandableNotes": "Rozległe widoki na Zatokę Hammamet."
-      },
-      "cp-cmb-4": {
-        "title": "Powrót do hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~14:00",
-        "summary": "Popołudniowy transfer powrotny do hotelu.",
-        "expandableNotes": "Powrót pozostawia dużo czasu na popołudniowy relaks na plaży."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Czy w cenie podstawowej zawarta jest zarówno jazda quadem, jak i na wielbłądzie?",
-        "answer": "Tak — cena obejmuje zarówno pętlę quadem z przewodnikiem, jak i przejażdżkę na wielbłądzie oraz degustację chleba i oliwy."
-      }
-    ],
-    "departureOptions": {
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-cmb-grp": {
-            "title": "Wycieczka standardowa: półdniowy pakiet aktywności z degustacją",
-            "description": "Obejmuje spacer po marinie, postój na klifie w Hergli, przejażdżkę na wielbłądzie i quadem oraz degustację chleba.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-cmb-grp": {
-            "title": "Wycieczka standardowa: półdniowy pakiet aktywności z degustacją",
-            "description": "Odbiór w strefie Sousse Boujaffar.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          }
-        }
-      },
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-cmb-grp": {
-            "title": "Wycieczka standardowa: półdniowy pakiet aktywności z degustacją",
-            "description": "Rozpoczęcie tuż przy marinie Port El Kantaoui.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          }
-        }
-      },
-      "hammamet": {
-        "cityName": "Hammamet",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "ham-cmb-grp": {
-            "title": "Wycieczka standardowa: półdniowy pakiet aktywności z degustacją",
-            "description": "Poranny transfer z Hammametu na południe.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
           }
         }
       }
@@ -6850,7 +5850,7 @@
     "title": "Zriba El Oulia i Zaghouan",
     "subtitle": "Górskie powietrze, pusta wioska i źródło, które zasilało Kartaginę.",
     "destinationRegion": "Region Zaghouan",
-    "durationLabel": "Cały dzień · 8 godz. 45 min",
+    "durationLabel": "Cały dzień · 6 godz. 45 min",
     "summary": "Dzień wśród wzgórz: kamienna Zriba El Oulia, stare miasto Zaghouan i rzymska Świątynia Wód.",
     "editorialDescription": "Wystarczy na jeden dzień zostawić plażę, a zmienia się nawet powietrze. Najpierw Zriba El Oulia, wioska z ochrowego kamienia otoczona górami.\n\nZaghouan jest bardziej zielone. Ze skał wypływają tu źródła, a Rzymianie wznieśli przy jednym z nich świątynię i poprowadzili wodę 132 kilometry aż do Kartaginy. Między jednym a drugim miejscem jest czas na obiad u stóp gór.",
     "highlights": [
@@ -6891,34 +5891,34 @@
         "title": "Odbiór i wyjazd",
         "locationName": "Monastyr",
         "summary": "Dokładną godzinę i miejsce odbioru organizator potwierdza dzień wcześniej.",
-        "illustrativeTime": "~07:45"
+        "illustrativeTime": "~08:30"
       },
       "cp-zza-2": {
         "title": "Zriba El Oulia",
         "locationName": "Zriba El Oulia",
         "summary": "Kamienne uliczki, mały meczet i widok na równinę.",
         "expandableNotes": "W dużej mierze opuszczona wioska amazyska z ochrowego kamienia, położona na przełęczy między dwoma skalnymi szczytami. Mały meczet wciąż góruje nad pustymi uliczkami i równiną.",
-        "illustrativeTime": "~09:40"
+        "illustrativeTime": "~09:25"
       },
       "cp-zza-3": {
         "title": "Zaghouan",
         "locationName": "Zaghouan",
         "summary": "Przerwa na obiad i spacer po starych uliczkach u stóp góry.",
         "expandableNotes": "Miasteczko na zboczu pod grzbietem Dżabal Zaghouan, znane ze źródeł i z róż, które jako pierwsi uprawiali tu uchodźcy z Hiszpanii.",
-        "illustrativeTime": "~11:45"
+        "illustrativeTime": "~11:30"
       },
       "cp-zza-4": {
         "title": "Świątynia Wód w Zaghouan",
         "locationName": "Świątynia Wód w Zaghouan",
         "summary": "Rzymskie sanktuarium u źródła, gdzie zaczynał się akwedukt do Kartaginy.",
         "expandableNotes": "Rzymskie sanktuarium przy źródle, które zasilało Kartaginę. Stąd akwedukt prowadził wodę przez 132 kilometry.",
-        "illustrativeTime": "~13:20"
+        "illustrativeTime": "~13:05"
       },
       "cp-zza-5": {
         "title": "Powrót w okolice hotelu",
         "locationName": "Monastyr",
         "summary": "Powrót do tej samej strefy odbioru.",
-        "illustrativeTime": "~16:30"
+        "illustrativeTime": "~15:15"
       }
     },
     "faqs": [
@@ -7055,10 +6055,7 @@
               "francuski",
               "niemiecki",
               "polski"
-            ],
-            "priceRule": {
-              "priceNote": "Poglądowa cena za osobę, do potwierdzenia przez organizatora."
-            }
+            ]
           },
           "zza-hammamet-vip": {
             "title": "Wycieczka VIP",
@@ -10445,505 +9442,6 @@
       }
     }
   },
-  "sahel-buggy-offroad-olive-safari": {
-    "title": "Buggy wśród gajów oliwnych",
-    "subtitle": "Godzina kurzu, polnych dróg i wiejskiego powietrza niedaleko Port El Kantaoui.",
-    "destinationRegion": "Chott Mariem i okolice Sahelu",
-    "durationLabel": "Pół dnia · 3 godz. 25 min",
-    "summary": "Przejazd buggy z przewodnikiem po polnych drogach za wybrzeżem, z krótkim szkoleniem na początku i miętową herbatą na koniec.",
-    "editorialDescription": "Buggy jest łatwiejsze niż quad: siedzi się obok siebie, w pasach, i prowadzi kierownicą. Po krótkim szkoleniu grupa jedzie za przewodnikiem piaszczystymi drogami między oliwkami.\n\nTo krótki wypad, który mieści się przed obiadem, więc reszta dnia jest wolna.",
-    "highlights": [
-      "Godzina jazdy z przewodnikiem",
-      "Dwa miejsca, więc możesz jechać z dzieckiem lub partnerem",
-      "Przerwa na miętową herbatę",
-      "Powrót przed obiadem"
-    ],
-    "included": [
-      "Transport w obie strony",
-      "Buggy, kask i paliwo",
-      "Przewodnik i miętowa herbata"
-    ],
-    "excluded": [
-      "Wypożyczenie gogli lub chusty",
-      "Napiwki i wydatki własne"
-    ],
-    "goodToKnow": [
-      "Kierowca musi mieć ukończone 18 lat i prawo jazdy. Zasady potwierdza organizator.",
-      "Dzieci jadą jako pasażerowie, a minimalny wzrost określa organizator.",
-      "Niezalecane w ciąży i przy problemach z kręgosłupem.",
-      "Ceny dla dzieci organizator potwierdza w wycenie.",
-      "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
-    ],
-    "cancellationPolicy": "Warunki bezpłatnej anulacji potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Przez cały rok. W lipcu i sierpniu wybierz poranek, zanim zrobi się gorąco.",
-    "weatherDependency": {
-      "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
-    },
-    "languages": [
-      "angielski",
-      "francuski",
-      "niemiecki",
-      "polski"
-    ],
-    "checkpoints": {
-      "bug-dep": {
-        "title": "Odbiór z hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~08:00",
-        "summary": "Do bazy za wybrzeżem.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
-      },
-      "bug-brief": {
-        "title": "Szkolenie i kaski",
-        "locationName": "Chott Mariem",
-        "illustrativeTime": "~08:45",
-        "summary": "Obsługa pojazdu i sygnały ręczne.",
-        "expandableNotes": "Wymagane pełne buty."
-      },
-      "bug-ride": {
-        "title": "Przejazd przez gaje",
-        "locationName": "Gaje oliwne",
-        "illustrativeTime": "~09:15",
-        "summary": "Piaszczyste drogi i przerwa na miętową herbatę.",
-        "expandableNotes": "Będzie kurz."
-      },
-      "bug-ret": {
-        "title": "Powrót do hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~11:25",
-        "summary": "Powrót na obiad.",
-        "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Czy cena jest za osobę, czy za buggy?",
-        "answer": "Za osobę. Dwie osoby jadą jednym buggy."
-      }
-    ],
-    "departureOptions": {
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-bug-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Przejazd z przewodnikiem w małej kolumnie.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "pek-bug-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-bug-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Przejazd z przewodnikiem w małej kolumnie.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "sou-bug-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-bug-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Przejazd z przewodnikiem w małej kolumnie.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mon-bug-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "mahdia": {
-        "cityName": "Mahdia",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mah-bug-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Przejazd z przewodnikiem w małej kolumnie.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mah-bug-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "hammamet": {
-        "cityName": "Hammamet",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "ham-bug-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Przejazd z przewodnikiem w małej kolumnie.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "ham-bug-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      }
-    }
-  },
-  "mediterranean-watersports-jetski-parasail-bay": {
-    "title": "Parasailing i skuter wodny w Port El Kantaoui",
-    "subtitle": "Zobacz zatokę z góry, a potem przemknij przez nią na skuterze.",
-    "destinationRegion": "Zatoka Port El Kantaoui",
-    "durationLabel": "Pół dnia · 3 godz. 40 min",
-    "summary": "Jeden lot na spadochronie za motorówką i jedna przejażdżka skuterem w jedno spokojne przedpołudnie, ze szkoleniem, kamizelkami i czasem na plaży.",
-    "editorialDescription": "To najprostszy sposób, by spróbować obu atrakcji. Po szkoleniu w porcie motorówka unosi Cię nad zatokę na krótki lot. Potem czas na skuter wodny, z instruktorem w pobliżu.\n\nO kolejności decyduje morze. Przy zbyt silnym wietrze organizator przenosi zajęcia na inny termin.",
-    "highlights": [
-      "Jeden lot nad zatoką",
-      "Jedna przejażdżka skuterem z instruktorem",
-      "Kamizelka i szkolenie w cenie",
-      "Czas na kąpiel przed powrotem"
-    ],
-    "included": [
-      "Transport w obie strony",
-      "Jeden lot i jedna przejażdżka skuterem",
-      "Kamizelka i instruktor"
-    ],
-    "excluded": [
-      "Zdjęcia i film",
-      "Leżaki i napoje",
-      "Napiwki i wydatki własne"
-    ],
-    "goodToKnow": [
-      "Skuter może prowadzić osoba od 16 lat. Młodsi jadą z instruktorem.",
-      "Przy parasailingu obowiązuje minimalna waga, którą potwierdza organizator.",
-      "Niezalecane w ciąży.",
-      "Ceny dla dzieci organizator potwierdza w wycenie.",
-      "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
-    ],
-    "cancellationPolicy": "Warunki bezpłatnej anulacji potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Tylko od maja do października. Morze jest najcieplejsze w lipcu, sierpniu i wrześniu.",
-    "weatherDependency": {
-      "note": "Zależy od morza i wiatru. Organizator może przenieść zajęcia."
-    },
-    "languages": [
-      "angielski",
-      "francuski",
-      "niemiecki",
-      "polski"
-    ],
-    "checkpoints": {
-      "wsp-dep": {
-        "title": "Odbiór z hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~09:00",
-        "summary": "Do portu.",
-        "expandableNotes": "Dokładną godzinę odbioru organizator potwierdza dzień wcześniej."
-      },
-      "wsp-brief": {
-        "title": "Szkolenie w porcie",
-        "locationName": "Port El Kantaoui",
-        "illustrativeTime": "~09:40",
-        "summary": "Kamizelki, zasady bezpieczeństwa i sygnały.",
-        "expandableNotes": "Wartościowe rzeczy zostaw w hotelu."
-      },
-      "wsp-sea": {
-        "title": "Parasailing i skuter wodny",
-        "locationName": "Zatoka Port El Kantaoui",
-        "illustrativeTime": "~10:20",
-        "summary": "Jeden lot, jedna przejażdżka i czas na kąpiel.",
-        "expandableNotes": "Kolejność zależy od wiatru."
-      },
-      "wsp-ret": {
-        "title": "Powrót do hotelu",
-        "locationName": "Wybrane miasto wyjazdu",
-        "illustrativeTime": "~12:40",
-        "summary": "Powrót na późny obiad.",
-        "expandableNotes": "Godzina przyjazdu zależy od ruchu i położenia hotelu."
-      }
-    },
-    "faqs": [
-      {
-        "question": "Co się stanie, gdy będzie wietrznie?",
-        "answer": "Organizator zaproponuje inny termin. Bezpieczeństwo jest najważniejsze."
-      }
-    ],
-    "departureOptions": {
-      "port-el-kantaoui": {
-        "cityName": "Port El Kantaoui",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "pek-wsp-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólne zajęcia z instruktorem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "pek-wsp-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "sousse": {
-        "cityName": "Sousse",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "sou-wsp-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólne zajęcia z instruktorem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "sou-wsp-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "monastir": {
-        "cityName": "Monastyr",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mon-wsp-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólne zajęcia z instruktorem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mon-wsp-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "mahdia": {
-        "cityName": "Mahdia",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "mah-wsp-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólne zajęcia z instruktorem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "mah-wsp-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      },
-      "hammamet": {
-        "cityName": "Hammamet",
-        "schedule": {
-          "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
-        },
-        "variants": {
-          "ham-wsp-grp": {
-            "title": "Wycieczka standardowa",
-            "description": "Wspólne zajęcia z instruktorem.",
-            "vehicleLabel": "Klimatyzowany minibus lub autokar",
-            "languages": [
-              "angielski",
-              "francuski",
-              "niemiecki",
-              "polski"
-            ]
-          },
-          "ham-wsp-pvt": {
-            "title": "Wycieczka VIP",
-            "description": "Bardziej osobista wersja tej trasy, z ustaleniami dopasowanymi do Twojej grupy. Szczegóły usług potwierdzamy przy rezerwacji.",
-            "vehicleLabel": "Klimatyzowany transport, pojazd potwierdza organizator",
-            "languages": [
-              "angielski",
-              "francuski",
-              "włoski",
-              "niemiecki",
-              "arabski"
-            ],
-            "priceRule": {
-              "priceNote": "Orientacyjna cena demonstracyjna za osobę. Ostateczną stawkę VIP i zakres usług potwierdza organizator."
-            }
-          }
-        }
-      }
-    }
-  },
   "eight-day-deep-south-ksour-and-oases": {
     "title": "Osiem dni na dalekim południu: ksary, wydmy i górskie oazy",
     "subtitle": "Berberyjskie wioski i spichlerze południa, dwie noce na pustyni i kaniony przy granicy z Algierią.",
@@ -14295,7 +12793,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godziny orientacyjne. Organizator potwierdza godzinę odbioru z hotelu po przyjęciu zapytania."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14830,7 +13328,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14945,7 +13443,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15047,7 +13545,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15149,7 +13647,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15251,7 +13749,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15353,7 +13851,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15455,7 +13953,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15562,7 +14060,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15663,7 +14161,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15765,7 +14263,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15871,7 +14369,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15973,7 +14471,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godzinę odbioru i plan dnia potwierdza przewodnik."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."

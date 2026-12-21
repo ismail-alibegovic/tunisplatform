@@ -231,7 +231,8 @@ export function getCircuitPlan(
     ];
     days.push({
       day,
-      title: places.join(" · ") || night?.title || onDay[0]?.title || "",
+      // A day the listing gives no stop for: the guide plans it with the guests.
+      title: places.join(" · ") || night?.title || onDay[0]?.title || copy.derived.dayWithGuide,
       summary: onDay.find((stop) => stop.type === "attraction")?.summary ?? night?.summary ?? "",
       meals: { breakfast: "to-confirm", lunch: "to-confirm", dinner: "to-confirm" },
       stayId,
@@ -256,8 +257,8 @@ export function getCircuitPlan(
   return {
     explicit: false,
     nights: tour.durationDays - 1,
-    arrival: ALL_ENDPOINTS,
-    departure: ALL_ENDPOINTS,
+    arrival: tour.primaryDepartureCity === "djerba" ? ["hotel"] : ALL_ENDPOINTS,
+    departure: tour.primaryDepartureCity === "djerba" ? ["hotel"] : ALL_ENDPOINTS,
     endpointNote: copy.derived.endpointNote,
     days,
     stays,

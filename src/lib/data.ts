@@ -124,10 +124,8 @@ export async function getDestinationDossierBySlug(
  * Load FAQs attached to a specific excursion slug in data/excursions.json.
  */
 export async function getTourFaqs(slug: string): Promise<FaqItem[]> {
-  const records = await readDataFile(
-    "excursions.json",
-    z.array(TourFaqRecordSchema),
-  );
+  const file = /-t\d+$/.test(slug) ? "tours-sans-soucis.json" : "excursions.json";
+  const records = await readDataFile(file, z.array(TourFaqRecordSchema));
   return records.find((item) => item.slug === slug)?.faqs ?? [];
 }
 

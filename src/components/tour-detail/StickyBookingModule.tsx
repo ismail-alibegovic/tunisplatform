@@ -1,5 +1,7 @@
 "use client";
 
+import { quoteUnitLabel } from "@/lib/quotePrice";
+
 import { useToday } from "@/lib/useToday";
 import {
   useEffect,
@@ -751,7 +753,8 @@ export function StickyBookingModule({
         price:
           variant.priceRule.basis === "per-person" && amount && amount > 0
             ? money(amount)
-            : null,
+            : variant.priceRule.quotePrice ? money(variant.priceRule.quotePrice.amount) : null,
+        quotePrice: variant.priceRule.quotePrice,
         selected: !effectiveVipEnquiryMode && variant.id === activeVariant.id,
         select: () => handleSelectVariant(variant),
       };
@@ -761,6 +764,7 @@ export function StickyBookingModule({
       : [
           {
             key: "vip-enquiry",
+            quotePrice: undefined,
             testId: "booking-variant-vip-enquiry",
             tourType: "private" as const,
             title: messages.terminology.vipExperience,
@@ -1020,7 +1024,7 @@ export function StickyBookingModule({
                   </span>
                   {tier.price && (
                     <span className="block text-[13px] opacity-80">
-                      {messages.terminology.perPerson}
+                      {tier.quotePrice ? quoteUnitLabel(tier.quotePrice, locale) : messages.terminology.perPerson}
                     </span>
                   )}
                 </span>
@@ -1418,11 +1422,12 @@ export function StickyBookingModule({
                 )}
               >
                 {isHeaderOnRequest || activeUnitAmount === null
-                  ? onRequestLabel
+                  ? !effectiveVipEnquiryMode && rule.quotePrice ? money(rule.quotePrice.amount) : onRequestLabel
                   : money(activeUnitAmount)}
               </span>
               <span className="block truncate text-[13px] text-slate">
                 {!isHeaderOnRequest && `${messages.terminology.perPerson}, `}
+                {isHeaderOnRequest && !effectiveVipEnquiryMode && rule.quotePrice && `${quoteUnitLabel(rule.quotePrice, locale)}, `}
                 {activeOption.cityName}
               </span>
             </p>

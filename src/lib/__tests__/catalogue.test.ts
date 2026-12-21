@@ -64,12 +64,12 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(70);
+    expect(tours).toHaveLength(63);
     expect(destinations).toHaveLength(7);
     expect(collections).toHaveLength(15);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(70);
+    expect(dataset.tours).toHaveLength(96);
     expect(dataset.departureCities).toHaveLength(7);
     expect(dataset.collections).toHaveLength(15);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
@@ -77,7 +77,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(destinations.every((d) => d.countrySlug === "tunisia")).toBe(true);
   });
 
-  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), Djerba only on its 7 authorised products, and zero Zarzis", async () => {
+  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), the original Djerba products and no Zarzis departure hub", async () => {
     const catalog = await getServerCatalogService();
     const cities = catalog.getAllDepartureCities();
     const citySlugs = cities.map((c) => c.slug);
@@ -87,16 +87,15 @@ describe("catalogue data integrity & schema conformance", () => {
       "monastir",
     ]);
 
-    const serialized = JSON.stringify(catalog.getAllTours()).toLowerCase();
-    expect(serialized).not.toContain('"zarzis"');
+    expect(catalog.getAllTours().flatMap((tour) => tour.departureCitySlugs)).not.toContain("zarzis");
     const fromDjerba = catalog.getToursByDepartureCity("djerba").map((t) => t.slug).sort();
-    expect(fromDjerba).toEqual([...DJERBA_PRODUCT_SLUGS].sort());
+    expect(fromDjerba.filter((slug) => !/-t\d+$/.test(slug))).toEqual([...DJERBA_PRODUCT_SLUGS].sort());
 
     const monastirTours = catalog.getToursByDepartureCity("monastir");
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(56);
+    expect(slugs.size).toBe(78);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -116,6 +115,12 @@ describe("catalogue data integrity & schema conformance", () => {
         tour.durationHours,
         `${tour.slug}: top-level durationHours must match primary option`,
       ).toBeCloseTo(primaryOption!.schedule.durationHours, 2);
+
+      if (primaryOption!.schedule.departureTime === "—") {
+        expect(tour.departureOptions.every((option) => !option.availability.instantConfirmation)).toBe(true);
+        expect(tour.checkpoints.every((stop) => !stop.illustrativeTime)).toBe(true);
+        continue;
+      }
 
       // Verify first and last checkpoint illustrative times align with primary departure/return
       const firstCpTime = (tour.checkpoints[0].illustrativeTime ?? "").replace(/^~/, "");
@@ -198,7 +203,8 @@ describe("catalogue data integrity & schema conformance", () => {
 
     for (const category of EXPERIENCE_CATEGORY_SLUGS) {
       const catTours = tours.filter((t) => t.category === category);
-      expect(catTours.length).toBeGreaterThanOrEqual(3);
+      // Adventure keeps one (the Zriba ridge hike) after the riding, quad and buggy trips left the starting offer.
+      expect(catTours.length, category).toBeGreaterThanOrEqual(category === "adventure-outdoor" ? 1 : 3);
     }
 
     for (const tour of tours) {
@@ -215,13 +221,13 @@ describe("catalogue data integrity & schema conformance", () => {
     const archived = (await loadCatalogDatasetFromDisk()).tours.filter(
       (tour) => tour.durationDays >= 3,
     );
-    expect(archived).toHaveLength(14);
+    expect(archived).toHaveLength(18);
     expect(archived.map((tour) => catalog.getTourBySlug(tour.slug))).toEqual(
-      Array(14).fill(undefined),
+      Array(18).fill(undefined),
     );
   });
 
-  it("verifies every tour has 4-8 distinct local .webp images that exist on disk and match media-manifest.json", async () => {
+  it("verifies every tour has a gallery of distinct local .webp images that exist on disk and match media-manifest.json", async () => {
     const [catalog, manifest, dossiers] = await Promise.all([
       getServerCatalogService(),
       getMediaManifest(),
@@ -237,7 +243,9 @@ describe("catalogue data integrity & schema conformance", () => {
     }
 
     for (const tour of catalog.getAllTours()) {
-      expect(tour.images.length).toBeGreaterThanOrEqual(4);
+      // Supplier listings show only photos of their own stops, so a short gallery is allowed.
+      const supplier = /-t\d+$/.test(tour.slug) || DJERBA_PRODUCT_SLUGS.includes(tour.slug);
+      expect(tour.images.length, tour.slug).toBeGreaterThanOrEqual(supplier ? 1 : 4);
       expect(tour.images.length).toBeLessThanOrEqual(8);
 
       const uniqueIds = new Set(tour.images.map((img) => img.id));
@@ -466,7 +474,7 @@ describe("catalogue data integrity & schema conformance", () => {
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
     expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(7);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(56);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(78);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
       "ADM-2026-MON01",

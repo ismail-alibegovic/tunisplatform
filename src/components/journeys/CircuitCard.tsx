@@ -11,7 +11,8 @@ import { formatPriceEur } from "@/lib/i18n/formatting";
 import { fill } from "@/lib/i18n/pages";
 import { cn } from "@/lib/utils";
 import type { CircuitTheme } from "@/lib/circuitView";
-import type { Season } from "@/types/domain";
+import { quoteUnitLabel } from "@/lib/quotePrice";
+import type { QuotePrice, Season } from "@/types/domain";
 
 /** The few facts a card shows, so lists do not carry whole itineraries. */
 export interface CircuitSummary {
@@ -28,6 +29,7 @@ export interface CircuitSummary {
   route: string;
   standard: number | null;
   vip: number | null;
+  quotePrice?: QuotePrice;
   photo: { src: string; alt: string };
   recommendedSeasons: Season[];
   operatingMonths: number[];
@@ -174,7 +176,12 @@ export function CircuitCard({
         )}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-3 pt-4">
           <p className="leading-tight">
-            {price === null || circuit.standard === null ? (
+            {price === null && circuit.quotePrice ? (
+              <>
+                <span className="text-lg font-extrabold">{formatPriceEur(circuit.quotePrice.amount, locale)}</span>
+                <span className="block text-[13px] text-slate">{quoteUnitLabel(circuit.quotePrice, locale)}</span>
+              </>
+            ) : price === null || circuit.standard === null ? (
               <span className="text-lg font-extrabold tracking-[-0.03em]">
                 {price === null
                   ? getJourneysCopy(locale).booking.onRequest

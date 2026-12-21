@@ -48,7 +48,9 @@ describe("back at the hotel by", () => {
         expect(found.length).toBeGreaterThanOrEqual(previous);
         previous = found.length;
       }
-      expect(previous).toBeGreaterThan(0);
+      // Djerba trips have no confirmed return time; the guide confirms the timings.
+      if (city === "djerba") expect(previous).toBe(0);
+      else expect(previous).toBeGreaterThan(0);
     });
   }
 

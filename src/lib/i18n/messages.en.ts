@@ -1022,7 +1022,7 @@ export const enMessages: Messages = {
       eyebrow: "Short & Half-Day Escapes",
       title: "A little adventure. Plenty of time to relax.",
       subtitle:
-        "You don't need to give up a whole resort day to experience Tunisia. Choose 2.5 to 5-hour outings — from Monastir's Ribat and Sahel olive-grove quads to an afternoon pirate-boat cruise — and be back in time for dinner.",
+        "You don't need to give up a whole resort day to experience Tunisia. Choose 2.5 to 5-hour outings — from Monastir's Ribat to an afternoon pirate-boat cruise — and be back in time for dinner.",
       cta: "Browse Half-Day Outings",
       viewCollectionCta: "Perfect for Your Hotel Holiday",
     },
@@ -1191,7 +1191,7 @@ export const enMessages: Messages = {
     filtersTitle: "Filter Excursions",
     clearFilters: "Reset filters",
     searchLabel: "Keyword search",
-    searchPlaceholder: "El Jem, Sahara, Kuriat, quad...",
+    searchPlaceholder: "El Jem, Sahara, Kuriat, Djerba...",
     departureCityLabel: "Departure city",
     allCities: "All departure cities",
     categoryLabel: "Category",

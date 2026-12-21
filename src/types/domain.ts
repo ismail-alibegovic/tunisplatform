@@ -205,7 +205,15 @@ export const TourAvailabilitySchema = z.object({
 });
 export type TourAvailability = z.infer<typeof TourAvailabilitySchema>;
 
+const QuotePriceSchema = z.object({
+  amount: z.number().positive(),
+  unit: z.enum(["per-person", "per-group", "per-vehicle", "unspecified"]),
+  groupSize: z.number().int().positive().optional(),
+});
+export type QuotePrice = z.infer<typeof QuotePriceSchema>;
+
 export const TourPriceRuleSchema = z.object({
+  quotePrice: QuotePriceSchema.optional(),
   id: z.string().min(1),
   basis: PricingBasisSchema,
   currency: CurrencyCodeSchema.default("EUR"),

@@ -29,6 +29,8 @@ export function pickupWindowFor(
 ): string | null {
   if (!zoneWindow) return null;
   const departure = minutes(departureTime);
+  // No confirmed departure ("—"): a generic zone window would be a made-up time.
+  if (departure === null && /\d:\d{2}/.test(zoneWindow)) return null;
   const times = [...zoneWindow.matchAll(CLOCK)].map(
     (m) => Number(m[1]) * 60 + Number(m[2]),
   );
@@ -49,5 +51,23 @@ export function pickupWindowText(
   departureTime: string,
   locale: string,
 ): string {
-  return pickupWindowFor(zoneWindow, departureTime) ?? pickupConfirmedLabel(locale);
+  return (
+    pickupWindowFor(zoneWindow, departureTime) ??
+    (minutes(departureTime) === null ? guideConfirmsLabel(locale) : pickupConfirmedLabel(locale))
+  );
+}
+
+/** Said instead of a clock time when the operator has not confirmed one. */
+export function guideConfirmsLabel(locale: string): string {
+  return tx(locale, "Your guide confirms the pickup time", "Godzinę odbioru potwierdza przewodnik");
+}
+
+/** "07:45" as given, or the guide line when there is no confirmed time ("—"). */
+export function scheduleTimeText(time: string | undefined, locale: string): string {
+  return time && minutes(time) !== null ? time : guideConfirmsLabel(locale);
+}
+
+/** "07:45 – 17:15", or the guide line when the departure is not confirmed. */
+export function scheduleSpanText(departure: string, back: string, locale: string): string {
+  return minutes(departure) === null ? guideConfirmsLabel(locale) : `${departure} – ${back}`;
 }

@@ -79,7 +79,7 @@ export const DEPARTURE_HUBS: DepartureHubMeta[] = [
     regionLabel: "Sousse Marina Resort",
     isPrimary: false,
     shortDescription:
-      "Andalusian-style marina with pirate-boat cruises, parasailing, quad trails and cultural tours close by.",
+      "Andalusian-style marina with pirate-boat cruises and cultural tours close by.",
     coordinates: [35.8931, 10.5942],
   },
   {
@@ -113,14 +113,14 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategoryMeta[] = [
     name: "Mediterranean & Coastal",
     shortName: "Coastal",
     description:
-      "Kuriat Islands boat days, wooden boat cruises, sea fishing and turquoise lagoon swims.",
+      "Kuriat Islands boat days, wooden boat cruises and turquoise lagoon swims.",
   },
   {
     slug: "adventure-outdoor",
     name: "Adventure & Outdoor",
     shortName: "Adventure",
     description:
-      "Sahel olive-grove quad trails, coastal horseback rides, desert 4x4 tracks, and canyon hikes.",
+      "Desert 4x4 tracks and canyon hikes.",
   },
   {
     slug: "family",
@@ -210,7 +210,7 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       name: "Port El Kantaoui",
       regionLabel: "Sousse Marina Resort",
       shortDescription:
-        "Andalusian-style marina with pirate-boat cruises, parasailing, quad trails and cultural tours close by.",
+        "Andalusian-style marina with pirate-boat cruises and cultural tours close by.",
     },
     djerba: {
       name: "Djerba",
@@ -254,7 +254,7 @@ export const DEPARTURE_HUBS_BY_LOCALE: Record<
       name: "Port El Kantaoui",
       regionLabel: "Kurort i marina w okolicach Sousse",
       shortDescription:
-        "Andaluzyjska marina z rejsami statkiem pirackim, parasailingiem, trasami quadowymi i wycieczkami kulturowymi w pobliżu.",
+        "Andaluzyjska marina z rejsami statkiem pirackim i wycieczkami kulturowymi w pobliżu.",
     },
     djerba: {
       name: "Dżerba",
@@ -289,13 +289,13 @@ export const EXPERIENCE_CATEGORIES_BY_LOCALE: Record<
       name: "Mediterranean & Coastal",
       shortName: "Coastal",
       description:
-        "Kuriat Islands boat days, wooden boat cruises, sea fishing and turquoise lagoon swims.",
+        "Kuriat Islands boat days, wooden boat cruises and turquoise lagoon swims.",
     },
     "adventure-outdoor": {
       name: "Adventure & Outdoor",
       shortName: "Adventure",
       description:
-        "Sahel olive-grove quad trails, coastal horseback rides, desert 4x4 tracks, and canyon hikes.",
+        "Desert 4x4 tracks and canyon hikes.",
     },
     family: {
       name: "Family",
@@ -321,13 +321,13 @@ export const EXPERIENCE_CATEGORIES_BY_LOCALE: Record<
       name: "Morze i wybrzeże",
       shortName: "Wybrzeże",
       description:
-        "Rejsy na Wyspy Kuriat, drewniane łodzie wycieczkowe, połowy na morzu i kąpiele w turkusowych lagunach.",
+        "Rejsy na Wyspy Kuriat, drewniane łodzie wycieczkowe i kąpiele w turkusowych lagunach.",
     },
     "adventure-outdoor": {
       name: "Przygoda i plener",
       shortName: "Przygoda",
       description:
-        "Trasy quadowe przez gaje oliwne Sahelu, konne przejażdżki brzegiem morza, pustynne szlaki 4x4 i wędrówki górskie.",
+        "Pustynne szlaki 4x4 i wędrówki górskie.",
     },
     family: {
       name: "Dla rodzin",

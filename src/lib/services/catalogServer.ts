@@ -1,3 +1,4 @@
+import { applySupplierPricing, isExcludedSupplierTour } from "@/lib/supplierPricing";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -69,6 +70,7 @@ export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
   const [
     rawCountries,
     tours,
+    supplierTours,
     collections,
     rawDepartures,
     rawDestinations,
@@ -76,6 +78,7 @@ export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
   ] = await Promise.all([
     readRawJsonArray("countries.json"),
     readJsonArray("excursions.json", TourSchema),
+    readJsonArray("tours-sans-soucis.json", TourSchema),
     readJsonArray("collections.json", CollectionSchema),
     readRawJsonArray("departures.json"),
     readRawJsonArray("destinations.json"),
@@ -97,7 +100,7 @@ export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
 
   return {
     countries,
-    tours,
+    tours: [...tours, ...supplierTours.filter((tour) => !isExcludedSupplierTour(tour))].map(applySupplierPricing),
     collections,
     departureCities,
     pickupLocations,

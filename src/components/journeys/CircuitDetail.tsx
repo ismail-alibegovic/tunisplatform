@@ -1,5 +1,6 @@
 "use client";
 
+import { quoteUnitLabel } from "@/lib/quotePrice";
 import { circuitSeasonLabel } from "@/lib/i18n/formatting";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -324,10 +325,10 @@ export function CircuitDetail({
                     <p className="mt-2 text-[2.4rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
                       {variant.priceRule.adultPrice
                         ? formatPriceEur(variant.priceRule.adultPrice, locale)
-                        : copy.booking.onRequest}
+                        : variant.priceRule.quotePrice ? formatPriceEur(variant.priceRule.quotePrice.amount, locale) : copy.booking.onRequest}
                     </p>
                     <p className="mt-1 text-sm text-slate">
-                      {copy.circuits.perPerson}
+                      {variant.priceRule.quotePrice ? quoteUnitLabel(variant.priceRule.quotePrice, locale) : variant.priceRule.adultPrice ? copy.circuits.perPerson : ""}
                     </p>
                     <p className="mt-4 leading-relaxed">{variant.description}</p>
                     <p className="mt-2 text-[15px] text-slate">

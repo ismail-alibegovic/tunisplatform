@@ -4,6 +4,7 @@ import plCollections from "../../data/i18n/pl/collections.pl.json";
 import plDestinations from "../../data/i18n/pl/destinations.pl.json";
 import plEditorial from "../../data/i18n/pl/editorial.pl.json";
 import plExcursions from "../../data/i18n/pl/excursions.pl.json";
+import plSupplierExcursions from "../../data/i18n/pl/tours-sans-soucis.pl.json";
 import plMedia from "../../data/i18n/pl/media.pl.json";
 import type { ActiveLocale } from "@/config/locales";
 import "@/lib/i18n/catalogs.server";
@@ -166,7 +167,7 @@ const LOCALE_OVERLAYS: Record<string, unknown> = {
   "data/i18n/pl/collections.pl.json": plCollections,
   "data/i18n/pl/destinations.pl.json": plDestinations,
   "data/i18n/pl/editorial.pl.json": plEditorial,
-  "data/i18n/pl/excursions.pl.json": plExcursions,
+  "data/i18n/pl/excursions.pl.json": { ...plExcursions, ...plSupplierExcursions },
   "data/i18n/pl/media.pl.json": plMedia,
 };
 

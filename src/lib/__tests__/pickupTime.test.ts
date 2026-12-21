@@ -42,6 +42,7 @@ describe("pickup window next to a departure", () => {
         }
       }
     }
-    expect([...hidden]).toEqual(["camel-caravan-sunset-experience"]);
+    // The camel caravan was the only one; it left the starting offer.
+    expect([...hidden]).toEqual([]);
   });
 });
