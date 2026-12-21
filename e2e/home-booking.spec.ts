@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import excursions from "../data/excursions.json";
+import { waitForInteractive } from "./helpers/ready";
 
 const circuits = excursions.filter((tour) => tour.durationDays >= 3);
 const publicTour = "monastir-ribat-medina-half-day";
@@ -33,7 +34,10 @@ test.describe("Homepage booking card, season planner and map", () => {
           const firstScreen = { ratio: 1 };
           await expect(page.locator("h1")).toBeInViewport(firstScreen);
           await expect(page.getByTestId("hero-photo")).toBeInViewport(firstScreen);
-          await expect(hero.getByTestId("hero-date-input")).toBeHidden();
+          // Where, how long, when and who are on the first screen; the
+          // counters open from the travellers field, the extras wait.
+          await expect(hero.getByTestId("hero-date-input")).toBeVisible();
+          await expect(hero.getByTestId("hero-guests-toggle")).toBeVisible();
           await expect(hero.getByTestId("hero-season-select")).toBeHidden();
           await expect(hero.getByTestId("hero-adults-count")).toBeHidden();
           await expect(hero.getByTestId("hero-children-count")).toBeHidden();
@@ -78,6 +82,17 @@ test.describe("Homepage booking card, season planner and map", () => {
     await expect(page.getByTestId("children-count").first()).toHaveText("1");
   });
 
+  test("the length list leads to the circuits too", async ({ page }) => {
+    await page.goto("/en");
+    await waitForInteractive(page);
+    await page.getByTestId("hero-city-select").selectOption("hammamet");
+    await page.getByTestId("hero-duration-select").selectOption("circuit");
+    await expect(page.getByTestId("hero-results-preview")).toContainText(/\d+ circuits? from €/);
+    await expect(page.getByTestId("hero-more-toggle")).toHaveCount(0);
+    await page.getByTestId("hero-search-submit").click();
+    await page.waitForURL(/\/en\/circuits\?from=hammamet/);
+  });
+
   test("mobile filters keep the party, interest and season when collapsed", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/pl");
@@ -93,10 +108,14 @@ test.describe("Homepage booking card, season planner and map", () => {
     await page.getByTestId("hero-date-input").fill(`${year}-04-15`);
     await expect(page.getByTestId("hero-season-select")).toHaveValue("spring");
     await page.getByTestId("hero-category-select").selectOption("cultural-historical");
+    await page.getByTestId("hero-guests-toggle").click();
     await page.getByTestId("hero-adults-count").locator("..").getByRole("button").last().click();
     await page.getByTestId("hero-children-count").locator("..").getByRole("button").last().click();
+    await page.getByRole("button", { name: "Gotowe" }).click();
+    await expect(page.getByTestId("hero-adults-count")).toBeHidden();
+    await expect(page.getByTestId("hero-guests-toggle")).toContainText("3");
     await more.click();
-    await expect(page.getByTestId("hero-date-input")).toBeHidden();
+    await expect(page.getByTestId("hero-season-select")).toBeHidden();
     await page.getByTestId("hero-search-submit").click();
     await page.waitForURL(/\/pl\/tours\?/);
     const params = new URL(page.url()).searchParams;

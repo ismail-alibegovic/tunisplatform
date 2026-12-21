@@ -33,6 +33,7 @@ import {
   type PickupSelection,
 } from "@/lib/hotelPickup";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
+import { saveCheckoutProgress } from "@/components/checkout/checkoutSession";
 import {
   getNextAvailableDates,
   getSeasonSuitability,
@@ -633,6 +634,9 @@ export function StickyBookingModule({
     };
 
     setCheckoutDraft(draft);
+    // Town, date, tier and travellers were all chosen on this page, so the
+    // checkout opens on the guest's details; the review stays one tap back.
+    saveCheckoutProgress({ tourSlug: tour.slug, step: 2, maxReachableStep: 2 });
     setIsMobileSheetOpen(false);
     router.push(`/${locale}/checkout`);
   };

@@ -9,6 +9,12 @@ const en = {
   homeTitle: "Discover more. Pay less.",
   homeBody: "Excursions that fit together in one holiday, for less than booking them one by one.",
   homeCta: "All packages",
+  /** Above the homepage packages: says plainly that these are the special offers. */
+  homeEyebrow: "Top offers · special package prices",
+  /** On every package photo, with the saving. */
+  offerBadge: "Special offer",
+  /** Read by screen readers before the crossed-out price. */
+  wasPrice: "Instead of",
   /** Card subtitle: how many excursions the one package price covers. */
   countLine: (n: number) => `${n} excursions · one package`,
   /** Next to the package price, so it never reads as the price of one trip. */
@@ -86,6 +92,9 @@ const pl: typeof en = {
   homeTitle: "Zobacz więcej. Zapłać mniej.",
   homeBody: "Wycieczki, które pasują do jednego urlopu, taniej niż rezerwowane osobno.",
   homeCta: "Wszystkie pakiety",
+  homeEyebrow: "Najlepsze oferty · specjalne ceny pakietów",
+  offerBadge: "Oferta specjalna",
+  wasPrice: "Zamiast",
   countLine: (n: number) => `${n} ${plWycieczka(n)} · jeden pakiet`,
   allIncluded: (n: number) =>
     n === 2 ? "obie wycieczki w cenie" : `${n < 5 ? "wszystkie" : "wszystkich"} ${n} ${plWycieczka(n)} w cenie`,

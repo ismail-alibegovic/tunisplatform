@@ -48,10 +48,9 @@ async function assertCleanTranslatedPage(page: Page, route: string) {
 }
 
 async function completeCheckoutSteps1to5(page: Page) {
-  await page.getByTestId("checkout-continue-step2").click();
+  await expect(page.getByTestId("checkout-step-2")).toBeVisible();
   await page.getByTestId("autofill-demo-guest").click();
-  await page.getByTestId("checkout-continue-step3").click();
-  await expect(page.getByTestId("checkout-step-4")).toBeVisible();
+  await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
   await page.getByTestId("checkout-continue-step5").click();
   await expect(page.getByTestId("checkout-step-5")).toBeVisible();
   await page.getByTestId("terms-consent-checkbox").check();
@@ -428,6 +427,9 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await mod.getByTestId("booking-submit-btn").click();
     await page.waitForURL(/\/pl\/checkout$/);
 
+    // The checkout opens on the details; the review is one tap back.
+    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
+    await page.getByTestId("checkout-back-review").click();
     await expect(page.getByTestId("checkout-variant-group")).toContainText(
       /Opcja standardowa/i,
     );
@@ -438,15 +440,14 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await page.getByTestId("checkout-continue-step2").click();
 
     // Test Polish validation errors by submitting empty Step 2
-    await page.getByTestId("checkout-continue-step3").click();
+    await page.getByTestId("checkout-continue-step5").click();
     const step2Text = await page.getByTestId("checkout-step-2").innerText();
     expect(step2Text).toMatch(/Podaj|Wpisz|Wymagane/i);
 
     // Autofill and complete checkout in PL (7-step flow)
     await page.getByTestId("autofill-demo-guest").click();
     await expect(page.getByTestId("checkout-companions")).toContainText("opcjonalnie");
-    await page.getByTestId("checkout-continue-step3").click();
-    await expect(page.getByTestId("checkout-step-4")).toBeVisible();
+    await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
     await page.getByTestId("checkout-continue-step5").click();
     await expect(page.getByTestId("checkout-step-5")).toContainText("Podsumowanie");
     await page.getByTestId("terms-consent-checkbox").check();

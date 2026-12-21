@@ -1,5 +1,23 @@
 # Djerba: Tours Sans Soucis inventory, price comparison and hotel pickup coverage
 
+> **Update, 21 December 2026 (Duplicates removed).** Djerba now sells **12 land excursions**.
+> Six products added in the third and fourth reviews repeated a route the catalogue already
+> sells and were removed, with the four packages that used them moved to the remaining trips:
+>
+> | Removed | Same route as (kept) |
+> |---|---|
+> | `djerba-tataouine-chenini-half-day` | `djerba-tataouine-chenini-berber-villages-day` |
+> | `djerba-tataouine-chenini-sunset-dinner` | `djerba-tataouine-chenini-berber-villages-day` |
+> | `djerba-three-deserts-tataouine-day` | `djerba-tataouine-chenini-berber-villages-day` |
+> | `djerba-star-wars-tataouine-matmata-private` | VIP on request inside `djerba-tataouine-chenini-berber-villages-day` |
+> | `djerba-matmata-toujane-berber-day` | `djerba-douz-matmata-toujane-jeep-day` |
+> | `djerba-ksar-ghilane-sunset-4x4` | `djerba-ksar-ghilane-matmata-jeep-day` |
+>
+> Packages changed: Culture & Traditions (Douz, Matmata & Toujane 4x4 day), Family Discovery
+> (Houmt Souk evening walk), Star Wars Experience (Tataouine & Chenini day + Ksar Ghilane &
+> Matmata 4x4 day), Grand Discovery (Tataouine & Chenini day). The sections below are the
+> earlier review record and still list the removed products.
+
 > **Update, 21 December 2026 (Fourth review — Finalization on `main`).**
 > Rebased PR #4 onto `main` (PR #3 already merged at `3330db0`). Using the full 50-listing
 > GetYourGuide `supplier:410907` JSON/CSV export (full descriptions, inclusions, regular vs

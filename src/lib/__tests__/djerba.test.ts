@@ -86,7 +86,7 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
 
   it("prices Djerba products with operator-confirmed prices or EUR 10 less than verified supplier prices, never promises private transport, and excludes specialist activities", () => {
     expect(bySlug.get("djerba-cultural-and-berber-heritage-day")!.tourTypes).toEqual(["group"]);
-    expect(DJERBA_PRODUCTS).toHaveLength(18);
+    expect(DJERBA_PRODUCTS).toHaveLength(12);
     const operatorPriced = Object.fromEntries(
       DJERBA_PRODUCTS.filter((p) => p.operatorPriceEur).map((p) => [p.slug, p.operatorPriceEur]),
     );
@@ -130,7 +130,7 @@ describe("Djerba stays geographically separate", () => {
   it("treats Djerba as the island and the six towns as the mainland", () => {
     expect(hubRegion("djerba")).toBe("island");
     for (const city of MAINLAND_HUB_SLUGS) expect(hubRegion(city)).toBe("mainland");
-    expect(djerbaTours).toHaveLength(18);
+    expect(djerbaTours).toHaveLength(12);
     for (const tour of djerbaTours) expect(isIslandTour(tour), tour.slug).toBe(true);
     for (const tour of tours.filter((t) => !djerbaTours.includes(t))) {
       for (const city of MAINLAND_HUB_SLUGS) {

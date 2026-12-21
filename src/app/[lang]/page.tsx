@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus, Tag } from "lucide-react";
 import { GuideCard } from "@/components/about/GuideCard";
 import { RecentlyViewed } from "@/components/discover/RecentlyViewed";
 import { ThemeRail } from "@/components/discover/ThemeRail";
@@ -182,6 +182,7 @@ export default async function HomePage({
     <>
       <HomeHero
         tours={index}
+        circuits={toTourIndex(circuits)}
         photos={heroPhotos}
         seasonPhotos={heroSeasonPhotos}
         initialSeason={
@@ -256,21 +257,29 @@ export default async function HomePage({
       />
 
       {/* Packages: several excursions together, for less */}
-      <section data-testid="home-packages" className="page-shell pt-16 sm:pt-24">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <section data-testid="home-packages" className="px-2 pt-16 sm:px-4 sm:pt-24">
+        <div className="on-dark rounded-[1.75rem] bg-petrol-deep py-10 text-ivory sm:rounded-[2.25rem] sm:py-14">
+        <div className="page-shell flex flex-wrap items-end justify-between gap-x-10 gap-y-4 max-sm:px-5">
           <div>
+            <p
+              data-testid="home-packages-eyebrow"
+              className="mb-4 inline-flex items-center gap-2 rounded-full bg-terracotta px-3.5 py-1.5 text-[14px] font-bold text-petrol-deep"
+            >
+              <Tag className="h-4 w-4" aria-hidden="true" />
+              {packagesCopy.homeEyebrow}
+            </p>
             <h2 className="type-display-section">{packagesCopy.homeTitle}</h2>
-            <p className="mt-3 max-w-lg text-lg leading-relaxed text-slate">{packagesCopy.homeBody}</p>
+            <p className="mt-3 max-w-lg text-lg font-medium leading-relaxed">{packagesCopy.homeBody}</p>
           </div>
           <LocaleLink
             href="/packages"
             data-testid="home-packages-all"
-            className="inline-flex min-h-11 items-center gap-2 text-lg font-bold underline decoration-2 underline-offset-[6px]"
+            className="inline-flex min-h-11 items-center gap-2 text-lg font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
           >
             {packagesCopy.homeCta} <ArrowRight className="h-5 w-5" />
           </LocaleLink>
         </div>
-        <ul className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+        <ul className="page-shell mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 text-ink max-sm:px-5 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3">
           {packages.slice(0, 3).map((view) => (
             <li key={view.pkg.slug} className="flex w-[85%] shrink-0 snap-start sm:w-auto">
               <PackageCard
@@ -286,6 +295,7 @@ export default async function HomePage({
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       {/* Sahara: two days on two lines */}

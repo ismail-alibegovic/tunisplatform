@@ -158,14 +158,11 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       await expect(page.getByTestId("mobile-summary-panel")).toBeVisible();
       await page.getByTestId("mobile-summary-toggle").click();
 
-      await page.getByTestId("checkout-continue-step2").click();
       await expect(page.getByTestId("checkout-step-2")).toBeVisible();
       await page.getByTestId("autofill-demo-guest").click();
       await page.getByTestId("checkout-companions").locator("summary").click();
       await assertNoHorizontalOverflow(page, `${profile.name} /checkout companions`);
-      await page.getByTestId("checkout-continue-step3").click();
-
-      await expect(page.getByTestId("checkout-step-4")).toBeVisible();
+      await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
       // A town with an operator pickup sheet asks for the hotel in the hotel picker.
   await expect(page.getByTestId("input-pickup-hotel").or(page.getByTestId("checkout-hotel-input"))).not.toHaveValue("");
       await page.getByTestId("checkout-continue-step5").click();

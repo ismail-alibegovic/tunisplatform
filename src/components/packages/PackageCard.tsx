@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Tag } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import type { ActiveLocale } from "@/config/locales";
@@ -38,8 +38,13 @@ export function PackageCard({ pkg, locale, quote, cities, days, season, titles, 
           sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
           className="object-cover"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-paper px-2.5 py-1 text-[13px] font-bold tabular-nums text-petrol">
-          −{quote.savingPercent}%
+        <span
+          data-testid={`package-offer-${pkg.slug}`}
+          className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-terracotta py-1 pl-2.5 pr-1 text-[13px] font-bold text-petrol-deep shadow-[0_8px_20px_-10px_rgba(4,42,48,0.7)]"
+        >
+          <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+          {copy.offerBadge}
+          <span className="rounded-full bg-paper px-2 py-0.5 tabular-nums text-petrol">−{quote.savingPercent}%</span>
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
@@ -67,15 +72,19 @@ export function PackageCard({ pkg, locale, quote, cities, days, season, titles, 
         <div className="mt-auto pt-4">
           <div data-testid={`package-price-${pkg.slug}`} className="border-t border-ink/15 pt-3">
             <p className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-[1.75rem] font-extrabold leading-none tabular-nums tracking-[-0.04em]">
+              <span className="text-[1.75rem] font-extrabold leading-none tabular-nums tracking-[-0.04em] text-accent">
                 {formatPriceEur(quote.price, locale)}
               </span>
+              <s className="text-[15px] font-semibold tabular-nums text-slate decoration-terracotta decoration-2">
+                <span className="sr-only">{copy.wasPrice} </span>
+                {formatPriceEur(quote.combined, locale)}
+              </s>
               <span className="text-[14px] font-semibold">{copy.perPerson}</span>
             </p>
             <p data-testid={`package-all-included-${pkg.slug}`} className="mt-1 text-[14px] font-bold uppercase tracking-[0.04em] text-petrol">
               {copy.allIncluded(titles.length)}
             </p>
-            <p className="mt-1 text-[13px] tabular-nums text-slate">
+            <p className="mt-1 text-[13px] font-semibold tabular-nums text-ink">
               {copy.separatelyLine(formatPriceEur(quote.combined, locale), formatPriceEur(quote.saving, locale))}
             </p>
           </div>
