@@ -53,7 +53,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (59 tours: 45 excursions, 14 circuits), destinations.json (6 mainland towns + Djerba), and collections.json (15 collections)", async () => {
+  it("validates excursions.json (78 tours: 62 excursions, 16 circuits), destinations.json (6 mainland towns + Djerba), and collections.json (15 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -64,12 +64,12 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(70);
+    expect(tours).toHaveLength(78);
     expect(destinations).toHaveLength(7);
     expect(collections).toHaveLength(15);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(70);
+    expect(dataset.tours).toHaveLength(78);
     expect(dataset.departureCities).toHaveLength(7);
     expect(dataset.collections).toHaveLength(15);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
@@ -77,7 +77,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(destinations.every((d) => d.countrySlug === "tunisia")).toBe(true);
   });
 
-  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), Djerba only on its 7 authorised products, and zero Zarzis", async () => {
+  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), Djerba only on its own products, and zero Zarzis", async () => {
     const catalog = await getServerCatalogService();
     const cities = catalog.getAllDepartureCities();
     const citySlugs = cities.map((c) => c.slug);
@@ -90,13 +90,14 @@ describe("catalogue data integrity & schema conformance", () => {
     const serialized = JSON.stringify(catalog.getAllTours()).toLowerCase();
     expect(serialized).not.toContain('"zarzis"');
     const fromDjerba = catalog.getToursByDepartureCity("djerba").map((t) => t.slug).sort();
-    expect(fromDjerba).toEqual([...DJERBA_PRODUCT_SLUGS].sort());
+    // Its circuits of three days and more are listed with the circuits.
+    expect(fromDjerba).toEqual(DJERBA_PRODUCT_SLUGS.filter((slug) => !/three-day/.test(slug)).sort());
 
     const monastirTours = catalog.getToursByDepartureCity("monastir");
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(56);
+    expect(slugs.size).toBe(62);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -120,7 +121,18 @@ describe("catalogue data integrity & schema conformance", () => {
       // Verify first and last checkpoint illustrative times align with primary departure/return
       const firstCpTime = (tour.checkpoints[0].illustrativeTime ?? "").replace(/^~/, "");
       const lastCpTime = (tour.checkpoints[tour.checkpoints.length - 1].illustrativeTime ?? "").replace(/^~/, "");
-      const primaryReturnClock = primaryOption!.schedule.returnTime.replace(
+      // No confirmed timetable: all of Djerba, and two trips taken from the supplier's list.
+      const untimed =
+        tour.primaryDepartureCity === "djerba" ||
+        ["carthage-sidi-bou-said-at-dusk", "takrouna-zriba-el-oulia-lunch-day"].includes(tour.slug);
+      if (untimed) {
+        expect([firstCpTime, lastCpTime], tour.slug).toEqual(["", ""]);
+        for (const { schedule } of tour.departureOptions) {
+          expect([schedule.departureTime, schedule.returnTime], tour.slug).toEqual([undefined, undefined]);
+        }
+        continue;
+      }
+      const primaryReturnClock = primaryOption!.schedule.returnTime!.replace(
         /\s*\(\+\d+ days?\)\s*/i,
         "",
       );
@@ -133,8 +145,8 @@ describe("catalogue data integrity & schema conformance", () => {
 
       for (const opt of tour.departureOptions) {
         expect(opt.schedule.durationDays).toBe(tour.durationDays);
-        const depMin = parseClockMinutes(opt.schedule.departureTime);
-        const retMin = parseClockMinutes(opt.schedule.returnTime);
+        const depMin = parseClockMinutes(opt.schedule.departureTime!);
+        const retMin = parseClockMinutes(opt.schedule.returnTime!);
 
         const expectedHours =
           opt.schedule.durationDays === 1
@@ -215,13 +227,13 @@ describe("catalogue data integrity & schema conformance", () => {
     const archived = (await loadCatalogDatasetFromDisk()).tours.filter(
       (tour) => tour.durationDays >= 3,
     );
-    expect(archived).toHaveLength(14);
+    expect(archived).toHaveLength(16);
     expect(archived.map((tour) => catalog.getTourBySlug(tour.slug))).toEqual(
-      Array(14).fill(undefined),
+      Array(16).fill(undefined),
     );
   });
 
-  it("verifies every tour has 4-8 distinct local .webp images that exist on disk and match media-manifest.json", async () => {
+  it("verifies every tour has 3-8 distinct local .webp images that exist on disk and match media-manifest.json", async () => {
     const [catalog, manifest, dossiers] = await Promise.all([
       getServerCatalogService(),
       getMediaManifest(),
@@ -237,7 +249,8 @@ describe("catalogue data integrity & schema conformance", () => {
     }
 
     for (const tour of catalog.getAllTours()) {
-      expect(tour.images.length).toBeGreaterThanOrEqual(4);
+      // Three where no fourth authentic photo of the route exists yet; never a stand-in.
+      expect(tour.images.length, tour.slug).toBeGreaterThanOrEqual(tour.primaryDepartureCity === "djerba" ? 3 : 4);
       expect(tour.images.length).toBeLessThanOrEqual(8);
 
       const uniqueIds = new Set(tour.images.map((img) => img.id));
@@ -466,7 +479,7 @@ describe("catalogue data integrity & schema conformance", () => {
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
     expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(7);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(56);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(62);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
       "ADM-2026-MON01",

@@ -25,10 +25,10 @@ const MAX_LATE = 60;
  */
 export function pickupWindowFor(
   zoneWindow: string | undefined,
-  departureTime: string,
+  departureTime: string | undefined,
 ): string | null {
   if (!zoneWindow) return null;
-  const departure = minutes(departureTime);
+  const departure = departureTime ? minutes(departureTime) : null;
   const times = [...zoneWindow.matchAll(CLOCK)].map(
     (m) => Number(m[1]) * 60 + Number(m[2]),
   );
@@ -43,10 +43,21 @@ export function pickupConfirmedLabel(locale: string): string {
   return tx(locale, "Time confirmed with your booking", "Godzina potwierdzana przy rezerwacji");
 }
 
+/** The day's times as "07:45 – 17:15", or that the guide confirms them when none are set. */
+export function departureReturnText(
+  departureTime: string | undefined,
+  returnTime: string | undefined,
+  locale: string | undefined,
+): string {
+  return departureTime && returnTime
+    ? `${departureTime} – ${returnTime}`
+    : tx(locale, "Times confirmed by your guide", "Godziny potwierdzi przewodnik");
+}
+
 /** The window to show, or the "confirmed with your booking" line. */
 export function pickupWindowText(
   zoneWindow: string | undefined,
-  departureTime: string,
+  departureTime: string | undefined,
   locale: string,
 ): string {
   return pickupWindowFor(zoneWindow, departureTime) ?? pickupConfirmedLabel(locale);

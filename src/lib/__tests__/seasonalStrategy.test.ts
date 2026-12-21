@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isIslandTour } from "@/lib/hubRegion";
 import { getLocalizedCatalogService, getLocalizedCircuits } from "@/lib/localizeData";
 import {
   filterCircuits,
@@ -67,8 +68,8 @@ describe("multi-day catalogue", () => {
         }
       }
     }
-    // The routes the operator has already seen stay as they were.
-    expect(circuits.filter((c) => !isProposedJourney(c))).toHaveLength(6);
+    // The routes the operator has already seen stay as they were; Djerba adds two of its own.
+    expect(circuits.filter((c) => !isProposedJourney(c) && !isIslandTour(c))).toHaveLength(6);
   });
 
   it("keeps every day of a new route to a realistic drive", () => {

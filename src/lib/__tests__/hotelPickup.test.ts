@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DJERBA_PRODUCT_SLUGS } from "../djerbaPricing";
 import {
   MAINLAND_SHEETS,
   citiesWithPickupSchedule,
@@ -136,13 +137,31 @@ describe("resolving a mainland pickup", () => {
 
   it("gives the hotel's printed time for the mapped excursion", () => {
     expect(pick("hammamet", "tunis-medina-carthage-sidi-bou-said", "Pyramides")).toMatchObject({ kind: "scheduled", time: "06:30" });
-    expect(pick("hammamet", "two-day-sahara-express", "Pyramides")).toMatchObject({ kind: "scheduled", time: "04:30" });
     expect(pick("monastir", "friguia-animal-park-family-safari", "Mouradi Skanes")).toMatchObject({ kind: "scheduled", time: "08:10" });
     expect(pick("monastir", "el-jem-kairouan-day", "Habib")).toMatchObject({ kind: "scheduled", time: "05:45" });
   });
 
-  it("keeps Sousse's different South and Tunis times apart", () => {
-    expect(pick("sousse", "two-day-sahara-express", "Golf Residence")).toMatchObject({ time: "06:15" });
+  it("gives no time from a column whose excursion the operator has not named", () => {
+    // SUD 2J, and the shared Mahdia column with SAHARA, are matched only as "probable".
+    for (const [city, hotel] of [["hammamet", "Pyramides"], ["sousse", "Golf Residence"], ["monastir", "Habib"], ["mahdia", "Nour Palace"]]) {
+      expect(hasPickupSchedule("two-day-sahara-express", city), city).toBe(false);
+      expect(pickupRangeFor("two-day-sahara-express", city), city).toEqual([]);
+      expect(pick(city, "two-day-sahara-express", hotel), city).toEqual({ kind: "guide-confirmed", reason: "no-schedule" });
+    }
+  });
+
+  it("gives no Djerba time from last season's timetable, but still lists the hotels", () => {
+    const hotel = searchPickupHotels("djerba", "radison")[0].hotel;
+    expect(getListedHotel(hotel.id, "djerba")).toBeDefined();
+    for (const slug of DJERBA_PRODUCT_SLUGS) {
+      expect(hasPickupSchedule(slug, "djerba"), slug).toBe(false);
+      expect(pickupRangeFor(slug, "djerba"), slug).toEqual([]);
+      expect(resolvePickup({ city: "djerba", tourSlug: slug, hotelId: hotel.id }).kind, slug).toBe("guide-confirmed");
+      expect(plannedPickupText("en", slug, "djerba", hotel.id), slug).toBe("Pickup time confirmed by your guide");
+    }
+  });
+
+  it("keeps Sousse's different Tunis and Kairouan times apart", () => {
     expect(pick("sousse", "tunis-medina-carthage-sidi-bou-said", "Golf Residence")).toMatchObject({ time: "06:50" });
     expect(pick("sousse", "el-jem-kairouan-day", "Sousse Palace")).toMatchObject({ time: "06:35" });
   });
@@ -188,9 +207,10 @@ describe("resolving a mainland pickup", () => {
 
   it("uses the Mahdia times only for the excursions the message names", () => {
     expect(pick("mahdia", "tunis-medina-carthage-sidi-bou-said", "Nour Palace")).toMatchObject({ time: "05:10" });
-    expect(pick("mahdia", "el-jem-kairouan-monastir-heritage", "Nour Palace")).toMatchObject({ time: "06:50" });
-    expect(pick("mahdia", "two-day-sahara-express", "Mahdia Palace")).toMatchObject({ time: "06:45" });
-    expect(pick("mahdia", "el-jem-kairouan-monastir-heritage", "Meliá El Mansour")).toEqual({ kind: "guide-confirmed", reason: "no-time-for-hotel" });
+    // The second Mahdia column names several trips at once, so it gives no time yet.
+    expect(pick("mahdia", "el-jem-kairouan-monastir-heritage", "Nour Palace")).toEqual({ kind: "guide-confirmed", reason: "no-schedule" });
+    // Meliá Mahdia is printed without a Tunis time, and never borrows the other Meliá's.
+    expect(pick("mahdia", "tunis-medina-carthage-sidi-bou-said", "Meliá Mahdia")).toEqual({ kind: "guide-confirmed", reason: "no-time-for-hotel" });
     expect(hasPickupSchedule("friguia-animal-park-family-safari", "mahdia")).toBe(false);
   });
 

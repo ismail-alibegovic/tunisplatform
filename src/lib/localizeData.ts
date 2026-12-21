@@ -19,6 +19,7 @@ import {
   type ExtendedCollection,
   type FaqItem,
 } from "@/lib/data";
+import { ISLAND_HUB } from "@/lib/hubRegion";
 import { createCatalogService, type CatalogService } from "@/lib/services/catalogService";
 import {
   loadCircuits,
@@ -386,6 +387,22 @@ export async function getLocalizedTourBySlug(
 ): Promise<Tour | undefined> {
   const tours = await getLocalizedTours(locale);
   return tours.find((tour) => tour.slug === slug);
+}
+
+/**
+ * Everything a town's page lists. Djerba's own circuits belong there too, as
+ * no other town offers them; mainland circuits leave from every town and have
+ * their own page.
+ */
+export async function getTownOffer(
+  city: DepartureHubSlug,
+  locale: ActiveLocale = "en",
+): Promise<Tour[]> {
+  const [tours, circuits] = await Promise.all([
+    getLocalizedTours(locale),
+    city === ISLAND_HUB ? getLocalizedCircuits(locale) : [],
+  ]);
+  return [...tours, ...circuits].filter((tour) => tour.departureCitySlugs.includes(city));
 }
 
 export async function getLocalizedTourFaqs(

@@ -32,7 +32,8 @@ export interface ItineraryTimelineProps {
   expandedIds: string[];
   onToggleExpanded: (checkpointId: string) => void;
   onSelectCheckpoint: (checkpointId: string) => void;
-  onFocusOnMap: (checkpointId: string) => void;
+  /** Left out when the excursion has no map. */
+  onFocusOnMap?: (checkpointId: string) => void;
   checkpointImagesById: Record<string, CheckpointThumbnail>;
   /** Guide entries for the places on this route. */
   attractions: Attraction[];
@@ -175,7 +176,7 @@ export function ItineraryTimeline({
                       active ? "text-accent" : "text-ink hover:text-accent",
                     )}
                   >
-                    {cp.illustrativeTime?.replace(/^0/, "")}
+                    {cp.illustrativeTime?.replace(/^0/, "") ?? cp.order}
                   </button>
                   <span
                     aria-hidden="true"
@@ -230,7 +231,7 @@ export function ItineraryTimeline({
                         type="button"
                         tabIndex={-1}
                         aria-hidden="true"
-                        onClick={() => onFocusOnMap(cp.id)}
+                        onClick={() => onFocusOnMap?.(cp.id)}
                         className="relative mt-4 block aspect-[8/5] w-full cursor-pointer overflow-hidden rounded-2xl bg-linen sm:mt-1 sm:aspect-[5/4] lg:order-first lg:mb-4 lg:aspect-[2/1] xl:order-none xl:mb-0 xl:aspect-[5/4]"
                       >
                         <Image
@@ -285,6 +286,7 @@ export function ItineraryTimeline({
                         {open ? copy.lessStop : copy.moreStop}
                       </button>
                     )}
+                    {onFocusOnMap && !cp.locationPending && (
                     <button
                       type="button"
                       onClick={() => onFocusOnMap(cp.id)}
@@ -294,6 +296,7 @@ export function ItineraryTimeline({
                       <MapPin className="h-4 w-4 text-accent" />
                       {copy.onMap}
                     </button>
+                    )}
                   </div>
                 </div>
               </div>

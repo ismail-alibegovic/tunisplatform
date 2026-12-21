@@ -9,7 +9,9 @@ export type { PickupSelection, PickupSession } from "@/lib/djerbaPickup";
 /**
  * Hotel pickup times for every departure town, in one place.
  *
- * - Djerba: the operator's 2025 island timetable (see djerbaPickup.ts).
+ * - Djerba: the operator's 2025 island timetable (see djerbaPickup.ts). It is
+ *   held: until the operator confirms one for the new season, Djerba keeps its
+ *   hotel list but gives no time.
  * - Monastir, Hammamet, Sousse/Port El Kantaoui and Mahdia: the operator's
  *   printed pickup sheets and Mahdia message of 20 December 2026, kept in
  *   data/mainland-pickup.json exactly as printed (one row per hotel, one
@@ -17,7 +19,9 @@ export type { PickupSelection, PickupSession } from "@/lib/djerbaPickup";
  *
  * A time is given only when the guest's hotel is printed on the sheet of the
  * town they leave from and the excursion is mapped to a printed column. In
- * every other case the guide confirms the pickup and no time is made up. The
+ * every other case the guide confirms the pickup and no time is made up. A
+ * column matched only as "probable" gives no time either: the operator still
+ * has to say which excursion it means. The
  * sheets give pickup times only: never a start, return or meal time.
  * Multi-day circuits have no hotel timetable (guide-coordinated).
  */
@@ -95,13 +99,17 @@ const indexes = new Map(
 
 /** The printed column of a sheet that a product is mapped to, if any. */
 const familyIndexFor = (sheet: RawSheet, tourSlug: string): number =>
-  sheet.families.findIndex((f) => f.productSlugs.includes(tourSlug));
+  sheet.families.findIndex((f) => f.match !== "probable" && f.productSlugs.includes(tourSlug));
 
 const isDjerba = (city: string | null | undefined) => city === "djerba";
 
+/** False while the town's timetable waits for the operator: no hotel there gets a time. */
+export const hasPickupTimes = (city: string): boolean =>
+  !isDjerba(city) || djerba.DJERBA_TIMETABLE_CONFIRMED;
+
 /** Whether the town has a hotel timetable for this product. */
 export function hasPickupSchedule(tourSlug: string, city: string | null | undefined): boolean {
-  if (isDjerba(city)) return djerba.hasPickupSchedule(tourSlug);
+  if (isDjerba(city)) return djerba.DJERBA_TIMETABLE_CONFIRMED && djerba.hasPickupSchedule(tourSlug);
   const sheet = sheetForCity(city);
   return !!sheet && familyIndexFor(sheet, tourSlug) >= 0;
 }
@@ -118,7 +126,7 @@ export function citiesWithPickupSchedule(tourSlug: string, cities: readonly stri
 
 /** Morning/afternoon choice: only some Djerba products run both. */
 export function pickupSessionsFor(tourSlug: string, city: string | null | undefined) {
-  return isDjerba(city) ? djerba.pickupSessionsFor(tourSlug) : [];
+  return isDjerba(city) && djerba.DJERBA_TIMETABLE_CONFIRMED ? djerba.pickupSessionsFor(tourSlug) : [];
 }
 
 export function searchPickupHotels(city: string | null | undefined, query: string, limit = 8) {
@@ -163,6 +171,7 @@ export function resolvePickup(input: {
   session?: PickupSession | null;
 }): HotelPickupResolution {
   if (isDjerba(input.city)) {
+    if (!djerba.DJERBA_TIMETABLE_CONFIRMED) return { kind: "guide-confirmed", reason: "no-schedule" };
     const res = djerba.resolvePickup(input);
     if (res.kind !== "scheduled") return res;
     return {
@@ -190,7 +199,7 @@ export function pickupRangeFor(
   city: string | null | undefined,
   session?: PickupSession | null,
 ): { from: string; to: string; session: PickupSession | null }[] {
-  if (isDjerba(city)) return djerba.pickupRangeFor(tourSlug, session);
+  if (isDjerba(city)) return djerba.DJERBA_TIMETABLE_CONFIRMED ? djerba.pickupRangeFor(tourSlug, session) : [];
   const sheet = sheetForCity(city);
   const column = sheet ? familyIndexFor(sheet, tourSlug) : -1;
   if (!sheet || column < 0) return [];
@@ -208,7 +217,7 @@ export function pickupTimesForHotel(
   city: string | null | undefined,
   hotelId: string | null | undefined,
 ): { session: PickupSession | null; time: string }[] {
-  if (isDjerba(city)) return djerba.pickupTimesForHotel(tourSlug, hotelId);
+  if (isDjerba(city)) return djerba.DJERBA_TIMETABLE_CONFIRMED ? djerba.pickupTimesForHotel(tourSlug, hotelId) : [];
   const res = resolvePickup({ tourSlug, city, hotelId });
   return res.kind === "scheduled" ? [{ session: null, time: res.time }] : [];
 }

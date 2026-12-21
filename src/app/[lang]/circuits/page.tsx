@@ -41,7 +41,7 @@ export default async function CircuitsPage({ params }: { params: Params }) {
     getPhotoLookup(lang),
   ]);
   // The two-day Sahara routes stay excursions; here they are only listed. The
-  // island's two-day trips belong to Djerba and are never listed with them.
+  // island's two-day trips are listed on the Djerba page instead.
   const routes = [
     ...tours.filter((t) => t.durationDays === 2 && !isIslandTour(t)),
     ...circuits,

@@ -127,7 +127,7 @@ const en = {
     body: "Pick your town, then a trip. You will see each stop, the road and the time it takes.",
     metaTitle: "Excursion map",
     metaBody:
-      "See excursions from six Tunisian towns on a map, with stops, roads and places to visit.",
+      "See excursions from six mainland towns and Djerba on a map, with stops, roads and places to visit.",
     legendRoad: "Calculated road route",
     legendSketch: "Illustrative line between stops",
     legendSea: "Illustrative sea route",
@@ -384,7 +384,7 @@ const pl: typeof en = {
     body: "Wybierz miasto, a potem wycieczkę. Zobaczysz każdy przystanek, drogę i czas przejazdu.",
     metaTitle: "Mapa wycieczek",
     metaBody:
-      "Wycieczki z sześciu tunezyjskich miast na mapie: przystanki, drogi i miejsca do zobaczenia.",
+      "Wycieczki z sześciu miast na kontynencie i z Dżerby na mapie: przystanki, drogi i miejsca do zobaczenia.",
     legendRoad: "Wyznaczona trasa drogowa",
     legendSketch: "Orientacyjna linia między przystankami",
     legendSea: "Orientacyjna trasa morska",

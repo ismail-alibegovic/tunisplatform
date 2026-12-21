@@ -15,10 +15,10 @@
     "included": [
       "Transport w obie strony klimatyzowanym pojazdem z hotelu",
       "Licencjonowany przewodnik wielojęzyczny (wycieczka standardowa)",
-      "Tradycyjny tunezyjski obiad w Kairuanie (wycieczka standardowa)",
-      "Bilety wstępu do Wielkiego Meczetu w Kairuanie i amfiteatru w El Dżem (wycieczka standardowa)"
+      "Tradycyjny tunezyjski obiad w Kairuanie (wycieczka standardowa)"
     ],
     "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
       "Napoje do obiadu oraz podczas przerw kawowych",
       "Opcjonalny audioprzewodnik w muzeum",
       "Napiwki dla kierowcy i przewodnika"
@@ -80,7 +80,7 @@
     "faqs": [
       {
         "question": "Czy program obejmuje wejście do wnętrza amfiteatru w El Dżem i Wielkiego Meczetu?",
-        "answer": "Tak. W wycieczce standardowej oba bilety wstępu są wliczone w cenę. W opcji VIP organizator potwierdza dokładny zakres świadczeń przy rezerwacji."
+        "answer": "Jeszcze nie potwierdzono. Organizator potwierdzi bilety do El Dżem i Kairuanu przed rezerwacją, więc na razie licz je jako dodatkowy koszt."
       },
       {
         "question": "Ile trwa przejazd z Monastyru do Kairuanu?",
@@ -96,7 +96,7 @@
         "variants": {
           "monastir-group": {
             "title": "Wycieczka standardowa: autokar i certyfikowany przewodnik",
-            "description": "Wspólna klimatyzowana wycieczka z licencjonowanym przewodnikiem, obiadem w Kairuanie oraz biletami wstępu do zabytków.",
+            "description": "Wspólna klimatyzowana wycieczka z licencjonowanym przewodnikiem i obiadem w Kairuanie.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -105,7 +105,7 @@
               "polski"
             ],
             "priceRule": {
-              "priceNote": "Cena obejmuje bilety wstępu w El Dżem i Kairuanie oraz tradycyjny obiad."
+              "priceNote": "Cena obejmuje tradycyjny obiad. Bilety wstępu organizator musi jeszcze potwierdzić."
             }
           },
           "monastir-private": {
@@ -1021,12 +1021,11 @@
     ],
     "included": [
       "Klimatyzowany transport w obie strony z hotelu",
-      "Opieka kierowcy-przewodnika lub licencjonowanego pilota",
-      "Wspólny bilet do amfiteatru i Muzeum Archeologicznego w El Dżem (wycieczka standardowa)"
+      "Opieka kierowcy-przewodnika lub licencjonowanego pilota"
     ],
     "excluded": [
+      "Bilety wstępu, chyba że organizator potwierdzi ich wliczenie",
       "Posiłki oraz napoje w kawiarniach",
-      "Bilety wstępu w opcji VIP, o ile organizator nie potwierdzi inaczej",
       "Napiwki"
     ],
     "goodToKnow": [
@@ -1091,7 +1090,7 @@
         "variants": {
           "mon-ej-grp": {
             "title": "Wycieczka standardowa: poranny wyjazd w małej grupie",
-            "description": "Klimatyzowany minibus z biletami wstępu do amfiteatru oraz Muzeum Mozaik.",
+            "description": "Klimatyzowany minibus do amfiteatru oraz Muzeum Mozaik.",
             "vehicleLabel": "Klimatyzowany minibus lub autokar",
             "languages": [
               "angielski",
@@ -1790,14 +1789,14 @@
     }
   },
   "two-day-sahara-express": {
-    "title": "Dwudniowa Sahara Express: El Dżem, Matmata, wydmy Douz i Chott El Jerid",
-    "subtitle": "Kultowa dwudniowa wyprawa na pustynię łącząca rzymski kamień, berberyjskie groty, złote wydmy Sahary, słone jezioro i górską oazę Chebika.",
-    "destinationRegion": "El Dżem, Matmata, Douz, Chott El Jerid i Chebika",
+    "title": "Dwudniowa Sahara Express: Matmata, wydmy Douz i Chott El Jerid",
+    "subtitle": "Kultowa dwudniowa wyprawa na pustynię łącząca berberyjskie groty, złote wydmy Sahary, słone jezioro i górską oazę Chebika.",
+    "destinationRegion": "Matmata, Douz, Chott El Jerid i Chebika",
     "durationLabel": "2 dni / 1 noc",
-    "summary": "Przemierz Tunezję od rzymskiego koloseum w El Dżem i podziemnych domów w Matmacie po zachód słońca na wydmach w Douz, słone jezioro Chott El Jerid oraz pustynny wodospad w Chebice.",
-    "editorialDescription": "Zaprojektowana jako zwarta dwudniowa wyprawa z jednym noclegiem, bez długich wielodniowych objazdów, ta klasyczna pętla na południe ukazuje niezwykłą przemianę krajobrazu od śródziemnomorskich gajów oliwnych po saharyjskie morze wydm. Pierwszego dnia zatrzymujemy się w amfiteatrze w El Dżem, by następnie wjechać w ochrowe wzgórza Matmaty — tam odwiedzamy rodziny berberyjskie w wykutych w skale podziemnych domostwach i hotel Sidi Driss. Późnym popołudniem docieramy na złote piaski Douz/Sabrii na pokaz wypieku chleba w żarze piasku i kolację przy ognisku w obozie pustynnym pod gwiazdami.\n\nDrugi dzień zaczyna się o wschodzie słońca przejazdem przez lśniącą skorupę solną jeziora Chott El Jerid, po czym samochodami terenowymi 4x4 docieramy do palmowego kanionu i wodospadu w Chebice, wracając na północ przez okolice Kairuanu wczesnym wieczorem.",
+    "summary": "Przemierz Tunezję aż do podziemnych domów w Matmacie, zachodu słońca na wydmach w Douz, słonego jeziora Chott El Jerid i pustynnego wodospadu w Chebice.",
+    "editorialDescription": "Zaprojektowana jako zwarta dwudniowa wyprawa z jednym noclegiem, bez długich wielodniowych objazdów, ta klasyczna pętla na południe ukazuje niezwykłą przemianę krajobrazu od śródziemnomorskich gajów oliwnych po saharyjskie morze wydm. Pierwszego dnia jedziemy na południe i wjeżdżamy w ochrowe wzgórza Matmaty, gdzie odwiedzamy rodziny berberyjskie w wykutych w skale podziemnych domostwach i hotel Sidi Driss. Późnym popołudniem docieramy na złote piaski Douz/Sabrii na pokaz wypieku chleba w żarze piasku i kolację przy ognisku w obozie pustynnym pod gwiazdami.\n\nDrugi dzień zaczyna się o wschodzie słońca przejazdem przez lśniącą skorupę solną jeziora Chott El Jerid, po czym samochodami terenowymi 4x4 docieramy do palmowego kanionu i wodospadu w Chebice, wracając na północ przez okolice Kairuanu wczesnym wieczorem.",
     "highlights": [
-      "Dzień 1: Amfiteatr w El Dżem, podziemne domy troglodytów w Matmacie i zachód słońca na wydmach w Douz",
+      "Dzień 1: podziemne domy troglodytów w Matmacie i zachód słońca na wydmach w Douz",
       "Nocleg w hotelu w oazie albo, do wyboru, w obozie na Saharze",
       "Dzień 2: Przejazd przez słone jezioro Chott El Jerid o wschodzie słońca oraz wyprawa 4x4 do górskiej oazy Chebika",
       "Powrót na północ w okolice medyny w Kairuanie i do kurortów wczesnym wieczorem drugiego dnia"
@@ -1814,6 +1813,7 @@
       "Dopłata do pokoju/namiotu jednoosobowego oraz napiwki"
     ],
     "goodToKnow": [
+      "Droga na południe prowadzi obok El Jem. Postój przy amfiteatrze nie jest jeszcze potwierdzony, więc nie licz na zwiedzanie.",
       "Od listopada do marca pustynne noce bywają chłodne; oprócz ochrony przed słońcem w dzień warto zabrać ciepły polar.",
       "Ściśle 2 dni / 1 noc — program bez trudu mieści się w tygodniowym pobycie w hotelu nad morzem.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
@@ -1872,11 +1872,6 @@
         "illustrativeTime": "~19:30",
         "summary": "Popołudniowy powrót autostradą przez Gafsę i okolice Kairuanu do hotelu.",
         "expandableNotes": "Rozwiezienie do recepcji hotelowych w godzinach wieczornych."
-      },
-      "cp-2se-eljem": {
-        "title": "Amfiteatr w El Dżem",
-        "locationName": "El Dżem",
-        "summary": "Krótki postój na zdjęcia przy rzymskim amfiteatrze w drodze na południe."
       }
     },
     "faqs": [
@@ -14134,7 +14129,7 @@
       "Wydatki osobiste"
     ],
     "goodToKnow": [
-      "Oferujemy wyjazdy rano i po południu. Wybierz swój przy rezerwacji; godzina odbioru zależy od Twojego hotelu.",
+      "Wycieczka odbywa się rano albo po południu. Porę dla Twojej daty potwierdza organizator, a godzinę odbioru przewodnik.",
       "Godziny karmienia ustala park i mogą nie przypaść na czas wizyty.",
       "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
       "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
@@ -14185,7 +14180,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14193,7 +14188,7 @@
         "variants": {
           "djb-croc-grp": {
             "title": "Wizyta standardowa",
-            "description": "Wspólny transfer z hotelu na Dżerbie do parku i z powrotem. Wyjazdy rano i po południu.",
+            "description": "Wspólny transfer z hotelu na Dżerbie do parku i z powrotem.",
             "vehicleLabel": "Klimatyzowany minibus",
             "languages": [
               "angielski",
@@ -14295,7 +14290,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godziny orientacyjne. Organizator potwierdza godzinę odbioru z hotelu po przyjęciu zapytania."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14341,7 +14336,7 @@
       "Zakupy u rzemieślników i na targach"
     ],
     "goodToKnow": [
-      "Wybierz wyjazd rano albo po południu przy rezerwacji. Godzina odbioru zależy od Twojego hotelu.",
+      "Wycieczka odbywa się rano albo po południu. Porę dla Twojej daty potwierdza organizator, a godzinę odbioru przewodnik.",
       "W El Ghriba obowiązuje skromny strój zakrywający ramiona i kolana.",
       "El Ghriba bywa zamknięta w święta religijne i dni pielgrzymek; organizator zmienia wtedy trasę.",
       "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
@@ -14386,7 +14381,7 @@
     "faqs": [
       {
         "question": "Czy mogę wybrać wycieczkę rano lub po południu?",
-        "answer": "Tak. Oba terminy są w ofercie. Wybierz jeden przy rezerwacji; godzina odbioru wynika wtedy z Twojego hotelu."
+        "answer": "Możesz poprosić o jedno lub drugie. Organizator potwierdza, które odbywa się w Twoim terminie."
       },
       {
         "question": "Czy lunch jest w cenie?",
@@ -14398,7 +14393,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14442,7 +14437,7 @@
       "Wydatki osobiste"
     ],
     "goodToKnow": [
-      "To cały dzień z wczesnym odbiorem i długimi przejazdami. Godzina odbioru zależy od Twojego hotelu.",
+      "To cały dzień z wczesnym wyjazdem i długimi przejazdami.",
       "Organizacja lunchu jest potwierdzana przez organizatora po przyjęciu zapytania.",
       "Trasa może się zmienić zależnie od pogody i stanu dróg.",
       "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
@@ -14486,7 +14481,7 @@
       },
       {
         "question": "Dlaczego odbiór jest tak wcześnie?",
-        "answer": "Oaza leży daleko od Dżerby. Odbiory zaczynają się około 6:00, a godzina zależy od hotelu."
+        "answer": "Oaza leży daleko od Dżerby, więc dzień zaczyna się wcześnie. Dokładną godzinę dla Twojego hotelu potwierdza przewodnik."
       }
     ],
     "departureOptions": {
@@ -14494,7 +14489,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14545,7 +14540,7 @@
       "Wydatki osobiste"
     ],
     "goodToKnow": [
-      "Dwa długie dni z wczesnym odbiorem. Godzina odbioru zależy od Twojego hotelu.",
+      "Dwa długie dni, pierwszy z wczesnym wyjazdem.",
       "Organizator potwierdza nocleg, dom typu jaskiniowego lub obóz, po przyjęciu zapytania.",
       "Zimą spakuj się na chłodną noc na pustynnych wzgórzach.",
       "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
@@ -14607,7 +14602,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14653,7 +14648,7 @@
       "Wydatki osobiste"
     ],
     "goodToKnow": [
-      "Dwa długie dni z wczesnym odbiorem. Godzina odbioru zależy od Twojego hotelu.",
+      "Dwa długie dni, pierwszy z wczesnym wyjazdem.",
       "Dokładną kolejność i przystanki potwierdza organizator; mogą się zmienić zależnie od pogody.",
       "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
       "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
@@ -14719,7 +14714,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14830,7 +14825,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -14945,7 +14940,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15047,7 +15042,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15075,19 +15070,20 @@
     "destinationRegion": "Houmt Souk, Dżerba",
     "durationLabel": "Wieczór · ok. 4 godz.",
     "summary": "Poznaj Houmt Souk, gdy opada dzienny upał: przejdź się po tętniących życiem placach i krytych sukach, obejrzyj zachód słońca z tarasu przy miętowej herbacie, spróbuj tunezyjskiego street foodu i zakończ wieczór w lokalnej kawiarni.",
-    "editorialDescription": "Houmt Souk zmienia oblicze po zmroku, gdy mieszkańcy gromadzą się na placach, rozświetlają się stoiska z przyprawami i tkaninami, a uliczne kuchnie smażą chrupiące przekąski. Po wczesnowieczornym odbiorze z hotelu przejdziesz stare miasto z lokalnym przewodnikiem.\n\nTrasa wiedzie obok kościoła św. Józefa i krytych suków rzemieślniczych na dachowy taras, skąd przy gorącej zielonej herbacie z miętą podziwiasz złoty zachód słońca. W uliczkach skosztujesz tunezyjskich klasyków — fricasse, warstwowego placka melawi i chrupiącego brika — przed spokojnym finałem w znanej lokalnej kawiarni.",
+    "editorialDescription": "Houmt Souk zmienia oblicze po zmroku, gdy mieszkańcy gromadzą się na placach, rozświetlają się stoiska z przyprawami i tkaninami, a uliczne kuchnie smażą chrupiące przekąski. Po wczesnowieczornym odbiorze z hotelu przejdziesz stare miasto z lokalnym gospodarzem.\n\nTrasa wiedzie obok kościoła św. Józefa i krytych suków rzemieślniczych na dachowy taras, skąd przy gorącej zielonej herbacie z miętą podziwiasz złoty zachód słońca. W uliczkach skosztujesz tunezyjskich klasyków — fricasse, warstwowego placka melawi i chrupiącego brika — przed spokojnym finałem w znanej lokalnej kawiarni.",
     "highlights": [
-      "Wieczorny spacer z przewodnikiem po starym mieście i krytych sukach Houmt Souk",
+      "Wieczorny spacer z lokalnym gospodarzem po starym mieście i krytych sukach Houmt Souk",
       "Zachód słońca z dachowego tarasu przy tradycyjnej miętowej herbacie",
       "Degustacja street foodu: fricasse, melawi i chrupiący brik",
       "Bielone uliczki, kolorowe drzwi i klimat tradycyjnej kawiarni"
     ],
     "included": [
       "Odbiór z hotelu i powrót na Dżerbie",
-      "Lokalny przewodnik podczas spaceru",
+      "Lokalny gospodarz podczas wieczornego spaceru",
       "Herbata miętowa na tarasie i degustacje street foodu zgodnie z programem"
     ],
     "excluded": [
+      "Licencjonowany przewodnik",
       "Dodatkowe napoje w kawiarni na zakończenie",
       "Zakupy osobiste i pamiątki",
       "Napiwki"
@@ -15149,7 +15145,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15251,7 +15247,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15353,7 +15349,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15455,7 +15451,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15483,26 +15479,27 @@
     }
   },
   "djerba-ksar-ghilane-sunset-4x4": {
-    "title": "Zachód słońca, Matmata, Tataouine i Gwiezdne Wojny 4x4",
-    "subtitle": "Dziesięciogodzinna wyprawa 4x4 z Dżerby łącząca Ksar Hadada, podziemne plenery Matmaty i złoty zachód słońca na wydmach Sahary przed wieczornym powrotem.",
-    "destinationRegion": "Tataouine, Matmata i wydmy Sahary",
+    "title": "Ksar Hadada, Guermessa i zachód słońca na pustyni 4x4 z kolacją",
+    "subtitle": "Popołudniowo-wieczorna trasa 4x4 z Dżerby: spichlerz z Gwiezdnych Wojen, opuszczona wioska Guermessa, zachód słońca nad pustynią i kolacja.",
+    "destinationRegion": "Tataouine, Guermessa i region Matmaty",
     "durationLabel": "Cały dzień · ok. 10 godz.",
-    "summary": "Połącz najsłynniejsze pustynne plenery filmowe południowej Tunezji z zachodem słońca na wydmach podczas jednej dziesięciogodzinnej trasy 4x4 z Dżerby: Ksar Hadada, Matmata i złota godzina na Saharze.",
-    "editorialDescription": "Zaplanowana tak, aby uchwycić późnopopołudniowe światło zamiast wracać przed zmierzchem, ta dziesięciogodzinna trasa 4x4 prowadzi z Dżerby rzymską groblą w stronę Tataouine i Matmaty. Zwiedzisz sklepione dziedzińce Ksar Hadada oraz podziemne domy berberyjskie w Matmacie, w tym słynny dziedziniec hotelu Sidi Driss.\n\nPóźnym popołudniem samochód 4x4 kieruje się na otwarte wydmy na skraju ergu, gdzie oglądasz zachód słońca nad horyzontem Sahary przed wieczornym powrotem do hotelu na Dżerbie.",
+    "summary": "Najspokojniejszy z dni 4x4. Zwiedzasz Ksar Hadada, wspinasz się przez starą wioskę Guermessa, oglądasz zachód słońca nad pustynią, odwiedzasz podziemny dom berberyjski i zostajesz na kolację.",
+    "editorialDescription": "Większość jednodniowych wycieczek zawraca, zanim światło zrobi się piękne. Ta dziesięciogodzinna trasa jest ułożona właśnie pod nie. Zaczyna się w Ksar Hadada, spichlerzu znanym z Gwiezdnych Wojen, i prowadzi do Guermessy, wioski na skale, którą mieszkańcy opuścili w ubiegłym wieku. Idziesz kamiennymi ścieżkami i patrzysz na równinę.\n\nZachód słońca oglądasz na otwartej pustyni. Potem jest wizyta w tradycyjnym podziemnym domu i kolacja w cenie, a na koniec powrót na wyspę.",
     "highlights": [
-      "Sklepione spichlerze Ksar Hadada i historia filmowa",
-      "Podziemne domy w Matmacie i hotel Sidi Driss",
-      "Program zgrany ze złotą godziną i zachodem słońca na wydmach Sahary",
-      "Dziesięciogodzinna pętla 4x4 z odbiorem i wieczornym powrotem na Dżerbę"
+      "Guermessa, jedna z najrzadziej odwiedzanych wiosek południa",
+      "Zachód słońca nad otwartą pustynią",
+      "Ksar Hadada i jego filmowa historia",
+      "Kolacja w cenie"
     ],
     "included": [
       "Odbiór z hotelu i powrót na Dżerbie",
       "Klimatyzowany transport 4x4 z kierowcą-przewodnikiem",
-      "Zwiedzanie Ksar Hadada, Matmaty i przystanek na zachód słońca"
+      "Zwiedzanie Ksar Hadada i Guermessy z przewodnikiem",
+      "Kolacja"
     ],
     "excluded": [
-      "Posiłki i napoje, chyba że potwierdzono je w wybranej opcji",
-      "Opcjonalne aktywności na wydmach",
+      "Lunch i napoje",
+      "Dodatkowe aktywności na pustyni",
       "Wydatki osobiste i napiwki"
     ],
     "goodToKnow": [
@@ -15524,7 +15521,7 @@
       "cp-djb-sun-1": {
         "title": "Odbiór z hotelu",
         "locationName": "Twój hotel na Dżerbie",
-        "summary": "Odbiór z hotelu na Dżerbie samochodem 4x4 przed południem."
+        "summary": "Odbiór z hotelu na Dżerbie samochodem 4x4."
       },
       "cp-djb-sun-2": {
         "title": "Ksar Hadada",
@@ -15532,14 +15529,14 @@
         "summary": "Zwiedzanie sklepionego spichlerza znanego z filmowych plenerów."
       },
       "cp-djb-sun-3": {
-        "title": "Domy troglodytów w Matmacie",
-        "locationName": "Matmata",
-        "summary": "Wizyta w podziemnych domach i hotelu Sidi Driss."
+        "title": "Guermessa",
+        "locationName": "Guermessa",
+        "summary": "Spacer przez opuszczoną wioskę na skale nad równiną."
       },
       "cp-djb-sun-4": {
-        "title": "Zachód słońca na wydmach Sahary",
-        "locationName": "Wydmy Ksar Ghilane",
-        "summary": "Złota godzina i zachód słońca nad otwartymi wydmami."
+        "title": "Zachód słońca na pustyni i kolacja",
+        "locationName": "Region Tataouine",
+        "summary": "Zachód słońca na pustyni, wizyta w podziemnym domu, potem kolacja. Miejsce potwierdza organizator."
       },
       "cp-djb-sun-5": {
         "title": "Wieczorny powrót do hotelu",
@@ -15549,12 +15546,12 @@
     },
     "faqs": [
       {
-        "question": "Czym różni się od porannej wyprawy 4x4 do Ksar Ghilane?",
-        "answer": "Wyrusza później i jest zaplanowana specjalnie pod zachód słońca nad wydmami Sahary przed wieczornym powrotem."
+        "question": "Czym różni się od wyjazdu 4x4 do Matmaty i Ksar Ghilane?",
+        "answer": "Ta trasa zamiast do oazy prowadzi do Guermessy, zostaje na zachód słońca i obejmuje kolację. Organizator potwierdza, czy grupa zatrzymuje się także w Ksar Ghilane."
       },
       {
         "question": "Czy nocleg jest wliczony?",
-        "answer": "Nie. Po zachodzie słońca wracasz tego samego wieczoru do hotelu na Dżerbie."
+        "answer": "Nie. Tego samego wieczoru wracasz do hotelu na Dżerbie."
       }
     ],
     "departureOptions": {
@@ -15562,7 +15559,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15570,7 +15567,7 @@
         "variants": {
           "djb-sunset-4x4-grp": {
             "title": "Dzień 4x4 z zachodem słońca",
-            "description": "Dziesięciogodzinny wyjazd 4x4 zaplanowany na zachód słońca na wydmach z odbiorem z hotelu na Dżerbie.",
+            "description": "Dziesięciogodzinny wspólny wyjazd 4x4 z zachodem słońca i kolacją.",
             "vehicleLabel": "Klimatyzowany samochód 4x4",
             "languages": [
               "angielski",
@@ -15663,7 +15660,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15765,7 +15762,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15871,7 +15868,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15973,7 +15970,7 @@
         "cityName": "Dżerba",
         "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
         "schedule": {
-          "scheduleNote": "Godzina odbioru zależy od hotelu i pojawia się po jego wybraniu. Godziny pochodzą z rozkładu organizatora i są potwierdzane przed wyjazdem."
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
         },
         "availability": {
           "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
@@ -15989,6 +15986,960 @@
             ],
             "priceRule": {
               "priceNote": "Proponowana cena: 210 EUR dla Twojej grupy, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-ksar-ghilane-hallouf-camel-day": {
+    "title": "Ksar Ghilane i Ksar Hallouf 4x4 z przejażdżką na wielbłądzie",
+    "subtitle": "Dzień w morzu piasku: spichlerze Ksar Hallouf, gorące źródło w Ksar Ghilane i przejażdżka na wielbłądzie w programie.",
+    "destinationRegion": "Ksar Hallouf i Ksar Ghilane",
+    "durationLabel": "Cały dzień · ok. 12 godz.",
+    "summary": "Pustynny dzień bez pośpiechu. Zobacz stare spichlerze Ksar Hallouf, wykąp się w ciepłym źródle w Ksar Ghilane i przejedź się na wielbłądzie po wydmach.",
+    "editorialDescription": "Większość jednodniowych wypraw z wyspy obejmuje także Matmatę. Ta ją pomija i zostawia ten czas na oazę. Pierwszy przystanek to Ksar Hallouf, gdzie dwa rzędy komór magazynowych wciąż zamykają szeroki, zakurzony dziedziniec.\n\nPotem kończy się asfalt i samochód 4x4 jedzie pustynnymi drogami do Ksar Ghilane. Ciepłe źródło zasila basen między drzewami, a wydmy zaczynają się kilka kroków dalej. Przejażdżka na wielbłądzie jest w cenie, a reszta popołudnia należy do Ciebie.",
+    "highlights": [
+      "Przejażdżka na wielbłądzie po wydmach w cenie",
+      "Ciepłe źródło i czas wolny w Ksar Ghilane",
+      "Spichlerze Ksar Hallouf, rzadko odwiedzane na jednodniowych trasach",
+      "Pustynne drogi samochodem 4x4"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Samochód 4x4 z kierowcą",
+      "Lokalny przewodnik",
+      "Zwiedzanie Ksar Hallouf",
+      "Przejażdżka na wielbłądzie w Ksar Ghilane"
+    ],
+    "excluded": [
+      "Lunch i napoje",
+      "Aktywności dodatkowe w oazie",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Lunch nie jest częścią programu. Zapytaj przewodnika, gdzie grupa zatrzymuje się na posiłek.",
+      "Zabierz strój kąpielowy, ręcznik, chustę chroniącą przed piaskiem i gotówkę na lunch.",
+      "Drogi są wyboiste. Wycieczka nie jest odpowiednia w ciąży ani przy problemach z kręgosłupem.",
+      "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Na zapytanie przez cały rok. Najprzyjemniej od października do kwietnia; letnie popołudnia w oazie są bardzo gorące.",
+    "weatherDependency": {
+      "note": "Silny wiatr lub piasek mogą zamknąć pustynne drogi i zmienić trasę."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-hal-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Samochód 4x4 odbiera Cię z hotelu i przejeżdża na kontynent."
+      },
+      "cp-djb-hal-1": {
+        "title": "Ksar Hallouf",
+        "locationName": "Ksar Hallouf",
+        "summary": "Warowny spichlerz z piętrowymi komorami wokół otwartego dziedzińca."
+      },
+      "cp-djb-hal-2": {
+        "title": "Oaza Ksar Ghilane i gorące źródło",
+        "locationName": "Ksar Ghilane",
+        "summary": "Czas wolny w cieniu tamaryszków i ciepły basen dla chętnych; zabierz strój kąpielowy."
+      },
+      "cp-djb-hal-3": {
+        "title": "Przejażdżka na wielbłądzie po wydmach",
+        "locationName": "Ksar Ghilane",
+        "summary": "Spokojna przejażdżka po piasku tuż obok oazy."
+      },
+      "cp-djb-hal-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Wieczorny powrót na wyspę."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od wyjazdu 4x4 do Matmaty i Ksar Ghilane?",
+        "answer": "Ta trasa omija Matmatę. Odwiedza Ksar Hallouf, daje więcej czasu w oazie i obejmuje przejażdżkę na wielbłądzie. Lunch nie jest w cenie."
+      },
+      {
+        "question": "Czy mogę zrezygnować z przejażdżki?",
+        "answer": "Tak. Możesz w tym czasie zostać przy źródle. Cena się nie zmienia."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-hallouf-camel-grp": {
+            "title": "Dzień 4x4 z przejażdżką na wielbłądzie",
+            "description": "Wspólny wyjazd 4x4 do Ksar Hallouf i Ksar Ghilane z przejażdżką na wielbłądzie.",
+            "vehicleLabel": "Samochód 4x4",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 74 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-ksar-ghilane-oasis-dinner-4x4-day": {
+    "title": "Ksar Hadada i Ksar Ghilane 4x4: oaza, zachód słońca i kolacja",
+    "subtitle": "Długi dzień na pustyni: lunch w spichlerzu z Gwiezdnych Wojen, kąpiel w oazie, zachód słońca nad piaskami i kolacja przed powrotem.",
+    "destinationRegion": "Tataouine, region Matmaty i Ksar Ghilane",
+    "durationLabel": "Cały dzień · ok. 12 godz.",
+    "summary": "Dla tych, którzy chcą zobaczyć zachód słońca na pustyni bez noclegu. Dwa posiłki, spichlerze Ksar Hadada, wioska domów w skale i gorące źródło w Ksar Ghilane w jeden długi dzień 4x4.",
+    "editorialDescription": "To najdłuższa jednodniowa wycieczka z wyspy, a warto ją wybrać dla wieczoru. Po spichlerzach Ksar Hadada, gdzie podawany jest lunch, trasa prowadzi przez wioskę domów wykutych w skale.\n\nPopołudnie należy do Ksar Ghilane. Wykąp się w ciepłym źródle, wejdź na pierwsze wydmy i zostań, gdy odjadą dzienne grupy. Potem zachód słońca nad piaskami, kolacja i powrót po zmroku. Jeśli wolisz spać na pustyni, wybierz dwudniowy wyjazd z obozem.",
+    "highlights": [
+      "Zachód słońca na pustyni, a potem kolacja",
+      "Lunch w murach spichlerza Ksar Hadada",
+      "Ciepłe źródło i wydmy w Ksar Ghilane",
+      "Po drodze wioska domów w skale"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany samochód 4x4 z kierowcą",
+      "Przewodnik",
+      "Lunch w Ksar Hadada",
+      "Kolacja",
+      "Wstęp do oazy i gorącego źródła"
+    ],
+    "excluded": [
+      "Napoje",
+      "Aktywności dodatkowe w oazie",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Na wyspę wracasz późnym wieczorem. Godzina powrotu zależy od pory zachodu słońca.",
+      "Zabierz strój kąpielowy, ręcznik i coś ciepłego na wieczór.",
+      "O alergiach pokarmowych napisz w zapytaniu.",
+      "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Na zapytanie przez cały rok. Latem w oazie jest bardzo gorąco do późnego popołudnia.",
+    "weatherDependency": {
+      "note": "Wiatr lub deszcz mogą zmienić kolejność przystanków. Zachód słońca zależy od czystego nieba."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-long-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Odbiór z hotelu i przejazd groblą na kontynent."
+      },
+      "cp-djb-long-1": {
+        "title": "Lunch w Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Spichlerz znany z Gwiezdnych Wojen i tradycyjny lunch podany w jego murach."
+      },
+      "cp-djb-long-2": {
+        "title": "Wioska domów w skale",
+        "locationName": "Region Matmaty",
+        "summary": "Domy wykopane w ziemi. Organizator potwierdza, którą wioskę odwiedza grupa."
+      },
+      "cp-djb-long-3": {
+        "title": "Oaza Ksar Ghilane i gorące źródło",
+        "locationName": "Ksar Ghilane",
+        "summary": "Czas wolny przy basenie i na wydmach."
+      },
+      "cp-djb-long-4": {
+        "title": "Zachód słońca na pustyni i kolacja",
+        "locationName": "Ksar Ghilane",
+        "summary": "Zostajesz do ostatniego światła, a przed powrotem jesz kolację."
+      },
+      "cp-djb-long-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Późny powrót na wyspę po kolacji."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Który dzień na pustyni wybrać?",
+        "answer": "Ten, jeśli chcesz mieć zachód słońca, kolację i oazę w jeden dzień. Wyjazd 4x4 do Matmaty i Ksar Ghilane kosztuje mniej i wraca wcześniej. Dzień z przejażdżką na wielbłądzie nie obejmuje posiłków."
+      },
+      {
+        "question": "Czy można przenocować na pustyni?",
+        "answer": "Tak, podczas dwudniowego wyjazdu z obozem z Dżerby."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-long4x4-grp": {
+            "title": "Długi dzień 4x4 z dwoma posiłkami",
+            "description": "Wspólny wyjazd 4x4 z lunchem, oazą, zachodem słońca i kolacją.",
+            "vehicleLabel": "Klimatyzowany samochód 4x4",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 89 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-tataouine-and-island-highlights-day": {
+    "title": "Tataouine, Chenini i Dżerba w jeden dzień",
+    "subtitle": "Rano wioski na kontynencie, po południu atrakcje wyspy, z lunchem i dwoma biletami wstępu w cenie.",
+    "destinationRegion": "Tataouine, Chenini i Dżerba",
+    "durationLabel": "Cały dzień · ok. 11 godz.",
+    "summary": "Jeśli masz tylko jeden wolny dzień, zobaczysz obie strony grobli: najpierw Ksar Hadada i Chenini, potem Guellalę, El Ghribę, Djerbahood i Houmt Souk.",
+    "editorialDescription": "Dwie wycieczki w jeden dzień, więc program jest pełny, a postoje krótkie. Rano jesteś na kontynencie: spichlerze Ksar Hadada i wioska Chenini na grzbiecie wzgórza.\n\nPo lunchu wracasz na Dżerbę. Popołudnie wypełniają garncarze z Guellali, synagoga El Ghriba, malowane ściany Djerbahood i targi Houmt Souk. Jeśli masz dwa dni, wybierz osobno dzień w Tataouine i pół dnia na wyspie, a zobaczysz wszystko spokojniej.",
+    "highlights": [
+      "Wioski na kontynencie i atrakcje wyspy podczas jednej wycieczki",
+      "Ksar Hadada i El Ghriba, wstęp w cenie",
+      "Lunch między dwiema częściami dnia",
+      "Zakończenie na targach Houmt Souk"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany transport",
+      "Przewodnik",
+      "Lunch",
+      "Wstęp do Ksar Hadada",
+      "Wstęp do synagogi El Ghriba"
+    ],
+    "excluded": [
+      "Napoje",
+      "Lokalny przewodnik w Chenini, jeśli chcesz z niego skorzystać",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "To pełny dzień z krótkimi postojami.",
+      "Do El Ghriby zabierz paszport lub jego kopię i zakryj ramiona oraz kolana. Kontrola bezpieczeństwa jest tam normą.",
+      "Kolejność przystanków może się zmienić.",
+      "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Na zapytanie przez cały rok. Wiosną i jesienią spacer po Chenini jest najłatwiejszy.",
+    "weatherDependency": {
+      "note": "Odbywa się przy większości pogody. Chenini jest wystawione na słońce i wiatr."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-mix-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Odbiór z hotelu i przejazd rzymską groblą na kontynent."
+      },
+      "cp-djb-mix-1": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Piętrowe komory spichlerza, plan zdjęciowy Gwiezdnych Wojen. Wstęp w cenie."
+      },
+      "cp-djb-mix-2": {
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Berberyjska wioska na grzbiecie z białym meczetem u góry."
+      },
+      "cp-djb-mix-3": {
+        "title": "Garncarze z Guellali",
+        "locationName": "Guellala",
+        "summary": "Po lunchu i powrocie na wyspę pierwsza jest wioska garncarzy."
+      },
+      "cp-djb-mix-4": {
+        "title": "El Ghriba i Djerbahood",
+        "locationName": "Erriadh",
+        "summary": "Synagoga z wstępem w cenie i malowane uliczki wokół niej."
+      },
+      "cp-djb-mix-5": {
+        "title": "Houmt Souk",
+        "locationName": "Houmt Souk",
+        "summary": "Targi i sklepione uliczki głównego miasta wyspy."
+      },
+      "cp-djb-mix-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Krótki przejazd z Houmt Souk do hotelu."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy to nie za dużo jak na jeden dzień?",
+        "answer": "Program jest napięty. Pasuje osobom, które mają jeden wolny dzień. Przy dwóch dniach lepiej zarezerwować dzień w Tataouine i pół dnia na wyspie."
+      },
+      {
+        "question": "Czy El Ghriba jest otwarta codziennie?",
+        "answer": "Zamyka się w szabat i święta żydowskie. Organizator potwierdza zwiedzanie dla Twojej daty."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-mix-grp": {
+            "title": "Cały dzień z lunchem",
+            "description": "Wspólna wycieczka z lunchem i wstępem do Ksar Hadada oraz El Ghriby.",
+            "vehicleLabel": "Klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 49 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-home-cooking-class": {
+    "title": "Lekcja gotowania w domu na Dżerbie",
+    "subtitle": "Ugotuj pełny posiłek w kuchni rodziny z Dżerby, a potem zjedz go razem z gospodarzami.",
+    "destinationRegion": "Dom rodzinny na Dżerbie",
+    "durationLabel": "Pół dnia · ok. 3 godz.",
+    "summary": "Trzy godziny w domu na wyspie. Gotujesz z lokalnych produktów, poznajesz sposób przyprawiania, a na koniec jest wspólny posiłek i herbata.",
+    "editorialDescription": "To jedyna wycieczka z Dżerby, która odbywa się w czyjejś kuchni. Gospodarze wybierają danie odpowiednie do pory roku, a wszyscy pomagają je przygotować.\n\nTo, co powstanie, jecie przy rodzinnym stole, potem jest herbata lub lokalny napój. Grupa jest mała, a transfer z hotelu jest w cenie. Menu może być wegetariańskie, jeśli poprosisz o to wcześniej.",
+    "highlights": [
+      "Prawdziwa domowa kuchnia, nie restauracja",
+      "Pełny posiłek z lokalnych produktów",
+      "Mała grupa przy jednym stole",
+      "Na koniec herbata z gospodarzami"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Lekcja gotowania z gospodarzem",
+      "Składniki i cały posiłek",
+      "Herbata lub lokalny napój"
+    ],
+    "excluded": [
+      "Dodatkowe napoje",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "O alergiach lub menu wegetariańskim napisz w zapytaniu.",
+      "Rodzinę i adres potwierdzamy przed wizytą, dlatego nie pokazujemy tu mapy.",
+      "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Na zapytanie przez cały rok. Odbywa się głównie w domu, więc pasuje też na upał lub deszcz.",
+    "weatherDependency": {
+      "note": "Głównie we wnętrzu. Pogoda rzadko ma znaczenie."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-cook-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Krótki przejazd z hotelu do domu gospodarzy."
+      },
+      "cp-djb-cook-1": {
+        "title": "Gotowanie z rodziną z Dżerby",
+        "locationName": "Dom rodzinny na Dżerbie",
+        "summary": "Przygotowujesz z gospodarzami pełny lokalny posiłek. Adres potwierdzamy przed wizytą."
+      },
+      "cp-djb-cook-2": {
+        "title": "Wspólny posiłek i herbata",
+        "locationName": "Dom rodzinny na Dżerbie",
+        "summary": "Siadacie do stołu, a na koniec jest herbata."
+      },
+      "cp-djb-cook-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Po herbacie powrót do hotelu."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy muszę umieć gotować?",
+        "answer": "Nie. Gospodarze pokazują każdy krok, a dzieci mogą pomagać."
+      },
+      {
+        "question": "Co będziemy gotować?",
+        "answer": "Decydują gospodarze, zależnie od pory roku. Organizator poda danie przy potwierdzeniu terminu."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-cook-grp": {
+            "title": "Lekcja z posiłkiem",
+            "description": "Mała wspólna lekcja w domu rodzinnym, z posiłkiem i transferem.",
+            "vehicleLabel": "Klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 38 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-star-wars-three-day-circuit": {
+    "title": "Trzydniowa trasa Gwiezdnych Wojen z Dżerby: Tataouine, Tozeur i Matmata",
+    "subtitle": "Filmowe plenery południa w jednej pętli, z noclegiem w obozie na pustyni i nocą w Tozeur.",
+    "destinationRegion": "Tataouine, Ksar Ghilane, Tozeur i Matmata",
+    "durationLabel": "3 dni / 2 noce",
+    "summary": "Jedyna trasa Gwiezdnych Wojen z Dżerby, która dociera do Ong Jemel. Trzy dni, noc w obozie, noc w hotelu i wszystkie główne posiłki.",
+    "editorialDescription": "Jednodniowa wycieczka z wyspy dociera do Tataouine albo do Matmaty. Pustynne plany w okolicy Tozeur wymagają więcej czasu. Ta trasa łączy je wszystkie: pierwszego dnia spichlerze i wioski na wzgórzach, drugiego górskie oazy i Ong Jemel, a w drodze powrotnej Matmatę.\n\nDwie noce celowo są różne. Pierwszą spędzasz w obozie w Ksar Ghilane, tuż przy wydmach. Drugą w hotelu w Tozeur, z wygodnym łóżkiem i prysznicem. Nie musisz znać filmów, żeby cieszyć się tą trasą.",
+    "highlights": [
+      "Ksar Hadada, Ong Jemel i hotel Sidi Driss podczas jednej trasy",
+      "Noc w obozie w Ksar Ghilane i noc w hotelu w Tozeur",
+      "Górskie oazy Chebika i Tamerza",
+      "Toujane z wizytą w miejscowym domu"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Klimatyzowany transport",
+      "Licencjonowany przewodnik",
+      "1 noc w obozie na pustyni i 1 noc w hotelu w Tozeur",
+      "2 śniadania, 3 lunche i 2 kolacje"
+    ],
+    "excluded": [
+      "Napoje",
+      "Aktywności dodatkowe",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Nazwę obozu i hotelu podamy, gdy organizator potwierdzi Twoje zapytanie.",
+      "Od listopada do marca noce na pustyni są zimne. Zabierz ciepłe ubranie.",
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "weatherDependency": {
+      "note": "Wiatr, piasek lub ulewny deszcz mogą zmienić kolejność przystanków."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-sw3-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Groblą na południe w stronę Tataouine."
+      },
+      "cp-djb-sw3-1": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Spichlerz, który zagrał dzielnicę niewolników w Mos Espa."
+      },
+      "cp-djb-sw3-2": {
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "summary": "Dwa dziedzińce otoczone komorami do czterech pięter."
+      },
+      "cp-djb-sw3-3": {
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Wioska na grzbiecie i jej biały meczet."
+      },
+      "cp-djb-sw3-4": {
+        "title": "Obóz w Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "summary": "Kolacja i noc w obozie przy wydmach."
+      },
+      "cp-djb-sw3-5": {
+        "title": "Chebika i Tamerza",
+        "locationName": "Chebika i Tamerza",
+        "summary": "Dwie górskie oazy ze źródłami, palmami i kanionem."
+      },
+      "cp-djb-sw3-6": {
+        "title": "Ong Jemel",
+        "locationName": "Okolice Nefty",
+        "summary": "Pustynia wokół skały w kształcie wielbłąda, znana z filmów."
+      },
+      "cp-djb-sw3-7": {
+        "title": "Nocleg w Tozeur",
+        "locationName": "Tozeur",
+        "summary": "Kolacja i noc w hotelu w mieście palm."
+      },
+      "cp-djb-sw3-8": {
+        "title": "Hotel Sidi Driss, Matmata",
+        "locationName": "Matmata",
+        "summary": "Podziemne dziedzińce, które zagrały dom rodziny Larsów."
+      },
+      "cp-djb-sw3-9": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "summary": "Kamienna wioska na wzgórzach i wizyta w miejscowym domu."
+      },
+      "cp-djb-sw3-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Trzeciego dnia wieczorem powrót na wyspę."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od jednodniowej pętli Gwiezdnych Wojen?",
+        "answer": "Wycieczka jednodniowa obejmuje Tataouine i Matmatę. Ta trasa dodaje Ksar Ghilane, Tozeur, górskie oazy i Ong Jemel, z dwoma noclegami."
+      },
+      {
+        "question": "Czy zobaczę plan Mos Espa?",
+        "answer": "Program obejmuje Ong Jemel. To, czy grupa zatrzyma się także na pobliskim planie Mos Espa, potwierdza organizator."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-sw3-grp": {
+            "title": "Wspólna trasa z obozem i hotelem",
+            "description": "Wspólna trzydniowa trasa z nocą w obozie, nocą w hotelu i posiłkami.",
+            "vehicleLabel": "Klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 289 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "djerba-desert-camps-three-day-circuit": {
+    "title": "Trzydniowe safari na pustyni z Dżerby: dwie noce w namiotach",
+    "subtitle": "Jedna noc w Ksar Ghilane, druga na piaskach koło Douz, a po drodze berberyjskie wioski.",
+    "destinationRegion": "Tataouine, Ksar Ghilane, Douz i Matmata",
+    "durationLabel": "3 dni / 2 noce",
+    "summary": "Dla tych, którzy przyjeżdżają dla samej pustyni. Dwie noce pod namiotem w dwóch różnych miejscach, a między nimi górskie wioski i Matmata.",
+    "editorialDescription": "Trasa Gwiezdnych Wojen drugą noc spędza w hotelu, a ta zostaje na piaskach. Pierwszy obóz stoi w Ksar Ghilane, blisko gorącego źródła. Drugi na pustyni koło Douz.\n\nPo drodze mijasz Chenini i Guermessę, a w drodze powrotnej Matmatę, Tamezret i Toujane. Przejażdżki na wielbłądach i inne aktywności można dodać na miejscu za osobną opłatą.",
+    "highlights": [
+      "Dwie noce w namiotach: w Ksar Ghilane i koło Douz",
+      "Zachód słońca na piaskach koło Douz",
+      "Guermessa i Tamezret, rzadko odwiedzane na jednodniowych trasach",
+      "Matmata i hotel Sidi Driss w drodze powrotnej"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót na Dżerbie",
+      "Transport",
+      "Przewodnik",
+      "2 noce w obozach na pustyni",
+      "Śniadania, lunche i kolacje"
+    ],
+    "excluded": [
+      "Przejażdżka na wielbłądzie i inne aktywności dodatkowe",
+      "Napoje",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Organizator musi jeszcze potwierdzić obozy i to, które aktywności obejmuje cena. Dlatego cena jest na zapytanie.",
+      "Od listopada do marca noce na pustyni są zimne. Zabierz ciepłe ubranie i latarkę.",
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
+      "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "weatherDependency": {
+      "note": "Wiatr, piasek lub zimne noce mogą zmienić plan noclegów w obozach."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-djb-camp3-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Odbiór z hotelu i droga na południe."
+      },
+      "cp-djb-camp3-1": {
+        "title": "Solnisko Chahbania",
+        "locationName": "Chahbania",
+        "summary": "Krótki postój przy solnisku na wybrzeżu kontynentu."
+      },
+      "cp-djb-camp3-2": {
+        "title": "Chenini i Guermessa",
+        "locationName": "Region Tataouine",
+        "summary": "Dwie berberyjskie wioski przytulone do góry."
+      },
+      "cp-djb-camp3-3": {
+        "title": "Noc w namiocie w Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "summary": "Gorące źródło, kolacja i noc przy wydmach."
+      },
+      "cp-djb-camp3-4": {
+        "title": "Obóz na pustyni koło Douz",
+        "locationName": "Douz",
+        "summary": "Zachód słońca na piaskach i druga noc w namiocie."
+      },
+      "cp-djb-camp3-5": {
+        "title": "Matmata i hotel Sidi Driss",
+        "locationName": "Matmata",
+        "summary": "Podziemny dom rodziny i dziedziniec z Gwiezdnych Wojen."
+      },
+      "cp-djb-camp3-6": {
+        "title": "Tamezret i Toujane",
+        "locationName": "Tamezret i Toujane",
+        "summary": "Dwie kamienne wioski przy górskiej drodze powrotnej."
+      },
+      "cp-djb-camp3-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Twój hotel na Dżerbie",
+        "summary": "Trzeciego dnia powrót na wyspę."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy przejażdżka na wielbłądzie jest w cenie?",
+        "answer": "Nie. Jest dodatkowa i płatna osobno, dopóki organizator nie potwierdzi inaczej."
+      },
+      {
+        "question": "Która trzydniowa trasa jest wygodniejsza?",
+        "answer": "Trasa Gwiezdnych Wojen, bo druga noc jest w hotelu w Tozeur."
+      }
+    ],
+    "departureOptions": {
+      "djerba": {
+        "cityName": "Dżerba",
+        "transferNote": "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie.",
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "djb-camp3-grp": {
+            "title": "Wspólne safari z dwoma obozami",
+            "description": "Wspólny trzydniowy wyjazd z dwiema nocami w obozach na pustyni.",
+            "vehicleLabel": "Samochód 4x4 lub klimatyzowany, potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator potwierdza cenę razem z zakresem usług."
+            }
+          }
+        }
+      }
+    }
+  },
+  "carthage-sidi-bou-said-at-dusk": {
+    "title": "Kartagina i Sidi Bou Saïd o zmierzchu",
+    "subtitle": "Popołudnie w Kartaginie i wieczór w biało-niebieskiej wiosce nad morzem.",
+    "destinationRegion": "Kartagina i Sidi Bou Saïd",
+    "durationLabel": "Pół dnia · ok. 6 godz.",
+    "summary": "Poranek zostaw na plażę. Ta wycieczka rusza po południu, odwiedza Kartaginę i zostaje w Sidi Bou Saïd na zachód słońca.",
+    "editorialDescription": "Poranna wersja tej wycieczki jest dla rannych ptaszków. Ta jest na koniec dnia, gdy upał słabnie, a autokary odjeżdżają z wioski.\n\nNajpierw Kartagina, póki na ruinach jest jeszcze światło. Potem Sidi Bou Saïd i zachód słońca nad zatoką, z czasem wolnym na uliczki, sklep z rękodziełem albo kawę na tarasie. Do hotelu wracasz po zmroku.",
+    "highlights": [
+      "Zachód słońca nad zatoką w Sidi Bou Saïd",
+      "Kartagina w popołudniowym świetle",
+      "Cały poranek wolny",
+      "Wieczorny czas wolny w wiosce"
+    ],
+    "included": [
+      "Klimatyzowany transport z miasta wyjazdu",
+      "Lokalny przewodnik",
+      "Czas wolny w Sidi Bou Saïd"
+    ],
+    "excluded": [
+      "Bilet wstępu do Kartaginy",
+      "Jedzenie i napoje",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Część obiektów Kartaginy zamyka się późnym popołudniem, a zimą wcześniej. Organizator potwierdza, co można zwiedzić w Twoim terminie.",
+      "Przejazd z Susy trwa dłużej, więc na wioskę zostaje mniej wieczoru.",
+      "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Na zapytanie przez cały rok. Pora wyjazdu zależy od zachodu słońca.",
+    "weatherDependency": {
+      "note": "Odbywa się przy większości pogody. Zachód słońca zależy od czystego nieba."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-dusk-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Wyjazd z hotelu w drugiej części popołudnia."
+      },
+      "cp-dusk-1": {
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "summary": "Punickie i rzymskie ruiny nad morzem. Wstęp płatny osobno."
+      },
+      "cp-dusk-2": {
+        "title": "Sidi Bou Saïd o zachodzie słońca",
+        "locationName": "Sidi Bou Saïd",
+        "summary": "Niebieskie drzwi, widok na zatokę i czas wolny na kawę."
+      },
+      "cp-dusk-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Powrót po zmroku."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od porannej wycieczki?",
+        "answer": "Przystanki są te same. Ta jest ustawiona pod zachód słońca i daje wieczór w Sidi Bou Saïd."
+      },
+      {
+        "question": "Czy bilet do Kartaginy jest w cenie?",
+        "answer": "Nie. Płacisz za niego na miejscu."
+      }
+    ],
+    "departureOptions": {
+      "tunis": {
+        "cityName": "Tunis",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "tun-dusk-grp": {
+            "title": "Wycieczka wieczorna",
+            "description": "Wspólna wieczorna wycieczka z transportem i lokalnym przewodnikiem.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 35 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "cityName": "Hammamet",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "ham-dusk-grp": {
+            "title": "Wycieczka wieczorna",
+            "description": "Wspólna wieczorna wycieczka z transportem i lokalnym przewodnikiem.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 35 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "cityName": "Sousse",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "sou-dusk-grp": {
+            "title": "Wycieczka wieczorna",
+            "description": "Wspólna wieczorna wycieczka z transportem i lokalnym przewodnikiem.",
+            "vehicleLabel": "Klimatyzowany minibus lub autokar",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 35 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "takrouna-zriba-el-oulia-lunch-day": {
+    "title": "Takrouna i Zriba El Oulia: dwie wioski na wzgórzach z lunchem",
+    "subtitle": "Jedna berberyjska wioska wciąż zamieszkana, druga opuszczona i lunch w okolicy.",
+    "destinationRegion": "Takrouna i Zriba El Oulia",
+    "durationLabel": "Cały dzień · ok. 7 godz.",
+    "summary": "Dwie wioski zbudowane na skale, niecałą godzinę od plaż Hammametu. Przewodnik, tunezyjski lunch i wstępy są w cenie.",
+    "editorialDescription": "Takrouna stoi na skale nad równiną. Wciąż mieszka tam kilka rodzin, a z małej kawiarni widać gaje oliwne. Zriba El Oulia ma odwrotną historię: mieszkańcy przenieśli się w dół, a kamienne uliczki i meczet zostały.\n\nSens tej wycieczki to zobaczyć obie jednego dnia. Przewodnik opowiada, jak żyły te wioski, a lunch jest w lokalnej restauracji. Ścieżki są nierówne, więc zabierz porządne buty.",
+    "highlights": [
+      "Wciąż zamieszkana Takrouna na swojej skale",
+      "Puste uliczki i meczet w Zriba El Oulia",
+      "Tunezyjski lunch w cenie",
+      "Szerokie widoki na równinę z oliwkami"
+    ],
+    "included": [
+      "Klimatyzowany transport z Hammametu lub Tunisu",
+      "Lokalny przewodnik",
+      "Tunezyjski lunch",
+      "Wstępy do odwiedzanych miejsc"
+    ],
+    "excluded": [
+      "Napoje",
+      "Wydatki osobiste i napiwki"
+    ],
+    "goodToKnow": [
+      "Ścieżki są strome i nierówne. Wycieczka nie jest odpowiednia dla wózków ani osób, którym trudno chodzić.",
+      "Długość dnia zależy od miasta wyjazdu. Potwierdza ją organizator.",
+      "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem.",
+      "Języki przewodnika potwierdza organizator po przyjęciu zapytania."
+    ],
+    "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
+    "seasonalNote": "Na zapytanie przez cały rok, poza świętami państwowymi. Wiosną wzgórza są najbardziej zielone.",
+    "weatherDependency": {
+      "note": "Po ulewie kamienne ścieżki są śliskie."
+    },
+    "languages": [
+      "angielski",
+      "francuski"
+    ],
+    "checkpoints": {
+      "cp-takz-dep": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Z wybrzeża na wzgórza za Hammametem."
+      },
+      "cp-takz-1": {
+        "title": "Takrouna",
+        "locationName": "Takrouna",
+        "summary": "Na skale nad gajami oliwnymi wciąż mieszka kilka rodzin."
+      },
+      "cp-takz-2": {
+        "title": "Zriba El Oulia",
+        "locationName": "Zriba El Oulia",
+        "summary": "Opuszczona kamienna wioska między dwoma szczytami."
+      },
+      "cp-takz-3": {
+        "title": "Tradycyjny lunch",
+        "locationName": "Okolice Zriba El Oulia",
+        "summary": "Tunezyjski lunch w lokalnej restauracji. Organizator potwierdza, w której."
+      },
+      "cp-takz-ret": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Powrót w okolice hotelu."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czym różni się od wycieczki do Hergli i Zriby?",
+        "answer": "Tamta łączy Zribę z morzem w Hergli. Ta łączy ją z Takrouną i obejmuje lunch."
+      },
+      {
+        "question": "Czy jest dużo chodzenia?",
+        "answer": "Około godziny w każdej wiosce, po kamiennych ścieżkach ze stopniami."
+      }
+    ],
+    "departureOptions": {
+      "hammamet": {
+        "cityName": "Hammamet",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "ham-takz-grp": {
+            "title": "Dzień z lunchem",
+            "description": "Wspólna wycieczka z przewodnikiem, lunchem i wstępami.",
+            "vehicleLabel": "Klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 66 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "cityName": "Tunis",
+        "schedule": {
+          "scheduleNote": "Godziny odbioru i powrotu dla Twojego hotelu potwierdza przewodnik przed wyjazdem."
+        },
+        "availability": {
+          "availabilityNote": "Dni i godziny potwierdza organizator dla każdego zapytania."
+        },
+        "variants": {
+          "tun-takz-grp": {
+            "title": "Dzień z lunchem",
+            "description": "Wspólna wycieczka z przewodnikiem, lunchem i wstępami.",
+            "vehicleLabel": "Klimatyzowany samochód",
+            "languages": [
+              "angielski",
+              "francuski"
+            ],
+            "priceRule": {
+              "priceNote": "Proponowana cena: 66 EUR za osobę dorosłą, czeka na zatwierdzenie przez organizatora."
             }
           }
         }

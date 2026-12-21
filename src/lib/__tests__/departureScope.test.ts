@@ -15,8 +15,8 @@ import {
 
 // Adaymore departs from six mainland towns and three airports. Since the
 // operator update of 20 December 2026, Djerba is a separate island hub with
-// only the three products taken from the Tours Sans Soucis offer
-// (docs/DJERBA-SUPPLIER-RESEARCH.md). Zarzis stays out everywhere, and the
+// only products recorded in the supplier inventory
+// (data/supplier-inventory.json). Zarzis stays out everywhere, and the
 // Djerba catalogue removed on 19 December (docs/DJERBA-ZARZIS-REMOVAL.md) must
 // not come back.
 const DJERBA = /djerba|jerba|d[żz]erb|houmt|midoun|guellala|ajim\b/i;
@@ -42,6 +42,12 @@ const AUTHORISED_DJERBA = [
   "djerba-tataouine-chenini-sunset-dinner",
   "djerba-three-deserts-tataouine-day",
   "djerba-star-wars-tataouine-matmata-private",
+  "djerba-ksar-ghilane-hallouf-camel-day",
+  "djerba-ksar-ghilane-oasis-dinner-4x4-day",
+  "djerba-tataouine-and-island-highlights-day",
+  "djerba-home-cooking-class",
+  "djerba-star-wars-three-day-circuit",
+  "djerba-desert-camps-three-day-circuit",
 ];
 // Excluded as specialist activities that need contractors the operator has
 // not secured (docs/DJERBA-SUPPLIER-INVENTORY.md). They must never appear.
@@ -66,7 +72,7 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     expect(destinations.map((d) => d.slug).sort()).toEqual([...MAINLAND, "djerba"].sort());
   });
 
-  it("authorises exactly the seven Djerba products from the one supplier offer", () => {
+  it("authorises exactly the Djerba products recorded from the one supplier offer", () => {
     expect([...DJERBA_PRODUCT_SLUGS].sort()).toEqual([...AUTHORISED_DJERBA].sort());
     const fromDjerba = tours.filter((t) => t.departureCitySlugs.includes("djerba")).map((t) => t.slug);
     expect(fromDjerba.sort()).toEqual([...AUTHORISED_DJERBA].sort());
@@ -76,14 +82,15 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     }
   });
 
-  it("offers only Monastir, Enfidha-Hammamet and Tunis-Carthage airports, and never starts a circuit on Djerba", () => {
+  it("offers only Monastir, Enfidha-Hammamet and Tunis-Carthage airports, and keeps Djerba out of the shared circuit copy", () => {
     const airports = (list: readonly string[]) => list.filter((p) => p.endsWith("-airport")).sort();
     expect(airports(JourneyPointSchema.options)).toEqual([...AIRPORTS].sort());
     expect(airports(CircuitEndpointSchema.options)).toEqual([...AIRPORTS].sort());
     expect(airports(CIRCUIT_STARTS)).toEqual([...AIRPORTS].sort());
-    expect(CIRCUIT_STARTS).not.toContain("djerba");
     for (const locale of ["en", "pl"] as const) {
-      const copy = JSON.stringify([getJourneysCopy(locale), getCircuitPlanCopy(locale)]);
+      const copy = JSON.stringify([getJourneysCopy(locale), getCircuitPlanCopy(locale)])
+        // The start filter names every town, Djerba included.
+        .replace(/"djerba":"[^"]+"/, "");
       expect(copy, locale).not.toMatch(DJERBA);
       expect(copy, locale).not.toMatch(ZARZIS);
     }
@@ -94,7 +101,7 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
       if (isDjerbaProduct(tour.slug)) {
         expect(tour.primaryDepartureCity, tour.slug).toBe("djerba");
         expect(tour.departureCitySlugs, tour.slug).toEqual(["djerba"]);
-        expect([1, 2], tour.slug).toContain(tour.durationDays);
+        expect([1, 2, 3], tour.slug).toContain(tour.durationDays);
         for (const option of tour.departureOptions) {
           expect(option.citySlug, tour.slug).toBe("djerba");
           expect(option.pickupLocationIds.every((id) => id.startsWith("djerba-")), tour.slug).toBe(true);

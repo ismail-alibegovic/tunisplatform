@@ -7,6 +7,7 @@ import { tx } from "@/lib/i18n/catalog";
 import {
   DJERBA_REFERENCE_SEASON,
   getListedHotel,
+  hasPickupTimes,
   pickupSessionsFor,
   resolvePickup,
   searchPickupHotels,
@@ -255,7 +256,15 @@ export function HotelPickupPicker({
       </div>
 
       <div aria-live="polite" data-testid={`${testId}-result`}>
-        {chosen && needsSession && !value.session ? (
+        {!hasPickupTimes(city) ? (
+          <p className="text-[14px] text-slate" data-testid={`${testId}-guide-confirms`}>
+            {tx(
+              locale,
+              "The pickup timetable for the new season is not confirmed yet. Your guide confirms the time for your hotel before the trip.",
+              "Rozkład odbiorów na nowy sezon nie jest jeszcze potwierdzony. Przewodnik potwierdzi godzinę dla Twojego hotelu przed wycieczką.",
+            )}
+          </p>
+        ) : chosen && needsSession && !value.session ? (
           <p className="text-[14px] text-slate" data-testid={`${testId}-needs-session`}>
             {tx(locale, "Choose morning or afternoon to see your pickup time.", "Wybierz rano lub po południu, aby zobaczyć godzinę odbioru.")}
           </p>

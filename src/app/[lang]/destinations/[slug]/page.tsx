@@ -9,6 +9,8 @@ import { SetActiveHubButton } from "@/components/destinations/SetActiveHubButton
 import { TownPickupFinder } from "@/components/pickup/TownPickupFinder";
 import { hasPickupSchedule } from "@/lib/hotelPickup";
 import { ExcursionFinder } from "@/components/tours/ExcursionFinder";
+import { PackageCard } from "@/components/packages/PackageCard";
+import { RevealList } from "@/components/ui/RevealList";
 import { Accordion } from "@/components/ui/Accordion";
 import { Crumbs } from "@/components/ui/Crumbs";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -19,11 +21,17 @@ import { kmBetween } from "@/lib/geo";
 import { fill } from "@/lib/i18n/pages";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import {
-  getLocalizedCatalogService,
-  getLocalizedDestinationBySlug, getLocalizedAttractions } from "@/lib/localizeData";
+  getLocalizedDestinationBySlug,
+  getLocalizedAttractions,
+  getTownOffer,
+} from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import type { DepartureHubSlug } from "@/types/domain";
-import { pickLocalized } from "@/lib/i18n/catalog";
+import { pickLocalized, tx } from "@/lib/i18n/catalog";
+import { getPackagesCopy } from "@/lib/i18n/packages";
+import { cn } from "@/lib/utils";
+import { ISLAND_HUB, OFFER_GROUPS, offerGroup, type OfferGroup } from "@/lib/hubRegion";
+import { getPackageViews } from "@/lib/packagesServer";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -62,9 +70,9 @@ export default async function DestinationDetailPage({
 }) {
   const { lang, slug } = await params;
   if (!isActiveLocale(lang)) notFound();
-  const [town, catalog, attractions, photo] = await Promise.all([
+  const [town, tours, attractions, photo] = await Promise.all([
     getLocalizedDestinationBySlug(slug, lang),
-    getLocalizedCatalogService(lang),
+    getTownOffer(slug as DepartureHubSlug, lang),
     getLocalizedAttractions(lang),
     getPhotoLookup(lang),
   ]);
@@ -75,7 +83,35 @@ export default async function DestinationDetailPage({
   const copy = all.town;
   const parts = (title: string[]) =>
     title.map((part) => fill(part, { city: town.name }));
-  const tours = catalog.getToursByDepartureCity(citySlug);
+  // Djerba's offer is long and mixed, so its page sorts it under headings.
+  const grouped = citySlug === ISLAND_HUB;
+  const packages = grouped
+    ? (await getPackageViews(lang)).filter((view) => view.cities.includes(citySlug))
+    : [];
+  const groupText: Record<OfferGroup, [title: string, body: string]> = {
+    island: [
+      tx(lang, "On the island", "Na wyspie"),
+      tx(lang, "Potters, markets, El Ghriba and the crocodile park, without leaving Djerba.", "Garncarze, targi, El Ghriba i park krokodyli, bez opuszczania Dżerby."),
+    ],
+    days: [
+      tx(lang, "Half-day and full-day trips", "Wycieczki półdniowe i całodniowe"),
+      tx(lang, "Tataouine, Chenini, Matmata and the edge of the Sahara. You sleep at your own hotel.", "Tataouine, Chenini, Matmata i skraj Sahary. Nocujesz we własnym hotelu."),
+    ],
+    journeys: [
+      tx(lang, "Two and three days", "Dwa i trzy dni"),
+      tx(lang, "Trips with a night in the south: a desert camp, a cave guesthouse or a hotel in Tozeur.", "Wyjazdy z noclegiem na południu: w obozie na pustyni, w skalnym pensjonacie albo w hotelu w Tozeurze."),
+    ],
+  };
+  const groups = OFFER_GROUPS.map((id) => ({
+    id,
+    title: groupText[id][0],
+    body: groupText[id][1],
+    slugs: tours.filter((tour) => offerGroup(tour) === id).map((tour) => tour.slug),
+  }));
+  const jumps = [
+    ...groups.map(({ id, title, slugs }) => ({ id: `dest-${id}`, title, count: slugs.length })),
+    { id: "dest-packages", title: getPackagesCopy(lang).metaTitle, count: packages.length },
+  ].filter(({ count }) => count > 0);
 
   const near = attractions
     .map((place) => ({
@@ -101,7 +137,7 @@ export default async function DestinationDetailPage({
             {
               id: zone.id,
               label: zone.name,
-              subtitle: `${zone.pickupWindow} · ${getSiteCopy(lang).demo.times}`,
+              subtitle: citySlug === ISLAND_HUB ? zone.pickupWindow : `${zone.pickupWindow} · ${getSiteCopy(lang).demo.times}`,
               kind: "pickup",
               coordinates: zone.coordinates,
             },
@@ -176,7 +212,25 @@ export default async function DestinationDetailPage({
         <h2 className="type-display-section mb-8">
           <SplitTitle parts={parts(copy.listTitle)} />
         </h2>
+        {grouped && (
+          <nav
+            aria-label={tx(lang, "Kinds of trip", "Rodzaje wycieczek")}
+            data-testid="dest-jump"
+            className="rail-bleed mb-8 flex gap-2 overflow-x-auto sm:flex-wrap"
+          >
+            {jumps.map(({ id, title, count }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-ink/15 px-4 text-[15px] font-bold transition-colors hover:border-ink/40 hover:bg-linen"
+              >
+                {title} <span className="tabular-nums text-slate">{count}</span>
+              </a>
+            ))}
+          </nav>
+        )}
         <ExcursionFinder
+          groups={grouped ? groups : undefined}
           testId="dest"
           tours={tours}
           city={citySlug}
@@ -185,6 +239,45 @@ export default async function DestinationDetailPage({
         />
       </section>
 
+      {packages.length > 0 && (
+        <section
+          id="dest-packages"
+          data-testid="dest-packages"
+          className="page-shell scroll-mt-20 pb-16 sm:pb-24"
+        >
+          <h2 className="type-display-section">
+            {getPackagesCopy(lang).metaTitle}{" "}
+            <span className="tabular-nums text-slate">{packages.length}</span>
+          </h2>
+          <p className="mt-3 max-w-2xl text-lg text-slate">{getPackagesCopy(lang).body}</p>
+          <RevealList
+            testId="dest-packages"
+            first={3}
+            label={fill(all.finder.showAll, { count: packages.length })}
+            className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            items={packages.map((view) => ({
+              key: view.pkg.slug,
+              node: (
+                <PackageCard
+                  pkg={view.pkg}
+                  locale={lang}
+                  quote={view.quotes.find((quote) => quote.city === citySlug) ?? view.quote}
+                  cities={view.cities}
+                  days={view.days}
+                  season={view.season}
+                  titles={view.titles}
+                  photo={view.photo}
+                  single
+                />
+              ),
+            }))}
+          />
+          <p className="mt-6 max-w-2xl text-[13px] leading-snug text-slate">
+            {getPackagesCopy(lang).proposed}
+          </p>
+        </section>
+      )}
+
       <section className="bg-aqua py-16 sm:py-24">
         <div className="page-shell grid gap-x-14 gap-y-9 lg:grid-cols-[1fr_1.25fr]">
           <div data-testid="town-pickup">
@@ -192,7 +285,8 @@ export default async function DestinationDetailPage({
               <SplitTitle parts={copy.pickupTitle} />
             </h2>
             <p className="mt-4 max-w-md text-lg">
-              {fill(copy.pickupBody, { city: town.name })} {getSiteCopy(lang).demo.times}.
+              {fill(copy.pickupBody, { city: town.name })}
+              {citySlug !== ISLAND_HUB && ` ${getSiteCopy(lang).demo.times}.`}
             </p>
             <TownPickupFinder
               city={citySlug}
@@ -258,7 +352,7 @@ export default async function DestinationDetailPage({
         </section>
       )}
 
-      <section className="page-shell grid gap-x-16 gap-y-14 pb-20 sm:pb-28 lg:grid-cols-2">
+      <section className={cn("page-shell grid gap-x-16 gap-y-14 pb-20 sm:pb-28 lg:grid-cols-2", near.length === 0 && "pt-16 sm:pt-28")}>
         {town.faqs.length > 0 && (
           <div>
             <h2 className="type-display-section">

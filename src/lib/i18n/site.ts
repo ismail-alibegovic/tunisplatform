@@ -29,7 +29,7 @@ const en = {
     collections: "Collections",
     stay: "Where you stay",
     stayHint: "We show times and prices from the town your hotel is in.",
-    stayAll: "Compare all six towns",
+    stayAll: "Compare all departure towns",
     stayOpen: "Excursions from",
     vip: "VIP",
     plan: "Plan your own",
@@ -43,7 +43,7 @@ const en = {
   },
   footer: {
     line: ["Your holiday,", "plus a little more."],
-    body: "Short excursions from six towns on the Tunisian coast. Out, and back in time for the hotel.",
+    body: "Short excursions from six towns on the mainland and from Djerba. Out, and back in time for the hotel.",
     cta: "Find an excursion",
     explore: "Excursions",
     towns: "Where you stay",
@@ -72,7 +72,7 @@ const en = {
       summer: {
         title: ["Make more of", "every day."],
         support:
-          "Half-day and full-day trips from six coastal towns, and two nights in the Sahara, back in time for the pool.",
+          "Half-day and full-day trips from six mainland towns and Djerba, and two days in the Sahara, back in time for the pool.",
         cta: { label: "Two days in the Sahara", href: "/sahara" },
       },
       "peak-summer": {
@@ -122,7 +122,7 @@ const en = {
       "two-day": "Two-day Sahara",
     },
     submit: "Find an excursion",
-    mobileSupport: "Half-day, full-day and two-day Sahara excursions from six Tunisian towns.",
+    mobileSupport: "Half-day, full-day and two-day Sahara excursions from six mainland towns and Djerba.",
     moreFilters: "More filters",
     perAdult: "per adult",
     perChild: "per child",
@@ -368,7 +368,7 @@ const pl: SiteCopy = {
     collections: "Kolekcje",
     stay: "Gdzie mieszkasz",
     stayHint: "Pokażemy godziny i ceny z miejscowości, w której jest Twój hotel.",
-    stayAll: "Porównaj wszystkie sześć miast",
+    stayAll: "Porównaj wszystkie miasta wyjazdu",
     stayOpen: "Wycieczki z miasta",
     vip: "VIP",
     plan: "Ułóż plan",
@@ -382,7 +382,7 @@ const pl: SiteCopy = {
   },
   footer: {
     line: ["Twoje wakacje", "i jeszcze trochę."],
-    body: "Krótkie wycieczki z sześciu miast na tunezyjskim wybrzeżu. Wyjeżdżasz i wracasz na czas do hotelu.",
+    body: "Krótkie wycieczki z sześciu miast na kontynencie i z Dżerby. Wyjeżdżasz i wracasz na czas do hotelu.",
     cta: "Znajdź wycieczkę",
     explore: "Wycieczki",
     towns: "Gdzie mieszkasz",
@@ -411,7 +411,7 @@ const pl: SiteCopy = {
       summer: {
         title: ["Wykorzystaj", "każdy dzień w pełni."],
         support:
-          "Wycieczki półdniowe i całodniowe z sześciu nadmorskich miast oraz dwie noce na Saharze, z powrotem na basen.",
+          "Wycieczki półdniowe i całodniowe z sześciu miast na kontynencie i z Dżerby oraz dwa dni na Saharze, z powrotem na basen.",
         cta: { label: "Dwa dni na Saharze", href: "/sahara" },
       },
       "peak-summer": {
@@ -461,7 +461,7 @@ const pl: SiteCopy = {
       "two-day": "Sahara (2 dni)",
     },
     submit: "Znajdź wycieczkę",
-    mobileSupport: "Pół dnia, cały dzień lub dwa dni na Saharze, z sześciu miast Tunezji.",
+    mobileSupport: "Pół dnia, cały dzień lub dwa dni na Saharze, z sześciu miast na kontynencie i z Dżerby.",
     moreFilters: "Więcej filtrów",
     perAdult: "za osobę dorosłą",
     perChild: "za dziecko",

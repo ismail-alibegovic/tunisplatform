@@ -4,6 +4,7 @@ import { CircuitDetail } from "@/components/journeys/CircuitDetail";
 import { ACTIVE_LOCALES, isActiveLocale, localeAlternates } from "@/config/locales";
 import { getCircuitPlan } from "@/lib/circuitPlan";
 import { getCircuitCover, toCircuitSummary } from "@/lib/circuitView";
+import { isIslandTour } from "@/lib/hubRegion";
 import { getRoadRoutes } from "@/lib/data";
 import {
   getLocalizedCircuits,
@@ -61,7 +62,7 @@ export default async function CircuitPage({ params }: { params: Params }) {
 
   // The two routes closest in length, so the next idea fits the same holiday.
   const others = circuits
-    .filter((circuit) => circuit.slug !== slug)
+    .filter((circuit) => circuit.slug !== slug && isIslandTour(circuit) === isIslandTour(tour))
     .sort(
       (a, b) =>
         Math.abs(a.durationDays - tour.durationDays) -

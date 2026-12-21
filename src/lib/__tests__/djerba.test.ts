@@ -9,14 +9,15 @@ import {
   proposeDjerbaPrice,
 } from "@/lib/djerbaPricing";
 import { hubRegion, isIslandTour, tourServesRegion } from "@/lib/hubRegion";
-import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { getLocalizedCatalogService, getLocalizedCircuits } from "@/lib/localizeData";
 import { PACKAGES, packageCities } from "@/lib/packages";
 import { getPlaceIds, recommendTours } from "@/lib/recommend";
 import { MAINLAND_HUB_SLUGS } from "@/types/domain";
 
 const readRawJson = (file: string) => JSON.parse(readFileSync(path.join(process.cwd(), file), "utf8")) as unknown;
 const catalog = await getLocalizedCatalogService("en");
-const tours = catalog.getAllTours();
+// Djerba's two circuits belong to its offer; mainland circuits are checked in circuitPlan.test.ts.
+const tours = [...catalog.getAllTours(), ...(await getLocalizedCircuits("en")).filter(isIslandTour)];
 const bySlug = new Map(tours.map((t) => [t.slug, t]));
 const places = Object.fromEntries(tours.map((t) => [t.slug, getPlaceIds(t)]));
 const djerbaTours = tours.filter((t) => t.departureCitySlugs.includes("djerba"));
@@ -86,7 +87,7 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
 
   it("prices Djerba products with operator-confirmed prices or EUR 10 less than verified supplier prices, never promises private transport, and excludes specialist activities", () => {
     expect(bySlug.get("djerba-cultural-and-berber-heritage-day")!.tourTypes).toEqual(["group"]);
-    expect(DJERBA_PRODUCTS).toHaveLength(18);
+    expect(DJERBA_PRODUCTS).toHaveLength(24);
     const operatorPriced = Object.fromEntries(
       DJERBA_PRODUCTS.filter((p) => p.operatorPriceEur).map((p) => [p.slug, p.operatorPriceEur]),
     );
@@ -122,7 +123,8 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
       readRawJson("data/djerba-pricing.json"),
     ]);
     expect(Object.keys(plExcursions)).not.toContain("djerba-buggy-beach-and-off-road");
-    expect(surfaces).not.toMatch(/buggy|quad|jet-?ski|parasail|horse/i);
+    // The addresses of the source listings are records, not copy.
+    expect(surfaces.replace(/"listingUrl":"[^"]+"/g, "")).not.toMatch(/buggy|quad|jet-?ski|parasail|horse/i);
   });
 });
 
@@ -130,7 +132,7 @@ describe("Djerba stays geographically separate", () => {
   it("treats Djerba as the island and the six towns as the mainland", () => {
     expect(hubRegion("djerba")).toBe("island");
     for (const city of MAINLAND_HUB_SLUGS) expect(hubRegion(city)).toBe("mainland");
-    expect(djerbaTours).toHaveLength(18);
+    expect(djerbaTours).toHaveLength(24);
     for (const tour of djerbaTours) expect(isIslandTour(tour), tour.slug).toBe(true);
     for (const tour of tours.filter((t) => !djerbaTours.includes(t))) {
       for (const city of MAINLAND_HUB_SLUGS) {

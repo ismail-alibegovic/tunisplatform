@@ -37,8 +37,8 @@ export interface DaySpan {
 
 /** On longer trips `width` can be negative: the last day may end before the first began. */
 export function getDaySpan(
-  departure: string,
-  back: string,
+  departure: string | undefined,
+  back: string | undefined,
   days = 1,
 ): DaySpan | null {
   const from = parseClock(departure);
@@ -68,14 +68,14 @@ export const RETURN_BY_VALUES: ReturnBy[] = ["any", "lunch", "14", "17", "19"];
 
 /** A trip with a night away is never back the same day, whatever its clock says. */
 export function isBackBy(
-  schedule: { returnTime: string; durationDays: number },
+  schedule: { returnTime?: string; durationDays: number },
   returnBy: ReturnBy,
 ): boolean {
   if (returnBy === "any") return true;
   const back = parseClock(schedule.returnTime);
   return (
     schedule.durationDays === 1 &&
-    !schedule.returnTime.includes("+") &&
+    !schedule.returnTime?.includes("+") &&
     back !== null &&
     back <= RETURN_LIMITS[returnBy]
   );

@@ -23,7 +23,7 @@ import { DayLine } from "@/components/ui/DayLine";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
 import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
-import { pickupWindowText } from "@/lib/pickupTime";
+import { pickupWindowText, departureReturnText } from "@/lib/pickupTime";
 import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import {
   describePickupSelection,
@@ -966,8 +966,9 @@ export function StickyBookingModule({
         >
           <p className="mb-2 flex justify-between gap-3 text-[15px] font-semibold tabular-nums">
             <span>
-              {activeOption.schedule.departureTime} →{" "}
-              {formatReturnDayOffset(activeOption.schedule.returnTime, locale)}
+              {activeOption.schedule.departureTime && activeOption.schedule.returnTime
+                ? `${activeOption.schedule.departureTime} → ${formatReturnDayOffset(activeOption.schedule.returnTime, locale)}`
+                : departureReturnText(undefined, undefined, locale)}
             </span>
             <span className="text-right font-medium text-slate">
               {activeDurationLabel}

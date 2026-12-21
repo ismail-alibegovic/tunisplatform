@@ -80,7 +80,8 @@ captioned as not taken on the tour); each is listed in
 ## How it is built
 
 - `scripts/add-djerba-products.mjs` writes the Djerba hub, its three pickup
-  zones and the three excursions, with Polish text. It is idempotent.
+  zones and the first excursions, with Polish text. It is history: the data files
+  were corrected later, so it stops unless given `--overwrite-corrections`.
 - `data/djerba-pricing.json` holds the listing URL, unit, verified EUR price
   and date of each product. When a verified price is filled in and the script
   is run again, a per-person product gets a proposed price exactly EUR 10

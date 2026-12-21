@@ -1141,7 +1141,7 @@ export const enMessages: Messages = {
           title: "Which departure cities in Tunisia are supported?",
           meta: "Departure cities",
           content:
-            "Excursions depart from six coastal and capital cities: Monastir (our primary Sahel departure city), Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui. Hotel, marina, or central pickup areas are listed on every itinerary.",
+            "Excursions depart from six mainland towns, Monastir (our primary Sahel departure city), Tunis, Hammamet, Mahdia, Sousse and Port El Kantaoui, and from the island of Djerba, which has its own programme. Hotel, marina, or central pickup areas are listed on every itinerary.",
         },
         {
           id: "faq-seasons",
@@ -1844,7 +1844,7 @@ export const enMessages: Messages = {
   contact: {
     title: "Contact & Operator Inquiries",
     subtitle:
-      "Send a general question, request a VIP Experience quote, or arrange an airport transfer across our six Tunisian departure cities.",
+      "Send a general question, request a VIP Experience quote, or arrange an airport transfer from any of our departure towns.",
     tabs: {
       general: "General Inquiry",
       vip: "VIP Experience Quote",

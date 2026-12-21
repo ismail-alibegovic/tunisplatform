@@ -588,8 +588,8 @@ function SaharaDay({
 }: {
   day: number;
   label: string;
-  departure: string;
-  back: string;
+  departure: string | undefined;
+  back: string | undefined;
   outLabel: string;
   homeLabel: string;
   stops: string[];
@@ -611,7 +611,7 @@ function SaharaDay({
         />
       </div>
       <ul className="mt-4 space-y-1 pr-6 text-[17px] font-medium leading-snug">
-        {day === 1 && (
+        {day === 1 && departure && (
           <li className="tabular-nums">
             {outLabel} {formatClock(departure)}
           </li>
@@ -619,7 +619,7 @@ function SaharaDay({
         {stops.map((stop) => (
           <li key={stop}>{stop}</li>
         ))}
-        {day === 2 && (
+        {day === 2 && back && (
           <li className="tabular-nums">
             {homeLabel} {formatClock(back)}
           </li>

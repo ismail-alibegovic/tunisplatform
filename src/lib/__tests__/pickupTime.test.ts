@@ -33,7 +33,7 @@ describe("pickup window next to a departure", () => {
     );
     const hidden = new Set<string>();
     for (const tour of excursions) {
-      for (const option of tour.departureOptions) {
+      for (const option of tour.departureOptions as { pickupLocationIds: string[]; schedule: { departureTime?: string } }[]) {
         for (const id of option.pickupLocationIds) {
           const window = zones.get(id);
           if (window && pickupWindowFor(window, option.schedule.departureTime) === null) {

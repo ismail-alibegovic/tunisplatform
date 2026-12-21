@@ -9,8 +9,9 @@ import type {
 } from "@/types/domain";
 
 export interface TourViewDeparture {
-  out: string;
-  back: string;
+  /** Missing when the guide confirms the times. */
+  out?: string;
+  back?: string;
   /** Lowest adult price per option; null means price on request. */
   standard: number | null;
   vip: number | null;

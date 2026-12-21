@@ -65,7 +65,7 @@ const en = {
   arrivalLabel: "Start",
   departureLabel: "End",
   endpoints: {
-    hotel: "Your hotel in one of our six towns",
+    hotel: "Your hotel in your departure town",
     "monastir-airport": "Monastir airport (on request)",
     "enfidha-airport": "Enfidha-Hammamet airport (on request)",
     "tunis-airport": "Tunis-Carthage airport (on request)",
@@ -106,8 +106,8 @@ const en = {
   derived: {
     endpointNote:
       "We collect you at your hotel in one of our six towns. An airport transfer from Monastir, Enfidha-Hammamet or Tunis-Carthage can be added on request. International flights are not included.",
-    category: "Category confirmed by the operator",
-    campCategory: "Desert camp, confirmed by the operator",
+    category: "Category to be confirmed by the operator",
+    campCategory: "Desert camp, to be confirmed by the operator",
     stayDescription: "{nights}. The operator names the property in the offer.",
     family: "Children are welcome; the operator confirms child prices with the quote.",
     familyActive: "Long days on foot or in the desert; best for older children and adults.",
@@ -211,7 +211,7 @@ const pl: CircuitPlanCopy = {
   arrivalLabel: "Początek",
   departureLabel: "Koniec",
   endpoints: {
-    hotel: "Twój hotel w jednym z naszych sześciu miast",
+    hotel: "Twój hotel w miejscu wyjazdu",
     "monastir-airport": "Lotnisko Monastir (na życzenie)",
     "enfidha-airport": "Lotnisko Enfidha-Hammamet (na życzenie)",
     "tunis-airport": "Lotnisko Tunis-Kartagina (na życzenie)",
@@ -252,8 +252,8 @@ const pl: CircuitPlanCopy = {
   derived: {
     endpointNote:
       "Odbieramy Cię z hotelu w jednym z naszych sześciu miast. Na życzenie dodamy transfer z lotniska Monastir, Enfidha-Hammamet lub Tunis-Kartagina. Loty międzynarodowe nie są wliczone.",
-    category: "Kategorię potwierdza organizator",
-    campCategory: "Obóz na pustyni, potwierdzany przez organizatora",
+    category: "Kategoria do potwierdzenia przez organizatora",
+    campCategory: "Obóz na pustyni, do potwierdzenia przez organizatora",
     stayDescription: "{nights}. Organizator podaje obiekt w ofercie.",
     family: "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",
     familyActive: "Długie dni pieszo lub na pustyni; najlepiej dla starszych dzieci i dorosłych.",

@@ -30,42 +30,56 @@ export interface QuickFactsProps {
   pickupLocations: PickupLocation[];
 }
 
+type Meals = "all" | "lunch-dinner" | "breakfast-dinner" | "breakfast" | "lunch" | "dinner" | "meal" | "refreshments" | "none";
+
+// The list is translated text, so each word is looked for in all six languages.
+// \p{L} instead of \b, which does not know letters such as é or č.
+const FULL_BOARD = /full board|pełne wyżywienie|pension complète|vollpension|pensione completa|pun(i|og)? pansion/;
+const BREAKFAST = /breakfast|śniada|petits?[- ]déj|frühstück|colazion|doruč/;
+const LUNCH = /lunch|obiad|bbq|grill|(?<!petits?[- ])déjeuner|mittag|pranz|(?<!do)ruč(ak|k)/;
+const DINNER = /dinner|kolacj|dîner|abendessen|(?<!\p{L})cen[ae](?!\p{L})|(?<!\p{L})večer(a|e|u|om)(?!\p{L})/u;
+const MEAL = /(?<!\p{L})meals?(?!\p{L})|posiłe?k|repas|ganze essen|pasto|obrok/u;
+const REFRESHMENTS =
+  /(?<!\p{L})(tea|herbat\p{L}*|refreshments?|snacks?|poczęstun\p{L}*|thé|\p{L}*tee(?:pause)?|tè|čaj\p{L}*|rafraîch\p{L}*|\p{L}*erfrisch\p{L}*|rinfresc\p{L}*|osvježenj\p{L}*)(?!\p{L})/u;
+
+/** What the included list says about food, whatever language it is in. */
+export function inferMeals(tour: Pick<Tour, "included">): Meals {
+  const text = tour.included.join(" | ").toLowerCase();
+  const [breakfast, lunch, dinner] = [BREAKFAST, LUNCH, DINNER].map((word) => word.test(text));
+  if (FULL_BOARD.test(text) || (breakfast && lunch && dinner)) return "all";
+  if (lunch && dinner) return "lunch-dinner";
+  if (breakfast && dinner) return "breakfast-dinner";
+  if (lunch) return "lunch";
+  if (dinner) return "dinner";
+  if (breakfast) return "breakfast";
+  if (MEAL.test(text)) return "meal";
+  return REFRESHMENTS.test(text) ? "refreshments" : "none";
+}
+
 function inferMealsLabel(tour: Tour, locale: ActiveLocale): string {
   if (tour.confirmationStatus === "sample-unconfirmed") {
     return tx(locale, "Confirmed by operator on inquiry", "Potwierdzane przez organizatora przy zapytaniu");
   }
-
-  const includedText = tour.included.join(" ").toLowerCase();
-  const hasBreakfast =
-    includedText.includes("breakfast") || includedText.includes("śniadani");
-  const hasLunch =
-    includedText.includes("lunch") ||
-    includedText.includes("obiad") ||
-    includedText.includes("bbq") ||
-    includedText.includes("grilla");
-  const hasDinner =
-    includedText.includes("dinner") || includedText.includes("kolacj");
-
-  if (hasBreakfast && hasLunch && hasDinner) {
-    return tx(locale, "Breakfast, lunch and dinner included", "Śniadanie, obiad i kolacja w cenie");
+  switch (inferMeals(tour)) {
+    case "all":
+      return tx(locale, "Breakfast, lunch and dinner included", "Śniadanie, obiad i kolacja w cenie");
+    case "lunch-dinner":
+      return tx(locale, "Lunch and dinner included", "Obiad i kolacja w cenie");
+    case "breakfast-dinner":
+      return tx(locale, "Breakfast and dinner included", "Śniadanie i kolacja w cenie");
+    case "breakfast":
+      return tx(locale, "Breakfast included", "Śniadanie w cenie");
+    case "lunch":
+      return tx(locale, "Lunch included", "Obiad w cenie");
+    case "dinner":
+      return tx(locale, "Dinner included", "Kolacja w cenie");
+    case "meal":
+      return tx(locale, "Meal included", "Posiłek w cenie");
+    case "refreshments":
+      return tx(locale, "Light refreshments included", "Lekki poczęstunek w cenie");
+    default:
+      return tx(locale, "Not included, there is time to eat on the way", "Nie są w cenie, jest czas na jedzenie po drodze");
   }
-  if (hasLunch && hasDinner) {
-    return tx(locale, "Lunch and dinner included", "Obiad i kolacja w cenie");
-  }
-  if (hasLunch) {
-    return tx(locale, "Lunch included", "Obiad w cenie");
-  }
-  if (
-    includedText.includes("tea") ||
-    includedText.includes("herbat") ||
-    includedText.includes("refreshment") ||
-    includedText.includes("poczęstun") ||
-    includedText.includes("water") ||
-    includedText.includes("woda")
-  ) {
-    return tx(locale, "Light refreshments included", "Lekki poczęstunek w cenie");
-  }
-  return tx(locale, "Not included, there is time to eat on the way", "Nie są w cenie, jest czas na jedzenie po drodze");
 }
 
 function inferTourTypeLabel(tour: Tour, locale: ActiveLocale): string {
@@ -111,7 +125,7 @@ export function QuickFacts({
     ...(hotelRanges.length === 0
       ? ([
           [tx(locale, "Leaves", "Wyjazd"), departureTime],
-          [tx(locale, "Returns", "Powrót"), formatReturnTime(returnTime, locale)],
+          [tx(locale, "Returns", "Powrót"), returnTime && formatReturnTime(returnTime, locale)],
         ] as [string, string | undefined][])
       : []),
     [

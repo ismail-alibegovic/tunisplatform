@@ -25,6 +25,8 @@ let requests = 0;
 
 for (const tour of tours) {
   if (SEA.has(tour.slug)) continue;
+  // Djerba trips are drawn stop to stop: no road line is published for the island programme.
+  if (tour.departureCitySlugs.every((city) => city === "djerba")) continue;
   for (const option of tour.departureOptions) {
     const order = option.checkpointOrder ?? tour.checkpoints.map((c) => c.id);
     const points = order.map((id) => {

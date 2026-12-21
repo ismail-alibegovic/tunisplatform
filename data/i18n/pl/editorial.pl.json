@@ -307,7 +307,7 @@
     },
     "citiesSection": {
       "eyebrow": "Miasta wyjazdowe",
-      "title": "Odbiory w sześciu tunezyjskich miastach",
+      "title": "Odbiory w sześciu miastach i na Dżerbie",
       "ctaLabel": "Zobacz przewodniki po miastach",
       "primaryBadge": "Główna baza"
     },
@@ -321,7 +321,7 @@
   "faq": {
     "badge": "Centrum pomocy podróżnych",
     "heroTitle": "Najczęściej zadawane pytania",
-    "heroSubtitle": "Praktyczne odpowiedzi dotyczące rezerwacji i cen w EUR, dostępności sezonowej, odbiorów spod hoteli w sześciu miastach wyjazdowych, wypraw na Saharę, opcji VIP oraz zasad podglądu.",
+    "heroSubtitle": "Praktyczne odpowiedzi dotyczące rezerwacji i cen w EUR, dostępności sezonowej, odbiorów spod hoteli w sześciu miastach i na Dżerbie, wypraw na Saharę, opcji VIP oraz zasad podglądu.",
     "ctaLabel": "Wyślij zapytanie",
     "groups": [
       {
@@ -373,7 +373,7 @@
         "items": [
           {
             "question": "Z których tunezyjskich miast wyruszają wycieczki?",
-            "answer": "Wycieczki na lądzie stałym zorganizowane są wokół sześciu miast wyjazdowych: Monastyr (nasza główna baza w Sahelu wraz ze strefą Skanes i Cap Marina), Tunis, Hammamet (w tym Yasmine Hammamet), Mahdia, Sousse oraz Port El Kantaoui. Dżerba ma własną krótką listę wycieczek wyspiarskich z odbiorem na wyspie; nie można ich łączyć z wycieczkami z lądu w jednym planie."
+            "answer": "Wycieczki na lądzie stałym zorganizowane są wokół sześciu miast wyjazdowych: Monastyr (nasza główna baza w Sahelu wraz ze strefą Skanes i Cap Marina), Tunis, Hammamet (w tym Yasmine Hammamet), Mahdia, Sousse oraz Port El Kantaoui. Dżerba ma własny program wycieczek z odbiorem na wyspie; nie można go łączyć z wycieczkami z lądu w jednym planie."
           },
           {
             "question": "Kiedy potwierdzana jest dokładna godzina odbioru spod hotelu?",

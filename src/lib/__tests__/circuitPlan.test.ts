@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { isIslandTour } from "@/lib/hubRegion";
 import {
   countBeds,
   defaultRooms,
@@ -100,17 +101,29 @@ describe("circuit plans", () => {
     }
   });
 
-  it("keeps Djerba and Zarzis out of start and end points", () => {
-    for (const tour of circuits) {
+  it("starts and ends Djerba's own circuits at the hotel, with no airport or beach stay", () => {
+    const island = circuits.filter(isIslandTour);
+    expect(island).toHaveLength(2);
+    for (const tour of island) {
+      const plan = getCircuitPlan(tour, "en");
+      expect(plan.arrival).toEqual(["hotel"]);
+      expect(plan.departure).toEqual(["hotel"]);
+      expect(plan.beachNights).toBeNull();
+      expect(plan.endpointNote).toMatch(/Djerba/);
+    }
+  });
+
+  it("keeps Djerba and Zarzis out of the mainland circuits' start and end points", () => {
+    for (const tour of circuits.filter((c) => !isIslandTour(c))) {
       const plan = getCircuitPlan(tour, "en");
       expect([...plan.arrival, ...plan.departure].join()).not.toMatch(/djerba|zarzis/);
       expect(tour.departureCitySlugs.join()).not.toMatch(/djerba|zarzis/);
     }
   });
 
-  it("never advertises Djerba or Zarzis as a stop, stay or destination", () => {
+  it("never advertises Djerba or Zarzis as a stop, stay or destination of a mainland circuit", () => {
     // Competitor source links stay in the operator data; everything a guest reads must not name them.
-    for (const tour of circuits) {
+    for (const tour of circuits.filter((c) => !isIslandTour(c))) {
       const visible = { ...tour, sourceUrls: [], circuit: tour.circuit ? { ...tour.circuit, sources: [] } : undefined };
       expect(JSON.stringify(visible), tour.slug).not.toMatch(/djerba|d[żz]erb|zarzis/i);
     }

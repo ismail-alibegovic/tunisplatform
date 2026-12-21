@@ -11,7 +11,7 @@ import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { HALF_DAY_MAX_HOURS } from "@/lib/dayline";
 import { formatPriceEur, formatToursCount } from "@/lib/i18n/formatting";
 import { getPlacesCopy } from "@/lib/i18n/places";
-import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { getLocalizedCatalogService, getTownOffer } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { toTourIndex } from "@/lib/tourIndex";
@@ -43,8 +43,8 @@ export default async function DestinationsPage({ params }: { params: Params }) {
     getPhotoLookup(lang),
   ]);
 
-  const towns = getLocalizedDepartureHubs(lang).map((hub) => {
-    const tours = catalog.getToursByDepartureCity(hub.slug);
+  const towns = await Promise.all(getLocalizedDepartureHubs(lang).map(async (hub) => {
+    const tours = await getTownOffer(hub.slug, lang);
     const prices = tours.flatMap((tour) => {
       const price = getStartingPriceForTour(tour, hub.slug, lang);
       return price.isOnRequest || !price.amount ? [] : [price.amount];
@@ -58,7 +58,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
       lowest: prices.length > 0 ? Math.min(...prices) : null,
       image: photo(TOWN_PHOTOS[hub.slug]),
     };
-  });
+  }));
   return (
     <>
       <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.7fr_1fr]">

@@ -1,4 +1,32 @@
 {
+ "20r0npjg3xp": {
+  "en": "On the island",
+  "pl": true
+ },
+ "26k49su2nib": {
+  "en": "Potters, markets, El Ghriba and the crocodile park, without leaving Djerba.",
+  "pl": true
+ },
+ "1ld7ket98sg": {
+  "en": "Half-day and full-day trips",
+  "pl": true
+ },
+ "b5rbetjhk0": {
+  "en": "Tataouine, Chenini, Matmata and the edge of the Sahara. You sleep at your own hotel.",
+  "pl": true
+ },
+ "13jut6ltak5": {
+  "en": "Two and three days",
+  "pl": true
+ },
+ "81ck2rc3en": {
+  "en": "Trips with a night in the south: a desert camp, a cave guesthouse or a hotel in Tozeur.",
+  "pl": true
+ },
+ "20s5hvr74wt": {
+  "en": "Kinds of trip",
+  "pl": true
+ },
  "vhoua1tgw7": {
   "en": "Panoramic facade of the monumental 3rd-century Roman amphitheatre in El Jem, Tunisia",
   "pl": true
@@ -223,8 +251,8 @@
   "en": "Which Tunisian cities do excursions depart from?",
   "pl": true
  },
- "zmwomn5l8o": {
-  "en": "Mainland excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui. Djerba has its own short list of island excursions with pickups on the island; they cannot be combined with mainland trips in one plan.",
+ "e0abnukmlw": {
+  "en": "Mainland excursions are organized around six departure cities: Monastir (our primary Sahel base including Skanes and Cap Marina), Tunis, Hammamet (including Yasmine Hammamet), Mahdia, Sousse, and Port El Kantaoui. Djerba has its own programme with pickups on the island: island tours, day trips south and journeys of two or three days. They cannot be combined with mainland trips in one plan.",
   "pl": true
  },
  "po2im4lu3l": {
@@ -469,8 +497,8 @@
   "en": "Excursion Not Found",
   "pl": true
  },
- "1rl72d2gnoq": {
-  "en": "Browse {0}'s catalogue of Standard and VIP Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui.",
+ "1bzbzr2ueuk": {
+  "en": "Browse {0}'s catalogue of Standard and VIP Tunisia excursions departing from Monastir, Tunis, Hammamet, Mahdia, Sousse, Port El Kantaoui and Djerba.",
   "pl": true
  },
  "2426gh9fu82": {
@@ -1259,6 +1287,10 @@
   "en": "{0} hotels found",
   "pl": true
  },
+ "q0zv1z0lzq": {
+  "en": "The pickup timetable for the new season is not confirmed yet. Your guide confirms the time for your hotel before the trip.",
+  "pl": true
+ },
  "2070dfoz6oq": {
   "en": "Choose morning or afternoon to see your pickup time.",
   "pl": true
@@ -1319,12 +1351,12 @@
   "en": "Timings arranged with your guide",
   "pl": true
  },
- "98m4yy3lwt": {
-  "en": "Leaves {0} · back {1}",
-  "pl": true
- },
  "1vtelg5k6o6": {
   "en": "Pickup time confirmed by your guide",
+  "pl": true
+ },
+ "98m4yy3lwt": {
+  "en": "Leaves {0} · back {1}",
   "pl": true
  },
  "3klm7xwpdj": {
@@ -1586,8 +1618,24 @@
   "en": "Lunch and dinner included",
   "pl": true
  },
+ "1vn6jr3w5xq": {
+  "en": "Breakfast and dinner included",
+  "pl": true
+ },
+ "11tsrczj9zu": {
+  "en": "Breakfast included",
+  "pl": true
+ },
  "1z0fx9xj6l0": {
   "en": "Lunch included",
+  "pl": true
+ },
+ "1aafmopf7z5": {
+  "en": "Dinner included",
+  "pl": true
+ },
+ "27robmh4hxr": {
+  "en": "Meal included",
   "pl": true
  },
  "sgyurs2ct5": {
@@ -1680,6 +1728,10 @@
  },
  "21mhsdlzlqh": {
   "en": "Breadcrumb",
+  "pl": true
+ },
+ "mh7rlt00u7": {
+  "en": "The stops are listed in the usual order. Your guide confirms the pickup time and the order before the trip.",
   "pl": true
  },
  "yf2qn8dyev": {
@@ -2442,12 +2494,12 @@
   "en": "Djerba",
   "pl": true
  },
- "65niahierx": {
-  "en": "Island hub · Djerba excursions only",
+ "lti9p2o4xy": {
+  "en": "Island hub · Trips from Djerba",
   "pl": true
  },
- "oawjqptnve": {
-  "en": "Island departures for Djerba's own excursions, with pickup from Midoun, Houmt Souk and Aghir hotels. Not combined with mainland trips.",
+ "semqej0u70": {
+  "en": "Island tours, day trips to Tataouine, Matmata and the Sahara, and journeys of two or three days, with pickup from hotels on Djerba. Not combined with trips from the mainland towns.",
   "pl": true
  },
  "1w3y3ratcvr": {
@@ -2558,6 +2610,10 @@
   "en": "Your selected date ({0}) is in {1}, while your season filter is set to {2}. Availability is checked for your exact date without changing it.",
   "pl": true
  },
+ "dlvds20c61": {
+  "en": "The journey starts and ends at your hotel on Djerba. Your guide confirms the pickup time. Flights are not included.",
+  "pl": true
+ },
  "1enxufosd2s": {
   "en": "Planned pickup {0}",
   "pl": true
@@ -2659,6 +2715,10 @@
  },
  "6mg21na6se": {
   "en": "Time confirmed with your booking",
+  "pl": true
+ },
+ "24pm6pk9lb3": {
+  "en": "Times confirmed by your guide",
   "pl": true
  },
  "1rtxwfiswfh": {
@@ -3302,8 +3362,8 @@
   "en": "Departure cities",
   "pl": true
  },
- "nlscga5y0k": {
-  "en": "Excursions depart from six coastal and capital cities: Monastir (our primary Sahel departure city), Tunis, Hammamet, Mahdia, Sousse, and Port El Kantaoui. Hotel, marina, or central pickup areas are listed on every itinerary.",
+ "i9bkabsdfw": {
+  "en": "Excursions depart from six mainland towns, Monastir (our primary Sahel departure city), Tunis, Hammamet, Mahdia, Sousse and Port El Kantaoui, and from the island of Djerba, which has its own programme. Hotel, marina, or central pickup areas are listed on every itinerary.",
   "pl": true
  },
  "159t3x5m8de": {
@@ -4930,8 +4990,8 @@
   "en": "Contact & Operator Inquiries",
   "pl": true
  },
- "1djdoojz0aj": {
-  "en": "Send a general question, request a VIP Experience quote, or arrange an airport transfer across our six Tunisian departure cities.",
+ "kmq4xxdf53": {
+  "en": "Send a general question, request a VIP Experience quote, or arrange an airport transfer from any of our departure towns.",
   "pl": true
  },
  "2b3qtsovfp9": {
@@ -5162,8 +5222,8 @@
   "en": "We show times and prices from the town your hotel is in.",
   "pl": true
  },
- "zwiimop2lr": {
-  "en": "Compare all six towns",
+ "1omrd6favgw": {
+  "en": "Compare all departure towns",
   "pl": true
  },
  "1yvg4538r2e": {
@@ -5202,8 +5262,8 @@
   "en": "plus a little more.",
   "pl": true
  },
- "26n4ug4v93d": {
-  "en": "Short excursions from six towns on the Tunisian coast. Out, and back in time for the hotel.",
+ "qwpinotq5c": {
+  "en": "Short excursions from six towns on the mainland and from Djerba. Out, and back in time for the hotel.",
   "pl": true
  },
  "2546ka4wqnt": {
@@ -5266,8 +5326,8 @@
   "en": "Explore more of your destination with short, memorable excursions that leave plenty of time to enjoy your hotel.",
   "pl": true
  },
- "kr1q6gb8ff": {
-  "en": "Half-day and full-day trips from six coastal towns, and two nights in the Sahara, back in time for the pool.",
+ "2ef35a9o3mw": {
+  "en": "Half-day and full-day trips from six mainland towns and Djerba, and two days in the Sahara, back in time for the pool.",
   "pl": true
  },
  "20jkig6ayo2": {
@@ -5382,8 +5442,8 @@
   "en": "A full day",
   "pl": true
  },
- "1lhhrr8ehnm": {
-  "en": "Half-day, full-day and two-day Sahara excursions from six Tunisian towns.",
+ "1oedhfwgtv1": {
+  "en": "Half-day, full-day and two-day Sahara excursions from six mainland towns and Djerba.",
   "pl": true
  },
  "1bdrl2uy23r": {
@@ -7306,8 +7366,8 @@
   "en": "Excursion map",
   "pl": true
  },
- "2bckhrm6yx6": {
-  "en": "See excursions from six Tunisian towns on a map, with stops, roads and places to visit.",
+ "1wcqn5lxs48": {
+  "en": "See excursions from six mainland towns and Djerba on a map, with stops, roads and places to visit.",
   "pl": true
  },
  "fc71g95gzr": {
@@ -8501,8 +8561,8 @@
   "en": "Booking terms & preview notice",
   "pl": true
  },
- "2cr6k4gkrtz": {
-  "en": "Practical answers on per-person EUR prices, seasons, hotel pickups across six towns, two-day Sahara routes, VIP options, and this preview.",
+ "19etfngtcps": {
+  "en": "Practical answers on per-person EUR prices, seasons, hotel pickups in six mainland towns and on Djerba, two-day Sahara routes, VIP options, and this preview.",
   "pl": true
  },
  "ige5mn8xa6": {
@@ -8681,8 +8741,8 @@
   "en": "End",
   "pl": true
  },
- "1a16tidccyr": {
-  "en": "Your hotel in one of our six towns",
+ "j6aidbnjb9": {
+  "en": "Your hotel in your departure town",
   "pl": true
  },
  "e7dleu5n9u": {
@@ -8773,12 +8833,12 @@
   "en": "We collect you at your hotel in one of our six towns. An airport transfer from Monastir, Enfidha-Hammamet or Tunis-Carthage can be added on request. International flights are not included.",
   "pl": true
  },
- "gixryp2zyl": {
-  "en": "Category confirmed by the operator",
+ "142zj8jlfra": {
+  "en": "Category to be confirmed by the operator",
   "pl": true
  },
- "1t8dxrtz47a": {
-  "en": "Desert camp, confirmed by the operator",
+ "17stqng0p95": {
+  "en": "Desert camp, to be confirmed by the operator",
   "pl": true
  },
  "1uogmj2pp4c": {
@@ -10370,8 +10430,8 @@
   "en": "Djerba Star Wars Experience",
   "pl": true
  },
- "d5wl2jy061": {
-  "en": "Two full days across southern Tunisia's iconic film locations: Three Deserts of Tataouine and Ksar Ouled Soltane, plus Matmata and a Sahara dune sunset by 4x4. For guests staying on Djerba.",
+ "2avwzm1h650": {
+  "en": "Two full days across southern Tunisia's film locations: the three deserts of Tataouine with Ksar Ouled Soltane, then Ksar Hadada, Guermessa and a desert sunset with dinner by 4x4. For guests staying on Djerba.",
   "pl": true
  },
  "61t7qxs5lo": {

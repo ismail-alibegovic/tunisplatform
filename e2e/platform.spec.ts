@@ -218,16 +218,16 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     const citySelect = page.getByTestId("booking-city-select");
     await citySelect.selectOption("monastir");
     await expect(page.getByTestId("price-base-subtotal")).toContainText("€240");
-    // Monastir has an operator pickup sheet: the hotel picker replaces the zone list.
-    await expect(page.getByTestId("booking-picker")).toBeVisible();
+    // The operator's sheets name a two-day trip ("SUD 2J") without saying which one, so
+    // this trip gets no hotel timetable until he does.
+    await expect(page.getByTestId("booking-picker")).toHaveCount(0);
     await expect(page.getByTestId("pickup-meeting-section")).toContainText(
       "Monastir",
     );
 
     await citySelect.selectOption("mahdia");
     await expect(page.getByTestId("price-base-subtotal")).toContainText("€240");
-    // Mahdia has an operator pickup sheet: the hotel picker replaces the zone list.
-    await expect(page.getByTestId("booking-picker")).toBeVisible();
+    await expect(page.getByTestId("booking-picker")).toHaveCount(0);
     await expect(page.getByTestId("pickup-meeting-section")).toContainText(
       "Mahdia",
     );

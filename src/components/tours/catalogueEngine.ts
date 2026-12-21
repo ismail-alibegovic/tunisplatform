@@ -49,8 +49,8 @@ export function getFilterSuitability(
 }
 
 export function matchesDuration(tour: Tour, duration: DurationFilter): boolean {
-  const category = getPublicDuration(tour);
-  return category !== null && (duration === "all" || category === duration);
+  // Circuits have no length of their own here: only "any length" finds one.
+  return duration === "all" || getPublicDuration(tour) === duration;
 }
 
 function matchesCatalogueSeason(

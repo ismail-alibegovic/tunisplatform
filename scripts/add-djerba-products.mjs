@@ -14,6 +14,13 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+// The JSON files were corrected by hand after this script last ran (new
+// products, no departure times, other photos). Running it would undo that.
+if (!process.argv.includes("--overwrite-corrections")) {
+  console.error("Stopped: data/excursions.json is the source now, and this script would undo later corrections.");
+  process.exit(1);
+}
+
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const file = (name) => path.join(root, name);
 const read = (name) => JSON.parse(readFileSync(file(name), "utf8"));

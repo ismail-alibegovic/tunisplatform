@@ -48,7 +48,9 @@ describe("back at the hotel by", () => {
         expect(found.length).toBeGreaterThanOrEqual(previous);
         previous = found.length;
       }
-      expect(previous).toBeGreaterThan(0);
+      // Djerba has no confirmed return times, so no trip there can promise one.
+      if (city === "djerba") expect(previous).toBe(0);
+      else expect(previous).toBeGreaterThan(0);
     });
   }
 
