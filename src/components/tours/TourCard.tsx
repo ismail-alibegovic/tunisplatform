@@ -22,6 +22,7 @@ import {
 } from "@/lib/i18n/formatting";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
+import { quoteUnitLabel } from "@/lib/quotePrice";
 import { calculateBookingPrice, getStartingPriceForTour } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
@@ -127,6 +128,7 @@ export function TourCard({
   const hasPrice = !price.isOnRequest && price.amount !== null;
 
   const selectedRule = option?.variants.find((variant) => variant.id === price.variantId)?.priceRule;
+  const listedQuote = !hasPrice ? selectedRule?.quotePrice : undefined;
   const quote = selectedRule && party
     ? calculateBookingPrice({ priceRule: selectedRule, ...party, locale })
     : null;
@@ -175,11 +177,16 @@ export function TourCard({
       >
         {hasPrice
           ? formatPriceEur(price.amount, locale)
-          : messages.tourCard.priceOnRequest}
+          : listedQuote ? formatPriceEur(listedQuote.amount, locale) : messages.tourCard.priceOnRequest}
       </span>
       {hasPrice && (
         <span className="mt-1 block text-[13px] leading-snug text-slate">
           {messages.tourCard.perPerson}
+        </span>
+      )}
+      {listedQuote && (
+        <span className="mt-1 block text-[13px] leading-snug text-slate">
+          {quoteUnitLabel(listedQuote, locale)}
         </span>
       )}
       {compact && childPrice}

@@ -5,7 +5,6 @@ import { detectTripConflicts, type PlannedTripItem } from "@/lib/availability";
 import {
   DJERBA_PRODUCTS,
   DJERBA_REDUCTION_EUR,
-  djerbaProposals,
   proposeDjerbaPrice,
 } from "@/lib/djerbaPricing";
 import { hubRegion, isIslandTour, tourServesRegion } from "@/lib/hubRegion";
@@ -57,29 +56,24 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
     expect(proposeDjerbaPrice({ amountEur: 40, unit: "per-person", verifiedOn: "" }, "per-person").status).toBe("pending");
   });
 
-  it("publishes a Djerba price as the operator's own price, or only as an approved-pending proposal in its own unit", () => {
-    for (const { product, proposal } of djerbaProposals()) {
-      if (product.verifiedPriceEur === null) expect(proposal, product.slug).toEqual({ status: "pending", reason: "no-verified-price" });
-      const variant = bySlug
-        .get(product.slug)!
-        .departureOptions.flatMap((o) => o.variants)
-        .find((v) => v.id === product.variantId);
+  it("uses the lowest observed supplier price for the competitor preview", () => {
+    for (const product of DJERBA_PRODUCTS) {
+      const references = [product.verifiedPriceEur, product.promotionalPriceEur]
+        .filter((price): price is number => typeof price === "number" && price > 0);
+      expect(references.length, product.listingId).toBeGreaterThan(0);
+      const amount = Math.min(...references) - DJERBA_REDUCTION_EUR;
+      const variant = bySlug.get(product.slug)?.departureOptions
+        .flatMap((option) => option.variants).find((entry) => entry.id === product.variantId);
       expect(variant, product.variantId).toBeDefined();
       const rule = variant!.priceRule;
-      if (product.operatorPriceEur) {
-        expect(rule.basis, product.slug).toBe("per-person");
-        expect(rule.adultPrice, product.slug).toBe(product.operatorPriceEur);
-        expect(rule.priceStatus, product.slug).toBe("client-confirmed");
-      } else if (proposal.status === "proposed" && product.unit === "per-person") {
+      expect(rule.priceStatus).toBe("proposed");
+      if (product.unit === "per-person") {
         expect(rule.basis).toBe("per-person");
-        expect(rule.adultPrice).toBe(proposal.amountEur);
-        expect(rule.priceStatus).toBe("proposed");
+        expect(rule.adultPrice).toBe(amount);
       } else {
-        // No verified price, or a per-buggy / per-group proposal: never shown as a per-person price.
-        expect(rule.basis, product.slug).toBe("on-request");
-        expect(rule.adultPrice, product.slug).toBeNull();
-        expect(rule.priceStatus, product.slug).toBe("on-request");
-        if (proposal.status === "proposed") expect(rule.priceNote).toContain(`EUR ${proposal.amountEur}`);
+        expect(rule.basis).toBe("on-request");
+        expect(rule.adultPrice).toBeNull();
+        expect(rule.quotePrice).toMatchObject({ amount, unit: product.unit });
       }
     }
   });

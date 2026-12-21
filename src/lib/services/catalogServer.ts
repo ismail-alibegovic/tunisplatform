@@ -1,3 +1,4 @@
+import { applySupplierPricing } from "@/lib/supplierPricing";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -99,7 +100,7 @@ export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
 
   return {
     countries,
-    tours: [...tours, ...supplierTours],
+    tours: [...tours, ...supplierTours].map(applySupplierPricing),
     collections,
     departureCities,
     pickupLocations,

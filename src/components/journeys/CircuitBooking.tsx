@@ -1,5 +1,7 @@
 "use client";
 
+import { quoteUnitLabel } from "@/lib/quotePrice";
+
 import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, Info } from "lucide-react";
 import {
@@ -221,7 +223,8 @@ function TripOptions({
             const variant = booking.variantFor(tier);
             if (!variant) return null;
             const active = booking.tier === tier;
-            const amount = variant.priceRule.adultPrice;
+            const { quotePrice, adultPrice } = variant.priceRule;
+            const amount = adultPrice ?? quotePrice?.amount;
             return (
               <button
                 key={tier}
@@ -242,6 +245,7 @@ function TripOptions({
                     ? formatPriceEur(amount, locale)
                     : copy.booking.onRequest}
                 </span>
+                {quotePrice && <span className="text-xs">{quoteUnitLabel(quotePrice, locale)}</span>}
               </button>
             );
           })}
@@ -516,7 +520,8 @@ export function CircuitMobileBar({
   const { locale } = useLocale();
   const copy = getJourneysCopy(locale);
   const label = useActionLabel(booking);
-  const amount = booking.variant.priceRule.adultPrice;
+  const { adultPrice, quotePrice } = booking.variant.priceRule;
+  const amount = adultPrice ?? quotePrice?.amount;
   return (
     <div
       data-action-bar
@@ -527,7 +532,7 @@ export function CircuitMobileBar({
         <p className="min-w-0 leading-tight">
           <span className="block text-[13px] text-slate">
             {formatDaysCount(booking.tour.durationDays, locale)} ·{" "}
-            {copy.circuits.perPerson}
+            {quotePrice ? quoteUnitLabel(quotePrice, locale) : adultPrice ? copy.circuits.perPerson : ""}
           </span>
           <span className="block text-xl font-extrabold tracking-[-0.04em] tabular-nums">
             {amount ? formatPriceEur(amount, locale) : copy.booking.onRequest}

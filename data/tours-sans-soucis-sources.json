@@ -9,126 +9,235 @@
       "slug": "djerba-crocodile-park-heritage-museum",
       "source": "https://www.getyourguide.com/midoun-l126473/djerba-crocodile-park-museum-tour-with-hotel-pickup-t869054/",
       "stage": "existing",
-      "route": "/tours/djerba-crocodile-park-heritage-museum"
+      "route": "/tours/djerba-crocodile-park-heritage-museum",
+      "pricing": {
+        "benchmarkEur": 24,
+        "amountEur": 14,
+        "unit": "per-person",
+        "variantId": "djb-croc-grp"
+      }
     },
     {
       "listingId": "t805773",
       "slug": "djerba-hidden-gems-half-day",
       "source": "https://www.getyourguide.com/houmt-souk-l142890/discover-djerba-s-hidden-gems-half-day-island-adventure-t805773/",
       "stage": "existing",
-      "route": "/tours/djerba-hidden-gems-half-day"
+      "route": "/tours/djerba-hidden-gems-half-day",
+      "pricing": {
+        "benchmarkEur": 35,
+        "amountEur": 25,
+        "unit": "per-person",
+        "variantId": "djb-gems-grp"
+      }
     },
     {
       "listingId": "t1068195",
       "slug": "djerba-cultural-and-berber-heritage-day",
       "source": "https://www.getyourguide.com/en-gb/houmt-souk-l142890/explore-djerba-differently-cultural-and-berber-tour-private-excursion-t1068195/",
       "stage": "existing",
-      "route": "/tours/djerba-cultural-and-berber-heritage-day"
+      "route": "/tours/djerba-cultural-and-berber-heritage-day",
+      "pricing": {
+        "benchmarkEur": 49,
+        "amountEur": 39,
+        "unit": "per-person",
+        "variantId": "djb-culture-day"
+      }
     },
     {
       "listingId": "t804696",
       "slug": "djerba-ksar-ghilane-matmata-jeep-day",
       "source": "https://www.getyourguide.com/adjim-l219512/full-day-star-wars-jeep-safari-ksar-ghilane-matmata-t804696/",
       "stage": "existing",
-      "route": "/tours/djerba-ksar-ghilane-matmata-jeep-day"
+      "route": "/tours/djerba-ksar-ghilane-matmata-jeep-day",
+      "pricing": {
+        "benchmarkEur": 59,
+        "amountEur": 49,
+        "unit": "per-person",
+        "variantId": "djb-jeep-grp"
+      }
     },
     {
       "listingId": "t1058220",
       "slug": "djerba-south-tunisia-two-day",
       "source": "https://www.getyourguide.com/djerba-l302/djerba-ksar-ghilane-2-days-1-night-in-a-private-tent-and-a-berber-show-t1058220/",
       "stage": "existing",
-      "route": "/tours/djerba-south-tunisia-two-day"
+      "route": "/tours/djerba-south-tunisia-two-day",
+      "pricing": {
+        "benchmarkEur": 104,
+        "amountEur": 94,
+        "unit": "per-person",
+        "variantId": "djb-south2-grp"
+      }
     },
     {
       "listingId": "t875556",
       "slug": "djerba-tozeur-matmata-douz-two-day",
       "source": "https://www.getyourguide.com/tozeur-l115147/from-djerba-2day-tour-to-tozeur-the-mountain-oasis-matmata-t875556/",
       "stage": "existing",
-      "route": "/tours/djerba-tozeur-matmata-douz-two-day"
+      "route": "/tours/djerba-tozeur-matmata-douz-two-day",
+      "pricing": {
+        "benchmarkEur": 129,
+        "amountEur": 119,
+        "unit": "per-person",
+        "variantId": "djb-tozeur2-grp"
+      }
     },
     {
       "listingId": "t812375",
       "slug": "djerba-tataouine-chenini-berber-villages-day",
       "source": "https://www.getyourguide.com/chenini-l143183/djerba-full-day-tour-to-tataouine-chenini-villages-t812375/",
       "stage": "existing",
-      "route": "/tours/djerba-tataouine-chenini-berber-villages-day"
+      "route": "/tours/djerba-tataouine-chenini-berber-villages-day",
+      "pricing": {
+        "benchmarkEur": 45,
+        "amountEur": 35,
+        "unit": "per-person",
+        "variantId": "djb-tataouine-grp"
+      }
     },
     {
       "listingId": "t875481",
       "slug": "djerba-douz-matmata-toujane-jeep-day",
       "source": "https://www.getyourguide.com/matmata-l142646/sahara-adventure-douz-matmata-toujane-from-djerba-by-jeep-t875481/",
       "stage": "existing",
-      "route": "/tours/djerba-douz-matmata-toujane-jeep-day"
+      "route": "/tours/djerba-douz-matmata-toujane-jeep-day",
+      "pricing": {
+        "benchmarkEur": 50,
+        "amountEur": 40,
+        "unit": "per-person",
+        "variantId": "djb-douz-jeep-grp"
+      }
     },
     {
       "listingId": "t1135393",
       "slug": "djerba-matmata-toujane-berber-day",
       "source": "https://www.getyourguide.com/en-gb/matmata-l142646/matmata-toujane-and-the-mareth-museum-between-history-and-berber-traditions-t1135393/",
       "stage": "existing",
-      "route": "/tours/djerba-matmata-toujane-berber-day"
+      "route": "/tours/djerba-matmata-toujane-berber-day",
+      "pricing": {
+        "benchmarkEur": 45,
+        "amountEur": 35,
+        "unit": "per-person",
+        "variantId": "djb-matmata-berber-grp"
+      }
     },
     {
       "listingId": "t1378045",
       "slug": "djerba-houmt-souk-night-walk-street-food",
       "source": "https://www.getyourguide.com/houmt-souk-l142890/djerba-night-walk-sunset-souks-street-food-experience-t1378045/",
       "stage": "existing",
-      "route": "/tours/djerba-houmt-souk-night-walk-street-food"
+      "route": "/tours/djerba-houmt-souk-night-walk-street-food",
+      "pricing": {
+        "benchmarkEur": 29,
+        "amountEur": 19,
+        "unit": "per-person",
+        "variantId": "djb-night-walk-grp"
+      }
     },
     {
       "listingId": "t1067404",
       "slug": "djerba-guellala-pottery-museum-sunset",
       "source": "https://www.getyourguide.com/en-gb/guellala-l218363/cultural-immersion-in-djerba-introduction-to-pottery-museum-berber-sunset-t1067404/",
       "stage": "existing",
-      "route": "/tours/djerba-guellala-pottery-museum-sunset"
+      "route": "/tours/djerba-guellala-pottery-museum-sunset",
+      "pricing": {
+        "benchmarkEur": 48,
+        "amountEur": 38,
+        "unit": "per-person",
+        "variantId": "djb-pottery-sunset-grp"
+      }
     },
     {
       "listingId": "t1150153",
       "slug": "djerba-lac-sale-douiret-berber-day",
       "source": "https://www.getyourguide.com/tataouine-governorate-l143185/lac-sale-and-douirette-nature-culture-adventure-in-the-heart-of-tunisia-t1150153/",
       "stage": "existing",
-      "route": "/tours/djerba-lac-sale-douiret-berber-day"
+      "route": "/tours/djerba-lac-sale-douiret-berber-day",
+      "pricing": {
+        "benchmarkEur": 65,
+        "amountEur": 55,
+        "unit": "per-person",
+        "variantId": "djb-douiret-day-grp"
+      }
     },
     {
       "listingId": "t813882",
       "slug": "djerba-sahara-camp-overnight-4x4",
       "source": "https://www.getyourguide.com/djerba-l302/from-djerba-sunset-sunrise-desert-tour-with-tent-night-t813882/",
       "stage": "existing",
-      "route": "/tours/djerba-sahara-camp-overnight-4x4"
+      "route": "/tours/djerba-sahara-camp-overnight-4x4",
+      "pricing": {
+        "benchmarkEur": 105,
+        "amountEur": 95,
+        "unit": "per-person",
+        "variantId": "djb-camp-2day-grp"
+      }
     },
     {
       "listingId": "t804674",
       "slug": "djerba-ksar-ghilane-sunset-4x4",
       "source": "https://www.getyourguide.com/ksar-ghilane-l142645/from-djerba-sunset-matmata-tataouine-star-wars-by-4x4-t804674/",
       "stage": "existing",
-      "route": "/tours/djerba-ksar-ghilane-sunset-4x4"
+      "route": "/tours/djerba-ksar-ghilane-sunset-4x4",
+      "pricing": {
+        "benchmarkEur": 79,
+        "amountEur": 69,
+        "unit": "per-person",
+        "variantId": "djb-sunset-4x4-grp"
+      }
     },
     {
       "listingId": "t1514241",
       "slug": "djerba-tataouine-chenini-half-day",
       "source": "https://www.getyourguide.com/tataouine-governorate-l143185/half-day-tour-to-tataouine-and-chenini-t1514241/",
       "stage": "existing",
-      "route": "/tours/djerba-tataouine-chenini-half-day"
+      "route": "/tours/djerba-tataouine-chenini-half-day",
+      "pricing": {
+        "benchmarkEur": 35,
+        "amountEur": 25,
+        "unit": "per-person",
+        "variantId": "djb-tat-half-grp"
+      }
     },
     {
       "listingId": "t871495",
       "slug": "djerba-tataouine-chenini-sunset-dinner",
       "source": "https://www.getyourguide.com/djerba-l302/chenini-tataouine-berber-villages-and-desert-sunset-t871495/",
       "stage": "existing",
-      "route": "/tours/djerba-tataouine-chenini-sunset-dinner"
+      "route": "/tours/djerba-tataouine-chenini-sunset-dinner",
+      "pricing": {
+        "benchmarkEur": 55,
+        "amountEur": 45,
+        "unit": "per-person",
+        "variantId": "djb-tat-sunset-grp"
+      }
     },
     {
       "listingId": "t1134738",
       "slug": "djerba-three-deserts-tataouine-day",
       "source": "https://www.getyourguide.com/guermassa-l244026/from-djerba-tour-of-3-tataouine-deserts-star-wars-berber-villages-t1134738/",
       "stage": "existing",
-      "route": "/tours/djerba-three-deserts-tataouine-day"
+      "route": "/tours/djerba-three-deserts-tataouine-day",
+      "pricing": {
+        "benchmarkEur": 44,
+        "amountEur": 34,
+        "unit": "per-person",
+        "variantId": "djb-3deserts-grp"
+      }
     },
     {
       "listingId": "t869586",
       "slug": "djerba-star-wars-tataouine-matmata-private",
       "source": "https://www.getyourguide.com/chenini-l143183/djerba-star-wars-tour-to-tataouine-chenini-matmata-t869586/",
       "stage": "existing",
-      "route": "/tours/djerba-star-wars-tataouine-matmata-private"
+      "route": "/tours/djerba-star-wars-tataouine-matmata-private",
+      "pricing": {
+        "benchmarkEur": 220,
+        "amountEur": 210,
+        "unit": "per-group",
+        "variantId": "djb-sw-priv",
+        "groupSize": 2
+      }
     },
     {
       "listingId": "t1599784",
@@ -139,7 +248,12 @@
       "indicativeComparison": 226,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/new-year-in-the-sahara-from-djerba-t1599784"
+      "route": "/tours/new-year-in-the-sahara-from-djerba-t1599784",
+      "pricing": {
+        "benchmarkEur": 118,
+        "amountEur": 108,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t811692",
@@ -150,7 +264,12 @@
       "indicativeComparison": 10,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-pirate-boat-to-flamingo-island-t811692"
+      "route": "/tours/djerba-pirate-boat-to-flamingo-island-t811692",
+      "pricing": {
+        "benchmarkEur": 18,
+        "amountEur": 8,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1608999",
@@ -161,7 +280,12 @@
       "indicativeComparison": 230,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/new-year-sahara-camp-from-the-coast-t1608999"
+      "route": "/tours/new-year-sahara-camp-from-the-coast-t1608999",
+      "pricing": {
+        "benchmarkEur": 120,
+        "amountEur": 110,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1058355",
@@ -172,7 +296,12 @@
       "indicativeComparison": 66,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/takrouna-and-zriba-berber-villages-t1058355"
+      "route": "/tours/takrouna-and-zriba-berber-villages-t1058355",
+      "pricing": {
+        "benchmarkEur": 76,
+        "amountEur": 66,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1355021",
@@ -183,7 +312,12 @@
       "indicativeComparison": 289,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/circuits/three-days-of-star-wars-locations-from-djerba-t1355021"
+      "route": "/circuits/three-days-of-star-wars-locations-from-djerba-t1355021",
+      "pricing": {
+        "benchmarkEur": 299,
+        "amountEur": 289,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1175598",
@@ -194,7 +328,12 @@
       "indicativeComparison": 39,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-evening-bar-tour-t1175598"
+      "route": "/tours/djerba-evening-bar-tour-t1175598",
+      "pricing": {
+        "benchmarkEur": 49,
+        "amountEur": 39,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1514286",
@@ -205,7 +344,12 @@
       "indicativeComparison": 49,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/tataouine-chenini-and-djerba-in-one-day-t1514286"
+      "route": "/tours/tataouine-chenini-and-djerba-in-one-day-t1514286",
+      "pricing": {
+        "benchmarkEur": 44,
+        "amountEur": 34,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1135058",
@@ -216,7 +360,12 @@
       "indicativeComparison": 8,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-airport-to-hotel-transfer-t1135058"
+      "route": "/tours/djerba-airport-to-hotel-transfer-t1135058",
+      "pricing": {
+        "benchmarkEur": 18,
+        "amountEur": 8,
+        "unit": "unspecified"
+      }
     },
     {
       "listingId": "t809885",
@@ -227,7 +376,12 @@
       "indicativeComparison": 340,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/circuits/three-day-sahara-4x4-quad-and-camel-experience-t809885"
+      "route": "/circuits/three-day-sahara-4x4-quad-and-camel-experience-t809885",
+      "pricing": {
+        "benchmarkEur": 280,
+        "amountEur": 270,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1536147",
@@ -238,7 +392,12 @@
       "indicativeComparison": 49,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/ksar-ghilane-and-matmata-express-from-the-coast-t1536147"
+      "route": "/tours/ksar-ghilane-and-matmata-express-from-the-coast-t1536147",
+      "pricing": {
+        "benchmarkEur": 59,
+        "amountEur": 49,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t873790",
@@ -249,7 +408,12 @@
       "indicativeComparison": 540,
       "priceBasis": "on-request",
       "stage": "proposed",
-      "route": "/circuits/tozeur-and-douz-in-three-days-from-tunis-t873790"
+      "route": "/circuits/tozeur-and-douz-in-three-days-from-tunis-t873790",
+      "pricing": {
+        "benchmarkEur": 550,
+        "amountEur": 540,
+        "unit": "unspecified"
+      }
     },
     {
       "listingId": "t1135500",
@@ -260,7 +424,12 @@
       "indicativeComparison": 19,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/el-jem-colosseum-guided-visit-t1135500"
+      "route": "/tours/el-jem-colosseum-guided-visit-t1135500",
+      "pricing": {
+        "benchmarkEur": 29,
+        "amountEur": 19,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1051141",
@@ -271,7 +440,12 @@
       "indicativeComparison": 89,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/sahara-dream-4x4-matmata-and-tataouine-t1051141"
+      "route": "/tours/sahara-dream-4x4-matmata-and-tataouine-t1051141",
+      "pricing": {
+        "benchmarkEur": 64,
+        "amountEur": 54,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1051058",
@@ -282,7 +456,12 @@
       "indicativeComparison": 50,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/djerba-island-and-crocodile-park-in-a-day-t1051058"
+      "route": "/tours/djerba-island-and-crocodile-park-in-a-day-t1051058",
+      "pricing": {
+        "benchmarkEur": 42,
+        "amountEur": 32,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1353618",
@@ -293,7 +472,12 @@
       "indicativeComparison": 119,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/two-day-sahara-from-tunis-matmata-and-ksar-ghilane-t1353618"
+      "route": "/tours/two-day-sahara-from-tunis-matmata-and-ksar-ghilane-t1353618",
+      "pricing": {
+        "benchmarkEur": 97,
+        "amountEur": 87,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t817137",
@@ -304,7 +488,12 @@
       "indicativeComparison": 119,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/ksar-ghilane-and-matmata-with-camp-night-t817137"
+      "route": "/tours/ksar-ghilane-and-matmata-with-camp-night-t817137",
+      "pricing": {
+        "benchmarkEur": 103,
+        "amountEur": 93,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1054570",
@@ -315,7 +504,12 @@
       "indicativeComparison": 38,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-home-cooking-and-tasting-t1054570"
+      "route": "/tours/djerba-home-cooking-and-tasting-t1054570",
+      "pricing": {
+        "benchmarkEur": 48,
+        "amountEur": 38,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t874709",
@@ -326,7 +520,12 @@
       "indicativeComparison": 29,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/tunis-medina-carthage-and-sidi-bou-said-from-tunis-or-sousse-t874709"
+      "route": "/tours/tunis-medina-carthage-and-sidi-bou-said-from-tunis-or-sousse-t874709",
+      "pricing": {
+        "benchmarkEur": 39,
+        "amountEur": 29,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1051007",
@@ -337,7 +536,13 @@
       "indicativeComparison": 260,
       "priceBasis": "on-request",
       "stage": "proposed",
-      "route": "/tours/private-tataouine-and-chenini-4x4-with-lunch-t1051007"
+      "route": "/tours/private-tataouine-and-chenini-4x4-with-lunch-t1051007",
+      "pricing": {
+        "benchmarkEur": 270,
+        "amountEur": 260,
+        "unit": "per-group",
+        "groupSize": 3
+      }
     },
     {
       "listingId": "t1048528",
@@ -348,7 +553,12 @@
       "indicativeComparison": 60,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-introductory-scuba-dive-t1048528"
+      "route": "/tours/djerba-introductory-scuba-dive-t1048528",
+      "pricing": {
+        "benchmarkEur": 70,
+        "amountEur": 60,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t813684",
@@ -359,7 +569,12 @@
       "indicativeComparison": 39,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/tataouine-and-chenini-star-wars-sites-t813684"
+      "route": "/tours/tataouine-and-chenini-star-wars-sites-t813684",
+      "pricing": {
+        "benchmarkEur": 44,
+        "amountEur": 34,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t869617",
@@ -370,7 +585,12 @@
       "indicativeComparison": 60,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-catamaran-sail-and-swim-t869617"
+      "route": "/tours/djerba-catamaran-sail-and-swim-t869617",
+      "pricing": {
+        "benchmarkEur": 70,
+        "amountEur": 60,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t876561",
@@ -381,7 +601,13 @@
       "indicativeComparison": 1810,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/circuits/six-day-private-jeep-journey-into-the-sahara-t876561"
+      "route": "/circuits/six-day-private-jeep-journey-into-the-sahara-t876561",
+      "pricing": {
+        "benchmarkEur": 1820,
+        "amountEur": 1810,
+        "unit": "per-group",
+        "groupSize": 2
+      }
     },
     {
       "listingId": "t1135082",
@@ -392,7 +618,12 @@
       "indicativeComparison": 50,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/tataouine-chenini-and-nomad-heritage-t1135082"
+      "route": "/tours/tataouine-chenini-and-nomad-heritage-t1135082",
+      "pricing": {
+        "benchmarkEur": 45,
+        "amountEur": 35,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t810818",
@@ -403,7 +634,13 @@
       "indicativeComparison": 100,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-jet-ski-and-dolphin-search-t810818"
+      "route": "/tours/djerba-jet-ski-and-dolphin-search-t810818",
+      "pricing": {
+        "benchmarkEur": 110,
+        "amountEur": 100,
+        "unit": "per-group",
+        "groupSize": 2
+      }
     },
     {
       "listingId": "t841243",
@@ -414,7 +651,13 @@
       "indicativeComparison": 52,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-beach-and-trail-buggy-ride-t841243"
+      "route": "/tours/djerba-beach-and-trail-buggy-ride-t841243",
+      "pricing": {
+        "benchmarkEur": 56,
+        "amountEur": 46,
+        "unit": "per-group",
+        "groupSize": 2
+      }
     },
     {
       "listingId": "t873361",
@@ -425,7 +668,12 @@
       "indicativeComparison": 89,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/douz-and-tozeur-sahara-express-from-the-coast-t873361"
+      "route": "/tours/douz-and-tozeur-sahara-express-from-the-coast-t873361",
+      "pricing": {
+        "benchmarkEur": 99,
+        "amountEur": 89,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t875987",
@@ -436,7 +684,13 @@
       "indicativeComparison": 390,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/private-desert-bivouac-and-star-wars-adventure-t875987"
+      "route": "/tours/private-desert-bivouac-and-star-wars-adventure-t875987",
+      "pricing": {
+        "benchmarkEur": 320,
+        "amountEur": 310,
+        "unit": "per-group",
+        "groupSize": 2
+      }
     },
     {
       "listingId": "t1068236",
@@ -447,7 +701,12 @@
       "indicativeComparison": 74,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/ksar-ghilane-oasis-4x4-and-camel-ride-t1068236"
+      "route": "/tours/ksar-ghilane-oasis-4x4-and-camel-ride-t1068236",
+      "pricing": {
+        "benchmarkEur": 76,
+        "amountEur": 66,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1336481",
@@ -458,7 +717,12 @@
       "indicativeComparison": 100,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/ksar-ghilane-sunset-with-quad-camel-and-dinner-t1336481"
+      "route": "/tours/ksar-ghilane-sunset-with-quad-camel-and-dinner-t1336481",
+      "pricing": {
+        "benchmarkEur": 110,
+        "amountEur": 100,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1375199",
@@ -469,7 +733,12 @@
       "indicativeComparison": 49,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/zarzis-and-hessi-jerbi-coastal-day-t1375199"
+      "route": "/tours/zarzis-and-hessi-jerbi-coastal-day-t1375199",
+      "pricing": {
+        "benchmarkEur": 59,
+        "amountEur": 49,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t816473",
@@ -480,7 +749,12 @@
       "indicativeComparison": 18,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-horseback-ride-on-coastal-trails-t816473"
+      "route": "/tours/djerba-horseback-ride-on-coastal-trails-t816473",
+      "pricing": {
+        "benchmarkEur": 28,
+        "amountEur": 18,
+        "unit": "unspecified"
+      }
     },
     {
       "listingId": "t1058293",
@@ -491,7 +765,12 @@
       "indicativeComparison": 35,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/carthage-and-sidi-bou-said-at-dusk-t1058293"
+      "route": "/tours/carthage-and-sidi-bou-said-at-dusk-t1058293",
+      "pricing": {
+        "benchmarkEur": 45,
+        "amountEur": 35,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1054655",
@@ -502,7 +781,12 @@
       "indicativeComparison": 56,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/short-djerba-dolphin-watching-boat-trip-t1054655"
+      "route": "/tours/short-djerba-dolphin-watching-boat-trip-t1054655",
+      "pricing": {
+        "benchmarkEur": 66,
+        "amountEur": 56,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1365297",
@@ -513,7 +797,12 @@
       "indicativeComparison": 19,
       "priceBasis": "per-person",
       "stage": "proposed",
-      "route": "/tours/djerba-heritage-villages-and-street-art-t1365297"
+      "route": "/tours/djerba-heritage-villages-and-street-art-t1365297",
+      "pricing": {
+        "benchmarkEur": 29,
+        "amountEur": 19,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t816321",
@@ -524,7 +813,12 @@
       "indicativeComparison": 55,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-carriage-ride-and-seafood-lunch-t816321"
+      "route": "/tours/djerba-carriage-ride-and-seafood-lunch-t816321",
+      "pricing": {
+        "benchmarkEur": 65,
+        "amountEur": 55,
+        "unit": "unspecified"
+      }
     },
     {
       "listingId": "t808314",
@@ -535,7 +829,12 @@
       "indicativeComparison": 18,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-horse-and-camel-ride-t808314"
+      "route": "/tours/djerba-horse-and-camel-ride-t808314",
+      "pricing": {
+        "benchmarkEur": 28,
+        "amountEur": 18,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1150159",
@@ -546,7 +845,12 @@
       "indicativeComparison": 65,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/hammamet-sheherazade-dinner-show-t1150159"
+      "route": "/tours/hammamet-sheherazade-dinner-show-t1150159",
+      "pricing": {
+        "benchmarkEur": 75,
+        "amountEur": 65,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t1054623",
@@ -557,7 +861,12 @@
       "indicativeComparison": 58,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-dolphin-cruise-t1054623"
+      "route": "/tours/djerba-dolphin-cruise-t1054623",
+      "pricing": {
+        "benchmarkEur": 68,
+        "amountEur": 58,
+        "unit": "per-person"
+      }
     },
     {
       "listingId": "t804712",
@@ -568,7 +877,13 @@
       "indicativeComparison": 55,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/half-day-djerba-quad-trails-t804712"
+      "route": "/tours/half-day-djerba-quad-trails-t804712",
+      "pricing": {
+        "benchmarkEur": 65,
+        "amountEur": 55,
+        "unit": "per-group",
+        "groupSize": 2
+      }
     },
     {
       "listingId": "t1048555",
@@ -579,7 +894,13 @@
       "indicativeComparison": 110,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-swincar-off-road-tour-t1048555"
+      "route": "/tours/djerba-swincar-off-road-tour-t1048555",
+      "pricing": {
+        "benchmarkEur": 120,
+        "amountEur": 110,
+        "unit": "per-group",
+        "groupSize": 2
+      }
     },
     {
       "listingId": "t814992",
@@ -590,7 +911,12 @@
       "indicativeComparison": 20,
       "priceBasis": "on-request",
       "stage": "operator-confirmation",
-      "route": "/tours/djerba-quad-tour-to-the-flamingo-peninsula-t814992"
+      "route": "/tours/djerba-quad-tour-to-the-flamingo-peninsula-t814992",
+      "pricing": {
+        "benchmarkEur": 30,
+        "amountEur": 20,
+        "unit": "per-person"
+      }
     }
   ]
 }

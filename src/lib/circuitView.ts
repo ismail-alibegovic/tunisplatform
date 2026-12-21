@@ -1,3 +1,4 @@
+import { getTourQuotePrice } from "@/lib/supplierPricing";
 import type { CircuitSummary } from "@/components/journeys/CircuitCard";
 import { getTourPath } from "@/lib/publicCatalogue";
 import { getCircuitPlan } from "@/lib/circuitPlan";
@@ -115,6 +116,7 @@ export function toCircuitSummary(tour: Tour): CircuitSummary {
     route: tour.destinationRegion,
     standard: lowest(tour, "group"),
     vip: lowest(tour, "private"),
+    quotePrice: getTourQuotePrice(tour),
     photo: { src: photo.src, alt: photo.alt },
     recommendedSeasons: tour.recommendedSeasons as Season[],
     operatingMonths: tour.operatingMonths ?? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
