@@ -51,6 +51,7 @@ export interface DjerbaProductRecord {
   listingUrl: string;
   unit: DjerbaPriceUnit;
   verifiedPriceEur: number | null;
+  promotionalPriceEur?: number | null;
   verifiedOn: string | null;
   status: string;
   note: string;
