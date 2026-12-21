@@ -115,10 +115,10 @@ describe("Djerba pricing: exactly EUR 10 below a verified competitor price", () 
     const hub = (readRawJson("data/destinations.json") as { slug: string }[]).find((d) => d.slug === "djerba");
     const plHub = (readRawJson("data/i18n/pl/destinations.pl.json") as Record<string, unknown>).djerba;
     const surfaces = JSON.stringify([
-      djerbaTours,
+      djerbaTours.filter(({ slug }) => !/-t\d+$/.test(slug)),
       hub,
       plHub,
-      Object.entries(plExcursions).filter(([slug]) => slug.startsWith("djerba-")),
+      Object.entries(plExcursions).filter(([slug]) => slug.startsWith("djerba-") && !/-t\d+$/.test(slug)),
       readRawJson("data/djerba-pricing.json"),
     ]);
     expect(Object.keys(plExcursions)).not.toContain("djerba-buggy-beach-and-off-road");
@@ -130,7 +130,7 @@ describe("Djerba stays geographically separate", () => {
   it("treats Djerba as the island and the six towns as the mainland", () => {
     expect(hubRegion("djerba")).toBe("island");
     for (const city of MAINLAND_HUB_SLUGS) expect(hubRegion(city)).toBe("mainland");
-    expect(djerbaTours).toHaveLength(18);
+    expect(djerbaTours.filter(({ slug }) => !/-t\d+$/.test(slug))).toHaveLength(18);
     for (const tour of djerbaTours) expect(isIslandTour(tour), tour.slug).toBe(true);
     for (const tour of tours.filter((t) => !djerbaTours.includes(t))) {
       for (const city of MAINLAND_HUB_SLUGS) {

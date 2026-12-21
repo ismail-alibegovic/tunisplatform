@@ -32,7 +32,7 @@ const PROPOSED = [
 describe("multi-day catalogue", () => {
   it("offers circuits of 8, 9, 10 and 11 days, and no empty length", () => {
     const lengths = getCircuitLengths(routes);
-    expect(lengths).toEqual([2, 3, 4, 5, 7, 8, 9, 10, 11]);
+    expect(lengths).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     for (const days of lengths) {
       expect(filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, days })).not.toHaveLength(0);
     }

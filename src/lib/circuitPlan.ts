@@ -256,8 +256,8 @@ export function getCircuitPlan(
   return {
     explicit: false,
     nights: tour.durationDays - 1,
-    arrival: ALL_ENDPOINTS,
-    departure: ALL_ENDPOINTS,
+    arrival: tour.primaryDepartureCity === "djerba" ? ["hotel"] : ALL_ENDPOINTS,
+    departure: tour.primaryDepartureCity === "djerba" ? ["hotel"] : ALL_ENDPOINTS,
     endpointNote: copy.derived.endpointNote,
     days,
     stays,

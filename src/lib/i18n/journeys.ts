@@ -95,6 +95,7 @@ const en = {
     start: "Starting from",
     anyStart: "Anywhere",
     starts: {
+      djerba: "Djerba",
       monastir: "Monastir",
       tunis: "Tunis",
       hammamet: "Hammamet",
@@ -445,6 +446,7 @@ const pl: JourneysCopy = {
     start: "Początek w",
     anyStart: "Dowolnie",
     starts: {
+      djerba: "Djerba",
       monastir: "Monastyr",
       tunis: "Tunis",
       hammamet: "Hammamet",

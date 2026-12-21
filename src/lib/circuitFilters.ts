@@ -4,9 +4,10 @@ import { getRecommendedSeasonsForMonth } from "@/lib/availability";
 import { CIRCUIT_THEMES, type CircuitTheme } from "@/lib/circuitView";
 import { MAINLAND_HUB_SLUGS } from "@/types/domain";
 
-/** Where a journey can start: one of the six mainland towns, or an airport. Djerba is never a start. */
+/** Where a journey can start: a departure hub or airport. */
 export const CIRCUIT_STARTS = [
   ...MAINLAND_HUB_SLUGS,
+  "djerba",
   "monastir-airport",
   "enfidha-airport",
   "tunis-airport",

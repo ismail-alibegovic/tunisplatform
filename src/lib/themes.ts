@@ -23,6 +23,7 @@ export const HIDDEN_GEM_PLACES = [
 export const HIDDEN_GEM_TOURS: ReadonlySet<string> = new Set([
   "zaghouan-zriba-el-oulia-mountain-hike",
   "hergla-zriba-el-oulia",
+  "takrouna-and-zriba-berber-villages-t1058355",
   "zriba-el-oulia-zaghouan",
   "quad-camel-coastal-hergla-combo",
   "cap-bon-punic-coast-nabeul-kelibia",

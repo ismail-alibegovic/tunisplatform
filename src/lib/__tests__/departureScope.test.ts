@@ -76,15 +76,14 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     }
   });
 
-  it("offers only Monastir, Enfidha-Hammamet and Tunis-Carthage airports, and never starts a circuit on Djerba", () => {
+  it("offers only Monastir, Enfidha-Hammamet and Tunis-Carthage airports and allows Djerba as a circuit departure hub", () => {
     const airports = (list: readonly string[]) => list.filter((p) => p.endsWith("-airport")).sort();
     expect(airports(JourneyPointSchema.options)).toEqual([...AIRPORTS].sort());
     expect(airports(CircuitEndpointSchema.options)).toEqual([...AIRPORTS].sort());
     expect(airports(CIRCUIT_STARTS)).toEqual([...AIRPORTS].sort());
-    expect(CIRCUIT_STARTS).not.toContain("djerba");
+    expect(CIRCUIT_STARTS).toContain("djerba");
     for (const locale of ["en", "pl"] as const) {
       const copy = JSON.stringify([getJourneysCopy(locale), getCircuitPlanCopy(locale)]);
-      expect(copy, locale).not.toMatch(DJERBA);
       expect(copy, locale).not.toMatch(ZARZIS);
     }
   });

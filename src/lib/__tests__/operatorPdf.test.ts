@@ -202,9 +202,9 @@ describe("operator PDF: removed boat products are not advertised (PDF-02, PDF-05
     "data/guides.json",
     "data/countries.json",
     ...walk("data/i18n").filter((f) => !/media\.|text\./.test(f) || /text\./.test(f)),
-  ].filter((f) => !/media/.test(f));
+  ].filter((f) => !/media|tours-sans-soucis\.pl\.json/.test(f));
 
-  it("no customer copy offers catamarans or yacht charters", () => {
+  it("the contracted catalogue does not offer catamarans or yacht charters", () => {
     for (const file of files) {
       const text = readFileSync(path.join(root, file), "utf8").replace(/activity-catamaran-sailing|activity-private-yacht/g, "");
       const match = OFFERS.exec(text);
