@@ -220,7 +220,7 @@ describe("resolving a mainland pickup", () => {
   it("says the hotel's own time, or that the guide confirms it", () => {
     expect(plannedPickupText("en", "friguia-animal-park-family-safari", "monastir", "monastir-habib")).toBe("Planned pickup 07:15");
     expect(plannedPickupText("en", "friguia-animal-park-family-safari", "sousse", "monastir-habib")).toMatch(/guide/);
-    expect(plannedPickupText("en", "camel-caravan-sunset-experience", "monastir", "monastir-habib")).toMatch(/guide/);
+    expect(plannedPickupText("en", "monastir-ribat-medina-half-day", "monastir", "monastir-habib")).toMatch(/guide/);
   });
 
   it("gives a range per town for price lists", () => {

@@ -107,6 +107,7 @@ const en = {
     endpointNote:
       "We collect you at your hotel in one of our six towns. An airport transfer from Monastir, Enfidha-Hammamet or Tunis-Carthage can be added on request. International flights are not included.",
     category: "Category confirmed by the operator",
+    dayWithGuide: "Day plan agreed with your guide",
     campCategory: "Desert camp, confirmed by the operator",
     stayDescription: "{nights}. The operator names the property in the offer.",
     family: "Children are welcome; the operator confirms child prices with the quote.",
@@ -253,6 +254,7 @@ const pl: CircuitPlanCopy = {
     endpointNote:
       "Odbieramy Cię z hotelu w jednym z naszych sześciu miast. Na życzenie dodamy transfer z lotniska Monastir, Enfidha-Hammamet lub Tunis-Kartagina. Loty międzynarodowe nie są wliczone.",
     category: "Kategorię potwierdza organizator",
+    dayWithGuide: "Plan dnia ustalasz z przewodnikiem",
     campCategory: "Obóz na pustyni, potwierdzany przez organizatora",
     stayDescription: "{nights}. Organizator podaje obiekt w ofercie.",
     family: "Dzieci są mile widziane; ceny dla dzieci organizator potwierdza w ofercie.",

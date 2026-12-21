@@ -54,7 +54,7 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { VerificationBadge } from "@/components/ui/VerificationBadge";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
-import { pickupWindowText } from "@/lib/pickupTime";
+import { pickupWindowText, scheduleSpanText, scheduleTimeText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   getNextAvailableDates,
@@ -1498,8 +1498,7 @@ export function CheckoutFlow({
                             className="h-3.5 w-3.5 text-petrol"
                             strokeWidth={1.75}
                           />
-                          {departureOption.schedule.departureTime} –{" "}
-                          {departureOption.schedule.returnTime}
+                          {scheduleSpanText(departureOption.schedule.departureTime, departureOption.schedule.returnTime, locale)}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
                           <MapPin
@@ -1550,7 +1549,7 @@ export function CheckoutFlow({
                             <option key={opt.citySlug} value={opt.citySlug}>
                               {getDepartureHubMeta(opt.citySlug, locale)
                                 ?.name ?? opt.cityName}{" "}
-                              ({opt.schedule.departureTime})
+                              ({scheduleTimeText(opt.schedule.departureTime, locale)})
                             </option>
                           ))}
                       </select>
@@ -2575,8 +2574,7 @@ export function CheckoutFlow({
                         <div className="flex justify-between gap-2">
                           <dt>{messages.booking.voucher.departureReturn}</dt>
                           <dd className="tabular-nums text-ink text-right">
-                            {departureOption.schedule.departureTime} –{" "}
-                            {departureOption.schedule.returnTime} (
+                            {scheduleSpanText(departureOption.schedule.departureTime, departureOption.schedule.returnTime, locale)} (
                             {formatDurationLocalized(
                               departureOption.schedule.durationHours,
                               departureOption.schedule.durationDays,
@@ -2806,7 +2804,7 @@ export function CheckoutFlow({
                               departureOption.schedule.departureTime,
                               locale,
                             )
-                          : departureOption.schedule.departureTime}
+                          : scheduleTimeText(departureOption.schedule.departureTime, locale)}
                       </span>
                       {tx(locale, ". Final pickup time and cancellation terms are confirmed by the local operator.", ". Dokładną godzinę odbioru oraz zasady anulacji potwierdza lokalny organizator.")}
                     </p>

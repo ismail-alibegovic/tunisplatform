@@ -1,5 +1,6 @@
 "use client";
 
+import { scheduleSpanText } from "@/lib/pickupTime";
 import { pickupTimeLine } from "@/lib/pickupDisplay";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -353,8 +354,7 @@ export function SimulatedPayment({
         <div className="flex justify-between gap-2">
           <dt>{messages.booking.voucher.departureReturn}</dt>
           <dd className="tabular-nums text-ink text-right">
-            {departureOption.schedule.departureTime} –{" "}
-            {departureOption.schedule.returnTime}
+            {scheduleSpanText(departureOption.schedule.departureTime, departureOption.schedule.returnTime, locale)}
           </dd>
         </div>
         <div className="flex justify-between gap-2">

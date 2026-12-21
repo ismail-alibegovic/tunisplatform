@@ -23,7 +23,6 @@ export function getItineraryDays(durationDays: number): number[] {
 const SEA_TRIPS = new Set([
   "kuriat-islands-sea-escape",
   "sahel-pirate-boat-coastal-cruise",
-  "mahdia-traditional-fishing-cove-swim",
   "family-pirate-ship-calm-water-snorkeling",
 ]);
 

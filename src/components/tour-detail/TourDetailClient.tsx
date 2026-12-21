@@ -1,5 +1,7 @@
 "use client";
 
+import { quoteUnitLabel } from "@/lib/quotePrice";
+
 import { PickupFinder } from "@/components/pickup/PickupFinder";
 import { pickupRangeFor } from "@/lib/hotelPickup";
 import { formatPickupRanges } from "@/lib/pickupDisplay";
@@ -37,7 +39,7 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
-import { pickupWindowText } from "@/lib/pickupTime";
+import { guideConfirmsLabel, pickupWindowText } from "@/lib/pickupTime";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { formatPrice } from "@/lib/currency";
 import type { FaqItem } from "@/lib/data";
@@ -295,11 +297,11 @@ export function TourDetailClient({
     tour.weatherDependency.level,
     locale,
   );
-  const { adultPrice, basis, currency } = activeVariant.priceRule;
+  const { adultPrice, basis, currency, quotePrice } = activeVariant.priceRule;
   const hasPrice = basis === "per-person" && adultPrice != null && adultPrice > 0;
   const priceText = hasPrice
     ? formatPrice(adultPrice, currency, { locale })
-    : messages.terminology.priceOnRequest;
+    : quotePrice ? formatPrice(quotePrice.amount, currency, { locale }) : messages.terminology.priceOnRequest;
 
   const canCompare =
     activeOption.variants.some(({ tourType }) => tourType === "group") &&
@@ -336,7 +338,16 @@ export function TourDetailClient({
             note: tx(locale, "depends on your hotel", "zależy od hotelu"),
           },
         ]
-      : [
+      : parseClock(schedule.departureTime) === null
+        ? [
+            {
+              Icon: MapPin,
+              label: tx(locale, "Hotel pickup", "Odbiór z hotelu"),
+              value: guideConfirmsLabel(locale),
+              note: undefined,
+            },
+          ]
+        : [
           {
             Icon: MapPin,
             label: fill(copy.leaves, { city: activeOption.cityName }),
@@ -354,7 +365,7 @@ export function TourDetailClient({
       Icon: Tag,
       label: hasPrice ? copy.priceFrom : copy.price,
       value: priceText,
-      note: hasPrice ? messages.terminology.perPerson : undefined,
+      note: hasPrice ? messages.terminology.perPerson : quotePrice ? quoteUnitLabel(quotePrice, locale) : undefined,
     },
   ];
 
@@ -479,7 +490,7 @@ export function TourDetailClient({
               </h2>
               <ul className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">
                 {activeOption.variants.map((variant) => {
-                  const { basis, adultPrice, currency } = variant.priceRule;
+                  const { basis, adultPrice, currency, quotePrice: variantQuote } = variant.priceRule;
                   const priced = basis === "per-person" && adultPrice != null && adultPrice > 0;
                   const vip = variant.tourType === "private";
                   const multiple = activeOption.variants.filter(
@@ -510,8 +521,9 @@ export function TourDetailClient({
                             : "text-lg leading-tight",
                         )}
                       >
-                        {priced ? formatPrice(adultPrice, currency, { locale }) : messages.terminology.priceOnRequest}
+                        {priced ? formatPrice(adultPrice, currency, { locale }) : variantQuote ? formatPrice(variantQuote.amount, currency, { locale }) : messages.terminology.priceOnRequest}
                       </p>
+                      {variantQuote && !priced && <p className="mt-1 text-[13px]">{quoteUnitLabel(variantQuote, locale)}</p>}
                       {priced && (
                         <p className={cn("mt-1 text-[13px] leading-snug", vip ? "text-ivory/80" : "text-slate")}>
                           {messages.terminology.perPerson}

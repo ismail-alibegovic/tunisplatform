@@ -11,7 +11,8 @@ import {
 } from "@/components/tour-detail/tourDetailFormat";
 import type { ActiveLocale } from "@/config/locales";
 import { useLocale } from "@/context/LocaleContext";
-import { pickupWindowText } from "@/lib/pickupTime";
+import { guideConfirmsLabel, pickupWindowText } from "@/lib/pickupTime";
+import { parseClock } from "@/lib/dayline";
 import { getPageCopy } from "@/lib/i18n/pages";
 import type {
   PickupLocation,
@@ -104,11 +105,12 @@ export function QuickFacts({
     activeOption.schedule;
 
   const hotelRanges = pickupRangeFor(tour.slug, activeOption.citySlug);
+  const timed = parseClock(departureTime) !== null;
 
   const facts: [string, string | undefined][] = [
     [td.duration, formatActiveDuration(tour, activeOption, locale)],
     [td.departureCity, activeOption.cityName],
-    ...(hotelRanges.length === 0
+    ...(hotelRanges.length === 0 && timed
       ? ([
           [tx(locale, "Leaves", "Wyjazd"), departureTime],
           [tx(locale, "Returns", "Powrót"), formatReturnTime(returnTime, locale)],
@@ -118,6 +120,8 @@ export function QuickFacts({
       tx(locale, "Hotel pickup", "Odbiór z hotelu"),
       hotelRanges.length > 0
         ? `${formatPickupRanges(locale, hotelRanges)} (${tx(locale, "depends on your hotel", "zależy od hotelu")})`
+        : !timed
+        ? guideConfirmsLabel(locale)
         : pickupWindowStart
         ? `${pickupWindowStart}–${pickupWindowEnd ?? departureTime}`
         : pickupLocations[0]

@@ -99,14 +99,14 @@ const en = {
       },
       "mediterranean-coastal": {
         title: ["The sea,", "from the other side."],
-        body: "Island beaches, wooden boats, sea fishing and harbour towns. Sea days depend on wind and waves.",
+        body: "Island beaches, wooden boats and harbour towns. Sea days depend on wind and waves.",
         photo: "activity-pirate-ship",
         places: ["kuriat-islands", "port-el-kantaoui-marina", "mahdia-cape-africa", "hergla"],
       },
       "adventure-outdoor": {
         title: ["Get some dust", "on your shoes."],
-        body: "Horses on the beach, quads among olive trees, camels at sunset and a hike up to an empty village.",
-        photo: "activity-horseback-riding",
+        body: "A ridge walk above Zaghouan and a hike up to an empty village.",
+        photo: "zriba-village-above",
         places: ["zriba-el-oulia", "zaghouan-water-temple", "hergla", "takrouna"],
       },
       family: {
@@ -329,14 +329,14 @@ const pl: Copy<typeof en> = {
       },
       "mediterranean-coastal": {
         title: ["Morze", "z drugiej strony."],
-        body: "Wyspy z plażami, drewniane łodzie, połowy na morzu i portowe miasteczka. Rejsy zależą od wiatru i fal.",
+        body: "Wyspy z plażami, drewniane łodzie i portowe miasteczka. Rejsy zależą od wiatru i fal.",
         photo: "activity-pirate-ship",
         places: ["kuriat-islands", "port-el-kantaoui-marina", "mahdia-cape-africa", "hergla"],
       },
       "adventure-outdoor": {
         title: ["Trochę kurzu", "na butach."],
-        body: "Konie na plaży, quady wśród oliwek, wielbłądy o zachodzie słońca i wędrówka do opuszczonej wioski.",
-        photo: "activity-horseback-riding",
+        body: "Spacer granią nad Zaghouanem i wędrówka do opuszczonej wioski.",
+        photo: "zriba-village-above",
         places: ["zriba-el-oulia", "zaghouan-water-temple", "hergla", "takrouna"],
       },
       family: {

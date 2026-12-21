@@ -60,7 +60,7 @@ export const CATEGORY_EDITORIAL_MAP: Record<
       "Clear turquoise shallows and sandy shoreline on the protected Kuriat Islands off Monastir",
     eyebrow: "Sahel Waters & Island Escapes",
     editorialLead:
-      "Set out from Monastir Cap Marina, Port El Kantaoui and Mahdia harbour on wooden boats, island boat days and fishing trips.",
+      "Set out from Monastir Cap Marina, Port El Kantaoui and Mahdia harbour on wooden boats for island days and coastal cruises.",
     pacingNote: "Short (2.5h) sails to Full-day (6.5h) island escapes",
     idealFor: "Swimmers, snorkelers, couples & families",
     seasonalHighlight:
@@ -71,16 +71,16 @@ export const CATEGORY_EDITORIAL_MAP: Record<
   },
   "adventure-outdoor": {
     slug: "adventure-outdoor",
-    heroImage: "/images/activities/activity-quad-safari.webp",
+    heroImage: "/images/landmarks/zaghouan-zriba-el-oulia.webp",
     heroAlt:
-      "Quad bikes riding along dusty olive-grove trails in the Tunisian Sahel countryside",
-    eyebrow: "Olive Trails, Ridges & Coastal Rides",
+      "Hilltop stone ruins of the abandoned Berber village of Zriba El Oulia in the Zaghouan mountains",
+    eyebrow: "Ridges, Ruins & Mountain Paths",
     editorialLead:
-      "Trade main roads for sandy Chott Mariem olive tracks, coastal horse trails, sunset camel rides, and Djebel Zaghouan mountain footpaths.",
-    pacingNote: "Short (2h) active sessions to Full-day (7.5h) mountain hikes",
+      "Trade main roads for Djebel Zaghouan mountain footpaths and the empty hill village of Zriba El Oulia.",
+    pacingNote: "Full-day (7.5h) mountain hikes",
     idealFor: "Active travellers, outdoor explorers & photographers",
     seasonalHighlight:
-      "Great year-round for coastal rides, with autumn, winter, and spring ideal for full-day mountain hikes.",
+      "Autumn, winter and spring are ideal for full-day mountain hikes.",
     recommendedSeasons: ["spring", "autumn", "winter"],
     featuredCollectionSlug: "adventure-seekers",
     featuredCollectionTitle: "Adventure Seekers",
