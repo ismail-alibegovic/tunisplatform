@@ -86,6 +86,9 @@ test.describe("Circuits across Tunisia", () => {
       if (width >= 1024) {
         await page.getByTestId("panel-tier-vip").click();
         await page.getByTestId("circuit-request").click();
+        // The panel choice is repeated as a short list, not asked again.
+        await expect(page.getByTestId("sheet-choice")).toBeVisible();
+        await expect(page.getByTestId("sheet-tier-vip")).toBeHidden();
       } else {
         await expect(page.getByTestId("circuit-mobile-bar")).toBeVisible();
         const bar = (await page.getByTestId("circuit-mobile-bar").boundingBox())!;

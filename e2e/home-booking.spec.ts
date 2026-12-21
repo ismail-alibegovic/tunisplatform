@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import excursions from "../data/excursions.json";
+import { waitForInteractive } from "./helpers/ready";
 
 const circuits = excursions.filter((tour) => tour.durationDays >= 3);
 const publicTour = "monastir-ribat-medina-half-day";
@@ -83,6 +84,7 @@ test.describe("Homepage booking card, season planner and map", () => {
 
   test("the length list leads to the circuits too", async ({ page }) => {
     await page.goto("/en");
+    await waitForInteractive(page);
     await page.getByTestId("hero-city-select").selectOption("hammamet");
     await page.getByTestId("hero-duration-select").selectOption("circuit");
     await expect(page.getByTestId("hero-results-preview")).toContainText(/\d+ circuits? from €/);

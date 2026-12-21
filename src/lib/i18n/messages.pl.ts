@@ -653,7 +653,7 @@ export const plMessages: Messages = {
       step7: "Voucher",
       steps7: {
         step1: "01 Przegląd",
-        step2: "02 Dane kontaktowe",
+        step2: "02 Dane i odbiór",
         step3: "03 Uczestnicy",
         step4: "04 Odbiór i hotel",
         step5: "05 Podsumowanie i warunki",

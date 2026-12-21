@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight, ChevronDown, Info } from "lucide-react";
 import {
   ContactFields,
   useContact,
@@ -349,9 +349,35 @@ function JourneyOptions({ booking }: { booking: Booking }) {
   const { plan } = booking;
   const label = "block text-[13px] font-medium text-slate";
   const people = booking.adults + booking.children;
+  const roomsLine =
+    (["double", "twin", "single", "triple"] as const)
+      .filter((room) => booking.rooms[room] > 0)
+      .map((room) => `${booking.rooms[room]} × ${copy.booking[room]}`)
+      .join(", ") || copy.booking.none;
   return (
-    <fieldset data-testid="journey-options" className="mt-5 space-y-4 border-t border-ink/15 pt-5">
-      <legend className="text-base font-bold">{copy.booking.extrasTitle}</legend>
+    <details
+      data-testid="journey-options-toggle"
+      className="group mt-5 border-t border-ink/15 pt-5"
+    >
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-lg [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0">
+          <span className="block text-base font-bold">{copy.booking.extrasTitle}</span>
+          {booking.roomsShort && (
+            <span className="mt-0.5 block text-[13px] font-medium leading-snug text-accent">
+              {copy.booking.roomsShort}
+            </span>
+          )}
+          <span className="mt-0.5 block text-[13px] leading-snug text-slate">
+            {tx(locale, "Optional, already filled in: {0}", "Opcjonalnie, już uzupełnione: {0}", `${copy.endpointsShort[booking.arrival]} → ${copy.endpointsShort[booking.departure]} · ${roomsLine} · ${copy.languages[booking.language]}`)}
+          </span>
+        </span>
+        <ChevronDown
+          className="mt-1 h-4 w-4 shrink-0 text-slate transition-transform group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+    <fieldset data-testid="journey-options" className="mt-4 space-y-4">
+      <legend className="sr-only">{copy.booking.extrasTitle}</legend>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {(
           [
@@ -469,6 +495,77 @@ function JourneyOptions({ booking }: { booking: Booking }) {
         />
       )}
     </fieldset>
+    </details>
+  );
+}
+
+/**
+ * On wide screens the choice was just made in the panel beside the page, so
+ * the request form repeats it as a short list with a way back to change it.
+ */
+function ChoiceSummary({
+  booking,
+  onChange,
+}: {
+  booking: Booking;
+  onChange: () => void;
+}) {
+  const { locale, messages } = useLocale();
+  const copy = getJourneysCopy(locale);
+  const { option, tier, adults, children, date } = booking;
+  const rows: [string, string][] = [
+    [copy.booking.tier, copy.tailor.tiers[tier][0]],
+    [copy.booking.city, option.cityName],
+    [
+      copy.booking.date,
+      date && date !== DATE_OPEN
+        ? formatDateLocalized(date, locale)
+        : copy.booking.dateOther,
+    ],
+    [
+      messages.tripBuilder.travellersLabel,
+      formatPartySummary(adults, children, 0, locale),
+    ],
+  ];
+  return (
+    <div data-testid="sheet-choice">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-base font-bold">
+          {tx(locale, "Your choice", "Twój wybór")}
+        </h3>
+        <button
+          type="button"
+          data-testid="sheet-change"
+          onClick={onChange}
+          className="text-sm font-semibold text-accent underline-offset-4 hover:underline"
+        >
+          {tx(locale, "Change", "Zmień")}
+        </button>
+      </div>
+      <dl className="mt-2 divide-y divide-ink/10 text-sm">
+        {rows.map(([name, value]) => (
+          <div key={name} className="flex items-baseline justify-between gap-3 py-2">
+            <dt className="text-slate">{name}</dt>
+            <dd className="text-right font-medium text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div
+        data-testid="sheet-choice-total"
+        className="mt-1 flex items-baseline justify-between gap-3 border-t border-ink/15 pt-4"
+      >
+        <span className="text-sm text-slate">{copy.booking.total}</span>
+        <span className="text-right text-[1.9rem] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
+          {booking.total === null ? (
+            <span className="text-xl tracking-[-0.03em]">
+              {copy.booking.onRequest}
+            </span>
+          ) : (
+            formatPriceEur(booking.total, locale)
+          )}
+        </span>
+      </div>
+    </div>
   );
 }
 
@@ -683,8 +780,14 @@ export function CircuitRequestSheet({
           onSubmit={submit}
           className="grid grid-cols-1 gap-x-8 gap-y-7 pb-4 lg:grid-cols-[1fr_1.35fr]"
         >
-          <div className="rounded-[1.5rem] bg-paper p-5">
-            <TripOptions booking={booking} idPrefix="sheet" />
+          <div className="self-start rounded-[1.5rem] bg-paper p-5">
+            <div className="hidden lg:block">
+              <ChoiceSummary booking={booking} onChange={onClose} />
+            </div>
+            {/* Phones have no side panel, so the choice is made here. */}
+            <div className="lg:hidden">
+              <TripOptions booking={booking} idPrefix="sheet" />
+            </div>
             <JourneyOptions booking={booking} />
           </div>
           <div>

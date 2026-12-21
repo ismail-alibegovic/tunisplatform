@@ -791,20 +791,12 @@
   "en": "optional",
   "pl": true
  },
- "21ety3yqhji": {
-  "en": "Back",
-  "pl": true
- },
- "92cmjzdeqv": {
-  "en": "Next: hotel pickup",
-  "pl": true
- },
  "29ls2a24i4o": {
   "en": "Choose your pickup zone in {0} and provide your hotel or residence name.",
   "pl": true
  },
- "14ayeav4sed": {
-  "en": "Back to your details",
+ "21ety3yqhji": {
+  "en": "Back",
   "pl": true
  },
  "103b8gn6arb": {
@@ -855,10 +847,6 @@
   "en": "Continue",
   "pl": true
  },
- "u197i7z8pw": {
-  "en": "Pickup",
-  "pl": true
- },
  "8mbfwr4zdb": {
   "en": "Summary",
   "pl": true
@@ -875,12 +863,8 @@
   "en": "Continue to payment",
   "pl": true
  },
- "1afdlzgcjgx": {
-  "en": "Your details",
-  "pl": true
- },
- "1301mi9iv1p": {
-  "en": "Hotel pickup",
+ "1smivw8w26n": {
+  "en": "Your details and hotel pickup",
   "pl": true
  },
  "1acapwhx3wj": {
@@ -1131,6 +1115,10 @@
   "en": "Reset FAQ Filter",
   "pl": true
  },
+ "sbrn9io94o": {
+  "en": "{0, plural, one {# circuit} other {# circuits}}",
+  "pl": true
+ },
  "1urz4b5ikkw": {
   "en": "The whole circuit must end by 30 April.",
   "pl": true
@@ -1139,12 +1127,24 @@
   "en": "The total covers the adults. Child rates are confirmed with your quote.",
   "pl": true
  },
+ "bl0jpbyb8d": {
+  "en": "Optional, already filled in: {0}",
+  "pl": true
+ },
  "1yacsinzn6g": {
   "en": "Pickup location (hotel or address)",
   "pl": true
  },
  "1hx0ywu5tvn": {
   "en": "No pickup time is needed: your guide arranges it with you.",
+  "pl": true
+ },
+ "13pdibyujy2": {
+  "en": "Your choice",
+  "pl": true
+ },
+ "1da366023pp": {
+  "en": "Change",
   "pl": true
  },
  "1b2mo7i4zvy": {
@@ -1620,6 +1620,10 @@
  },
  "1ls6nnbwzay": {
   "en": "Returns",
+  "pl": true
+ },
+ "1301mi9iv1p": {
+  "en": "Hotel pickup",
   "pl": true
  },
  "1g78q1irth4": {
@@ -4154,6 +4158,10 @@
   "en": "Details",
   "pl": true
  },
+ "u197i7z8pw": {
+  "en": "Pickup",
+  "pl": true
+ },
  "16ykawa1ex6": {
   "en": "Payment",
   "pl": true
@@ -4166,8 +4174,8 @@
   "en": "01 Review",
   "pl": true
  },
- "ln5z5o31dw": {
-  "en": "02 Contact",
+ "25c6g2v8u9h": {
+  "en": "02 Details & pickup",
   "pl": true
  },
  "lrujuykqdw": {
@@ -4236,6 +4244,10 @@
  },
  "204d3tppws5": {
   "en": "Choose an excursion and a date first.",
+  "pl": true
+ },
+ "1afdlzgcjgx": {
+  "en": "Your details",
   "pl": true
  },
  "llzikefrl1": {
@@ -5380,6 +5392,26 @@
  },
  "2g09qt9rq00": {
   "en": "A full day",
+  "pl": true
+ },
+ "271dqca83gb": {
+  "en": "Circuit, 3 to 11 days",
+  "pl": true
+ },
+ "3z01gvjbz4": {
+  "en": "Find a circuit",
+  "pl": true
+ },
+ "11np5ld27l": {
+  "en": "Done",
+  "pl": true
+ },
+ "23bxwmbhro3": {
+  "en": "Any day",
+  "pl": true
+ },
+ "cmop5n9mfj": {
+  "en": "Circuits start on the mainland. Choose another town.",
   "pl": true
  },
  "1lhhrr8ehnm": {
@@ -7712,6 +7744,18 @@
  },
  "1242ekbfval": {
   "en": "All packages",
+  "pl": true
+ },
+ "276vtnfm7q9": {
+  "en": "Top offers · special package prices",
+  "pl": true
+ },
+ "fax3k965vw": {
+  "en": "Special offer",
+  "pl": true
+ },
+ "2dc1hk4ceqa": {
+  "en": "Instead of",
   "pl": true
  },
  "ttiakypfyg": {
@@ -10346,16 +10390,16 @@
   "en": "Djerba Culture & Traditions",
   "pl": true
  },
- "bbosmc4shl": {
-  "en": "Hands-on pottery in Guellala, an evening walk through Houmt Souk and a Berber mountain day in Matmata and Toujane. For guests staying on Djerba.",
+ "4iu1potifc": {
+  "en": "Hands-on pottery in Guellala, an evening walk through Houmt Souk and a 4x4 day to Matmata, Toujane and the dunes of Douz. For guests staying on Djerba.",
   "pl": true
  },
  "56z93de1m6": {
   "en": "Djerba Family Discovery",
   "pl": true
  },
- "1slqelzryi4": {
-  "en": "Three short, family-friendly days on land: the crocodile park, Guellala pottery workshop and a compact morning trip to Tataouine and Chenini. For guests staying on Djerba.",
+ "1v85x1jn8e1": {
+  "en": "Three short, family-friendly outings on the island: the crocodile park, a Guellala pottery workshop and an evening walk with street food in Houmt Souk. For guests staying on Djerba.",
   "pl": true
  },
  "26m0lmrbolm": {
@@ -10370,16 +10414,16 @@
   "en": "Djerba Star Wars Experience",
   "pl": true
  },
- "d5wl2jy061": {
-  "en": "Two full days across southern Tunisia's iconic film locations: Three Deserts of Tataouine and Ksar Ouled Soltane, plus Matmata and a Sahara dune sunset by 4x4. For guests staying on Djerba.",
+ "26jereu62wn": {
+  "en": "Two full days across southern Tunisia's film locations: Tataouine, Chenini and Ksar Hadada, then Matmata and the Ksar Ghilane oasis by 4x4. For guests staying on Djerba.",
   "pl": true
  },
  "61t7qxs5lo": {
   "en": "Grand Djerba & South Discovery",
   "pl": true
  },
- "omajj8bipl": {
-  "en": "Five days of island and desert highlights: Djerba cultural day, Chenini sunset with dinner, two days to Tozeur and mountain oases, and a Houmt Souk evening walk. For guests staying on Djerba.",
+ "1fgrlzmsjt4": {
+  "en": "Five days of island and desert highlights: Djerba cultural day, the Berber villages of Tataouine and Chenini, two days to Tozeur and the mountain oases, and a Houmt Souk evening walk. For guests staying on Djerba.",
   "pl": true
  },
  "2dfnezc5475": {

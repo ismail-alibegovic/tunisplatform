@@ -88,21 +88,17 @@ async function waitForPageSettled(page: Page) {
 }
 
 /**
- * adaymore checkout: Step 1 Review -> Step 2 Contact (optional companions)
- * -> Step 4 Pickup -> Step 5 Summary & Terms -> /checkout/payment (Step 6).
+ * adaymore checkout: the tour page opens it on Step 2 (contact, optional
+ * companions and hotel pickup on one page) -> Step 5 Summary & Terms ->
+ * /checkout/payment. Step 1 Review stays one tap back.
  */
 async function completeCheckoutSteps1to5(page: Page) {
-  await expect(page.getByTestId("checkout-step-1")).toBeVisible();
-  await page.getByTestId("checkout-continue-step2").click();
-
   await expect(page.getByTestId("checkout-step-2")).toBeVisible();
+  await expect(page.getByTestId("checkout-step-1")).toHaveCount(0);
   await page.getByTestId("autofill-demo-guest").click();
   await expect(page.getByTestId("input-first-name")).not.toHaveValue("");
-  // Companion names are optional and sit on the contact step.
-  await page.getByTestId("checkout-continue-step3").click();
-
-  await expect(page.getByTestId("checkout-step-4")).toBeVisible();
   // A town with an operator pickup sheet asks for the hotel in the hotel picker.
+  await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
   await expect(page.getByTestId("input-pickup-hotel").or(page.getByTestId("checkout-hotel-input"))).not.toHaveValue("");
   await page.getByTestId("checkout-continue-step5").click();
 
@@ -473,6 +469,9 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await page.getByTestId("booking-submit-btn").click();
 
     await page.waitForURL(/\/checkout$/);
+    // Everything was chosen on the tour page: checkout opens on the details.
+    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
+    await page.getByTestId("checkout-back-review").click();
     await expect(page.getByTestId("checkout-step-1")).toBeVisible();
   });
 

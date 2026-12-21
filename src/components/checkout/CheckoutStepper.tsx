@@ -29,12 +29,12 @@ export function CheckoutStepper({
     fullLabel: string;
   }[] = useMemo(
     () =>
-      [{ step: 1, num: "01", label: s7.step1.replace(/^01\s*/, ""), fullLabel: tx(locale, "Your excursion", "Przegląd rezerwacji") }, { step: 2, num: "02", label: s7.step2.replace(/^02\s*/, ""), fullLabel: tx(locale, "Your details", "Dane kontaktowe") }, { step: 4, num: "04", label: s7.step4.replace(/^04\s*/, ""), fullLabel: tx(locale, "Hotel pickup", "Odbiór i hotel") }, { step: 5, num: "05", label: s7.step5.replace(/^05\s*/, ""), fullLabel: tx(locale, "Summary and terms", "Podsumowanie i warunki") }, { step: 6, num: "06", label: s7.step6.replace(/^06\s*/, ""), fullLabel: tx(locale, "Payment (demo)", "Płatność (demo)") }, { step: 7, num: "07", label: s7.step7.replace(/^07\s*/, ""), fullLabel: tx(locale, "Confirmation and voucher", "Potwierdzenie i voucher") }],
+      [{ step: 1, num: "01", label: s7.step1.replace(/^01\s*/, ""), fullLabel: tx(locale, "Your excursion", "Przegląd rezerwacji") }, { step: 2, num: "02", label: s7.step2.replace(/^02\s*/, ""), fullLabel: tx(locale, "Your details and hotel pickup", "Dane i odbiór z hotelu") }, { step: 5, num: "05", label: s7.step5.replace(/^05\s*/, ""), fullLabel: tx(locale, "Summary and terms", "Podsumowanie i warunki") }, { step: 6, num: "06", label: s7.step6.replace(/^06\s*/, ""), fullLabel: tx(locale, "Payment (demo)", "Płatność (demo)") }, { step: 7, num: "07", label: s7.step7.replace(/^07\s*/, ""), fullLabel: tx(locale, "Confirmation and voucher", "Potwierdzenie i voucher") }],
     [locale, s7],
   );
 
   // Numbers follow the position in the list, so a step that was folded into
-  // another leaves no gap ("Step 2 of 6", not "Step 4 of 7").
+  // another leaves no gap ("Step 2 of 5", not "Step 4 of 7").
   const position = Math.max(
     1,
     steps.findIndex((item) => item.step >= currentStep) + 1 || steps.length,
@@ -78,7 +78,7 @@ export function CheckoutStepper({
       </div>
 
       {/* Desktop 7-step architectural hairline progress bar */}
-      <ol className="hidden md:grid md:grid-cols-6 md:gap-2">
+      <ol className="hidden md:grid md:grid-cols-5 md:gap-2">
         {steps.map((item, index) => {
           const isCompleted = item.step < currentStep;
           const isCurrent = item.step === currentStep;

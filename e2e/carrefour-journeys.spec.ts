@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import excursions from "../data/excursions.json";
+import { waitForInteractive } from "./helpers/ready";
 
 // The journeys adapted from the December 2026 catalogue review, and the
 // multi-day detail every circuit page now carries.
@@ -93,6 +94,7 @@ test.describe("Requesting a whole journey", () => {
   test("arrival, rooms, language, stay, pickup place and beach nights reach the request, with no optional extras", async ({ page }) => {
     const wide = (page.viewportSize()?.width ?? 1280) >= 1024;
     await page.goto(`/en/circuits/${AUTHENTIC}`);
+    await waitForInteractive(page);
     if (wide) {
       await expect(page.getByTestId("panel-total")).toContainText(/request/i);
       await page.getByTestId("circuit-request").click();
@@ -100,6 +102,10 @@ test.describe("Requesting a whole journey", () => {
       await page.getByTestId("circuit-request-mobile").click();
     }
     const sheet = page.getByTestId("circuit-request-sheet");
+    // The journey settings are optional and arrive folded, already filled in.
+    await expect(sheet.getByTestId("journey-options")).toBeHidden();
+    await expect(sheet.getByTestId("journey-options-toggle")).toContainText(/Optional, already filled in/);
+    await sheet.getByTestId("journey-options-toggle").locator("summary").click();
     await expect(sheet.getByTestId("journey-options")).toBeVisible();
     await sheet.locator("#sheet-arrival").selectOption("enfidha-airport");
     await sheet.locator("#sheet-departure").selectOption("tunis-airport");

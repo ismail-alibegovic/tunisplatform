@@ -92,12 +92,10 @@ test.describe("Djerba hotel pickup", () => {
     await chooseHotel(page, "booking", "calimera", "g08-calimera");
     await page.getByTestId("booking-submit-btn").first().click();
 
-    await expect(page.getByTestId("checkout-step-1")).toBeVisible();
-    await page.getByTestId("checkout-continue-step2").click();
+    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
     await page.getByTestId("autofill-demo-guest").click();
-    await page.getByTestId("checkout-continue-step3").click();
 
-    await expect(page.getByTestId("checkout-step-4")).toBeVisible();
+    await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
     await expect(page.getByTestId("checkout-time")).toHaveText("06:45");
     await page.getByTestId("checkout-continue-step5").click();
     await expect(page.getByTestId("checkout-step-5")).toBeVisible();
