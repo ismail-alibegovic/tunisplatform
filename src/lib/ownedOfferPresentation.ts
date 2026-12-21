@@ -27,6 +27,7 @@ export interface SupplierReferenceCardData {
   days: number | null;
   unit: string;
   cover?: { src: string; alt: string };
+  legacySlug?: string;
 }
 
 export interface DestinationSupplierCards {

@@ -88,12 +88,13 @@ export function ExcursionFinder({
     evaluateCatalogue(tours, filters, "recommended", locale).availableTours.map(
       ({ tour }) => tour,
     );
-  const shown = run(state);
+  const references = filterOwnedCards(supplierCards?.extra ?? [], state);
+  const mapped = new Set(references.map((card) => card.legacySlug));
+  const shown = run(state).filter((tour) => !mapped.has(tour.slug));
   const listed = all || shown.length <= 10 ? shown : shown.slice(0, 7);
   const changed =
     JSON.stringify(state) !==
     JSON.stringify({ ...EMPTY, city: lockedCity ?? "all" });
-  const references = filterOwnedCards(supplierCards?.extra ?? [], state);
   const sections = (groups ?? []).flatMap((group) => {
     const members = shown.filter((tour) => group.slugs.includes(tour.slug));
     const extra = references.filter((card) => card.group === group.id);

@@ -181,6 +181,7 @@ export function makeOwnedCard(card: ReturnType<typeof getSupplierCards>[number],
     perPerson: price !== null && price.groupCapacity === null,
     hours: hours ? Number(hours[1]) : null,
     days: days ? Number(days[1]) : null,
+    legacySlug: card.slug ?? undefined,
     cover: mediaItem ? { src: mediaItem.path, alt: mediaItem.alt } : undefined,
     unit: price ? price.groupCapacity ? group.replace("{n}", String(price.groupCapacity)) : person : "",
   };

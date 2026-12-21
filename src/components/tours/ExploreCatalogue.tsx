@@ -130,18 +130,22 @@ export function ExploreCatalogue({
     commit({ ...state, ...patch });
   const clearAll = () => commit({ ...EMPTY, view: state.view });
 
-  const { availableTours, unavailableOnDate, hiddenOnRequestCount } = useMemo(
+  const { availableTours: nativeAvailable, unavailableOnDate, hiddenOnRequestCount } = useMemo(
     () => evaluateCatalogue(tours, state, state.sort, locale),
     [tours, state, locale],
   );
   const extra = filterOwnedCards(ownedCards, state);
+  const mapped = new Set(extra.map((card) => card.legacySlug));
+  const availableTours = nativeAvailable.filter(({ tour }) => !mapped.has(tour.slug));
   const resultCount = availableTours.length + extra.length;
   const draftCount = useMemo(
-    () =>
-      sheetOpen
-        ? evaluateCatalogue(tours, draft, "recommended", locale).availableTours
-            .length + filterOwnedCards(ownedCards, draft).length
-        : 0,
+    () => {
+      if (!sheetOpen) return 0;
+      const matching = filterOwnedCards(ownedCards, draft);
+      const replaced = new Set(matching.map((card) => card.legacySlug));
+      return matching.length + evaluateCatalogue(tours, draft, "recommended", locale).availableTours
+        .filter(({ tour }) => !replaced.has(tour.slug)).length;
+    },
     [tours, draft, sheetOpen, locale, ownedCards],
   );
 

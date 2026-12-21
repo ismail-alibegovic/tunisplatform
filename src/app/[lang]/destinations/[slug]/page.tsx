@@ -112,7 +112,6 @@ export default async function DestinationDetailPage({
   const ownedCards = getSupplierCards();
   const ownedForCity = ownedCards.map((card) => makeOwnedCard(card, lang)).filter((card) => card.cities.includes(citySlug));
   const displayedSlugs = new Set(ownedCards.filter((card) => ownedForCity.some((entry) => entry.sourceId === card.id)).flatMap((card) => card.slug ? [card.slug] : []));
-  const displayedTours = tours.filter((tour) => !displayedSlugs.has(tour.slug));
   const supplierCards = ownedForCity.length ? { extra: ownedForCity } : undefined;
 
   const jumps = [
@@ -243,7 +242,7 @@ export default async function DestinationDetailPage({
           groups={grouped ? groups : undefined}
           supplierCards={supplierCards}
           testId="dest"
-          tours={displayedTours}
+          tours={tours}
           city={citySlug}
           seasons
           moreHref={`/tours?city=${town.slug}`}

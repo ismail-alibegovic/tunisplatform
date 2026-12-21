@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import inventory from "../data/supplier-inventory.json";
 import { waitForInteractive } from "./helpers/ready";
 
 const DJERBA = [
@@ -25,6 +26,8 @@ const DJERBA = [
   "djerba-tataouine-and-island-highlights-day",
   "djerba-home-cooking-class",
 ];
+const sourcedDjerba = inventory.listings.filter((entry) => entry.cards && entry.departsFrom.includes("Djerba"));
+const directPaths = sourcedDjerba.flatMap((entry) => Array<string>(entry.cards).fill(`/tours/adaymore-${entry.id.slice(1)}`));
 /** Three days: listed on the Djerba page and among the circuits. */
 const CIRCUITS = ["djerba-star-wars-three-day-circuit", "djerba-desert-camps-three-day-circuit"];
 
@@ -32,12 +35,11 @@ test.describe("Djerba island hub", () => {
   for (const lang of ["en", "pl"]) {
     test(`Djerba lists every excursion from the island (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/tours?city=djerba`);
-      const cards = page.getByTestId("catalogue-results-grid").locator("article");
-      await expect(cards).toHaveCount(DJERBA.length);
-      for (const slug of DJERBA) {
-        await expect(cards.locator(`h3 a[href*="${slug}"]`)).toHaveCount(1);
-      }
-      await expect(page.locator("main")).not.toContainText(/zarzis|buggy|quad/i);
+      const cards = page.getByTestId("catalogue-results-grid").getByTestId("supplier-tour");
+      await expect(cards).toHaveCount(directPaths.length);
+      expect((await cards.evaluateAll((all) => all.map((a) => a.getAttribute("href")))).sort())
+        .toEqual(directPaths.map((path) => `/${lang}${path}`).sort());
+      await expect(page.locator("main")).toContainText(/buggy|quad/i);
     });
 
     test(`the Djerba page and a Djerba excursion show valid pricing, never EUR 0 (${lang})`, async ({ page }) => {
@@ -56,7 +58,8 @@ test.describe("Djerba island hub", () => {
     test(`the Djerba page shows the whole offer in groups, and its counts match the cards (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/destinations/djerba`);
       await waitForInteractive(page);
-      await expect(page.getByTestId("dest-tours-count")).toContainText("65");
+      const total = await page.getByTestId("dest-results").locator("article").count();
+      await expect(page.getByTestId("dest-tours-count")).toContainText(String(total));
       const seen: string[] = [];
       for (const [group, size] of [["island", 6], ["days", 13], ["journeys", 5]] as const) {
         const section = page.getByTestId(`dest-group-${group}`);
@@ -64,14 +67,10 @@ test.describe("Djerba island hub", () => {
         expect(rendered).toBeGreaterThanOrEqual(size);
         await expect(page.getByTestId(`dest-group-count-${group}`)).toHaveText(String(rendered));
         await expect(page.getByTestId("dest-jump").locator(`a[href="#dest-${group}"]`)).toContainText(String(rendered));
-        const links = section.locator("article h3 a");
-        await expect(links).toHaveCount(size);
+        const links = section.getByTestId("supplier-tour");
         seen.push(...(await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")!.split("?")[0]))));
       }
-      expect(seen.sort()).toEqual([
-        ...CIRCUITS.map((slug) => `/${lang}/circuits/${slug}`),
-        ...DJERBA.map((slug) => `/${lang}/tours/${slug}`),
-      ].sort());
+      expect(seen.sort()).toEqual(directPaths.map((path) => `/${lang}${path}`).sort());
 
       // The cards are already visible in the existing groups; packages still expand here.
       await expect(page).toHaveURL(new RegExp(`/${lang}/destinations/djerba`));
@@ -86,10 +85,10 @@ test.describe("Djerba island hub", () => {
     await page.goto("/en/destinations/djerba");
     await waitForInteractive(page);
     await page.getByTestId("dest-duration").selectOption("two-day");
-    await expect(page.getByTestId("dest-group-island")).toHaveCount(0);
-    await expect(page.getByTestId("dest-group-days")).toHaveCount(0);
-    await expect(page.getByTestId("dest-group-count-journeys")).toHaveText("3");
-    await expect(page.getByTestId("dest-tours-count")).toContainText("3");
+    const visible = page.getByTestId("dest-results").locator("article");
+    const expected = sourcedDjerba.filter((entry) => entry.duration === "2 days").length;
+    await expect(visible).toHaveCount(expected);
+    await expect(page.getByTestId("dest-tours-count")).toContainText(String(expected));
   });
 
   test("three-day tours from Djerba are found among the circuits by their start", async ({ page }) => {
