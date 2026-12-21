@@ -22,7 +22,6 @@ import { fill } from "@/lib/i18n/pages";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import {
   getLocalizedDestinationBySlug,
-  getLocalizedCircuits,
   getLocalizedAttractions,
   getTownOffer,
 } from "@/lib/localizeData";
@@ -33,7 +32,7 @@ import { getPackagesCopy } from "@/lib/i18n/packages";
 import { cn } from "@/lib/utils";
 import { ISLAND_HUB, OFFER_GROUPS, offerGroup, type OfferGroup } from "@/lib/hubRegion";
 import { getPackageViews } from "@/lib/packagesServer";
-import { getSupplierCards, supplierCatalogueCopy, type DestinationSupplierCards } from "@/lib/supplierCatalogue";
+import { getSupplierCards, makeOwnedCard } from "@/lib/supplierCatalogue";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -110,44 +109,16 @@ export default async function DestinationDetailPage({
     body: groupText[id][1],
     slugs: tours.filter((tour) => offerGroup(tour) === id).map((tour) => tour.slug),
   }));
-  let supplierCards: DestinationSupplierCards | undefined;
-  if (grouped) {
-    const [, , , requestLabel, detailsLabel, sourceLabel, , , departureLabel] = supplierCatalogueCopy[lang];
-    supplierCards = { primary: {}, extra: [] };
-    const existing = new Map(tours.map((tour) => [tour.slug, tour]));
-    const circuits = new Set((await getLocalizedCircuits(lang)).map((tour) => tour.slug));
-    for (const card of getSupplierCards()) {
-      const tour = card.slug ? existing.get(card.slug) : undefined;
-      if (tour && !supplierCards.primary[tour.slug]) {
-        supplierCards.primary[tour.slug] = { id: card.id, cardId: card.cardId };
-        continue;
-      }
-      // These cards are informational, not synthetic bookable Tour records.
-      const isJourney = /(?:two|three|six)-day|circuit|^[2-9]\s*days?\b/i.test(card.type + " " + card.duration)
-        || /^([2-9]|1[0-9])\s*days?\b/i.test(card.duration);
-      const onIsland = card.departsFrom.every((city) => city === "Djerba") &&
-        /island|evening walk|craft|cooking|restaurant|boat|jet ski|buggy|quad$|swincar|horse|scuba|transfer/i.test(card.type);
-      supplierCards.extra.push({
-        cardId: card.cardId,
-        sourceId: card.id,
-        title: card.title,
-        duration: card.duration,
-        departure: card.departsFrom.join(", "),
-        group: tour ? offerGroup(tour) : isJourney ? "journeys" : onIsland ? "island" : "days",
-        sourceUrl: card.url,
-        href: card.slug ? `/${circuits.has(card.slug) ? "circuits" : "tours"}/${card.slug}` : undefined,
-        requestLabel,
-        detailsLabel,
-        sourceLabel,
-        departureLabel,
-      });
-    }
-  }
+  const ownedCards = getSupplierCards();
+  const ownedForCity = ownedCards.map((card) => makeOwnedCard(card, lang)).filter((card) => card.cities.includes(citySlug));
+  const displayedSlugs = new Set(ownedCards.filter((card) => ownedForCity.some((entry) => entry.sourceId === card.id)).flatMap((card) => card.slug ? [card.slug] : []));
+  const displayedTours = tours.filter((tour) => !displayedSlugs.has(tour.slug));
+  const supplierCards = ownedForCity.length ? { extra: ownedForCity } : undefined;
 
   const jumps = [
     ...groups.map(({ id, title, slugs }) => ({
       id: `dest-${id}`, title,
-      count: slugs.length + (supplierCards?.extra.filter((card) => card.group === id).length ?? 0),
+      count: slugs.filter((slug) => !displayedSlugs.has(slug)).length + (supplierCards?.extra.filter((card) => card.group === id).length ?? 0),
     })),
     { id: "dest-packages", title: getPackagesCopy(lang).metaTitle, count: packages.length },
   ].filter(({ count }) => count > 0);
@@ -272,7 +243,7 @@ export default async function DestinationDetailPage({
           groups={grouped ? groups : undefined}
           supplierCards={supplierCards}
           testId="dest"
-          tours={tours}
+          tours={displayedTours}
           city={citySlug}
           seasons
           moreHref={`/tours?city=${town.slug}`}

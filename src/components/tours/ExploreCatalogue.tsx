@@ -26,6 +26,8 @@ import {
   type SortOption,
 } from "@/components/tours/catalogueFilters";
 import { ReturnByPills } from "@/components/discover/ReturnByPills";
+import { SupplierReferenceCard } from "@/components/tours/SupplierReferenceCard";
+import { filterOwnedCards, type SupplierReferenceCardData } from "@/lib/ownedOfferPresentation";
 import { TourCard } from "@/components/tours/TourCard";
 import { getSpreadFrames } from "@/components/tours/TourSpread";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -58,6 +60,7 @@ import { tx } from "@/lib/i18n/catalog";
 
 export interface ExploreCatalogueProps {
   tours: Tour[];
+  ownedCards?: SupplierReferenceCardData[];
   initialFilters: InitialCatalogueFilters;
 }
 
@@ -68,6 +71,7 @@ const toRecord = (params: URLSearchParams) =>
 
 export function ExploreCatalogue({
   tours,
+  ownedCards = [],
   initialFilters,
 }: ExploreCatalogueProps) {
   const router = useRouter();
@@ -130,13 +134,15 @@ export function ExploreCatalogue({
     () => evaluateCatalogue(tours, state, state.sort, locale),
     [tours, state, locale],
   );
+  const extra = filterOwnedCards(ownedCards, state);
+  const resultCount = availableTours.length + extra.length;
   const draftCount = useMemo(
     () =>
       sheetOpen
         ? evaluateCatalogue(tours, draft, "recommended", locale).availableTours
-            .length
+            .length + filterOwnedCards(ownedCards, draft).length
         : 0,
-    [tours, draft, sheetOpen, locale],
+    [tours, draft, sheetOpen, locale, ownedCards],
   );
 
   const contradiction = useMemo(() => {
@@ -248,10 +254,10 @@ export function ExploreCatalogue({
 
   const showUnavailable =
     unavailableOnDate.length > 0 &&
-    (unavailableOpen || availableTours.length === 0);
+    (unavailableOpen || resultCount === 0);
   const list = state.view === "list";
   const tourQuery = getTourQuery(state);
-  const frames = getSpreadFrames(availableTours.length);
+  const frames = getSpreadFrames(resultCount);
 
   return (
     <div className="page-shell pb-20 sm:pb-28">
@@ -444,16 +450,16 @@ export function ExploreCatalogue({
           className="min-w-0 flex-1 text-sm leading-snug text-slate sm:text-lg"
         >
           <span className="font-extrabold text-ink">
-            {availableTours.length}
+            {resultCount}
           </span>{" "}
           {pl
             ? pluralizePl(
-                availableTours.length,
+                resultCount,
                 "wycieczka",
                 "wycieczki",
                 "wycieczek",
               )
-            : tx(locale, "{0, plural, one {excursion} other {excursions}}", undefined, availableTours.length)}
+            : tx(locale, "{0, plural, one {excursion} other {excursions}}", undefined, resultCount)}
           {cityName && (
             <span className="max-sm:hidden">
               {" "}
@@ -580,7 +586,7 @@ export function ExploreCatalogue({
         </p>
       )}
 
-      {availableTours.length === 0 ? (
+      {resultCount === 0 ? (
         <div className="py-16 sm:py-24">
           <h2 className="type-display-section max-w-2xl">
             {messages.catalogue.noResultsTitle}
@@ -654,6 +660,8 @@ export function ExploreCatalogue({
               />
             );
           })}
+          {extra.map((card, index) => <SupplierReferenceCard key={card.cardId} card={card}
+            className={list ? "my-3" : frames[availableTours.length + index].item} />)}
         </div>
       )}
 

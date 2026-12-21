@@ -1,3 +1,5 @@
+import { OwnedTourDetail } from "@/components/tour-detail/OwnedTourDetail";
+import { getOwnedOffer, getSupplierCards, independentSlug, ownedTitle } from "@/lib/supplierCatalogue";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { RelatedPool } from "@/components/tour-detail/RelatedTours";
@@ -26,12 +28,8 @@ export async function generateStaticParams(): Promise<
   { lang: ActiveLocale; slug: string }[]
 > {
   const tours = await getLocalizedTours("en");
-  return ACTIVE_LOCALES.flatMap((lang) =>
-    tours.map((tour) => ({
-      lang,
-      slug: tour.slug,
-    })),
-  );
+  const slugs = [...new Set([...tours.map((tour) => tour.slug), ...getSupplierCards().map((card) => independentSlug(card.id))])];
+  return ACTIVE_LOCALES.flatMap((lang) => slugs.map((slug) => ({ lang, slug })));
 }
 
 export async function generateMetadata({
@@ -41,6 +39,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, slug } = await params;
   const activeLocale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
+  const offer = getOwnedOffer(slug);
+  if (offer) return { title: ownedTitle(offer, activeLocale), alternates: localeAlternates(lang, `/tours/${slug}`), robots: { index: false, follow: false } };
   const tour = await getLocalizedTourBySlug(slug, activeLocale);
 
   if (!tour) {
@@ -97,6 +97,9 @@ export default async function TourDetailPage({
   if (!isActiveLocale(lang)) {
     notFound();
   }
+
+  const offer = getOwnedOffer(slug);
+  if (offer) return <OwnedTourDetail offer={offer} locale={lang} />;
 
   const [catalog, faqs, mediaMap, mediaManifest, roads, allAttractions] = await Promise.all([
     getLocalizedCatalogService(lang),

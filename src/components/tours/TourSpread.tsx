@@ -1,7 +1,7 @@
 "use client";
 
 import { SupplierReferenceCard } from "@/components/tours/SupplierReferenceCard";
-import type { SupplierReferenceCardData } from "@/lib/supplierCatalogue";
+import type { SupplierReferenceCardData } from "@/lib/ownedOfferPresentation";
 import { TourCard, type TourCardProps } from "@/components/tours/TourCard";
 import { cn } from "@/lib/utils";
 import type { DepartureHubSlug, Tour } from "@/types/domain";

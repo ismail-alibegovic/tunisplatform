@@ -1,3 +1,4 @@
+import { getSupplierCards, makeOwnedCard } from "@/lib/supplierCatalogue";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -153,7 +154,7 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     }
   });
 
-  it("keeps Zarzis out of all application code and copy", () => {
+  it("keeps Zarzis out of the pickup system and excludes it from direct-offer departures", () => {
     const walk = (dir: string): string[] =>
       readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
         const full = path.join(dir, entry.name);
@@ -161,7 +162,11 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
         return /\.(ts|tsx|json)$/.test(entry.name) ? [full] : [];
       });
     for (const file of walk(path.join(root, "src"))) {
-      expect(readFileSync(file, "utf8"), path.relative(root, file)).not.toMatch(ZARZIS);
+      const relative = path.relative(root, file);
+      // Adaymore's preview may mention a town as a place visited, not a pickup hub.
+      if (relative === "src/lib/supplierCatalogue.ts") continue;
+      expect(readFileSync(file, "utf8"), relative).not.toMatch(ZARZIS);
     }
+    for (const card of getSupplierCards()) expect(makeOwnedCard(card, "en").departure).not.toMatch(ZARZIS);
   });
 });

@@ -1,3 +1,4 @@
+import { getOwnedOffer, ownedTitle } from "@/lib/supplierCatalogue";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, Car, Info, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -46,10 +47,11 @@ export default async function ContactPage({
   const one = (key: string) =>
     typeof query[key] === "string" ? (query[key] as string) : undefined;
   const catalog = await getLocalizedCatalogService(locale);
+  const ownOffer = getOwnedOffer(one("tour") ?? "");
   const context = {
     topic: one("topic"),
     city: one("city"),
-    tourTitle: catalog.getTourBySlug(one("tour") ?? "")?.title,
+    tourTitle: ownOffer ? ownedTitle(ownOffer, locale) : catalog.getTourBySlug(one("tour") ?? "")?.title,
   };
 
   return (

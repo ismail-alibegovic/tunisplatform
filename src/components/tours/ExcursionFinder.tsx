@@ -16,7 +16,7 @@ import {
   type CatalogueSeasonFilter,
   type DurationFilter,
 } from "@/components/tours/catalogueFilters";
-import type { DestinationSupplierCards } from "@/lib/supplierCatalogue";
+import { filterOwnedCards, type DestinationSupplierCards } from "@/lib/ownedOfferPresentation";
 import { TourSpread } from "@/components/tours/TourSpread";
 import { Button } from "@/components/ui/Button";
 import { DemoNote } from "@/components/ui/DemoNote";
@@ -93,8 +93,7 @@ export function ExcursionFinder({
   const changed =
     JSON.stringify(state) !==
     JSON.stringify({ ...EMPTY, city: lockedCity ?? "all" });
-  // Unconfirmed listings cannot safely match filters like tier, season or price.
-  const references = !changed ? supplierCards?.extra ?? [] : [];
+  const references = filterOwnedCards(supplierCards?.extra ?? [], state);
   const sections = (groups ?? []).flatMap((group) => {
     const members = shown.filter((tour) => group.slugs.includes(tour.slug));
     const extra = references.filter((card) => card.group === group.id);
@@ -105,7 +104,8 @@ export function ExcursionFinder({
   const durations = DURATION_FILTERS.filter(
     (duration) =>
       duration === "all" ||
-      run({ ...EMPTY, city: lockedCity ?? "all", duration }).length > 0,
+      run({ ...EMPTY, city: lockedCity ?? "all", duration }).length > 0 ||
+      filterOwnedCards(supplierCards?.extra ?? [], { ...EMPTY, city: lockedCity ?? "all", duration }).length > 0,
   );
   const cities = getLocalizedDepartureHubs(locale).filter((hub) =>
     tours.some((tour) => tour.departureCitySlugs.includes(hub.slug)),
@@ -258,7 +258,6 @@ export function ExcursionFinder({
                 className="mt-6"
                 tours={section.listed}
                 supplierReferences={section.extra}
-                cardProps={supplierCards ? (tour) => ({ supplierSource: supplierCards.primary[tour.slug] }) : undefined}
                 photos={photos}
                 city={state.city === "all" ? undefined : state.city}
               />
@@ -276,11 +275,12 @@ export function ExcursionFinder({
             </section>
           ))}
         </div>
-      ) : shown.length > 0 ? (
+      ) : shown.length + references.length > 0 ? (
         <TourSpread
           data-testid={`${testId}-results`}
           className="mt-4"
           tours={listed}
+          supplierReferences={references}
           photos={photos}
           city={state.city === "all" ? undefined : state.city}
         />

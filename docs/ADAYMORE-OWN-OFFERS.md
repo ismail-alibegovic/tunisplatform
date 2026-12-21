@@ -1,0 +1,7 @@
+# Adaymore direct-offer preview
+
+The supplier capture (21 December 2026) has 65 cards, 64 unique product IDs and one repeated cooking class. All 65 are represented in the existing excursions catalogue and the duplicate opens the same first-party detail page. The historical product with zero cards is not published. Destination pages display their matching departure listings. The source inventory remains an audit reference, never a customer redirect.
+
+Displayed amounts are **proposed**, not confirmed rates: subtract €10 from the lower of the captured EUR promotional and regular quote, or from the sole regular quote. Keep the original pricing unit and group limit. Do not assume quotes apply to all dates, departures, ages or options; do not compare a private option to a shared option. Two offers remain quote-only: Sahara Express (the captured lower amount is transport only) and the three-day desert camp (quad/camel inclusions conflict). No availability guarantees, real bookings, checkout or deposits are enabled by this work. Prepare production rates only after verifying exact dates, pickup, party size, inclusions, current commercial price and authority to sell with the operator.
+
+Offer names and highlights are original or paraphrased. Missing route, pickup, inclusion or meal detail is not inferred. Supplementary programme facts for selected listings came from supplier-authored listings on GetYourGuide or Expedia. No marketplace photos or reviews are copied. Covers use the existing Adaymore image assets as destination illustrations.

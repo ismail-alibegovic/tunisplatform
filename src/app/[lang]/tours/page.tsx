@@ -12,6 +12,7 @@ import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/lo
 import { getMessages } from "@/lib/i18n";
 import { getPageCopy } from "@/lib/i18n/pages";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
+import { getSupplierCards, makeOwnedCard } from "@/lib/supplierCatalogue";
 import { tx } from "@/lib/i18n/catalog";
 
 export async function generateMetadata({
@@ -53,6 +54,7 @@ export default async function ToursPage({
     getLocalizedCatalogService(locale),
   ]);
 
+  const cards = getSupplierCards();
   const copy = getPageCopy(locale).catalogue;
   const journeys = getJourneysCopy(locale);
 
@@ -71,6 +73,7 @@ export default async function ToursPage({
           send an empty page first and a second, hidden copy of the list. */}
       <ExploreCatalogue
         tours={catalog.getAllTours()}
+        ownedCards={cards.map((card) => makeOwnedCard(card, locale))}
         initialFilters={parseInitialCatalogueFilters(resolvedParams)}
       />
 
