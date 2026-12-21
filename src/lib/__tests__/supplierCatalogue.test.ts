@@ -7,8 +7,9 @@ import { getLocalizedCircuits, getLocalizedTours } from "@/lib/localizeData";
 type SupplierListing = {
   listingId: string;
   slug: string;
-  route: string;
-  stage: "existing" | "proposed" | "operator-confirmation";
+  route: string | null;
+  stage: "existing" | "proposed" | "operator-confirmation" | "excluded";
+  exclusion?: { decidedOn: string; scope: string; reason: string };
   pricing: { benchmarkEur: number; amountEur: number; unit: string; variantId?: string };
 };
 const source = JSON.parse(
@@ -20,7 +21,7 @@ const source = JSON.parse(
 };
 
 describe("Tours Sans Soucis catalogue", () => {
-  it("maps all 60 distinct source IDs to distinct published preview routes", async () => {
+  it("keeps all 60 distinct source IDs and maps every one not excluded to a published preview route", async () => {
     const [excursions, circuits] = await Promise.all([
       getLocalizedTours("en"),
       getLocalizedCircuits("en"),
@@ -33,6 +34,12 @@ describe("Tours Sans Soucis catalogue", () => {
     expect(new Set(source.listings.map((row) => row.slug)).size).toBe(60);
 
     for (const row of source.listings) {
+      if (row.stage === "excluded") {
+        expect(row.exclusion?.reason, row.listingId).toBeTruthy();
+        expect(row.route, row.listingId).toBeNull();
+        expect([...catalogue.keys()].filter((slug) => slug.endsWith(`-${row.listingId}`)), row.listingId).toEqual([]);
+        continue;
+      }
       const tour = catalogue.get(row.slug);
       expect(tour, row.listingId).toBeDefined();
       if (!tour) continue;

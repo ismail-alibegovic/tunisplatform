@@ -112,7 +112,7 @@ test.describe("hotel pickup", () => {
     await page.getByTestId("price-list-view-week").click();
     await expect(page.locator(`[data-testid="week-time"][data-slug="${slug}"]`).first()).toHaveText("Planned pickup 05:45");
     // An excursion without a printed column never borrows a time.
-    await expect(page.locator('[data-testid="week-time"][data-slug="camel-caravan-sunset-experience"]').first()).toContainText("confirmed by your guide");
+    await expect(page.locator('[data-testid="week-time"][data-slug="monastir-ribat-medina-half-day"]').first()).toContainText("confirmed by your guide");
 
     // The hotel stays when the language changes and after a reload.
     await switchLanguage(page, "pl");

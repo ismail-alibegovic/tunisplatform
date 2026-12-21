@@ -1,4 +1,4 @@
-import { applySupplierPricing } from "@/lib/supplierPricing";
+import { applySupplierPricing, isExcludedSupplierTour } from "@/lib/supplierPricing";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -100,7 +100,7 @@ export async function loadCatalogDatasetFromDisk(): Promise<CatalogDataset> {
 
   return {
     countries,
-    tours: [...tours, ...supplierTours].map(applySupplierPricing),
+    tours: [...tours, ...supplierTours.filter((tour) => !isExcludedSupplierTour(tour))].map(applySupplierPricing),
     collections,
     departureCities,
     pickupLocations,

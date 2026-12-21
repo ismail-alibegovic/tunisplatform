@@ -60,7 +60,7 @@ export const CATEGORY_EDITORIAL_MAP: Record<
       "Clear turquoise shallows and sandy shoreline on the protected Kuriat Islands off Monastir",
     eyebrow: "Sahel Waters & Island Escapes",
     editorialLead:
-      "Set out from Monastir Cap Marina, Port El Kantaoui and Mahdia harbour on wooden boats, island boat days and fishing trips.",
+      "Set out from Monastir Cap Marina, Port El Kantaoui and Mahdia harbour on wooden boats for island days and coastal cruises.",
     pacingNote: "Short (2.5h) sails to Full-day (6.5h) island escapes",
     idealFor: "Swimmers, snorkelers, couples & families",
     seasonalHighlight:
@@ -76,8 +76,8 @@ export const CATEGORY_EDITORIAL_MAP: Record<
       "Quad bikes riding along dusty olive-grove trails in the Tunisian Sahel countryside",
     eyebrow: "Olive Trails, Ridges & Coastal Rides",
     editorialLead:
-      "Trade main roads for sandy Chott Mariem olive tracks, coastal horse trails, sunset camel rides, and Djebel Zaghouan mountain footpaths.",
-    pacingNote: "Short (2h) active sessions to Full-day (7.5h) mountain hikes",
+      "Trade main roads for sandy Chott Mariem quad and camel tracks and Djebel Zaghouan mountain footpaths.",
+    pacingNote: "Half-day (5.5h) quad and camel combo to Full-day (7.5h) mountain hikes",
     idealFor: "Active travellers, outdoor explorers & photographers",
     seasonalHighlight:
       "Great year-round for coastal rides, with autumn, winter, and spring ideal for full-day mountain hikes.",

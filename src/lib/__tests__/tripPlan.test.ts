@@ -369,8 +369,8 @@ describe("alternatives offered for a clash", () => {
     const { isRelatedAlternative } = await import("@/lib/availability");
     const tours = en.getAllTours();
     const heritage = tours.find((t) => t.slug === "el-jem-kairouan-monastir-heritage")!;
-    const jetski = tours.find((t) => t.slug === "mediterranean-watersports-jetski-parasail-bay")!;
-    expect(isRelatedAlternative(heritage, jetski)).toBe(false);
+    const islands = tours.find((t) => t.slug === "kuriat-islands-sea-escape")!;
+    expect(isRelatedAlternative(heritage, islands)).toBe(false);
     for (const candidate of tours.filter((t) => isRelatedAlternative(heritage, t))) {
       expect(candidate.durationDays).toBe(heritage.durationDays);
     }

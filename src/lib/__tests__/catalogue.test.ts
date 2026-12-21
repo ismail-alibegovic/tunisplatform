@@ -64,12 +64,12 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(70);
+    expect(tours).toHaveLength(64);
     expect(destinations).toHaveLength(7);
     expect(collections).toHaveLength(15);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(112);
+    expect(dataset.tours).toHaveLength(97);
     expect(dataset.departureCities).toHaveLength(7);
     expect(dataset.collections).toHaveLength(15);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
@@ -95,7 +95,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(94);
+    expect(slugs.size).toBe(79);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -203,7 +203,8 @@ describe("catalogue data integrity & schema conformance", () => {
 
     for (const category of EXPERIENCE_CATEGORY_SLUGS) {
       const catTours = tours.filter((t) => t.category === category);
-      expect(catTours.length).toBeGreaterThanOrEqual(3);
+      // Adventure keeps two after the riding, quad and buggy trips left the starting offer.
+      expect(catTours.length, category).toBeGreaterThanOrEqual(category === "adventure-outdoor" ? 2 : 3);
     }
 
     for (const tour of tours) {
@@ -471,7 +472,7 @@ describe("catalogue data integrity & schema conformance", () => {
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
     expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(7);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(94);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(79);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
       "ADM-2026-MON01",

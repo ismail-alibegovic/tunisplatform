@@ -11,6 +11,29 @@
 > remain preserved as `client-confirmed`. Every one of the 18 Djerba excursions has a unique,
 > location-matched primary `.webp` cover photo.
 
+## Starting offer cleanup, 21 December 2026
+
+Nine listings are kept out of the starting offer. Their pages and Polish texts are removed;
+`data/tours-sans-soucis-sources.json` keeps each one with `stage: "excluded"` and the reason,
+and `isExcludedSupplierTour` (`src/lib/supplierPricing.ts`) hides a page for these listing IDs
+if a later import brings it back.
+
+| Listing | Reason |
+|---|---|
+| t810818 jet ski and dolphin search | Water sports (jet ski) |
+| t841243 beach and trail buggy ride | Buggy ride as the main activity |
+| t814992 quad tour to the flamingo peninsula | Quad ride as the main activity |
+| t804712 half-day quad trails | Quad ride as the main activity |
+| t1048555 Swincar off-road tour | Off-road buggy as the main activity |
+| t816473 horseback ride on coastal trails | Horse riding as the main activity |
+| t808314 horse and camel ride | Horse and camel riding as the main activity |
+| t816321 carriage ride and seafood lunch | Horse-drawn carriage ride as the main activity |
+| t1336481 Ksar Ghilane sunset with quad, camel and dinner | The quad and camel ride are the programme itself |
+
+Sahara programmes where a ride or a quad is one stop of a longer day stay (for example
+t1068236, t804674, t809885). The seafood meal t1378063 is not covered by this rule; it stays
+excluded for its own earlier reason (a restaurant meal, not an excursion).
+
 ## Fourth review, 21 December 2026 (Finalization: variants, duplicates, pricing, photos & packages)
 
 ### 1. Re-analysis of the 5 variant listings

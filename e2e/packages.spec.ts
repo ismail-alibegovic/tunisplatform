@@ -25,7 +25,8 @@ test.describe("Excursion packages", () => {
       await page.goto(`/${lang}/packages`);
       await expect(page.locator("h1")).toHaveText(lang === "pl" ? /Zobacz więcej/ : /Discover more/);
       const cards = page.getByTestId("packages-list").locator("[data-testid^='package-card-']");
-      await expect(cards).toHaveCount(packages.length);
+      // Withdrawn packages (they lost an excursion) are not listed.
+      await expect(cards).toHaveCount(packages.filter((p) => !("withdrawn" in p)).length);
       await expect(page.getByTestId(`package-book-${ESSENTIAL.slug}`)).toHaveAttribute(
         "href",
         new RegExp(`/${lang}/build-your-trip\\?package=${ESSENTIAL.slug}&city=`),

@@ -147,7 +147,8 @@ describe("operator PDF: proposed or unresolved items keep their documented state
     expect(monastir.priceRule.basis).toBe("per-person");
     expect(monastir.priceRule.priceStatus).toBe("proposed");
   });
-  it("PDF-03 the page-1 activity list is kept (neither deleted nor restored)", () => {
+  // Kept after the PDF, then taken out of the starting offer on 2026-12-21 (startingOffer.test.ts).
+  it("PDF-03 the page-1 activity list has left the starting offer", () => {
     for (const slug of [
       "mediterranean-watersports-jetski-parasail-bay",
       "mahdia-traditional-fishing-cove-swim",
@@ -156,7 +157,7 @@ describe("operator PDF: proposed or unresolved items keep their documented state
       "sahel-buggy-offroad-olive-safari",
       "sahel-olive-groves-quad-safari",
     ]) {
-      expect(bySlug.has(slug), slug).toBe(true);
+      expect(bySlug.has(slug), slug).toBe(false);
     }
   });
 });
@@ -214,8 +215,9 @@ describe("operator PDF: removed boat products are not advertised (PDF-02, PDF-05
 });
 
 describe("operator PDF: packages (PDF-01, PDF-33)", () => {
-  it("keep the seven mainland packages plus the Djerba and family land proposals discounted 5-10%, computed from the actual prices", () => {
-    expect(PACKAGES).toHaveLength(15);
+  it("keep the mainland and Djerba packages on offer discounted 5-10%, computed from the actual prices", () => {
+    // The two family packages are withdrawn: they lost the camel caravan.
+    expect(PACKAGES).toHaveLength(13);
     for (const pkg of PACKAGES) {
       const discount = pkg.discount;
       if (discount.type !== "percent") throw new Error(`${pkg.slug}: expected a percent discount`);

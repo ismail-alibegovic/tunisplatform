@@ -342,8 +342,8 @@
     "region": "Kurort portowy przy Susie",
     "regionLabel": "Kurort portowy przy Susie",
     "tagline": "Andaluzyjska marina: rejsy statkiem pirackim, połowy morskie i trasy po gajach oliwnych",
-    "description": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim, połowów na otwartym morzu, parasailingu, tras quadami w Chott Mariem i wygodnych wyjazdów po Sahelu.",
-    "shortIntro": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim, połowów na otwartym morzu, parasailingu, tras quadami w Chott Mariem i wygodnych wyjazdów po Sahelu.",
+    "description": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim, tras quadami w Chott Mariem i wygodnych wyjazdów po Sahelu.",
+    "shortIntro": "Zbudowana w andaluzyjskim stylu marina w Tunezji, baza rejsów statkiem pirackim, tras quadami w Chott Mariem i wygodnych wyjazdów po Sahelu.",
     "editorialIntro": "Zaprojektowany w klasycznej bieli stylu andaluzyjskiego wokół przystani na 340 miejsc tuż na północ od Susy, Port El Kantaoui jest wyspecjalizowaną nadmorską bazą Sahelu dla rekreacji morskiej i aktywnego wypoczynku w okolicy. Drewniane galeony i tradycyjne łodzie wędkarskie odbijają wprost z głównego basenu portowego, a zaledwie pięć minut w głąb lądu rozciągają się stare gaje oliwne Chott Mariem oraz klifowa wioska rybacka Hergla — idealny teren na quady, jazdę konną i wyprawy łączone.",
     "pickupNotes": "Odbiory obejmują wszystkie hotele przy marinie Port El Kantaoui, nadmorskie kurorty w Tantanie i Chott Mariem oraz główne nabrzeże kapitanatu portu.",
     "pickupOverview": "Odbiory obejmują wszystkie hotele przy marinie Port El Kantaoui, nadmorskie kurorty w Tantanie i Chott Mariem oraz główne nabrzeże kapitanatu portu.",
@@ -391,7 +391,7 @@
     "faqs": [
       {
         "question": "Które wycieczki morskie wypływają bezpośrednio z portu Port El Kantaoui?",
-        "answer": "Parasailing i skutery wodne, tradycyjny połów ryb na pełnym morzu oraz przybrzeżny rejs stylizowanym statkiem wypływają wprost z mariny Port El Kantaoui, natomiast rejsy na Wyspy Kuriat obejmują transfer do mariny w Monastyrze."
+        "answer": "Przybrzeżny rejs stylizowanym statkiem wypływa wprost z mariny Port El Kantaoui, natomiast rejsy na Wyspy Kuriat obejmują transfer do mariny w Monastyrze."
       },
       {
         "question": "Czy trasy quadami w Chott Mariem znajdują się blisko hoteli w Port El Kantaoui?",

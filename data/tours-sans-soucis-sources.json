@@ -3,6 +3,7 @@
   "searchUrl": "https://www.getyourguide.com/en-gb/s/?q=supplier:410907",
   "observedCards": 65,
   "uniqueListings": 60,
+  "exclusionRule": "Listings with stage \"excluded\" are kept out of the starting offer and must not be re-imported: water sports, fishing trips, and horse, camel, carriage, quad or buggy rides as the main activity. Sahara programmes where a ride or a quad is one stop of a longer day stay. The seafood meal t1378063 is not covered by this rule.",
   "listings": [
     {
       "listingId": "t869054",
@@ -633,13 +634,18 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 100,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/djerba-jet-ski-and-dolphin-search-t810818",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 110,
         "amountEur": 100,
         "unit": "per-group",
         "groupSize": 2
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "Water sports (jet ski) are not part of the starting offer."
       }
     },
     {
@@ -650,13 +656,18 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 52,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/djerba-beach-and-trail-buggy-ride-t841243",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 56,
         "amountEur": 46,
         "unit": "per-group",
         "groupSize": 2
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "Buggy ride as the main activity: not part of the starting offer."
       }
     },
     {
@@ -716,12 +727,17 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 100,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/ksar-ghilane-sunset-with-quad-camel-and-dinner-t1336481",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 110,
         "amountEur": 100,
         "unit": "per-person"
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "The quad and camel ride are the programme itself, not one stop of a longer Sahara day: not part of the starting offer."
       }
     },
     {
@@ -748,12 +764,17 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 18,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/djerba-horseback-ride-on-coastal-trails-t816473",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 28,
         "amountEur": 18,
         "unit": "unspecified"
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "Horse riding as the main activity: not part of the starting offer."
       }
     },
     {
@@ -812,12 +833,17 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 55,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/djerba-carriage-ride-and-seafood-lunch-t816321",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 65,
         "amountEur": 55,
         "unit": "unspecified"
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "Horse-drawn carriage ride as the main activity: not part of the starting offer."
       }
     },
     {
@@ -828,12 +854,17 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 18,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/djerba-horse-and-camel-ride-t808314",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 28,
         "amountEur": 18,
         "unit": "per-person"
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "Horse and camel riding as the main activity: not part of the starting offer."
       }
     },
     {
@@ -876,13 +907,18 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 55,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/half-day-djerba-quad-trails-t804712",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 65,
         "amountEur": 55,
         "unit": "per-group",
         "groupSize": 2
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "Quad ride as the main activity: not part of the starting offer."
       }
     },
     {
@@ -893,13 +929,18 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 110,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/djerba-swincar-off-road-tour-t1048555",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 120,
         "amountEur": 110,
         "unit": "per-group",
         "groupSize": 2
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "Off-road buggy (Swincar) ride as the main activity: not part of the starting offer."
       }
     },
     {
@@ -910,12 +951,17 @@
       "indicativeStandardPrice": null,
       "indicativeComparison": 20,
       "priceBasis": "on-request",
-      "stage": "operator-confirmation",
-      "route": "/tours/djerba-quad-tour-to-the-flamingo-peninsula-t814992",
+      "stage": "excluded",
+      "route": null,
       "pricing": {
         "benchmarkEur": 30,
         "amountEur": 20,
         "unit": "per-person"
+      },
+      "exclusion": {
+        "decidedOn": "2026-12-21",
+        "scope": "starting-offer",
+        "reason": "Quad ride as the main activity: not part of the starting offer."
       }
     }
   ]

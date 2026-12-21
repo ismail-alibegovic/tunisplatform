@@ -27,15 +27,6 @@
       "monastir-ribat-medina-half-day": {
         "editorialNote": "Twierdza, mauzoleum i stare miasto pieszo."
       },
-      "sahel-olive-groves-quad-safari": {
-        "editorialNote": "Piaszczyste drogi między drzewami oliwnymi."
-      },
-      "camel-caravan-sunset-experience": {
-        "editorialNote": "Spokojna przejażdżka przed kolacją, z ciepłym chlebem."
-      },
-      "coastal-horseback-riding": {
-        "editorialNote": "2,5 godziny jazdy konnej leśnymi ścieżkami i pustą plażą — rano lub przed zachodem słońca."
-      },
       "family-pirate-ship-calm-water-snorkeling": {
         "editorialNote": "3,5-godzinny poranny rejs po spokojnej zatoce ze snorkelingiem i przyjaznym tempem dla dzieci."
       },
@@ -47,9 +38,6 @@
       },
       "sahel-pirate-boat-coastal-cruise": {
         "editorialNote": "4-godzinny rejs stylizowanym drewnianym statkiem wzdłuż wybrzeża Sahelu z kąpielą w morzu."
-      },
-      "mahdia-traditional-fishing-cove-swim": {
-        "editorialNote": "5-godzinny poranny połów z lokalnym szyprem, kąpiel w zatoce i prosty posiłek ze świeżej ryby."
       },
       "friguia-animal-park-family-safari": {
         "editorialNote": "5-godzinna poranna wizyta na kładkach rezerwatu Friguia z bezpłatnym wstępem dla maluchów poniżej 3 lat."
@@ -159,14 +147,8 @@
       "kuriat-islands-sea-escape": {
         "editorialNote": "Cały dzień na łodzi i dwie płaskie, piaszczyste wyspy."
       },
-      "mahdia-traditional-fishing-cove-swim": {
-        "editorialNote": "Poranek z miejscowymi rybakami, potem kąpiel."
-      },
       "sahel-pirate-boat-coastal-cruise": {
         "editorialNote": "Drewniana łódź wzdłuż wybrzeża, z kąpielą na otwartym morzu."
-      },
-      "mediterranean-watersports-jetski-parasail-bay": {
-        "editorialNote": "Skuter wodny i parasailing w zatoce Port El Kantaoui."
       }
     }
   },
@@ -213,9 +195,6 @@
       "zaghouan-zriba-el-oulia-mountain-hike": {
         "editorialNote": "Spacer granią do opuszczonej wioski."
       },
-      "camel-caravan-sunset-experience": {
-        "editorialNote": "Spokojna przejażdżka przed kolacją, z ciepłym chlebem."
-      },
       "hergla-zriba-el-oulia": {
         "editorialNote": "Klify i pusta kamienna wioska z dala od tłumów."
       }
@@ -224,7 +203,7 @@
   "family-adventures": {
     "title": "Rodzinne przygody",
     "subtitle": "Krótkie przejazdy i dużo zabawy.",
-    "description": "Zwierzęta, statek piracki, wielbłądy i rzymska arena z tunelami. Minimalny wiek sprawdzisz przy każdej wycieczce.",
+    "description": "Zwierzęta, statek piracki i rzymska arena z tunelami. Minimalny wiek sprawdzisz przy każdej wycieczce.",
     "idealFor": "Dla rodzin z dziećmi",
     "durationBadge": "Kilka godzin lub pół dnia",
     "items": {
@@ -234,9 +213,6 @@
       "family-pirate-ship-calm-water-snorkeling": {
         "editorialNote": "Drewniany statek, spokojna woda i kąpiel."
       },
-      "camel-caravan-sunset-experience": {
-        "editorialNote": "Spokojna przejażdżka przed kolacją, z ciepłym chlebem."
-      },
       "el-jem-roman-amphitheatre-half-day": {
         "editorialNote": "Rzymska arena, jej podziemia i mozaiki."
       }
@@ -244,19 +220,13 @@
   },
   "adventure-seekers": {
     "title": "Dla spragnionych przygody",
-    "subtitle": "Quady, konie i spacer granią.",
+    "subtitle": "Quady, wielbłądy i spacer granią.",
     "description": "Aktywne wycieczki blisko wybrzeża. Przy każdej podajemy poziom trudności i limit wieku.",
     "idealFor": "Dla tych, którym trudno usiedzieć na leżaku",
     "durationBadge": "Od kilku godzin do całego dnia",
     "items": {
-      "sahel-olive-groves-quad-safari": {
-        "editorialNote": "Piaszczyste drogi między drzewami oliwnymi."
-      },
       "zaghouan-zriba-el-oulia-mountain-hike": {
         "editorialNote": "Spacer granią do opuszczonej wioski."
-      },
-      "coastal-horseback-riding": {
-        "editorialNote": "Przez sosny i wzdłuż plaży."
       },
       "quad-camel-coastal-hergla-combo": {
         "editorialNote": "Quady, wielbłądy i klify w Hergli."
@@ -314,19 +284,10 @@
   "short-experiences": {
     "title": "Krótkie wycieczki",
     "subtitle": "Najwyżej sześć godzin.",
-    "description": "Przejażdżki, żagle, spacery i jedna rzymska arena. Wracasz na obiad albo kolację.",
+    "description": "Żagle, spacery i jedna rzymska arena. Wracasz na obiad albo kolację.",
     "idealFor": "Na krótki pobyt i spokojne poranki",
     "durationBadge": "1–6 godzin",
     "items": {
-      "sahel-olive-groves-quad-safari": {
-        "editorialNote": "Piaszczyste drogi między drzewami oliwnymi."
-      },
-      "camel-caravan-sunset-experience": {
-        "editorialNote": "Spokojna przejażdżka przed kolacją, z ciepłym chlebem."
-      },
-      "coastal-horseback-riding": {
-        "editorialNote": "Przez sosny i wzdłuż plaży."
-      },
       "monastir-ribat-medina-half-day": {
         "editorialNote": "Twierdza, mauzoleum i stare miasto pieszo."
       },

@@ -154,14 +154,6 @@
       {
         "tourSlug": "sahel-pirate-boat-coastal-cruise",
         "editorialNote": "A wooden boat along the coast, with a swim in the open sea."
-      },
-      {
-        "tourSlug": "mediterranean-watersports-jetski-parasail-bay",
-        "editorialNote": "Jet ski and parasailing in the bay at Port El Kantaoui."
-      },
-      {
-        "tourSlug": "mahdia-traditional-fishing-cove-swim",
-        "editorialNote": "A morning with local fishermen, then a swim."
       }
     ]
   },
@@ -230,10 +222,6 @@
         "editorialNote": "A walk along the ridge to an empty village."
       },
       {
-        "tourSlug": "camel-caravan-sunset-experience",
-        "editorialNote": "An easy ride before dinner, with warm bread."
-      },
-      {
         "tourSlug": "hergla-zriba-el-oulia",
         "editorialNote": "Cliffs and an empty stone village, far from the crowds."
       }
@@ -244,7 +232,7 @@
     "slug": "family-adventures",
     "title": "Family Adventures",
     "subtitle": "Short drives and something to do.",
-    "description": "Animals, a pirate ship, camels and a Roman arena with tunnels. Check the minimum age on each excursion.",
+    "description": "Animals, a pirate ship and a Roman arena with tunnels. Check the minimum age on each excursion.",
     "idealFor": "Families with children",
     "recommendedHub": "monastir",
     "durationBadge": "Short and half days",
@@ -263,11 +251,6 @@
         "editorialNote": "A wooden ship, calm water and a swim."
       },
       {
-        "tourSlug": "camel-caravan-sunset-experience",
-        "recommendedDay": 3,
-        "editorialNote": "An easy ride before dinner, with warm bread."
-      },
-      {
         "tourSlug": "el-jem-roman-amphitheatre-half-day",
         "recommendedDay": 4,
         "editorialNote": "One Roman arena, its tunnels and the mosaics."
@@ -278,7 +261,7 @@
     "id": "col-adventure-seekers",
     "slug": "adventure-seekers",
     "title": "Adventure Seekers",
-    "subtitle": "Quads, horses and a ridge walk.",
+    "subtitle": "Quads, camels and a ridge walk.",
     "description": "Active outings close to the coast. Each one shows its difficulty and age limits.",
     "idealFor": "Guests who get restless on a sunbed",
     "recommendedHub": "port-el-kantaoui",
@@ -288,16 +271,8 @@
     "featured": false,
     "items": [
       {
-        "tourSlug": "sahel-olive-groves-quad-safari",
-        "editorialNote": "Sandy tracks between the olive trees."
-      },
-      {
         "tourSlug": "zaghouan-zriba-el-oulia-mountain-hike",
         "editorialNote": "A walk along the ridge to an empty village."
-      },
-      {
-        "tourSlug": "coastal-horseback-riding",
-        "editorialNote": "Through the pines and along the beach."
       },
       {
         "tourSlug": "quad-camel-coastal-hergla-combo",
@@ -353,14 +328,6 @@
       {
         "tourSlug": "monastir-ribat-medina-half-day",
         "editorialNote": "The fortress, the mausoleum and the old town on foot."
-      },
-      {
-        "tourSlug": "sahel-olive-groves-quad-safari",
-        "editorialNote": "Sandy tracks between the olive trees."
-      },
-      {
-        "tourSlug": "camel-caravan-sunset-experience",
-        "editorialNote": "An easy ride before dinner, with warm bread."
       },
       {
         "tourSlug": "el-jem-roman-amphitheatre-half-day",
@@ -455,27 +422,15 @@
     "slug": "short-experiences",
     "title": "Short Experiences",
     "subtitle": "Six hours or less.",
-    "description": "Rides, sails, walks and one Roman arena. You are back for lunch or dinner.",
+    "description": "Sails, walks and one Roman arena. You are back for lunch or dinner.",
     "idealFor": "Short stays and slow mornings",
     "recommendedHub": "monastir",
     "durationBadge": "1 to 6 hours",
     "collectionKind": "editorial",
-    "heroImageId": "activity-camel-caravan",
+    "heroImageId": "el-jem-arena",
     "featured": true,
     "filteredToursHref": "/tours?duration=short",
     "items": [
-      {
-        "tourSlug": "sahel-olive-groves-quad-safari",
-        "editorialNote": "Sandy tracks between the olive trees."
-      },
-      {
-        "tourSlug": "camel-caravan-sunset-experience",
-        "editorialNote": "An easy ride before dinner, with warm bread."
-      },
-      {
-        "tourSlug": "coastal-horseback-riding",
-        "editorialNote": "Through the pines and along the beach."
-      },
       {
         "tourSlug": "monastir-ribat-medina-half-day",
         "editorialNote": "The fortress, the mausoleum and the old town on foot."

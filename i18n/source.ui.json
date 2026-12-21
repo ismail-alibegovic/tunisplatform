@@ -63,8 +63,8 @@
   "en": "Sahel Waters & Island Escapes",
   "pl": true
  },
- "1iuxoexk9gu": {
-  "en": "Set out from Monastir Cap Marina, Port El Kantaoui and Mahdia harbour on wooden boats, island boat days and fishing trips.",
+ "z9pr2wzz84": {
+  "en": "Set out from Monastir Cap Marina, Port El Kantaoui and Mahdia harbour on wooden boats for island days and coastal cruises.",
   "pl": true
  },
  "1852eohdacp": {
@@ -91,12 +91,12 @@
   "en": "Olive Trails, Ridges & Coastal Rides",
   "pl": true
  },
- "yufxeohvkq": {
-  "en": "Trade main roads for sandy Chott Mariem olive tracks, coastal horse trails, sunset camel rides, and Djebel Zaghouan mountain footpaths.",
+ "pax4l8lc8v": {
+  "en": "Trade main roads for sandy Chott Mariem quad and camel tracks and Djebel Zaghouan mountain footpaths.",
   "pl": true
  },
- "3xde1ft41w": {
-  "en": "Short (2h) active sessions to Full-day (7.5h) mountain hikes",
+ "2e02kph6x9b": {
+  "en": "Half-day (5.5h) quad and camel combo to Full-day (7.5h) mountain hikes",
   "pl": true
  },
  "2cxk64h3bvr": {
@@ -2434,8 +2434,8 @@
   "en": "Sousse Marina Resort",
   "pl": true
  },
- "w2doz58ofk": {
-  "en": "Andalusian-style marina with pirate-boat cruises, parasailing, quad trails and cultural tours close by.",
+ "wlm7pkqau6": {
+  "en": "Andalusian-style marina with pirate-boat cruises, quad trails and cultural tours close by.",
   "pl": true
  },
  "1m3ipwifr9": {
@@ -2482,8 +2482,8 @@
   "en": "Coastal",
   "pl": true
  },
- "4nexd0ip1": {
-  "en": "Kuriat Islands boat days, wooden boat cruises, sea fishing and turquoise lagoon swims.",
+ "guc1yfzqjo": {
+  "en": "Kuriat Islands boat days, wooden boat cruises and turquoise lagoon swims.",
   "pl": true
  },
  "1ho6m2wj3i1": {
@@ -2494,8 +2494,8 @@
   "en": "Adventure",
   "pl": true
  },
- "zy2i08nyz8": {
-  "en": "Sahel olive-grove quad trails, coastal horseback rides, desert 4x4 tracks, and canyon hikes.",
+ "1m6arfe79nl": {
+  "en": "Quad and camel trails at Chott Mariem, desert 4x4 tracks, and canyon hikes.",
   "pl": true
  },
  "1d2fjcit5ne": {
@@ -2720,6 +2720,26 @@
  },
  "1yksegtuur3": {
   "en": "Illustrative trip subtotal",
+  "pl": true
+ },
+ "5gez562t65": {
+  "en": "per person",
+  "pl": true
+ },
+ "lrkgi9k0d5": {
+  "en": "per group, up to {0}",
+  "pl": true
+ },
+ "b30mygxjuj": {
+  "en": "per group",
+  "pl": true
+ },
+ "29ifax3l7np": {
+  "en": "per vehicle",
+  "pl": true
+ },
+ "ii3jxog4b3": {
+  "en": "Pricing unit to confirm",
   "pl": true
  },
  "12cthc7v2c": {
@@ -3042,8 +3062,8 @@
   "en": "A little adventure. Plenty of time to relax.",
   "pl": true
  },
- "wmc3v5tmtv": {
-  "en": "You don't need to give up a whole resort day to experience Tunisia. Choose 2.5 to 5-hour outings — from Monastir's Ribat and Sahel olive-grove quads to an afternoon pirate-boat cruise — and be back in time for dinner.",
+ "1gmo2wskwm6": {
+  "en": "You don't need to give up a whole resort day to experience Tunisia. Choose 2.5 to 5-hour outings — from Monastir's Ribat to an afternoon pirate-boat cruise — and be back in time for dinner.",
   "pl": true
  },
  "913ql9gqz": {
@@ -3480,10 +3500,6 @@
  },
  "mngr9davzs": {
   "en": "Date & Season Notice",
-  "pl": true
- },
- "5gez562t65": {
-  "en": "per person",
   "pl": true
  },
  "1zsap8x3yrr": {
@@ -9357,8 +9373,8 @@
   "en": "from the other side.",
   "pl": true
  },
- "2e8iqpq9jo4": {
-  "en": "Island beaches, wooden boats, sea fishing and harbour towns. Sea days depend on wind and waves.",
+ "1nzj6tyu23o": {
+  "en": "Island beaches, wooden boats and harbour towns. Sea days depend on wind and waves.",
   "pl": true
  },
  "2bomrupisml": {
@@ -9369,8 +9385,8 @@
   "en": "on your shoes.",
   "pl": true
  },
- "4uq0r4xt17": {
-  "en": "Horses on the beach, quads among olive trees, camels at sunset and a hike up to an empty village.",
+ "m53m0wgsri": {
+  "en": "Quads and camels among olive trees and a hike up to an empty village.",
   "pl": true
  },
  "278wpfontw2": {

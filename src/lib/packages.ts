@@ -46,10 +46,12 @@ export const ExcursionPackageSchema = z.object({
   minGuests: PackageMinimumSchema,
   title: Localized,
   summary: Localized,
+  /** Taken out of the public offer, e.g. when one of its excursions was removed. */
+  withdrawn: z.object({ since: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), reason: z.string().min(1) }).optional(),
 });
 export type ExcursionPackage = z.infer<typeof ExcursionPackageSchema>;
 
-export const PACKAGES: ExcursionPackage[] = z
+export const ALL_PACKAGES: ExcursionPackage[] = z
   .array(ExcursionPackageSchema)
   .parse(
     // Polish lives in its own file, so the Polish translator can edit it (docs/POLISH-TRANSLATION-WORKFLOW.md).
@@ -58,6 +60,9 @@ export const PACKAGES: ExcursionPackage[] = z
       return { ...pkg, title: { ...pkg.title, pl: pl?.title }, summary: { ...pkg.summary, pl: pl?.summary } };
     }),
   );
+
+/** The packages on offer: withdrawn ones have no page, no planner discount and no price. */
+export const PACKAGES: ExcursionPackage[] = ALL_PACKAGES.filter((pkg) => !pkg.withdrawn);
 
 export const getPackage = (slug: string) => PACKAGES.find((p) => p.slug === slug);
 

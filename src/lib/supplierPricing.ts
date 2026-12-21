@@ -2,6 +2,14 @@ import source from "../../data/tours-sans-soucis-sources.json";
 import type { QuotePrice, Tour } from "@/types/domain";
 
 const listings = new Map(source.listings.map((listing) => [listing.slug, listing.pricing]));
+const excluded = new Set(
+  source.listings.filter((listing) => listing.stage === "excluded").map((listing) => listing.listingId),
+);
+
+/** Supplier listings kept out of the offer stay out, even if a later import brings the page back. */
+export function isExcludedSupplierTour(tour: Pick<Tour, "slug">): boolean {
+  return excluded.has(tour.slug.match(/-(t\d+)$/)?.[1] ?? "");
+}
 
 export function applySupplierPricing(tour: Tour): Tour {
   const pricing = listings.get(tour.slug);

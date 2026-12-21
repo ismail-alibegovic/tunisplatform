@@ -246,7 +246,7 @@ describe("removed products", () => {
       expect(routes[slug], slug).toBeUndefined();
       expect(text).not.toContain(slug);
     }
-    expect(tours).toHaveLength(70);
+    expect(tours).toHaveLength(64);
   });
 });
 
@@ -393,11 +393,7 @@ describe("packages", () => {
     }
   });
 
-  it("offer a family combination on land all year, without a boat", () => {
-    const land = PACKAGES.find((p) => p.slug === "family-land-adventure")!;
-    expect(packageMonths(land, bySlug)).toHaveLength(12);
-    expect(packageCities(land, bySlug)).toEqual(expect.arrayContaining(["monastir", "sousse", "hammamet", "mahdia"]));
-    for (const slug of land.tours) expect(slug).not.toMatch(/pirate|boat|cruise|sea/);
+  it("never offer the same combination twice", () => {
     const line = (tours: string[]) => [...tours].sort().join();
     expect(new Set(PACKAGES.map((p) => line(p.tours))).size).toBe(PACKAGES.length);
   });
@@ -454,7 +450,6 @@ describe("packages", () => {
 
   it("say when a package only runs in season", () => {
     const months = (slug: string) => packageMonths(PACKAGES.find((p) => p.slug === slug)!, bySlug);
-    expect(months("family-getaway")).toEqual([5, 6, 7, 8, 9, 10]);
     expect(months("short-escapes")).toEqual([4, 5, 6, 7, 8, 9, 10]);
     expect(months("essential-tunisia")).toHaveLength(12);
   });
