@@ -24,7 +24,7 @@ describe("regional price list", () => {
 
   it("lists Djerba prices from the operator, on request, or as a proposal awaiting the operator", () => {
     const djerba = rows.filter((row) => Object.keys(row.cities).includes("djerba"));
-    expect(djerba).toHaveLength(18);
+    expect(djerba).toHaveLength(12);
     const operatorPriced: Record<string, number | null> = {
       "djerba-crocodile-park-heritage-museum": 45,
       "djerba-cultural-and-berber-heritage-day": 35,

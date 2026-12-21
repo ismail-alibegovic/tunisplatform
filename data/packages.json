@@ -246,7 +246,7 @@
     "tours": [
       "djerba-guellala-pottery-museum-sunset",
       "djerba-houmt-souk-night-walk-street-food",
-      "djerba-matmata-toujane-berber-day"
+      "djerba-douz-matmata-toujane-jeep-day"
     ],
     "discount": {
       "type": "percent",
@@ -261,7 +261,7 @@
       "en": "Djerba Culture & Traditions"
     },
     "summary": {
-      "en": "Hands-on pottery in Guellala, an evening walk through Houmt Souk and a Berber mountain day in Matmata and Toujane. For guests staying on Djerba."
+      "en": "Hands-on pottery in Guellala, an evening walk through Houmt Souk and a 4x4 day to Matmata, Toujane and the dunes of Douz. For guests staying on Djerba."
     }
   },
   {
@@ -270,7 +270,7 @@
     "tours": [
       "djerba-crocodile-park-heritage-museum",
       "djerba-guellala-pottery-museum-sunset",
-      "djerba-tataouine-chenini-half-day"
+      "djerba-houmt-souk-night-walk-street-food"
     ],
     "discount": {
       "type": "percent",
@@ -285,7 +285,7 @@
       "en": "Djerba Family Discovery"
     },
     "summary": {
-      "en": "Three short, family-friendly days on land: the crocodile park, Guellala pottery workshop and a compact morning trip to Tataouine and Chenini. For guests staying on Djerba."
+      "en": "Three short, family-friendly outings on the island: the crocodile park, a Guellala pottery workshop and an evening walk with street food in Houmt Souk. For guests staying on Djerba."
     }
   },
   {
@@ -315,8 +315,8 @@
     "slug": "djerba-star-wars-experience",
     "image": "tataouine-ksar-ouled-soltane",
     "tours": [
-      "djerba-three-deserts-tataouine-day",
-      "djerba-ksar-ghilane-sunset-4x4"
+      "djerba-tataouine-chenini-berber-villages-day",
+      "djerba-ksar-ghilane-matmata-jeep-day"
     ],
     "discount": {
       "type": "percent",
@@ -331,7 +331,7 @@
       "en": "Djerba Star Wars Experience"
     },
     "summary": {
-      "en": "Two full days across southern Tunisia's iconic film locations: Three Deserts of Tataouine and Ksar Ouled Soltane, plus Matmata and a Sahara dune sunset by 4x4. For guests staying on Djerba."
+      "en": "Two full days across southern Tunisia's film locations: Tataouine, Chenini and Ksar Hadada, then Matmata and the Ksar Ghilane oasis by 4x4. For guests staying on Djerba."
     }
   },
   {
@@ -339,7 +339,7 @@
     "image": "chebika-mountain-oasis",
     "tours": [
       "djerba-cultural-and-berber-heritage-day",
-      "djerba-tataouine-chenini-sunset-dinner",
+      "djerba-tataouine-chenini-berber-villages-day",
       "djerba-tozeur-matmata-douz-two-day",
       "djerba-houmt-souk-night-walk-street-food"
     ],
@@ -356,7 +356,7 @@
       "en": "Grand Djerba & South Discovery"
     },
     "summary": {
-      "en": "Five days of island and desert highlights: Djerba cultural day, Chenini sunset with dinner, two days to Tozeur and mountain oases, and a Houmt Souk evening walk. For guests staying on Djerba."
+      "en": "Five days of island and desert highlights: Djerba cultural day, the Berber villages of Tataouine and Chenini, two days to Tozeur and the mountain oases, and a Houmt Souk evening walk. For guests staying on Djerba."
     }
   }
 ]

@@ -32,20 +32,24 @@ const AUTHORISED_DJERBA = [
   "djerba-tozeur-matmata-douz-two-day",
   "djerba-tataouine-chenini-berber-villages-day",
   "djerba-douz-matmata-toujane-jeep-day",
-  "djerba-matmata-toujane-berber-day",
   "djerba-houmt-souk-night-walk-street-food",
   "djerba-guellala-pottery-museum-sunset",
   "djerba-lac-sale-douiret-berber-day",
   "djerba-sahara-camp-overnight-4x4",
-  "djerba-ksar-ghilane-sunset-4x4",
+];
+// Excluded as specialist activities that need contractors the operator has
+// not secured (docs/DJERBA-SUPPLIER-INVENTORY.md). They must never appear.
+const EXCLUDED_DJERBA = [
+  "djerba-buggy-beach-and-off-road",
+  // Removed on 21 December as duplicates of the Tataouine & Chenini day, the
+  // Douz, Matmata & Toujane 4x4 day and the Ksar Ghilane & Matmata 4x4 day.
   "djerba-tataouine-chenini-half-day",
   "djerba-tataouine-chenini-sunset-dinner",
   "djerba-three-deserts-tataouine-day",
   "djerba-star-wars-tataouine-matmata-private",
+  "djerba-matmata-toujane-berber-day",
+  "djerba-ksar-ghilane-sunset-4x4",
 ];
-// Excluded as specialist activities that need contractors the operator has
-// not secured (docs/DJERBA-SUPPLIER-INVENTORY.md). They must never appear.
-const EXCLUDED_DJERBA = ["djerba-buggy-beach-and-off-road"];
 // The Djerba-start programme removed on 19 December must never be restored.
 const REMOVED = ["five-day-troglodytes-ksour-and-grand-erg"];
 
@@ -66,7 +70,7 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     expect(destinations.map((d) => d.slug).sort()).toEqual([...MAINLAND, "djerba"].sort());
   });
 
-  it("authorises exactly the seven Djerba products from the one supplier offer", () => {
+  it("authorises exactly the twelve Djerba products, with no duplicate routes", () => {
     expect([...DJERBA_PRODUCT_SLUGS].sort()).toEqual([...AUTHORISED_DJERBA].sort());
     const fromDjerba = tours.filter((t) => t.departureCitySlugs.includes("djerba")).map((t) => t.slug);
     expect(fromDjerba.sort()).toEqual([...AUTHORISED_DJERBA].sort());
