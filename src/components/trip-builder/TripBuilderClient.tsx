@@ -4,10 +4,12 @@ import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import {
   findListedHotelByName,
   getListedHotel,
+  hasHotelList,
   hasPickupSchedule,
   pickupTimesForHotel,
-} from "@/lib/djerbaPickup";
+} from "@/lib/hotelPickup";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useToday } from "@/lib/useToday";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import {
@@ -460,7 +462,20 @@ function localizeTripConflict(
   };
 }
 
-export function TripBuilderClient({
+/**
+ * The plan's dates, defaults and availability all start from today. The page
+ * is prerendered, possibly days earlier, so the planner mounts only once the
+ * browser knows today's date: server HTML and first client render then agree.
+ */
+export function TripBuilderClient(props: TripBuilderClientProps) {
+  const today = useToday();
+  if (!today) {
+    return <div data-testid="tb-loading" aria-busy="true" className="min-h-[70vh]" />;
+  }
+  return <TripBuilderPlanner {...props} />;
+}
+
+function TripBuilderPlanner({
   tours,
   attractions,
   collections,
@@ -807,17 +822,17 @@ export function TripBuilderClient({
       ? targetAttractionDate
       : (tripDays[0] ?? startDate);
 
-  // Djerba plans choose a listed hotel; each excursion then shows its planned pickup.
-  // The hotel picked in the list; a name restored from a saved plan counts only
-  // when it is exactly a listed name and the guest has not edited it since.
-  const planHotel =
-    departureCitySlug !== "djerba"
-      ? undefined
-      : hotelTouched
-        ? getListedHotel(pickedHotelId)
-        : (getListedHotel(pickedHotelId) ?? findListedHotelByName(hotelName));
-  const planPickupText = (tourSlug: string): string => {
-    const times = pickupTimesForHotel(tourSlug, planHotel?.id);
+  // Towns with an operator hotel list choose a listed hotel; each excursion then
+  // shows its planned pickup. A hotel counts only for its own town's list, and a
+  // name restored from a saved plan only when it is exactly a listed name and
+  // the guest has not edited it since.
+  const planHotel = !hasHotelList(departureCitySlug)
+    ? undefined
+    : hotelTouched
+      ? getListedHotel(pickedHotelId, departureCitySlug)
+      : (getListedHotel(pickedHotelId, departureCitySlug) ?? findListedHotelByName(departureCitySlug, hotelName));
+  const planPickupText = (tourSlug: string, city: string = departureCitySlug): string => {
+    const times = pickupTimesForHotel(tourSlug, city, planHotel?.id);
     if (times.length === 0) {
       return tx(locale, "Pickup time confirmed by your guide", "Godzinę odbioru potwierdzi przewodnik");
     }
@@ -1741,13 +1756,13 @@ export function TripBuilderClient({
         ].join("; ")}`
       : "";
 
-    const pickupSummary =
-      departureCitySlug === "djerba"
-        ? items
-            .filter((item) => hasPickupSchedule(item.tourSlug))
-            .map((item) => `${tourBySlug.get(item.tourSlug)?.title ?? item.tourSlug}: ${planPickupText(item.tourSlug)}`)
-            .join("; ")
-        : "";
+    const pickupSummary = items
+      .filter((item) => hasPickupSchedule(item.tourSlug, item.departureCitySlug))
+      .map(
+        (item) =>
+          `${tourBySlug.get(item.tourSlug)?.title ?? item.tourSlug}: ${planPickupText(item.tourSlug, item.departureCitySlug)}`,
+      )
+      .join("; ");
 
     const combinedNotes = [
       specialRequests.trim(),
@@ -1994,9 +2009,11 @@ export function TripBuilderClient({
                       </select>
                     </div>
                     )}
-                    {departureCitySlug === "djerba" ? (
+                    {hasHotelList(departureCitySlug) ? (
                     <div className="min-w-0 sm:col-span-2" data-testid="tb-hotel-picker">
                       <HotelPickupPicker
+                        key={departureCitySlug}
+                        city={departureCitySlug}
                         testId="tb"
                         value={{ hotelId: planHotel?.id, hotelText: hotelName }}
                         onChange={(next) => {
@@ -3212,12 +3229,12 @@ export function TripBuilderClient({
                                           item.departureCitySlug,
                                       })}
                                     </p>
-                                    {item.departureCitySlug === "djerba" && hasPickupSchedule(item.tourSlug) && (
+                                    {hasPickupSchedule(item.tourSlug, item.departureCitySlug) && (
                                       <p
                                         className="mt-0.5 text-[13px] font-semibold leading-snug text-ink"
                                         data-testid={`tb-item-pickup-${item.tourSlug}`}
                                       >
-                                        {planPickupText(item.tourSlug)}
+                                        {planPickupText(item.tourSlug, item.departureCitySlug)}
                                       </p>
                                     )}
                                   </div>
@@ -3611,7 +3628,17 @@ export function TripBuilderClient({
                                       const title = issueTour?.title ?? issueSlug ?? "";
                                       return (
                                         <li key={`${issue}-${issueSlug}`} className="flex flex-wrap items-center gap-x-2">
-                                          {packagesCopy.issue[issue](title)}
+                                          {packagesCopy.issue[issue](issue === "minimum" ? String(activePackage.minGuests?.value ?? "") : title)}
+                                          {issue === "minimum" && activePackage.minGuests && (
+                                            <button
+                                              type="button"
+                                              data-testid="tb-package-set-minimum"
+                                              onClick={() => setAdults(activePackage.minGuests!.value)}
+                                              className="min-h-11 cursor-pointer font-bold underline underline-offset-4 hover:text-accent"
+                                            >
+                                              {packagesCopy.setMinimum(activePackage.minGuests.value)}
+                                            </button>
+                                          )}
                                           {issue === "missing" && issueTour && (
                                             <button
                                               type="button"

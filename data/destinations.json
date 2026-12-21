@@ -503,7 +503,7 @@
       33.8756,
       10.8575
     ],
-    "description": "Tunisia's largest island, with its own excursions: a crocodile park and heritage museum, a half-day island tour, a private heritage day, a full-day 4x4 trip to Matmata and Ksar Ghilane, and two-day journeys into the south. Your pickup time depends on your hotel.",
+    "description": "Tunisia's largest island, with its own excursions: a crocodile park and heritage museum, a half-day island tour, a cultural and Berber heritage day, a full-day 4x4 trip to Matmata and Ksar Ghilane, a day in the Tataouine villages, and two-day journeys into the south. Your pickup time depends on your hotel.",
     "heroImageId": "djerba-dome-shrine",
     "heroImagePath": "/images/destinations/djerba-dome-shrine.webp",
     "pickupNotes": "Pickups from hotels across Djerba. Choose your hotel to see its pickup time; if it is not listed, the guide confirms the pickup. Djerba excursions cannot be combined with mainland pickups.",
@@ -579,8 +579,8 @@
         "answer": "Choose your hotel on the excursion page and the planned pickup time appears. If your hotel is not in the list, the guide confirms the pickup with you. Times come from the operator's schedule and are reconfirmed before your trip."
       },
       {
-        "question": "Why are Djerba prices on request?",
-        "answer": "Djerba prices are being reviewed. Each excursion is quoted on request until the operator approves a published price."
+        "question": "Why are some Djerba prices on request?",
+        "answer": "The operator has set prices for the crocodile park and the cultural day. The other Djerba excursions are quoted on request until the operator approves a published price."
       }
     ]
   }

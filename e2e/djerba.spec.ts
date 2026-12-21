@@ -6,16 +6,17 @@ const DJERBA = [
   "djerba-hidden-gems-half-day",
   "djerba-cultural-and-berber-heritage-day",
   "djerba-ksar-ghilane-matmata-jeep-day",
+  "djerba-tataouine-chenini-berber-villages-day",
   "djerba-south-tunisia-two-day",
   "djerba-tozeur-matmata-douz-two-day",
 ];
 
 test.describe("Djerba island hub", () => {
   for (const lang of ["en", "pl"]) {
-    test(`Djerba lists only its six island excursions (${lang})`, async ({ page }) => {
+    test(`Djerba lists only its seven island excursions (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/tours?city=djerba`);
       const cards = page.getByTestId("catalogue-results-grid").locator("article");
-      await expect(cards).toHaveCount(6);
+      await expect(cards).toHaveCount(DJERBA.length);
       for (const slug of DJERBA) {
         await expect(cards.locator(`h3 a[href*="${slug}"]`)).toHaveCount(1);
       }
@@ -27,12 +28,23 @@ test.describe("Djerba island hub", () => {
       expect(hub?.status()).toBe(200);
       await expect(page.locator("h1")).toContainText(lang === "pl" ? "Dżerba" : "Djerba");
 
-      const tour = await page.goto(`/${lang}/tours/${DJERBA[0]}`);
+      const tour = await page.goto(`/${lang}/tours/${DJERBA[1]}`);
       expect(tour?.status()).toBe(200);
       await expect(page.locator("main")).toContainText(lang === "pl" ? /na zapytanie/i : /on request/i);
       await expect(page.locator("main")).not.toContainText(/€\s?0(?![\d,.])|EUR\s?0(?![\d,.])/);
     });
   }
+
+  test("the operator's two Djerba prices are shown per adult", async ({ page }) => {
+    for (const [slug, price] of [
+      ["djerba-crocodile-park-heritage-museum", "€45"],
+      ["djerba-cultural-and-berber-heritage-day", "€35"],
+    ]) {
+      await page.goto(`/en/tours/${slug}`);
+      await expect(page.locator("main"), slug).toContainText(price);
+    }
+    await expect(page.locator("main")).not.toContainText(/private (transport|vehicle|driver)/i);
+  });
 
   test("mainland catalogues never offer a Djerba excursion", async ({ page }) => {
     for (const city of ["monastir", "sousse", "hammamet", "tunis", "mahdia", "port-el-kantaoui"]) {

@@ -22,16 +22,23 @@ describe("regional price list", () => {
     }
   });
 
-  it("lists Djerba prices on request, or as a proposal awaiting the operator", () => {
+  it("lists Djerba prices from the operator, on request, or as a proposal awaiting the operator", () => {
     const djerba = rows.filter((row) => Object.keys(row.cities).includes("djerba"));
-    expect(djerba).toHaveLength(6);
+    expect(djerba).toHaveLength(7);
+    const operatorPriced: Record<string, number | null> = {
+      "djerba-crocodile-park-heritage-museum": 45,
+      "djerba-cultural-and-berber-heritage-day": 35,
+    };
     for (const row of djerba) {
       const entry = row.cities.djerba!;
       for (const tier of ["standard", "vip"] as const) {
         const prices = entry[tier];
         if (!prices) continue;
-        // A per-person Djerba price appears only as a proposal awaiting the operator.
-        if (prices.from === null) expect(prices.status, row.slug).toBe("on-request");
+        // A per-person Djerba price is the operator's own, or a proposal awaiting the operator.
+        if (row.slug in operatorPriced) {
+          expect(prices.from, row.slug).toBe(operatorPriced[row.slug]);
+          expect(prices.status, row.slug).toBe("client-confirmed");
+        } else if (prices.from === null) expect(prices.status, row.slug).toBe("on-request");
         else expect(prices.status, row.slug).toBe("proposed");
       }
     }

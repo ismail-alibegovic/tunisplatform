@@ -53,34 +53,53 @@ export default async function PackagePage({ params }: { params: Params }) {
             <p className="text-sm font-bold uppercase tracking-[0.12em] text-accent">{copy.eyebrow}</p>
             <h1 className="type-display-page mt-2">{pickLocalized(pkg.title, lang)}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate">{pickLocalized(pkg.summary, lang)}</p>
-            <p className="mt-4 font-bold">
-              {copy.excursions(tours.length)} · {copy.days(days)}
+            <p data-testid="package-count" className="mt-4 font-bold">
+              {copy.countLine(tours.length)}
             </p>
             {season && (
               <p data-testid="package-season" className="mt-1 font-semibold text-accent">
                 {copy.season}: {season}
               </p>
             )}
-            <div data-testid="package-summary-price" className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-3 border-t border-ink/15 pt-4">
-              <p>
-                <span className="block text-sm text-slate">{copy.separately}</span>
-                <span className="text-xl tabular-nums">{formatPriceEur(quote.combined, lang)}</span>
-              </p>
-              <p>
-                <span className="block text-sm text-slate">{copy.save}</span>
-                <span className="text-xl font-bold tabular-nums text-olive">
-                  {formatPriceEur(quote.saving, lang)} ({quote.savingPercent}%)
-                </span>
-              </p>
-              <p>
-                <span className="block text-sm text-slate">{copy.packagePrice}</span>
-                <span className="text-[2.2rem] font-extrabold leading-none tabular-nums tracking-[-0.05em]">
+            <div data-testid="package-summary-price" className="mt-6 border-t border-ink/15 pt-4">
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className="text-[2.4rem] font-extrabold leading-none tabular-nums tracking-[-0.05em]">
                   {formatPriceEur(quote.price, lang)}
-                </span>{" "}
-                <span className="text-sm text-slate">{copy.perPerson}</span>
+                </span>
+                <span className="font-semibold">{copy.perPerson}</span>
+              </p>
+              <p data-testid="package-all-included" className="mt-1 font-bold uppercase tracking-[0.04em] text-petrol">
+                {copy.allIncluded(tours.length)}
+              </p>
+              <p className="mt-1 tabular-nums text-slate">
+                {copy.separatelyLine(formatPriceEur(quote.combined, lang), formatPriceEur(quote.saving, lang))} ({quote.savingPercent}%)
               </p>
             </div>
-            <p className="mt-1 text-[13px] text-slate">{copy.priceFrom(town(quote.city))}</p>
+            <dl className="mt-4 space-y-1 text-[15px] leading-snug">
+              <div data-testid="package-minimum">
+                <dt className="sr-only">{copy.minimumLabel}</dt>
+                <dd>
+                  {pkg.minGuests ? (
+                    <>
+                      <span className="font-bold">{copy.minimum(pkg.minGuests.value)}</span>
+                      {pkg.minGuests.status === "proposed" && (
+                        <span className="block text-[13px] text-slate">{copy.minimumProposed}</span>
+                      )}
+                    </>
+                  ) : (
+                    <span className="font-bold">{copy.minimumUnset}</span>
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt className="sr-only">{copy.stayLabel}</dt>
+                <dd className="text-slate">{copy.stay(days)}</dd>
+              </div>
+              <div>
+                <dt className="sr-only">{copy.cities}</dt>
+                <dd className="text-slate">{copy.departing(town(quote.city))}</dd>
+              </div>
+            </dl>
             <LocaleLink
               href={`/build-your-trip?package=${pkg.slug}&city=${quote.city}`}
               data-testid="package-book"

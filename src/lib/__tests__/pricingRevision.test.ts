@@ -236,7 +236,7 @@ describe("removed products", () => {
       expect(routes[slug], slug).toBeUndefined();
       expect(text).not.toContain(slug);
     }
-    expect(tours).toHaveLength(58);
+    expect(tours).toHaveLength(59);
   });
 });
 
@@ -257,7 +257,7 @@ describe("packages", () => {
       expect(pkg.status).toBe("proposed");
       expect(pkg.title.pl).not.toBe(pkg.title.en);
       for (const slug of pkg.tours) expect(bySlug.has(slug), `${pkg.slug}: ${slug}`).toBe(true);
-      const anyCity = (["monastir", "hammamet", "sousse", "tunis", "mahdia", "port-el-kantaoui"] as const)
+      const anyCity = (["monastir", "hammamet", "sousse", "tunis", "mahdia", "port-el-kantaoui", "djerba"] as const)
         .map((c) => quotePackage(pkg, bySlug, c))
         .find(Boolean);
       expect(anyCity, pkg.slug).toBeTruthy();
@@ -282,22 +282,22 @@ describe("packages", () => {
   ];
 
   it("discount the plan once, for the whole party", () => {
-    const plan = pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 2, packageSlug: essential.slug });
+    const plan = pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug });
     const quote = quotePackage(essential, bySlug, city)!;
     expect(plan.package?.eligible).toBe(true);
     expect(plan.subtotal).toBe(quote.combined);
     expect(plan.discount).toBe(quote.saving);
     expect(plan.perPerson).toBe(quote.price);
-    expect(plan.party).toBe(quote.price * 2);
+    expect(plan.party).toBe(quote.price * 4);
   });
 
   it("never discount a supplement or a second copy of an excursion", () => {
-    const base = pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 1, packageSlug: essential.slug });
+    const base = pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug });
     const camp = pricePlan({
       trips: trips().map((t) => (t.slug === "two-day-sahara-express" ? { ...t, option: "camp" as const } : t)),
       tours: bySlug,
       tier: "standard",
-      adults: 1,
+      adults: 4,
       packageSlug: essential.slug,
     });
     expect(camp.supplements).toBe(20);
@@ -307,7 +307,7 @@ describe("packages", () => {
       trips: trips([{ slug: "el-jem-kairouan-day" }]),
       tours: bySlug,
       tier: "standard",
-      adults: 1,
+      adults: 4,
       packageSlug: essential.slug,
     });
     expect(twice.discount).toBe(base.discount);
@@ -316,7 +316,7 @@ describe("packages", () => {
 
   it("withhold the discount when the package is broken", () => {
     const run = (input: Partial<Parameters<typeof pricePlan>[0]>) =>
-      pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 1, packageSlug: essential.slug, ...input });
+      pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug, ...input });
     const missing = run({ trips: trips().slice(1) });
     expect(missing.discount).toBe(0);
     expect(missing.package?.issues).toEqual([{ issue: "missing", slug: essential.tours[0] }]);
@@ -328,13 +328,49 @@ describe("packages", () => {
       trips: roman.tours.map((slug, i) => ({ id: `r${i}`, slug, city: "monastir" as const })),
       tours: bySlug,
       tier: "standard",
-      adults: 1,
+      adults: 4,
       packageSlug: roman.slug,
     });
     expect(wrongTown.discount).toBe(0);
     expect(wrongTown.package?.issues.map((i) => i.issue)).toContain("city");
     const vip = run({ tier: "vip", trips: [{ id: "v", slug: "nine-day-unesco-heritage-journey", city }, ...trips()] });
     expect(vip.onRequest).toBe(1);
+  });
+
+  it("apply the package price only from the package minimum, counting adults", () => {
+    expect(essential.minGuests).toEqual({ value: 4, status: "proposed" });
+    const run = (adults: number) =>
+      pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults, packageSlug: essential.slug });
+    const three = run(3);
+    expect(three.discount).toBe(0);
+    expect(three.package?.eligible).toBe(false);
+    expect(three.package?.issues).toEqual([{ issue: "minimum" }]);
+    expect(three.perPerson).toBe(three.subtotal);
+    const four = run(4);
+    expect(four.package?.eligible).toBe(true);
+    expect(four.party).toBe(four.perPerson * 4);
+  });
+
+  it("price the Djerba culture and crocodiles proposal from the two operator prices, once", () => {
+    const djerba = PACKAGES.find((p) => p.slug === "djerba-culture-and-crocodiles")!;
+    const q = quotePackage(djerba, bySlug, "djerba")!;
+    expect(q.items.map((i) => i.price)).toEqual([35, 45]);
+    expect(q.combined).toBe(80);
+    expect(q.saving).toBe(8);
+    expect(q.price).toBe(72);
+    expect(djerba.status).toBe("proposed");
+    expect(quotePackage(djerba, bySlug, "monastir")).toBeNull();
+  });
+
+  it("show a saving that adds up and a percent that matches it", () => {
+    for (const pkg of PACKAGES) {
+      for (const city of ["monastir", "hammamet", "sousse", "tunis", "mahdia", "port-el-kantaoui", "djerba"] as const) {
+        const q = quotePackage(pkg, bySlug, city);
+        if (!q) continue;
+        expect(Math.round((q.price + q.saving) * 100), `${pkg.slug}/${city}`).toBe(Math.round(q.combined * 100));
+        expect(q.savingPercent, `${pkg.slug}/${city}`).toBe(Math.round((q.saving / q.combined) * 100));
+      }
+    }
   });
 
   it("say when a package only runs in season", () => {

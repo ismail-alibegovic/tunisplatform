@@ -1,5 +1,5 @@
 {
-  "rule": "Adaymore price = verified competitor price in EUR minus EUR 10, for the same pricing unit. Never zero or negative, no second discount. Proposed prices stay pending until the operator approves them.",
+  "rule": "A price the operator gives directly wins. Otherwise: Adaymore price = verified supplier price in EUR minus EUR 10, for the same pricing unit. Never zero or negative, no second discount. Proposed prices stay pending until the operator approves them.",
   "supplier": {
     "name": "Tours Sans Soucis",
     "profileUrl": "https://www.getyourguide.com/en-gb/tours-sans-soucis-s410907/"
@@ -14,11 +14,14 @@
       "unit": "per-person",
       "verifiedPriceEur": null,
       "verifiedOn": null,
-      "status": "pending-verification",
+      "status": "operator-confirmed",
       "providerEvidence": "Index snapshot of the listing names Tours sans soucis as activity provider (4.9 from 34 reviews).",
       "usdSnapshots": "USD 26-29 per person (several snapshots)",
       "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR.",
-      "note": "Group tour, 2.5 h, hotel pickup, entry to the crocodile park and the Lalla Hadria museum. Equivalent unit: per person."
+      "note": "Group tour, 2.5 h, hotel pickup, entry to the crocodile park and the Lalla Hadria museum. Equivalent unit: per person.",
+      "operatorPriceEur": 45,
+      "operatorConfirmedOn": "2026-12-20",
+      "operatorSource": "WhatsApp, Zohajr, 19:05 and follow-up: EUR 45 per person."
     },
     {
       "slug": "djerba-hidden-gems-half-day",
@@ -36,17 +39,20 @@
     },
     {
       "slug": "djerba-cultural-and-berber-heritage-day",
-      "variantId": "djb-culture-pvt",
+      "variantId": "djb-culture-day",
       "listingId": "t1068195",
       "listingUrl": "https://www.getyourguide.com/souk-de-houmt-l142890/explorez-djerba-autrement-tour-culturel-et-berbere-excursion-privee-t1068195/",
       "unit": "per-person",
       "verifiedPriceEur": null,
       "verifiedOn": null,
-      "status": "pending-verification",
+      "status": "operator-confirmed",
       "providerEvidence": "Index snapshot of the listing names Tours sans soucis as provider.",
       "usdSnapshots": "USD 103-141 per person (snapshots disagree by 35%)",
       "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR. The unit (per person or per private group) and group size must also be confirmed on the page.",
-      "note": "Private day. Must not be compared with a shared per-person price."
+      "note": "Day across the island without the crocodile park. Modelled as one per-adult price; whether the vehicle is shared or private, and any minimum party, are to be confirmed by the operator. The EUR 42 competitor card includes the crocodile park, so it is not a like-for-like benchmark.",
+      "operatorPriceEur": 35,
+      "operatorConfirmedOn": "2026-12-20",
+      "operatorSource": "WhatsApp, Zohajr, 19:01 'Cijena kod nas 35€' and 19:15 'Ova bez crocodile': EUR 35 per person, without the crocodile park."
     },
     {
       "slug": "djerba-ksar-ghilane-matmata-jeep-day",
@@ -89,6 +95,21 @@
       "usdSnapshots": "none found",
       "missing": "The listing page returned HTTP 403 to automated access, which was not bypassed. Needed: the adult price in EUR, the pricing unit and the date, read on the listing page with the currency set to EUR. No snapshot showed any price, even in USD.",
       "note": "Two days, one night in Tozeur. Itinerary in the snapshot: ferry from Djerba, El Hamma, Matmata, Douz, Chott el Djerid, Tozeur medina, Chebika, Tamerza, film sets."
+    },
+    {
+      "slug": "djerba-tataouine-chenini-berber-villages-day",
+      "variantId": "djb-tataouine-grp",
+      "listingId": "tss-site:visite-dune-journee-aux-villages-de-tataouine-et-chenini",
+      "listingUrl": "https://tours-sans-soucis.com/voyage/visite-dune-journee-aux-villages-de-tataouine-et-chenini/",
+      "unit": "per-person",
+      "verifiedPriceEur": null,
+      "verifiedOn": null,
+      "status": "pending-verification",
+      "providerEvidence": "Supplier's own website (programme URL on tours-sans-soucis.com); the site could not be reached from this environment on 2026-12-21 (DNS failure).",
+      "observedStartingPriceEur": 59,
+      "proposedIfVerifiedEur": 49,
+      "missing": "Read the programme page in a normal browser: adult price in EUR, unit, lunch and entry inclusions, departure time. If the page shows EUR 59 per adult for the same day, the proposed price is EUR 49.",
+      "note": "One-day land tour: Roman causeway, Chahbania salt flat, Tataouine, Chenini, Ksar Hadada. Distinct from the two-day south trip."
     }
   ]
 }

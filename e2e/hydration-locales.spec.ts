@@ -50,3 +50,22 @@ test("Bosnian dates and prices use Bosnian forms in the browser", async ({ page 
   expect(formatted).toEqual(["decembar", "1.234,50\u00a0€"]);
   await expect(page.locator("body")).not.toContainText(/\bM1[0-2]\b|\bM0[1-9]\b/);
 });
+
+// Pages are prerendered at build time. A guest opening them days later must not
+// get a different first render: anything that depends on today waits for the
+// browser's date (once the source of React error #418 on tour and planner pages).
+test("no hydration error when a page is opened days after the build", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.install({ time: new Date(Date.now() + 9 * 24 * 60 * 60 * 1000) });
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" && /hydrat|#418|#423|#425|did not match/i.test(message.text())) {
+      errors.push(`${page.url()}: ${message.text()}`);
+    }
+  });
+  for (const path of ["/it", "/it/tours/el-jem-kairouan-monastir-heritage", "/en/build-your-trip", "/en/circuits/ten-day-grand-tour-of-tunisia"]) {
+    await page.goto(path);
+    await waitForInteractive(page);
+  }
+  expect(errors).toEqual([]);
+});

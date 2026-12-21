@@ -1,7 +1,7 @@
 "use client";
 
 import { PickupFinder } from "@/components/pickup/PickupFinder";
-import { pickupRangeFor } from "@/lib/djerbaPickup";
+import { pickupRangeFor } from "@/lib/hotelPickup";
 import { formatPickupRanges } from "@/lib/pickupDisplay";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { CalendarPlus, Check, ChevronDown, Clock3, MapPin, Tag, Undo2, X } from "lucide-react";
@@ -324,7 +324,7 @@ export function TourDetailClient({
     tour.familyFriendly ? copy.familyYes : copy.familyNo,
   ].filter(Boolean);
 
-  const hotelRanges = activeOption.citySlug === "djerba" ? pickupRangeFor(tour.slug) : [];
+  const hotelRanges = pickupRangeFor(tour.slug, activeOption.citySlug);
   const keyFacts = [
     { Icon: Clock3, label: td.duration, value: durationText, note: undefined },
     ...(hotelRanges.length > 0
@@ -873,7 +873,7 @@ export function TourDetailClient({
               <p className="mt-2 max-w-[36rem] text-slate">
                 {tx(locale, "Your pickup time depends on your hotel. Find it below.", "Godzina odbioru zależy od hotelu. Sprawdź ją poniżej.")}
               </p>
-              <PickupFinder tourSlug={tour.slug} />
+              <PickupFinder key={activeOption.citySlug} tourSlug={tour.slug} city={activeOption.citySlug} />
             </div>
           )}
           {hotelRanges.length === 0 && activeCityPickups.length > 0 && (

@@ -1155,6 +1155,34 @@
   "en": "to be confirmed with the booking",
   "pl": true
  },
+ "18ohholvwda": {
+  "en": "No departure can be booked online at the moment. Ask us for a date.",
+  "pl": true
+ },
+ "8qeyb749sz": {
+  "en": "Previous month with departures",
+  "pl": true
+ },
+ "2fuex05ferh": {
+  "en": "Next month with departures",
+  "pl": true
+ },
+ "uhplrar3i7": {
+  "en": "Starts {0}, ends {1}",
+  "pl": true
+ },
+ "12vmd9mlbqc": {
+  "en": "We will suggest a date with your quote.",
+  "pl": true
+ },
+ "umzazow4v0": {
+  "en": "Choose a highlighted start date.",
+  "pl": true
+ },
+ "dckqlzebw": {
+  "en": "Suggest another date",
+  "pl": true
+ },
  "sgmuf3e2eb": {
   "en": "Operated by: {0}",
   "pl": true
@@ -1193,14 +1221,6 @@
  },
  "2f5qoeub9ye": {
   "en": "Checkpoint {0}: {1}",
-  "pl": true
- },
- "smel537sc3": {
-  "en": "Find your pickup time",
-  "pl": true
- },
- "bqozszou7d": {
-  "en": "Excursion",
   "pl": true
  },
  "1j25cy6x3hc": {
@@ -1255,12 +1275,28 @@
   "en": "Based on the operator's {0} timetable. Your guide reconfirms the time before your trip.",
   "pl": true
  },
+ "1gyb2vnx4uq": {
+  "en": "Local time in Tunisia, from the operator's pickup sheet for your hotel. Your guide reconfirms it the day before.",
+  "pl": true
+ },
+ "255emae7imc": {
+  "en": "The operator's sheet gives no time for this hotel on this excursion. Your guide will confirm your pickup time.",
+  "pl": true
+ },
  "fw6l6k5mwb": {
   "en": "Your hotel is not on the operator's list. Your guide will confirm your pickup time. No time is assumed.",
   "pl": true
  },
  "6hsmqht7eu": {
   "en": "Choose your hotel to see your pickup time.",
+  "pl": true
+ },
+ "smel537sc3": {
+  "en": "Find your pickup time",
+  "pl": true
+ },
+ "bqozszou7d": {
+  "en": "Excursion",
   "pl": true
  },
  "cx2rqeopr3": {
@@ -7678,15 +7714,61 @@
   "en": "All packages",
   "pl": true
  },
- "1euri8qzwfh": {
-  "en": "ƒ packages.excursions",
+ "ttiakypfyg": {
+  "en": "ƒ packages.countLine",
   "pl": true,
-  "fn": "(n) => `${n} excursions`"
+  "fn": "(n) => `${n} excursions · one package`"
  },
- "75ye8ffavo": {
-  "en": "ƒ packages.days",
+ "26x4wo7t24r": {
+  "en": "ƒ packages.allIncluded",
   "pl": true,
-  "fn": "(n) => `at least ${n} days`"
+  "fn": "(n) => `all ${n} excursions included`"
+ },
+ "22qsq00a3mz": {
+  "en": "ƒ packages.separatelyLine",
+  "pl": true,
+  "fn": "(combined, saving) => `${combined} booked separately · Save ${saving}`"
+ },
+ "189xux5jlfk": {
+  "en": "ƒ packages.minimum",
+  "pl": true,
+  "fn": "(n) => `Minimum ${n} guests`"
+ },
+ "1l31jlcwjtu": {
+  "en": "Proposed minimum, to be confirmed by the operator. Adults count towards it.",
+  "pl": true
+ },
+ "1ycacbfmtj7": {
+  "en": "Minimum group size to be confirmed. Send a request for a quote.",
+  "pl": true
+ },
+ "wf95ghx1ub": {
+  "en": "ƒ packages.stay",
+  "pl": true,
+  "fn": "(n) => `Recommended stay: at least ${n} days, one excursion per day`"
+ },
+ "1ixumopszsp": {
+  "en": "ƒ packages.departing",
+  "pl": true,
+  "fn": "(city) => `Departing from ${city}`"
+ },
+ "ehkvexvnsl": {
+  "en": "ƒ packages.alsoFrom",
+  "pl": true,
+  "fn": "(cities) => `also from ${cities}`"
+ },
+ "wfnefoxlw7": {
+  "en": "Minimum group",
+  "pl": true
+ },
+ "123k9jbju86": {
+  "en": "ƒ packages.setMinimum",
+  "pl": true,
+  "fn": "(n) => `Plan for ${n} adults`"
+ },
+ "1jdnsykw707": {
+  "en": "Recommended stay",
+  "pl": true
  },
  "25l0foea26z": {
   "en": "Separately",
@@ -7719,11 +7801,6 @@
  "1jxm37hqent": {
   "en": "Runs",
   "pl": true
- },
- "qa6xvqpely": {
-  "en": "ƒ packages.priceFrom",
-  "pl": true,
-  "fn": "(city) => `Prices from ${city}`"
  },
  "dvs3mhzo4o": {
   "en": "Price by town",
@@ -7768,6 +7845,16 @@
   "en": "ƒ packages.issue.clash",
   "pl": true,
   "fn": "(title) => `${title} clashes with another trip.`"
+ },
+ "lryls3hga5": {
+  "en": "ƒ packages.issue.minimum",
+  "pl": true,
+  "fn": "(n) => `The package price needs at least ${n} adults. With fewer, send a request and the operator quotes your party.`"
+ },
+ "18uh3jttkiu": {
+  "en": "ƒ packages.issue.minimum-unset",
+  "pl": true,
+  "fn": "() => \"The package's minimum group size is still to be confirmed, so it is quoted on request.\""
  },
  "zt8nznkr2f": {
   "en": "Remove package",
@@ -10205,6 +10292,14 @@
  },
  "chc43b9w2g": {
   "en": "A week of excursions from your hotel: the capital, the Sahel heritage, the Sahara, Mahdia and Friguia.",
+  "pl": true
+ },
+ "ucf2rjaazt": {
+  "en": "Djerba Culture & Crocodiles",
+  "pl": true
+ },
+ "1zkikdsk30j": {
+  "en": "A full island day with potters, El Ghriba and Djerbahood, then a short morning at the crocodile park and heritage museum on another day. For guests staying on Djerba.",
   "pl": true
  },
  "2dfnezc5475": {

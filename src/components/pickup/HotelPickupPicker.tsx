@@ -5,19 +5,21 @@ import { Check, Clock } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { tx } from "@/lib/i18n/catalog";
 import {
-  PICKUP_REFERENCE_SEASON,
+  DJERBA_REFERENCE_SEASON,
   getListedHotel,
   pickupSessionsFor,
   resolvePickup,
   searchPickupHotels,
   type PickupSelection,
   type PickupSession,
-} from "@/lib/djerbaPickup";
+} from "@/lib/hotelPickup";
 import { cn } from "@/lib/utils";
 
 interface HotelPickupPickerProps {
   /** Without a product the picker only chooses the hotel (Plan Your Own). */
   tourSlug?: string;
+  /** Departure town: only its own hotel list is searched. */
+  city: string;
   value: PickupSelection;
   onChange: (next: PickupSelection) => void;
   /** Prefix for ids and test ids, so two pickers on one page never clash. */
@@ -26,12 +28,13 @@ interface HotelPickupPickerProps {
 }
 
 /**
- * Searchable hotel selector for Djerba excursions. Choosing a listed hotel
+ * Searchable hotel selector for the departure town's hotel list. Choosing a listed hotel
  * shows its planned pickup time at once. A hotel that is not listed never gets
  * a time: the guide confirms the pickup.
  */
 export function HotelPickupPicker({
   tourSlug,
+  city,
   value,
   onChange,
   testId = "pickup",
@@ -46,11 +49,11 @@ export function HotelPickupPicker({
   // What the guest typed. While a hotel is chosen the field shows its name.
   const [query, setQuery] = useState(value.hotelText ?? "");
 
-  const chosen = getListedHotel(value.hotelId);
-  const sessions = useMemo(() => (tourSlug ? pickupSessionsFor(tourSlug) : []), [tourSlug]);
+  const chosen = getListedHotel(value.hotelId, city);
+  const sessions = useMemo(() => (tourSlug ? pickupSessionsFor(tourSlug, city) : []), [tourSlug, city]);
   const sessionChoice = sessions.filter((s) => s.session !== null);
   const needsSession = sessionChoice.length > 1;
-  const matches = useMemo(() => searchPickupHotels(query, 8), [query]);
+  const matches = useMemo(() => searchPickupHotels(city, query, 8), [city, query]);
   const typed = query.trim();
   const showList = open && !chosen;
   // The "not listed" row is the last option.
@@ -59,17 +62,18 @@ export function HotelPickupPicker({
 
   const resolution = resolvePickup({
     tourSlug: tourSlug ?? "",
+    city,
     hotelId: value.hotelId,
     session: value.session,
   });
 
   const emit = (next: PickupSelection) => {
-    const res = resolvePickup({ tourSlug: tourSlug ?? "", hotelId: next.hotelId, session: next.session });
+    const res = resolvePickup({ tourSlug: tourSlug ?? "", city, hotelId: next.hotelId, session: next.session });
     onChange({ ...next, time: res.kind === "scheduled" ? res.time : undefined });
   };
 
   const pickHotel = (hotelId: string) => {
-    const hotel = getListedHotel(hotelId);
+    const hotel = getListedHotel(hotelId, city);
     if (!hotel) return;
     setQuery(hotel.display);
     setOpen(false);
@@ -267,14 +271,31 @@ export function HotelPickupPicker({
               {resolution.hotel.display}
             </p>
             <p className="mt-2 text-[13px] text-slate" data-testid={`${testId}-time-note`}>
-              {tx(
-                locale,
-                "Based on the operator's {0} timetable. Your guide reconfirms the time before your trip.",
-                "Na podstawie rozkładu operatora z {0} r. Przewodnik potwierdza godzinę przed wyjazdem.",
-                PICKUP_REFERENCE_SEASON,
-              )}
+              {resolution.source === "djerba-2025"
+                ? tx(
+                    locale,
+                    "Based on the operator's {0} timetable. Your guide reconfirms the time before your trip.",
+                    "Na podstawie rozkładu operatora z {0} r. Przewodnik potwierdza godzinę przed wyjazdem.",
+                    DJERBA_REFERENCE_SEASON,
+                  )
+                : tx(
+                    locale,
+                    "Local time in Tunisia, from the operator's pickup sheet for your hotel. Your guide reconfirms it the day before.",
+                    "Czas lokalny w Tunezji, z listy odbiorów organizatora dla Twojego hotelu. Przewodnik potwierdza go dzień wcześniej.",
+                  )}
             </p>
           </div>
+        ) : chosen && tourSlug ? (
+          <p
+            className="border border-ink/15 p-3 text-[14px] text-slate"
+            data-testid={`${testId}-guide-confirms`}
+          >
+            {tx(
+              locale,
+              "The operator's sheet gives no time for this hotel on this excursion. Your guide will confirm your pickup time.",
+              "Lista organizatora nie podaje godziny dla tego hotelu na tej wycieczce. Przewodnik potwierdzi godzinę odbioru.",
+            )}
+          </p>
         ) : notListed ? (
           <p
             className="border border-ink/15 p-3 text-[14px] text-slate"

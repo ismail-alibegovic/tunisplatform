@@ -6,8 +6,8 @@ import { ArrowRight } from "lucide-react";
 import { DestinationMap } from "@/components/destinations/DestinationMap";
 import type { DestinationMapMarker } from "@/components/destinations/DestinationMapInner";
 import { SetActiveHubButton } from "@/components/destinations/SetActiveHubButton";
-import { DjerbaPickupFinder } from "@/components/pickup/DjerbaPickupFinder";
-import { hasPickupSchedule } from "@/lib/djerbaPickup";
+import { TownPickupFinder } from "@/components/pickup/TownPickupFinder";
+import { hasPickupSchedule } from "@/lib/hotelPickup";
 import { ExcursionFinder } from "@/components/tours/ExcursionFinder";
 import { Accordion } from "@/components/ui/Accordion";
 import { Crumbs } from "@/components/ui/Crumbs";
@@ -194,13 +194,12 @@ export default async function DestinationDetailPage({
             <p className="mt-4 max-w-md text-lg">
               {fill(copy.pickupBody, { city: town.name })} {getSiteCopy(lang).demo.times}.
             </p>
-            {citySlug === "djerba" && (
-              <DjerbaPickupFinder
-                products={tours
-                  .filter((tour) => hasPickupSchedule(tour.slug))
-                  .map((tour) => ({ slug: tour.slug, title: tour.title }))}
-              />
-            )}
+            <TownPickupFinder
+              city={citySlug}
+              products={tours
+                .filter((tour) => hasPickupSchedule(tour.slug, citySlug))
+                .map((tour) => ({ slug: tour.slug, title: tour.title }))}
+            />
             <ul className="mt-7 border-t border-ink/15">
               {town.pickupZones.map((zone) => (
                 <li key={zone.id} className="border-b border-ink/20 py-4">

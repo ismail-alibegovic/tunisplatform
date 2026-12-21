@@ -1,0 +1,1706 @@
+{
+ "schemaVersion": 1,
+ "sheets": [
+  {
+   "id": "monastir",
+   "hubs": [
+    "monastir"
+   ],
+   "source": {
+    "document": "Operator photographs of printed sheets",
+    "heading": "HORAIRES DE RAMASSAGE DES EXCURSIONS (MONASTIR)",
+    "receivedOn": "2026-12-20",
+    "provenance": "operator-supplied",
+    "confirmation": "operator-timetable",
+    "note": "Pickup times only. The sheets give no operating days, start, return or meal times."
+   },
+   "columns": [
+    "sud-2j",
+    "tcsbs-01j",
+    "kair-eljem",
+    "uthina-sidi-bou",
+    "friguia-half",
+    "friguia-zulu",
+    "bizerte-01j"
+   ],
+   "families": [
+    {
+     "id": "sud-2j",
+     "sourceLabel": "SUD 2J",
+     "productSlugs": [
+      "two-day-sahara-express"
+     ],
+     "match": "probable",
+     "note": "The classic two-day south programme. Other two-day desert trips are not mapped until the operator confirms they use the same pickup."
+    },
+    {
+     "id": "tcsbs-01j",
+     "sourceLabel": "TCSBS 01J",
+     "productSlugs": [
+      "tunis-medina-carthage-sidi-bou-said"
+     ],
+     "match": "exact",
+     "note": "Tunis, Carthage, Sidi Bou Saïd, one day."
+    },
+    {
+     "id": "kair-eljem",
+     "sourceLabel": "KAIR/ELJEM",
+     "productSlugs": [
+      "el-jem-kairouan-day"
+     ],
+     "match": "exact",
+     "note": "Kairouan and El Jem day."
+    },
+    {
+     "id": "uthina-sidi-bou",
+     "sourceLabel": "UDHNA/SIDI BOU",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no Adaymore product yet."
+    },
+    {
+     "id": "friguia-half",
+     "sourceLabel": "FRIGUIA 1/2",
+     "productSlugs": [
+      "friguia-animal-park-family-safari"
+     ],
+     "match": "exact",
+     "note": "Friguia half day (morning)."
+    },
+    {
+     "id": "friguia-zulu",
+     "sourceLabel": "FRIGUIA ZULU",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Afternoon Friguia programme with the Zulu show: no Adaymore product yet; never merged with the half day."
+    },
+    {
+     "id": "bizerte-01j",
+     "sourceLabel": "BIZERTE 01J",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Bizerte day: no Adaymore day excursion yet."
+    }
+   ],
+   "hotels": [
+    {
+     "id": "monastir-habib",
+     "sourceLabel": "Habib",
+     "display": "Habib",
+     "spellingVariants": [],
+     "times": [
+      "05:45",
+      "05:45",
+      "05:45",
+      "05:45",
+      "07:15",
+      "13:00",
+      "05:45"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-regency",
+     "sourceLabel": "Regency",
+     "display": "Regency",
+     "spellingVariants": [],
+     "times": [
+      "05:45",
+      "05:45",
+      "05:45",
+      "05:45",
+      "07:15",
+      "13:00",
+      "05:45"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-serail",
+     "sourceLabel": "Serail",
+     "display": "Serail",
+     "spellingVariants": [
+      "sérail"
+     ],
+     "times": [
+      "06:00",
+      "06:00",
+      "06:00",
+      "06:00",
+      "07:30",
+      "13:10",
+      "06:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-rosa-beach",
+     "sourceLabel": "Rosa Beach",
+     "display": "Rosa Beach",
+     "spellingVariants": [],
+     "times": [
+      "06:00",
+      "06:00",
+      "06:00",
+      "06:00",
+      "07:30",
+      "13:10",
+      "06:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-royal-thalassa",
+     "sourceLabel": "Royal Thalassa",
+     "display": "Royal Thalassa Monastir",
+     "spellingVariants": [],
+     "times": [
+      "06:00",
+      "06:00",
+      "06:00",
+      "06:00",
+      "07:30",
+      "13:10",
+      "06:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-kuriat-palace",
+     "sourceLabel": "Kuriat Palace",
+     "display": "Kuriat Palace",
+     "spellingVariants": [],
+     "times": [
+      "06:05",
+      "06:05",
+      "06:05",
+      "06:05",
+      "07:30",
+      "13:15",
+      "06:05"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-bella-vista",
+     "sourceLabel": "Bella Vista",
+     "display": "Bella Vista",
+     "spellingVariants": [],
+     "times": [
+      "06:05",
+      "06:05",
+      "06:05",
+      "06:05",
+      "07:30",
+      "13:15",
+      "06:05"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-one-resort-jockey",
+     "sourceLabel": "One resort Jockey",
+     "display": "One Resort Jockey",
+     "spellingVariants": [
+      "jockey"
+     ],
+     "times": [
+      "06:10",
+      "06:10",
+      "06:10",
+      "06:10",
+      "07:40",
+      "13:20",
+      "06:10"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-hilton",
+     "sourceLabel": "Hilton",
+     "display": "Hilton",
+     "spellingVariants": [],
+     "times": [
+      "06:10",
+      "06:10",
+      "06:10",
+      "06:10",
+      "07:40",
+      "13:20",
+      "06:10"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-sahara-beach",
+     "sourceLabel": "Sahara Beach",
+     "display": "Sahara Beach",
+     "spellingVariants": [],
+     "times": [
+      "06:15",
+      "06:15",
+      "06:15",
+      "06:15",
+      "07:45",
+      "13:20",
+      "06:15"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-tropicana",
+     "sourceLabel": "Tropicana",
+     "display": "Tropicana",
+     "spellingVariants": [],
+     "times": [
+      "06:15",
+      "06:15",
+      "06:15",
+      "06:15",
+      "07:45",
+      "13:25",
+      "06:15"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-neptunia",
+     "sourceLabel": "Neptunia",
+     "display": "Neptunia",
+     "spellingVariants": [],
+     "times": [
+      "06:15",
+      "06:15",
+      "06:15",
+      "06:15",
+      "07:50",
+      "13:25",
+      "06:15"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-liberty",
+     "sourceLabel": "Liberty",
+     "display": "Liberty",
+     "spellingVariants": [],
+     "times": [
+      "06:15",
+      "06:15",
+      "06:15",
+      "06:15",
+      "07:50",
+      "13:25",
+      "06:15"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-one-resort-aqua",
+     "sourceLabel": "One resort Aqua",
+     "display": "One Resort Aqua Park",
+     "spellingVariants": [
+      "aqua"
+     ],
+     "times": [
+      "06:20",
+      "06:20",
+      "06:20",
+      "06:20",
+      "07:55",
+      "13:30",
+      "06:20"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-shams-holiday",
+     "sourceLabel": "Shams Holiday",
+     "display": "Shams Holiday",
+     "spellingVariants": [],
+     "times": [
+      "06:25",
+      "06:25",
+      "06:25",
+      "06:25",
+      "08:00",
+      "13:30",
+      "06:25"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-caribien-world-mon",
+     "sourceLabel": "Caribien world Mon",
+     "display": "Caribbean World Monastir",
+     "spellingVariants": [
+      "caribien",
+      "caribbean world",
+      "cariben"
+     ],
+     "times": [
+      "06:25",
+      "06:25",
+      "06:25",
+      "06:25",
+      "08:00",
+      "13:30",
+      "06:25"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-houda-golf",
+     "sourceLabel": "Houda Golf",
+     "display": "Houda Golf",
+     "spellingVariants": [],
+     "times": [
+      "06:30",
+      "06:30",
+      "06:30",
+      "06:30",
+      "08:00",
+      "13:35",
+      "06:30"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-mouradi-skanes",
+     "sourceLabel": "Mouradi Skanes",
+     "display": "El Mouradi Skanes",
+     "spellingVariants": [
+      "mouradi skanes"
+     ],
+     "times": [
+      "06:30",
+      "06:30",
+      "06:30",
+      "06:30",
+      "08:10",
+      "13:35",
+      "06:30"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "monastir-blue-beach",
+     "sourceLabel": "Blue Beach",
+     "display": "Blue Beach",
+     "spellingVariants": [],
+     "times": [
+      "06:30",
+      "06:30",
+      "06:30",
+      "06:30",
+      "08:10",
+      "13:35",
+      "06:30"
+     ],
+     "status": "held",
+     "holdReason": "Printed alone on a separate page with the same seven columns. Font and times match the Monastir sheet (identical to Mouradi Skanes), but the page carries no heading, so its zone awaits operator confirmation."
+    }
+   ]
+  },
+  {
+   "id": "hammamet",
+   "hubs": [
+    "hammamet"
+   ],
+   "source": {
+    "document": "Operator photographs of printed sheets",
+    "heading": "HORAIRES DE RAMASSAGE DES EXCURSIONS (HAMT) + continuation page",
+    "receivedOn": "2026-12-20",
+    "provenance": "operator-supplied",
+    "confirmation": "operator-timetable",
+    "note": "Pickup times only. The sheets give no operating days, start, return or meal times."
+   },
+   "columns": [
+    "sud-2j",
+    "tcsbs-01j",
+    "kair-eljem",
+    "uthina-sidi-bou",
+    "friguia-half",
+    "friguia-zulu",
+    "bizerte-01j"
+   ],
+   "families": [
+    {
+     "id": "sud-2j",
+     "sourceLabel": "SUD 2J",
+     "productSlugs": [
+      "two-day-sahara-express"
+     ],
+     "match": "probable",
+     "note": "The classic two-day south programme. Other two-day desert trips are not mapped until the operator confirms they use the same pickup."
+    },
+    {
+     "id": "tcsbs-01j",
+     "sourceLabel": "TCSBS 01J",
+     "productSlugs": [
+      "tunis-medina-carthage-sidi-bou-said"
+     ],
+     "match": "exact",
+     "note": "Tunis, Carthage, Sidi Bou Saïd, one day."
+    },
+    {
+     "id": "kair-eljem",
+     "sourceLabel": "KAIR/ELJEM",
+     "productSlugs": [
+      "el-jem-kairouan-day"
+     ],
+     "match": "exact",
+     "note": "Kairouan and El Jem day."
+    },
+    {
+     "id": "uthina-sidi-bou",
+     "sourceLabel": "UDHNA/SIDI BOU",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no Adaymore product yet."
+    },
+    {
+     "id": "friguia-half",
+     "sourceLabel": "FRIGUIA 1/2",
+     "productSlugs": [
+      "friguia-animal-park-family-safari"
+     ],
+     "match": "exact",
+     "note": "Friguia half day (morning)."
+    },
+    {
+     "id": "friguia-zulu",
+     "sourceLabel": "FRIGUIA ZULU",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Afternoon Friguia programme with the Zulu show: no Adaymore product yet; never merged with the half day."
+    },
+    {
+     "id": "bizerte-01j",
+     "sourceLabel": "BIZERTE 01J",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Bizerte day: no Adaymore day excursion yet."
+    }
+   ],
+   "hotels": [
+    {
+     "id": "hammamet-pyramides",
+     "sourceLabel": "Pyramides",
+     "display": "Pyramides",
+     "spellingVariants": [],
+     "times": [
+      "04:30",
+      "06:30",
+      "04:30",
+      "06:30",
+      "07:15",
+      "12:30",
+      "06:30"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-omar-khayem",
+     "sourceLabel": "Omar Khayem",
+     "display": "Omar Khayam",
+     "spellingVariants": [
+      "omar khayem",
+      "khayyam"
+     ],
+     "times": [
+      "04:30",
+      "06:30",
+      "04:30",
+      "06:30",
+      "07:20",
+      "12:40",
+      "06:30"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-dar-khayem",
+     "sourceLabel": "Dar Khayem",
+     "display": "Dar Khayam",
+     "spellingVariants": [
+      "dar khayem"
+     ],
+     "times": [
+      "04:30",
+      "06:30",
+      "04:30",
+      "06:30",
+      "07:20",
+      "12:40",
+      "06:30"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-delphino-beach",
+     "sourceLabel": "Delphino Beach",
+     "display": "Delphino Beach",
+     "spellingVariants": [
+      "delfino"
+     ],
+     "times": [
+      "04:40",
+      "06:40",
+      "04:40",
+      "06:40",
+      "07:30",
+      "12:50",
+      "06:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-hammamet-beach",
+     "sourceLabel": "Hammamet Beach",
+     "display": "Hammamet Beach",
+     "spellingVariants": [],
+     "times": [
+      "04:40",
+      "06:40",
+      "04:40",
+      "06:40",
+      "07:35",
+      "12:55",
+      "06:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-zenith",
+     "sourceLabel": "Zenith",
+     "display": "Zenith",
+     "spellingVariants": [],
+     "times": [
+      "04:40",
+      "06:40",
+      "04:40",
+      "06:40",
+      "07:40",
+      "13:00",
+      "06:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-president",
+     "sourceLabel": "President",
+     "display": "President",
+     "spellingVariants": [],
+     "times": [
+      "04:45",
+      "06:45",
+      "04:45",
+      "06:45",
+      "07:45",
+      "13:05",
+      "06:45"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-one-resort-premium",
+     "sourceLabel": "One resort Premium",
+     "display": "One Resort Premium",
+     "spellingVariants": [],
+     "times": [
+      "04:50",
+      "06:55",
+      "04:50",
+      "06:55",
+      "07:50",
+      "13:10",
+      "06:55"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-nozha-beach",
+     "sourceLabel": "Nozha beach",
+     "display": "Nozha Beach",
+     "spellingVariants": [],
+     "times": [
+      "05:00",
+      "07:00",
+      "05:00",
+      "07:00",
+      "07:50",
+      "13:10",
+      "07:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-nahrawes",
+     "sourceLabel": "Nahrawes",
+     "display": "Nahrawess",
+     "spellingVariants": [
+      "nahrawes"
+     ],
+     "times": [
+      "05:00",
+      "07:00",
+      "05:00",
+      "07:00",
+      "07:50",
+      "13:10",
+      "07:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-aziza",
+     "sourceLabel": "Aziza",
+     "display": "Aziza",
+     "spellingVariants": [],
+     "times": [
+      "05:05",
+      "07:05",
+      "05:05",
+      "07:05",
+      "07:55",
+      "13:15",
+      "07:05"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-mediterranee",
+     "sourceLabel": "Mediterranee",
+     "display": "Méditerranée",
+     "spellingVariants": [
+      "mediterranee",
+      "mediterranean"
+     ],
+     "times": [
+      "05:05",
+      "07:05",
+      "05:05",
+      "07:05",
+      "07:55",
+      "13:15",
+      "07:05"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-royal-azur",
+     "sourceLabel": "Royal Azur",
+     "display": "Royal Azur",
+     "spellingVariants": [],
+     "times": [
+      "05:15",
+      "07:15",
+      "05:15",
+      "07:15",
+      "08:00",
+      "13:20",
+      "07:15"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-sol-azur",
+     "sourceLabel": "Sol Azur",
+     "display": "Sol Azur",
+     "spellingVariants": [],
+     "times": [
+      "05:15",
+      "07:15",
+      "05:15",
+      "07:15",
+      "08:00",
+      "13:20",
+      "07:15"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-bel-azur",
+     "sourceLabel": "Bel Azur",
+     "display": "Bel Azur",
+     "spellingVariants": [],
+     "times": [
+      "05:15",
+      "07:15",
+      "05:15",
+      "07:15",
+      "08:00",
+      "13:20",
+      "07:15"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-hammamet-hotel",
+     "sourceLabel": "Hammamet Hotel",
+     "display": "Hammamet Hotel",
+     "spellingVariants": [],
+     "times": [
+      "05:20",
+      "07:20",
+      "05:20",
+      "07:20",
+      "08:10",
+      "13:30",
+      "07:20"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-les-orangers-beach",
+     "sourceLabel": "Les orangers beach",
+     "display": "Les Orangers Beach",
+     "spellingVariants": [],
+     "times": [
+      "05:20",
+      "07:20",
+      "05:20",
+      "07:20",
+      "08:10",
+      "13:30",
+      "07:20"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-les-orangers-garden",
+     "sourceLabel": "Les orangers Garden",
+     "display": "Les Orangers Garden",
+     "spellingVariants": [],
+     "times": [
+      "05:20",
+      "07:20",
+      "05:20",
+      "07:20",
+      "08:10",
+      "13:30",
+      "07:20"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-steigenberger",
+     "sourceLabel": "Steigenberger",
+     "display": "Steigenberger",
+     "spellingVariants": [],
+     "times": [
+      "05:25",
+      "07:25",
+      "05:25",
+      "07:25",
+      "08:15",
+      "13:35",
+      "07:25"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-samira",
+     "sourceLabel": "Samira",
+     "display": "Samira",
+     "spellingVariants": [],
+     "times": [
+      "05:30",
+      "07:30",
+      "05:30",
+      "07:30",
+      "08:20",
+      "13:40",
+      "07:30"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-mirage",
+     "sourceLabel": "Mirage",
+     "display": "Mirage",
+     "spellingVariants": [],
+     "times": [
+      "05:30",
+      "07:30",
+      "05:30",
+      "07:30",
+      "08:20",
+      "13:45",
+      "07:30"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-marco-polo",
+     "sourceLabel": "Marco polo",
+     "display": "Marco Polo",
+     "spellingVariants": [],
+     "times": [
+      "05:35",
+      "07:35",
+      "05:35",
+      "07:35",
+      "08:25",
+      "13:45",
+      "07:35"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-medina-solaria",
+     "sourceLabel": "Medina Solaria",
+     "display": "Medina Solaria",
+     "spellingVariants": [],
+     "times": [
+      "05:35",
+      "07:35",
+      "05:35",
+      "07:35",
+      "08:25",
+      "13:45",
+      "07:35"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-lala-baya",
+     "sourceLabel": "Lala Baya",
+     "display": "Lella Baya",
+     "spellingVariants": [
+      "lala baya"
+     ],
+     "times": [
+      "05:40",
+      "07:40",
+      "05:40",
+      "07:40",
+      "08:25",
+      "13:45",
+      "07:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-mouradi-hammamet",
+     "sourceLabel": "Mouradi hammamet",
+     "display": "El Mouradi Hammamet",
+     "spellingVariants": [
+      "mouradi hammamet"
+     ],
+     "times": [
+      "05:40",
+      "07:40",
+      "05:40",
+      "07:40",
+      "08:25",
+      "13:45",
+      "07:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-mouradi-manzah",
+     "sourceLabel": "Mouradi Manzah",
+     "display": "El Mouradi Manzah",
+     "spellingVariants": [
+      "mouradi manzah"
+     ],
+     "times": [
+      "05:40",
+      "07:40",
+      "05:40",
+      "07:40",
+      "08:25",
+      "13:45",
+      "07:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-safir",
+     "sourceLabel": "Safir",
+     "display": "Safir",
+     "spellingVariants": [],
+     "times": [
+      "05:40",
+      "07:40",
+      "05:40",
+      "07:40",
+      "08:25",
+      "13:45",
+      "07:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-diar-lemdina",
+     "sourceLabel": "Diar Lemdina",
+     "display": "Diar Lemdina",
+     "spellingVariants": [
+      "diar el medina"
+     ],
+     "times": [
+      "05:45",
+      "07:50",
+      "05:45",
+      "07:50",
+      "08:30",
+      "13:50",
+      "07:50"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-eden-yasmin",
+     "sourceLabel": "Eden yasmin",
+     "display": "Eden Yasmine",
+     "spellingVariants": [
+      "eden yasmin"
+     ],
+     "times": [
+      "05:45",
+      "07:50",
+      "05:45",
+      "07:50",
+      "08:30",
+      "13:50",
+      "07:50"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-zodiac",
+     "sourceLabel": "Zodiac",
+     "display": "Zodiac",
+     "spellingVariants": [],
+     "times": [
+      "05:45",
+      "07:50",
+      "05:45",
+      "07:50",
+      "08:30",
+      "13:50",
+      "07:50"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-averoes",
+     "sourceLabel": "Averoes",
+     "display": "Averroes",
+     "spellingVariants": [
+      "averoes"
+     ],
+     "times": [
+      "05:45",
+      "07:50",
+      "05:45",
+      "07:50",
+      "08:30",
+      "13:50",
+      "07:50"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-taj-soltan",
+     "sourceLabel": "Taj Soltan",
+     "display": "Taj Sultan",
+     "spellingVariants": [
+      "taj soltan"
+     ],
+     "times": [
+      "05:50",
+      "08:00",
+      "05:50",
+      "08:00",
+      "08:35",
+      "14:00",
+      "08:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-hambra",
+     "sourceLabel": "Hambra",
+     "display": "Alhambra",
+     "spellingVariants": [
+      "hambra"
+     ],
+     "times": [
+      "05:50",
+      "08:00",
+      "05:50",
+      "08:00",
+      "08:35",
+      "14:00",
+      "08:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-medina-belisaire",
+     "sourceLabel": "Medina Belisaire",
+     "display": "Medina Belisaire",
+     "spellingVariants": [
+      "belisaire"
+     ],
+     "times": [
+      "05:50",
+      "08:00",
+      "05:50",
+      "08:00",
+      "08:35",
+      "14:00",
+      "08:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "hammamet-blue-marine",
+     "sourceLabel": "Blue Marine",
+     "display": "Blue Marine",
+     "spellingVariants": [],
+     "times": [
+      "05:50",
+      "08:00",
+      "05:50",
+      "08:00",
+      "08:35",
+      "14:00",
+      "08:00"
+     ],
+     "status": "active"
+    }
+   ]
+  },
+  {
+   "id": "sousse",
+   "hubs": [
+    "sousse",
+    "port-el-kantaoui"
+   ],
+   "source": {
+    "document": "Operator photographs of printed sheets",
+    "heading": "HORAIRES DE RAMASSAGE DES EXCURSIONS (SOUSSE) + continuation page",
+    "receivedOn": "2026-12-20",
+    "provenance": "operator-supplied",
+    "confirmation": "operator-timetable",
+    "note": "Pickup times only. The sheets give no operating days, start, return or meal times."
+   },
+   "columns": [
+    "sud-2j",
+    "tcsbs-01j",
+    "kair-eljem",
+    "uthina-sidi-bou",
+    "friguia-half",
+    "friguia-zulu",
+    "bizerte-01j"
+   ],
+   "families": [
+    {
+     "id": "sud-2j",
+     "sourceLabel": "SUD 2J",
+     "productSlugs": [
+      "two-day-sahara-express"
+     ],
+     "match": "probable",
+     "note": "The classic two-day south programme. Other two-day desert trips are not mapped until the operator confirms they use the same pickup."
+    },
+    {
+     "id": "tcsbs-01j",
+     "sourceLabel": "TCSBS 01J",
+     "productSlugs": [
+      "tunis-medina-carthage-sidi-bou-said"
+     ],
+     "match": "exact",
+     "note": "Tunis, Carthage, Sidi Bou Saïd, one day."
+    },
+    {
+     "id": "kair-eljem",
+     "sourceLabel": "KAIR/ELJEM",
+     "productSlugs": [
+      "el-jem-kairouan-day"
+     ],
+     "match": "exact",
+     "note": "Kairouan and El Jem day."
+    },
+    {
+     "id": "uthina-sidi-bou",
+     "sourceLabel": "UDHNA/SIDI BOU",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no Adaymore product yet."
+    },
+    {
+     "id": "friguia-half",
+     "sourceLabel": "FRIGUIA 1/2",
+     "productSlugs": [
+      "friguia-animal-park-family-safari"
+     ],
+     "match": "exact",
+     "note": "Friguia half day (morning)."
+    },
+    {
+     "id": "friguia-zulu",
+     "sourceLabel": "FRIGUIA ZULU",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Afternoon Friguia programme with the Zulu show: no Adaymore product yet; never merged with the half day."
+    },
+    {
+     "id": "bizerte-01j",
+     "sourceLabel": "BIZERTE 01J",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Bizerte day: no Adaymore day excursion yet."
+    }
+   ],
+   "hotels": [
+    {
+     "id": "sousse-sousse-palace",
+     "sourceLabel": "Sousse Palace",
+     "display": "Sousse Palace",
+     "spellingVariants": [],
+     "times": [
+      "06:40",
+      "06:25",
+      "06:35",
+      "06:25",
+      "07:20",
+      "13:20",
+      "06:25"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-residence-boujafer",
+     "sourceLabel": "Residence Boujafer",
+     "display": "Résidence Boujaafar",
+     "spellingVariants": [
+      "boujafer",
+      "bou jaafar"
+     ],
+     "times": [
+      "06:40",
+      "06:25",
+      "06:35",
+      "06:25",
+      "07:20",
+      "13:20",
+      "06:25"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-riadh-palms",
+     "sourceLabel": "Riadh Palms/Mövenpick",
+     "display": "Riadh Palms",
+     "spellingVariants": [
+      "riadh",
+      "riad palms"
+     ],
+     "times": [
+      "06:30",
+      "06:30",
+      "06:30",
+      "06:30",
+      "07:30",
+      "13:20",
+      "06:30"
+     ],
+     "status": "active",
+     "sharedRow": true
+    },
+    {
+     "id": "sousse-movenpick",
+     "sourceLabel": "Riadh Palms/Mövenpick",
+     "display": "Mövenpick Sousse",
+     "spellingVariants": [
+      "movenpick",
+      "moevenpick"
+     ],
+     "times": [
+      "06:30",
+      "06:30",
+      "06:30",
+      "06:30",
+      "07:30",
+      "13:20",
+      "06:30"
+     ],
+     "status": "active",
+     "sharedRow": true
+    },
+    {
+     "id": "sousse-marabout",
+     "sourceLabel": "Marabout",
+     "display": "Marabout",
+     "spellingVariants": [],
+     "times": [
+      "06:30",
+      "06:35",
+      "06:35",
+      "06:35",
+      "07:35",
+      "13:30",
+      "06:35"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-marhaba-club",
+     "sourceLabel": "Marhaba Club",
+     "display": "Marhaba Club",
+     "spellingVariants": [],
+     "times": [
+      "06:35",
+      "06:35",
+      "06:35",
+      "06:35",
+      "07:35",
+      "13:30",
+      "06:35"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-marhaba-beach",
+     "sourceLabel": "Marhaba Beach",
+     "display": "Marhaba Beach",
+     "spellingVariants": [],
+     "times": [
+      "06:40",
+      "06:40",
+      "06:40",
+      "06:40",
+      "07:40",
+      "13:35",
+      "06:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-tour-khalaf",
+     "sourceLabel": "Tour Khalaf",
+     "display": "Tour Khalef",
+     "spellingVariants": [
+      "tour khalaf"
+     ],
+     "times": [
+      "06:40",
+      "06:40",
+      "06:40",
+      "06:40",
+      "07:40",
+      "13:35",
+      "06:40"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-ksar",
+     "sourceLabel": "Ksar",
+     "display": "Ksar Sousse",
+     "spellingVariants": [
+      "ksar"
+     ],
+     "times": [
+      "06:45",
+      "06:45",
+      "06:45",
+      "06:45",
+      "07:45",
+      "13:40",
+      "06:45"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-royal-salem",
+     "sourceLabel": "Royal Salem",
+     "display": "Royal Salem",
+     "spellingVariants": [],
+     "times": [
+      "06:45",
+      "06:45",
+      "06:45",
+      "06:45",
+      "07:45",
+      "13:40",
+      "06:45"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-thalassa-sousse",
+     "sourceLabel": "Thalassa Sousse",
+     "display": "Thalassa Sousse",
+     "spellingVariants": [],
+     "times": [
+      "06:45",
+      "06:45",
+      "06:45",
+      "06:45",
+      "07:45",
+      "13:40",
+      "06:45"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-jinene",
+     "sourceLabel": "Jinene",
+     "display": "Jinene",
+     "spellingVariants": [],
+     "times": [
+      "06:45",
+      "06:45",
+      "06:45",
+      "06:45",
+      "07:45",
+      "13:40",
+      "06:45"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-royal-jinene",
+     "sourceLabel": "Royal Jinene",
+     "display": "Royal Jinene",
+     "spellingVariants": [],
+     "times": [
+      "06:45",
+      "06:45",
+      "06:45",
+      "06:45",
+      "07:45",
+      "13:40",
+      "06:45"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-golf-residence",
+     "sourceLabel": "Golf Residence",
+     "display": "Golf Residence",
+     "spellingVariants": [],
+     "times": [
+      "06:15",
+      "06:50",
+      "06:15",
+      "06:50",
+      "07:55",
+      "13:45",
+      "06:50"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-marhaba-palace",
+     "sourceLabel": "Marhaba Palace",
+     "display": "Marhaba Palace",
+     "spellingVariants": [],
+     "times": [
+      "06:10",
+      "06:55",
+      "06:10",
+      "06:55",
+      "08:00",
+      "13:50",
+      "06:55"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-concorde-green-parck",
+     "sourceLabel": "Concorde Green Parck",
+     "display": "Concorde Green Park",
+     "spellingVariants": [
+      "green parck"
+     ],
+     "times": [
+      "06:10",
+      "06:55",
+      "06:10",
+      "06:55",
+      "08:00",
+      "13:50",
+      "06:55"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-diar-andalous",
+     "sourceLabel": "Diar Andalous",
+     "display": "Diar Andalous",
+     "spellingVariants": [
+      "diar el andalous"
+     ],
+     "times": [
+      "06:05",
+      "07:00",
+      "06:05",
+      "07:00",
+      "08:05",
+      "13:50",
+      "07:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-abou-sofiene",
+     "sourceLabel": "Abou Sofiene",
+     "display": "Abou Sofiane",
+     "spellingVariants": [
+      "abou sofiene"
+     ],
+     "times": [
+      "06:05",
+      "07:00",
+      "06:05",
+      "07:00",
+      "08:05",
+      "13:50",
+      "07:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-rivera",
+     "sourceLabel": "Rivera",
+     "display": "Riviera",
+     "spellingVariants": [
+      "rivera"
+     ],
+     "times": [
+      "06:05",
+      "07:00",
+      "06:05",
+      "07:00",
+      "08:05",
+      "13:50",
+      "07:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-el-mouradi",
+     "sourceLabel": "El Mouradi",
+     "display": "El Mouradi Port El Kantaoui",
+     "spellingVariants": [
+      "el mouradi"
+     ],
+     "times": [
+      "06:00",
+      "07:05",
+      "06:00",
+      "07:05",
+      "08:10",
+      "13:55",
+      "07:05"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-mouradi-palace",
+     "sourceLabel": "Mouradi Palace",
+     "display": "El Mouradi Palace",
+     "spellingVariants": [
+      "mouradi palace"
+     ],
+     "times": [
+      "06:00",
+      "07:05",
+      "06:00",
+      "07:05",
+      "08:10",
+      "13:55",
+      "07:05"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-el-mouradiclub-kantaoui",
+     "sourceLabel": "El MouradiClub Kantaoui",
+     "display": "El Mouradi Club Kantaoui",
+     "spellingVariants": [
+      "mouradiclub",
+      "mouradi club kantaoui"
+     ],
+     "times": [
+      "06:00",
+      "07:05",
+      "06:00",
+      "07:05",
+      "08:10",
+      "13:55",
+      "07:05"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-palm-marina",
+     "sourceLabel": "Palm Marina",
+     "display": "El Mouradi Palm Marina",
+     "spellingVariants": [
+      "palm marina"
+     ],
+     "times": [
+      "05:55",
+      "07:10",
+      "05:55",
+      "07:10",
+      "08:20",
+      "14:00",
+      "07:10"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-kantaoui-bay",
+     "sourceLabel": "Kantaoui Bay",
+     "display": "Kantaoui Bay",
+     "spellingVariants": [],
+     "times": [
+      "05:55",
+      "07:10",
+      "05:55",
+      "07:10",
+      "08:20",
+      "14:00",
+      "07:10"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "sousse-belle-vue-parck",
+     "sourceLabel": "Belle Vue Parck",
+     "display": "Bellevue Park",
+     "spellingVariants": [
+      "belle vue parck",
+      "bellevue parck"
+     ],
+     "times": [
+      "05:55",
+      "07:10",
+      "05:55",
+      "07:10",
+      "08:20",
+      "14:00",
+      "07:10"
+     ],
+     "status": "active"
+    }
+   ],
+   "zoneNote": "One sheet covers Sousse and Port El Kantaoui. It is offered for both departure towns; no hotel is moved between towns."
+  },
+  {
+   "id": "mahdia",
+   "hubs": [
+    "mahdia"
+   ],
+   "source": {
+    "document": "Operator WhatsApp message",
+    "heading": "TUNIS / KAIROUAN/EL JEM/ MIR + SAHARA + EL JEM/MIR HALF DAY",
+    "receivedOn": "2026-12-20",
+    "provenance": "operator-supplied",
+    "confirmation": "operator-timetable",
+    "note": "'Melia El Mansour' (Tunis list) and 'Melia Mahdia' (second list) are kept apart until the operator says whether they are one hotel. 'MIR' is kept as written (probably Monastir)."
+   },
+   "columns": [
+    "tunis",
+    "kair-eljem-mir"
+   ],
+   "families": [
+    {
+     "id": "tunis",
+     "sourceLabel": "TUNIS",
+     "productSlugs": [
+      "tunis-medina-carthage-sidi-bou-said"
+     ],
+     "match": "exact",
+     "note": "Destination Tunis, not a Tunis hotel timetable."
+    },
+    {
+     "id": "kair-eljem-mir",
+     "sourceLabel": "KAIROUAN/EL JEM/ MIR + SAHARA + EL JEM/MIR HALF DAY",
+     "productSlugs": [
+      "el-jem-kairouan-monastir-heritage",
+      "two-day-sahara-express",
+      "el-jem-monastir-day"
+     ],
+     "match": "probable",
+     "note": "Kairouan/El Jem/Monastir day, the Sahara trip and the El Jem/Monastir shorter day share these times."
+    }
+   ],
+   "hotels": [
+    {
+     "id": "mahdia-ibero-r-el-mansour",
+     "sourceLabel": "Ibero. R. El Mansour",
+     "display": "Iberostar Royal El Mansour",
+     "spellingVariants": [
+      "ibero",
+      "iberostar",
+      "royal el mansour"
+     ],
+     "times": [
+      "04:50",
+      "07:10"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-melia-el-mansour",
+     "sourceLabel": "Melia El Mansour",
+     "display": "Meliá El Mansour",
+     "spellingVariants": [
+      "melia el mansour"
+     ],
+     "times": [
+      "05:00",
+      null
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-melia-mahdia",
+     "sourceLabel": "Melia Mahdia",
+     "display": "Meliá Mahdia",
+     "spellingVariants": [
+      "melia mahdia"
+     ],
+     "times": [
+      null,
+      "07:00"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-nour-palace",
+     "sourceLabel": "Nour Palace",
+     "display": "Nour Palace",
+     "spellingVariants": [],
+     "times": [
+      "05:10",
+      "06:50"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-mahdia-palace",
+     "sourceLabel": "Mahdia Palace",
+     "display": "Mahdia Palace",
+     "spellingVariants": [],
+     "times": [
+      "05:15",
+      "06:45"
+     ],
+     "status": "active"
+    }
+   ]
+  }
+ ]
+}

@@ -5,7 +5,7 @@
  * the browser by town, dates and tier.
  */
 import { validateAvailabilityForDate } from "@/lib/availability";
-import { pickupRangeFor } from "@/lib/djerbaPickup";
+import { pickupRangeFor } from "@/lib/hotelPickup";
 import { isCircuit } from "@/lib/publicCatalogue";
 import { addDaysToIsoDate, parseIsoDate } from "@/lib/utils";
 import type {
@@ -118,12 +118,12 @@ export function buildPriceListRows(tours: Tour[]): PriceListRow[] {
       const standard = tierPrices(option.variants, "standard");
       const vip = tierPrices(option.variants, "vip");
       if (!standard && !vip) continue;
-      const hotelPickup = !circuit ? pickupRangeFor(tour.slug) : [];
+      const hotelPickup = !circuit ? pickupRangeFor(tour.slug, option.citySlug) : [];
       cities[option.citySlug] = {
         // Circuits have no fixed clock times: the guide arranges them.
         departure: circuit ? "" : option.schedule.departureTime,
         back: circuit ? "" : option.schedule.returnTime,
-        ...(hotelPickup.length > 0 && option.citySlug === "djerba" ? { hotelPickup } : {}),
+        ...(hotelPickup.length > 0 ? { hotelPickup } : {}),
         availability: trimAvailability(option.availability),
         standard,
         vip,

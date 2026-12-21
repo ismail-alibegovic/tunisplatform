@@ -26,6 +26,7 @@ test("form fields keep a comfortable height on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   for (const path of ["/en/contact", "/pl/vip", "/pl/booking/manage", "/en/build-your-trip"]) {
     await page.goto(path);
+    await page.locator("main .field:visible").first().waitFor();
     const heights = await page
       .locator("main .field:visible")
       .evaluateAll((all) => all.map((el) => el.getBoundingClientRect().height));
