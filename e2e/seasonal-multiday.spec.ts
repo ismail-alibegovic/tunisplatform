@@ -135,8 +135,10 @@ test.describe("Finding a longer journey", () => {
     await showWholeList(page, "circuits-show-more");
     await expect(page.getByTestId(`circuit-card-${GRAND}`)).toBeVisible();
 
-    await page.goto("/en/circuits?days=10&season=autumn");
-    await expect(page.getByTestId(`circuit-card-${GRAND}`)).toBeVisible();
+    // The eleven-day classic has no camp night, so autumn stays open for it; the ten-day tour has one.
+    await page.goto("/en/circuits?days=11&season=autumn");
+    await expect(page.getByTestId("circuit-card-eleven-day-classic-grand-tour-cap-bon-zaghouan")).toBeVisible();
+    await expect(page.getByTestId(`circuit-card-${GRAND}`)).toHaveCount(0);
     await expect(page.getByTestId("circuit-season-autumn")).toHaveAttribute("aria-pressed", "true");
   });
 
