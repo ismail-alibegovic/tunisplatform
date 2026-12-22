@@ -62,6 +62,9 @@ test("each town opens its own packages, with that town's prices", async ({ page 
   await section.getByTestId("package-town-hammamet").click();
   const card = section.locator("article").first();
   await expect(card.getByRole("link")).toHaveCount(1);
+  // How many excursions the price covers, and how many people a departure needs.
+  await expect(card.locator("[data-testid^='package-count-']")).toContainText("3 excursions");
+  await expect(card.locator("[data-testid^='package-minimum-']")).toHaveText("Runs with at least 4 people");
   const price = euros(await card.locator("[data-testid^='package-amount-']").innerText());
   await card.getByRole("link").click();
   await expect(page).toHaveURL(/\/en\/packages\/[a-z-]+\?city=hammamet$/);
@@ -76,4 +79,19 @@ test("the packages page can be narrowed to one town", async ({ page }) => {
   await expect(cards).toHaveCount(active.length);
   await page.getByTestId("package-town-djerba").click();
   await expect(cards).toHaveCount(active.filter((pkg) => pkg.slug.startsWith("djerba-")).length);
+});
+
+test("the homepage keeps to the offer: no counts, no recently viewed, one clear way to the catalogue", async ({ page }) => {
+  await page.goto("/en/tours/el-jem-kairouan-day");
+  await waitForInteractive(page);
+  await page.goto("/en");
+  await waitForInteractive(page);
+  await expect(page.getByTestId("recently-viewed")).toHaveCount(0);
+  await expect(page.getByTestId("hero-search-form")).not.toContainText(/demo rates/i);
+  // The count of results is there for screen readers only.
+  expect((await page.getByTestId("hero-results-preview").boundingBox())!.width).toBeLessThanOrEqual(1);
+  const picks = page.getByTestId("home-picks");
+  await expect(picks.getByRole("link", { name: /whole catalogue/i }).filter({ visible: true })).toHaveCount(1);
+  const heights = await picks.getByRole("listitem").evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().height)));
+  expect(new Set(heights).size).toBe(1);
 });

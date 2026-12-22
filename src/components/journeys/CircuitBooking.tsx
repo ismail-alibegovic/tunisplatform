@@ -657,8 +657,10 @@ export function CircuitMobileBar({
       <div className="flex items-center justify-between gap-3">
         <p className="min-w-0 leading-tight">
           <span className="block text-[13px] text-slate">
-            {formatDaysCount(booking.tour.durationDays, locale)} ·{" "}
-            {quotePrice ? quoteUnitLabel(quotePrice, locale) : adultPrice ? copy.circuits.perPerson : ""}
+            {[
+              formatDaysCount(booking.tour.durationDays, locale),
+              quotePrice ? quoteUnitLabel(quotePrice, locale) : adultPrice ? copy.circuits.perPerson : "",
+            ].filter(Boolean).join(" · ")}
           </span>
           <span className="block text-xl font-extrabold tracking-[-0.04em] tabular-nums">
             {amount ? formatPriceEur(amount, locale) : copy.booking.onRequest}

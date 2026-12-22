@@ -73,7 +73,7 @@ const en = {
         cta: { label: "Short trips back by lunch", href: "/tours?duration=half-day" },
       },
       spring: {
-        cta: { label: "Spring journeys of 3 to 11 days", href: "/circuits?season={season}" },
+        cta: { label: "Spring journeys of 3 to 13 days", href: "/circuits?season={season}" },
       },
       autumn: {
         cta: { label: "Autumn journeys", href: "/circuits?season={season}" },
@@ -104,7 +104,7 @@ const en = {
       "two-day": "Two-day Sahara",
     },
     /** In the same list as the lengths above: leads to the circuits, not the excursions. */
-    circuit: "Circuit, 3 to 11 days",
+    circuit: "Circuit, 3 to 13 days",
     submitCircuit: "Find a circuit",
     /** The phone field that opens the adults and children counters. */
     guests: "Travellers",
@@ -402,7 +402,7 @@ const pl: SiteCopy = {
         cta: { label: "Krótkie wycieczki z powrotem na obiad", href: "/tours?duration=half-day" },
       },
       spring: {
-        cta: { label: "Wiosenne podróże od 3 do 11 dni", href: "/circuits?season={season}" },
+        cta: { label: "Wiosenne podróże od 3 do 13 dni", href: "/circuits?season={season}" },
       },
       autumn: {
         cta: { label: "Podróże na jesień", href: "/circuits?season={season}" },
@@ -432,7 +432,7 @@ const pl: SiteCopy = {
       "full-day": "Cały dzień",
       "two-day": "Sahara (2 dni)",
     },
-    circuit: "Objazd, 3–11 dni",
+    circuit: "Objazd, 3–13 dni",
     submitCircuit: "Znajdź objazd",
     guests: "Podróżni",
     guestsDone: "Gotowe",

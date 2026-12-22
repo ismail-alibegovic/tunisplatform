@@ -274,7 +274,7 @@ export default async function HomePage({
           className="-z-20 object-cover max-sm:!h-[17rem]"
         />
         <div className="absolute inset-0 -z-10 max-sm:h-[17rem] max-sm:bg-[linear-gradient(180deg,rgba(4,42,48,0.85)_0%,rgba(4,42,48,0.6)_55%,rgba(4,42,48,1)_100%)] sm:bg-[linear-gradient(180deg,rgba(4,42,48,0.8)_0%,rgba(4,42,48,0.35)_26%,rgba(4,42,48,0.3)_38%,rgba(4,42,48,0.82)_54%,rgba(4,42,48,0.96)_80%)]" />
-        <div className="page-shell flex flex-col justify-between gap-10 py-8 sm:min-h-[28rem] sm:gap-16 sm:py-12 lg:min-h-[31rem]">
+        <div className="page-shell flex flex-col justify-between gap-10 py-8 sm:min-h-[26rem] sm:gap-12 sm:py-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <h2 className="text-[clamp(2.2rem,6vw,5rem)] leading-[0.94] tracking-[-0.06em]">
               <SplitTitle parts={copy.sahara.title} />
@@ -313,7 +313,7 @@ export default async function HomePage({
       </section>
 
       {/* VIP: the example route itself (El Jem), then the difference in plain numbers */}
-      <section className="page-shell pb-8 pt-9 sm:pb-10 sm:pt-16">
+      <section className="page-shell pb-8 pt-8 sm:pt-10">
         <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.vip.title} />
@@ -322,7 +322,7 @@ export default async function HomePage({
             {copy.vip.body}
           </p>
         </div>
-        <div className="mt-5 sm:mt-8 lg:grid lg:grid-cols-12 lg:items-end">
+        <div className="mt-5 lg:grid lg:grid-cols-12 lg:items-end">
           <div className="relative overflow-hidden rounded-[1.75rem] bg-petrol max-sm:hidden sm:aspect-[2/1] sm:rounded-[2.25rem] lg:col-span-9 lg:col-start-1 lg:row-start-1">
             <Image
               src={photo("el-jem-arena").src}
@@ -488,11 +488,11 @@ export default async function HomePage({
             <SplitTitle parts={copy.faq.title} />
           </h2>
           <div className="mt-4 border-t border-ink/15 sm:mt-5">
-            {copy.faq.items.map((item, i) => (
+            {copy.faq.items.map((item) => (
               <details
                 key={item.q}
                 name="home-faq"
-                                className="group border-b border-ink/15"
+                className="group border-b border-ink/15"
               >
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-3 text-[17px] font-bold leading-tight tracking-[-0.02em] sm:text-lg [&::-webkit-details-marker]:hidden">
                   {item.q}

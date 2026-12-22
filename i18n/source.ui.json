@@ -2192,6 +2192,10 @@
   "en": "Departures need at least {0} people. Other travellers may join you in the vehicle.",
   "pl": true
  },
+ "17tizbs3ert": {
+  "en": "Runs with at least {0} people",
+  "pl": true
+ },
  "13k28o5jqj6": {
   "en": "If fewer than {0} people book, the trip can go for a supplement or is cancelled.",
   "pl": true
@@ -4932,8 +4936,8 @@
   "en": "Short trips back by lunch",
   "pl": true
  },
- "eeg2nqivrq": {
-  "en": "Spring journeys of 3 to 11 days",
+ "12etkpgl83p": {
+  "en": "Spring journeys of 3 to 13 days",
   "pl": true
  },
  "94k6tftax0": {
@@ -5000,8 +5004,8 @@
   "en": "A full day",
   "pl": true
  },
- "271dqca83gb": {
-  "en": "Circuit, 3 to 11 days",
+ "1qmic9kb1az": {
+  "en": "Circuit, 3 to 13 days",
   "pl": true
  },
  "3z01gvjbz4": {
@@ -5644,8 +5648,8 @@
   "en": "Across Tunisia",
   "pl": true
  },
- "yis70htrig": {
-  "en": "Circuits of three to eleven days, or a journey built from your own dates and wishes.",
+ "21s19ozxs2j": {
+  "en": "Circuits of three to thirteen days, or a journey built from your own dates and wishes.",
   "pl": true
  },
  "1cqfjdp3nlj": {
@@ -5656,8 +5660,8 @@
   "en": "Request a tailor-made journey",
   "pl": true
  },
- "286evmhn7es": {
-  "en": "Longer than two days? Our circuits cross the country in three to eleven.",
+ "j7vyvzehh3": {
+  "en": "Longer than two days? Our circuits cross the country in three to thirteen.",
   "pl": true
  },
  "1lqjoqq0xu7": {
@@ -5692,8 +5696,8 @@
   "en": "coast to desert.",
   "pl": true
  },
- "1irbo4akj8y": {
-  "en": "Two to eleven days on the road, with nights along the way. Every circuit can be adjusted to your dates.",
+ "1cskq7qmwff": {
+  "en": "Two to thirteen days on the road, with nights along the way. Every circuit can be adjusted to your dates.",
   "pl": true
  },
  "7apdj3e41s": {

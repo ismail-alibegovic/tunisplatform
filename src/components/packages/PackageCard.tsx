@@ -5,6 +5,7 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import type { ActiveLocale } from "@/config/locales";
 import { getDepartureHubMeta } from "@/config/navigation";
 import { formatPriceEur } from "@/lib/i18n/formatting";
+import { getDepartureRuleCopy } from "@/lib/departureRule";
 import { getPackagesCopy } from "@/lib/i18n/packages";
 import type { ExcursionPackage, PackageQuote } from "@/lib/packages";
 import type { DepartureHubSlug } from "@/types/domain";
@@ -95,6 +96,9 @@ export function PackageCard({ pkg, locale, quote, cities, season, titles, photo,
               {copy.separatelyLine(formatPriceEur(quote.combined, locale), formatPriceEur(quote.saving, locale))}
             </p>
           </div>
+          <p data-testid={`package-minimum-${pkg.slug}`} className={cn("mt-1 text-[13px] text-slate", compact && "max-sm:mt-0.5")}>
+            {getDepartureRuleCopy(locale).short}
+          </p>
           {!from && (
             <p className={cn("mt-2 text-[13px] leading-snug text-slate", compact && "max-sm:hidden")}>
               {copy.departing(town(quote.city))}

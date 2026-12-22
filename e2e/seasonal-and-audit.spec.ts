@@ -322,7 +322,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     // Navigate into a tour detail page from filtered results
     const firstTourLink = page
       .getByTestId("catalogue-results-grid")
-      .locator('a[href*="/tours/"]')
+      .getByRole("link")
       .first();
     await firstTourLink.click();
     await page.waitForURL(/\/tours\/[a-z0-9-]+/);

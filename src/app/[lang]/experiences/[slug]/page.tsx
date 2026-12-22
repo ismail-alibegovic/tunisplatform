@@ -103,7 +103,7 @@ export default async function ExperienceThemePage({
         </div>
       </header>
 
-      <section className="page-shell py-9 sm:py-14">
+      <section className="page-shell py-8 sm:py-9">
         <h2 className="type-display-section mb-8">
           <SplitTitle parts={copy.listTitle} />
         </h2>
@@ -115,7 +115,7 @@ export default async function ExperienceThemePage({
         />
       </section>
 
-      <section className="bg-aqua py-9 sm:py-14">
+      <section className="bg-aqua py-8 sm:py-9">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.placesTitle} />

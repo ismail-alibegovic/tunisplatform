@@ -93,7 +93,7 @@ export default async function VipPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <section className="page-shell py-9 sm:py-16">
+      <section className="page-shell py-8 sm:py-10">
         <div className="grid gap-x-16 gap-y-4 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.compareTitle} />
@@ -210,7 +210,7 @@ export default async function VipPage({ params }: { params: Params }) {
 
       <VipEnquiryForm vipTours={tours} hubs={getLocalizedDepartureHubs(lang)} />
 
-      <section className="page-shell py-9 sm:py-14">
+      <section className="page-shell py-8 sm:py-9">
         <div className="grid gap-6 rounded-[1.75rem] bg-linen p-7 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.transferTitle} />

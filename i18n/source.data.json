@@ -1719,10 +1719,6 @@
   "en": "Easy flat walking except for the spiral stone stairs inside the Ribat watchtower (optional climb).",
   "pl": true
  },
- "e2yahz8x8": {
-  "en": "Ideal morning pairing with an afternoon coastal sailing or camel caravan.",
-  "pl": true
- },
  "1bqynw34hbr": {
   "en": "Illustrative year-round morning walk — coastal breezes keep summer mornings pleasant, while autumn through spring offer relaxed uncrowded streets. Subject to operator confirmation.",
   "pl": true
@@ -2883,8 +2879,8 @@
   "en": "Drinks and bottled water with meals",
   "pl": true
  },
- "33d8sxcof": {
-  "en": "Optional sunset camel trek, dune quad, and Ong Jemel 4x4 extension",
+ "1i1xsmdtigr": {
+  "en": "Ong Jemel 4x4 extension",
   "pl": true
  },
  "1ydbfgvjzxh": {
@@ -2957,10 +2953,6 @@
  },
  "1khf1eey3n9": {
   "en": "Arrive at the gateway dunes of the Grand Erg Oriental for sunset, then dinner and the night at the hotel or camp you chose.",
-  "pl": true
- },
- "tc7954bbnt": {
-  "en": "Optional camel ride and dune quad biking available prior to dusk.",
   "pl": true
  },
  "2dnr4yxfc89": {
@@ -3081,10 +3073,6 @@
  },
  "1kzzjc31gd8": {
   "en": "Licensed multilingual desert guide",
-  "pl": true
- },
- "gvn5zgmban": {
-  "en": "Optional quad or camel trek to Fort Tisavar",
   "pl": true
  },
  "2dmxw1zznt": {
@@ -3247,10 +3235,6 @@
   "en": "Lunches and beverages",
   "pl": true
  },
- "1uv6rdgqtws": {
-  "en": "Optional Tozeur oasis horse-drawn calèche ride",
-  "pl": true
- },
  "hntwfepx5x": {
   "en": "Site tips and personal purchases",
   "pl": true
@@ -3409,10 +3393,6 @@
  },
  "2zijuwjq6r": {
   "en": "Alcoholic beverages (available to pre-request)",
-  "pl": true
- },
- "1t3o5clxboy": {
-  "en": "Optional private camel handler or drone permit",
   "pl": true
  },
  "2dzckt1ygw2": {
@@ -8823,10 +8803,6 @@
   "en": "Local hotel tourist tax, paid at reception",
   "pl": true
  },
- "2gcp5qs67hk": {
-  "en": "Optional camel ride",
-  "pl": true
- },
  "15who6u5fvo": {
   "en": "Pickup arrangements and daily timings will be coordinated directly with your guide.",
   "pl": true
@@ -8885,10 +8861,6 @@
  },
  "d5ywzsexxu": {
   "en": "Evening on the sand, dinner and a night at the camp.",
-  "pl": true
- },
- "xuqcnus1oq": {
-  "en": "An optional camel ride can be added.",
   "pl": true
  },
  "rctkena9px": {
@@ -10315,6 +10287,202 @@
   "en": "Small shared group with hotel, guesthouse and oasis nights.",
   "pl": true
  },
+ "1h0x27ee78n": {
+  "en": "7-Day Southern Tunisia Trek: Berber Villages & Dunes",
+  "pl": true
+ },
+ "1t7pz9rdr92": {
+  "en": "On foot between the hill villages of Tataouine, then over the sand at Ksar Ghilane and Douz.",
+  "pl": true
+ },
+ "10v8olbuco": {
+  "en": "Matmata, Toujane, Tataouine, Ksar Ghilane & Douz",
+  "pl": true
+ },
+ "1o29yhigmzp": {
+  "en": "A week in the south at walking pace: the ridge path from Chenini to Douiret, the dunes by the warm spring of Ksar Ghilane and a full day on foot in the sand near Douz. Three hotel nights and three in desert camps.",
+  "pl": true
+ },
+ "1bjpqy2k82p": {
+  "en": "Most journeys cross the south by car. This one gets out and walks. The first half is hill country: cave homes at Matmata, the mountain road to Toujane and the old path that joins the villages of Chenini and Douiret. The second half is sand, first around the oasis of Ksar Ghilane, then in the dunes beyond Douz, where you leave the vehicle behind for a day.\n\nThe vehicle carries the luggage between stages, so you walk with a day bag. Distances are set with the guide to suit the group and the weather.",
+  "pl": true
+ },
+ "lbjhq5e5iq": {
+  "en": "The old path from Chenini to Douiret on foot",
+  "pl": true
+ },
+ "2dxyiaqikrt": {
+  "en": "Dunes and the warm spring at Ksar Ghilane",
+  "pl": true
+ },
+ "20mo8u4x4u": {
+  "en": "A full day on foot in the sand near Douz",
+  "pl": true
+ },
+ "og13qptt4j": {
+  "en": "Three nights in desert camps",
+  "pl": true
+ },
+ "1x0rybbdsex": {
+  "en": "Air-conditioned road transport",
+  "pl": true
+ },
+ "1oe90pbizy": {
+  "en": "3 hotel nights and 3 camp nights, confirmed by the operator",
+  "pl": true
+ },
+ "dj5c812kyk": {
+  "en": "Meals not listed in the operator's offer",
+  "pl": true
+ },
+ "3x3u5qjmw6": {
+  "en": "Site and museum entrance fees, unless the offer includes them",
+  "pl": true
+ },
+ "1bylztq9wqm": {
+  "en": "You should be comfortable walking four to five hours a day on stony paths and sand.",
+  "pl": true
+ },
+ "1v4w8s4mv94": {
+  "en": "Bring walking shoes, a hat, a warm layer and a day bag. Winter nights in the desert are cold.",
+  "pl": true
+ },
+ "1kqagowwxsl": {
+  "en": "This is a proposed route. Dates, hotels, meals, vehicles and prices are confirmed by the operator before any booking.",
+  "pl": true
+ },
+ "28d2dlwlm58": {
+  "en": "Strong wind, rain or heat can change the walking stages.",
+  "pl": true
+ },
+ "vlff5pr257": {
+  "en": "Your guide collects you at the hotel.",
+  "pl": true
+ },
+ "14h1odl9utj": {
+  "en": "The Roman arena on the way south.",
+  "pl": true
+ },
+ "1jbdza26zb9": {
+  "en": "Lunch on the road, paid locally.",
+  "pl": true
+ },
+ "1v8pgn6h863": {
+  "en": "Cave homes dug into the hills.",
+  "pl": true
+ },
+ "18h617dj7hj": {
+  "en": "A cave hotel is possible; the operator confirms the stay.",
+  "pl": true
+ },
+ "js8prp7ai8": {
+  "en": "A Berber village on the mountain road.",
+  "pl": true
+ },
+ "1enqrwm7jri": {
+  "en": "A short walk to the viewpoint.",
+  "pl": true
+ },
+ "1xoleurnwlf": {
+  "en": "Vaulted granaries around a courtyard.",
+  "pl": true
+ },
+ "1nnphh7dd62": {
+  "en": "First night in Tataouine",
+  "pl": true
+ },
+ "1aeknxlgsae": {
+  "en": "Dinner and a quiet evening.",
+  "pl": true
+ },
+ "9ps9jk1rz0": {
+  "en": "The ridge village and its white mosque.",
+  "pl": true
+ },
+ "11ivbsr0c0r": {
+  "en": "Steep paths; good shoes help.",
+  "pl": true
+ },
+ "15usqg9x1cx": {
+  "en": "On foot from Chenini to Douiret",
+  "pl": true
+ },
+ "1b2ogxl0stb": {
+  "en": "The old hill path between the two villages, down to the abandoned houses.",
+  "pl": true
+ },
+ "28k6553wjt9": {
+  "en": "The guide sets the route and distance on the day.",
+  "pl": true
+ },
+ "23lsjojecll": {
+  "en": "Second night in Tataouine",
+  "pl": true
+ },
+ "25xzwds2fq": {
+  "en": "Back in town for dinner.",
+  "pl": true
+ },
+ "gy3utqmx0c": {
+  "en": "Granaries four storeys high, best in late light.",
+  "pl": true
+ },
+ "hozc8d9rgn": {
+  "en": "The warm spring and the dunes beside it.",
+  "pl": true
+ },
+ "l4eojjbnj4": {
+  "en": "A desert camp, confirmed by the operator.",
+  "pl": true
+ },
+ "c6qx85cgg4": {
+  "en": "Dune walk at Ksar Ghilane",
+  "pl": true
+ },
+ "1u8kooktts5": {
+  "en": "Early on the sand, then a swim in the warm spring.",
+  "pl": true
+ },
+ "1r617xv3wxa": {
+  "en": "Camp near Douz",
+  "pl": true
+ },
+ "k9ohgfs9g5": {
+  "en": "Near Douz",
+  "pl": true
+ },
+ "fpb7n096r5": {
+  "en": "A night among the dunes.",
+  "pl": true
+ },
+ "1lk1lc914pk": {
+  "en": "Camp confirmed by the operator.",
+  "pl": true
+ },
+ "1huh2v878rg": {
+  "en": "A day on foot in the dunes",
+  "pl": true
+ },
+ "zqb3jqv8v": {
+  "en": "A slow loop over the sand, with a long lunch in the shade.",
+  "pl": true
+ },
+ "9h83vfmny9": {
+  "en": "Second night at the dune camp",
+  "pl": true
+ },
+ "1juzyxo96j0": {
+  "en": "The courtyard of the great mosque.",
+  "pl": true
+ },
+ "25bn7kwsfka": {
+  "en": "Shoulders and knees covered.",
+  "pl": true
+ },
+ "sfslyyvw32": {
+  "en": "Back at your hotel in the evening.",
+  "pl": true
+ },
  "kduoktetqw": {
   "en": "8-Day Deep South: Ksour, Dunes & Mountain Oases",
   "pl": true
@@ -10367,10 +10535,6 @@
   "en": "7 nights; hotels, a cave hotel and desert camps are confirmed by the operator",
   "pl": true
  },
- "dj5c812kyk": {
-  "en": "Meals not listed in the operator's offer",
-  "pl": true
- },
  "1pf2v6m5ykr": {
   "en": "Several nights are in simple places: a cave hotel and desert camps.",
   "pl": true
@@ -10383,108 +10547,16 @@
   "en": "Children are welcome; up to 12 they pay half the adult price.",
   "pl": true
  },
- "1kqagowwxsl": {
-  "en": "This is a proposed route. Dates, hotels, meals, vehicles and prices are confirmed by the operator before any booking.",
-  "pl": true
- },
  "11uvu893r34": {
   "en": "Heat, wind or rare heavy rain can change the order of stops.",
-  "pl": true
- },
- "vlff5pr257": {
-  "en": "Your guide collects you at the hotel.",
-  "pl": true
- },
- "14h1odl9utj": {
-  "en": "The Roman arena on the way south.",
-  "pl": true
- },
- "1jbdza26zb9": {
-  "en": "Lunch on the road, paid locally.",
-  "pl": true
- },
- "1v8pgn6h863": {
-  "en": "Cave homes dug into the hills.",
-  "pl": true
- },
- "18h617dj7hj": {
-  "en": "A cave hotel is possible; the operator confirms the stay.",
-  "pl": true
- },
- "js8prp7ai8": {
-  "en": "A Berber village on the mountain road.",
-  "pl": true
- },
- "1enqrwm7jri": {
-  "en": "A short walk to the viewpoint.",
-  "pl": true
- },
- "1xoleurnwlf": {
-  "en": "Vaulted granaries around a courtyard.",
-  "pl": true
- },
- "1nnphh7dd62": {
-  "en": "First night in Tataouine",
-  "pl": true
- },
- "1aeknxlgsae": {
-  "en": "Dinner and a quiet evening.",
-  "pl": true
- },
- "9ps9jk1rz0": {
-  "en": "The ridge village and its white mosque.",
-  "pl": true
- },
- "11ivbsr0c0r": {
-  "en": "Steep paths; good shoes help.",
   "pl": true
  },
  "245x7jj6qzh": {
   "en": "An abandoned hilltop village.",
   "pl": true
  },
- "gy3utqmx0c": {
-  "en": "Granaries four storeys high, best in late light.",
-  "pl": true
- },
- "23lsjojecll": {
-  "en": "Second night in Tataouine",
-  "pl": true
- },
- "25xzwds2fq": {
-  "en": "Back in town for dinner.",
-  "pl": true
- },
- "hozc8d9rgn": {
-  "en": "The warm spring and the dunes beside it.",
-  "pl": true
- },
- "l4eojjbnj4": {
-  "en": "A desert camp, confirmed by the operator.",
-  "pl": true
- },
  "1onoulilhzq": {
   "en": "The market town at the edge of the dunes.",
-  "pl": true
- },
- "4j20m2r7q2": {
-  "en": "A camel ride at sunset can be added.",
-  "pl": true
- },
- "1r617xv3wxa": {
-  "en": "Camp near Douz",
-  "pl": true
- },
- "k9ohgfs9g5": {
-  "en": "Near Douz",
-  "pl": true
- },
- "fpb7n096r5": {
-  "en": "A night among the dunes.",
-  "pl": true
- },
- "1lk1lc914pk": {
-  "en": "Camp confirmed by the operator.",
   "pl": true
  },
  "12hw7c99jul": {
@@ -10517,18 +10589,6 @@
  },
  "1hs46aup2jl": {
   "en": "A free evening in town.",
-  "pl": true
- },
- "1juzyxo96j0": {
-  "en": "The courtyard of the great mosque.",
-  "pl": true
- },
- "25bn7kwsfka": {
-  "en": "Shoulders and knees covered.",
-  "pl": true
- },
- "sfslyyvw32": {
-  "en": "Back at your hotel in the evening.",
   "pl": true
  },
  "22j58qa6iqv": {
@@ -11115,16 +11175,8 @@
   "en": "The Punic town of Kerkouane on the Cap Bon coast",
   "pl": true
  },
- "1x0rybbdsex": {
-  "en": "Air-conditioned road transport",
-  "pl": true
- },
  "1kwsle7mn3k": {
   "en": "8 hotel nights, confirmed by the operator",
-  "pl": true
- },
- "3x3u5qjmw6": {
-  "en": "Site and museum entrance fees, unless the offer includes them",
   "pl": true
  },
  "jfkcp60lnt": {
@@ -11377,10 +11429,6 @@
  },
  "gvjgc5cce1": {
   "en": "The gateway to the dunes.",
-  "pl": true
- },
- "23cmks7d91v": {
-  "en": "A camel ride can be added.",
   "pl": true
  },
  "p9x5q5ok85": {
@@ -11855,6 +11903,54 @@
   "en": "Suitable for families with children who cope with some long drives.",
   "pl": true
  },
+ "1tsuy0vk3a": {
+  "en": "13-Day All of Tunisia: Coast, Roman North & Sahara",
+  "pl": true
+ },
+ "12hkbcch0xr": {
+  "en": "One loop from the tip of Cap Bon to the coral coast, the oases and the villages of the deep south.",
+  "pl": true
+ },
+ "fl3awc6uml": {
+  "en": "Cap Bon, Tunis, Tabarka, El Kef, Kairouan, Tozeur, Douz, Tataouine & Matmata",
+  "pl": true
+ },
+ "1j4my58wz26": {
+  "en": "13 Days / 12 Nights",
+  "pl": true
+ },
+ "nqno61seo8": {
+  "en": "Our longest route joins what shorter circuits have to choose between: Cap Bon, two nights in Tunis, Tabarka and the Roman towns of the north-west, Kairouan, two nights in Tozeur, two in desert camps and the Berber villages around Tataouine.",
+  "pl": true
+ },
+ "khp0wwkb80": {
+  "en": "Two weeks are enough to see the whole country without rushing any one part of it. The first days follow the sea, from the potters of Nabeul to the Punic town of Kerkouane and on to Carthage and the medina of Tunis. Then the road climbs into the green north-west for Bulla Regia, the harbour of Tabarka and the Roman town of Dougga.\n\nFrom Kairouan the land turns dry. There are oases in rock gorges, the salt lake, a night among the dunes near Douz and another by the warm spring of Ksar Ghilane. The last stretch winds through the villages of Tataouine and the cave homes of Matmata before the arena of El Jem and the drive home.",
+  "pl": true
+ },
+ "zgxvqjskj8": {
+  "en": "The whole country in one loop, from Kerkouane to Tataouine",
+  "pl": true
+ },
+ "1kiehopmb1a": {
+  "en": "Two nights each in Tunis and Tozeur",
+  "pl": true
+ },
+ "9d5m5akdhj": {
+  "en": "Dougga, Bulla Regia and Sbeitla, the Roman interior",
+  "pl": true
+ },
+ "2fleac18hdg": {
+  "en": "One night in the dunes and one at Ksar Ghilane",
+  "pl": true
+ },
+ "1t4kbzhoax1": {
+  "en": "12 nights in hotels and desert camps, confirmed by the operator",
+  "pl": true
+ },
+ "cfwxmnhv6": {
+  "en": "Day 7, from Kairouan to Tozeur, is among the longest on the road.",
+  "pl": true
+ },
  "dwn35d7jym": {
   "en": "Does the tour go inside El Jem Amphitheatre and the Great Mosque?",
   "pl": true
@@ -12299,14 +12395,6 @@
   "en": "This route heads west to Douz, Tamazret, Matmata and Toujane rather than south to the Ksar Ghilane hot spring.",
   "pl": true
  },
- "aoip9ub3pq": {
-  "en": "Can I add a camel ride in Douz?",
-  "pl": true
- },
- "gafhqbcply": {
-  "en": "Yes, optional dune activities can be arranged locally in Douz for an extra fee paid on the spot.",
-  "pl": true
- },
  "1yyv4vl2kdf": {
   "en": "Is this tour suitable if I want a shorter day than Ksar Ghilane?",
   "pl": true
@@ -12519,6 +12607,14 @@
   "en": "Yes. Ask about a VIP version, or choose the three, four or five-day circuit.",
   "pl": true
  },
+ "1jlceb9s2j7": {
+  "en": "Do we carry our luggage?",
+  "pl": true
+ },
+ "2gajc4kixy": {
+  "en": "No. It travels in the vehicle; you walk with a day bag.",
+  "pl": true
+ },
  "1cvf2uhxivr": {
   "en": "Can we start from Tunis?",
   "pl": true
@@ -12629,6 +12725,14 @@
  },
  "40ft78lkec": {
   "en": "Yes. Choose the airport as your departure point in the request.",
+  "pl": true
+ },
+ "sod937iej1": {
+  "en": "Can we do a shorter version?",
+  "pl": true
+ },
+ "opbb9x5i1u": {
+  "en": "Yes. Use Customize this journey, or look at the 10 and 11-day routes.",
   "pl": true
  },
  "kse3dh7wd2": {

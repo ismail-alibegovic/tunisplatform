@@ -83,7 +83,7 @@ export default async function AboutPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section id="guides" className="scroll-mt-16 bg-linen py-9 sm:py-16">
+      <section id="guides" className="scroll-mt-16 bg-linen py-8 sm:py-10">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.guidesTitle} />
@@ -98,7 +98,7 @@ export default async function AboutPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="page-shell grid gap-x-16 gap-y-10 py-11 sm:py-16 lg:grid-cols-[1.15fr_1fr]">
+      <section className="page-shell grid gap-x-16 gap-y-10 py-8 sm:py-10 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h2 className="type-display-section">
             <SplitTitle parts={copy.howTitle} />

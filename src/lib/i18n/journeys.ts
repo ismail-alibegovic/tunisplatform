@@ -28,12 +28,12 @@ const en = {
     hotelPlan: "Plan days around my holiday",
     journeyTitle: "Across Tunisia",
     journeyBody:
-      "Circuits of three to eleven days, or a journey built from your own dates and wishes.",
+      "Circuits of three to thirteen days, or a journey built from your own dates and wishes.",
     journeyCta: "See the circuits",
     journeyPlan: "Request a tailor-made journey",
   },
   bridge: {
-    tours: "Longer than two days? Our circuits cross the country in three to eleven.",
+    tours: "Longer than two days? Our circuits cross the country in three to thirteen.",
     plan: "Would you rather have the whole journey arranged, nights included?",
     vipTitle: ["A private journey,", "start to finish."],
     vipBody: "Your own vehicle, your own pace, and a route drawn up for your party. The price comes on request.",
@@ -42,7 +42,7 @@ const en = {
   circuits: {
     metaTitle: "Circuits and multi-day tours in Tunisia",
     title: ["Tunisia,", "coast to desert."],
-    body: "Two to eleven days on the road, with nights along the way. Every circuit can be adjusted to your dates.",
+    body: "Two to thirteen days on the road, with nights along the way. Every circuit can be adjusted to your dates.",
     ctaBrowse: "Choose by length",
     ctaTailor: "Request your own journey",
     listTitle: ["How many days", "do you have?"],
@@ -379,12 +379,12 @@ const pl: JourneysCopy = {
     hotelPlan: "Zaplanuj dni wokół urlopu",
     journeyTitle: "Przez całą Tunezję",
     journeyBody:
-      "Objazdy od trzech do jedenastu dni albo podróż ułożona według Twoich dat i życzeń.",
+      "Objazdy od trzech do trzynastu dni albo podróż ułożona według Twoich dat i życzeń.",
     journeyCta: "Zobacz objazdy",
     journeyPlan: "Poproś o podróż na miarę",
   },
   bridge: {
-    tours: "Masz więcej niż dwa dni? Objazdy prowadzą przez kraj od trzech do jedenastu dni.",
+    tours: "Masz więcej niż dwa dni? Objazdy prowadzą przez kraj od trzech do trzynastu dni.",
     plan: "Wolisz, żebyśmy ułożyli całą podróż, razem z noclegami?",
     vipTitle: ["Prywatna podróż", "od początku do końca."],
     vipBody: "Własny pojazd, własne tempo i trasa ułożona dla Waszej grupy. Cenę podajemy na zapytanie.",
@@ -393,7 +393,7 @@ const pl: JourneysCopy = {
   circuits: {
     metaTitle: "Wycieczki objazdowe po Tunezji",
     title: ["Tunezja.", "Od morza po pustynię."],
-    body: "Od dwóch do jedenastu dni w trasie, z noclegami po drodze. Każdy objazd dopasujemy do Twoich dat.",
+    body: "Od dwóch do trzynastu dni w trasie, z noclegami po drodze. Każdy objazd dopasujemy do Twoich dat.",
     ctaBrowse: "Wybierz długość",
     ctaTailor: "Poproś o własną trasę",
     listTitle: ["Ile dni", "masz do dyspozycji?"],

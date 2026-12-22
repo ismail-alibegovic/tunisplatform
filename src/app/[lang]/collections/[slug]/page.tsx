@@ -145,7 +145,7 @@ export default async function CollectionPage({ params }: { params: Params }) {
         </section>
       )}
 
-      <section className="page-shell py-9 sm:py-14">
+      <section className="page-shell py-8 sm:py-9">
         <p
           data-testid="collection-kind-callout"
           className="max-w-2xl text-[clamp(1.4rem,2.2vw,2rem)] font-extrabold leading-tight tracking-[-0.035em]"
@@ -169,7 +169,7 @@ export default async function CollectionPage({ params }: { params: Params }) {
         )}
       </section>
 
-      <section className="bg-linen py-9 sm:py-14">
+      <section className="bg-linen py-8 sm:py-9">
         <div className="page-shell grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.moreTitle} />

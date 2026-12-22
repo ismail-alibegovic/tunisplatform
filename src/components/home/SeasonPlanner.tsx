@@ -59,7 +59,7 @@ export function SeasonPlanner({
   return (
     <section
       data-testid="season-planner"
-      className="page-shell pb-4 pt-9 sm:pt-16"
+      className="page-shell pb-4 pt-8 sm:pt-10"
     >
       <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[1.5fr_1fr] lg:items-end">
         <h2 className="type-display-section">
@@ -73,7 +73,7 @@ export function SeasonPlanner({
       <div
         role="group"
         aria-label={copy.group}
-        className="rail-bleed mt-6 flex gap-2 overflow-x-auto sm:mt-9 sm:flex-wrap sm:overflow-visible"
+        className="rail-bleed mt-6 flex gap-2 overflow-x-auto sm:mt-6 sm:flex-wrap sm:overflow-visible"
       >
         {SEASONS.map((value) => (
           <button
@@ -105,13 +105,13 @@ export function SeasonPlanner({
         ))}
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-x-10 gap-y-7 sm:mt-7 lg:grid-cols-[1.08fr_1fr] xl:gap-x-16">
+      <div className="mt-5 grid grid-cols-1 gap-x-10 gap-y-5 sm:mt-6 lg:grid-cols-[1.08fr_1fr] xl:gap-x-16">
         {/* The weather, written on the season itself */}
         <div
           data-testid="season-guide"
           className="on-dark relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-petrol-deep px-6 pb-6 text-ivory sm:rounded-[2.25rem] sm:px-9 sm:pb-8 "
         >
-          <div className="relative -z-10 -mx-6 -mb-7 min-h-[10.5rem] flex-1 sm:-mx-9 sm:-mb-10 sm:min-h-[15rem]">
+          <div className="relative -z-10 -mx-6 -mb-7 min-h-[10.5rem] flex-1 sm:-mx-9 sm:-mb-10 sm:min-h-[13rem]">
             <Image
               key={season}
               src={photos[season].src}
@@ -156,7 +156,7 @@ export function SeasonPlanner({
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-[13px] text-ivory/75">{copy.typical}</p>
+          <p className="mt-3 text-[13px] text-ivory/75">{copy.typical}</p>
         </div>
 
         <div className="flex flex-col">
@@ -173,7 +173,7 @@ export function SeasonPlanner({
                   <li
                     key={tour.slug}
                     data-testid="season-pick"
-                    className="flex-1 border-b border-ink/15 max-sm:nth-[n+4]:hidden"
+                    className="flex-1 border-b border-ink/15 max-sm:nth-[n+3]:hidden"
                   >
                     <LocaleLink
                       href={getTourPath(tour)}
@@ -260,7 +260,7 @@ export function SeasonPlanner({
               </>
             )}
             <p className="text-[13px] text-slate">
-              {site.demo.rates} · {site.demo.times}
+              {site.demo.times}
             </p>
           </div>
         </div>

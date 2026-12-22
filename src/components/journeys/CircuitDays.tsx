@@ -66,7 +66,7 @@ export function CircuitDays({
             const day = stops.find((stop) => stop.id === id)?.day;
             if (day) setOpenDay(day);
           }}
-          heightClassName="h-[21rem] sm:h-[30rem]"
+          heightClassName="h-[18rem] sm:h-[25rem]"
         />
         {onMap !== "all" && (
           <button
@@ -119,7 +119,7 @@ export function CircuitDays({
                   aria-controls={`circuit-day-${day}`}
                   data-testid={`circuit-day-toggle-${day}`}
                   onClick={() => toggle(day)}
-                  className="grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-4 py-4 text-left hover:text-accent sm:gap-x-5"
+                  className="grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-4 py-3 text-left hover:text-accent sm:gap-x-5"
                 >
                   <span
                     className="grid h-12 w-12 place-items-center rounded-full text-xl font-extrabold text-ivory"

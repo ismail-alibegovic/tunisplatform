@@ -90,7 +90,7 @@ export default async function SummerPage({ params }: { params: Params }) {
 
       <section
         id="excursions"
-        className="page-shell scroll-mt-20 py-11 sm:py-16"
+        className="page-shell scroll-mt-20 py-8 sm:py-10"
       >
         <h2 className="type-display-section">
           <SplitTitle parts={copy.listTitle} />
@@ -104,7 +104,7 @@ export default async function SummerPage({ params }: { params: Params }) {
         />
       </section>
 
-      <section className="bg-aqua py-9 sm:py-14">
+      <section className="bg-aqua py-8 sm:py-9">
         <div className="page-shell grid gap-x-16 gap-y-8 lg:grid-cols-2">
           <div>
             <h2 className="type-display-section">
@@ -142,7 +142,7 @@ export default async function SummerPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="page-shell grid gap-6 py-11 sm:py-16 lg:grid-cols-[1.35fr_1fr]">
+      <section className="page-shell grid gap-6 py-8 sm:py-10 lg:grid-cols-[1.35fr_1fr]">
         <LocaleLink
           href="/experiences/mediterranean-coastal"
           className="on-dark group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-petrol p-7 text-ivory sm:p-10"

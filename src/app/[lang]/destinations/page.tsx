@@ -116,7 +116,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
 
       <TunisiaMasterMap tours={toTourIndex(catalog.getAllTours())} />
 
-      <section className="page-shell grid gap-x-12 gap-y-4 py-11 sm:py-16 lg:grid-cols-2">
+      <section className="page-shell grid gap-x-12 gap-y-4 py-8 sm:py-10 lg:grid-cols-2">
         <h2 className="type-display-section">
           <SplitTitle parts={copy.moreTitle} />
         </h2>

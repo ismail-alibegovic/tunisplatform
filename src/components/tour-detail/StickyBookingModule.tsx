@@ -975,12 +975,13 @@ export function StickyBookingModule({
 
   return (
     <>
+      {/* The server cannot know the screen: below lg the card stays hidden until the bar takes over, so nothing jumps. */}
       {isDesktop && (
         <aside
           id="book"
           aria-label={copy.title}
           data-testid="desktop-booking-module"
-          className="scroll-mt-28 rounded-[1.75rem] bg-linen px-6 py-5"
+          className="scroll-mt-28 max-lg:hidden rounded-[1.75rem] bg-linen px-6 py-5"
         >
           {renderConfiguratorForm(false)}
         </aside>

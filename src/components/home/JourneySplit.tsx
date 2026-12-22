@@ -36,7 +36,7 @@ export function JourneySplit({
     },
   ];
   return (
-    <section data-testid="home-journey-split" className="page-shell pt-8 sm:pt-14">
+    <section data-testid="home-journey-split" className="page-shell pt-8 sm:pt-10">
       <h2 className="type-display-section">
         <SplitTitle parts={copy.title} />
       </h2>
@@ -45,7 +45,7 @@ export function JourneySplit({
           <div
             key={key}
             data-side={key}
-            className="on-dark relative isolate flex min-h-[15.5rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-petrol-deep p-5 text-ivory sm:min-h-[18rem] sm:p-7"
+            className="on-dark relative isolate flex min-h-[11rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-petrol-deep p-5 text-ivory sm:min-h-[16rem] sm:p-7"
           >
             <Image
               src={image.src}
@@ -58,8 +58,8 @@ export function JourneySplit({
             <h3 className="text-[clamp(1.6rem,2.8vw,2.4rem)] leading-none tracking-[-0.045em]">
               {title}
             </h3>
-            <p className="mt-2 max-w-md leading-snug sm:leading-relaxed">{body}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
+            <p className="mt-2 max-w-md leading-snug max-sm:hidden">{body}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 max-sm:text-[15px] sm:mt-4 sm:gap-x-6">
               <LocaleLink
                 href={main.href}
                 className={buttonVariants({ size: "lg" })}

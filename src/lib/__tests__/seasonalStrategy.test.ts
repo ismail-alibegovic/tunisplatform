@@ -30,11 +30,22 @@ const PROPOSED = [
 ];
 
 describe("multi-day catalogue", () => {
-  it("offers circuits of 8, 9, 10 and 11 days, and no empty length", () => {
+  it("offers circuits of 2 to 11 and 13 days, and no empty length", () => {
     const lengths = getCircuitLengths(routes);
-    expect(lengths).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(lengths).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13]);
     for (const days of lengths) {
       expect(filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, days })).not.toHaveLength(0);
+    }
+  });
+
+  it("offers the two routes added in December 2026 on request, in season, day by day", () => {
+    for (const [slug, days] of [["seven-day-southern-tunisia-trek", 7], ["thirteen-day-all-tunisia-circuit", 13]] as const) {
+      const tour = circuits.find((c) => c.slug === slug)!;
+      expect(tour.durationDays, slug).toBe(days);
+      expect(getStartingPriceForTour(tour)?.isOnRequest, slug).toBe(true);
+      expect(tour.operatingMonths, slug).toEqual([1, 2, 3, 4, 11, 12]);
+      const covered = new Set(tour.checkpoints.map((c) => c.day));
+      expect([...covered], slug).toEqual(Array.from({ length: days }, (_, i) => i + 1));
     }
   });
 

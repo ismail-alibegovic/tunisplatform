@@ -139,6 +139,15 @@ export function ItineraryTimeline({
           const hasMore = Boolean(cp.expandableNotes || place);
           const atHotel = cp.type === "departure" || cp.type === "return";
           const leg = legs?.[checkpoints.indexOf(cp) - 1];
+          // The place is left out when the title already names it.
+          const subline = [
+            cp.locationName === cp.title ? null : cp.locationName,
+            atHotel || cp.durationMinutes <= 0
+              ? null
+              : cp.type === "overnight"
+                ? copy.overnight
+                : formatMinutesLocalized(cp.durationMinutes, locale),
+          ].filter(Boolean);
           const newDay =
             multiDay &&
             activeDay === "all" &&
@@ -188,46 +197,37 @@ export function ItineraryTimeline({
                   />
                 </div>
 
-                <div className="min-w-0 pb-2.5 pt-1.5 sm:pb-5">
-                  <div
-                    className={cn(
-                      !atHotel &&
-                        photo &&
-                        "sm:grid sm:grid-cols-[1fr_13rem] sm:gap-5 lg:grid-cols-1 lg:gap-0 xl:grid-cols-[1fr_13rem] xl:gap-5",
-                    )}
-                  >
-                    {/* First in the source, so the text of a phone flows around it. */}
+                <div className="min-w-0 pb-1.5 pt-1.5 sm:pb-2">
+                  <div className="flow-root">
+                    {/* First in the source, so the text flows around it. */}
                     {!atHotel && photo && (
                       <button
                         type="button"
                         tabIndex={-1}
                         aria-hidden="true"
                         onClick={() => onFocusOnMap(cp.id)}
-                        className="relative block cursor-pointer overflow-hidden rounded-2xl bg-linen max-sm:float-right max-sm:mb-1 max-sm:ml-3 max-sm:h-20 max-sm:w-24 sm:order-last sm:mt-1 sm:w-full sm:aspect-[5/4] lg:order-first lg:mb-4 lg:aspect-[2/1] xl:order-none xl:mb-0 xl:aspect-[5/4]"
+                        className="relative float-right mb-1 ml-3 block h-20 w-24 cursor-pointer overflow-hidden rounded-2xl bg-linen sm:ml-5 sm:h-24 sm:w-32"
                       >
                         <Image
                           src={photo.src}
                           alt=""
                           fill
-                          sizes="(max-width: 639px) 96px, (min-width: 1024px) and (max-width: 1279px) 34vw, 208px"
+                          sizes="(max-width: 639px) 96px, 128px"
                           className="object-cover"
                         />
                       </button>
                     )}
-                    <div className="sm:min-w-0">
-                      <h3 className="text-lg leading-[1.15] sm:text-[1.4rem]">
+                    <div>
+                      <h3 className="text-lg leading-[1.15] sm:text-xl">
                         {cp.title}
                       </h3>
-                      <p className="mt-1 text-[15px] text-slate">
-                        {cp.locationName}
-                        {!atHotel &&
-                          cp.durationMinutes > 0 &&
-                          ` · ${cp.type === "overnight" ? copy.overnight : formatMinutesLocalized(cp.durationMinutes, locale)}`}
-                      </p>
+                      {subline.length > 0 && (
+                        <p className="mt-0.5 text-[15px] text-slate">{subline.join(" · ")}</p>
+                      )}
                       {leg && leg.km >= 1 && (
                         <p
                           data-testid={`checkpoint-leg-${cp.id}`}
-                          className="mt-1 flex items-center gap-1.5 text-sm tabular-nums text-slate"
+                          className="flex items-center gap-1.5 text-sm tabular-nums text-slate"
                         >
                           <Car className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                           {copy.legDrive
@@ -241,7 +241,7 @@ export function ItineraryTimeline({
                             )}
                         </p>
                       )}
-                      <p className="mt-1.5 text-[15px] leading-snug sm:mt-2 sm:text-base sm:leading-relaxed">{cp.summary}</p>
+                      <p className="mt-1 text-[15px] leading-snug">{cp.summary}</p>
                     </div>
                   </div>
 
@@ -267,7 +267,7 @@ export function ItineraryTimeline({
                       )}
                     </div>
                   )}
-                  <div className="mt-1 flex flex-wrap gap-x-6">
+                  <div className="flex flex-wrap gap-x-6">
                     {hasMore && (
                       <button
                         type="button"

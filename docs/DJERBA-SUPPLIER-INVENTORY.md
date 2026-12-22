@@ -35,8 +35,21 @@ withdrawn on the same rule: quad and riding are its main activities. It was in n
 direct URL returns 404 and old bookings keep their stored snapshot.
 
 Sahara programmes where a ride or a quad is one stop of a longer day stay (for example
-t1068236, t804674, t809885). The seafood meal t1378063 is not covered by this rule; it stays
-excluded for its own earlier reason (a restaurant meal, not an excursion).
+t1068236, t804674, t809885).
+
+## Three listings added, 22 December 2026
+
+The client asked for every listing of the supplier except those the rule above withdraws. Of the 54
+listings in the client's saved copy, 7 fall under the rule and 47 are offered. Three had no page:
+
+| Listing | Page | GYG price | Shown price (proposed) |
+|---|---|---|---|
+| t1058311 Carthage & Sidi Bou Saïd half day | [page](/en/tours/carthage-and-sidi-bou-said-half-day-t1058311) | €39 (promotion €27) | €29 |
+| t1353415 sunset and dolphin cruise | [page](/en/tours/djerba-sunset-and-dolphin-cruise-t1353415) | €89 | €79 |
+| t1378063 seafood meal by the sea | [page](/en/tours/djerba-seafood-meal-by-the-sea-t1378063) | €39 | €29 |
+
+Their older "Excluded" rows further down record the earlier decision. t876561 and t1054655 are in the
+offer but not in the client's copy, so their programme could not be checked against it.
 
 ## Listing review, 21 December 2026 (PR #7, steps 2 and 3)
 

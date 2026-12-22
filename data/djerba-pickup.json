@@ -92,9 +92,16 @@
       "status": "active",
       "hotels": [
         {
-          "id": "g03-v-resort-baya-b",
-          "sourceLabel": "V.RESORT BAYA B",
-          "display": "V. Resort Baya B",
+          "id": "g03-v-resort",
+          "sourceLabel": "V.RESORT",
+          "display": "V. Resort",
+          "spellingVariants": [],
+          "confirmedAliases": []
+        },
+        {
+          "id": "g03-baya-b",
+          "sourceLabel": "BAYA B",
+          "display": "Baya B",
           "spellingVariants": [],
           "confirmedAliases": []
         },

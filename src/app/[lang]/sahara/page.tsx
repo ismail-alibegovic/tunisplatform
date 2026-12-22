@@ -115,7 +115,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <section id="routes" className="page-shell scroll-mt-20 py-9 sm:py-16">
+      <section id="routes" className="page-shell scroll-mt-20 py-8 sm:py-10">
         <h2 className="type-display-section">
           <SplitTitle
             parts={copy.routesTitle.map((part) =>
@@ -127,7 +127,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         <SaharaRoutes routes={routes} cities={cities} />
       </section>
 
-      <section className="bg-linen py-9 sm:py-16">
+      <section className="bg-linen py-8 sm:py-10">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.placesTitle} />
@@ -136,7 +136,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="page-shell grid gap-x-16 gap-y-8 py-9 sm:py-16 lg:grid-cols-2">
+      <section className="page-shell grid gap-x-16 gap-y-8 py-8 sm:py-10 lg:grid-cols-2">
         <div>
           <h2 className="type-display-section">
             <SplitTitle parts={copy.whenTitle} />

@@ -1279,7 +1279,6 @@
     ],
     "goodToKnow": [
       "Easy flat walking except for the spiral stone stairs inside the Ribat watchtower (optional climb).",
-      "Ideal morning pairing with an afternoon coastal sailing or camel caravan.",
       "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
     ],
     "languages": [
@@ -6626,7 +6625,7 @@
     ],
     "excluded": [
       "Drinks and bottled water with meals",
-      "Optional sunset camel trek, dune quad, and Ong Jemel 4x4 extension",
+      "Ong Jemel 4x4 extension",
       "Single-room/tent supplement and gratuities"
     ],
     "goodToKnow": [
@@ -6778,8 +6777,7 @@
         "illustrativeTime": "~16:30",
         "durationMinutes": 720,
         "imageId": "activity-desert-camp-stars",
-        "summary": "Arrive at the gateway dunes of the Grand Erg Oriental for sunset, then dinner and the night at the hotel or camp you chose.",
-        "expandableNotes": "Optional camel ride and dune quad biking available prior to dusk."
+        "summary": "Arrive at the gateway dunes of the Grand Erg Oriental for sunset, then dinner and the night at the hotel or camp you chose."
       },
       {
         "id": "cp-2se-4",
@@ -7447,7 +7445,6 @@
       "Licensed multilingual desert guide"
     ],
     "excluded": [
-      "Optional quad or camel trek to Fort Tisavar",
       "Drinks and personal gratuities"
     ],
     "goodToKnow": [
@@ -8130,7 +8127,6 @@
     ],
     "excluded": [
       "Lunches and beverages",
-      "Optional Tozeur oasis horse-drawn calèche ride",
       "Site tips and personal purchases"
     ],
     "goodToKnow": [
@@ -8742,7 +8738,6 @@
     ],
     "excluded": [
       "Alcoholic beverages (available to pre-request)",
-      "Optional private camel handler or drone permit",
       "Driver and camp staff gratuities"
     ],
     "goodToKnow": [
@@ -20688,7 +20683,6 @@
     "excluded": [
       "Lunches and drinks",
       "Local hotel tourist tax, paid at reception",
-      "Optional camel ride",
       "Tips and personal purchases"
     ],
     "goodToKnow": [
@@ -20851,7 +20845,6 @@
         "durationMinutes": 720,
         "imageId": "activity-desert-camp-stars",
         "summary": "Evening on the sand, dinner and a night at the camp.",
-        "expandableNotes": "An optional camel ride can be added.",
         "attractionId": "douz"
       },
       {
@@ -23720,7 +23713,6 @@
         "durationMinutes": 720,
         "imageId": "douz-desert-dunes",
         "summary": "Sunset on the sand, dinner and a night at the camp.",
-        "expandableNotes": "An optional camel ride can be added.",
         "attractionId": "douz"
       },
       {
@@ -29967,7 +29959,6 @@
         "durationMinutes": 90,
         "imageId": "douz-desert-dunes",
         "summary": "The market town at the edge of the dunes.",
-        "expandableNotes": "A camel ride at sunset can be added.",
         "attractionId": "douz"
       },
       {
@@ -32412,7 +32403,6 @@
         "durationMinutes": 90,
         "imageId": "douz-desert-gateway",
         "summary": "The gateway to the dunes.",
-        "expandableNotes": "A camel ride can be added.",
         "attractionId": "douz"
       },
       {
@@ -33781,7 +33771,6 @@
         "durationMinutes": 60,
         "imageId": "douz-desert-gateway",
         "summary": "The market town and the first dunes.",
-        "expandableNotes": "A camel ride can be added.",
         "attractionId": "douz"
       },
       {
@@ -42740,10 +42729,6 @@
       {
         "question": "How does this differ from the Ksar Ghilane day trip?",
         "answer": "This route heads west to Douz, Tamazret, Matmata and Toujane rather than south to the Ksar Ghilane hot spring."
-      },
-      {
-        "question": "Can I add a camel ride in Douz?",
-        "answer": "Yes, optional dune activities can be arranged locally in Douz for an extra fee paid on the spot."
       }
     ],
     "recommendedSeasons": [
@@ -45942,5 +45927,2417 @@
       "level": "low",
       "note": "Full-day road loop across mountain and desert terrain."
     }
+  },
+  {
+    "id": "tour-seven-day-southern-tunisia-trek",
+    "slug": "seven-day-southern-tunisia-trek",
+    "countrySlug": "tunisia",
+    "title": "7-Day Southern Tunisia Trek: Berber Villages & Dunes",
+    "subtitle": "On foot between the hill villages of Tataouine, then over the sand at Ksar Ghilane and Douz.",
+    "category": "adventure-outdoor",
+    "secondaryCategories": [
+      "sahara-desert"
+    ],
+    "destinationRegion": "Matmata, Toujane, Tataouine, Ksar Ghilane & Douz",
+    "featured": false,
+    "primaryDepartureCity": "monastir",
+    "departureCitySlugs": [
+      "monastir",
+      "sousse",
+      "port-el-kantaoui",
+      "mahdia",
+      "hammamet",
+      "tunis"
+    ],
+    "departureOptions": [
+      {
+        "citySlug": "monastir",
+        "cityName": "Monastir",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "16:50 (+6 days)",
+          "durationHours": 152.3333,
+          "durationDays": 7,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "monastir-skanes-hotels",
+          "monastir-marina-zone",
+          "monastir-medina-bab-el-gharbi"
+        ],
+        "variants": [
+          {
+            "id": "mon-tr7-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-mon-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "mon-tr7-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-mon-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "sousse",
+        "cityName": "Sousse",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "16:30 (+6 days)",
+          "durationHours": 152.0,
+          "durationDays": 7,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "sousse-boujaffar-corniche",
+          "sousse-medina-bab-bhar"
+        ],
+        "variants": [
+          {
+            "id": "sou-tr7-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-sou-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "sou-tr7-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-sou-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "port-el-kantaoui",
+        "cityName": "Port El Kantaoui",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "16:45 (+6 days)",
+          "durationHours": 152.25,
+          "durationDays": 7,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "pek-marina-hotels",
+          "pek-tantana-chott-mariem"
+        ],
+        "variants": [
+          {
+            "id": "por-tr7-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-por-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "por-tr7-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-por-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "mahdia",
+        "cityName": "Mahdia",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "17:25 (+6 days)",
+          "durationHours": 152.9167,
+          "durationDays": 7,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "mahdia-zone-touristique",
+          "mahdia-medina-harbour"
+        ],
+        "variants": [
+          {
+            "id": "mah-tr7-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-mah-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "mah-tr7-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-mah-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "hammamet",
+        "cityName": "Hammamet",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "17:30 (+6 days)",
+          "durationHours": 153.0,
+          "durationDays": 7,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "hammamet-yasmine-marina",
+          "hammamet-centre-north"
+        ],
+        "variants": [
+          {
+            "id": "ham-tr7-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-ham-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "ham-tr7-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-ham-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "tunis",
+        "cityName": "Tunis",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "18:10 (+6 days)",
+          "durationHours": 153.6667,
+          "durationDays": 7,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "tunis-centre-bourguiba",
+          "tunis-marsa-gammarth",
+          "tunis-lac-goulette"
+        ],
+        "variants": [
+          {
+            "id": "tun-tr7-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-tun-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "tun-tr7-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-tr7-tun-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      }
+    ],
+    "durationLabel": "7 Days / 6 Nights",
+    "durationDays": 7,
+    "durationHours": 152.3333,
+    "tourTypes": [
+      "group",
+      "private"
+    ],
+    "summary": "A week in the south at walking pace: the ridge path from Chenini to Douiret, the dunes by the warm spring of Ksar Ghilane and a full day on foot in the sand near Douz. Three hotel nights and three in desert camps.",
+    "editorialDescription": "Most journeys cross the south by car. This one gets out and walks. The first half is hill country: cave homes at Matmata, the mountain road to Toujane and the old path that joins the villages of Chenini and Douiret. The second half is sand, first around the oasis of Ksar Ghilane, then in the dunes beyond Douz, where you leave the vehicle behind for a day.\n\nThe vehicle carries the luggage between stages, so you walk with a day bag. Distances are set with the guide to suit the group and the weather.",
+    "highlights": [
+      "The old path from Chenini to Douiret on foot",
+      "Dunes and the warm spring at Ksar Ghilane",
+      "A full day on foot in the sand near Douz",
+      "Three nights in desert camps"
+    ],
+    "included": [
+      "Air-conditioned road transport",
+      "3 hotel nights and 3 camp nights, confirmed by the operator",
+      "Licensed guide"
+    ],
+    "excluded": [
+      "Meals not listed in the operator's offer",
+      "Site and museum entrance fees, unless the offer includes them",
+      "International flights and travel insurance",
+      "Drinks, tips and personal purchases",
+      "Local hotel tourist tax, paid at reception"
+    ],
+    "goodToKnow": [
+      "Pickup arrangements and daily timings will be coordinated directly with your guide.",
+      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "You should be comfortable walking four to five hours a day on stony paths and sand.",
+      "Bring walking shoes, a hat, a warm layer and a day bag. Winter nights in the desert are cold.",
+      "This is a proposed route. Dates, hotels, meals, vehicles and prices are confirmed by the operator before any booking."
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German",
+      "Polish"
+    ],
+    "difficulty": "active",
+    "familyFriendly": false,
+    "images": [
+      {
+        "id": "hero-sahara-dunes",
+        "src": "/images/hero/hero-sahara-dunes.webp",
+        "alt": "Sweeping golden sand dunes of the Grand Erg Oriental near Douz in southern Tunisia",
+        "caption": "Wind-sculpted dunes at the edge of the Tunisian Sahara near Douz.",
+        "width": 1440,
+        "height": 888,
+        "credit": "Smailtn",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": true
+      },
+      {
+        "id": "chenini-village",
+        "src": "/images/places/chenini-village.webp",
+        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
+        "caption": "The hilltop village of Chenini.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "douz-desert-dunes",
+        "src": "/images/destinations/douz-desert-dunes.webp",
+        "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
+        "caption": "Saharan sand ridges rising beyond the oasis town of Douz.",
+        "width": 1440,
+        "height": 960,
+        "credit": "McKay Savage from London, UK",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "toujane-hillside",
+        "src": "/images/operator/toujane-hillside.webp",
+        "alt": "Stone houses of Toujane spread across a hillside",
+        "caption": "Stone houses of Toujane spread across a hillside",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
+        "id": "activity-desert-camp-stars",
+        "src": "/images/activities/activity-desert-camp-stars.webp",
+        "alt": "Woven Berber desert camp tents nestled amid golden Sahara dunes at dusk",
+        "caption": "Overnight Saharan camp nestled in the tranquil sand dunes.",
+        "width": 1440,
+        "height": 960,
+        "credit": "cattan2011",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "tr7-01",
+        "order": 1,
+        "day": 1,
+        "type": "departure",
+        "title": "Hotel pickup",
+        "locationName": "Selected departure city",
+        "coordinates": [
+          35.7643,
+          10.8113
+        ],
+        "durationMinutes": 0,
+        "imageId": "chenini-village",
+        "summary": "Your guide collects you at the hotel.",
+        "expandableNotes": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+      },
+      {
+        "id": "tr7-02",
+        "order": 2,
+        "day": 1,
+        "type": "attraction",
+        "title": "El Jem amphitheatre",
+        "locationName": "El Jem",
+        "coordinates": [
+          35.2964,
+          10.7069
+        ],
+        "durationMinutes": 60,
+        "imageId": "el-jem-exterior",
+        "summary": "The Roman arena on the way south.",
+        "expandableNotes": "Lunch on the road, paid locally.",
+        "attractionId": "el-jem-amphitheatre"
+      },
+      {
+        "id": "tr7-03",
+        "order": 3,
+        "day": 1,
+        "type": "overnight",
+        "title": "Night in Matmata",
+        "locationName": "Matmata",
+        "coordinates": [
+          33.5446,
+          9.967
+        ],
+        "durationMinutes": 45,
+        "imageId": "matmata-berber-interior",
+        "summary": "Cave homes dug into the hills.",
+        "expandableNotes": "A cave hotel is possible; the operator confirms the stay.",
+        "attractionId": "matmata"
+      },
+      {
+        "id": "tr7-04",
+        "order": 4,
+        "day": 2,
+        "type": "attraction",
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "coordinates": [
+          33.4686,
+          10.1331
+        ],
+        "durationMinutes": 45,
+        "imageId": "toujane-village",
+        "summary": "A Berber village on the mountain road.",
+        "expandableNotes": "A short walk to the viewpoint.",
+        "attractionId": "toujane"
+      },
+      {
+        "id": "tr7-05",
+        "order": 5,
+        "day": 2,
+        "type": "attraction",
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "coordinates": [
+          33.1003,
+          10.3139
+        ],
+        "durationMinutes": 40,
+        "imageId": "ksar-hadada",
+        "summary": "Vaulted granaries around a courtyard.",
+        "attractionId": "ksar-hadada"
+      },
+      {
+        "id": "tr7-06",
+        "order": 6,
+        "day": 2,
+        "type": "overnight",
+        "title": "First night in Tataouine",
+        "locationName": "Tataouine",
+        "coordinates": [
+          32.9297,
+          10.4518
+        ],
+        "durationMinutes": 0,
+        "imageId": "tataouine-ksar-ouled-soltane",
+        "summary": "Dinner and a quiet evening.",
+        "expandableNotes": "Hotel confirmed by the operator."
+      },
+      {
+        "id": "tr7-07",
+        "order": 7,
+        "day": 3,
+        "type": "attraction",
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "coordinates": [
+          32.9122,
+          10.2625
+        ],
+        "durationMinutes": 90,
+        "imageId": "chenini-village",
+        "summary": "The ridge village and its white mosque.",
+        "expandableNotes": "Steep paths; good shoes help.",
+        "attractionId": "chenini"
+      },
+      {
+        "id": "tr7-08",
+        "order": 8,
+        "day": 3,
+        "type": "attraction",
+        "title": "On foot from Chenini to Douiret",
+        "locationName": "Douiret",
+        "coordinates": [
+          32.8669,
+          10.2875
+        ],
+        "durationMinutes": 240,
+        "imageId": "douiret-village",
+        "summary": "The old hill path between the two villages, down to the abandoned houses.",
+        "attractionId": "douiret",
+        "expandableNotes": "The guide sets the route and distance on the day."
+      },
+      {
+        "id": "tr7-09",
+        "order": 9,
+        "day": 3,
+        "type": "overnight",
+        "title": "Second night in Tataouine",
+        "locationName": "Tataouine",
+        "coordinates": [
+          32.9297,
+          10.4518
+        ],
+        "durationMinutes": 0,
+        "imageId": "ksar-hadada",
+        "summary": "Back in town for dinner."
+      },
+      {
+        "id": "tr7-10",
+        "order": 10,
+        "day": 4,
+        "type": "attraction",
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "coordinates": [
+          32.7886,
+          10.5147
+        ],
+        "durationMinutes": 45,
+        "imageId": "tataouine-ksar-ouled-soltane",
+        "summary": "Granaries four storeys high, best in late light.",
+        "attractionId": "ksar-ouled-soltane"
+      },
+      {
+        "id": "tr7-11",
+        "order": 11,
+        "day": 4,
+        "type": "overnight",
+        "title": "Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "coordinates": [
+          32.9886,
+          9.6394
+        ],
+        "durationMinutes": 120,
+        "imageId": "ksar-ghilane-oasis",
+        "summary": "The warm spring and the dunes beside it.",
+        "expandableNotes": "A desert camp, confirmed by the operator.",
+        "attractionId": "ksar-ghilane"
+      },
+      {
+        "id": "tr7-12",
+        "order": 12,
+        "day": 5,
+        "type": "attraction",
+        "title": "Dune walk at Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "coordinates": [
+          32.9886,
+          9.6394
+        ],
+        "durationMinutes": 180,
+        "imageId": "ksar-ghilane-oasis",
+        "summary": "Early on the sand, then a swim in the warm spring.",
+        "attractionId": "ksar-ghilane"
+      },
+      {
+        "id": "tr7-13",
+        "order": 13,
+        "day": 5,
+        "type": "overnight",
+        "title": "Camp near Douz",
+        "locationName": "Near Douz",
+        "coordinates": [
+          33.41,
+          9.015
+        ],
+        "durationMinutes": 0,
+        "imageId": "activity-desert-camp-stars",
+        "summary": "A night among the dunes.",
+        "expandableNotes": "Camp confirmed by the operator."
+      },
+      {
+        "id": "tr7-14",
+        "order": 14,
+        "day": 6,
+        "type": "attraction",
+        "title": "A day on foot in the dunes",
+        "locationName": "South of Douz",
+        "coordinates": [
+          33.41,
+          9.015
+        ],
+        "durationMinutes": 180,
+        "imageId": "douz-desert-dunes",
+        "summary": "A slow loop over the sand, with a long lunch in the shade.",
+        "expandableNotes": "Four to five hours on the move in total."
+      },
+      {
+        "id": "tr7-15",
+        "order": 15,
+        "day": 6,
+        "type": "overnight",
+        "title": "Second night at the dune camp",
+        "locationName": "South of Douz",
+        "coordinates": [
+          33.41,
+          9.015
+        ],
+        "durationMinutes": 720,
+        "imageId": "hero-sahara-dunes",
+        "summary": "Sand-baked bread, tea and the stars.",
+        "expandableNotes": "Nights can drop close to freezing in winter."
+      },
+      {
+        "id": "tr7-16",
+        "order": 16,
+        "day": 7,
+        "type": "attraction",
+        "title": "Great Mosque of Kairouan",
+        "locationName": "Kairouan",
+        "coordinates": [
+          35.6815,
+          10.1039
+        ],
+        "durationMinutes": 50,
+        "imageId": "kairouan-great-mosque",
+        "summary": "The courtyard of the great mosque.",
+        "expandableNotes": "Shoulders and knees covered.",
+        "attractionId": "kairouan-great-mosque"
+      },
+      {
+        "id": "tr7-17",
+        "order": 17,
+        "day": 7,
+        "type": "return",
+        "title": "Return to your hotel",
+        "locationName": "Selected departure city",
+        "coordinates": [
+          35.7643,
+          10.8113
+        ],
+        "durationMinutes": 0,
+        "imageId": "kairouan-carpets",
+        "summary": "Back at your hotel in the evening.",
+        "expandableNotes": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+      }
+    ],
+    "cancellationPolicy": "Cancellation terms are set by the operator with the offer for this proposed route.",
+    "verificationStatus": "requires-client-confirmation",
+    "sourceUrls": [],
+    "faqs": [
+      {
+        "question": "Do we carry our luggage?",
+        "answer": "No. It travels in the vehicle; you walk with a day bag."
+      }
+    ],
+    "confirmationStatus": "sample-unconfirmed",
+    "availableSeasons": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
+    "recommendedSeasons": [
+      "winter",
+      "spring",
+      "autumn"
+    ],
+    "operatingMonths": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+    ],
+    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "weatherDependency": {
+      "level": "moderate",
+      "note": "Strong wind, rain or heat can change the walking stages."
+    },
+    "featuredPriority": 55
+  },
+  {
+    "id": "tour-thirteen-day-all-tunisia-circuit",
+    "slug": "thirteen-day-all-tunisia-circuit",
+    "countrySlug": "tunisia",
+    "title": "13-Day All of Tunisia: Coast, Roman North & Sahara",
+    "subtitle": "One loop from the tip of Cap Bon to the coral coast, the oases and the villages of the deep south.",
+    "category": "cultural-historical",
+    "secondaryCategories": [
+      "sahara-desert",
+      "mediterranean-coastal"
+    ],
+    "destinationRegion": "Cap Bon, Tunis, Tabarka, El Kef, Kairouan, Tozeur, Douz, Tataouine & Matmata",
+    "featured": false,
+    "primaryDepartureCity": "monastir",
+    "departureCitySlugs": [
+      "monastir",
+      "sousse",
+      "port-el-kantaoui",
+      "mahdia",
+      "hammamet",
+      "tunis"
+    ],
+    "departureOptions": [
+      {
+        "citySlug": "monastir",
+        "cityName": "Monastir",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "14:55 (+12 days)",
+          "durationHours": 294.4167,
+          "durationDays": 13,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "monastir-skanes-hotels",
+          "monastir-marina-zone",
+          "monastir-medina-bab-el-gharbi"
+        ],
+        "variants": [
+          {
+            "id": "mon-at13-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-mon-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "mon-at13-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-mon-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "sousse",
+        "cityName": "Sousse",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "14:45 (+12 days)",
+          "durationHours": 294.25,
+          "durationDays": 13,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "sousse-boujaffar-corniche",
+          "sousse-medina-bab-bhar"
+        ],
+        "variants": [
+          {
+            "id": "sou-at13-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-sou-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "sou-at13-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-sou-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "port-el-kantaoui",
+        "cityName": "Port El Kantaoui",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "14:55 (+12 days)",
+          "durationHours": 294.4167,
+          "durationDays": 13,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "pek-marina-hotels",
+          "pek-tantana-chott-mariem"
+        ],
+        "variants": [
+          {
+            "id": "por-at13-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-por-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "por-at13-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-por-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "mahdia",
+        "cityName": "Mahdia",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "14:40 (+12 days)",
+          "durationHours": 294.1667,
+          "durationDays": 13,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "mahdia-zone-touristique",
+          "mahdia-medina-harbour"
+        ],
+        "variants": [
+          {
+            "id": "mah-at13-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-mah-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "mah-at13-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-mah-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "hammamet",
+        "cityName": "Hammamet",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "15:40 (+12 days)",
+          "durationHours": 295.1667,
+          "durationDays": 13,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "hammamet-yasmine-marina",
+          "hammamet-centre-north"
+        ],
+        "variants": [
+          {
+            "id": "ham-at13-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-ham-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "ham-at13-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-ham-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      },
+      {
+        "citySlug": "tunis",
+        "cityName": "Tunis",
+        "isAvailable": true,
+        "schedule": {
+          "departureTime": "08:30",
+          "returnTime": "16:20 (+12 days)",
+          "durationHours": 295.8333,
+          "durationDays": 13,
+          "overnightIncluded": true,
+          "scheduleNote": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+        },
+        "availability": {
+          "availableDaysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "blackoutDates": [],
+          "minAdvanceHours": 336,
+          "maxAdvanceDays": 365,
+          "instantConfirmation": false,
+          "availableSeasons": [
+            "autumn",
+            "winter",
+            "spring"
+          ],
+          "operatingMonths": [
+            1,
+            2,
+            3,
+            4,
+            11,
+            12
+          ],
+          "dateExceptions": []
+        },
+        "pickupLocationIds": [
+          "tunis-centre-bourguiba",
+          "tunis-marsa-gammarth",
+          "tunis-lac-goulette"
+        ],
+        "variants": [
+          {
+            "id": "tun-at13-grp",
+            "tourType": "group",
+            "title": "Standard journey (proposed)",
+            "description": "Shared departure with a licensed guide. Accommodation, meals and vehicle are confirmed by the operator.",
+            "vehicleLabel": "Vehicle confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-tun-grp",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 16,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The operator has not yet priced this proposed route.",
+              "priceStatus": "on-request"
+            }
+          },
+          {
+            "id": "tun-at13-pvt",
+            "tourType": "private",
+            "title": "VIP Experience",
+            "description": "A private version for your party only. Service details are confirmed by the operator.",
+            "vehicleLabel": "Private vehicle, confirmed by the operator",
+            "languages": [
+              "English",
+              "French",
+              "German",
+              "Polish"
+            ],
+            "priceRule": {
+              "id": "r-at13-tun-pvt",
+              "basis": "on-request",
+              "currency": "EUR",
+              "adultPrice": null,
+              "childPrice": null,
+              "childMaxAge": 12,
+              "minParticipants": 2,
+              "maxParticipants": 6,
+              "depositPercentage": 30,
+              "priceNote": "Price on request. The VIP rate is set by the operator and is higher than the Standard rate.",
+              "priceStatus": "on-request"
+            }
+          }
+        ]
+      }
+    ],
+    "durationLabel": "13 Days / 12 Nights",
+    "durationDays": 13,
+    "durationHours": 294.4167,
+    "tourTypes": [
+      "group",
+      "private"
+    ],
+    "summary": "Our longest route joins what shorter circuits have to choose between: Cap Bon, two nights in Tunis, Tabarka and the Roman towns of the north-west, Kairouan, two nights in Tozeur, two in desert camps and the Berber villages around Tataouine.",
+    "editorialDescription": "Two weeks are enough to see the whole country without rushing any one part of it. The first days follow the sea, from the potters of Nabeul to the Punic town of Kerkouane and on to Carthage and the medina of Tunis. Then the road climbs into the green north-west for Bulla Regia, the harbour of Tabarka and the Roman town of Dougga.\n\nFrom Kairouan the land turns dry. There are oases in rock gorges, the salt lake, a night among the dunes near Douz and another by the warm spring of Ksar Ghilane. The last stretch winds through the villages of Tataouine and the cave homes of Matmata before the arena of El Jem and the drive home.",
+    "highlights": [
+      "The whole country in one loop, from Kerkouane to Tataouine",
+      "Two nights each in Tunis and Tozeur",
+      "Dougga, Bulla Regia and Sbeitla, the Roman interior",
+      "One night in the dunes and one at Ksar Ghilane"
+    ],
+    "included": [
+      "Air-conditioned road transport",
+      "12 nights in hotels and desert camps, confirmed by the operator",
+      "Licensed guide"
+    ],
+    "excluded": [
+      "Meals not listed in the operator's offer",
+      "Site and museum entrance fees, unless the offer includes them",
+      "International flights and travel insurance",
+      "Drinks, tips and personal purchases",
+      "Local hotel tourist tax, paid at reception"
+    ],
+    "goodToKnow": [
+      "Pickup arrangements and daily timings will be coordinated directly with your guide.",
+      "Meal arrangements and lunch stops will be discussed with your guide.",
+      "Day 7, from Kairouan to Tozeur, is among the longest on the road.",
+      "Children are welcome; up to 12 they pay half the adult price.",
+      "This is a proposed route. Dates, hotels, meals, vehicles and prices are confirmed by the operator before any booking."
+    ],
+    "languages": [
+      "English",
+      "French",
+      "German",
+      "Polish"
+    ],
+    "difficulty": "moderate",
+    "familyFriendly": true,
+    "images": [
+      {
+        "id": "sidi-bou-said-door",
+        "src": "/images/places/sidi-bou-said-door.webp",
+        "alt": "Studded blue door under a black-and-white striped arch in Sidi Bou Saïd",
+        "caption": "One of the village's famous studded doors.",
+        "width": 1280,
+        "height": 1711,
+        "credit": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "isPrimary": true
+      },
+      {
+        "id": "dougga-theatre-view",
+        "src": "/images/places/dougga-theatre-view.webp",
+        "alt": "Standing columns on the stage of the Roman theatre at Dougga",
+        "caption": "The stage of the Roman theatre.",
+        "width": 1800,
+        "height": 1202,
+        "credit": "Monaam Ben Fredj",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "hero-sahara-dunes",
+        "src": "/images/hero/hero-sahara-dunes.webp",
+        "alt": "Sweeping golden sand dunes of the Grand Erg Oriental near Douz in southern Tunisia",
+        "caption": "Wind-sculpted dunes at the edge of the Tunisian Sahara near Douz.",
+        "width": 1440,
+        "height": 888,
+        "credit": "Smailtn",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "chenini-village",
+        "src": "/images/places/chenini-village.webp",
+        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
+        "caption": "The hilltop village of Chenini.",
+        "width": 1440,
+        "height": 956,
+        "credit": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "kairouan-great-mosque",
+        "src": "/images/landmarks/kairouan-great-mosque.webp",
+        "alt": "Marble-paved courtyard, colonnaded portico, and three-tiered minaret of the Great Mosque of Kairouan",
+        "caption": "The marble courtyard and Aghlabid minaret of the Great Mosque of Kairouan.",
+        "width": 1440,
+        "height": 1106,
+        "credit": "Keith Roper",
+        "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "el-jem-arena",
+        "src": "/images/landmarks/el-jem-arena.webp",
+        "alt": "Interior seating tiers and excavated subterranean hypogeum trenches of the El Jem Amphitheatre",
+        "caption": "Inside the arena bowl and underground corridors of El Jem.",
+        "width": 1440,
+        "height": 958,
+        "credit": "Mrabet.amir",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "at13-01",
+        "order": 1,
+        "day": 1,
+        "type": "departure",
+        "title": "Hotel pickup",
+        "locationName": "Selected departure city",
+        "coordinates": [
+          35.7643,
+          10.8113
+        ],
+        "durationMinutes": 0,
+        "imageId": "tabarka-bay",
+        "summary": "Your guide collects you at the hotel.",
+        "expandableNotes": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+      },
+      {
+        "id": "at13-02",
+        "order": 2,
+        "day": 1,
+        "type": "attraction",
+        "title": "Nabeul",
+        "locationName": "Nabeul",
+        "coordinates": [
+          36.4542,
+          10.7347
+        ],
+        "durationMinutes": 45,
+        "imageId": "nabeul-potter",
+        "summary": "Potters' workshops on the way to the cape.",
+        "attractionId": "nabeul"
+      },
+      {
+        "id": "at13-03",
+        "order": 3,
+        "day": 1,
+        "type": "attraction",
+        "title": "Kerkouane",
+        "locationName": "Kerkouane",
+        "coordinates": [
+          36.9461,
+          11.0992
+        ],
+        "durationMinutes": 60,
+        "imageId": "cap-bon-kerkouane-ruins",
+        "summary": "A Punic town by the sea, never rebuilt by Rome.",
+        "attractionId": "kerkouane"
+      },
+      {
+        "id": "at13-04",
+        "order": 4,
+        "day": 1,
+        "type": "overnight",
+        "title": "Night in Kelibia",
+        "locationName": "Kelibia",
+        "coordinates": [
+          36.8475,
+          11.0939
+        ],
+        "durationMinutes": 0,
+        "imageId": "cap-bon-kelibia-fort",
+        "summary": "Fish supper by the harbour.",
+        "expandableNotes": "Hotel confirmed by the operator."
+      },
+      {
+        "id": "at13-05",
+        "order": 5,
+        "day": 2,
+        "type": "attraction",
+        "title": "Kelibia fort",
+        "locationName": "Kelibia",
+        "coordinates": [
+          36.8383,
+          11.1156
+        ],
+        "durationMinutes": 45,
+        "imageId": "cap-bon-kelibia-fort",
+        "summary": "Views over the cape from the walls.",
+        "attractionId": "kelibia-fort"
+      },
+      {
+        "id": "at13-06",
+        "order": 6,
+        "day": 2,
+        "type": "attraction",
+        "title": "Carthage",
+        "locationName": "Carthage",
+        "coordinates": [
+          36.8543,
+          10.3351
+        ],
+        "durationMinutes": 75,
+        "imageId": "carthage-punic-ports",
+        "summary": "Baths, ports and the hill of Byrsa.",
+        "attractionId": "carthage-antonine-baths"
+      },
+      {
+        "id": "at13-07",
+        "order": 7,
+        "day": 2,
+        "type": "attraction",
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "coordinates": [
+          36.8717,
+          10.3472
+        ],
+        "durationMinutes": 75,
+        "imageId": "sidi-bou-said-streets",
+        "summary": "Blue doors and the café above the bay.",
+        "attractionId": "sidi-bou-said"
+      },
+      {
+        "id": "at13-08",
+        "order": 8,
+        "day": 2,
+        "type": "overnight",
+        "title": "First night in Tunis",
+        "locationName": "Tunis",
+        "coordinates": [
+          36.8065,
+          10.1815
+        ],
+        "durationMinutes": 0,
+        "imageId": "tunis-medina-bab-el-bhar",
+        "summary": "Arrival in the capital.",
+        "expandableNotes": "Hotel confirmed by the operator."
+      },
+      {
+        "id": "at13-09",
+        "order": 9,
+        "day": 3,
+        "type": "attraction",
+        "title": "Medina of Tunis",
+        "locationName": "Tunis",
+        "coordinates": [
+          36.7989,
+          10.1714
+        ],
+        "durationMinutes": 120,
+        "imageId": "tunis-medina-souks",
+        "summary": "Souks, the Zitouna Mosque and old palaces.",
+        "attractionId": "tunis-medina"
+      },
+      {
+        "id": "at13-10",
+        "order": 10,
+        "day": 3,
+        "type": "attraction",
+        "title": "Bardo Museum",
+        "locationName": "Tunis",
+        "coordinates": [
+          36.8093,
+          10.1344
+        ],
+        "durationMinutes": 90,
+        "imageId": "tunis-bardo-mosaics",
+        "summary": "Roman mosaics from across the country.",
+        "expandableNotes": "Check opening days with the operator.",
+        "attractionId": "bardo-museum"
+      },
+      {
+        "id": "at13-11",
+        "order": 11,
+        "day": 3,
+        "type": "overnight",
+        "title": "Second night in Tunis",
+        "locationName": "Tunis",
+        "coordinates": [
+          36.8065,
+          10.1815
+        ],
+        "durationMinutes": 0,
+        "imageId": "tunis-zitouna-mosque",
+        "summary": "A free evening."
+      },
+      {
+        "id": "at13-12",
+        "order": 12,
+        "day": 4,
+        "type": "attraction",
+        "title": "Bulla Regia",
+        "locationName": "Bulla Regia",
+        "coordinates": [
+          36.5586,
+          8.7564
+        ],
+        "durationMinutes": 75,
+        "imageId": "bulla-regia-villas",
+        "summary": "Villas built underground against the summer heat.",
+        "attractionId": "bulla-regia"
+      },
+      {
+        "id": "at13-13",
+        "order": 13,
+        "day": 4,
+        "type": "overnight",
+        "title": "Night in Tabarka",
+        "locationName": "Tabarka",
+        "coordinates": [
+          36.9544,
+          8.7581
+        ],
+        "durationMinutes": 60,
+        "imageId": "tabarka-harbour",
+        "summary": "The Genoese fort and the coral harbour.",
+        "expandableNotes": "Hotel confirmed by the operator.",
+        "attractionId": "tabarka"
+      },
+      {
+        "id": "at13-14",
+        "order": 14,
+        "day": 5,
+        "type": "attraction",
+        "title": "Dougga",
+        "locationName": "Dougga",
+        "coordinates": [
+          36.4222,
+          9.2183
+        ],
+        "durationMinutes": 120,
+        "imageId": "dougga-theatre-view",
+        "summary": "The Roman town on its hillside.",
+        "expandableNotes": "Little shade.",
+        "attractionId": "dougga"
+      },
+      {
+        "id": "at13-15",
+        "order": 15,
+        "day": 5,
+        "type": "overnight",
+        "title": "Night in El Kef",
+        "locationName": "El Kef",
+        "coordinates": [
+          36.1742,
+          8.7047
+        ],
+        "durationMinutes": 45,
+        "imageId": "el-kef-kasbah",
+        "summary": "The kasbah at dusk.",
+        "expandableNotes": "Hotel confirmed by the operator.",
+        "attractionId": "el-kef"
+      },
+      {
+        "id": "at13-16",
+        "order": 16,
+        "day": 6,
+        "type": "attraction",
+        "title": "Makthar",
+        "locationName": "Makthar",
+        "coordinates": [
+          35.8544,
+          9.2056
+        ],
+        "durationMinutes": 60,
+        "imageId": "makthar-arch",
+        "summary": "A Roman arch on the plateau.",
+        "attractionId": "makthar"
+      },
+      {
+        "id": "at13-17",
+        "order": 17,
+        "day": 6,
+        "type": "overnight",
+        "title": "Night in Kairouan",
+        "locationName": "Kairouan",
+        "coordinates": [
+          35.6771,
+          10.101
+        ],
+        "durationMinutes": 60,
+        "imageId": "kairouan-carpets",
+        "summary": "The medina and its carpet sellers.",
+        "expandableNotes": "Hotel confirmed by the operator.",
+        "attractionId": "kairouan-medina"
+      },
+      {
+        "id": "at13-18",
+        "order": 18,
+        "day": 7,
+        "type": "attraction",
+        "title": "Great Mosque of Kairouan",
+        "locationName": "Kairouan",
+        "coordinates": [
+          35.6815,
+          10.1039
+        ],
+        "durationMinutes": 50,
+        "imageId": "kairouan-great-mosque",
+        "summary": "The courtyard in the morning.",
+        "expandableNotes": "Shoulders and knees covered.",
+        "attractionId": "kairouan-great-mosque"
+      },
+      {
+        "id": "at13-19",
+        "order": 19,
+        "day": 7,
+        "type": "attraction",
+        "title": "Sbeitla",
+        "locationName": "Sbeitla",
+        "coordinates": [
+          35.2364,
+          9.1208
+        ],
+        "durationMinutes": 75,
+        "imageId": "sbeitla-capitol",
+        "summary": "Three temples side by side.",
+        "attractionId": "sbeitla"
+      },
+      {
+        "id": "at13-20",
+        "order": 20,
+        "day": 7,
+        "type": "overnight",
+        "title": "First night in Tozeur",
+        "locationName": "Tozeur",
+        "coordinates": [
+          33.9197,
+          8.1335
+        ],
+        "durationMinutes": 0,
+        "imageId": "tozeur-medina-bricks",
+        "summary": "Arrival at the oasis.",
+        "expandableNotes": "Hotel confirmed by the operator.",
+        "attractionId": "tozeur"
+      },
+      {
+        "id": "at13-21",
+        "order": 21,
+        "day": 8,
+        "type": "attraction",
+        "title": "Chebika",
+        "locationName": "Chebika",
+        "coordinates": [
+          34.3231,
+          7.941
+        ],
+        "durationMinutes": 60,
+        "imageId": "chebika-mountain-oasis",
+        "summary": "The spring in the gorge.",
+        "attractionId": "chebika"
+      },
+      {
+        "id": "at13-22",
+        "order": 22,
+        "day": 8,
+        "type": "attraction",
+        "title": "Tamerza",
+        "locationName": "Tamerza",
+        "coordinates": [
+          34.3864,
+          7.9335
+        ],
+        "durationMinutes": 45,
+        "imageId": "tamerza-canyon",
+        "summary": "The canyon walk.",
+        "attractionId": "tamerza"
+      },
+      {
+        "id": "at13-23",
+        "order": 23,
+        "day": 8,
+        "type": "attraction",
+        "title": "Ong Jemel",
+        "locationName": "Ong Jemel",
+        "coordinates": [
+          33.9943,
+          7.8428
+        ],
+        "durationMinutes": 60,
+        "imageId": "ong-jemel-mos-espa",
+        "summary": "The camel-shaped rock and the film set.",
+        "attractionId": "ong-jemel"
+      },
+      {
+        "id": "at13-24",
+        "order": 24,
+        "day": 8,
+        "type": "overnight",
+        "title": "Second night in Tozeur",
+        "locationName": "Tozeur",
+        "coordinates": [
+          33.9197,
+          8.1335
+        ],
+        "durationMinutes": 0,
+        "imageId": "tozeur-oasis-palms",
+        "summary": "A free evening.",
+        "attractionId": "tozeur"
+      },
+      {
+        "id": "at13-25",
+        "order": 25,
+        "day": 9,
+        "type": "attraction",
+        "title": "Chott el Jerid",
+        "locationName": "Chott el Jerid",
+        "coordinates": [
+          33.9328,
+          8.47
+        ],
+        "durationMinutes": 30,
+        "imageId": "chott-el-jerid-salt-lake",
+        "summary": "Across the salt lake.",
+        "attractionId": "chott-el-jerid"
+      },
+      {
+        "id": "at13-26",
+        "order": 26,
+        "day": 9,
+        "type": "attraction",
+        "title": "Douz",
+        "locationName": "Douz",
+        "coordinates": [
+          33.4663,
+          9.0203
+        ],
+        "durationMinutes": 60,
+        "imageId": "douz-desert-gateway",
+        "summary": "The market town and the first dunes.",
+        "attractionId": "douz"
+      },
+      {
+        "id": "at13-27",
+        "order": 27,
+        "day": 9,
+        "type": "overnight",
+        "title": "Dune camp near Douz",
+        "locationName": "Near Douz",
+        "coordinates": [
+          33.41,
+          9.015
+        ],
+        "durationMinutes": 0,
+        "imageId": "activity-desert-camp-stars",
+        "summary": "A night in the dunes.",
+        "expandableNotes": "Camp confirmed by the operator."
+      },
+      {
+        "id": "at13-28",
+        "order": 28,
+        "day": 10,
+        "type": "overnight",
+        "title": "Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "coordinates": [
+          32.9886,
+          9.6394
+        ],
+        "durationMinutes": 120,
+        "imageId": "ksar-ghilane-oasis",
+        "summary": "An afternoon at the warm spring.",
+        "expandableNotes": "Camp confirmed by the operator.",
+        "attractionId": "ksar-ghilane"
+      },
+      {
+        "id": "at13-29",
+        "order": 29,
+        "day": 11,
+        "type": "attraction",
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "coordinates": [
+          32.9122,
+          10.2625
+        ],
+        "durationMinutes": 90,
+        "imageId": "chenini-village",
+        "summary": "The ridge village and its white mosque.",
+        "expandableNotes": "Steep paths; good shoes help.",
+        "attractionId": "chenini"
+      },
+      {
+        "id": "at13-30",
+        "order": 30,
+        "day": 11,
+        "type": "attraction",
+        "title": "Douiret",
+        "locationName": "Douiret",
+        "coordinates": [
+          32.8669,
+          10.2875
+        ],
+        "durationMinutes": 60,
+        "imageId": "douiret-village",
+        "summary": "An abandoned hilltop village.",
+        "attractionId": "douiret"
+      },
+      {
+        "id": "at13-31",
+        "order": 31,
+        "day": 11,
+        "type": "attraction",
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "coordinates": [
+          32.7886,
+          10.5147
+        ],
+        "durationMinutes": 45,
+        "imageId": "tataouine-ksar-ouled-soltane",
+        "summary": "Granaries four storeys high.",
+        "attractionId": "ksar-ouled-soltane"
+      },
+      {
+        "id": "at13-32",
+        "order": 32,
+        "day": 11,
+        "type": "overnight",
+        "title": "Night in Tataouine",
+        "locationName": "Tataouine",
+        "coordinates": [
+          32.9297,
+          10.4518
+        ],
+        "durationMinutes": 0,
+        "imageId": "ksar-hadada",
+        "summary": "Dinner in town.",
+        "expandableNotes": "Hotel confirmed by the operator."
+      },
+      {
+        "id": "at13-33",
+        "order": 33,
+        "day": 12,
+        "type": "attraction",
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "coordinates": [
+          33.1003,
+          10.3139
+        ],
+        "durationMinutes": 40,
+        "imageId": "ksar-hadada",
+        "summary": "Vaulted granaries around a courtyard.",
+        "attractionId": "ksar-hadada"
+      },
+      {
+        "id": "at13-34",
+        "order": 34,
+        "day": 12,
+        "type": "attraction",
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "coordinates": [
+          33.4686,
+          10.1331
+        ],
+        "durationMinutes": 45,
+        "imageId": "toujane-village",
+        "summary": "The mountain road and its village.",
+        "attractionId": "toujane"
+      },
+      {
+        "id": "at13-35",
+        "order": 35,
+        "day": 12,
+        "type": "overnight",
+        "title": "Night in Matmata",
+        "locationName": "Matmata",
+        "coordinates": [
+          33.5446,
+          9.967
+        ],
+        "durationMinutes": 45,
+        "imageId": "matmata-troglodyte-pit",
+        "summary": "Cave homes in the hills.",
+        "expandableNotes": "Hotel confirmed by the operator.",
+        "attractionId": "matmata"
+      },
+      {
+        "id": "at13-36",
+        "order": 36,
+        "day": 13,
+        "type": "attraction",
+        "title": "El Jem amphitheatre",
+        "locationName": "El Jem",
+        "coordinates": [
+          35.2964,
+          10.7069
+        ],
+        "durationMinutes": 75,
+        "imageId": "el-jem-exterior",
+        "summary": "The arena on the way home.",
+        "attractionId": "el-jem-amphitheatre"
+      },
+      {
+        "id": "at13-37",
+        "order": 37,
+        "day": 13,
+        "type": "return",
+        "title": "Return to your hotel",
+        "locationName": "Selected departure city",
+        "coordinates": [
+          35.7643,
+          10.8113
+        ],
+        "durationMinutes": 0,
+        "imageId": "monastir-coast",
+        "summary": "Back at your hotel in the evening.",
+        "expandableNotes": "Pickup arrangements and daily timings will be coordinated directly with your guide."
+      }
+    ],
+    "cancellationPolicy": "Cancellation terms are set by the operator with the offer for this proposed route.",
+    "verificationStatus": "requires-client-confirmation",
+    "sourceUrls": [],
+    "faqs": [
+      {
+        "question": "Can we do a shorter version?",
+        "answer": "Yes. Use Customize this journey, or look at the 10 and 11-day routes."
+      }
+    ],
+    "confirmationStatus": "sample-unconfirmed",
+    "availableSeasons": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
+    "recommendedSeasons": [
+      "spring",
+      "autumn"
+    ],
+    "operatingMonths": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+    ],
+    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "weatherDependency": {
+      "level": "moderate",
+      "note": "Winter rain in the north can shorten the open-air visits."
+    },
+    "featuredPriority": 50
   }
 ]

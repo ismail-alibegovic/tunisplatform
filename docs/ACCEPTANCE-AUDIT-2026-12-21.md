@@ -27,7 +27,7 @@ operator**, **blocked by an external source**. "Before" is the state of `e798983
 | 3 | One time from the list to the detail page, checkout, payment, voucher and manage booking | Partial | Confirmed (Habib, Monastir, El Jem & Kairouan: 05:45) | same test |
 | 3 | The hotel survives a language change and a reload, and is cleared with the town | Partial | Confirmed | `acceptance.spec.ts` "another town clears the hotel" |
 | 3 | Printed cells, Mahdia times, one sheet for Sousse and Port El Kantaoui | Confirmed | Confirmed | `hotelPickup.test.ts` |
-| 3 | Blue Beach, Zarzis and held Djerba columns not shown; Meliá names not merged | Confirmed | Confirmed; waits for the operator | `hotelPickup.test.ts` |
+| 3 | Zarzis and held Djerba columns not shown; Meliá names not merged. Blue Beach is a Monastir hotel and is shown since 22 December 2026 | Confirmed | Confirmed; Meliá names wait for the operator | `hotelPickup.test.ts` |
 | 4 | Circuit calendar: 3, 4, 7 and 11 days, whole trip ends by 30 April, date and party kept across languages | Confirmed | Confirmed (these tests also pass on the old production) | `acceptance.spec.ts`, `circuit-calendar.spec.ts`, unit tests |
 | 4 | Protected prices (52, 48, 79, 120/140, 32/45) | Confirmed | Confirmed, unchanged | `operatorPdf.test.ts`, `catalogue.test.ts` |
 | 4 | The 19 Tunezja.travel.pl proposals | Open | Reviewed, still proposals: 13 rest on an exact product match, 2 on a close one, 1 on a partial one and 3 only on the competitor's web page. None reaches a booking total | below |
@@ -37,7 +37,7 @@ operator**, **blocked by an external source**. "Before" is the state of `e798983
 | 4 | "Over 20 years" is the team's experience | Partial: both guides claimed it | Confirmed | `data/guides.json` |
 | 4 | Italian React #418 in WebKit; pages opened days after the build | Confirmed | Confirmed: clock set 9 days later, now with the price list and a package page | `hydration-locales.spec.ts` |
 
-Samar: no reference to this offer exists in the repository, so nothing was reviewed or restored.
+Samar Offer: reviewed on 22 December 2026; its nine items are in the catalogue.
 
 ## Mainland proposals
 
@@ -103,7 +103,7 @@ Phone results come from Playwright's iPhone 15 emulation (WebKit). No physical i
    time, meals and price?
 5. **Cultural day (EUR 35).** Shared or private, and from how many people?
 6. **Sahara Express.** Does the bus stop at El Jem, and for how long?
-7. **Blue Beach pickup sheet.** Which town is it for?
+7. **Blue Beach pickup sheet.** Answered: Monastir.
 8. **Mahdia.** Are Melia El Mansour and Melia Mahdia two hotels?
 9. **Pickup columns.** Which tours do "SUD 2J" and "MIR" cover? Are Friguia Zulu, Oudhna/Uthina and
    Bizerte products to sell?

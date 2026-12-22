@@ -13,7 +13,7 @@ export function needsDepartureMinimum({ tier, durationDays }: { tier: Tier; dura
   return tier === "standard" && durationDays <= 2;
 }
 
-export function getDepartureRuleCopy(locale: ActiveLocale): { line: string; below: string } {
+export function getDepartureRuleCopy(locale: ActiveLocale): { line: string; short: string; below: string } {
   return {
     line: tx(
       locale,
@@ -21,6 +21,8 @@ export function getDepartureRuleCopy(locale: ActiveLocale): { line: string; belo
       "Wyjazd odbywa się, gdy zbiorą się co najmniej {0} osoby. W pojeździe mogą być też inni podróżni.",
       DEPARTURE_MINIMUM,
     ),
+    /** One line on a package card. */
+    short: tx(locale, "Runs with at least {0} people", "Wyjazd od {0} osób", DEPARTURE_MINIMUM),
     below: tx(
       locale,
       "If fewer than {0} people book, the trip can go for a supplement or is cancelled.",

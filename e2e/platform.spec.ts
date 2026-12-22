@@ -174,11 +174,11 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await page.keyboard.press("Escape");
     await expect(lightbox).toBeHidden();
 
-    // 8. Expand itinerary checkpoints (cp-2se-2 starts expanded; expand cp-2se-3)
-    const cp3Toggle = page.getByTestId("checkpoint-notes-toggle-cp-2se-3");
-    await cp3Toggle.scrollIntoViewIfNeeded();
-    await cp3Toggle.click();
-    await expect(page.getByTestId("checkpoint-notes-cp-2se-3")).toBeVisible();
+    // 8. Expand itinerary checkpoints (they start folded)
+    const noteToggle = page.getByTestId("checkpoint-notes-toggle-cp-2se-2");
+    await noteToggle.scrollIntoViewIfNeeded();
+    await noteToggle.click();
+    await expect(page.getByTestId("checkpoint-notes-cp-2se-2")).toBeVisible();
 
     // 9. Select a checkpoint and update the map
     await page.getByTestId("focus-map-cp-2se-2").click();

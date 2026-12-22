@@ -228,16 +228,16 @@ export function CircuitDetail({
             </p>
           </div>
 
-          <section data-testid="circuit-gallery" className="pt-6 sm:pt-8">
+          <section data-testid="circuit-gallery" className="pt-6 md:pt-1 md:[&_.page-shell]:max-w-none md:[&_.page-shell]:px-0">
             <h2 className="sr-only">{planCopy.gallery.join(" ")}</h2>
             <PhotoGallery images={tour.images} tourTitle={tour.title} />
           </section>
 
-          <section className="py-8 sm:py-11">
+          <section className="py-7">
             <h2 className="type-display-section">
               <SplitTitle parts={text.overview} />
             </h2>
-            <div className="mt-4 max-w-2xl space-y-3 leading-relaxed sm:mt-6 sm:space-y-4 sm:text-lg">
+            <div className="mt-4 max-w-2xl space-y-3 leading-relaxed sm:mt-6 sm:space-y-4">
               {paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -256,7 +256,7 @@ export function CircuitDetail({
             </ul>
           </section>
 
-          <section id="itinerary" className="scroll-mt-20 pb-8 sm:pb-11">
+          <section id="itinerary" className="scroll-mt-20 pb-8">
             <h2 className="type-display-section">
               <SplitTitle parts={text.itinerary} />
             </h2>
@@ -276,7 +276,7 @@ export function CircuitDetail({
           <StaySection plan={plan} />
           <MealsSection plan={plan} />
 
-          <section className="pb-8 sm:pb-11">
+          <section className="pb-8">
             <h2 className="type-display-section">
               <SplitTitle parts={text.includedTitle} />
             </h2>
@@ -308,7 +308,7 @@ export function CircuitDetail({
             </p>
           </section>
 
-          <section className="pb-8 sm:pb-11">
+          <section className="pb-8">
             <h2 className="type-display-section">
               <SplitTitle parts={text.tiersTitle} />
             </h2>
@@ -344,7 +344,7 @@ export function CircuitDetail({
 
           <EndpointsSection plan={plan} />
 
-          <section className="pb-8 sm:pb-11">
+          <section className="pb-8">
             <h2 className="type-display-section">
               <SplitTitle parts={text.seasonTitle} />
             </h2>
@@ -354,7 +354,7 @@ export function CircuitDetail({
             >
               {circuitSeasonLabel(locale)}
             </p>
-            <div className="mt-6">
+            <div className="mt-4">
               <MonthStrip
                 locale={locale}
                 months={tour.operatingMonths ?? ALL_MONTHS}
@@ -372,7 +372,7 @@ export function CircuitDetail({
           </section>
 
           <ImportantSection plan={plan} goodToKnow={tour.goodToKnow}>
-            <h3 className="mb-3 mt-8 text-xl">{text.knowTitle.join(" ")}</h3>
+            <h3 className="mb-3 mt-6 text-xl">{text.knowTitle.join(" ")}</h3>
             <Accordion
               items={[
                 ...faqs.map((faq, i) => ({
@@ -397,7 +397,7 @@ export function CircuitDetail({
         </aside>
       </div>
 
-      <section className="bg-aqua py-8 sm:py-12">
+      <section className="bg-aqua py-8">
         <div
           ref={closingRef}
           className="page-shell grid gap-x-16 gap-y-6 lg:grid-cols-[1.4fr_1fr] lg:items-end"
@@ -428,11 +428,11 @@ export function CircuitDetail({
         </div>
       </section>
 
-      <section className="page-shell py-8 sm:py-14">
-        <h2 className="type-display-section mb-7">
+      <section className="page-shell py-8 sm:py-10">
+        <h2 className="type-display-section mb-5">
           <SplitTitle parts={text.otherTitle} />
         </h2>
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((circuit) => (
             <li key={circuit.slug} className="min-w-0">
               <CircuitCard circuit={circuit} locale={locale} />

@@ -535,7 +535,7 @@ export function ExploreCatalogue({
       )}
 
       {availableTours.length === 0 ? (
-        <div className="py-9 sm:py-14">
+        <div className="py-8 sm:py-9">
           <h2 className="type-display-section max-w-2xl">
             {messages.catalogue.noResultsTitle}
           </h2>

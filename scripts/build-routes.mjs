@@ -23,7 +23,8 @@ const routes = {};
 let requests = 0;
 
 for (const tour of tours) {
-  if (SEA.has(tour.slug)) continue;
+  // Djerba has its own hub and pages; its trips stay out of the mainland map file.
+  if (SEA.has(tour.slug) || tour.departureCitySlugs.includes("djerba")) continue;
   for (const option of tour.departureOptions) {
     const order = option.checkpointOrder ?? tour.checkpoints.map((c) => c.id);
     const points = order.map((id) => {

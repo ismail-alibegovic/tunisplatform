@@ -282,7 +282,6 @@
     ],
     "goodToKnow": [
       "Łatwy spacer po płaskim terenie, z wyjątkiem spiralnych kamiennych schodów na wieżę ribatu (wejście opcjonalne).",
-      "Świetne poranne uzupełnienie przed popołudniowym rejsem lub przejażdżką na wielbłądach.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
@@ -1810,7 +1809,7 @@
     ],
     "excluded": [
       "Napoje i woda butelkowana do posiłków",
-      "Opcjonalna przejażdżka na wielbłądach o zachodzie słońca, quady po wydmach oraz przejazd 4x4 do Ong Jemel",
+      "Przejazd 4x4 do Ong Jemel",
       "Dopłata do pokoju/namiotu jednoosobowego oraz napiwki"
     ],
     "goodToKnow": [
@@ -1849,8 +1848,7 @@
         "title": "Obóz pustynny w Douz / Sabrii",
         "locationName": "Wydmy Douz / Sabria",
         "illustrativeTime": "~16:30",
-        "summary": "Przyjazd na skraj wydm Wielkiego Ergu Wschodniego na zachód słońca, potem kolacja i nocleg w wybranym hotelu lub obozie.",
-        "expandableNotes": "Przed zmierzchem możliwość wykupienia przejażdżki na wielbłądach lub quadami po wydmach."
+        "summary": "Przyjazd na skraj wydm Wielkiego Ergu Wschodniego na zachód słońca, potem kolacja i nocleg w wybranym hotelu lub obozie."
       },
       "cp-2se-4": {
         "title": "Przejazd przez słone jezioro Chott El Jerid",
@@ -2256,7 +2254,6 @@
       "Licencjonowany wielojęzyczny przewodnik pustynny"
     ],
     "excluded": [
-      "Opcjonalny quad lub przejażdżka na wielbłądzie do fortu Tisavar",
       "Napoje i napiwki"
     ],
     "goodToKnow": [
@@ -2514,7 +2511,6 @@
     ],
     "excluded": [
       "Obiady i napoje",
-      "Opcjonalna przejażdżka bryczką konną (calèche) po oazie w Tozeur",
       "Napiwki w odwiedzanych miejscach i wydatki własne"
     ],
     "goodToKnow": [
@@ -2736,7 +2732,6 @@
     ],
     "excluded": [
       "Napoje alkoholowe (możliwość wcześniejszego zamówienia)",
-      "Opcjonalny indywidualny opiekun wielbłądów lub zezwolenie na drona",
       "Napiwki dla kierowcy i obsługi obozu"
     ],
     "goodToKnow": [
@@ -6394,7 +6389,6 @@
     "excluded": [
       "Obiady i napoje",
       "Lokalna opłata turystyczna, płatna w recepcji hotelu",
-      "Opcjonalna przejażdżka na wielbłądzie",
       "Napiwki i wydatki własne"
     ],
     "goodToKnow": [
@@ -6438,8 +6432,7 @@
       "gs3-douz": {
         "title": "Wydmy i obóz niedaleko Douz",
         "locationName": "Douz",
-        "summary": "Wieczór na piasku, kolacja i noc w obozie.",
-        "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
+        "summary": "Wieczór na piasku, kolacja i noc w obozie."
       },
       "gs3-chott": {
         "title": "Chott El Jerid",
@@ -7439,8 +7432,7 @@
       "gt5-douz": {
         "title": "Wydmy niedaleko Douz",
         "locationName": "Douz",
-        "summary": "Zachód słońca na piasku, kolacja i noc w obozie.",
-        "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
+        "summary": "Zachód słońca na piasku, kolacja i noc w obozie."
       },
       "gt5-mat": {
         "title": "Sidi Driss w Matmacie",
@@ -9553,8 +9545,7 @@
       "so8-douz": {
         "title": "Douz",
         "locationName": "Douz",
-        "summary": "Miasteczko targowe na skraju wydm.",
-        "expandableNotes": "Można dodać przejażdżkę na wielbłądzie o zachodzie."
+        "summary": "Miasteczko targowe na skraju wydm."
       },
       "so8-camp": {
         "title": "Obóz pod Douz",
@@ -10376,8 +10367,7 @@
       "gt10-douz": {
         "title": "Douz",
         "locationName": "Douz",
-        "summary": "Brama do wydm.",
-        "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
+        "summary": "Brama do wydm."
       },
       "gt10-camp": {
         "title": "Obóz na wydmach pod Douz",
@@ -10837,8 +10827,7 @@
       "rt11-douz": {
         "title": "Douz",
         "locationName": "Douz",
-        "summary": "Miasteczko targowe i pierwsze wydmy.",
-        "expandableNotes": "Można dodać przejażdżkę na wielbłądzie."
+        "summary": "Miasteczko targowe i pierwsze wydmy."
       },
       "rt11-camp": {
         "title": "Obóz na wydmach pod Douz",
@@ -13432,10 +13421,6 @@
       {
         "question": "Czym różni się ta wycieczka od dnia w Ksar Ghilane?",
         "answer": "Ta trasa kieruje się na zachód do Douz, Tamazret, Matmaty i Toujane zamiast na południe do gorących źródeł Ksar Ghilane."
-      },
-      {
-        "question": "Czy w Douz można dodać przejażdżkę na wielbłądzie?",
-        "answer": "Tak, opcjonalne atrakcje na wydmach można wykupić na miejscu w Douz."
       }
     ],
     "departureOptions": {
@@ -14487,6 +14472,833 @@
             ],
             "priceRule": {
               "priceNote": "Proponowana cena: 210 EUR dla Twojej grupy, czeka na zatwierdzenie przez organizatora."
+            }
+          }
+        }
+      }
+    }
+  },
+  "seven-day-southern-tunisia-trek": {
+    "title": "Siedem dni pieszo po południu Tunezji: wioski Berberów i wydmy",
+    "subtitle": "Pieszo między wioskami na wzgórzach koło Tataouine, potem po piasku w Ksar Ghilane i Duz.",
+    "destinationRegion": "Matmata, Toujane, Tataouine, Ksar Ghilane i Duz",
+    "durationLabel": "7 dni / 6 nocy",
+    "summary": "Tydzień na południu w tempie marszu: ścieżka grzbietem z Chenini do Douiret, wydmy przy ciepłym źródle Ksar Ghilane i cały dzień pieszo po piasku koło Duz. Trzy noce w hotelach i trzy w obozach na pustyni.",
+    "editorialDescription": "Większość wyjazdów pokonuje południe samochodem. Tutaj się wysiada i idzie. Pierwsza połowa to wzgórza: domy w jaskiniach w Matmacie, górska droga do Toujane i dawna ścieżka łącząca Chenini i Douiret. Druga to piasek: najpierw wokół oazy Ksar Ghilane, potem wydmy za Duz, gdzie na cały dzień zostawiasz samochód.\n\nBagaż jedzie samochodem między etapami, więc idziesz z małym plecakiem. Odległości przewodnik dopasowuje do grupy i pogody.",
+    "highlights": [
+      "Dawna ścieżka z Chenini do Douiret pieszo",
+      "Wydmy i ciepłe źródło w Ksar Ghilane",
+      "Cały dzień pieszo po piasku koło Duz",
+      "Trzy noce w obozach na pustyni"
+    ],
+    "included": [
+      "Klimatyzowany transport",
+      "3 noce w hotelach i 3 w obozach, potwierdzane przez organizatora",
+      "Licencjonowany przewodnik"
+    ],
+    "excluded": [
+      "Posiłki niewymienione w ofercie organizatora",
+      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje",
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
+    ],
+    "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Trzeba swobodnie chodzić cztery–pięć godzin dziennie po kamienistych ścieżkach i piasku.",
+      "Zabierz buty do chodzenia, kapelusz, coś ciepłego i mały plecak. Zimowe noce na pustyni są chłodne.",
+      "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "weatherDependency": {
+      "note": "Silny wiatr, deszcz lub upał mogą zmienić etapy marszu."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "tr7-01": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Przewodnik odbiera Cię z hotelu.",
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+      },
+      "tr7-02": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "summary": "Rzymska arena w drodze na południe.",
+        "expandableNotes": "Obiad po drodze, płatny na miejscu."
+      },
+      "tr7-03": {
+        "title": "Noc w Matmacie",
+        "locationName": "Matmata",
+        "summary": "Domy wykopane w zboczach.",
+        "expandableNotes": "Możliwy hotel w jaskini; nocleg potwierdza organizator."
+      },
+      "tr7-04": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "summary": "Berberyjska wioska przy górskiej drodze.",
+        "expandableNotes": "Krótki spacer na punkt widokowy."
+      },
+      "tr7-05": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Sklepione spichlerze wokół dziedzińca."
+      },
+      "tr7-06": {
+        "title": "Pierwsza noc w Tatawinie",
+        "locationName": "Tatawin",
+        "summary": "Kolacja i spokojny wieczór.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "tr7-07": {
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Wioska na grzbiecie i jej biały meczet.",
+        "expandableNotes": "Strome ścieżki; przydadzą się dobre buty."
+      },
+      "tr7-08": {
+        "title": "Pieszo z Chenini do Douiret",
+        "locationName": "Douiret",
+        "summary": "Dawna ścieżka przez wzgórza między wioskami, aż do opuszczonych domów.",
+        "expandableNotes": "Trasę i odległość przewodnik ustala na miejscu."
+      },
+      "tr7-09": {
+        "title": "Druga noc w Tatawinie",
+        "locationName": "Tatawin",
+        "summary": "Powrót do miasta na kolację."
+      },
+      "tr7-10": {
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "summary": "Spichlerze na cztery piętra, najładniejsze w późnym świetle."
+      },
+      "tr7-11": {
+        "title": "Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "summary": "Ciepłe źródło i wydmy tuż obok.",
+        "expandableNotes": "Obóz na pustyni, potwierdzany przez organizatora."
+      },
+      "tr7-12": {
+        "title": "Spacer po wydmach w Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "summary": "Rano na piasku, potem kąpiel w ciepłym źródle."
+      },
+      "tr7-13": {
+        "title": "Obóz pod Douz",
+        "locationName": "Okolice Douz",
+        "summary": "Noc wśród wydm.",
+        "expandableNotes": "Obóz potwierdza organizator."
+      },
+      "tr7-14": {
+        "title": "Dzień pieszo po wydmach",
+        "locationName": "Na południe od Douz",
+        "summary": "Spokojna pętla po piasku z długim obiadem w cieniu.",
+        "expandableNotes": "Łącznie cztery do pięciu godzin w drodze."
+      },
+      "tr7-15": {
+        "title": "Druga noc w obozie na wydmach",
+        "locationName": "Na południe od Douz",
+        "summary": "Chleb z piasku, herbata i gwiazdy.",
+        "expandableNotes": "Zimą temperatura w nocy może spaść blisko zera."
+      },
+      "tr7-16": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Kairuan",
+        "summary": "Dziedziniec wielkiego meczetu.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "tr7-17": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Wieczorem z powrotem w hotelu.",
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy niesiemy bagaż?",
+        "answer": "Nie. Jedzie samochodem, a Ty idziesz z małym plecakiem."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "mon-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "sou-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "por-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "mah-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "ham-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "tun-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      }
+    }
+  },
+  "thirteen-day-all-tunisia-circuit": {
+    "title": "Trzynaście dni przez całą Tunezję: wybrzeże, rzymska północ i Sahara",
+    "subtitle": "Jedna pętla od krańca Cap Bon przez koralowe wybrzeże i oazy po wioski dalekiego południa.",
+    "destinationRegion": "Cap Bon, Tunis, Tabarka, El Kef, Kairuan, Tozeur, Duz, Tataouine i Matmata",
+    "durationLabel": "13 dni / 12 nocy",
+    "summary": "Nasza najdłuższa trasa łączy to, między czym krótsze objazdy muszą wybierać: Cap Bon, dwie noce w Tunisie, Tabarkę i rzymskie miasta północnego zachodu, Kairuan, dwie noce w Tozeurze, dwie w obozach na pustyni i wioski Berberów koło Tataouine.",
+    "editorialDescription": "Dwa tygodnie wystarczą, by zobaczyć cały kraj bez pośpiechu. Pierwsze dni prowadzą wzdłuż morza: od garncarzy z Nabeul przez punickie Kerkouane po Kartaginę i medynę Tunisu. Potem droga wspina się na zielony północny zachód: Bulla Regia, port w Tabarce i rzymska Dougga.\n\nOd Kairuanu robi się sucho. Czekają oazy w skalnych wąwozach, słone jezioro, noc na wydmach koło Duz i kolejna przy ciepłym źródle Ksar Ghilane. Ostatni odcinek wije się przez wioski Tataouine i domy w jaskiniach Matmaty, a na koniec jest arena w El Dżem i droga do domu.",
+    "highlights": [
+      "Cały kraj w jednej pętli, od Kerkouane po Tataouine",
+      "Po dwie noce w Tunisie i Tozeurze",
+      "Dougga, Bulla Regia i Sbeitla, rzymskie wnętrze kraju",
+      "Jedna noc na wydmach i jedna w Ksar Ghilane"
+    ],
+    "included": [
+      "Klimatyzowany transport",
+      "12 noclegów w hotelach i obozach na pustyni, potwierdzanych przez organizatora",
+      "Licencjonowany przewodnik"
+    ],
+    "excluded": [
+      "Posiłki niewymienione w ofercie organizatora",
+      "Bilety do zabytków i muzeów, chyba że oferta je obejmuje",
+      "Loty międzynarodowe i ubezpieczenie podróżne",
+      "Napoje, napiwki i zakupy osobiste",
+      "Lokalna opłata turystyczna, płatna w recepcji hotelu"
+    ],
+    "goodToKnow": [
+      "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem.",
+      "Posiłki i przerwy na obiad omówisz ze swoim przewodnikiem.",
+      "Dzień 7, z Kairuanu do Tozeuru, to jeden z najdłuższych przejazdów.",
+      "Dzieci są mile widziane; do 12 lat płacą połowę ceny osoby dorosłej.",
+      "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
+    ],
+    "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
+    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "weatherDependency": {
+      "note": "Zimowy deszcz na północy może skrócić zwiedzanie na otwartym powietrzu."
+    },
+    "languages": [
+      "angielski",
+      "francuski",
+      "niemiecki",
+      "polski"
+    ],
+    "checkpoints": {
+      "at13-01": {
+        "title": "Odbiór z hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Przewodnik odbiera Cię z hotelu.",
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+      },
+      "at13-02": {
+        "title": "Nabul",
+        "locationName": "Nabul",
+        "summary": "Warsztaty garncarskie w drodze na przylądek."
+      },
+      "at13-03": {
+        "title": "Kerkouane",
+        "locationName": "Kerkouane",
+        "summary": "Punickie miasto nad morzem, nigdy nieprzebudowane przez Rzymian."
+      },
+      "at13-04": {
+        "title": "Noc w Kelibii",
+        "locationName": "Kelibia",
+        "summary": "Rybna kolacja przy porcie.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "at13-05": {
+        "title": "Fort w Kelibii",
+        "locationName": "Kelibia",
+        "summary": "Widok na przylądek z murów."
+      },
+      "at13-06": {
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "summary": "Termy, porty i wzgórze Byrsa."
+      },
+      "at13-07": {
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "summary": "Niebieskie drzwi i kawiarnia nad zatoką."
+      },
+      "at13-08": {
+        "title": "Pierwsza noc w Tunisie",
+        "locationName": "Tunis",
+        "summary": "Przyjazd do stolicy.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "at13-09": {
+        "title": "Medyna Tunisu",
+        "locationName": "Tunis",
+        "summary": "Suki, meczet Az-Zajtuna i dawne pałace."
+      },
+      "at13-10": {
+        "title": "Muzeum Bardo",
+        "locationName": "Tunis",
+        "summary": "Rzymskie mozaiki z całego kraju.",
+        "expandableNotes": "Dni otwarcia potwierdza organizator."
+      },
+      "at13-11": {
+        "title": "Druga noc w Tunisie",
+        "locationName": "Tunis",
+        "summary": "Wolny wieczór."
+      },
+      "at13-12": {
+        "title": "Bulla Regia",
+        "locationName": "Bulla Regia",
+        "summary": "Wille budowane pod ziemią dla ochrony przed upałem."
+      },
+      "at13-13": {
+        "title": "Noc w Tabarce",
+        "locationName": "Tabarka",
+        "summary": "Genueński fort i koralowy port.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "at13-14": {
+        "title": "Dougga",
+        "locationName": "Dougga",
+        "summary": "Rzymskie miasto na zboczu.",
+        "expandableNotes": "Mało cienia."
+      },
+      "at13-15": {
+        "title": "Noc w El Kef",
+        "locationName": "El Kef",
+        "summary": "Kasba o zmierzchu.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "at13-16": {
+        "title": "Makthar",
+        "locationName": "Makthar",
+        "summary": "Rzymski łuk na płaskowyżu."
+      },
+      "at13-17": {
+        "title": "Noc w Kairuanie",
+        "locationName": "Kairuan",
+        "summary": "Medyna i jej sprzedawcy dywanów.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "at13-18": {
+        "title": "Wielki Meczet w Kairuanie",
+        "locationName": "Kairuan",
+        "summary": "Dziedziniec o poranku.",
+        "expandableNotes": "Zakryte ramiona i kolana."
+      },
+      "at13-19": {
+        "title": "Sbeitla",
+        "locationName": "Sbeitla",
+        "summary": "Trzy świątynie obok siebie."
+      },
+      "at13-20": {
+        "title": "Pierwsza noc w Tozeur",
+        "locationName": "Tozeur",
+        "summary": "Przyjazd do oazy.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "at13-21": {
+        "title": "Chebika",
+        "locationName": "Chebika",
+        "summary": "Źródło w wąwozie."
+      },
+      "at13-22": {
+        "title": "Tamerza",
+        "locationName": "Tamerza",
+        "summary": "Spacer kanionem."
+      },
+      "at13-23": {
+        "title": "Ong Jemel",
+        "locationName": "Ong Jemel",
+        "summary": "Skała w kształcie wielbłąda i plan filmowy."
+      },
+      "at13-24": {
+        "title": "Druga noc w Tozeur",
+        "locationName": "Tozeur",
+        "summary": "Wolny wieczór."
+      },
+      "at13-25": {
+        "title": "Szott el-Dżerid",
+        "locationName": "Szott el-Dżerid",
+        "summary": "Przez słone jezioro."
+      },
+      "at13-26": {
+        "title": "Douz",
+        "locationName": "Douz",
+        "summary": "Miasteczko targowe i pierwsze wydmy."
+      },
+      "at13-27": {
+        "title": "Obóz na wydmach pod Douz",
+        "locationName": "Okolice Douz",
+        "summary": "Noc na wydmach.",
+        "expandableNotes": "Obóz potwierdza organizator."
+      },
+      "at13-28": {
+        "title": "Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "summary": "Popołudnie przy ciepłym źródle.",
+        "expandableNotes": "Obóz potwierdza organizator."
+      },
+      "at13-29": {
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Wioska na grzbiecie i jej biały meczet.",
+        "expandableNotes": "Strome ścieżki; przydadzą się dobre buty."
+      },
+      "at13-30": {
+        "title": "Douiret",
+        "locationName": "Douiret",
+        "summary": "Opuszczona wioska na wzgórzu."
+      },
+      "at13-31": {
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "summary": "Spichlerze na cztery piętra."
+      },
+      "at13-32": {
+        "title": "Noc w Tatawinie",
+        "locationName": "Tatawin",
+        "summary": "Kolacja w mieście.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "at13-33": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Sklepione spichlerze wokół dziedzińca."
+      },
+      "at13-34": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "summary": "Górska droga i jej wioska."
+      },
+      "at13-35": {
+        "title": "Noc w Matmacie",
+        "locationName": "Matmata",
+        "summary": "Domy w jaskiniach wśród wzgórz.",
+        "expandableNotes": "Hotel potwierdza organizator."
+      },
+      "at13-36": {
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "El Dżem",
+        "summary": "Arena w drodze do domu."
+      },
+      "at13-37": {
+        "title": "Powrót do hotelu",
+        "locationName": "Wybrane miasto wyjazdu",
+        "summary": "Wieczorem z powrotem w hotelu.",
+        "expandableNotes": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Czy można wybrać krótszą wersję?",
+        "answer": "Tak. Wybierz „Dostosuj tę podróż” albo zobacz trasy 10- i 11-dniowe."
+      }
+    ],
+    "departureOptions": {
+      "monastir": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "mon-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mon-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "sousse": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "sou-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "sou-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "port-el-kantaoui": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "por-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "por-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "mahdia": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "mah-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "mah-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "hammamet": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "ham-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "ham-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
+            }
+          }
+        }
+      },
+      "tunis": {
+        "schedule": {
+          "scheduleNote": "Szczegóły odbioru i godziny poszczególnych dni ustalisz bezpośrednio ze swoim przewodnikiem."
+        },
+        "variants": {
+          "tun-un9-grp": {
+            "title": "Podróż standardowa (propozycja)",
+            "description": "Wspólny wyjazd z licencjonowanym przewodnikiem. Noclegi, posiłki i pojazd potwierdza organizator.",
+            "vehicleLabel": "Pojazd potwierdza organizator",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Organizator nie wycenił jeszcze tej proponowanej trasy."
+            }
+          },
+          "tun-un9-pvt": {
+            "title": "Wersja VIP",
+            "description": "Prywatna wersja tylko dla Twojej grupy. Szczegóły usług potwierdza organizator.",
+            "vehicleLabel": "Prywatny pojazd, potwierdzany przez organizatora",
+            "languages": [
+              "angielski",
+              "francuski",
+              "niemiecki",
+              "polski"
+            ],
+            "priceRule": {
+              "priceNote": "Cena na zapytanie. Stawkę VIP ustala organizator; jest wyższa niż standardowa."
             }
           }
         }

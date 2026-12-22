@@ -33,7 +33,7 @@ const PRINTED: Record<string, string[]> = {
 const COLUMNS: string[][] = [
   ["SUN CLUB", "Holiday beach", "RADISON", "ULYSSE"],
   ["PETIT PALAIS", "CARIBBEN WORLD", "LES DUNES", "FIESTA"],
-  ["V.RESORT BAYA B", "V.DAR MIDOUN", "KSAR"],
+  ["V.RESORT", "BAYA B", "V.DAR MIDOUN", "KSAR"],
   ["CEDRIANA", "DJERBA BEACH", "VENICE", "MENINX", "RIADH MENINX", "ALDIANA"],
   ["D.AQUA RESORT", "CESAR PALACE", "PALAIS DES ILES"],
   ["ROYAL GARDEN", "YADIS", "MAHARI", "GOLF"],

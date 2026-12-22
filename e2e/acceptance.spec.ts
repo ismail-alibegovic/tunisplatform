@@ -124,10 +124,12 @@ test.describe("hotel pickup", () => {
       await expect(page.locator("main")).toContainText(price);
       await expect(page.locator("main")).not.toContainText(/private transfer|pickup at 09:30/i);
     }
-    // A group tour without a price asks for a quote, not a VIP quote.
+    // Every Djerba excursion now shows a price; none asks for a VIP quote.
     await open(page, `/en/tours?city=djerba`);
     await showWholeList(page, "catalogue-show-more");
-    await expect(page.locator("main article a").filter({ hasText: "Request a quote" }).first()).toBeVisible();
+    const cards = page.locator("main article");
+    expect(await cards.count()).toBeGreaterThan(10);
+    await expect(cards.filter({ hasNotText: "€" })).toHaveCount(0);
     await expect(page.locator("main article a").filter({ hasText: "Request VIP quote" })).toHaveCount(0);
     await open(page, "/en/packages/djerba-culture-and-crocodiles");
     await expect(page.getByTestId("package-items")).toContainText("€35");

@@ -234,14 +234,7 @@ export function TourDetailClient({
   const [activeDay, setActiveDay] = useState<ItineraryDay>(1);
   // Long trips list one day at a time, but the map opens on the whole route.
   const [dayChosen, setDayChosen] = useState(tour.durationDays <= 2);
-  const [expandedCheckpointIds, setExpandedCheckpointIds] = useState<string[]>(
-    () =>
-      sortedCheckpoints[1]?.id
-        ? [sortedCheckpoints[1].id]
-        : sortedCheckpoints[0]?.id
-          ? [sortedCheckpoints[0].id]
-          : [],
-  );
+  const [expandedCheckpointIds, setExpandedCheckpointIds] = useState<string[]>([]);
 
   const mapSectionRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<HTMLElement>(null);
@@ -924,7 +917,7 @@ export function TourDetailClient({
           </h2>
           <div className="mt-5 border-t border-ink/15">
             {tour.goodToKnow.length > 0 && (
-              <KnowRow title={copy.bring} open>
+              <KnowRow title={copy.bring}>
                 <ul className="space-y-1.5">
                   {tour.goodToKnow.map((note) => (
                     <li key={note}>{note}</li>
@@ -994,16 +987,14 @@ export function TourDetailClient({
 /** Folded by default; the browser still finds text inside it when searching. */
 function KnowRow({
   title,
-  open,
   children,
 }: {
   title: string;
-  open?: boolean;
   children: ReactNode;
 }) {
   return (
-    <details open={open} className="group border-b border-ink/15">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-bold leading-snug tracking-[-0.02em] transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+    <details className="group border-b border-ink/15">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[17px] font-bold leading-snug tracking-[-0.02em] transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
         {title}
         <ChevronDown
           className="h-4 w-4 shrink-0 text-slate transition-transform duration-200 group-open:rotate-180 group-open:text-accent"

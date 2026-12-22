@@ -110,7 +110,7 @@ export function Footer() {
           </LocaleLink>
         </div>
 
-        <div className="mt-10 border-t border-ivory/20 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:pt-10 lg:grid-cols-4">
+        <div className="mt-8 border-t border-ivory/20 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:pt-7 lg:grid-cols-4">
           {columns.map((column, i) => {
             const open = openGroup === column.title;
             return (
@@ -141,7 +141,7 @@ export function Footer() {
                     <li key={link.href}>
                       <LocaleLink
                         href={link.href}
-                        className="inline-flex min-h-11 items-center text-[15px] font-medium leading-snug text-ivory/90 transition-colors hover:text-accent sm:min-h-9"
+                        className="inline-flex min-h-11 items-center text-[15px] font-medium leading-snug text-ivory/90 transition-colors hover:text-accent sm:min-h-8"
                       >
                         {link.label}
                       </LocaleLink>
@@ -153,7 +153,7 @@ export function Footer() {
           })}
         </div>
 
-        <div className="mt-8 flex flex-col gap-6 pt-6 text-sm sm:mt-12 sm:border-t sm:border-ivory/20 text-ivory/75 lg:flex-row lg:items-start lg:justify-between">
+        <div className="mt-5 flex flex-col gap-4 pt-5 text-sm sm:mt-8 sm:border-t sm:border-ivory/20 text-ivory/75 lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-2xl leading-relaxed">{footer.preview}</p>
           <div className="space-y-2">
             <ul
@@ -198,10 +198,10 @@ export function Footer() {
       </div>
 
       {/* The wordmark runs off the bottom edge, like a sun going down */}
-      <div aria-hidden="true" className="mt-8 select-none sm:mt-11">
+      <div aria-hidden="true" className="mt-6 flex h-[clamp(3.6rem,16.6vw,21rem)] select-none items-start overflow-hidden">
         <BrandLogo
           tone="light"
-          className="-mb-[0.06em] ml-[-0.01em] max-lg:mb-0 max-lg:pb-[0.2em] flex items-center text-[clamp(4.4rem,21.4vw,27rem)]"
+          className="ml-[-0.01em] text-[clamp(4.4rem,20.6vw,26rem)]"
         />
       </div>
     </footer>

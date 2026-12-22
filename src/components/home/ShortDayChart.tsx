@@ -69,7 +69,7 @@ export function ShortDayChart({
   return (
     <section
       data-testid="short-experiences-section"
-      className="page-shell py-9 sm:py-16"
+      className="page-shell py-8 sm:py-10"
     >
       <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
         <h2 className="type-display-section">
@@ -132,10 +132,10 @@ export function ShortDayChart({
               const labelLeft = span.left > 55;
               const price = getViewPrice(tour, city);
               return (
-                <li key={tour.slug} className="border-b border-ink/10 max-sm:nth-[n+5]:hidden">
+                <li key={tour.slug} className="border-b border-ink/10 max-sm:nth-[n+4]:hidden">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
-                    className="group relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-3.5 py-2 md:block md:h-[5.25rem] md:py-0"
+                    className="group relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-3.5 py-2 md:block md:h-[4.75rem] md:py-0"
                   >
                     <span
                       aria-hidden="true"

@@ -208,9 +208,32 @@ describe("operator PDF: removed boat products are not advertised (PDF-02, PDF-05
     ...walk("data/i18n").filter((f) => !/media\.|text\./.test(f) || /text\./.test(f)),
   ].filter((f) => !/media|tours-sans-soucis\.pl\.json/.test(f));
 
+  /** Translations of the supplier listings, which keep their own catamaran trip (t869617). */
+  const supplierCatalogue = readFileSync(path.join(root, "data/tours-sans-soucis.json"), "utf8");
+  const dataSource: Record<string, { en: string }> = JSON.parse(readFileSync(path.join(root, "i18n/source.data.json"), "utf8"));
+  const withoutSupplierTexts = (file: string, text: string) =>
+    /text\.\w+\.json$/.test(file)
+      ? Object.entries(JSON.parse(text) as Record<string, string>)
+          .filter(([id]) => !supplierCatalogue.includes(JSON.stringify(dataSource[id]?.en)))
+          .map(([, value]) => value)
+          .join("\n")
+      : text;
+
+  it("no excursion or circuit offers a withdrawn activity as an extra", () => {
+    const removed = /(?:optional|can (?:be|I) add(?:ed)?|available|extra).*(?:camel|quad|buggy|horse|jet.?ski|parasail)|(?:camel|quad|buggy|horse|jet.?ski|parasail).*(?:optional|can be added|available)|camel caravan/i;
+    const questions = new Map(
+      (readJson("data/excursions.json") as { slug: string; faqs?: { question: string }[] }[]).map((t) => [t.slug, (t.faqs ?? []).map((f) => f.question)]),
+    );
+    for (const t of tours) {
+      if (t.slug === "three-day-sahara-camel-bivouac-trek") continue;
+      const lines = [...t.excluded, ...t.goodToKnow, ...t.highlights, ...(questions.get(t.slug) ?? []), ...t.checkpoints.map((c) => c.expandableNotes ?? "")];
+      expect(lines.filter((line) => removed.test(line)), t.slug).toEqual([]);
+    }
+  });
+
   it("the contracted catalogue does not offer catamarans or yacht charters", () => {
     for (const file of files) {
-      const text = readFileSync(path.join(root, file), "utf8").replace(/activity-catamaran-sailing|activity-private-yacht/g, "");
+      const text = withoutSupplierTexts(file, readFileSync(path.join(root, file), "utf8")).replace(/activity-catamaran-sailing|activity-private-yacht/g, "");
       const match = OFFERS.exec(text);
       expect(match ? `${file}: …${text.slice(Math.max(0, match.index - 60), match.index + 60)}…` : null).toBeNull();
     }

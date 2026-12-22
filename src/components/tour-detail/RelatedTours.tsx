@@ -75,7 +75,7 @@ export function RelatedTours({
     <section
       aria-label={messages.tourDetail.relatedTitle}
       data-testid="related-tours"
-      className="bg-linen py-8 md:py-14"
+      className="bg-linen py-8 md:py-9"
     >
       <div className="page-shell">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
@@ -89,7 +89,7 @@ export function RelatedTours({
             {tx(locale, "All excursions", "Wszystkie wycieczki")}
           </LocaleLink>
         </div>
-        <div className="rail-bleed mt-6 flex snap-x gap-4 overflow-x-auto md:mt-9 md:grid md:grid-cols-3 md:gap-x-7 md:overflow-visible">
+        <div className="rail-bleed mt-6 flex snap-x gap-4 overflow-x-auto md:mt-6 md:grid md:grid-cols-3 md:gap-x-7 md:overflow-visible">
           {picks.map(({ tour: other, reasons }) => (
             <TourCard
               key={other.id}
@@ -100,7 +100,7 @@ export function RelatedTours({
             />
           ))}
         </div>
-        <DemoNote locale={locale} className="mt-8" />
+        <DemoNote locale={locale} className="mt-5" />
         <RecentlyViewed
           tours={pool.tours}
           exclude={tour.slug}

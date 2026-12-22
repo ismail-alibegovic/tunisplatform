@@ -86,8 +86,8 @@ test.describe("Journeys from the catalogue review", () => {
 
   test("older circuits leave meals to be confirmed", async ({ page }) => {
     await page.goto(`/en/circuits/${SEVEN}`);
-    await expect(page.getByTestId("circuit-meals")).toContainText("To be confirmed");
-    await expect(page.getByTestId("circuit-meals").locator("tbody")).not.toContainText(/Included/);
+    await expect(page.getByTestId("circuit-meals")).toContainText("The operator confirms every meal in the offer.");
+    await expect(page.getByTestId("circuit-meals").locator("table")).toHaveCount(0);
   });
 });
 

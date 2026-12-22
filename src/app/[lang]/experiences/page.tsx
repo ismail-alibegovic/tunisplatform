@@ -104,7 +104,7 @@ export default async function ExperiencesPage({ params }: { params: Params }) {
         })}
       </ul>
 
-      <section className="page-shell grid gap-x-14 gap-y-8 py-11 sm:py-16 lg:grid-cols-[1fr_1.4fr]">
+      <section className="page-shell grid gap-x-14 gap-y-8 py-8 sm:py-10 lg:grid-cols-[1fr_1.4fr]">
         <h2 className="type-display-section">
           <SplitTitle parts={copy.themes.moreTitle} />
         </h2>

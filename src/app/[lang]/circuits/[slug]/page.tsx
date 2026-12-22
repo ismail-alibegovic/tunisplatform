@@ -59,7 +59,7 @@ export default async function CircuitPage({ params }: { params: Params }) {
   const tour = circuits.find((circuit) => circuit.slug === slug);
   if (!tour) notFound();
 
-  // The two routes closest in length, so the next idea fits the same holiday.
+  // The three routes closest in length, so the next idea fits the same holiday.
   const others = circuits
     .filter((circuit) => circuit.slug !== slug)
     .sort(
@@ -67,7 +67,7 @@ export default async function CircuitPage({ params }: { params: Params }) {
         Math.abs(a.durationDays - tour.durationDays) -
         Math.abs(b.durationDays - tour.durationDays),
     )
-    .slice(0, 2)
+    .slice(0, 3)
     .map(toCircuitSummary);
 
   const safePhoto = (id: string) => {

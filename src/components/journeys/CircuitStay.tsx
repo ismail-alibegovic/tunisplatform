@@ -49,7 +49,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} data-testid={`circuit-${id}`} className={cn("scroll-mt-20 sm:pb-11", fold ? "border-t border-ink/15 py-2.5 sm:border-0 sm:pt-0" : "pb-8")}>
+    <section id={id} data-testid={`circuit-${id}`} className={cn("scroll-mt-20 sm:pb-8", fold ? "border-t border-ink/15 py-2.5 sm:border-0 sm:pt-0" : "pb-8")}>
       {fold ? (
         <PhoneFold testId={`circuit-${id}`} title={<SplitTitle parts={title} />} headingClassName="type-display-section">
           {children}
@@ -73,7 +73,7 @@ export function StaySection({ plan }: { plan: CircuitPlanView }) {
   return (
     <Section id="stay" title={copy.stayTitle}>
       <p className="mb-5 mt-2 max-w-2xl text-slate max-sm:text-[15px] max-sm:leading-snug">{copy.stayBody}</p>
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-3">
         {plan.stays.map((stay) => {
           const Icon = STAY_ICONS[stay.type];
           const label = stay.nights.length > 1 ? copy.nightsLabelMany : copy.nightsLabel;
@@ -82,15 +82,15 @@ export function StaySection({ plan }: { plan: CircuitPlanView }) {
               key={stay.id}
               data-testid="circuit-stay-card"
               data-status={stay.guestOwn ? "guest-own" : stay.status}
-              className="overflow-hidden rounded-[1.25rem] bg-linen max-sm:grid max-sm:grid-cols-[7rem_minmax(0,1fr)]"
+              className="overflow-hidden rounded-[1.25rem] bg-linen grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[13rem_minmax(0,1fr)]"
             >
               {stay.photo && (
-                <div className="relative bg-aqua sm:aspect-[16/9]">
+                <div className="relative bg-aqua">
                   <Image
                     src={stay.photo.src}
                     alt={stay.photo.alt}
                     fill
-                    sizes="(max-width: 639px) 224px, 22rem"
+                    sizes="(max-width: 639px) 224px, 320px"
                     className="object-cover"
                   />
                   {stay.photoIllustrative && (
@@ -100,7 +100,7 @@ export function StaySection({ plan }: { plan: CircuitPlanView }) {
                   )}
                 </div>
               )}
-              <div className="p-4 max-sm:col-start-2 sm:p-5">
+              <div className="col-start-2 p-4">
                 <p className="flex items-center gap-2 text-[13px] font-semibold text-slate">
                   <Icon className="h-4 w-4 text-petrol" aria-hidden="true" />
                   {copy.types[stay.type]} ·{" "}
@@ -121,7 +121,7 @@ export function StaySection({ plan }: { plan: CircuitPlanView }) {
                 </p>
                 <p
                   className={cn(
-                    "mt-3 inline-flex rounded-full px-3 py-1 text-[12px] font-bold",
+                    "mt-2 inline-flex rounded-full px-3 py-1 text-[12px] font-bold",
                     stay.status === "operator-confirmed"
                       ? "bg-olive/15 text-olive"
                       : "bg-sand/70 text-ink",
@@ -167,9 +167,18 @@ function MealCell({ status }: { status: MealStatus }) {
 export function MealsSection({ plan }: { plan: CircuitPlanView }) {
   const { locale } = useLocale();
   const copy = getCircuitPlanCopy(locale);
+  // A route without an agreed meal plan gets one sentence, not a table of question marks.
+  const known = plan.days.some((day) => MEALS.some((meal) => day.meals[meal] !== "to-confirm"));
+  if (!known) {
+    return (
+      <Section id="meals" title={copy.mealsTitle} fold>
+        <p className="mt-3 max-w-2xl leading-relaxed text-slate">{copy.mealsNote}</p>
+      </Section>
+    );
+  }
   return (
     <Section id="meals" title={copy.mealsTitle} fold>
-      <table className="mt-6 w-full border-collapse text-left">
+      <table className="mt-4 w-full border-collapse text-left">
         <caption className="sr-only">{copy.mealsTitle.join(" ")}</caption>
         <thead>
           <tr className="border-b border-ink/15 text-[13px] text-slate">
@@ -186,11 +195,11 @@ export function MealsSection({ plan }: { plan: CircuitPlanView }) {
         <tbody>
           {plan.days.map((day) => (
             <tr key={day.day} className="border-b border-ink/10">
-              <th scope="row" className="py-2.5 pr-2 text-[15px] font-bold">
+              <th scope="row" className="py-1.5 pr-2 text-[15px] font-bold">
                 {fill(copy.dayN, { day: day.day })}
               </th>
               {MEALS.map((meal) => (
-                <td key={meal} className="px-1 py-2.5">
+                <td key={meal} className="px-1 py-1.5">
                   <MealCell status={day.meals[meal]} />
                 </td>
               ))}

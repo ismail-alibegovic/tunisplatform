@@ -172,7 +172,7 @@ export default async function DestinationDetailPage({
         </div>
       </header>
 
-      <section className="page-shell py-9 sm:py-14">
+      <section className="page-shell py-8 sm:py-9">
         <h2 className="type-display-section mb-8">
           <SplitTitle parts={parts(copy.listTitle)} />
         </h2>
@@ -185,7 +185,7 @@ export default async function DestinationDetailPage({
         />
       </section>
 
-      <section className="bg-aqua py-9 sm:py-14">
+      <section className="bg-aqua py-8 sm:py-9">
         <div className="page-shell grid gap-x-14 gap-y-9 lg:grid-cols-[1fr_1.25fr]">
           <div data-testid="town-pickup">
             <h2 className="type-display-section">
@@ -222,7 +222,7 @@ export default async function DestinationDetailPage({
       </section>
 
       {near.length > 0 && (
-        <section data-testid="town-places" className="page-shell py-9 sm:py-16">
+        <section data-testid="town-places" className="page-shell py-8 sm:py-10">
           <h2 className="type-display-section">
             <SplitTitle parts={parts(copy.nearTitle)} />
           </h2>

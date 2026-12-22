@@ -63,6 +63,7 @@ test.describe("Saved circuits", () => {
 test.describe("Comparing circuits", () => {
   test("up to three circuits, apart from the excursion list", async ({ page }) => {
     await page.goto("/en/circuits");
+    await showWholeList(page, "circuits-show-more");
     for (const slug of [A, B, C]) {
       await page.getByTestId(`compare-toggle-${slug}`).click();
     }

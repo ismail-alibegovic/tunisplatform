@@ -22,6 +22,26 @@ const noOverflow = async (page: Page, label: string) => {
   expect(await page.evaluate(() => document.body.scrollWidth), label).toBeLessThanOrEqual(width);
 };
 
+test.describe("Routes added in December 2026", () => {
+  for (const [slug, days] of [["seven-day-southern-tunisia-trek", 7], ["thirteen-day-all-tunisia-circuit", 13]] as const) {
+    test(`${slug}: on request, every day listed, meals in one sentence`, async ({ page }) => {
+      await page.goto(`/en/circuits/${slug}`);
+      await expect(page.locator("main")).toContainText("Price on request");
+      await expect(page.locator("main")).toContainText(`${days} days`);
+      await expect(page.locator("#meals table")).toHaveCount(0);
+      await expect(page.locator("#meals")).toContainText(/operator confirms every meal/i);
+      await noOverflow(page, slug);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(page.getByTestId("circuit-mobile-bar")).toContainText(new RegExp(`^${days} days\\s*Price on request`));
+      await noOverflow(page, `${slug} phone`);
+      await page.setViewportSize({ width: 1366, height: 850 });
+      await page.goto("/en/circuits");
+      await showWholeList(page, "circuits-show-more");
+      await expect(page.locator(`main a[href="/en/circuits/${slug}"]`).first()).toBeVisible();
+    });
+  }
+});
+
 test.describe("Seasonal homepage", () => {
   test("winter puts journeys first, summer keeps to hotel excursions, and the choice is kept", async ({ page }) => {
     await page.goto("/en");

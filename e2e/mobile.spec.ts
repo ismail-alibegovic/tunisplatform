@@ -224,8 +224,10 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       .evaluateAll((options, now) => options.map((o) => (o as HTMLOptionElement).value).find((v) => v && v !== now), current);
     if (another) await firstMoveDay.selectOption(another);
 
-    // Submit quote request via form
-    await page.getByTestId("tb-mobile-sticky-submit").click();
+    // One request button on screen: the plan's own, or the bar once that is out of view.
+    const request = page.getByTestId("tb-estimate-request").or(page.getByTestId("tb-mobile-sticky-submit")).filter({ visible: true });
+    await expect(request).toHaveCount(1);
+    await request.click();
     await page.getByLabel(/first name/i).fill("Amina");
     await page.getByLabel(/last name/i).fill("Mansouri");
     await page.getByLabel(/email/i).fill("amina@example.test");

@@ -1,5 +1,7 @@
 # Preview 1: packages and booking
 
+Superseded by `PREVIEW-2-REPORT.md`.
+
 Branch `claude/quirky-archimedes-jqhupy`, checked on 22 December 2026 against a
 production build on this branch. Bookings, payment, e-mails, indexing and the
 domain stay in demo mode.
