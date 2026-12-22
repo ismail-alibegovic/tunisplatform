@@ -197,10 +197,10 @@ export function Footer() {
       </div>
 
       {/* The wordmark runs off the bottom edge, like a sun going down */}
-      <div aria-hidden="true" className="mt-6 flex h-[clamp(3.6rem,16.6vw,21rem)] select-none items-start overflow-hidden">
+      <div aria-hidden="true" className="mt-8 aspect-[1622/165] select-none overflow-hidden">
         <BrandLogo
           tone="light"
-          className="ml-[-0.01em] text-[clamp(4.4rem,20.6vw,26rem)]"
+          className="w-full"
         />
       </div>
     </footer>

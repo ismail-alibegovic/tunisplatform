@@ -142,7 +142,7 @@ export class LocalBookingService implements BookingService {
     }
 
     const now = new Date().toISOString();
-    const reference = generateBookingReference("ADM");
+    const reference = generateBookingReference("DYT");
 
     const paymentStatus = pricing.isOnRequest
       ? "on-request-quote"

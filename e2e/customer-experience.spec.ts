@@ -338,7 +338,7 @@ test.describe("planner", () => {
       const download = page.waitForEvent("download");
       await page.getByTestId("plan-pdf").click();
       const file = await download;
-      expect(file.suggestedFilename()).toMatch(/^adaymore-.+\.pdf$/);
+      expect(file.suggestedFilename()).toMatch(/^discoveryourtrip-.+\.pdf$/);
       const bytes = await readFile(await file.path());
       expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
       expect(bytes.length).toBeGreaterThan(8_000);

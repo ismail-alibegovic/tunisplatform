@@ -238,7 +238,9 @@ export function Header() {
             href="/"
             className="inline-flex min-h-11 shrink-0 items-center"
           >
-            <BrandLogo className="text-[1.4rem] min-[25rem]:text-[1.65rem] xl:text-[1.85rem]" />
+            {/* The long name takes two lines where the menu leaves little room. */}
+            <BrandLogo layout="stacked" className="w-[5.6rem] min-[25rem]:w-[6.1rem] sm:hidden lg:block min-[87.5rem]:hidden" />
+            <BrandLogo className="hidden w-52 sm:block lg:hidden min-[87.5rem]:block" />
           </LocaleLink>
 
           <nav
@@ -568,7 +570,7 @@ export function Header() {
                 onClick={closeDrawer}
                 className="inline-flex min-h-11 items-center"
               >
-                <BrandLogo tone="light" className="text-[1.65rem]" />
+                <BrandLogo tone="light" className="w-52" />
               </LocaleLink>
               <button
                 ref={drawerCloseRef}

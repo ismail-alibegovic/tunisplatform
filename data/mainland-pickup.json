@@ -56,7 +56,7 @@
      "sourceLabel": "UDHNA/SIDI BOU",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no Adaymore product yet."
+     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no discoveryourtrip product yet."
     },
     {
      "id": "friguia-half",
@@ -72,14 +72,14 @@
      "sourceLabel": "FRIGUIA ZULU",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Afternoon Friguia programme with the Zulu show: no Adaymore product yet; never merged with the half day."
+     "note": "Afternoon Friguia programme with the Zulu show: no discoveryourtrip product yet; never merged with the half day."
     },
     {
      "id": "bizerte-01j",
      "sourceLabel": "BIZERTE 01J",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Bizerte day: no Adaymore day excursion yet."
+     "note": "Bizerte day: no discoveryourtrip day excursion yet."
     }
    ],
    "hotels": [
@@ -456,7 +456,7 @@
      "sourceLabel": "UDHNA/SIDI BOU",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no Adaymore product yet."
+     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no discoveryourtrip product yet."
     },
     {
      "id": "friguia-half",
@@ -472,14 +472,14 @@
      "sourceLabel": "FRIGUIA ZULU",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Afternoon Friguia programme with the Zulu show: no Adaymore product yet; never merged with the half day."
+     "note": "Afternoon Friguia programme with the Zulu show: no discoveryourtrip product yet; never merged with the half day."
     },
     {
      "id": "bizerte-01j",
      "sourceLabel": "BIZERTE 01J",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Bizerte day: no Adaymore day excursion yet."
+     "note": "Bizerte day: no discoveryourtrip day excursion yet."
     }
    ],
    "hotels": [
@@ -1131,7 +1131,7 @@
      "sourceLabel": "UDHNA/SIDI BOU",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no Adaymore product yet."
+     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no discoveryourtrip product yet."
     },
     {
      "id": "friguia-half",
@@ -1147,14 +1147,14 @@
      "sourceLabel": "FRIGUIA ZULU",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Afternoon Friguia programme with the Zulu show: no Adaymore product yet; never merged with the half day."
+     "note": "Afternoon Friguia programme with the Zulu show: no discoveryourtrip product yet; never merged with the half day."
     },
     {
      "id": "bizerte-01j",
      "sourceLabel": "BIZERTE 01J",
      "productSlugs": [],
      "match": "no-product",
-     "note": "Bizerte day: no Adaymore day excursion yet."
+     "note": "Bizerte day: no discoveryourtrip day excursion yet."
     }
    ],
    "hotels": [

@@ -173,7 +173,7 @@ export function ManageBookingClient({
     const normalized = referenceInput.trim().toUpperCase();
     if (!normalized) {
       setLookupError(
-        tx(locale, "Please enter a booking reference (e.g. ADM-2026-MON01).", "Wpisz numer rezerwacji (np. ADM-2026-MON01)."),
+        tx(locale, "Please enter a booking reference (e.g. DYT-2026-MON01).", "Wpisz numer rezerwacji (np. DYT-2026-MON01)."),
       );
       return;
     }
@@ -294,7 +294,7 @@ export function ManageBookingClient({
 
   return (
     <div className="bg-ivory">
-      {/* Editorial adaymore Header */}
+      {/* Editorial discoveryourtrip Header */}
       <header className="bg-ivory">
         <div className="page-shell pb-10 pt-8 sm:pb-12 sm:pt-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -929,9 +929,9 @@ export function ManageBookingClient({
                 }
                 description={m.lookupSubtitle}
                 actionLabel={
-                  tx(locale, "Load ADM-2026-MON01", "Wczytaj ADM-2026-MON01")
+                  tx(locale, "Load DYT-2026-MON01", "Wczytaj DYT-2026-MON01")
                 }
-                onAction={() => selectBooking("ADM-2026-MON01")}
+                onAction={() => selectBooking("DYT-2026-MON01")}
                 secondaryAction={
                   <LocaleLink
                     href="/checkout"

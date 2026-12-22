@@ -116,7 +116,7 @@ export function BookingVoucher({
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `adaymore-voucher-${booking.reference}-${locale}.html`;
+    link.download = `discoveryourtrip-voucher-${booking.reference}-${locale}.html`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -251,7 +251,7 @@ export function BookingVoucher({
           </div>
         </div>
 
-        {/* Printable adaymore Demo Voucher */}
+        {/* Printable discoveryourtrip Demo Voucher */}
         <article
           aria-label={`${v.htmlTitlePrefix} ${booking.reference}`}
           className="print-voucher overflow-hidden rounded-2xl bg-paper"
@@ -260,11 +260,8 @@ export function BookingVoucher({
           <div className="bg-petrol px-5 py-6 sm:px-8 sm:py-7 text-ivory">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div className="space-y-2">
-                <BrandLogo
-                  variant="horizontal"
-                  tone="light"
-                  showSubtitle
-                />
+                <BrandLogo tone="light" className="w-52" />
+                <p className="text-[13px] font-medium leading-none opacity-75">{brandConfig.operatorRegion}</p>
                 <p className="font-display italic text-sm text-aqua">
                   {brand.tagline}
                 </p>

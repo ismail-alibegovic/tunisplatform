@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 
-const CHANGED = "adaymore:history-sheet";
+const CHANGED = "discoveryourtrip:history-sheet";
 const subscribe = (notify: () => void) => {
   window.addEventListener("popstate", notify);
   window.addEventListener(CHANGED, notify);

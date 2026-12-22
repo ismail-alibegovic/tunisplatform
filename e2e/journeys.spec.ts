@@ -104,7 +104,7 @@ test.describe("Circuits across Tunisia", () => {
       await expect(page.locator("#circuit-firstName")).toBeFocused();
       await fillContact(page, "circuit");
       await page.getByTestId("circuit-send").click();
-      await expect(page.getByTestId("journey-receipt")).toContainText(/ADQ-\d{4}-/);
+      await expect(page.getByTestId("journey-receipt")).toContainText(/DYQ-\d{4}-/);
       const quote = await storedQuote(page);
       expect(quote.selectedTourSlugs).toEqual([SEVEN]);
       expect(quote.durationDays).toBe(7);
@@ -145,7 +145,7 @@ test.describe("Tailor-made journeys", () => {
       expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(width);
       await fillContact(page, "journey");
       await page.getByTestId("journey-next").click();
-      await expect(page.getByTestId("journey-receipt")).toContainText(/ADQ-\d{4}-/);
+      await expect(page.getByTestId("journey-receipt")).toContainText(/DYQ-\d{4}-/);
       const quote = await storedQuote(page);
       expect(quote.durationDays).toBe(9);
       expect(quote.journey.kind).toBe("tailor-made");

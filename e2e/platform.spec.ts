@@ -96,7 +96,7 @@ async function completeCheckoutDetails(page: Page) {
   await continueFromDetails(page);
 }
 
-test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
+test.describe("discoveryourtrip Platform — Complete 30-Scenario E2E Suite", () => {
   test("01-04: Search from Monastir, switch hub to Mahdia, filter full-day & Sahara", async ({
     page,
   }) => {
@@ -368,7 +368,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
 
     await expect(page.getByTestId("tb-quote-confirmation")).toBeVisible();
     await expect(page.getByTestId("tb-quote-confirmation")).toContainText(
-      /ADQ-2026-/i,
+      /DYQ-2026-/i,
     );
   });
 
@@ -395,7 +395,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
 
     // 22. Simulate successful payment -> /booking/confirmation/[ref]
     await page.getByTestId("simulate-payment-success").click();
-    await page.waitForURL(/\/booking\/confirmation\/ADM-/);
+    await page.waitForURL(/\/booking\/confirmation\/DYT-/);
 
     // 24. Verify booking confirmation details
     await expect(page.getByTestId("booking-confirmation-banner")).toBeVisible();
@@ -403,7 +403,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     const createdRef = (
       await page.getByTestId("booking-reference-code").textContent()
     )?.trim();
-    expect(createdRef).toMatch(/^ADM-2026-/);
+    expect(createdRef).toMatch(/^DYT-2026-/);
     await expect(page.locator("article")).toContainText("Sahara");
 
     // 25. Trigger voucher download & print view
@@ -424,19 +424,19 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     );
     expect(printCalled).toBe(true);
 
-    // 26. Retrieve existing demo booking (ADM-2026-MON01) and newly created booking on /booking/manage
+    // 26. Retrieve existing demo booking (DYT-2026-MON01) and newly created booking on /booking/manage
     await page.goto("/booking/manage");
-    await page.getByTestId("lookup-reference-input").fill("ADM-2026-MON01");
+    await page.getByTestId("lookup-reference-input").fill("DYT-2026-MON01");
     await page.getByTestId("lookup-submit-btn").click();
     await expect(page.getByTestId("manage-booking-detail")).toContainText(
-      "ADM-2026-MON01",
+      "DYT-2026-MON01",
     );
 
-    // Legacy TNY-2026-* links must transparently resolve to ADM-2026-*
+    // Legacy TNY-2026-* links must transparently resolve to DYT-2026-*
     await page.getByTestId("lookup-reference-input").fill("TNY-2026-MON01");
     await page.getByTestId("lookup-submit-btn").click();
     await expect(page.getByTestId("manage-booking-detail")).toContainText(
-      "ADM-2026-MON01",
+      "DYT-2026-MON01",
     );
 
     await page.getByTestId("lookup-reference-input").fill(createdRef!);

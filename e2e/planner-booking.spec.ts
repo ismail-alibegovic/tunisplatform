@@ -54,7 +54,7 @@ test.describe("Booking straight from the planner's price", () => {
 
       await fillContact(page);
       await page.getByTestId("tb-submit-quote").click();
-      await expect(page.getByTestId("tb-quote-confirmation")).toContainText(/ADQ-\d{4}-/);
+      await expect(page.getByTestId("tb-quote-confirmation")).toContainText(/DYQ-\d{4}-/);
       const quote = await storedQuote(page);
       expect(quote.selectedTourSlugs).toEqual([DAY_TRIP]);
       expect(quote.adults).toBe(3);

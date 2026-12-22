@@ -91,7 +91,7 @@ describe("journey requests", () => {
       journey,
     });
     expect(created.journey).toEqual(journey);
-    expect(created.reference).toMatch(/^ADQ-/);
+    expect(created.reference).toMatch(/^DYQ-/);
   });
 
   it("refuses places and budgets it does not know", () => {

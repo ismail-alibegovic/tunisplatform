@@ -150,7 +150,7 @@ export function ContactFormClient({ context = {} }: { context?: ContactContext }
   }, [isHydrated, context.tourTitle, stay.hotel, startingMessage, locale, getValues, setValue]);
 
   const onSubmit = (values: ContactFormValues) => {
-    const reference = generateBookingReference("ADC");
+    const reference = generateBookingReference("DYC");
     setReceipt({ reference, values });
   };
 

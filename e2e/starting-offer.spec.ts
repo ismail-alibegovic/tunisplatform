@@ -84,7 +84,7 @@ test("saved offers, comparison, planner and an old booking still open with remov
       const old = {
         ...bookings[0],
         id: "booking-old-camel",
-        reference: "ADM-2026-OLD01",
+        reference: "DYT-2026-OLD01",
         tourSlug: removed,
         tourTitle: "Camel Caravan Sunset Experience",
         isDemoSeed: false,

@@ -448,10 +448,10 @@ describe("catalogue data integrity & schema conformance", () => {
     }
   });
 
-  it("validates adaymore brandConfig, country hierarchy, and ADM-2026-* / legacy TNY-2026-* booking lookup", async () => {
-    const cfg = resolveBrandConfig("adaymore");
-    expect(cfg.name).toBe("adaymore");
-    expect(cfg.domain).toBe("adaymore.com");
+  it("validates discoveryourtrip brandConfig, country hierarchy, and DYT-2026-* / legacy TNY-2026-* booking lookup", async () => {
+    const cfg = resolveBrandConfig("discoveryourtrip");
+    expect(cfg.name).toBe("discoveryourtrip");
+    expect(cfg.domain).toBe("discoveryourtrip.com");
     expect(cfg.tagline).toBe("Make more of every day.");
     expect(cfg.supportPhone).toBeNull();
     expect(cfg.supportEmail).toBeNull();
@@ -476,23 +476,23 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(81);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
-      "ADM-2026-MON01",
-      "ADM-2026-SAH02",
-      "ADM-2026-VIP03",
+      "DYT-2026-MON01",
+      "DYT-2026-SAH02",
+      "DYT-2026-VIP03",
     ]);
 
     const bookingSvc = new LocalBookingService();
-    expect(bookingSvc.getBookingByReference("ADM-2026-MON01")?.reference).toBe(
-      "ADM-2026-MON01",
+    expect(bookingSvc.getBookingByReference("DYT-2026-MON01")?.reference).toBe(
+      "DYT-2026-MON01",
     );
     expect(bookingSvc.getBookingByReference("TNY-2026-MON01")?.reference).toBe(
-      "ADM-2026-MON01",
+      "DYT-2026-MON01",
     );
     expect(bookingSvc.getBookingByReference("TNY-2026-SAH02")?.reference).toBe(
-      "ADM-2026-SAH02",
+      "DYT-2026-SAH02",
     );
     expect(bookingSvc.getBookingByReference("TNY-2026-PVT03")?.reference).toBe(
-      "ADM-2026-VIP03",
+      "DYT-2026-VIP03",
     );
   });
 

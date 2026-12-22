@@ -224,7 +224,7 @@ test.describe("Proposed journey pages", () => {
     await page.locator("#circuit-email").fill("amira@example.com");
     await page.locator("#circuit-phone").fill("+216 55 123 456");
     await page.getByTestId("circuit-send").click();
-    await expect(page.getByTestId("journey-receipt")).toContainText(/ADQ-\d{4}-/);
+    await expect(page.getByTestId("journey-receipt")).toContainText(/DYQ-\d{4}-/);
     const quote = await page.evaluate(
       () => JSON.parse(localStorage.getItem("adaymore_custom_trip_quotes_v1") ?? "[]")[0],
     );

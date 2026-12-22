@@ -269,23 +269,23 @@
     }
   },
   "about": {
-    "badge": "O marce adaymore",
+    "badge": "O marce discoveryourtrip",
     "regionBadge": "Korzenie w Monastyrze i Sahelu",
     "heroTitle": "Zakorzenieni w tunezyjskim Sahelu. Stworzeni z myślą o jasnym wyborze.",
-    "heroSubtitle": "adaymore gromadzi jednodniowe wycieczki kulturowe, rejsy morskie, wypady rodzinne oraz dwudniowe wyprawy na Saharę w Tunezji — z główną bazą w Monastyrze oraz pięcioma pozostałymi miastami wyjazdowymi.",
-    "previewNotice": "adaymore to nazwa tej platformy podglądowej, przygotowanej we współpracy z lokalnym zespołem organizującym wycieczki w Tunezji.",
+    "heroSubtitle": "discoveryourtrip gromadzi jednodniowe wycieczki kulturowe, rejsy morskie, wypady rodzinne oraz dwudniowe wyprawy na Saharę w Tunezji — z główną bazą w Monastyrze oraz pięcioma pozostałymi miastami wyjazdowymi.",
+    "previewNotice": "discoveryourtrip to nazwa tej platformy podglądowej, przygotowanej we współpracy z lokalnym zespołem organizującym wycieczki w Tunezji.",
     "demoDisclaimer": "Tryb podglądu: przykładowe rozkłady, dostępność sezonowa oraz ceny mają charakter poglądowy i podlegają potwierdzeniu przez lokalnego operatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie lokalnie w Twojej przeglądarce.",
     "storySection": {
       "eyebrow": "Dlaczego najpierw Monastyr",
       "title": "Od nabrzeża Ribatu po wydmy Wielkiego Ergu",
       "paragraphs": [
-        "adaymore powstało wokół naturalnego położenia Monastyru na środkowym wybrzeżu Sahelu: VIII-wiecznej twierdzy portowej oddalonej o niecałą godzinę drogi od rzymskiego amfiteatru w El Dżem i Wielkiego Meczetu w Kairuanie oraz bezpośredniej przystani dla rejsów na Wyspy Kuriat w cieplejszej części roku.",
+        "discoveryourtrip powstało wokół naturalnego położenia Monastyru na środkowym wybrzeżu Sahelu: VIII-wiecznej twierdzy portowej oddalonej o niecałą godzinę drogi od rzymskiego amfiteatru w El Dżem i Wielkiego Meczetu w Kairuanie oraz bezpośredniej przystani dla rejsów na Wyspy Kuriat w cieplejszej części roku.",
         "Z Monastyru oferta obejmuje pięć kolejnych miast wyjazdowych — Tunis, Hammamet, Mahdię, Susę (Sousse) oraz Port El Kantaoui — tak aby podróżni wypoczywający na północy lub wschodnim wybrzeżu Tunezji widzieli wyłącznie wycieczki faktycznie wyruszające z ich kurortu."
       ]
     },
     "howItWorksSection": {
       "eyebrow": "Jak działamy",
-      "title": "Jak adaymore porządkuje każdą wycieczkę",
+      "title": "Jak discoveryourtrip porządkuje każdą wycieczkę",
       "principles": [
         {
           "title": "Sześć przejrzystych miast wyjazdowych",
@@ -343,7 +343,7 @@
           },
           {
             "question": "Czy w tej wersji podglądowej pobierane są prawdziwe płatności?",
-            "answer": "Nie. adaymore jest platformą podglądową przygotowaną dla lokalnej działalności w Tunezji. Formularze rezerwacji, zapytań VIP i transferów zapisują dane wyłącznie lokalnie w Twojej przeglądarce — żadna płatność nie jest przetwarzana, a zgłoszenia nie są wysyłane na zewnątrz."
+            "answer": "Nie. discoveryourtrip jest platformą podglądową przygotowaną dla lokalnej działalności w Tunezji. Formularze rezerwacji, zapytań VIP i transferów zapisują dane wyłącznie lokalnie w Twojej przeglądarce — żadna płatność nie jest przetwarzana, a zgłoszenia nie są wysyłane na zewnątrz."
           }
         ]
       },
@@ -453,10 +453,10 @@
       "Wymaga potwierdzenia operatora"
     ],
     "heroTitle": "Warunki rezerwacji i zasady anulacji",
-    "heroSubtitle": "Poglądowe wytyczne rezerwacyjne, orientacyjne terminy anulacji oraz informacje o trybie podglądu platformy adaymore.",
+    "heroSubtitle": "Poglądowe wytyczne rezerwacyjne, orientacyjne terminy anulacji oraz informacje o trybie podglądu platformy discoveryourtrip.",
     "previewNotice": {
       "title": "Informacja o trybie podglądu platformy",
-      "summary": "adaymore to platforma podglądowa przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
+      "summary": "discoveryourtrip to platforma podglądowa przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
       "body": "Wszystkie progi anulacji, zasady zaliczek i wytyczne pogodowe poniżej mają charakter poglądowy na potrzeby tej wersji podglądowej i zostaną ostatecznie potwierdzone przez lokalnego operatora przed uruchomieniem komercyjnych rezerwacji na żywo. Serwis nie przetwarza płatności i nie wysyła prawdziwych rezerwacji."
     },
     "cancellationSection": {

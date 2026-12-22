@@ -575,7 +575,7 @@ export function StickyBookingModule({
         notes: `[${activeExperienceTierLabel}] ${tour.title} · ${activeOption.cityName} · ${selectedDate}${vipContact.values.notes.trim() ? ` · ${vipContact.values.notes.trim()}` : ""}`,
         locale,
       });
-      setVipReceiptRef(created.reference ?? "ADQ-PREVIEW");
+      setVipReceiptRef(created.reference ?? "DYQ-PREVIEW");
     } catch (error) {
       setVipFormError(
         error instanceof Error

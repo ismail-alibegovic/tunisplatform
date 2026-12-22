@@ -3,7 +3,7 @@ import type { SupportedCurrency } from "@/lib/currency";
 import type { ActiveLocale, InlineLocale, SupportedLocale } from "@/config/locales";
 import { pickLocalized } from "@/lib/i18n/catalog";
 
-export type BrandKey = "adaymore" | "tuniway" | "zayra";
+export type BrandKey = "discoveryourtrip" | "tuniway" | "zayra";
 
 export interface BrandConfig {
   key: BrandKey;
@@ -85,7 +85,7 @@ const BRAND_COPY_BY_LOCALE: Record<
   en: {
     tagline: "Make more of every day.",
     workingBrandNote:
-      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
+      "discoveryourtrip is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
     demoDisclaimer:
       "Preview mode: illustrative schedules, seasonal availability, and prices remain subject to confirmation by our local Tunisia operator. Requests and bookings are saved only in your browser.",
     demoContactNotice:
@@ -95,7 +95,7 @@ const BRAND_COPY_BY_LOCALE: Record<
   pl: {
     tagline: "Wykorzystaj każdy dzień w pełni.",
     workingBrandNote:
-      "adaymore to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
+      "discoveryourtrip to platforma podglądowa z wyselekcjonowanymi wycieczkami po Tunezji i ofertami VIP, przygotowana z lokalnym zespołem organizującym wycieczki w Tunezji.",
     demoDisclaimer:
       "Tryb podglądu: orientacyjne godziny, dostępność sezonowa i ceny wymagają potwierdzenia przez lokalnego organizatora w Tunezji. Zgłoszenia i rezerwacje zapisywane są wyłącznie w Twojej przeglądarce.",
     demoContactNotice:
@@ -124,15 +124,15 @@ const BRAND_PRESETS: Record<
     | "operatorCredentials"
   >
 > = {
-  adaymore: {
-    name: "adaymore",
-    legalName: "adaymore Mediterranean Experiences",
+  discoveryourtrip: {
+    name: "discoveryourtrip",
+    legalName: "discoveryourtrip Mediterranean Experiences",
     tagline: "Make more of every day.",
     workingBrandNote:
-      "adaymore is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
+      "discoveryourtrip is a preview platform for curated Mediterranean excursions and VIP journeys, prepared with a local excursion team in Tunisia.",
     demoDisclaimer: DEFAULT_DEMO_DISCLAIMER,
     demoContactNotice: DEFAULT_CONTACT_NOTICE,
-    domain: "adaymore.com",
+    domain: "discoveryourtrip.com",
     primaryHubSlug: "monastir",
     defaultLocale: "en",
     defaultCurrency: "EUR",
@@ -168,8 +168,8 @@ const BRAND_PRESETS: Record<
   },
 };
 
-export function resolveBrandConfig(key: BrandKey = "adaymore"): BrandConfig {
-  const preset = BRAND_PRESETS[key] ?? BRAND_PRESETS.adaymore;
+export function resolveBrandConfig(key: BrandKey = "discoveryourtrip"): BrandConfig {
+  const preset = BRAND_PRESETS[key] ?? BRAND_PRESETS.discoveryourtrip;
   const contacts = resolveContactChannels();
   return {
     key,
@@ -186,5 +186,5 @@ export function resolveBrandConfig(key: BrandKey = "adaymore"): BrandConfig {
 }
 
 export const brandConfig: BrandConfig = resolveBrandConfig(
-  (process.env.NEXT_PUBLIC_BRAND_KEY as BrandKey | undefined) ?? "adaymore",
+  (process.env.NEXT_PUBLIC_BRAND_KEY as BrandKey | undefined) ?? "discoveryourtrip",
 );

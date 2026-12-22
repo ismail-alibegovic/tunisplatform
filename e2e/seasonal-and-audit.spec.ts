@@ -46,7 +46,7 @@ async function assertZeroFabricatedContacts(page: Page, route: string) {
         (href) =>
           href.startsWith("tel:+216") ||
           href.toLowerCase().startsWith("mailto:concierge@tunaya") ||
-          href.toLowerCase().startsWith("mailto:concierge@adaymore"),
+          href.toLowerCase().startsWith("mailto:concierge@discoveryourtrip"),
       );
   });
   expect(badLinks, `Fabricated contact links found on ${route}`).toEqual([]);
@@ -64,7 +64,7 @@ async function assertZeroFabricatedContacts(page: Page, route: string) {
   );
 }
 
-test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
+test.describe("discoveryourtrip Seasonal Discovery, Honesty & Audit Suite", () => {
   test("01. Season-only filtering (/tours?season=summer vs winter) on desktop & mobile", async ({
     page,
   }) => {
@@ -451,7 +451,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
 
     const receipt = page.getByTestId("transfer-enquiry-receipt");
     await expect(receipt).toBeVisible();
-    await expect(receipt).toContainText(/ADT-2026-/);
+    await expect(receipt).toContainText(/DYX-2026-/);
     await expect(receipt).toContainText(/local|browser|demo|preview/i);
     await expect(receipt).not.toContainText(/email has been sent/i);
 
@@ -586,7 +586,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
       "/tours/zaghouan-countryside-farm-culinary-day",
       "/build-your-trip",
       "/contact",
-      "/booking/confirmation/ADM-2026-MON01",
+      "/booking/confirmation/DYT-2026-MON01",
     ];
 
     for (const width of [1440, 390, 360]) {

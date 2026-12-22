@@ -4,7 +4,7 @@ import { waitForInteractive } from "./helpers/ready";
 // The header's controls (language, saved, booking, menu) stay on screen in every
 // language and width, also with a plan in progress, when "Book" points at the plan.
 const LOCALES = ["en", "pl", "fr", "de", "it", "bs"];
-const WIDTHS = [320, 360, 390, 400, 414, 430, 768, 1024, 1280, 1440];
+const WIDTHS = [320, 360, 390, 400, 414, 430, 768, 1024, 1280, 1400, 1440];
 
 const headerFits = async (page: Page, label: string) => {
   const width = page.viewportSize()!.width;

@@ -16,7 +16,7 @@ export type Catalog = Readonly<Record<string, string>>;
 
 // One registry per JavaScript realm. The server renders React Server Components
 // and client components in separate module graphs; a global keeps them in step.
-const REGISTRY_KEY = Symbol.for("adaymore.i18n.catalogs");
+const REGISTRY_KEY = Symbol.for("discoveryourtrip.i18n.catalogs");
 type Registry = Map<string, Catalog>;
 const registry: Registry = ((globalThis as Record<symbol, unknown>)[REGISTRY_KEY] as Registry | undefined) ??
   ((globalThis as Record<symbol, unknown>)[REGISTRY_KEY] = new Map<string, Catalog>());
@@ -51,7 +51,7 @@ export function textKey(text: string): string {
  * crawl) installs a function under this global to list every text a page asked
  * for that its catalogue does not hold; nothing is installed in production.
  */
-export const RECORDER_KEY = Symbol.for("adaymore.i18n.recorder");
+export const RECORDER_KEY = Symbol.for("discoveryourtrip.i18n.recorder");
 export type MissRecorder = (miss: { locale: string; key: string; source: string; store: "ui" | "data" }) => void;
 
 export function recordMiss(locale: string, key: string, source: string, store: "ui" | "data" = "ui"): void {

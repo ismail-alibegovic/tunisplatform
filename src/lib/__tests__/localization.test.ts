@@ -91,7 +91,7 @@ describe("locale configuration & Accept-Language parsing", () => {
 
 describe("Next.js 16 proxy routing & legacy aliases", () => {
   it("redirects unprefixed routes using cookie first, then legacy cookie, then Accept-Language, preserving query strings", () => {
-    const reqCookiePl = new NextRequest("https://adaymore.com/tours?city=monastir", {
+    const reqCookiePl = new NextRequest("https://discoveryourtrip.com/tours?city=monastir", {
       headers: {
         cookie: `${LOCALE_COOKIE_NAME}=pl`,
         "accept-language": "en-US,en;q=0.9",
@@ -100,10 +100,10 @@ describe("Next.js 16 proxy routing & legacy aliases", () => {
     const resCookiePl = proxy(reqCookiePl);
     expect(resCookiePl.status).toBe(307);
     expect(resCookiePl.headers.get("location")).toBe(
-      "https://adaymore.com/pl/tours?city=monastir",
+      "https://discoveryourtrip.com/pl/tours?city=monastir",
     );
 
-    const reqLegacyCookiePl = new NextRequest("https://adaymore.com/tours", {
+    const reqLegacyCookiePl = new NextRequest("https://discoveryourtrip.com/tours", {
       headers: {
         cookie: `${LEGACY_LOCALE_COOKIE_NAME}=pl`,
         "accept-language": "en-US,en;q=0.9",
@@ -112,64 +112,64 @@ describe("Next.js 16 proxy routing & legacy aliases", () => {
     const resLegacyCookiePl = proxy(reqLegacyCookiePl);
     expect(resLegacyCookiePl.status).toBe(307);
     expect(resLegacyCookiePl.headers.get("location")).toBe(
-      "https://adaymore.com/pl/tours",
+      "https://discoveryourtrip.com/pl/tours",
     );
 
-    const reqAcceptPl = new NextRequest("https://adaymore.com/", {
+    const reqAcceptPl = new NextRequest("https://discoveryourtrip.com/", {
       headers: {
         "accept-language": "pl-PL,pl;q=0.9,en;q=0.7",
       },
     });
     const resAcceptPl = proxy(reqAcceptPl);
     expect(resAcceptPl.status).toBe(307);
-    expect(resAcceptPl.headers.get("location")).toBe("https://adaymore.com/pl");
+    expect(resAcceptPl.headers.get("location")).toBe("https://discoveryourtrip.com/pl");
 
     const reqDefaultEn = new NextRequest(
-      "https://adaymore.com/tours/two-day-sahara-express?city=monastir",
+      "https://discoveryourtrip.com/tours/two-day-sahara-express?city=monastir",
     );
     const resDefaultEn = proxy(reqDefaultEn);
     expect(resDefaultEn.status).toBe(307);
     expect(resDefaultEn.headers.get("location")).toBe(
-      "https://adaymore.com/en/tours/two-day-sahara-express?city=monastir",
+      "https://discoveryourtrip.com/en/tours/two-day-sahara-express?city=monastir",
     );
   });
 
   it("redirects legacy /private, /private-tours, and /collections/private-experiences aliases", () => {
     const unprefixedPrivate = proxy(
-      new NextRequest("https://adaymore.com/private?city=monastir", {
+      new NextRequest("https://discoveryourtrip.com/private?city=monastir", {
         headers: { cookie: `${LOCALE_COOKIE_NAME}=pl` },
       }),
     );
     expect(unprefixedPrivate.status).toBe(307);
     expect(unprefixedPrivate.headers.get("location")).toBe(
-      "https://adaymore.com/pl/vip?city=monastir",
+      "https://discoveryourtrip.com/pl/vip?city=monastir",
     );
 
     const localizedPrivateTours = proxy(
-      new NextRequest("https://adaymore.com/en/private-tours?ref=home"),
+      new NextRequest("https://discoveryourtrip.com/en/private-tours?ref=home"),
     );
     expect(localizedPrivateTours.status).toBe(307);
     expect(localizedPrivateTours.headers.get("location")).toBe(
-      "https://adaymore.com/en/vip?ref=home",
+      "https://discoveryourtrip.com/en/vip?ref=home",
     );
 
     const legacyCol = proxy(
-      new NextRequest("https://adaymore.com/pl/collections/private-experiences"),
+      new NextRequest("https://discoveryourtrip.com/pl/collections/private-experiences"),
     );
     expect(legacyCol.status).toBe(307);
     expect(legacyCol.headers.get("location")).toBe(
-      "https://adaymore.com/pl/collections/the-vip-collection",
+      "https://discoveryourtrip.com/pl/collections/the-vip-collection",
     );
   });
 
   it("passes through active locale prefixes and disabled prefixes cleanly", () => {
-    const activeEn = proxy(new NextRequest("https://adaymore.com/en/vip"));
+    const activeEn = proxy(new NextRequest("https://discoveryourtrip.com/en/vip"));
     expect(activeEn.headers.get("location")).toBeNull();
 
-    const activePl = proxy(new NextRequest("https://adaymore.com/pl/tours"));
+    const activePl = proxy(new NextRequest("https://discoveryourtrip.com/pl/tours"));
     expect(activePl.headers.get("location")).toBeNull();
 
-    const disabledFr = proxy(new NextRequest("https://adaymore.com/fr/tours"));
+    const disabledFr = proxy(new NextRequest("https://discoveryourtrip.com/fr/tours"));
     expect(disabledFr.headers.get("location")).toBeNull();
   });
 });

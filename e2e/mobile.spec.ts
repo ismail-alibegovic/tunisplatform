@@ -34,7 +34,7 @@ const MAJOR_ROUTES = [
   "/collections/into-the-sahara",
   "/build-your-trip",
   "/checkout",
-  "/booking/confirmation/ADM-2026-MON01",
+  "/booking/confirmation/DYT-2026-MON01",
   "/booking/manage",
   "/saved",
   "/about",
@@ -54,7 +54,7 @@ async function assertNoHorizontalOverflow(page: Page, contextLabel: string) {
   ).toBeLessThanOrEqual(innerWidth);
 }
 
-test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Sweep", () => {
+test.describe("discoveryourtrip Mobile UX — End-to-End Mobile Journeys & Viewport Sweep", () => {
   for (const profile of MOBILE_PROFILES) {
     test(`Full mobile booking journey on ${profile.name}`, async ({ page }) => {
       test.setTimeout(90_000);
@@ -177,7 +177,7 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       const downloadPromise = page.waitForEvent("download");
       await page.getByTestId("download-voucher-btn").click();
       const download = await downloadPromise;
-      expect(download.suggestedFilename()).toMatch(/^adaymore-(?:demo-)?voucher-ADM-2026-.*\.html$/i);
+      expect(download.suggestedFilename()).toMatch(/^discoveryourtrip-(?:demo-)?voucher-DYT-2026-.*\.html$/i);
       const stream = await download.createReadStream();
       let htmlContent = "";
       if (stream) {
@@ -187,7 +187,7 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       }
       expect(htmlContent).toContain('name="viewport"');
       expect(htmlContent).toContain("@media (max-width: 600px)");
-      expect(htmlContent).toContain("adaymore");
+      expect(htmlContent).toContain("discoveryourtrip");
       expect(htmlContent).not.toMatch(/tunaya/i);
     });
   }

@@ -13,7 +13,7 @@ import {
   TourSchema,
 } from "@/types/domain";
 
-// Adaymore departs from six mainland towns and three airports. Since the
+// discoveryourtrip departs from six mainland towns and three airports. Since the
 // operator update of 20 December 2026, Djerba is a separate island hub with
 // only the three products taken from the Tours Sans Soucis offer
 // (docs/DJERBA-SUPPLIER-RESEARCH.md). Zarzis stays out everywhere, and the

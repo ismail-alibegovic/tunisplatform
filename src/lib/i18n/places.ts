@@ -50,7 +50,7 @@ const en = {
     short: "half-day or shorter",
     main: "Most departures",
     moreTitle: ["More countries", "later."],
-    moreBody: "Tunisia is the first country on adaymore. Other countries appear here when there is a local team behind them.",
+    moreBody: "Tunisia is the first country on discoveryourtrip. Other countries appear here when there is a local team behind them.",
   },
   town: {
     home: "Home",
@@ -200,9 +200,9 @@ const en = {
     include: "Include",
   },
   about: {
-    metaTitle: "About adaymore",
+    metaTitle: "About discoveryourtrip",
     title: ["A holiday is short.", "Make it more."],
-    body: "adaymore finds you a day out near your hotel and shows you exactly when you leave, what you see and when you are back.",
+    body: "discoveryourtrip finds you a day out near your hotel and shows you exactly when you leave, what you see and when you are back.",
     storyTitle: ["People who know", "the road."],
     story: [
       "The team brings over 20 years of professional tourism and tour guiding experience in Tunisia. They know which site is quiet in the morning, where lunch is worth the stop and how long the drive really takes.",
@@ -279,7 +279,7 @@ const pl: Copy<typeof en> = {
     short: "do połowy dnia",
     main: "Najwięcej wyjazdów",
     moreTitle: ["Kolejne kraje", "później."],
-    moreBody: "Tunezja to pierwszy kraj na adaymore. Następne dodamy wtedy, gdy będzie za nimi stał lokalny zespół.",
+    moreBody: "Tunezja to pierwszy kraj na discoveryourtrip. Następne dodamy wtedy, gdy będzie za nimi stał lokalny zespół.",
   },
   town: {
     home: "Strona główna",
@@ -429,9 +429,9 @@ const pl: Copy<typeof en> = {
     include: "Dodaj",
   },
   about: {
-    metaTitle: "O adaymore",
+    metaTitle: "O discoveryourtrip",
     title: ["Wakacje są krótkie.", "Zrób z nich więcej."],
-    body: "adaymore znajdzie Ci wycieczkę blisko hotelu i pokaże dokładnie, o której ruszasz, co zobaczysz i kiedy wrócisz.",
+    body: "discoveryourtrip znajdzie Ci wycieczkę blisko hotelu i pokaże dokładnie, o której ruszasz, co zobaczysz i kiedy wrócisz.",
     storyTitle: ["Ludzie, którzy", "znają drogę."],
     story: [
       "Zespół ma ponad 20 lat doświadczenia w turystyce i profesjonalnym przewodnictwie w Tunezji. Wie, gdzie rano jest spokojnie, gdzie warto zatrzymać się na obiad i ile naprawdę trwa przejazd.",

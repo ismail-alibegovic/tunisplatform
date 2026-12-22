@@ -55,7 +55,7 @@ async function completeCheckoutDetails(page: Page) {
   await continueFromDetails(page);
 }
 
-test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experiences", () => {
+test.describe("discoveryourtrip Full EN/PL Localization, Short Excursions & VIP Experiences", () => {
   test("01-02: EN and PL homepages load with exact positioning, Short Experiences, and Polish diacritics", async ({
     page,
   }) => {
@@ -387,7 +387,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await page.waitForURL(/\/en\/checkout\/payment$/);
 
     await page.getByTestId("simulate-payment-success").click();
-    await page.waitForURL(/\/en\/booking\/confirmation\/ADM-2026-/);
+    await page.waitForURL(/\/en\/booking\/confirmation\/DYT-2026-/);
 
     await expect(page.getByTestId("booking-confirmation-banner")).toBeVisible();
     await expect(page.getByTestId("voucher-experience-tier")).toContainText(
@@ -436,7 +436,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await page.waitForURL(/\/pl\/checkout\/payment$/);
 
     await page.getByTestId("simulate-payment-success").click();
-    await page.waitForURL(/\/pl\/booking\/confirmation\/ADM-2026-/);
+    await page.waitForURL(/\/pl\/booking\/confirmation\/DYT-2026-/);
 
     await expect(page.getByTestId("booking-confirmation-banner")).toBeVisible();
     await expect(page.getByTestId("voucher-experience-tier")).toContainText(

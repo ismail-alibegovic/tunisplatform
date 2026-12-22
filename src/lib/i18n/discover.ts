@@ -198,7 +198,7 @@ const en = {
     childRates: "Prices are per adult. Children up to 12 pay half.",
     onRequest: "price on request",
     know: "Good to know",
-    made: "Made on {date} with adaymore",
+    made: "Made on {date} with discoveryourtrip",
     page: "Page {page} of {pages}",
   },
   assist: {
@@ -455,7 +455,7 @@ const pl: typeof en = {
     childRates: "Ceny dotyczą osób dorosłych. Dzieci do 12 lat płacą połowę.",
     onRequest: "cena na zapytanie",
     know: "Warto wiedzieć",
-    made: "Utworzono {date} w adaymore",
+    made: "Utworzono {date} w discoveryourtrip",
     page: "Strona {page} z {pages}",
   },
   assist: {

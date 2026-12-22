@@ -34,7 +34,7 @@ for (const [slug, city] of [["el-jem-kairouan-monastir-heritage", "hammamet"], [
 test("the header button opens the plan's request, and typed details survive leaving it", async ({ page }) => {
   await open(page, "/en/build-your-trip?tours=el-jem-kairouan-monastir-heritage&city=monastir");
   await expect(visible(page, "tb-item-el-jem-kairouan-monastir-heritage")).toBeVisible();
-  await page.getByRole("link", { name: /adaymore/i }).first().click();
+  await page.getByRole("link", { name: /discoveryourtrip/i }).first().click();
   await expect(page).toHaveURL(/\/en$/);
   await page.getByTestId("header-book").click();
   const sheet = page.getByTestId("tb-request-sheet");
@@ -69,7 +69,7 @@ test("a circuit keeps the typed details when the choice changes", async ({ page 
   await sheet.getByTestId("circuit-next").click();
   await expect(sheet.locator("#circuit-firstName")).toHaveValue("Amira");
   await page.getByTestId("circuit-send").click();
-  await expect(sheet).toContainText(/ADQ-\d{4}-/);
+  await expect(sheet).toContainText(/DYQ-\d{4}-/);
 });
 
 test("on a laptop a circuit keeps its price and button on screen while the guest reads", async ({ page }) => {

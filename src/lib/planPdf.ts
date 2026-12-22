@@ -60,7 +60,7 @@ export async function createPlanPdf(
     pdf.addFileToVFS(file, fonts[i]);
     pdf.addFont(file, family, style);
   });
-  pdf.setProperties({ title: `${doc.title}: ${doc.name}`, creator: "adaymore" });
+  pdf.setProperties({ title: `${doc.title}: ${doc.name}`, creator: "discoveryourtrip" });
 
   let y = 0;
   const font = (bold: boolean, size: number, color: string) => {
@@ -101,7 +101,7 @@ export async function createPlanPdf(
   pdf.setFillColor(PETROL_DEEP);
   pdf.rect(0, 0, 210, 50, "F");
   font(true, 13, IVORY);
-  pdf.text("adaymore", LEFT, 12, { baseline: "top" });
+  pdf.text("discoveryourtrip", LEFT, 12, { baseline: "top" });
   font(true, 27, IVORY);
   pdf.text(doc.title, LEFT, 23, { baseline: "top" });
   pdf.setFont("Instrument", "italic");

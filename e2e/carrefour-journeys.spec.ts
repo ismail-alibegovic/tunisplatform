@@ -129,7 +129,7 @@ test.describe("Requesting a whole journey", () => {
     await fillContact(page, "circuit");
     await page.getByTestId("circuit-send").click();
     const receipt = page.getByTestId("journey-receipt");
-    await expect(receipt).toContainText(/ADQ-\d{4}-/);
+    await expect(receipt).toContainText(/DYQ-\d{4}-/);
     await expect(receipt).toContainText("Enfidha airport / Hotel");
     await expect(receipt).toContainText("Hotel Royal Thalassa, Monastir");
     await expect(receipt).not.toContainText(/pottery|optional extra/i);

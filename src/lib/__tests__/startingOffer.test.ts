@@ -31,7 +31,7 @@ const WITHDRAWN = ["family-getaway", "family-land-adventure"];
 const isSupplierGone = (slug: string) => SUPPLIER.some((id) => slug.endsWith(`-${id}`));
 
 describe("starting offer cleanup", () => {
-  it("removes the Adaymore offers from every data file and the Polish overlays", () => {
+  it("removes the discoveryourtrip offers from every data file and the Polish overlays", () => {
     const files = [
       "data/excursions.json",
       "data/routes.json",
