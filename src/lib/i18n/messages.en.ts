@@ -83,12 +83,9 @@ export interface Messages {
       allTours: string;
       saharaDesert: string;
       experiences: string;
-      vipExperiences: string;
       buildYourTrip: string;
-      vipCustomQuotes: string;
       allCollections: string;
       summerInTunisia: string;
-      beyondSummer: string;
       vipCollection: string;
       perfectHotelHoliday: string;
       culturalHistorical: string;
@@ -963,12 +960,9 @@ export const enMessages: Messages = {
       allTours: "All Excursions",
       saharaDesert: "Sahara & Desert",
       experiences: "Experiences",
-      vipExperiences: "VIP Experiences",
       buildYourTrip: "Build Your Trip",
-      vipCustomQuotes: "VIP & Custom Quotes",
       allCollections: "All Curated Collections",
       summerInTunisia: "Summer in Tunisia",
-      beyondSummer: "Tunisia Beyond Summer",
       vipCollection: "The VIP Collection",
       perfectHotelHoliday: "Perfect for Your Hotel Holiday",
       culturalHistorical: "Cultural & Historical",

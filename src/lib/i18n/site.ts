@@ -42,18 +42,14 @@ const en = {
     menu: "Menu",
   },
   footer: {
-    line: ["Your holiday,", "plus a little more."],
-    body: "Short excursions from six towns on the Tunisian coast. Out, and back in time for the hotel.",
-    cta: "Find an excursion",
-    explore: "Excursions",
-    towns: "Where you stay",
+    line: ["Where are you", "staying?"],
+    body: "Choose your town and see the excursions that leave from there.",
     more: "Ways to travel",
     help: "Help",
     preview:
       "Preview site. Times, availability and prices are illustrative until the local team confirms them. Bookings and messages stay in your browser, and no payment is taken.",
     language: "Language",
     soon: "soon",
-    country: "Excursions in",
     rights: "Preview only.",
   },
   tripPaths: {
@@ -366,18 +362,14 @@ const pl: SiteCopy = {
     menu: "Menu",
   },
   footer: {
-    line: ["Twoje wakacje", "i jeszcze trochę."],
-    body: "Krótkie wycieczki z sześciu miast na tunezyjskim wybrzeżu. Wyjeżdżasz i wracasz na czas do hotelu.",
-    cta: "Znajdź wycieczkę",
-    explore: "Wycieczki",
-    towns: "Gdzie mieszkasz",
+    line: ["Gdzie się", "zatrzymujesz?"],
+    body: "Wybierz swoje miasto i zobacz wycieczki, które stamtąd wyruszają.",
     more: "Sposoby na podróż",
     help: "Pomoc",
     preview:
       "Strona podglądowa. Godziny, dostępność i ceny są orientacyjne do czasu potwierdzenia przez lokalny zespół. Rezerwacje i wiadomości pozostają w Twojej przeglądarce, a płatność nie jest pobierana.",
     language: "Język",
     soon: "wkrótce",
-    country: "Wycieczki w kraju",
     rights: "Wersja podglądowa.",
   },
   tripPaths: {

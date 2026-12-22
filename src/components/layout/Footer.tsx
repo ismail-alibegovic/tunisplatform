@@ -1,13 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, Plus } from "lucide-react";
+import Image from "next/image";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { brandConfig } from "@/config/brand";
-import { getActiveCountries, getLocalizedCountryCopy } from "@/config/countries";
 import {
   isActiveLocale,
   LOCALE_REGISTRY,
@@ -22,186 +19,137 @@ import { getSiteCopy } from "@/lib/i18n/site";
 import { cn } from "@/lib/utils";
 import { tx } from "@/lib/i18n/catalog";
 
+/**
+ * The page ends on the question every trip starts with: where the guest stays.
+ * Below it, only the links people look for at the bottom of a page; the full
+ * list of excursion kinds is in the menu.
+ */
 export function Footer() {
   const { locale, messages, switchLocale } = useLocale();
   const { footer, nav } = getSiteCopy(locale);
   const journeys = getJourneysCopy(locale);
 
-  // Phones open one group at a time; from 640 px every group is open.
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
-
-  const columns = [
-    {
-      title: footer.explore,
-      links: [
-        { label: nav.all, href: "/tours" },
-        { label: nav.halfDay, href: "/tours?duration=half-day" },
-        { label: nav.summer, href: "/summer" },
-        { label: nav.sahara, href: "/sahara" },
-        { label: nav.culture, href: "/experiences/cultural-historical" },
-        { label: nav.sea, href: "/experiences/mediterranean-coastal" },
-        { label: nav.adventure, href: "/experiences/adventure-outdoor" },
-        { label: nav.family, href: "/experiences/family" },
-      ],
-    },
-    {
-      title: footer.towns,
-      links: getLocalizedDepartureHubs(locale).map((hub) => ({
-        label: hub.name,
-        href: `/destinations/${hub.slug}`,
-      })),
-    },
+  const groups = [
     {
       title: footer.more,
       links: [
-        { label: messages.footer.links.vipExperiences, href: "/vip" },
-        {
-          label: messages.footer.links.vipCustomQuotes,
-          href: "/vip#vip-enquiry",
-        },
+        { label: nav.all, href: "/tours" },
+        { label: getPackagesCopy(locale).eyebrow, href: "/packages" },
         { label: journeys.nav.circuitsLong, href: "/circuits" },
         { label: journeys.nav.tailorMade, href: "/tailor-made" },
         { label: nav.plan, href: "/build-your-trip" },
-        { label: nav.collections, href: "/collections" },
-        { label: getPackagesCopy(locale).eyebrow, href: "/packages" },
-        { label: getDiscoverCopy(locale).mapPage.metaTitle, href: "/map" },
-        { label: getDiscoverCopy(locale).guide.nav, href: "/guide" },
-        {
-          label: messages.footer.links.beyondSummer,
-          href: "/collections/tunisia-beyond-summer",
-        },
+        { label: nav.vip, href: "/vip" },
       ],
     },
     {
       title: footer.help,
       links: [
         { label: nav.bookings, href: "/booking/manage" },
-        { label: nav.saved, href: "/saved" },
-        { label: nav.about, href: "/about" },
         { label: messages.nav.contact, href: "/contact" },
         { label: messages.footer.links.faq, href: "/faq" },
+        { label: getDiscoverCopy(locale).guide.nav, href: "/guide" },
+        { label: nav.about, href: "/about" },
         { label: messages.footer.links.terms, href: "/terms" },
       ],
     },
   ];
 
   return (
-    <footer className="no-print on-dark overflow-hidden bg-petrol-deep text-ivory">
-      <div className="page-shell pt-8 sm:pt-12">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
+    <footer className="no-print bg-ivory pb-5 pt-6 text-ink sm:pt-10">
+      <div className="px-2 sm:px-4">
+        <div className="on-dark relative isolate overflow-hidden rounded-[2rem] bg-petrol-deep text-ivory sm:rounded-[2.5rem]">
+          {/* Behind the words on a phone; from 1024 px beside them, sun and bay in full view. */}
+          <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[60%]">
+            <Image
+              src="/images/places/korbous-coast-sunset.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              className="object-cover object-[50%_62%]"
+            />
+            <div className="absolute inset-0 bg-petrol-deep/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-petrol-deep lg:to-transparent lg:to-45%" />
+          </div>
+          <div className="page-shell py-7 sm:py-12">
             <h2 className="text-[clamp(1.9rem,3.6vw,3.1rem)] leading-none">
               <SplitTitle parts={footer.line} />
             </h2>
-            <p className="mt-4 max-w-md leading-relaxed text-ivory/80">
-              {footer.body}
-            </p>
+            <p className="mt-3 max-w-lg leading-snug text-ivory/85">{footer.body}</p>
+            <ul
+              data-testid="footer-towns"
+              className="mt-3 flex flex-wrap gap-x-5 sm:mt-6 sm:max-w-2xl sm:gap-x-8 sm:gap-y-1"
+            >
+              {getLocalizedDepartureHubs(locale).map((hub) => (
+                <li key={hub.slug}>
+                  <LocaleLink
+                    href={`/destinations/${hub.slug}`}
+                    className="inline-flex min-h-11 items-center whitespace-nowrap text-[1.15rem] font-bold tracking-[-0.03em] underline decoration-ivory/35 decoration-1 underline-offset-[0.3em] transition-colors hover:decoration-terracotta hover:decoration-2 sm:min-h-12 sm:text-[clamp(1.5rem,2.3vw,2rem)]"
+                  >
+                    {hub.name}
+                  </LocaleLink>
+                </li>
+              ))}
+            </ul>
           </div>
-          <LocaleLink
-            href="/tours"
-            className={buttonVariants({
-              size: "lg",
-              className: "self-start text-base md:self-auto",
-            })}
-          >
-            {footer.cta}
-            <ArrowRight className="h-5 w-5" />
-          </LocaleLink>
+        </div>
+      </div>
+
+      <div className="page-shell pt-6 sm:pt-9">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-[1fr_1.1fr_1.1fr] md:gap-x-10">
+          <div className="max-md:order-last max-md:col-span-2">
+            <BrandLogo className="w-52 max-md:hidden" />
+            <p className="max-w-sm text-[13px] md:mt-3 leading-relaxed text-slate">{footer.preview}</p>
+          </div>
+          {groups.map((group) => (
+            <div key={group.title}>
+              <h3 className="font-sans text-[15px] font-bold tracking-normal">{group.title}</h3>
+              <ul className="mt-1 lg:grid lg:grid-cols-2 lg:gap-x-6">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <LocaleLink
+                      href={link.href}
+                      className="inline-flex min-h-11 items-center text-[15px] font-medium leading-snug text-ink/85 transition-colors hover:text-accent sm:min-h-9"
+                    >
+                      {link.label}
+                    </LocaleLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-8 border-t border-ivory/20 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 sm:pt-7 lg:grid-cols-4">
-          {columns.map((column, i) => {
-            const open = openGroup === column.title;
-            return (
-              <div key={column.title} className="max-sm:border-b max-sm:border-ivory/20">
-                <h3 className="font-sans text-[15px] font-medium tracking-normal text-aqua max-sm:hidden">
-                  {column.title}
-                </h3>
-                <h3 className="sm:hidden">
+        <div className="mt-4 flex flex-col gap-x-8 gap-y-1 text-sm text-slate sm:mt-6 md:flex-row md:flex-wrap md:items-center md:justify-between">
+          <ul aria-label={footer.language} className="flex flex-wrap items-center gap-x-3 text-[13px] sm:gap-x-4 sm:text-sm">
+            {SUPPORTED_LOCALES.map((code) => {
+              const def = LOCALE_REGISTRY[code];
+              // Languages that are not live yet are left out: a list of
+              // "soon" entries gives visitors nothing to do.
+              if (!def.enabled || !isActiveLocale(code)) return null;
+              return (
+                <li key={code}>
                   <button
                     type="button"
-                    aria-expanded={open}
-                    aria-controls={`footer-group-${i}`}
-                    onClick={() => setOpenGroup(open ? null : column.title)}
-                    className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 text-left text-lg font-bold tracking-[-0.02em]"
+                    onClick={() => switchLocale(code)}
+                    aria-current={code === locale ? "true" : undefined}
+                    className={cn(
+                      "min-h-10 cursor-pointer font-semibold text-ink hover:text-accent",
+                      code === locale &&
+                        "underline decoration-terracotta decoration-2 underline-offset-4",
+                    )}
                   >
-                    {column.title}
-                    <Plus
-                      aria-hidden="true"
-                      className={cn("h-5 w-5 shrink-0 text-aqua transition-transform duration-200", open && "rotate-45")}
-                    />
+                    {def.nativeName}
                   </button>
-                </h3>
-                <ul
-                  id={`footer-group-${i}`}
-                  className={cn("sm:mt-3 sm:block", open ? "pb-4" : "max-sm:hidden")}
-                >
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <LocaleLink
-                        href={link.href}
-                        className="inline-flex min-h-11 items-center text-[15px] font-medium leading-snug text-ivory/90 transition-colors hover:text-accent sm:min-h-8"
-                      >
-                        {link.label}
-                      </LocaleLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-5 flex flex-col gap-4 pt-5 text-sm sm:mt-8 sm:border-t sm:border-ivory/20 text-ivory/75 lg:flex-row lg:items-start lg:justify-between">
-          <p className="max-w-2xl leading-relaxed">{footer.preview}</p>
-          <div className="space-y-2">
-            <ul
-              aria-label={footer.language}
-              className="flex flex-wrap items-center gap-x-4 gap-y-1"
-            >
-              {SUPPORTED_LOCALES.map((code) => {
-                const def = LOCALE_REGISTRY[code];
-                // Languages that are not live yet are left out: a list of
-                // "soon" entries gives visitors nothing to do.
-                if (!def.enabled || !isActiveLocale(code)) return null;
-                return (
-                  <li key={code}>
-                    <button
-                      type="button"
-                      onClick={() => switchLocale(code)}
-                      aria-current={code === locale ? "true" : undefined}
-                      className={cn(
-                        "min-h-9 cursor-pointer font-semibold text-ivory hover:text-accent",
-                        code === locale &&
-                          "underline decoration-terracotta decoration-2 underline-offset-4",
-                      )}
-                    >
-                      {def.nativeName}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <p>
-              {footer.country}:{" "}
-              {getActiveCountries()
-                .map((c) => getLocalizedCountryCopy(c, locale).name)
-                .join(", ")}
-            </p>
+                </li>
+              );
+            })}
+          </ul>
+          <div>
             <p>
               © {new Date().getFullYear()} {brandConfig.name}. {footer.rights}
             </p>
             <OperatorCredentialsLine locale={locale} />
           </div>
         </div>
-      </div>
-
-      {/* The wordmark runs off the bottom edge, like a sun going down */}
-      <div aria-hidden="true" className="mt-8 aspect-[1622/165] select-none overflow-hidden">
-        <BrandLogo
-          tone="light"
-          className="w-full"
-        />
       </div>
     </footer>
   );

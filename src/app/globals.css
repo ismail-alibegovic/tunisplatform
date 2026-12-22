@@ -421,7 +421,7 @@ select.field-bare {
   body {
     padding-bottom: calc(var(--bar-bottom) + var(--action-bar-h));
     /* The room kept for the bars continues the footer. */
-    background-image: linear-gradient(var(--accent-petrol-deep), var(--accent-petrol-deep));
+    background-image: linear-gradient(var(--bg-ivory), var(--bg-ivory));
     background-position: bottom;
     background-repeat: no-repeat;
     background-size: 100% calc(var(--bar-bottom) + var(--action-bar-h));
