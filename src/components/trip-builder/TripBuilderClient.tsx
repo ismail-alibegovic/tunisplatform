@@ -47,6 +47,7 @@ import {
 } from "@/components/trip-builder/tripBuilderTypes";
 import { Badge } from "@/components/ui/Badge";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -3657,6 +3658,12 @@ function TripBuilderPlanner({
                     </p>
                   </div>
                   {partyText && <p data-testid="tb-recap-party" className="text-sm tabular-nums">{partyText}</p>}
+                  <DepartureRuleNote
+                    trips={plannedTrips.map(({ tour }) => ({ tier, durationDays: tour.durationDays }))}
+                    people={adults + children}
+                    locale={locale}
+                    className="border-t border-ivory/20 pt-3 text-[13px] leading-snug"
+                  />
                   <p className="text-sm leading-snug">
                     {formatDateLocalized(startDate, locale)} –{" "}
                     {formatDateLocalized(endDate, locale)}

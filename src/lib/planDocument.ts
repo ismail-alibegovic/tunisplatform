@@ -11,7 +11,6 @@ import {
 import { fill } from "@/lib/i18n/pages";
 import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
 import { findListedHotelByName, hasPickupSchedule, plannedPickupText } from "@/lib/hotelPickup";
-import { pickLocalized } from "@/lib/i18n/catalog";
 import { unitPrice } from "@/lib/packages";
 import { partyTotal } from "@/lib/pricing";
 import { getPlaceIds } from "@/lib/recommend";

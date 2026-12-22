@@ -19,6 +19,7 @@ import {
   getCancellationSummary,
 } from "@/components/tour-detail/tourDetailFormat";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { DayLine } from "@/components/ui/DayLine";
@@ -1044,6 +1045,11 @@ export function StickyBookingModule({
         {transportNote && (
           <p className="mt-2 text-[13px] text-slate">{transportNote}</p>
         )}
+        <DepartureRuleNote
+          trips={[{ tier: isVipSelected ? "vip" : "standard", durationDays: activeOption.schedule.durationDays }]}
+          locale={locale}
+          className="mt-2 text-[13px] leading-snug text-slate"
+        />
         {!effectiveVipEnquiryMode && priceStatusLabel(activeVariant.priceRule.priceStatus, locale) && (
           <p data-testid="booking-price-status" className="mt-2 text-[13px] text-slate">
             {priceStatusLabel(activeVariant.priceRule.priceStatus, locale)}

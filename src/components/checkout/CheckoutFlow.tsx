@@ -47,6 +47,7 @@ import {
 } from "@/components/checkout/checkoutSession";
 import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { Badge } from "@/components/ui/Badge";
+import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -2685,6 +2686,18 @@ export function CheckoutFlow({
                       </div>
                     ) : null}
                   </div>
+
+                  <DepartureRuleNote
+                    trips={[
+                      {
+                        tier: variant.tourType === "private" ? "vip" : "standard",
+                        durationDays: departureOption.schedule.durationDays,
+                      },
+                    ]}
+                    people={checkoutDraft.adults + checkoutDraft.children}
+                    locale={locale}
+                    className="rounded-2xl bg-paper p-4 text-sm leading-relaxed"
+                  />
 
                   {/* Cancellation & Operational Conditions */}
                   <div className="rounded-2xl bg-paper p-4 space-y-2.5">
