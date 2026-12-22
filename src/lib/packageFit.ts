@@ -1,8 +1,11 @@
-import { isDateAvailableForTour } from "@/lib/availability";
+import { isDateAvailableForTour, type AvailabilityCheckTour } from "@/lib/availability";
 import { packageDays, type ExcursionPackage } from "@/lib/packages";
 import { spanOf } from "@/lib/planEdit";
 import { daysBetween } from "@/lib/tripPlan";
 import type { DepartureHubSlug, Tour } from "@/types/domain";
+
+/** What fitting needs to know about an excursion. */
+export type PackageFitTour = AvailabilityCheckTour & Pick<Tour, "slug" | "durationDays">;
 
 export type PackageFit =
   | { ok: true; days: { slug: string; date: string }[] }
@@ -14,8 +17,8 @@ export type PackageFit =
  * package's order where that works, otherwise in the order that fits.
  */
 export function fitPackage(
-  pkg: ExcursionPackage,
-  tours: ReadonlyMap<string, Tour>,
+  pkg: Pick<ExcursionPackage, "tours">,
+  tours: ReadonlyMap<string, PackageFitTour>,
   city: DepartureHubSlug,
   from: string,
   to: string,

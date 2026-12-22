@@ -65,38 +65,20 @@ const en = {
     partyTotal: "Party total",
   },
   hero: {
-    title: ["Make more of", "every day."],
-    support:
-      "Explore more of your destination with short, memorable excursions that leave plenty of time to enjoy your hotel.",
     seasons: {
       summer: {
-        title: ["Make more of", "every day."],
-        support:
-          "Half-day and full-day trips from six coastal towns, and two nights in the Sahara, back in time for the pool.",
         cta: { label: "Two days in the Sahara", href: "/sahara" },
       },
       "peak-summer": {
-        title: ["Make more of", "every day."],
-        support:
-          "Early starts and short days in the July and August heat: the sea, the medinas, and the desert at dawn.",
         cta: { label: "Short trips back by lunch", href: "/tours?duration=half-day" },
       },
       spring: {
-        title: ["Ruins, oases", "and the sea."],
-        support:
-          "Spring is mild from the north to the Sahara: a day out from your hotel, or a journey of several days until the end of April.",
         cta: { label: "Spring journeys of 3 to 11 days", href: "/circuits?season={season}" },
       },
       autumn: {
-        title: ["Autumn,", "coast to desert."],
-        support:
-          "The heat has gone from the Sahara and the Roman sites are quiet. Days out from your hotel, and journeys of three to eleven days from November.",
         cta: { label: "Autumn journeys", href: "/circuits?season={season}" },
       },
       winter: {
-        title: ["Winter,", "coast to desert."],
-        support:
-          "The mildest months for the dunes, the oases and the Roman north. Journeys of three to eleven days, or a day out from your hotel.",
         cta: { label: "Winter journeys", href: "/circuits?season={season}" },
       },
     },
@@ -412,38 +394,20 @@ const pl: SiteCopy = {
     partyTotal: "Razem za grupę",
   },
   hero: {
-    title: ["Wykorzystaj", "każdy dzień w pełni."],
-    support:
-      "Odkrywaj niezwykłe miejsca podczas krótkich, niezapomnianych wycieczek i nadal ciesz się wypoczynkiem w hotelu.",
     seasons: {
       summer: {
-        title: ["Wykorzystaj", "każdy dzień w pełni."],
-        support:
-          "Wycieczki półdniowe i całodniowe z sześciu nadmorskich miast oraz dwie noce na Saharze, z powrotem na basen.",
         cta: { label: "Dwa dni na Saharze", href: "/sahara" },
       },
       "peak-summer": {
-        title: ["Wykorzystaj", "każdy dzień w pełni."],
-        support:
-          "W lipcowym i sierpniowym upale wcześnie wyruszamy i wracamy szybko: morze, medyny i pustynia o świcie.",
         cta: { label: "Krótkie wycieczki z powrotem na obiad", href: "/tours?duration=half-day" },
       },
       spring: {
-        title: ["Ruiny, oazy", "i morze."],
-        support:
-          "Wiosną jest łagodnie od północy po Saharę: dzień poza hotelem albo, do końca kwietnia, podróż na kilka dni.",
         cta: { label: "Wiosenne podróże od 3 do 11 dni", href: "/circuits?season={season}" },
       },
       autumn: {
-        title: ["Jesień,", "od wybrzeża po pustynię."],
-        support:
-          "Upał zszedł z Sahary, a rzymskie stanowiska są spokojne. Dni poza hotelem, a od listopada podróże od trzech do jedenastu dni.",
         cta: { label: "Podróże na jesień", href: "/circuits?season={season}" },
       },
       winter: {
-        title: ["Zima,", "od wybrzeża po pustynię."],
-        support:
-          "Najłagodniejsze miesiące na wydmy, oazy i rzymską północ. Podróże od trzech do jedenastu dni albo dzień poza hotelem.",
         cta: { label: "Podróże na zimę", href: "/circuits?season={season}" },
       },
     },

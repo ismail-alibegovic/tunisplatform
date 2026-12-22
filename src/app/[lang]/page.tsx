@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Plus, Tag } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { GuideCard } from "@/components/about/GuideCard";
 import { RecentlyViewed } from "@/components/discover/RecentlyViewed";
 import { ThemeRail } from "@/components/discover/ThemeRail";
@@ -12,7 +12,7 @@ import {
   type HeroPhoto,
 } from "@/components/home/HomeHero";
 import { JourneySplit } from "@/components/home/JourneySplit";
-import { PackageCard } from "@/components/packages/PackageCard";
+import { HomePackages } from "@/components/home/HomePackages";
 import { SeasonPlanner } from "@/components/home/SeasonPlanner";
 import { ShortDayChart } from "@/components/home/ShortDayChart";
 import { buttonVariants } from "@/components/ui/Button";
@@ -24,7 +24,6 @@ import { formatClock, getDaySpan } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
 import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
-import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getPackageViews } from "@/lib/packagesServer";
 import { fill } from "@/lib/i18n/pages";
 import { getSiteCopy } from "@/lib/i18n/site";
@@ -124,7 +123,6 @@ export default async function HomePage({
       getLocalizedCircuits(locale),
       getPackageViews(locale),
     ]);
-  const packagesCopy = getPackagesCopy(locale);
   const tours = catalog.getAllTours();
   const photo = (id: string) => {
     const asset = manifest.find((m) => m.id === id);
@@ -188,6 +186,17 @@ export default async function HomePage({
         initialSeason={
           resolveTravelSeason({ chosen: null, travelFrom: null, today: toIsoDateString(new Date()) }).season
         }
+        offer={{
+          percent: Math.max(...packages.map(({ quote }) => quote.savingPercent)),
+          price: Math.min(...packages.map(({ quote }) => quote.price)),
+        }}
+      />
+
+      <HomePackages
+        packages={packages.map(({ pkg, quote, cities, season, titles, photo: cover }) => ({
+          pkg, quote, cities, season, titles, photo: cover,
+        }))}
+        initialMonth={new Date().getMonth() + 1}
       />
 
       <ThemeRail locale={locale} photo={photo} />
@@ -255,48 +264,6 @@ export default async function HomePage({
           resolveTravelSeason({ chosen: null, travelFrom: null, today: toIsoDateString(new Date()) }).season
         }
       />
-
-      {/* Packages: several excursions together, for less */}
-      <section data-testid="home-packages" className="px-2 pt-16 sm:px-4 sm:pt-24">
-        <div className="on-dark rounded-[1.75rem] bg-petrol-deep py-10 text-ivory sm:rounded-[2.25rem] sm:py-14">
-        <div className="page-shell flex flex-wrap items-end justify-between gap-x-10 gap-y-4 max-sm:px-5">
-          <div>
-            <p
-              data-testid="home-packages-eyebrow"
-              className="mb-4 inline-flex items-center gap-2 rounded-full bg-terracotta px-3.5 py-1.5 text-[14px] font-bold text-petrol-deep"
-            >
-              <Tag className="h-4 w-4" aria-hidden="true" />
-              {packagesCopy.homeEyebrow}
-            </p>
-            <h2 className="type-display-section">{packagesCopy.homeTitle}</h2>
-            <p className="mt-3 max-w-lg text-lg font-medium leading-relaxed">{packagesCopy.homeBody}</p>
-          </div>
-          <LocaleLink
-            href="/packages"
-            data-testid="home-packages-all"
-            className="inline-flex min-h-11 items-center gap-2 text-lg font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
-          >
-            {packagesCopy.homeCta} <ArrowRight className="h-5 w-5" />
-          </LocaleLink>
-        </div>
-        <ul className="page-shell mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 text-ink max-sm:px-5 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3">
-          {packages.slice(0, 3).map((view) => (
-            <li key={view.pkg.slug} className="flex w-[85%] shrink-0 snap-start sm:w-auto">
-              <PackageCard
-                pkg={view.pkg}
-                locale={locale}
-                quote={view.quote}
-                cities={view.cities}
-                days={view.days}
-                season={view.season}
-                titles={view.titles}
-                photo={view.photo}
-              />
-            </li>
-          ))}
-        </ul>
-        </div>
-      </section>
 
       {/* Sahara: two days on two lines */}
       <section className="on-dark relative isolate overflow-hidden bg-petrol-deep text-ivory">

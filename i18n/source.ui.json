@@ -5246,72 +5246,20 @@
   "en": "Party total",
   "pl": true
  },
- "4l6r56qn0h": {
-  "en": "Make more of",
-  "pl": true
- },
- "gv6ykljjd0": {
-  "en": "every day.",
-  "pl": true
- },
- "4aidznpoin": {
-  "en": "Explore more of your destination with short, memorable excursions that leave plenty of time to enjoy your hotel.",
-  "pl": true
- },
- "kr1q6gb8ff": {
-  "en": "Half-day and full-day trips from six coastal towns, and two nights in the Sahara, back in time for the pool.",
-  "pl": true
- },
  "20jkig6ayo2": {
   "en": "Two days in the Sahara",
-  "pl": true
- },
- "1jryf9qjyp5": {
-  "en": "Early starts and short days in the July and August heat: the sea, the medinas, and the desert at dawn.",
   "pl": true
  },
  "1pqgqor5h4j": {
   "en": "Short trips back by lunch",
   "pl": true
  },
- "1gfldxqorb4": {
-  "en": "Ruins, oases",
-  "pl": true
- },
- "n83qdimxr7": {
-  "en": "and the sea.",
-  "pl": true
- },
- "6qa8ysvijp": {
-  "en": "Spring is mild from the north to the Sahara: a day out from your hotel, or a journey of several days until the end of April.",
-  "pl": true
- },
  "eeg2nqivrq": {
   "en": "Spring journeys of 3 to 11 days",
   "pl": true
  },
- "1lmeiilt144": {
-  "en": "Autumn,",
-  "pl": true
- },
- "1hgwahkg999": {
-  "en": "coast to desert.",
-  "pl": true
- },
- "1w9c5cxeulx": {
-  "en": "The heat has gone from the Sahara and the Roman sites are quiet. Days out from your hotel, and journeys of three to eleven days from November.",
-  "pl": true
- },
  "94k6tftax0": {
   "en": "Autumn journeys",
-  "pl": true
- },
- "27i7cy5qv76": {
-  "en": "Winter,",
-  "pl": true
- },
- "b6r1k45dl7": {
-  "en": "The mildest months for the dunes, the oases and the Roman north. Journeys of three to eleven days, or a day out from your hotel.",
   "pl": true
  },
  "26muu8n1jxj": {
@@ -6112,6 +6060,10 @@
  },
  "291j6trcqwn": {
   "en": "Tunisia,",
+  "pl": true
+ },
+ "1hgwahkg999": {
+  "en": "coast to desert.",
   "pl": true
  },
  "1irbo4akj8y": {
@@ -7718,6 +7670,35 @@
   "en": "All packages",
   "pl": true
  },
+ "1zdxgfcb0ad": {
+  "en": "Several trips,",
+  "pl": true
+ },
+ "ibi2s8zscv": {
+  "en": "one price.",
+  "pl": true
+ },
+ "2735jpqrvv4": {
+  "en": "ƒ packages.heroOffer",
+  "pl": true,
+  "fn": "(percent, price) =>\n  `Excursion packages up to ${percent}% cheaper than booking one by one. From ${price} per person.`"
+ },
+ "1453arlbac8": {
+  "en": "See packages",
+  "pl": true
+ },
+ "11u3q9wvs3w": {
+  "en": "Short excursions leave you plenty of time for your hotel. Our team has over 20 years of experience in tourism and guiding.",
+  "pl": true
+ },
+ "29n8eirt0s8": {
+  "en": "Coast",
+  "pl": true
+ },
+ "x3t8hu7dc0": {
+  "en": "More packages",
+  "pl": true
+ },
  "276vtnfm7q9": {
   "en": "Top offers · special package prices",
   "pl": true
@@ -7786,18 +7767,6 @@
   "en": "Recommended stay",
   "pl": true
  },
- "25l0foea26z": {
-  "en": "Separately",
-  "pl": true
- },
- "5bgptfxhfh": {
-  "en": "Package",
-  "pl": true
- },
- "rrj741g718": {
-  "en": "You save",
-  "pl": true
- },
  "5bn2o07j77": {
   "en": "View package",
   "pl": true
@@ -7818,20 +7787,75 @@
   "en": "Runs",
   "pl": true
  },
- "dvs3mhzo4o": {
-  "en": "Price by town",
-  "pl": true
- },
- "9ndhhetc9i": {
-  "en": "Town",
-  "pl": true
- },
  "1req5phx0pa": {
   "en": "Proposed package and discount, pending operator approval. Prices are the current individual prices, per adult, Standard.",
   "pl": true
  },
- "vtmy9cfdrf": {
-  "en": "Standard excursions, per adult. VIP and options such as a camp night are chosen in the planner.",
+ "1rd90glkekr": {
+  "en": "Standard excursions, per adult. The package is booked as it is, with the night or meal shown here.",
+  "pl": true
+ },
+ "1nl0y6f0bs6": {
+  "en": "Choose your dates",
+  "pl": true
+ },
+ "mvew2xr05u": {
+  "en": "Your stay in Tunisia",
+  "pl": true
+ },
+ "1jg50koexoo": {
+  "en": "First day",
+  "pl": true
+ },
+ "1o7h6zzf0ox": {
+  "en": "Last day",
+  "pl": true
+ },
+ "12j0trz7slp": {
+  "en": "Choose the first and last day of your stay.",
+  "pl": true
+ },
+ "9sn5cjeakx": {
+  "en": "ƒ packages.booking.fits",
+  "pl": true,
+  "fn": "(n) => `The ${n} excursions fit into these days. The team sets the day for each one.`"
+ },
+ "e017doznyn": {
+  "en": "ƒ packages.booking.short",
+  "pl": true,
+  "fn": "(days) => `This package needs a stay of at least ${days}.`"
+ },
+ "1ur5zfxd3jd": {
+  "en": "ƒ packages.booking.season",
+  "pl": true,
+  "fn": "(months) => `Not every excursion runs in that period. This package runs ${months}.`"
+ },
+ "8pgrxab68k": {
+  "en": "The excursions do not all run on free days in this stay. Choose a longer stay or other dates.",
+  "pl": true
+ },
+ "15kmf5e8b8n": {
+  "en": "Hotel for pickup",
+  "pl": true
+ },
+ "96cjaa7urc": {
+  "en": "I don't know my hotel yet",
+  "pl": true
+ },
+ "2cipleie3br": {
+  "en": "The team confirms the pickup time for each excursion.",
+  "pl": true
+ },
+ "25f8vicqwsa": {
+  "en": "Days that fit",
+  "pl": true
+ },
+ "20sb0qwm4b7": {
+  "en": "This is a preview: the request stays in this browser and was not sent to the operator. On the live site the team would confirm the day of each excursion and your pickup.",
+  "pl": true
+ },
+ "5bgptfxhfh": {
+  "en": "Package",
   "pl": true
  },
  "23j7grttx45": {
@@ -9071,6 +9095,10 @@
  },
  "1i7pub0d6ab": {
   "en": "Summer experiences in Tunisia",
+  "pl": true
+ },
+ "4l6r56qn0h": {
+  "en": "Make more of",
   "pl": true
  },
  "10miadbvnfb": {

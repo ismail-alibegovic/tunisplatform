@@ -11,11 +11,14 @@ export function RequestReceipt({
   reference,
   rows,
   onEdit,
+  notice,
   children,
 }: {
   reference: string;
   rows: (readonly [string, string])[];
   onEdit: () => void;
+  /** What happens next, when it differs from a whole journey. */
+  notice?: string;
   children?: ReactNode;
 }) {
   const { locale } = useLocale();
@@ -52,7 +55,7 @@ export function RequestReceipt({
         ))}
       </dl>
       <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate">
-        {copy.notice}
+        {notice ?? copy.notice}
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Button variant="outline" onClick={onEdit}>

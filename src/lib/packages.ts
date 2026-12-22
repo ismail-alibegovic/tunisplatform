@@ -175,6 +175,16 @@ export function matchingPackage(tourSlugs: readonly string[]): ExcursionPackage 
   )[0];
 }
 
+/**
+ * The order on the homepage: the essentials, the Roman sites, then the
+ * package for the season (sea from April to October, desert from November).
+ */
+export function homePackageOrder(slugs: readonly string[], month: number): string[] {
+  const seasonal = month >= 4 && month <= 10 ? "short-escapes" : "sahara-and-beyond";
+  const lead = ["essential-tunisia", "roman-tunisia", seasonal].filter((slug) => slugs.includes(slug));
+  return [...lead, ...slugs.filter((slug) => !lead.includes(slug))];
+}
+
 /** Towns every excursion of the package leaves from, with a price. */
 export function packageCities(pkg: ExcursionPackage, tours: Map<string, Tour>): DepartureHubSlug[] {
   return DEPARTURE_HUB_SLUGS.filter((city) => quotePackage(pkg, tours, city) !== null);
@@ -196,7 +206,7 @@ export function meetsMinimum(pkg: ExcursionPackage, adults: number): boolean {
 }
 
 /** Days of the holiday the package fills: one per excursion day. */
-export function packageDays(pkg: ExcursionPackage, tours: ReadonlyMap<string, Tour>): number {
+export function packageDays(pkg: Pick<ExcursionPackage, "tours">, tours: ReadonlyMap<string, Pick<Tour, "durationDays">>): number {
   return pkg.tours.reduce((sum, slug) => sum + (tours.get(slug)?.durationDays ?? 1), 0);
 }
 

@@ -26,6 +26,8 @@ interface HotelPickupPickerProps {
   onUnlisted?: (hotelText: string) => void;
   /** Without a product: what choosing a listed hotel does on this page. */
   listedNote?: string;
+  /** Shown before a hotel is chosen, where no pickup time follows from choosing one. */
+  promptNote?: string;
   /** Prefix for ids and test ids, so two pickers on one page never clash. */
   testId?: string;
   className?: string;
@@ -43,6 +45,7 @@ export function HotelPickupPicker({
   onChange,
   onUnlisted,
   listedNote,
+  promptNote,
   testId = "pickup",
   className,
 }: HotelPickupPickerProps) {
@@ -320,7 +323,7 @@ export function HotelPickupPicker({
           </p>
         ) : (
           <p className="text-[14px] text-slate" data-testid={`${testId}-prompt`}>
-            {tx(locale, "Choose your hotel to see your pickup time.", "Wybierz hotel, aby zobaczyć godzinę odbioru.")}
+            {promptNote ?? tx(locale, "Choose your hotel to see your pickup time.", "Wybierz hotel, aby zobaczyć godzinę odbioru.")}
           </p>
         )}
       </div>

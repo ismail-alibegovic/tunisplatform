@@ -41,7 +41,6 @@ export default async function PackagesPage({ params }: { params: Params }) {
                 locale={lang}
                 quote={view.quote}
                 cities={view.cities}
-                days={view.days}
                 season={view.season}
                 titles={view.titles}
                 photo={view.photo}

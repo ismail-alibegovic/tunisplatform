@@ -15,14 +15,13 @@ export interface PackageCardProps {
   locale: ActiveLocale;
   quote: PackageQuote;
   cities: DepartureHubSlug[];
-  days: number;
   season: string | null;
   titles: string[];
   photo: { src: string; alt: string };
 }
 
 /** A package at a glance: what is in it, where from, and what it saves. */
-export function PackageCard({ pkg, locale, quote, cities, days, season, titles, photo }: PackageCardProps) {
+export function PackageCard({ pkg, locale, quote, cities, season, titles, photo }: PackageCardProps) {
   const copy = getPackagesCopy(locale);
   const town = (slug: DepartureHubSlug) => getDepartureHubMeta(slug, locale)?.name ?? slug;
   return (
@@ -72,7 +71,7 @@ export function PackageCard({ pkg, locale, quote, cities, days, season, titles, 
         <div className="mt-auto pt-4">
           <div data-testid={`package-price-${pkg.slug}`} className="border-t border-ink/15 pt-3">
             <p className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-[1.75rem] font-extrabold leading-none tabular-nums tracking-[-0.04em] text-accent">
+              <span data-testid={`package-amount-${pkg.slug}`} className="text-[1.75rem] font-extrabold leading-none tabular-nums tracking-[-0.04em] text-accent">
                 {formatPriceEur(quote.price, locale)}
               </span>
               <s className="text-[15px] font-semibold tabular-nums text-slate decoration-terracotta decoration-2">
@@ -88,50 +87,20 @@ export function PackageCard({ pkg, locale, quote, cities, days, season, titles, 
               {copy.separatelyLine(formatPriceEur(quote.combined, locale), formatPriceEur(quote.saving, locale))}
             </p>
           </div>
-          <dl className="mt-3 space-y-1 text-[13px] leading-snug">
-            <div data-testid={`package-minimum-${pkg.slug}`}>
-              <dt className="sr-only">{copy.minimumLabel}</dt>
-              <dd>
-                {pkg.minGuests ? (
-                  <>
-                    <span className="font-bold text-ink">{copy.minimum(pkg.minGuests.value)}</span>
-                    {pkg.minGuests.status === "proposed" && (
-                      <span className="block text-slate">{copy.minimumProposed}</span>
-                    )}
-                  </>
-                ) : (
-                  <span className="font-bold text-ink">{copy.minimumUnset}</span>
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt className="sr-only">{copy.stayLabel}</dt>
-              <dd className="text-slate">{copy.stay(days)}</dd>
-            </div>
-            <div>
-              <dt className="sr-only">{copy.cities}</dt>
-              <dd className="text-slate">
-                {copy.departing(town(quote.city))}
-                {cities.length > 1 && ` · ${copy.alsoFrom(cities.filter((c) => c !== quote.city).map(town).join(", "))}`}
-              </dd>
-            </div>
-          </dl>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <LocaleLink
-              href={`/packages/${pkg.slug}`}
-              data-testid={`package-view-${pkg.slug}`}
-              className={buttonVariants({ variant: "outline", size: "md", className: "w-full" })}
-            >
-              {copy.view}
-            </LocaleLink>
-            <LocaleLink
-              href={`/build-your-trip?package=${pkg.slug}&city=${quote.city}`}
-              data-testid={`package-book-${pkg.slug}`}
-              className={buttonVariants({ size: "md", className: "w-full" })}
-            >
-              {copy.book} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </LocaleLink>
-          </div>
+          <p className="mt-3 text-[13px] leading-snug text-slate">
+            {copy.departing(town(quote.city))}
+            {cities.length > 1 && ` · ${copy.alsoFrom(cities.filter((c) => c !== quote.city).map(town).join(", "))}`}
+          </p>
+          {/* The one link covers the whole card. */}
+          <LocaleLink
+            href={`/packages/${pkg.slug}`}
+            data-testid={`package-view-${pkg.slug}`}
+            className={buttonVariants({ className: "mt-4 w-full after:absolute after:inset-0" })}
+          >
+            {copy.view}
+            <span className="sr-only">: {pickLocalized(pkg.title, locale)}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </LocaleLink>
         </div>
       </div>
     </article>

@@ -35,6 +35,7 @@ import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { formatPartySummary, formatPriceEur, formatToursCount } from "@/lib/i18n/formatting";
 import { tx } from "@/lib/i18n/catalog";
 import { fill } from "@/lib/i18n/pages";
+import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { getStartingPriceForTour } from "@/lib/pricing";
 import { useTravelSeason } from "@/lib/useTravelSeason";
@@ -156,6 +157,7 @@ export function HomeHero({
   photos,
   seasonPhotos,
   initialSeason,
+  offer,
 }: {
   tours: Tour[];
   /** Multi-day circuits: chosen from the same length list, searched on their own page. */
@@ -165,12 +167,14 @@ export function HomeHero({
   seasonPhotos: Record<Season, HeroPhoto>;
   /** The season on the day the page was built, until the browser knows better. */
   initialSeason: Season;
+  /** The largest package discount and the lowest package price per adult. */
+  offer: { percent: number; price: number };
 }) {
   const router = useRouter();
   const { locale } = useLocale();
   const { hero: copy, demo } = getSiteCopy(locale);
-  // One homepage, read for the time of year: excursions in summer, journeys in
-  // the cool months, both in spring. The season is a guide, never a date promise.
+  const packages = getPackagesCopy(locale);
+  // The packages lead; the photo and the second link follow the time of year.
   const { season: travelSeason } = useTravelSeason(initialSeason);
   const seasonal = copy.seasons[travelSeason];
   const { preferredDepartureCity: city, setPreferredDepartureCity } =
@@ -330,25 +334,28 @@ export function HomeHero({
               "font-extrabold leading-[0.94] tracking-[-0.06em] lg:text-[clamp(3.6rem,min(5.9vw,11svh),6.1rem)] lg:leading-[0.94]",
             )}
           >
-            <SplitTitle parts={seasonal.title} />
+            <SplitTitle parts={packages.heroTitle} />
           </h1>
           <p
-            data-testid="hero-season-support"
-            data-season={travelSeason}
+            data-testid="hero-package-offer"
             className="mt-3 max-w-[34ch] text-[15px] font-medium leading-snug sm:mt-4 sm:max-w-xl sm:text-[17px] sm:leading-relaxed"
           >
-            {seasonal.support}
+            {packages.heroOffer(offer.percent, formatPriceEur(offer.price, locale))}
           </p>
-          {seasonal.cta && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-5">
+            <a href="#packages" data-testid="hero-packages-cta" className={buttonVariants({ size: "lg" })}>
+              {packages.heroCta}
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </a>
             <LocaleLink
               href={seasonal.cta.href.replace("{season}", travelSeason === "peak-summer" ? "summer" : travelSeason)}
               data-testid="hero-season-cta"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15px] font-bold underline decoration-terracotta decoration-2 underline-offset-[6px] sm:text-[17px]"
+              className="inline-flex min-h-11 items-center gap-2 text-[17px] font-bold underline decoration-terracotta decoration-2 underline-offset-[6px] max-sm:hidden"
             >
               {seasonal.cta.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </LocaleLink>
-          )}
+          </div>
         </div>
       </div>
 
@@ -500,6 +507,7 @@ export function HomeHero({
               type="submit"
               data-testid="hero-search-submit"
               className={buttonVariants({
+                variant: "petrol",
                 size: "lg",
                 className:
                   "col-span-2 mt-2 text-[17px] max-sm:min-h-12 max-sm:px-3 max-sm:py-2 lg:col-span-1 lg:my-1.5 lg:ml-3 lg:mr-1 lg:mt-0 lg:rounded-[1.15rem]",
@@ -609,9 +617,13 @@ export function HomeHero({
           </div>
         </form>
 
+        <p data-testid="hero-operator-note" className="mx-auto mt-4 max-w-3xl px-3 text-center text-[15px] font-medium leading-snug sm:mt-5 sm:text-[17px]">
+          {packages.heroNote}
+        </p>
+
         <ul
           aria-label={copy.quickTitle}
-          className="mt-5 hidden flex-wrap items-center justify-center gap-x-7 gap-y-1 sm:flex"
+          className="mt-2 hidden flex-wrap items-center justify-center gap-x-7 gap-y-1 sm:flex"
         >
           {copy.quick.map((link) => (
             <li key={link.href}>

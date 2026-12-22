@@ -896,6 +896,9 @@ export const CustomTripRequestSchema = z.object({
       supplementsPerAdult: z.number().nonnegative(),
       discountPerAdult: z.number().nonnegative(),
       totalPerAdult: z.number().nonnegative(),
+      perChild: z.number().nonnegative().optional(),
+      /** For the whole party. */
+      total: z.number().nonnegative().optional(),
       status: z.enum(["proposed", "operator-confirmed"]),
       /** The minimum shown to the guest, and whether the operator has confirmed it. */
       minAdults: z.number().int().min(1).nullable().optional(),
