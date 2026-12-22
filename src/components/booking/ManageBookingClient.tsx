@@ -1,7 +1,7 @@
 "use client";
 
 import { scheduleSpanText } from "@/lib/pickupTime";
-import { pickupTimeLine } from "@/lib/pickupDisplay";
+import { pickupTimeLine, shownHotel } from "@/lib/pickupDisplay";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import {
   AlertCircle,
@@ -632,7 +632,7 @@ export function ManageBookingClient({
                       <div className="flex justify-between gap-2 border-t border-ink/10 pt-1.5">
                         <dt className="text-slate">{v.hotelAddress}</dt>
                         <dd className="font-medium text-ink text-right">
-                          {activeBooking.hotelName ?? activeBooking.pickupHotel}
+                          {shownHotel(activeBooking, locale)}
                         </dd>
                       </div>
                       {pickupTimeLine(locale, activeBooking) && (

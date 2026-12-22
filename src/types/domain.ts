@@ -730,7 +730,8 @@ export const BookingSchema = z.object({
   children: z.number().int().min(0),
   infants: z.number().int().min(0),
   pickupLocationId: z.string().optional(),
-  pickupHotel: z.string().trim().min(1),
+  /** Empty while the guest does not know the hotel yet. */
+  pickupHotel: z.string().trim(),
   hotelName: z.string().trim().optional(),
   /** Djerba hotel pickup: the listed hotel, the session and the time shown. */
   pickupHotelId: z.string().optional(),

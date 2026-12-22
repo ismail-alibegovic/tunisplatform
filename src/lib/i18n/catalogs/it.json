@@ -190,7 +190,6 @@
  "2ay3tpbrvyt": "Neonato (< 2 anni)",
  "1sfotz6o1my": "Adulto {0}",
  "1nhzdh278d0": "facoltativo",
- "29ls2a24i4o": "Scegli la zona di ritiro a {0} e indica il nome del tuo hotel o alloggio.",
  "21ety3yqhji": "Indietro",
  "103b8gn6arb": "Avanti: riepilogo",
  "1otu724gvrs": "Riepilogo e prezzo",
@@ -2595,5 +2594,8 @@
  "x3t8hu7dc0": "Altri pacchetti",
  "2cipleie3br": "Il team conferma l’orario di prelievo per ogni escursione.",
  "dw9nunqgi9": "Disponibile come pacchetto a {0} a persona",
- "5bgptfxhfh": "Pacchetto"
+ "5bgptfxhfh": "Pacchetto",
+ "1yhr71rdkv4": "Dove ti veniamo a prendere a {0}.",
+ "1doyx9l3uaj": "Scegli il tuo hotel per vedere l’orario di partenza. Non lo conosci ancora? Lascia vuoto e comunicacelo più tardi.",
+ "1pcwuq7mm5r": "Non lo conosci ancora? Lascia vuoto e comunicacelo più tardi."
 }

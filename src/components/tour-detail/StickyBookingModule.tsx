@@ -20,6 +20,7 @@ import {
 } from "@/components/tour-detail/tourDetailFormat";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
+import { useHistorySheet } from "@/lib/useHistorySheet";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { DayLine } from "@/components/ui/DayLine";
@@ -202,7 +203,7 @@ export function StickyBookingModule({
     "",
   );
   const [specialRequests, setSpecialRequests] = useState<string>("");
-  const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
+  const mobileSheet = useHistorySheet("tourBooking");
 
   // Promotional code state
   const [promoInput, setPromoInput] = useState<string>("");
@@ -594,7 +595,7 @@ export function StickyBookingModule({
       if (!vipNotes && specialRequests.trim()) {
         setVipNotes(specialRequests.trim());
       }
-      setIsMobileSheetOpen(false);
+      mobileSheet.close();
       setIsVipModalOpen(true);
       return;
     }
@@ -640,7 +641,7 @@ export function StickyBookingModule({
     // Town, date, tier and travellers were all chosen on this page, so the
     // checkout opens on the guest's details; the review stays one tap back.
     saveCheckoutProgress({ tourSlug: tour.slug, step: 2, maxReachableStep: 2 });
-    setIsMobileSheetOpen(false);
+    // The sheet stays in the history: Back from the checkout returns to the choice.
     router.push(`/${locale}/checkout`);
   };
 
@@ -1432,7 +1433,7 @@ export function StickyBookingModule({
             </p>
             <Button
               data-testid="mobile-booking-open-btn"
-              onClick={() => setIsMobileSheetOpen(true)}
+              onClick={mobileSheet.open}
               className="shrink-0"
             >
               {copy.configure}
@@ -1443,8 +1444,8 @@ export function StickyBookingModule({
 
       {!isDesktop && (
         <BottomSheet
-          isOpen={isMobileSheetOpen}
-          onClose={() => setIsMobileSheetOpen(false)}
+          isOpen={mobileSheet.isOpen}
+          onClose={mobileSheet.close}
           title={tour.title}
           closeLabel={messages.common.close}
           dataTestId="mobile-booking-sheet"

@@ -190,7 +190,6 @@
  "2ay3tpbrvyt": "Kleinkind (< 2 Jahre)",
  "1sfotz6o1my": "Erwachsener {0}",
  "1nhzdh278d0": "optional",
- "29ls2a24i4o": "Wählen Sie Ihre Abholzone in {0} und geben Sie den Namen Ihres Hotels oder Ihrer Unterkunft an.",
  "21ety3yqhji": "Zurück",
  "103b8gn6arb": "Weiter: Übersicht",
  "1otu724gvrs": "Übersicht und Preis",
@@ -2595,5 +2594,8 @@
  "x3t8hu7dc0": "Weitere Pakete",
  "2cipleie3br": "Das Team bestätigt die Abholzeit für jeden Ausflug.",
  "dw9nunqgi9": "Auch als Paket für {0} pro Person",
- "5bgptfxhfh": "Paket"
+ "5bgptfxhfh": "Paket",
+ "1yhr71rdkv4": "Wo wir Sie in {0} abholen.",
+ "1doyx9l3uaj": "Wählen Sie Ihr Hotel, um die Abholzeit zu sehen. Noch nicht bekannt? Lassen Sie das Feld leer und teilen Sie es uns später mit.",
+ "1pcwuq7mm5r": "Noch nicht bekannt? Lassen Sie das Feld leer und teilen Sie es uns später mit."
 }

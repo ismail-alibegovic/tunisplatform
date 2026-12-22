@@ -40,10 +40,9 @@ export function createCheckoutContactSchema(locale: ActiveLocale = "en") {
   });
 }
 
-export function createCheckoutPickupSchema(locale: ActiveLocale = "en") {
-  const v = getMessages(locale).checkout.validation;
+export function createCheckoutPickupSchema() {
   return z.object({
-    pickupHotel: z.string().trim().min(2, v.hotelRequired),
+    pickupHotel: z.string().trim(),
     leadTravellerNotes: z.string().trim().max(500).optional(),
     specialRequests: z.string().trim().max(1000).optional(),
   });
@@ -51,7 +50,7 @@ export function createCheckoutPickupSchema(locale: ActiveLocale = "en") {
 
 export function createCheckoutCustomerSchema(locale: ActiveLocale = "en") {
   return createCheckoutContactSchema(locale).merge(
-    createCheckoutPickupSchema(locale),
+    createCheckoutPickupSchema(),
   );
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { scheduleSpanText } from "@/lib/pickupTime";
-import { pickupTimeLine } from "@/lib/pickupDisplay";
+import { pickupTimeLine, shownHotel } from "@/lib/pickupDisplay";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -407,7 +407,7 @@ export function SimulatedPayment({
           <div className="flex justify-between gap-2">
             <dt>{messages.booking.voucher.hotelAddress}</dt>
             <dd className="text-ink text-right min-w-0 break-words">
-              {customer.pickupHotel}
+              {shownHotel(customer, locale)}
             </dd>
           </div>
         )}

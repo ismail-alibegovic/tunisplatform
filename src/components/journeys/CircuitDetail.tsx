@@ -36,6 +36,7 @@ import { Crumbs } from "@/components/ui/Crumbs";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { MonthStrip } from "@/components/ui/MonthStrip";
 import { SplitTitle } from "@/components/ui/SplitTitle";
+import { useHistorySheet } from "@/lib/useHistorySheet";
 import { useLocale } from "@/context/LocaleContext";
 import { tx } from "@/lib/i18n/catalog";
 import { getCircuitCover, isProposedJourney } from "@/lib/circuitView";
@@ -83,8 +84,8 @@ export function CircuitDetail({
   const planCopy = getCircuitPlanCopy(locale);
   const booking = useCircuitBooking(tour, plan);
   const { compareCircuitSlugs, isHydrated } = useTravelPreferences();
-  const [isRequesting, setIsRequesting] = useState(false);
-  const request = () => setIsRequesting(true);
+  const requestSheet = useHistorySheet("circuitRequest");
+  const request = () => requestSheet.open();
 
   // The closing request button replaces the phone bar while it is in view.
   const closingRef = useRef<HTMLDivElement>(null);
@@ -445,8 +446,8 @@ export function CircuitDetail({
       )}
       <CircuitRequestSheet
         booking={booking}
-        isOpen={isRequesting}
-        onClose={() => setIsRequesting(false)}
+        isOpen={requestSheet.isOpen}
+        onClose={requestSheet.close}
       />
     </>
   );

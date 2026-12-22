@@ -65,6 +65,7 @@ import {
   getLocalizedExperienceCategories,
 } from "@/config/navigation";
 import { useLocale } from "@/context/LocaleContext";
+import { useKeptField } from "@/lib/useKeptField";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import {
   detectTripConflicts,
@@ -590,7 +591,7 @@ function TripBuilderPlanner({
   const [hotelName, setHotelName] = useState<string>("");
   const [pickedHotelId, setPickedHotelId] = useState<string | undefined>(undefined);
   const [hotelTouched, setHotelTouched] = useState(false);
-  const [specialRequests, setSpecialRequests] = useState<string>("");
+  const [specialRequests, setSpecialRequests] = useKeptField("plan-notes");
 
   const toLineItems = (plan: TripPlan): BuilderLineItem[] =>
     plan.trips
@@ -765,11 +766,11 @@ function TripBuilderPlanner({
   const [attractionRegion, setAttractionRegion] = useState<string>("all");
   const [replaceTargetId, setReplaceTargetId] = useState<string | null>(null);
 
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
+  const [firstName, setFirstName] = useKeptField("firstName");
+  const [lastName, setLastName] = useKeptField("lastName");
+  const [email, setEmail] = useKeptField("email");
+  const [phone, setPhone] = useKeptField("phone");
+  const [whatsapp, setWhatsapp] = useKeptField("whatsapp");
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState<{
     quote: CustomTripRequest;

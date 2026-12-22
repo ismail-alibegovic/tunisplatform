@@ -190,7 +190,6 @@
  "2ay3tpbrvyt": "Beba (< 2 god.)",
  "1sfotz6o1my": "Odrasla osoba {0}",
  "1nhzdh278d0": "neobavezno",
- "29ls2a24i4o": "Odaberite zonu preuzimanja u mjestu {0} i navedite naziv hotela ili smještaja.",
  "21ety3yqhji": "Nazad",
  "103b8gn6arb": "Dalje: sažetak",
  "1otu724gvrs": "Sažetak i cijena",
@@ -2595,5 +2594,8 @@
  "x3t8hu7dc0": "Još paketa",
  "2cipleie3br": "Vrijeme preuzimanja za svaki izlet potvrđuje tim.",
  "dw9nunqgi9": "Dostupno i kao paket za {0} po osobi",
- "5bgptfxhfh": "Paket"
+ "5bgptfxhfh": "Paket",
+ "1yhr71rdkv4": "Mjesto gdje vas preuzimamo u gradu {0}.",
+ "1doyx9l3uaj": "Odaberite hotel da vidite vrijeme preuzimanja. Još ne znate? Ostavite prazno i javite nam kasnije.",
+ "1pcwuq7mm5r": "Još ne znate? Ostavite prazno i javite nam kasnije."
 }

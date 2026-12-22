@@ -1,7 +1,7 @@
 "use client";
 
 import { scheduleSpanText } from "@/lib/pickupTime";
-import { pickupTimeLine } from "@/lib/pickupDisplay";
+import { pickupTimeLine, shownHotel } from "@/lib/pickupDisplay";
 import { useMemo, useSyncExternalStore } from "react";
 import Image from "next/image";
 import {
@@ -443,7 +443,7 @@ export function BookingVoucher({
                   <div className="flex justify-between gap-3 border-t border-ink/10 pt-2">
                     <dt className="text-slate shrink-0">{v.hotelAddress}</dt>
                     <dd className="font-medium text-ink text-right min-w-0 break-words">
-                      {booking.hotelName ?? booking.pickupHotel}
+                      {shownHotel(booking, locale)}
                     </dd>
                   </div>
                   {pickupTimeLine(locale, booking) && (

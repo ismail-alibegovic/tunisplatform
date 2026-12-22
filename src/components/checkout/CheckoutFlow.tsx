@@ -91,7 +91,7 @@ import type {
   Traveller,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
-import { pickupTimeLine } from "@/lib/pickupDisplay";
+import { pickupTimeLine, shownHotel } from "@/lib/pickupDisplay";
 import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import { findListedHotelByName, hasPickupSchedule, resolvePickup, type PickupSelection } from "@/lib/hotelPickup";
 import { RichText } from "@/lib/i18n/rich";
@@ -235,8 +235,8 @@ export function CheckoutFlow({
     [locale],
   );
   const pickupSchema = useMemo(
-    () => createCheckoutPickupSchema(locale),
-    [locale],
+    () => createCheckoutPickupSchema(),
+    [],
   );
 
   const savedCustomer = useMemo(() => {
@@ -2255,7 +2255,7 @@ export function CheckoutFlow({
                     {mc.pickupSectionTitle}
                   </h2>
                   <p className="mt-1 text-sm text-slate">
-                    {tx(locale, "Choose your pickup zone in {0} and provide your hotel or residence name.", "Wybierz strefę odbioru w mieście {0} oraz wpisz nazwę hotelu lub apartamentu.", hubMeta?.name ?? departureOption.cityName)}
+                    {tx(locale, "Where we collect you in {0}.", "Miejsce, z którego odbierzemy Cię w mieście {0}.", hubMeta?.name ?? departureOption.cityName)}
                   </p>
                 </div>
 
@@ -2318,6 +2318,7 @@ export function CheckoutFlow({
                           time: checkoutDraft.pickupTime,
                         }}
                         onChange={handleHotelPickupChange}
+                        promptNote={tx(locale, "Choose your hotel to see your pickup time. Don't know it yet? Leave this empty and send it later.", "Wybierz hotel, aby zobaczyć godzinę odbioru. Nie znasz go jeszcze? Zostaw puste i podaj go później.")}
                       />
                       {pickupErrors.pickupHotel && (
                         <p role="alert" className="mt-1 text-sm font-medium text-accent">
@@ -2332,8 +2333,10 @@ export function CheckoutFlow({
                       className="block tabular-nums text-[13px] text-ink mb-1.5"
                     >
                       {mc.hotelLabel} ({hubMeta?.name ?? departureOption.cityName})
-                      *
                     </label>
+                    <p className="mb-1.5 text-[13px] leading-snug text-slate">
+                      {tx(locale, "Don't know it yet? Leave this empty and send it later.", "Nie znasz go jeszcze? Zostaw puste i podaj go później.")}
+                    </p>
                     <input
                       id="pickupHotel"
                       data-testid="input-pickup-hotel"
@@ -2562,7 +2565,7 @@ export function CheckoutFlow({
                           <div className="flex justify-between gap-2 pt-1 border-t border-ink/10">
                             <dt>{messages.booking.voucher.hotelAddress}</dt>
                             <dd className="text-ink text-right">
-                              {savedCustomer.pickupHotel}
+                              {shownHotel(savedCustomer, locale)}
                             </dd>
                           </div>
                           {pickupTimeLine(locale, checkoutDraft) && (

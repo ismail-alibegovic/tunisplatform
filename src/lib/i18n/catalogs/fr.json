@@ -190,7 +190,6 @@
  "2ay3tpbrvyt": "Bébé (< 2 ans)",
  "1sfotz6o1my": "Adulte {0}",
  "1nhzdh278d0": "facultatif",
- "29ls2a24i4o": "Choisissez votre zone de prise en charge à {0} et indiquez le nom de votre hôtel ou résidence.",
  "21ety3yqhji": "Retour",
  "103b8gn6arb": "Suite : récapitulatif",
  "1otu724gvrs": "Récapitulatif et prix",
@@ -2595,5 +2594,8 @@
  "x3t8hu7dc0": "Autres forfaits",
  "2cipleie3br": "L’équipe confirme l’heure de prise en charge pour chaque excursion.",
  "dw9nunqgi9": "Existe en forfait à {0} par personne",
- "5bgptfxhfh": "Forfait"
+ "5bgptfxhfh": "Forfait",
+ "1yhr71rdkv4": "Le lieu où nous venons vous chercher à {0}.",
+ "1doyx9l3uaj": "Choisissez votre hôtel pour voir l’heure de prise en charge. Vous ne le connaissez pas encore ? Laissez ce champ vide et indiquez-le plus tard.",
+ "1pcwuq7mm5r": "Vous ne le connaissez pas encore ? Laissez ce champ vide et indiquez-le plus tard."
 }

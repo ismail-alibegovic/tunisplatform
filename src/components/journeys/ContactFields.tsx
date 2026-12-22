@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale } from "@/context/LocaleContext";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
+import { getKeptField, keepField } from "@/lib/useKeptField";
 
 const REQUIRED = ["firstName", "lastName", "email", "phone"] as const;
 type Field = (typeof REQUIRED)[number] | "notes";
@@ -19,16 +20,18 @@ const FIELDS = [
 export function useContact(idPrefix: string) {
   const { messages } = useLocale();
   const text = messages.checkout.validation;
-  const [values, setValues] = useState<Values>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    notes: "",
-  });
+  const [values, setValues] = useState<Values>(() => ({
+    firstName: getKeptField("firstName"),
+    lastName: getKeptField("lastName"),
+    email: getKeptField("email"),
+    phone: getKeptField("phone"),
+    // A note belongs to one request, the contact to the guest.
+    notes: getKeptField(`${idPrefix}-notes`),
+  }));
   const [errors, setErrors] = useState<Partial<Values>>({});
 
   const set = (field: Field, value: string) => {
+    keepField(field === "notes" ? `${idPrefix}-notes` : field, value);
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
   };

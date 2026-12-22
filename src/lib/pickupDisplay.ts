@@ -1,4 +1,6 @@
+import type { ActiveLocale } from "@/config/locales";
 import { tx } from "@/lib/i18n/catalog";
+import { getPackagesCopy } from "@/lib/i18n/packages";
 
 export interface PickupTimeFields {
   pickupTime?: string;
@@ -58,4 +60,9 @@ export function formatPickupRanges(
           : span;
     })
     .join(" · ");
+}
+
+/** The guest's hotel, or that it is still to come. */
+export function shownHotel(booking: { hotelName?: string; pickupHotel: string }, locale: ActiveLocale): string {
+  return booking.hotelName?.trim() || booking.pickupHotel.trim() || getPackagesCopy(locale).booking.toConfirm;
 }

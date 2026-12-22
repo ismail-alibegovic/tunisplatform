@@ -767,8 +767,16 @@
   "en": "optional",
   "pl": true
  },
- "29ls2a24i4o": {
-  "en": "Choose your pickup zone in {0} and provide your hotel or residence name.",
+ "1yhr71rdkv4": {
+  "en": "Where we collect you in {0}.",
+  "pl": true
+ },
+ "1doyx9l3uaj": {
+  "en": "Choose your hotel to see your pickup time. Don't know it yet? Leave this empty and send it later.",
+  "pl": true
+ },
+ "1pcwuq7mm5r": {
+  "en": "Don't know it yet? Leave this empty and send it later.",
   "pl": true
  },
  "21ety3yqhji": {
