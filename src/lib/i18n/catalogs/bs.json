@@ -2449,7 +2449,6 @@
  "w9szdyal76": "u dobrim rukama.",
  "2ber5q2b6by": "Aerodrom Djerba",
  "tqzst4kv0u": "Vaš hotel u jednom od naših gradova",
- "x7qok31x17": "Možemo vas dočekati na aerodromu ili u hotelu, a na kraju vas vratiti na jedno od ta dva mjesta. Napišite gdje u upitu, a tim potvrđuje transfer. Međunarodni letovi nisu uključeni.",
  "yk172zb2vy": "Noćenja u pustinjskom kampu dostupna su samo od decembra do marta, a ovo putovanje bi završilo nakon 31. marta.",
  "23wxrcwo42f": "Noćenja u pustinjskom kampu dostupna su samo od decembra do marta.",
  "17n4df44lxe": "Dostupno od decembra do marta",
@@ -2463,5 +2462,8 @@
  "14tvvkg7op1": "Hotel iz kojeg polazite",
  "1ymlqgins4v": "Dolazimo po vas u hotel. Vodič potvrđuje vrijeme preuzimanja.",
  "20d08j96hrs": "Vaš hotel (naziv ili adresa)",
- "25xt5y9n7q7": "{city}: aerodrom ili vaš hotel"
+ "25xt5y9n7q7": "{city}: aerodrom ili vaš hotel",
+ "ynhcrcji0t": "Dočekujemo vas na aerodromu ili u hotelu, a na kraju vas vraćamo na jedno od ta dva mjesta. Oba transfera su uključena u cijenu, a međunarodni letovi nisu.",
+ "1kneqwmi76k": "Transfer s aerodroma ili iz hotela i povratni na kraju",
+ "1lvomtqlefk": "Transferi na početku i na kraju su uključeni u cijenu."
 }

@@ -32299,7 +32299,7 @@
       },
       {
         "question": "Can it end at the airport?",
-        "answer": "The operator can arrange it; ask when you request the quote."
+        "answer": "Yes. Choose the airport where the circuit ends; the transfer is included."
       }
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -34661,8 +34661,8 @@
         "hotel"
       ],
       "endpointNote": {
-        "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
-        "pl": "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone."
+        "en": "We meet you at the airport or at your hotel, and take you back to either at the end; both transfers are included. International flights are not.",
+        "pl": "Odbieramy Cię z lotniska albo z hotelu, a na koniec odwozimy w jedno z tych miejsc. Oba transfery są w cenie, loty międzynarodowe nie."
       },
       "days": [
         {
@@ -35732,7 +35732,7 @@
         ],
         "durationMinutes": 0,
         "imageId": "monastir-coast",
-        "summary": "A short briefing with your guide; airport arrivals are met on request."
+        "summary": "Your guide meets you at the airport or at your hotel for a short briefing."
       },
       {
         "id": "co8-eljem",
@@ -36018,7 +36018,7 @@
         ],
         "durationMinutes": 0,
         "imageId": "monastir-coast",
-        "summary": "Free time, then a transfer to the airport on request."
+        "summary": "Free time, then the transfer to the airport or your hotel."
       }
     ],
     "cancellationPolicy": "Cancellation terms are set by the operator with the offer for this proposed route.",
@@ -36077,8 +36077,8 @@
         "hotel"
       ],
       "endpointNote": {
-        "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
-        "pl": "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone."
+        "en": "We meet you at the airport or at your hotel, and take you back to either at the end; both transfers are included. International flights are not.",
+        "pl": "Odbieramy Cię z lotniska albo z hotelu, a na koniec odwozimy w jedno z tych miejsc. Oba transfery są w cenie, loty międzynarodowe nie."
       },
       "days": [
         {
@@ -37729,7 +37729,7 @@
       },
       {
         "question": "Can we end at the airport?",
-        "answer": "Yes. Choose the airport as your departure point in the request."
+        "answer": "Yes. Choose the airport where the circuit ends; the transfer is included."
       }
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -37770,8 +37770,8 @@
         "hotel"
       ],
       "endpointNote": {
-        "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
-        "pl": "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone."
+        "en": "We meet you at the airport or at your hotel, and take you back to either at the end; both transfers are included. International flights are not.",
+        "pl": "Odbieramy Cię z lotniska albo z hotelu, a na koniec odwozimy w jedno z tych miejsc. Oba transfery są w cenie, loty międzynarodowe nie."
       },
       "days": [
         {
@@ -39024,7 +39024,7 @@
         ],
         "durationMinutes": 0,
         "imageId": "monastir-coast",
-        "summary": "A short briefing with your guide; airport arrivals are met on request."
+        "summary": "Your guide meets you at the airport or at your hotel for a short briefing."
       },
       {
         "id": "nw8-utica",
@@ -39279,7 +39279,7 @@
         ],
         "durationMinutes": 0,
         "imageId": "monastir-coast",
-        "summary": "Free time, then a transfer to the airport on request."
+        "summary": "Free time, then the transfer to the airport or your hotel."
       }
     ],
     "cancellationPolicy": "Cancellation terms are set by the operator with the offer for this proposed route.",
@@ -39337,8 +39337,8 @@
         "hotel"
       ],
       "endpointNote": {
-        "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
-        "pl": "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone."
+        "en": "We meet you at the airport or at your hotel, and take you back to either at the end; both transfers are included. International flights are not.",
+        "pl": "Odbieramy Cię z lotniska albo z hotelu, a na koniec odwozimy w jedno z tych miejsc. Oba transfery są w cenie, loty międzynarodowe nie."
       },
       "days": [
         {

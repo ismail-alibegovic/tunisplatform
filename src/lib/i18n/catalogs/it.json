@@ -2449,7 +2449,6 @@
  "w9szdyal76": "in buone mani.",
  "2ber5q2b6by": "Aeroporto di Djerba",
  "tqzst4kv0u": "Il vostro hotel in una delle nostre città",
- "x7qok31x17": "Possiamo accogliervi in aeroporto o nel vostro hotel e riportarvi in uno dei due alla fine. Indicate il luogo nella richiesta; il team conferma il transfer. I voli internazionali non sono inclusi.",
  "yk172zb2vy": "Le notti in un campo nel deserto sono disponibili solo da dicembre a marzo, e questo viaggio finirebbe dopo il 31 marzo.",
  "23wxrcwo42f": "Le notti in un campo nel deserto sono disponibili solo da dicembre a marzo.",
  "17n4df44lxe": "Disponibile da dicembre a marzo",
@@ -2463,5 +2462,8 @@
  "14tvvkg7op1": "Hotel da cui partite",
  "1ymlqgins4v": "Vi veniamo a prendere in hotel. La guida conferma l’orario del ritiro.",
  "20d08j96hrs": "Il vostro hotel (nome o indirizzo)",
- "25xt5y9n7q7": "{city}: aeroporto o il vostro hotel"
+ "25xt5y9n7q7": "{city}: aeroporto o il vostro hotel",
+ "ynhcrcji0t": "Vi accogliamo in aeroporto o in hotel e alla fine vi riportiamo in uno dei due. Entrambi i transfer sono inclusi, i voli internazionali no.",
+ "1kneqwmi76k": "Transfer dall’aeroporto o dall’hotel e ritorno alla fine",
+ "1lvomtqlefk": "I transfer all’inizio e alla fine sono inclusi."
 }

@@ -94,7 +94,10 @@ describe("where a trip starts", () => {
         : ["monastir-airport", "enfidha-airport", "tunis-airport"];
       expect(plan.arrival, tour.slug).toEqual([...airports, "hotel"]);
       expect(plan.departure, tour.slug).toEqual([...airports, "hotel"]);
-      expect(plan.endpointNote, tour.slug).toMatch(/airport or at your hotel/);
+      // Agreed in December 2026: the airport transfer is part of the circuit's price.
+      expect(plan.endpointNote, tour.slug).toMatch(/both transfers are included/);
+      expect(getCircuitPlan(tour, "pl").endpointNote, tour.slug).toMatch(/Oba transfery są w cenie/);
+      expect(JSON.stringify(tour.checkpoints), tour.slug).not.toMatch(/airport[^"]*on request/i);
     }
   });
 });

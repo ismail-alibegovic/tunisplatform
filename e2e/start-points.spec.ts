@@ -27,6 +27,8 @@ test("a circuit shows its airports next to the town, and the hotel when asked", 
   const panel = page.getByTestId("circuit-panel");
   await expect(panel.locator("#panel-arrival")).toHaveValue("tunis-airport");
   await expect(panel.locator("#panel-departure")).toHaveValue("tunis-airport");
+  await expect(panel.getByTestId("panel-transfer")).toHaveText("Transfers at the start and end are included.");
+  await expect(page.getByTestId("circuit-included")).toContainText("Transfer from the airport or your hotel, and back at the end");
   await panel.locator("#panel-city").selectOption("monastir");
   await expect(panel.locator("#panel-arrival")).toHaveValue("monastir-airport");
   await panel.locator("#panel-departure").selectOption("enfidha-airport");

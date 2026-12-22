@@ -2449,7 +2449,6 @@
  "w9szdyal76": "in guten Händen.",
  "2ber5q2b6by": "Flughafen Djerba",
  "tqzst4kv0u": "Ihr Hotel in einem unserer Orte",
- "x7qok31x17": "Wir holen Sie am Flughafen oder in Ihrem Hotel ab und bringen Sie am Ende an einen dieser Orte zurück. Geben Sie den Ort in der Anfrage an; das Team bestätigt den Transfer. Internationale Flüge sind nicht enthalten.",
  "yk172zb2vy": "Übernachtungen im Wüstencamp sind nur von Dezember bis März möglich, und diese Reise würde nach dem 31. März enden.",
  "23wxrcwo42f": "Übernachtungen im Wüstencamp sind nur von Dezember bis März möglich.",
  "17n4df44lxe": "Verfügbar von Dezember bis März",
@@ -2463,5 +2462,8 @@
  "14tvvkg7op1": "Hotel, von dem Sie abfahren",
  "1ymlqgins4v": "Wir holen Sie in Ihrem Hotel ab. Ihr Guide bestätigt die Abholzeit.",
  "20d08j96hrs": "Ihr Hotel (Name oder Adresse)",
- "25xt5y9n7q7": "{city}: Flughafen oder Ihr Hotel"
+ "25xt5y9n7q7": "{city}: Flughafen oder Ihr Hotel",
+ "ynhcrcji0t": "Wir holen Sie am Flughafen oder in Ihrem Hotel ab und bringen Sie am Ende an einen dieser Orte zurück. Beide Transfers sind inbegriffen, internationale Flüge nicht.",
+ "1kneqwmi76k": "Transfer vom Flughafen oder Hotel und am Ende zurück",
+ "1lvomtqlefk": "Transfers am Anfang und am Ende sind inbegriffen."
 }

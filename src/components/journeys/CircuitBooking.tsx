@@ -355,6 +355,9 @@ function TripOptions({
             </select>
           </div>
         ))}
+        <p data-testid={`${idPrefix}-transfer`} className="text-[13px] leading-snug text-slate">
+          {tx(locale, "Transfers at the start and end are included.", "Transfery na początku i na końcu są w cenie.")}
+        </p>
       </div>
       <div>
         <p id={`${idPrefix}-date-label`} className={label}>

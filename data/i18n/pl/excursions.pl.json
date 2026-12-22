@@ -10432,7 +10432,7 @@
       },
       {
         "question": "Czy może zakończyć się na lotnisku?",
-        "answer": "Organizator może to zorganizować; zapytaj, wysyłając prośbę o ofertę."
+        "answer": "Tak. Wybierz lotnisko, na którym kończy się objazd; transfer jest w cenie."
       }
     ],
     "departureOptions": {
@@ -11488,7 +11488,7 @@
       "co8-dep": {
         "title": "Powitanie w hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "summary": "Krótkie spotkanie z przewodnikiem; przyloty odbieramy na życzenie."
+        "summary": "Przewodnik odbiera Cię z lotniska lub z hotelu na krótkie spotkanie."
       },
       "co8-eljem": {
         "title": "Amfiteatr w El Dżem",
@@ -11581,7 +11581,7 @@
       "co8-ret": {
         "title": "Wyjazd",
         "locationName": "Wybrane miasto wyjazdu",
-        "summary": "Czas wolny, potem na życzenie transfer na lotnisko."
+        "summary": "Czas wolny, potem transfer na lotnisko lub do hotelu."
       }
     },
     "departureOptions": {
@@ -12231,7 +12231,7 @@
       },
       {
         "question": "Czy możemy zakończyć na lotnisku?",
-        "answer": "Tak. Wybierz lotnisko jako miejsce zakończenia w zapytaniu."
+        "answer": "Tak. Wybierz lotnisko, na którym kończy się objazd; transfer jest w cenie."
       }
     ]
   },
@@ -12287,7 +12287,7 @@
       "nw8-dep": {
         "title": "Powitanie w hotelu",
         "locationName": "Wybrane miasto wyjazdu",
-        "summary": "Krótkie spotkanie z przewodnikiem; przyloty odbieramy na życzenie."
+        "summary": "Przewodnik odbiera Cię z lotniska lub z hotelu na krótkie spotkanie."
       },
       "nw8-utica": {
         "title": "Utyka",
@@ -12372,7 +12372,7 @@
       "nw8-ret": {
         "title": "Wyjazd",
         "locationName": "Wybrane miasto wyjazdu",
-        "summary": "Czas wolny, potem na życzenie transfer na lotnisko."
+        "summary": "Czas wolny, potem transfer na lotnisko lub do hotelu."
       }
     },
     "departureOptions": {

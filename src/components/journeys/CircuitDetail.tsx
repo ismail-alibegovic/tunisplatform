@@ -276,10 +276,18 @@ export function CircuitDetail({
             <h2 className="type-display-section">
               <SplitTitle parts={text.includedTitle} />
             </h2>
-            <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <div data-testid="circuit-included" className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {(
                 [
-                  [text.included, tour.included, Check, "text-olive"],
+                  [
+                    text.included,
+                    [
+                      tx(locale, "Transfer from the airport or your hotel, and back at the end", "Transfer z lotniska lub hotelu i powrotny na koniec"),
+                      ...tour.included,
+                    ],
+                    Check,
+                    "text-olive",
+                  ],
                   [text.excluded, tour.excluded, X, "text-accent"],
                 ] as const
               ).map(([label, items, Icon, tone]) => (

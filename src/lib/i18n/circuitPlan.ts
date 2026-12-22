@@ -106,7 +106,7 @@ const en = {
   dayLeisure: "Free day",
   derived: {
     endpointNote:
-      "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
+      "We meet you at the airport or at your hotel, and take you back to either at the end; both transfers are included. International flights are not.",
     category: "Category confirmed by the operator",
     dayWithGuide: "Day plan agreed with your guide",
     campCategory: "Desert camp, confirmed by the operator",
@@ -254,7 +254,7 @@ const pl: CircuitPlanCopy = {
   dayLeisure: "Dzień wolny",
   derived: {
     endpointNote:
-      "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone.",
+      "Odbieramy Cię z lotniska albo z hotelu, a na koniec odwozimy w jedno z tych miejsc. Oba transfery są w cenie, loty międzynarodowe nie.",
     category: "Kategorię potwierdza organizator",
     dayWithGuide: "Plan dnia ustalasz z przewodnikiem",
     campCategory: "Obóz na pustyni, potwierdzany przez organizatora",
