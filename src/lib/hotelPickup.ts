@@ -1,3 +1,4 @@
+import transferHotels from "../../data/transfer-hotels.json";
 import mainland from "../../data/mainland-pickup.json";
 import * as djerba from "@/lib/djerbaPickup";
 import { buildHotelIndex } from "@/lib/hotelSearch";
@@ -20,6 +21,7 @@ export type { PickupSelection, PickupSession } from "@/lib/djerbaPickup";
  * every other case the guide confirms the pickup and no time is made up. The
  * sheets give pickup times only: never a start, return or meal time.
  * Multi-day circuits have no hotel timetable (guide-coordinated).
+ * - Tunis: hotel names only (data/transfer-hotels.json), never a time.
  */
 
 interface RawFamily {
@@ -93,6 +95,16 @@ const indexes = new Map(
   ] as const),
 );
 
+/** Tunis has no operator sheet: its hotels can be chosen, and the guide confirms the time. */
+const tunisHotels: ListedHotel[] = transferHotels.tunis.map((name) => ({
+  id: `tunis-${name.normalize("NFD").replace(/[^\x20-\x7e]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+  display: name,
+  sourceLabel: name,
+  region: "tunis",
+}));
+const tunisIndex = buildHotelIndex(tunisHotels, (h) => [h.display]);
+const isTunis = (city: string | null | undefined) => city === "tunis";
+
 /** The printed column of a sheet that a product is mapped to, if any. */
 const familyIndexFor = (sheet: RawSheet, tourSlug: string): number =>
   sheet.families.findIndex((f) => f.productSlugs.includes(tourSlug));
@@ -108,7 +120,7 @@ export function hasPickupSchedule(tourSlug: string, city: string | null | undefi
 
 /** Whether the town has any hotel list at all (Plan Your Own asks for the hotel first). */
 export function hasHotelList(city: string | null | undefined): boolean {
-  return isDjerba(city) || !!sheetForCity(city);
+  return isDjerba(city) || isTunis(city) || !!sheetForCity(city);
 }
 
 /** Departure towns where this product has a hotel timetable. */
@@ -128,6 +140,7 @@ export function searchPickupHotels(city: string | null | undefined, query: strin
       hotel: { id: m.hotel.id, display: m.hotel.display, sourceLabel: m.hotel.sourceLabel, region: "djerba" } as ListedHotel,
     }));
   }
+  if (isTunis(city)) return tunisIndex.search(query, limit);
   const sheet = sheetForCity(city);
   if (!sheet) return [];
   return indexes.get(sheet.id)!.search(query, limit).map((m) => ({ kind: m.kind, hotel: toListed(sheet, m.hotel) }));
@@ -140,6 +153,7 @@ export function getListedHotel(id: string | null | undefined, city: string | nul
     const h = djerba.getListedHotel(id);
     return h && { id: h.id, display: h.display, sourceLabel: h.sourceLabel, region: "djerba" };
   }
+  if (isTunis(city)) return tunisHotels.find((h) => h.id === id);
   const sheet = sheetForCity(city);
   const h = sheet && activeHotels.get(sheet.id)!.find((x) => x.id === id);
   return sheet && h ? toListed(sheet, h) : undefined;
@@ -147,6 +161,7 @@ export function getListedHotel(id: string | null | undefined, city: string | nul
 
 export function findListedHotelByName(city: string | null | undefined, text: string | null | undefined) {
   if (isDjerba(city)) return getListedHotel(djerba.findListedHotelByName(text)?.id, city);
+  if (isTunis(city)) return tunisIndex.exact(text);
   const sheet = sheetForCity(city);
   const h = sheet && indexes.get(sheet.id)!.exact(text);
   return sheet && h ? toListed(sheet, h) : undefined;

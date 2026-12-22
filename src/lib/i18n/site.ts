@@ -268,7 +268,7 @@ const en = {
     big: "20+",
     title: "years of experience.",
     lead: "One local team that has been taking guests around Tunisia for more than 20 years. We know the roads, the people and the best time to be in each place.",
-    pointsTitle: ["People who love", "showing Tunisia."],
+    pointsTitle: ["Your trip is", "in good hands."],
     points: [
       ["At home in Tunisia", "From Roman arenas to the quiet edge of the Sahara, we take you to places we know well."],
       ["In a language you know", "Between us we guide in Polish, German, English, French, Bosnian and Serbian."],
@@ -590,7 +590,7 @@ const pl: SiteCopy = {
     big: "20+",
     title: "lat doświadczenia.",
     lead: "Jeden lokalny zespół, który od ponad 20 lat pokazuje gościom Tunezję. Znamy drogi, ludzi i najlepszą porę na każde miejsce.",
-    pointsTitle: ["Ludzie, którzy kochają", "pokazywać Tunezję."],
+    pointsTitle: ["Twoja podróż jest", "w dobrych rękach."],
     points: [
       ["W Tunezji jak w domu", "Od rzymskich aren po cichy skraj Sahary: zabieramy Cię tam, gdzie znamy każdy zakątek."],
       ["W języku, który znasz", "Oprowadzamy po polsku, niemiecku, angielsku, francusku, bośniacku i serbsku."],

@@ -86,6 +86,9 @@ export interface CircuitStart {
 const toggle = <T,>(list: T[], item: T) =>
   list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 
+/** Tailor-made journeys stay on the mainland; Djerba's airport serves the Djerba circuits only. */
+const TAILOR_POINTS = JourneyPointSchema.options.filter((point) => point !== "djerba-airport");
+
 export function TailorMadeForm({
   circuits,
   regionPhotos,
@@ -568,7 +571,7 @@ export function TailorMadeForm({
                       onChange={(event) => set(event.target.value as JourneyPoint)}
                       className="field mt-1.5"
                     >
-                      {JourneyPointSchema.options.map((point) => (
+                      {TAILOR_POINTS.map((point) => (
                         <option key={point} value={point}>
                           {copy.points[point]}
                         </option>

@@ -22,6 +22,7 @@ import type {
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
 import { circuitSeasonViolation, isCircuitDuration, type CircuitSeasonViolation } from "@/lib/circuitSeason";
+import { CAMP_SEASON_MESSAGES, campSeasonViolation } from "@/lib/campSeason";
 import { hubRegion, isSameRegion } from "@/lib/hubRegion";
 
 export {
@@ -230,6 +231,8 @@ export interface DateValidationResult {
   dateSeason?: Season | null;
   /** Set when a circuit date breaks the November–April circuit season. */
   circuitSeason?: CircuitSeasonViolation;
+  /** Set when a trip with a camp night breaks the December–March camp season. */
+  campSeason?: CircuitSeasonViolation;
 }
 
 export type AvailabilityResult = DateValidationResult;
@@ -253,6 +256,8 @@ export interface ValidateAvailabilityOptions {
    * and every day of it must fall in the circuit season (November–April).
    */
   durationDays?: number;
+  /** The trip includes a night in a desert camp (December–March only). */
+  campNight?: boolean;
 }
 
 function makeStatusResult(
@@ -264,6 +269,7 @@ function makeStatusResult(
     remainingSeats?: number | null;
     dateSeason?: Season | null;
     circuitSeason?: CircuitSeasonViolation;
+    campSeason?: CircuitSeasonViolation;
   },
 ): AvailabilityResult {
   return {
@@ -288,6 +294,7 @@ export function validateAvailabilityForDate({
   isUnconfirmed = false,
   remainingSeats,
   durationDays = 1,
+  campNight = false,
 }: ValidateAvailabilityOptions): AvailabilityResult {
   const targetDate = parseIsoDate(date);
   if (!targetDate) {
@@ -308,6 +315,19 @@ export function validateAvailabilityForDate({
       reason: "Selected date is in the past.",
       dateSeason,
     });
+  }
+
+  // (a1) Desert camps are open from December to March only.
+  if (campNight) {
+    const violation = campSeasonViolation(date, durationDays);
+    if (violation) {
+      return makeStatusResult(false, "out-of-season", {
+        code: "OUT_OF_SEASON",
+        reason: CAMP_SEASON_MESSAGES[violation],
+        dateSeason,
+        campSeason: violation,
+      });
+    }
   }
 
   // (a2) The operator's circuit season, for the whole length of the trip.
@@ -493,7 +513,7 @@ export type AvailabilityCheckTour = Pick<Tour, "departureOptions"> &
   Partial<
     Pick<
       Tour,
-      "availableSeasons" | "operatingMonths" | "confirmationStatus" | "durationDays"
+      "availableSeasons" | "operatingMonths" | "confirmationStatus" | "durationDays" | "campNight"
     >
   >;
 
@@ -693,6 +713,7 @@ export function isDateAvailableForTour(
     isUnconfirmed,
     remainingSeats,
     durationDays: tour.durationDays ?? option.schedule.durationDays ?? 1,
+    campNight: tour.campNight,
   });
 }
 

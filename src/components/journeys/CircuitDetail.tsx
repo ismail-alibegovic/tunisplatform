@@ -124,10 +124,6 @@ export function CircuitDetail({
       `${formatDaysCount(tour.durationDays, locale)}, ${formatNightsCount(plan.nights, locale)}`,
     ],
     [text.start, fill(text.startValue, { city: city.name })],
-    [
-      planCopy.facts.arrival,
-      plan.arrival.map((point) => planCopy.endpointsShort[point]).join(", "),
-    ],
     ...(road
       ? [[text.road, fill(text.roadValue, { km: Math.round(road.km) })]]
       : []),
@@ -352,7 +348,7 @@ export function CircuitDetail({
               data-testid="circuit-season-label"
               className="mt-4 inline-flex rounded-full bg-petrol px-4 py-1.5 text-sm font-bold text-ivory"
             >
-              {circuitSeasonLabel(locale)}
+              {circuitSeasonLabel(locale, tour.campNight)}
             </p>
             <div className="mt-4">
               <MonthStrip

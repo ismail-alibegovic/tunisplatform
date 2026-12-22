@@ -73,6 +73,7 @@ import {
   type TripConflict,
   type TripConflictSuggestion,
 } from "@/lib/availability";
+import { campNightOf } from "@/lib/campSeason";
 import type { ExtendedCollection } from "@/lib/data";
 import {
   formatAdultsCount,
@@ -1099,6 +1100,7 @@ function TripBuilderPlanner({
         item.option,
       );
 
+      const datedTour = campNightOf(tour, variant?.option);
       const plannedItem: PlannedTripItem = {
         id: item.id,
         tourSlug: tour.slug,
@@ -1122,7 +1124,7 @@ function TripBuilderPlanner({
       }
 
       const rawAvail = isDateAvailableForTour(
-        tour,
+        datedTour,
         item.assignedDate,
         item.departureCitySlug,
         referenceDate,
@@ -1143,7 +1145,7 @@ function TripBuilderPlanner({
             spanOf(other.assignedDate, tourBySlug.get(other.tourSlug)?.durationDays ?? 1),
           );
         const placed = placeNewTrip(
-          tour,
+          datedTour,
           item.departureCitySlug,
           { start: startDate, end: endDate },
           [...freeDates, ...elsewhere],
@@ -1151,7 +1153,7 @@ function TripBuilderPlanner({
         );
         const nextDates =
           placed.kind === "no-departure"
-            ? getNextAvailableDates(tour, item.departureCitySlug, 1, referenceDate)
+            ? getNextAvailableDates(datedTour, item.departureCitySlug, 1, referenceDate)
             : [placed.date];
         availWarnings.push({
           itemId: item.id,
@@ -1530,7 +1532,7 @@ function TripBuilderPlanner({
       items.flatMap((item) => {
         const tour = tourBySlug.get(item.tourSlug);
         return tour
-          ? [{ id: item.id, tour, date: item.assignedDate, city: item.departureCitySlug }]
+          ? [{ id: item.id, tour: campNightOf(tour, item.option ?? undefined), date: item.assignedDate, city: item.departureCitySlug }]
           : [];
       }),
     [items, tourBySlug],
@@ -3136,7 +3138,8 @@ function TripBuilderPlanner({
                                       >
                                         {optionChoices.map((variant) => (
                                           <option key={variant.id} value={variant.option!}>
-                                            {variant.title.replace(/^[^:]*:\s*/, "")} · {formatPriceEur(variant.priceRule.adultPrice!, locale)}
+                                            {variant.title.replace(/^[^:]*:\s*/, "")}
+                                            {variant.option === "camp" && ` (${tx(locale, "December to March", "Od grudnia do marca")})`} · {formatPriceEur(variant.priceRule.adultPrice!, locale)}
                                           </option>
                                         ))}
                                       </select>

@@ -31,6 +31,7 @@ import {
   getNextAvailableDates,
   isDateAvailableForTour,
 } from "@/lib/availability";
+import { bookedOption, campNightOf } from "@/lib/campSeason";
 import { getCheckoutCopy } from "@/lib/i18n/checkoutCopy";
 import {
   formatDateLocalized,
@@ -147,7 +148,7 @@ export function ManageBookingClient({
   const suggestedDates = useMemo(() => {
     if (!activeTour || !activeBooking) return [];
     return getNextAvailableDates(
-      activeTour,
+      campNightOf(activeTour, bookedOption(activeTour, activeBooking)),
       activeBooking.departureCitySlug,
       4,
     );
@@ -230,7 +231,7 @@ export function ManageBookingClient({
 
     if (activeTour) {
       const check = isDateAvailableForTour(
-        activeTour,
+        campNightOf(activeTour, bookedOption(activeTour, activeBooking)),
         rescheduleDate,
         activeBooking.departureCitySlug,
       );

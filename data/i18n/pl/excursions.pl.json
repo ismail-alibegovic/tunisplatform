@@ -1804,7 +1804,7 @@
     "included": [
       "Klimatyzowany transport w obie strony + przejazd 4x4 do górskich oaz",
       "Licencjonowany wielojęzyczny przewodnik po Saharze",
-      "1 nocleg w namiotowym obozie saharyjskim lub hotelu 4* w oazie",
+      "1 nocleg w hotelu 4* w oazie albo, od grudnia do marca, w obozie na pustyni",
       "Dzień 1: obiad i kolacja, Dzień 2: śniadanie i obiad"
     ],
     "excluded": [
@@ -1818,7 +1818,7 @@
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Warunki anulacji wypraw z noclegiem na pustyni, przydziału obozu oraz zmian z powodu pogody są potwierdzane przez organizatora przed rezerwacją.",
-    "seasonalNote": "Orientacyjny całoroczny harmonogram pustynny — od października do kwietnia panują najprzyjemniejsze temperatury dzienne na pustyni; latem wyjazdy ruszają wcześnie rano, aby uniknąć południowych upałów. Wymaga potwierdzenia organizatora. W lipcu i sierpniu popołudniowe temperatury na pustyni regularnie przekraczają 40 °C. Spacery i pobyt na wydmach przenosimy na wczesny ranek i wieczór, a klimatyzowany hotel jest lepszym wyborem niż namiot. Letnie ustalenia potwierdza organizator.",
+    "seasonalNote": "Z noclegiem w hotelu wycieczka odbywa się przez cały rok. Noc w obozie na pustyni jest dostępna tylko od grudnia do marca. W lipcu i sierpniu popołudniowe temperatury na pustyni regularnie przekraczają 40 °C, dlatego spacery i pobyt na wydmach przenosimy na wczesny ranek i wieczór.",
     "weatherDependency": {
       "note": "Latem popołudniowe upały na pustyni są bardzo intensywne, a zimą noce bywają chłodne; silniejsze wiatry piaskowe mogą wymagać korekty trasy na wydmach."
     },
@@ -2262,9 +2262,9 @@
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Warunki anulacji wypraw z noclegiem na pustyni, przydziału obozu oraz zmian z powodu pogody są potwierdzane przez organizatora przed rezerwacją.",
-    "seasonalNote": "Orientacyjna trasa całoroczna — jesień, zima i wiosna to najlepsze pory roku na kąpiel w źródle Ksar Ghilane oraz zwiedzanie berberyjskich ksarów. Wymaga potwierdzenia organizatora. W lipcu i sierpniu popołudniowe temperatury na pustyni regularnie przekraczają 40 °C. Spacery i pobyt na wydmach przenosimy na wczesny ranek i wieczór, a klimatyzowany hotel jest lepszym wyborem niż namiot. Letnie ustalenia potwierdza organizator.",
+    "seasonalNote": "Dostępne od grudnia do marca. Noc spędzasz w obozie na pustyni, a obozy działają tylko od 1 grudnia do 31 marca. Cała wycieczka musi zakończyć się do 31 marca.",
     "weatherDependency": {
-      "note": "Trasy w głębokim południu pustynnym są wrażliwe na silne upały w lipcu i sierpniu oraz okresowe wiatry piaskowe; na zimowe noce zalecamy cieplejszą odzież."
+      "note": "Trasy pustynne są wrażliwe na okresowe wiatry piaskowe; na zimową noc zabierz cieplejszą odzież."
     },
     "languages": [
       "angielski",
@@ -2736,13 +2736,12 @@
     ],
     "goodToKnow": [
       "Cena na zapytanie — wysłanie rezerwacji generuje niezobowiązującą indywidualną wycenę zamiast natychmiastowej płatności.",
-      "W szczycie letnich upałów od 10 do 15 sierpnia obowiązują wyłączone terminy.",
       "Prezentowane godziny, świadczenia i ceny orientacyjne mają charakter poglądowy i podlegają potwierdzeniu przez naszego lokalnego organizatora w Tunezji."
     ],
     "cancellationPolicy": "Wycena przygotowywana indywidualnie na zapytanie; ostateczne warunki zaliczki, anulacji oraz zmian pogodowych są potwierdzane przez organizatora przed rezerwacją.",
-    "seasonalNote": "Orientacyjna dostępność sezonowa (marzec–listopad, z wyłączeniem szczytu upałów w połowie sierpnia) — zależna od potwierdzenia organizatora i grafiku obozu pustynnego. W lipcu i sierpniu popołudniowe temperatury na pustyni regularnie przekraczają 40 °C. Spacery i pobyt na wydmach przenosimy na wczesny ranek i wieczór, a klimatyzowany hotel jest lepszym wyborem niż namiot. Letnie ustalenia potwierdza organizator.",
+    "seasonalNote": "Dostępne od grudnia do marca. Noc spędzasz w obozie na pustyni, a obozy działają tylko od 1 grudnia do 31 marca. Cała wycieczka musi zakończyć się do 31 marca.",
     "weatherDependency": {
-      "note": "Obserwacja gwiazd na pustyni wymaga bezchmurnego nieba i spokojnego wiatru na wydmach; daty ekstremalnych upałów w połowie sierpnia są wyłączone."
+      "note": "Obserwacja gwiazd wymaga bezchmurnego nieba i spokojnego wiatru na wydmach."
     },
     "languages": [
       "angielski",
@@ -2799,7 +2798,7 @@
           "scheduleNote": "Orientacyjny harmonogram od drzwi do drzwi z wybranego miasta wyjazdu; dokładną godzinę odbioru z hotelu potwierdza organizator."
         },
         "availability": {
-          "availabilityNote": "W szczycie sierpniowych upałów pustynnych obowiązują wyłączone terminy (10–15 sierpnia); wymagane potwierdzenie wyceny z co najmniej 48-godzinnym wyprzedzeniem."
+          "availabilityNote": "Wycena wymaga potwierdzenia co najmniej 48 godzin wcześniej."
         },
         "variants": {
           "mon-starlight-onreq": {
@@ -6400,7 +6399,7 @@
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -6730,7 +6729,7 @@
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -7388,7 +7387,7 @@
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -7742,7 +7741,7 @@
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -8099,12 +8098,12 @@
     "destinationRegion": "Douz i wydmy na południe od miasta",
     "durationLabel": "3 dni / 2 noce",
     "summary": "Trzy dni z karawaną wielbłądów na południe od Douz. Cztery do pięciu godzin spokojnego marszu lub jazdy dziennie, chleb pieczony w piasku i dwie noce w obozach na wydmach.",
-    "editorialDescription": "To spokojny sposób na poznanie pustyni. Za Douz zostawiasz drogę i idziesz z przewodnikami karawany, a gdy masz ochotę, jedziesz na wielbłądzie. Obóz staje tam, gdzie wydmy dają osłonę.\n\nDni są proste: herbata, kilka godzin w drodze, długi obiad i znów piasek, aż zmieni się światło. Trasa działa tylko od listopada do kwietnia, gdy temperatury sprzyjają i ludziom, i zwierzętom.",
+    "editorialDescription": "To spokojny sposób na poznanie pustyni. Za Douz zostawiasz drogę i idziesz z przewodnikami karawany, a gdy masz ochotę, jedziesz na wielbłądzie. Obóz staje tam, gdzie wydmy dają osłonę.\n\nDni są proste: herbata, kilka godzin w drodze, długi obiad i znów piasek, aż zmieni się światło. Trasa działa tylko od grudnia do marca, gdy temperatury sprzyjają i ludziom, i zwierzętom.",
     "highlights": [
       "Dwie noce w prostych obozach wśród wydm",
       "Chleb pieczony w gorącym piasku i herbata z ogniska",
       "Marsz lub jazda, jak wolisz",
-      "Tylko w chłodnym sezonie, od listopada do kwietnia"
+      "Tylko w chłodnym sezonie, od grudnia do marca"
     ],
     "included": [
       "Transport do Douz i z powrotem",
@@ -8127,7 +8126,7 @@
       "Godziny, świadczenia i ceny są orientacyjne do czasu potwierdzenia przez organizatora."
     ],
     "cancellationPolicy": "Warunki anulacji noclegów i transportu potwierdza organizator przed rezerwacją.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -9469,7 +9468,7 @@
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Upał, wiatr lub rzadka ulewa mogą zmienić kolejność postojów."
     },
@@ -9608,7 +9607,7 @@
       },
       {
         "question": "Kiedy odbywa się ten objazd?",
-        "answer": "Wyłącznie od listopada do kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Dni na południu są wtedy łagodne, a noce na pustyni zimne, więc zabierz ciepłe warstwy."
+        "answer": "Wyłącznie od grudnia do marca, a cała podróż musi zakończyć się do 31 marca. Dni na południu są wtedy łagodne, a noce na pustyni zimne, więc zabierz ciepłe warstwy."
       }
     ],
     "departureOptions": {
@@ -10256,7 +10255,7 @@
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Skrajny upał, silny wiatr lub ulewa mogą zmienić kolejność postojów."
     },
@@ -10684,7 +10683,7 @@
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Deszcz na północy lub upał na południu mogą zmienić kolejność postojów."
     },
@@ -13014,7 +13013,7 @@
     "destinationRegion": "Tataouine, Chenini i Matmata",
     "durationLabel": "2 dni / 1 noc",
     "summary": "Zobacz Tataouine, wioskę Chenini na wzgórzu i spichlerz Ksar Hadada, prześpij się w berberyjskim południu, a w drodze powrotnej odwiedź Matmatę i Toujane. Odbiór z hotelu i powrót są w cenie.",
-    "editorialDescription": "Pierwszy dzień prowadzi w głąb lądu, do regionu Tataouine, gdzie berberyjskie wioski stoją na szczytach wzgórz, a mieszkańcy trzymali zbiory w sklepionych spichlerzach. Odwiedzacie Chenini i Ksar Hadada, jeden z najbardziej znanych spichlerzy, a dzień kończy zachód słońca nad pustynią.\n\nNoc spędzacie w berberyjskim południu, z kolacją i wieczorem z muzyką berberyjską. Drugiego dnia jedziecie do Matmaty, znanej z jaskiniowych domów, i do wzgórzowej wioski Toujane, a potem wracacie na Dżerbę. Organizator potwierdza, gdzie spędzicie noc: w domu typu jaskiniowego czy w obozie.",
+    "editorialDescription": "Pierwszy dzień prowadzi w głąb lądu, do regionu Tataouine, gdzie berberyjskie wioski stoją na szczytach wzgórz, a mieszkańcy trzymali zbiory w sklepionych spichlerzach. Odwiedzacie Chenini i Ksar Hadada, jeden z najbardziej znanych spichlerzy, a dzień kończy zachód słońca nad pustynią.\n\nNoc spędzacie w berberyjskim południu, z kolacją i wieczorem z muzyką berberyjską. Drugiego dnia jedziecie do Matmaty, znanej z jaskiniowych domów, i do wzgórzowej wioski Toujane, a potem wracacie na Dżerbę. Organizator potwierdza, gdzie spędzicie noc: w domu typu jaskiniowego czy, od grudnia do marca, w obozie.",
     "highlights": [
       "Wioska Chenini na wzgórzu i sklepiony spichlerz Ksar Hadada",
       "Zachód słońca nad pustynią i noc w berberyjskim południu",
@@ -13033,7 +13032,7 @@
     ],
     "goodToKnow": [
       "Dwa długie dni z wczesnym odbiorem. Godzina odbioru zależy od Twojego hotelu.",
-      "Organizator potwierdza nocleg, dom typu jaskiniowego lub obóz, po przyjęciu zapytania.",
+      "Nocujesz w domu typu jaskiniowego; od grudnia do marca może to być także obóz. Organizator potwierdza to po przyjęciu zapytania.",
       "Zimą spakuj się na chłodną noc na pustynnych wzgórzach.",
       "Języki przewodnika potwierdza organizator po przyjęciu zapytania.",
       "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
@@ -13066,7 +13065,7 @@
       "cp-djb-south2-4": {
         "title": "Noc w berberyjskim południu",
         "locationName": "Potwierdza organizator",
-        "summary": "Kolacja, muzyka berberyjska i noc w domu typu jaskiniowego lub w obozie."
+        "summary": "Kolacja, muzyka berberyjska i noc w domu typu jaskiniowego, a od grudnia do marca także w obozie."
       },
       "cp-djb-south2-5": {
         "title": "Jaskiniowe domy Matmaty",
@@ -13082,7 +13081,7 @@
     "faqs": [
       {
         "question": "Gdzie śpimy?",
-        "answer": "Organizator potwierdza nocleg po przyjęciu zapytania: dom typu jaskiniowego albo obóz na pustyni."
+        "answer": "W domu typu jaskiniowego, a od grudnia do marca także w obozie na pustyni. Organizator potwierdza miejsce po przyjęciu zapytania."
       },
       {
         "question": "Czy mogę zostawić bagaż w hotelu?",
@@ -13888,7 +13887,7 @@
       "Wycieczka zaczyna się i kończy w hotelach na Dżerbie. Nie można jej łączyć z odbiorem na kontynencie."
     ],
     "cancellationPolicy": "Warunki anulacji oraz zmiany terminu są potwierdzane przez organizatora przed dokonaniem rezerwacji.",
-    "seasonalNote": "Odbywa się cały rok na zapytanie; zimowe noce na pustyni są rześkie, a latem ciepłe.",
+    "seasonalNote": "Dostępne od grudnia do marca. Noc spędzasz w obozie na pustyni, a obozy działają tylko od 1 grudnia do 31 marca. Cała wycieczka musi zakończyć się do 31 marca.",
     "weatherDependency": {
       "note": "Pustynny wiatr lub deszcz mogą zmodyfikować odcinki terenowe."
     },
@@ -14511,7 +14510,7 @@
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Silny wiatr, deszcz lub upał mogą zmienić etapy marszu."
     },
@@ -14873,7 +14872,7 @@
       "To proponowana trasa. Terminy, hotele, posiłki, pojazdy i ceny organizator potwierdza przed rezerwacją."
     ],
     "cancellationPolicy": "Warunki anulacji tej proponowanej trasy organizator podaje w ofercie.",
-    "seasonalNote": "Dostępne od listopada do kwietnia. Ten objazd odbywa się wyłącznie od 1 listopada do 30 kwietnia, a cała podróż musi zakończyć się do 30 kwietnia. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
+    "seasonalNote": "Dostępne od grudnia do marca. Ten objazd obejmuje noc na pustyni, a takie noclegi są możliwe tylko od 1 grudnia do 31 marca, więc cała podróż musi zakończyć się do 31 marca. Możesz go przeglądać przez cały rok i wybrać dowolny dostępny termin w przyszłości.",
     "weatherDependency": {
       "note": "Zimowy deszcz na północy może skrócić zwiedzanie na otwartym powietrzu."
     },

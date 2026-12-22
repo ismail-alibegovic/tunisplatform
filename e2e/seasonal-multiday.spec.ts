@@ -123,10 +123,13 @@ test.describe("Finding a longer journey", () => {
     await page.getByTestId("circuit-date").fill("2027-07-15");
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toHaveCount(0);
     await expect(page.getByTestId(`circuit-card-${GRAND}`)).toHaveCount(0);
-    // The whole trip must fit: ten days from 25 April end in May, three days do not.
+    // The whole trip must fit: ten days from 25 April end in May, four days do not.
     await page.getByTestId("circuit-date").fill("2027-04-25");
     await expect(page.getByTestId(`circuit-card-${GRAND}`)).toHaveCount(0);
-    await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();
+    await showWholeList(page, "circuits-show-more");
+    await expect(page.getByTestId("circuit-card-four-day-northern-roman-coral-coast-unesco-circuit")).toBeVisible();
+    // Three days with a night in the desert are over by 31 March at the latest.
+    await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toHaveCount(0);
     await page.getByTestId("circuit-date").fill("2027-01-15");
     await showWholeList(page, "circuits-show-more");
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();

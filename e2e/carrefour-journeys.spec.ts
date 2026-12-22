@@ -96,21 +96,26 @@ test.describe("Requesting a whole journey", () => {
     const wide = (page.viewportSize()?.width ?? 1280) >= 1024;
     await page.goto(`/en/circuits/${AUTHENTIC}`);
     await waitForInteractive(page);
+    // Where it starts and ends stands beside town and date, on the page or in the sheet's first step.
+    const setEnds = async (scope: string) => {
+      await page.locator(`#${scope}-arrival`).selectOption("enfidha-airport");
+      await page.locator(`#${scope}-departure`).selectOption("hotel");
+    };
     if (wide) {
       await expect(page.getByTestId("panel-total")).toContainText(/request/i);
+      await setEnds("panel");
       await page.getByTestId("circuit-request").click();
     } else {
       await page.getByTestId("circuit-request-mobile").click();
     }
     const sheet = page.getByTestId("circuit-request-sheet");
+    if (!wide) await setEnds("sheet");
     await toCircuitContact(page);
     // The journey settings are optional and arrive folded, already filled in.
     await expect(sheet.getByTestId("journey-options")).toBeHidden();
     await expect(sheet.getByTestId("journey-options-toggle")).toContainText(/Optional, already filled in/);
     await sheet.getByTestId("journey-options-toggle").locator("summary").click();
     await expect(sheet.getByTestId("journey-options")).toBeVisible();
-    await sheet.locator("#sheet-arrival").selectOption("enfidha-airport");
-    await sheet.locator("#sheet-departure").selectOption("tunis-airport");
     await plus(page, "sheet-room-single");
     await expect(sheet.getByTestId("sheet-rooms-hint")).toContainText("Beds: 3");
     await sheet.locator("#sheet-language").selectOption("pl");
@@ -125,7 +130,7 @@ test.describe("Requesting a whole journey", () => {
     await page.getByTestId("circuit-send").click();
     const receipt = page.getByTestId("journey-receipt");
     await expect(receipt).toContainText(/ADQ-\d{4}-/);
-    await expect(receipt).toContainText("Enfidha airport / Tunis airport");
+    await expect(receipt).toContainText("Enfidha airport / Hotel");
     await expect(receipt).toContainText("Hotel Royal Thalassa, Monastir");
     await expect(receipt).not.toContainText(/pottery|optional extra/i);
     const quote = await storedQuote(page);
@@ -134,7 +139,7 @@ test.describe("Requesting a whole journey", () => {
     expect(quote.journey).toMatchObject({
       kind: "circuit",
       arrival: "enfidha-airport",
-      departure: "tunis-airport",
+      departure: "hotel",
       guideLanguage: "pl",
       beachNights: 2,
       stay: "finest",

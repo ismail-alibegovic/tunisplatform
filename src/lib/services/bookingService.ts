@@ -1,5 +1,6 @@
 import type { ActiveLocale } from "@/config/locales";
 import { isDateAvailableForTour } from "@/lib/availability";
+import { bookedOption, campNightOf } from "@/lib/campSeason";
 import { calculateBookingPrice } from "@/lib/pricing";
 import {
   getStoredBookings,
@@ -110,7 +111,7 @@ export class LocalBookingService implements BookingService {
     }
 
     const availabilityCheck = isDateAvailableForTour(
-      input.tour,
+      campNightOf(input.tour, variant.option),
       input.date,
       input.departureCitySlug,
     );
@@ -298,7 +299,7 @@ export class LocalBookingService implements BookingService {
     const current = bookings[index];
     if (tour) {
       const check = isDateAvailableForTour(
-        tour,
+        campNightOf(tour, bookedOption(tour, current)),
         newDate,
         current.departureCitySlug,
       );

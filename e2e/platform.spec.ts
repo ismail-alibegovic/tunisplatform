@@ -268,19 +268,20 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
   }) => {
     await page.clock.setFixedTime(new Date("2026-06-01T12:00:00Z"));
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/tours/kuriat-islands-sea-escape?adults=3");
+    // Blackout date, as an older link would carry it: 2026-07-14
+    await page.goto("/tours/kuriat-islands-sea-escape?adults=3&date=2026-07-14");
     await expect(page.getByTestId("adults-count")).toHaveText("3");
-
-    const dateInput = page.getByTestId("booking-date-input");
     const submitBtn = page.getByTestId("booking-submit-btn");
 
-    // Blackout date: 2026-07-14
-    await dateInput.fill("2026-07-14");
     await expect(page.getByTestId("booking-availability-error")).toBeVisible();
     await expect(submitBtn).toBeDisabled();
+    // In the calendar the day cannot be chosen.
+    await page.getByTestId("booking-date-button").click();
+    await page.getByTestId("booking-calendar-month").selectOption("2026-07");
+    await expect(page.locator('[data-iso="2026-07-14"]')).toBeDisabled();
 
     // Winter out-of-season date: 2026-12-20
-    await dateInput.fill("2026-12-20");
+    await page.goto("/tours/kuriat-islands-sea-escape?adults=3&date=2026-12-20");
     await expect(page.getByTestId("booking-availability-error")).toBeVisible();
     await expect(submitBtn).toBeDisabled();
   });

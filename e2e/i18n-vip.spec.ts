@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { continueFromDetails, fillGuest, visible } from "./helpers/booking";
-import { waitForInteractive } from "./helpers/ready";
+import { pickBookingDate, waitForInteractive } from "./helpers/ready";
 
 /**
  * WebKit reports a Next.js page prefetch it cancelled, because the test moved
@@ -316,7 +316,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     // 12 & 14 & 16. Standard vs VIP selection on El Jem (PL)
     await page.goto("/pl/tours/el-jem-kairouan-monastir-heritage");
     const mod = page.getByTestId("desktop-booking-module");
-    await mod.getByTestId("booking-date-input").fill(SUMMER_DATE);
+    await pickBookingDate(mod, SUMMER_DATE);
 
     // Default Standard Experience (Wycieczka standardowa): €49 x 2 = €98
     const standardBtn = mod.locator('[data-tour-type="group"]').first();
@@ -378,7 +378,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
 
     await page.goto("/en/tours/el-jem-kairouan-monastir-heritage");
     const mod = page.getByTestId("desktop-booking-module");
-    await mod.getByTestId("booking-date-input").fill(SUMMER_DATE);
+    await pickBookingDate(mod, SUMMER_DATE);
     await mod.locator('[data-tour-type="private"]').first().click();
     await mod.getByTestId("booking-submit-btn").click();
     await page.waitForURL(/\/en\/checkout$/);
@@ -417,7 +417,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
 
     await page.goto("/pl/tours/el-jem-kairouan-monastir-heritage");
     const mod = page.getByTestId("desktop-booking-module");
-    await mod.getByTestId("booking-date-input").fill(SUMMER_DATE);
+    await pickBookingDate(mod, SUMMER_DATE);
     await mod.getByTestId("booking-submit-btn").click();
     await page.waitForURL(/\/pl\/checkout$/);
 

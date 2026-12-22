@@ -120,6 +120,7 @@ export function toCircuitSummary(tour: Tour): CircuitSummary {
     photo: { src: photo.src, alt: photo.alt },
     recommendedSeasons: tour.recommendedSeasons as Season[],
     operatingMonths: tour.operatingMonths ?? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    campNight: tour.campNight ?? false,
     themes: getCircuitThemes(tour),
     hasStandard: tour.tourTypes.includes("group"),
     hasVip: tour.tourTypes.includes("private"),

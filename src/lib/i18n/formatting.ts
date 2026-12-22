@@ -322,6 +322,24 @@ export function circuitSeasonReason(
       );
 }
 
+/** Why a trip with a camp night is refused, in the page language. */
+export function campSeasonReason(
+  violation: "starts-out-of-season" | "ends-out-of-season",
+  locale: ActiveLocale = "en",
+): string {
+  return violation === "ends-out-of-season"
+    ? tx(
+        locale,
+        "Nights in a desert camp are available from December to March only, and this trip would end after 31 March.",
+        "Noclegi w obozie na pustyni są dostępne tylko od grudnia do marca, a ta wycieczka kończyłaby się po 31 marca.",
+      )
+    : tx(
+        locale,
+        "Nights in a desert camp are available from December to March only.",
+        "Noclegi w obozie na pustyni są dostępne tylko od grudnia do marca.",
+      );
+}
+
 /** Circuits: who arranges pickup and the day's timings. */
 export function guidePickupText(locale: ActiveLocale = "en"): string {
   return tx(
@@ -340,8 +358,9 @@ export function guideMealsText(locale: ActiveLocale = "en"): string {
   );
 }
 
-/** The short season label every circuit carries. */
-export function circuitSeasonLabel(locale: ActiveLocale = "en"): string {
+/** The short season label every circuit carries; with a camp night the season is shorter. */
+export function circuitSeasonLabel(locale: ActiveLocale = "en", campNight = false): string {
+  if (campNight) return tx(locale, "Available December–March", "Dostępne od grudnia do marca");
   return tx(locale, "Available November–April", "Dostępne od listopada do kwietnia");
 }
 
@@ -371,7 +390,9 @@ export function localizeAvailabilityResult(
         reason = msg.pastDate;
         break;
       case "OUT_OF_SEASON":
-        reason = result.circuitSeason
+        reason = result.campSeason
+          ? campSeasonReason(result.campSeason, locale)
+          : result.circuitSeason
           ? circuitSeasonReason(result.circuitSeason, locale)
           : date
           ? tx(

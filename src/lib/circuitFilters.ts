@@ -1,3 +1,4 @@
+import { campSeasonViolation } from "@/lib/campSeason";
 import { circuitSeasonViolation } from "@/lib/circuitSeason";
 import type { CircuitSummary } from "@/components/journeys/CircuitCard";
 import { getRecommendedSeasonsForMonth } from "@/lib/availability";
@@ -11,6 +12,7 @@ export const CIRCUIT_STARTS = [
   "monastir-airport",
   "enfidha-airport",
   "tunis-airport",
+  "djerba-airport",
 ] as const;
 export type CircuitStart = (typeof CIRCUIT_STARTS)[number];
 
@@ -127,6 +129,7 @@ export function getCircuitDateFit(
   if (!circuit.operatingMonths.includes(Number(date.slice(5, 7)))) return "closed";
   // November–April for every day of the trip, not only the first.
   if (circuitSeasonViolation(date, circuit.days)) return "closed";
+  if (circuit.campNight && campSeasonViolation(date, circuit.days)) return "closed";
   return seasonsOfDate(date).some((s) =>
     circuit.recommendedSeasons.includes(s as CircuitSummary["recommendedSeasons"][number]),
   )

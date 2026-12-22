@@ -272,11 +272,8 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
@@ -292,7 +289,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-811692",
@@ -911,11 +909,8 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
@@ -931,7 +926,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-1058355",
@@ -1291,8 +1287,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -1609,18 +1603,13 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -1633,7 +1622,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-1175598",
@@ -2456,8 +2446,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -2724,18 +2712,13 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -2748,7 +2731,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-1536147",
@@ -3193,8 +3177,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -3471,18 +3453,13 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -3495,7 +3472,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-1135500",
@@ -4507,14 +4485,6 @@
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -4723,24 +4693,13 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
       12
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -4753,7 +4712,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-817137",
@@ -4795,14 +4755,6 @@
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -5034,24 +4986,13 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
       12
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -5064,7 +5005,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-1054570",
@@ -6609,8 +6551,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -6802,18 +6742,13 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -6826,7 +6761,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-1135082",
@@ -7165,14 +7101,6 @@
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -7229,14 +7157,6 @@
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -7293,14 +7213,6 @@
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -7538,24 +7450,13 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
       12
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -7568,7 +7469,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-875987",
@@ -7610,14 +7512,6 @@
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "instantConfirmation": false,
@@ -7809,24 +7703,13 @@
     ],
     "cancellationPolicy": "Cancellation terms are confirmed with your quote.",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
       12
     ],
     "confirmationStatus": "sample-unconfirmed",
@@ -7839,7 +7722,8 @@
         "question": "How do I confirm pickup and inclusions?",
         "answer": "Pickup, the exact route and inclusions are confirmed with the operator before travel."
       }
-    ]
+    ],
+    "campNight": true
   },
   {
     "id": "tour-sans-soucis-1068236",

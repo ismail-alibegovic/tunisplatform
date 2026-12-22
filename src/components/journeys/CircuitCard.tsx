@@ -31,6 +31,8 @@ export interface CircuitSummary {
   photo: { src: string; alt: string };
   recommendedSeasons: Season[];
   operatingMonths: number[];
+  /** Includes a night in a desert camp: December to March only. */
+  campNight: boolean;
   themes: CircuitTheme[];
   hasStandard: boolean;
   hasVip: boolean;

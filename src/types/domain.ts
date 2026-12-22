@@ -376,6 +376,7 @@ export type CircuitDay = z.infer<typeof CircuitDaySchema>;
 export const CircuitEndpointSchema = z.enum([
   "hotel",
   "monastir-airport",
+  "djerba-airport",
   "enfidha-airport",
   "tunis-airport",
 ]);
@@ -466,6 +467,8 @@ export const TourSchema = z.object({
     .min(1)
     .default(["spring", "summer", "peak-summer", "autumn", "winter"]),
   operatingMonths: z.array(z.number().int().min(1).max(12)).min(1).optional(),
+  /** The programme always includes a night in a desert camp: December to March only. */
+  campNight: z.boolean().optional(),
   recommendedSeasons: z
     .array(SeasonSchema)
     .min(1)
@@ -769,6 +772,7 @@ export const JourneyPointSchema = z.enum([
   "tunis-airport",
   "enfidha-airport",
   "monastir-airport",
+  "djerba-airport",
   "hotel",
   "open",
 ]);

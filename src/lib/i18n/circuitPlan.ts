@@ -18,7 +18,6 @@ import type {
 const en = {
   facts: {
     nights: "Nights",
-    arrival: "Arrival",
     languages: "Guide languages",
     family: "Families",
     groupRange: "{min} to {max} travellers",
@@ -65,16 +64,18 @@ const en = {
   arrivalLabel: "Start",
   departureLabel: "End",
   endpoints: {
-    hotel: "Your hotel in one of our six towns",
-    "monastir-airport": "Monastir airport (on request)",
-    "enfidha-airport": "Enfidha-Hammamet airport (on request)",
-    "tunis-airport": "Tunis-Carthage airport (on request)",
+    hotel: "Your hotel in one of our towns",
+    "monastir-airport": "Monastir airport",
+    "enfidha-airport": "Enfidha-Hammamet airport",
+    "tunis-airport": "Tunis-Carthage airport",
+    "djerba-airport": "Djerba airport",
   } satisfies Record<CircuitEndpoint, string>,
   endpointsShort: {
     hotel: "Hotel",
     "monastir-airport": "Monastir airport",
     "enfidha-airport": "Enfidha airport",
     "tunis-airport": "Tunis airport",
+    "djerba-airport": "Djerba airport",
   } satisfies Record<CircuitEndpoint, string>,
   noFlights: "International flights are not part of the price.",
   onRequest: "Price on request",
@@ -105,7 +106,7 @@ const en = {
   dayLeisure: "Free day",
   derived: {
     endpointNote:
-      "We collect you at your hotel in one of our six towns. An airport transfer from Monastir, Enfidha-Hammamet or Tunis-Carthage can be added on request. International flights are not included.",
+      "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
     category: "Category confirmed by the operator",
     dayWithGuide: "Day plan agreed with your guide",
     campCategory: "Desert camp, confirmed by the operator",
@@ -165,7 +166,6 @@ export type CircuitPlanCopy = typeof en;
 const pl: CircuitPlanCopy = {
   facts: {
     nights: "Noclegi",
-    arrival: "Przyjazd",
     languages: "Języki przewodnika",
     family: "Rodziny",
     groupRange: "od {min} do {max} osób",
@@ -212,16 +212,18 @@ const pl: CircuitPlanCopy = {
   arrivalLabel: "Początek",
   departureLabel: "Koniec",
   endpoints: {
-    hotel: "Twój hotel w jednym z naszych sześciu miast",
-    "monastir-airport": "Lotnisko Monastir (na życzenie)",
-    "enfidha-airport": "Lotnisko Enfidha-Hammamet (na życzenie)",
-    "tunis-airport": "Lotnisko Tunis-Kartagina (na życzenie)",
+    hotel: "Twój hotel w jednym z naszych miast",
+    "monastir-airport": "Lotnisko Monastir",
+    "enfidha-airport": "Lotnisko Enfidha-Hammamet",
+    "tunis-airport": "Lotnisko Tunis-Kartagina",
+    "djerba-airport": "Lotnisko Dżerba",
   },
   endpointsShort: {
     hotel: "Hotel",
     "monastir-airport": "Lotnisko Monastir",
     "enfidha-airport": "Lotnisko Enfidha",
     "tunis-airport": "Lotnisko Tunis",
+    "djerba-airport": "Lotnisko Dżerba",
   },
   noFlights: "Loty międzynarodowe nie są wliczone w cenę.",
   onRequest: "Cena na zapytanie",
@@ -252,7 +254,7 @@ const pl: CircuitPlanCopy = {
   dayLeisure: "Dzień wolny",
   derived: {
     endpointNote:
-      "Odbieramy Cię z hotelu w jednym z naszych sześciu miast. Na życzenie dodamy transfer z lotniska Monastir, Enfidha-Hammamet lub Tunis-Kartagina. Loty międzynarodowe nie są wliczone.",
+      "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone.",
     category: "Kategorię potwierdza organizator",
     dayWithGuide: "Plan dnia ustalasz z przewodnikiem",
     campCategory: "Obóz na pustyni, potwierdzany przez organizatora",

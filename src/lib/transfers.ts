@@ -1,8 +1,6 @@
-import transferHotels from "../../data/transfer-hotels.json";
 import { getDepartureHubMeta } from "@/config/navigation";
 import type { ActiveLocale } from "@/config/locales";
 import { searchPickupHotels } from "@/lib/hotelPickup";
-import { buildHotelIndex } from "@/lib/hotelSearch";
 import { tx } from "@/lib/i18n/catalog";
 import {
   DEPARTURE_HUB_SLUGS,
@@ -42,16 +40,9 @@ export function townsForAirport(code: TransferAirportCode): DepartureHubSlug[] {
   return [...near, ...DEPARTURE_HUB_SLUGS.filter((town) => !near.includes(town))];
 }
 
-const tunisHotels = buildHotelIndex(
-  transferHotels.tunis.map((name) => ({ id: name, display: name })),
-  (hotel) => [hotel.display],
-);
-
 /** The hotels of a town, all of them until the guest starts typing. */
 export function searchTransferHotels(town: DepartureHubSlug, query: string): string[] {
-  const found =
-    town === "tunis" ? tunisHotels.search(query, 500) : searchPickupHotels(town, query, 500);
-  return found.map(({ hotel }) => hotel.display);
+  return searchPickupHotels(town, query, 500).map(({ hotel }) => hotel.display);
 }
 
 export interface TransferStop {

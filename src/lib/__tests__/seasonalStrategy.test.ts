@@ -43,7 +43,8 @@ describe("multi-day catalogue", () => {
       const tour = circuits.find((c) => c.slug === slug)!;
       expect(tour.durationDays, slug).toBe(days);
       expect(getStartingPriceForTour(tour)?.isOnRequest, slug).toBe(true);
-      expect(tour.operatingMonths, slug).toEqual([1, 2, 3, 4, 11, 12]);
+      // Both sleep in a desert camp, which is open from December to March only.
+      expect(tour.operatingMonths, slug).toEqual([1, 2, 3, 12]);
       const covered = new Set(tour.checkpoints.map((c) => c.day));
       expect([...covered], slug).toEqual(Array.from({ length: days }, (_, i) => i + 1));
     }
@@ -167,19 +168,25 @@ describe("circuit discovery", () => {
   it("narrows by recommended season without closing routes that still run", () => {
     const winter = filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, season: "winter" });
     expect(winter.map((c) => c.slug)).toContain("three-day-sahara-camel-bivouac-trek");
-    expect(winter.map((c) => c.slug)).not.toContain("eleven-day-coast-to-coast-road-trip");
+    expect(winter.map((c) => c.slug)).not.toContain("eleven-day-classic-grand-tour-cap-bon-zaghouan");
 
     const camel = routes.find((c) => c.slug === "three-day-sahara-camel-bivouac-trek")!;
     // Every circuit runs November–April only (operator rule, December 2026).
     expect(getCircuitDateFit(camel, "2027-07-15")).toBe("closed");
     expect(getCircuitDateFit(camel, "2027-01-15")).toBe("best");
-    const grand = routes.find((c) => c.slug === "ten-day-grand-tour-of-tunisia")!;
+    const grand = routes.find((c) => c.slug === "eleven-day-classic-grand-tour-cap-bon-zaghouan")!;
     expect(getCircuitDateFit(grand, "2027-07-15")).toBe("closed");
     expect(getCircuitDateFit(grand, "2027-10-31")).toBe("closed");
     expect(getCircuitDateFit(grand, "2027-11-01")).not.toBe("closed");
-    // Ten days from 21 April end on 30 April; from 22 April they would end in May.
-    expect(getCircuitDateFit(grand, "2027-04-21")).not.toBe("closed");
-    expect(getCircuitDateFit(grand, "2027-04-22")).toBe("closed");
+    // Eleven days from 20 April end on 30 April; from 21 April they would end in May.
+    expect(getCircuitDateFit(grand, "2027-04-20")).not.toBe("closed");
+    expect(getCircuitDateFit(grand, "2027-04-21")).toBe("closed");
+    // With a night in a desert camp the season is December to March.
+    const camp = routes.find((c) => c.slug === "ten-day-grand-tour-of-tunisia")!;
+    expect(getCircuitDateFit(camp, "2027-11-30")).toBe("closed");
+    expect(getCircuitDateFit(camp, "2027-12-01")).not.toBe("closed");
+    expect(getCircuitDateFit(camp, "2027-03-22")).not.toBe("closed");
+    expect(getCircuitDateFit(camp, "2027-03-23")).toBe("closed");
     expect(
       filterCircuits(routes, { ...NO_CIRCUIT_FILTERS, date: "2027-07-15" }).map((c) => c.slug),
     ).not.toContain("three-day-sahara-camel-bivouac-trek");

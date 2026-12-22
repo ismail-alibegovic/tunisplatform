@@ -22,6 +22,8 @@ import {
 const DJERBA = /djerba|jerba|d[żz]erb|houmt|midoun|guellala|ajim\b/i;
 const ZARZIS = /zarzis|jarjis/i;
 const MAINLAND = ["monastir", "sousse", "port-el-kantaoui", "mahdia", "hammamet", "tunis"];
+// Djerba's own airport serves Djerba circuits only.
+const DJERBA_AIRPORT = "djerba-airport";
 const AIRPORTS = ["monastir-airport", "enfidha-airport", "tunis-airport"];
 const AUTHORISED_DJERBA = [
   "djerba-crocodile-park-heritage-museum",
@@ -76,11 +78,11 @@ describe("departure scope: six mainland towns and the separate Djerba hub", () =
     }
   });
 
-  it("offers only Monastir, Enfidha-Hammamet and Tunis-Carthage airports and allows Djerba as a circuit departure hub", () => {
+  it("offers Monastir, Enfidha-Hammamet, Tunis-Carthage and Djerba airports and allows Djerba as a circuit departure hub", () => {
     const airports = (list: readonly string[]) => list.filter((p) => p.endsWith("-airport")).sort();
-    expect(airports(JourneyPointSchema.options)).toEqual([...AIRPORTS].sort());
-    expect(airports(CircuitEndpointSchema.options)).toEqual([...AIRPORTS].sort());
-    expect(airports(CIRCUIT_STARTS)).toEqual([...AIRPORTS].sort());
+    expect(airports(JourneyPointSchema.options)).toEqual([...AIRPORTS, DJERBA_AIRPORT].sort());
+    expect(airports(CircuitEndpointSchema.options)).toEqual([...AIRPORTS, DJERBA_AIRPORT].sort());
+    expect(airports(CIRCUIT_STARTS)).toEqual([...AIRPORTS, DJERBA_AIRPORT].sort());
     expect(CIRCUIT_STARTS).toContain("djerba");
     for (const locale of ["en", "pl"] as const) {
       const copy = JSON.stringify([getJourneysCopy(locale), getCircuitPlanCopy(locale)]);

@@ -9,6 +9,7 @@ import {
   useContact,
 } from "@/components/journeys/ContactFields";
 import { Counter } from "@/components/journeys/Counter";
+import { BookingDateButton } from "@/components/tour-detail/BookingCalendar";
 import { DepartureCalendar } from "@/components/journeys/DepartureCalendar";
 import { RequestReceipt } from "@/components/journeys/RequestReceipt";
 import { BottomSheet } from "@/components/ui/BottomSheet";
@@ -27,6 +28,7 @@ import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getCircuitPlanCopy } from "@/lib/i18n/circuitPlan";
 import {
   countBeds,
+  defaultEndpoint,
   defaultRooms,
   type CircuitPlanView,
   type Rooms,
@@ -82,8 +84,8 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
   const [date, setDate] = useState("");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
-  const [arrival, setArrival] = useState<CircuitEndpoint>(plan.arrival[0]);
-  const [departure, setDeparture] = useState<CircuitEndpoint>(plan.departure[0]);
+  const [ownArrival, setArrival] = useState<CircuitEndpoint | null>(null);
+  const [ownDeparture, setDeparture] = useState<CircuitEndpoint | null>(null);
   const [ownRooms, setRooms] = useState<Rooms | null>(null);
   const [language, setLanguage] = useState<GuideLanguage>(
     plan.guideLanguages.includes(locale) ? locale : plan.guideLanguages[0],
@@ -136,6 +138,9 @@ export function useCircuitBooking(tour: Tour, plan: CircuitPlanView) {
     open.find(({ citySlug: slug }) => slug === citySlug) ??
     open.find(({ citySlug: slug }) => slug === preferredDepartureCity) ??
     open[0];
+  // The journey starts and ends at the airport by the town, until the guest says otherwise.
+  const arrival = ownArrival ?? defaultEndpoint(plan.arrival, option.citySlug);
+  const departure = ownDeparture ?? defaultEndpoint(plan.departure, option.citySlug);
   const variantFor = (wanted: Tier) =>
     option.variants.find(
       ({ tourType }) => tourType === (wanted === "vip" ? "private" : "group"),
@@ -256,6 +261,14 @@ function TripOptions({
 }) {
   const { locale } = useLocale();
   const copy = getJourneysCopy(locale);
+  const planCopy = getCircuitPlanCopy(locale);
+  // On a phone the calendar opens from its field, so the whole choice fits one screen.
+  const inSheet = idPrefix === "sheet";
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const closeCalendar = () => {
+    setCalendarOpen(false);
+    document.querySelector<HTMLButtonElement>(`[data-testid='${idPrefix}-date-button']`)?.focus({ preventScroll: true });
+  };
   const label = "block text-[13px] font-medium text-slate";
   return (
     <div className="space-y-3">
@@ -299,30 +312,66 @@ function TripOptions({
           </p>
         )}
       </fieldset>
-      <div>
-        <label htmlFor={`${idPrefix}-city`} className={label}>
-          {copy.booking.city}
-        </label>
-        <select
-          id={`${idPrefix}-city`}
-          value={booking.option.citySlug}
-          onChange={(event) =>
-            booking.setCitySlug(event.target.value as DepartureHubSlug)
-          }
-          className="field mt-1"
-        >
-          {booking.options.map((option) => (
-            <option key={option.citySlug} value={option.citySlug}>
-              {option.cityName}
-            </option>
-          ))}
-        </select>
+      {/* The town, then the first and the last airport: a circuit is the whole journey. */}
+      <div className="space-y-2" data-testid={`${idPrefix}-endpoints`}>
+        <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-2">
+          <label htmlFor={`${idPrefix}-city`} className={label}>
+            {copy.booking.city}
+          </label>
+          <select
+            id={`${idPrefix}-city`}
+            value={booking.option.citySlug}
+            onChange={(event) => booking.setCitySlug(event.target.value as DepartureHubSlug)}
+            className="field"
+          >
+            {booking.options.map((option) => (
+              <option key={option.citySlug} value={option.citySlug}>
+                {option.cityName}
+              </option>
+            ))}
+          </select>
+        </div>
+        {(
+          [
+            ["arrival", planCopy.booking.arrival, booking.arrival, booking.plan.arrival, booking.setArrival],
+            ["departure", planCopy.booking.departure, booking.departure, booking.plan.departure, booking.setDeparture],
+          ] as const
+        ).map(([key, name, value, points, set]) => (
+          <div key={key} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-2">
+            <label htmlFor={`${idPrefix}-${key}`} className={label}>
+              {name}
+            </label>
+            <select
+              id={`${idPrefix}-${key}`}
+              value={value}
+              onChange={(event) => set(event.target.value as CircuitEndpoint)}
+              className="field"
+            >
+              {points.map((point) => (
+                <option key={point} value={point}>
+                  {planCopy.endpointsShort[point]}
+                </option>
+              ))}
+            </select>
+          </div>
+        ))}
       </div>
       <div>
         <p id={`${idPrefix}-date-label`} className={label}>
           {copy.booking.date}
         </p>
-        <div role="group" aria-labelledby={`${idPrefix}-date-label`}>
+        {inSheet && (
+          <BookingDateButton
+            id={idPrefix}
+            locale={locale}
+            label={copy.booking.date}
+            value={booking.date === DATE_OPEN ? "" : booking.date}
+            empty={copy.booking.dateOther}
+            open={calendarOpen}
+            onToggle={() => setCalendarOpen((open) => !open)}
+          />
+        )}
+        <div id={`${idPrefix}-calendar`} role="group" aria-labelledby={`${idPrefix}-date-label`} hidden={inSheet && !calendarOpen}>
           <DepartureCalendar
             id={`${idPrefix}-date`}
             locale={locale}
@@ -330,18 +379,30 @@ function TripOptions({
             value={booking.date}
             durationDays={booking.tour.durationDays ?? 1}
             openSelected={booking.date === DATE_OPEN}
-            onSelect={booking.setDate}
-            onSuggestOther={() => booking.setDate(DATE_OPEN)}
+            onSelect={(iso) => {
+              booking.setDate(iso);
+              if (inSheet) closeCalendar();
+            }}
+            onSuggestOther={() => {
+              booking.setDate(DATE_OPEN);
+              if (inSheet) closeCalendar();
+            }}
           />
         </div>
         <p data-testid={`${idPrefix}-season`} className="mt-2 text-[13px] leading-snug text-slate">
-          <span className="font-semibold text-ink">{circuitSeasonLabel(locale)}</span>
+          <span className="font-semibold text-ink">{circuitSeasonLabel(locale, booking.tour.campNight)}</span>
           {". "}
-          {tx(
-            locale,
-            "The whole circuit must end by 30 April.",
-            "Cały objazd musi zakończyć się do 30 kwietnia.",
-          )}
+          {booking.tour.campNight
+            ? tx(
+                locale,
+                "Desert nights are available only then, so the circuit must end by 31 March.",
+                "Noclegi na pustyni są dostępne tylko wtedy, więc objazd musi zakończyć się do 31 marca.",
+              )
+            : tx(
+                locale,
+                "The whole circuit must end by 30 April.",
+                "Cały objazd musi zakończyć się do 30 kwietnia.",
+              )}
         </p>
       </div>
       <div>
@@ -369,7 +430,37 @@ function TripOptions({
   );
 }
 
-/** What a whole journey needs beyond the date and party: ends, rooms, language, options. */
+/** Asked only when the journey starts or ends at a hotel instead of an airport. */
+function CircuitHotel({ booking }: { booking: Booking }) {
+  const { locale } = useLocale();
+  if (booking.arrival !== "hotel" && booking.departure !== "hotel") return null;
+  return (
+    <div className="mt-4 min-w-0">
+      <label htmlFor="sheet-pickup" className="block text-[15px] text-slate">
+        {tx(locale, "Your hotel (name or address)", "Twój hotel (nazwa lub adres)")}
+      </label>
+      <input
+        id="sheet-pickup"
+        data-testid="sheet-pickup"
+        type="text"
+        autoComplete="off"
+        maxLength={200}
+        value={booking.pickupLocation}
+        onChange={(event) => booking.setPickupLocation(event.target.value)}
+        className="field mt-1"
+      />
+      <p className="mt-1.5 text-[13px] leading-snug text-slate">
+        {tx(
+          locale,
+          "No pickup time is needed: your guide arranges it with you.",
+          "Godzina odbioru nie jest potrzebna: przewodnik ustali ją z Tobą.",
+        )}
+      </p>
+    </div>
+  );
+}
+
+/** What a whole journey needs beyond the date and party: rooms, language, options. */
 function JourneyOptions({ booking }: { booking: Booking }) {
   const idPrefix = "sheet";
   const { locale } = useLocale();
@@ -396,7 +487,7 @@ function JourneyOptions({ booking }: { booking: Booking }) {
             </span>
           )}
           <span className="mt-0.5 block text-[13px] leading-snug text-slate">
-            {tx(locale, "Optional, already filled in: {0}", "Opcjonalnie, już uzupełnione: {0}", `${copy.endpointsShort[booking.arrival]} → ${copy.endpointsShort[booking.departure]} · ${roomsLine} · ${copy.languages[booking.language]}`)}
+            {tx(locale, "Optional, already filled in: {0}", "Opcjonalnie, już uzupełnione: {0}", `${roomsLine} · ${copy.languages[booking.language]}`)}
           </span>
         </span>
         <ChevronDown
@@ -406,32 +497,6 @@ function JourneyOptions({ booking }: { booking: Booking }) {
       </summary>
     <fieldset data-testid="journey-options" className="mt-4 space-y-4">
       <legend className="sr-only">{copy.booking.extrasTitle}</legend>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {(
-          [
-            ["arrival", copy.booking.arrival, booking.arrival, plan.arrival, booking.setArrival],
-            ["departure", copy.booking.departure, booking.departure, plan.departure, booking.setDeparture],
-          ] as const
-        ).map(([key, name, value, points, set]) => (
-          <div key={key} className="min-w-0">
-            <label htmlFor={`${idPrefix}-${key}`} className={label}>
-              {name}
-            </label>
-            <select
-              id={`${idPrefix}-${key}`}
-              value={value}
-              onChange={(event) => set(event.target.value as CircuitEndpoint)}
-              className="field mt-1.5"
-            >
-              {points.map((point) => (
-                <option key={point} value={point}>
-                  {copy.endpointsShort[point]}
-                </option>
-              ))}
-            </select>
-          </div>
-        ))}
-      </div>
       <div>
         <p className={label}>{copy.booking.rooms}</p>
         <div className="mt-1">
@@ -489,28 +554,6 @@ function JourneyOptions({ booking }: { booking: Booking }) {
           </select>
         </div>
       </div>
-      <div className="min-w-0">
-        <label htmlFor={`${idPrefix}-pickup`} className={label}>
-          {tx(locale, "Pickup location (hotel or address)", "Miejsce odbioru (hotel lub adres)")}
-        </label>
-        <input
-          id={`${idPrefix}-pickup`}
-          data-testid={`${idPrefix}-pickup`}
-          type="text"
-          autoComplete="off"
-          maxLength={200}
-          value={booking.pickupLocation}
-          onChange={(event) => booking.setPickupLocation(event.target.value)}
-          className="field mt-1.5"
-        />
-        <p className="mt-1.5 text-[13px] leading-snug text-slate">
-          {tx(
-            locale,
-            "No pickup time is needed: your guide arranges it with you.",
-            "Godzina odbioru nie jest potrzebna: przewodnik ustali ją z Tobą.",
-          )}
-        </p>
-      </div>
       <GuideLogisticsNote />
       {plan.beachNights && (
         <Counter
@@ -540,10 +583,13 @@ function ChoiceSummary({
 }) {
   const { locale, messages } = useLocale();
   const copy = getJourneysCopy(locale);
+  const planCopy = getCircuitPlanCopy(locale);
   const { option, tier, adults, children, date } = booking;
   const rows: [string, string][] = [
     [copy.booking.tier, copy.tailor.tiers[tier][0]],
     [copy.booking.city, option.cityName],
+    [planCopy.booking.arrival, planCopy.endpointsShort[booking.arrival]],
+    [planCopy.booking.departure, planCopy.endpointsShort[booking.departure]],
     [
       copy.booking.date,
       date && date !== DATE_OPEN
@@ -697,6 +743,7 @@ export function CircuitRequestSheet({
   const chosen = [
     copy.tailor.tiers[booking.tier][0],
     booking.option.cityName,
+    `${planCopy.endpointsShort[booking.arrival]} → ${planCopy.endpointsShort[booking.departure]}`,
     booking.date === DATE_OPEN ? copy.booking.dateOther : formatDateLocalized(booking.date, locale),
     formatPartySummary(booking.adults, booking.children, 0, locale),
   ].join(" · ");
@@ -738,7 +785,10 @@ export function CircuitRequestSheet({
                 ? "simple"
                 : undefined,
         },
-        pickupHotel: booking.pickupLocation.trim() || undefined,
+        pickupHotel:
+          booking.arrival === "hotel" || booking.departure === "hotel"
+            ? booking.pickupLocation.trim() || undefined
+            : undefined,
         leadTraveller: contact.lead,
         notes: contact.values.notes.trim() || undefined,
         locale,
@@ -818,10 +868,12 @@ export function CircuitRequestSheet({
                 traditional: planCopy.booking.stayTraditional,
               }[booking.stayWish],
             ],
-            [
-              tx(locale, "Pickup location", "Miejsce odbioru"),
-              booking.pickupLocation.trim() || planCopy.booking.none,
-            ],
+            ...(booking.arrival === "hotel" || booking.departure === "hotel"
+              ? [[
+                  tx(locale, "Pickup location", "Miejsce odbioru"),
+                  booking.pickupLocation.trim() || planCopy.booking.none,
+                ] as [string, string]]
+              : []),
             ...(booking.plan.beachNights
               ? [[planCopy.booking.beachNights, String(booking.beachNights)] as [string, string]]
               : []),
@@ -874,6 +926,7 @@ export function CircuitRequestSheet({
             </div>
             <h3 className="mb-3 text-xl max-lg:sr-only">{copy.contact.title}</h3>
             <ContactFields contact={contact} />
+            <CircuitHotel booking={booking} />
             <JourneyOptions booking={booking} />
             <p className="mt-3 flex gap-2 text-[13px] leading-snug text-slate">
               <Info className="mt-px h-4 w-4 shrink-0" aria-hidden="true" />

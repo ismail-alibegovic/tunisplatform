@@ -7,6 +7,7 @@ import { tx } from "@/lib/i18n/catalog";
 import {
   DJERBA_REFERENCE_SEASON,
   getListedHotel,
+  hasPickupSchedule,
   pickupSessionsFor,
   resolvePickup,
   searchPickupHotels,
@@ -64,6 +65,8 @@ export function HotelPickupPicker({
   const needsSession = sessionChoice.length > 1;
   const matches = useMemo(() => searchPickupHotels(city, query, 100), [city, query]);
   const typed = query.trim();
+  // Without a timetable for this product no choice gives a time, so nothing promises one.
+  const noTimetable = tourSlug !== undefined && !hasPickupSchedule(tourSlug, city);
   const showList = open && !chosen;
   // The "not listed" row is the last option.
   const optionCount = matches.length + (typed ? 1 : 0);
@@ -166,7 +169,9 @@ export function HotelPickupPicker({
 
       <div className="relative">
         <label htmlFor={`${uid}-input`} className="block text-[15px] text-slate">
-          {tx(locale, "Your hotel", "Twój hotel")}
+          {tourSlug
+            ? tx(locale, "Hotel you leave from", "Hotel, z którego wyjeżdżasz")
+            : tx(locale, "Your hotel", "Twój hotel")}
         </label>
         <input
           ref={inputRef}
@@ -295,6 +300,14 @@ export function HotelPickupPicker({
                   )}
             </p>
           </div>
+        ) : noTimetable && (chosen || notListed) ? (
+          <p className="text-[13px] leading-snug text-slate" data-testid={`${testId}-guide-confirms`}>
+            {tx(
+              locale,
+              "We collect you at your hotel. Your guide confirms the pickup time.",
+              "Odbieramy Cię z hotelu. Godzinę odbioru potwierdzi przewodnik.",
+            )}
+          </p>
         ) : chosen && tourSlug ? (
           <p
             className="text-[13px] leading-snug text-slate"
@@ -319,7 +332,10 @@ export function HotelPickupPicker({
           </p>
         ) : (
           <p className="text-[13px] leading-snug text-slate" data-testid={`${testId}-prompt`}>
-            {promptNote ?? tx(locale, "Choose your hotel to see your pickup time.", "Wybierz hotel, aby zobaczyć godzinę odbioru.")}
+            {promptNote ??
+              (noTimetable
+                ? tx(locale, "Not booked yet? Leave it empty and tell us later.", "Nie masz jeszcze hotelu? Zostaw puste i podaj go później.")
+                : tx(locale, "Choose your hotel to see your pickup time.", "Wybierz hotel, aby zobaczyć godzinę odbioru."))}
           </p>
         )}
       </div>

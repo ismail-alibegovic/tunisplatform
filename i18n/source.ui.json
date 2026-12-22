@@ -565,10 +565,6 @@
   "en": "Choose it to see your pickup time, or leave it empty and tell us later.",
   "pl": true
  },
- "vvfxdbk5ei": {
-  "en": "Not booked yet? Leave it empty and tell us later.",
-  "pl": true
- },
  "1c3gqi9ri68": {
   "en": "Add a guide language, note or code",
   "pl": true
@@ -737,20 +733,24 @@
   "en": "Children up to 12 pay half the adult price.",
   "pl": true
  },
+ "1clak5symbn": {
+  "en": "Desert nights are available only then, so the circuit must end by 31 March.",
+  "pl": true
+ },
  "1urz4b5ikkw": {
   "en": "The whole circuit must end by 30 April.",
   "pl": true
  },
- "bl0jpbyb8d": {
-  "en": "Optional, already filled in: {0}",
-  "pl": true
- },
- "1yacsinzn6g": {
-  "en": "Pickup location (hotel or address)",
+ "20d08j96hrs": {
+  "en": "Your hotel (name or address)",
   "pl": true
  },
  "1hx0ywu5tvn": {
   "en": "No pickup time is needed: your guide arranges it with you.",
+  "pl": true
+ },
+ "bl0jpbyb8d": {
+  "en": "Optional, already filled in: {0}",
   "pl": true
  },
  "13pdibyujy2": {
@@ -779,14 +779,6 @@
  },
  "18ohholvwda": {
   "en": "No departure can be booked online at the moment. Ask us for a date.",
-  "pl": true
- },
- "8qeyb749sz": {
-  "en": "Previous month with departures",
-  "pl": true
- },
- "2fuex05ferh": {
-  "en": "Next month with departures",
   "pl": true
  },
  "uhplrar3i7": {
@@ -857,6 +849,10 @@
   "en": "Departure",
   "pl": true
  },
+ "14tvvkg7op1": {
+  "en": "Hotel you leave from",
+  "pl": true
+ },
  "25a5eeovnbs": {
   "en": "Your hotel",
   "pl": true
@@ -901,12 +897,20 @@
   "en": "Local time in Tunisia, from the operator's pickup sheet for your hotel. Your guide reconfirms it the day before.",
   "pl": true
  },
+ "1ymlqgins4v": {
+  "en": "We collect you at your hotel. Your guide confirms the pickup time.",
+  "pl": true
+ },
  "255emae7imc": {
   "en": "The operator's sheet gives no time for this hotel on this excursion. Your guide will confirm your pickup time.",
   "pl": true
  },
  "fw6l6k5mwb": {
   "en": "Your hotel is not on the operator's list. Your guide will confirm your pickup time. No time is assumed.",
+  "pl": true
+ },
+ "vvfxdbk5ei": {
+  "en": "Not booked yet? Leave it empty and tell us later.",
   "pl": true
  },
  "6hsmqht7eu": {
@@ -923,6 +927,14 @@
  },
  "iycbg8zbtb": {
   "en": "{0, plural, one {# collection} other {# collections}}"
+ },
+ "1casp596aza": {
+  "en": "Choose the day",
+  "pl": true
+ },
+ "1nb42ttjfpa": {
+  "en": "Marked days have a departure.",
+  "pl": true
  },
  "uvvxdmwjs3": {
   "en": "Departure city",
@@ -1060,6 +1072,14 @@
   "en": "Enjoy a more personal experience with arrangements tailored to your preferences.",
   "pl": true
  },
+ "dvertv2oq2": {
+  "en": "December to March",
+  "pl": true
+ },
+ "2dexwu2c7qv": {
+  "en": "Choose morning or afternoon to continue.",
+  "pl": true
+ },
  "23rr927qy63": {
   "en": "Decrease adults",
   "pl": true
@@ -1074,10 +1094,6 @@
  },
  "9qax4ue1tx": {
   "en": "Increase children",
-  "pl": true
- },
- "2dexwu2c7qv": {
-  "en": "Choose morning or afternoon to continue.",
   "pl": true
  },
  "1lbormup2c9": {
@@ -1672,6 +1688,18 @@
   "en": "Close dialog",
   "pl": true
  },
+ "8qeyb749sz": {
+  "en": "Previous month with departures",
+  "pl": true
+ },
+ "1yb02lwiakj": {
+  "en": "Month",
+  "pl": true
+ },
+ "2fuex05ferh": {
+  "en": "Next month with departures",
+  "pl": true
+ },
  "2da0gcyvges": {
   "en": "this collection",
   "pl": true
@@ -2051,12 +2079,24 @@
   "en": "Circuits run from November to April only.",
   "pl": true
  },
+ "yk172zb2vy": {
+  "en": "Nights in a desert camp are available from December to March only, and this trip would end after 31 March.",
+  "pl": true
+ },
+ "23wxrcwo42f": {
+  "en": "Nights in a desert camp are available from December to March only.",
+  "pl": true
+ },
  "15who6u5fvo": {
   "en": "Pickup arrangements and daily timings will be coordinated directly with your guide.",
   "pl": true
  },
  "4qhojjsp2p": {
   "en": "Meal arrangements and lunch stops will be discussed with your guide.",
+  "pl": true
+ },
+ "17n4df44lxe": {
+  "en": "Available December–March",
   "pl": true
  },
  "7ga2rxnd0d": {
@@ -5212,12 +5252,12 @@
   "en": "One local team that has been taking guests around Tunisia for more than 20 years. We know the roads, the people and the best time to be in each place.",
   "pl": true
  },
- "24au57l375r": {
-  "en": "People who love",
+ "2aepemge1fb": {
+  "en": "Your trip is",
   "pl": true
  },
- "1xg5vxgfvw5": {
-  "en": "showing Tunisia.",
+ "w9szdyal76": {
+  "en": "in good hands.",
   "pl": true
  },
  "mp1hgl2vhn": {
@@ -5692,6 +5732,10 @@
   "en": "Monastir airport",
   "pl": true
  },
+ "2ber5q2b6by": {
+  "en": "Djerba airport",
+  "pl": true
+ },
  "1b58go4fr6o": {
   "en": "Enfidha-Hammamet airport",
   "pl": true
@@ -5792,8 +5836,8 @@
   "en": "Starts and ends",
   "pl": true
  },
- "1nbdvduqw4f": {
-  "en": "{city}, at your hotel",
+ "25xt5y9n7q7": {
+  "en": "{city}: airport or your hotel",
   "pl": true
  },
  "oaghodymrd": {
@@ -6284,8 +6328,8 @@
   "en": "The finest available",
   "pl": true
  },
- "25os7tl1elf": {
-  "en": "With a night in the desert",
+ "1u1u3vj0etb": {
+  "en": "With a night in the desert (December to March)",
   "pl": true
  },
  "1enlhr90hbk": {
@@ -7925,10 +7969,6 @@
   "en": "Contact the team",
   "pl": true
  },
- "svwx4sauqv": {
-  "en": "Arrival",
-  "pl": true
- },
  "2eqez71k9aj": {
   "en": "{min} to {max} travellers",
   "pl": true
@@ -8057,6 +8097,10 @@
   "en": "Drinks are not included unless stated. The operator confirms every meal in the offer.",
   "pl": true
  },
+ "svwx4sauqv": {
+  "en": "Arrival",
+  "pl": true
+ },
  "2a6yb4crv7r": {
   "en": "and departure.",
   "pl": true
@@ -8069,20 +8113,8 @@
   "en": "End",
   "pl": true
  },
- "1a16tidccyr": {
-  "en": "Your hotel in one of our six towns",
-  "pl": true
- },
- "e7dleu5n9u": {
-  "en": "Monastir airport (on request)",
-  "pl": true
- },
- "tegekani0e": {
-  "en": "Enfidha-Hammamet airport (on request)",
-  "pl": true
- },
- "20nesldflqg": {
-  "en": "Tunis-Carthage airport (on request)",
+ "tqzst4kv0u": {
+  "en": "Your hotel in one of our towns",
   "pl": true
  },
  "1em7ia9cxim": {
@@ -8157,8 +8189,8 @@
   "en": "Not included unless you ask us to book it",
   "pl": true
  },
- "1nbauf1evw9": {
-  "en": "We collect you at your hotel in one of our six towns. An airport transfer from Monastir, Enfidha-Hammamet or Tunis-Carthage can be added on request. International flights are not included.",
+ "x7qok31x17": {
+  "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
   "pl": true
  },
  "gixryp2zyl": {
@@ -8845,8 +8877,8 @@
   "en": "The night is simple",
   "pl": true
  },
- "1gie7yd8xni": {
-  "en": "Depending on the route you sleep in a desert camp or a hotel near the oases. The team confirms which one.",
+ "brfetnrcpn": {
+  "en": "Depending on the route you sleep in a hotel near the oases or, from December to March, in a desert camp. The team confirms which one.",
   "pl": true
  },
  "mmim3sbdu2": {

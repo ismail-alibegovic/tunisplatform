@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { showWholeList } from "./helpers/ready";
+import { pickBookingDate, showWholeList } from "./helpers/ready";
 
 /**
  * WebKit reports a Next.js page prefetch it cancelled, because the test moved
@@ -221,22 +221,24 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
   }) => {
     // Desktop — Out-of-season on Kuriat Islands (Jan date)
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/tours/kuriat-islands-sea-escape?adults=3");
+    await page.goto(`/tours/kuriat-islands-sea-escape?adults=3&date=${WINTER_DATE}`);
     const desktopBooking = page.getByTestId("desktop-booking-module");
     await expect(desktopBooking.getByTestId("adults-count")).toHaveText("3");
-    await desktopBooking.getByTestId("booking-date-input").fill(WINTER_DATE);
     const kuriatStatus = desktopBooking.getByTestId(
       "booking-availability-status",
     );
     await expect(kuriatStatus).toBeVisible();
     await expect(kuriatStatus).toContainText("Not operating in this season");
 
+    // The calendar offers no winter day at all.
+    await desktopBooking.getByTestId("booking-date-button").click();
+    await expect(
+      desktopBooking.getByTestId("booking-calendar-month").locator(`option[value="${WINTER_DATE.slice(0, 7)}"]`),
+    ).toHaveCount(0);
+
     // Desktop — No scheduled departure on non-operating weekday (Wednesday on El Jem Mon/Tue/Thu/Sat)
-    await page.goto("/tours/el-jem-kairouan-monastir-heritage?adults=3");
+    await page.goto(`/tours/el-jem-kairouan-monastir-heritage?adults=3&date=${NON_OPERATING_WED}`);
     await expect(desktopBooking.getByTestId("adults-count")).toHaveText("3");
-    await desktopBooking
-      .getByTestId("booking-date-input")
-      .fill(NON_OPERATING_WED);
     const elJemStatus = desktopBooking.getByTestId(
       "booking-availability-status",
     );
@@ -247,11 +249,10 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
 
     // Mobile 390x844 — Out-of-season on Kuriat Islands inside mobile booking sheet
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/tours/kuriat-islands-sea-escape");
+    await page.goto(`/tours/kuriat-islands-sea-escape?date=${WINTER_DATE}`);
     await page.getByTestId("mobile-booking-open-btn").click();
     const sheet = page.locator('[role="dialog"]').last();
     await expect(sheet).toBeVisible();
-    await sheet.getByTestId("booking-date-input").fill(WINTER_DATE);
     await expect(
       sheet.getByTestId("booking-availability-status"),
     ).toContainText("Not operating in this season");
@@ -380,7 +381,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     // Shared group on El Jem (€49 / adult from Monastir)
     await page.goto("/tours/el-jem-kairouan-monastir-heritage");
     const mod = page.getByTestId("desktop-booking-module");
-    await mod.getByTestId("booking-date-input").fill(SUMMER_DATE);
+    await pickBookingDate(mod, SUMMER_DATE);
     // Default is 2 adults = €98
     await expect(mod.getByTestId("booking-total-price")).toContainText("€98");
     await mod.getByTestId("adults-increment").click(); // 3 adults = €147

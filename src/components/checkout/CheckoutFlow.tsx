@@ -26,6 +26,7 @@ import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { useLocale } from "@/context/LocaleContext";
 import { isDateAvailableForTour } from "@/lib/availability";
+import { campNightOf } from "@/lib/campSeason";
 import { getListedHotel, hasPickupSchedule, type PickupSelection } from "@/lib/hotelPickup";
 import { tx } from "@/lib/i18n/catalog";
 import { CHECKOUT_GUIDE_LANGUAGES } from "@/lib/i18n/checkoutCopy";
@@ -100,7 +101,7 @@ function CheckoutDetails({
 
   const backToTrip = `/tours/${tour.slug}?${bookingChoiceQuery(draft, variant)}${BOOKING_HASH}`;
   const availability = localizeAvailabilityResult(
-    isDateAvailableForTour(tour, draft.date, departureOption.citySlug),
+    isDateAvailableForTour(campNightOf(tour, variant.option), draft.date, departureOption.citySlug),
     locale,
     draft.date,
   );
@@ -212,38 +213,18 @@ function CheckoutDetails({
 
         {!hotelKnown && (
         <div data-testid="checkout-pickup-section">
-          {hasSchedule ? (
-            <HotelPickupPicker
-              tourSlug={tour.slug}
-              city={departureOption.citySlug}
-              value={{
-                hotelId: getListedHotel(draft.pickupHotelId, departureOption.citySlug) ? draft.pickupHotelId : undefined,
-                hotelText: draft.pickupHotel,
-                session: draft.pickupSession,
-              }}
-              onChange={setPickup}
-              promptNote={tx(locale, "Choose it to see your pickup time, or leave it empty and tell us later.", "Wybierz go, aby zobaczyć godzinę odbioru, albo zostaw puste i podaj później.")}
-              testId="checkout"
-            />
-          ) : (
-            <label className={labelClass}>
-              {copy.hotel}
-              <input
-                type="text"
-                autoComplete="off"
-                maxLength={200}
-                data-testid="input-pickup-hotel"
-                value={draft.pickupHotel}
-                onChange={(event) => updateDraft({ pickupHotel: event.target.value, hotelName: event.target.value || undefined })}
-                className="field mt-1 text-ink"
-              />
-            </label>
-          )}
-          {!hasSchedule && !draft.pickupHotel.trim() && (
-            <p className="mt-1.5 text-[13px] text-slate">
-              {tx(locale, "Not booked yet? Leave it empty and tell us later.", "Nie masz jeszcze hotelu? Zostaw puste i podaj go później.")}
-            </p>
-          )}
+          <HotelPickupPicker
+            tourSlug={tour.slug}
+            city={departureOption.citySlug}
+            value={{
+              hotelId: getListedHotel(draft.pickupHotelId, departureOption.citySlug) ? draft.pickupHotelId : undefined,
+              hotelText: draft.pickupHotel,
+              session: draft.pickupSession,
+            }}
+            onChange={setPickup}
+            promptNote={hasSchedule ? tx(locale, "Choose it to see your pickup time, or leave it empty and tell us later.", "Wybierz go, aby zobaczyć godzinę odbioru, albo zostaw puste i podaj później.") : undefined}
+            testId="checkout"
+          />
         </div>
         )}
 

@@ -22,10 +22,10 @@ import { Modal } from "@/components/ui/Modal";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
 import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
+import { BookingCalendar, BookingDateButton } from "@/components/tour-detail/BookingCalendar";
 import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import {
   describePickupSelection,
-  hasPickupSchedule,
   pickupFromQuery,
   pickupSessionsFor,
   type PickupSelection,
@@ -38,6 +38,7 @@ import {
   isDateAvailableForTour,
   type AvailabilityStatus,
 } from "@/lib/availability";
+import { campNightOf } from "@/lib/campSeason";
 import { formatPrice } from "@/lib/currency";
 import {
   formatAdultsCount,
@@ -175,14 +176,13 @@ export function StickyBookingModule({
     Math.max(2, activeOption.variants[0]?.priceRule.minParticipants ?? 1),
   );
   const [children, setChildren] = useState<number>(0);
-  const [hotelName, setHotelName] = useState<string>("");
+  const [calendarOpen, setCalendarOpen] = useState(false);
   const [pickup, setPickup] = useState<PickupSelection>({});
-  // Excursions with an operator timetable for this town pick a hotel from the
-  // list instead of typing one; the time follows from the hotel (and, on
-  // Djerba, morning or afternoon).
-  const hasHotelSchedule = hasPickupSchedule(tour.slug, activeOption.citySlug);
+  // An excursion leaves from the guest's own hotel. Where the operator has a
+  // timetable, the time follows from the hotel (and, on Djerba, from morning or
+  // afternoon); everywhere else the guide confirms it.
   const needsPickupSession = pickupSessionsFor(tour.slug, activeOption.citySlug).filter((s) => s.session !== null).length > 1;
-  const pickupIncomplete = hasHotelSchedule && needsPickupSession && !pickup.session;
+  const pickupIncomplete = needsPickupSession && !pickup.session;
   const [askedSession, setAskedSession] = useState(false);
   const mobileSheet = useHistorySheet("tourBooking");
   // "Change" at the checkout comes back here, to the choice itself.
@@ -222,8 +222,6 @@ export function StickyBookingModule({
     }
     const urlDate = params.get("date");
     if (urlDate && parseIsoDate(urlDate)) setCustomDate(urlDate);
-    const urlHotelName = params.get("hotelName")?.slice(0, 120) ?? "";
-    if (urlHotelName) setHotelName(urlHotelName);
     setPickup(pickupFromQuery(search, activeOption.citySlug));
     const tier = params.get("tier");
     if (tier === "vip" || tier === "standard") {
@@ -243,7 +241,7 @@ export function StickyBookingModule({
   // Choices made here go with the page when the language changes.
   const defaultAdults = Math.max(2, activeOption.variants[0]?.priceRule.minParticipants ?? 1);
   const defaultTier = activeOption.variants[0]?.tourType ?? "group";
-  const chosenHotelText = (hasHotelSchedule ? pickup.hotelText : hotelName)?.trim() ?? "";
+  const chosenHotelText = pickup.hotelText?.trim() ?? "";
   useLocaleSwitchCarry({
     // The hotel counts only for the town it was chosen in, so the town goes with it.
     city: pickup.hotelId || pickup.session || chosenHotelText ? activeOption.citySlug : null,
@@ -287,12 +285,15 @@ export function StickyBookingModule({
     onVariantChange?.(activeVariant);
   }, [activeVariant, onVariantChange]);
 
+  // With a camp or a hotel to choose from, only the camp keeps the camp season.
+  const datedTour = useMemo(() => campNightOf(tour, activeVariant.option), [tour, activeVariant.option]);
+
   // The page is prerendered, possibly days earlier: the default date and its
   // availability wait for the browser's today, so server and client agree.
   const today = useToday();
   const selectedDate = useMemo(
-    () => customDate ?? (today ? getDefaultDateForOption(tour, activeOption) : ""),
-    [customDate, today, tour, activeOption],
+    () => customDate ?? (today ? getDefaultDateForOption(datedTour, activeOption) : ""),
+    [customDate, today, datedTour, activeOption],
   );
 
   const pickupOptions = useMemo(() => {
@@ -314,13 +315,13 @@ export function StickyBookingModule({
 
   const dateValidation = useMemo(() => {
     const raw = isDateAvailableForTour(
-      tour,
+      datedTour,
       selectedDate,
       activeOption.citySlug,
       referenceDate,
     );
     return localizeAvailabilityResult(raw, locale, selectedDate);
-  }, [tour, selectedDate, activeOption.citySlug, referenceDate, locale]);
+  }, [datedTour, selectedDate, activeOption.citySlug, referenceDate, locale]);
 
   const selectedMonth = parseIsoDate(selectedDate)?.getMonth();
   const heatCaution =
@@ -328,11 +329,12 @@ export function StickyBookingModule({
     getSeasonSuitability(tour, selectedMonth + 1, activeOption.citySlug) ===
       "heat-caution";
 
-  const suggestedDates = useMemo(
-    () =>
-      getNextAvailableDates(tour, activeOption.citySlug, 3, referenceDate),
-    [tour, activeOption.citySlug, referenceDate],
+  // Every day it leaves on in the next year: the calendar shows them by month.
+  const departureDates = useMemo(
+    () => (today ? getNextAvailableDates(datedTour, activeOption.citySlug, 400, referenceDate) : []),
+    [today, datedTour, activeOption.citySlug, referenceDate],
   );
+  const suggestedDates = departureDates.slice(0, 3);
 
   const priceResult = useMemo(
     () =>
@@ -494,9 +496,7 @@ export function StickyBookingModule({
     if (effectiveVipEnquiryMode) {
       setVipFormError(null);
       setVipReceiptRef(null);
-      const vipHotelSeed = hasHotelSchedule
-        ? describePickupSelection(tour.slug, activeOption.citySlug, pickup).hotel
-        : hotelName.trim();
+      const vipHotelSeed = describePickupSelection(tour.slug, activeOption.citySlug, pickup).hotel;
       if (!vipHotel && vipHotelSeed) {
         setVipHotel(vipHotelSeed);
       }
@@ -505,15 +505,13 @@ export function StickyBookingModule({
       return;
     }
 
-    const described = hasHotelSchedule
-      ? describePickupSelection(tour.slug, activeOption.citySlug, pickup)
-      : null;
-    const trimmedHotel = described ? described.hotel.trim() : hotelName.trim();
+    const described = describePickupSelection(tour.slug, activeOption.citySlug, pickup);
+    const trimmedHotel = described.hotel.trim();
 
     // Changing the trip keeps what the guest already told us at the checkout.
     const earlier = checkoutDraft?.tourSlug === tour.slug ? checkoutDraft : null;
     const keptHotel =
-      !hasHotelSchedule && !trimmedHotel && earlier?.departureCitySlug === activeOption.citySlug
+      !trimmedHotel && earlier?.departureCitySlug === activeOption.citySlug
         ? earlier.pickupHotel
         : trimmedHotel;
 
@@ -530,14 +528,10 @@ export function StickyBookingModule({
       pickupLocationId: selectedPickupId,
       pickupHotel: keptHotel,
       hotelName: keptHotel || undefined,
-      ...(hasHotelSchedule
-        ? {
-            pickupHotelId: pickup.hotelId,
-            pickupSession: pickup.session,
-            pickupTime: described?.time ?? undefined,
-            pickupTimeStatus: described?.time ? ("scheduled" as const) : ("guide-confirmed" as const),
-          }
-        : {}),
+      pickupHotelId: pickup.hotelId,
+      pickupSession: pickup.session,
+      pickupTime: described.time ?? undefined,
+      pickupTimeStatus: described.time ? "scheduled" : "guide-confirmed",
       promoCode: earlier?.promoCode,
       paymentMode: priceResult.isOnRequest ? "pay-later" : "deposit",
       guidingLanguage: earlier?.guidingLanguage,
@@ -576,7 +570,7 @@ export function StickyBookingModule({
         interests: [tour.category],
         selectedTourSlugs: [tour.slug],
         budgetBand: "comfort",
-        pickupHotel: vipHotel.trim() || hotelName.trim() || activeOption.cityName,
+        pickupHotel: vipHotel.trim() || chosenHotelText || activeOption.cityName,
         leadTraveller: vipContact.lead,
         notes: `[${activeExperienceTierLabel}] ${tour.title} · ${activeOption.cityName} · ${selectedDate}${vipContact.values.notes.trim() ? ` · ${vipContact.values.notes.trim()}` : ""}`,
         locale,
@@ -627,6 +621,10 @@ export function StickyBookingModule({
           variant.priceRule.basis === "per-person" && amount && amount > 0
             ? money(amount)
             : variant.priceRule.quotePrice ? money(variant.priceRule.quotePrice.amount) : null,
+        note:
+          variant.option === "camp" && !tour.campNight
+            ? tx(locale, "December to March", "Od grudnia do marca")
+            : null,
         quotePrice: variant.priceRule.quotePrice,
         selected: !effectiveVipEnquiryMode && variant.id === activeVariant.id,
         select: () => handleSelectVariant(variant),
@@ -637,6 +635,7 @@ export function StickyBookingModule({
       : [
           {
             key: "vip-enquiry",
+            note: null,
             quotePrice: undefined,
             testId: "booking-variant-vip-enquiry",
             tourType: "private" as const,
@@ -768,7 +767,12 @@ export function StickyBookingModule({
     </dl>
   ) : null;
 
-  /** Town, date, option, party: all a guest has to choose here. The rest is asked once, at the checkout. */
+  const closeCalendar = () => {
+    setCalendarOpen(false);
+    document.querySelector<HTMLButtonElement>("[data-testid='booking-date-button']")?.focus({ preventScroll: true });
+  };
+
+  /** Town, hotel, date, option, party: all a guest has to choose here. The rest is asked once, at the checkout. */
   const renderConfiguratorForm = (inSheet: boolean) => (
     <div className={cn("space-y-3", inSheet && "pb-1")}>
       {!inSheet && (
@@ -785,7 +789,7 @@ export function StickyBookingModule({
       )}
 
       <div className="space-y-2">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="relative grid grid-cols-2 gap-3">
           <div className="min-w-0">
             <label htmlFor="booking-city-select" className={labelClass}>
               {copy.from}
@@ -807,22 +811,34 @@ export function StickyBookingModule({
             </select>
           </div>
           <div className="min-w-0">
-            <label htmlFor="booking-date-input" className={labelClass}>
+            <p className={labelClass} aria-hidden>
               {copy.date}
-            </label>
-            <input
-              id="booking-date-input"
-              data-testid="booking-date-input"
-              type="date"
+            </p>
+            <BookingDateButton
+              locale={locale}
+              label={copy.date}
               value={selectedDate}
-              suppressHydrationWarning
-              onChange={(event) => setCustomDate(event.target.value)}
-              className={cn(
-                "field mt-1",
-                !dateValidation.available && "border-terracotta",
-              )}
+              invalid={Boolean(today) && !dateValidation.available}
+              open={calendarOpen}
+              onToggle={() => setCalendarOpen((open) => !open)}
             />
           </div>
+          {calendarOpen && today && (
+            <div className={inSheet ? "col-span-2" : "contents"}>
+              <BookingCalendar
+                locale={locale}
+                dates={departureDates}
+                value={selectedDate}
+                durationDays={activeOption.schedule.durationDays}
+                inSheet={inSheet}
+                onSelect={(iso) => {
+                  setCustomDate(iso);
+                  closeCalendar();
+                }}
+                onClose={closeCalendar}
+              />
+            </div>
+          )}
         </div>
         {status}
         {today && dateValidation.available && heatCaution && (
@@ -838,6 +854,16 @@ export function StickyBookingModule({
             {formatDateLocalized(activeOption.availability.seasonEnd ?? "", locale)}
           </p>
         )}
+      </div>
+
+      {/* The hotel the guest leaves from; it can also wait until the checkout. */}
+      <div data-testid="booking-pickup-section">
+        {askedSession && pickupIncomplete && (
+          <p role="alert" className="mb-2 font-semibold text-accent" data-testid="booking-pickup-incomplete">
+            {tx(locale, "Choose morning or afternoon to continue.", "Wybierz rano lub po południu, aby kontynuować.")}
+          </p>
+        )}
+        <HotelPickupPicker key={`${activeOption.citySlug}${seenSearch}`} tourSlug={tour.slug} city={activeOption.citySlug} value={pickup} onChange={setPickup} testId="booking" />
       </div>
 
       <fieldset>
@@ -900,7 +926,10 @@ export function StickyBookingModule({
                     : "border-ink/15 hover:border-ink/50",
                 )}
               >
-                <span className="text-[15px] font-bold leading-tight">{tier.title}</span>
+                <span className="text-[15px] font-bold leading-tight">
+                  {tier.title}
+                  {tier.note && <span className="block text-[13px] font-medium opacity-80">{tier.note}</span>}
+                </span>
                 <span className="mt-0.5 leading-tight">
                   <span className={cn("font-extrabold tracking-[-0.03em]", tier.price ? "text-xl" : "text-[15px]")}>
                     {tier.price ?? onRequestLabel}
@@ -929,18 +958,6 @@ export function StickyBookingModule({
           </p>
         )}
       </fieldset>
-
-      {/* The hotel gives the pickup time; it can also wait until the checkout. */}
-      {hasHotelSchedule && (
-        <div data-testid="booking-pickup-section">
-          {askedSession && pickupIncomplete && (
-            <p role="alert" className="mb-2 font-semibold text-accent" data-testid="booking-pickup-incomplete">
-              {tx(locale, "Choose morning or afternoon to continue.", "Wybierz rano lub po południu, aby kontynuować.")}
-            </p>
-          )}
-          <HotelPickupPicker key={`${activeOption.citySlug}${seenSearch}`} tourSlug={tour.slug} city={activeOption.citySlug} value={pickup} onChange={setPickup} testId="booking" />
-        </div>
-      )}
 
       {priceRows}
 

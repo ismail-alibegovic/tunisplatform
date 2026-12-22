@@ -99,21 +99,23 @@ test.describe("hotel pickup", () => {
 });
 
 test.describe("circuit dates", () => {
-  for (const [slug, days] of [
-    ["three-day-grand-sahara-tozeur-oases-circuit", 3],
-    ["four-day-berber-ksour-tataouine-ghilane-circuit", 4],
-    ["seven-day-north-to-south-grand-circuit", 7],
-    ["eleven-day-classic-grand-tour-cap-bon-zaghouan", 11],
+  for (const [slug, days, camp] of [
+    ["three-day-grand-sahara-tozeur-oases-circuit", 3, true],
+    ["four-day-berber-ksour-tataouine-ghilane-circuit", 4, true],
+    ["seven-day-north-to-south-grand-circuit", 7, true],
+    ["eleven-day-classic-grand-tour-cap-bon-zaghouan", 11, false],
   ] as const) {
-    test(`${days} days: only starts that end by 30 April, kept when the language changes`, async ({ page }) => {
-      await page.clock.install({ time: new Date("2027-03-20T08:00:00Z") });
+    // A night in a desert camp is possible from December to March only.
+    const [today, endsBy, reopens] = camp ? ["2027-02-10", 3, 12] : ["2027-03-20", 4, 11];
+    test(`${days} days: only starts that end by ${camp ? "31 March" : "30 April"}, kept when the language changes`, async ({ page }) => {
+      await page.clock.install({ time: new Date(`${today}T08:00:00Z`) });
       await open(page, `/en/circuits/${slug}`);
       const calendar = page.getByTestId("panel-date").filter({ visible: true });
       const next = calendar.getByTestId("panel-date-next");
       const starts: string[] = [];
       while (true) {
         starts.push(...(await calendar.locator("[data-testid^='panel-date-day-']").evaluateAll((els) => els.map((el) => el.getAttribute("data-iso")!))));
-        if (starts.some((iso) => iso >= "2027-11-01") || (await next.isDisabled())) break;
+        if (starts.some((iso) => iso >= `2027-${reopens}-01`) || (await next.isDisabled())) break;
         await next.click();
       }
       const spring = starts.filter((iso) => iso < "2027-07-01");
@@ -122,7 +124,7 @@ test.describe("circuit dates", () => {
         const end = new Date(`${iso}T00:00:00Z`);
         end.setUTCDate(end.getUTCDate() + days - 1);
         const month = end.getUTCMonth() + 1;
-        expect(iso > "2027-03-20" && (month <= 4 || month >= 11), iso).toBe(true);
+        expect(iso > today && (month <= endsBy || month >= reopens), iso).toBe(true);
       }
       const last = spring.at(-1)!;
       // The date from the link, then the same date in Italian.

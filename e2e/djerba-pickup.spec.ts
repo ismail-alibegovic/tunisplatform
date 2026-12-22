@@ -68,10 +68,13 @@ test.describe("Djerba hotel pickup", () => {
     await expect(page.getByTestId("booking-time")).toHaveText("06:45");
   });
 
-  test("the private cultural day has no timetable: no picker, the guide arranges it", async ({ page }) => {
+  test("the private cultural day has no timetable: the hotel is chosen, the guide confirms the time", async ({ page }) => {
     await page.goto(`/en/tours/${CULTURE}`);
     await waitForInteractive(page);
-    await expect(page.getByTestId("booking-pickup-section")).toHaveCount(0);
+    await page.getByTestId("booking-hotel-input").click();
+    await page.getByTestId("booking-hotel-option").first().click();
+    await expect(page.getByTestId("booking-guide-confirms")).toBeVisible();
+    await expect(page.getByTestId("booking-time")).toHaveCount(0);
     await expect(page.getByTestId("pickup-hotel-finder")).toHaveCount(0);
   });
 
@@ -137,9 +140,12 @@ test.describe("Djerba hotel pickup", () => {
     }
   });
 
-  test("mainland excursions keep the plain hotel field", async ({ page }) => {
+  test("mainland excursions without a timetable ask for the hotel too, and promise no time", async ({ page }) => {
     await page.goto(`/en/tours/monastir-ribat-medina-half-day`);
     await waitForInteractive(page);
-    await expect(page.getByTestId("booking-pickup-section")).toHaveCount(0);
+    await page.getByTestId("booking-hotel-input").click();
+    await page.getByTestId("booking-hotel-option").first().click();
+    await expect(page.getByTestId("booking-guide-confirms")).toBeVisible();
+    await expect(page.getByTestId("booking-time")).toHaveCount(0);
   });
 });

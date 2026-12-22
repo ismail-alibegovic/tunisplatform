@@ -61,6 +61,7 @@ export default async function PackagePage({ params }: { params: Params }) {
         title: tour.title,
         durationDays: tour.durationDays,
         operatingMonths: tour.operatingMonths,
+        campNight: tour.campNight,
         availableSeasons: tour.availableSeasons,
         confirmationStatus: tour.confirmationStatus,
         departureOptions: tour.departureOptions,

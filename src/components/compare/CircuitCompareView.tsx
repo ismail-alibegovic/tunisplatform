@@ -261,7 +261,7 @@ export function CircuitCompareView({ circuits }: { circuits: Tour[] }) {
         <>
           <span className="block" data-testid={isCircuitDuration(tour.durationDays) ? "circuit-season-label" : undefined}>
             {isCircuitDuration(tour.durationDays)
-              ? circuitSeasonLabel(locale)
+              ? circuitSeasonLabel(locale, tour.campNight)
               : !tour.operatingMonths || tour.operatingMonths.length === 12
               ? shared.allYear
               : (formatOperatingMonths(tour.operatingMonths, locale) ??

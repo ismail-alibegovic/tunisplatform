@@ -134,7 +134,7 @@ const en = {
     honestTitle: ["Worth knowing", "before you book."],
     honest: [
       ["It is a long drive", "The dunes are several hours from the coast. Days start early and include time on the road."],
-      ["The night is simple", "Depending on the route you sleep in a desert camp or a hotel near the oases. The team confirms which one."],
+      ["The night is simple", "Depending on the route you sleep in a hotel near the oases or, from December to March, in a desert camp. The team confirms which one."],
       ["Wind can change plans", "Sand wind or rain can move a stop. The guide then picks the safest alternative."],
     ],
     tableTitle: ["Times and prices", "by town."],
@@ -363,7 +363,7 @@ const pl: Copy<typeof en> = {
     honestTitle: ["Warto wiedzieć", "przed rezerwacją."],
     honest: [
       ["To długa droga", "Wydmy są kilka godzin jazdy od wybrzeża. Dni zaczynają się wcześnie i obejmują czas w trasie."],
-      ["Nocleg jest prosty", "Zależnie od trasy śpisz w obozie na pustyni albo w hotelu przy oazach. Zespół potwierdza, gdzie dokładnie."],
+      ["Nocleg jest prosty", "Zależnie od trasy śpisz w hotelu przy oazach albo, od grudnia do marca, w obozie na pustyni. Zespół potwierdza, gdzie dokładnie."],
       ["Wiatr zmienia plany", "Burza piaskowa lub deszcz mogą przesunąć przystanek. Przewodnik wybiera wtedy bezpieczną alternatywę."],
     ],
     tableTitle: ["Godziny i ceny", "według miast."],

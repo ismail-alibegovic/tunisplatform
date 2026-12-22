@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 /**
  * Waits until the page is interactive. Server-rendered controls are visible
@@ -22,4 +22,13 @@ export async function showWholeList(page: Page, testId: "catalogue-show-more" | 
       .catch(() => undefined);
     if (testId === "tb-picker-show-all") break;
   }
+}
+
+/** Picks a day in the excursion calendar, as a guest does: open, month, day. */
+export async function pickBookingDate(scope: Locator, iso: string) {
+  await waitForInteractive(scope.page());
+  await scope.getByTestId("booking-date-button").click();
+  await scope.getByTestId("booking-calendar-month").selectOption(iso.slice(0, 7));
+  await scope.getByTestId(`booking-calendar-day-${iso}`).click();
+  await expect(scope.getByTestId("booking-date-button")).toHaveAttribute("data-date", iso);
 }

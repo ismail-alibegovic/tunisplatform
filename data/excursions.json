@@ -6620,7 +6620,7 @@
     "included": [
       "Round-trip A/C transport + 4x4 mountain oasis transfer",
       "Licensed multilingual Sahara guide",
-      "1 night accommodation in Saharan tented camp or 4* oasis hotel",
+      "1 night in a 4* oasis hotel, or in a desert camp from December to March",
       "Day 1 lunch & dinner, Day 2 breakfast & lunch"
     ],
     "excluded": [
@@ -6869,7 +6869,7 @@
       "autumn",
       "winter"
     ],
-    "seasonalNote": "Illustrative year-round desert schedule — October through April offers the most comfortable daytime desert temperatures; summer departures start early to avoid midday heat. Subject to operator confirmation. In July and August desert afternoons regularly pass 40 °C. Walks and dune time move to early morning and evening, and an air-conditioned hotel is the better choice than a tent. The operator confirms the summer arrangement.",
+    "seasonalNote": "With a night in a hotel this trip runs all year. The night in a desert camp is available only from December to March. In July and August desert afternoons regularly pass 40 °C, so walks and dune time move to early morning and evening.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Summer afternoon desert heat can be intense and winter desert nights are cold; sand windstorms may adjust dune tracks."
@@ -6919,24 +6919,13 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": true,
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "dateExceptions": []
@@ -7025,24 +7014,13 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": true,
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "dateExceptions": []
@@ -7130,24 +7108,13 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": true,
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "dateExceptions": []
@@ -7235,24 +7202,13 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": true,
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "dateExceptions": []
@@ -7340,24 +7296,13 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": true,
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "dateExceptions": []
@@ -7635,36 +7580,25 @@
     ],
     "confirmationStatus": "demo-illustrative",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
       12
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
-    "seasonalNote": "Illustrative year-round route — autumn, winter, and spring are prime seasons for Ksar Ghilane's thermal spring and Berber ksour. Subject to operator confirmation. In July and August desert afternoons regularly pass 40 °C. Walks and dune time move to early morning and evening, and an air-conditioned hotel is the better choice than a tent. The operator confirms the summer arrangement.",
+    "seasonalNote": "Available December–March. The night is spent in a desert camp, and the camps are open only from 1 December to 31 March. The whole trip must end by 31 March.",
     "weatherDependency": {
       "level": "moderate",
-      "note": "Deep southern desert routes are sensitive to extreme July–August heat and occasional sand winds; warm layers are advised for winter nights."
-    }
+      "note": "Desert routes are sensitive to occasional sand winds; bring warm layers for the winter night."
+    },
+    "campNight": true
   },
   {
     "id": "tour-two-day-star-wars-desert-oases",
@@ -8396,36 +8330,20 @@
             5,
             6
           ],
-          "blackoutDates": [
-            "2026-08-10",
-            "2026-08-11",
-            "2026-08-12",
-            "2026-08-13",
-            "2026-08-14",
-            "2026-08-15"
-          ],
+          "blackoutDates": [],
           "minAdvanceHours": 48,
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
-          "seasonStart": "2026-03-01",
-          "seasonEnd": "2026-11-30",
-          "availabilityNote": "Peak mid-August desert heat blackout dates apply (Aug 10–15); requires 48h advance quote confirmation.",
+          "availabilityNote": "Requires 48h advance quote confirmation.",
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
+            1,
+            2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
+            12
           ],
           "dateExceptions": []
         },
@@ -8482,35 +8400,19 @@
             5,
             6
           ],
-          "blackoutDates": [
-            "2026-08-10",
-            "2026-08-11",
-            "2026-08-12",
-            "2026-08-13",
-            "2026-08-14",
-            "2026-08-15"
-          ],
+          "blackoutDates": [],
           "minAdvanceHours": 48,
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
-          "seasonStart": "2026-03-01",
-          "seasonEnd": "2026-11-30",
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
+            1,
+            2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
+            12
           ],
           "dateExceptions": []
         },
@@ -8567,35 +8469,19 @@
             5,
             6
           ],
-          "blackoutDates": [
-            "2026-08-10",
-            "2026-08-11",
-            "2026-08-12",
-            "2026-08-13",
-            "2026-08-14",
-            "2026-08-15"
-          ],
+          "blackoutDates": [],
           "minAdvanceHours": 48,
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
-          "seasonStart": "2026-03-01",
-          "seasonEnd": "2026-11-30",
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
+            1,
+            2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
+            12
           ],
           "dateExceptions": []
         },
@@ -8651,35 +8537,19 @@
             5,
             6
           ],
-          "blackoutDates": [
-            "2026-08-10",
-            "2026-08-11",
-            "2026-08-12",
-            "2026-08-13",
-            "2026-08-14",
-            "2026-08-15"
-          ],
+          "blackoutDates": [],
           "minAdvanceHours": 48,
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
-          "seasonStart": "2026-03-01",
-          "seasonEnd": "2026-11-30",
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
+            1,
+            2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
+            12
           ],
           "dateExceptions": []
         },
@@ -8742,7 +8612,6 @@
     ],
     "goodToKnow": [
       "Priced on request — submitting a reservation generates a no-obligation bespoke quote rather than a fixed checkout charge.",
-      "Mid-August heat blackout dates apply from August 10 to August 15.",
       "Displayed schedules, inclusions, and reference prices are illustrative and subject to confirmation by our local Tunisia operator."
     ],
     "languages": [
@@ -8909,31 +8778,25 @@
     ],
     "confirmationStatus": "demo-illustrative",
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
+      1,
+      2,
       3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11
+      12
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn"
+      "winter",
+      "spring"
     ],
-    "seasonalNote": "Illustrative seasonal availability (March–November, excluding mid-August peak heat) — subject to operator confirmation and desert camp scheduling. In July and August desert afternoons regularly pass 40 °C. Walks and dune time move to early morning and evening, and an air-conditioned hotel is the better choice than a tent. The operator confirms the summer arrangement.",
+    "seasonalNote": "Available December–March. The night is spent in a desert camp, and the camps are open only from 1 December to 31 March. The whole trip must end by 31 March.",
     "weatherDependency": {
       "level": "moderate",
-      "note": "Private desert stargazing depends on clear night skies and calm dune winds; mid-August extreme-heat dates are blacked out."
-    }
+      "note": "Stargazing depends on a clear night sky and calm wind on the dunes."
+    },
+    "campNight": true
   },
   {
     "id": "tour-kuriat-islands-sea-escape",
@@ -20107,7 +19970,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -20115,8 +19977,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -20203,7 +20063,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -20211,8 +20070,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -20298,7 +20155,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -20306,8 +20162,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -20393,7 +20247,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -20401,8 +20254,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -20488,7 +20339,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -20496,8 +20346,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -20583,7 +20431,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -20591,8 +20438,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -20994,7 +20839,6 @@
     ],
     "confirmationStatus": "demo-illustrative",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
@@ -21002,20 +20846,18 @@
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Extreme heat, strong wind or heavy rain can change the order of stops."
-    }
+    },
+    "campNight": true
   },
   {
     "id": "tour-four-day-berber-ksour-tataouine-ghilane-circuit",
@@ -21060,7 +20902,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -21068,8 +20909,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -21155,7 +20994,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -21163,8 +21001,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -21249,7 +21085,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -21257,8 +21092,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -21343,7 +21176,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -21351,8 +21183,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -21437,7 +21267,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -21445,8 +21274,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -21531,7 +21358,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -21539,8 +21365,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -21993,7 +21817,6 @@
     ],
     "confirmationStatus": "demo-illustrative",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
@@ -22001,20 +21824,18 @@
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Extreme heat, strong wind or heavy rain can change the order of stops."
-    }
+    },
+    "campNight": true
   },
   {
     "id": "tour-four-day-northern-roman-coral-coast-unesco-circuit",
@@ -22946,7 +22767,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -22954,8 +22774,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -23041,7 +22859,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -23049,8 +22866,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -23135,7 +22950,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -23143,8 +22957,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -23229,7 +23041,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -23237,8 +23048,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -23323,7 +23132,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -23331,8 +23139,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -23417,7 +23223,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -23425,8 +23230,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -23895,7 +23698,6 @@
     ],
     "confirmationStatus": "demo-illustrative",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
@@ -23903,20 +23705,18 @@
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Extreme heat, strong wind or heavy rain can change the order of stops."
-    }
+    },
+    "campNight": true
   },
   {
     "id": "tour-seven-day-north-to-south-grand-circuit",
@@ -23961,7 +23761,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -23969,8 +23768,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -24056,7 +23853,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -24064,8 +23860,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -24150,7 +23944,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -24158,8 +23951,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -24244,7 +24035,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -24252,8 +24042,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -24338,7 +24126,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -24346,8 +24133,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -24432,7 +24217,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -24440,8 +24224,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -25008,7 +24790,6 @@
     ],
     "confirmationStatus": "demo-illustrative",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
@@ -25016,19 +24797,18 @@
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn"
+      "winter",
+      "spring"
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Extreme heat, strong wind or heavy rain can change the order of stops."
-    }
+    },
+    "campNight": true
   },
   {
     "id": "tour-three-day-sahara-camel-bivouac-trek",
@@ -25073,7 +24853,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -25081,8 +24860,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -25168,7 +24945,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -25176,8 +24952,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -25262,7 +25036,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -25270,8 +25043,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -25356,7 +25127,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -25364,8 +25134,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -25450,7 +25218,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -25458,8 +25225,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -25544,7 +25309,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -25552,8 +25316,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -25627,12 +25389,12 @@
       "private"
     ],
     "summary": "Three days with a camel caravan south of Douz. Four to five hours of easy walking or riding a day, bread baked in the sand and two nights in dune camps.",
-    "editorialDescription": "This is the quiet way to see the desert. From Douz you leave the road behind and walk with the cameleers, riding when you feel like it. Camp goes up wherever the dunes give shelter.\n\nDays are simple: tea, a few hours on the move, a long lunch, then more sand until the light turns. The route runs only from November to April, when temperatures suit both people and animals.",
+    "editorialDescription": "This is the quiet way to see the desert. From Douz you leave the road behind and walk with the cameleers, riding when you feel like it. Camp goes up wherever the dunes give shelter.\n\nDays are simple: tea, a few hours on the move, a long lunch, then more sand until the light turns. The route runs only from December to March, when temperatures suit both people and animals.",
     "highlights": [
       "Two nights in simple camps among the dunes",
       "Bread baked in hot sand and tea on the fire",
       "Walk or ride, as you prefer",
-      "Runs only in the cool season, November to April"
+      "Runs only in the cool season, December to March"
     ],
     "included": [
       "Return transport to Douz",
@@ -25845,7 +25607,6 @@
     ],
     "confirmationStatus": "demo-illustrative",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
@@ -25853,20 +25614,18 @@
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Extreme heat, strong wind or heavy rain can change the order of stops."
-    }
+    },
+    "campNight": true
   },
   {
     "id": "tour-carthage-sidi-bou-said-half-day",
@@ -29054,7 +28813,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -29062,8 +28820,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -29155,7 +28911,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -29163,8 +28918,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -29255,7 +29008,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -29263,8 +29015,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -29355,7 +29105,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -29363,8 +29112,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -29455,7 +29202,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -29463,8 +29209,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -29555,7 +29299,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -29563,8 +29306,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -30133,17 +29874,15 @@
       },
       {
         "question": "When does this circuit run?",
-        "answer": "Only from November to April, and the whole trip must end by 30 April. Days in the south are mild then; desert nights are cold, so bring warm layers."
+        "answer": "Only from December to March, and the whole trip must end by 31 March. Days in the south are mild then; desert nights are cold, so bring warm layers."
       }
     ],
     "confirmationStatus": "sample-unconfirmed",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
     "recommendedSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
@@ -30151,16 +29890,15 @@
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Heat, wind or rare heavy rain can change the order of stops."
     },
-    "featuredPriority": 60
+    "featuredPriority": 60,
+    "campNight": true
   },
   {
     "id": "tour-nine-day-unesco-heritage-journey",
@@ -31385,7 +31123,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -31393,8 +31130,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -31486,7 +31221,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -31494,8 +31228,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -31586,7 +31318,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -31594,8 +31325,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -31686,7 +31415,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -31694,8 +31422,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -31786,7 +31512,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -31794,8 +31519,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -31886,7 +31609,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -31894,8 +31616,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -32584,28 +32304,26 @@
     ],
     "confirmationStatus": "sample-unconfirmed",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Extreme heat, strong wind or heavy rain can change the order of stops."
     },
-    "featuredPriority": 60
+    "featuredPriority": 60,
+    "campNight": true
   },
   {
     "id": "tour-eleven-day-coast-to-coast-road-trip",
@@ -32657,7 +32375,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -32665,8 +32382,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -32758,7 +32473,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -32766,8 +32480,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -32858,7 +32570,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -32866,8 +32577,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -32958,7 +32667,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -32966,8 +32674,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -33058,7 +32764,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -33066,8 +32771,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -33158,7 +32861,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -33166,8 +32868,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -33870,28 +33570,26 @@
     ],
     "confirmationStatus": "sample-unconfirmed",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Rain in the north or heat in the south can change the order of stops."
     },
-    "featuredPriority": 60
+    "featuredPriority": 60,
+    "campNight": true
   },
   {
     "id": "tour-five-day-authentic-tunisia-zaghouan-carthage-cap-bon",
@@ -34951,20 +34649,20 @@
     "circuit": {
       "nights": 4,
       "arrival": [
-        "hotel",
         "monastir-airport",
         "enfidha-airport",
-        "tunis-airport"
+        "tunis-airport",
+        "hotel"
       ],
       "departure": [
-        "hotel",
         "monastir-airport",
         "enfidha-airport",
-        "tunis-airport"
+        "tunis-airport",
+        "hotel"
       ],
       "endpointNote": {
-        "en": "We collect you at your hotel in one of our six towns. Arriving on the first day? A transfer from Monastir, Enfidha-Hammamet or Tunis-Carthage airport can be added on request. International flights are not included.",
-        "pl": "Odbieramy Cię z hotelu w jednym z naszych sześciu miast. Przylatujesz pierwszego dnia? Na życzenie dodamy transfer z lotniska Monastir, Enfidha-Hammamet lub Tunis-Kartagina. Loty międzynarodowe nie są wliczone."
+        "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
+        "pl": "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone."
       },
       "days": [
         {
@@ -36367,20 +36065,20 @@
     "circuit": {
       "nights": 7,
       "arrival": [
-        "hotel",
         "monastir-airport",
         "enfidha-airport",
-        "tunis-airport"
+        "tunis-airport",
+        "hotel"
       ],
       "departure": [
-        "hotel",
         "monastir-airport",
         "enfidha-airport",
-        "tunis-airport"
+        "tunis-airport",
+        "hotel"
       ],
       "endpointNote": {
-        "en": "The programme starts and ends at your own hotel in one of our six towns. Airport transfers from Monastir, Enfidha-Hammamet or Tunis-Carthage can be added on request; international flights are not included.",
-        "pl": "Program zaczyna się i kończy w Twoim hotelu w jednym z naszych sześciu miast. Na życzenie dodamy transfer z lotniska Monastir, Enfidha-Hammamet lub Tunis-Kartagina; loty międzynarodowe nie są wliczone."
+        "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
+        "pl": "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone."
       },
       "days": [
         {
@@ -36567,8 +36265,8 @@
             "pl": "Hotel 4*"
           },
           "vipCategory": {
-            "en": "Best available hotel, or a private desert camp",
-            "pl": "Najlepszy dostępny hotel albo prywatny obóz na pustyni"
+            "en": "Best available hotel, or from December to March a private desert camp",
+            "pl": "Najlepszy dostępny hotel albo, od grudnia do marca, prywatny obóz na pustyni"
           },
           "status": "illustrative",
           "description": {
@@ -38060,20 +37758,20 @@
     "circuit": {
       "nights": 10,
       "arrival": [
-        "hotel",
         "monastir-airport",
         "enfidha-airport",
-        "tunis-airport"
+        "tunis-airport",
+        "hotel"
       ],
       "departure": [
-        "hotel",
         "monastir-airport",
         "enfidha-airport",
-        "tunis-airport"
+        "tunis-airport",
+        "hotel"
       ],
       "endpointNote": {
-        "en": "We collect you at your hotel in one of our six towns. Arriving on the first day? A transfer from Monastir, Enfidha-Hammamet or Tunis-Carthage airport can be added on request. International flights are not included.",
-        "pl": "Odbieramy Cię z hotelu w jednym z naszych sześciu miast. Przylatujesz pierwszego dnia? Na życzenie dodamy transfer z lotniska Monastir, Enfidha-Hammamet lub Tunis-Kartagina. Loty międzynarodowe nie są wliczone."
+        "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
+        "pl": "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone."
       },
       "days": [
         {
@@ -38360,8 +38058,8 @@
             "pl": "Hotel 4*"
           },
           "vipCategory": {
-            "en": "Best available hotel, or a private desert camp",
-            "pl": "Najlepszy dostępny hotel albo prywatny obóz na pustyni"
+            "en": "Best available hotel, or from December to March a private desert camp",
+            "pl": "Najlepszy dostępny hotel albo, od grudnia do marca, prywatny obóz na pustyni"
           },
           "status": "illustrative",
           "description": {
@@ -39627,20 +39325,20 @@
     "circuit": {
       "nights": 7,
       "arrival": [
-        "hotel",
         "monastir-airport",
         "enfidha-airport",
-        "tunis-airport"
+        "tunis-airport",
+        "hotel"
       ],
       "departure": [
-        "hotel",
         "monastir-airport",
         "enfidha-airport",
-        "tunis-airport"
+        "tunis-airport",
+        "hotel"
       ],
       "endpointNote": {
-        "en": "The programme starts and ends at your own hotel in one of our six towns. Airport transfers from Monastir, Enfidha-Hammamet or Tunis-Carthage can be added on request; international flights are not included.",
-        "pl": "Program zaczyna się i kończy w Twoim hotelu w jednym z naszych sześciu miast. Na życzenie dodamy transfer z lotniska Monastir, Enfidha-Hammamet lub Tunis-Kartagina; loty międzynarodowe nie są wliczone."
+        "en": "We can meet you at the airport or at your hotel, and take you back to either at the end. Say where in the request and the team confirms the transfer. International flights are not included.",
+        "pl": "Możemy odebrać Cię z lotniska albo z hotelu, a na koniec odwieźć w jedno z tych miejsc. Podaj miejsce w zapytaniu, a zespół potwierdzi transfer. Loty międzynarodowe nie są wliczone."
       },
       "days": [
         {
@@ -41462,7 +41160,7 @@
       "group"
     ],
     "summary": "Visit Tataouine, the hill village of Chenini and the granary of Ksar Hadada, spend the night in the Berber south, then see Matmata and Toujane on the way back. Hotel pickup and return are included.",
-    "editorialDescription": "The first day heads inland from Djerba to the Tataouine region, where Berber villages sit on the hilltops and communities stored their harvests in vaulted granaries. You visit Chenini and Ksar Hadada, one of the best-known granaries, and the day ends with a sunset over the desert.\n\nThe night is spent in the Berber south, with dinner and an evening of Berber music. On the second day the trip goes on to Matmata, known for its cave dwellings, and to the hill village of Toujane before the drive back to Djerba. The operator confirms where the night is spent, a cave-style dwelling or a camp.",
+    "editorialDescription": "The first day heads inland from Djerba to the Tataouine region, where Berber villages sit on the hilltops and communities stored their harvests in vaulted granaries. You visit Chenini and Ksar Hadada, one of the best-known granaries, and the day ends with a sunset over the desert.\n\nThe night is spent in the Berber south, with dinner and an evening of Berber music. On the second day the trip goes on to Matmata, known for its cave dwellings, and to the hill village of Toujane before the drive back to Djerba. The operator confirms where the night is spent, a cave-style dwelling or, from December to March, a camp.",
     "highlights": [
       "Chenini hill village and the vaulted granary of Ksar Hadada",
       "Sunset over the desert and a night in the Berber south",
@@ -41481,7 +41179,7 @@
     ],
     "goodToKnow": [
       "Two long days with early pickup. Your pickup time depends on your hotel.",
-      "The operator confirms the night's accommodation, a cave-style dwelling or a camp, with your request.",
+      "The night is in a cave-style dwelling; from December to March it can also be in a camp. The operator confirms it with your request.",
       "Pack for a cool night in the desert hills in winter.",
       "Guide languages are confirmed by the operator when your request is accepted.",
       "This excursion starts and ends at hotels on Djerba. It cannot be combined with pickups on the mainland."
@@ -41618,7 +41316,7 @@
           10.1
         ],
         "durationMinutes": 0,
-        "summary": "Dinner, Berber music and a night in a cave-style dwelling or a camp."
+        "summary": "Dinner, Berber music and a night in a cave-style dwelling, or in a camp from December to March."
       },
       {
         "id": "cp-djb-south2-5",
@@ -41654,7 +41352,7 @@
     "faqs": [
       {
         "question": "Where do we sleep?",
-        "answer": "The operator confirms the accommodation with your request: a cave-style dwelling or a desert camp."
+        "answer": "In a cave-style dwelling, or from December to March possibly in a desert camp. The operator confirms the place with your request."
       },
       {
         "question": "Can I leave luggage at my hotel?",
@@ -44017,24 +43715,13 @@
     "confirmationStatus": "demo-illustrative",
     "sourceUrls": [],
     "availableSeasons": [
-      "spring",
-      "summer",
-      "peak-summer",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
       12
     ],
     "departureOptions": [
@@ -44063,24 +43750,13 @@
           "blackoutDates": [],
           "dateExceptions": [],
           "availableSeasons": [
-            "spring",
-            "summer",
-            "peak-summer",
-            "autumn",
-            "winter"
+            "winter",
+            "spring"
           ],
           "operatingMonths": [
             1,
             2,
             3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
             12
           ],
           "minAdvanceHours": 24,
@@ -44339,15 +44015,15 @@
       }
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn",
-      "winter"
+      "winter",
+      "spring"
     ],
-    "seasonalNote": "Runs year-round on request; nights are crisp in winter and warm in summer.",
+    "seasonalNote": "Available December–March. The night is spent in a desert camp, and the camps are open only from 1 December to 31 March. The whole trip must end by 31 March.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Desert winds or rain can adjust off-road tracks."
-    }
+    },
+    "campNight": true
   },
   {
     "id": "tour-djerba-ksar-ghilane-sunset-4x4",
@@ -45977,7 +45653,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -45985,8 +45660,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -46078,7 +45751,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -46086,8 +45758,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -46178,7 +45848,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -46186,8 +45855,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -46278,7 +45945,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -46286,8 +45952,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -46378,7 +46042,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -46386,8 +46049,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -46478,7 +46139,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -46486,8 +46146,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -46943,29 +46601,26 @@
     ],
     "confirmationStatus": "sample-unconfirmed",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
     "recommendedSeasons": [
       "winter",
-      "spring",
-      "autumn"
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Strong wind, rain or heat can change the walking stages."
     },
-    "featuredPriority": 55
+    "featuredPriority": 55,
+    "campNight": true
   },
   {
     "id": "tour-thirteen-day-all-tunisia-circuit",
@@ -47017,7 +46672,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -47025,8 +46679,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -47118,7 +46770,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -47126,8 +46777,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -47218,7 +46867,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -47226,8 +46874,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -47318,7 +46964,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -47326,8 +46971,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -47418,7 +47061,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -47426,8 +47068,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -47518,7 +47158,6 @@
           "maxAdvanceDays": 365,
           "instantConfirmation": false,
           "availableSeasons": [
-            "autumn",
             "winter",
             "spring"
           ],
@@ -47526,8 +47165,6 @@
             1,
             2,
             3,
-            4,
-            11,
             12
           ],
           "dateExceptions": []
@@ -48317,27 +47954,25 @@
     ],
     "confirmationStatus": "sample-unconfirmed",
     "availableSeasons": [
-      "autumn",
       "winter",
       "spring"
     ],
     "recommendedSeasons": [
-      "spring",
-      "autumn"
+      "winter",
+      "spring"
     ],
     "operatingMonths": [
       1,
       2,
       3,
-      4,
-      11,
       12
     ],
-    "seasonalNote": "Available November–April. This circuit runs only between 1 November and 30 April, and the whole trip must end by 30 April. You can browse it all year and request any eligible future date.",
+    "seasonalNote": "Available December–March. This circuit includes a night in the desert, and those nights are available only from 1 December to 31 March, so the whole trip must end by 31 March. You can browse it all year and request any eligible future date.",
     "weatherDependency": {
       "level": "moderate",
       "note": "Winter rain in the north can shorten the open-air visits."
     },
-    "featuredPriority": 50
+    "featuredPriority": 50,
+    "campNight": true
   }
 ]

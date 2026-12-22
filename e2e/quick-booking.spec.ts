@@ -158,6 +158,14 @@ test.describe("other bookings on a phone", () => {
     await expect(sheet.getByTestId("sheet-total")).toBeVisible();
     await expect(sheet.locator("#circuit-firstName")).toBeHidden();
     expect(await sheetFill(sheet)).toBeLessThanOrEqual(1.3);
+    // The calendar opens from its field and closes with the choice.
+    await expect(sheet.getByTestId("sheet-date")).toBeHidden();
+    await sheet.getByTestId("sheet-date-button").click();
+    const day = sheet.locator("[data-testid^='sheet-date-day-'][aria-pressed='false']").first();
+    const iso = await day.getAttribute("data-iso");
+    await day.click();
+    await expect(sheet.getByTestId("sheet-date")).toBeHidden();
+    await expect(sheet.getByTestId("sheet-date-button")).toHaveAttribute("data-date", iso!);
     await sheet.getByTestId("circuit-next").click();
     await expect(sheet.locator("#circuit-firstName")).toBeVisible();
     await expect(sheet.getByTestId("sheet-tier-standard")).toBeHidden();

@@ -7,6 +7,7 @@ import {
   type AccommodationStatus,
   type AccommodationType,
   type CircuitEndpoint,
+  type DepartureHubSlug,
   type GuideLanguage,
   type LocalizedText,
   type Meal,
@@ -61,12 +62,25 @@ export interface CircuitPlanView {
   sources: { label: string; url: string; productIds: string[] }[];
 }
 
-const ALL_ENDPOINTS: CircuitEndpoint[] = [
-  "hotel",
-  "monastir-airport",
-  "enfidha-airport",
-  "tunis-airport",
-];
+// A circuit runs from arrival to departure, so the airports come first.
+const MAINLAND_ENDPOINTS: CircuitEndpoint[] = ["monastir-airport", "enfidha-airport", "tunis-airport", "hotel"];
+const DJERBA_ENDPOINTS: CircuitEndpoint[] = ["djerba-airport", "hotel"];
+
+const NEAREST_AIRPORT: Record<DepartureHubSlug, CircuitEndpoint> = {
+  monastir: "monastir-airport",
+  mahdia: "monastir-airport",
+  sousse: "monastir-airport",
+  "port-el-kantaoui": "monastir-airport",
+  hammamet: "enfidha-airport",
+  tunis: "tunis-airport",
+  djerba: "djerba-airport",
+};
+
+/** Where a circuit starts or ends until the guest says otherwise: the airport by the chosen town. */
+export function defaultEndpoint(points: readonly CircuitEndpoint[], city: DepartureHubSlug): CircuitEndpoint {
+  const nearest = NEAREST_AIRPORT[city];
+  return points.includes(nearest) ? nearest : points[0];
+}
 
 const LANGUAGE_NAMES: Record<string, GuideLanguage> = {
   english: "en",
@@ -257,8 +271,8 @@ export function getCircuitPlan(
   return {
     explicit: false,
     nights: tour.durationDays - 1,
-    arrival: tour.primaryDepartureCity === "djerba" ? ["hotel"] : ALL_ENDPOINTS,
-    departure: tour.primaryDepartureCity === "djerba" ? ["hotel"] : ALL_ENDPOINTS,
+    arrival: tour.primaryDepartureCity === "djerba" ? DJERBA_ENDPOINTS : MAINLAND_ENDPOINTS,
+    departure: tour.primaryDepartureCity === "djerba" ? DJERBA_ENDPOINTS : MAINLAND_ENDPOINTS,
     endpointNote: copy.derived.endpointNote,
     days,
     stays,
