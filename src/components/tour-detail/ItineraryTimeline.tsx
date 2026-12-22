@@ -87,7 +87,7 @@ export function ItineraryTimeline({
         <div
           role="tablist"
           aria-label={messages.tourDetail.itineraryTitle}
-          className="rail-bleed mb-4 flex gap-2 overflow-x-auto sm:flex-wrap"
+          className="mb-4 flex flex-wrap gap-1.5 sm:gap-2"
         >
           {(
             [
@@ -105,7 +105,7 @@ export function ItineraryTimeline({
               data-testid={`timeline-day-tab-${day}`}
               onClick={() => onChangeActiveDay(day)}
               className={cn(
-                "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-[15px] font-bold transition-colors",
+                "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-[15px] font-bold sm:px-4 transition-colors",
                 activeDay === day
                   ? "border-petrol bg-petrol text-ivory"
                   : "border-ink/15 hover:border-ink/40",

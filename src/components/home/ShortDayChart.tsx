@@ -85,7 +85,7 @@ export function ShortDayChart({
       <div
         role="group"
         aria-label={copy.departing}
-        className="rail-bleed mt-6 flex items-center gap-1 overflow-x-auto sm:-ml-4 sm:flex-wrap sm:overflow-visible"
+        className="-ml-3 mt-6 flex flex-wrap items-center gap-x-1 sm:-ml-4"
       >
         {getLocalizedDepartureHubs(locale).map((hub) => (
           <button
@@ -94,7 +94,7 @@ export function ShortDayChart({
             aria-pressed={hub.slug === city}
             onClick={() => setPreferredDepartureCity(hub.slug)}
             className={cn(
-              "min-h-11 shrink-0 cursor-pointer whitespace-nowrap px-3 text-lg max-sm:first:pl-0 sm:px-4 font-extrabold tracking-[-0.03em] underline decoration-[3px] underline-offset-[9px] transition-colors sm:text-[1.35rem]",
+              "min-h-11 shrink-0 cursor-pointer whitespace-nowrap px-3 text-lg sm:px-4 font-extrabold tracking-[-0.03em] underline decoration-[3px] underline-offset-[9px] transition-colors sm:text-[1.35rem]",
               hub.slug === city
                 ? "text-ink decoration-terracotta"
                 : "text-slate decoration-transparent hover:text-ink",

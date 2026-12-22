@@ -123,7 +123,7 @@ export function ExcursionFinder({
         <div
           role="group"
           aria-label={messages.catalogue.seasonLabel}
-          className="rail-bleed mb-4 flex gap-x-7 overflow-x-auto sm:flex-wrap sm:overflow-visible"
+          className="mb-4 flex flex-wrap gap-x-5 sm:gap-x-7"
         >
           {SEASONS.map((season) => (
             <button

@@ -765,10 +765,7 @@ export interface Messages {
         hotelToAirport: string;
         vipTransfer: string;
       };
-      airportLabel: string;
-      airportPlaceholder: string;
       destinationLabel: string;
-      destinationPlaceholder: string;
       dateLabel: string;
       timeLabel: string;
       adultsLabel: string;
@@ -1735,7 +1732,7 @@ export const enMessages: Messages = {
     ],
     transferTitle: "VIP Transfers & Airport Pickups",
     transferSubtitle:
-      "Need a direct Monastir, Enfidha, or Tunis airport transfer or intercity car? Submit a request below.",
+      "Need a direct Monastir, Enfidha, Tunis, or Djerba airport transfer or intercity car? Submit a request below.",
     toursTitle: "Excursions Offering VIP Options",
     toursSubtitle:
       "Every excursion below can be booked directly as a VIP Option or requested via custom quote.",
@@ -1796,14 +1793,11 @@ export const enMessages: Messages = {
     transferForm: {
       directionLabel: "Transfer type",
       directions: {
-        airportToHotel: "Airport to Hotel",
-        hotelToAirport: "Hotel to Airport",
-        vipTransfer: "VIP Point-to-Point Transfer",
+        airportToHotel: "Airport to hotel",
+        hotelToAirport: "Hotel to airport",
+        vipTransfer: "Between two towns",
       },
-      airportLabel: "Airport or pickup point",
-      airportPlaceholder: "e.g. Monastir Habib Bourguiba Airport (MIR)",
       destinationLabel: "Destination city or hotel",
-      destinationPlaceholder: "e.g. Iberostar Selection Kuriat Palace, Skanes",
       dateLabel: "Date",
       timeLabel: "Flight or pickup time",
       adultsLabel: "Adults",

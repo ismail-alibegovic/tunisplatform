@@ -226,7 +226,7 @@ export function resolvePickup(input: {
   };
 }
 
-/** Earliest and latest pickup over the listed hotels, for price lists and schedules. */
+/** Earliest and latest pickup over the listed hotels, for schedules. */
 export function pickupRangeFor(
   tourSlug: string,
   session?: PickupSession | null,

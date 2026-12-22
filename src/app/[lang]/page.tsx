@@ -21,7 +21,7 @@ import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/lo
 import { getGuides, getMediaManifest } from "@/lib/data";
 import { formatClock, getDaySpan } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
-import { formatPriceEur } from "@/lib/i18n/formatting";
+import { getPlacesCopy } from "@/lib/i18n/places";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
 import { getPackageViews } from "@/lib/packagesServer";
 import { fill } from "@/lib/i18n/pages";
@@ -76,7 +76,6 @@ const COOL_PICKS = [
   "tunis-medina-carthage-sidi-bou-said",
 ];
 
-const VIP_EXAMPLE = "el-jem-kairouan-monastir-heritage";
 const SAHARA_EXAMPLE = "two-day-sahara-express";
 
 export async function generateMetadata({
@@ -173,8 +172,7 @@ export default async function HomePage({
     sahara.departureOptions[0];
   const saharaStops = sahara.checkpoints.slice(1, -1);
 
-  const vipTour = view(VIP_EXAMPLE);
-  const vipPrices = vipTour.departures.monastir;
+  const vipCopy = getPlacesCopy(lang).vip;
 
   return (
     <>
@@ -233,7 +231,7 @@ export default async function HomePage({
                     className="object-cover"
                   />
                 </span>
-                <span className="min-w-0 text-[15px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-xl">
+                <span className="min-w-0 hyphens-auto text-[15px] font-extrabold leading-[1.12] tracking-[-0.025em] [overflow-wrap:anywhere] sm:text-xl">
                   {copy.tripPaths[key]}
                 </span>
                 <ArrowUpRight
@@ -312,7 +310,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* VIP: the example route itself (El Jem), then the difference in plain numbers */}
+      {/* VIP: whom the ordinary day suits, and whom a day of their own */}
       <section className="page-shell pb-8 pt-8 sm:pt-10">
         <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <h2 className="type-display-section">
@@ -332,58 +330,23 @@ export default async function HomePage({
               className="object-cover object-left"
             />
           </div>
-          {vipPrices?.standard && vipPrices.vip && (
-            <div className="relative rounded-[1.75rem] bg-paper p-5 sm:-mt-12 shadow-[0_28px_60px_-34px_rgba(4,42,48,0.65)] sm:mx-8 sm:p-7 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mx-0 lg:mb-6 lg:mt-0">
-              <p className="text-[15px] leading-snug text-slate">
-                {copy.vip.example}:{" "}
-                <LocaleLink
-                  href={`/tours/${vipTour.slug}`}
-                  className="font-semibold text-ink underline decoration-sand decoration-2 underline-offset-4 hover:decoration-terracotta"
-                >
-                  {vipTour.title}
-                </LocaleLink>
-                , {copy.vip.from}
-              </p>
-              <div className="mt-5 grid grid-cols-2 divide-x divide-sand">
-                {[
-                  { name: copy.vip.standard, price: vipPrices.standard, tone: "" },
-                  { name: copy.vip.vip, price: vipPrices.vip, tone: "text-petrol" },
-                ].map((tier, i) => (
-                  <div key={tier.name} className={cn(i === 0 ? "pr-4 sm:pr-6" : "pl-4 sm:pl-6", tier.tone)}>
-                    <h3 className="min-h-[2.3em] text-base leading-[1.15] sm:text-lg">
-                      {tier.name}
-                    </h3>
-                    <p className="mt-3 text-[clamp(2.4rem,10vw,3.4rem)] font-extrabold leading-[0.9] tracking-[-0.07em] tabular-nums">
-                      {formatPriceEur(tier.price, locale)}
-                    </p>
-                    <p className="mt-2 text-sm text-slate">{copy.vip.per}</p>
-                    <dl className="mt-5 space-y-1.5 border-t border-ink/10 pt-3 text-[15px]">
-                      {[
-                        [copy.vip.for2, 2],
-                        [copy.vip.for4, 4],
-                      ].map(([label, n]) => (
-                        <div key={label} className="flex flex-wrap justify-between gap-x-3">
-                          <dt className="text-slate">{label}</dt>
-                          <dd className="font-bold tabular-nums">
-                            {formatPriceEur(tier.price * Number(n), locale)}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ))}
-              </div>
-              <LocaleLink
-                href="/vip"
-                className={buttonVariants({ variant: "petrol", size: "lg", className: "mt-6 w-full" })}
-              >
-                {copy.vip.cta} <ArrowRight className="h-5 w-5" />
-              </LocaleLink>
-              <p className="mt-3 text-[13px] leading-snug text-slate">
-                {copy.demo.rates}. {copy.vip.note}
-              </p>
-            </div>
-          )}
+          <div
+            data-testid="home-vip"
+            className="relative rounded-[1.75rem] bg-paper p-5 shadow-[0_28px_60px_-34px_rgba(4,42,48,0.65)] sm:mx-8 sm:-mt-12 sm:p-7 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mx-0 lg:mb-6 lg:mt-0"
+          >
+            <h3 className="text-xl leading-tight">{copy.vip.standard}</h3>
+            <p className="mt-1.5 leading-snug text-slate">{vipCopy.standardLead}</p>
+            <h3 className="mt-5 border-t border-ink/15 pt-5 text-xl leading-tight text-petrol">
+              {copy.vip.vip}
+            </h3>
+            <p className="mt-1.5 leading-snug text-slate">{vipCopy.vipLead}</p>
+            <LocaleLink
+              href="/vip"
+              className={buttonVariants({ variant: "petrol", size: "lg", className: "mt-6 w-full" })}
+            >
+              {copy.vip.cta} <ArrowRight className="h-5 w-5" />
+            </LocaleLink>
+          </div>
         </div>
       </section>
 
@@ -417,7 +380,7 @@ export default async function HomePage({
               </LocaleLink>
             </div>
           </div>
-          <ul className="page-shell rail-bleed !mx-auto flex gap-x-6 overflow-x-auto whitespace-nowrap pb-6 text-xl font-extrabold tracking-[-0.03em] max-sm:px-5 sm:flex-wrap sm:gap-x-9 sm:pb-9 sm:text-2xl">
+          <ul data-testid="home-guide-regions" className="page-shell flex flex-wrap gap-x-5 whitespace-nowrap pb-5 text-lg font-extrabold tracking-[-0.03em] max-sm:px-5 sm:gap-x-9 sm:pb-9 sm:text-2xl">
             {regions.map(([key, label]) => (
               <li key={key}>
                 <LocaleLink
@@ -461,7 +424,7 @@ export default async function HomePage({
             <ul className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
               {guides.map((guide) => (
                 <li key={guide.id} className="py-4">
-                  <GuideCard guide={guide} locale={locale} />
+                  <GuideCard guide={guide} locale={locale} bioClassName="max-sm:hidden" />
                 </li>
               ))}
             </ul>

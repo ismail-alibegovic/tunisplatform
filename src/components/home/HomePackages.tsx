@@ -5,6 +5,7 @@ import { ArrowRight, Tag } from "lucide-react";
 import { PackageCard, type PackageCardProps } from "@/components/packages/PackageCard";
 import { PackageTowns } from "@/components/packages/PackageTowns";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { Shelf } from "@/components/ui/Shelf";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { pickLocalized } from "@/lib/i18n/catalog";
@@ -56,15 +57,15 @@ export function HomePackages({ packages, initialMonth }: { packages: HomePackage
           </div>
         </div>
 
-        <ul className="page-shell mt-5 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto pb-1 text-ink [scrollbar-width:none] max-sm:px-5 max-sm:scroll-px-5 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-3">
+        <Shelf key={town} count={Math.min(shown.length, FEATURED)} className="page-shell relative mt-5 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto pb-1 text-ink [scrollbar-width:none] max-sm:px-5 max-sm:scroll-px-5 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-3">
           {shown.slice(0, FEATURED).map((item) => (
             <li key={item.pkg.slug} className="flex w-[82%] shrink-0 snap-start sm:w-auto">
               <PackageCard {...item} from={town} locale={locale} />
             </li>
           ))}
-        </ul>
+        </Shelf>
 
-        <div className="page-shell mt-5 max-sm:px-5">
+        <div className="page-shell mt-4 max-sm:px-5 sm:mt-5">
           {more.length > 0 && (
           <>
           <h3 className="text-lg">{copy.morePackages}</h3>

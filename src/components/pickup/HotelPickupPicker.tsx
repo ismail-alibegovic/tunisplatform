@@ -62,7 +62,7 @@ export function HotelPickupPicker({
   const sessions = useMemo(() => (tourSlug ? pickupSessionsFor(tourSlug, city) : []), [tourSlug, city]);
   const sessionChoice = sessions.filter((s) => s.session !== null);
   const needsSession = sessionChoice.length > 1;
-  const matches = useMemo(() => searchPickupHotels(city, query, 8), [city, query]);
+  const matches = useMemo(() => searchPickupHotels(city, query, 100), [city, query]);
   const typed = query.trim();
   const showList = open && !chosen;
   // The "not listed" row is the last option.
@@ -195,7 +195,7 @@ export function HotelPickupPicker({
             id={listId}
             role="listbox"
             data-testid={`${testId}-hotel-options`}
-            className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-2xl border border-ink/15 bg-paper py-1 shadow-lg"
+            className="absolute z-20 mt-1 max-h-72 w-full touch-pan-y overflow-y-auto overflow-x-hidden overscroll-contain rounded-2xl border border-ink/15 bg-paper py-1 shadow-lg"
           >
             {partialOnly && (
               <li role="presentation" className="px-3 pt-2 text-[13px] text-slate">

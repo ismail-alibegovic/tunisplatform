@@ -67,7 +67,7 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
         </div>
 
         <div
-          className="rail-bleed flex snap-x gap-2 overflow-x-auto pb-1 lg:mx-0 lg:flex-col lg:items-start lg:gap-1 lg:overflow-visible lg:px-0"
+          className="flex flex-wrap gap-2 lg:flex-col lg:items-start lg:gap-1"
           role="group"
           aria-label={
             tx(locale, "Filter FAQ by topic", "Filtruj pytania według tematu")
@@ -78,7 +78,7 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
             aria-pressed={activeGroupId === "all"}
             onClick={() => setActiveGroupId("all")}
             className={cn(
-              "inline-flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors cursor-pointer",
+              "inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors cursor-pointer",
               activeGroupId === "all"
                 ? "border-petrol bg-petrol text-ivory"
                 : "border-ink/20 text-ink hover:border-petrol lg:border-transparent lg:hover:bg-linen",
@@ -93,7 +93,7 @@ export function FaqPageClient({ groups }: { groups: FaqCategoryGroup[] }) {
               aria-pressed={activeGroupId === g.id}
               onClick={() => setActiveGroupId(g.id)}
               className={cn(
-                "inline-flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors cursor-pointer",
+                "inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors cursor-pointer",
                 activeGroupId === g.id
                   ? "border-petrol bg-petrol text-ivory"
                   : "border-ink/20 text-ink hover:border-petrol lg:border-transparent lg:hover:bg-linen",

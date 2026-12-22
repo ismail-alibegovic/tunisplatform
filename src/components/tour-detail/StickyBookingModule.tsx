@@ -191,7 +191,7 @@ export function StickyBookingModule({
     if (window.location.hash === BOOKING_HASH && !getDesktopSnapshot()) openSheet();
   }, [openSheet]);
 
-  // Party, date, tier and hotel chosen earlier (hero, catalogue, price list) arrive in the URL.
+  // Party, date, tier and hotel chosen earlier (hero, catalogue) arrive in the URL.
   const search = useSyncExternalStore(
     noSubscription,
     () => window.location.search,

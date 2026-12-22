@@ -3,7 +3,7 @@ import { continueFromDetails, fillGuest } from "./helpers/booking";
 import { showWholeList, waitForInteractive } from "./helpers/ready";
 
 // Acceptance corrections of 21 December 2026: the
-// hotel's own pickup time from the price list to the voucher, circuit dates
+// hotel's own pickup time from the excursion to the voucher, circuit dates
 // across languages. Times are typed from the operator's printed sheets.
 const visible = (page: Page, id: string) => page.getByTestId(id).filter({ visible: true }).first();
 
@@ -27,32 +27,10 @@ async function switchLanguage(page: Page, code: string) {
 }
 
 test.describe("hotel pickup", () => {
-  test("one hotel, one time: price list, weekly schedule, detail, checkout, payment, voucher, booking", async ({ page }) => {
+  test("one hotel, one time: detail, checkout, payment, voucher, booking", async ({ page }) => {
     const slug = "el-jem-kairouan-day"; // KAIR/ELJEM, Habib: 05:45
-    await open(page, "/en/price-list?region=monastir");
-    const times = page.locator(`[data-slug="${slug}"]`).getByTestId("row-times").filter({ visible: true });
-    await expect(times).toContainText("exact time for your hotel");
-    await chooseHotel(page, "price-list", "habib", "monastir-habib");
-    await expect(times).toHaveText(/Planned pickup 05:45/);
-    await expect(page.getByTestId("price-list-listed")).toBeVisible();
-
-    await page.getByTestId("price-list-view-week").click();
-    await expect(page.locator(`[data-testid="week-time"][data-slug="${slug}"]`).first()).toHaveText("Planned pickup 05:45");
-    // An excursion without a printed column never borrows a time.
-    await expect(page.locator('[data-testid="week-time"][data-slug="monastir-ribat-medina-half-day"]').first()).toContainText("confirmed by your guide");
-
-    // The hotel stays when the language changes and after a reload.
-    await switchLanguage(page, "pl");
-    await expect(page.locator(`[data-testid="week-time"][data-slug="${slug}"]`).first()).toHaveText("Planowany odbiór 05:45");
-    await page.reload();
-    await waitForInteractive(page);
-    await expect(page.getByTestId("price-list-hotel-input")).toHaveValue("Habib");
-    await switchLanguage(page, "en");
-
-    await page.getByTestId("price-list-view-list").click();
-    await page.locator(`[data-slug="${slug}"]`).getByRole("link", { name: "View and book" }).filter({ visible: true }).click();
-    await page.waitForURL(/\/en\/tours\/el-jem-kairouan-day/);
-    await waitForInteractive(page);
+    await open(page, `/en/tours/${slug}?city=monastir`);
+    await chooseHotel(page, "booking", "habib", "monastir-habib");
     await expect(page.getByTestId("booking-time")).toHaveText("05:45");
     await switchLanguage(page, "de");
     await expect(page.getByTestId("booking-time")).toHaveText("05:45");
@@ -75,13 +53,7 @@ test.describe("hotel pickup", () => {
     await expect(visible(page, "manage-pickup-time")).toContainText("05:45");
   });
 
-  test("another town clears the hotel in the price list, on the detail page and in the planner", async ({ page }) => {
-    await open(page, "/en/price-list?region=monastir&hotel=monastir-habib");
-    await expect(page.getByTestId("price-list-hotel-input")).toHaveValue("Habib");
-    await page.getByTestId("price-list-region").selectOption("sousse");
-    await expect(page.getByTestId("price-list-hotel-input")).toHaveValue("");
-    await expect(page).not.toHaveURL(/hotel=/);
-    await expect(page.locator('[data-slug="el-jem-kairouan-day"]').getByTestId("row-times").filter({ visible: true })).toContainText("exact time for your hotel");
+  test("another town clears the hotel on the detail page and in the planner", async ({ page }) => {
     // A Monastir hotel in a Sousse link gives no time.
     await open(page, "/en/tours/el-jem-kairouan-day?city=sousse&hotel=monastir-habib");
     await expect(page.getByTestId("booking-time-card")).toHaveCount(0);
@@ -98,14 +70,7 @@ test.describe("hotel pickup", () => {
   });
 
   test("a hotel that is not listed: the guide confirms, everywhere", async ({ page }) => {
-    await open(page, "/en/price-list?region=monastir");
-    await page.getByTestId("price-list-hotel-input").fill("Villa Imaginaire");
-    await page.getByTestId("price-list-hotel-not-listed").click();
-    const row = page.locator('[data-slug="el-jem-kairouan-day"]');
-    await expect(row.getByTestId("row-times").filter({ visible: true })).toContainText("confirmed by your guide");
-    await row.getByRole("link", { name: "View and book" }).filter({ visible: true }).click();
-    await page.waitForURL(/hotelName=Villa/);
-    await waitForInteractive(page);
+    await open(page, "/en/tours/el-jem-kairouan-day?city=monastir&hotelName=Villa%20Imaginaire");
     await expect(page.getByTestId("booking-hotel-input")).toHaveValue("Villa Imaginaire");
     await expect(page.getByTestId("booking-guide-confirms")).toBeVisible();
   });
@@ -113,12 +78,6 @@ test.describe("hotel pickup", () => {
   test("Djerba: €35 and €45 per person and both departures on every surface", async ({ page }) => {
     const culture = "djerba-cultural-and-berber-heritage-day";
     const park = "djerba-crocodile-park-heritage-museum";
-    await open(page, "/en/price-list?region=djerba&hotel=g01-sun-club");
-    for (const [slug, price] of [[culture, "€35"], [park, "€45"]]) {
-      const row = page.locator(`[data-slug="${slug}"]`).filter({ visible: true }).first();
-      await expect(row.getByTestId("price-standard")).toHaveText(price);
-    }
-    await expect(page.locator('[data-slug="djerba-hidden-gems-half-day"]').getByTestId("row-times").filter({ visible: true })).toContainText("Morning 07:00 · Afternoon 13:15");
     for (const [slug, price] of [[culture, "€35"], [park, "€45"]]) {
       await open(page, `/en/tours/${slug}`);
       await expect(page.locator("main")).toContainText(price);

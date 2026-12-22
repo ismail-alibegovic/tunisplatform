@@ -12,7 +12,6 @@ const PAGES = [
   "/circuits/ten-day-grand-tour-of-tunisia",
   "/destinations/djerba",
   "/build-your-trip",
-  "/price-list",
   "/map",
 ];
 
@@ -41,7 +40,7 @@ for (const lang of LOCALES) {
 }
 
 test("Bosnian dates and prices use Bosnian forms in the browser", async ({ page }) => {
-  await page.goto("/bs/price-list");
+  await page.goto("/bs/tours");
   await waitForInteractive(page);
   const formatted = await page.evaluate(() => [
     new Intl.DateTimeFormat("sr-Latn-BA", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 11, 1))),
@@ -63,7 +62,7 @@ test("no hydration error when a page is opened days after the build", async ({ p
       errors.push(`${page.url()}: ${message.text()}`);
     }
   });
-  for (const path of ["/it", "/it/tours/el-jem-kairouan-monastir-heritage", "/en/build-your-trip", "/en/circuits/ten-day-grand-tour-of-tunisia", "/it/price-list?region=monastir&hotel=monastir-habib", "/pl/packages/essential-tunisia"]) {
+  for (const path of ["/it", "/it/tours/el-jem-kairouan-monastir-heritage", "/en/build-your-trip", "/en/circuits/ten-day-grand-tour-of-tunisia", "/it/tours/el-jem-kairouan-day?city=monastir&hotel=monastir-habib", "/pl/packages/essential-tunisia"]) {
     await page.goto(path);
     await waitForInteractive(page);
   }

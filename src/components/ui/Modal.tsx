@@ -76,7 +76,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
+      className="popup fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
       role="presentation"
     >
       <div
@@ -133,8 +133,9 @@ export function Modal({
         </div>
 
         <div
+          data-testid="popup-body"
           className={cn(
-            "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6",
+            "popup-body min-h-0 flex-1 px-5 py-5 sm:px-7 sm:py-6",
             !footer && "pb-safe-plus",
             contentClassName,
           )}

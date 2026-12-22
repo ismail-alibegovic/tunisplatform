@@ -2518,7 +2518,21 @@ function TripBuilderPlanner({
                         className="field rounded-full pl-10"
                       />
                     </div>
-                    <div className="rail-bleed flex shrink-0 gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible">
+                    <select
+                      aria-label={tx(locale, "Category", "Kategoria")}
+                      data-testid="tb-category-select"
+                      value={catalogCategory}
+                      onChange={(e) => setCatalogCategory(e.target.value as typeof catalogCategory)}
+                      className="field sm:hidden"
+                    >
+                      <option value="all">{copy.picker.allCategories}</option>
+                      {categories.map((cat) => (
+                        <option key={cat.slug} value={cat.slug}>
+                          {cat.name}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="hidden shrink-0 flex-wrap gap-1.5 sm:flex">
                       <button
                         type="button"
                         onClick={() => setCatalogCategory("all")}
@@ -2740,7 +2754,7 @@ function TripBuilderPlanner({
                         className="field rounded-full pl-10"
                       />
                     </div>
-                    <div className="rail-bleed flex gap-1.5 overflow-x-auto sm:flex-wrap">
+                    <div className="flex flex-wrap gap-1.5">
                       <button
                         type="button"
                         onClick={() => setAttractionRegion("all")}
@@ -3650,7 +3664,7 @@ function TripBuilderPlanner({
                 : copy.plan.replace
             }
           >
-            <div className="max-h-[60vh] space-y-2.5 overflow-y-auto pr-1">
+            <div className="space-y-2.5">
               {tours.map((tour) => (
                 <button
                   key={tour.slug}

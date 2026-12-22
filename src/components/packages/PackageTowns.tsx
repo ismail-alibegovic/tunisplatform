@@ -30,7 +30,7 @@ export function PackageTowns<T extends DepartureHubSlug | null>({
         role="group"
         aria-labelledby="package-towns-label"
         data-testid="package-towns"
-        className="rail-bleed flex min-w-0 gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible"
+        className="flex min-w-0 flex-wrap gap-1.5"
       >
         {towns.map((town) => {
           const active = town === value;
@@ -42,7 +42,7 @@ export function PackageTowns<T extends DepartureHubSlug | null>({
               aria-pressed={active}
               onClick={() => onChange(town)}
               className={cn(
-                "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 text-[15px] font-bold transition-colors",
+                "min-h-11 cursor-pointer whitespace-nowrap rounded-full border px-4 text-[15px] max-sm:grow font-bold transition-colors",
                 tone === "dark"
                   ? active ? "border-ivory bg-ivory text-petrol-deep" : "border-ivory/30 hover:border-ivory"
                   : active ? "border-petrol bg-petrol text-ivory" : "border-ink/20 hover:border-petrol",

@@ -438,7 +438,8 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await page.getByTestId("tb-tab-transfer").click();
     await expect(page.getByTestId("transfer-enquiry-form")).toBeVisible();
 
-    await page.locator("#transfer-destination").fill("Iberostar Skanes Monastir");
+    await page.getByTestId("transfer-to-town").selectOption("monastir");
+    await page.getByTestId("transfer-to-hotel").fill("Iberostar Skanes");
     await page.locator("#transfer-date").fill(SUMMER_DATE);
     await page.locator("#transfer-time").fill("14:30");
     await page.locator("#transfer-flight").fill("TU 721");

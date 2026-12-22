@@ -184,7 +184,7 @@ export function resolvePickup(input: {
   return { kind: "scheduled", time, hotel: toListed(sheet, hotel), session: null, source: "mainland-sheet" };
 }
 
-/** Earliest and latest printed pickup in a town, for price lists and schedules. */
+/** Earliest and latest printed pickup in a town, for schedules. */
 export function pickupRangeFor(
   tourSlug: string,
   city: string | null | undefined,

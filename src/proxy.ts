@@ -84,6 +84,16 @@ export function proxy(request: NextRequest) {
     );
   }
 
+  // The price list is gone: prices stand on the excursions, circuits and
+  // packages themselves. An old link opens the excursions of the same town.
+  const priceList = pathname.match(/^(?:\/([a-z]{2}))?\/price-list$/);
+  if (priceList && (!priceList[1] || isActiveLocale(priceList[1]))) {
+    const url = buildRedirectUrl(request, `/${priceList[1] ?? preferredLocale}/tours`);
+    const town = url.searchParams.get("region");
+    url.search = town && town !== "all" ? `?city=${encodeURIComponent(town)}` : "";
+    return NextResponse.redirect(url, 307);
+  }
+
   // 3. Check leading segment for locale prefix
   const segments = pathname.split("/").filter(Boolean);
   const firstSegment = segments[0];

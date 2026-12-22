@@ -867,7 +867,7 @@ export const plMessages: Messages = {
     ],
     transferTitle: "Transfer VIP i odbiór z lotniska",
     transferSubtitle:
-      "Potrzebujesz bezpośredniego przejazdu z lotniska Monastyr, Enfidha lub Tunis albo między miastami? Wyślij zgłoszenie poniżej.",
+      "Potrzebujesz bezpośredniego przejazdu z lotniska Monastyr, Enfidha, Tunis lub Dżerba albo między miastami? Wyślij zgłoszenie poniżej.",
     toursTitle: "Wycieczki dostępne w Opcji VIP",
     toursSubtitle:
       "Każdą z poniższych tras zarezerwujesz bezpośrednio w Opcji VIP lub zamówisz z indywidualną wyceną.",
@@ -930,12 +930,9 @@ export const plMessages: Messages = {
       directions: {
         airportToHotel: "Lotnisko → Hotel",
         hotelToAirport: "Hotel → Lotnisko",
-        vipTransfer: "Transfer VIP między punktami",
+        vipTransfer: "Między miastami",
       },
-      airportLabel: "Lotnisko lub miejsce odbioru",
-      airportPlaceholder: "np. Lotnisko Monastyr Habib Bourguiba (MIR)",
       destinationLabel: "Miasto docelowe lub hotel",
-      destinationPlaceholder: "np. Iberostar Selection Kuriat Palace, Skanes",
       dateLabel: "Data",
       timeLabel: "Godzina lotu lub odbioru",
       adultsLabel: "Dorośli",

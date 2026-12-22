@@ -50,6 +50,9 @@ export function SeasonPlanner({
   const now = today
     ? getRecommendedSeasonsForMonth(Number(today.slice(5, 7)))[0]
     : null;
+  // The time of year it is now stands first, the rest follow as they come.
+  const first = now ? SEASONS.indexOf(now) : 0;
+  const fromNow = [...SEASONS.slice(first), ...SEASONS.slice(0, first)];
   const guide = copy.guide[season];
   const focus = getSeasonFocus(season, month);
   const picks = pickSeasonalTrips(tours, circuits, season, city, 4, month);
@@ -65,17 +68,20 @@ export function SeasonPlanner({
         <h2 className="type-display-section">
           <SplitTitle parts={copy.title} />
         </h2>
-        <p className="max-w-md leading-snug text-slate">
+        <p className="max-w-md leading-snug text-slate max-sm:hidden">
           {copy.body}
         </p>
       </div>
 
+      <p id="season-tabs-label" className="mt-4 font-semibold sm:mt-6">
+        {copy.group}
+      </p>
       <div
         role="group"
-        aria-label={copy.group}
-        className="rail-bleed mt-6 flex gap-2 overflow-x-auto sm:mt-6 sm:flex-wrap sm:overflow-visible"
+        aria-labelledby="season-tabs-label"
+        className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
       >
-        {SEASONS.map((value) => (
+        {fromNow.map((value) => (
           <button
             key={value}
             type="button"
@@ -83,7 +89,7 @@ export function SeasonPlanner({
             aria-pressed={season === value}
             onClick={() => choose(value)}
             className={cn(
-              "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-5 text-base font-bold tracking-[-0.015em] transition-colors",
+              "min-h-11 cursor-pointer whitespace-nowrap rounded-full border px-3 text-base font-bold tracking-[-0.015em] transition-colors max-sm:first:col-span-2 sm:px-5",
               season === value
                 ? "border-petrol bg-petrol text-ivory"
                 : "border-ink/20 hover:border-petrol",
@@ -111,7 +117,7 @@ export function SeasonPlanner({
           data-testid="season-guide"
           className="on-dark relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-petrol-deep px-6 pb-6 text-ivory sm:rounded-[2.25rem] sm:px-9 sm:pb-8 "
         >
-          <div className="relative -z-10 -mx-6 -mb-7 min-h-[10.5rem] flex-1 sm:-mx-9 sm:-mb-10 sm:min-h-[13rem]">
+          <div className="relative -z-10 -mx-6 -mb-7 min-h-[8.5rem] flex-1 sm:-mx-9 sm:-mb-10 sm:min-h-[13rem]">
             <Image
               key={season}
               src={photos[season].src}
@@ -142,7 +148,7 @@ export function SeasonPlanner({
             </p>
           )}
           {limits.resting > 0 && (
-            <p className="mt-2 max-w-xl text-[15px] text-ivory/85">
+            <p className="mt-2 max-w-xl text-[15px] text-ivory/85 max-sm:hidden">
               {fill(copy.resting, { count: limits.resting, city: cityName })}
             </p>
           )}

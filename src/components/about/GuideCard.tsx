@@ -30,10 +30,13 @@ export function GuideCard({
   guide,
   locale,
   size = "sm",
+  bioClassName,
 }: {
   guide: Guide;
   locale: ActiveLocale;
   size?: "sm" | "lg";
+  /** The homepage leaves the story to the team page on a phone. */
+  bioClassName?: string;
 }) {
   const copy = getSiteCopy(locale).team;
   const text = pickLocalized(guide, locale);
@@ -86,6 +89,7 @@ export function GuideCard({
           className={cn(
             "mt-2 leading-relaxed",
             large ? "max-w-xl text-lg" : "text-[15px]",
+            bioClassName,
           )}
         >
           {text.bio}

@@ -527,7 +527,7 @@ export function TourDetailClient({
           <nav
             aria-label={copy.jump.label}
             data-testid="tour-jump-nav"
-            className="rail-bleed mt-6 flex gap-2 overflow-x-auto sm:flex-wrap"
+            className="mt-6 flex flex-wrap gap-2"
           >
             {(
               [

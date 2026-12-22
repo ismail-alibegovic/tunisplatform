@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/Button";
 import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { Shelf } from "@/components/ui/Shelf";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
@@ -46,7 +47,7 @@ export function Handpicked({
         </h2>
         {catalogue("shrink-0 max-sm:hidden")}
       </div>
-      <ul className="rail-bleed rail-grid-sm mt-4 flex snap-x gap-3 overflow-x-auto sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-4">
+      <Shelf count={tours.length} className="rail-bleed rail-grid-sm mt-4 flex snap-x gap-3 overflow-x-auto sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-4">
         {tours.map((tour) => {
           const city = resolveViewCity(tour, preferredDepartureCity);
           const dep = tour.departures[city];
@@ -91,7 +92,7 @@ export function Handpicked({
             </li>
           );
         })}
-      </ul>
+      </Shelf>
       {catalogue("mt-4 w-full sm:hidden")}
     </section>
   );

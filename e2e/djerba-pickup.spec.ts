@@ -110,12 +110,6 @@ test.describe("Djerba hotel pickup", () => {
     await expect(page.getByTestId("checkout-summary-pickup-time")).toContainText("06:45");
   });
 
-  test("the price list gives the pickup range for Djerba, not a fixed time", async ({ page }) => {
-    await page.goto(`/en/price-list?region=djerba`);
-    await expect(page.locator("main")).toContainText(/Hotel pickup/i);
-    await expect(page.locator("main")).toContainText(/exact time for your hotel/i);
-  });
-
   test("the Djerba page finds a pickup time by hotel", async ({ page }) => {
     await page.goto(`/en/destinations/djerba`);
     await waitForInteractive(page);

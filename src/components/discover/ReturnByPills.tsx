@@ -36,7 +36,7 @@ export function ReturnByPills({
         role="group"
         aria-labelledby={`${testId}-label`}
         data-testid={testId}
-        className="rail-bleed mt-1.5 flex gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible"
+        className="mt-1.5 flex flex-wrap gap-1.5"
       >
         {RETURN_BY_VALUES.map((option) => (
           <button

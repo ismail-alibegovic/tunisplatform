@@ -454,6 +454,44 @@ select.field-bare {
 }
 
 /* Horizontal shelves: cards run to the screen edge on phones and snap. */
+/* Popups stand still. The page behind never moves, and what is inside moves up
+   and down only: no field, however wide a browser draws it, lets a finger
+   drag the popup sideways. */
+@layer components {
+  .popup {
+    touch-action: pinch-zoom;
+  }
+
+  .popup-body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* Columns and fields share the width of the popup, never more. */
+  .popup-body .grid {
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .popup-body :is(input, select, textarea, fieldset) {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* An iPhone draws date and time fields to a width of its own unless told not to. */
+@supports (-webkit-touch-callout: none) {
+  input:is([type="date"], [type="time"]) {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:is([type="date"], [type="time"])::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+
 .rail-bleed {
   /* Keeps hidden labels of cards further along inside the shelf. */
   position: relative;

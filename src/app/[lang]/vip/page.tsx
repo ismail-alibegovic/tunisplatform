@@ -1,8 +1,8 @@
-import { getSiteCopy } from "@/lib/i18n/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Car, Clock3, Footprints, Users } from "lucide-react";
+import type { ReactNode } from "react";
 import { ExcursionFinder } from "@/components/tours/ExcursionFinder";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -11,16 +11,13 @@ import { VipEnquiryForm } from "@/components/vip/VipEnquiryForm";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
 import { getMessages } from "@/lib/i18n";
-import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import { getLocalizedCatalogService } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
-import { toTourView } from "@/lib/tourView";
+import { cn } from "@/lib/utils";
 
 type Params = Promise<{ lang: string }>;
-
-const EXAMPLE_TOUR = "el-jem-kairouan-monastir-heritage";
 
 export async function generateMetadata({
   params,
@@ -37,6 +34,51 @@ export async function generateMetadata({
   };
 }
 
+const POINT_ICONS = [Users, Footprints, Clock3, Car];
+
+/** One way to spend the day, told in the same four points as the other. */
+function ExperienceCard({
+  title,
+  lead,
+  points,
+  vip = false,
+  className,
+  iconClassName,
+  children,
+}: {
+  title: string;
+  lead: string;
+  points: string[][];
+  vip?: boolean;
+  className?: string;
+  iconClassName?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <article className={cn("rounded-[1.75rem] p-6 sm:p-9", className)}>
+      <h3 className="text-[1.6rem] leading-none tracking-[-0.03em] sm:text-[2rem]">{title}</h3>
+      <p className="mt-3 max-w-md text-lg leading-snug">{lead}</p>
+      <ul className={cn("mt-6 grid gap-x-8 gap-y-5", vip && "sm:grid-cols-2")}>
+        {points.map(([label, text], i) => {
+          const Icon = POINT_ICONS[i];
+          return (
+            <li key={label} data-testid={vip ? "vip-point" : "standard-point"} className="flex gap-3.5">
+              <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-full", iconClassName)}>
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="min-w-0 leading-snug">
+                <strong className="block font-extrabold">{label}</strong>
+                {text}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+      {children}
+    </article>
+  );
+}
+
 export default async function VipPage({ params }: { params: Params }) {
   const { lang } = await params;
   if (!isActiveLocale(lang)) notFound();
@@ -50,8 +92,6 @@ export default async function VipPage({ params }: { params: Params }) {
   const tours = catalog
     .getAllTours()
     .filter((tour) => tour.tourTypes.includes("private"));
-  const example = tours.find((tour) => tour.slug === EXAMPLE_TOUR);
-  const prices = example && toTourView(example).departures.monastir;
   const hero = photo("sidi-bou-said-door");
 
   return (
@@ -100,69 +140,30 @@ export default async function VipPage({ params }: { params: Params }) {
           </h2>
           <p className="max-w-md text-lg text-slate">{copy.compareBody}</p>
         </div>
-        <table className="mt-10 w-full border-t border-ink/15 text-left">
-          <thead>
-            <tr className="align-bottom">
-              <td className="hidden w-[22%] sm:table-cell" />
-              <th className="w-1/2 py-4 pr-4 text-lg leading-tight font-extrabold tracking-[-0.02em] sm:w-[39%] sm:text-2xl">
-                {terminology.standardExperience}
-              </th>
-              <th className="rounded-t-[1.25rem] bg-aqua px-4 py-4 text-lg leading-tight font-extrabold tracking-[-0.02em] sm:px-7 sm:text-2xl">
-                {terminology.vipExperience}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {copy.rows.map(([label, standard, vip]) => (
-              <tr key={label} className="border-t border-ink/10 align-top">
-                <th className="hidden py-5 pr-4 font-bold sm:table-cell">
-                  {label}
-                </th>
-                <td className="py-4 pr-4 leading-relaxed sm:py-5">
-                  <span className="block text-sm text-slate sm:hidden">
-                    {label}
-                  </span>
-                  {standard}
-                </td>
-                <td className="bg-aqua px-4 py-4 leading-relaxed sm:px-7 sm:py-5">
-                  <span className="block text-sm sm:hidden">{label}</span>
-                  {vip}
-                </td>
-              </tr>
-            ))}
-            {example && prices?.standard && prices.vip && (
-              <tr className="border-t border-ink/10 align-top">
-                <th className="hidden py-5 pr-4 font-bold sm:table-cell">
-                  {copy.example}
-                  <LocaleLink
-                    href={`/tours/${example.slug}`}
-                    className="mt-1 block text-[15px] font-medium underline decoration-terracotta decoration-2 underline-offset-4"
-                  >
-                    {example.title}
-                  </LocaleLink>
-                </th>
-                <td className="py-5 pr-4 text-4xl font-extrabold tracking-[-0.05em] sm:text-6xl">
-                  <span className="mb-1 block text-sm font-normal tracking-normal text-slate sm:hidden">
-                    {copy.example}: {example.title}
-                  </span>
-                  {formatPriceEur(prices.standard, lang)}
-                  <span className="mt-2 block text-sm font-medium tracking-normal">
-                    {getSiteCopy(lang).demo.rates}
-                  </span>
-                </td>
-                <td className="rounded-b-[1.25rem] bg-aqua px-4 py-5 text-4xl font-extrabold tracking-[-0.05em] sm:px-7 sm:text-6xl">
-                  <span className="mb-1 block text-sm font-normal tracking-normal sm:hidden">
-                    {copy.example}: {example.title}
-                  </span>
-                  {formatPriceEur(prices.vip, lang)}
-                  <span className="mt-2 block text-sm font-medium tracking-normal">
-                    {getSiteCopy(lang).demo.rates}
-                  </span>
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+        <div data-testid="vip-compare" className="mt-6 grid gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-[1fr_1.25fr]">
+          <ExperienceCard
+            title={terminology.standardExperience}
+            lead={copy.standardLead}
+            points={copy.points.map(([label, standard]) => [label, standard])}
+            className="bg-paper"
+            iconClassName="bg-linen text-petrol"
+          />
+          <ExperienceCard
+            vip
+            title={terminology.vipExperience}
+            lead={copy.vipLead}
+            points={copy.points.map(([label, , vip]) => [label, vip])}
+            className="on-dark bg-petrol-deep text-ivory"
+            iconClassName="bg-terracotta text-petrol-deep"
+          >
+            <a
+              href="#vip-enquiry"
+              className={buttonVariants({ size: "lg", className: "mt-6 max-sm:w-full" })}
+            >
+              {copy.ctaAsk} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </a>
+          </ExperienceCard>
+        </div>
       </section>
 
       <section

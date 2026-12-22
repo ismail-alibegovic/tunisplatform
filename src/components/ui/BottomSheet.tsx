@@ -93,7 +93,7 @@ export function BottomSheet({
   return (
     <div
       className={cn(
-        "fixed inset-0 z-50 flex",
+        "popup fixed inset-0 z-50 flex",
         isFullscreen
           ? "items-stretch justify-center p-0"
           : "items-end justify-center sm:items-center sm:p-6",
@@ -164,8 +164,9 @@ export function BottomSheet({
         </div>
 
         <div
+          data-testid="popup-body"
           className={cn(
-            "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-3 sm:px-7 sm:pb-7",
+            "popup-body min-h-0 flex-1 px-5 py-3 sm:px-7 sm:pb-7",
             !footer && "pb-safe-plus",
             contentClassName,
           )}

@@ -8,7 +8,7 @@
  *
  * Every date check on the site goes through `validateAvailabilityForDate`,
  * which calls `circuitSeasonViolation` here, so the catalogue, product pages,
- * planner, saved, compare, packages, price list and booking all agree.
+ * planner, saved, compare, packages, and booking all agree.
  */
 import { CIRCUIT_MIN_DAYS } from "@/lib/publicCatalogue";
 

@@ -35,7 +35,7 @@ const en = {
   bridge: {
     tours: "Longer than two days? Our circuits cross the country in three to thirteen.",
     plan: "Would you rather have the whole journey arranged, nights included?",
-    vipTitle: ["A private journey,", "start to finish."],
+    vipTitle: ["A VIP journey,", "start to finish."],
     vipBody: "Your own vehicle, your own pace, and a route drawn up for your party. The price comes on request.",
     vipCta: "Request a VIP journey",
   },
@@ -386,7 +386,7 @@ const pl: JourneysCopy = {
   bridge: {
     tours: "Masz więcej niż dwa dni? Objazdy prowadzą przez kraj od trzech do trzynastu dni.",
     plan: "Wolisz, żebyśmy ułożyli całą podróż, razem z noclegami?",
-    vipTitle: ["Prywatna podróż", "od początku do końca."],
+    vipTitle: ["Podróż VIP", "od początku do końca."],
     vipBody: "Własny pojazd, własne tempo i trasa ułożona dla Waszej grupy. Cenę podajemy na zapytanie.",
     vipCta: "Poproś o podróż VIP",
   },

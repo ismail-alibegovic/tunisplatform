@@ -1,6 +1,5 @@
 "use client";
 
-import { getSiteCopy } from "@/lib/i18n/site";
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -225,7 +224,7 @@ export function CollectionPlannerClient({
                       : formatPriceEur(start.amount, locale)}
                     {!start.isOnRequest && start.amount !== null && (
                       <span className="block text-sm font-medium tracking-normal text-slate">
-                        {messages.pricing.perPerson} · {getSiteCopy(locale).demo.rates}
+                        {messages.pricing.perPerson}
                       </span>
                     )}
                   </p>
@@ -256,7 +255,7 @@ export function CollectionPlannerClient({
         </p>
         {perPersonSum > 0 && (
           <p className="mt-2">
-            {copy.perPerson} · {getSiteCopy(locale).demo.rates}
+            {copy.perPerson}
             {quoteNote && `, ${quoteNote}`}
           </p>
         )}

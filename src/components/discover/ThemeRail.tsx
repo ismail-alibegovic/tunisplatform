@@ -8,7 +8,7 @@ import { THEMES } from "@/lib/themes";
 /** Doorways that lead in autumn and winter. */
 const COOL_FIRST = new Set(["culture", "sahara", "hidden-gems"]);
 
-/** Eight doorways into the catalogue: one swipe on a phone, one row on a desk. */
+/** Eight doorways into the catalogue, all in sight: two rows on a phone, one on a desk. */
 export function ThemeRail({
   locale,
   photo,
@@ -26,12 +26,12 @@ export function ThemeRail({
       <h2 id="theme-rail" className="type-display-section">
         {copy.title}
       </h2>
-      <SeasonalRail className="rail-bleed mt-3 flex snap-x gap-3 overflow-x-auto pb-1 sm:mt-8 lg:grid lg:grid-cols-8 lg:items-end lg:gap-4">
+      <SeasonalRail className="mt-3 grid grid-cols-4 gap-x-2.5 gap-y-3 sm:mt-8 sm:gap-4 lg:grid-cols-8 lg:items-end">
         {THEMES.map((theme) => (
           <li
             key={theme.key}
             data-cool-first={COOL_FIRST.has(theme.key) || undefined}
-            className="w-[6.6rem] shrink-0 snap-start sm:w-36 lg:w-auto"
+            className="min-w-0"
           >
             <LocaleLink
               href={theme.href}
@@ -39,7 +39,7 @@ export function ThemeRail({
               className="group block"
             >
               <span
-                className="relative block aspect-square overflow-hidden rounded-[1.25rem] bg-aqua lg:aspect-[4/5]"
+                className="relative block aspect-square overflow-hidden rounded-2xl bg-aqua sm:aspect-[5/4] sm:rounded-[1.25rem] lg:aspect-[4/5]"
               >
                 <Image
                   src={photo(theme.photo).src}
@@ -49,7 +49,7 @@ export function ThemeRail({
                   className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                 />
               </span>
-              <span className="mt-2 block min-h-[2.4em] text-[14px] sm:text-[15px] font-bold leading-[1.15] tracking-[-0.015em] transition-colors group-hover:text-accent lg:text-[17px]">
+              <span className="mt-1.5 block hyphens-auto text-[13px] font-bold leading-[1.15] sm:min-h-[2.4em] sm:text-[15px] tracking-[-0.015em] transition-colors group-hover:text-accent lg:text-[17px]">
                 {copy.items[theme.key]}
               </span>
             </LocaleLink>

@@ -128,6 +128,7 @@ test.describe("Homepage booking card, season planner and map", () => {
     page,
   }) => {
     await page.goto("/en");
+    await waitForInteractive(page);
     await page.getByTestId("season-tab-peak-summer").click();
     await expect(page.getByTestId("season-pick")).toHaveCount(4);
     await expect(page.getByTestId("season-guide")).toContainText(

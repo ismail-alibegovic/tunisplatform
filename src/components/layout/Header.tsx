@@ -33,7 +33,7 @@ const LOCALE_NAMES = Object.fromEntries(
   ACTIVE_LOCALES.map((code) => [code, LOCALE_REGISTRY[code].nativeName]),
 ) as Record<ActiveLocale, string>;
 
-function getExcursionGroups(nav: SiteCopy["nav"], locale: ActiveLocale) {
+function getExcursionGroups(nav: SiteCopy["nav"]) {
   return [
     {
       title: nav.byTime,
@@ -41,7 +41,6 @@ function getExcursionGroups(nav: SiteCopy["nav"], locale: ActiveLocale) {
         { label: nav.halfDay, href: "/tours?duration=half-day" },
         { label: nav.fullDay, href: "/tours?duration=full-day" },
         { label: nav.sahara, href: "/sahara" },
-        { label: tx(locale, "Price list and weekly schedule", "Cennik i plan tygodnia"), href: "/price-list" },
       ],
     },
     {
@@ -190,7 +189,7 @@ export function Header() {
 
   const hubs = getLocalizedDepartureHubs(locale);
   const city = getDepartureHubMeta(preferredDepartureCity, locale) ?? hubs[0];
-  const groups = getExcursionGroups(nav, locale);
+  const groups = getExcursionGroups(nav);
   const savedCount = isHydrated
     ? savedTourSlugs.length + savedCollectionSlugs.length
     : 0;
@@ -556,7 +555,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label={tx(locale, "Navigation menu", "Menu nawigacji")}
-          className="fixed inset-0 z-50 lg:hidden"
+          className="popup fixed inset-0 z-50 lg:hidden"
         >
           <div
             ref={drawerRef}
@@ -582,7 +581,7 @@ export function Header() {
               </button>
             </div>
 
-            <div className="page-shell min-h-0 flex-1 overflow-y-auto overscroll-contain pb-8">
+            <div data-testid="popup-body" className="popup-body page-shell min-h-0 flex-1 pb-8">
               <nav
                 aria-label={
                   tx(locale, "Mobile navigation", "Nawigacja mobilna")
@@ -591,7 +590,6 @@ export function Header() {
                 <ul className="pt-3">
                   {[
                     { href: "/tours", label: nav.all },
-                    { href: "/price-list", label: tx(locale, "Price list", "Cennik") },
                     { href: "/circuits", label: journeys.nav.circuits },
                     { href: "/build-your-trip", label: nav.plan },
                     { href: "/tailor-made", label: journeys.nav.tailorMade },

@@ -1,15 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  Car,
-  CheckCircle2,
-  FileCheck2,
-  Minus,
-  Plane,
-  Plus,
-  Send,
-} from "lucide-react";
+import { CheckCircle2, FileCheck2, Minus, Plus, Send } from "lucide-react";
+import { TransferRouteFields } from "@/components/trip-builder/TransferRouteFields";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useLocale } from "@/context/LocaleContext";
@@ -20,11 +13,11 @@ import {
   formatDateLocalized,
   pluralizePl,
 } from "@/lib/i18n/formatting";
+import { emptyRoute, routeErrors, routeText, type TransferRoute } from "@/lib/transfers";
 import { quoteService } from "@/lib/services/quoteService";
 import { addDaysToIsoDate, cn, toIsoDateString } from "@/lib/utils";
 import {
   TransferRequestInputSchema,
-  type TransferDirection,
   type TransferRequest,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
@@ -34,13 +27,25 @@ export interface TransferEnquiryFormProps {
   className?: string;
 }
 
-const CUSTOM_PICKUP_VALUE = "__custom__";
-
 const FIELD_CLASS =
   "field mt-1.5 min-w-0 max-w-full";
 
 function getDefaultTransferDate(): string {
   return addDaysToIsoDate(toIsoDateString(new Date()), 5) ?? "2026-06-15";
+}
+
+function StepButton({
+  label,
+  ...props
+}: { label: string } & React.ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-ink/20 transition-colors hover:bg-linen disabled:cursor-default disabled:opacity-40"
+      {...props}
+    />
+  );
 }
 
 export function TransferEnquiryForm({
@@ -51,29 +56,8 @@ export function TransferEnquiryForm({
   const tf = messages.tripBuilder.transferForm;
   const { isHydrated } = useTravelPreferences();
 
-  const directionOptions: {
-    id: TransferDirection;
-    label: string;
-  }[] = useMemo(
-    () => [
-      { id: "airport-to-hotel", label: tf.directions.airportToHotel },
-      { id: "hotel-to-airport", label: tf.directions.hotelToAirport },
-      { id: "private-transfer", label: tf.directions.vipTransfer },
-    ],
-    [tf],
-  );
-
-  const airportPresets = useMemo(
-    () =>
-      [tx(locale, "Monastir Habib Bourguiba (MIR)", "Lotnisko Monastir Habib Bourguiba (MIR)"), tx(locale, "Enfidha-Hammamet (NBE)", "Lotnisko Enfidha-Hammamet (NBE)"), tx(locale, "Tunis-Carthage (TUN)", "Lotnisko Tunis-Kartagina (TUN)")],
-    [locale],
-  );
-
-  const [direction, setDirection] =
-    useState<TransferDirection>("airport-to-hotel");
-  const [airportSelect, setAirportSelect] = useState<string>(airportPresets[0]);
-  const [customPickup, setCustomPickup] = useState<string>("");
-  const [destinationOrHotel, setDestinationOrHotel] = useState<string>("");
+  const [route, setRoute] = useState<TransferRoute>(emptyRoute);
+  const [missing, setMissing] = useState<("from" | "to")[]>([]);
   const [date, setDate] = useState<string>(() => getDefaultTransferDate());
   const [time, setTime] = useState<string>("14:30");
   const [adults, setAdults] = useState<number>(2);
@@ -95,31 +79,8 @@ export function TransferEnquiryForm({
     return quoteService.listTransferRequests();
   }, [isHydrated, listVersion]);
 
-  const resolvedAirportSelect = airportPresets.includes(airportSelect)
-    ? airportSelect
-    : airportSelect === CUSTOM_PICKUP_VALUE
-      ? CUSTOM_PICKUP_VALUE
-      : airportPresets[0];
-
-  const usesCustomPickup =
-    direction === "private-transfer" ||
-    resolvedAirportSelect === CUSTOM_PICKUP_VALUE;
-
-  const handleDirectionChange = (next: TransferDirection) => {
-    setDirection(next);
-    if (next === "private-transfer") {
-      setAirportSelect(CUSTOM_PICKUP_VALUE);
-    } else if (airportSelect === CUSTOM_PICKUP_VALUE) {
-      setAirportSelect(airportPresets[0]);
-    }
-  };
-
   const getLocalizedError = (key: string, fallback: string): string => {
     switch (key) {
-      case "airport":
-        return tx(locale, "Airport or pickup point is required", "Podaj lotnisko lub miejsce odbioru.");
-      case "destinationOrHotel":
-        return tx(locale, "Destination city or hotel is required", "Podaj miasto docelowe lub nazwę hotelu.");
       case "date":
         return locale === "en"
           ? fallback
@@ -141,14 +102,11 @@ export function TransferEnquiryForm({
     event.preventDefault();
     setErrors({});
 
-    const resolvedAirport = usesCustomPickup
-      ? customPickup.trim()
-      : resolvedAirportSelect;
-
+    const open = routeErrors(route);
+    setMissing(open);
     const payload = {
-      direction,
-      airport: resolvedAirport,
-      destinationOrHotel: destinationOrHotel.trim(),
+      direction: route.direction,
+      ...routeText(route, locale),
       date,
       time: time.trim(),
       adults,
@@ -163,9 +121,9 @@ export function TransferEnquiryForm({
     };
 
     const parsed = TransferRequestInputSchema.safeParse(payload);
-    if (!parsed.success) {
+    if (!parsed.success || open.length > 0) {
       const nextErrors: Record<string, string> = {};
-      for (const issue of parsed.error.issues) {
+      for (const issue of parsed.error?.issues ?? []) {
         const key = String(issue.path[0] ?? "form");
         if (!nextErrors[key]) {
           nextErrors[key] = getLocalizedError(key, issue.message);
@@ -183,14 +141,16 @@ export function TransferEnquiryForm({
   const resetForm = () => {
     setReceipt(null);
     setErrors({});
-    setDestinationOrHotel("");
+    setRoute(emptyRoute());
     setFlightNumber("");
     setNotes("");
   };
 
-  const directionLabel =
-    directionOptions.find((d) => d.id === (receipt?.direction ?? direction))
-      ?.label ?? tf.directions.vipTransfer;
+  const directionLabel = {
+    "airport-to-hotel": tf.directions.airportToHotel,
+    "hotel-to-airport": tf.directions.hotelToAirport,
+    "private-transfer": tf.directions.vipTransfer,
+  }[receipt?.direction ?? route.direction];
 
   const formatLuggageCount = (count: number) =>
     locale === "pl"
@@ -304,26 +264,17 @@ export function TransferEnquiryForm({
             className,
           )}
         >
-          {/* Deep Petrol Editorial Header Strip */}
-          <div className="on-dark bg-petrol-deep px-6 py-5 sm:px-8 sm:py-6 text-ivory flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-aqua">
-                <Car className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-                <span>{messages.terminology.vipTransfer}</span>
-              </p>
-              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl tracking-[-0.03em] text-ivory">
-                {tx(locale, "VIP Transfer Enquiry", "Zapytanie o Transfer VIP")}
-              </h2>
-              <p className="mt-1.5 text-sm text-ivory/80 leading-relaxed max-w-xl">
-                {tx(locale, "Request an airport pickup, airport drop-off, or city-to-city VIP transfer in Tunisia. All transfers are priced on request and confirmed directly by the local operator.", "Zamów odbiór z lotniska, dowóz na lotnisko lub indywidualny Transfer VIP między miastami w Tunezji. Wszystkie transfery wyceniane są indywidualnie (Cena na zapytanie) i potwierdzane przez lokalnego organizatora.")}
-              </p>
-            </div>
-            <Badge
-              tone="aqua"
-              className="bg-petrol text-aqua border-aqua/35"
-            >
-              {messages.terminology.priceOnRequest}
-            </Badge>
+          <div className="on-dark bg-petrol-deep px-5 py-5 text-ivory sm:px-8">
+            <h2 className="font-display text-2xl tracking-[-0.03em] text-ivory sm:text-3xl">
+              {tx(locale, "Your VIP transfer", "Twój transfer VIP")}
+            </h2>
+            <p className="mt-1.5 max-w-xl text-[15px] leading-snug text-ivory/85">
+              {tx(
+                locale,
+                "A car only for your party, from the airport to your hotel, back again, or between two towns. We send you the price for your route.",
+                "Samochód tylko dla Waszej grupy: z lotniska do hotelu, z powrotem albo między miastami. Przyślemy cenę za Waszą trasę.",
+              )}
+            </p>
           </div>
 
           <div
@@ -332,134 +283,16 @@ export function TransferEnquiryForm({
               compact ? "p-4 sm:p-6" : "p-5 sm:p-7",
             )}
           >
-            {/* Transfer Type Selector */}
-            <div>
-              <span className="block tabular-nums text-[13px] text-slate">
-                {tf.directionLabel} *
-              </span>
-              <div
-                role="radiogroup"
-                aria-label={tf.directionLabel}
-                className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-3"
-              >
-                {directionOptions.map((opt) => {
-                  const active = direction === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => handleDirectionChange(opt.id)}
-                      data-testid={`transfer-type-${opt.id}`}
-                      className={cn(
-                        "min-h-[44px] rounded-full border px-4 py-2 text-xs font-bold transition-colors cursor-pointer text-center",
-                        active
-                          ? "border-petrol bg-petrol text-ivory"
-                          : "border-sand bg-linen/60 text-ink hover:bg-linen",
-                      )}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <TransferRouteFields
+              route={route}
+              onChange={(next) => {
+                setRoute(next);
+                setMissing((open) => open.filter((end) => !next[end].town));
+              }}
+              missing={missing}
+            />
 
-            {/* Route & Airport Fields */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="min-w-0">
-                <label
-                  htmlFor="transfer-airport"
-                  className="block tabular-nums text-[13px] text-slate"
-                >
-                  {direction === "private-transfer"
-                    ? tx(locale, "Pickup City or Airport *", "Miasto odbioru lub lotnisko *")
-                    : `${tf.airportLabel} *`}
-                </label>
-                {direction !== "private-transfer" && (
-                  <select
-                    id="transfer-airport"
-                    value={resolvedAirportSelect}
-                    onChange={(e) => setAirportSelect(e.target.value)}
-                    className={cn(
-                      FIELD_CLASS,
-                      errors.airport ? "border-terracotta" : "border-sand",
-                    )}
-                  >
-                    {airportPresets.map((ap) => (
-                      <option key={ap} value={ap}>
-                        {ap}
-                      </option>
-                    ))}
-                    <option value={CUSTOM_PICKUP_VALUE}>
-                      {tx(locale, "Other airport / custom pickup point", "Inne lotnisko / własne miejsce odbioru")}
-                    </option>
-                  </select>
-                )}
-
-                {usesCustomPickup && (
-                  <input
-                    id={
-                      direction === "private-transfer"
-                        ? "transfer-airport"
-                        : "transfer-airport-custom"
-                    }
-                    type="text"
-                    value={customPickup}
-                    onChange={(e) => setCustomPickup(e.target.value)}
-                    placeholder={tf.airportPlaceholder}
-                    aria-label={tf.airportLabel}
-                    className={cn(
-                      FIELD_CLASS,
-                      direction !== "private-transfer" && "mt-2",
-                      errors.airport ? "border-terracotta" : "border-sand",
-                    )}
-                  />
-                )}
-                {errors.airport && (
-                  <p
-                    role="alert"
-                    className="mt-1 text-xs text-accent"
-                  >
-                    {errors.airport}
-                  </p>
-                )}
-              </div>
-
-              <div className="min-w-0">
-                <label
-                  htmlFor="transfer-destination"
-                  className="block tabular-nums text-[13px] text-slate"
-                >
-                  {direction === "hotel-to-airport"
-                    ? tx(locale, "Pickup Hotel or Resort *", "Hotel lub kurort odbioru *")
-                    : `${tf.destinationLabel} *`}
-                </label>
-                <input
-                  id="transfer-destination"
-                  type="text"
-                  value={destinationOrHotel}
-                  onChange={(e) => setDestinationOrHotel(e.target.value)}
-                  placeholder={tf.destinationPlaceholder}
-                  aria-invalid={errors.destinationOrHotel ? "true" : undefined}
-                  className={cn(
-                    FIELD_CLASS,
-                    errors.destinationOrHotel
-                      ? "border-terracotta"
-                      : "border-sand",
-                  )}
-                />
-                {errors.destinationOrHotel && (
-                  <p
-                    role="alert"
-                    className="mt-1 text-xs text-accent"
-                  >
-                    {errors.destinationOrHotel}
-                  </p>
-                )}
-              </div>
-
+            <div className="grid grid-cols-2 gap-4">
               {/* Date */}
               <div className="min-w-0">
                 <label
@@ -513,148 +346,45 @@ export function TransferEnquiryForm({
               </div>
             </div>
 
-            {/* Passengers & Luggage Steppers (44px tap targets) */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="min-w-0">
-                <label
-                  htmlFor="transfer-adults"
-                  className="block tabular-nums text-[13px] text-slate"
+            <div className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-3">
+              {(
+                [
+                  ["adults", tf.adultsLabel, adults, setAdults, 1],
+                  ["children", tf.childrenLabel, children, setChildren, 0],
+                  ["luggage", tf.luggageLabel, luggage, setLuggage, 0],
+                ] as const
+              ).map(([key, label, value, set, min]) => (
+                <div
+                  key={key}
+                  role="group"
+                  aria-label={label}
+                  className="flex min-w-0 items-center justify-between gap-3"
                 >
-                  {tf.adultsLabel} *
-                </label>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setAdults((a) => Math.max(1, a - 1))}
-                    disabled={adults <= 1}
-                    aria-label={
-                      tx(locale, "Decrease adults", "Zmniejsz liczbę dorosłych")
-                    }
-                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <input
-                    id="transfer-adults"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={50}
-                    value={adults}
-                    onChange={(e) =>
-                      setAdults(
-                        Math.min(50, Math.max(1, Number(e.target.value) || 1)),
-                      )
-                    }
-                    className="field px-2 text-center tabular-nums"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setAdults((a) => Math.min(50, a + 1))}
-                    disabled={adults >= 50}
-                    aria-label={
-                      tx(locale, "Increase adults", "Zwiększ liczbę dorosłych")
-                    }
-                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
+                  <span className="min-w-0 font-bold leading-tight">{label}</span>
+                  <span className="flex shrink-0 items-center gap-1">
+                    <StepButton
+                      label={`${tx(locale, "Fewer", "Mniej")}: ${label}`}
+                      disabled={value <= min}
+                      onClick={() => set(value - 1)}
+                    >
+                      <Minus className="h-4 w-4" />
+                    </StepButton>
+                    <output
+                      data-testid={`transfer-${key}`}
+                      className="w-8 text-center text-lg font-bold tabular-nums"
+                    >
+                      {value}
+                    </output>
+                    <StepButton
+                      label={`${tx(locale, "More", "Więcej")}: ${label}`}
+                      disabled={value >= 50}
+                      onClick={() => set(value + 1)}
+                    >
+                      <Plus className="h-4 w-4" />
+                    </StepButton>
+                  </span>
                 </div>
-              </div>
-
-              <div className="min-w-0">
-                <label
-                  htmlFor="transfer-children"
-                  className="block tabular-nums text-[13px] text-slate"
-                >
-                  {tf.childrenLabel}
-                </label>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setChildren((c) => Math.max(0, c - 1))}
-                    disabled={children <= 0}
-                    aria-label={
-                      tx(locale, "Decrease children", "Zmniejsz liczbę dzieci")
-                    }
-                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <input
-                    id="transfer-children"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    max={50}
-                    value={children}
-                    onChange={(e) =>
-                      setChildren(
-                        Math.min(50, Math.max(0, Number(e.target.value) || 0)),
-                      )
-                    }
-                    className="field px-2 text-center tabular-nums"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setChildren((c) => Math.min(50, c + 1))}
-                    disabled={children >= 50}
-                    aria-label={
-                      tx(locale, "Increase children", "Zwiększ liczbę dzieci")
-                    }
-                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="min-w-0">
-                <label
-                  htmlFor="transfer-luggage"
-                  className="block tabular-nums text-[13px] text-slate"
-                >
-                  {tf.luggageLabel}
-                </label>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setLuggage((l) => Math.max(0, l - 1))}
-                    disabled={luggage <= 0}
-                    aria-label={
-                      tx(locale, "Decrease luggage count", "Zmniejsz liczbę bagaży")
-                    }
-                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <input
-                    id="transfer-luggage"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    max={50}
-                    value={luggage}
-                    onChange={(e) =>
-                      setLuggage(
-                        Math.min(50, Math.max(0, Number(e.target.value) || 0)),
-                      )
-                    }
-                    className="field px-2 text-center tabular-nums"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setLuggage((l) => Math.min(50, l + 1))}
-                    disabled={luggage >= 50}
-                    aria-label={
-                      tx(locale, "Increase luggage count", "Zwiększ liczbę bagaży")
-                    }
-                    className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-linen disabled:opacity-40"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
+              ))}
             </div>
 
             {/* Flight Number + Contact Details */}
@@ -662,10 +392,9 @@ export function TransferEnquiryForm({
               <div className="min-w-0">
                 <label
                   htmlFor="transfer-flight"
-                  className="flex items-center gap-1.5 tabular-nums text-[13px] text-slate"
+                  className="block text-[13px] text-slate"
                 >
-                  <Plane className="h-3.5 w-3.5 text-petrol" />
-                  <span>{tf.flightLabel}</span>
+                  {tf.flightLabel}
                 </label>
                 <input
                   id="transfer-flight"
@@ -773,13 +502,13 @@ export function TransferEnquiryForm({
               </label>
               <textarea
                 id="transfer-notes"
-                rows={compact ? 2 : 3}
+                rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={
                   tx(locale, "Share any child seat requests, oversized luggage, or pickup instructions…", "Wpisz np. zapotrzebowanie na fotelik dziecięcy, większy bagaż lub wskazówki odbioru…")
                 }
-                className={cn(FIELD_CLASS, "min-h-[84px] border-sand")}
+                className={cn(FIELD_CLASS, "!min-h-[4.5rem] border-sand")}
               />
             </div>
 

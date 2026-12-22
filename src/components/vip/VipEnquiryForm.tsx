@@ -4,9 +4,18 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import type { DepartureHubMeta } from "@/config/navigation";
+import { TransferRouteFields } from "@/components/trip-builder/TransferRouteFields";
+import { SuggestInput } from "@/components/ui/SuggestInput";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
 import { formatDateLocalized, formatPartySummary } from "@/lib/i18n/formatting";
+import {
+  emptyRoute,
+  routeErrors,
+  routeText,
+  searchTransferHotels,
+  type TransferRoute,
+} from "@/lib/transfers";
 import { quoteService } from "@/lib/services/quoteService";
 import { addDaysToIsoDate, cn, toIsoDateString } from "@/lib/utils";
 import {
@@ -15,7 +24,6 @@ import {
   type CustomTripRequest,
   type DepartureHubSlug,
   type Tour,
-  type TransferDirection,
   type TransferRequest,
 } from "@/types/domain";
 import { tx } from "@/lib/i18n/catalog";
@@ -62,12 +70,8 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
   const [notes, setNotes] = useState<string>("");
 
   // VIP Transfer state
-  const [transferDirection, setTransferDirection] =
-    useState<TransferDirection>("airport-to-hotel");
-  const [airport, setAirport] = useState<string>(
-    tx(locale, "Monastir Habib Bourguiba Airport (MIR)", "Lotnisko Monastir Habib Bourguiba (MIR)"),
-  );
-  const [destinationOrHotel, setDestinationOrHotel] = useState<string>("");
+  const [route, setRoute] = useState<TransferRoute>(emptyRoute);
+  const [missing, setMissing] = useState<("from" | "to")[]>([]);
   const [transferDate, setTransferDate] = useState<string>(getDefaultStartDate);
   const [transferTime, setTransferTime] = useState<string>("14:00");
   const [luggage, setLuggage] = useState<number>(2);
@@ -183,12 +187,8 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
 
     const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
     const nextErrors: Record<string, string> = {};
-    if (!airport.trim()) {
-      nextErrors.airport = tx(locale, "Please enter an airport or pickup point.", "Podaj lotnisko lub punkt odbioru.");
-    }
-    if (!destinationOrHotel.trim()) {
-      nextErrors.destinationOrHotel = messages.checkout.validation.hotelRequired;
-    }
+    const open = routeErrors(route);
+    setMissing(open);
     if (!firstName.trim()) {
       nextErrors.firstName = messages.checkout.validation.firstNameRequired;
     }
@@ -204,15 +204,14 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
       nextErrors.phone = messages.checkout.validation.phoneRequired;
     }
 
-    if (Object.keys(nextErrors).length > 0) {
+    if (open.length > 0 || Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
     }
 
     const parsed = TransferRequestInputSchema.safeParse({
-      direction: transferDirection,
-      airport: airport.trim(),
-      destinationOrHotel: destinationOrHotel.trim(),
+      direction: route.direction,
+      ...routeText(route, locale),
       date: transferDate,
       time: transferTime.trim() || "14:00",
       adults,
@@ -389,6 +388,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                           const next = e.target.value as DepartureHubSlug;
                           setCitySlug(next);
                           setPreferredDepartureCity(next);
+                          setPickupHotel("");
                         }}
                         className={INPUT_CLASS}
                       >
@@ -544,89 +544,29 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
                       >
                         {messages.checkout.hotelLabel}
                       </label>
-                      <input
+                      <SuggestInput
+                        key={activeCitySlug}
                         id="vip-hotel"
-                        type="text"
+                        testId="vip-hotel"
                         value={pickupHotel}
-                        onChange={(e) => setPickupHotel(e.target.value)}
-                        placeholder={messages.checkout.hotelPlaceholder}
-                        className={INPUT_CLASS}
+                        onChange={setPickupHotel}
+                        search={(query) => searchTransferHotels(activeCitySlug, query)}
+                        placeholder={tx(locale, "Choose or type your hotel", "Wybierz lub wpisz hotel")}
                       />
                     </div>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="vip-transfer-direction"
-                        className="block text-[13px] font-medium text-slate"
-                      >
-                        {messages.tripBuilder.transferForm.directionLabel}
-                      </label>
-                      <select
-                        id="vip-transfer-direction"
-                        value={transferDirection}
-                        onChange={(e) =>
-                          setTransferDirection(e.target.value as TransferDirection)
-                        }
-                        className={INPUT_CLASS}
-                      >
-                        <option value="airport-to-hotel">
-                          {messages.tripBuilder.transferForm.directions.airportToHotel}
-                        </option>
-                        <option value="hotel-to-airport">
-                          {messages.tripBuilder.transferForm.directions.hotelToAirport}
-                        </option>
-                        <option value="private-transfer">
-                          {messages.tripBuilder.transferForm.directions.vipTransfer}
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="vip-transfer-airport"
-                        className="block text-[13px] font-medium text-slate"
-                      >
-                        {messages.tripBuilder.transferForm.airportLabel}
-                      </label>
-                      <input
-                        id="vip-transfer-airport"
-                        type="text"
-                        value={airport}
-                        onChange={(e) => setAirport(e.target.value)}
-                        placeholder={messages.tripBuilder.transferForm.airportPlaceholder}
-                        className={INPUT_CLASS}
+                    <div className="sm:col-span-2">
+                      <TransferRouteFields
+                        idPrefix="vip-transfer"
+                        route={route}
+                        onChange={(next) => {
+                          setRoute(next);
+                          setMissing((open) => open.filter((end) => !next[end].town));
+                        }}
+                        missing={missing}
                       />
-                      {errors.airport && (
-                        <p className="mt-1.5 text-sm font-semibold text-accent">
-                          {errors.airport}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="vip-transfer-destination"
-                        className="block text-[13px] font-medium text-slate"
-                      >
-                        {messages.tripBuilder.transferForm.destinationLabel}
-                      </label>
-                      <input
-                        id="vip-transfer-destination"
-                        type="text"
-                        value={destinationOrHotel}
-                        onChange={(e) => setDestinationOrHotel(e.target.value)}
-                        placeholder={
-                          messages.tripBuilder.transferForm.destinationPlaceholder
-                        }
-                        className={INPUT_CLASS}
-                      />
-                      {errors.destinationOrHotel && (
-                        <p className="mt-1.5 text-sm font-semibold text-accent">
-                          {errors.destinationOrHotel}
-                        </p>
-                      )}
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5">

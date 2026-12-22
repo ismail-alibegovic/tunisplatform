@@ -5,6 +5,7 @@ import { RecentlyViewed } from "@/components/discover/RecentlyViewed";
 import { TourCard } from "@/components/tours/TourCard";
 import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { Shelf } from "@/components/ui/Shelf";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
@@ -89,7 +90,7 @@ export function RelatedTours({
             {tx(locale, "All excursions", "Wszystkie wycieczki")}
           </LocaleLink>
         </div>
-        <div className="rail-bleed mt-6 flex snap-x gap-4 overflow-x-auto md:mt-6 md:grid md:grid-cols-3 md:gap-x-7 md:overflow-visible">
+        <Shelf as="div" count={picks.length} controlsClassName="sm:flex md:hidden" className="rail-bleed mt-6 flex snap-x gap-4 overflow-x-auto md:mt-6 md:grid md:grid-cols-3 md:gap-x-7 md:overflow-visible">
           {picks.map(({ tour: other, reasons }) => (
             <TourCard
               key={other.id}
@@ -99,7 +100,7 @@ export function RelatedTours({
               className="max-md:w-[82vw] max-md:max-w-[24rem] max-md:shrink-0 max-md:snap-start"
             />
           ))}
-        </div>
+        </Shelf>
         <DemoNote locale={locale} className="mt-5" />
         <RecentlyViewed
           tours={pool.tours}

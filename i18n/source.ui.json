@@ -367,22 +367,6 @@
   "en": "Chenini",
   "pl": true
  },
- "3y8drz0yfj": {
-  "en": "Price list and weekly schedule",
-  "pl": true
- },
- "12v9dbww910": {
-  "en": "Every excursion and circuit from your town: prices per person, departure days and times, Standard and VIP.",
-  "pl": true
- },
- "pxhwu4fwn1": {
-  "en": "Price list",
-  "pl": true
- },
- "1rl3v54ug9k": {
-  "en": "Choose the town you stay in and your dates: every excursion and circuit that leaves from there, with the price per person, the departure days and the times, on one page.",
-  "pl": true
- },
  "8c1k4i4lzk": {
   "en": "Standard Half-Day & Full-Day Excursions",
   "pl": true
@@ -937,226 +921,6 @@
   "en": "Excursion",
   "pl": true
  },
- "cx2rqeopr3": {
-  "en": "Copy this link:",
-  "pl": true
- },
- "2bp1yo3md0f": {
-  "en": "Hello, I would like to ask about excursions from {0}, {1}.",
-  "pl": true
- },
- "1d29gsdp8w": {
-  "en": "Standard",
-  "pl": true
- },
- "f90kjuaoqy": {
-  "en": "VIP",
-  "pl": true
- },
- "v9rl2579ar": {
-  "en": "Timings arranged with your guide",
-  "pl": true
- },
- "98m4yy3lwt": {
-  "en": "Leaves {0} · back {1}",
-  "pl": true
- },
- "1vtelg5k6o6": {
-  "en": "Pickup time confirmed by your guide",
-  "pl": true
- },
- "3klm7xwpdj": {
-  "en": "Hotel pickup {0} · exact time for your hotel",
-  "pl": true
- },
- "3mkvsgpyv7": {
-  "en": "Daily",
-  "pl": true
- },
- "ry54nvzmav": {
-  "en": "Not offered",
-  "pl": true
- },
- "2341yhsal1b": {
-  "en": "On request",
-  "pl": true
- },
- "1gyen46ds9l": {
-  "en": "from {0}",
-  "pl": true
- },
- "1xk494ej0tp": {
-  "en": "indicative",
-  "pl": true
- },
- "72khrn1mkg": {
-  "en": "Proposed: {0}",
-  "pl": true
- },
- "14zcq6wvmrz": {
-  "en": "Duration",
-  "pl": true
- },
- "1gexrwub5yd": {
-  "en": "Departure days",
-  "pl": true
- },
- "26qql2xx7p3": {
-  "en": "Guide languages*",
-  "pl": true
- },
- "2927ug81zpk": {
-  "en": "Booking",
-  "pl": true
- },
- "12mv3tej89a": {
-  "en": "View circuit",
-  "pl": true
- },
- "1rivwgnpep9": {
-  "en": "View and book",
-  "pl": true
- },
- "15s57x0ruaa": {
-  "en": "Price list · {0}",
-  "pl": true
- },
- "hznk8zwtch": {
-  "en": "Price list filters",
-  "pl": true
- },
- "2ekhqln199u": {
-  "en": "Town you stay in",
-  "pl": true
- },
- "1n14j6gecbe": {
-  "en": "From",
-  "pl": true
- },
- "14jlwq04qlu": {
-  "en": "To",
-  "pl": true
- },
- "el4eaze0ue": {
-  "en": "Experience",
-  "pl": true
- },
- "54949phuur": {
-  "en": "Both",
-  "pl": true
- },
- "1ytuu922wte": {
-  "en": "Your pickup time is shown with each excursion below. Tunisian time; your guide reconfirms it.",
-  "pl": true
- },
- "8kmq5szir5": {
-  "en": "The list covers up to {0} days at a time.",
-  "pl": true
- },
- "26k5j93b7e5": {
-  "en": "View",
-  "pl": true
- },
- "zr4yt77btt": {
-  "en": "Prices",
-  "pl": true
- },
- "27sznekicf2": {
-  "en": "Weekly schedule",
-  "pl": true
- },
- "ywt56tr7zn": {
-  "en": "Copy link",
-  "pl": true
- },
- "owys1t8g51": {
-  "en": "Print or save as PDF",
-  "pl": true
- },
- "yfbc6kllol": {
-  "en": "Ask on WhatsApp",
-  "pl": true
- },
- "1uc1oro67ap": {
-  "en": "Link copied",
-  "pl": true
- },
- "1yh2c9ytk0e": {
-  "en": "{0, plural, one {# trip leaves} other {# trips leave}} from {1} between {2}.",
-  "pl": true
- },
- "1jngdipjsd0": {
-  "en": "Trips that leave from {0}.",
-  "pl": true
- },
- "vjcstjxrxe": {
-  "en": "Departure days follow the usual weekly schedule; they are not live availability. The operator confirms every booking.",
-  "pl": true
- },
- "22yk0dgfugc": {
-  "en": "Show proposed competitive prices",
-  "pl": true
- },
- "17l71p4xdho": {
-  "en": "(preview for the operator; not bookable)",
-  "pl": true
- },
- "1v0is0febly": {
-  "en": "Excursions",
-  "pl": true
- },
- "2d1f01477ez": {
-  "en": "Multi-day circuits",
-  "pl": true
- },
- "kmt3rnli5c": {
-  "en": "Packages",
-  "pl": true
- },
- "r1amjd3s82": {
-  "en": "Standard, per person",
-  "pl": true
- },
- "1btcqiie1sb": {
-  "en": "Separately {0} · you save {1}%",
-  "pl": true
- },
- "1i24frljyje": {
-  "en": "Weekly schedule from {0}",
-  "pl": true
- },
- "1vmfc470k4i": {
-  "en": "No departures",
-  "pl": true
- },
- "1af6jarqyxc": {
-  "en": "{0, plural, one {# more trip from {1} does not run on these dates} other {# more trips from {1} do not run on these dates}}",
-  "pl": true
- },
- "1ucbq1rsb8": {
-  "en": "Prices are per adult in euros. Children up to 12 pay half.",
-  "pl": true
- },
- "kor6nqrzw0": {
-  "en": "† Indicative: a price that is waiting for the operator's approval.",
-  "pl": true
- },
- "1ititksma39": {
-  "en": "*Guide languages are those listed in the draft programme. The operator confirms the guide's language with each booking, so not every language is available on every date.",
-  "pl": true
- },
- "8lhr4h1982": {
-  "en": "Proposed prices come from a comparison with a competitor's published 2026 prices. They are shown for the operator's decision only and are never charged.",
-  "pl": true
- },
- "fiqiwgnc9s": {
-  "en": "WhatsApp will be added here once the operator confirms its number. Until then, please use the enquiry form.",
-  "pl": true
- },
- "lhnvtgc7jw": {
-  "en": "Enquiry form",
-  "pl": true
- },
  "iycbg8zbtb": {
   "en": "{0, plural, one {# collection} other {# collections}}"
  },
@@ -1537,26 +1301,6 @@
   "en": "Clear",
   "pl": true
  },
- "17k0ktrv3uc": {
-  "en": "Monastir Habib Bourguiba (MIR)",
-  "pl": true
- },
- "105er0917ac": {
-  "en": "Enfidha-Hammamet (NBE)",
-  "pl": true
- },
- "1ax00hvnht9": {
-  "en": "Tunis-Carthage (TUN)",
-  "pl": true
- },
- "1tw4yle4zwj": {
-  "en": "Airport or pickup point is required",
-  "pl": true
- },
- "tl1b2ai7kz": {
-  "en": "Destination city or hotel is required",
-  "pl": true
- },
  "1rib1qh1ol1": {
   "en": "Choose a valid date (YYYY-MM-DD).",
   "pl": true
@@ -1608,32 +1352,20 @@
   "en": "Submit Another Transfer Enquiry",
   "pl": true
  },
- "c0el6hw4c2": {
-  "en": "VIP Transfer Enquiry",
+ "2crqifoyqfe": {
+  "en": "Your VIP transfer",
   "pl": true
  },
- "17vqix5ncfn": {
-  "en": "Request an airport pickup, airport drop-off, or city-to-city VIP transfer in Tunisia. All transfers are priced on request and confirmed directly by the local operator.",
+ "1vr51vwg37w": {
+  "en": "A car only for your party, from the airport to your hotel, back again, or between two towns. We send you the price for your route.",
   "pl": true
  },
- "1gk8zg6m5lr": {
-  "en": "Pickup City or Airport *",
+ "1qijjaii4zz": {
+  "en": "Fewer",
   "pl": true
  },
- "qc3212qulu": {
-  "en": "Other airport / custom pickup point",
-  "pl": true
- },
- "1sxhupa9msv": {
-  "en": "Pickup Hotel or Resort *",
-  "pl": true
- },
- "xoui4maoad": {
-  "en": "Decrease luggage count",
-  "pl": true
- },
- "12h4itqxelb": {
-  "en": "Increase luggage count",
+ "5ko7d20n8t": {
+  "en": "More",
   "pl": true
  },
  "gitagm2swh": {
@@ -1650,6 +1382,46 @@
  },
  "xvb1ssq9w0": {
   "en": "Saved Local Transfer Enquiries ({0})",
+  "pl": true
+ },
+ "6j03zmagjh": {
+  "en": "Which airport do you leave from?",
+  "pl": true
+ },
+ "1hkgj2u8i6o": {
+  "en": "Which airport do you land at?",
+  "pl": true
+ },
+ "1oxlexzn8f5": {
+  "en": "Town of your hotel",
+  "pl": true
+ },
+ "1xqk1ikiro9": {
+  "en": "Leaving from",
+  "pl": true
+ },
+ "24vqaclzkcp": {
+  "en": "Going to",
+  "pl": true
+ },
+ "165s9vdc1lq": {
+  "en": "Choose the town",
+  "pl": true
+ },
+ "x26t6fwm0x": {
+  "en": "Choose the town.",
+  "pl": true
+ },
+ "yp08ooy4mv": {
+  "en": "Hotel or address",
+  "pl": true
+ },
+ "gfwf2bqr67": {
+  "en": "Choose or type your hotel",
+  "pl": true
+ },
+ "18nhszoqcih": {
+  "en": "Choose the town first",
   "pl": true
  },
  "1qucexoj2a4": {
@@ -1750,6 +1522,10 @@
  },
  "18zw75m7mxk": {
   "en": "My plan",
+  "pl": true
+ },
+ "19uo088tkr3": {
+  "en": "Category",
   "pl": true
  },
  "14n8noghugo": {
@@ -1916,6 +1692,14 @@
   "en": "Save {0} to wishlist",
   "pl": true
  },
+ "vjxiut1gq9": {
+  "en": "Previous",
+  "pl": true
+ },
+ "o54cnfr1fb": {
+  "en": "Next",
+  "pl": true
+ },
  "z2sohr0l3z": {
   "en": "Confirmed by local operator",
   "pl": true
@@ -1938,14 +1722,6 @@
  },
  "37qska0d5h": {
   "en": "Illustrative demo",
-  "pl": true
- },
- "67emvg9oxb": {
-  "en": "Monastir Habib Bourguiba Airport (MIR)",
-  "pl": true
- },
- "nezf5ku9rc": {
-  "en": "Please enter an airport or pickup point.",
   "pl": true
  },
  "12e1aar12xd": {
@@ -2188,6 +1964,10 @@
   "en": "Your selected date ({0}) is in {1}, while your season filter is set to {2}. Availability is checked for your exact date without changing it.",
   "pl": true
  },
+ "2341yhsal1b": {
+  "en": "On request",
+  "pl": true
+ },
  "21081s2yief": {
   "en": "Departures need at least {0} people. Other travellers may join you in the vehicle.",
   "pl": true
@@ -2198,6 +1978,10 @@
  },
  "13k28o5jqj6": {
   "en": "If fewer than {0} people book, the trip can go for a supplement or is cancelled.",
+  "pl": true
+ },
+ "1vtelg5k6o6": {
+  "en": "Pickup time confirmed by your guide",
   "pl": true
  },
  "1enxufosd2s": {
@@ -2388,6 +2172,22 @@
   "en": "Pricing unit to confirm",
   "pl": true
  },
+ "17k0ktrv3uc": {
+  "en": "Monastir Habib Bourguiba (MIR)",
+  "pl": true
+ },
+ "105er0917ac": {
+  "en": "Enfidha-Hammamet (NBE)",
+  "pl": true
+ },
+ "1ax00hvnht9": {
+  "en": "Tunis-Carthage (TUN)",
+  "pl": true
+ },
+ "imi0xhfbbe": {
+  "en": "Djerba (DJE)",
+  "pl": true
+ },
  "12cthc7v2c": {
   "en": "adaymore",
   "pl": true
@@ -2448,6 +2248,10 @@
   "en": "Experiences",
   "pl": true
  },
+ "f90kjuaoqy": {
+  "en": "VIP",
+  "pl": true
+ },
  "sy4konjkn7": {
   "en": "Collections",
   "pl": true
@@ -2498,6 +2302,10 @@
  },
  "1ffmapr3ekt": {
   "en": "Updates starting prices and pickup schedules across tours.",
+  "pl": true
+ },
+ "1n14j6gecbe": {
+  "en": "From",
   "pl": true
  },
  "j2l3nmglfs": {
@@ -3056,12 +2864,12 @@
   "en": "El Jem, Sahara, Kuriat, Djerba...",
   "pl": true
  },
- "19uo088tkr3": {
-  "en": "Category",
-  "pl": true
- },
  "u0m6k1ryew": {
   "en": "All categories",
+  "pl": true
+ },
+ "14zcq6wvmrz": {
+  "en": "Duration",
   "pl": true
  },
  "1ght1wlizrt": {
@@ -3190,6 +2998,10 @@
  },
  "gazu3xuw6m": {
   "en": "Standard & VIP",
+  "pl": true
+ },
+ "1v0is0febly": {
+  "en": "Excursions",
   "pl": true
  },
  "o6qp20jjro": {
@@ -3716,10 +3528,6 @@
   "en": "Departure / Return",
   "pl": true
  },
- "1xqk1ikiro9": {
-  "en": "Leaving from",
-  "pl": true
- },
  "1sequy1lxol": {
   "en": "Pickup area",
   "pl": true
@@ -3810,6 +3618,10 @@
  },
  "2aaaw6qvrcq": {
   "en": "Operator Contact",
+  "pl": true
+ },
+ "el4eaze0ue": {
+  "en": "Experience",
   "pl": true
  },
  "1n906oaoop5": {
@@ -4364,8 +4176,8 @@
   "en": "VIP Transfers & Airport Pickups",
   "pl": true
  },
- "xkbw5haphk": {
-  "en": "Need a direct Monastir, Enfidha, or Tunis airport transfer or intercity car? Submit a request below.",
+ "1k9f3o6w9cs": {
+  "en": "Need a direct Monastir, Enfidha, Tunis, or Djerba airport transfer or intercity car? Submit a request below.",
   "pl": true
  },
  "17oe2r4ozwv": {
@@ -4516,24 +4328,16 @@
   "en": "Transfer type",
   "pl": true
  },
- "26y0ttampjr": {
-  "en": "Airport to Hotel",
+ "253kdjo5nbd": {
+  "en": "Airport to hotel",
   "pl": true
  },
- "wjb2ipr8m1": {
-  "en": "Hotel to Airport",
+ "8ia52e9njk": {
+  "en": "Hotel to airport",
   "pl": true
  },
- "2adsp6f9k9a": {
-  "en": "VIP Point-to-Point Transfer",
-  "pl": true
- },
- "26utvqhzqkx": {
-  "en": "Airport or pickup point",
-  "pl": true
- },
- "17qty7fkiuf": {
-  "en": "e.g. Monastir Habib Bourguiba Airport (MIR)",
+ "pgqyimj0tj": {
+  "en": "Between two towns",
   "pl": true
  },
  "195coobiden": {
@@ -5384,32 +5188,12 @@
   "en": "Your way.",
   "pl": true
  },
- "1ym67e4z5l2": {
-  "en": "The same places, arranged around you. Standard and VIP are both priced per person, so you always know what the difference is.",
-  "pl": true
- },
- "p037fx9ds": {
-  "en": "2 adults",
-  "pl": true
- },
- "1xiqayykdd6": {
-  "en": "4 adults",
-  "pl": true
- },
- "1i56r47suu5": {
-  "en": "Example",
-  "pl": true
- },
- "bn1y2i51xz": {
-  "en": "from Monastir",
+ "14fn9tzbvw7": {
+  "en": "The same places, arranged around you: only your own company, your pace and a car for your party.",
   "pl": true
  },
  "1pirnasqmug": {
   "en": "See VIP Experiences",
-  "pl": true
- },
- "ov3r1tvexk": {
-  "en": "Final VIP arrangements are confirmed by the local team.",
   "pl": true
  },
  "29qve440dem": {
@@ -5668,8 +5452,8 @@
   "en": "Would you rather have the whole journey arranged, nights included?",
   "pl": true
  },
- "1jaaqlubom4": {
-  "en": "A private journey,",
+ "1whut95hwh2": {
+  "en": "A VIP journey,",
   "pl": true
  },
  "1seu3g1avw5": {
@@ -6062,6 +5846,10 @@
  },
  "1ksn19wmd2s": {
   "en": "Accommodation, meals and vehicles are part of the demo programme. The operator confirms each of them in writing with your offer.",
+  "pl": true
+ },
+ "1d29gsdp8w": {
+  "en": "Standard",
   "pl": true
  },
  "1q1qe14ntp8": {
@@ -6990,6 +6778,10 @@
  },
  "20vm6w9n7wj": {
   "en": "Copying is blocked here. Select the text below instead.",
+  "pl": true
+ },
+ "ywt56tr7zn": {
+  "en": "Copy link",
   "pl": true
  },
  "2dot6av33wj": {
@@ -9121,52 +8913,56 @@
   "en": "different day.",
   "pl": true
  },
- "1lbxr253f22": {
-  "en": "Both options are priced per person. VIP costs more because the day is arranged around your party.",
+ "1o14gst8j4q": {
+  "en": "What changes is who you share the day with, and who sets the pace.",
   "pl": true
  },
- "117r9h6yajv": {
-  "en": "Who travels",
+ "osz0f1jo0v": {
+  "en": "For a sociable day out. Everything is planned, you just come along.",
   "pl": true
  },
- "1he0pmnlxml": {
-  "en": "With other guests from hotels nearby",
+ "1q0hpbicddf": {
+  "en": "For a day of your own: a family, a couple, a birthday, or simply peace and quiet.",
   "pl": true
  },
- "12k5s3ackl9": {
-  "en": "Arranged for your party",
+ "e2f58nz5if": {
+  "en": "Company",
   "pl": true
  },
- "1uwutuloivu": {
-  "en": "A fixed programme with set stops",
+ "bp3w0wd0i5": {
+  "en": "You travel with guests from hotels near yours.",
   "pl": true
  },
- "1cnoxrn7a6v": {
-  "en": "Stops and pace agreed with you in advance",
+ "29ea1uf3fwv": {
+  "en": "Only you and the people you bring.",
   "pl": true
  },
- "ojzkvvw48d": {
-  "en": "A shared pickup round",
+ "17kpvpejs7": {
+  "en": "A set programme with planned stops.",
   "pl": true
  },
- "20eigd8t9f0": {
-  "en": "A pickup time arranged with you",
+ "2c26rt566zr": {
+  "en": "Stay longer where you like it. We agree the stops with you beforehand.",
   "pl": true
  },
- "v4jyve35ee": {
-  "en": "Shared coach, minibus or boat",
+ "1pkxwujahmp": {
+  "en": "The vehicle collects guests from several hotels.",
   "pl": true
  },
- "1akqu0ity53": {
-  "en": "Confirmed by the operator for your party",
+ "79dlu82zmp": {
+  "en": "We come to your hotel at a time agreed with you.",
   "pl": true
  },
- "1x8zvxvuje4": {
-  "en": "Per person",
+ "1nii78ooy4f": {
+  "en": "Ride",
   "pl": true
  },
- "2776qq4f45b": {
-  "en": "Per person, or a quote for a tailor-made route",
+ "2aa06syaxeo": {
+  "en": "A shared coach, minibus or boat.",
+  "pl": true
+ },
+ "1qr1rdtbl6m": {
+  "en": "A vehicle for your party, confirmed by the operator.",
   "pl": true
  },
  "h5u47uv46u": {
@@ -9177,8 +8973,8 @@
   "en": "a VIP option.",
   "pl": true
  },
- "1ckzj4ybx38": {
-  "en": "The price on the card is the lowest one. Choose VIP in the booking panel to see its own price.",
+ "h6zlgsb8hf": {
+  "en": "The card shows the Standard price. Choose VIP when you book and you see its price at once.",
   "pl": true
  },
  "4w4d4c4djj": {
@@ -9189,8 +8985,8 @@
   "en": "the transfer?",
   "pl": true
  },
- "21nu1esmzul": {
-  "en": "Airport to hotel, or between towns, from Monastir, Enfidha or Tunis-Carthage airport. Price on request.",
+ "291o84gzv1v": {
+  "en": "Airport to hotel, or between towns, from Monastir, Enfidha, Tunis-Carthage or Djerba airport. Price on request.",
   "pl": true
  },
  "ou1c5ioc2b": {
@@ -9287,10 +9083,6 @@
  },
  "1inbnsnr4lr": {
   "en": "Read more",
-  "pl": true
- },
- "5ko7d20n8t": {
-  "en": "More",
   "pl": true
  },
  "a4auxr7hlf": {

@@ -26,7 +26,7 @@ const SUPPLIER = [
 const GONE = [...ADAYMORE, ...SUPPLIER];
 const WITHDRAWN = ["family-getaway", "family-land-adventure"];
 // Pages that list offers: their HTML (cards and the data behind search) names none of the removed ones.
-const LISTINGS = ["", "/tours", "/packages", "/price-list", "/collections", "/collections/short-experiences", "/experiences/adventure-outdoor", "/destinations/djerba", "/map-data"];
+const LISTINGS = ["", "/tours", "/packages", "/collections", "/collections/short-experiences", "/experiences/adventure-outdoor", "/destinations/djerba", "/map-data"];
 
 for (const lang of LOCALES) {
   test(`${lang}: removed offers and withdrawn packages are gone`, async ({ request }) => {

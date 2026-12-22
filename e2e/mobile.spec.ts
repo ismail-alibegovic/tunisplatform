@@ -225,9 +225,16 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
     if (another) await firstMoveDay.selectOption(another);
 
     // One request button on screen: the plan's own, or the bar once that is out of view.
-    const request = page.getByTestId("tb-estimate-request").or(page.getByTestId("tb-mobile-sticky-submit")).filter({ visible: true });
-    await expect(request).toHaveCount(1);
-    await request.click();
+    // Counted by what stands in the viewport, not by what exists further down the page.
+    const onScreen = () =>
+      page.evaluate(() =>
+        ["tb-estimate-request", "tb-mobile-sticky-submit"].filter((id) => {
+          const box = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect();
+          return box && box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+        }),
+      );
+    await expect.poll(async () => (await onScreen()).length).toBe(1);
+    await page.getByTestId((await onScreen())[0]).click();
     await page.getByLabel(/first name/i).fill("Amina");
     await page.getByLabel(/last name/i).fill("Mansouri");
     await page.getByLabel(/email/i).fill("amina@example.test");

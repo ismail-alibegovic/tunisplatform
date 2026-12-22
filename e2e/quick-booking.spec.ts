@@ -14,7 +14,7 @@ const screens = (page: Page) =>
   page.locator("main").evaluate((el) => el.getBoundingClientRect().height / window.innerHeight);
 /** Content of a sheet against what it shows at once: 1 means no scrolling. */
 const sheetFill = (sheet: Locator) =>
-  sheet.locator(".overflow-y-auto").first().evaluate((el) => el.scrollHeight / el.clientHeight);
+  sheet.getByTestId("popup-body").evaluate((el) => el.scrollHeight / el.clientHeight);
 
 test.describe("an excursion on a phone", () => {
   test.use({ viewport: PHONE });
