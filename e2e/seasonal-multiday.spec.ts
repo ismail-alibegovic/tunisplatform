@@ -126,13 +126,13 @@ test.describe("Finding a longer journey", () => {
     // The whole trip must fit: ten days from 25 April end in May, four days do not.
     await page.getByTestId("circuit-date").fill("2027-04-25");
     await expect(page.getByTestId(`circuit-card-${GRAND}`)).toHaveCount(0);
-    await showWholeList(page, "circuits-show-more");
     await expect(page.getByTestId("circuit-card-four-day-northern-roman-coral-coast-unesco-circuit")).toBeVisible();
     // Three days with a night in the desert are over by 31 March at the latest.
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toHaveCount(0);
     await page.getByTestId("circuit-date").fill("2027-01-15");
-    await showWholeList(page, "circuits-show-more");
+    // The list has changed once this card is back; only then is the rest behind the button.
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();
+    await showWholeList(page, "circuits-show-more");
     await expect(page.getByTestId(`circuit-card-${GRAND}`)).toBeVisible();
 
     await page.goto("/en/circuits?days=10&season=autumn");
