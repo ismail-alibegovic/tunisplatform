@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForInteractive } from "./helpers/ready";
 
 /** A Monday-to-Sunday stay in winter, when fewer excursions run each day. */
 const FIRST = "2027-01-04";
@@ -6,7 +7,7 @@ const LAST = "2027-01-10";
 
 async function gotoHydrated(page: Page, url: string) {
   await page.goto(url);
-  await page.waitForLoadState("networkidle").catch(() => undefined);
+  await waitForInteractive(page);
 }
 
 async function resultCount(page: Page): Promise<number> {

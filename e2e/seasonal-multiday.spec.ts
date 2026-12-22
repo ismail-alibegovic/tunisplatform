@@ -186,6 +186,7 @@ test.describe("Proposed journey pages", () => {
     await expect(page.getByTestId("journey-days")).toHaveValue("10");
 
     await page.goto(`/en/circuits/${UNESCO}`);
+    await waitForInteractive(page);
     const wide = page.viewportSize()!.width >= 1024;
     await page.getByTestId(wide ? "circuit-request" : "circuit-request-mobile").click();
     await expect(page.getByTestId("circuit-request-sheet")).toBeVisible();

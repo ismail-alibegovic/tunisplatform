@@ -1103,12 +1103,12 @@
   "en": "{0, plural, one {# circuit} other {# circuits}}",
   "pl": true
  },
- "1urz4b5ikkw": {
-  "en": "The whole circuit must end by 30 April.",
-  "pl": true
- },
  "1mcgw88ka8v": {
   "en": "Children up to 12 pay half the adult price.",
+  "pl": true
+ },
+ "1urz4b5ikkw": {
+  "en": "The whole circuit must end by 30 April.",
   "pl": true
  },
  "bl0jpbyb8d": {

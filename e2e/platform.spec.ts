@@ -246,7 +246,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await page.getByTestId("children-increment").click();
     await expect(page.getByTestId("children-count")).toHaveText("1");
     await expect(page.getByTestId("booking-total-price")).toContainText("€300");
-    await expect(page.getByTestId("price-child-subtotal")).toContainText("1 × €60");
+    await expect(page.getByTestId("price-child-subtotal").locator("..")).toContainText(/1 × €60.*€60/);
 
     await page.getByTestId("children-decrement").click();
     await expect(page.getByTestId("children-count")).toHaveText("0");

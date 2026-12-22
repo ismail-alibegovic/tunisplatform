@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { CIRCUITS, isIslandOnly } from "./helpers/catalogue";
 
 // Regressions for the catalogue, planner and homepage corrections of
 // December 2026 (docs/UX-QUALITY-AUDIT.md, docs/PLANNER-CORRECTIONS.md).
@@ -44,19 +45,28 @@ test.describe("Circuits catalogue", () => {
     });
   }
 
-  test("no circuit names Djerba or Zarzis to the guest", async ({ page }) => {
+  test("only a circuit that leaves from Djerba names the island", async ({ page }) => {
+    const island = new Set(CIRCUITS.filter(isIslandOnly).map((circuit) => circuit.slug));
+    expect(island.size).toBeGreaterThan(0);
     for (const lang of ["en", "pl"]) {
       await page.goto(`/${lang}/circuits`);
-      await expect(page.locator("main")).not.toContainText(/djerba|dżerb|zarzis/i);
+      for (const { slug } of CIRCUITS) {
+        const card = expect(page.getByTestId(`circuit-card-${slug}`), slug);
+        if (island.has(slug)) await card.toContainText(/djerba|dżerb/i);
+        else await card.not.toContainText(/djerba|dżerb|zarzis/i);
+      }
     }
   });
 
-  test("Djerba and Zarzis are never offered as a start, airport or programme", async ({ page }) => {
+  test("Djerba is a start only for its own circuits, and Zarzis nowhere", async ({ page }) => {
     for (const lang of ["en", "pl"]) {
       await page.goto(`/${lang}/circuits`);
       await page.getByTestId("circuit-more").click();
       const starts = await page.getByTestId("circuit-start").locator("option").allTextContents();
-      expect(starts.join(" ")).not.toMatch(/djerba|dżerb|zarzis/i);
+      expect(starts.join(" ")).not.toMatch(/zarzis/i);
+      await page.getByTestId("circuit-start").selectOption("djerba");
+      const cards = page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']");
+      await expect(cards).toHaveCount(CIRCUITS.filter(isIslandOnly).length);
 
       await page.goto(`/${lang}/tailor-made`);
       for (const id of ["#journey-arrival", "#journey-departure"]) {

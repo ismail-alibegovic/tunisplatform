@@ -22,12 +22,11 @@ for (const withPlan of [false, true]) {
       await expect.poll(() => page.evaluate(() => localStorage.getItem("adaymore_trip_draft_v1"))).not.toBeNull();
     }
     for (const lang of LOCALES) {
+      await page.goto(`/${lang}/tours`);
+      await waitForInteractive(page);
+      if (withPlan) await expect(page.getByTestId("header-book")).toHaveAttribute("href", /request=1/);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 800 });
-        await page.goto(`/${lang}/tours`);
-        await waitForInteractive(page);
-        const book = page.getByTestId("header-book");
-        if (withPlan) await expect(book).toHaveAttribute("href", /request=1/);
         await headerFits(page, `${lang} ${width}px`);
       }
     }

@@ -191,6 +191,7 @@ test.describe("map page", () => {
 
   test("a return time narrows the trips on the map", async ({ page }) => {
     await page.goto("/en/map");
+    await waitForInteractive(page);
     const count = page.getByTestId("map-trip-count");
     const all = Number(await count.innerText());
     await page.getByTestId("map-return-by").selectOption("14");

@@ -204,6 +204,36 @@ function useActionLabel(booking: Booking) {
     : copy.quote;
 }
 
+/** The total, kept beside the button that sends it. */
+function TripTotal({ booking, idPrefix }: { booking: Booking; idPrefix: string }) {
+  const { locale } = useLocale();
+  const copy = getJourneysCopy(locale);
+  return (
+    <>
+      <div
+        data-testid={`${idPrefix}-total`}
+        className="flex items-baseline justify-between gap-3 border-t border-ink/15 pt-4"
+      >
+        <span className="text-sm text-slate">{copy.booking.total}</span>
+        <span className="text-right text-[1.9rem] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
+          {booking.total === null ? (
+            <span className="text-xl tracking-[-0.03em]">
+              {copy.booking.onRequest}
+            </span>
+          ) : (
+            formatPriceEur(booking.total, locale)
+          )}
+        </span>
+      </div>
+      {booking.children > 0 && booking.total !== null && (
+        <p data-testid={`${idPrefix}-child-note`} className="text-[13px] leading-snug text-slate">
+          {tx(locale, "Children up to 12 pay half the adult price.", "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.")}
+        </p>
+      )}
+    </>
+  );
+}
+
 function TripOptions({
   booking,
   idPrefix,
@@ -317,26 +347,6 @@ function TripOptions({
           onChange={booking.setChildren}
         />
       </div>
-      <div
-        data-testid={`${idPrefix}-total`}
-        className="flex items-baseline justify-between gap-3 border-t border-ink/15 pt-4"
-      >
-        <span className="text-sm text-slate">{copy.booking.total}</span>
-        <span className="text-right text-[1.9rem] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
-          {booking.total === null ? (
-            <span className="text-xl tracking-[-0.03em]">
-              {copy.booking.onRequest}
-            </span>
-          ) : (
-            formatPriceEur(booking.total, locale)
-          )}
-        </span>
-      </div>
-      {booking.children > 0 && booking.total !== null && (
-        <p data-testid={`${idPrefix}-child-note`} className="text-[13px] leading-snug text-slate">
-          {tx(locale, "Children up to 12 pay half the adult price.", "Dzieci do 12 lat płacą połowę ceny osoby dorosłej.")}
-        </p>
-      )}
       {booking.maxTravellers !== null && (
         <p className="text-sm leading-snug text-slate">
           {fill(copy.booking.tooMany, { count: booking.maxTravellers })}
@@ -587,22 +597,27 @@ export function CircuitPanel({
   return (
     <div
       data-testid="circuit-panel"
-      className="rounded-[1.75rem] bg-paper p-6 shadow-[0_28px_60px_-34px_rgba(4,42,48,0.6)]"
+      className="flex max-h-[calc(100dvh-7.5rem)] flex-col overflow-hidden rounded-[1.75rem] bg-paper shadow-[0_28px_60px_-34px_rgba(4,42,48,0.6)]"
     >
-      <h2 className="mb-4 text-xl">{copy.booking.title}</h2>
-      <TripOptions booking={booking} idPrefix="panel" />
-      <Button
-        size="lg"
-        data-testid="circuit-request"
-        onClick={onRequest}
-        className="mt-5 w-full"
-      >
-        {label}
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </Button>
-      <p className="mt-3 text-center text-[13px] text-slate">
-        {copy.booking.free}
-      </p>
+      <div className="min-h-0 overflow-y-auto overscroll-contain p-6">
+        <h2 className="mb-4 text-xl">{copy.booking.title}</h2>
+        <TripOptions booking={booking} idPrefix="panel" />
+      </div>
+      <div className="space-y-3 rounded-b-[1.75rem] bg-paper px-6 pb-5">
+        <TripTotal booking={booking} idPrefix="panel" />
+        <Button
+          size="lg"
+          data-testid="circuit-request"
+          onClick={onRequest}
+          className="w-full"
+        >
+          {label}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Button>
+        <p className="text-center text-[13px] text-slate">
+          {copy.booking.free}
+        </p>
+      </div>
     </div>
   );
 }
@@ -790,8 +805,9 @@ export function CircuitRequestSheet({
               <ChoiceSummary booking={booking} onChange={onClose} />
             </div>
             {/* Phones have no side panel, so the choice is made here. */}
-            <div className="lg:hidden">
+            <div className="space-y-4 lg:hidden">
               <TripOptions booking={booking} idPrefix="sheet" />
+              <TripTotal booking={booking} idPrefix="sheet" />
             </div>
             <JourneyOptions booking={booking} />
           </div>

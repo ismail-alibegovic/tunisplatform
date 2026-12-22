@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import excursions from "../data/excursions.json";
+import { CIRCUITS as circuits, OFFER, isIslandOnly } from "./helpers/catalogue";
 
-const circuits = excursions.filter((tour) => tour.durationDays >= 3);
 const SEVEN = "seven-day-north-to-south-grand-circuit";
 
 const fillContact = async (page: Page, prefix: string) => {
@@ -23,26 +22,26 @@ test.describe("Circuits across Tunisia", () => {
       for (const circuit of circuits) {
         await expect(page.getByTestId(`circuit-card-${circuit.slug}`)).toBeVisible();
       }
-      for (const days of [2, 3, 4, 5, 7, 8, 9, 10, 11]) {
+      for (const days of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
         await page.getByTestId(`circuit-days-${days}`).click();
         // Two-day trips from Djerba are island excursions, not mainland circuits.
-        const expected = excursions.filter(
-          (tour) => tour.durationDays === days && !tour.slug.startsWith("djerba-"),
+        const expected = OFFER.filter(
+          (tour) => tour.durationDays === days && (days > 2 || !isIslandOnly(tour)),
         );
         await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(expected.length);
         for (const tour of expected) {
           await expect(page.getByTestId(`circuit-card-${tour.slug}`)).toBeVisible();
         }
       }
-      // No six-day route exists, so there is no empty six-day choice; a link
-      // asking for six days still leads to a tailor-made request.
-      await expect(page.getByTestId("circuit-days-6")).toHaveCount(0);
-      await page.goto(`/${lang}/circuits?days=6`);
+      // A length without a route is no choice in the list; a link asking for it
+      // still leads to a tailor-made request.
+      await expect(page.getByTestId("circuit-days-12")).toHaveCount(0);
+      await page.goto(`/${lang}/circuits?days=12`);
       const none = page.getByTestId("circuits-none");
       await expect(none).toBeVisible();
       await none.getByRole("link").click();
-      await expect(page).toHaveURL(new RegExp(`/${lang}/tailor-made\\?days=6`));
-      await expect(page.getByTestId("journey-days")).toHaveValue("6");
+      await expect(page).toHaveURL(new RegExp(`/${lang}/tailor-made\\?days=12`));
+      await expect(page.getByTestId("journey-days")).toHaveValue("12");
     });
 
     test(`each circuit page shows route, days, prices and its open questions (${lang})`, async ({ page }) => {

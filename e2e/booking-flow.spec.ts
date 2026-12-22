@@ -75,3 +75,17 @@ test("a circuit keeps the typed details when the choice changes", async ({ page 
   await page.getByTestId("circuit-send").click();
   await expect(sheet).toContainText(/ADQ-\d{4}-/);
 });
+
+test("on a laptop a circuit keeps its price and button on screen while the guest reads", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await open(page, "/en/circuits/ten-day-grand-tour-of-tunisia");
+  for (const y of [500, 2500, 6000]) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+    await expect(page.getByTestId("circuit-request"), `at ${y}px`).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId("panel-total"), `at ${y}px`).toBeInViewport({ ratio: 1 });
+  }
+  // The choices above them stay within reach.
+  await page.getByTestId("circuit-panel").getByRole("button", { name: /children/i }).last().click();
+  await page.getByTestId("circuit-request").click();
+  await expect(page.getByTestId("circuit-request-sheet")).toBeVisible();
+});

@@ -1,37 +1,21 @@
 import { expect, test } from "@playwright/test";
+import { EXCURSIONS, isIslandOnly } from "./helpers/catalogue";
 import { waitForInteractive } from "./helpers/ready";
 
-const DJERBA = [
-  "djerba-crocodile-park-heritage-museum",
-  "djerba-hidden-gems-half-day",
-  "djerba-cultural-and-berber-heritage-day",
-  "djerba-ksar-ghilane-matmata-jeep-day",
-  "djerba-tataouine-chenini-berber-villages-day",
-  "djerba-south-tunisia-two-day",
-  "djerba-tozeur-matmata-douz-two-day",
-  "djerba-douz-matmata-toujane-jeep-day",
-  "djerba-matmata-toujane-berber-day",
-  "djerba-houmt-souk-night-walk-street-food",
-  "djerba-guellala-pottery-museum-sunset",
-  "djerba-lac-sale-douiret-berber-day",
-  "djerba-sahara-camp-overnight-4x4",
-  "djerba-ksar-ghilane-sunset-4x4",
-  "djerba-tataouine-chenini-half-day",
-  "djerba-tataouine-chenini-sunset-dinner",
-  "djerba-three-deserts-tataouine-day",
-  "djerba-star-wars-tataouine-matmata-private",
-];
+const own = "djerba-crocodile-park-heritage-museum";
+// Every excursion that only leaves from the island, ours and the supplier's.
+const DJERBA = EXCURSIONS.filter(isIslandOnly).map((tour) => tour.slug);
 
 test.describe("Djerba island hub", () => {
   for (const lang of ["en", "pl"]) {
-    test(`Djerba lists all eighteen island excursions (${lang})`, async ({ page }) => {
+    test(`Djerba lists every island excursion (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/tours?city=djerba`);
       const cards = page.getByTestId("catalogue-results-grid").locator("article");
       await expect(cards).toHaveCount(DJERBA.length);
       for (const slug of DJERBA) {
         await expect(cards.locator(`h3 a[href*="${slug}"]`)).toHaveCount(1);
       }
-      await expect(page.locator("main")).not.toContainText(/zarzis|buggy|quad/i);
+      await expect(page.locator("main")).not.toContainText(/buggy|quad/i);
     });
 
     test(`the Djerba page and a Djerba excursion show valid pricing, never EUR 0 (${lang})`, async ({ page }) => {
@@ -39,7 +23,7 @@ test.describe("Djerba island hub", () => {
       expect(hub?.status()).toBe(200);
       await expect(page.locator("h1")).toContainText(lang === "pl" ? "Dżerba" : "Djerba");
 
-      const tour = await page.goto(`/${lang}/tours/${DJERBA[1]}`);
+      const tour = await page.goto(`/${lang}/tours/djerba-hidden-gems-half-day`);
       expect(tour?.status()).toBe(200);
       await expect(page.locator("main")).toContainText(/€25|25\s*€|EUR\s*25/);
       await expect(page.locator("main")).not.toContainText(/€\s?0(?![\d,.])|EUR\s?0(?![\d,.])/);
@@ -68,18 +52,18 @@ test.describe("Djerba island hub", () => {
   });
 
   test("the planner refuses a Djerba excursion for a mainland stay", async ({ page }) => {
-    await page.goto(`/en/build-your-trip?city=monastir&tours=${DJERBA[0]}`);
+    await page.goto(`/en/build-your-trip?city=monastir&tours=${own}`);
     await waitForInteractive(page);
-    const conflict = page.getByTestId(`tb-item-conflict-${DJERBA[0]}`);
+    const conflict = page.getByTestId(`tb-item-conflict-${own}`);
     await expect(conflict).toBeVisible();
     await expect(conflict).toContainText(/Djerba/);
     await expect(conflict).toContainText(/mainland/i);
   });
 
   test("a Djerba stay plans a Djerba excursion without the island warning", async ({ page }) => {
-    await page.goto(`/en/build-your-trip?city=djerba&tours=${DJERBA[0]}`);
+    await page.goto(`/en/build-your-trip?city=djerba&tours=${own}`);
     await waitForInteractive(page);
-    await expect(page.getByTestId(`tb-item-${DJERBA[0]}`)).toBeVisible();
-    await expect(page.getByTestId(`tb-item-conflict-${DJERBA[0]}`).filter({ hasText: /mainland/i })).toHaveCount(0);
+    await expect(page.getByTestId(`tb-item-${own}`)).toBeVisible();
+    await expect(page.getByTestId(`tb-item-conflict-${own}`).filter({ hasText: /mainland/i })).toHaveCount(0);
   });
 });

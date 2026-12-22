@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { waitForInteractive } from "./helpers/ready";
 
 /**
  * WebKit reports a Next.js page prefetch it cancelled, because the test moved
@@ -66,8 +67,8 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     // 1. English homepage (/en)
     await page.goto("/en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    // The headline follows the season (docs/SEASONAL-PRODUCT-STRATEGY.md).
-    await expect(page.locator("h1")).toContainText(/Make more of every day\.|coast to desert\.|Ruins, oases and the sea\./);
+    // The homepage leads with the packages.
+    await expect(page.locator("h1")).toContainText("Several trips, one price.");
     const shortSectionEn = page.getByTestId("short-experiences-section");
     await expect(shortSectionEn).toBeVisible();
     await expect(shortSectionEn).toContainText(
@@ -78,9 +79,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     // 2. Polish homepage (/pl)
     await page.goto("/pl");
     await expect(page.locator("html")).toHaveAttribute("lang", "pl");
-    await expect(page.locator("h1")).toContainText(
-      /Wykorzystaj każdy dzień w pełni\.|od wybrzeża po pustynię\.|Ruiny, oazy i morze\./,
-    );
+    await expect(page.locator("h1")).toContainText("Kilka wycieczek, jedna cena.");
     const shortSectionPl = page.getByTestId("short-experiences-section");
     await expect(shortSectionPl).toBeVisible();
     await expect(shortSectionPl).toContainText(
@@ -149,9 +148,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
 
     await page.goto("/");
     await page.waitForURL(/\/pl$/);
-    await expect(page.locator("h1")).toContainText(
-      /Wykorzystaj każdy dzień w pełni\.|od wybrzeża po pustynię\.|Ruiny, oazy i morze\./,
-    );
+    await expect(page.locator("h1")).toContainText("Kilka wycieczek, jedna cena.");
   });
 
   test("05-06: Polish excursion details 100% translated (Sahara Express & Kuriat Islands), zero raw keys or mixed English headings", async ({
@@ -582,7 +579,8 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
       expect(res?.status(), `Non-200 on ${url}`).toBe(200);
       await assertCleanTranslatedPage(page, url);
 
-      // Verify images load
+      // Verify images load, once the day's own season picks have replaced the prerendered ones
+      await waitForInteractive(page);
       const pending: string[] = await page.evaluate(async () => {
         const imgs = Array.from(document.querySelectorAll("img")).filter((img) => {
           const style = window.getComputedStyle(img);

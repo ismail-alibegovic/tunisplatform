@@ -1,12 +1,11 @@
 import { expect, test } from "@playwright/test";
-import excursions from "../data/excursions.json";
+import { CIRCUITS as circuits, EXCURSIONS, OFFER } from "./helpers/catalogue";
 import { waitForInteractive } from "./helpers/ready";
 
-const circuits = excursions.filter((tour) => tour.durationDays >= 3);
 const publicTour = "monastir-ribat-medina-half-day";
 // Six mainland towns and, separately, Djerba (island excursions only).
 const hubs = ["monastir", "tunis", "hammamet", "mahdia", "sousse", "port-el-kantaoui", "djerba"];
-const twoDay = new Set(excursions.filter((tour) => tour.durationDays === 2).map((tour) => tour.slug));
+const twoDay = new Set(OFFER.filter((tour) => tour.durationDays === 2).map((tour) => tour.slug));
 
 /** The requests behind this page: book at once, by season, with the map. */
 test.describe("Homepage booking card, season planner and map", () => {
@@ -229,7 +228,7 @@ test.describe("Homepage booking card, season planner and map", () => {
       expect((await request.get(`${root}/collections/multi-day-mainland-circuits`)).status()).toBe(404);
       const response = await request.get(`${root}/map-data`);
       const map = await response.json();
-      expect(Object.keys(map.trips)).toHaveLength(excursions.length - circuits.length);
+      expect(Object.keys(map.trips)).toHaveLength(EXCURSIONS.length);
       expect(Object.keys(map.trips).join()).not.toMatch(circuitPattern);
 
       for (const path of ["", "/tours?duration=multi-day", "/collections", "/sahara", "/saved"]) {

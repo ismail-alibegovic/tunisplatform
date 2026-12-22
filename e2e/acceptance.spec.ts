@@ -128,7 +128,7 @@ test.describe("hotel pickup", () => {
       await expect(page.locator("main")).not.toContainText(/private transfer|pickup at 09:30/i);
     }
     // A group tour without a price asks for a quote, not a VIP quote.
-    await open(page, `/en/tours/${culture}`);
+    await open(page, `/en/tours?city=djerba`);
     await expect(page.locator("main article a").filter({ hasText: "Request a quote" }).first()).toBeVisible();
     await expect(page.locator("main article a").filter({ hasText: "Request VIP quote" })).toHaveCount(0);
     await open(page, "/en/packages/djerba-culture-and-crocodiles");
