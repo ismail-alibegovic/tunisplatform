@@ -345,8 +345,8 @@ describe("URL locale helpers & localized data loading", () => {
         getLocalizedCatalogService("pl"),
       ]);
 
-    expect(toursEn).toHaveLength(78);
-    expect(toursPl).toHaveLength(78);
+    expect(toursEn).toHaveLength(81);
+    expect(toursPl).toHaveLength(81);
     expect(destinations).toHaveLength(7);
     expect(collectionsEn).toHaveLength(14);
     expect(collectionsEn.some((c) => c.slug === "the-vip-collection")).toBe(true);
@@ -359,7 +359,7 @@ describe("URL locale helpers & localized data loading", () => {
     expect(
       collectionsPl.find((c) => c.slug === "short-experiences")?.title,
     ).toBe("Krótkie wycieczki");
-    expect(plCatalog.getAllTours()).toHaveLength(78);
+    expect(plCatalog.getAllTours()).toHaveLength(81);
 
     // Ensure no customer-facing Private Option / Private Tour leaked in base excursions.json
     const vipTours = toursEn.filter((t) => t.tourTypes.includes("private"));

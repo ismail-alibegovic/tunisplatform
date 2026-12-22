@@ -43,7 +43,7 @@ export default async function AboutPage({ params }: { params: Params }) {
 
   return (
     <>
-      <header className="page-shell pt-10 sm:pt-16">
+      <header className="page-shell pt-10 sm:pt-11">
         <h1 className="type-display-page max-w-[62rem]">
           <SplitTitle parts={copy.title} />
         </h1>
@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <section className="page-shell grid gap-x-16 gap-y-8 py-20 sm:py-32 lg:grid-cols-[1fr_1.15fr]">
+      <section className="page-shell grid gap-x-16 gap-y-8 py-11 sm:py-18 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <p className="text-[clamp(6rem,17vw,15rem)] font-extrabold leading-[0.8] tracking-[-0.08em] text-terracotta">
             {team.big}
@@ -83,22 +83,22 @@ export default async function AboutPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section id="guides" className="scroll-mt-16 bg-linen py-16 sm:py-28">
+      <section id="guides" className="scroll-mt-16 bg-linen py-9 sm:py-16">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.guidesTitle} />
           </h2>
           <h3 className="sr-only">{team.guides}</h3>
-          <div className="mt-12 grid gap-x-12 gap-y-14 xl:grid-cols-2">
+          <div className="mt-8 grid gap-x-12 gap-y-8 xl:grid-cols-2">
             {guides.map((guide) => (
               <GuideCard key={guide.id} guide={guide} locale={lang} size="lg" />
             ))}
           </div>
-          <p className="mt-12 max-w-xl text-[15px]">{team.note}</p>
+          <p className="mt-8 max-w-xl text-[15px]">{team.note}</p>
         </div>
       </section>
 
-      <section className="page-shell grid gap-x-16 gap-y-10 py-20 sm:py-28 lg:grid-cols-[1.15fr_1fr]">
+      <section className="page-shell grid gap-x-16 gap-y-10 py-11 sm:py-16 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h2 className="type-display-section">
             <SplitTitle parts={copy.howTitle} />
@@ -122,7 +122,7 @@ export default async function AboutPage({ params }: { params: Params }) {
               .join(", ")}
           </p>
         </div>
-        <div className="arch relative hidden aspect-[4/5] bg-linen lg:block">
+        <div className="overflow-hidden rounded-[1.5rem] relative hidden aspect-[4/5] bg-linen lg:block">
           <Image
             src={second.src}
             alt={second.alt}
@@ -133,7 +133,7 @@ export default async function AboutPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="page-shell pb-20 sm:pb-28">
+      <section className="page-shell pb-11 sm:pb-16">
         <div className="flex flex-wrap items-end justify-between gap-8 rounded-[1.75rem] bg-aqua p-7 sm:p-12">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.planTitle} />

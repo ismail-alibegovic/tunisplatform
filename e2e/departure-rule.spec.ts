@@ -20,9 +20,7 @@ test("the checkout says what happens below four, only to a smaller party", async
   await page.goto(`/en/tours/${DAY_TRIP}`);
   await waitForInteractive(page);
   await visible(page, "booking-submit-btn").click();
-  await visible(page, "autofill-demo-guest").click();
-  await visible(page, "checkout-continue-step5").click();
-  const review = page.getByTestId("checkout-step-5");
+  const review = page.getByTestId("checkout-details");
   await expect(review).toContainText(LINE);
   await expect(review).toContainText(BELOW);
 
@@ -30,8 +28,6 @@ test("the checkout says what happens below four, only to a smaller party", async
   await waitForInteractive(page);
   for (let i = 0; i < 2; i += 1) await visible(page, "adults-increment").click();
   await visible(page, "booking-submit-btn").click();
-  await visible(page, "autofill-demo-guest").click();
-  await visible(page, "checkout-continue-step5").click();
   await expect(review).toContainText(LINE);
   await expect(review).not.toContainText(BELOW);
 });

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, ChevronDown, Minus, Plus, SlidersHorizontal, Users } from "lucide-react";
+import { ArrowRight, ChevronDown, Minus, Plus, SlidersHorizontal, Tag, Users } from "lucide-react";
 import {
   evaluateCatalogue,
   type CatalogueFilters,
@@ -37,7 +37,6 @@ import { tx } from "@/lib/i18n/catalog";
 import { fill } from "@/lib/i18n/pages";
 import { getPackagesCopy } from "@/lib/i18n/packages";
 import { getSiteCopy } from "@/lib/i18n/site";
-import { getStartingPriceForTour } from "@/lib/pricing";
 import { useTravelSeason } from "@/lib/useTravelSeason";
 import { useToday } from "@/lib/useToday";
 import { cn } from "@/lib/utils";
@@ -172,7 +171,7 @@ export function HomeHero({
 }) {
   const router = useRouter();
   const { locale } = useLocale();
-  const { hero: copy, demo } = getSiteCopy(locale);
+  const { hero: copy } = getSiteCopy(locale);
   const packages = getPackagesCopy(locale);
   // The packages lead; the photo and the second link follow the time of year.
   const { season: travelSeason } = useTravelSeason(initialSeason);
@@ -231,7 +230,7 @@ export function HomeHero({
     [city, duration, season, date, category, returnBy, adults, children],
   );
 
-  const { count, price } = useMemo(() => {
+  const count = useMemo(() => {
     const found = isCircuit
       ? circuits.filter(
           (tour) =>
@@ -244,14 +243,7 @@ export function HomeHero({
           "recommended",
           locale,
         ).availableTours.map(({ tour }) => tour);
-    const prices = found.flatMap((tour) => {
-      const start = getStartingPriceForTour(tour, city, locale);
-      return start.amount === null ? [] : [start.amount];
-    });
-    return {
-      count: found.length,
-      price: prices.length > 0 ? Math.min(...prices) : null,
-    };
+    return found.length;
   }, [tours, circuits, isCircuit, filters, city, date, locale]);
 
   // The date and the time of year always agree: the last one changed wins.
@@ -336,17 +328,29 @@ export function HomeHero({
           >
             <SplitTitle parts={packages.heroTitle} />
           </h1>
-          <p
-            data-testid="hero-package-offer"
-            className="mt-3 max-w-[34ch] text-[15px] font-medium leading-snug sm:mt-4 sm:max-w-xl sm:text-[17px] sm:leading-relaxed"
-          >
-            {packages.heroOffer(offer.percent, formatPriceEur(offer.price, locale))}
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-5">
-            <a href="#packages" data-testid="hero-packages-cta" className={buttonVariants({ size: "lg" })}>
-              {packages.heroCta}
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </a>
+          {/* The offer and the way to it are one piece: what it saves, what it costs, the button. */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-2 sm:mt-6">
+            <div className="flex w-full items-center gap-3 rounded-full bg-paper py-1.5 pl-4 pr-1.5 sm:pl-1.5 text-ink shadow-[0_18px_40px_-22px_rgba(4,42,48,0.9)] sm:w-auto sm:gap-4">
+              <p data-testid="hero-package-offer" className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-petrol text-ivory max-sm:hidden sm:h-12 sm:w-12">
+                  <Tag className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 leading-tight">
+                  <span className="block text-[16px] font-extrabold tracking-[-0.02em] sm:text-[18px]">
+                    {packages.heroFrom(formatPriceEur(offer.price, locale))}
+                  </span>
+                  <span className="block mt-0.5 text-[12px] text-slate sm:text-[13px]">{packages.heroSave(offer.percent)}</span>
+                </span>
+              </p>
+              <a
+                href="#packages"
+                data-testid="hero-packages-cta"
+                className={buttonVariants({ size: "lg", className: "shrink-0 max-sm:min-h-11 max-sm:px-4 max-sm:py-2 max-sm:text-[15px]" })}
+              >
+                {packages.heroCta}
+                <ArrowRight className="h-5 w-5 max-sm:hidden" aria-hidden="true" />
+              </a>
+            </div>
             <LocaleLink
               href={seasonal.cta.href.replace("{season}", travelSeason === "peak-summer" ? "summer" : travelSeason)}
               data-testid="hero-season-cta"
@@ -578,25 +582,17 @@ export function HomeHero({
 
             {/* What the search finds now, and the way to the extras. */}
             <div className="col-span-full mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-sand/70 px-2 pt-2 text-[13px] font-medium leading-snug sm:px-4">
-              <p data-testid="hero-results-preview" aria-live="polite" className="min-w-0 py-1.5">
-                {count === 0 ? (
-                  isCircuit && city === "djerba" ? copy.circuitsNone : copy.none
-                ) : (
-                  <>
-                    <span className="font-bold">{countLabel}</span>
-                    {price !== null && (
-                      <>
-                        {" "}
-                        {copy.from} {formatPriceEur(price, locale)} {copy.perAdult}
-                        <span className="max-sm:hidden"> · {demo.rates}</span>
-                      </>
-                    )}
-                  </>
-                )}
+              {/* Seen only when nothing fits; the count is told to screen readers. */}
+              <p
+                data-testid="hero-results-preview"
+                aria-live="polite"
+                className={count === 0 ? "min-w-0 py-1.5" : "sr-only"}
+              >
+                {count > 0 ? countLabel : isCircuit && city === "djerba" ? copy.circuitsNone : copy.none}
               </p>
               <p
                 data-testid="hero-child-offer"
-                className="hidden text-slate lg:block"
+                className={cn("min-w-0 py-1.5 text-slate", count === 0 && "max-lg:hidden")}
               >
                 {copy.childOffer}
               </p>

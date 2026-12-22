@@ -172,7 +172,7 @@ export default async function DestinationDetailPage({
         </div>
       </header>
 
-      <section className="page-shell py-16 sm:py-24">
+      <section className="page-shell py-9 sm:py-14">
         <h2 className="type-display-section mb-8">
           <SplitTitle parts={parts(copy.listTitle)} />
         </h2>
@@ -185,7 +185,7 @@ export default async function DestinationDetailPage({
         />
       </section>
 
-      <section className="bg-aqua py-16 sm:py-24">
+      <section className="bg-aqua py-9 sm:py-14">
         <div className="page-shell grid gap-x-14 gap-y-9 lg:grid-cols-[1fr_1.25fr]">
           <div data-testid="town-pickup">
             <h2 className="type-display-section">
@@ -222,7 +222,7 @@ export default async function DestinationDetailPage({
       </section>
 
       {near.length > 0 && (
-        <section data-testid="town-places" className="page-shell py-16 sm:py-28">
+        <section data-testid="town-places" className="page-shell py-9 sm:py-16">
           <h2 className="type-display-section">
             <SplitTitle parts={parts(copy.nearTitle)} />
           </h2>
@@ -258,7 +258,7 @@ export default async function DestinationDetailPage({
         </section>
       )}
 
-      <section className="page-shell grid gap-x-16 gap-y-14 pb-20 sm:pb-28 lg:grid-cols-2">
+      <section className="page-shell grid gap-x-16 gap-y-8 pb-11 sm:pb-16 lg:grid-cols-2">
         {town.faqs.length > 0 && (
           <div>
             <h2 className="type-display-section">
@@ -292,7 +292,7 @@ export default async function DestinationDetailPage({
 
       <nav
         aria-label={copy.othersTitle.join(" ")}
-        className="page-shell border-t border-ink/10 py-14 sm:py-20"
+        className="page-shell border-t border-ink/10 py-8 sm:py-12"
       >
         <h2 className="text-2xl">
           <SplitTitle parts={copy.othersTitle} />

@@ -375,7 +375,7 @@ export function TourDetailClient({
       <PhotoGallery images={tour.images} tourTitle={tour.title} />
 
       {/* On phones this is a sheet that lies over the foot of the photo. */}
-      <div className="page-shell relative grid gap-x-14 gap-y-12 max-md:-mt-7 max-md:rounded-t-[1.75rem] max-md:bg-ivory max-md:pt-5 md:mt-8 lg:grid-cols-[minmax(0,1fr)_25rem] xl:gap-x-20 xl:grid-cols-[minmax(0,1fr)_27rem]">
+      <div className="page-shell relative grid gap-x-14 gap-y-8 max-md:-mt-7 max-md:rounded-t-[1.75rem] max-md:bg-ivory max-md:pt-5 md:mt-8 lg:grid-cols-[minmax(0,1fr)_25rem] xl:gap-x-20 xl:grid-cols-[minmax(0,1fr)_27rem]">
         <div className="min-w-0">
           <nav
             aria-label={tx(locale, "Breadcrumb", "Ścieżka nawigacji")}
@@ -471,7 +471,7 @@ export function TourDetailClient({
             <section
               aria-labelledby="compare-tour-options"
               data-testid="tour-option-comparison"
-              className="mt-9"
+              className="mt-6 md:mt-8"
             >
               <h2
                 id="compare-tour-options"
@@ -534,7 +534,7 @@ export function TourDetailClient({
           <nav
             aria-label={copy.jump.label}
             data-testid="tour-jump-nav"
-            className="rail-bleed mt-8 flex gap-2 overflow-x-auto sm:flex-wrap"
+            className="rail-bleed mt-6 flex gap-2 overflow-x-auto sm:flex-wrap"
           >
             {(
               [
@@ -555,7 +555,7 @@ export function TourDetailClient({
             ))}
           </nav>
 
-          <div className="mt-14 space-y-14 md:mt-16 md:space-y-16">
+          <div className="mt-6 space-y-8 md:mt-9 md:space-y-11">
           <section>
             <h2 className="type-display-section">
               <SplitTitle
@@ -566,11 +566,11 @@ export function TourDetailClient({
                     : copy.aboutTitle}
               />
             </h2>
-            <p className="mt-6 max-w-[38rem] text-lg leading-relaxed">
+            <p className="mt-4 max-w-[38rem] leading-relaxed sm:text-lg">
               {tour.editorialDescription || tour.summary}
             </p>
             {tour.highlights.length > 0 && (
-              <ul className="mt-6 max-w-[38rem] space-y-2.5">
+              <ul className="mt-4 max-w-[38rem] space-y-1.5 sm:space-y-2.5">
                 {tour.highlights.map((item) => (
                   <li key={item} className="flex gap-3 font-semibold">
                     <Check
@@ -634,7 +634,7 @@ export function TourDetailClient({
 
           <div
             className={cn(
-              "mt-6 grid gap-x-3 gap-y-8",
+              "mt-4 grid gap-x-3 gap-y-5 sm:mt-6 sm:gap-y-8",
               multiDay && "md:grid-cols-2",
               dayBars.length > 2 && "xl:grid-cols-2",
             )}
@@ -676,7 +676,8 @@ export function TourDetailClient({
                       ))}
                     </div>
                   </div>
-                  <ol className="mt-6 grid gap-x-5 gap-y-1 sm:grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))]">
+                  {/* A phone lists the stops once, in "Stop by stop". */}
+                  <ol className="mt-6 grid gap-x-5 gap-y-1 max-sm:hidden sm:grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))]">
                     {stops.map((cp) => (
                       <li key={cp.id}>
                         <button
@@ -700,7 +701,7 @@ export function TourDetailClient({
               );
             })}
           </div>
-          <p className="mt-5 border-t border-petrol/20 pt-4 text-sm leading-relaxed">{copy.dayBody}</p>
+          <p className="mt-4 border-t border-petrol/20 pt-3 text-sm leading-snug sm:mt-5 sm:pt-4 sm:leading-relaxed">{copy.dayBody}</p>
       </section>
 
           </div>
@@ -723,12 +724,12 @@ export function TourDetailClient({
       </div>
 
       {/* What is in the price, and the practical details */}
-      <div className="page-shell mt-16 space-y-14 md:mt-24 md:space-y-16">
+      <div className="page-shell mt-8 space-y-6 sm:space-y-10 md:mt-11">
           <section id="included" className="scroll-mt-24">
             <h2 className="type-display-section">
               <SplitTitle parts={copy.priceTitle} />
             </h2>
-            <div className="mt-8 grid gap-x-12 gap-y-9 sm:grid-cols-2">
+            <div className="mt-5 grid gap-x-12 gap-y-6 sm:grid-cols-2">
               {[
                 {
                   title: td.includedTitle,
@@ -751,7 +752,7 @@ export function TourDetailClient({
                     {items.map((item) => (
                       <li
                         key={item}
-                        className="flex gap-3 border-b border-ink/10 py-2.5"
+                        className="flex gap-3 border-b border-ink/10 py-2 text-[15px] leading-snug sm:text-base"
                       >
                         <Icon
                           aria-hidden="true"
@@ -779,7 +780,7 @@ export function TourDetailClient({
       </div>
 
       {/* Stops and map */}
-      <section id="route" ref={routeRef} className="mt-16 scroll-mt-20 md:mt-28">
+      <section id="route" ref={routeRef} className="mt-8 scroll-mt-20 md:mt-12">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle
@@ -788,10 +789,10 @@ export function TourDetailClient({
               )}
             />
           </h2>
-          <p className="mt-4 max-w-[34rem] text-lg text-slate">
+          <p className="mt-2 max-w-[34rem] text-slate max-sm:hidden">
             {copy.routeBody}
           </p>
-          <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_1.05fr]">
+          <div className="mt-5 grid gap-x-12 gap-y-5 lg:grid-cols-[1fr_1.05fr]">
             <div
               ref={mapSectionRef}
               className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start"
@@ -806,7 +807,7 @@ export function TourDetailClient({
                 activeCheckpointId={activeCheckpointId}
                 focusRequestTick={focusRequestTick}
                 onSelectCheckpoint={handleSelectFromMap}
-                heightClassName="h-[22rem] sm:h-[28rem] lg:h-[min(36rem,calc(100vh-14rem))]"
+                heightClassName="h-[16rem] sm:h-[26rem] lg:h-[min(36rem,calc(100vh-14rem))]"
               />
             </div>
             <ItineraryTimeline
@@ -832,7 +833,7 @@ export function TourDetailClient({
       </section>
 
       {/* Season and pickup */}
-      <div className="page-shell mt-16 grid gap-x-16 gap-y-14 md:mt-28 lg:grid-cols-2">
+      <div className="page-shell mt-8 grid gap-x-16 gap-y-8 md:mt-12 lg:grid-cols-2">
         <section
           id="when"
           data-testid="seasonal-weather-section"
@@ -841,7 +842,7 @@ export function TourDetailClient({
           <h2 className="type-display-section">
             <SplitTitle parts={copy.whenTitle} />
           </h2>
-          <div className="mt-7">
+          <div className="mt-5">
             <MonthStrip
               months={
                 operatingMonths?.length
@@ -868,7 +869,7 @@ export function TourDetailClient({
           <h2 className="type-display-section">
             <SplitTitle parts={copy.pickupTitle} />
           </h2>
-          <p className="mt-7 border-t border-ink/15 pt-3 text-xl font-bold">
+          <p className="mt-5 border-t border-ink/15 pt-3 text-xl font-bold">
             {copy.pickup}, {activeOption.cityName}
           </p>
           {hotelRanges.length > 0 && (
@@ -916,12 +917,12 @@ export function TourDetailClient({
       </div>
 
       {/* Good to know, and questions */}
-      <div className="page-shell mt-16 grid gap-x-16 gap-y-14 pb-16 md:mt-28 md:pb-28 lg:grid-cols-2">
+      <div className="page-shell mt-8 grid gap-x-16 gap-y-8 pb-8 md:mt-12 md:pb-12 lg:grid-cols-2">
         <section data-testid="practical-info-section">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.knowTitle} />
           </h2>
-          <div className="mt-7 border-t border-ink/15">
+          <div className="mt-5 border-t border-ink/15">
             {tour.goodToKnow.length > 0 && (
               <KnowRow title={copy.bring} open>
                 <ul className="space-y-1.5">
@@ -969,7 +970,7 @@ export function TourDetailClient({
               <SplitTitle parts={copy.faqTitle} />
             </h2>
             <Accordion
-              className="mt-7"
+              className="mt-5"
               items={faqs.map((item, idx) => ({
                 id: `faq-${idx}`,
                 title: item.question,

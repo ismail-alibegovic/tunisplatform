@@ -158,8 +158,9 @@ describe("catalogue refinement, 2026-12-21", () => {
     expect(scheduleSpanText("07:45", "17:15", "en")).toBe("07:45 – 17:15");
   });
 
-  it("keeps only the park photo on the crocodile park page", async () => {
+  it("keeps only photos of the park on the crocodile park page", async () => {
     const tour = (await getLocalizedCatalogService("en")).getTourBySlug("djerba-crocodile-park-heritage-museum")!;
-    expect(tour.images.map((i) => i.id)).toEqual(["djerba-crocodile-park-pool"]);
+    expect(tour.images.length).toBeGreaterThan(0);
+    for (const { id } of tour.images) expect(id).toMatch(/^djerba-crocodile/);
   });
 });

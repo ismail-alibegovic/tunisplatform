@@ -13,34 +13,6 @@ export const CHECKOUT_GUIDE_LANGUAGES: readonly GuideLanguage[] = [
 ] as const;
 
 const en = {
-  checkout: {
-    title: ["Complete your", "reservation."],
-    subtitle:
-      "Check your excursion, the price and your hotel pickup. Demo: nothing is charged.",
-    backToExcursion: "Back to excursion",
-    demoBadge: "Demo flow · No real charges",
-    guidingLanguageLabel: "Preferred guiding language",
-    guidingLanguageNone: "No preference",
-    guidingLanguageNote:
-      "A preference — the local team confirms your guide's language with your booking.",
-    guidingLanguageSummaryLabel: "Guiding language",
-    adultsSubtotal: "Adults",
-    childrenSubtotal: "Children 0–12",
-    freeCount: "{n} free",
-    subtotalBeforeDiscount: "Subtotal",
-    baseExcursionTotal: "Excursion subtotal",
-    perPersonNote: "Standard and VIP are priced per person.",
-  },
-  payment: {
-    title: ["Demo", "payment."],
-    subtitle:
-      "Pay in full, pay a 30% deposit or pay later. Nothing is charged.",
-    stepBadge: "Demo payment",
-    guidingLanguageLabel: "Guiding language",
-    adultsSubtotal: "Adults",
-    childrenSubtotal: "Children 0–12",
-    subtotalLabel: "Subtotal",
-  },
   voucher: {
     title: ["Your booking", "voucher."],
     guidingLanguageLabel: "Guiding language",
@@ -62,34 +34,6 @@ const en = {
 export type CheckoutCopy = typeof en;
 
 const pl: CheckoutCopy = {
-  checkout: {
-    title: ["Dokończ swoją", "rezerwację."],
-    subtitle:
-      "Sprawdź wycieczkę, cenę i odbiór z hotelu. Wersja demo: nic nie jest pobierane.",
-    backToExcursion: "Wróć do wycieczki",
-    demoBadge: "Tryb podglądu · Bez opłat",
-    guidingLanguageLabel: "Preferowany język przewodnika",
-    guidingLanguageNone: "Bez preferencji",
-    guidingLanguageNote:
-      "To preferencja — lokalny zespół potwierdza język przewodnika przy rezerwacji.",
-    guidingLanguageSummaryLabel: "Język przewodnika",
-    adultsSubtotal: "Dorośli",
-    childrenSubtotal: "Dzieci 0–12 lat",
-    freeCount: "{n} gratis",
-    subtotalBeforeDiscount: "Suma częściowa",
-    baseExcursionTotal: "Wycieczka (razem)",
-    perPersonNote: "Warianty Standard i VIP wyceniane są za osobę.",
-  },
-  payment: {
-    title: ["Płatność", "demo."],
-    subtitle:
-      "Przetestuj pełną płatność, zaliczkę 30% lub płatność na miejscu. Żadna kwota nie zostanie pobrana.",
-    stepBadge: "Płatność demonstracyjna",
-    guidingLanguageLabel: "Język przewodnika",
-    adultsSubtotal: "Dorośli",
-    childrenSubtotal: "Dzieci 0–12 lat",
-    subtotalLabel: "Suma częściowa",
-  },
   voucher: {
     title: ["Twój voucher", "rezerwacji."],
     guidingLanguageLabel: "Język przewodnika",

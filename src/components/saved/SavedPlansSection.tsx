@@ -30,7 +30,7 @@ export function SavedPlansSection() {
   };
 
   return (
-    <section className="page-shell pb-14 sm:pb-20">
+    <section className="page-shell pb-8 sm:pb-12">
       <h2 className="type-display-section mb-5">{copy.saved.planTitle}</h2>
       <div className="max-w-2xl">
         <SavedPlans

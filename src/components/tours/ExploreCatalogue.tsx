@@ -2,14 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ChevronDown, LayoutGrid, MapPin, Rows3, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, ChevronDown, LayoutGrid, MapPin, Rows3, Search, SlidersHorizontal, X } from "lucide-react";
 import {
   catalogueSeasonLabel,
   durationLabel,
   guideLanguageLabel,
   MainFields,
   MoreFields,
-  SEASON_CHOICES,
+  SideFields,
 } from "@/components/tours/CatalogueFilterFields";
 import {
   evaluateCatalogue,
@@ -17,6 +17,7 @@ import {
   type CatalogueFilters,
 } from "@/components/tours/catalogueEngine";
 import {
+  CATALOGUE_PAGE,
   getHolidayDays,
   getTourQuery,
   parseInitialCatalogueFilters,
@@ -25,11 +26,10 @@ import {
   type InitialCatalogueFilters,
   type SortOption,
 } from "@/components/tours/catalogueFilters";
-import { ReturnByPills } from "@/components/discover/ReturnByPills";
 import { TourCard } from "@/components/tours/TourCard";
-import { getSpreadFrames } from "@/components/tours/TourSpread";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Button } from "@/components/ui/Button";
+import { SideFilters } from "@/components/ui/SideFilters";
 import { DemoNote } from "@/components/ui/DemoNote";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
@@ -122,8 +122,9 @@ export function ExploreCatalogue({
       scroll: false,
     });
   };
+  // Any new choice starts the list from its first page again.
   const update = (patch: Partial<InitialCatalogueFilters>) =>
-    commit({ ...state, ...patch });
+    commit({ ...state, show: CATALOGUE_PAGE, ...patch });
   const clearAll = () => commit({ ...EMPTY, view: state.view });
 
   const { availableTours, unavailableOnDate, hiddenOnRequestCount } = useMemo(
@@ -251,10 +252,9 @@ export function ExploreCatalogue({
     (unavailableOpen || availableTours.length === 0);
   const list = state.view === "list";
   const tourQuery = getTourQuery(state);
-  const frames = getSpreadFrames(availableTours.length);
 
   return (
-    <div className="page-shell pb-20 sm:pb-28">
+    <div className="page-shell pb-8 sm:pb-12">
       {/* Phones and tablets: town and filters in one bar, then the length of the day */}
       <div className="lg:hidden">
         <div className="flex items-center gap-1 rounded-full bg-paper p-1.5 pl-5">
@@ -323,85 +323,27 @@ export function ExploreCatalogue({
         </div>
       </div>
 
-      {/* Filter bar */}
-      <div
-        role="search"
-        aria-label={messages.catalogue.filtersTitle}
-        className="hidden lg:block"
-      >
-        <div
-          className={cn(
-            "search-bar grid",
-            state.date ? "grid-cols-6" : "grid-cols-5",
-          )}
+      <div className="lg:mt-0 lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:items-start lg:gap-8 xl:grid-cols-[17.5rem_minmax(0,1fr)]">
+        <SideFilters
+          testId="catalogue-side-filters"
+          title={messages.catalogue.filtersTitle}
+          clearLabel={messages.catalogue.clearFilters}
+          onClear={chips.length > 0 ? clearAll : undefined}
         >
-          <MainFields tours={tours} filters={state} onChange={update} />
-        </div>
-        <div
-          id="more-filters"
-          hidden={!moreOpen}
-          className="search-bar mt-2 grid grid-cols-4 [&[hidden]]:hidden"
-        >
-          <MoreFields tours={tours} filters={state} onChange={update} />
-        </div>
-      </div>
-
-      <div className="mt-4 flex items-end justify-between gap-6">
-        <ReturnByPills
-          value={state.returnBy}
-          onChange={(returnBy) => update({ returnBy })}
-          className="min-w-0"
-        />
-        <button
-          type="button"
-          aria-expanded={moreOpen}
-          aria-controls="more-filters"
-          onClick={() => setMoreOpen((open) => !open)}
-          className="hidden min-h-11 shrink-0 cursor-pointer items-center gap-2 font-bold text-accent lg:inline-flex"
-        >
-          {moreOpen ? copy.fewer : copy.more}
-          <ChevronDown
-            className={cn(
-              "h-4 w-4 transition-transform",
-              moreOpen && "rotate-180",
-            )}
+          <SideFields
+            tours={tours}
+            filters={state}
+            onChange={update}
+            moreOpen={moreOpen}
+            onToggleMore={() => setMoreOpen((open) => !open)}
           />
-        </button>
-      </div>
-
-      {/* Seasons, as tabs */}
-      <div
-        role="group"
-        aria-label={messages.catalogue.seasonLabel}
-        className="mt-3 hidden flex-wrap gap-x-8 sm:flex lg:mt-6"
-      >
-        {SEASON_CHOICES.map((value) => {
-          const active = state.season === value;
-          return (
-            <button
-              key={value}
-              type="button"
-              data-testid={`season-filter-${value}`}
-              aria-pressed={active}
-              onClick={() => update({ season: value })}
-              className={cn(
-                "min-h-11 shrink-0 cursor-pointer whitespace-nowrap text-[clamp(1.15rem,1.7vw,1.5rem)] tracking-[-0.03em] transition-colors",
-                active
-                  ? "font-extrabold text-ink underline decoration-terracotta decoration-[3px] underline-offset-[7px]"
-                  : "font-semibold text-slate hover:text-ink",
-              )}
-            >
-              {catalogueSeasonLabel(value, messages, locale)}
-            </button>
-          );
-        })}
-      </div>
-
+        </SideFilters>
+        <div className="min-w-0">
       {contradiction.dateSeason && (
         <div
           role="status"
           data-testid="date-season-contradiction"
-          className="mt-6 border-l-4 border-terracotta bg-linen p-5 sm:p-6"
+          className="mt-4 border-l-4 border-terracotta bg-linen p-4 sm:p-5 lg:mb-4 lg:mt-0"
         >
           <p className="text-lg font-bold">
             {messages.catalogue.contradictionNoticeTitle}
@@ -437,7 +379,7 @@ export function ExploreCatalogue({
       )}
 
       {/* Count, view, sort */}
-      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top,0px))] z-30 -mx-5 mt-4 flex items-center gap-x-3 border-b border-ink/15 bg-ivory px-5 py-1.5 sm:top-16 sm:mx-0 sm:gap-x-5 sm:px-0 lg:static lg:mt-7 lg:py-3">
+      <div className="sticky top-[calc(3.5rem+env(safe-area-inset-top,0px))] z-30 -mx-5 mt-4 flex items-center gap-x-3 border-b border-ink/15 bg-ivory px-5 py-1.5 sm:top-16 sm:mx-0 sm:gap-x-5 sm:px-0 lg:static lg:mt-0 lg:py-0 lg:pb-2.5">
         <p
           data-testid="catalogue-results-count"
           aria-live="polite"
@@ -468,6 +410,18 @@ export function ExploreCatalogue({
             </span>
           )}
         </p>
+        <label className="relative hidden w-60 lg:block">
+          <span className="sr-only">{messages.catalogue.searchLabel}</span>
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate" aria-hidden="true" />
+          <input
+            type="search"
+            data-testid="catalogue-search-input"
+            placeholder={messages.catalogue.searchPlaceholder}
+            value={state.q}
+            onChange={(e) => update({ q: e.target.value })}
+            className="field !h-11 rounded-full !pl-10 !text-[15px]"
+          />
+        </label>
         <label htmlFor="sort-select" className="sr-only">
           {messages.catalogue.sortLabel}
         </label>
@@ -494,7 +448,7 @@ export function ExploreCatalogue({
         <div
           role="group"
           aria-label={tx(locale, "Catalogue view", "Widok katalogu")}
-          className="flex shrink-0 rounded-full bg-linen p-0.5"
+          className="flex shrink-0 rounded-full bg-linen p-0.5 max-sm:hidden"
         >
           {(["grid", "list"] as const).map((view) => {
             const Icon = view === "grid" ? LayoutGrid : Rows3;
@@ -581,7 +535,7 @@ export function ExploreCatalogue({
       )}
 
       {availableTours.length === 0 ? (
-        <div className="py-16 sm:py-24">
+        <div className="py-9 sm:py-14">
           <h2 className="type-display-section max-w-2xl">
             {messages.catalogue.noResultsTitle}
           </h2>
@@ -608,20 +562,17 @@ export function ExploreCatalogue({
           className={
             list
               ? "mt-2"
-              : "mt-5 grid gap-x-6 gap-y-9 sm:mt-8 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-12"
+              : "mt-4 grid gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 2xl:grid-cols-4"
           }
         >
-          {availableTours.map(({ tour, dateAvailability, matchingDates }, i) => {
-            const frame = frames[i];
+          {availableTours.slice(0, state.show).map(({ tour, dateAvailability, matchingDates }, i) => {
             return (
               <TourCard
                 key={tour.id}
                 tour={tour}
                 variant={list ? "compact" : "editorial"}
-                size={!list && frame.large ? "lg" : "md"}
-                className={list ? undefined : frame.item}
-                photoClassName={list ? undefined : frame.photo}
-                priority={i < 2}
+                size="sm"
+                priority={i < 3}
                 query={
                   matchingDates
                     ? getTourQuery({ ...state, date: matchingDates[0] })
@@ -657,13 +608,29 @@ export function ExploreCatalogue({
         </div>
       )}
 
-      <DemoNote locale={locale} className="mt-10" />
+      {availableTours.length > state.show && (
+        <div className="mt-6 flex flex-col items-center gap-2 text-center">
+          <Button
+            variant="outline"
+            size="lg"
+            data-testid="catalogue-show-more"
+            onClick={() => commit({ ...state, show: state.show + CATALOGUE_PAGE })}
+          >
+            {tx(locale, "Show {0} more", "Pokaż jeszcze {0}", Math.min(CATALOGUE_PAGE, availableTours.length - state.show))}
+          </Button>
+          <p className="text-[13px] tabular-nums text-slate">
+            {tx(locale, "{0} of {1} shown", "Widoczne: {0} z {1}", state.show, availableTours.length)}
+          </p>
+        </div>
+      )}
+
+      <DemoNote locale={locale} className="mt-6" />
       <p className="mt-1 max-w-2xl text-[13px] leading-snug text-slate">{copy.seasonsNote}</p>
 
       {state.date && unavailableOnDate.length > 0 && (
         <section
           data-testid="unavailable-on-date-section"
-          className="mt-12 border-t border-ink/15 pt-5"
+          className="mt-8 border-t border-ink/15 pt-5"
         >
           <button
             type="button"
@@ -728,12 +695,15 @@ export function ExploreCatalogue({
         </section>
       )}
 
-      <div className="mt-20 grid gap-6 rounded-[1.75rem] bg-aqua p-7 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-        <h2 className="type-display-section">
+        </div>
+      </div>
+
+      <div className="mt-10 grid gap-3 rounded-[1.75rem] bg-aqua p-6 sm:mt-10 sm:gap-6 sm:p-9 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <h2 className="type-display-section !text-[clamp(1.7rem,3vw,2.6rem)]">
           <SplitTitle parts={copy.planTitle} />
         </h2>
         <div>
-          <p className="text-lg leading-relaxed">{copy.planBody}</p>
+          <p className="sm:text-lg">{copy.planBody}</p>
           <LocaleLink
             href="/build-your-trip"
             className="mt-3 inline-flex min-h-11 items-center gap-2 text-lg font-bold underline decoration-2 underline-offset-[6px]"

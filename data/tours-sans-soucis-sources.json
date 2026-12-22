@@ -2,8 +2,8 @@
   "supplier": "410907",
   "searchUrl": "https://www.getyourguide.com/en-gb/s/?q=supplier:410907",
   "observedCards": 65,
-  "uniqueListings": 60,
-  "exclusionRule": "Listings with stage \"excluded\" are kept out of the starting offer and must not be re-imported: water sports, fishing trips, and horse, camel, carriage, quad or buggy rides as the main activity. Sahara programmes where a ride or a quad is one stop of a longer day stay. The seafood meal t1378063 is not covered by this rule.",
+  "uniqueListings": 63,
+  "exclusionRule": "Listings with stage \"excluded\" are kept out of the starting offer and must not be re-imported: water sports, fishing trips, and horse, camel, carriage, quad or buggy rides as the main activity. Sahara programmes where a ride or a quad is one stop of a longer day stay. The seafood meal t1378063 is not covered by this rule and is offered.",
   "listings": [
     {
       "listingId": "t869054",
@@ -966,6 +966,54 @@
         "decidedOn": "2026-12-21",
         "scope": "starting-offer",
         "reason": "Quad ride as the main activity: not part of the starting offer."
+      }
+    },
+    {
+      "listingId": "t1058311",
+      "slug": "carthage-and-sidi-bou-said-half-day-t1058311",
+      "source": "https://www.getyourguide.com/hammamet-l303/from-hammamet-carthage-sidi-bou-said-half-day-discovery-tour-t1058311/",
+      "referencePrice": "39",
+      "indicativeStandardPrice": null,
+      "indicativeComparison": 29,
+      "priceBasis": "on-request",
+      "stage": "operator-confirmation",
+      "route": "/tours/carthage-and-sidi-bou-said-half-day-t1058311",
+      "pricing": {
+        "benchmarkEur": 39,
+        "amountEur": 29,
+        "unit": "per-person"
+      }
+    },
+    {
+      "listingId": "t1353415",
+      "slug": "djerba-sunset-and-dolphin-cruise-t1353415",
+      "source": "https://www.getyourguide.com/midoun-l126473/djerba-sunset-cruise-tour-dolphin-watching-drinks-t1353415/",
+      "referencePrice": "89",
+      "indicativeStandardPrice": null,
+      "indicativeComparison": 79,
+      "priceBasis": "on-request",
+      "stage": "operator-confirmation",
+      "route": "/tours/djerba-sunset-and-dolphin-cruise-t1353415",
+      "pricing": {
+        "benchmarkEur": 89,
+        "amountEur": 79,
+        "unit": "per-person"
+      }
+    },
+    {
+      "listingId": "t1378063",
+      "slug": "djerba-seafood-meal-by-the-sea-t1378063",
+      "source": "https://www.getyourguide.com/tunisia-l169186/djerba-seafood-experience-beachfront-fish-seafood-tasting-lunch-or-dinner-t1378063/",
+      "referencePrice": "39",
+      "indicativeStandardPrice": null,
+      "indicativeComparison": 29,
+      "priceBasis": "on-request",
+      "stage": "operator-confirmation",
+      "route": "/tours/djerba-seafood-meal-by-the-sea-t1378063",
+      "pricing": {
+        "benchmarkEur": 39,
+        "amountEur": 29,
+        "unit": "per-person"
       }
     }
   ]

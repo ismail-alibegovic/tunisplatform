@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { continueFromDetails, fillGuest, visible } from "./helpers/booking";
 import { waitForInteractive } from "./helpers/ready";
 
 /**
@@ -48,14 +49,10 @@ async function assertCleanTranslatedPage(page: Page, route: string) {
   expect(bodyText, `Legacy 'Tunaya' brand on ${route}`).not.toMatch(/tunaya/i);
 }
 
-async function completeCheckoutSteps1to5(page: Page) {
-  await expect(page.getByTestId("checkout-step-2")).toBeVisible();
-  await page.getByTestId("autofill-demo-guest").click();
+async function completeCheckoutDetails(page: Page) {
+  await fillGuest(page);
   await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
-  await page.getByTestId("checkout-continue-step5").click();
-  await expect(page.getByTestId("checkout-step-5")).toBeVisible();
-  await page.getByTestId("terms-consent-checkbox").check();
-  await page.getByTestId("checkout-proceed-payment").click();
+  await continueFromDetails(page);
 }
 
 test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experiences", () => {
@@ -386,7 +383,7 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await mod.getByTestId("booking-submit-btn").click();
     await page.waitForURL(/\/en\/checkout$/);
 
-    await completeCheckoutSteps1to5(page);
+    await completeCheckoutDetails(page);
     await page.waitForURL(/\/en\/checkout\/payment$/);
 
     await page.getByTestId("simulate-payment-success").click();
@@ -424,31 +421,18 @@ test.describe("adaymore Full EN/PL Localization, Short Excursions & VIP Experien
     await mod.getByTestId("booking-submit-btn").click();
     await page.waitForURL(/\/pl\/checkout$/);
 
-    // The checkout opens on the details; the review is one tap back.
-    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
-    await page.getByTestId("checkout-back-review").click();
-    await expect(page.getByTestId("checkout-variant-group")).toContainText(
-      /Opcja standardowa/i,
-    );
-    await expect(page.getByTestId("checkout-variant-private")).toContainText(
-      /Opcja VIP/i,
-    );
+    // The checkout names the choice made on the tour page.
+    const details = page.getByTestId("checkout-details");
+    await expect(details).toBeVisible();
+    await expect(page.getByTestId("checkout-trip")).toContainText(/Wycieczka standardowa/i);
+    await expect(page.getByTestId("checkout-progress")).toContainText("Krok 2 z 3");
 
-    await page.getByTestId("checkout-continue-step2").click();
+    // Polish validation errors when the details are sent empty
+    await visible(page, "checkout-continue").click();
+    await expect(details.getByRole("alert")).toHaveCount(4);
+    expect(await details.innerText()).toMatch(/Podaj|Wpisz|Wymagane/i);
 
-    // Test Polish validation errors by submitting empty Step 2
-    await page.getByTestId("checkout-continue-step5").click();
-    const step2Text = await page.getByTestId("checkout-step-2").innerText();
-    expect(step2Text).toMatch(/Podaj|Wpisz|Wymagane/i);
-
-    // Autofill and complete checkout in PL (7-step flow)
-    await page.getByTestId("autofill-demo-guest").click();
-    await expect(page.getByTestId("checkout-companions")).toContainText("opcjonalnie");
-    await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
-    await page.getByTestId("checkout-continue-step5").click();
-    await expect(page.getByTestId("checkout-step-5")).toContainText("Podsumowanie");
-    await page.getByTestId("terms-consent-checkbox").check();
-    await page.getByTestId("checkout-proceed-payment").click();
+    await completeCheckoutDetails(page);
     await page.waitForURL(/\/pl\/checkout\/payment$/);
 
     await page.getByTestId("simulate-payment-success").click();

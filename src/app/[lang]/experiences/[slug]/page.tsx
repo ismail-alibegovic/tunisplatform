@@ -103,7 +103,7 @@ export default async function ExperienceThemePage({
         </div>
       </header>
 
-      <section className="page-shell py-16 sm:py-24">
+      <section className="page-shell py-9 sm:py-14">
         <h2 className="type-display-section mb-8">
           <SplitTitle parts={copy.listTitle} />
         </h2>
@@ -115,7 +115,7 @@ export default async function ExperienceThemePage({
         />
       </section>
 
-      <section className="bg-aqua py-16 sm:py-24">
+      <section className="bg-aqua py-9 sm:py-14">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.placesTitle} />
@@ -126,7 +126,7 @@ export default async function ExperienceThemePage({
 
       <nav
         aria-label={copy.otherTitle}
-        className="page-shell flex flex-wrap items-baseline gap-x-9 gap-y-1 py-14 sm:py-20"
+        className="page-shell flex flex-wrap items-baseline gap-x-9 gap-y-1 py-8 sm:py-12"
       >
         {getLocalizedExperienceCategories(lang)
           .filter((other) => other.slug !== theme.slug)

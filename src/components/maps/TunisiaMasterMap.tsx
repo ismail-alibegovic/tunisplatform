@@ -258,7 +258,7 @@ export function TunisiaMasterMap({
       <div
         className={cn(
           "rounded-[1.75rem] bg-aqua text-petrol-deep sm:rounded-[2.25rem]",
-          page ? "py-7 sm:py-10" : "py-12 lg:py-16",
+          page ? "py-7 sm:py-10" : "py-8 lg:py-11",
         )}
       >
         <div className="page-shell">

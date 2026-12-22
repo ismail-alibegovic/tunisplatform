@@ -21,17 +21,17 @@ const source = JSON.parse(
 };
 
 describe("Tours Sans Soucis catalogue", () => {
-  it("keeps all 60 distinct source IDs and maps every one not excluded to a published preview route", async () => {
+  it("keeps all 63 distinct source IDs and maps every one not excluded to a published preview route", async () => {
     const [excursions, circuits] = await Promise.all([
       getLocalizedTours("en"),
       getLocalizedCircuits("en"),
     ]);
     const catalogue = new Map([...excursions, ...circuits].map((tour) => [tour.slug, tour]));
     expect(source.observedCards).toBe(65);
-    expect(source.uniqueListings).toBe(60);
-    expect(source.listings).toHaveLength(60);
-    expect(new Set(source.listings.map((row) => row.listingId)).size).toBe(60);
-    expect(new Set(source.listings.map((row) => row.slug)).size).toBe(60);
+    expect(source.uniqueListings).toBe(63);
+    expect(source.listings).toHaveLength(63);
+    expect(new Set(source.listings.map((row) => row.listingId)).size).toBe(63);
+    expect(new Set(source.listings.map((row) => row.slug)).size).toBe(63);
 
     for (const row of source.listings) {
       if (row.stage === "excluded") {

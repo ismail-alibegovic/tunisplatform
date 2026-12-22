@@ -54,7 +54,7 @@ export default async function ContactPage({
 
   return (
     <>
-      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.45fr_1fr]">
+      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-10 sm:pt-11 lg:grid-cols-[1.45fr_1fr]">
         <h1 className="type-display-page max-w-4xl">
           <SplitTitle parts={copy.title} />
         </h1>
@@ -63,7 +63,7 @@ export default async function ContactPage({
         </p>
       </header>
 
-      <section className="page-shell pb-20 sm:pb-28">
+      <section className="page-shell pb-11 sm:pb-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <ContactFormClient key={JSON.stringify(context)} context={context} />

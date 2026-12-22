@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { toCircuitContact } from "./helpers/booking";
 import excursions from "../data/excursions.json";
-import { waitForInteractive } from "./helpers/ready";
+import { showWholeList, waitForInteractive } from "./helpers/ready";
 
 // The journeys adapted from the December 2026 catalogue review, and the
 // multi-day detail every circuit page now carries.
@@ -102,6 +103,7 @@ test.describe("Requesting a whole journey", () => {
       await page.getByTestId("circuit-request-mobile").click();
     }
     const sheet = page.getByTestId("circuit-request-sheet");
+    await toCircuitContact(page);
     // The journey settings are optional and arrive folded, already filled in.
     await expect(sheet.getByTestId("journey-options")).toBeHidden();
     await expect(sheet.getByTestId("journey-options-toggle")).toContainText(/Optional, already filled in/);
@@ -162,13 +164,11 @@ test.describe("Requesting a whole journey", () => {
 test.describe("Finding a journey", () => {
   test("collections, start point and kind of night narrow the list and stay in the address", async ({ page }) => {
     await page.goto("/en/circuits");
-    // Collections sit behind "More choices" with the other finer filters.
-    await page.getByTestId("circuit-more").click();
+    await waitForInteractive(page);
     await page.getByTestId("circuit-collection-first-visit").click();
     await expect(page.getByTestId(`circuit-card-${AUTHENTIC}`)).toBeVisible();
     await expect(page).toHaveURL(/collection=first-visit/);
     await page.getByTestId("circuit-collection-first-visit").click();
-    // Clearing a choice keeps the panel open.
     await expect(page.getByTestId("circuit-stay")).toBeVisible();
     await page.getByTestId("circuit-stay").selectOption("guesthouse");
     // Zaghouan guesthouse (5 and 11 days).
@@ -184,6 +184,7 @@ test.describe("Finding a journey", () => {
 
   test("a new journey can be compared with an older one", async ({ page }) => {
     await page.goto("/en/circuits");
+    await showWholeList(page, "circuits-show-more");
     await page.getByTestId(`compare-toggle-${AUTHENTIC}`).first().click();
     await page.getByTestId(`compare-toggle-${SEVEN}`).first().click();
     await page.goto(`/en/compare?kind=circuits&circuits=${AUTHENTIC},${SEVEN}`);

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import excursions from "../data/excursions.json";
+import { showWholeList } from "./helpers/ready";
 
 const circuits = excursions.filter((tour) => tour.durationDays >= 3);
 const SEVEN = "seven-day-north-to-south-grand-circuit";
@@ -19,6 +20,7 @@ const noSideScroll = async (page: Page) => {
 test.describe("Saved circuits", () => {
   test("a circuit saved from its card and its page stays saved in both languages", async ({ page }) => {
     await page.goto("/en/circuits");
+    await showWholeList(page, "circuits-show-more");
     const card = page.getByTestId(`circuit-card-${A}`);
     await card.getByRole("button", { name: /^Save/ }).click();
     // Saving does not open the circuit behind the button.

@@ -610,5 +610,185 @@
   "djerba-dome-shrine": {
     "alt": "Bielona kopulasta kapliczka i meczet na otwartym terenie na wyspie Dżerba",
     "caption": "Bielona kopulasta kapliczka na Dżerbie."
+  },
+  "sahara-4x4-dunes": {
+    "alt": "Samochód 4x4 na grzbiecie saharyjskiej wydmy w pełnym słońcu",
+    "caption": "Samochód 4x4 na grzbiecie saharyjskiej wydmy w pełnym słońcu"
+  },
+  "sahara-4x4-sunset": {
+    "alt": "Samochód 4x4 na saharyjskiej wydmie o zachodzie słońca",
+    "caption": "Samochód 4x4 na saharyjskiej wydmie o zachodzie słońca"
+  },
+  "salt-lake-4x4": {
+    "alt": "Samochód 4x4 na brzegu białego słonego jeziora na południu Tunezji",
+    "caption": "Samochód 4x4 na brzegu białego słonego jeziora na południu Tunezji"
+  },
+  "sahara-dunes-sun": {
+    "alt": "Niskie słońce nad pofalowanymi wydmami Sahary",
+    "caption": "Niskie słońce nad pofalowanymi wydmami Sahary"
+  },
+  "sahara-dune-dusk": {
+    "alt": "Saharyjska wydma w długich wieczornych cieniach",
+    "caption": "Saharyjska wydma w długich wieczornych cieniach"
+  },
+  "matmata-film-courtyard": {
+    "alt": "Filmowe rekwizyty na zagłębionym dziedzińcu hotelu Sidi Driss w Matmacie",
+    "caption": "Filmowe rekwizyty na zagłębionym dziedzińcu hotelu Sidi Driss w Matmacie"
+  },
+  "ksar-hadada-courtyard": {
+    "alt": "Dawne spichlerze z białymi obramowaniami wokół dziedzińca Ksar Hadada",
+    "caption": "Dawne spichlerze z białymi obramowaniami wokół dziedzińca Ksar Hadada"
+  },
+  "ksar-hadada-arch": {
+    "alt": "Widok przez malowany łuk na dziedziniec Ksar Hadada",
+    "caption": "Widok przez malowany łuk na dziedziniec Ksar Hadada"
+  },
+  "ksar-hadada-vaults": {
+    "alt": "Sklepione komory Ksar Hadada pod czystym niebem",
+    "caption": "Sklepione komory Ksar Hadada pod czystym niebem"
+  },
+  "southern-ksar-granaries": {
+    "alt": "Piętra dawnych spichlerzy w ksarze na południu Tunezji",
+    "caption": "Piętra dawnych spichlerzy w ksarze na południu Tunezji"
+  },
+  "southern-ksar-palm": {
+    "alt": "Palma na dziedzińcu odrestaurowanego ksaru na południu Tunezji",
+    "caption": "Palma na dziedzińcu odrestaurowanego ksaru na południu Tunezji"
+  },
+  "ksar-ghilane-warm-spring": {
+    "alt": "Palmy wokół ciepłego źródła w Ksar Ghilane",
+    "caption": "Palmy wokół ciepłego źródła w Ksar Ghilane"
+  },
+  "sahara-campfire": {
+    "alt": "Goście i bębniarz przy ognisku pod palmami",
+    "caption": "Goście i bębniarz przy ognisku pod palmami"
+  },
+  "southern-dromedary": {
+    "alt": "Dromader idący przez step na południu Tunezji",
+    "caption": "Dromader idący przez step na południu Tunezji"
+  },
+  "sahara-dromedary-dune": {
+    "alt": "Dromader odpoczywający za saharyjską wydmą",
+    "caption": "Dromader odpoczywający za saharyjską wydmą"
+  },
+  "sahara-dromedary-herd": {
+    "alt": "Stado dromaderów przemierzające wydmy",
+    "caption": "Stado dromaderów przemierzające wydmy"
+  },
+  "desert-camp-tents": {
+    "alt": "Białe namioty obozu na pustyni na południu Tunezji",
+    "caption": "Białe namioty obozu na pustyni na południu Tunezji"
+  },
+  "salt-lake-crystals": {
+    "alt": "Kamień pokryty kryształkami soli na wyschniętym słonym jeziorze",
+    "caption": "Kamień pokryty kryształkami soli na wyschniętym słonym jeziorze"
+  },
+  "salt-lake-horizon": {
+    "alt": "Płytka woda i biała sól na słonym jeziorze na południu Tunezji",
+    "caption": "Płytka woda i biała sól na słonym jeziorze na południu Tunezji"
+  },
+  "el-ghriba-interior": {
+    "alt": "Niebieskie łuki i ściany z płytkami we wnętrzu synagogi El Ghriba na Dżerbie",
+    "caption": "Niebieskie łuki i ściany z płytkami we wnętrzu synagogi El Ghriba na Dżerbie"
+  },
+  "djerba-white-houses": {
+    "alt": "Tradycyjne białe domy wśród palm na Dżerbie",
+    "caption": "Tradycyjne białe domy wśród palm na Dżerbie"
+  },
+  "borj-el-kebir-gate": {
+    "alt": "Brama fortu Borj El Kebir w Houmt Souk",
+    "caption": "Brama fortu Borj El Kebir w Houmt Souk"
+  },
+  "houmt-souk-blue-cafe": {
+    "alt": "Niebieski taras kawiarni na placu w Houmt Souk",
+    "caption": "Niebieski taras kawiarni na placu w Houmt Souk"
+  },
+  "erriadh-street-mural": {
+    "alt": "Mural i bugenwilla w Erriadh na Dżerbie",
+    "caption": "Mural i bugenwilla w Erriadh na Dżerbie"
+  },
+  "guellala-jar-arches": {
+    "alt": "Kamienne łuki z glinianymi dzbanami przy garncarni w Guellali",
+    "caption": "Kamienne łuki z glinianymi dzbanami przy garncarni w Guellali"
+  },
+  "guellala-clay-oven": {
+    "alt": "Ręcznie robiony gliniany piec na dziedzińcu garncarni na Dżerbie",
+    "caption": "Ręcznie robiony gliniany piec na dziedzińcu garncarni na Dżerbie"
+  },
+  "djerba-evening-coast": {
+    "alt": "Niskie słońce nad morzem na wybrzeżu Dżerby",
+    "caption": "Niskie słońce nad morzem na wybrzeżu Dżerby"
+  },
+  "djerba-pirate-boat": {
+    "alt": "Statek w stylu pirackim przy drewnianym pomoście na Dżerbie",
+    "caption": "Statek w stylu pirackim przy drewnianym pomoście na Dżerbie"
+  },
+  "djerba-pirate-fleet": {
+    "alt": "Statki wycieczkowe w stylu pirackim wypływające z Dżerby",
+    "caption": "Statki wycieczkowe w stylu pirackim wypływające z Dżerby"
+  },
+  "flamingo-island-beach": {
+    "alt": "Statek wycieczkowy przy białym piasku Półwyspu Flamingów",
+    "caption": "Statek wycieczkowy przy białym piasku Półwyspu Flamingów"
+  },
+  "djerba-dolphins-leaping": {
+    "alt": "Dwa delfiny wyskakujące z wody u wybrzeży Dżerby",
+    "caption": "Dwa delfiny wyskakujące z wody u wybrzeży Dżerby"
+  },
+  "djerba-dolphins-swimming": {
+    "alt": "Delfiny płynące blisko wybrzeża Dżerby",
+    "caption": "Delfiny płynące blisko wybrzeża Dżerby"
+  },
+  "djerba-crocodiles-resting": {
+    "alt": "Krokodyle odpoczywające nad wodą w parku na Dżerbie",
+    "caption": "Krokodyle odpoczywające nad wodą w parku na Dżerbie"
+  },
+  "toujane-hillside": {
+    "alt": "Kamienne domy Toujane rozrzucone na zboczu",
+    "caption": "Kamienne domy Toujane rozrzucone na zboczu"
+  },
+  "dahar-wide-view": {
+    "alt": "Rozległy widok na suche wzgórza południowej Tunezji",
+    "caption": "Rozległy widok na suche wzgórza południowej Tunezji"
+  },
+  "zriba-from-the-air": {
+    "alt": "Kamienna wioska Zriba El Oulia z lotu ptaka o zachodzie słońca",
+    "caption": "Kamienna wioska Zriba El Oulia z lotu ptaka o zachodzie słońca"
+  },
+  "southern-palm-grove": {
+    "alt": "Gaj palmowy za płotem z suchych liści na południu Tunezji",
+    "caption": "Gaj palmowy za płotem z suchych liści na południu Tunezji"
+  },
+  "tunisian-home-table": {
+    "alt": "Stół z domowymi potrawami tunezyjskimi",
+    "caption": "Stół z domowymi potrawami tunezyjskimi"
+  },
+  "sheherazade-stage": {
+    "alt": "Artyści na jasno oświetlonej scenie podczas kolacji z pokazem",
+    "caption": "Artyści na jasno oświetlonej scenie podczas kolacji z pokazem"
+  },
+  "el-jem-outer-arcades": {
+    "alt": "Zewnętrzne arkady amfiteatru w El Dżem na tle błękitnego nieba",
+    "caption": "Zewnętrzne arkady amfiteatru w El Dżem na tle błękitnego nieba"
+  },
+  "scuba-diver-blue-water": {
+    "alt": "Nurek w przejrzystej błękitnej wodzie",
+    "caption": "Nurek w przejrzystej błękitnej wodzie"
+  },
+  "djerba-dolphins-and-boat": {
+    "alt": "Dwa delfiny wynurzające się obok małej łodzi przy plażach Dżerby",
+    "caption": "Dwa delfiny wynurzające się obok małej łodzi przy plażach Dżerby"
+  },
+  "djerba-dolphin-watching-boat": {
+    "alt": "Goście na łodzi obserwują delfina u wybrzeży Dżerby",
+    "caption": "Goście na łodzi obserwują delfina u wybrzeży Dżerby"
+  },
+  "fresh-fish-and-prawns": {
+    "alt": "Świeże ryby i krewetki ułożone na ladzie",
+    "caption": "Świeże ryby i krewetki ułożone na ladzie"
+  },
+  "prawns-and-sea-bass": {
+    "alt": "Krewetki obok całej świeżej ryby",
+    "caption": "Krewetki obok całej świeżej ryby"
   }
 }

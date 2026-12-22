@@ -88,7 +88,7 @@ export function Footer() {
 
   return (
     <footer className="no-print on-dark overflow-hidden bg-petrol-deep text-ivory">
-      <div className="page-shell pt-14 sm:pt-20">
+      <div className="page-shell pt-8 sm:pt-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <h2 className="text-[clamp(1.9rem,3.6vw,3.1rem)] leading-none">
@@ -110,7 +110,7 @@ export function Footer() {
           </LocaleLink>
         </div>
 
-        <div className="mt-10 border-t border-ivory/20 sm:mt-14 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:pt-10 lg:grid-cols-4">
+        <div className="mt-10 border-t border-ivory/20 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:pt-10 lg:grid-cols-4">
           {columns.map((column, i) => {
             const open = openGroup === column.title;
             return (
@@ -198,7 +198,7 @@ export function Footer() {
       </div>
 
       {/* The wordmark runs off the bottom edge, like a sun going down */}
-      <div aria-hidden="true" className="mt-12 select-none sm:mt-16">
+      <div aria-hidden="true" className="mt-8 select-none sm:mt-11">
         <BrandLogo
           tone="light"
           className="-mb-[0.06em] ml-[-0.01em] max-lg:mb-0 max-lg:pb-[0.2em] flex items-center text-[clamp(4.4rem,21.4vw,27rem)]"

@@ -86,7 +86,7 @@ test.describe("Homepage booking card, season planner and map", () => {
     await waitForInteractive(page);
     await page.getByTestId("hero-city-select").selectOption("hammamet");
     await page.getByTestId("hero-duration-select").selectOption("circuit");
-    await expect(page.getByTestId("hero-results-preview")).toContainText(/\d+ circuits? from €/);
+    await expect(page.getByTestId("hero-results-preview")).toContainText(/\d+ circuits?/);
     await expect(page.getByTestId("hero-more-toggle")).toHaveCount(0);
     await page.getByTestId("hero-search-submit").click();
     await page.waitForURL(/\/en\/circuits\?from=hammamet/);

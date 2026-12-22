@@ -228,7 +228,7 @@ export function ExcursionFinder({
           city={state.city === "all" ? undefined : state.city}
         />
       ) : (
-        <div className="py-12">
+        <div className="py-8">
           <p className="text-2xl font-extrabold tracking-[-0.03em]">
             {copy.none}
           </p>

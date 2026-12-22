@@ -295,7 +295,7 @@ export function ManageBookingClient({
     <div className="bg-ivory">
       {/* Editorial adaymore Header */}
       <header className="bg-ivory">
-        <div className="page-shell pb-10 pt-8 sm:pb-12 sm:pt-14">
+        <div className="page-shell pb-10 pt-8 sm:pb-12 sm:pt-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl space-y-3">
               <p className="text-sm font-medium text-petrol">
@@ -322,7 +322,7 @@ export function ManageBookingClient({
         </div>
       </header>
 
-      <div className="page-shell pb-16 sm:pb-24 space-y-8">
+      <div className="page-shell pb-9 sm:pb-14 space-y-8">
         {/* Lookup Form + Quick-load Demo Pills */}
         <section
           aria-labelledby="lookup-heading"

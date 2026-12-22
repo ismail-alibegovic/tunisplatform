@@ -50,7 +50,7 @@ export function GuideCard({
     >
       <div
         className={cn(
-          "arch flex aspect-[3/4] flex-col items-center justify-center self-start bg-aqua text-petrol-deep",
+          "overflow-hidden rounded-[1.5rem] flex aspect-[3/4] flex-col items-center justify-center self-start bg-aqua text-petrol-deep",
           large ? "max-w-56 pt-5" : "pt-2",
         )}
       >

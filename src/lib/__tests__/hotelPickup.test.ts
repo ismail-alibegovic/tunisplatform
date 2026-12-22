@@ -181,9 +181,14 @@ describe("resolving a mainland pickup", () => {
     expect(searchPickupHotels("monastir", "caribien")[0]?.hotel.sourceLabel).toBe("Caribien world Mon");
   });
 
-  it("holds Blue Beach until its zone is confirmed", () => {
-    expect(searchPickupHotels("monastir", "blue beach")).toEqual([]);
-    expect(findListedHotelByName("monastir", "Blue Beach")).toBeUndefined();
+  it("offers Blue Beach in Monastir, where the operator placed its page", () => {
+    expect(searchPickupHotels("monastir", "blue beach")[0]?.hotel.display).toBe("Blue Beach");
+    expect(findListedHotelByName("monastir", "Blue Beach")?.region).toBe("monastir");
+    expect(pick("monastir", "two-day-sahara-express", "Blue Beach")).toMatchObject({ kind: "scheduled", time: "06:30" });
+    expect(pick("monastir", "friguia-animal-park-family-safari", "Blue Beach")).toMatchObject({ time: "08:10" });
+    for (const town of ["sousse", "hammamet", "mahdia"]) {
+      expect(findListedHotelByName(town, "Blue Beach"), town).toBeUndefined();
+    }
   });
 
   it("uses the Mahdia times only for the excursions the message names", () => {

@@ -65,7 +65,7 @@ export function TourSpread({
     <div
       {...rest}
       className={cn(
-        "grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-12",
+        "grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-12",
         className,
       )}
     >

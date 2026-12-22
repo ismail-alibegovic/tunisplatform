@@ -33,11 +33,11 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-[1.75rem] bg-linen/70 px-6 py-14 text-center sm:py-20",
+        "flex flex-col items-center justify-center rounded-[1.75rem] bg-linen/70 px-6 py-8 text-center sm:py-12",
         className,
       )}
     >
-      <div className="arch mb-6 flex h-20 w-14 items-center justify-center bg-aqua text-petrol-deep">
+      <div className="rounded-2xl mb-6 flex h-20 w-14 items-center justify-center bg-aqua text-petrol-deep">
         {icon ?? <Compass className="h-6 w-6" strokeWidth={1.75} />}
       </div>
       <Title className="max-w-xl text-balance text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.05] text-ink">

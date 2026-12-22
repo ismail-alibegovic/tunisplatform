@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { showWholeList } from "./helpers/ready";
 
 /**
  * WebKit reports a Next.js page prefetch it cancelled, because the test moved
@@ -120,7 +121,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await gotoHydrated(page, "/tours?city=monastir&season=summer");
 
     await expect(page.getByTestId("filter-city")).toHaveValue("monastir");
-    await expect(page.getByTestId("filter-season")).toHaveValue("summer");
+    await expect(page.getByTestId("season-filter-summer")).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByTestId("catalogue-results-grid")).toContainText(
       "From Monastir",
     );
@@ -191,14 +192,14 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     // Guest's city and date are NOT silently mutated
     await expect(page.getByTestId("filter-city")).toHaveValue("monastir");
     await expect(page.getByTestId("filter-date")).toHaveValue(WINTER_DATE);
-    await expect(page.getByTestId("filter-season")).toHaveValue("summer");
+    await expect(page.getByTestId("season-filter-summer")).toHaveAttribute("aria-pressed", "true");
 
     // Quick resolution: Switch season to Winter
     await page.getByTestId("contradiction-switch-season").click();
     await expect(banner).toHaveCount(0);
     // The link follows too, so the fixed search can be shared or reloaded.
     await page.waitForURL(/season=winter/);
-    await expect(page.getByTestId("filter-season")).toHaveValue("winter");
+    await expect(page.getByTestId("season-filter-winter")).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByTestId("filter-date")).toHaveValue(WINTER_DATE);
     await expect(page.getByTestId("filter-city")).toHaveValue("monastir");
 
@@ -331,7 +332,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await page.waitForURL(/\/tours\?.*city=monastir/);
     await expect(page).toHaveURL(/season=summer/);
     await expect(page.getByTestId("filter-city")).toHaveValue("monastir");
-    await expect(page.getByTestId("filter-season")).toHaveValue("summer");
+    await expect(page.getByTestId("season-filter-summer")).toHaveAttribute("aria-pressed", "true");
   });
 
   test("08. El Jem / Kairouan / Monastir duration consistency (9h 30m == 07:45 -> 17:15)", async ({
@@ -402,7 +403,7 @@ test.describe("adaymore Seasonal Discovery, Honesty & Audit Suite", () => {
     await page.goto("/build-your-trip?city=monastir");
     await page.waitForLoadState("networkidle");
 
-    // A wide screen lists every excursion in its own column.
+    await showWholeList(page, "tb-picker-show-all");
     await page.getByTestId("tb-add-two-day-sahara-express").click();
     const sahara = page.getByTestId("tb-item-move-day-two-day-sahara-express");
     const saharaDay = await sahara.inputValue();

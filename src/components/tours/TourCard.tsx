@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { CompareButton } from "@/components/compare/CompareButton";
 import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
@@ -36,7 +35,8 @@ export interface TourCardProps {
   tour: Tour;
   /** "editorial" is photo-led; "compact" is one row of a timetable. */
   variant?: "editorial" | "compact";
-  size?: "md" | "lg";
+  /** "sm" is the boxed card of the catalogue grid. */
+  size?: "sm" | "md" | "lg";
   preferredCitySlug?: DepartureHubSlug;
   availabilityBadge?: TourCardAvailabilityBadge;
   priority?: boolean;
@@ -56,8 +56,6 @@ export interface TourCardProps {
   pinCity?: boolean;
   /** Why this one is suggested. */
   note?: string;
-  /** Off where the page puts its own booking button under the card. */
-  action?: boolean;
 }
 
 const AVAILABILITY_STYLES: Record<AvailabilityStatus, string> = {
@@ -93,7 +91,6 @@ export function TourCard({
   party,
   pinCity = false,
   note,
-  action = true,
 }: TourCardProps) {
   const { locale, messages } = useLocale();
   const { preferredDepartureCity, isHydrated } = useTravelPreferences();
@@ -138,7 +135,7 @@ export function TourCard({
       : null;
 
   const meta = (
-    <p className="text-[15px] text-slate">
+    <p className="text-[15px] text-slate max-sm:text-[13px] max-sm:leading-snug">
       {cityName && <span>{getPageCopy(locale).detail.from} {cityName} · </span>}
       <span data-testid="tour-card-duration" className="font-semibold text-ink">
         {tour.durationDays === 1
@@ -146,7 +143,7 @@ export function TourCard({
           : formatDurationBadge(tour, locale)}
       </span>
       {season && <span> · {season}</span>}
-      {formatLabel && <span> · {formatLabel}</span>}
+      {formatLabel && <span className={cn(!compact && "max-sm:hidden")}> · {formatLabel}</span>}
     </p>
   );
 
@@ -166,12 +163,12 @@ export function TourCard({
   );
 
   const priceBlock = (
-    <p className={cn("shrink-0", compact ? "self-start lg:self-center lg:text-right" : "text-right")}>
+    <p className={cn("shrink-0", compact ? "self-start lg:self-center lg:text-right" : "max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-1.5 max-sm:pt-1 sm:text-right")}>
       <span
         data-testid="tour-card-price"
         className={cn(
           "block font-extrabold leading-none tracking-[-0.04em]",
-          hasPrice ? "text-[1.65rem]" : "max-w-[6.5rem] text-base leading-tight sm:text-lg",
+          hasPrice ? cn("text-[1.65rem]", !compact && "max-sm:text-[1.35rem]") : "sm:max-w-[6.5rem] text-base leading-tight sm:text-lg",
         )}
       >
         {hasPrice
@@ -303,18 +300,27 @@ export function TourCard({
     );
   }
 
+  const small = size === "sm";
   return (
-    <article className={cn("group flex flex-col", className)}>
+    // One row on a phone: photo left, facts right. A card from 640 px on.
+    <article
+      className={cn(
+        "group relative grid min-w-0 grid-cols-[7rem_minmax(0,1fr)] rounded-[1.25rem] bg-paper sm:flex sm:flex-col",
+        small ? "overflow-hidden" : "max-sm:overflow-hidden sm:rounded-none sm:bg-transparent",
+        className,
+      )}
+    >
       <div
         className={cn(
-          "relative overflow-hidden rounded-[1.5rem] bg-linen",
-          photoClassName ?? "aspect-[4/3]",
-          "max-sm:aspect-[3/2]",
+          "relative min-h-[8.25rem] overflow-hidden bg-linen",
+          small
+            ? "sm:aspect-[3/2] sm:min-h-0"
+            : cn("sm:min-h-0 sm:rounded-[1.5rem]", photoClassName ?? "sm:aspect-[4/3]", "max-sm:aspect-auto max-sm:h-full"),
         )}
       >
         {photo}
-        <div className="absolute right-3 top-3 z-10 flex items-start gap-2">
-          <CompareButton slug={tour.slug} title={tour.title} icon />
+        <div className="absolute right-1.5 top-1.5 z-10 flex items-start gap-1.5 sm:right-2.5 sm:top-2.5">
+          <CompareButton slug={tour.slug} title={tour.title} icon className="max-sm:hidden" />
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -323,44 +329,40 @@ export function TourCard({
           />
         </div>
       </div>
-      <div className="mt-4 flex flex-1 flex-col">
-        <div className="flex items-start justify-between gap-5">
-          <h3
+      <div
+        className={cn(
+          "flex min-w-0 flex-1 flex-col p-3 pl-3.5",
+          small ? "sm:p-4" : "sm:mt-4 sm:p-0",
+        )}
+      >
+        <h3
             className={cn(
-              "min-w-0 text-balance max-sm:text-[1.3rem] max-sm:leading-[1.12]",
-              size === "lg"
-                ? "text-[clamp(1.5rem,2.3vw,2.05rem)] leading-[1.06]"
-                : "text-[clamp(1.3rem,1.7vw,1.5rem)] leading-[1.1]",
+              "text-balance max-sm:line-clamp-3 max-sm:text-[1.02rem] max-sm:leading-[1.18]",
+              small
+                ? "line-clamp-3 text-[1.1rem] leading-[1.18]"
+                : size === "lg"
+                  ? "text-[clamp(1.5rem,2.3vw,2.05rem)] leading-[1.06]"
+                  : "text-[clamp(1.3rem,1.7vw,1.5rem)] leading-[1.1]",
             )}
           >
             <LocaleLink
               href={href}
-              className="transition-colors hover:text-accent"
+              className="transition-colors after:absolute after:inset-0 hover:text-accent"
             >
               {tour.title}
             </LocaleLink>
           </h3>
-          {priceBlock}
-        </div>
-        <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4">
+        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 sm:mt-1.5">
           {meta}
           {childPrice}
         </div>
         {badge}
         {seasonFit}
         {reason}
-        <div className="mt-auto pt-4">{dayLine}</div>
-        {action && (
-          <LocaleLink
-            href={href}
-            tabIndex={-1}
-            aria-hidden="true"
-            className="mt-2 inline-flex min-h-11 items-center gap-2 self-start font-bold underline decoration-terracotta decoration-2 underline-offset-[5px] hover:text-accent"
-          >
-            {price.isOnRequest ? messages.common.requestQuote : messages.common.bookNow}
-            <ArrowRight className="h-4 w-4" />
-          </LocaleLink>
-        )}
+        <div className={cn("mt-auto flex items-end justify-between gap-3 pt-1 max-sm:flex-col max-sm:items-start max-sm:gap-0 sm:pt-3", !small && "sm:pt-4")}>
+          <div className="min-w-0 flex-1 max-sm:[&_[aria-hidden]]:hidden max-sm:[&_p]:mt-0">{dayLine}</div>
+          {priceBlock}
+        </div>
       </div>
     </article>
   );

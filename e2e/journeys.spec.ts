@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { toCircuitContact } from "./helpers/booking";
 import { CIRCUITS as circuits, OFFER, isIslandOnly } from "./helpers/catalogue";
+import { showWholeList } from "./helpers/ready";
 
 const SEVEN = "seven-day-north-to-south-grand-circuit";
 
@@ -19,6 +21,7 @@ test.describe("Circuits across Tunisia", () => {
     test(`every circuit can be found by its length (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/circuits`);
       await expect(page.getByTestId("circuits-notice")).toBeVisible();
+      await showWholeList(page, "circuits-show-more");
       for (const circuit of circuits) {
         await expect(page.getByTestId(`circuit-card-${circuit.slug}`)).toBeVisible();
       }
@@ -96,7 +99,7 @@ test.describe("Circuits across Tunisia", () => {
         await page.getByTestId("circuit-request-mobile").click();
         await page.getByTestId("sheet-tier-vip").click();
       }
-      await expect(page.getByTestId("circuit-request-sheet")).toBeVisible();
+      await toCircuitContact(page);
       await page.getByTestId("circuit-send").click();
       await expect(page.locator("#circuit-firstName")).toBeFocused();
       await fillContact(page, "circuit");
@@ -118,6 +121,7 @@ test.describe("Circuits across Tunisia", () => {
     await page.getByTestId("circuit-day-toggle-3").click();
     const wide = page.viewportSize()!.width >= 1024;
     await page.getByTestId(wide ? "circuit-request" : "circuit-request-mobile").click();
+    await toCircuitContact(page);
     await fillContact(page, "circuit");
     await page.getByTestId("circuit-send").click();
     await expect(page.getByTestId("journey-receipt")).toBeVisible();

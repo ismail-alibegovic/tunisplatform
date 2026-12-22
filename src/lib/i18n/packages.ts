@@ -10,14 +10,14 @@ const en = {
   homeBody: "Excursions that fit together in one holiday, for less than booking them one by one.",
   homeCta: "All packages",
   heroTitle: ["Several trips,", "one price."],
-  heroOffer: (percent: number, price: string) =>
-    `Excursion packages up to ${percent}% cheaper than booking one by one. From ${price} per person.`,
+  heroFrom: (price: string) => `Packages from ${price}`,
+  heroSave: (percent: number) => `per person · save up to ${percent}%`,
   heroCta: "See packages",
   /** From the operator: why short trips, and who leads them. */
   heroNote:
     "Short excursions leave you plenty of time for your hotel. Our team has over 20 years of experience in tourism and guiding.",
-  regionLabel: "Where are you staying?",
-  regions: { coast: "Coast", djerba: "Djerba" },
+  townLabel: "Packages from",
+  allTowns: "All towns",
   morePackages: "More packages",
   /** Above the homepage packages: says plainly that these are the special offers. */
   homeEyebrow: "Top offers · special package prices",
@@ -92,13 +92,13 @@ const pl: typeof en = {
   homeBody: "Wycieczki, które pasują do jednego urlopu, taniej niż rezerwowane osobno.",
   homeCta: "Wszystkie pakiety",
   heroTitle: ["Kilka wycieczek,", "jedna cena."],
-  heroOffer: (percent: number, price: string) =>
-    `Pakiety wycieczek nawet o ${percent}% taniej niż osobno. Już od ${price} za osobę.`,
+  heroFrom: (price: string) => `Pakiety od ${price}`,
+  heroSave: (percent: number) => `za osobę · taniej nawet o ${percent}%`,
   heroCta: "Zobacz pakiety",
   heroNote:
     "Krótkie wycieczki zostawiają dużo czasu na hotel. Nasz zespół ma ponad 20 lat doświadczenia w turystyce i pracy przewodników.",
-  regionLabel: "Gdzie mieszkasz podczas pobytu?",
-  regions: { coast: "Wybrzeże", djerba: "Dżerba" },
+  townLabel: "Pakiety z miasta",
+  allTowns: "Wszystkie miasta",
   morePackages: "Więcej pakietów",
   homeEyebrow: "Najlepsze oferty · specjalne ceny pakietów",
   offerBadge: "Oferta specjalna",

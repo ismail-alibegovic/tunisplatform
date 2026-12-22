@@ -86,7 +86,7 @@ export function StayPicker({
             className={cn(FIELD, "placeholder:font-medium placeholder:text-slate/80")}
           />        </label>
       </div>
-      <p className="mt-3 max-w-3xl px-1 text-[13px] leading-snug text-slate">
+      <p className="mt-2 max-w-3xl px-1 text-[13px] max-sm:hidden leading-snug text-slate">
         {zone?.window && (
           <span data-testid="stay-window" className="font-semibold text-ink">
             {fill(copy.window, { window: zone.window })}.{" "}

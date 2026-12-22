@@ -103,7 +103,7 @@ export default async function TermsPage({
 
   return (
     <>
-      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.45fr_1fr]">
+      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-10 sm:pt-11 lg:grid-cols-[1.45fr_1fr]">
         <h1 className="type-display-page max-w-4xl">
           <SplitTitle parts={copy.title} />
         </h1>
@@ -112,7 +112,7 @@ export default async function TermsPage({
         </p>
       </header>
 
-      <section className="page-shell pb-16 sm:pb-24">
+      <section className="page-shell pb-9 sm:pb-14">
         <div className="max-w-4xl space-y-12">
           {/* Concise Honest Preview Notice */}
           <div
@@ -288,7 +288,7 @@ export default async function TermsPage({
         </div>
       </section>
 
-      <section className="page-shell pb-20 sm:pb-28">
+      <section className="page-shell pb-11 sm:pb-16">
         <div className="flex flex-wrap items-end justify-between gap-8 rounded-[1.75rem] bg-aqua p-7 sm:p-12">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.ctaTitle} />

@@ -553,290 +553,8 @@
   "en": "Open Checkout",
   "pl": true
  },
- "29ruu1dnme3": {
-  "en": "Sahel Heritage · Standard",
-  "pl": true
- },
- "1ldcqth3o8i": {
-  "en": "Monastir departure · Per-person pricing · 30% deposit eligible",
-  "pl": true
- },
- "2frix0wvlks": {
-  "en": "2-Day Sahara Express",
-  "pl": true
- },
- "syw7b9u3rd": {
-  "en": "Monastir departure · Overnight desert camp",
-  "pl": true
- },
- "r5ytfxl3jn": {
-  "en": "Tunis & Carthage · VIP Option",
-  "pl": true
- },
- "2a7d43jmldf": {
-  "en": "Hammamet departure · VIP price per person",
-  "pl": true
- },
- "uss52gxmh0": {
-  "en": "VIP Desert Camp · On Request",
-  "pl": true
- },
- "ihqis1lnfq": {
-  "en": "Tailored confirmation request · Zero card charge",
-  "pl": true
- },
- "t0mm45qu72": {
-  "en": "No mobility restrictions."
- },
- "nj2xujnw30": {
-  "en": "Prefer English-speaking guide."
- },
- "1qo6hblpk3z": {
-  "en": "Child {0}",
-  "pl": true
- },
- "1aphhxoye67": {
-  "en": "Infant {0}",
-  "pl": true
- },
- "6vrzcabx29": {
-  "en": "Guest {0}",
-  "pl": true
- },
- "4lvyzfyvge": {
-  "en": "Party",
-  "pl": true
- },
- "1zpzuzpiq83": {
-  "en": "Please confirm that you have reviewed the booking summary and demo terms before continuing.",
-  "pl": true
- },
  "49gt9bygen": {
   "en": "Unable to create your confirmation request.",
-  "pl": true
- },
- "1aj02qu7343": {
-  "en": "Demo",
-  "pl": true
- },
- "vwr7bsqb5f": {
-  "en": "Start with a sample excursion",
-  "pl": true
- },
- "nhe4xyt7cb": {
-  "en": "Select any preset to populate your booking draft with the next valid departure date and inspect illustrative pricing rules.",
-  "pl": true
- },
- "2bvvtt80ga2": {
-  "en": "Load into Checkout",
-  "pl": true
- },
- "1th2l9bk8wp": {
-  "en": "Demo quote request (on request)",
-  "pl": true
- },
- "19zdzbx26jk": {
-  "en": "Demo confirmation preview",
-  "pl": true
- },
- "3jts07j2ax": {
-  "en": "Demo confirmation request",
-  "pl": true
- },
- "2dmsdjw18gi": {
-  "en": "Printable adaymore demo voucher included.",
-  "pl": true
- },
- "2anr4wu4idp": {
-  "en": "Hide summary",
-  "pl": true
- },
- "gahuv2pkrj": {
-  "en": "Show summary",
-  "pl": true
- },
- "11rqrr1y4c": {
-  "en": "Your excursion",
-  "pl": true
- },
- "lwq1feaqi2": {
-  "en": "Adjust departure city, travel date, Standard vs VIP variant and traveller count.",
-  "pl": true
- },
- "228tw9d2w94": {
-  "en": "Up to {0} guests",
-  "pl": true
- },
- "1lgoenxwo3f": {
-  "en": "up to",
-  "pl": true
- },
- "18vofcwhz57": {
-  "en": "Children up to 12 pay half the adult price",
-  "pl": true
- },
- "1seix1xfy4b": {
-  "en": "Age {0}+",
-  "pl": true
- },
- "23rr927qy63": {
-  "en": "Decrease adults",
-  "pl": true
- },
- "rgakh0zr8j": {
-  "en": "Increase adults",
-  "pl": true
- },
- "z8q3rrsjzz": {
-  "en": "Ages 0–{0}",
-  "pl": true
- },
- "2g5905a48g1": {
-  "en": "Decrease children",
-  "pl": true
- },
- "9qax4ue1tx": {
-  "en": "Increase children",
-  "pl": true
- },
- "19ga4y6bx08": {
-  "en": "Age of each child",
-  "pl": true
- },
- "2ekmf9rpwz4": {
-  "en": "Child {0}:",
-  "pl": true
- },
- "185tzi1v5qv": {
-  "en": "{0} yrs",
-  "pl": true
- },
- "8ujy70jy2p": {
-  "en": "Next: your details",
-  "pl": true
- },
- "2ac49bjxcew": {
-  "en": "For your voucher. Demo: your details stay in this browser.",
-  "pl": true
- },
- "1xxva3t8s03": {
-  "en": "Autofill demo guest",
-  "pl": true
- },
- "1pke2tmh6m7": {
-  "en": "traveller@example.test",
-  "pl": true
- },
- "z50dl30qq6": {
-  "en": "Optional",
-  "pl": true
- },
- "q5wgog2chk": {
-  "en": "e.g. United Kingdom, Poland, France",
-  "pl": true
- },
- "1maezglapkv": {
-  "en": "Names of the others and notes (optional)",
-  "pl": true
- },
- "1k4tiayvo0f": {
-  "en": "Dietary or mobility notes (optional)",
-  "pl": true
- },
- "26jpq914p7k": {
-  "en": "e.g. vegetarian meal, folding stroller",
-  "pl": true
- },
- "135j3p1q2hy": {
-  "en": "Additional Travellers ({0}) — names optional",
-  "pl": true
- },
- "97o8yyqewy": {
-  "en": "Child ({0} yrs)",
-  "pl": true
- },
- "2ay3tpbrvyt": {
-  "en": "Infant (<2 yrs)",
-  "pl": true
- },
- "1sfotz6o1my": {
-  "en": "Adult {0}",
-  "pl": true
- },
- "1nhzdh278d0": {
-  "en": "optional",
-  "pl": true
- },
- "1yhr71rdkv4": {
-  "en": "Where we collect you in {0}.",
-  "pl": true
- },
- "1doyx9l3uaj": {
-  "en": "Choose your hotel to see your pickup time. Don't know it yet? Leave this empty and send it later.",
-  "pl": true
- },
- "1pcwuq7mm5r": {
-  "en": "Don't know it yet? Leave this empty and send it later.",
-  "pl": true
- },
- "21ety3yqhji": {
-  "en": "Back",
-  "pl": true
- },
- "103b8gn6arb": {
-  "en": "Next: summary",
-  "pl": true
- },
- "1otu724gvrs": {
-  "en": "Summary and price",
-  "pl": true
- },
- "14xtqw7nl1e": {
-  "en": "Check the details and the price. You choose how to pay on the next step.",
-  "pl": true
- },
- "2e6hlca2ojl": {
-  "en": "Please complete contact & hotel details.",
-  "pl": true
- },
- "10em13dyc1e": {
-  "en": "Have a promo code?",
-  "pl": true
- },
- "qgj1r5d4to": {
-  "en": "Request a price (nothing is charged)",
-  "pl": true
- },
- "u66vvi1e7r": {
-  "en": "Cancellation and pickup",
-  "pl": true
- },
- "14v2isamkjl": {
-  "en": "Illustrative pickup window: ",
-  "pl": true
- },
- "1f06kh2u6ut": {
-  "en": ". Final pickup time and cancellation terms are confirmed by the local operator.",
-  "pl": true
- },
- "13kd6ip9oly": {
-  "en": "I acknowledge the illustrative cancellation conditions and <0>Booking Terms & Conditions</0>, and understand that this demo reservation is saved only in this browser — no payment will be charged and no booking or email will be sent to the operator.",
-  "pl": true
- },
- "ce7bc8rhgv": {
-  "en": "Saving your request…",
-  "pl": true
- },
- "167vf3bxief": {
-  "en": "Continue",
-  "pl": true
- },
- "8mbfwr4zdb": {
-  "en": "Summary",
-  "pl": true
- },
- "1v8a56xy4q5": {
-  "en": "Submitting...",
   "pl": true
  },
  "2ga0yqf35i1": {
@@ -847,140 +565,68 @@
   "en": "Continue to payment",
   "pl": true
  },
- "1smivw8w26n": {
-  "en": "Your details and hotel pickup",
+ "1afdlzgcjgx": {
+  "en": "Your details",
   "pl": true
  },
- "1acapwhx3wj": {
-  "en": "Summary and terms",
+ "1mbc553jz6t": {
+  "en": "Back to excursion",
   "pl": true
  },
- "lke9xgzmeo": {
-  "en": "Payment (demo)",
+ "1da366023pp": {
+  "en": "Change",
   "pl": true
  },
- "16fc73nwkio": {
-  "en": "Confirmation and voucher",
+ "293dv67u047": {
+  "en": "Choose it to see your pickup time, or leave it empty and tell us later.",
   "pl": true
  },
- "1epkv50og2b": {
-  "en": "Checkout progress",
+ "vvfxdbk5ei": {
+  "en": "Not booked yet? Leave it empty and tell us later.",
+  "pl": true
+ },
+ "1c3gqi9ri68": {
+  "en": "Add a guide language, note or code",
+  "pl": true
+ },
+ "xgsx9au0hr": {
+  "en": "WhatsApp, if different",
+  "pl": true
+ },
+ "qt6qcibep5": {
+  "en": "I accept the <0>booking terms</0>.",
+  "pl": true
+ },
+ "jaxkhynhkk": {
+  "en": "Please accept the terms to continue.",
   "pl": true
  },
  "2cxhcsjchu5": {
   "en": "Step {0} of {1}",
   "pl": true
  },
- "1ksha4x883w": {
-  "en": "Step {0} of {1}: {2}",
-  "pl": true
- },
- "708uy8fi9f": {
-  "en": "Claire",
-  "pl": true
- },
- "vqylazxl1a": {
-  "en": "Bennett",
-  "pl": true
- },
- "2ez5mxv9mgu": {
-  "en": "claire.bennett@example.test",
-  "pl": true
- },
- "267xt4ds20w": {
-  "en": "United Kingdom",
+ "l18kmr3mgi": {
+  "en": "To be confirmed",
   "pl": true
  },
  "1tj7uoku8ur": {
   "en": "Unable to complete simulated booking.",
   "pl": true
  },
- "67ja45cv63": {
-  "en": "Subtotal",
+ "1745ug2u7l4": {
+  "en": "Choose how to pay",
   "pl": true
  },
- "6xrz6l4c92": {
-  "en": "Demo only · nothing is charged",
+ "14ayeav4sed": {
+  "en": "Back to your details",
   "pl": true
  },
- "1crl2l24frz": {
-  "en": "due now",
-  "pl": true
- },
- "3isi1l4f45": {
-  "en": "Lead traveller details not found in current session",
-  "pl": true
- },
- "1bqpvgn0b9r": {
-  "en": "Return to Checkout to enter guest details, or populate a demo guest record for quick simulation.",
-  "pl": true
- },
- "1d9f7di3jws": {
-  "en": "Use a sample guest and continue",
+ "186e3qltqy9": {
+  "en": "Your contact details are missing.",
   "pl": true
  },
  "1x27i73m73x": {
   "en": "now",
-  "pl": true
- },
- "m2x54jezvl": {
-  "en": "Demo payment declined",
-  "pl": true
- },
- "2286lyt0y9e": {
-  "en": "Switch to Pay Later / Request Confirmation",
-  "pl": true
- },
- "1u7nesl577i": {
-  "en": "Card (demo)",
-  "pl": true
- },
- "1n7629l54fb": {
-  "en": "Sample details, not editable",
-  "pl": true
- },
- "23r3ewboscj": {
-  "en": "Sample card",
-  "pl": true
- },
- "lw7ftrw08u": {
-  "en": "DEMO TRAVELLER",
-  "pl": true
- },
- "1gm68cj8z8c": {
-  "en": "Demo: choose what happens",
-  "pl": true
- },
- "1ez6j2da6ff": {
-  "en": "Reserve now, pay later",
-  "pl": true
- },
- "1v5et1eeise": {
-  "en": "No card simulation required. Your demo reservation will be saved locally in this browser — no payment is charged and no seat, email, or message is sent to the operator.",
-  "pl": true
- },
- "1znsin8web9": {
-  "en": "Reserve (demo)",
-  "pl": true
- },
- "28ughnz1o46": {
-  "en": "Processing...",
-  "pl": true
- },
- "22r8psocv34": {
-  "en": "Pay (demo)",
-  "pl": true
- },
- "iesrzdzrvb": {
-  "en": "Saving...",
-  "pl": true
- },
- "sis3ww7l9g": {
-  "en": "Save booking (demo)",
-  "pl": true
- },
- "2a5qwhsb9bq": {
-  "en": "Country / nationality is required.",
   "pl": true
  },
  "1p2cuhjngzl": {
@@ -1127,8 +773,8 @@
   "en": "Your choice",
   "pl": true
  },
- "1da366023pp": {
-  "en": "Change",
+ "167vf3bxief": {
+  "en": "Continue",
   "pl": true
  },
  "1b2mo7i4zvy": {
@@ -1137,6 +783,14 @@
  },
  "2fp2r4eera4": {
   "en": "to be confirmed with the booking",
+  "pl": true
+ },
+ "29g3av6jgpp": {
+  "en": "Show {0} more",
+  "pl": true
+ },
+ "1wj55c0j210": {
+  "en": "{0} of {1} shown",
   "pl": true
  },
  "18ohholvwda": {
@@ -1634,20 +1288,28 @@
   "en": "All excursions",
   "pl": true
  },
- "llyipt483v": {
-  "en": "Please enter your first and last name.",
-  "pl": true
- },
  "1g5mv8ujerr": {
   "en": "Could not save your VIP request. Please check your details and try again.",
   "pl": true
  },
- "j6p9s8avtv": {
-  "en": "Join a shared excursion and discover Tunisia together with other travellers.",
-  "pl": true
- },
  "26t6s1pfth6": {
   "en": "Enjoy a more personal experience with arrangements tailored to your preferences.",
+  "pl": true
+ },
+ "23rr927qy63": {
+  "en": "Decrease adults",
+  "pl": true
+ },
+ "rgakh0zr8j": {
+  "en": "Increase adults",
+  "pl": true
+ },
+ "2g5905a48g1": {
+  "en": "Decrease children",
+  "pl": true
+ },
+ "9qax4ue1tx": {
+  "en": "Increase children",
   "pl": true
  },
  "2dexwu2c7qv": {
@@ -2078,16 +1740,16 @@
   "en": "for {who}",
   "pl": true
  },
- "3vbzwpmd4e": {
-  "en": "Pickup from your hotel",
-  "pl": true
- },
  "9jzhyy074c": {
   "en": "0–12, half price",
   "pl": true
  },
- "1jj6tjpen84": {
-  "en": "You give your hotel and pickup point with the request.",
+ "1qiuv0wvvpj": {
+  "en": "Choose trips",
+  "pl": true
+ },
+ "18zw75m7mxk": {
+  "en": "My plan",
   "pl": true
  },
  "14n8noghugo": {
@@ -2102,8 +1764,12 @@
   "en": "Does not run during your dates.",
   "pl": true
  },
- "r6esj2y1nw": {
-  "en": "Does not run during your dates",
+ "1xssg1638v7": {
+  "en": "Added",
+  "pl": true
+ },
+ "1r54hpt6rac": {
+  "en": "Add",
   "pl": true
  },
  "1i74z34tlzj": {
@@ -2150,16 +1816,12 @@
   "en": " · back about {time}",
   "pl": true
  },
- "szdrp4wr6r": {
-  "en": "Kept free: no trips on this day.",
+ "1acjyrpgo42": {
+  "en": "Free days: {n}",
   "pl": true
  },
- "veqdte9h85": {
-  "en": "Free day: beach, hotel or nothing at all.",
-  "pl": true
- },
- "2enmdjn77lv": {
-  "en": "Keep free",
+ "19wmi6ejnwg": {
+  "en": "Tap a day to keep it free: no trip will be placed on it.",
   "pl": true
  },
  "w435dp4wt9": {
@@ -3662,6 +3324,10 @@
   "en": "Child ages",
   "pl": true
  },
+ "18vofcwhz57": {
+  "en": "Children up to 12 pay half the adult price",
+  "pl": true
+ },
  "18er8sgkll8": {
   "en": "Age 13+",
   "pl": true
@@ -4234,10 +3900,6 @@
   "en": "Choose an excursion and a date first.",
   "pl": true
  },
- "1afdlzgcjgx": {
-  "en": "Your details",
-  "pl": true
- },
  "llzikefrl1": {
   "en": "First name",
   "pl": true
@@ -4310,6 +3972,10 @@
   "en": "This VIP / on-request experience is quoted individually — submit your request without payment.",
   "pl": true
  },
+ "11rqrr1y4c": {
+  "en": "Your excursion",
+  "pl": true
+ },
  "1ug3wrpkfco": {
   "en": "Send request (demo)",
   "pl": true
@@ -4340,6 +4006,10 @@
  },
  "2dyyqte6gbg": {
   "en": "Please check the highlighted fields before continuing.",
+  "pl": true
+ },
+ "lke9xgzmeo": {
+  "en": "Payment (demo)",
   "pl": true
  },
  "2wrv9q34ly": {
@@ -5894,70 +5564,6 @@
   "en": "Manage a booking",
   "pl": true
  },
- "14xwwicz1nv": {
-  "en": "Complete your",
-  "pl": true
- },
- "1gno43f2z9z": {
-  "en": "reservation.",
-  "pl": true
- },
- "igizf36mlb": {
-  "en": "Check your excursion, the price and your hotel pickup. Demo: nothing is charged.",
-  "pl": true
- },
- "1mbc553jz6t": {
-  "en": "Back to excursion",
-  "pl": true
- },
- "28r3uuiae37": {
-  "en": "Demo flow · No real charges",
-  "pl": true
- },
- "21istrnscme": {
-  "en": "Preferred guiding language",
-  "pl": true
- },
- "1pwlombdhp1": {
-  "en": "No preference",
-  "pl": true
- },
- "12z7douzq9y": {
-  "en": "A preference — the local team confirms your guide's language with your booking.",
-  "pl": true
- },
- "14urnc19ubf": {
-  "en": "Guiding language",
-  "pl": true
- },
- "2bnrxd5hvmc": {
-  "en": "Children 0–12",
-  "pl": true
- },
- "gcu149ghch": {
-  "en": "{n} free",
-  "pl": true
- },
- "n7yla0vjga": {
-  "en": "Excursion subtotal",
-  "pl": true
- },
- "27buy9g1t0s": {
-  "en": "Standard and VIP are priced per person.",
-  "pl": true
- },
- "18oska6bty3": {
-  "en": "payment.",
-  "pl": true
- },
- "fvs8t3e2r3": {
-  "en": "Pay in full, pay a 30% deposit or pay later. Nothing is charged.",
-  "pl": true
- },
- "11gwe5ifrxm": {
-  "en": "Demo payment",
-  "pl": true
- },
  "24f1aoe3n49": {
   "en": "Your booking",
   "pl": true
@@ -5966,8 +5572,20 @@
   "en": "voucher.",
   "pl": true
  },
+ "14urnc19ubf": {
+  "en": "Guiding language",
+  "pl": true
+ },
  "1fy4rdayvzn": {
   "en": "Preference — confirmed by the local team",
+  "pl": true
+ },
+ "2bnrxd5hvmc": {
+  "en": "Children 0–12",
+  "pl": true
+ },
+ "gcu149ghch": {
+  "en": "{n} free",
   "pl": true
  },
  "19wai8w78hd": {
@@ -6102,8 +5720,8 @@
   "en": "days",
   "pl": true
  },
- "qm82kdda95": {
-  "en": "Length of the circuit",
+ "1ggslqrk09c": {
+  "en": "Filter circuits",
   "pl": true
  },
  "1s104vfovxd": {
@@ -6750,6 +6368,10 @@
   "en": "What you enjoy",
   "pl": true
  },
+ "21ety3yqhji": {
+  "en": "Back",
+  "pl": true
+ },
  "1ua4lzvj0sq": {
   "en": "Based on {title}",
   "pl": true
@@ -7184,10 +6806,6 @@
  },
  "u7uybctiiv": {
   "en": "Add another",
-  "pl": true
- },
- "l18kmr3mgi": {
-  "en": "To be confirmed",
   "pl": true
  },
  "phruc8tj5h": {
@@ -7686,10 +7304,15 @@
   "en": "one price.",
   "pl": true
  },
- "2735jpqrvv4": {
-  "en": "ƒ packages.heroOffer",
+ "17c78o7fcg2": {
+  "en": "ƒ packages.heroFrom",
   "pl": true,
-  "fn": "(percent, price) =>\n  `Excursion packages up to ${percent}% cheaper than booking one by one. From ${price} per person.`"
+  "fn": "(price) => `Packages from ${price}`"
+ },
+ "1pryhln8xms": {
+  "en": "ƒ packages.heroSave",
+  "pl": true,
+  "fn": "(percent) => `per person · save up to ${percent}%`"
  },
  "1453arlbac8": {
   "en": "See packages",
@@ -7699,8 +7322,12 @@
   "en": "Short excursions leave you plenty of time for your hotel. Our team has over 20 years of experience in tourism and guiding.",
   "pl": true
  },
- "29n8eirt0s8": {
-  "en": "Coast",
+ "zwlxjx79s7": {
+  "en": "Packages from",
+  "pl": true
+ },
+ "1xe2bg5ufad": {
+  "en": "All towns",
   "pl": true
  },
  "x3t8hu7dc0": {
@@ -8254,6 +7881,10 @@
   "en": "Pickup point",
   "pl": true
  },
+ "1pwlombdhp1": {
+  "en": "No preference",
+  "pl": true
+ },
  "v88ndrvr9e": {
   "en": "A preference. We confirm the guide's language with you.",
   "pl": true
@@ -8608,6 +8239,10 @@
  },
  "1giyry3bwjg": {
   "en": "D",
+  "pl": true
+ },
+ "z50dl30qq6": {
+  "en": "Optional",
   "pl": true
  },
  "rkmt5mprfw": {

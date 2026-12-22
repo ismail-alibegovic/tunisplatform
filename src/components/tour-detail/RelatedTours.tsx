@@ -75,7 +75,7 @@ export function RelatedTours({
     <section
       aria-label={messages.tourDetail.relatedTitle}
       data-testid="related-tours"
-      className="bg-linen py-14 md:py-24"
+      className="bg-linen py-8 md:py-14"
     >
       <div className="page-shell">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
@@ -104,7 +104,7 @@ export function RelatedTours({
         <RecentlyViewed
           tours={pool.tours}
           exclude={tour.slug}
-          className="mt-12"
+          className="mt-8"
         />
       </div>
     </section>

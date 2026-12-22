@@ -61,7 +61,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
   });
   return (
     <>
-      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.7fr_1fr]">
+      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-10 sm:pt-11 lg:grid-cols-[1.7fr_1fr]">
         <h1 className="type-display-page">
           <SplitTitle parts={copy.title} />
         </h1>
@@ -70,7 +70,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
         </p>
       </header>
 
-      <ul className="page-shell pb-20 sm:pb-28">
+      <ul className="page-shell pb-11 sm:pb-16">
         {towns.map((town, i) => (
           <li key={town.slug} className="border-t border-ink/15">
             <LocaleLink
@@ -116,7 +116,7 @@ export default async function DestinationsPage({ params }: { params: Params }) {
 
       <TunisiaMasterMap tours={toTourIndex(catalog.getAllTours())} />
 
-      <section className="page-shell grid gap-x-12 gap-y-4 py-20 sm:py-28 lg:grid-cols-2">
+      <section className="page-shell grid gap-x-12 gap-y-4 py-11 sm:py-16 lg:grid-cols-2">
         <h2 className="type-display-section">
           <SplitTitle parts={copy.moreTitle} />
         </h2>

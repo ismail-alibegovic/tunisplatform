@@ -109,7 +109,7 @@ export function SavedWishlistClient({
         description={messages.saved.emptyBody}
         actionLabel={messages.saved.browseToursBtn}
         actionHref={`/${locale}/tours`}
-        className="rounded-[1.75rem] border-transparent bg-linen py-16"
+        className="rounded-[1.75rem] border-transparent bg-linen py-9"
         secondaryAction={
           <LocaleLink
             href="/collections"
@@ -205,10 +205,10 @@ export function SavedWishlistClient({
             </LocaleLink>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-7 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             {savedTours.map((tour) => (
               <div key={tour.id} className="flex flex-col gap-3">
-                <TourCard tour={tour} className="flex-1" action={false} />
+                <TourCard tour={tour} className="flex-1" />
                 <div className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}

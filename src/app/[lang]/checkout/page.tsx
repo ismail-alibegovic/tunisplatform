@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { CheckoutFlow } from "@/components/checkout/CheckoutFlow";
 import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
 import { getMessages } from "@/lib/i18n";
-import {
-  getLocalizedDestinations,
-  getLocalizedTours,
-} from "@/lib/localizeData";
+import { getLocalizedTours } from "@/lib/localizeData";
 
 export async function generateMetadata({
   params,
@@ -35,17 +32,5 @@ export default async function CheckoutPage({
   const { lang } = await params;
   const locale: ActiveLocale = isActiveLocale(lang) ? lang : "en";
 
-  const [tours, departureCities] = await Promise.all([
-    getLocalizedTours(locale),
-    getLocalizedDestinations(locale),
-  ]);
-  const pickupLocations = departureCities.flatMap((city) => city.pickupZones);
-
-  return (
-    <CheckoutFlow
-      tours={tours}
-      departureCities={departureCities}
-      pickupLocations={pickupLocations}
-    />
-  );
+  return <CheckoutFlow tours={await getLocalizedTours(locale)} />;
 }

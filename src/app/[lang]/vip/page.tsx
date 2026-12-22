@@ -57,8 +57,8 @@ export default async function VipPage({ params }: { params: Params }) {
   return (
     <>
       <header className="on-dark overflow-hidden bg-petrol-deep text-ivory">
-        <div className="page-shell grid gap-x-16 pt-12 sm:pt-20 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-          <div className="pb-12 sm:pb-20">
+        <div className="page-shell grid gap-x-16 pt-8 sm:pt-12 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+          <div className="pb-8 sm:pb-12">
             <h1 className="text-[clamp(3rem,8.6vw,8.4rem)] leading-[0.92] tracking-[-0.06em]">
               <SplitTitle parts={copy.title} />
             </h1>
@@ -80,7 +80,7 @@ export default async function VipPage({ params }: { params: Params }) {
               </a>
             </div>
           </div>
-          <div className="arch relative mx-auto aspect-[4/5] w-[min(19rem,80%)] lg:aspect-[3/4] lg:w-full">
+          <div className="overflow-hidden rounded-[1.5rem] relative mx-auto aspect-[4/5] w-[min(19rem,80%)] lg:aspect-[3/4] lg:w-full">
             <Image
               src={hero.src}
               alt={hero.alt}
@@ -93,7 +93,7 @@ export default async function VipPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <section className="page-shell py-16 sm:py-28">
+      <section className="page-shell py-9 sm:py-16">
         <div className="grid gap-x-16 gap-y-4 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.compareTitle} />
@@ -167,7 +167,7 @@ export default async function VipPage({ params }: { params: Params }) {
 
       <section
         id="vip-excursions"
-        className="page-shell scroll-mt-20 pb-20 sm:pb-28"
+        className="page-shell scroll-mt-20 pb-11 sm:pb-16"
       >
         <h2 className="type-display-section">
           <SplitTitle parts={copy.listTitle} />
@@ -182,7 +182,7 @@ export default async function VipPage({ params }: { params: Params }) {
         />
       </section>
 
-      <section className="page-shell pb-16 sm:pb-28">
+      <section className="page-shell pb-9 sm:pb-16">
         <div className="on-dark relative isolate overflow-hidden rounded-[2rem] bg-petrol-deep text-ivory">
           <Image
             src={photo("tozeur-oasis-palms").src}
@@ -192,7 +192,7 @@ export default async function VipPage({ params }: { params: Params }) {
             className="-z-20 object-cover"
           />
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,42,48,0.9)_10%,rgba(4,42,48,0.35)_100%)]" />
-          <div className="max-w-2xl px-6 py-12 sm:px-12 sm:py-20">
+          <div className="max-w-2xl px-6 py-8 sm:px-12 sm:py-12">
             <h2 className="type-display-section">
               <SplitTitle parts={bridge.vipTitle} />
             </h2>
@@ -210,7 +210,7 @@ export default async function VipPage({ params }: { params: Params }) {
 
       <VipEnquiryForm vipTours={tours} hubs={getLocalizedDepartureHubs(lang)} />
 
-      <section className="page-shell py-16 sm:py-24">
+      <section className="page-shell py-9 sm:py-14">
         <div className="grid gap-6 rounded-[1.75rem] bg-linen p-7 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.transferTitle} />

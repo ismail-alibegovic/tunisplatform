@@ -430,7 +430,7 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
   const weekItems = [...excursions, ...circuits];
 
   return (
-    <div className="page-shell pb-16 sm:pb-24">
+    <div className="page-shell pb-9 sm:pb-14">
       {/* Printed heading: what this sheet covers and where it came from. */}
       <div className="hidden print:block">
         <p className="text-sm font-bold uppercase tracking-[0.12em]">adaymore</p>

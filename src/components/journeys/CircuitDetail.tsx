@@ -156,7 +156,7 @@ export function CircuitDetail({
           className="-z-20 object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.5)_0%,rgba(4,42,48,0.08)_34%,rgba(4,42,48,0.9)_94%)]" />
-        <div className="page-shell flex min-h-[31rem] flex-col justify-between pb-7 pt-5 sm:min-h-[min(42rem,80vh)] sm:pb-12 sm:pt-8">
+        <div className="page-shell flex min-h-[23rem] flex-col justify-between pb-7 pt-5 sm:min-h-[min(34rem,68vh)] sm:pb-12 sm:pt-8">
           <div className="[&_*]:!text-ivory">
             <Crumbs
               locale={locale}
@@ -165,10 +165,10 @@ export function CircuitDetail({
             />
           </div>
           <div className="lg:max-w-[calc(100%-26rem)]">
-            <h1 className="text-[clamp(2.3rem,5.4vw,5rem)] leading-[0.98] tracking-[-0.05em]">
+            <h1 className="text-[clamp(2rem,4.6vw,4.2rem)] leading-[0.98] tracking-[-0.05em]">
               {tour.title}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed">
+            <p className="mt-3 max-w-2xl font-medium leading-snug sm:mt-4 sm:text-lg sm:leading-relaxed">
               {tour.subtitle}
             </p>
           </div>
@@ -179,7 +179,7 @@ export function CircuitDetail({
         <div className="min-w-0">
           <dl
             data-testid="circuit-facts"
-            className="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-ink/15 py-6 xl:grid-cols-4"
+            className="grid grid-cols-2 gap-x-6 gap-y-3 border-b border-ink/15 py-4 text-[15px] sm:gap-y-4 sm:py-6 sm:text-base xl:grid-cols-4"
           >
             {facts.map(([label, value]) => (
               <div key={label}>
@@ -212,7 +212,7 @@ export function CircuitDetail({
           <div
             data-testid="circuit-notice"
             data-proposed={proposed || undefined}
-            className="mt-6 flex gap-3 rounded-[1.25rem] bg-sand/45 px-5 py-4"
+            className="mt-4 flex gap-3 rounded-[1.25rem] bg-sand/45 px-4 py-3 sm:mt-6 sm:px-5 sm:py-4"
           >
             <TriangleAlert
               className="mt-0.5 h-5 w-5 shrink-0 text-accent"
@@ -228,21 +228,21 @@ export function CircuitDetail({
             </p>
           </div>
 
-          <section data-testid="circuit-gallery" className="pt-10 sm:pt-14">
+          <section data-testid="circuit-gallery" className="pt-6 sm:pt-8">
             <h2 className="sr-only">{planCopy.gallery.join(" ")}</h2>
             <PhotoGallery images={tour.images} tourTitle={tour.title} />
           </section>
 
-          <section className="py-12 sm:py-16">
+          <section className="py-8 sm:py-11">
             <h2 className="type-display-section">
               <SplitTitle parts={text.overview} />
             </h2>
-            <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed">
+            <div className="mt-4 max-w-2xl space-y-3 leading-relaxed sm:mt-6 sm:space-y-4 sm:text-lg">
               {paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            <ul className="mt-4 grid gap-x-8 gap-y-2 sm:mt-6 sm:grid-cols-2 sm:gap-y-3">
               {tour.highlights.map((item) => (
                 <li key={item} className="flex gap-3 font-semibold leading-snug">
                   <Check
@@ -256,7 +256,7 @@ export function CircuitDetail({
             </ul>
           </section>
 
-          <section id="itinerary" className="scroll-mt-20 pb-12 sm:pb-16">
+          <section id="itinerary" className="scroll-mt-20 pb-8 sm:pb-11">
             <h2 className="type-display-section">
               <SplitTitle parts={text.itinerary} />
             </h2>
@@ -276,7 +276,7 @@ export function CircuitDetail({
           <StaySection plan={plan} />
           <MealsSection plan={plan} />
 
-          <section className="pb-12 sm:pb-16">
+          <section className="pb-8 sm:pb-11">
             <h2 className="type-display-section">
               <SplitTitle parts={text.includedTitle} />
             </h2>
@@ -308,22 +308,22 @@ export function CircuitDetail({
             </p>
           </section>
 
-          <section className="pb-12 sm:pb-16">
+          <section className="pb-8 sm:pb-11">
             <h2 className="type-display-section">
               <SplitTitle parts={text.tiersTitle} />
             </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-2 gap-2 sm:gap-4">
               {option.variants.map((variant) => {
                 const vip = variant.tourType === "private";
                 return (
                   <div
                     key={variant.id}
-                    className={`rounded-[1.5rem] p-6 ${vip ? "bg-aqua" : "bg-linen"}`}
+                    className={`rounded-[1.25rem] p-4 sm:rounded-[1.5rem] sm:p-6 ${vip ? "bg-aqua" : "bg-linen"}`}
                   >
                     <h3 className="text-xl">
                       {copy.tailor.tiers[vip ? "vip" : "standard"][0]}
                     </h3>
-                    <p className="mt-2 text-[2.4rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
+                    <p className="mt-2 text-[1.9rem] sm:text-[2.4rem] font-extrabold leading-none tracking-[-0.06em] tabular-nums">
                       {variant.priceRule.adultPrice
                         ? formatPriceEur(variant.priceRule.adultPrice, locale)
                         : variant.priceRule.quotePrice ? formatPriceEur(variant.priceRule.quotePrice.amount, locale) : copy.booking.onRequest}
@@ -331,8 +331,8 @@ export function CircuitDetail({
                     <p className="mt-1 text-sm text-slate">
                       {variant.priceRule.quotePrice ? quoteUnitLabel(variant.priceRule.quotePrice, locale) : variant.priceRule.adultPrice ? copy.circuits.perPerson : ""}
                     </p>
-                    <p className="mt-4 leading-relaxed">{variant.description}</p>
-                    <p className="mt-2 text-[15px] text-slate">
+                    <p className="mt-3 text-[14px] leading-snug sm:text-base sm:leading-relaxed">{variant.description}</p>
+                    <p className="mt-2 text-[13px] leading-snug text-slate sm:text-[15px]">
                       {variant.vehicleLabel}
                     </p>
                   </div>
@@ -344,7 +344,7 @@ export function CircuitDetail({
 
           <EndpointsSection plan={plan} />
 
-          <section className="pb-12 sm:pb-16">
+          <section className="pb-8 sm:pb-11">
             <h2 className="type-display-section">
               <SplitTitle parts={text.seasonTitle} />
             </h2>
@@ -397,7 +397,7 @@ export function CircuitDetail({
         </aside>
       </div>
 
-      <section className="bg-aqua py-14 sm:py-20">
+      <section className="bg-aqua py-8 sm:py-12">
         <div
           ref={closingRef}
           className="page-shell grid gap-x-16 gap-y-6 lg:grid-cols-[1.4fr_1fr] lg:items-end"
@@ -428,7 +428,7 @@ export function CircuitDetail({
         </div>
       </section>
 
-      <section className="page-shell py-14 sm:py-24">
+      <section className="page-shell py-8 sm:py-14">
         <h2 className="type-display-section mb-7">
           <SplitTitle parts={text.otherTitle} />
         </h2>

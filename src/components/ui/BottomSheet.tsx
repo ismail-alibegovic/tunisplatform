@@ -174,7 +174,7 @@ export function BottomSheet({
         </div>
 
         {footer && (
-          <div className="shrink-0 border-t border-ink/10 bg-paper px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
+          <div className="shrink-0 border-t border-ink/10 bg-paper px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:rounded-b-[1.75rem] sm:px-6 sm:py-4">
             {footer}
           </div>
         )}

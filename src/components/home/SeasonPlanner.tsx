@@ -59,13 +59,13 @@ export function SeasonPlanner({
   return (
     <section
       data-testid="season-planner"
-      className="page-shell pb-4 pt-16 sm:pt-28"
+      className="page-shell pb-4 pt-9 sm:pt-16"
     >
       <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[1.5fr_1fr] lg:items-end">
         <h2 className="type-display-section">
           <SplitTitle parts={copy.title} />
         </h2>
-        <p className="max-w-md text-lg leading-relaxed text-slate">
+        <p className="max-w-md leading-snug text-slate">
           {copy.body}
         </p>
       </div>
@@ -109,9 +109,9 @@ export function SeasonPlanner({
         {/* The weather, written on the season itself */}
         <div
           data-testid="season-guide"
-          className="on-dark relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-petrol-deep px-6 pb-6 text-ivory sm:rounded-[2.25rem] sm:px-9 sm:pb-8 lg:min-h-[42rem]"
+          className="on-dark relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-petrol-deep px-6 pb-6 text-ivory sm:rounded-[2.25rem] sm:px-9 sm:pb-8 "
         >
-          <div className="relative -z-10 -mx-6 -mb-7 min-h-[17rem] flex-1 sm:-mx-9 sm:-mb-10 sm:min-h-[24rem]">
+          <div className="relative -z-10 -mx-6 -mb-7 min-h-[10.5rem] flex-1 sm:-mx-9 sm:-mb-10 sm:min-h-[15rem]">
             <Image
               key={season}
               src={photos[season].src}
@@ -126,10 +126,10 @@ export function SeasonPlanner({
               className="absolute inset-0 bg-[linear-gradient(0deg,rgba(4,42,48,1)_0%,rgba(4,42,48,0.62)_16%,rgba(4,42,48,0)_42%)]"
             />
           </div>
-          <h3 className="max-w-lg text-[clamp(1.7rem,2.9vw,2.6rem)] leading-[1.02]">
+          <h3 className="max-w-lg text-[clamp(1.4rem,2.2vw,2rem)] leading-[1.02]">
             {guide.title}
           </h3>
-          <p className="mt-3 max-w-xl text-[17px] leading-relaxed">{guide.body}</p>
+          <p className="mt-2 max-w-xl text-[15px] leading-snug sm:text-base">{guide.body}</p>
           <p
             data-testid="season-focus"
             className="mt-3 max-w-xl text-[15px] font-semibold text-ivory/90"
@@ -161,7 +161,7 @@ export function SeasonPlanner({
 
         <div className="flex flex-col">
           {picks.length === 0 ? (
-            <p className="py-12 text-lg text-slate">{copy.none}</p>
+            <p className="py-8 text-lg text-slate">{copy.none}</p>
           ) : (
             <ul className="flex flex-1 flex-col border-t border-ink/15">
               {picks.map((tour) => {
@@ -173,11 +173,11 @@ export function SeasonPlanner({
                   <li
                     key={tour.slug}
                     data-testid="season-pick"
-                    className="flex-1 border-b border-ink/15"
+                    className="flex-1 border-b border-ink/15 max-sm:nth-[n+4]:hidden"
                   >
                     <LocaleLink
                       href={getTourPath(tour)}
-                      className="group grid h-full grid-cols-[6rem_1fr] items-center gap-4 py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+                      className="group grid h-full grid-cols-[5.5rem_1fr] items-center gap-3.5 py-2.5 sm:grid-cols-[7.5rem_1fr] sm:gap-5"
                     >
                       <span className="relative block aspect-square overflow-hidden rounded-[1.1rem] bg-linen sm:aspect-[5/4]">
                         <Image
@@ -189,12 +189,12 @@ export function SeasonPlanner({
                         />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-lg font-extrabold leading-[1.12] tracking-[-0.03em] transition-colors group-hover:text-accent sm:text-[1.4rem]">
+                        <span className="block text-[1.05rem] font-extrabold leading-[1.12] tracking-[-0.03em] transition-colors group-hover:text-accent sm:text-[1.2rem]">
                           {tour.title}
                         </span>
                         {schedule && (
                           <DayLine
-                            className="mt-3"
+                            className="mt-2"
                             departure={schedule.departureTime}
                             back={schedule.returnTime}
                             days={tour.durationDays}

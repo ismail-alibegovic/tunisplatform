@@ -131,24 +131,31 @@ export function PackagePrice() {
   const town = useTown();
   const { quote, tours } = useBooking();
   return (
-    <div data-testid="package-summary-price" className="mt-6 border-t border-ink/15 pt-4">
+    <div
+      data-testid="package-summary-price"
+      className="on-dark flex h-full flex-col justify-end rounded-[1.5rem] bg-petrol-deep p-5 text-ivory lg:rounded-b-none"
+    >
       <p className="flex flex-wrap items-baseline gap-x-2">
         <span className="text-[2.4rem] font-extrabold leading-none tabular-nums tracking-[-0.05em]">
           {formatPriceEur(quote.price, locale)}
         </span>
-        <s className="font-semibold tabular-nums text-slate decoration-terracotta decoration-2">
+        <s className="font-semibold tabular-nums text-ivory/80 decoration-terracotta decoration-2">
           <span className="sr-only">{copy.wasPrice} </span>
           {formatPriceEur(quote.combined, locale)}
         </s>
         <span className="font-semibold">{copy.perPerson}</span>
+        <span className="ml-auto rounded-full bg-terracotta px-2.5 py-0.5 text-[14px] font-bold tabular-nums text-petrol-deep">
+          −{quote.savingPercent}%
+        </span>
       </p>
-      <p data-testid="package-all-included" className="mt-1 font-bold uppercase tracking-[0.04em] text-petrol">
+      <p data-testid="package-all-included" className="mt-2 font-bold">
         {copy.allIncluded(tours.length)}
       </p>
-      <p className="mt-1 tabular-nums text-slate">
-        {copy.separatelyLine(formatPriceEur(quote.combined, locale), formatPriceEur(quote.saving, locale))} ({quote.savingPercent}%)
+      <p className="text-[14px] leading-snug tabular-nums text-ivory/80">
+        {copy.separatelyLine(formatPriceEur(quote.combined, locale), formatPriceEur(quote.saving, locale))}
+        {" · "}
+        {copy.departing(town(quote.city))}
       </p>
-      <p className="mt-1 text-slate">{copy.departing(town(quote.city))}</p>
     </div>
   );
 }
@@ -175,7 +182,7 @@ function StayMessage({ asked }: { asked: boolean }) {
       id="package-stay-message"
       data-testid="package-stay-message"
       aria-live="polite"
-      className={cn("mt-2 min-h-5 text-[13px] leading-snug", fit?.ok ? "text-olive" : "font-semibold text-accent")}
+      className={cn(text && "mt-2", "text-[13px] leading-snug", fit?.ok ? "text-olive" : "font-semibold text-accent")}
     >
       {text}
     </p>
@@ -189,7 +196,7 @@ function PartyTotal({ testId }: { testId: string }) {
   const parts = [`${adults} × ${formatPriceEur(price.perAdult, locale)}`];
   if (children > 0) parts.push(`${children} × ${formatPriceEur(price.perChild, locale)}`);
   return (
-    <div data-testid={testId} className="border-t border-ink/15 pt-4">
+    <div data-testid={testId} className="border-t border-ink/15 pt-3">
       <p className="flex items-baseline justify-between gap-3">
         <span className="text-sm text-slate">{copy.party(formatPartySummary(adults, children, 0, locale))}</span>
         <span className="text-[1.9rem] font-extrabold leading-none tracking-[-0.05em] tabular-nums">
@@ -328,12 +335,12 @@ export function PackageBookingForm() {
   }
 
   return (
-    <div className="rounded-[1.75rem] bg-paper p-5 shadow-[0_28px_60px_-34px_rgba(4,42,48,0.6)] sm:p-6">
+    <div className="rounded-[1.5rem] bg-paper p-5 lg:rounded-t-none">
       <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-xl focus:outline-none">
         {step === 1 ? copy.booking.title : journeys.contact.title}
       </h2>
 
-      <div hidden={step !== 1} className="mt-4 space-y-4">
+      <div hidden={step !== 1} className="mt-3 space-y-3">
         <div>
           <label htmlFor="package-city" className={LABEL}>{copy.booking.city}</label>
           <select
@@ -389,8 +396,8 @@ export function PackageBookingForm() {
         <p className="text-center text-[13px] text-slate">{journeys.booking.free}</p>
       </div>
 
-      <form noValidate hidden={step !== 2} onSubmit={send} className="mt-4 space-y-5">
-        <div data-testid="package-review" className="rounded-2xl bg-linen p-4">
+      <form noValidate hidden={step !== 2} onSubmit={send} className="mt-3 space-y-3">
+        <div data-testid="package-review" className="rounded-2xl bg-linen px-4 py-3">
           <div className="flex items-start justify-between gap-3">
             <p className="font-bold leading-snug">{pkg.title}</p>
             <button
@@ -407,10 +414,10 @@ export function PackageBookingForm() {
             <br />
             {dates}
           </p>
-          <div className="mt-3">
+          <div className="mt-2">
             <PartyTotal testId="package-review-total" />
           </div>
-          <p className="mt-3 text-[13px] leading-snug text-slate">{rule.line}</p>
+          <p className="mt-2 text-[13px] leading-snug text-slate">{rule.line}</p>
           {adults + children < DEPARTURE_MINIMUM && (
             <p data-testid="package-below-four" className="mt-1 text-[13px] leading-snug text-slate">{rule.below}</p>
           )}
@@ -419,8 +426,8 @@ export function PackageBookingForm() {
         <ContactFields contact={contact} />
 
         <div>
-          <p className="font-bold">{copy.booking.hotel}</p>
-          <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
+          <p className="text-[15px] text-slate">{copy.booking.hotel}</p>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
             <input
               type="checkbox"
               data-testid="package-hotel-later"

@@ -22,7 +22,6 @@ import {
   resolveBookingDisplayData,
 } from "@/components/booking/bookingDisplay";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -126,7 +125,7 @@ export function BookingVoucher({
 
   if (!isHydrated) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="h-24 rounded-[1.25rem] bg-linen animate-pulse" />
         <div className="mt-6 h-96 rounded-[1.25rem] bg-linen animate-pulse" />
       </div>
@@ -135,7 +134,7 @@ export function BookingVoucher({
 
   if (!booking || !resolved) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <EmptyState
           title={`${v.notFoundTitle} (${reference})`}
           description={v.notFoundDesc}
@@ -175,13 +174,6 @@ export function BookingVoucher({
 
   return (
     <div className="bg-ivory">
-      {/* 7-Step Completed Strip (hidden in print) */}
-      <div className="no-print border-b border-ink/10 bg-linen">
-        <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6 lg:px-8">
-          <CheckoutStepper currentStep={7} maxReachableStep={1} />
-        </div>
-      </div>
-
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-6">
         {/* Confirmation Banner (hidden in print) */}
         <div

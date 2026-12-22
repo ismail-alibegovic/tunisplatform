@@ -89,7 +89,7 @@
   },
   {
     "slug": "authentic-tunisia",
-    "image": "zaghouan-zriba-el-oulia",
+    "image": "zriba-from-the-air",
     "tours": [
       "hergla-zriba-el-oulia",
       "market-to-table-tunisian-home-cooking-class",
@@ -109,7 +109,7 @@
   },
   {
     "slug": "sahara-and-beyond",
-    "image": "hero-sahara-dunes",
+    "image": "sahara-dunes-sun",
     "tours": [
       "two-day-ksar-ghilane-matmata",
       "kairouan-monastir-day",
@@ -171,7 +171,7 @@
   },
   {
     "slug": "djerba-culture-and-crocodiles",
-    "image": "djerba-dome-shrine",
+    "image": "djerba-crocodiles-resting",
     "tours": [
       "djerba-cultural-and-berber-heritage-day",
       "djerba-crocodile-park-heritage-museum"
@@ -190,7 +190,7 @@
   },
   {
     "slug": "djerba-essential-experience",
-    "image": "djerba-blue-windows",
+    "image": "houmt-souk-blue-cafe",
     "tours": [
       "djerba-hidden-gems-half-day",
       "djerba-tataouine-chenini-berber-villages-day",
@@ -210,7 +210,7 @@
   },
   {
     "slug": "djerba-culture-and-traditions",
-    "image": "nabeul-potter",
+    "image": "guellala-jar-arches",
     "tours": [
       "djerba-guellala-pottery-museum-sunset",
       "djerba-houmt-souk-night-walk-street-food",
@@ -230,7 +230,7 @@
   },
   {
     "slug": "djerba-family-discovery",
-    "image": "activity-crocodile-profile",
+    "image": "ksar-hadada-courtyard",
     "tours": [
       "djerba-crocodile-park-heritage-museum",
       "djerba-guellala-pottery-museum-sunset",
@@ -250,7 +250,7 @@
   },
   {
     "slug": "djerba-sahara-adventure",
-    "image": "activity-desert-camp-stars",
+    "image": "sahara-4x4-sunset",
     "tours": [
       "djerba-sahara-camp-overnight-4x4",
       "djerba-douz-matmata-toujane-jeep-day"
@@ -269,7 +269,7 @@
   },
   {
     "slug": "djerba-star-wars-experience",
-    "image": "tataouine-ksar-ouled-soltane",
+    "image": "ksar-hadada-vaults",
     "tours": [
       "djerba-three-deserts-tataouine-day",
       "djerba-ksar-ghilane-sunset-4x4"
@@ -288,7 +288,7 @@
   },
   {
     "slug": "djerba-grand-discovery",
-    "image": "chebika-mountain-oasis",
+    "image": "el-ghriba-interior",
     "tours": [
       "djerba-cultural-and-berber-heritage-day",
       "djerba-tataouine-chenini-sunset-dinner",

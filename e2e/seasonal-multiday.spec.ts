@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { toCircuitContact } from "./helpers/booking";
 import excursions from "../data/excursions.json";
-import { waitForInteractive } from "./helpers/ready";
+import { showWholeList, waitForInteractive } from "./helpers/ready";
 
 // Seasonal emphasis on the homepage and the longer, proposed journeys.
 const proposed = excursions.filter(
@@ -74,6 +75,7 @@ test.describe("Seasonal homepage", () => {
 test.describe("Finding a longer journey", () => {
   test("season, interest, length and date choices narrow the list and stay in the address", async ({ page }) => {
     await page.goto("/en/circuits");
+    await waitForInteractive(page);
     for (const days of [8, 9, 10, 11]) {
       await page.getByTestId(`circuit-days-${days}`).click();
       await expect(page).toHaveURL(new RegExp(`days=${days}`));
@@ -81,7 +83,9 @@ test.describe("Finding a longer journey", () => {
       expect(expected).toBeGreaterThan(0);
       await expect(page.getByTestId("circuits-list").locator("[data-testid^='circuit-card-']")).toHaveCount(expected);
     }
-    await page.getByTestId("circuit-days-all").click();
+    // The chosen length, clicked again, lets every length back in.
+    await page.getByTestId("circuit-days-11").click();
+    await expect(page).not.toHaveURL(/days=/);
 
     // Circuits run November–April, so summer is not offered as a circuit season.
     await expect(page.getByTestId("circuit-season-summer")).toHaveCount(0);
@@ -89,14 +93,12 @@ test.describe("Finding a longer journey", () => {
     await expect(page).toHaveURL(/season=winter/);
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();
 
-    await page.getByTestId("circuit-more").click();
     await page.getByTestId("circuit-theme").selectOption("heritage");
     await expect(page.getByTestId(`circuit-card-${UNESCO}`)).toBeVisible();
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toHaveCount(0);
 
     await page.getByTestId("circuit-clear").click();
     await expect(page).toHaveURL(/\/en\/circuits(#.*)?$/);
-    await page.getByTestId("circuit-more").click();
     // A July start is outside the circuit season for every route of three days or more.
     await page.getByTestId("circuit-date").fill("2027-07-15");
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toHaveCount(0);
@@ -106,6 +108,7 @@ test.describe("Finding a longer journey", () => {
     await expect(page.getByTestId(`circuit-card-${GRAND}`)).toHaveCount(0);
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();
     await page.getByTestId("circuit-date").fill("2027-01-15");
+    await showWholeList(page, "circuits-show-more");
     await expect(page.getByTestId(`circuit-card-${CAMEL}`)).toBeVisible();
     await expect(page.getByTestId(`circuit-card-${GRAND}`)).toBeVisible();
 
@@ -124,6 +127,7 @@ test.describe("Finding a longer journey", () => {
 
   test("proposed journeys are marked on the cards", async ({ page }) => {
     await page.goto("/en/circuits");
+    await showWholeList(page, "circuits-show-more");
     for (const tour of proposed) {
       await expect(
         page.getByTestId(`circuit-card-${tour.slug}`).getByTestId("circuit-proposed"),
@@ -189,7 +193,7 @@ test.describe("Proposed journey pages", () => {
     await waitForInteractive(page);
     const wide = page.viewportSize()!.width >= 1024;
     await page.getByTestId(wide ? "circuit-request" : "circuit-request-mobile").click();
-    await expect(page.getByTestId("circuit-request-sheet")).toBeVisible();
+    await toCircuitContact(page);
     await page.locator("#circuit-firstName").fill("Amira");
     await page.locator("#circuit-lastName").fill("Ben Salem");
     await page.locator("#circuit-email").fill("amira@example.com");

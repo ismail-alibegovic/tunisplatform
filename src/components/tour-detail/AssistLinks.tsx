@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneFold } from "@/components/ui/PhoneFold";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { brandConfig } from "@/config/brand";
@@ -34,13 +35,11 @@ export function AssistLinks({
 
   return (
     <section
-      aria-labelledby="assist-title"
+      aria-label={copy.title}
       data-testid="assist-links"
-      className="mt-6 rounded-[1.5rem] bg-aqua/60 p-5 sm:p-6"
+      className="mt-6 rounded-[1.5rem] bg-aqua/60 px-5 py-2 sm:p-6"
     >
-      <h2 id="assist-title" className="text-xl leading-tight">
-        {copy.title}
-      </h2>
+      <PhoneFold testId="assist" title={copy.title} headingClassName="text-xl leading-tight">
       <p className="mt-1 text-[15px]">{copy.body}</p>
       <ul className="mt-2 divide-y divide-petrol/15">
         {links.map(([topic, label]) => (
@@ -69,6 +68,7 @@ export function AssistLinks({
           </li>
         )}
       </ul>
+      </PhoneFold>
     </section>
   );
 }

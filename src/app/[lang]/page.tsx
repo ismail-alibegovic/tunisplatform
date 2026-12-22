@@ -3,7 +3,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { GuideCard } from "@/components/about/GuideCard";
-import { RecentlyViewed } from "@/components/discover/RecentlyViewed";
 import { ThemeRail } from "@/components/discover/ThemeRail";
 import { Handpicked } from "@/components/home/Handpicked";
 import {
@@ -50,7 +49,7 @@ const SEASON_PHOTOS: Record<Season, { id: string; position?: string }> = {
   summer: { id: "activity-catamaran-sailing", position: "32% 50%" },
   "peak-summer": { id: "mahdia-fishing-port", position: "42% 50%" },
   autumn: { id: "douz-desert-gateway", position: "38% 50%" },
-  winter: { id: "dougga-capitol-front", position: "74% 50%" },
+  winter: { id: "ksar-hadada-arch", position: "60% 60%" },
 };
 // The hero in summer stays on the coast; the rest of the year it shows the inland season.
 const SUMMER_HERO = { id: "monastir-ribat-walls", position: "50% 64%" };
@@ -150,6 +149,7 @@ export default async function HomePage({
     "peak-summer": summerHero,
     // Ruins and the sea together, for the spring line.
     spring: { src: photo("carthage-antonine-sea").src, position: "50% 60%" },
+    winter: { src: photo("dougga-capitol-front").src, position: "74% 50%" },
   };
   const regions = Object.entries(getDiscoverCopy(locale).guide.regions).filter(
     ([key]) => key !== "all",
@@ -193,19 +193,18 @@ export default async function HomePage({
       />
 
       <HomePackages
-        packages={packages.map(({ pkg, quote, cities, season, titles, photo: cover }) => ({
-          pkg, quote, cities, season, titles, photo: cover,
+        packages={packages.map(({ pkg, quotes, cities, season, titles, photo: cover }) => ({
+          pkg, quotes, cities, season, titles, photo: cover,
         }))}
         initialMonth={new Date().getMonth() + 1}
       />
 
       <ThemeRail locale={locale} photo={photo} />
-      <RecentlyViewed tours={index} className="page-shell pt-8 sm:pt-14" />
 
       <nav
         aria-label={copy.tripPaths.label}
         data-testid="home-trip-paths"
-        className="page-shell pt-8 sm:pt-14"
+        className="page-shell pt-8 sm:pt-10"
       >
         <ul className="grid grid-cols-2 border-y border-ink/15 lg:grid-cols-4">
           {TRIP_PATHS.map(({ key, href, photo: photoId }, i) => (
@@ -221,7 +220,7 @@ export default async function HomePage({
               <LocaleLink
                 href={href}
                 className={cn(
-                  "group flex min-h-20 items-center gap-2 py-3 transition-colors hover:text-accent min-[360px]:gap-3 sm:gap-4 sm:px-5 sm:py-5",
+                  "group flex min-h-16 items-center gap-2 py-3 transition-colors hover:text-accent min-[360px]:gap-3 sm:gap-4 sm:px-5 sm:py-5",
                   i % 2 === 1 && "max-sm:pl-2.5 min-[360px]:max-sm:pl-3",
                 )}
               >
@@ -268,16 +267,16 @@ export default async function HomePage({
       {/* Sahara: two days on two lines */}
       <section className="on-dark relative isolate overflow-hidden bg-petrol-deep text-ivory">
         <Image
-          src={photo("hero-sahara-dunes").src}
+          src={photo("sahara-dune-dusk").src}
           alt=""
           fill
           sizes="100vw"
-          className="-z-20 object-cover max-sm:!h-[31rem]"
+          className="-z-20 object-cover max-sm:!h-[17rem]"
         />
-        <div className="absolute inset-0 -z-10 max-sm:h-[31rem] max-sm:bg-[linear-gradient(180deg,rgba(7,61,69,0.85)_0%,rgba(7,61,69,0.4)_40%,rgba(4,42,48,0)_52%,rgba(4,42,48,0)_72%,rgba(4,42,48,1)_100%)] sm:bg-[linear-gradient(180deg,rgba(7,61,69,0.8)_0%,rgba(7,61,69,0.3)_30%,rgba(4,42,48,0)_44%,rgba(4,42,48,0)_52%,rgba(4,42,48,0.96)_76%)]" />
-        <div className="page-shell flex min-h-[46rem] flex-col justify-between gap-52 py-14 sm:py-24 lg:min-h-[58rem]">
+        <div className="absolute inset-0 -z-10 max-sm:h-[17rem] max-sm:bg-[linear-gradient(180deg,rgba(4,42,48,0.85)_0%,rgba(4,42,48,0.6)_55%,rgba(4,42,48,1)_100%)] sm:bg-[linear-gradient(180deg,rgba(4,42,48,0.8)_0%,rgba(4,42,48,0.35)_26%,rgba(4,42,48,0.3)_38%,rgba(4,42,48,0.82)_54%,rgba(4,42,48,0.96)_80%)]" />
+        <div className="page-shell flex flex-col justify-between gap-10 py-8 sm:min-h-[28rem] sm:gap-16 sm:py-12 lg:min-h-[31rem]">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-            <h2 className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.94] tracking-[-0.06em]">
+            <h2 className="text-[clamp(2.2rem,6vw,5rem)] leading-[0.94] tracking-[-0.06em]">
               <SplitTitle parts={copy.sahara.title} />
             </h2>
             <p className="max-w-sm text-lg font-medium leading-relaxed lg:pt-4">
@@ -287,7 +286,7 @@ export default async function HomePage({
 
           <div>
             <p className="mb-4 text-sm font-medium">{copy.demo.times}</p>
-            <div className="grid gap-12 md:grid-cols-2 md:gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
               {[1, 2].map((day) => (
                 <SaharaDay
                   key={day}
@@ -305,7 +304,7 @@ export default async function HomePage({
             </div>
             <LocaleLink
               href="/sahara"
-              className={buttonVariants({ size: "lg", className: "mt-10" })}
+              className={buttonVariants({ size: "lg", className: "mt-6 sm:mt-8" })}
             >
               {copy.sahara.cta} <ArrowRight className="h-5 w-5" />
             </LocaleLink>
@@ -314,17 +313,17 @@ export default async function HomePage({
       </section>
 
       {/* VIP: the example route itself (El Jem), then the difference in plain numbers */}
-      <section className="page-shell pb-8 pt-16 sm:pb-14 sm:pt-28">
+      <section className="page-shell pb-8 pt-9 sm:pb-10 sm:pt-16">
         <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.vip.title} />
           </h2>
-          <p className="max-w-md text-lg leading-relaxed text-slate">
+          <p className="max-w-md leading-relaxed text-slate">
             {copy.vip.body}
           </p>
         </div>
-        <div className="mt-7 sm:mt-12 lg:grid lg:grid-cols-12 lg:items-end">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-petrol max-sm:-mx-3 sm:aspect-[16/10] sm:rounded-[2.25rem] lg:col-span-9 lg:col-start-1 lg:row-start-1">
+        <div className="mt-5 sm:mt-8 lg:grid lg:grid-cols-12 lg:items-end">
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-petrol max-sm:hidden sm:aspect-[2/1] sm:rounded-[2.25rem] lg:col-span-9 lg:col-start-1 lg:row-start-1">
             <Image
               src={photo("el-jem-arena").src}
               alt={photo("el-jem-arena").alt}
@@ -334,7 +333,7 @@ export default async function HomePage({
             />
           </div>
           {vipPrices?.standard && vipPrices.vip && (
-            <div className="relative -mt-12 rounded-[1.75rem] bg-paper p-5 shadow-[0_28px_60px_-34px_rgba(4,42,48,0.65)] sm:mx-8 sm:p-8 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mx-0 lg:mb-10 lg:mt-0">
+            <div className="relative rounded-[1.75rem] bg-paper p-5 sm:-mt-12 shadow-[0_28px_60px_-34px_rgba(4,42,48,0.65)] sm:mx-8 sm:p-7 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mx-0 lg:mb-6 lg:mt-0">
               <p className="text-[15px] leading-snug text-slate">
                 {copy.vip.example}:{" "}
                 <LocaleLink
@@ -354,7 +353,7 @@ export default async function HomePage({
                     <h3 className="min-h-[2.3em] text-base leading-[1.15] sm:text-lg">
                       {tier.name}
                     </h3>
-                    <p className="mt-3 text-[clamp(2.9rem,12vw,4.75rem)] font-extrabold leading-[0.9] tracking-[-0.07em] tabular-nums lg:text-[clamp(3.4rem,5vw,4.75rem)]">
+                    <p className="mt-3 text-[clamp(2.4rem,10vw,3.4rem)] font-extrabold leading-[0.9] tracking-[-0.07em] tabular-nums">
                       {formatPriceEur(tier.price, locale)}
                     </p>
                     <p className="mt-2 text-sm text-slate">{copy.vip.per}</p>
@@ -390,19 +389,19 @@ export default async function HomePage({
 
       {/* The guide to Tunisia: the headline stands in the open sky again */}
       <section className="px-2 pb-2 sm:px-4 sm:pb-4">
-        <div className="on-dark relative isolate flex min-h-[41rem] flex-col justify-between gap-10 overflow-hidden rounded-[1.75rem] bg-petrol text-ivory sm:min-h-[44rem] sm:rounded-[2.25rem] lg:min-h-[50rem]">
+        <div className="on-dark relative isolate flex min-h-[19rem] flex-col justify-between gap-8 overflow-hidden rounded-[1.75rem] bg-petrol text-ivory sm:min-h-[24rem] sm:rounded-[2.25rem] lg:min-h-[25rem]">
           <Image
-            src={photo("dougga-theatre-view").src}
-            alt={photo("dougga-theatre-view").alt}
+            src={photo("toujane-hillside").src}
+            alt={photo("toujane-hillside").alt}
             fill
             sizes="100vw"
-            className="-z-20 object-cover object-[60%_50%]"
+            className="-z-20 object-cover object-[50%_60%]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,61,69,0.82)_0%,rgba(7,61,69,0.35)_34%,rgba(7,61,69,0)_50%,rgba(4,42,48,0)_66%,rgba(4,42,48,0.94)_94%)]"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.82)_0%,rgba(4,42,48,0.6)_50%,rgba(4,42,48,0.15)_72%,rgba(4,42,48,0.94)_94%)] sm:bg-[linear-gradient(180deg,rgba(4,42,48,0.88)_0%,rgba(4,42,48,0.72)_45%,rgba(4,42,48,0.4)_66%,rgba(4,42,48,0.94)_94%)]"
           />
-          <div className="page-shell grid gap-x-12 gap-y-4 pt-10 max-sm:px-5 sm:pt-16 lg:grid-cols-[1.5fr_1fr]">
+          <div className="page-shell grid gap-x-12 gap-y-4 pt-10 max-sm:px-5 sm:pt-11 lg:grid-cols-[1.5fr_1fr]">
             <h2 className="type-display-section">
               <SplitTitle parts={copy.guideIntro.title} />
             </h2>
@@ -435,17 +434,17 @@ export default async function HomePage({
 
       {/* Team and guides */}
       <section>
-        <div className="page-shell grid gap-x-20 gap-y-12 py-16 sm:py-28 lg:grid-cols-[1.1fr_1fr]">
+        <div className="page-shell grid gap-x-20 gap-y-6 py-8 sm:py-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h2>
-              <span className="block text-[clamp(7.5rem,23vw,19rem)] font-extrabold leading-[0.74] tracking-[-0.09em] text-accent">
+              <span className="block text-[clamp(4.5rem,10vw,8rem)] font-extrabold leading-[0.74] tracking-[-0.09em] text-accent">
                 {copy.team.big}
               </span>
-              <em className="mt-[0.35em] block text-[clamp(2.4rem,5vw,4.6rem)] leading-none">
+              <em className="mt-[0.35em] block text-[clamp(1.8rem,3.6vw,3.2rem)] leading-none">
                 {copy.team.title}
               </em>
             </h2>
-            <p className="mt-7 max-w-lg text-lg leading-relaxed text-slate">
+            <p className="mt-4 max-w-lg leading-relaxed text-slate">
               {copy.team.lead}
             </p>
             <LocaleLink
@@ -461,7 +460,7 @@ export default async function HomePage({
             </h3>
             <ul className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
               {guides.map((guide) => (
-                <li key={guide.id} className="py-5">
+                <li key={guide.id} className="py-4">
                   <GuideCard guide={guide} locale={locale} />
                 </li>
               ))}
@@ -474,8 +473,8 @@ export default async function HomePage({
       </section>
 
       {/* FAQ */}
-      <section className="page-shell grid gap-10 py-16 sm:py-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-        <div className="arch relative hidden aspect-[3/4] self-start lg:block">
+      <section className="page-shell grid gap-10 py-8 sm:py-12 lg:grid-cols-[0.55fr_1.45fr] lg:gap-12">
+        <div className="overflow-hidden rounded-[1.5rem] relative hidden aspect-[4/5] self-start lg:block">
           <Image
             src={photo("sidi-bou-said-door").src}
             alt={photo("sidi-bou-said-door").alt}
@@ -488,15 +487,14 @@ export default async function HomePage({
           <h2 className="type-display-section">
             <SplitTitle parts={copy.faq.title} />
           </h2>
-          <div className="mt-6 border-t border-ink/15">
+          <div className="mt-4 border-t border-ink/15 sm:mt-5">
             {copy.faq.items.map((item, i) => (
               <details
                 key={item.q}
                 name="home-faq"
-                open={i === 0}
-                className="group border-b border-ink/15"
+                                className="group border-b border-ink/15"
               >
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-bold leading-tight tracking-[-0.02em] sm:text-xl [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-3 text-[17px] font-bold leading-tight tracking-[-0.02em] sm:text-lg [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <Plus
                     aria-hidden="true"
@@ -520,8 +518,8 @@ export default async function HomePage({
 
       {/* Contact */}
       <section className="bg-terracotta text-petrol-deep">
-        <div className="page-shell flex flex-col gap-8 py-14 sm:py-20 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="max-w-4xl text-[clamp(2.6rem,6.2vw,5.75rem)] leading-[0.94] tracking-[-0.06em]">
+        <div className="page-shell flex flex-col gap-8 py-8 sm:py-12 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="max-w-4xl text-[clamp(2rem,4.8vw,4rem)] leading-[0.94] tracking-[-0.06em]">
             <SplitTitle parts={copy.contact.title} />
           </h2>
           <div className="max-w-sm shrink-0">
@@ -587,7 +585,7 @@ function SaharaDay({
           }
         />
       </div>
-      <ul className="mt-4 space-y-1 pr-6 text-[17px] font-medium leading-snug">
+      <ul className="mt-4 space-y-1 pr-6 text-[14px] font-medium leading-snug sm:text-[17px]">
         {day === 1 && (
           <li className="tabular-nums">
             {outLabel} {formatClock(departure)}

@@ -14,6 +14,7 @@ import {
   Waves,
   Home,
 } from "lucide-react";
+import { PhoneFold } from "@/components/ui/PhoneFold";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLocale } from "@/context/LocaleContext";
 import { formatNights, type CircuitPlanView } from "@/lib/circuitPlan";
@@ -38,18 +39,29 @@ const STAY_ICONS: Record<AccommodationType, typeof Hotel> = {
 function Section({
   id,
   title,
+  fold,
   children,
 }: {
   id: string;
   title: string[];
+  /** Folded to its heading on phones. */
+  fold?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} data-testid={`circuit-${id}`} className="scroll-mt-20 pb-12 sm:pb-16">
-      <h2 className="type-display-section">
-        <SplitTitle parts={title} />
-      </h2>
-      {children}
+    <section id={id} data-testid={`circuit-${id}`} className={cn("scroll-mt-20 sm:pb-11", fold ? "border-t border-ink/15 py-2.5 sm:border-0 sm:pt-0" : "pb-8")}>
+      {fold ? (
+        <PhoneFold testId={`circuit-${id}`} title={<SplitTitle parts={title} />} headingClassName="type-display-section">
+          {children}
+        </PhoneFold>
+      ) : (
+        <>
+          <h2 className="type-display-section">
+            <SplitTitle parts={title} />
+          </h2>
+          {children}
+        </>
+      )}
     </section>
   );
 }
@@ -60,7 +72,7 @@ export function StaySection({ plan }: { plan: CircuitPlanView }) {
   const copy = getCircuitPlanCopy(locale);
   return (
     <Section id="stay" title={copy.stayTitle}>
-      <p className="mb-6 mt-3 max-w-2xl text-slate">{copy.stayBody}</p>
+      <p className="mb-5 mt-2 max-w-2xl text-slate max-sm:text-[15px] max-sm:leading-snug">{copy.stayBody}</p>
       <ul className="grid gap-4 sm:grid-cols-2">
         {plan.stays.map((stay) => {
           const Icon = STAY_ICONS[stay.type];
@@ -70,25 +82,25 @@ export function StaySection({ plan }: { plan: CircuitPlanView }) {
               key={stay.id}
               data-testid="circuit-stay-card"
               data-status={stay.guestOwn ? "guest-own" : stay.status}
-              className="overflow-hidden rounded-[1.25rem] bg-linen"
+              className="overflow-hidden rounded-[1.25rem] bg-linen max-sm:grid max-sm:grid-cols-[7rem_minmax(0,1fr)]"
             >
               {stay.photo && (
-                <div className="relative aspect-[16/9] bg-aqua">
+                <div className="relative bg-aqua sm:aspect-[16/9]">
                   <Image
                     src={stay.photo.src}
                     alt={stay.photo.alt}
                     fill
-                    sizes="(max-width: 639px) 100vw, 22rem"
+                    sizes="(max-width: 639px) 224px, 22rem"
                     className="object-cover"
                   />
                   {stay.photoIllustrative && (
-                    <span className="absolute bottom-2 left-2 rounded-full bg-ivory/90 px-2.5 py-1 text-[12px] font-semibold text-ink">
+                    <span className="absolute bottom-2 left-2 rounded-full bg-ivory/90 px-2.5 py-1 text-[12px] font-semibold text-ink max-sm:bottom-1.5 max-sm:left-1.5 max-sm:right-1.5 max-sm:rounded-lg max-sm:px-1.5 max-sm:text-center max-sm:text-[11px] max-sm:leading-tight">
                       {copy.illustrativePhoto}
                     </span>
                   )}
                 </div>
               )}
-              <div className="p-5">
+              <div className="p-4 max-sm:col-start-2 sm:p-5">
                 <p className="flex items-center gap-2 text-[13px] font-semibold text-slate">
                   <Icon className="h-4 w-4 text-petrol" aria-hidden="true" />
                   {copy.types[stay.type]} ·{" "}
@@ -156,7 +168,7 @@ export function MealsSection({ plan }: { plan: CircuitPlanView }) {
   const { locale } = useLocale();
   const copy = getCircuitPlanCopy(locale);
   return (
-    <Section id="meals" title={copy.mealsTitle}>
+    <Section id="meals" title={copy.mealsTitle} fold>
       <table className="mt-6 w-full border-collapse text-left">
         <caption className="sr-only">{copy.mealsTitle.join(" ")}</caption>
         <thead>
@@ -203,7 +215,7 @@ export function EndpointsSection({ plan }: { plan: CircuitPlanView }) {
   const { locale } = useLocale();
   const copy = getCircuitPlanCopy(locale);
   return (
-    <Section id="endpoints" title={copy.endpointsTitle}>
+    <Section id="endpoints" title={copy.endpointsTitle} fold>
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         {(
           [

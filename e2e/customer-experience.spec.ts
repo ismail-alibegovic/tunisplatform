@@ -107,8 +107,10 @@ test.describe("finding a day", () => {
 
 test.describe("comparing and remembering", () => {
   test("three excursions line up, survive a reload and follow the language", async ({ page }) => {
-    await page.setViewportSize(PHONE);
+    // Cards on a laptop carry the compare button; a phone card is too small for it.
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/tours?city=monastir");
+    await waitForInteractive(page);
     const buttons = page.locator('[data-testid^="compare-toggle-"]');
     for (let i = 0; i < 3; i += 1) await buttons.nth(i).click();
     await expect(page.getByTestId("compare-tray")).toContainText("3 of 3");
@@ -118,6 +120,7 @@ test.describe("comparing and remembering", () => {
     await expect(page).toHaveURL(/compare\?tours=/);
     const columns = page.locator('[data-testid^="compare-column-"]');
     await expect(columns).toHaveCount(3);
+    await page.setViewportSize(PHONE);
     await noOverflow(page, 390, "comparison");
     await page.goto("/pl/compare");
     await expect(columns).toHaveCount(3);
@@ -148,7 +151,11 @@ test.describe("comparing and remembering", () => {
     await page.goto(`/en/tours/${RIBAT}`);
     await expect(page.getByTestId("related-tours")).toBeVisible();
     await waitForInteractive(page);
+    // The homepage no longer repeats them; the saved page keeps the list.
     await page.goto("/pl");
+    await waitForInteractive(page);
+    await expect(page.getByTestId("recently-viewed")).toHaveCount(0);
+    await page.goto("/pl/saved");
     // The list is read from this device after the page is live; act once it is.
     await page.waitForLoadState("networkidle");
     const recent = page.getByTestId("recently-viewed");
@@ -222,6 +229,7 @@ test.describe("planner", () => {
     await expect(page.getByTestId(`tb-item-${HERITAGE}`)).toBeVisible();
     // An open day on which the excursion runs: days it does not run cannot be chosen.
     const select = page.getByTestId(`tb-item-move-day-${HERITAGE}`);
+    await page.getByTestId("tb-free-days").locator("summary").click();
     const ids = await page.locator("[data-testid^='tb-free-day-']").evaluateAll((els) => els.map((el) => el.getAttribute("data-testid")!));
     let id = "";
     for (const candidate of ids) {

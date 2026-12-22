@@ -53,7 +53,7 @@ export default async function CollectionsPage({ params }: { params: Params }) {
     );
 
   const list = (title: string, body: string, items: Collection[]) => (
-    <section className="page-shell grid gap-x-14 gap-y-8 py-16 sm:py-24 lg:grid-cols-[1fr_2.6fr]">
+    <section className="page-shell grid gap-x-14 gap-y-8 py-9 sm:py-14 lg:grid-cols-[1fr_2.6fr]">
       <div className="lg:sticky lg:top-28 lg:self-start">
         <h2 className="text-[clamp(1.9rem,2.7vw,2.6rem)] leading-[1.02]">
           {title}
@@ -124,7 +124,7 @@ export default async function CollectionsPage({ params }: { params: Params }) {
 
   return (
     <>
-      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-14 sm:pt-16 lg:grid-cols-[1.7fr_1fr]">
+      <header className="page-shell grid items-end gap-x-12 gap-y-5 pb-10 pt-10 sm:pb-10 sm:pt-11 lg:grid-cols-[1.7fr_1fr]">
         <h1 className="type-display-page">
           <SplitTitle parts={copy.title} />
         </h1>

@@ -96,7 +96,7 @@ export function CompareLayout({
   );
 
   return (
-    <div className="page-shell pb-20 sm:pb-28" data-testid="compare-view">
+    <div className="page-shell pb-11 sm:pb-16" data-testid="compare-view">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 sm:mb-8">
         {toolbar}
       </div>

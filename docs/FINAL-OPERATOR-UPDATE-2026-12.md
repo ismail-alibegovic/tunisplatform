@@ -72,7 +72,7 @@ against the photos. Raw spellings are kept as `sourceLabel`; display names are n
 
 - The Sousse sheet serves Sousse and Port El Kantaoui.
 - "Riadh Palms/Mövenpick" is one printed row and is shown as two hotels with the same times.
-- **Blue Beach is held:** its sheet has no town heading, so it is not shown.
+- **Blue Beach is a Monastir hotel:** its page has no heading, but the operator sent it again as part of the Monastir timetable, so it is offered there.
 - Sheet columns with no product on the site (Friguia Zulu, Oudhna/Uthina, Bizerte) are not shown.
 - A hotel with no time on a sheet gets "Your guide will confirm your pickup time".
 
@@ -99,7 +99,7 @@ The first full run found 31 failures, all fixed before the run above:
 1. **Package minimums.** Is 4 the right minimum for each package? Do children count towards it?
 2. **Package discounts.** All discounts are proposals, including 10% on Djerba Culture & Crocodiles. Please approve or change them.
 3. **Cultural day.** Is the EUR 35 day shared or private, and is there a minimum party?
-4. **Blue Beach sheet.** Which town does it belong to?
+4. ~~Blue Beach sheet.~~ Answered: it is the end of the Monastir timetable.
 5. **Meliá in Mahdia.** Are "Melia El Mansour" and "Melia Mahdia" the same hotel?
 6. **"MIR" column (Mahdia).** Which excursions does it cover besides El Jem and Kairouan?
 7. **"SUD 2J" column.** Does it apply to every two-day southern trip, or only the Sahara Express?

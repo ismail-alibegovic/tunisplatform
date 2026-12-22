@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
-import { Check, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
 import { tx } from "@/lib/i18n/catalog";
 import {
@@ -131,13 +131,13 @@ export function HotelPickupPicker({
   const notListed = !chosen && typed.length > 0 && !open;
 
   return (
-    <div className={cn("space-y-3", className)} data-testid={`${testId}-picker`}>
+    <div className={cn("space-y-2", className)} data-testid={`${testId}-picker`}>
       {needsSession && (
         <fieldset>
           <legend className="block text-[15px] text-slate">
             {tx(locale, "Departure", "Wyjazd")}
           </legend>
-          <div className="mt-1.5 grid grid-cols-2 gap-2" role="radiogroup">
+          <div className="mt-1 grid grid-cols-2 gap-2" role="radiogroup">
             {sessionChoice.map((s) => {
               const session = s.session as PickupSession;
               const selected = value.session === session;
@@ -150,10 +150,10 @@ export function HotelPickupPicker({
                   data-testid={`${testId}-session-${session}`}
                   onClick={() => chooseSession(session)}
                   className={cn(
-                    "min-h-11 border px-3 text-[15px] font-semibold transition-colors",
+                    "min-h-11 cursor-pointer rounded-2xl border-2 px-3 text-[15px] font-semibold transition-colors",
                     selected
-                      ? "border-accent bg-accent/10 text-ink"
-                      : "border-ink/20 text-slate hover:border-ink/40",
+                      ? "border-ink bg-ivory text-ink"
+                      : "border-ink/15 text-slate hover:border-ink/50",
                   )}
                 >
                   {sessionLabel(session)}
@@ -188,14 +188,14 @@ export function HotelPickupPicker({
           }}
           onKeyDown={onKeyDown}
           placeholder={tx(locale, "Type your hotel name", "Wpisz nazwę hotelu")}
-          className="field mt-1.5"
+          className="field mt-1"
         />
         {showList && (
           <ul
             id={listId}
             role="listbox"
             data-testid={`${testId}-hotel-options`}
-            className="absolute z-20 mt-1 max-h-72 w-full overflow-auto border border-ink/20 bg-paper shadow-lg"
+            className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-2xl border border-ink/15 bg-paper py-1 shadow-lg"
           >
             {partialOnly && (
               <li role="presentation" className="px-3 pt-2 text-[13px] text-slate">
@@ -259,32 +259,28 @@ export function HotelPickupPicker({
 
       <div aria-live="polite" data-testid={`${testId}-result`}>
         {chosen && needsSession && !value.session ? (
-          <p className="text-[14px] text-slate" data-testid={`${testId}-needs-session`}>
+          <p className="text-[13px] leading-snug text-slate" data-testid={`${testId}-needs-session`}>
             {tx(locale, "Choose morning or afternoon to see your pickup time.", "Wybierz rano lub po południu, aby zobaczyć godzinę odbioru.")}
           </p>
         ) : !tourSlug && chosen ? (
-          <p className="text-[14px] text-slate" data-testid={`${testId}-listed`}>
+          <p className="text-[13px] leading-snug text-slate" data-testid={`${testId}-listed`}>
             {listedNote ??
               tx(locale, "Pickup times appear next to each excursion in your plan.", "Godziny odbioru zobaczysz przy każdej wycieczce w planie.")}
           </p>
         ) : resolution.kind === "scheduled" ? (
           <div
-            className="border border-accent/40 bg-accent/5 p-3"
+            className="rounded-2xl bg-petrol/10 px-3.5 py-2.5"
             data-testid={`${testId}-time-card`}
             data-pickup-time={resolution.time}
           >
-            <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-slate">
-              <Clock className="h-4 w-4 text-accent" aria-hidden />
+            <p className="flex items-center gap-2 text-[15px]">
+              <Clock className="h-4 w-4 shrink-0 text-petrol" aria-hidden />
               {tx(locale, "Planned pickup", "Planowany odbiór")}
+              <span className="ml-auto text-xl font-extrabold leading-none tabular-nums" data-testid={`${testId}-time`}>
+                {resolution.time}
+              </span>
             </p>
-            <p className="mt-1 text-2xl font-bold text-ink" data-testid={`${testId}-time`}>
-              {resolution.time}
-            </p>
-            <p className="mt-1 flex items-start gap-1.5 text-[14px] text-ink">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-              {resolution.hotel.display}
-            </p>
-            <p className="mt-2 text-[13px] text-slate" data-testid={`${testId}-time-note`}>
+            <p className="mt-1 text-[13px] leading-snug text-slate" data-testid={`${testId}-time-note`}>
               {resolution.source === "djerba-2025"
                 ? tx(
                     locale,
@@ -301,7 +297,7 @@ export function HotelPickupPicker({
           </div>
         ) : chosen && tourSlug ? (
           <p
-            className="border border-ink/15 p-3 text-[14px] text-slate"
+            className="text-[13px] leading-snug text-slate"
             data-testid={`${testId}-guide-confirms`}
           >
             {tx(
@@ -312,7 +308,7 @@ export function HotelPickupPicker({
           </p>
         ) : notListed ? (
           <p
-            className="border border-ink/15 p-3 text-[14px] text-slate"
+            className="text-[13px] leading-snug text-slate"
             data-testid={`${testId}-guide-confirms`}
           >
             {tx(
@@ -322,7 +318,7 @@ export function HotelPickupPicker({
             )}
           </p>
         ) : (
-          <p className="text-[14px] text-slate" data-testid={`${testId}-prompt`}>
+          <p className="text-[13px] leading-snug text-slate" data-testid={`${testId}-prompt`}>
             {promptNote ?? tx(locale, "Choose your hotel to see your pickup time.", "Wybierz hotel, aby zobaczyć godzinę odbioru.")}
           </p>
         )}

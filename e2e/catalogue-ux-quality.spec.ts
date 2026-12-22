@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { CIRCUITS, isIslandOnly } from "./helpers/catalogue";
+import { showWholeList, waitForInteractive } from "./helpers/ready";
 
 // Regressions for the catalogue, planner and homepage corrections of
 // December 2026 (docs/UX-QUALITY-AUDIT.md, docs/PLANNER-CORRECTIONS.md).
@@ -28,19 +29,22 @@ test.describe("Circuits catalogue", () => {
     test(`compact cards with a short title, nights and what sets them apart (${width}px)`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/en/circuits");
+      await showWholeList(page, "circuits-show-more");
       const card = page.getByTestId("circuit-card-eight-day-roman-north-west-bizerte-dougga-sbeitla");
       await expect(card.locator("h3")).toHaveText("8-Day Roman North-West");
       await expect(card.getByTestId("circuit-length")).toHaveText(/7 nights/i);
       await expect(card.getByTestId("circuit-signature")).not.toBeEmpty();
-      // Collections are a finer choice, behind "More choices".
-      await expect(page.getByTestId("circuit-collection-first-visit")).toBeHidden();
+      // Filters stand beside the list on a laptop and in a sheet on a phone.
+      const collection = expect(page.getByTestId("circuit-collection-first-visit"));
+      if (width >= 1280) await collection.toBeVisible();
+      else await collection.toBeHidden();
       await noOverflow(page, `circuits ${width}`);
       if (width >= 1280) {
-        // Two cards share a row.
+        // Three or four cards share a row.
         const boxes = await page.locator("[data-testid='circuits-list'] > li").evaluateAll((items) =>
-          items.slice(0, 2).map((item) => item.getBoundingClientRect().top),
+          items.slice(0, 3).map((item) => item.getBoundingClientRect().top),
         );
-        expect(Math.abs(boxes[0] - boxes[1])).toBeLessThan(2);
+        expect(Math.max(...boxes) - Math.min(...boxes)).toBeLessThan(2);
       }
     });
   }
@@ -50,6 +54,7 @@ test.describe("Circuits catalogue", () => {
     expect(island.size).toBeGreaterThan(0);
     for (const lang of ["en", "pl"]) {
       await page.goto(`/${lang}/circuits`);
+      await showWholeList(page, "circuits-show-more");
       for (const { slug } of CIRCUITS) {
         const card = expect(page.getByTestId(`circuit-card-${slug}`), slug);
         if (island.has(slug)) await card.toContainText(/djerba|dżerb/i);
@@ -61,7 +66,7 @@ test.describe("Circuits catalogue", () => {
   test("Djerba is a start only for its own circuits, and Zarzis nowhere", async ({ page }) => {
     for (const lang of ["en", "pl"]) {
       await page.goto(`/${lang}/circuits`);
-      await page.getByTestId("circuit-more").click();
+      await waitForInteractive(page);
       const starts = await page.getByTestId("circuit-start").locator("option").allTextContents();
       expect(starts.join(" ")).not.toMatch(/zarzis/i);
       await page.getByTestId("circuit-start").selectOption("djerba");

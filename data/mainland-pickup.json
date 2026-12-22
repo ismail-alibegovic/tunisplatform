@@ -397,8 +397,7 @@
       "13:35",
       "06:30"
      ],
-     "status": "held",
-     "holdReason": "Printed alone on a separate page with the same seven columns. Font and times match the Monastir sheet (identical to Mouradi Skanes), but the page carries no heading, so its zone awaits operator confirmation."
+     "status": "active"
     }
    ]
   },

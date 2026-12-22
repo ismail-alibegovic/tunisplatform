@@ -242,7 +242,7 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
   return (
     <section
       id="vip-enquiry"
-      className="scroll-mt-16 bg-linen py-16 sm:py-28"
+      className="scroll-mt-16 bg-linen py-9 sm:py-16"
     >
       <div className="page-shell">
         <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.5fr] lg:items-start">

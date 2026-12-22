@@ -9,7 +9,6 @@ import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { isIslandTour } from "@/lib/hubRegion";
 import { toCircuitSummary } from "@/lib/circuitView";
-import { formatDaysCount, formatPriceEur } from "@/lib/i18n/formatting";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { getLocalizedCircuits, getLocalizedTours } from "@/lib/localizeData";
 import { getPhotoLookup } from "@/lib/photos";
@@ -48,10 +47,6 @@ export default async function CircuitsPage({ params }: { params: Params }) {
   ].map(
     toCircuitSummary,
   );
-  // The header features the longest route the operator has already seen,
-  // not one that is still only a proposal.
-  const grand = routes.filter((r) => !r.proposed).at(-1) ?? routes.at(-1)!;
-
   return (
     <>
       <header className="on-dark relative isolate overflow-hidden bg-petrol-deep text-ivory">
@@ -64,98 +59,59 @@ export default async function CircuitsPage({ params }: { params: Params }) {
           sizes="(max-width: 640px) 60vw, 100vw"
           className="-z-20 object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.45)_0%,rgba(4,42,48,0.12)_38%,rgba(4,42,48,0.86)_92%)]" />
-        <div className="page-shell flex min-h-[34rem] flex-col justify-end gap-x-12 gap-y-8 pb-8 pt-24 sm:min-h-[min(44rem,84vh)] sm:pb-14 lg:flex-row lg:items-end lg:justify-between">
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.62)_0%,rgba(4,42,48,0.82)_100%)]" />
+        <div className="page-shell flex flex-col justify-end gap-x-12 gap-y-4 py-6 sm:py-9 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="text-[clamp(3rem,8vw,7.6rem)] leading-[0.92] tracking-[-0.06em]">
+            <h1 className="text-[clamp(1.9rem,4.4vw,3.9rem)] leading-[0.96] tracking-[-0.05em]">
               <SplitTitle parts={copy.circuits.title} />
             </h1>
-            <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed">
+            <p className="mt-2 max-w-xl font-medium leading-snug sm:mt-3 sm:text-lg">
               {copy.circuits.body}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
-              <a href="#routes" className={buttonVariants({ size: "lg" })}>
-                {copy.circuits.ctaBrowse}
-              </a>
-              <LocaleLink
-                href="/tailor-made"
-                className="inline-flex min-h-11 items-center gap-2 font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
-              >
-                {copy.circuits.ctaTailor}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </LocaleLink>
-            </div>
           </div>
           <LocaleLink
-            href={grand.path}
-            className="group hidden w-72 shrink-0 rounded-[1.5rem] bg-ivory p-3 text-ink lg:block"
+            href="/tailor-made"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 font-bold underline decoration-terracotta decoration-2 underline-offset-[6px]"
           >
-            <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-aqua">
-              <Image
-                src={grand.photo.src}
-                alt=""
-                fill
-                sizes="18rem"
-                className="object-cover"
-              />
-            </span>
-            <span className="block p-2 pt-3">
-              <span className="block text-lg font-extrabold leading-tight tracking-[-0.03em] group-hover:text-accent">
-                {grand.title}
-              </span>
-              <span className="mt-1 flex items-baseline justify-between gap-3 text-sm text-slate">
-                {formatDaysCount(grand.days, lang)}
-                {grand.standard !== null && (
-                  <span>
-                    {copy.circuits.from}{" "}
-                    <strong className="text-lg text-ink">
-                      {formatPriceEur(grand.standard, lang)}
-                    </strong>
-                  </span>
-                )}
-              </span>
-            </span>
+            {copy.circuits.ctaTailor}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </LocaleLink>
         </div>
       </header>
 
-      <section id="routes" className="scroll-mt-16 bg-ivory py-14 sm:py-24">
+      <section id="routes" className="scroll-mt-16 bg-ivory pb-10 pt-4 sm:pb-11 sm:pt-7">
         <div className="page-shell">
-          <h2 className="type-display-section">
-            <SplitTitle parts={copy.circuits.listTitle} />
-          </h2>
+          <h2 className="sr-only">{copy.circuits.listTitle.join(" ")}</h2>
+          <CircuitsBrowser circuits={routes} />
           <p
             data-testid="circuits-notice"
-            className="mb-8 mt-4 max-w-2xl text-[15px] leading-relaxed text-slate"
+            className="mt-6 max-w-3xl text-[13px] leading-snug text-slate"
           >
             {copy.circuits.notice}
           </p>
-          <div className="rounded-[2rem] sm:bg-linen/50 sm:p-5 lg:p-6">
-            <CircuitsBrowser circuits={routes} />
-          </div>
         </div>
       </section>
 
-      <section className="bg-linen py-14 sm:py-24">
+      <section className="bg-linen py-9 sm:py-10">
         <div className="page-shell">
-          <h2 className="type-display-section">
+          <h2 className="type-display-section !text-[clamp(1.7rem,3vw,2.6rem)]">
             <SplitTitle parts={copy.circuits.stepsTitle} />
           </h2>
-          <ol className="mt-8 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-5 grid gap-x-8 border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4">
             {copy.circuits.steps.map(([title, body], i) => (
               <li
                 key={title}
-                className="flex gap-4 border-b border-ink/10 py-5 lg:block lg:border-0"
+                className="flex gap-4 border-b border-ink/10 py-3 lg:block lg:border-0 lg:py-4"
               >
                 <span
                   aria-hidden="true"
-                  className="text-[2.6rem] font-extrabold leading-none tracking-[-0.06em] text-accent max-lg:w-9 lg:text-[3.6rem]"
+                  className="text-[1.9rem] font-extrabold leading-none tracking-[-0.06em] text-accent max-lg:w-7 lg:text-[2.4rem]"
                 >
                   {i + 1}
                 </span>
-                <div className="lg:mt-3">
-                  <h3 className="text-xl">{title}</h3>
-                  <p className="mt-1 leading-relaxed text-slate">{body}</p>
+                <div className="lg:mt-2">
+                  <h3 className="text-lg">{title}</h3>
+                  <p className="mt-0.5 text-[15px] leading-snug text-slate">{body}</p>
                 </div>
               </li>
             ))}
@@ -165,7 +121,7 @@ export default async function CircuitsPage({ params }: { params: Params }) {
             className={buttonVariants({
               variant: "petrol",
               size: "lg",
-              className: "mt-8",
+              className: "mt-6",
             })}
           >
             {copy.circuits.ctaTailor}

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { waitForInteractive } from "./helpers/ready";
+import { continueFromDetails, fillGuest } from "./helpers/booking";
+import { showWholeList, waitForInteractive } from "./helpers/ready";
 
 // Acceptance corrections of 21 December 2026: the
 // hotel's own pickup time from the price list to the voucher, circuit dates
@@ -58,13 +59,9 @@ test.describe("hotel pickup", () => {
     await switchLanguage(page, "en");
 
     await page.getByTestId("booking-submit-btn").first().click();
-    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
-    await page.getByTestId("autofill-demo-guest").click();
-    await expect(page.getByTestId("checkout-time")).toHaveText("05:45");
-    await page.getByTestId("checkout-continue-step5").click();
     await expect(page.getByTestId("checkout-summary-pickup-time")).toContainText("05:45");
-    await page.getByTestId("terms-consent-checkbox").check();
-    await page.getByTestId("checkout-proceed-payment").click();
+    await fillGuest(page);
+    await continueFromDetails(page);
     await expect(visible(page, "payment-summary-pickup-time")).toContainText("05:45");
     await page.getByTestId("simulate-payment-success").click();
     await expect(page).toHaveURL(/\/booking\/confirmation\//, { timeout: 15_000 });
@@ -129,6 +126,7 @@ test.describe("hotel pickup", () => {
     }
     // A group tour without a price asks for a quote, not a VIP quote.
     await open(page, `/en/tours?city=djerba`);
+    await showWholeList(page, "catalogue-show-more");
     await expect(page.locator("main article a").filter({ hasText: "Request a quote" }).first()).toBeVisible();
     await expect(page.locator("main article a").filter({ hasText: "Request VIP quote" })).toHaveCount(0);
     await open(page, "/en/packages/djerba-culture-and-crocodiles");

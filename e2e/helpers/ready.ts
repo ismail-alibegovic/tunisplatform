@@ -7,3 +7,19 @@ import { expect, type Page } from "@playwright/test";
 export async function waitForInteractive(page: Page) {
   await expect(page.locator("html")).toHaveAttribute("data-hydrated", "true", { timeout: 15_000 });
 }
+
+/** Opens the rest of a long list: the first screenful, then "Show more". */
+export async function showWholeList(page: Page, testId: "catalogue-show-more" | "circuits-show-more" | "tb-picker-show-all") {
+  await waitForInteractive(page);
+  const more = page.getByTestId(testId);
+  while ((await more.count()) > 0) {
+    const label = await more.textContent();
+    await more.click();
+    // Each step either ends the list or offers a different, smaller rest.
+    await expect
+      .poll(async () => ((await more.count()) > 0 ? await more.textContent() : null))
+      .not.toBe(label)
+      .catch(() => undefined);
+    if (testId === "tb-picker-show-all") break;
+  }
+}

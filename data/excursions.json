@@ -3779,14 +3779,14 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "el-jem-exterior",
-        "src": "/images/landmarks/el-jem-exterior.webp",
-        "alt": "Three-tiered stone arcades of the Roman Amphitheatre of El Jem rising above the town",
-        "caption": "Monumental three-story Roman arcades of the El Jem Amphitheatre.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Skander zarrad",
-        "license": "CC BY-SA 4.0",
+        "id": "el-jem-outer-arcades",
+        "src": "/images/operator/el-jem-outer-arcades.webp",
+        "alt": "Outer arcades of the El Jem amphitheatre against a blue sky",
+        "caption": "Outer arcades of the El Jem amphitheatre against a blue sky",
+        "width": 1600,
+        "height": 900,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": true
       },
       {
@@ -7466,15 +7466,26 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "ksar-ghilane-oasis",
-        "src": "/images/destinations/ksar-ghilane-oasis.webp",
-        "alt": "Date palms surrounding the desert oasis of Ksar Ghilane amid orange Sahara dunes",
-        "caption": "Palm groves framing the Saharan oasis spring of Ksar Ghilane.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Jérôme Prax jeromeprax",
-        "license": "CC0",
+        "id": "sahara-dunes-sun",
+        "src": "/images/operator/sahara-dunes-sun.webp",
+        "alt": "Low sun over rippled Sahara dunes",
+        "caption": "Low sun over rippled Sahara dunes",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": true
+      },
+      {
+        "id": "ksar-ghilane-warm-spring",
+        "src": "/images/operator/ksar-ghilane-warm-spring.webp",
+        "alt": "Palm trees around the warm spring of Ksar Ghilane",
+        "caption": "Palm trees around the warm spring of Ksar Ghilane",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
       },
       {
         "id": "ksar-ghilane-fort",
@@ -7485,17 +7496,6 @@
         "height": 828,
         "credit": "Bellyglad",
         "license": "CC BY 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tataouine-ksar-ouled-soltane",
-        "src": "/images/landmarks/tataouine-ksar-ouled-soltane.webp",
-        "alt": "Multi-story vaulted Berber ghorfa grain silos around the courtyard of Ksar Ouled Soltane",
-        "caption": "Stacked vaulted ghorfas at Ksar Ouled Soltane in the Tataouine region.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Majbri wael",
-        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
@@ -7510,14 +7510,14 @@
         "isPrimary": false
       },
       {
-        "id": "activity-camel-caravan",
-        "src": "/images/activities/activity-camel-caravan.webp",
-        "alt": "Line of dromedaries crossing golden Sahara dunes near Douz in warm afternoon light",
-        "caption": "Camel caravan trekking across the desert dunes of southern Tunisia.",
+        "id": "tataouine-ksar-ouled-soltane",
+        "src": "/images/landmarks/tataouine-ksar-ouled-soltane.webp",
+        "alt": "Multi-story vaulted Berber ghorfa grain silos around the courtyard of Ksar Ouled Soltane",
+        "caption": "Stacked vaulted ghorfas at Ksar Ouled Soltane in the Tataouine region.",
         "width": 1440,
         "height": 960,
-        "credit": "McKay Savage from London, UK",
-        "license": "CC BY 2.0",
+        "credit": "Majbri wael",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
     ],
@@ -18198,14 +18198,14 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "zriba-mosque-ochre",
-        "src": "/images/places/zriba-mosque-ochre.webp",
-        "alt": "The ochre stone mosque of Zriba El Oulia against rocky peaks",
-        "caption": "The village mosque, still standing above the empty houses.",
-        "width": 1800,
-        "height": 1169,
-        "credit": "Cheima fezzani",
-        "license": "CC BY-SA 4.0",
+        "id": "zriba-from-the-air",
+        "src": "/images/operator/zriba-from-the-air.webp",
+        "alt": "Stone village of Zriba El Oulia from the air at sunset",
+        "caption": "Stone village of Zriba El Oulia from the air at sunset",
+        "width": 1600,
+        "height": 1200,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": true
       },
       {
@@ -18217,6 +18217,17 @@
         "height": 1198,
         "credit": "EzzDahmed",
         "license": "CC BY-SA 3.0",
+        "isPrimary": false
+      },
+      {
+        "id": "zriba-mosque-ochre",
+        "src": "/images/places/zriba-mosque-ochre.webp",
+        "alt": "The ochre stone mosque of Zriba El Oulia against rocky peaks",
+        "caption": "The village mosque, still standing above the empty houses.",
+        "width": 1800,
+        "height": 1169,
+        "credit": "Cheima fezzani",
+        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
@@ -18238,17 +18249,6 @@
         "width": 1800,
         "height": 1261,
         "credit": "Rais67",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "zriba-village-above",
-        "src": "/images/places/zriba-village-above.webp",
-        "alt": "Stone village of Zriba El Oulia seen from the mountain beside it",
-        "caption": "Zriba El Oulia seen from the next ridge.",
-        "width": 1800,
-        "height": 1350,
-        "credit": "KarimJerbi",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -40211,6 +40211,17 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "djerba-crocodiles-resting",
+        "src": "/images/operator/djerba-crocodiles-resting.webp",
+        "alt": "Crocodiles resting beside the water at the park on Djerba",
+        "caption": "Crocodiles resting beside the water at the park on Djerba",
+        "width": 1600,
+        "height": 1140,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
         "id": "djerba-crocodile-park-pool",
         "src": "/images/places/djerba-crocodile-park-pool.webp",
         "alt": "Crocodiles resting on sand among palm trees at the Djerba crocodile park",
@@ -40219,7 +40230,7 @@
         "height": 957,
         "credit": "Ovva olfa",
         "license": "CC BY-SA 4.0",
-        "isPrimary": true
+        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -40470,6 +40481,17 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "guellala-jar-arches",
+        "src": "/images/operator/guellala-jar-arches.webp",
+        "alt": "Stone arches topped with clay jars at a pottery in Guellala",
+        "caption": "Stone arches topped with clay jars at a pottery in Guellala",
+        "width": 1600,
+        "height": 1065,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
         "id": "guellala-potter-workshop",
         "src": "/images/places/guellala-potter-workshop.webp",
         "alt": "A potter shaping clay at a wheel in a dark stone workshop in Guellala",
@@ -40478,39 +40500,28 @@
         "height": 960,
         "credit": "Noomen9",
         "license": "CC0",
-        "isPrimary": true
-      },
-      {
-        "id": "guellala-pottery-yard",
-        "src": "/images/places/guellala-pottery-yard.webp",
-        "alt": "Clay jars stacked beside a whitewashed wall and an old wooden door in Guellala",
-        "caption": "Jars outside a workshop in Guellala.",
-        "width": 1440,
-        "height": 956,
-        "credit": "P. E. Dressel",
-        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "djerba-el-ghriba",
-        "src": "/images/places/djerba-el-ghriba.webp",
-        "alt": "White building of El Ghriba synagogue with blue shutters and a carved door",
-        "caption": "El Ghriba synagogue in Erriadh.",
-        "width": 1440,
-        "height": 899,
-        "credit": "Dr. Ondřej Havelka (cestovatel)",
-        "license": "CC BY 4.0",
+        "id": "el-ghriba-interior",
+        "src": "/images/operator/el-ghriba-interior.webp",
+        "alt": "Blue arches and tiled walls inside El Ghriba Synagogue on Djerba",
+        "caption": "Blue arches and tiled walls inside El Ghriba Synagogue on Djerba",
+        "width": 1600,
+        "height": 1107,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
-        "id": "houmt-souk-borj-el-kebir",
-        "src": "/images/places/houmt-souk-borj-el-kebir.webp",
-        "alt": "Stone walls and courtyard of the Borj El Kebir fortress in Houmt Souk",
-        "caption": "The fortress of Borj El Kebir, also called Borj Ghazi Mustapha.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Youssefbensaad",
-        "license": "CC BY-SA 4.0",
+        "id": "borj-el-kebir-gate",
+        "src": "/images/operator/borj-el-kebir-gate.webp",
+        "alt": "Gate of the Borj El Kebir fort in Houmt Souk",
+        "caption": "Gate of the Borj El Kebir fort in Houmt Souk",
+        "width": 1600,
+        "height": 900,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
@@ -40522,6 +40533,17 @@
         "height": 957,
         "credit": "Katina Rogers",
         "license": "CC BY 2.0",
+        "isPrimary": false
+      },
+      {
+        "id": "erriadh-street-mural",
+        "src": "/images/operator/erriadh-street-mural.webp",
+        "alt": "Street mural and bougainvillea in Erriadh on Djerba",
+        "caption": "Street mural and bougainvillea in Erriadh on Djerba",
+        "width": 1600,
+        "height": 1107,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       }
     ],
@@ -40789,6 +40811,17 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "el-ghriba-interior",
+        "src": "/images/operator/el-ghriba-interior.webp",
+        "alt": "Blue arches and tiled walls inside El Ghriba Synagogue on Djerba",
+        "caption": "Blue arches and tiled walls inside El Ghriba Synagogue on Djerba",
+        "width": 1600,
+        "height": 1107,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
         "id": "guellala-museum-dome",
         "src": "/images/places/guellala-museum-dome.webp",
         "alt": "White walls and dome of the Guellala museum under a blue sky",
@@ -40797,7 +40830,7 @@
         "height": 1080,
         "credit": "Amirmogaadi",
         "license": "CC BY-SA 4.0",
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "guellala-pottery-yard",
@@ -40811,25 +40844,25 @@
         "isPrimary": false
       },
       {
-        "id": "djerba-el-ghriba",
-        "src": "/images/places/djerba-el-ghriba.webp",
-        "alt": "White building of El Ghriba synagogue with blue shutters and a carved door",
-        "caption": "El Ghriba synagogue in Erriadh.",
-        "width": 1440,
-        "height": 899,
-        "credit": "Dr. Ondřej Havelka (cestovatel)",
-        "license": "CC BY 4.0",
+        "id": "houmt-souk-blue-cafe",
+        "src": "/images/operator/houmt-souk-blue-cafe.webp",
+        "alt": "Blue café terrace on a square in Houmt Souk",
+        "caption": "Blue café terrace on a square in Houmt Souk",
+        "width": 1600,
+        "height": 1107,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
-        "id": "houmt-souk-arcade",
-        "src": "/images/places/houmt-souk-arcade.webp",
-        "alt": "Vaulted white passage with a blue door in Houmt Souk",
-        "caption": "A covered lane in Houmt Souk.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Houssem Abida",
-        "license": "CC BY-SA 4.0",
+        "id": "djerba-white-houses",
+        "src": "/images/operator/djerba-white-houses.webp",
+        "alt": "Traditional white houses among palm trees on Djerba",
+        "caption": "Traditional white houses among palm trees on Djerba",
+        "width": 1600,
+        "height": 1071,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
@@ -41157,15 +41190,26 @@
     "familyFriendly": false,
     "images": [
       {
-        "id": "ksar-ghilane-oasis",
-        "src": "/images/destinations/ksar-ghilane-oasis.webp",
-        "alt": "Date palms surrounding the desert oasis of Ksar Ghilane amid orange Sahara dunes",
-        "caption": "Palm groves framing the Saharan oasis spring of Ksar Ghilane.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Jérôme Prax jeromeprax",
-        "license": "CC0",
+        "id": "sahara-4x4-dunes",
+        "src": "/images/operator/sahara-4x4-dunes.webp",
+        "alt": "4x4 on the ridge of a Sahara dune in bright sun",
+        "caption": "4x4 on the ridge of a Sahara dune in bright sun",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": true
+      },
+      {
+        "id": "ksar-ghilane-warm-spring",
+        "src": "/images/operator/ksar-ghilane-warm-spring.webp",
+        "alt": "Palm trees around the warm spring of Ksar Ghilane",
+        "caption": "Palm trees around the warm spring of Ksar Ghilane",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
       },
       {
         "id": "matmata-troglodyte-pit",
@@ -41461,47 +41505,47 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "matmata-troglodyte-pit",
-        "src": "/images/destinations/matmata-troglodyte-pit.webp",
-        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
-        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Yamen",
-        "license": "CC BY-SA 4.0",
+        "id": "ksar-hadada-courtyard",
+        "src": "/images/operator/ksar-hadada-courtyard.webp",
+        "alt": "White-edged granary rooms around the courtyard of Ksar Hadada",
+        "caption": "White-edged granary rooms around the courtyard of Ksar Hadada",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": true
       },
       {
-        "id": "chenini-village",
-        "src": "/images/places/chenini-village.webp",
-        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
-        "caption": "The hilltop village of Chenini.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Josep M. Gracia",
-        "license": "CC BY-SA 4.0",
+        "id": "matmata-film-courtyard",
+        "src": "/images/operator/matmata-film-courtyard.webp",
+        "alt": "Film props in a sunken courtyard of Hotel Sidi Driss in Matmata",
+        "caption": "Film props in a sunken courtyard of Hotel Sidi Driss in Matmata",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
-        "id": "chenini-mosque-sunset",
-        "src": "/images/places/chenini-mosque-sunset.webp",
-        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
-        "caption": "Chenini in the last light.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Josep M. Gracia",
-        "license": "CC BY-SA 4.0",
+        "id": "toujane-hillside",
+        "src": "/images/operator/toujane-hillside.webp",
+        "alt": "Stone houses of Toujane spread across a hillside",
+        "caption": "Stone houses of Toujane spread across a hillside",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
-        "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
-        "license": "CC BY-SA 4.0",
+        "id": "southern-ksar-granaries",
+        "src": "/images/operator/southern-ksar-granaries.webp",
+        "alt": "Storeys of old granary cells in a ksar in southern Tunisia",
+        "caption": "Storeys of old granary cells in a ksar in southern Tunisia",
+        "width": 1600,
+        "height": 1200,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
@@ -41512,6 +41556,17 @@
         "width": 1440,
         "height": 956,
         "credit": "Habib M'henni",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-troglodyte-pit",
+        "src": "/images/destinations/matmata-troglodyte-pit.webp",
+        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
+        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "Yamen",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -41818,6 +41873,17 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "sahara-dromedary-dune",
+        "src": "/images/operator/sahara-dromedary-dune.webp",
+        "alt": "Dromedary resting behind a Sahara dune",
+        "caption": "Dromedary resting behind a Sahara dune",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
         "id": "matmata-troglodyte-pit",
         "src": "/images/destinations/matmata-troglodyte-pit.webp",
         "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
@@ -41826,7 +41892,7 @@
         "height": 1080,
         "credit": "Yamen",
         "license": "CC BY-SA 4.0",
-        "isPrimary": true
+        "isPrimary": false
       },
       {
         "id": "douz-desert-dunes",
@@ -41837,17 +41903,6 @@
         "height": 960,
         "credit": "McKay Savage from London, UK",
         "license": "CC BY 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "douz-desert-gateway",
-        "src": "/images/destinations/douz-desert-gateway.webp",
-        "alt": "Dromedaries and Saharan guides waiting along the sunlit sands near Douz",
-        "caption": "Dromedary mounts gathered at the desert threshold of Douz.",
-        "width": 1068,
-        "height": 701,
-        "credit": "LBM1948",
-        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
@@ -42201,6 +42256,17 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "ksar-hadada-arch",
+        "src": "/images/operator/ksar-hadada-arch.webp",
+        "alt": "View through a painted arch into the courtyard of Ksar Hadada",
+        "caption": "View through a painted arch into the courtyard of Ksar Hadada",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
         "id": "chenini-village",
         "src": "/images/places/chenini-village.webp",
         "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
@@ -42209,7 +42275,18 @@
         "height": 956,
         "credit": "Josep M. Gracia",
         "license": "CC BY-SA 4.0",
-        "isPrimary": true
+        "isPrimary": false
+      },
+      {
+        "id": "tataouine-ksar-ouled-soltane",
+        "src": "/images/landmarks/tataouine-ksar-ouled-soltane.webp",
+        "alt": "Multi-story vaulted Berber ghorfa grain silos around the courtyard of Ksar Ouled Soltane",
+        "caption": "Stacked vaulted ghorfas at Ksar Ouled Soltane in the Tataouine region.",
+        "width": 1440,
+        "height": 960,
+        "credit": "Majbri wael",
+        "license": "CC BY-SA 4.0",
+        "isPrimary": false
       },
       {
         "id": "djerba-roman-causeway",
@@ -42230,28 +42307,6 @@
         "width": 1440,
         "height": 956,
         "credit": "Josep M. Gracia",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "tataouine-ksar-ouled-soltane",
-        "src": "/images/landmarks/tataouine-ksar-ouled-soltane.webp",
-        "alt": "Multi-story vaulted Berber ghorfa grain silos around the courtyard of Ksar Ouled Soltane",
-        "caption": "Stacked vaulted ghorfas at Ksar Ouled Soltane in the Tataouine region.",
-        "width": 1440,
-        "height": 960,
-        "credit": "Majbri wael",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
-        "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -42534,6 +42589,17 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "toujane-hillside",
+        "src": "/images/operator/toujane-hillside.webp",
+        "alt": "Stone houses of Toujane spread across a hillside",
+        "caption": "Stone houses of Toujane spread across a hillside",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
         "id": "douz-desert-dunes",
         "src": "/images/destinations/douz-desert-dunes.webp",
         "alt": "Rippled golden sand dunes stretching across the Sahara desert south of Douz",
@@ -42542,16 +42608,27 @@
         "height": 960,
         "credit": "McKay Savage from London, UK",
         "license": "CC BY 2.0",
-        "isPrimary": true
+        "isPrimary": false
       },
       {
-        "id": "toujane-village",
-        "src": "/images/places/toujane-village.webp",
-        "alt": "The stone village of Toujane below a long mountain ridge",
-        "caption": "Toujane seen from the mountain road.",
+        "id": "sahara-4x4-sunset",
+        "src": "/images/operator/sahara-4x4-sunset.webp",
+        "alt": "4x4 on a Sahara dune as the sun goes down",
+        "caption": "4x4 on a Sahara dune as the sun goes down",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-troglodyte-pit",
+        "src": "/images/destinations/matmata-troglodyte-pit.webp",
+        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
+        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
         "width": 1440,
-        "height": 960,
-        "credit": "Bill.pix",
+        "height": 1080,
+        "credit": "Yamen",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
@@ -42563,17 +42640,6 @@
         "width": 1068,
         "height": 701,
         "credit": "LBM1948",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "matmata-troglodyte-pit",
-        "src": "/images/destinations/matmata-troglodyte-pit.webp",
-        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
-        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Yamen",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       }
@@ -42856,6 +42922,17 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "matmata-sidi-driss",
+        "src": "/images/places/matmata-sidi-driss.webp",
+        "alt": "Sunken courtyard of Hotel Sidi Driss in Matmata seen from above",
+        "caption": "A courtyard of Hotel Sidi Driss in Matmata.",
+        "width": 1440,
+        "height": 1080,
+        "credit": "Neil Rickards from Cambridge, England",
+        "license": "CC BY 2.0",
+        "isPrimary": true
+      },
+      {
         "id": "matmata-berber-interior",
         "src": "/images/destinations/matmata-berber-interior.webp",
         "alt": "Whitewashed arches and earthen caves of Hotel Sidi Driss in Matmata",
@@ -42864,7 +42941,18 @@
         "height": 956,
         "credit": "Habib M'henni",
         "license": "CC BY-SA 4.0",
-        "isPrimary": true
+        "isPrimary": false
+      },
+      {
+        "id": "toujane-hillside",
+        "src": "/images/operator/toujane-hillside.webp",
+        "alt": "Stone houses of Toujane spread across a hillside",
+        "caption": "Stone houses of Toujane spread across a hillside",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
       },
       {
         "id": "matmata-troglodyte-pit",
@@ -42875,17 +42963,6 @@
         "height": 1080,
         "credit": "Yamen",
         "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "matmata-sidi-driss",
-        "src": "/images/places/matmata-sidi-driss.webp",
-        "alt": "Sunken courtyard of Hotel Sidi Driss in Matmata seen from above",
-        "caption": "A courtyard of Hotel Sidi Driss in Matmata.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Neil Rickards from Cambridge, England",
-        "license": "CC BY 2.0",
         "isPrimary": false
       },
       {
@@ -43172,6 +43249,17 @@
         "credit": "Houssem Abida",
         "license": "CC BY-SA 4.0",
         "isPrimary": true
+      },
+      {
+        "id": "houmt-souk-blue-cafe",
+        "src": "/images/operator/houmt-souk-blue-cafe.webp",
+        "alt": "Blue café terrace on a square in Houmt Souk",
+        "caption": "Blue café terrace on a square in Houmt Souk",
+        "width": 1600,
+        "height": 1107,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
       },
       {
         "id": "houmt-souk-spices",
@@ -43461,14 +43549,25 @@
         "isPrimary": true
       },
       {
-        "id": "guellala-pottery-yard",
-        "src": "/images/places/guellala-pottery-yard.webp",
-        "alt": "Clay jars stacked beside a whitewashed wall and an old wooden door in Guellala",
-        "caption": "Jars outside a workshop in Guellala.",
-        "width": 1440,
-        "height": 956,
-        "credit": "P. E. Dressel",
-        "license": "CC BY-SA 4.0",
+        "id": "guellala-jar-arches",
+        "src": "/images/operator/guellala-jar-arches.webp",
+        "alt": "Stone arches topped with clay jars at a pottery in Guellala",
+        "caption": "Stone arches topped with clay jars at a pottery in Guellala",
+        "width": 1600,
+        "height": 1065,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
+        "id": "guellala-clay-oven",
+        "src": "/images/operator/guellala-clay-oven.webp",
+        "alt": "Handmade clay oven at a pottery yard on Djerba",
+        "caption": "Handmade clay oven at a pottery yard on Djerba",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
@@ -43480,6 +43579,17 @@
         "height": 1080,
         "credit": "Amirmogaadi",
         "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "djerba-evening-coast",
+        "src": "/images/operator/djerba-evening-coast.webp",
+        "alt": "Low sun over the sea on the coast of Djerba",
+        "caption": "Low sun over the sea on the coast of Djerba",
+        "width": 1600,
+        "height": 1200,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
@@ -43759,6 +43869,28 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "salt-lake-4x4",
+        "src": "/images/operator/salt-lake-4x4.webp",
+        "alt": "4x4 at the edge of a white salt lake in southern Tunisia",
+        "caption": "4x4 at the edge of a white salt lake in southern Tunisia",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
+        "id": "salt-lake-crystals",
+        "src": "/images/operator/salt-lake-crystals.webp",
+        "alt": "Stone covered in salt crystals on a dry salt lake",
+        "caption": "Stone covered in salt crystals on a dry salt lake",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
         "id": "douiret-village",
         "src": "/images/places/douiret-village.webp",
         "alt": "The ruined hilltop village of Douiret in evening light",
@@ -43767,7 +43899,18 @@
         "height": 960,
         "credit": "Skander zarrad",
         "license": "CC BY-SA 4.0",
-        "isPrimary": true
+        "isPrimary": false
+      },
+      {
+        "id": "salt-lake-horizon",
+        "src": "/images/operator/salt-lake-horizon.webp",
+        "alt": "Shallow water and white salt on a salt lake in southern Tunisia",
+        "caption": "Shallow water and white salt on a salt lake in southern Tunisia",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
       }
     ],
     "checkpoints": [
@@ -44057,26 +44200,15 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "matmata-troglodyte-pit",
-        "src": "/images/destinations/matmata-troglodyte-pit.webp",
-        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
-        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Yamen",
-        "license": "CC BY-SA 4.0",
+        "id": "sahara-campfire",
+        "src": "/images/operator/sahara-campfire.webp",
+        "alt": "Guests and a drummer around a campfire under palm trees",
+        "caption": "Guests and a drummer around a campfire under palm trees",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": true
-      },
-      {
-        "id": "ksar-ghilane-camels",
-        "src": "/images/places/ksar-ghilane-camels.webp",
-        "alt": "Saddled camels waiting below orange dunes at Ksar Ghilane",
-        "caption": "Camels beside the dunes at Ksar Ghilane.",
-        "width": 1440,
-        "height": 960,
-        "credit": "veroyama from Meguro, Japan",
-        "license": "CC BY 2.0",
-        "isPrimary": false
       },
       {
         "id": "ksar-ghilane-tents-sunset",
@@ -44090,21 +44222,43 @@
         "isPrimary": false
       },
       {
-        "id": "chenini-village",
-        "src": "/images/places/chenini-village.webp",
-        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
-        "caption": "The hilltop village of Chenini.",
+        "id": "ksar-ghilane-warm-spring",
+        "src": "/images/operator/ksar-ghilane-warm-spring.webp",
+        "alt": "Palm trees around the warm spring of Ksar Ghilane",
+        "caption": "Palm trees around the warm spring of Ksar Ghilane",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
+        "id": "sahara-4x4-sunset",
+        "src": "/images/operator/sahara-4x4-sunset.webp",
+        "alt": "4x4 on a Sahara dune as the sun goes down",
+        "caption": "4x4 on a Sahara dune as the sun goes down",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-troglodyte-pit",
+        "src": "/images/destinations/matmata-troglodyte-pit.webp",
+        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
+        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
         "width": 1440,
-        "height": 956,
-        "credit": "Josep M. Gracia",
+        "height": 1080,
+        "credit": "Yamen",
         "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "chenini-mosque-sunset",
-        "src": "/images/places/chenini-mosque-sunset.webp",
-        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
-        "caption": "Chenini in the last light.",
+        "id": "chenini-village",
+        "src": "/images/places/chenini-village.webp",
+        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
+        "caption": "The hilltop village of Chenini.",
         "width": 1440,
         "height": 956,
         "credit": "Josep M. Gracia",
@@ -44375,6 +44529,50 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "sahara-4x4-sunset",
+        "src": "/images/operator/sahara-4x4-sunset.webp",
+        "alt": "4x4 on a Sahara dune as the sun goes down",
+        "caption": "4x4 on a Sahara dune as the sun goes down",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
+        "id": "sahara-dune-dusk",
+        "src": "/images/operator/sahara-dune-dusk.webp",
+        "alt": "Sahara dune with long evening shadows",
+        "caption": "Sahara dune with long evening shadows",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
+        "id": "ksar-hadada-vaults",
+        "src": "/images/operator/ksar-hadada-vaults.webp",
+        "alt": "Vaulted rooms of Ksar Hadada under a clear sky",
+        "caption": "Vaulted rooms of Ksar Hadada under a clear sky",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
+        "id": "matmata-film-courtyard",
+        "src": "/images/operator/matmata-film-courtyard.webp",
+        "alt": "Film props in a sunken courtyard of Hotel Sidi Driss in Matmata",
+        "caption": "Film props in a sunken courtyard of Hotel Sidi Driss in Matmata",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
         "id": "ksar-ghilane-fort",
         "src": "/images/landmarks/ksar-ghilane-fort.webp",
         "alt": "Ancient Roman frontier fort ruins of Castellum Tisavar rising from Saharan dunes",
@@ -44383,28 +44581,6 @@
         "height": 828,
         "credit": "Bellyglad",
         "license": "CC BY 2.0",
-        "isPrimary": true
-      },
-      {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
-        "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "matmata-troglodyte-pit",
-        "src": "/images/destinations/matmata-troglodyte-pit.webp",
-        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
-        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Yamen",
-        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
@@ -44416,17 +44592,6 @@
         "height": 960,
         "credit": "veroyama from Meguro, Japan",
         "license": "CC BY 2.0",
-        "isPrimary": false
-      },
-      {
-        "id": "ksar-ghilane-tents-sunset",
-        "src": "/images/places/ksar-ghilane-tents-sunset.webp",
-        "alt": "Small tents on a dune at Ksar Ghilane as the sun goes down",
-        "caption": "Tents on the sand at Ksar Ghilane.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "PawNui",
-        "license": "CC0",
         "isPrimary": false
       }
     ],
@@ -44692,14 +44857,14 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
-        "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
-        "license": "CC BY-SA 4.0",
+        "id": "ksar-hadada-courtyard",
+        "src": "/images/operator/ksar-hadada-courtyard.webp",
+        "alt": "White-edged granary rooms around the courtyard of Ksar Hadada",
+        "caption": "White-edged granary rooms around the courtyard of Ksar Hadada",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": true
       },
       {
@@ -44711,6 +44876,17 @@
         "height": 956,
         "credit": "Josep M. Gracia",
         "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "salt-lake-horizon",
+        "src": "/images/operator/salt-lake-horizon.webp",
+        "alt": "Shallow water and white salt on a salt lake in southern Tunisia",
+        "caption": "Shallow water and white salt on a salt lake in southern Tunisia",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
@@ -44989,17 +45165,6 @@
     "familyFriendly": true,
     "images": [
       {
-        "id": "chenini-village",
-        "src": "/images/places/chenini-village.webp",
-        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
-        "caption": "The hilltop village of Chenini.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Josep M. Gracia",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": true
-      },
-      {
         "id": "chenini-mosque-sunset",
         "src": "/images/places/chenini-mosque-sunset.webp",
         "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
@@ -45008,17 +45173,39 @@
         "height": 956,
         "credit": "Josep M. Gracia",
         "license": "CC BY-SA 4.0",
+        "isPrimary": true
+      },
+      {
+        "id": "salt-lake-4x4",
+        "src": "/images/operator/salt-lake-4x4.webp",
+        "alt": "4x4 at the edge of a white salt lake in southern Tunisia",
+        "caption": "4x4 at the edge of a white salt lake in southern Tunisia",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
+        "id": "chenini-village",
+        "src": "/images/places/chenini-village.webp",
+        "alt": "Stone houses and the white mosque of Chenini on a bare hillside",
+        "caption": "The hilltop village of Chenini.",
         "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
+        "height": 956,
+        "credit": "Josep M. Gracia",
         "license": "CC BY-SA 4.0",
+        "isPrimary": false
+      },
+      {
+        "id": "salt-lake-crystals",
+        "src": "/images/operator/salt-lake-crystals.webp",
+        "alt": "Stone covered in salt crystals on a dry salt lake",
+        "caption": "Stone covered in salt crystals on a dry salt lake",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       }
     ],
@@ -45301,6 +45488,17 @@
         "height": 936,
         "credit": "Ziegler175",
         "license": "CC BY-SA 3.0",
+        "isPrimary": false
+      },
+      {
+        "id": "salt-lake-crystals",
+        "src": "/images/operator/salt-lake-crystals.webp",
+        "alt": "Stone covered in salt crystals on a dry salt lake",
+        "caption": "Stone covered in salt crystals on a dry salt lake",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {
@@ -45592,6 +45790,28 @@
     "familyFriendly": true,
     "images": [
       {
+        "id": "matmata-film-courtyard",
+        "src": "/images/operator/matmata-film-courtyard.webp",
+        "alt": "Film props in a sunken courtyard of Hotel Sidi Driss in Matmata",
+        "caption": "Film props in a sunken courtyard of Hotel Sidi Driss in Matmata",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": true
+      },
+      {
+        "id": "ksar-hadada-arch",
+        "src": "/images/operator/ksar-hadada-arch.webp",
+        "alt": "View through a painted arch into the courtyard of Ksar Hadada",
+        "caption": "View through a painted arch into the courtyard of Ksar Hadada",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
+        "isPrimary": false
+      },
+      {
         "id": "tataouine-ksar-ouled-soltane",
         "src": "/images/landmarks/tataouine-ksar-ouled-soltane.webp",
         "alt": "Multi-story vaulted Berber ghorfa grain silos around the courtyard of Ksar Ouled Soltane",
@@ -45600,39 +45820,17 @@
         "height": 960,
         "credit": "Majbri wael",
         "license": "CC BY-SA 4.0",
-        "isPrimary": true
-      },
-      {
-        "id": "ksar-hadada",
-        "src": "/images/places/ksar-hadada.webp",
-        "alt": "Two rows of vaulted grain stores at Ksar Hadada",
-        "caption": "The old granaries of Ksar Hadada.",
-        "width": 1440,
-        "height": 882,
-        "credit": "Smailtn",
-        "license": "CC BY-SA 4.0",
         "isPrimary": false
       },
       {
-        "id": "chenini-mosque-sunset",
-        "src": "/images/places/chenini-mosque-sunset.webp",
-        "alt": "White minaret in front of the red stone ruins of Chenini at sunset",
-        "caption": "Chenini in the last light.",
-        "width": 1440,
-        "height": 956,
-        "credit": "Josep M. Gracia",
-        "license": "CC BY-SA 4.0",
-        "isPrimary": false
-      },
-      {
-        "id": "matmata-troglodyte-pit",
-        "src": "/images/destinations/matmata-troglodyte-pit.webp",
-        "alt": "Sunken circular earthen courtyard carved into the sandstone hills of Matmata",
-        "caption": "Traditional excavated troglodyte courtyard homes in Matmata.",
-        "width": 1440,
-        "height": 1080,
-        "credit": "Yamen",
-        "license": "CC BY-SA 4.0",
+        "id": "ksar-hadada-courtyard",
+        "src": "/images/operator/ksar-hadada-courtyard.webp",
+        "alt": "White-edged granary rooms around the courtyard of Ksar Hadada",
+        "caption": "White-edged granary rooms around the courtyard of Ksar Hadada",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Operator gallery",
+        "license": "Supplied by the operator",
         "isPrimary": false
       },
       {

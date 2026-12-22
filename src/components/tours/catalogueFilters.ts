@@ -15,6 +15,9 @@ import {
 
 export type CatalogueSeasonFilter = SeasonFilter | "off-season" | "year-round";
 
+/** Excursions shown at once; "Show more" adds another page. */
+export const CATALOGUE_PAGE = 24;
+
 /** Longest stay the "until" date can cover, counting both ends. */
 export const MAX_HOLIDAY_DAYS = 21;
 
@@ -77,6 +80,8 @@ export interface InitialCatalogueFilters {
   children: string;
   sort: SortOption;
   view: "grid" | "list";
+  /** How many excursions are listed; grows with "Show more". */
+  show: number;
 }
 
 export function parseInitialCatalogueFilters(
@@ -183,6 +188,9 @@ export function parseInitialCatalogueFilters(
     children,
     sort,
     view,
+    show: /^\d{2,3}$/.test(first("show"))
+      ? Math.max(CATALOGUE_PAGE, Number(first("show")))
+      : CATALOGUE_PAGE,
   };
 }
 
@@ -220,6 +228,7 @@ export function serializeCatalogueFilters(
   }
   if (filters.sort !== "recommended") params.set("sort", filters.sort);
   if (filters.view !== "grid") params.set("view", filters.view);
+  if (filters.show > CATALOGUE_PAGE) params.set("show", String(filters.show));
   return params;
 }
 

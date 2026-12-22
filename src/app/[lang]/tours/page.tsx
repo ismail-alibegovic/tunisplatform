@@ -58,11 +58,11 @@ export default async function ToursPage({
 
   return (
     <>
-      <header className="page-shell grid gap-x-12 gap-y-3 pb-5 pt-5 sm:pb-10 sm:pt-12 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-        <h1 className="type-display-page max-sm:text-[clamp(2.1rem,9vw,2.6rem)]">
+      <header className="page-shell flex flex-wrap items-end justify-between gap-x-12 gap-y-1.5 pb-4 pt-4 sm:pb-7 sm:pt-8">
+        <h1 className="type-display-page !text-[clamp(1.75rem,3.6vw,3.2rem)]">
           <SplitTitle parts={copy.title} />
         </h1>
-        <p className="max-w-md text-base leading-relaxed text-slate sm:text-lg">
+        <p className="max-w-md text-[15px] leading-snug text-slate sm:text-base">
           {copy.body}
         </p>
       </header>
@@ -74,8 +74,8 @@ export default async function ToursPage({
         initialFilters={parseInitialCatalogueFilters(resolvedParams)}
       />
 
-      <aside className="page-shell pb-16 sm:pb-24">
-        <div className="flex flex-col gap-x-10 gap-y-5 rounded-[1.75rem] bg-aqua p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+      <aside className="page-shell pb-10 sm:pb-11">
+        <div className="flex flex-col gap-x-10 gap-y-4 rounded-[1.75rem] bg-linen p-6 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
           <p className="max-w-xl text-xl font-bold leading-snug tracking-[-0.02em] sm:text-2xl">
             {journeys.bridge.tours}
           </p>

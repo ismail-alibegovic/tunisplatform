@@ -1,5 +1,6 @@
 "use client";
 
+import { PhoneFold } from "@/components/ui/PhoneFold";
 import {
   formatActiveDuration,
   formatOperatingMonths,
@@ -148,12 +149,10 @@ export function QuickFacts({
   ];
 
   return (
-    <section data-testid="quick-facts" aria-labelledby="quick-facts-title">
-      <h2 id="quick-facts-title" className="text-2xl">
-        {tx(locale, "Tour details", "Szczegóły wycieczki")}
-      </h2>
+    <section data-testid="quick-facts" aria-label={tx(locale, "Tour details", "Szczegóły wycieczki")}>
+      <PhoneFold testId="quick-facts" title={tx(locale, "Tour details", "Szczegóły wycieczki")} headingClassName="text-2xl max-sm:border-y max-sm:border-ink/15 max-sm:text-xl">
       <p className="sr-only">{getPageCopy(locale).detail.facts}</p>
-      <dl className="mt-4 grid border-t border-ink/15 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
+      <dl className="grid border-ink/15 sm:mt-4 sm:border-t sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
         {facts.map(
           ([label, value]) =>
             value && (
@@ -169,6 +168,7 @@ export function QuickFacts({
             ),
         )}
       </dl>
+      </PhoneFold>
     </section>
   );
 }

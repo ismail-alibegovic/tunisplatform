@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { EXCURSIONS, isIslandOnly } from "./helpers/catalogue";
-import { waitForInteractive } from "./helpers/ready";
+import { showWholeList, waitForInteractive } from "./helpers/ready";
 
 const own = "djerba-crocodile-park-heritage-museum";
 // Every excursion that only leaves from the island, ours and the supplier's.
@@ -11,6 +11,7 @@ test.describe("Djerba island hub", () => {
     test(`Djerba lists every island excursion (${lang})`, async ({ page }) => {
       await page.goto(`/${lang}/tours?city=djerba`);
       const cards = page.getByTestId("catalogue-results-grid").locator("article");
+      await showWholeList(page, "catalogue-show-more");
       await expect(cards).toHaveCount(DJERBA.length);
       for (const slug of DJERBA) {
         await expect(cards.locator(`h3 a[href*="${slug}"]`)).toHaveCount(1);

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { continueFromDetails, fillGuest } from "./helpers/booking";
 import { waitForInteractive } from "./helpers/ready";
 
 // The operator's timetable (data/djerba-pickup.json), column by column. Times
@@ -92,13 +93,20 @@ test.describe("Djerba hotel pickup", () => {
     await chooseHotel(page, "booking", "calimera", "g08-calimera");
     await page.getByTestId("booking-submit-btn").first().click();
 
-    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
-    await page.getByTestId("autofill-demo-guest").click();
+    await expect(page.getByTestId("checkout-summary-pickup-time")).toContainText("06:45");
+    // The hotel is known, so it is not asked for again.
+    await expect(page.getByTestId("checkout-pickup-section")).toHaveCount(0);
+    await fillGuest(page);
+    await continueFromDetails(page);
+    await expect(page.getByTestId("payment-summary-pickup-time")).toContainText("06:45");
+  });
 
-    await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
+  test("a hotel first named at the checkout gets its time there", async ({ page }) => {
+    await page.goto(`/en/tours/${JEEP}`);
+    await waitForInteractive(page);
+    await page.getByTestId("booking-submit-btn").first().click();
+    await chooseHotel(page, "checkout", "calimera", "g08-calimera");
     await expect(page.getByTestId("checkout-time")).toHaveText("06:45");
-    await page.getByTestId("checkout-continue-step5").click();
-    await expect(page.getByTestId("checkout-step-5")).toBeVisible();
     await expect(page.getByTestId("checkout-summary-pickup-time")).toContainText("06:45");
   });
 

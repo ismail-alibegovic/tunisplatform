@@ -32,7 +32,7 @@ test.describe("Revised prices are the same on every page", () => {
       // Checkout summary from the same choice.
       await mod.getByTestId("booking-submit-btn").click();
       await page.waitForURL(/\/checkout$/);
-      await expect(page.getByTestId("checkout-base-total").first()).toContainText(euro(price * 2));
+      await expect(page.getByTestId("checkout-total-price")).toContainText(euro(price * 2));
 
       // Compare.
       await page.goto(`/en/compare?tours=${slug},monastir-ribat-medina-half-day`);

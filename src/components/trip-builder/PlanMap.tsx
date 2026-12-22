@@ -141,7 +141,7 @@ export function PlanMap({
       ref={rootRef}
       data-testid="plan-map"
       aria-labelledby="plan-map-title"
-      className="no-print page-shell py-12 sm:py-16"
+      className="no-print page-shell py-8 sm:py-11"
     >
       <h2 id="plan-map-title" className="type-display-section">
         {copy.plan.mapTitle}

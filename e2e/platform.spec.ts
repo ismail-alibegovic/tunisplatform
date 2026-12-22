@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { continueFromDetails, fillGuest } from "./helpers/booking";
 
 /**
  * WebKit reports a Next.js page prefetch it cancelled, because the test moved
@@ -87,24 +88,12 @@ async function waitForPageSettled(page: Page) {
   await page.waitForTimeout(100);
 }
 
-/**
- * adaymore checkout: the tour page opens it on Step 2 (contact, optional
- * companions and hotel pickup on one page) -> Step 5 Summary & Terms ->
- * /checkout/payment. Step 1 Review stays one tap back.
- */
-async function completeCheckoutSteps1to5(page: Page) {
-  await expect(page.getByTestId("checkout-step-2")).toBeVisible();
-  await expect(page.getByTestId("checkout-step-1")).toHaveCount(0);
-  await page.getByTestId("autofill-demo-guest").click();
-  await expect(page.getByTestId("input-first-name")).not.toHaveValue("");
-  // A town with an operator pickup sheet asks for the hotel in the hotel picker.
+/** The checkout: who is coming and the terms on one page, then /checkout/payment. */
+async function completeCheckoutDetails(page: Page) {
+  await fillGuest(page);
+  // The hotel can still be added here.
   await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
-  await expect(page.getByTestId("input-pickup-hotel").or(page.getByTestId("checkout-hotel-input"))).not.toHaveValue("");
-  await page.getByTestId("checkout-continue-step5").click();
-
-  await expect(page.getByTestId("checkout-step-5")).toBeVisible();
-  await page.getByTestId("terms-consent-checkbox").check();
-  await page.getByTestId("checkout-proceed-payment").click();
+  await continueFromDetails(page);
 }
 
 test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
@@ -135,8 +124,8 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     );
 
     // 3. Filter full-day excursions
-    await page.getByTestId("filter-duration").selectOption("full-day");
-    await expect(page.getByTestId("filter-duration")).toHaveValue("full-day");
+    await page.getByTestId("filter-duration-full-day").click();
+    await expect(page.getByTestId("filter-duration-full-day")).toHaveAttribute("aria-pressed", "true");
     const fullDayCards = await page
       .getByTestId("catalogue-results-grid")
       .locator("article")
@@ -144,8 +133,9 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     expect(fullDayCards).toBeGreaterThan(0);
 
     // 4. Filter Sahara experiences (reset duration to all, select sahara-desert)
-    await page.getByTestId("filter-duration").selectOption("all");
-    await page.getByTestId("filter-category").selectOption("sahara-desert");
+    await page.getByTestId("filter-duration-full-day").click();
+    await expect(page.getByTestId("filter-duration-full-day")).toHaveAttribute("aria-pressed", "false");
+    await page.getByTestId("filter-category-sahara-desert").click();
     await expect(page.getByTestId("catalogue-results-grid")).toContainText(
       "Sahara",
     );
@@ -213,7 +203,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     // 11. Switch departure city on detail page and verify dynamic pricing & pickup update
     const citySelect = page.getByTestId("booking-city-select");
     await citySelect.selectOption("monastir");
-    await expect(page.getByTestId("price-base-subtotal")).toContainText("€240");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€240");
     // Monastir has an operator pickup sheet: the hotel picker replaces the zone list.
     await expect(page.getByTestId("booking-picker")).toBeVisible();
     await expect(page.getByTestId("pickup-meeting-section")).toContainText(
@@ -221,7 +211,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     );
 
     await citySelect.selectOption("mahdia");
-    await expect(page.getByTestId("price-base-subtotal")).toContainText("€240");
+    await expect(page.getByTestId("booking-total-price")).toContainText("€240");
     // Mahdia has an operator pickup sheet: the hotel picker replaces the zone list.
     await expect(page.getByTestId("booking-picker")).toBeVisible();
     await expect(page.getByTestId("pickup-meeting-section")).toContainText(
@@ -381,7 +371,7 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     );
   });
 
-  test("21-26: Checkout Steps 1-5, declined payment + retry -> success, confirmation voucher, download, and Manage Booking", async ({
+  test("21-26: Checkout details, declined payment + retry -> success, confirmation voucher, download, and Manage Booking", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -391,8 +381,8 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await page.getByTestId("booking-submit-btn").click();
     await page.waitForURL(/\/checkout$/);
 
-    // 21. Complete 7-step checkout Steps 1-5
-    await completeCheckoutSteps1to5(page);
+    // 21. Complete the details
+    await completeCheckoutDetails(page);
     await page.waitForURL(/\/checkout\/payment$/);
 
     // 23. Simulate declined payment and retry -> success
@@ -468,10 +458,11 @@ test.describe("adaymore Platform — Complete 30-Scenario E2E Suite", () => {
     await page.getByTestId("booking-submit-btn").click();
 
     await page.waitForURL(/\/checkout$/);
-    // Everything was chosen on the tour page: checkout opens on the details.
-    await expect(page.getByTestId("checkout-step-2")).toBeVisible();
-    await page.getByTestId("checkout-back-review").click();
-    await expect(page.getByTestId("checkout-step-1")).toBeVisible();
+    // Everything was chosen on the tour page: checkout opens on the details,
+    // and "Change" goes back to the open choice.
+    await expect(page.getByTestId("checkout-details")).toBeVisible();
+    await page.getByTestId("checkout-edit").click();
+    await expect(page.getByTestId("mobile-booking-sheet")).toBeVisible();
   });
 
   test("28: Every header & footer navigation link returns HTTP 200 (zero 404s)", async ({

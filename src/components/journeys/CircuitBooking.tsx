@@ -34,6 +34,7 @@ import {
 import { fill } from "@/lib/i18n/pages";
 import { calculateBookingPrice } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
+import { useHistorySheet } from "@/lib/useHistorySheet";
 import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
 import { useToday } from "@/lib/useToday";
 import { priceStatusLabel } from "@/lib/i18n/packages";
@@ -205,9 +206,21 @@ function useActionLabel(booking: Booking) {
 }
 
 /** The total, kept beside the button that sends it. */
-function TripTotal({ booking, idPrefix }: { booking: Booking; idPrefix: string }) {
+function TripTotal({ booking, idPrefix, compact = false }: { booking: Booking; idPrefix: string; compact?: boolean }) {
   const { locale } = useLocale();
   const copy = getJourneysCopy(locale);
+  if (compact) {
+    return (
+      <p data-testid={`${idPrefix}-total`} aria-live="polite" className="min-w-0 leading-tight">
+        <span className={cn("block font-extrabold tracking-[-0.04em] tabular-nums", booking.total === null ? "text-lg" : "text-2xl")}>
+          {booking.total === null ? copy.booking.onRequest : formatPriceEur(booking.total, locale)}
+        </span>
+        <span className="block text-[13px] text-slate">
+          {formatPartySummary(booking.adults, booking.children, 0, locale)}
+        </span>
+      </p>
+    );
+  }
   return (
     <>
       <div
@@ -245,7 +258,7 @@ function TripOptions({
   const copy = getJourneysCopy(locale);
   const label = "block text-[13px] font-medium text-slate";
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <fieldset>
         <legend className="sr-only">{copy.booking.tier}</legend>
         <div className="grid grid-cols-2 gap-1.5 rounded-[1.25rem] bg-linen p-1.5">
@@ -270,7 +283,7 @@ function TripOptions({
                 <span className="block text-sm font-semibold">
                   {copy.tailor.tiers[tier][0]}
                 </span>
-                <span className="block text-xl font-extrabold leading-tight tracking-[-0.04em] tabular-nums">
+                <span className={cn("block font-extrabold leading-tight tracking-[-0.03em] tabular-nums", amount ? "text-xl" : "text-[15px]")}>
                   {amount
                     ? formatPriceEur(amount, locale)
                     : copy.booking.onRequest}
@@ -296,7 +309,7 @@ function TripOptions({
           onChange={(event) =>
             booking.setCitySlug(event.target.value as DepartureHubSlug)
           }
-          className="field mt-1.5"
+          className="field mt-1"
         >
           {booking.options.map((option) => (
             <option key={option.citySlug} value={option.citySlug}>
@@ -358,6 +371,7 @@ function TripOptions({
 
 /** What a whole journey needs beyond the date and party: ends, rooms, language, options. */
 function JourneyOptions({ booking }: { booking: Booking }) {
+  const idPrefix = "sheet";
   const { locale } = useLocale();
   const copy = getCircuitPlanCopy(locale);
   const { plan } = booking;
@@ -371,7 +385,7 @@ function JourneyOptions({ booking }: { booking: Booking }) {
   return (
     <details
       data-testid="journey-options-toggle"
-      className="group mt-5 border-t border-ink/15 pt-5"
+      className="group mt-4 border-t border-ink/15 pt-4"
     >
       <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-lg [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
@@ -400,11 +414,11 @@ function JourneyOptions({ booking }: { booking: Booking }) {
           ] as const
         ).map(([key, name, value, points, set]) => (
           <div key={key} className="min-w-0">
-            <label htmlFor={`sheet-${key}`} className={label}>
+            <label htmlFor={`${idPrefix}-${key}`} className={label}>
               {name}
             </label>
             <select
-              id={`sheet-${key}`}
+              id={`${idPrefix}-${key}`}
               value={value}
               onChange={(event) => set(event.target.value as CircuitEndpoint)}
               className="field mt-1.5"
@@ -424,7 +438,7 @@ function JourneyOptions({ booking }: { booking: Booking }) {
           {(["double", "twin", "single", "triple"] as const).map((room) => (
             <Counter
               key={room}
-              id={`sheet-room-${room}`}
+              id={`${idPrefix}-room-${room}`}
               label={copy.booking[room]}
               value={booking.rooms[room]}
               min={0}
@@ -443,11 +457,11 @@ function JourneyOptions({ booking }: { booking: Booking }) {
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="min-w-0">
-          <label htmlFor="sheet-language" className={label}>
+          <label htmlFor={`${idPrefix}-language`} className={label}>
             {copy.booking.language}
           </label>
           <select
-            id="sheet-language"
+            id={`${idPrefix}-language`}
             value={booking.language}
             onChange={(event) => booking.setLanguage(event.target.value as GuideLanguage)}
             className="field mt-1.5"
@@ -460,11 +474,11 @@ function JourneyOptions({ booking }: { booking: Booking }) {
           </select>
         </div>
         <div className="min-w-0">
-          <label htmlFor="sheet-stay" className={label}>
+          <label htmlFor={`${idPrefix}-stay`} className={label}>
             {copy.booking.stay}
           </label>
           <select
-            id="sheet-stay"
+            id={`${idPrefix}-stay`}
             value={booking.stayWish}
             onChange={(event) => booking.setStayWish(event.target.value as StayWish)}
             className="field mt-1.5"
@@ -476,12 +490,12 @@ function JourneyOptions({ booking }: { booking: Booking }) {
         </div>
       </div>
       <div className="min-w-0">
-        <label htmlFor="sheet-pickup" className={label}>
+        <label htmlFor={`${idPrefix}-pickup`} className={label}>
           {tx(locale, "Pickup location (hotel or address)", "Miejsce odbioru (hotel lub adres)")}
         </label>
         <input
-          id="sheet-pickup"
-          data-testid="sheet-pickup"
+          id={`${idPrefix}-pickup`}
+          data-testid={`${idPrefix}-pickup`}
           type="text"
           autoComplete="off"
           maxLength={200}
@@ -500,7 +514,7 @@ function JourneyOptions({ booking }: { booking: Booking }) {
       <GuideLogisticsNote />
       {plan.beachNights && (
         <Counter
-          id="sheet-beach"
+          id={`${idPrefix}-beach`}
           label={copy.booking.beachNights}
           value={booking.beachNights}
           min={0}
@@ -676,6 +690,14 @@ export function CircuitRequestSheet({
   const copy = getJourneysCopy(locale);
   const planCopy = getCircuitPlanCopy(locale);
   const contact = useContact("circuit");
+  // On a phone the request has two short steps; Back returns to the first.
+  const details = useHistorySheet("circuitDetails");
+  const chosen = [
+    copy.tailor.tiers[booking.tier][0],
+    booking.option.cityName,
+    booking.date === DATE_OPEN ? copy.booking.dateOther : formatDateLocalized(booking.date, locale),
+    formatPartySummary(booking.adults, booking.children, 0, locale),
+  ].join(" · ");
   const [receipt, setReceipt] = useState<CustomTripRequest | null>(null);
   const label = useActionLabel(booking);
   const { tour, option, tier, adults, children, date } = booking;
@@ -728,11 +750,37 @@ export function CircuitRequestSheet({
       onClose={onClose}
       title={receipt ? copy.receipt.title : label}
       description={
-        receipt ? undefined : `${tour.title}. ${copy.booking.sheetBody}`
+        receipt ? undefined : tour.title
       }
       closeLabel={messages.common.close}
       size="xl"
       dataTestId="circuit-request-sheet"
+      footer={
+        receipt ? undefined : (
+          <div className="flex items-center justify-between gap-3">
+            <TripTotal booking={booking} idPrefix="sheet" compact />
+            {/* On a phone the first step only goes on; the second one sends. */}
+            <Button
+              type="submit"
+              form="circuit-form"
+              size="lg"
+              data-testid="circuit-send"
+              className={cn("shrink-0 px-5", !details.isOpen && "max-lg:hidden")}
+            >
+              {copy.booking.send}
+            </Button>
+            <Button
+              size="lg"
+              data-testid="circuit-next"
+              onClick={details.open}
+              className={cn("shrink-0 px-6 lg:hidden", details.isOpen && "hidden")}
+            >
+              {tx(locale, "Continue", "Dalej")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+        )
+      }
     >
       {receipt ? (
         <RequestReceipt
@@ -796,36 +844,39 @@ export function CircuitRequestSheet({
         </RequestReceipt>
       ) : (
         <form
+          id="circuit-form"
           noValidate
           onSubmit={submit}
-          className="grid grid-cols-1 gap-x-8 gap-y-7 pb-4 lg:grid-cols-[1fr_1.35fr]"
+          className="grid grid-cols-1 gap-x-8 pb-2 lg:grid-cols-[1fr_1.35fr]"
         >
-          <div className="self-start rounded-[1.5rem] bg-paper p-5">
+          <div className={cn("self-start lg:rounded-[1.5rem] lg:bg-paper lg:p-5", details.isOpen && "max-lg:hidden")}>
             <div className="hidden lg:block">
               <ChoiceSummary booking={booking} onChange={onClose} />
             </div>
             {/* Phones have no side panel, so the choice is made here. */}
-            <div className="space-y-4 lg:hidden">
+            <div className="space-y-3 lg:hidden">
               <TripOptions booking={booking} idPrefix="sheet" />
-              <TripTotal booking={booking} idPrefix="sheet" />
             </div>
-            <JourneyOptions booking={booking} />
           </div>
-          <div>
-            <h3 className="mb-4 text-xl">{copy.contact.title}</h3>
+          <div className={cn(!details.isOpen && "max-lg:hidden")}>
+            <div data-testid="sheet-chosen" className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-linen px-4 py-3 lg:hidden">
+              <p className="text-[15px] leading-snug">{chosen}</p>
+              <button
+                type="button"
+                data-testid="sheet-back"
+                onClick={details.close}
+                className="-my-2 min-h-11 shrink-0 cursor-pointer text-[15px] font-semibold text-accent underline underline-offset-4"
+              >
+                {tx(locale, "Change", "Zmień")}
+              </button>
+            </div>
+            <h3 className="mb-3 text-xl max-lg:sr-only">{copy.contact.title}</h3>
             <ContactFields contact={contact} />
-            <p className="mt-5 flex gap-2 text-[13px] leading-snug text-slate">
+            <JourneyOptions booking={booking} />
+            <p className="mt-3 flex gap-2 text-[13px] leading-snug text-slate">
               <Info className="mt-px h-4 w-4 shrink-0" aria-hidden="true" />
               {copy.contact.demo}
             </p>
-            <Button
-              type="submit"
-              size="lg"
-              data-testid="circuit-send"
-              className="mt-4 w-full"
-            >
-              {copy.booking.send}
-            </Button>
           </div>
         </form>
       )}

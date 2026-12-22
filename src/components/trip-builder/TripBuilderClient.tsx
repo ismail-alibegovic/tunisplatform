@@ -49,10 +49,8 @@ import { Badge } from "@/components/ui/Badge";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
 import { Button, buttonVariants } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Modal } from "@/components/ui/Modal";
-import { SplitTitle } from "@/components/ui/SplitTitle";
 import type { ActiveLocale } from "@/config/locales";
 import {
   DEFAULT_COUNTRY_SLUG,
@@ -87,6 +85,7 @@ import {
   localizeAvailabilityResult,
 } from "@/lib/i18n/formatting";
 import { getDiscoverCopy } from "@/lib/i18n/discover";
+import { getJourneysCopy } from "@/lib/i18n/journeys";
 import { fill } from "@/lib/i18n/pages";
 import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
 import { pickLocalized } from "@/lib/i18n/catalog";
@@ -160,7 +159,9 @@ const UNDERLINE_INPUT = "field mt-1.5";
 const PILL_CONTROL = "field";
 
 const LABEL = "block text-[13px] font-medium text-slate";
-const PICKER_PAGE = 8;
+const PICKER_PAGE = 9;
+/** Phones start with a shorter list. */
+const PICKER_PAGE_PHONE = 6;
 
 function ShowWholeList({
   total,
@@ -583,7 +584,6 @@ function TripBuilderPlanner({
   const [notAdded, setNotAdded] = useState<Record<string, string | null>>({});
   const [showOtherTowns, setShowOtherTowns] = useState(false);
   const [freeDates, setFreeDates] = useState<string[]>(shared?.freeDates ?? []);
-  const [interests, setInterests] = useState<ExperienceCategorySlug[]>([]);
   const [transportPreference, setTransportPreference] = useState<
     "shared" | "private"
   >(() => (searchParams.get("format") === "vip" ? "private" : "shared"));
@@ -770,7 +770,6 @@ function TripBuilderPlanner({
   const [lastName, setLastName] = useKeptField("lastName");
   const [email, setEmail] = useKeptField("email");
   const [phone, setPhone] = useKeptField("phone");
-  const [whatsapp, setWhatsapp] = useKeptField("whatsapp");
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState<{
     quote: CustomTripRequest;
@@ -782,6 +781,8 @@ function TripBuilderPlanner({
   // The bar rests while the same action is already on screen.
   const [isRequestInView, setIsRequestInView] = useState(false);
 
+  // The card with the button is only there once something is planned.
+  const hasTrips = items.length + attractionItems.length > 0;
   useEffect(() => {
     const targets = [quoteSectionRef.current, estimateActionRef.current].filter(
       (el) => el !== null,
@@ -799,7 +800,7 @@ function TripBuilderPlanner({
     );
     for (const el of targets) observer.observe(el);
     return () => observer.disconnect();
-  }, [activeTab]);
+  }, [activeTab, hasTrips]);
 
   const tripDays = useMemo(
     () => getDaysBetween(startDate, endDate),
@@ -862,14 +863,6 @@ function TripBuilderPlanner({
     if (nextStart > endDate) {
       setEndDate(addDaysToIsoDate(nextStart, 4) ?? nextStart);
     }
-  };
-
-  const toggleInterest = (catSlug: ExperienceCategorySlug) => {
-    setInterests((current) =>
-      current.includes(catSlug)
-        ? current.filter((c) => c !== catSlug)
-        : [...current, catSlug],
-    );
   };
 
   const addTourToTrip = (tour: Tour) => {
@@ -1618,6 +1611,13 @@ function TripBuilderPlanner({
 
   const planColumnRef = useRef<HTMLDivElement | null>(null);
 
+  // On a phone: a plan opened with trips in it shows the plan, an empty one the excursions.
+  const [chosenView, setChosenView] = useState<"trips" | "plan" | null>(null);
+  const phoneView = chosenView ?? (items.length + attractionItems.length > 0 ? "plan" : "trips");
+  const openDays = tripDays.filter(
+    (date) => !visualDays.some((day) => day.date === date && (day.excursions.length > 0 || day.attractions.length > 0)),
+  );
+
   const filteredTours = useMemo(() => {
     const q = catalogSearch.trim().toLowerCase();
     return tours.filter((tour) => {
@@ -1763,7 +1763,7 @@ function TripBuilderPlanner({
           : children > 0
             ? ("family" as const)
             : ("small-group" as const),
-      interests,
+      interests: [],
       selectedTourSlugs: items.map((i) => i.tourSlug),
       budgetBand: resolveBudgetBand(perPerson.party ?? 450, adults),
       selectedOptions: items.flatMap((item) =>
@@ -1775,7 +1775,6 @@ function TripBuilderPlanner({
         lastName: lastName.trim(),
         email: email.trim(),
         phone: phone.trim(),
-        whatsapp: whatsapp.trim() || undefined,
       },
       notes: combinedNotes || undefined,
       locale,
@@ -1931,9 +1930,10 @@ function TripBuilderPlanner({
     </div>
   ) : (
     <form
+      id="tb-quote-form"
       onSubmit={handleQuoteSubmit}
       noValidate
-      className="space-y-6 rounded-[1.75rem] bg-linen p-5 sm:p-8"
+      className="space-y-3.5"
     >
       {formErrors.plan && (
         <p
@@ -1944,108 +1944,7 @@ function TripBuilderPlanner({
         </p>
       )}
 
-      <fieldset className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <legend className="mb-3 text-base font-bold">
-          {tx(locale, "Pickup from your hotel", "Odbiór z hotelu")}
-        </legend>
-                    {departureCitySlug !== "djerba" && (
-                    <div className="min-w-0 ">
-                      <label
-                        htmlFor="tb-pickup-zone"
-                        className={LABEL}
-                      >
-                        {copy.setup.pickupZoneLabel}
-                      </label>
-                      <select
-                        id="tb-pickup-zone"
-                        data-testid="tb-pickup-zone"
-                        value={selectedPickupId}
-                        onChange={(e) => {
-                          setSelectedPickupId(e.target.value);
-                          setStay({ pickupId: e.target.value, hotel: hotelName });
-                        }}
-                        className="field mt-1.5"
-                      >
-                        <option value="">{copy.setup.pickupZoneDefault}</option>
-                        {cityPickups.map((zone) => (
-                          <option key={zone.id} value={zone.id}>
-                            {zone.name} ({zone.pickupWindow})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    )}
-                    {hasHotelList(departureCitySlug) ? (
-                    <div className="min-w-0 sm:col-span-2" data-testid="tb-hotel-picker">
-                      <HotelPickupPicker
-                        key={departureCitySlug}
-                        city={departureCitySlug}
-                        testId="tb"
-                        value={{ hotelId: planHotel?.id, hotelText: hotelName }}
-                        onChange={(next) => {
-                          const name = next.hotelText ?? "";
-                          setHotelTouched(true);
-                          setPickedHotelId(next.hotelId);
-                          setHotelName(name);
-                          setStay({ pickupId: selectedPickupId, hotel: name });
-                        }}
-                      />
-                    </div>
-                    ) : (
-                    <div className="min-w-0 ">
-                      <label
-                        htmlFor="tb-hotel-name"
-                        className={LABEL}
-                      >
-                        {copy.setup.hotelLabel}
-                      </label>
-                      <input
-                        id="tb-hotel-name"
-                        type="text"
-                        data-testid="tb-hotel-name"
-                        autoComplete="off"
-                        maxLength={120}
-                        value={hotelName}
-                        onChange={(e) => {
-                          setHotelName(e.target.value);
-                          setStay({
-                            pickupId: selectedPickupId,
-                            hotel: e.target.value,
-                          });
-                        }}
-                        placeholder={copy.setup.hotelPlaceholder}
-                        className="field mt-1.5"
-                      />
-                    </div>
-                    )}
-        <p className="text-[13px] leading-snug text-slate sm:col-span-2">
-          {discover.stay.note} {discover.plan.hotelNote}
-        </p>
-        <div className="min-w-0 sm:col-span-2">
-          <span className={LABEL}>{copy.setup.interestsLabel}</span>
-          <div className="mt-2 flex flex-wrap gap-2">
-                      {categories.map((cat) => {
-                        const active = interests.includes(cat.slug);
-                        return (
-                          <button
-                            key={cat.slug}
-                            type="button"
-                            onClick={() => toggleInterest(cat.slug)}
-                            className={cn(
-                              "min-h-11 rounded-full border px-4 text-sm font-bold transition-colors cursor-pointer",
-                              active
-                                ? "border-petrol bg-petrol text-ivory"
-                                : "border-ink/15 text-ink hover:border-ink/40",
-                            )}
-                          >
-                            {cat.name}
-                          </button>
-                        );
-                      })}
-                    </div>
-        </div>
-      </fieldset>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-3.5 sm:gap-x-4">
         <div className="min-w-0">
           <label
             htmlFor="tb-first-name"
@@ -2104,7 +2003,7 @@ function TripBuilderPlanner({
           )}
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 col-span-2">
           <label
             htmlFor="tb-email"
             className={LABEL}
@@ -2132,12 +2031,12 @@ function TripBuilderPlanner({
           )}
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 max-sm:col-span-2">
           <label
             htmlFor="tb-phone"
             className={LABEL}
           >
-            {copy.quote.phoneLabel} *
+            {getJourneysCopy(locale).contact.phone} *
           </label>
           <input
             id="tb-phone"
@@ -2148,7 +2047,6 @@ function TripBuilderPlanner({
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="+48 / +44 / +216…"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             aria-invalid={formErrors.phone ? "true" : undefined}
@@ -2161,24 +2059,54 @@ function TripBuilderPlanner({
           )}
         </div>
 
-        <div className="min-w-0 sm:col-span-2">
-          <label
-            htmlFor="tb-whatsapp"
-            className={LABEL}
-          >
-            {copy.quote.whatsappLabel}
-          </label>
-          <input
-            id="tb-whatsapp"
-            type="tel"
-            inputMode="tel"
-            value={whatsapp}
-            onChange={(e) => setWhatsapp(e.target.value)}
-            className={UNDERLINE_INPUT}
-          />
-        </div>
-
-        <div className="min-w-0 sm:col-span-2">
+      </div>
+      <div>
+                    {hasHotelList(departureCitySlug) ? (
+                    <div className={cn("min-w-0", departureCitySlug === "djerba" && "sm:col-span-2")} data-testid="tb-hotel-picker">
+                      <HotelPickupPicker
+                        key={departureCitySlug}
+                        city={departureCitySlug}
+                        testId="tb"
+                        value={{ hotelId: planHotel?.id, hotelText: hotelName }}
+                        onChange={(next) => {
+                          const name = next.hotelText ?? "";
+                          setHotelTouched(true);
+                          setPickedHotelId(next.hotelId);
+                          setHotelName(name);
+                          setStay({ pickupId: selectedPickupId, hotel: name });
+                        }}
+                      />
+                    </div>
+                    ) : (
+                    <div className="min-w-0 ">
+                      <label
+                        htmlFor="tb-hotel-name"
+                        className={LABEL}
+                      >
+                        {copy.setup.hotelLabel}
+                      </label>
+                      <input
+                        id="tb-hotel-name"
+                        type="text"
+                        data-testid="tb-hotel-name"
+                        autoComplete="off"
+                        maxLength={120}
+                        value={hotelName}
+                        onChange={(e) => {
+                          setHotelName(e.target.value);
+                          setStay({
+                            pickupId: selectedPickupId,
+                            hotel: e.target.value,
+                          });
+                        }}
+                        placeholder={copy.setup.hotelPlaceholder}
+                        className="field mt-1.5"
+                      />
+                    </div>
+                    )}
+      </div>
+      <div>
+        <div className="min-w-0">
           <label
             htmlFor="tb-notes"
             className={LABEL}
@@ -2187,7 +2115,7 @@ function TripBuilderPlanner({
           </label>
           <textarea
             id="tb-notes"
-            rows={3}
+            rows={2}
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
             placeholder={copy.quote.notesPlaceholder}
@@ -2196,25 +2124,12 @@ function TripBuilderPlanner({
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-ink/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md text-[13px] leading-relaxed text-slate">
-          {copy.quote.demoNote}
-        </p>
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          data-testid="tb-submit-quote"
-          className="w-full shrink-0 sm:w-auto"
-        >
-          {copy.quote.submitBtn}
-        </Button>
-      </div>
+      <p className="text-[13px] leading-snug text-slate">{copy.quote.demoNote}</p>
     </form>
   );
 
   return (
-    <div className="pb-28 lg:pb-16">
+    <div className="pb-28 lg:pb-11">
       {/* Top Mode Switcher Bar */}
       <div>
         <div className="page-shell flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
@@ -2257,27 +2172,6 @@ function TripBuilderPlanner({
             </button>
           </div>
 
-          {activeTab === "excursions" && totalPlannedCount > 0 && (
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#trip-picker"
-                className="inline-flex min-h-11 items-center text-sm font-bold underline decoration-terracotta decoration-2 underline-offset-[5px] hover:text-accent"
-              >
-                {copy.quote.viewItineraryBtn}
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setItems([]);
-                  setAttractionItems([]);
-                  setFreeDates([]);
-                }}
-                className="min-h-11 cursor-pointer text-sm font-semibold text-slate hover:text-accent"
-              >
-                {copy.plan.clearPlan}
-              </button>
-            </div>
-          )}
         </div>
       </div>
 
@@ -2292,7 +2186,7 @@ function TripBuilderPlanner({
       )}
 
       {activeTab === "transfer" ? (
-        <section className="page-shell py-10 sm:py-14">
+        <section className="page-shell py-10 sm:py-10">
           <div className="mx-auto max-w-4xl">
             <TransferEnquiryForm />
           </div>
@@ -2300,15 +2194,15 @@ function TripBuilderPlanner({
       ) : (
         <>
           {/* Chapter 1: Trip Frame (Setup Strip) */}
-          <section className="page-shell pt-8 sm:pt-12">
+          <section className="page-shell pt-4">
             <h2 className="sr-only">{copy.setup.title.join(" ")}</h2>
-            <div className="rounded-[1.75rem] bg-linen p-3 sm:p-4">
+            <div>
               <div
                 className={cn(
                   "search-bar grid grid-cols-2",
                   showCountry
                     ? "md:grid-cols-4 lg:grid-cols-[0.8fr_1fr_1fr_1fr_auto_auto_auto]"
-                    : "md:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto_auto_auto]",
+                    : "md:grid-cols-3 lg:grid-cols-[1.1fr_1fr_1fr_auto_auto_auto]",
                 )}
               >
                 {/* Country: only worth a choice once there is more than one */}
@@ -2346,7 +2240,7 @@ function TripBuilderPlanner({
                 )}
 
                 {/* Departure City */}
-                <div className={cn("min-w-0", !showCountry && "max-md:col-span-2")}>
+                <div className="min-w-0">
                   <label
                     htmlFor="tb-departure-city"
                     className={LABEL}
@@ -2482,79 +2376,75 @@ function TripBuilderPlanner({
                   </div>
                 </div>
 
-              </div>
-
-              {/* Standard or VIP */}
-              <div className="mt-3 grid gap-3 md:grid-cols-2">
-                <div
-                  role="group"
-                  aria-label={copy.setup.tierLabel}
-                  className="grid grid-cols-2 gap-1 rounded-[1.25rem] bg-paper p-1 md:col-span-2 lg:col-span-1"
-                >
-                  {(
-                    [
-                      {
-                        id: "shared",
-                        label: copy.setup.tierStandard,
-                        hint: copy.setup.tierStandardHint,
-                      },
-                      {
-                        id: "private",
-                        label: copy.setup.tierVip,
-                        hint: copy.setup.tierVipHint,
-                      },
-                    ] as const
-                  ).map((opt) => {
-                    const active = transportPreference === opt.id;
-                    return (
+                {/* Standard or VIP */}
+                <div className="min-w-0 max-md:order-first max-md:col-start-2 max-md:row-start-1">
+                  <span className={cn(LABEL, "truncate")}>{copy.setup.tierLabel}</span>
+                  <div role="group" aria-label={copy.setup.tierLabel} className="mb-1.5 mt-1 grid grid-cols-2 gap-1 rounded-full bg-linen p-0.5">
+                    {(
+                      [
+                        { id: "shared", label: copy.setup.tierStandard },
+                        { id: "private", label: copy.setup.tierVip },
+                      ] as const
+                    ).map((opt) => (
                       <button
                         key={opt.id}
                         type="button"
                         data-testid={`tb-transport-${opt.id}`}
-                        aria-pressed={active}
+                        aria-pressed={transportPreference === opt.id}
                         onClick={() => setTransportPreference(opt.id)}
                         className={cn(
-                          "min-h-14 cursor-pointer rounded-2xl px-4 py-2.5 text-left transition-colors",
-                          active ? "bg-petrol text-ivory" : "hover:bg-linen/70",
+                          "min-h-11 cursor-pointer rounded-full px-1.5 text-[14px] font-bold transition-colors md:px-4 md:text-[15px] lg:min-h-10",
+                          transportPreference === opt.id ? "bg-petrol text-ivory" : "hover:bg-paper/70",
                         )}
                       >
-                        <span className="block font-extrabold leading-tight">
-                          {opt.label}
-                        </span>
-                        <span
-                          className={cn(
-                            "mt-0.5 block text-[13px] leading-snug",
-                            active ? "text-ivory/80" : "text-slate",
-                          )}
-                        >
-                          {opt.hint}
-                        </span>
+                        {opt.label}
                       </button>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-
               </div>
-              <p className="px-2 pt-2.5 text-[13px] leading-snug text-slate">
-                {tx(locale, "You give your hotel and pickup point with the request.", "Miejsce odbioru i hotel podasz w zapytaniu.")}
+              <p className={cn("px-1 pt-2 text-[13px] leading-snug text-slate", transportPreference !== "private" && "max-md:hidden")}>
+                {transportPreference === "private" ? copy.setup.tierVipHint : copy.setup.tierStandardHint}
               </p>
             </div>
           </section>
 
           {/* Chapter 2: Two-Column Editorial Workspace */}
-          <section id="trip-picker" className="page-shell py-10 sm:py-14">
-            <div className="grid gap-x-10 gap-y-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:gap-x-14">
-              {/* LEFT COLUMN: what to add. On a wide screen it stays in view and its
-                  list scrolls on its own, so it never leaves a gap beside a long plan. */}
+          <section id="trip-picker" className="page-shell scroll-mt-20 pb-8 pt-4 sm:pt-6">
+            {/* A phone shows one side at a time: the excursions, or the plan. */}
+            <div
+              role="group"
+              aria-label={tb.title}
+              className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-linen p-1 lg:hidden"
+            >
+              {(
+                [
+                  ["trips", tx(locale, "Choose trips", "Wybierz wycieczki")],
+                  ["plan", `${tx(locale, "My plan", "Mój plan")} (${totalPlannedCount})`],
+                ] as const
+              ).map(([view, label]) => (
+                <button
+                  key={view}
+                  type="button"
+                  data-testid={`tb-view-${view}`}
+                  aria-pressed={phoneView === view}
+                  onClick={() => setChosenView(view)}
+                  className={cn(
+                    "min-h-11 cursor-pointer rounded-full px-3 text-[15px] font-bold transition-colors",
+                    phoneView === view ? "bg-petrol text-ivory" : "hover:bg-paper/70",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="grid gap-x-8 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_25rem]">
+              {/* What to add: small cards, the page scrolls. */}
               <div
                 data-testid="tb-catalogue"
-                className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100dvh-6rem)] lg:flex-col"
+                className={cn("min-w-0 space-y-3", phoneView !== "trips" && "max-lg:hidden")}
               >
-                <div className="shrink-0">
-                  <h2 className="text-[clamp(1.6rem,2.4vw,2.1rem)] leading-none">
-                    <SplitTitle parts={copy.picker.title} />
-                  </h2>
-                </div>
+                <h2 className="sr-only">{copy.picker.title.join(" ")}</h2>
 
                 {/* Picker Mode Switcher: Excursions vs Attractions */}
                 <div className="flex shrink-0 flex-wrap items-center justify-between gap-3">
@@ -2617,7 +2507,7 @@ function TripBuilderPlanner({
 
                 {/* Search + Filter Strip */}
                 {pickerMode === "excursions" ? (
-                  <div className="space-y-3 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+                  <div className="space-y-3">
                     <div className="relative shrink-0">
                       <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate" />
                       <input
@@ -2628,7 +2518,7 @@ function TripBuilderPlanner({
                         className="field rounded-full pl-10"
                       />
                     </div>
-                    <div className="rail-bleed flex shrink-0 gap-1.5 overflow-x-auto sm:flex-wrap">
+                    <div className="rail-bleed flex shrink-0 gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible">
                       <button
                         type="button"
                         onClick={() => setCatalogCategory("all")}
@@ -2680,7 +2570,7 @@ function TripBuilderPlanner({
                         <>
                           <div
                             data-testid="tb-catalogue-list"
-                            className="relative divide-y divide-ink/10 rounded-[1.5rem] bg-paper px-3 sm:px-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain"
+                            className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3"
                           >
                             {shown.length === 0 ? (
                               <p className="p-6 text-slate">{copy.picker.noMatches}</p>
@@ -2702,27 +2592,27 @@ function TripBuilderPlanner({
                                     data-testid={`tb-catalogue-${tour.slug}`}
                                     data-runs={runs ? "true" : "false"}
                                     className={cn(
-                                      "grid grid-cols-[clamp(3.5rem,18vw,4.5rem)_1fr_auto] items-center gap-3 py-3",
-                                      !showWholeList && index >= PICKER_PAGE && "max-lg:hidden",
+                                      "group relative grid grid-cols-[6rem_minmax(0,1fr)] overflow-hidden rounded-[1.25rem] bg-paper sm:flex sm:flex-col",
+                                      !showWholeList && index >= PICKER_PAGE && "hidden sm:hidden",
+                                      !showWholeList && index >= PICKER_PAGE_PHONE && "max-sm:hidden",
                                     )}
                                   >
-                                    {cover ? (
-                                      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-linen">
+                                    {countInPlan > 0 && (
+                                      <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 rounded-[1.25rem] ring-2 ring-inset ring-petrol" />
+                                    )}
+                                    <div className="relative bg-linen sm:aspect-[2/1]">
+                                      {cover && (
                                         <Image
                                           src={cover.src}
                                           alt={cover.alt}
                                           fill
-                                          sizes="72px"
+                                          sizes="(max-width: 639px) 192px, (max-width: 1023px) 45vw, 18rem"
                                           className={cn("object-cover", !runs && "opacity-60 grayscale-[40%]")}
                                         />
-                                      </div>
-                                    ) : (
-                                      <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-linen text-petrol">
-                                        <Compass className="h-5 w-5" />
-                                      </div>
-                                    )}
+                                      )}
+                                    </div>
 
-                                    <div className="min-w-0">
+                                    <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-3.5">
                                       <p className="line-clamp-1 text-[13px] leading-snug text-slate">
                                         {formatDurationLocalized(tour.durationHours, tour.durationDays, locale)}
                                         {!supportsCity && (
@@ -2737,24 +2627,19 @@ function TripBuilderPlanner({
                                         )}
                                       </p>
                                       <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug tracking-[-0.015em] text-ink">
-                                        <LocaleLink href={`/tours/${tour.slug}`} className="hover:text-petrol">
+                                        <LocaleLink href={`/tours/${tour.slug}`} className="hover:text-accent">
                                           {tour.title}
                                         </LocaleLink>
                                       </h3>
+                                      <div className="mt-auto flex items-end justify-between gap-2 pt-2.5">
                                       {runs && !refused ? (
-                                        <p className="mt-0.5 text-[13px] tabular-nums text-slate">
+                                        <p className="min-w-0 text-[12px] leading-tight tabular-nums text-slate">
                                           {activeUnit !== null ? (
                                             <>
-                                              <span className="text-[15px] font-extrabold text-ink">
+                                              <span className="block text-lg font-extrabold leading-none tracking-[-0.03em] text-ink">
                                                 {formatPriceEur(activeUnit, locale)}
                                               </span>{" "}
                                               {copy.picker.perPerson}
-                                              {transportPreference !== "private" &&
-                                                vipUnit !== null &&
-                                                stdUnit !== null &&
-                                                vipUnit > stdUnit && (
-                                                  <> · {copy.picker.vipLabel} {formatPriceEur(vipUnit, locale)}</>
-                                                )}
                                             </>
                                           ) : (
                                             <span className="font-bold text-petrol">
@@ -2775,45 +2660,41 @@ function TripBuilderPlanner({
                                             : tx(locale, "Does not run during your dates.", "Nie kursuje w Twoich dniach.")}
                                         </p>
                                       )}
-                                    </div>
-
-                                    <div className="flex flex-col items-center gap-0.5">
                                       <button
                                         type="button"
                                         data-testid={`tb-add-${tour.slug}`}
+                                        aria-pressed={countInPlan > 0}
                                         aria-label={`${copy.picker.addExcursion}: ${tour.title}`}
-                                        title={
-                                          runs
-                                            ? copy.picker.addExcursion
-                                            : tx(locale, "Does not run during your dates", "Nie kursuje w Twoich dniach")
-                                        }
                                         disabled={!runs}
-                                        onClick={() => addTourToTrip(tour)}
+                                        onClick={() => {
+                                          // Choosing goes on in the list, on a phone too.
+                                          setChosenView("trips");
+                                          if (countInPlan === 0) return addTourToTrip(tour);
+                                          setItems((current) => current.filter((item) => item.tourSlug !== tour.slug));
+                                        }}
                                         className={cn(
-                                          "grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:bg-linen disabled:text-slate",
+                                          "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[14px] font-bold transition-colors disabled:cursor-not-allowed disabled:bg-linen disabled:text-slate",
                                           countInPlan > 0
                                             ? "bg-aqua text-petrol-deep hover:bg-aqua/70"
                                             : "bg-petrol text-ivory hover:bg-petrol-deep",
                                         )}
                                       >
                                         {countInPlan > 0 ? (
-                                          <Check className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+                                          <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                                         ) : (
-                                          <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+                                          <Plus className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                                         )}
+                                        {countInPlan > 0 ? tx(locale, "Added", "Dodano") : tx(locale, "Add", "Dodaj")}
                                       </button>
-                                      {countInPlan > 0 && (
-                                        <span className="text-center text-[12px] font-bold leading-tight text-olive">
-                                          {copy.picker.addedCount(countInPlan)}
-                                        </span>
-                                      )}
+                                      </div>
                                     </div>
+
                                   </article>
                                 );
                               })
                             )}
                             {elsewhere.length > 0 && (
-                              <div className="py-3">
+                              <div className="col-span-full">
                                 <button
                                   type="button"
                                   data-testid="tb-other-towns"
@@ -2834,7 +2715,7 @@ function TripBuilderPlanner({
                               </div>
                             )}
                           </div>
-                          <div className="lg:hidden">
+                          <div>
                             <ShowWholeList
                               total={shown.length}
                               shown={showWholeList}
@@ -2889,7 +2770,7 @@ function TripBuilderPlanner({
                       ))}
                     </div>
 
-                    <div className="relative divide-y divide-ink/10 rounded-[1.5rem] bg-paper px-3 sm:px-4">
+                    <div className="grid gap-2.5 md:grid-cols-2 md:gap-4">
                       {filteredAttractions.length === 0 ? (
                         <p className="p-6 text-slate">
                           {copy.picker.noMatches}
@@ -2905,9 +2786,9 @@ function TripBuilderPlanner({
                           return (
                             <article
                               key={attr.id}
-                              className="grid grid-cols-[clamp(3.5rem,20vw,5.25rem)_1fr_auto] items-center gap-3 py-3 sm:grid-cols-[7rem_1fr_auto] sm:gap-4"
+                              className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 rounded-[1.25rem] bg-paper p-3"
                             >
-                              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-linen sm:aspect-[5/4]">
+                              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-linen">
                                 <Image
                                   src={attr.photo.src}
                                   alt={attr.photo.alt}
@@ -2959,7 +2840,10 @@ function TripBuilderPlanner({
                                   data-testid={`tb-attraction-add-${attr.id}`}
                                   aria-label={`${copy.picker.addAttraction}: ${attr.name}`}
                                   title={copy.picker.addAttraction}
-                                  onClick={() => addAttractionToTrip(attr)}
+                                  onClick={() => {
+                                    setChosenView("trips");
+                                    addAttractionToTrip(attr);
+                                  }}
                                   className={cn(
                                     "grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-colors",
                                     countInPlan > 0
@@ -2999,27 +2883,45 @@ function TripBuilderPlanner({
               <div
                 ref={planColumnRef}
                 data-testid="tb-plan-column"
-                className="min-w-0 space-y-4"
+                className={cn(
+                  "min-w-0 space-y-3 rounded-[1.5rem] bg-linen p-3 sm:p-4 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100dvh-6rem)] lg:flex-col lg:space-y-0 lg:gap-3",
+                  phoneView !== "plan" && "max-lg:hidden",
+                )}
               >
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <h2 className="text-[clamp(1.6rem,2.4vw,2.1rem)] leading-none">
-                    <SplitTitle parts={copy.plan.title} />
-                  </h2>
+                <div className="flex shrink-0 items-center justify-between gap-2 px-1">
+                  <h2 className="text-xl">{tx(locale, "My plan", "Mój plan")}</h2>
                   {totalPlannedCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => window.print()}
-                      className="no-print inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-bold text-ink hover:bg-linen"
-                    >
-                      <Printer className="h-4 w-4" aria-hidden="true" />
-                      {copy.review.printBtn}
-                    </button>
+                    <div className="no-print flex items-center">
+                      <button
+                        type="button"
+                        onClick={() => window.print()}
+                        aria-label={copy.review.printBtn}
+                        title={copy.review.printBtn}
+                        className="grid h-11 w-11 cursor-pointer place-items-center rounded-full hover:bg-paper"
+                      >
+                        <Printer className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="tb-clear-plan"
+                        onClick={() => {
+                          setItems([]);
+                          setAttractionItems([]);
+                          setFreeDates([]);
+                        }}
+                        className="min-h-11 cursor-pointer rounded-full px-3 text-sm font-semibold hover:bg-paper hover:text-accent"
+                      >
+                        {copy.plan.clearPlan}
+                      </button>
+                    </div>
                   )}
                   <p role="status" aria-live="polite" className="sr-only">
                     {placementAnnouncement}
                   </p>
                 </div>
 
+                {/* The days scroll on their own on a wide screen; the price below stays put. */}
+                <div className="space-y-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
                 {planNotes.length > 0 && (
                   <ul
                     data-testid="tb-plan-notes"
@@ -3036,12 +2938,7 @@ function TripBuilderPlanner({
 
                 {items.length === 0 && attractionItems.length === 0 ? (
                   <>
-                    <EmptyState
-                      icon={<Compass className="h-6 w-6" />}
-                      title={copy.plan.emptyTitle}
-                      description={copy.plan.emptyBody}
-                      className="rounded-[1.5rem] border border-sand bg-linen/50"
-                    />
+                    <p className="px-1 leading-snug text-slate">{copy.plan.emptyBody}</p>
                     {isHydrated && savedPlans.length > 0 && (
                       <div>
                         <h3 className="mb-2 text-lg font-extrabold">{discover.plan.savedPlans}</h3>
@@ -3050,22 +2947,24 @@ function TripBuilderPlanner({
                     )}
                   </>
                 ) : (
-                  <ol data-testid="tb-itinerary" className="rounded-[1.5rem] bg-linen/60 px-3 sm:px-4">
+                  <>
+                  <ol data-testid="tb-itinerary" className="space-y-3">
                     {visualDays.map((day) => {
                       const kind = getDayKind(day, { start: startDate, end: endDate }, freeDates);
                       const stayIndex = tripDays.indexOf(day.date);
                       const starting = day.excursions.filter((e) => e.tourDay === 1);
                       const continuing = day.excursions.filter((e) => e.tourDay > 1);
-                      const empty = day.excursions.length === 0 && day.attractions.length === 0;
+                      // Days without a trip are told together below the list.
+                      if (day.excursions.length === 0 && day.attractions.length === 0) return null;
                       return (
                         <li
                           key={day.date}
                           data-testid={`tb-day-${day.date}`}
                           data-kind={kind}
-                          className="border-b border-ink/10 py-3 last:border-b-0"
+                          
                         >
-                          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                            <p className="text-[15px] font-extrabold">
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 px-1">
+                            <p className="text-[14px] font-extrabold">
                               {stayIndex >= 0 ? `${copy.plan.dayPrefix} ${stayIndex + 1}` : null}
                               <span className={cn("font-medium text-slate", stayIndex >= 0 && "ml-1.5")}>
                                 {stayIndex >= 0 ? "· " : ""}
@@ -3074,7 +2973,7 @@ function TripBuilderPlanner({
                             </p>
                             <span
                               className={cn(
-                                "text-[12px] font-bold uppercase tracking-[0.06em]",
+                                "text-[12px] font-semibold",
                                 kind === "outside" ? "text-accent" : "text-petrol",
                               )}
                             >
@@ -3136,9 +3035,9 @@ function TripBuilderPlanner({
                               <article
                                 key={item.id}
                                 data-testid={`tb-item-${item.tourSlug}`}
-                                className="mt-2.5 rounded-[1.25rem] bg-paper p-3"
+                                className="mt-1.5 rounded-[1.25rem] bg-paper p-2.5"
                               >
-                                <div className="grid grid-cols-[3.5rem_1fr_auto] items-start gap-3 sm:grid-cols-[4.25rem_1fr_auto]">
+                                <div className="grid grid-cols-[3.25rem_1fr_auto] items-start gap-2.5">
                                   <div className="relative aspect-square overflow-hidden rounded-xl bg-linen">
                                     {tour.images[0] && (
                                       <Image src={tour.images[0].src} alt="" fill sizes="68px" className="object-cover" />
@@ -3180,7 +3079,7 @@ function TripBuilderPlanner({
                                   </p>
                                 </div>
 
-                                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                                <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
                                   <label htmlFor={`move-day-${item.id}`} className="sr-only">
                                     {copy.plan.moveDayLabel}
                                   </label>
@@ -3191,7 +3090,7 @@ function TripBuilderPlanner({
                                     onChange={(e) => {
                                       if (e.target.value) updateItemDate(item.id, e.target.value);
                                     }}
-                                    className="field h-11 min-w-0 flex-1 basis-48 text-sm"
+                                    className="field h-11 min-w-0 flex-1 basis-40 text-sm"
                                   >
                                     {!tripDays.includes(item.assignedDate) && (
                                       <option value="">{formatDateLocalized(item.assignedDate, locale)}</option>
@@ -3219,7 +3118,7 @@ function TripBuilderPlanner({
                                         data-testid={`tb-item-option-${item.tourSlug}`}
                                         value={chosenOption ?? ""}
                                         onChange={(e) => updateItemOption(item.id, e.target.value as VariantOption)}
-                                        className="field h-11 w-auto min-w-0 text-sm"
+                                        className="field order-last h-11 w-full min-w-0 text-sm"
                                       >
                                         {optionChoices.map((variant) => (
                                           <option key={variant.id} value={variant.option!}>
@@ -3229,7 +3128,7 @@ function TripBuilderPlanner({
                                       </select>
                                     </>
                                   )}
-                                  {cities.length > 1 && (
+                                  {fromOtherTown && cities.length > 1 && (
                                     <>
                                       <label htmlFor={`item-city-${item.id}`} className="sr-only">
                                         {copy.plan.cityLabel}
@@ -3239,7 +3138,7 @@ function TripBuilderPlanner({
                                         data-testid={`tb-item-city-${item.tourSlug}`}
                                         value={item.departureCitySlug}
                                         onChange={(e) => updateItemCity(item.id, e.target.value as DepartureHubSlug)}
-                                        className="field h-11 w-auto min-w-0 text-sm"
+                                        className="field order-last h-11 w-full min-w-0 text-sm"
                                       >
                                         {cities.map((hub) => (
                                           <option key={hub.slug} value={hub.slug}>
@@ -3254,19 +3153,21 @@ function TripBuilderPlanner({
                                       type="button"
                                       data-testid={`tb-item-replace-${item.tourSlug}`}
                                       onClick={() => setReplaceTargetId(item.id)}
-                                      className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-sm font-bold text-ink hover:bg-linen"
+                                      aria-label={`${copy.plan.replace}: ${tour.title}`}
+                                      title={copy.plan.replace}
+                                      className="grid h-11 w-10 cursor-pointer place-items-center rounded-full text-ink hover:bg-linen"
                                     >
-                                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                                      {copy.plan.replace}
+                                      <RefreshCw className="h-4 w-4" aria-hidden="true" />
                                     </button>
                                     <button
                                       type="button"
                                       data-testid={`tb-item-remove-${item.tourSlug}`}
                                       onClick={() => removeTourItem(item.id)}
-                                      className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-sm font-bold text-accent hover:bg-linen"
+                                      aria-label={`${copy.plan.remove}: ${tour.title}`}
+                                      title={copy.plan.remove}
+                                      className="grid h-11 w-10 cursor-pointer place-items-center rounded-full text-accent hover:bg-linen"
                                     >
-                                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                      {copy.plan.remove}
+                                      <Trash2 className="h-4 w-4" aria-hidden="true" />
                                     </button>
                                   </div>
                                 </div>
@@ -3403,7 +3304,7 @@ function TripBuilderPlanner({
                             <article
                               key={item.id}
                               data-testid={`tb-attraction-item-${item.attractionId}`}
-                              className="mt-2.5 grid grid-cols-[3.5rem_1fr] items-center gap-3 rounded-[1.25rem] bg-paper p-3 sm:grid-cols-[4.25rem_1fr]"
+                              className="mt-1.5 grid grid-cols-[3.25rem_1fr] items-center gap-2.5 rounded-[1.25rem] bg-paper p-2.5"
                             >
                               <div className="relative aspect-square overflow-hidden rounded-xl bg-linen">
                                 <Image src={attr.photo.src} alt="" fill sizes="68px" className="object-cover" />
@@ -3441,48 +3342,50 @@ function TripBuilderPlanner({
                             </article>
                           ))}
 
-                          {empty && kind !== "outside" && (
-                            <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                              <p className="text-sm text-slate">
-                                {kind === "free"
-                                  ? tx(locale, "Kept free: no trips on this day.", "Wolne: bez wycieczek tego dnia.")
-                                  : tx(locale, "Free day: beach, hotel or nothing at all.", "Wolny dzień: plaża, hotel albo nic.")}
-                              </p>
-                              <button
-                                type="button"
-                                data-testid={`tb-free-day-${stayIndex + 1}`}
-                                aria-pressed={freeDates.includes(day.date)}
-                                onClick={() => toggleFreeDate(day.date)}
-                                className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[13px] font-semibold hover:text-accent"
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className={cn(
-                                    "flex h-4 w-4 items-center justify-center rounded border-2 border-petrol",
-                                    freeDates.includes(day.date) && "bg-petrol text-ivory",
-                                  )}
-                                >
-                                  {freeDates.includes(day.date) && <Check className="h-3 w-3" strokeWidth={3} />}
-                                </span>
-                                {tx(locale, "Keep free", "Zostaw wolny")}
-                              </button>
-                            </div>
-                          )}
                         </li>
                       );
                     })}
                   </ol>
+                  {openDays.length > 0 && (
+                    <details data-testid="tb-free-days" className="group rounded-[1.25rem] bg-paper/60 px-3">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold [&::-webkit-details-marker]:hidden">
+                        {fill(tx(locale, "Free days: {n}", "Wolne dni: {n}"), { n: openDays.length })}
+                        <Plus className="h-4 w-4 transition-transform group-open:rotate-45" aria-hidden="true" />
+                      </summary>
+                      <p className="text-[13px] leading-snug text-slate">
+                        {tx(locale, "Tap a day to keep it free: no trip will be placed on it.", "Dotknij dnia, aby zostawić go wolnym: nie dodamy na niego wycieczki.")}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 py-2.5">
+                        {openDays.map((date) => {
+                          const kept = freeDates.includes(date);
+                          return (
+                            <button
+                              key={date}
+                              type="button"
+                              data-testid={`tb-free-day-${tripDays.indexOf(date) + 1}`}
+                              aria-pressed={kept}
+                              onClick={() => toggleFreeDate(date)}
+                              className={cn(
+                                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold",
+                                kept ? "border-petrol bg-petrol text-ivory" : "border-ink/20 hover:border-petrol",
+                              )}
+                            >
+                              {kept && <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />}
+                              {formatDateLocalized(date, locale)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </details>
+                  )}
+                  </>
                 )}
+                </div>
 
                 {/* What it costs: per adult, for the party, and the request beside it */}
                 <div
                   data-testid="tb-price-estimate"
-                  className={cn(
-                    "rounded-[1.5rem] bg-linen p-5 shadow-[0_18px_40px_-28px_rgba(4,42,48,0.55)] sm:p-6",
-                    // With the price breakdown the panel is too tall to float over the plan;
-                    // the header's "Book my plan" stays in reach.
-                    !(perPerson.chosen !== null && planPricing.supplements > 0) && "lg:sticky lg:bottom-4",
-                  )}
+                  className="shrink-0 rounded-[1.25rem] bg-paper p-4"
                 >
                   {totalPlannedCount === 0 ? (
                     <div className="space-y-3">
@@ -3492,13 +3395,14 @@ function TripBuilderPlanner({
                       <a
                         href="#trip-picker"
                         data-testid="tb-estimate-start"
-                        className={buttonVariants({ variant: "outline", size: "lg", className: "w-full" })}
+                        onClick={() => setChosenView("trips")}
+                        className={buttonVariants({ variant: "outline", size: "md", className: "w-full" })}
                       >
                         {copy.request.start}
                       </a>
                     </div>
                   ) : (
-                    <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+                    <div className="space-y-3">
                       <div className="min-w-0 space-y-1">
                         <p className="text-[13px] font-semibold text-slate">
                           {transportPreference === "private" ? copy.setup.tierVip : copy.setup.tierStandard}
@@ -3509,9 +3413,9 @@ function TripBuilderPlanner({
                             : ""}
                         </p>
                         {perPerson.chosen !== null ? (
-                          <>
-                            <p data-testid="tb-per-person" className="leading-none">
-                              <span className="text-[2.2rem] font-extrabold tracking-[-0.05em] tabular-nums">
+                          <div className="flex items-end justify-between gap-3">
+                            <p data-testid="tb-per-person" className="shrink-0 leading-none">
+                              <span className="text-[1.75rem] font-extrabold tracking-[-0.05em] tabular-nums">
                                 {formatPriceEur(perPerson.chosen, locale)}
                               </span>{" "}
                               <span className="text-sm text-slate">
@@ -3519,13 +3423,13 @@ function TripBuilderPlanner({
                                 {perPerson.onRequest > 0 ? " +" : ""}
                               </span>
                             </p>
-                            <p data-testid="tb-party-total" className="text-[15px]">
-                              <strong className="tabular-nums">{formatPriceEur(perPerson.party!, locale)}</strong>{" "}
+                            <p data-testid="tb-party-total" className="text-right text-[14px] leading-tight">
+                              <strong className="text-lg tabular-nums">{formatPriceEur(perPerson.party!, locale)}</strong>{" "}
                               {fill(tx(locale, "for {who}", "razem: {who}"), {
                                 who: formatPartySummary(adults, children, 0, locale),
                               })}
                             </p>
-                          </>
+                          </div>
                         ) : (
                           <p className="text-2xl font-extrabold text-petrol">{messages.terminology.priceOnRequest}</p>
                         )}
@@ -3575,7 +3479,7 @@ function TripBuilderPlanner({
                           </p>
                         )}
                       </div>
-                      <div ref={estimateActionRef} className="space-y-2 sm:w-60">
+                      <div ref={estimateActionRef} className="space-y-1.5">
                         {hasBlockingIssues && !submittedQuote && (
                           <p className="flex gap-2 text-[13px] leading-snug">
                             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
@@ -3617,7 +3521,7 @@ function TripBuilderPlanner({
             stay={{ start: startDate, end: endDate }}
           />
           </div>
-          {homeTown && <PlanMap days={visualDays} home={homeTown} />}
+          {totalPlannedCount > 0 && homeTown && <PlanMap days={visualDays} home={homeTown} />}
           {totalPlannedCount > 0 && (
             <div className="page-shell">
               <PlanShare
@@ -3636,10 +3540,26 @@ function TripBuilderPlanner({
             isOpen={isRequestOpen}
             onClose={closeRequest}
             title={submittedQuote ? copy.quote.confirmationBadge : requestLabel}
-            description={submittedQuote ? undefined : copy.request.intro}
-            closeLabel={messages.common.close}
+                        closeLabel={messages.common.close}
             size="xl"
             dataTestId="tb-request-sheet"
+            footer={
+              submittedQuote ? undefined : (
+                <div className="flex items-center justify-between gap-3">
+                  <p data-testid="tb-recap-party" className="min-w-0 leading-tight">
+                    <span className={cn("block font-extrabold tracking-[-0.04em] tabular-nums", perPerson.party === null ? "text-lg" : "text-2xl")}>
+                      {perPerson.party === null ? totalText : formatPriceEur(perPerson.party, locale)}
+                    </span>
+                    <span className="block text-[13px] tabular-nums text-slate">
+                      {formatPartySummary(adults, children, 0, locale)}
+                    </span>
+                  </p>
+                  <Button type="submit" form="tb-quote-form" size="lg" data-testid="tb-submit-quote" className="shrink-0 px-5">
+                    {copy.quote.submitBtn}
+                  </Button>
+                </div>
+              )
+            }
           >
             <div
               className={cn(
@@ -3650,20 +3570,13 @@ function TripBuilderPlanner({
               {!submittedQuote && (
                 <aside
                   data-testid="tb-request-recap"
-                  className="min-w-0 space-y-3 rounded-[1.5rem] bg-petrol p-5 text-ivory on-dark"
+                  className="flex min-w-0 flex-col gap-2 rounded-[1.5rem] bg-petrol px-4 py-3.5 text-ivory on-dark sm:p-5"
                 >
-                  <div className="flex items-baseline justify-between gap-3 lg:block">
-                    <p className="text-sm text-aqua">{copy.quote.summaryTitle}</p>
-                    <p className="text-right text-2xl font-extrabold leading-none tracking-[-0.04em] tabular-nums lg:mt-2 lg:text-left lg:text-[2.2rem]">
-                      {totalText}
-                    </p>
-                  </div>
-                  {partyText && <p data-testid="tb-recap-party" className="text-sm tabular-nums">{partyText}</p>}
                   <DepartureRuleNote
                     trips={plannedTrips.map(({ tour }) => ({ tier, durationDays: tour.durationDays }))}
                     people={adults + children}
                     locale={locale}
-                    className="border-t border-ivory/20 pt-3 text-[13px] leading-snug"
+                    className="order-2 text-[13px] leading-snug text-ivory/85"
                   />
                   <p className="text-sm leading-snug">
                     {formatDateLocalized(startDate, locale)} –{" "}
@@ -3684,7 +3597,7 @@ function TripBuilderPlanner({
                     open={
                       typeof window !== "undefined" && window.innerWidth >= 1024
                     }
-                    className="border-t border-ivory/20 pt-3"
+                    className="order-3 border-t border-ivory/20"
                   >
                     <summary className="min-h-11 cursor-pointer content-center font-bold">
                       {copy.mobileBar.plannedLabel(

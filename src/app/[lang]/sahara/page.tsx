@@ -99,7 +99,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
           className="-z-20 object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.3)_0%,rgba(4,42,48,0.05)_35%,rgba(4,42,48,0.88)_88%)]" />
-        <div className="page-shell flex min-h-[36rem] flex-col justify-end gap-x-12 gap-y-6 py-12 sm:min-h-[min(46rem,86vh)] sm:py-16 lg:flex-row lg:items-end lg:justify-between">
+        <div className="page-shell flex min-h-[36rem] flex-col justify-end gap-x-12 gap-y-6 py-8 sm:min-h-[min(46rem,86vh)] sm:py-11 lg:flex-row lg:items-end lg:justify-between">
           <h1 className="text-[clamp(3.2rem,8.2vw,8.4rem)] leading-[0.9] tracking-[-0.065em]">
             <SplitTitle parts={copy.title} />
           </h1>
@@ -115,7 +115,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <section id="routes" className="page-shell scroll-mt-20 py-16 sm:py-28">
+      <section id="routes" className="page-shell scroll-mt-20 py-9 sm:py-16">
         <h2 className="type-display-section">
           <SplitTitle
             parts={copy.routesTitle.map((part) =>
@@ -127,7 +127,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         <SaharaRoutes routes={routes} cities={cities} />
       </section>
 
-      <section className="bg-linen py-16 sm:py-28">
+      <section className="bg-linen py-9 sm:py-16">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.placesTitle} />
@@ -136,7 +136,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="page-shell grid gap-x-16 gap-y-14 py-16 sm:py-28 lg:grid-cols-2">
+      <section className="page-shell grid gap-x-16 gap-y-8 py-9 sm:py-16 lg:grid-cols-2">
         <div>
           <h2 className="type-display-section">
             <SplitTitle parts={copy.whenTitle} />
@@ -165,7 +165,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="page-shell pb-16 sm:pb-28">
+      <section className="page-shell pb-9 sm:pb-16">
         <h2 className="type-display-section">
           <SplitTitle parts={copy.tableTitle} />
         </h2>
@@ -232,7 +232,7 @@ export default async function SaharaPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="page-shell pb-20 sm:pb-28">
+      <section className="page-shell pb-11 sm:pb-16">
         <div className="grid gap-6 rounded-[1.75rem] bg-aqua p-7 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.planTitle} />

@@ -188,7 +188,7 @@ export function ItineraryTimeline({
                   />
                 </div>
 
-                <div className="min-w-0 pb-5 pt-1.5">
+                <div className="min-w-0 pb-2.5 pt-1.5 sm:pb-5">
                   <div
                     className={cn(
                       !atHotel &&
@@ -196,8 +196,26 @@ export function ItineraryTimeline({
                         "sm:grid sm:grid-cols-[1fr_13rem] sm:gap-5 lg:grid-cols-1 lg:gap-0 xl:grid-cols-[1fr_13rem] xl:gap-5",
                     )}
                   >
-                    <div className="min-w-0">
-                      <h3 className="text-xl leading-[1.15] sm:text-[1.4rem]">
+                    {/* First in the source, so the text of a phone flows around it. */}
+                    {!atHotel && photo && (
+                      <button
+                        type="button"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        onClick={() => onFocusOnMap(cp.id)}
+                        className="relative block cursor-pointer overflow-hidden rounded-2xl bg-linen max-sm:float-right max-sm:mb-1 max-sm:ml-3 max-sm:h-20 max-sm:w-24 sm:order-last sm:mt-1 sm:w-full sm:aspect-[5/4] lg:order-first lg:mb-4 lg:aspect-[2/1] xl:order-none xl:mb-0 xl:aspect-[5/4]"
+                      >
+                        <Image
+                          src={photo.src}
+                          alt=""
+                          fill
+                          sizes="(max-width: 639px) 96px, (min-width: 1024px) and (max-width: 1279px) 34vw, 208px"
+                          className="object-cover"
+                        />
+                      </button>
+                    )}
+                    <div className="sm:min-w-0">
+                      <h3 className="text-lg leading-[1.15] sm:text-[1.4rem]">
                         {cp.title}
                       </h3>
                       <p className="mt-1 text-[15px] text-slate">
@@ -223,25 +241,8 @@ export function ItineraryTimeline({
                             )}
                         </p>
                       )}
-                      <p className="mt-2 leading-relaxed">{cp.summary}</p>
+                      <p className="mt-1.5 text-[15px] leading-snug sm:mt-2 sm:text-base sm:leading-relaxed">{cp.summary}</p>
                     </div>
-                    {!atHotel && photo && (
-                      <button
-                        type="button"
-                        tabIndex={-1}
-                        aria-hidden="true"
-                        onClick={() => onFocusOnMap(cp.id)}
-                        className="relative mt-4 block aspect-[8/5] w-full cursor-pointer overflow-hidden rounded-2xl bg-linen sm:mt-1 sm:aspect-[5/4] lg:order-first lg:mb-4 lg:aspect-[2/1] xl:order-none xl:mb-0 xl:aspect-[5/4]"
-                      >
-                        <Image
-                          src={photo.src}
-                          alt=""
-                          fill
-                          sizes="(max-width: 639px) 80vw, (min-width: 1024px) and (max-width: 1279px) 34vw, 208px"
-                          className="object-cover"
-                        />
-                      </button>
-                    )}
                   </div>
 
                   {open && hasMore && (
@@ -249,7 +250,7 @@ export function ItineraryTimeline({
                       data-testid={`checkpoint-notes-${cp.id}`}
                       className="mt-3 space-y-2 border-l-2 border-terracotta pl-4 text-[15px] leading-relaxed"
                     >
-                      {cp.expandableNotes && <p>{cp.expandableNotes}</p>}
+                      {cp.expandableNotes && !(place && pickLocalized(place, locale).description.trim() === cp.expandableNotes.trim()) && <p>{cp.expandableNotes}</p>}
                       {place && <p>{pickLocalized(place, locale).description}</p>}
                       {notes.length > 0 && (
                         <p className="font-semibold">

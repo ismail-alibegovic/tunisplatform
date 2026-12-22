@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/Button";
 import { DayLine } from "@/components/ui/DayLine";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { SaveButton } from "@/components/ui/SaveButton";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { useLocale } from "@/context/LocaleContext";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
@@ -12,37 +12,9 @@ import { formatPriceEur } from "@/lib/i18n/formatting";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { getViewPrice, resolveViewCity, type TourView } from "@/lib/tourView";
 import { useTravelSeason } from "@/lib/useTravelSeason";
-import { cn } from "@/lib/utils";
 import type { Season } from "@/types/domain";
 
-/** Four picks, each framed differently: wide, portrait, square and arch. */
-const FRAMES = [
-  {
-    item: "lg:col-span-7",
-    photo: "aspect-[4/3] lg:aspect-[7/5] rounded-[1.75rem]",
-    title: "text-[clamp(1.7rem,3.1vw,2.8rem)]",
-    sizes: "(max-width: 639px) 80vw, (max-width: 1023px) 100vw, 58vw",
-  },
-  {
-    item: "lg:col-span-4 lg:col-start-9 lg:mt-40",
-    photo: "aspect-[3/4] arch",
-    title: "text-[clamp(1.6rem,2.3vw,2.1rem)]",
-    sizes: "(max-width: 639px) 80vw, (max-width: 1023px) 100vw, 33vw",
-  },
-  {
-    item: "lg:col-span-4 lg:-mt-16",
-    photo: "aspect-square rounded-[1.75rem]",
-    title: "text-[clamp(1.6rem,2.3vw,2.1rem)]",
-    sizes: "(max-width: 639px) 80vw, (max-width: 1023px) 100vw, 33vw",
-  },
-  {
-    item: "lg:col-span-7 lg:col-start-6 lg:mt-10",
-    photo: "aspect-[4/3] lg:aspect-[2/1] rounded-[1.75rem]",
-    title: "text-[clamp(1.6rem,2.8vw,2.6rem)]",
-    sizes: "(max-width: 639px) 80vw, (max-width: 1023px) 100vw, 58vw",
-  },
-];
-
+/** Four picks in one row, with the button to the whole catalogue beside the title. */
 export function Handpicked({
   tours: summerTours,
   coolTours,
@@ -58,117 +30,69 @@ export function Handpicked({
   const { season } = useTravelSeason(initialSeason);
   const cool = season === "autumn" || season === "winter";
   const tours = cool ? coolTours : summerTours;
-  const picksCopy = cool ? site.picksCool : site.picks;
   const { preferredDepartureCity } = useTravelPreferences();
 
-  return (
-    <section className="page-shell py-16 sm:py-28">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <h2 className="type-display-section max-w-3xl">
-          <SplitTitle parts={picksCopy.title} />
-        </h2>
-        <div className="max-w-sm">
-          <p className="text-lg leading-relaxed text-slate">
-            {picksCopy.body}
-          </p>
-          <p className="mt-2 text-[13px] text-slate">
-            {site.demo.rates} · {site.demo.times}
-          </p>
-          <LocaleLink
-            href="/tours"
-            className="mt-1 inline-flex min-h-11 items-center gap-2 font-bold text-accent"
-          >
-            {site.picks.cta} <ArrowRight className="h-4 w-4" />
-          </LocaleLink>
-        </div>
-      </div>
+  const catalogue = (className: string) => (
+    <LocaleLink href="/tours" className={buttonVariants({ variant: "petrol", size: "lg", className })}>
+      {site.picks.cta} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+    </LocaleLink>
+  );
 
-      <div className="rail-bleed rail-grid-sm mt-7 flex snap-x gap-4 overflow-x-auto sm:mt-12 sm:grid sm:gap-x-6 sm:gap-y-14 sm:overflow-visible lg:grid-cols-12">
-        {tours.map((tour, i) => {
-          const frame = FRAMES[i % FRAMES.length];
+  return (
+    <section data-testid="home-picks" className="page-shell py-8 sm:py-12">
+      <div className="flex items-center justify-between gap-6">
+        <h2 className="type-display-section">
+          <SplitTitle parts={cool ? site.picksCool.title : site.picks.title} />
+        </h2>
+        {catalogue("shrink-0 max-sm:hidden")}
+      </div>
+      <ul className="rail-bleed rail-grid-sm mt-4 flex snap-x gap-3 overflow-x-auto sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible lg:grid-cols-4">
+        {tours.map((tour) => {
           const city = resolveViewCity(tour, preferredDepartureCity);
           const dep = tour.departures[city];
           const price = getViewPrice(tour, city);
           return (
-            <article key={tour.slug} className={cn("group max-sm:relative max-sm:w-[80vw] max-sm:shrink-0 max-sm:snap-start max-sm:overflow-hidden max-sm:rounded-[1.75rem] max-sm:text-ivory", frame.item)}>
-              <div
-                className={cn(
-                  "relative overflow-hidden bg-linen",
-                  frame.photo,
-                  "max-sm:aspect-[4/5] max-sm:rounded-none",
-                )}
-              >
-                <LocaleLink
-                  href={`/tours/${tour.slug}`}
-                  aria-label={tour.title}
-                  tabIndex={-1}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={tour.image.src}
-                    alt={tour.image.alt}
-                    fill
-                    sizes={frame.sizes}
-                    className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]"
-                  />
-                </LocaleLink>
+            <li
+              key={tour.slug}
+              className="group relative flex shrink-0 snap-start flex-col overflow-hidden rounded-[1.25rem] bg-paper max-sm:w-[64vw]"
+            >
+              <div className="relative aspect-[3/2] bg-linen">
+                <Image
+                  src={tour.image.src}
+                  alt={tour.image.alt}
+                  fill
+                  sizes="(max-width: 639px) 64vw, (max-width: 1023px) 48vw, 24vw"
+                  className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
+                />
               </div>
-              <div className="max-sm:pointer-events-none max-sm:absolute max-sm:inset-x-0 max-sm:bottom-0 max-sm:bg-[linear-gradient(0deg,rgba(4,42,48,0.95)_0%,rgba(4,42,48,0.75)_55%,rgba(4,42,48,0)_100%)] max-sm:px-5 max-sm:pb-5 max-sm:pt-24 sm:mt-5">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className={cn(frame.title, "max-w-[16em] leading-[1.04]")}>
+              <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+                <h3 className="text-[1.05rem] leading-[1.15]">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
-                    className="transition-colors hover:text-accent"
+                    className="line-clamp-2 transition-colors after:absolute after:inset-0 hover:text-accent"
                   >
                     {tour.title}
                   </LocaleLink>
                 </h3>
-                <SaveButton
-                  slug={tour.slug}
-                  itemTitle={tour.title}
-                  variant="ghost"
-                  className="max-sm:hidden"
-                />
-              </div>
-              <p className="mt-2 max-w-xl text-slate max-sm:hidden">{tour.subtitle}</p>
-              {dep && (
-                <div className="mt-4 flex items-end gap-6 sm:mt-5">
-                  <DayLine
-                    className="sm:hidden"
-                    tone="dark"
-                    note={false}
-                    departure={dep.out}
-                    back={dep.back}
-                    days={tour.durationDays}
-                    locale={locale}
-                  />
-                  <DayLine
-                    className="max-sm:hidden"
-                    note={false}
-                    departure={dep.out}
-                    back={dep.back}
-                    days={tour.durationDays}
-                    locale={locale}
-                  />
-                  <p className="shrink-0 text-right">
-                    <span className="block text-2xl font-extrabold leading-none tracking-[-0.04em]">
-                      {price === null
-                        ? messages.terminology.priceOnRequest
-                        : formatPriceEur(price, locale)}
-                    </span>
-                    {price !== null && (
-                      <span className="text-[13px] text-slate max-sm:text-ivory/80">
-                        {messages.terminology.perPerson}
+                {dep && (
+                  <div className="mt-auto flex items-end gap-4 pt-3">
+                    <DayLine note={false} departure={dep.out} back={dep.back} days={tour.durationDays} locale={locale} />
+                    <p className="shrink-0 text-right leading-none">
+                      <span className="block text-xl font-extrabold tracking-[-0.04em]">
+                        {price === null ? messages.terminology.priceOnRequest : formatPriceEur(price, locale)}
                       </span>
-                    )}
-                  </p>
-                </div>
-              )}
+                      {price !== null && (
+                        <span className="text-[12px] text-slate">{messages.terminology.perPerson}</span>
+                      )}
+                    </p>
+                  </div>
+                )}
               </div>
-            </article>
+            </li>
           );
         })}
-      </div>
+      </ul>
+      {catalogue("mt-4 w-full sm:hidden")}
     </section>
   );
 }

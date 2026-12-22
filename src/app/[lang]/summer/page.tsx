@@ -55,7 +55,7 @@ export default async function SummerPage({ params }: { params: Params }) {
 
   return (
     <>
-      <header className="overflow-hidden bg-linen pb-14 pt-10 sm:pb-20 sm:pt-16">
+      <header className="overflow-hidden bg-linen pb-8 pt-10 sm:pb-12 sm:pt-11">
         <div className="page-shell grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1.7fr_1fr]">
           <div>
             <p className="text-xl font-bold tracking-[-0.03em] text-accent">
@@ -77,7 +77,7 @@ export default async function SummerPage({ params }: { params: Params }) {
             </a>
           </div>
         </div>
-        <div className="page-shell mt-12 sm:mt-16">
+        <div className="page-shell mt-8 sm:mt-11">
           <SummerArches
             tours={tours.map((tour) => ({
               ...toTourView(tour),
@@ -90,7 +90,7 @@ export default async function SummerPage({ params }: { params: Params }) {
 
       <section
         id="excursions"
-        className="page-shell scroll-mt-20 py-20 sm:py-28"
+        className="page-shell scroll-mt-20 py-11 sm:py-16"
       >
         <h2 className="type-display-section">
           <SplitTitle parts={copy.listTitle} />
@@ -104,8 +104,8 @@ export default async function SummerPage({ params }: { params: Params }) {
         />
       </section>
 
-      <section className="bg-aqua py-16 sm:py-24">
-        <div className="page-shell grid gap-x-16 gap-y-12 lg:grid-cols-2">
+      <section className="bg-aqua py-9 sm:py-14">
+        <div className="page-shell grid gap-x-16 gap-y-8 lg:grid-cols-2">
           <div>
             <h2 className="type-display-section">
               <SplitTitle parts={copy.heatTitle} />
@@ -142,7 +142,7 @@ export default async function SummerPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="page-shell grid gap-6 py-20 sm:py-28 lg:grid-cols-[1.35fr_1fr]">
+      <section className="page-shell grid gap-6 py-11 sm:py-16 lg:grid-cols-[1.35fr_1fr]">
         <LocaleLink
           href="/experiences/mediterranean-coastal"
           className="on-dark group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-petrol p-7 text-ivory sm:p-10"

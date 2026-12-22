@@ -78,7 +78,7 @@ export default async function PriceListPage({ params }: { params: Params }) {
 
   return (
     <>
-      <div className="page-shell pt-10 sm:pt-16 print:hidden">
+      <div className="page-shell pt-10 sm:pt-11 print:hidden">
         <p className="text-sm font-bold uppercase tracking-[0.12em] text-accent">
           {tx(lang, "Price list", "Cennik")}
         </p>
@@ -99,7 +99,7 @@ export default async function PriceListPage({ params }: { params: Params }) {
         proposals={proposals}
         whatsappNumber={brandConfig.whatsappNumber}
       />
-      <div className="page-shell -mt-8 pb-16">
+      <div className="page-shell -mt-8 pb-9">
         <DemoNote locale={lang} />
       </div>
     </>

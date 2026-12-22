@@ -102,7 +102,7 @@ export function VisualTripReview({
     <section
       id="trip-visual-review"
       data-testid="tb-print-sheet"
-      className="bg-linen py-14 sm:py-20 print:bg-white print:py-4"
+      className="bg-linen py-8 sm:py-12 print:bg-white print:py-4"
     >
       <div className="page-shell">
         <div className="flex flex-wrap items-end justify-between gap-6">

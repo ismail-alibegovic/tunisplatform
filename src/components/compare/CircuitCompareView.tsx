@@ -106,7 +106,7 @@ export function CircuitCompareView({ circuits }: { circuits: Tour[] }) {
 
   if (circuits.length === 0) {
     return (
-      <div className="page-shell pb-20 sm:pb-28">
+      <div className="page-shell pb-11 sm:pb-16">
         <EmptyState
           title={text.emptyTitle}
           description={text.emptyBody}

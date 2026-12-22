@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale } from "@/context/LocaleContext";
 import { getJourneysCopy } from "@/lib/i18n/journeys";
+import { cn } from "@/lib/utils";
 import { getKeptField, keepField } from "@/lib/useKeptField";
 
 const REQUIRED = ["firstName", "lastName", "email", "phone"] as const;
@@ -10,10 +11,10 @@ type Field = (typeof REQUIRED)[number] | "notes";
 type Values = Record<Field, string>;
 
 const FIELDS = [
-  { key: "firstName", type: "text", autoComplete: "given-name" },
-  { key: "lastName", type: "text", autoComplete: "family-name" },
-  { key: "email", type: "email", autoComplete: "email" },
-  { key: "phone", type: "tel", autoComplete: "tel" },
+  { key: "firstName", type: "text", autoComplete: "given-name", testId: "input-first-name" },
+  { key: "lastName", type: "text", autoComplete: "family-name", testId: "input-last-name" },
+  { key: "email", type: "email", autoComplete: "email", testId: "input-email" },
+  { key: "phone", type: "tel", autoComplete: "tel", testId: "input-phone" },
 ] as const;
 
 /** Contact details shared by every request for a whole journey. */
@@ -64,22 +65,29 @@ export function useContact(idPrefix: string) {
 
 export function ContactFields({
   contact: { idPrefix, values, errors, set },
+  notes = true,
 }: {
   contact: ReturnType<typeof useContact>;
+  /** The checkout asks for a note further down, behind one line. */
+  notes?: boolean;
 }) {
   const { locale } = useLocale();
   const copy = getJourneysCopy(locale).contact;
   return (
-    <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
-      {FIELDS.map(({ key, type, autoComplete }) => {
+    <div className="grid grid-cols-2 gap-x-3 gap-y-3.5 sm:gap-x-4">
+      {FIELDS.map(({ key, type, autoComplete, testId }) => {
         const id = `${idPrefix}-${key}`;
         return (
-          <div key={key} className="min-w-0">
-            <label htmlFor={id} className="block text-[13px] font-medium text-slate">
+          <div
+            key={key}
+            className={cn("min-w-0", type !== "text" && "col-span-2 sm:col-span-1")}
+          >
+            <label htmlFor={id} className="block text-[15px] text-slate">
               {copy[key]} *
             </label>
             <input
               id={id}
+              data-testid={testId}
               name={key}
               type={type}
               inputMode={type === "text" ? undefined : type}
@@ -89,7 +97,7 @@ export function ContactFields({
               onChange={(event) => set(key, event.target.value)}
               aria-invalid={errors[key] ? "true" : undefined}
               aria-describedby={errors[key] ? `${id}-error` : undefined}
-              className="field mt-1.5"
+              className="field mt-1"
             />
             {errors[key] && (
               <p
@@ -103,24 +111,26 @@ export function ContactFields({
           </div>
         );
       })}
-      <div className="min-w-0 sm:col-span-2">
+      {notes && (
+      <div className="min-w-0 col-span-2">
         <label
           htmlFor={`${idPrefix}-notes`}
-          className="block text-[13px] font-medium text-slate"
+          className="block text-[15px] text-slate"
         >
           {copy.notes}
         </label>
         <textarea
           id={`${idPrefix}-notes`}
           name="notes"
-          rows={3}
+          rows={2}
           maxLength={1500}
           value={values.notes}
           onChange={(event) => set("notes", event.target.value)}
           placeholder={copy.notesHint}
-          className="field mt-1.5"
+          className="field mt-1"
         />
       </div>
+      )}
     </div>
   );
 }

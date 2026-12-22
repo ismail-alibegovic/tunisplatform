@@ -1,44 +1,71 @@
 {
   "new-year-in-the-sahara-from-djerba-t1599784": {
-    "title": "Nowy Rok na Saharze z Dżerby",
-    "subtitle": "Nowy Rok na Saharze z Dżerby",
-    "summary": "Nowy Rok na Saharze z Dżerby. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Nowy Rok na Saharze z Dżerby. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Sylwester na Saharze z Dżerby",
+    "subtitle": "Powitaj Nowy Rok w namiocie po dniu wśród górskich wiosek południa, a potem wróć przez Matmatę i Toujane.",
+    "summary": "Powitaj Nowy Rok w namiocie po dniu wśród górskich wiosek południa, a potem wróć przez Matmatę i Toujane.",
+    "editorialDescription": "Powitaj Nowy Rok w namiocie po dniu wśród górskich wiosek południa, a potem wróć przez Matmatę i Toujane.",
     "durationLabel": "2 dni",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Duz"
+      "Tatawin",
+      "Chenini",
+      "Nocleg w obozie na pustyni",
+      "Matmata",
+      "Toujane"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Samochód 4×4 z kierowcą",
+      "Przewodnik",
+      "Jeden nocleg w obozie na pustyni",
+      "Kolacja sylwestrowa",
+      "Śniadanie",
+      "Obiad"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Podział przystanków na poszczególne dni potwierdzamy przy rezerwacji.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1599784-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1599784-stop-2": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Tatawin",
+        "locationName": "Tatawin",
+        "summary": "Targowe miasto południa wśród wzgórz z dawnymi ufortyfikowanymi spichlerzami."
       },
       "t1599784-stop-3": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
       },
       "t1599784-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Nocleg w obozie na pustyni",
+        "locationName": "Nocleg w obozie na pustyni",
+        "summary": "Kolacja i nocleg w namiocie na skraju pustyni. Nazwę obozu podajemy w potwierdzeniu."
+      },
+      "t1599784-stop-5": {
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
+      },
+      "t1599784-stop-6": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "summary": "Kamienna berberyjska wioska przy górskiej drodze między Matmatą a Medenine."
+      },
+      "t1599784-stop-7": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -49,46 +76,45 @@
     ]
   },
   "djerba-pirate-boat-to-flamingo-island-t811692": {
-    "title": "Rejs piracki na Wyspę Flamingów",
-    "subtitle": "Rejs piracki na Wyspę Flamingów",
-    "summary": "Rejs piracki na Wyspę Flamingów. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Rejs piracki na Wyspę Flamingów. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Rejs statkiem pirackim na Wyspę Flamingów",
+    "subtitle": "Wesoły dzień na morzu: rejs statkiem w stylu pirackim, kąpiel przy białym piasku i obiad przed powrotem.",
+    "summary": "Wesoły dzień na morzu: rejs statkiem w stylu pirackim, kąpiel przy białym piasku i obiad przed powrotem.",
+    "editorialDescription": "Wesoły dzień na morzu: rejs statkiem w stylu pirackim, kąpiel przy białym piasku i obiad przed powrotem.",
     "durationLabel": "7 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Houmt Souk",
-      "Flamingo Peninsula"
+      "Półwysep Flamingów"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Rejs",
+      "Obiad",
+      "Animacje na pokładzie"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t811692-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t811692-stop-2": {
-        "title": "Houmt Souk",
-        "locationName": "Houmt Souk",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Półwysep Flamingów",
+        "locationName": "Półwysep Flamingów",
+        "summary": "Piaszczysty cypel z płytką wodą, na który płynie się statkiem z Houmt Souk."
       },
       "t811692-stop-3": {
-        "title": "Flamingo Peninsula",
-        "locationName": "Flamingo Peninsula",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
-      },
-      "t811692-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -99,45 +125,71 @@
     ]
   },
   "new-year-sahara-camp-from-the-coast-t1608999": {
-    "title": "Noworoczny obóz na Saharze z wybrzeża",
-    "subtitle": "Noworoczny obóz na Saharze z wybrzeża",
-    "summary": "Noworoczny obóz na Saharze z wybrzeża. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Noworoczny obóz na Saharze z wybrzeża. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Sylwester w obozie na Saharze z wybrzeża",
+    "subtitle": "Wyjazd z wybrzeża obok amfiteatru w El Dżem, sylwester w obozie na pustyni i berberyjskie południe w drodze powrotnej.",
+    "summary": "Wyjazd z wybrzeża obok amfiteatru w El Dżem, sylwester w obozie na pustyni i berberyjskie południe w drodze powrotnej.",
+    "editorialDescription": "Wyjazd z wybrzeża obok amfiteatru w El Dżem, sylwester w obozie na pustyni i berberyjskie południe w drodze powrotnej.",
     "durationLabel": "2 dni",
     "destinationRegion": "Tunis / Hammamet / Sousse",
     "highlights": [
-      "Duz"
+      "Amfiteatr w El Dżem",
+      "Nocleg w obozie na pustyni",
+      "Chenini",
+      "Ksar Hadada",
+      "Matmata"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Jeden nocleg w obozie na pustyni",
+      "Kolacja sylwestrowa",
+      "Śniadanie",
+      "Obiad"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Podział przystanków na poszczególne dni potwierdzamy przy rezerwacji.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1608999-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1608999-stop-2": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "Amfiteatr w El Dżem",
+        "summary": "Wielka rzymska arena starożytnego Thysdrus wyrasta wprost z niewielkiego miasteczka. Można wejść na arenę, do korytarzy pod nią i na wyższe kondygnacje."
       },
       "t1608999-stop-3": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Nocleg w obozie na pustyni",
+        "locationName": "Nocleg w obozie na pustyni",
+        "summary": "Kolacja i nocleg w namiocie na skraju pustyni. Nazwę obozu podajemy w potwierdzeniu."
       },
       "t1608999-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
+      },
+      "t1608999-stop-5": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Warowny spichlerz, który stał się planem filmowym „Gwiezdnych wojen: Części I”."
+      },
+      "t1608999-stop-6": {
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
+      },
+      "t1608999-stop-7": {
+        "title": "Powrót",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -149,9 +201,9 @@
   },
   "takrouna-and-zriba-berber-villages-t1058355": {
     "title": "Berberyjskie wioski Takrouna i Zriba",
-    "subtitle": "Berberyjskie wioski Takrouna i Zriba",
-    "summary": "Berberyjskie wioski Takrouna i Zriba. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Berberyjskie wioski Takrouna i Zriba. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "subtitle": "Dwie kamienne wioski na skałach, jedna wciąż zamieszkana, druga niemal pusta, z szerokim widokiem na równinę i obiadem po drodze.",
+    "summary": "Dwie kamienne wioski na skałach, jedna wciąż zamieszkana, druga niemal pusta, z szerokim widokiem na równinę i obiadem po drodze.",
+    "editorialDescription": "Dwie kamienne wioski na skałach, jedna wciąż zamieszkana, druga niemal pusta, z szerokim widokiem na równinę i obiadem po drodze.",
     "durationLabel": "8 godz.",
     "destinationRegion": "Tunis / Hammamet",
     "highlights": [
@@ -159,35 +211,41 @@
       "Zriba El Oulia"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Transport przez całą wycieczkę",
+      "Lokalny przewodnik",
+      "Obiad",
+      "Bilety wstępu do wymienionych miejsc"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1058355-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1058355-stop-2": {
         "title": "Takruna",
         "locationName": "Takruna",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Amazyska wioska na wzgórzu z kamiennymi domami i widokiem od gór aż po morze."
       },
       "t1058355-stop-3": {
         "title": "Zriba El Oulia",
         "locationName": "Zriba El Oulia",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "W dużej mierze opuszczona wioska amazyska z ochrowego kamienia, położona na przełęczy między dwoma skalnymi szczytami. Mały meczet wciąż góruje nad pustymi uliczkami i równiną."
       },
       "t1058355-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -198,52 +256,96 @@
     ]
   },
   "three-days-of-star-wars-locations-from-djerba-t1355021": {
-    "title": "Trzy dni śladami Gwiezdnych wojen z Dżerby",
-    "subtitle": "Trzy dni śladami Gwiezdnych wojen z Dżerby",
-    "summary": "Trzy dni śladami Gwiezdnych wojen z Dżerby. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Trzy dni śladami Gwiezdnych wojen z Dżerby. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Trzy dni śladami Gwiezdnych Wojen z Dżerby",
+    "subtitle": "Od spichlerzy, które grały w filmie, po wydmy Ong Jemel, z noclegiem w obozie na pustyni i w Tozeur.",
+    "summary": "Od spichlerzy, które grały w filmie, po wydmy Ong Jemel, z noclegiem w obozie na pustyni i w Tozeur.",
+    "editorialDescription": "Od spichlerzy, które grały w filmie, po wydmy Ong Jemel, z noclegiem w obozie na pustyni i w Tozeur.",
     "durationLabel": "3 dni",
     "destinationRegion": "Djerba",
     "highlights": [
+      "Ksar Ouled Soltane",
+      "Chenini",
+      "Nocleg w obozie w Ksar Ghilane",
+      "Nocleg w Tozeur",
+      "Chebika",
+      "Tamerza",
+      "Ong Jemel",
       "Matmata",
-      "Ong Jemel i Mos Espa",
-      "Tozeur"
+      "Toujane"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Jeden nocleg w obozie na pustyni",
+      "Jeden nocleg w Tozeur",
+      "Trzy obiady",
+      "Dwie kolacje",
+      "Dwa śniadania"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Podział przystanków na poszczególne dni potwierdzamy przy rezerwacji.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1355021-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1355021-stop-2": {
-        "title": "Matmata",
-        "locationName": "Matmata",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "summary": "Sklepione spichlerze o wysokości do czterech kondygnacji wokół dwóch dziedzińców."
       },
       "t1355021-stop-3": {
-        "title": "Ong Jemel i Mos Espa",
-        "locationName": "Ong Jemel i Mos Espa",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
       },
       "t1355021-stop-4": {
-        "title": "Tozeur",
-        "locationName": "Tozeur",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Nocleg w obozie w Ksar Ghilane",
+        "locationName": "Nocleg w obozie w Ksar Ghilane",
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
       },
       "t1355021-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Nocleg w Tozeur",
+        "locationName": "Nocleg w Tozeur",
+        "summary": "Wzorzyste ceglane fasady w starej dzielnicy i ciągnący się kilometrami gaj palmowy."
+      },
+      "t1355021-stop-6": {
+        "title": "Chebika",
+        "locationName": "Chebika",
+        "summary": "Górska oaza, w której krótka skalista ścieżka prowadzi do źródła i małego wodospadu."
+      },
+      "t1355021-stop-7": {
+        "title": "Tamerza",
+        "locationName": "Tamerza",
+        "summary": "Oaza w kanionie obok pozostałości wioski opuszczonej po powodzi w 1969 roku."
+      },
+      "t1355021-stop-8": {
+        "title": "Ong Jemel",
+        "locationName": "Ong Jemel",
+        "summary": "Otwarte wydmy, skała w kształcie szyi wielbłąda i plan filmowy zbudowany do „Gwiezdnych wojen”."
+      },
+      "t1355021-stop-9": {
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
+      },
+      "t1355021-stop-10": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "summary": "Kamienna berberyjska wioska przy górskiej drodze między Matmatą a Medenine."
+      },
+      "t1355021-stop-11": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -254,40 +356,43 @@
     ]
   },
   "djerba-evening-bar-tour-t1175598": {
-    "title": "Wieczorny spacer po barach Dżerby",
-    "subtitle": "Wieczorny spacer po barach Dżerby",
-    "summary": "Wieczorny spacer po barach Dżerby. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Wieczorny spacer po barach Dżerby. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Wieczór w barach Dżerby",
+    "subtitle": "Łatwy sposób na nocne życie wyspy: cztery lub pięć barów w jeden wieczór z miejscowym przewodnikiem. Tylko dla dorosłych.",
+    "summary": "Łatwy sposób na nocne życie wyspy: cztery lub pięć barów w jeden wieczór z miejscowym przewodnikiem. Tylko dla dorosłych.",
+    "editorialDescription": "Łatwy sposób na nocne życie wyspy: cztery lub pięć barów w jeden wieczór z miejscowym przewodnikiem. Tylko dla dorosłych.",
     "durationLabel": "6 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Houmt Souk"
+      "Bary na Dżerbie"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Lokalny przewodnik",
+      "Wstęp do barów"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1175598-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1175598-stop-2": {
-        "title": "Houmt Souk",
-        "locationName": "Houmt Souk",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Bary na Dżerbie",
+        "locationName": "Bary na Dżerbie",
+        "summary": "Cztery lub pięć barów w jeden wieczór z miejscowym przewodnikiem."
       },
       "t1175598-stop-3": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -298,52 +403,70 @@
     ]
   },
   "tataouine-chenini-and-djerba-in-one-day-t1514286": {
-    "title": "Tataouine, Chenini i Dżerba w jeden dzień",
-    "subtitle": "Tataouine, Chenini i Dżerba w jeden dzień",
-    "summary": "Tataouine, Chenini i Dżerba w jeden dzień. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Tataouine, Chenini i Dżerba w jeden dzień. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Tatawin, Chenini i Dżerba w jeden dzień",
+    "subtitle": "Rano górskie wioski na lądzie, potem garncarze, synagoga i targ na Dżerbie. Pełny dzień na pierwszą wizytę.",
+    "summary": "Rano górskie wioski na lądzie, potem garncarze, synagoga i targ na Dżerbie. Pełny dzień na pierwszą wizytę.",
+    "editorialDescription": "Rano górskie wioski na lądzie, potem garncarze, synagoga i targ na Dżerbie. Pełny dzień na pierwszą wizytę.",
     "durationLabel": "9 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Tataouine",
+      "Ksar Hadada",
       "Chenini",
+      "Guellala",
+      "Synagoga El Ghriba",
       "Houmt Souk"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Obiad",
+      "Bilety wstępu do wymienionych miejsc"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Lokalny przewodnik w Chenini"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1514286-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1514286-stop-2": {
-        "title": "Tataouine",
-        "locationName": "Tataouine",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Warowny spichlerz, który stał się planem filmowym „Gwiezdnych wojen: Części I”."
       },
       "t1514286-stop-3": {
         "title": "Chenini",
         "locationName": "Chenini",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
       },
       "t1514286-stop-4": {
-        "title": "Houmt Souk",
-        "locationName": "Houmt Souk",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Guellala",
+        "locationName": "Guellala",
+        "summary": "Wioska garncarzy, gdzie glinę wciąż formuje się i wypala ręcznie."
       },
       "t1514286-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Synagoga El Ghriba",
+        "locationName": "Synagoga El Ghriba",
+        "summary": "Jedna z najbardziej znanych synagog Afryki Północnej, z niebieskimi łukami i ścianami z płytek."
+      },
+      "t1514286-stop-6": {
+        "title": "Houmt Souk",
+        "locationName": "Houmt Souk",
+        "summary": "Główne miasto Dżerby: zadaszone uliczki targowe, małe place i kawiarnie."
+      },
+      "t1514286-stop-7": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -355,45 +478,48 @@
   },
   "djerba-airport-to-hotel-transfer-t1135058": {
     "title": "Transfer z lotniska na Dżerbie do hotelu",
-    "subtitle": "Transfer z lotniska na Dżerbie do hotelu",
-    "summary": "Transfer z lotniska na Dżerbie do hotelu. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Transfer z lotniska na Dżerbie do hotelu. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "subtitle": "Kierowca zawozi Cię z lotniska do hotelu na Dżerbie lub w Zarzis albo z powrotem na samolot.",
+    "summary": "Kierowca zawozi Cię z lotniska do hotelu na Dżerbie lub w Zarzis albo z powrotem na samolot.",
+    "editorialDescription": "Kierowca zawozi Cię z lotniska do hotelu na Dżerbie lub w Zarzis albo z powrotem na samolot.",
     "durationLabel": "1 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Djerba–Zarzis Airport",
-      "Midoun"
+      "Lotnisko Dżerba-Zarzis",
+      "Hotel na Dżerbie lub w Zarzis"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Kierowca",
+      "Parking i koszty pojazdu"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1135058-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1135058-stop-2": {
-        "title": "Djerba–Zarzis Airport",
-        "locationName": "Djerba–Zarzis Airport",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Lotnisko Dżerba-Zarzis",
+        "locationName": "Lotnisko Dżerba-Zarzis",
+        "summary": "Kierowca odbiera Cię tutaj lub odwozi przed odlotem."
       },
       "t1135058-stop-3": {
-        "title": "Midoun",
-        "locationName": "Midoun",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Hotel na Dżerbie lub w Zarzis",
+        "locationName": "Hotel na Dżerbie lub w Zarzis",
+        "summary": "Od drzwi do drzwi, około godziny zależnie od hotelu."
       },
       "t1135058-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -404,50 +530,81 @@
     ]
   },
   "three-day-sahara-4x4-quad-and-camel-experience-t809885": {
-    "title": "Trzydniowa Sahara z 4×4, quadem i wielbłądem",
-    "subtitle": "Trzydniowa Sahara z 4×4, quadem i wielbłądem",
-    "summary": "Trzydniowa Sahara z 4×4, quadem i wielbłądem. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Trzydniowa Sahara z 4×4, quadem i wielbłądem. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Trzy dni na Saharze 4×4 z noclegami w obozie",
+    "subtitle": "Dwie noce w namiocie, w Ksar Ghilane i koło Douz, a pomiędzy nimi solniska i kamienne wioski.",
+    "summary": "Dwie noce w namiocie, w Ksar Ghilane i koło Douz, a pomiędzy nimi solniska i kamienne wioski.",
+    "editorialDescription": "Dwie noce w namiocie, w Ksar Ghilane i koło Douz, a pomiędzy nimi solniska i kamienne wioski.",
     "durationLabel": "3 dni",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Duz"
+      "Słone jezioro Chahbania",
+      "Chenini",
+      "Nocleg w obozie w Ksar Ghilane",
+      "Matmata",
+      "Nocleg w obozie koło Douz",
+      "Tamezret",
+      "Toujane"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Dwa noclegi w obozach na pustyni",
+      "Wszystkie posiłki od obiadu pierwszego dnia"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Podział przystanków na poszczególne dni potwierdzamy przy rezerwacji.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t809885-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t809885-stop-2": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Słone jezioro Chahbania",
+        "locationName": "Słone jezioro Chahbania",
+        "summary": "Płaskie, jasne słone jezioro na drodze z Dżerby na południe."
       },
       "t809885-stop-3": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
       },
       "t809885-stop-4": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Nocleg w obozie w Ksar Ghilane",
+        "locationName": "Nocleg w obozie w Ksar Ghilane",
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
       },
       "t809885-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
+      },
+      "t809885-stop-6": {
+        "title": "Nocleg w obozie koło Douz",
+        "locationName": "Nocleg w obozie koło Douz",
+        "summary": "Oaza na skraju Wielkiego Ergu Wschodniego, gdzie kończy się droga, a zaczynają wydmy."
+      },
+      "t809885-stop-7": {
+        "title": "Tamezret",
+        "locationName": "Tamezret",
+        "summary": "Kamienna wioska na wzgórzu koło Matmaty, z wąskimi uliczkami i szerokim widokiem."
+      },
+      "t809885-stop-8": {
+        "title": "Toujane",
+        "locationName": "Toujane",
+        "summary": "Kamienna berberyjska wioska przy górskiej drodze między Matmatą a Medenine."
+      },
+      "t809885-stop-9": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -458,10 +615,10 @@
     ]
   },
   "ksar-ghilane-and-matmata-express-from-the-coast-t1536147": {
-    "title": "Ksar Ghilane i Matmata w jeden dzień z wybrzeża",
-    "subtitle": "Ksar Ghilane i Matmata w jeden dzień z wybrzeża",
-    "summary": "Ksar Ghilane i Matmata w jeden dzień z wybrzeża. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Ksar Ghilane i Matmata w jeden dzień z wybrzeża. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Ekspresowo z wybrzeża do Ksar Ghilane i Matmaty",
+    "subtitle": "Pustynna oaza i jaskiniowe domy Matmaty w jeden długi dzień, dla tych, którzy nie mogą zostać na noc.",
+    "summary": "Pustynna oaza i jaskiniowe domy Matmaty w jeden długi dzień, dla tych, którzy nie mogą zostać na noc.",
+    "editorialDescription": "Pustynna oaza i jaskiniowe domy Matmaty w jeden długi dzień, dla tych, którzy nie mogą zostać na noc.",
     "durationLabel": "12 godz.",
     "destinationRegion": "Tunis / Hammamet / Sousse",
     "highlights": [
@@ -469,35 +626,39 @@
       "Matmata"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Obiad"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Ta wycieczka może rozpoczynać się w miejscu zbiórki w Safakisie. Przed rezerwacją zapytaj nas o dojazd ze swojego miasta.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1536147-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1536147-stop-2": {
         "title": "Ksar Ghilane",
         "locationName": "Ksar Ghilane",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
       },
       "t1536147-stop-3": {
         "title": "Matmata",
         "locationName": "Matmata",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
       },
       "t1536147-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -509,50 +670,88 @@
   },
   "tozeur-and-douz-in-three-days-from-tunis-t873790": {
     "title": "Tozeur i Douz w trzy dni z Tunisu",
-    "subtitle": "Tozeur i Douz w trzy dni z Tunisu",
-    "summary": "Tozeur i Douz w trzy dni z Tunisu. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Tozeur i Douz w trzy dni z Tunisu. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "subtitle": "Podróż VIP tylko dla Waszej grupy: amfiteatr w El Dżem, noc w obozie koło Douz, hotel w Tozeur i górskie oazy.",
+    "summary": "Podróż VIP tylko dla Waszej grupy: amfiteatr w El Dżem, noc w obozie koło Douz, hotel w Tozeur i górskie oazy.",
+    "editorialDescription": "Podróż VIP tylko dla Waszej grupy: amfiteatr w El Dżem, noc w obozie koło Douz, hotel w Tozeur i górskie oazy.",
     "durationLabel": "3 dni",
     "destinationRegion": "Tunis",
     "highlights": [
-      "Tozeur",
-      "Duz"
+      "Amfiteatr w El Dżem",
+      "Matmata",
+      "Nocleg w obozie koło Douz",
+      "Nocleg w Tozeur",
+      "Chebika",
+      "Tamerza",
+      "Ong Jemel",
+      "Kairuan"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Samochód 4×4 z kierowcą",
+      "Przewodnik",
+      "Jeden nocleg w obozie na pustyni",
+      "Jeden nocleg w Tozeur",
+      "Wszystkie posiłki od obiadu pierwszego dnia",
+      "Bilety wstępu do wymienionych miejsc"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Podział przystanków na poszczególne dni potwierdzamy przy rezerwacji.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t873790-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t873790-stop-2": {
-        "title": "Tozeur",
-        "locationName": "Tozeur",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Amfiteatr w El Dżem",
+        "locationName": "Amfiteatr w El Dżem",
+        "summary": "Wielka rzymska arena starożytnego Thysdrus wyrasta wprost z niewielkiego miasteczka. Można wejść na arenę, do korytarzy pod nią i na wyższe kondygnacje."
       },
       "t873790-stop-3": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
       },
       "t873790-stop-4": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Nocleg w obozie koło Douz",
+        "locationName": "Nocleg w obozie koło Douz",
+        "summary": "Oaza na skraju Wielkiego Ergu Wschodniego, gdzie kończy się droga, a zaczynają wydmy."
       },
       "t873790-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Nocleg w Tozeur",
+        "locationName": "Nocleg w Tozeur",
+        "summary": "Wzorzyste ceglane fasady w starej dzielnicy i ciągnący się kilometrami gaj palmowy."
+      },
+      "t873790-stop-6": {
+        "title": "Chebika",
+        "locationName": "Chebika",
+        "summary": "Górska oaza, w której krótka skalista ścieżka prowadzi do źródła i małego wodospadu."
+      },
+      "t873790-stop-7": {
+        "title": "Tamerza",
+        "locationName": "Tamerza",
+        "summary": "Oaza w kanionie obok pozostałości wioski opuszczonej po powodzi w 1969 roku."
+      },
+      "t873790-stop-8": {
+        "title": "Ong Jemel",
+        "locationName": "Ong Jemel",
+        "summary": "Otwarte wydmy, skała w kształcie szyi wielbłąda i plan filmowy zbudowany do „Gwiezdnych wojen”."
+      },
+      "t873790-stop-9": {
+        "title": "Kairuan",
+        "locationName": "Kairuan",
+        "summary": "Założony w 670 roku i przebudowany za Aghlabidów, należy do najstarszych miejsc kultu w świecie islamu. Zwiedzający oglądają rozległy dziedziniec, antyczne kolumny i czworoboczny minaret."
+      },
+      "t873790-stop-10": {
+        "title": "Powrót",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -563,40 +762,44 @@
     ]
   },
   "el-jem-colosseum-guided-visit-t1135500": {
-    "title": "Zwiedzanie amfiteatru w El Dżem z przewodnikiem",
-    "subtitle": "Zwiedzanie amfiteatru w El Dżem z przewodnikiem",
-    "summary": "Zwiedzanie amfiteatru w El Dżem z przewodnikiem. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Zwiedzanie amfiteatru w El Dżem z przewodnikiem. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Amfiteatr w El Dżem",
+    "subtitle": "Pół dnia dla jednego wielkiego zabytku: rzymskiego amfiteatru w El Dżem, od areny po górne rzędy.",
+    "summary": "Pół dnia dla jednego wielkiego zabytku: rzymskiego amfiteatru w El Dżem, od areny po górne rzędy.",
+    "editorialDescription": "Pół dnia dla jednego wielkiego zabytku: rzymskiego amfiteatru w El Dżem, od areny po górne rzędy.",
     "durationLabel": "4 godz.",
     "destinationRegion": "Hammamet / Sousse / Tunis",
     "highlights": [
       "Amfiteatr w El Dżem"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Kierowca"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "To, czy bilet wstępu i przewodnik są w cenie, zależy od wybranej opcji. Potwierdzamy to w ofercie.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1135500-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Hammamet",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1135500-stop-2": {
         "title": "Amfiteatr w El Dżem",
         "locationName": "Amfiteatr w El Dżem",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Wielka rzymska arena starożytnego Thysdrus wyrasta wprost z niewielkiego miasteczka. Można wejść na arenę, do korytarzy pod nią i na wyższe kondygnacje."
       },
       "t1135500-stop-3": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Hammamet",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -607,52 +810,57 @@
     ]
   },
   "sahara-dream-4x4-matmata-and-tataouine-t1051141": {
-    "title": "Sahara Dream 4×4: Matmata i Tataouine",
-    "subtitle": "Sahara Dream 4×4: Matmata i Tataouine",
-    "summary": "Sahara Dream 4×4: Matmata i Tataouine. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Sahara Dream 4×4: Matmata i Tataouine. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Sahara 4×4: Matmata i Tatawin",
+    "subtitle": "Długi dzień z pięknym finałem: najpierw spichlerze i jaskiniowe domy, potem ciepłe źródło w Ksar Ghilane i zachód słońca nad wydmami.",
+    "summary": "Długi dzień z pięknym finałem: najpierw spichlerze i jaskiniowe domy, potem ciepłe źródło w Ksar Ghilane i zachód słońca nad wydmami.",
+    "editorialDescription": "Długi dzień z pięknym finałem: najpierw spichlerze i jaskiniowe domy, potem ciepłe źródło w Ksar Ghilane i zachód słońca nad wydmami.",
     "durationLabel": "12 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
+      "Ksar Hadada",
       "Matmata",
-      "Tataouine",
       "Ksar Ghilane"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Samochód 4×4 z kierowcą",
+      "Przewodnik",
+      "Obiad",
+      "Kolacja"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1051141-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1051141-stop-2": {
-        "title": "Matmata",
-        "locationName": "Matmata",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Warowny spichlerz, który stał się planem filmowym „Gwiezdnych wojen: Części I”."
       },
       "t1051141-stop-3": {
-        "title": "Tataouine",
-        "locationName": "Tataouine",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
       },
       "t1051141-stop-4": {
         "title": "Ksar Ghilane",
         "locationName": "Ksar Ghilane",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
       },
       "t1051141-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -663,52 +871,63 @@
     ]
   },
   "djerba-island-and-crocodile-park-in-a-day-t1051058": {
-    "title": "Dżerba i Park Krokodyli w jeden dzień",
-    "subtitle": "Dżerba i Park Krokodyli w jeden dzień",
-    "summary": "Dżerba i Park Krokodyli w jeden dzień. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Dżerba i Park Krokodyli w jeden dzień. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Dżerba i park krokodyli w jeden dzień",
+    "subtitle": "Uliczki targowe, sztuka uliczna, garncarz przy pracy i park krokodyli: urozmaicony dzień dla rodzin.",
+    "summary": "Uliczki targowe, sztuka uliczna, garncarz przy pracy i park krokodyli: urozmaicony dzień dla rodzin.",
+    "editorialDescription": "Uliczki targowe, sztuka uliczna, garncarz przy pracy i park krokodyli: urozmaicony dzień dla rodzin.",
     "durationLabel": "8 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
       "Houmt Souk",
-      "Erriadh",
-      "Crocodile Park near Midoun"
+      "Erriadh i Djerbahood",
+      "Guellala",
+      "Park krokodyli koło Midoun"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Przewodnik",
+      "Obiad",
+      "Bilety wstępu do wymienionych miejsc"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1051058-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1051058-stop-2": {
         "title": "Houmt Souk",
         "locationName": "Houmt Souk",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Główne miasto Dżerby: zadaszone uliczki targowe, małe place i kawiarnie."
       },
       "t1051058-stop-3": {
-        "title": "Erriadh",
-        "locationName": "Erriadh",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Erriadh i Djerbahood",
+        "locationName": "Erriadh i Djerbahood",
+        "summary": "Wioska, której białe ściany zdobią murale artystów z wielu krajów."
       },
       "t1051058-stop-4": {
-        "title": "Crocodile Park near Midoun",
-        "locationName": "Crocodile Park near Midoun",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Guellala",
+        "locationName": "Guellala",
+        "summary": "Wioska garncarzy, gdzie glinę wciąż formuje się i wypala ręcznie."
       },
       "t1051058-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Park krokodyli koło Midoun",
+        "locationName": "Park krokodyli koło Midoun",
+        "summary": "Krokodyle oglądane z podwyższonych pomostów w parku koło Midoun."
+      },
+      "t1051058-stop-6": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -719,14 +938,15 @@
     ]
   },
   "two-day-sahara-from-tunis-matmata-and-ksar-ghilane-t1353618": {
-    "title": "Dwudniowa Sahara z Tunisu: Matmata i Ksar Ghilane",
-    "subtitle": "Dwudniowa Sahara z Tunisu: Matmata i Ksar Ghilane",
-    "summary": "Dwudniowa Sahara z Tunisu: Matmata i Ksar Ghilane. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Dwudniowa Sahara z Tunisu: Matmata i Ksar Ghilane. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Dwa dni na Saharze z Tunisu: Matmata i Ksar Ghilane",
+    "subtitle": "Ze stolicy do jaskiniowych domów Matmaty i na noc na pustyni w Ksar Ghilane.",
+    "summary": "Ze stolicy do jaskiniowych domów Matmaty i na noc na pustyni w Ksar Ghilane.",
+    "editorialDescription": "Ze stolicy do jaskiniowych domów Matmaty i na noc na pustyni w Ksar Ghilane.",
     "durationLabel": "2 dni",
     "destinationRegion": "Tunis",
     "highlights": [
       "Matmata",
+      "Nocleg w obozie w Ksar Ghilane",
       "Ksar Ghilane"
     ],
     "included": [
@@ -736,34 +956,36 @@
       "Świadczenia spoza potwierdzonej oferty."
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Pełny program nie jest jeszcze potwierdzony. Dokładne przystanki i świadczenia otrzymasz w ofercie, zanim podejmiesz decyzję.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1353618-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1353618-stop-2": {
         "title": "Matmata",
         "locationName": "Matmata",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
       },
       "t1353618-stop-3": {
-        "title": "Ksar Ghilane",
-        "locationName": "Ksar Ghilane",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Nocleg w obozie w Ksar Ghilane",
+        "locationName": "Nocleg w obozie w Ksar Ghilane",
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
       },
       "t1353618-stop-4": {
         "title": "Ksar Ghilane",
         "locationName": "Ksar Ghilane",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
       },
       "t1353618-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -774,46 +996,68 @@
     ]
   },
   "ksar-ghilane-and-matmata-with-camp-night-t817137": {
-    "title": "Ksar Ghilane i Matmata z noclegiem na pustyni",
-    "subtitle": "Ksar Ghilane i Matmata z noclegiem na pustyni",
-    "summary": "Ksar Ghilane i Matmata z noclegiem na pustyni. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Ksar Ghilane i Matmata z noclegiem na pustyni. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Ksar Ghilane i Matmata z noclegiem w obozie",
+    "subtitle": "Przez solniska do wiosek wokół Tatawin, nocleg w obozie w oazie Ksar Ghilane i powrót przez Matmatę.",
+    "summary": "Przez solniska do wiosek wokół Tatawin, nocleg w obozie w oazie Ksar Ghilane i powrót przez Matmatę.",
+    "editorialDescription": "Przez solniska do wiosek wokół Tatawin, nocleg w obozie w oazie Ksar Ghilane i powrót przez Matmatę.",
     "durationLabel": "2 dni",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Ksar Ghilane",
+      "Słone jezioro Chahbania",
+      "Tatawin",
+      "Chenini",
+      "Nocleg w obozie w Ksar Ghilane",
       "Matmata"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Jeden nocleg w obozie na pustyni",
+      "Wszystkie posiłki od obiadu pierwszego dnia"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t817137-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t817137-stop-2": {
-        "title": "Ksar Ghilane",
-        "locationName": "Ksar Ghilane",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Słone jezioro Chahbania",
+        "locationName": "Słone jezioro Chahbania",
+        "summary": "Płaskie, jasne słone jezioro na drodze z Dżerby na południe."
       },
       "t817137-stop-3": {
-        "title": "Matmata",
-        "locationName": "Matmata",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Tatawin",
+        "locationName": "Tatawin",
+        "summary": "Targowe miasto południa wśród wzgórz z dawnymi ufortyfikowanymi spichlerzami."
       },
       "t817137-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
+      },
+      "t817137-stop-5": {
+        "title": "Nocleg w obozie w Ksar Ghilane",
+        "locationName": "Nocleg w obozie w Ksar Ghilane",
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
+      },
+      "t817137-stop-6": {
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
+      },
+      "t817137-stop-7": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -825,39 +1069,44 @@
   },
   "djerba-home-cooking-and-tasting-t1054570": {
     "title": "Domowe gotowanie i degustacja na Dżerbie",
-    "subtitle": "Domowe gotowanie i degustacja na Dżerbie",
-    "summary": "Domowe gotowanie i degustacja na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Domowe gotowanie i degustacja na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "subtitle": "Gotuj z miejscową rodziną w jej kuchni, a potem usiądź z nią do stołu i napij się herbaty.",
+    "summary": "Gotuj z miejscową rodziną w jej kuchni, a potem usiądź z nią do stołu i napij się herbaty.",
+    "editorialDescription": "Gotuj z miejscową rodziną w jej kuchni, a potem usiądź z nią do stołu i napij się herbaty.",
     "durationLabel": "3 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Midoun"
+      "Dom rodzinny na Dżerbie"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Gotowanie z miejscowym gospodarzem",
+      "Posiłek, który ugotujesz",
+      "Herbata"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1054570-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1054570-stop-2": {
-        "title": "Midoun",
-        "locationName": "Midoun",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Dom rodzinny na Dżerbie",
+        "locationName": "Dom rodzinny na Dżerbie",
+        "summary": "Ugotuj z gospodarzami tunezyjski posiłek, a potem zjedzcie go razem."
       },
       "t1054570-stop-3": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -868,52 +1117,56 @@
     ]
   },
   "tunis-medina-carthage-and-sidi-bou-said-from-tunis-or-sousse-t874709": {
-    "title": "Medyna Tunisu, Kartagina i Sidi Bou Saïd z Tunisu lub Susy",
-    "subtitle": "Medyna Tunisu, Kartagina i Sidi Bou Saïd z Tunisu lub Susy",
-    "summary": "Medyna Tunisu, Kartagina i Sidi Bou Saïd z Tunisu lub Susy. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Medyna Tunisu, Kartagina i Sidi Bou Saïd z Tunisu lub Susy. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Medyna w Tunisie, Kartagina i Sidi Bou Saïd z Tunisu lub Susy",
+    "subtitle": "Trzy klasyczne miejsca wokół stolicy w jeden dzień: suki starego miasta, rzymskie ruiny nad morzem i biało-niebieska wioska nad nimi.",
+    "summary": "Trzy klasyczne miejsca wokół stolicy w jeden dzień: suki starego miasta, rzymskie ruiny nad morzem i biało-niebieska wioska nad nimi.",
+    "editorialDescription": "Trzy klasyczne miejsca wokół stolicy w jeden dzień: suki starego miasta, rzymskie ruiny nad morzem i biało-niebieska wioska nad nimi.",
     "durationLabel": "8 godz.",
     "destinationRegion": "Tunis / Sousse",
     "highlights": [
       "Medyna w Tunisie",
-      "Kartagina i Termy Antoninusa",
-      "Sidi Bou Said"
+      "Kartagina",
+      "Sidi Bou Saïd"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Transport przez całą wycieczkę"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Bilet wstępu do Kartaginy",
+      "Napoje"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Przewodnik i obiad mogą być częścią wycieczki, zależnie od opcji. Potwierdzamy to w ofercie.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t874709-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t874709-stop-2": {
         "title": "Medyna w Tunisie",
         "locationName": "Medyna w Tunisie",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "W starym mieście pełnym zadaszonych suków, pałaców i cichych dziedzińców znajduje się około 700 zabytków. W jego sercu stoi meczet Az-Zajtuna."
       },
       "t874709-stop-3": {
-        "title": "Kartagina i Termy Antoninusa",
-        "locationName": "Kartagina i Termy Antoninusa",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "summary": "Ruiny największych rzymskich term w Afryce, tuż nad morzem, wśród pozostałości miasta, które niegdyś rywalizowało z Rzymem."
       },
       "t874709-stop-4": {
-        "title": "Sidi Bou Said",
-        "locationName": "Sidi Bou Said",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "summary": "Biało-niebieska wioska nad Zatoką Tuniską. Warto tu przyjechać dla nabijanych drzwi i zostać na miętową herbatę z widokiem."
       },
       "t874709-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -924,46 +1177,57 @@
     ]
   },
   "private-tataouine-and-chenini-4x4-with-lunch-t1051007": {
-    "title": "Wycieczka VIP 4×4 do Tataouine i Chenini z obiadem",
-    "subtitle": "Wycieczka VIP 4×4 do Tataouine i Chenini z obiadem",
-    "summary": "Wycieczka VIP 4×4 do Tataouine i Chenini z obiadem. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Wycieczka VIP 4×4 do Tataouine i Chenini z obiadem. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "VIP 4×4: Tatawin i Chenini z obiadem",
+    "subtitle": "Własny samochód 4×4 i przewodnik po górskich wioskach i spichlerzach wokół Tatawin, we własnym tempie, z obiadem.",
+    "summary": "Własny samochód 4×4 i przewodnik po górskich wioskach i spichlerzach wokół Tatawin, we własnym tempie, z obiadem.",
+    "editorialDescription": "Własny samochód 4×4 i przewodnik po górskich wioskach i spichlerzach wokół Tatawin, we własnym tempie, z obiadem.",
     "durationLabel": "8.5 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Tataouine",
-      "Chenini"
+      "Chenini",
+      "Ksar Hadada",
+      "Ksar Ouled Soltane"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Samochód 4×4 z kierowcą",
+      "Przewodnik",
+      "Obiad"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1051007-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1051007-stop-2": {
-        "title": "Tataouine",
-        "locationName": "Tataouine",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
-      },
-      "t1051007-stop-3": {
         "title": "Chenini",
         "locationName": "Chenini",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
+      },
+      "t1051007-stop-3": {
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Warowny spichlerz, który stał się planem filmowym „Gwiezdnych wojen: Części I”."
       },
       "t1051007-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "summary": "Sklepione spichlerze o wysokości do czterech kondygnacji wokół dwóch dziedzińców."
+      },
+      "t1051007-stop-5": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -974,40 +1238,45 @@
     ]
   },
   "djerba-introductory-scuba-dive-t1048528": {
-    "title": "Nurkowanie dla początkujących na Dżerbie",
-    "subtitle": "Nurkowanie dla początkujących na Dżerbie",
-    "summary": "Nurkowanie dla początkujących na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Nurkowanie dla początkujących na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Pierwsze nurkowanie na Dżerbie",
+    "subtitle": "Nigdy nie nurkowałeś? Poznaj podstawy na lądzie, a potem zejdź pod wodę z instruktorem u boku.",
+    "summary": "Nigdy nie nurkowałeś? Poznaj podstawy na lądzie, a potem zejdź pod wodę z instruktorem u boku.",
+    "editorialDescription": "Nigdy nie nurkowałeś? Poznaj podstawy na lądzie, a potem zejdź pod wodę z instruktorem u boku.",
     "durationLabel": "2 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Djerba coast"
+      "Rafa u wybrzeży Dżerby"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Sprzęt do nurkowania",
+      "Krótka lekcja przed nurkowaniem",
+      "Rejs",
+      "Jedno nurkowanie z instruktorem"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Zdjęcia pod wodą",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1048528-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1048528-stop-2": {
-        "title": "Djerba coast",
-        "locationName": "Djerba coast",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Rafa u wybrzeży Dżerby",
+        "locationName": "Rafa u wybrzeży Dżerby",
+        "summary": "Pierwsze nurkowanie z instruktorem u boku, po krótkiej lekcji podstaw."
       },
       "t1048528-stop-3": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1018,52 +1287,57 @@
     ]
   },
   "tataouine-and-chenini-star-wars-sites-t813684": {
-    "title": "Lokacje Gwiezdnych wojen w Tataouine i Chenini",
-    "subtitle": "Lokacje Gwiezdnych wojen w Tataouine i Chenini",
-    "summary": "Lokacje Gwiezdnych wojen w Tataouine i Chenini. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Lokacje Gwiezdnych wojen w Tataouine i Chenini. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Tatawin i Chenini śladami Gwiezdnych Wojen",
+    "subtitle": "Miasto, od którego wzięła nazwę planeta, wioska wykuta w zboczu i spichlerz, który stał się planem filmowym.",
+    "summary": "Miasto, od którego wzięła nazwę planeta, wioska wykuta w zboczu i spichlerz, który stał się planem filmowym.",
+    "editorialDescription": "Miasto, od którego wzięła nazwę planeta, wioska wykuta w zboczu i spichlerz, który stał się planem filmowym.",
     "durationLabel": "9 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Tataouine",
+      "Tatawin",
       "Chenini",
       "Ksar Hadada"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Obiad",
+      "Bilety wstępu do wymienionych miejsc"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t813684-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t813684-stop-2": {
-        "title": "Tataouine",
-        "locationName": "Tataouine",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Tatawin",
+        "locationName": "Tatawin",
+        "summary": "Targowe miasto południa wśród wzgórz z dawnymi ufortyfikowanymi spichlerzami."
       },
       "t813684-stop-3": {
         "title": "Chenini",
         "locationName": "Chenini",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
       },
       "t813684-stop-4": {
         "title": "Ksar Hadada",
         "locationName": "Ksar Hadada",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Warowny spichlerz, który stał się planem filmowym „Gwiezdnych wojen: Części I”."
       },
       "t813684-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1074,40 +1348,42 @@
     ]
   },
   "djerba-catamaran-sail-and-swim-t869617": {
-    "title": "Rejs katamaranem i kąpiel na Dżerbie",
-    "subtitle": "Rejs katamaranem i kąpiel na Dżerbie",
-    "summary": "Rejs katamaranem i kąpiel na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Rejs katamaranem i kąpiel na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Katamaran i kąpiel na Dżerbie",
+    "subtitle": "Trzy spokojne godziny na wodzie, z owocami na pokładzie i kąpielą, gdy morze jest spokojne.",
+    "summary": "Trzy spokojne godziny na wodzie, z owocami na pokładzie i kąpielą, gdy morze jest spokojne.",
+    "editorialDescription": "Trzy spokojne godziny na wodzie, z owocami na pokładzie i kąpielą, gdy morze jest spokojne.",
     "durationLabel": "3 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Djerba coast"
+      "Otwarte morze u wybrzeży Dżerby"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Woda i owoce na pokładzie"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t869617-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t869617-stop-2": {
-        "title": "Djerba coast",
-        "locationName": "Djerba coast",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Otwarte morze u wybrzeży Dżerby",
+        "locationName": "Otwarte morze u wybrzeży Dżerby",
+        "summary": "Czas pod żaglami i postój na kąpiel, gdy morze jest spokojne."
       },
       "t869617-stop-3": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1118,15 +1394,15 @@
     ]
   },
   "six-day-private-jeep-journey-into-the-sahara-t876561": {
-    "title": "Sześciodniowa wyprawa VIP jeepem na Saharę",
-    "subtitle": "Sześciodniowa wyprawa VIP jeepem na Saharę",
-    "summary": "Sześciodniowa wyprawa VIP jeepem na Saharę. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Sześciodniowa wyprawa VIP jeepem na Saharę. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Sześć dni VIP jeepem po Saharze",
+    "subtitle": "Sześć dni na południu z własnym jeepem i kierowcą. Trasę ustalamy wspólnie z Tobą.",
+    "summary": "Sześć dni na południu z własnym jeepem i kierowcą. Trasę ustalamy wspólnie z Tobą.",
+    "editorialDescription": "Sześć dni na południu z własnym jeepem i kierowcą. Trasę ustalamy wspólnie z Tobą.",
     "durationLabel": "6 dni",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Duz",
-      "Tozeur"
+      "Nocleg w obozie koło Douz",
+      "Nocleg w Tozeur"
     ],
     "included": [
       "Ostateczna lista świadczeń zostanie podana w ofercie."
@@ -1135,29 +1411,31 @@
       "Świadczenia spoza potwierdzonej oferty."
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Pełny program nie jest jeszcze potwierdzony. Dokładne przystanki i świadczenia otrzymasz w ofercie, zanim podejmiesz decyzję.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t876561-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t876561-stop-2": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Nocleg w obozie koło Douz",
+        "locationName": "Nocleg w obozie koło Douz",
+        "summary": "Oaza na skraju Wielkiego Ergu Wschodniego, gdzie kończy się droga, a zaczynają wydmy."
       },
       "t876561-stop-3": {
-        "title": "Tozeur",
-        "locationName": "Tozeur",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Nocleg w Tozeur",
+        "locationName": "Nocleg w Tozeur",
+        "summary": "Wzorzyste ceglane fasady w starej dzielnicy i ciągnący się kilometrami gaj palmowy."
       },
       "t876561-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1168,46 +1446,62 @@
     ]
   },
   "tataouine-chenini-and-nomad-heritage-t1135082": {
-    "title": "Tataouine, Chenini i dziedzictwo nomadów",
-    "subtitle": "Tataouine, Chenini i dziedzictwo nomadów",
-    "summary": "Tataouine, Chenini i dziedzictwo nomadów. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Tataouine, Chenini i dziedzictwo nomadów. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Tatawin, Chenini i dziedzictwo nomadów",
+    "subtitle": "Cztery wioski i spichlerze berberyjskiego południa, między nimi kamienista i piaszczysta pustynia, po drodze obiad.",
+    "summary": "Cztery wioski i spichlerze berberyjskiego południa, między nimi kamienista i piaszczysta pustynia, po drodze obiad.",
+    "editorialDescription": "Cztery wioski i spichlerze berberyjskiego południa, między nimi kamienista i piaszczysta pustynia, po drodze obiad.",
     "durationLabel": "8.5 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Tataouine",
+      "Ksar Hadada",
+      "Ksar Ouled Soltane",
+      "Guermessa",
       "Chenini"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Obiad"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1135082-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1135082-stop-2": {
-        "title": "Tataouine",
-        "locationName": "Tataouine",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Ksar Hadada",
+        "locationName": "Ksar Hadada",
+        "summary": "Warowny spichlerz, który stał się planem filmowym „Gwiezdnych wojen: Części I”."
       },
       "t1135082-stop-3": {
-        "title": "Chenini",
-        "locationName": "Chenini",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Ksar Ouled Soltane",
+        "locationName": "Ksar Ouled Soltane",
+        "summary": "Sklepione spichlerze o wysokości do czterech kondygnacji wokół dwóch dziedzińców."
       },
       "t1135082-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Guermessa",
+        "locationName": "Guermessa",
+        "summary": "Cicha berberyjska wioska z kamiennymi domami pod skalnym grzbietem."
+      },
+      "t1135082-stop-5": {
+        "title": "Chenini",
+        "locationName": "Chenini",
+        "summary": "Berberyjska wioska wtopiona w zbocze, z białym meczetem nad domami."
+      },
+      "t1135082-stop-6": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1218,46 +1512,72 @@
     ]
   },
   "douz-and-tozeur-sahara-express-from-the-coast-t873361": {
-    "title": "Sahara Express do Douz i Tozeur z wybrzeża",
-    "subtitle": "Sahara Express do Douz i Tozeur z wybrzeża",
-    "summary": "Sahara Express do Douz i Tozeur z wybrzeża. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Sahara Express do Douz i Tozeur z wybrzeża. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Douz i Tozeur ekspresowo z wybrzeża",
+    "subtitle": "Dwa pełne dni: Kairuan i Matmata w drodze na południe, noc w namiocie koło Douz, potem Tozeur i oaza Chebika.",
+    "summary": "Dwa pełne dni: Kairuan i Matmata w drodze na południe, noc w namiocie koło Douz, potem Tozeur i oaza Chebika.",
+    "editorialDescription": "Dwa pełne dni: Kairuan i Matmata w drodze na południe, noc w namiocie koło Douz, potem Tozeur i oaza Chebika.",
     "durationLabel": "2 dni",
     "destinationRegion": "Hammamet / Sousse / Tunis",
     "highlights": [
-      "Duz",
-      "Tozeur"
+      "Kairuan",
+      "Matmata",
+      "Nocleg w obozie koło Douz",
+      "Tozeur",
+      "Chebika"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Jeden nocleg w obozie na pustyni",
+      "Śniadanie",
+      "Dwa obiady",
+      "Kolacja"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t873361-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Hammamet",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t873361-stop-2": {
-        "title": "Duz",
-        "locationName": "Duz",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Kairuan",
+        "locationName": "Kairuan",
+        "summary": "Założony w 670 roku i przebudowany za Aghlabidów, należy do najstarszych miejsc kultu w świecie islamu. Zwiedzający oglądają rozległy dziedziniec, antyczne kolumny i czworoboczny minaret."
       },
       "t873361-stop-3": {
-        "title": "Tozeur",
-        "locationName": "Tozeur",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Matmata",
+        "locationName": "Matmata",
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
       },
       "t873361-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Nocleg w obozie koło Douz",
+        "locationName": "Nocleg w obozie koło Douz",
+        "summary": "Oaza na skraju Wielkiego Ergu Wschodniego, gdzie kończy się droga, a zaczynają wydmy."
+      },
+      "t873361-stop-5": {
+        "title": "Tozeur",
+        "locationName": "Tozeur",
+        "summary": "Wzorzyste ceglane fasady w starej dzielnicy i ciągnący się kilometrami gaj palmowy."
+      },
+      "t873361-stop-6": {
+        "title": "Chebika",
+        "locationName": "Chebika",
+        "summary": "Górska oaza, w której krótka skalista ścieżka prowadzi do źródła i małego wodospadu."
+      },
+      "t873361-stop-7": {
+        "title": "Powrót",
         "locationName": "Hammamet",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1268,14 +1588,14 @@
     ]
   },
   "private-desert-bivouac-and-star-wars-adventure-t875987": {
-    "title": "Biwak VIP na pustyni i Gwiezdne wojny",
-    "subtitle": "Biwak VIP na pustyni i Gwiezdne wojny",
-    "summary": "Biwak VIP na pustyni i Gwiezdne wojny. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Biwak VIP na pustyni i Gwiezdne wojny. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "VIP biwak na pustyni i Gwiezdne Wojny",
+    "subtitle": "Dwa dni tylko dla Waszej grupy: noc na pustyni w Ksar Ghilane i znane z filmów jaskiniowe domy Matmaty.",
+    "summary": "Dwa dni tylko dla Waszej grupy: noc na pustyni w Ksar Ghilane i znane z filmów jaskiniowe domy Matmaty.",
+    "editorialDescription": "Dwa dni tylko dla Waszej grupy: noc na pustyni w Ksar Ghilane i znane z filmów jaskiniowe domy Matmaty.",
     "durationLabel": "2 dni",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Ksar Ghilane",
+      "Nocleg w obozie w Ksar Ghilane",
       "Matmata"
     ],
     "included": [
@@ -1285,29 +1605,31 @@
       "Świadczenia spoza potwierdzonej oferty."
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Pełny program nie jest jeszcze potwierdzony. Dokładne przystanki i świadczenia otrzymasz w ofercie, zanim podejmiesz decyzję.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t875987-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t875987-stop-2": {
-        "title": "Ksar Ghilane",
-        "locationName": "Ksar Ghilane",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Nocleg w obozie w Ksar Ghilane",
+        "locationName": "Nocleg w obozie w Ksar Ghilane",
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
       },
       "t875987-stop-3": {
         "title": "Matmata",
         "locationName": "Matmata",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Domy wykute w ziemi wokół zagłębionych dziedzińców, chłodne latem i ciepłe zimą."
       },
       "t875987-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1318,40 +1640,50 @@
     ]
   },
   "ksar-ghilane-oasis-4x4-and-camel-ride-t1068236": {
-    "title": "Oaza Ksar Ghilane: 4×4 i przejażdżka na wielbłądzie",
-    "subtitle": "Oaza Ksar Ghilane: 4×4 i przejażdżka na wielbłądzie",
-    "summary": "Oaza Ksar Ghilane: 4×4 i przejażdżka na wielbłądzie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Oaza Ksar Ghilane: 4×4 i przejażdżka na wielbłądzie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Oaza Ksar Ghilane 4×4 i przejażdżka na wielbłądzie",
+    "subtitle": "Samochodem 4×4 z Dżerby na wydmy: po drodze dawny spichlerz, kąpiel w ciepłym źródle i krótka przejażdżka na wielbłądzie.",
+    "summary": "Samochodem 4×4 z Dżerby na wydmy: po drodze dawny spichlerz, kąpiel w ciepłym źródle i krótka przejażdżka na wielbłądzie.",
+    "editorialDescription": "Samochodem 4×4 z Dżerby na wydmy: po drodze dawny spichlerz, kąpiel w ciepłym źródle i krótka przejażdżka na wielbłądzie.",
     "durationLabel": "12 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
+      "Ksar Hallouf",
       "Ksar Ghilane"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Samochód 4×4 z kierowcą",
+      "Lokalny przewodnik",
+      "Krótka przejażdżka na wielbłądzie"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1068236-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1068236-stop-2": {
-        "title": "Ksar Ghilane",
-        "locationName": "Ksar Ghilane",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Ksar Hallouf",
+        "locationName": "Ksar Hallouf",
+        "summary": "Dawny ufortyfikowany spichlerz nad doliną oliwek i palm."
       },
       "t1068236-stop-3": {
-        "title": "Miejsce powrotu",
+        "title": "Ksar Ghilane",
+        "locationName": "Ksar Ghilane",
+        "summary": "Ciepłe źródło wśród tamaryszków, wysokie wydmy i pozostałości niewielkiego rzymskiego fortu."
+      },
+      "t1068236-stop-4": {
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1362,46 +1694,50 @@
     ]
   },
   "zarzis-and-hessi-jerbi-coastal-day-t1375199": {
-    "title": "Wybrzeże Zarzis i Hessi Jerbi",
-    "subtitle": "Wybrzeże Zarzis i Hessi Jerbi",
-    "summary": "Wybrzeże Zarzis i Hessi Jerbi. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Wybrzeże Zarzis i Hessi Jerbi. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Dzień na wybrzeżu Zarzis i Hessi Jerbi",
+    "subtitle": "Dzień na plaży na stałym lądzie: krótka wizyta w Zarzis, potem piasek, obiad i krótki rejs w Hessi Jerbi.",
+    "summary": "Dzień na plaży na stałym lądzie: krótka wizyta w Zarzis, potem piasek, obiad i krótki rejs w Hessi Jerbi.",
+    "editorialDescription": "Dzień na plaży na stałym lądzie: krótka wizyta w Zarzis, potem piasek, obiad i krótki rejs w Hessi Jerbi.",
     "durationLabel": "7 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
       "Zarzis",
-      "Hessi Jerbi coast"
+      "Plaża Hessi Jerbi"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Odbiór z hotelu i powrót",
+      "Rejs",
+      "Obiad"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Napoje",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1375199-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1375199-stop-2": {
         "title": "Zarzis",
         "locationName": "Zarzis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Nadmorskie miasto na stałym lądzie, naprzeciwko Dżerby."
       },
       "t1375199-stop-3": {
-        "title": "Hessi Jerbi coast",
-        "locationName": "Hessi Jerbi coast",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Plaża Hessi Jerbi",
+        "locationName": "Plaża Hessi Jerbi",
+        "summary": "Czas na plaży, obiad i krótki rejs po spokojnej wodzie."
       },
       "t1375199-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1413,45 +1749,49 @@
   },
   "carthage-and-sidi-bou-said-at-dusk-t1058293": {
     "title": "Kartagina i Sidi Bou Saïd o zmierzchu",
-    "subtitle": "Kartagina i Sidi Bou Saïd o zmierzchu",
-    "summary": "Kartagina i Sidi Bou Saïd o zmierzchu. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Kartagina i Sidi Bou Saïd o zmierzchu. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "subtitle": "Zobacz Kartaginę, gdy upał minie, a potem obejrzyj zachód słońca z tarasów Sidi Bou Saïd.",
+    "summary": "Zobacz Kartaginę, gdy upał minie, a potem obejrzyj zachód słońca z tarasów Sidi Bou Saïd.",
+    "editorialDescription": "Zobacz Kartaginę, gdy upał minie, a potem obejrzyj zachód słońca z tarasów Sidi Bou Saïd.",
     "durationLabel": "6 godz.",
     "destinationRegion": "Tunis / Hammamet / Sousse",
     "highlights": [
-      "Kartagina i Termy Antoninusa",
-      "Sidi Bou Said"
+      "Kartagina",
+      "Sidi Bou Saïd"
     ],
     "included": [
-      "Ostateczna lista świadczeń zostanie podana w ofercie."
+      "Transport przez całą wycieczkę",
+      "Lokalny przewodnik",
+      "Czas wolny w Sidi Bou Saïd"
     ],
     "excluded": [
-      "Świadczenia spoza potwierdzonej oferty."
+      "Bilet wstępu do Kartaginy",
+      "Napiwki"
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1058293-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1058293-stop-2": {
-        "title": "Kartagina i Termy Antoninusa",
-        "locationName": "Kartagina i Termy Antoninusa",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "summary": "Ruiny największych rzymskich term w Afryce, tuż nad morzem, wśród pozostałości miasta, które niegdyś rywalizowało z Rzymem."
       },
       "t1058293-stop-3": {
-        "title": "Sidi Bou Said",
-        "locationName": "Sidi Bou Said",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "summary": "Biało-niebieska wioska nad Zatoką Tuniską. Warto tu przyjechać dla nabijanych drzwi i zostać na miętową herbatę z widokiem."
       },
       "t1058293-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Tunis",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1462,15 +1802,14 @@
     ]
   },
   "short-djerba-dolphin-watching-boat-trip-t1054655": {
-    "title": "Krótki rejs w poszukiwaniu delfinów z Dżerby",
-    "subtitle": "Krótki rejs w poszukiwaniu delfinów z Dżerby",
-    "summary": "Krótki rejs w poszukiwaniu delfinów z Dżerby. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Krótki rejs w poszukiwaniu delfinów z Dżerby. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Krótki rejs z obserwacją delfinów na Dżerbie",
+    "subtitle": "Dwie godziny wzdłuż wybrzeża w poszukiwaniu delfinów, a reszta dnia zostaje wolna.",
+    "summary": "Dwie godziny wzdłuż wybrzeża w poszukiwaniu delfinów, a reszta dnia zostaje wolna.",
+    "editorialDescription": "Dwie godziny wzdłuż wybrzeża w poszukiwaniu delfinów, a reszta dnia zostaje wolna.",
     "durationLabel": "2 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Houmt Souk",
-      "Djerba coast"
+      "Wybrzeże Dżerby"
     ],
     "included": [
       "Ostateczna lista świadczeń zostanie podana w ofercie."
@@ -1479,29 +1818,26 @@
       "Świadczenia spoza potwierdzonej oferty."
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Pełny program nie jest jeszcze potwierdzony. Dokładne przystanki i świadczenia otrzymasz w ofercie, zanim podejmiesz decyzję.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1054655-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1054655-stop-2": {
-        "title": "Houmt Souk",
-        "locationName": "Houmt Souk",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Wybrzeże Dżerby",
+        "locationName": "Wybrzeże Dżerby",
+        "summary": "Łódź płynie wzdłuż wybrzeża w poszukiwaniu delfinów. Żyją na wolności, więc spotkanie nie jest pewne."
       },
       "t1054655-stop-3": {
-        "title": "Djerba coast",
-        "locationName": "Djerba coast",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
-      },
-      "t1054655-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1512,15 +1848,15 @@
     ]
   },
   "djerba-heritage-villages-and-street-art-t1365297": {
-    "title": "Wioski, dziedzictwo i street art na Dżerbie",
-    "subtitle": "Wioski, dziedzictwo i street art na Dżerbie",
-    "summary": "Wioski, dziedzictwo i street art na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Wioski, dziedzictwo i street art na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Dżerba: zabytkowe wioski i sztuka uliczna",
+    "subtitle": "Dzień przez całą wyspę: targ w Houmt Souk, malowane ściany Erriadh i garncarze z Guellali.",
+    "summary": "Dzień przez całą wyspę: targ w Houmt Souk, malowane ściany Erriadh i garncarze z Guellali.",
+    "editorialDescription": "Dzień przez całą wyspę: targ w Houmt Souk, malowane ściany Erriadh i garncarze z Guellali.",
     "durationLabel": "8 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
       "Houmt Souk",
-      "Erriadh",
+      "Erriadh i Djerbahood",
       "Guellala"
     ],
     "included": [
@@ -1530,34 +1866,36 @@
       "Świadczenia spoza potwierdzonej oferty."
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Pełny program nie jest jeszcze potwierdzony. Dokładne przystanki i świadczenia otrzymasz w ofercie, zanim podejmiesz decyzję.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1365297-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1365297-stop-2": {
         "title": "Houmt Souk",
         "locationName": "Houmt Souk",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Główne miasto Dżerby: zadaszone uliczki targowe, małe place i kawiarnie."
       },
       "t1365297-stop-3": {
-        "title": "Erriadh",
-        "locationName": "Erriadh",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Erriadh i Djerbahood",
+        "locationName": "Erriadh i Djerbahood",
+        "summary": "Wioska, której białe ściany zdobią murale artystów z wielu krajów."
       },
       "t1365297-stop-4": {
         "title": "Guellala",
         "locationName": "Guellala",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Wioska garncarzy, gdzie glinę wciąż formuje się i wypala ręcznie."
       },
       "t1365297-stop-5": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1568,14 +1906,14 @@
     ]
   },
   "hammamet-sheherazade-dinner-show-t1150159": {
-    "title": "Kolacja i pokaz Szeherezada w Hammamecie",
-    "subtitle": "Kolacja i pokaz Szeherezada w Hammamecie",
-    "summary": "Kolacja i pokaz Szeherezada w Hammamecie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Kolacja i pokaz Szeherezada w Hammamecie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Kolacja z pokazem Szeherezada w Hammamecie",
+    "subtitle": "Wieczór z kolacją, muzyką i tańcem w Hammamecie po dniu na plaży.",
+    "summary": "Wieczór z kolacją, muzyką i tańcem w Hammamecie po dniu na plaży.",
+    "editorialDescription": "Wieczór z kolacją, muzyką i tańcem w Hammamecie po dniu na plaży.",
     "durationLabel": "3 godz.",
     "destinationRegion": "Hammamet",
     "highlights": [
-      "Medyna i kasba w Hammamet"
+      "Kolacja z pokazem w Hammamecie"
     ],
     "included": [
       "Ostateczna lista świadczeń zostanie podana w ofercie."
@@ -1584,24 +1922,26 @@
       "Świadczenia spoza potwierdzonej oferty."
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Pełny program nie jest jeszcze potwierdzony. Dokładne przystanki i świadczenia otrzymasz w ofercie, zanim podejmiesz decyzję.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1150159-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Hammamet",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1150159-stop-2": {
-        "title": "Medyna i kasba w Hammamet",
-        "locationName": "Medyna i kasba w Hammamet",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Kolacja z pokazem w Hammamecie",
+        "locationName": "Kolacja z pokazem w Hammamecie",
+        "summary": "Kolacja przy stoliku, a na scenie muzyka i taniec."
       },
       "t1150159-stop-3": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Hammamet",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [
@@ -1612,15 +1952,14 @@
     ]
   },
   "djerba-dolphin-cruise-t1054623": {
-    "title": "Rejs obserwacyjny delfinów na Dżerbie",
-    "subtitle": "Rejs obserwacyjny delfinów na Dżerbie",
-    "summary": "Rejs obserwacyjny delfinów na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
-    "editorialDescription": "Rejs obserwacyjny delfinów na Dżerbie. Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem.",
+    "title": "Rejs z delfinami na Dżerbie",
+    "subtitle": "Nieco dłużej na wodzie niż krótki rejs, z większą ilością czasu na wypatrywanie delfinów.",
+    "summary": "Nieco dłużej na wodzie niż krótki rejs, z większą ilością czasu na wypatrywanie delfinów.",
+    "editorialDescription": "Nieco dłużej na wodzie niż krótki rejs, z większą ilością czasu na wypatrywanie delfinów.",
     "durationLabel": "2.5 godz.",
     "destinationRegion": "Djerba",
     "highlights": [
-      "Houmt Souk",
-      "Djerba coast"
+      "Wybrzeże Dżerby"
     ],
     "included": [
       "Ostateczna lista świadczeń zostanie podana w ofercie."
@@ -1629,29 +1968,181 @@
       "Świadczenia spoza potwierdzonej oferty."
     ],
     "goodToKnow": [
-      "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Pełny program nie jest jeszcze potwierdzony. Dokładne przystanki i świadczenia otrzymasz w ofercie, zanim podejmiesz decyzję.",
+      "Punkty na mapie są przybliżone."
     ],
     "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
     "checkpoints": {
       "t1054623-stop-1": {
-        "title": "Miejsce wyjazdu",
+        "title": "Odbiór",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       },
       "t1054623-stop-2": {
-        "title": "Houmt Souk",
-        "locationName": "Houmt Souk",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "title": "Wybrzeże Dżerby",
+        "locationName": "Wybrzeże Dżerby",
+        "summary": "Łódź płynie wzdłuż wybrzeża w poszukiwaniu delfinów. Żyją na wolności, więc spotkanie nie jest pewne."
       },
       "t1054623-stop-3": {
-        "title": "Djerba coast",
-        "locationName": "Djerba coast",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
-      },
-      "t1054623-stop-4": {
-        "title": "Miejsce powrotu",
+        "title": "Powrót",
         "locationName": "Djerba",
-        "summary": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Jak potwierdzić odbiór i świadczenia?",
+        "answer": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      }
+    ]
+  },
+  "carthage-and-sidi-bou-said-half-day-t1058311": {
+    "title": "Kartagina i Sidi Bou Saïd w pół dnia",
+    "subtitle": "Ruiny Kartaginy i biało-niebieskie uliczki Sidi Bou Saïd podczas jednej krótkiej wycieczki. Resztę dnia zostawiasz na plażę.",
+    "summary": "Ruiny Kartaginy i biało-niebieskie uliczki Sidi Bou Saïd podczas jednej krótkiej wycieczki. Resztę dnia zostawiasz na plażę.",
+    "editorialDescription": "Ruiny Kartaginy i biało-niebieskie uliczki Sidi Bou Saïd podczas jednej krótkiej wycieczki. Resztę dnia zostawiasz na plażę.",
+    "durationLabel": "4,5 godz.",
+    "destinationRegion": "Hammamet / Susa / Tunis",
+    "highlights": [
+      "Kartagina",
+      "Sidi Bou Saïd"
+    ],
+    "included": [
+      "Transport przez całą wycieczkę",
+      "Przewodnik",
+      "Czas wolny w Sidi Bou Saïd"
+    ],
+    "excluded": [
+      "Bilet wstępu do Kartaginy",
+      "Posiłki i napoje"
+    ],
+    "goodToKnow": [
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
+    ],
+    "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
+    "checkpoints": {
+      "t1058311-stop-1": {
+        "title": "Odbiór",
+        "locationName": "Hammamet",
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
+      },
+      "t1058311-stop-2": {
+        "title": "Kartagina",
+        "locationName": "Kartagina",
+        "summary": "Ruiny największych rzymskich term w Afryce, tuż nad morzem, wśród pozostałości miasta, które niegdyś rywalizowało z Rzymem."
+      },
+      "t1058311-stop-3": {
+        "title": "Sidi Bou Saïd",
+        "locationName": "Sidi Bou Saïd",
+        "summary": "Biało-niebieska wioska nad Zatoką Tuniską. Warto tu przyjechać dla nabijanych drzwi i zostać na miętową herbatę z widokiem."
+      },
+      "t1058311-stop-4": {
+        "title": "Powrót",
+        "locationName": "Hammamet",
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Jak potwierdzić odbiór i świadczenia?",
+        "answer": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      }
+    ]
+  },
+  "djerba-sunset-and-dolphin-cruise-t1353415": {
+    "title": "Rejs o zachodzie słońca z delfinami na Dżerbie",
+    "subtitle": "Wieczór na wodzie: wypatrywanie delfinów wzdłuż wybrzeża, a potem zachód słońca z napojem w dłoni.",
+    "summary": "Wieczór na wodzie: wypatrywanie delfinów wzdłuż wybrzeża, a potem zachód słońca z napojem w dłoni.",
+    "editorialDescription": "Wieczór na wodzie: wypatrywanie delfinów wzdłuż wybrzeża, a potem zachód słońca z napojem w dłoni.",
+    "durationLabel": "3,5 godz.",
+    "destinationRegion": "Djerba",
+    "highlights": [
+      "Wybrzeże Dżerby",
+      "Wybrzeże przy Borj El Kebir"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót",
+      "Rejs",
+      "Napoje bezalkoholowe i owoce na pokładzie",
+      "Ubezpieczenie pasażerów"
+    ],
+    "excluded": [
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
+    ],
+    "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
+    "checkpoints": {
+      "t1353415-stop-1": {
+        "title": "Odbiór",
+        "locationName": "Djerba",
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
+      },
+      "t1353415-stop-2": {
+        "title": "Wybrzeże Dżerby",
+        "locationName": "Wybrzeże Dżerby",
+        "summary": "Łódź płynie wzdłuż wybrzeża w poszukiwaniu delfinów. Żyją na wolności, więc spotkanie nie jest pewne."
+      },
+      "t1353415-stop-3": {
+        "title": "Wybrzeże przy Borj El Kebir",
+        "locationName": "Wybrzeże przy Borj El Kebir",
+        "summary": "Dawny fort w Houmt Souk widziany z wody w wieczornym świetle."
+      },
+      "t1353415-stop-4": {
+        "title": "Powrót",
+        "locationName": "Djerba",
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
+      }
+    },
+    "faqs": [
+      {
+        "question": "Jak potwierdzić odbiór i świadczenia?",
+        "answer": "Miejsce odbioru, dokładna trasa i świadczenia zostaną potwierdzone przez organizatora przed wyjazdem."
+      }
+    ]
+  },
+  "djerba-seafood-meal-by-the-sea-t1378063": {
+    "title": "Obiad lub kolacja z owocami morza nad morzem, Dżerba",
+    "subtitle": "Zasiądź do ryb i owoców morza nad samym morzem, w południe lub wieczorem, z zapewnionym dojazdem z hotelu.",
+    "summary": "Zasiądź do ryb i owoców morza nad samym morzem, w południe lub wieczorem, z zapewnionym dojazdem z hotelu.",
+    "editorialDescription": "Zasiądź do ryb i owoców morza nad samym morzem, w południe lub wieczorem, z zapewnionym dojazdem z hotelu.",
+    "durationLabel": "2,5 godz.",
+    "destinationRegion": "Djerba",
+    "highlights": [
+      "Restauracja rybna nad morzem"
+    ],
+    "included": [
+      "Odbiór z hotelu i powrót",
+      "Przystawki",
+      "Menu z ryb i owoców morza"
+    ],
+    "excluded": [
+      "Napiwki"
+    ],
+    "goodToKnow": [
+      "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem.",
+      "Punkty na mapie są przybliżone."
+    ],
+    "cancellationPolicy": "Warunki anulowania zostaną potwierdzone w ofercie.",
+    "checkpoints": {
+      "t1378063-stop-1": {
+        "title": "Odbiór",
+        "locationName": "Djerba",
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
+      },
+      "t1378063-stop-2": {
+        "title": "Restauracja rybna nad morzem",
+        "locationName": "Restauracja rybna nad morzem",
+        "summary": "Najpierw przystawki, potem ryby i owoce morza przy stoliku blisko wody."
+      },
+      "t1378063-stop-3": {
+        "title": "Powrót",
+        "locationName": "Djerba",
+        "summary": "Godzinę i miejsce odbioru potwierdzamy przed wyjazdem."
       }
     },
     "faqs": [

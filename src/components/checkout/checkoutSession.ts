@@ -1,13 +1,10 @@
 import { z } from "zod";
-import type { ActiveLocale } from "@/config/locales";
-import { getMessages } from "@/lib/i18n";
 import type {
+  CheckoutDraft,
   DepartureHubSlug,
-  PickupLocation,
   Tour,
-  Traveller,
+  TourVariant,
 } from "@/types/domain";
-import { tx } from "@/lib/i18n/catalog";
 
 export const CHECKOUT_CUSTOMER_STORAGE_KEY = "adaymore_checkout_customer_v1";
 export const CHECKOUT_CUSTOMER_DRAFT_STORAGE_KEY =
@@ -20,70 +17,18 @@ const LEGACY_CHECKOUT_CUSTOMER_KEY = "tunaya_checkout_customer_v1";
 const LEGACY_CHECKOUT_CUSTOMER_DRAFT_KEY = "tunaya_checkout_customer_draft_v1";
 const LEGACY_CHECKOUT_PROGRESS_KEY = "tunaya_checkout_progress_v1";
 
-export type CheckoutPageStep = 1 | 2 | 3 | 4 | 5;
-
-export function createCheckoutContactSchema(locale: ActiveLocale = "en") {
-  const v = getMessages(locale).checkout.validation;
-  return z.object({
-    firstName: z.string().trim().min(1, v.firstNameRequired),
-    lastName: z.string().trim().min(1, v.lastNameRequired),
-    email: z.string().trim().email(v.emailInvalid),
-    phone: z.string().trim().min(6, v.phoneRequired),
-    whatsapp: z.string().trim().optional(),
-    nationality: z
-      .string()
-      .trim()
-      .min(
-        2,
-        tx(locale, "Country / nationality is required.", "Podaj kraj / narodowość."),
-      ),
-  });
-}
-
-export function createCheckoutPickupSchema() {
-  return z.object({
-    pickupHotel: z.string().trim(),
-    leadTravellerNotes: z.string().trim().max(500).optional(),
-    specialRequests: z.string().trim().max(1000).optional(),
-  });
-}
-
-export function createCheckoutCustomerSchema(locale: ActiveLocale = "en") {
-  return createCheckoutContactSchema(locale).merge(
-    createCheckoutPickupSchema(),
-  );
-}
-
-export const CheckoutCustomerSchema = createCheckoutCustomerSchema("en");
-
-export type CheckoutContactInfo = z.infer<
-  ReturnType<typeof createCheckoutContactSchema>
->;
-export type CheckoutPickupInfo = z.infer<
-  ReturnType<typeof createCheckoutPickupSchema>
->;
-export type CheckoutCustomerInfo = z.infer<typeof CheckoutCustomerSchema>;
-export type CheckoutCustomerDraft = Partial<CheckoutCustomerInfo>;
-
-const CheckoutProgressSchema = z.object({
-  step: z.union([
-    z.literal(1),
-    z.literal(2),
-    z.literal(3),
-    z.literal(4),
-    z.literal(5),
-  ]),
-  maxReachableStep: z.union([
-    z.literal(1),
-    z.literal(2),
-    z.literal(3),
-    z.literal(4),
-    z.literal(5),
-  ]),
-  tourSlug: z.string(),
+const CheckoutCustomerSchema = z.object({
+  firstName: z.string().trim().min(1),
+  lastName: z.string().trim().min(1),
+  email: z.string().trim().email(),
+  phone: z.string().trim().min(6),
+  whatsapp: z.string().trim().optional(),
+  pickupHotel: z.string().trim(),
+  specialRequests: z.string().trim().max(1500).optional(),
 });
 
-export type CheckoutProgress = z.infer<typeof CheckoutProgressSchema>;
+export type CheckoutCustomerInfo = z.infer<typeof CheckoutCustomerSchema>;
+export type CheckoutCustomerDraft = Partial<CheckoutCustomerInfo>;
 
 function hasBrowserStorage(): boolean {
   return (
@@ -162,73 +107,6 @@ export function saveCheckoutCustomerDraft(draft: CheckoutCustomerDraft): void {
   }
 }
 
-export function getSavedCheckoutTravellers(): Traveller[] {
-  if (!hasBrowserStorage()) return [];
-  try {
-    const raw = window.sessionStorage.getItem(CHECKOUT_TRAVELLERS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Traveller[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-export function saveCheckoutTravellers(travellers: Traveller[]): void {
-  if (!hasBrowserStorage()) return;
-  try {
-    window.sessionStorage.setItem(
-      CHECKOUT_TRAVELLERS_STORAGE_KEY,
-      JSON.stringify(travellers),
-    );
-  } catch {
-    // Ignore storage quota or private mode errors
-  }
-}
-
-export function getSavedCheckoutProgress(
-  tourSlug: string,
-): { step: CheckoutPageStep; maxReachableStep: CheckoutPageStep } | null {
-  if (!hasBrowserStorage()) return null;
-  try {
-    const raw = readSessionItem(
-      CHECKOUT_PROGRESS_STORAGE_KEY,
-      LEGACY_CHECKOUT_PROGRESS_KEY,
-    );
-    if (!raw) return null;
-    const parsed = CheckoutProgressSchema.safeParse(JSON.parse(raw));
-    if (!parsed.success || parsed.data.tourSlug !== tourSlug) return null;
-    return {
-      step: parsed.data.step,
-      maxReachableStep: parsed.data.maxReachableStep,
-    };
-  } catch {
-    return null;
-  }
-}
-
-export function saveCheckoutProgress(progress: CheckoutProgress): void {
-  if (!hasBrowserStorage()) return;
-  try {
-    window.sessionStorage.setItem(
-      CHECKOUT_PROGRESS_STORAGE_KEY,
-      JSON.stringify(progress),
-    );
-  } catch {
-    // Ignore storage quota or private mode errors
-  }
-}
-
-export function clearCheckoutProgress(): void {
-  if (!hasBrowserStorage()) return;
-  try {
-    window.sessionStorage.removeItem(CHECKOUT_PROGRESS_STORAGE_KEY);
-    window.sessionStorage.removeItem(LEGACY_CHECKOUT_PROGRESS_KEY);
-  } catch {
-    // Ignore
-  }
-}
-
 export function clearCheckoutCustomer(): void {
   if (!hasBrowserStorage()) return;
   try {
@@ -271,13 +149,21 @@ export function resolveTourAndSelection(
   return { tour, departureOption, variant };
 }
 
-export function resolvePickupLocationsForOption(
-  allPickups: PickupLocation[],
-  citySlug: DepartureHubSlug,
-  allowedIds: string[],
-): PickupLocation[] {
-  const cityPickups = allPickups.filter((loc) => loc.citySlug === citySlug);
-  if (allowedIds.length === 0) return cityPickups;
-  const matched = cityPickups.filter((loc) => allowedIds.includes(loc.id));
-  return matched.length > 0 ? matched : cityPickups;
+/** Opens the booking on the excursion's page: the panel, or on a phone its sheet. */
+export const BOOKING_HASH = "#book";
+
+/** The trip as chosen, in the form the excursion's page reads from its address. */
+export function bookingChoiceQuery(draft: CheckoutDraft, variant: TourVariant): string {
+  const query = new URLSearchParams({
+    city: draft.departureCitySlug,
+    date: draft.date,
+    adults: String(draft.adults),
+    children: String(draft.children),
+    tier: variant.tourType === "private" ? "vip" : "standard",
+    option: variant.id,
+  });
+  if (draft.pickupHotelId) query.set("hotel", draft.pickupHotelId);
+  else if (draft.pickupHotel.trim()) query.set("hotelName", draft.pickupHotel.trim());
+  if (draft.pickupSession) query.set("session", draft.pickupSession);
+  return query.toString();
 }

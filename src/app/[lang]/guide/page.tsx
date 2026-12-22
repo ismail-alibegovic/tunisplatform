@@ -54,7 +54,7 @@ export default async function GuidePage({ params }: { params: Params }) {
 
   return (
     <>
-      <header className="page-shell grid items-center gap-x-14 gap-y-7 pb-10 pt-6 sm:pb-14 sm:pt-9 lg:grid-cols-[1.1fr_1fr]">
+      <header className="page-shell grid items-center gap-x-14 gap-y-7 pb-10 pt-6 sm:pb-10 sm:pt-9 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <Crumbs
             locale={lang}
@@ -82,7 +82,7 @@ export default async function GuidePage({ params }: { params: Params }) {
 
       <section
         data-testid="guide-topics"
-        className="page-shell grid items-start gap-x-14 pb-16 sm:pb-24 lg:grid-cols-2"
+        className="page-shell grid items-start gap-x-14 pb-9 sm:pb-14 lg:grid-cols-2"
       >
         {getGuideTopics(lang).map((topic, index) => (
           <details
@@ -180,7 +180,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         </article>
       </section>
 
-      <section className="bg-linen py-14 sm:py-24">
+      <section className="bg-linen py-8 sm:py-14">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.placesTitle} />
@@ -192,7 +192,7 @@ export default async function GuidePage({ params }: { params: Params }) {
                 key={region}
                 id={region}
                 data-testid={`guide-region-${region}`}
-                className="mt-10 scroll-mt-28 sm:mt-14"
+                className="mt-10 scroll-mt-28 sm:mt-10"
               >
                 <h3 className="text-2xl leading-tight">{label}</h3>
                 <ul className="rail-bleed mt-4 flex snap-x gap-4 overflow-x-auto pb-1 sm:gap-5">
@@ -207,7 +207,7 @@ export default async function GuidePage({ params }: { params: Params }) {
                           href={`/guide/${place.id}`}
                           className="group block"
                         >
-                          <span className="arch relative block aspect-[5/6] bg-petrol">
+                          <span className="overflow-hidden rounded-[1.5rem] relative block aspect-[5/6] bg-petrol">
                             <Image
                               src={photo(place.coverImageId).src}
                               alt=""

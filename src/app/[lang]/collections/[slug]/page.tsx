@@ -106,7 +106,7 @@ export default async function CollectionPage({ params }: { params: Params }) {
               </div>
             </dl>
           </div>
-          <div className="arch relative aspect-[4/3] bg-linen sm:aspect-[5/4] lg:aspect-[6/7]">
+          <div className="overflow-hidden rounded-[1.5rem] relative aspect-[4/3] bg-linen sm:aspect-[5/4] lg:aspect-[6/7]">
             <Image
               src={photo(collection.heroImageId).src}
               alt={photo(collection.heroImageId).alt}
@@ -122,7 +122,7 @@ export default async function CollectionPage({ params }: { params: Params }) {
       {seasons.length > 0 && (
         <section
           data-testid="collection-seasonal-context"
-          className="page-shell pt-14 sm:pt-20"
+          className="page-shell pt-8 sm:pt-12"
         >
           <div className="grid gap-x-14 gap-y-6 rounded-[1.75rem] bg-aqua p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div className="rounded-[1.25rem] bg-ivory p-5 sm:p-7">
@@ -145,7 +145,7 @@ export default async function CollectionPage({ params }: { params: Params }) {
         </section>
       )}
 
-      <section className="page-shell py-16 sm:py-24">
+      <section className="page-shell py-9 sm:py-14">
         <p
           data-testid="collection-kind-callout"
           className="max-w-2xl text-[clamp(1.4rem,2.2vw,2rem)] font-extrabold leading-tight tracking-[-0.035em]"
@@ -169,7 +169,7 @@ export default async function CollectionPage({ params }: { params: Params }) {
         )}
       </section>
 
-      <section className="bg-linen py-16 sm:py-24">
+      <section className="bg-linen py-9 sm:py-14">
         <div className="page-shell grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.moreTitle} />

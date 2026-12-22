@@ -102,7 +102,7 @@ export default async function TailorMadePage({ params }: { params: Params }) {
 
   return (
     <>
-      <header className="page-shell grid gap-x-14 gap-y-8 pb-12 pt-6 sm:pb-20 sm:pt-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+      <header className="page-shell grid gap-x-14 gap-y-8 pb-8 pt-6 sm:pb-12 sm:pt-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
         <div>
           <h1 className="type-display-page">
             <SplitTitle parts={copy.title} />
@@ -148,7 +148,7 @@ export default async function TailorMadePage({ params }: { params: Params }) {
         </div>
       </header>
 
-      <section className="bg-linen py-12 sm:py-20" data-testid="journey-choice">
+      <section className="bg-linen py-8 sm:py-12" data-testid="journey-choice">
         <div className="page-shell">
           <h2 className="type-display-section">
             <SplitTitle parts={copy.choiceTitle} />
@@ -186,7 +186,7 @@ export default async function TailorMadePage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section id="request" className="page-shell scroll-mt-16 py-12 sm:py-24">
+      <section id="request" className="page-shell scroll-mt-16 py-8 sm:py-14">
         <h2 className="type-display-section mb-8">
           <SplitTitle parts={copy.formTitle} />
         </h2>
@@ -197,7 +197,7 @@ export default async function TailorMadePage({ params }: { params: Params }) {
         </Suspense>
       </section>
 
-      <section className="page-shell pb-16 sm:pb-28">
+      <section className="page-shell pb-9 sm:pb-16">
         <h2 className="type-display-section mb-7">
           <SplitTitle parts={copy.readyTitle} />
         </h2>

@@ -69,18 +69,18 @@ export function ShortDayChart({
   return (
     <section
       data-testid="short-experiences-section"
-      className="page-shell py-16 sm:py-28"
+      className="page-shell py-9 sm:py-16"
     >
       <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
         <h2 className="type-display-section">
           <SplitTitle parts={copy.title} />
         </h2>
-        <p className="max-w-md text-lg leading-relaxed text-slate">
+        <p className="max-w-md leading-snug text-slate">
           {copy.body} {demo.terms}
         </p>
       </div>
 
-      <StayPicker zones={zones} className="mt-7 sm:mt-12" />
+      <StayPicker zones={zones} className="mt-5 sm:mt-7" />
 
       <div
         role="group"
@@ -112,7 +112,7 @@ export function ShortDayChart({
         className="mt-4 sm:mt-6"
       />
 
-      <div className="mt-6 sm:mt-10">
+      <div className="mt-5 sm:mt-7">
         <div
           aria-hidden="true"
           className="mr-16 hidden justify-between border-b border-ink/15 pb-2 text-sm font-bold tabular-nums md:flex"
@@ -132,14 +132,14 @@ export function ShortDayChart({
               const labelLeft = span.left > 55;
               const price = getViewPrice(tour, city);
               return (
-                <li key={tour.slug} className="border-b border-ink/10">
+                <li key={tour.slug} className="border-b border-ink/10 max-sm:nth-[n+5]:hidden">
                   <LocaleLink
                     href={`/tours/${tour.slug}`}
-                    className="group relative grid grid-cols-[5.5rem_1fr_auto] items-center gap-4 py-3 md:block md:h-[7.25rem] md:py-0"
+                    className="group relative grid grid-cols-[4.5rem_1fr_auto] items-center gap-3.5 py-2 md:block md:h-[5.25rem] md:py-0"
                   >
                     <span
                       aria-hidden="true"
-                      className="relative h-[4.5rem] overflow-hidden rounded-2xl bg-petrol md:absolute md:inset-y-3 md:left-[calc((100%-4rem)*var(--l))] md:h-auto md:w-[calc((100%-4rem)*var(--w))] md:rounded-2xl"
+                      className="relative h-[3.5rem] overflow-hidden rounded-xl bg-petrol md:absolute md:inset-y-2 md:left-[calc((100%-4rem)*var(--l))] md:h-auto md:w-[calc((100%-4rem)*var(--w))] md:rounded-2xl"
                       style={
                         {
                           "--w": span.width / 100,
@@ -170,7 +170,7 @@ export function ShortDayChart({
                             }
                       }
                     >
-                      <span className="block text-[17px] font-bold leading-tight tracking-[-0.02em] transition-colors group-hover:text-accent lg:text-[1.35rem] lg:tracking-[-0.035em]">
+                      <span className="block text-[17px] font-bold leading-tight tracking-[-0.02em] transition-colors group-hover:text-accent lg:text-[1.15rem] lg:tracking-[-0.03em]">
                         {tour.title}
                       </span>
                       <span className="mt-1 block text-sm font-medium tabular-nums text-slate lg:text-[15px]">
@@ -193,7 +193,7 @@ export function ShortDayChart({
         )}
       </div>
 
-      <div className="mt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div
           data-testid="quick-duration-filters"
           className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px]"

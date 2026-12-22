@@ -70,7 +70,7 @@ export default async function PlacePage({ params }: { params: Params }) {
 
   return (
     <>
-      <article className="page-shell pb-14 pt-6 sm:pb-20 sm:pt-9">
+      <article className="page-shell pb-8 pt-6 sm:pb-12 sm:pt-9">
         <Crumbs
           locale={lang}
           items={[
@@ -168,7 +168,7 @@ export default async function PlacePage({ params }: { params: Params }) {
         </div>
       </article>
 
-      <section className="bg-linen py-14 sm:py-20" data-testid="place-trips">
+      <section className="bg-linen py-8 sm:py-12" data-testid="place-trips">
         <div className="page-shell">
           <h2 className="text-[clamp(1.7rem,3vw,2.6rem)] leading-tight">
             {copy.trips}

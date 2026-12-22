@@ -1,513 +1,117 @@
 "use client";
 
-import { getSiteCopy } from "@/lib/i18n/site";
-import { useEffect, useMemo, useRef, useState, type BaseSyntheticEvent } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, type FieldErrors } from "react-hook-form";
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Info,
-  MapPin,
-  Minus,
-  Plus,
-  ShieldCheck,
-  Tag,
-  Users,
-  X,
-} from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { formatGuideLanguages } from "@/components/about/GuideCard";
 import {
-  clearCheckoutCustomer,
-  clearCheckoutProgress,
-  createCheckoutContactSchema,
-  createCheckoutPickupSchema,
-  getSavedCheckoutCustomer,
+  CheckoutBar,
+  CheckoutFrame,
+  CheckoutPlaceholder,
+} from "@/components/checkout/CheckoutFrame";
+import {
+  BOOKING_HASH,
+  bookingChoiceQuery,
   getSavedCheckoutCustomerDraft,
-  getSavedCheckoutProgress,
-  getSavedCheckoutTravellers,
-  resolvePickupLocationsForOption,
-  resolveTourAndSelection,
   saveCheckoutCustomer,
   saveCheckoutCustomerDraft,
-  saveCheckoutProgress,
-  saveCheckoutTravellers,
-  type CheckoutContactInfo,
   type CheckoutCustomerInfo,
-  type CheckoutPageStep,
-  type CheckoutPickupInfo,
 } from "@/components/checkout/checkoutSession";
-import { CheckoutStepper } from "@/components/checkout/CheckoutStepper";
-import { Badge } from "@/components/ui/Badge";
-import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
-import { Button, buttonVariants } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { LocaleLink } from "@/components/ui/LocaleLink";
-import { SplitTitle } from "@/components/ui/SplitTitle";
-import { VerificationBadge } from "@/components/ui/VerificationBadge";
-import { getCategoryMeta, getDepartureHubMeta } from "@/config/navigation";
-import { useLocale } from "@/context/LocaleContext";
-import { pickupWindowText, scheduleSpanText, scheduleTimeText } from "@/lib/pickupTime";
-import { useTravelPreferences } from "@/context/TravelPreferencesContext";
-import {
-  getNextAvailableDates,
-  isDateAvailableForTour,
-} from "@/lib/availability";
-import {
-  CHECKOUT_GUIDE_LANGUAGES,
-  getCheckoutCopy,
-} from "@/lib/i18n/checkoutCopy";
-import {
-  formatDateLocalized,
-  formatDurationLocalized,
-  formatPartySummary,
-  formatPriceEur,
-  localizeAvailabilityResult,
-} from "@/lib/i18n/formatting";
-import { calculateBookingPrice, validatePromoCode } from "@/lib/pricing";
-import { bookingService } from "@/lib/services/bookingService";
-import {
-  getExperienceTierLabel,
-  getOptionTierBadgeLabel,
-  getPaymentModeLabel,
-  getPricingBasisLabel,
-} from "@/lib/terminology";
-import { cn } from "@/lib/utils";
-import type {
-  CheckoutDraft,
-  DepartureCity,
-  DepartureHubSlug,
-  GuideLanguage,
-  PickupLocation,
-  Tour,
-  Traveller,
-} from "@/types/domain";
-import { tx } from "@/lib/i18n/catalog";
-import { pickupTimeLine, shownHotel } from "@/lib/pickupDisplay";
+import { CheckoutTrip } from "@/components/checkout/CheckoutTrip";
+import { useCheckout, type Checkout } from "@/components/checkout/useCheckout";
+import { ContactFields, useContact } from "@/components/journeys/ContactFields";
 import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
-import { findListedHotelByName, hasPickupSchedule, resolvePickup, type PickupSelection } from "@/lib/hotelPickup";
+import { Button } from "@/components/ui/Button";
+import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { useLocale } from "@/context/LocaleContext";
+import { isDateAvailableForTour } from "@/lib/availability";
+import { getListedHotel, hasPickupSchedule, type PickupSelection } from "@/lib/hotelPickup";
+import { tx } from "@/lib/i18n/catalog";
+import { CHECKOUT_GUIDE_LANGUAGES } from "@/lib/i18n/checkoutCopy";
+import { formatPartySummary, formatPriceEur, localizeAvailabilityResult } from "@/lib/i18n/formatting";
+import { getPageCopy } from "@/lib/i18n/pages";
 import { RichText } from "@/lib/i18n/rich";
+import { validatePromoCode } from "@/lib/pricing";
+import { getKeptField, keepField } from "@/lib/useKeptField";
+import type { GuideLanguage, Tour } from "@/types/domain";
 
-export interface CheckoutFlowProps {
-  tours: Tour[];
-  departureCities: DepartureCity[];
-  pickupLocations: PickupLocation[];
+const labelClass = "block text-[15px] text-slate";
+
+/** Step 2 of 3: who is coming. Everything about the trip was chosen on its own page. */
+export function CheckoutFlow({ tours }: { tours: Tour[] }) {
+  const checkout = useCheckout(tours);
+  const { draft, resolved, pricing, isHydrated } = checkout;
+  if (!isHydrated || !draft || !resolved || !pricing) {
+    return <CheckoutPlaceholder loading={!isHydrated} />;
+  }
+  return <CheckoutDetails checkout={checkout} draft={draft} resolved={resolved} pricing={pricing} />;
 }
 
-interface QuickDemoPreset {
-  tourSlug: string;
-  citySlug: DepartureHubSlug;
-  variantPreference: "group" | "private";
-  label: string;
-  note: string;
-}
-
-interface AdditionalGuestEntry {
-  firstName: string;
-  lastName: string;
-  type: "adult" | "child" | "infant";
-  age?: number;
-  notes?: string;
-}
-
-const CONTACT_FIELD_ORDER: (keyof CheckoutContactInfo)[] = [
-  "firstName",
-  "lastName",
-  "email",
-  "phone",
-  "whatsapp",
-  "nationality",
-];
-
-const PICKUP_FIELD_ORDER: (keyof CheckoutPickupInfo)[] = [
-  "pickupHotel",
-  "leadTravellerNotes",
-  "specialRequests",
-];
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined") return true;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function scrollPageToTop() {
-  if (typeof window === "undefined") return;
-  window.scrollTo({
-    top: 0,
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
-  });
-}
-
-export function CheckoutFlow({
-  tours,
-  departureCities,
-  pickupLocations,
-}: CheckoutFlowProps) {
+function CheckoutDetails({
+  checkout: { updateDraft, book },
+  draft,
+  resolved,
+  pricing,
+}: {
+  checkout: Checkout;
+  draft: NonNullable<Checkout["draft"]>;
+  resolved: NonNullable<Checkout["resolved"]>;
+  pricing: NonNullable<Checkout["pricing"]>;
+}) {
   const { locale, messages } = useLocale();
   const mc = messages.checkout;
-  const copy = getCheckoutCopy(locale).checkout;
+  const copy = getPageCopy(locale).booking;
   const router = useRouter();
-  const {
-    checkoutDraft,
-    setCheckoutDraft,
-    setPreferredDepartureCity,
-    isHydrated,
-  } = useTravelPreferences();
+  const { tour, departureOption, variant } = resolved;
 
-  const quickDemoPresets: QuickDemoPreset[] = useMemo(
-    () =>
-      [{ tourSlug: "el-jem-kairouan-monastir-heritage", citySlug: "monastir", variantPreference: "group", label: tx(locale, "Sahel Heritage · Standard", "Dziedzictwo Sahelu · Standard"), note: tx(locale, "Monastir departure · Per-person pricing · 30% deposit eligible", "Wyjazd z Monastiru · Cena za osobę · Zaliczka 30%") }, { tourSlug: "two-day-sahara-express", citySlug: "monastir", variantPreference: "group", label: tx(locale, "2-Day Sahara Express", "2-dniowy Sahara Express"), note: tx(locale, "Monastir departure · Overnight desert camp", "Wyjazd z Monastiru · Nocleg na pustyni") }, { tourSlug: "tunis-medina-carthage-sidi-bou-said", citySlug: "hammamet", variantPreference: "private", label: tx(locale, "Tunis & Carthage · VIP Option", "Tunis i Kartagina · Opcja VIP"), note: tx(locale, "Hammamet departure · VIP price per person", "Wyjazd z Hammametu · Cena VIP za osobę") }, { tourSlug: "two-day-private-desert-camp-starlight", citySlug: "monastir", variantPreference: "private", label: tx(locale, "VIP Desert Camp · On Request", "Obóz VIP na pustyni · Na zapytanie"), note: tx(locale, "Tailored confirmation request · Zero card charge", "Zapytanie o wycenę indywidualną · Bez opłat") }],
-    [locale],
-  );
-
-  const [stepOverride, setStepOverride] = useState<CheckoutPageStep | null>(
-    null,
-  );
-  const [maxReachableOverride, setMaxReachableOverride] =
-    useState<CheckoutPageStep | null>(null);
-  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
-  const [termsAccepted, setTermsAccepted] = useState(false);
-  const [termsError, setTermsError] = useState<string | null>(null);
+  // Details typed before a reload are read back before the form first renders.
+  const [saved] = useState(() => {
+    const earlier = getSavedCheckoutCustomerDraft();
+    for (const field of ["firstName", "lastName", "email", "phone"] as const) {
+      if (!getKeptField(field) && earlier?.[field]) keepField(field, earlier[field]);
+    }
+    return earlier;
+  });
+  const contact = useContact("checkout");
+  const [whatsapp, setWhatsapp] = useState(saved?.whatsapp ?? "");
+  const [promoInput, setPromoInput] = useState(draft.promoCode ?? "");
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [terms, setTerms] = useState(false);
+  const [termsError, setTermsError] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const termsRef = useRef<HTMLInputElement>(null);
 
-  const [promoInputOverride, setPromoInputOverride] = useState<string | null>(
-    null,
-  );
-  const [promoError, setPromoError] = useState<string | null>(null);
-
-  const [savedCustomerOverride, setSavedCustomerOverride] =
-    useState<CheckoutCustomerInfo | null>(null);
-  const [additionalGuestsOverride, setAdditionalGuests] = useState<
-    AdditionalGuestEntry[] | null
-  >(null);
-  const [leadNotesStep3Override, setLeadNotesStep3Override] = useState<string | null>(
-    null,
-  );
-
-  const leadNotesStep3 = useMemo(() => {
-    if (leadNotesStep3Override !== null) return leadNotesStep3Override;
-    if (!isHydrated) return "";
-    return (
-      getSavedCheckoutCustomerDraft()?.leadTravellerNotes ??
-      getSavedCheckoutCustomer()?.leadTravellerNotes ??
-      ""
-    );
-  }, [leadNotesStep3Override, isHydrated]);
-
-  const additionalGuests = useMemo<AdditionalGuestEntry[]>(() => {
-    if (additionalGuestsOverride !== null) return additionalGuestsOverride;
-    if (!isHydrated || !checkoutDraft) return [];
-    const stored =
-      checkoutDraft.travellers && checkoutDraft.travellers.length > 0
-        ? checkoutDraft.travellers
-        : getSavedCheckoutTravellers();
-    return stored.length > 1
-      ? stored.slice(1).map((t) => ({
-          firstName: t.firstName ?? "",
-          lastName: t.lastName ?? "",
-          type: t.type ?? "adult",
-          age: t.age,
-          notes: t.dietaryOrAccessibilityNotes ?? "",
-        }))
-      : [];
-  }, [additionalGuestsOverride, isHydrated, checkoutDraft]);
-
-  const restoredForSlugRef = useRef<string | null>(null);
-  const contactFormRef = useRef<HTMLFormElement | null>(null);
-  const pickupFormRef = useRef<HTMLFormElement | null>(null);
-  // The hotel picker keeps what was typed in its own state; the demo autofill
-  // remounts it so it shows the hotel it just filled in.
-  const [pickupPickerKey, setPickupPickerKey] = useState(0);
-  const termsCheckboxRef = useRef<HTMLInputElement | null>(null);
-  const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
-
-  const contactSchema = useMemo(
-    () => createCheckoutContactSchema(locale),
-    [locale],
-  );
-  const pickupSchema = useMemo(
-    () => createCheckoutPickupSchema(),
-    [],
-  );
-
-  const savedCustomer = useMemo(() => {
-    if (savedCustomerOverride) return savedCustomerOverride;
-    if (!isHydrated) return null;
-    return getSavedCheckoutCustomer();
-  }, [savedCustomerOverride, isHydrated]);
-
-  const savedContactDraft = useMemo(() => {
-    if (!isHydrated) return null;
-    const draft = getSavedCheckoutCustomerDraft();
-    if (!draft?.firstName || !draft?.lastName || !draft?.email || !draft?.phone)
-      return null;
-    return {
-      firstName: draft.firstName,
-      lastName: draft.lastName,
-      email: draft.email,
-      phone: draft.phone,
-      whatsapp: draft.whatsapp ?? "",
-      nationality: draft.nationality ?? "",
-    };
-  }, [isHydrated]);
-
-  const persistedProgress = useMemo(() => {
-    if (!isHydrated || !checkoutDraft) return null;
-    return getSavedCheckoutProgress(checkoutDraft.tourSlug);
-  }, [isHydrated, checkoutDraft]);
-
-  const hasContactReady = Boolean(savedCustomer || savedContactDraft);
-  const hasPickupReady = Boolean(
-    savedCustomer?.pickupHotel || checkoutDraft?.pickupHotel?.trim(),
-  );
-
-  const step: CheckoutPageStep = useMemo(() => {
-    if (stepOverride !== null) return stepOverride;
-    if (!persistedProgress) return 1;
-    if (persistedProgress.step >= 3 && !hasContactReady) return 2;
-    if (persistedProgress.step === 5 && !hasPickupReady) return 2;
-    // The traveller and pickup steps were folded into the details step.
-    if (persistedProgress.step === 3 || persistedProgress.step === 4) return 2;
-    return persistedProgress.step;
-  }, [stepOverride, persistedProgress, hasContactReady, hasPickupReady]);
-
-  const maxReachableStep: CheckoutPageStep = useMemo(() => {
-    if (maxReachableOverride !== null) return maxReachableOverride;
-    if (!persistedProgress) return 1;
-    if (persistedProgress.maxReachableStep >= 3 && !hasContactReady) return 2;
-    if (persistedProgress.maxReachableStep === 5 && !hasPickupReady) return 2;
-    if (
-      persistedProgress.maxReachableStep === 3 ||
-      persistedProgress.maxReachableStep === 4
-    ) {
-      return 2;
-    }
-    return persistedProgress.maxReachableStep;
-  }, [maxReachableOverride, persistedProgress, hasContactReady, hasPickupReady]);
-
-  const setStep = (next: CheckoutPageStep) => setStepOverride(next);
-  const setMaxReachableStep = (
-    next: CheckoutPageStep | ((prev: CheckoutPageStep) => CheckoutPageStep),
-  ) => {
-    setMaxReachableOverride((prev) => {
-      const current = prev ?? maxReachableStep;
-      return typeof next === "function" ? next(current) : next;
-    });
+  const { lead } = contact;
+  const customer: CheckoutCustomerInfo = {
+    firstName: lead.firstName,
+    lastName: lead.lastName,
+    email: lead.email,
+    phone: lead.phone,
+    whatsapp: whatsapp.trim(),
+    pickupHotel: draft.pickupHotel.trim(),
+    specialRequests: draft.specialRequests.trim(),
   };
-
-  const resolved = useMemo(() => {
-    if (!checkoutDraft) return null;
-    return resolveTourAndSelection(
-      tours,
-      checkoutDraft.tourSlug,
-      checkoutDraft.departureCitySlug,
-      checkoutDraft.variantId,
-    );
-  }, [tours, checkoutDraft]);
-
-  const availablePickups = useMemo(() => {
-    if (!resolved) return [];
-    return resolvePickupLocationsForOption(
-      pickupLocations,
-      resolved.departureOption.citySlug,
-      resolved.departureOption.pickupLocationIds,
-    );
-  }, [pickupLocations, resolved]);
-
-  const selectedPickupLocation = useMemo(() => {
-    if (!checkoutDraft || availablePickups.length === 0) return undefined;
-    return (
-      availablePickups.find((loc) => loc.id === checkoutDraft.pickupLocationId) ??
-      availablePickups[0]
-    );
-  }, [availablePickups, checkoutDraft]);
-
-  const dateValidation = useMemo(() => {
-    if (!resolved || !checkoutDraft) {
-      return {
-        available: false,
-        reason: mc.validation.dateRequired,
-      };
-    }
-    const raw = isDateAvailableForTour(
-      resolved.tour,
-      checkoutDraft.date,
-      resolved.departureOption.citySlug,
-    );
-    return localizeAvailabilityResult(raw, locale, checkoutDraft.date);
-  }, [resolved, checkoutDraft, locale, mc.validation.dateRequired]);
-
-  const nextAvailableDates = useMemo(() => {
-    if (!resolved) return [];
-    return getNextAvailableDates(
-      resolved.tour,
-      resolved.departureOption.citySlug,
-      4,
-    );
-  }, [resolved]);
-
-  const pricing = useMemo(() => {
-    if (!resolved || !checkoutDraft) return null;
-    return calculateBookingPrice({
-      priceRule: resolved.variant.priceRule,
-      adults: checkoutDraft.adults,
-      children: checkoutDraft.children,
-      infants: checkoutDraft.infants,
-      childAges: checkoutDraft.childAges,
-      paymentMode: checkoutDraft.paymentMode,
-      promoCode: checkoutDraft.promoCode,
-      tourDurationHours: resolved.departureOption.schedule.durationHours,
-      tourDurationDays: resolved.departureOption.schedule.durationDays,
-      locale,
-    });
-  }, [resolved, checkoutDraft, locale]);
-
-  const promoInput = promoInputOverride ?? checkoutDraft?.promoCode ?? "";
-
-  // Contact form (Step 2)
-  const {
-    register: registerContact,
-    handleSubmit: handleContactFormSubmit,
-    reset: resetContactForm,
-    getValues: getContactValues,
-    formState: { errors: contactErrors },
-  } = useForm<CheckoutContactInfo>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phone: "",
-      whatsapp: "",
-      nationality: "",
-    },
-  });
-
-  // Pickup form (Step 4)
-  const {
-    register: registerPickup,
-    handleSubmit: handlePickupFormSubmit,
-    reset: resetPickupForm,
-    setValue: setPickupField,
-    getValues: getPickupValues,
-    formState: { errors: pickupErrors },
-  } = useForm<CheckoutPickupInfo>({
-    resolver: zodResolver(pickupSchema),
-    defaultValues: {
-      pickupHotel: "",
-      leadTravellerNotes: "",
-      specialRequests: "",
-    },
-  });
-
-  // Hydrate contact, pickup, and travellers on initial draft load
+  const customerJson = JSON.stringify(customer);
   useEffect(() => {
-    if (!isHydrated || !checkoutDraft) return;
-    if (restoredForSlugRef.current === checkoutDraft.tourSlug) return;
-    restoredForSlugRef.current = checkoutDraft.tourSlug;
+    saveCheckoutCustomerDraft(JSON.parse(customerJson) as CheckoutCustomerInfo);
+  }, [customerJson]);
 
-    const validatedCustomer = getSavedCheckoutCustomer();
-    const customerDraft = getSavedCheckoutCustomerDraft();
-    const source = customerDraft ?? validatedCustomer;
+  const backToTrip = `/tours/${tour.slug}?${bookingChoiceQuery(draft, variant)}${BOOKING_HASH}`;
+  const availability = localizeAvailabilityResult(
+    isDateAvailableForTour(tour, draft.date, departureOption.citySlug),
+    locale,
+    draft.date,
+  );
+  const blocked =
+    !availability.available || pricing.capacityExceeded || pricing.belowMinimumParticipants;
 
-    if (source) {
-      resetContactForm({
-        firstName: source.firstName ?? "",
-        lastName: source.lastName ?? "",
-        email: source.email ?? "",
-        phone: source.phone ?? "",
-        whatsapp: source.whatsapp ?? "",
-        nationality: source.nationality ?? "",
-      });
-    }
-
-    const initialHotel =
-      source?.pickupHotel ||
-      checkoutDraft.hotelName ||
-      checkoutDraft.pickupHotel ||
-      "";
-    const initialNotes = source?.leadTravellerNotes ?? "";
-    const initialSpecial =
-      source?.specialRequests || checkoutDraft.specialRequests || "";
-
-    if (initialHotel || initialNotes || initialSpecial) {
-      resetPickupForm({
-        pickupHotel: initialHotel,
-        leadTravellerNotes: initialNotes,
-        specialRequests: initialSpecial,
-      });
-    }
-  }, [isHydrated, checkoutDraft, resetContactForm, resetPickupForm]);
-
-  // Keep additional guest rows synced to party count (total - 1 lead guest)
-  const expectedAdditionalCount = checkoutDraft
-    ? Math.max(
-        0,
-        checkoutDraft.adults - 1 + checkoutDraft.children,
-      )
-    : 0;
-
-  const syncedAdditionalGuests = useMemo(() => {
-    if (!checkoutDraft) return [];
-    const targetTypes: { type: "adult" | "child" | "infant"; age?: number }[] =
-      [];
-    for (let i = 1; i < checkoutDraft.adults; i += 1) {
-      targetTypes.push({ type: "adult" });
-    }
-    for (let i = 0; i < checkoutDraft.children; i += 1) {
-      targetTypes.push({
-        type: "child",
-        age: checkoutDraft.childAges[i] ?? 8,
-      });
-    }
-    return targetTypes.map((meta, idx) => {
-      const existing = additionalGuests[idx];
-      return {
-        firstName: existing?.firstName ?? "",
-        lastName: existing?.lastName ?? "",
-        type: meta.type,
-        age: meta.age,
-        notes: existing?.notes ?? "",
-      };
-    });
-  }, [checkoutDraft, additionalGuests]);
-
-  useEffect(() => {
-    if (!isHydrated || !checkoutDraft) return;
-    saveCheckoutProgress({
-      step,
-      maxReachableStep,
-      tourSlug: checkoutDraft.tourSlug,
-    });
-  }, [isHydrated, checkoutDraft, step, maxReachableStep]);
-
-  const persistSessionDraft = () => {
-    const c = getContactValues();
-    const p = getPickupValues();
-    const combined = { ...c, ...p };
-    const hasAnyValue = Object.values(combined).some(
-      (v) => typeof v === "string" && v.length > 0,
-    );
-    if (hasAnyValue) {
-      saveCheckoutCustomerDraft(combined);
-    }
-  };
-
-  // Djerba excursions with a timetable choose a listed hotel, and its pickup
-  // time follows from it. The form still holds the hotel name as text.
-  const hasHotelSchedule = checkoutDraft ? hasPickupSchedule(checkoutDraft.tourSlug, checkoutDraft.departureCitySlug) : false;
-  const handleHotelPickupChange = (next: PickupSelection) => {
-    const name = next.hotelText?.trim() ?? "";
-    setPickupField("pickupHotel", name, { shouldValidate: name.length > 0 });
+  // A hotel chosen with the excursion already stands on the trip card.
+  const [hotelKnown] = useState(() => Boolean(draft.pickupHotelId));
+  const hasSchedule = hasPickupSchedule(tour.slug, departureOption.citySlug);
+  const setPickup = (next: PickupSelection) => {
+    const name = next.hotelText ?? "";
     updateDraft({
       pickupHotel: name,
       hotelName: name || undefined,
@@ -518,2398 +122,288 @@ export function CheckoutFlow({
     });
   };
 
-  const updateDraft = (patch: Partial<CheckoutDraft>) => {
-    if (!checkoutDraft) return;
-    setCheckoutDraft({
-      ...checkoutDraft,
-      ...patch,
-      locale,
-      updatedAt: new Date().toISOString(),
-    });
-  };
-
-  const handleLoadQuickDemo = (preset: QuickDemoPreset) => {
-    const tour = tours.find((t) => t.slug === preset.tourSlug);
-    if (!tour) return;
-
-    const option =
-      tour.departureOptions.find(
-        (opt) => opt.citySlug === preset.citySlug && opt.isAvailable,
-      ) ?? tour.departureOptions.find((opt) => opt.isAvailable);
-    if (!option) return;
-
-    const variant =
-      option.variants.find((v) => v.tourType === preset.variantPreference) ??
-      option.variants[0];
-    if (!variant) return;
-
-    const dates = getNextAvailableDates(tour, option.citySlug, 1);
-    const defaultDate = dates[0] ?? new Date().toISOString().slice(0, 10);
-    const pickups = resolvePickupLocationsForOption(
-      pickupLocations,
-      option.citySlug,
-      option.pickupLocationIds,
-    );
-
-    const newDraft: CheckoutDraft = {
-      countrySlug: tour.countrySlug ?? "tunisia",
-      tourSlug: tour.slug,
-      departureCitySlug: option.citySlug,
-      variantId: variant.id,
-      date: defaultDate,
-      adults: Math.max(2, variant.priceRule.minParticipants),
-      children: 0,
-      infants: 0,
-      childAges: [],
-      pickupLocationId: pickups[0]?.id,
-      pickupHotel: "",
-      hotelName: "",
-      paymentMode:
-        variant.priceRule.basis === "on-request"
-          ? "pay-later"
-          : variant.priceRule.depositPercentage > 0 &&
-              variant.priceRule.depositPercentage < 100
-            ? "deposit"
-            : "full",
-      specialRequests: "",
-      locale,
-      experienceTierLabel: getExperienceTierLabel(variant.tourType, locale),
-      updatedAt: new Date().toISOString(),
-    };
-
-    clearCheckoutProgress();
-    restoredForSlugRef.current = tour.slug;
-    setPreferredDepartureCity(option.citySlug);
-    setCheckoutDraft(newDraft);
-    setStep(1);
-    setMaxReachableStep(1);
-  };
-
-  const handleDepartureCityChange = (citySlug: DepartureHubSlug) => {
-    if (!resolved || !checkoutDraft) return;
-    const nextOption = resolved.tour.departureOptions.find(
-      (opt) => opt.citySlug === citySlug && opt.isAvailable,
-    );
-    if (!nextOption) return;
-
-    const matchingVariant =
-      nextOption.variants.find(
-        (v) =>
-          v.tourType === resolved.variant.tourType &&
-          v.option === resolved.variant.option,
-      ) ??
-      nextOption.variants.find(
-        (v) => v.tourType === resolved.variant.tourType,
-      ) ?? nextOption.variants[0];
-    const nextPickups = resolvePickupLocationsForOption(
-      pickupLocations,
-      citySlug,
-      nextOption.pickupLocationIds,
-    );
-
-    const isCurrentDateOk = isDateAvailableForTour(
-      resolved.tour,
-      checkoutDraft.date,
-      citySlug,
-    ).available;
-    const nextValidDate = isCurrentDateOk
-      ? checkoutDraft.date
-      : (getNextAvailableDates(resolved.tour, citySlug, 1)[0] ??
-        checkoutDraft.date);
-
-    setPreferredDepartureCity(citySlug);
-    updateDraft({
-      departureCitySlug: citySlug,
-      variantId: matchingVariant.id,
-      experienceTierLabel: getExperienceTierLabel(
-        matchingVariant.tourType,
-        locale,
-      ),
-      pickupLocationId: nextPickups[0]?.id,
-      date: nextValidDate,
-      paymentMode:
-        matchingVariant.priceRule.basis === "on-request"
-          ? "pay-later"
-          : checkoutDraft.paymentMode,
-    });
-  };
-
-  const handleVariantChange = (variantId: string) => {
-    if (!resolved || !checkoutDraft) return;
-    const nextVariant = resolved.departureOption.variants.find(
-      (v) => v.id === variantId,
-    );
-    if (!nextVariant) return;
-
-    updateDraft({
-      variantId,
-      experienceTierLabel: getExperienceTierLabel(nextVariant.tourType, locale),
-      paymentMode:
-        nextVariant.priceRule.basis === "on-request"
-          ? "pay-later"
-          : checkoutDraft.paymentMode,
-    });
-  };
-
-  const handleAdultsChange = (delta: number) => {
-    if (!checkoutDraft || !resolved) return;
-    const maxP = resolved.variant.priceRule.maxParticipants;
-    const nextAdults = Math.max(1, checkoutDraft.adults + delta);
-    const total = nextAdults + checkoutDraft.children;
-    if (delta > 0 && total > maxP) return;
-    updateDraft({ adults: nextAdults });
-  };
-
-  const handleChildrenChange = (delta: number) => {
-    if (!checkoutDraft || !resolved) return;
-    const maxP = resolved.variant.priceRule.maxParticipants;
-    const nextChildren = Math.max(0, checkoutDraft.children + delta);
-    const total = checkoutDraft.adults + nextChildren;
-    if (delta > 0 && total > maxP) return;
-
-    const nextAges = [...checkoutDraft.childAges];
-    while (nextAges.length < nextChildren) {
-      nextAges.push(8);
-    }
-    if (nextAges.length > nextChildren) {
-      nextAges.length = nextChildren;
-    }
-
-    updateDraft({
-      children: nextChildren,
-      childAges: nextAges,
-    });
-  };
-
-  const handleChildAgeChange = (index: number, age: number) => {
-    if (!checkoutDraft) return;
-    const nextAges = [...checkoutDraft.childAges];
-    nextAges[index] = age;
-    updateDraft({ childAges: nextAges });
-  };
-
-  const handleContinueFromStep1 = () => {
-    if (!resolved || !checkoutDraft || !pricing) return;
-    if (!dateValidation.available) return;
-    if (pricing.capacityExceeded || pricing.belowMinimumParticipants) return;
-
-    const draftHotel =
-      checkoutDraft.hotelName?.trim() || checkoutDraft.pickupHotel.trim();
-    if (draftHotel.length > 0 && !getPickupValues().pickupHotel) {
-      setPickupField("pickupHotel", draftHotel, { shouldValidate: false });
-    }
-    if (
-      checkoutDraft.specialRequests.trim().length > 0 &&
-      !getPickupValues().specialRequests
-    ) {
-      setPickupField("specialRequests", checkoutDraft.specialRequests.trim(), {
-        shouldValidate: false,
-      });
-    }
-
-    setStep(2);
-    setMaxReachableStep((prev) => (prev < 2 ? 2 : prev));
-    scrollPageToTop();
-  };
-
-  const handleAutofillDemoCustomer = () => {
-    const sampleHotel =
-      checkoutDraft?.hotelName?.trim() ||
-      checkoutDraft?.pickupHotel.trim() ||
-      "Iberostar Selection Kuriat Palace, Skanes";
-
-    const sample: CheckoutCustomerInfo = locale === "pl"
-      ? {
-          firstName: "Marek",
-          lastName: "Kowalski",
-          email: "marek.kowalski@example.test",
-          phone: "+48 500 120 340",
-          whatsapp: "+48 500 120 340",
-          nationality: "Polska",
-          pickupHotel: sampleHotel,
-          leadTravellerNotes: "Brak ograniczeń ruchowych.",
-          specialRequests:
-            checkoutDraft?.specialRequests.trim() ||
-            "Preferowany przewodnik mówiący po polsku lub angielsku.",
-        }
-      : {
-          firstName: "Claire",
-          lastName: "Bennett",
-          email: "claire.bennett@example.test",
-          phone: "+44 7700 900112",
-          whatsapp: "+44 7700 900112",
-          nationality: "United Kingdom",
-          pickupHotel: sampleHotel,
-          leadTravellerNotes: tx(locale, "No mobility restrictions."),
-          specialRequests:
-            checkoutDraft?.specialRequests.trim() ||
-            tx(locale, "Prefer English-speaking guide."),
-        };
-
-    resetContactForm({
-      firstName: sample.firstName,
-      lastName: sample.lastName,
-      email: sample.email,
-      phone: sample.phone,
-      whatsapp: sample.whatsapp,
-      nationality: sample.nationality,
-    });
-    resetPickupForm({
-      pickupHotel: sample.pickupHotel,
-      leadTravellerNotes: sample.leadTravellerNotes,
-      specialRequests: sample.specialRequests,
-    });
-    setLeadNotesStep3Override(sample.leadTravellerNotes ?? "");
-    saveCheckoutCustomerDraft(sample);
-    // Towns with a pickup sheet take the hotel through the picker, which reads the draft.
-    if (hasHotelSchedule && checkoutDraft) {
-      const listed = findListedHotelByName(checkoutDraft.departureCitySlug, sample.pickupHotel);
-      const res = resolvePickup({
-        tourSlug: checkoutDraft.tourSlug,
-        city: checkoutDraft.departureCitySlug,
-        hotelId: listed?.id,
-        session: checkoutDraft.pickupSession,
-      });
-      handleHotelPickupChange({
-        hotelId: listed?.id,
-        hotelText: listed?.display ?? sample.pickupHotel,
-        session: checkoutDraft.pickupSession,
-        time: res.kind === "scheduled" ? res.time : undefined,
-      });
-      setPickupPickerKey((key) => key + 1);
-    }
-  };
-
-  const handleContactInvalid = (errors: FieldErrors<CheckoutContactInfo>) => {
-    const firstInvalidKey = CONTACT_FIELD_ORDER.find((field) =>
-      Boolean(errors[field]),
-    );
-    if (!firstInvalidKey) return;
-    const el = document.getElementById(firstInvalidKey);
-    if (el) {
-      el.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "center",
-      });
-      el.focus({ preventScroll: true });
-    }
-  };
-
-  // Contact, companions and hotel pickup share one step: the contact form is
-  // checked first, then the pickup form, and a valid pair goes to the summary.
-  const handleDetailsSubmit = (event?: BaseSyntheticEvent) => {
-    event?.preventDefault();
-    void handleContactFormSubmit((data) => {
-      saveCheckoutCustomerDraft({
-        ...data,
-        ...getPickupValues(),
-      });
-      saveTravellerDetails();
-      void handlePickupSubmit();
-    }, handleContactInvalid)();
-  };
-
-  const buildTravellersList = (): Traveller[] => {
-    const c = getContactValues();
-    const lead: Traveller = {
-      firstName: c.firstName.trim() || savedCustomer?.firstName || "Guest",
-      lastName: c.lastName.trim() || savedCustomer?.lastName || "Lead",
-      type: "adult",
-      dietaryOrAccessibilityNotes: leadNotesStep3.trim() || undefined,
-    };
-
-    const extras: Traveller[] = syncedAdditionalGuests.map((guest, idx) => {
-      const defaultFirst =
-        guest.type === "child"
-          ? tx(locale, "Child {0}", "Dziecko {0}", idx + 1)
-          : guest.type === "infant"
-            ? tx(locale, "Infant {0}", "Niemowlę {0}", idx + 1)
-            : tx(locale, "Guest {0}", "Uczestnik {0}", idx + 2);
-      return {
-        firstName: guest.firstName.trim() || defaultFirst,
-        lastName:
-          guest.lastName.trim() ||
-          c.lastName.trim() ||
-          savedCustomer?.lastName ||
-          (tx(locale, "Party", "Towarzysz")),
-        type: guest.type,
-        age: guest.age,
-        dietaryOrAccessibilityNotes: guest.notes?.trim() || undefined,
-      };
-    });
-
-    return [lead, ...extras];
-  };
-
-  const saveTravellerDetails = () => {
-    const travellersList = buildTravellersList();
-    saveCheckoutTravellers(travellersList);
-    setPickupField("leadTravellerNotes", leadNotesStep3.trim(), {
-      shouldValidate: false,
-    });
-    if (checkoutDraft) {
-      updateDraft({ travellers: travellersList });
-    }
-    persistSessionDraft();
-  };
-
-  const handlePickupInvalid = (errors: FieldErrors<CheckoutPickupInfo>) => {
-    const firstInvalidKey = PICKUP_FIELD_ORDER.find((field) =>
-      Boolean(errors[field]),
-    );
-    if (!firstInvalidKey) return;
-    const el = document.getElementById(firstInvalidKey);
-    if (el) {
-      el.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "center",
-      });
-      el.focus({ preventScroll: true });
-    }
-  };
-
-  const handlePickupSubmit = handlePickupFormSubmit((pickupData) => {
-    const contactVals = getContactValues();
-    const combined: CheckoutCustomerInfo = {
-      firstName: contactVals.firstName.trim(),
-      lastName: contactVals.lastName.trim(),
-      email: contactVals.email.trim(),
-      phone: contactVals.phone.trim(),
-      whatsapp: contactVals.whatsapp?.trim() || "",
-      nationality: contactVals.nationality.trim(),
-      pickupHotel: pickupData.pickupHotel.trim(),
-      leadTravellerNotes:
-        leadNotesStep3.trim() || pickupData.leadTravellerNotes?.trim() || "",
-      specialRequests: pickupData.specialRequests?.trim() || "",
-    };
-
-    saveCheckoutCustomer(combined);
-    setSavedCustomerOverride(combined);
-
-    if (checkoutDraft) {
-      updateDraft({
-        pickupHotel: combined.pickupHotel,
-        hotelName: combined.pickupHotel,
-        specialRequests: combined.specialRequests ?? "",
-        pickupLocationId:
-          checkoutDraft.pickupLocationId ?? selectedPickupLocation?.id,
-      });
-    }
-
-    setStep(5);
-    setMaxReachableStep(5);
-    scrollPageToTop();
-  }, handlePickupInvalid);
-
-  const handleApplyPromo = () => {
-    if (!resolved || !checkoutDraft || !pricing) return;
-    setPromoError(null);
+  const applyPromo = () => {
     const result = validatePromoCode(promoInput, {
       isOnRequest: pricing.isOnRequest,
       subtotal: pricing.baseTotal,
-      tourDurationHours: resolved.departureOption.schedule.durationHours,
-      tourDurationDays: resolved.departureOption.schedule.durationDays,
+      tourDurationHours: departureOption.schedule.durationHours,
+      tourDurationDays: departureOption.schedule.durationDays,
       locale,
     });
-
-    if (!result.valid) {
-      setPromoError(result.reason ?? mc.promo.invalidUnknown);
-      return;
-    }
-
-    setPromoInputOverride(result.code);
+    setPromoError(result.valid ? null : (result.reason ?? mc.promo.invalidUnknown));
     updateDraft({
-      promoCode: result.code,
-      discountAmount: result.discountAmount,
-      discountLabel: result.label ?? undefined,
+      promoCode: result.valid ? result.code : undefined,
+      discountAmount: result.valid ? result.discountAmount : undefined,
+      discountLabel: result.valid ? (result.label ?? undefined) : undefined,
     });
   };
-
-  const handleRemovePromo = () => {
-    setPromoError(null);
-    setPromoInputOverride("");
-    updateDraft({
-      promoCode: undefined,
-      discountAmount: undefined,
-      discountLabel: undefined,
-    });
+  const removePromo = () => {
+    setPromoInput("");
+    updateDraft({ promoCode: undefined, discountAmount: undefined, discountLabel: undefined });
   };
 
-  const handleStep5Proceed = () => {
-    setTermsError(null);
+  const submit = () => {
     setSubmitError(null);
-
-    if (!termsAccepted) {
-      setTermsError(
-        tx(locale, "Please confirm that you have reviewed the booking summary and demo terms before continuing.", "Potwierdź zapoznanie się z podsumowaniem rezerwacji i warunkami trybu podglądu przed przejściem dalej."),
-      );
-      if (termsCheckboxRef.current) {
-        termsCheckboxRef.current.scrollIntoView({
-          behavior: prefersReducedMotion() ? "auto" : "smooth",
-          block: "center",
-        });
-        termsCheckboxRef.current.focus({ preventScroll: true });
-      }
+    setTermsError(!terms);
+    if (blocked || !contact.validate()) return;
+    if (!terms) {
+      termsRef.current?.focus();
       return;
     }
-
-    if (!resolved || !checkoutDraft || !pricing) return;
-
-    const customer = savedCustomer ?? getSavedCheckoutCustomer();
-    if (!customer) {
-      setStep(2);
+    saveCheckoutCustomer(customer);
+    if (!pricing.isOnRequest) {
+      router.push(`/${locale}/checkout/payment`);
       return;
     }
-
-    if (pricing.isOnRequest) {
-      setIsSubmitting(true);
-      try {
-        const travellersList = buildTravellersList();
-        const booking = bookingService.createBooking({
-          countrySlug:
-            checkoutDraft.countrySlug ?? resolved.tour.countrySlug ?? "tunisia",
-          tour: resolved.tour,
-          departureCitySlug: resolved.departureOption.citySlug,
-          variantId: resolved.variant.id,
-          date: checkoutDraft.date,
-          adults: checkoutDraft.adults,
-          children: checkoutDraft.children,
-          infants: checkoutDraft.infants,
-          childAges: checkoutDraft.childAges,
-          pickupLocationId:
-            checkoutDraft.pickupLocationId ?? selectedPickupLocation?.id,
-          pickupHotel: customer.pickupHotel,
-          hotelName: customer.pickupHotel,
-          pickupHotelId: checkoutDraft.pickupHotelId,
-          pickupSession: checkoutDraft.pickupSession,
-          pickupTime: checkoutDraft.pickupTime,
-          pickupTimeStatus: checkoutDraft.pickupTimeStatus,
-          leadTraveller: {
-            firstName: customer.firstName,
-            lastName: customer.lastName,
-            email: customer.email,
-            phone: customer.phone,
-            whatsapp: customer.whatsapp || undefined,
-            nationality: customer.nationality,
-            type: "adult",
-            dietaryOrAccessibilityNotes:
-              customer.leadTravellerNotes || undefined,
-          },
-          travellers: travellersList,
-          promoCode: checkoutDraft.promoCode,
-          paymentMode: "pay-later",
-          specialRequests: customer.specialRequests || undefined,
-          guidingLanguage: checkoutDraft.guidingLanguage,
-          locale,
-          experienceTierLabel: getExperienceTierLabel(
-            resolved.variant.tourType,
-            locale,
-          ),
-        });
-
-        setCheckoutDraft(null);
-        clearCheckoutCustomer();
-        router.push(`/${locale}/booking/confirmation/${booking.reference}`);
-      } catch (err) {
-        setSubmitError(
-          err instanceof Error
-            ? err.message
-            : tx(locale, "Unable to create your confirmation request.", "Nie udało się zapisać zapytania o potwierdzenie."),
-        );
-        setIsSubmitting(false);
-      }
-      return;
+    setIsSubmitting(true);
+    try {
+      book(customer, "pay-later");
+    } catch {
+      setSubmitError(tx(locale, "Unable to create your confirmation request.", "Nie udało się zapisać zapytania o potwierdzenie."));
+      setIsSubmitting(false);
     }
-
-    router.push(`/${locale}/checkout/payment`);
   };
 
-  if (!isHydrated) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="h-14 w-full border-b border-ink/10 bg-linen/50 animate-pulse" />
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8 h-96 rounded-[1.25rem] bg-linen animate-pulse" />
-          <div className="lg:col-span-4 h-72 rounded-[1.25rem] bg-linen animate-pulse" />
-        </div>
-      </div>
-    );
-  }
-
-  if (!checkoutDraft || !resolved || !pricing) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
-        <EmptyState
-          as="h1"
-          title={mc.noDraftTitle}
-          description={mc.noDraftBody}
-          actionLabel={mc.browseToursBtn}
-          actionHref={`/${locale}/tours`}
-          secondaryAction={
-            <LocaleLink
-              href="/booking/manage"
-              className={buttonVariants({ variant: "outline", size: "md" })}
-            >
-              {messages.booking.manage.lookupBtn}
-            </LocaleLink>
-          }
-        />
-
-        <section
-          aria-labelledby="quick-demo-drafts-heading"
-          className="border-t border-ink/10 pt-8 space-y-6"
-        >
-          <div className="border-b border-ink/10 pb-4">
-            <p className="tabular-nums text-[13px] text-petrol">
-              {tx(locale, "Demo", "Pomocnik podglądu")}
-            </p>
-            <h2
-              id="quick-demo-drafts-heading"
-              className="mt-1 text-2xl leading-tight text-ink sm:text-3xl"
-            >
-              {tx(locale, "Start with a sample excursion", "Rozpocznij rezerwację od przykładowej wycieczki")}
-            </h2>
-            <p className="mt-1 text-sm text-slate">
-              {tx(locale, "Select any preset to populate your booking draft with the next valid departure date and inspect illustrative pricing rules.", "Wybierz dowolny przykład, aby wypełnić szkic rezerwacji najbliższym dostępnym terminem i przetestować kalkulację cen.")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {quickDemoPresets.map((preset) => (
-              <button
-                key={`${preset.tourSlug}-${preset.variantPreference}`}
-                type="button"
-                data-testid={`quick-demo-${preset.tourSlug}`}
-                onClick={() => handleLoadQuickDemo(preset)}
-                className="group flex flex-col justify-between rounded-[1.25rem] bg-linen p-5 text-left transition-colors hover:border-terracotta hover:bg-ivory cursor-pointer"
-              >
-                <div>
-                  <span className="tabular-nums text-[13px] text-accent">
-                    {preset.label}
-                  </span>
-                  <p className="mt-1.5 font-display text-lg text-ink group-hover:text-accent">
-                    {tours.find((t) => t.slug === preset.tourSlug)?.title ??
-                      preset.tourSlug}
-                  </p>
-                  <p className="mt-1.5 text-sm text-slate leading-relaxed">
-                    {preset.note}
-                  </p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 tabular-nums text-[13px] font-semibold text-petrol">
-                  {tx(locale, "Load into Checkout", "Wczytaj do rezerwacji")}
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-      </div>
-    );
-  }
-
-  const { tour, departureOption, variant } = resolved;
-  const coverImage =
-    tour.images.find((img) => img.isPrimary) ?? tour.images[0] ?? null;
-  const hubMeta =
-    getDepartureHubMeta(departureOption.citySlug, locale) ??
-    departureCities.find((c) => c.slug === departureOption.citySlug);
-  const categoryMeta = getCategoryMeta(tour.category, locale);
-
-  const isStep1Blocked =
-    !dateValidation.available ||
-    pricing.capacityExceeded ||
-    pricing.belowMinimumParticipants;
-
-  const totalDisplayLabel = pricing.isOnRequest
-    ? messages.terminology.priceOnRequest
-    : formatPriceEur(pricing.total, locale);
-  const dueNowDisplayLabel = pricing.isOnRequest
-    ? messages.terminology.priceOnRequest
-    : formatPriceEur(pricing.deposit.amountDueNow, locale);
-
-  const experienceTierLabel = getExperienceTierLabel(variant.tourType, locale);
-  const guidingLanguageLabel = checkoutDraft.guidingLanguage
-    ? formatGuideLanguages([checkoutDraft.guidingLanguage], locale)
-    : null;
-
-  const renderPriceBreakdown = (withTestIds: boolean) => (
-    <>
-      <p className="mb-3 text-sm text-slate">{getSiteCopy(locale).demo.terms}</p>
-      <dl className="space-y-2.5 text-sm">
-        <div className="flex items-start justify-between gap-3">
-          <dt className="text-slate min-w-0">
-            <span className="block font-medium text-ink">{variant.title}</span>
-            <span className="block tabular-nums text-[13px] text-petrol">
-              {experienceTierLabel}
-            </span>
-            <span className="text-sm text-slate">
-              {getPricingBasisLabel(pricing.basis, locale)} ·{" "}
-              {formatPartySummary(
-                pricing.adults,
-                pricing.children,
-                pricing.infants,
-                locale,
-              )}
-            </span>
-          </dt>
-          <dd
-            data-testid={withTestIds ? "checkout-base-total" : undefined}
-            className="tabular-nums font-semibold text-ink shrink-0"
-          >
-            {pricing.isOnRequest
-              ? messages.tourCard.onRequest
-              : formatPriceEur(pricing.baseTotal, locale)}
-          </dd>
-        </div>
-
-        {!pricing.isOnRequest && pricing.adultUnitPrice !== null && (
-          <div className="space-y-1.5 border-t border-ink/10 pt-2.5 text-sm">
-            <div
-              data-testid={withTestIds ? "checkout-adults-subtotal" : undefined}
-              className="flex items-center justify-between gap-2 text-slate"
-            >
-              <dt>
-                {copy.adultsSubtotal} ({pricing.adults} ×{" "}
-                {formatPriceEur(pricing.adultUnitPrice, locale)})
-              </dt>
-              <dd className="tabular-nums font-medium text-ink shrink-0">
-                {formatPriceEur(pricing.adultSubtotal, locale)}
-              </dd>
-            </div>
-
-            {pricing.chargeableChildren > 0 && pricing.childUnitPrice !== null && (
-              <div
-                data-testid={
-                  withTestIds ? "checkout-children-subtotal" : undefined
-                }
-                className="flex items-center justify-between gap-2 text-slate"
-              >
-                <dt>
-                  {copy.childrenSubtotal} ({pricing.chargeableChildren} ×{" "}
-                  {formatPriceEur(pricing.childUnitPrice, locale)})
-                </dt>
-                <dd className="tabular-nums font-medium text-ink shrink-0">
-                  {formatPriceEur(pricing.childSubtotal, locale)}
-                </dd>
-              </div>
-            )}
-          </div>
-        )}
-
-        {guidingLanguageLabel && (
-          <div
-            data-testid={withTestIds ? "checkout-guiding-language-row" : undefined}
-            className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2.5 text-sm text-slate"
-          >
-            <dt>{copy.guidingLanguageSummaryLabel}</dt>
-            <dd className="font-medium text-ink text-right">
-              {guidingLanguageLabel}
-            </dd>
-          </div>
-        )}
-
-        {pricing.discount && (
-          <div
-            data-testid={withTestIds ? "checkout-discount-row" : undefined}
-            className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2.5 text-sm font-semibold text-olive"
-          >
-            <dt className="inline-flex items-center gap-1.5">
-              <Tag className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
-              <span>
-                {mc.promo.discountLabel} ({pricing.discount.code} · −
-                {pricing.discount.percentage}%)
-              </span>
-            </dt>
-            <dd className="tabular-nums shrink-0">
-              −{formatPriceEur(pricing.discount.amount, locale)}
-            </dd>
-          </div>
-        )}
-
-        <div className="border-t border-ink/10 pt-3 flex items-baseline justify-between gap-3">
-          <dt className="font-display text-lg text-ink">
-            {messages.tourDetail.bookingPanel.totalLabel}
-          </dt>
-          <dd
-            data-testid={withTestIds ? "checkout-total-price" : undefined}
-            className="text-2xl leading-tight text-ink shrink-0"
-          >
-            {totalDisplayLabel}
-          </dd>
-        </div>
-
-        {!pricing.isOnRequest && (
-          <div className="rounded-2xl bg-paper p-3.5 space-y-1.5 text-sm">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate">
-                {messages.booking.voucher.paymentMode}
-              </span>
-              <span className="font-semibold text-ink text-right">
-                {getPaymentModeLabel(
-                  pricing.deposit.mode,
-                  locale,
-                  pricing.deposit.depositPercentage,
-                )}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate">
-                {messages.booking.voucher.simulatedAmount}
-              </span>
-              <span
-                data-testid={withTestIds ? "checkout-due-now" : undefined}
-                className="tabular-nums font-semibold text-accent shrink-0"
-              >
-                {dueNowDisplayLabel}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate">
-                {messages.pricing.remainingBalance}
-              </span>
-              <span className="tabular-nums text-ink shrink-0">
-                {formatPriceEur(pricing.deposit.amountRemaining, locale)}
-              </span>
-            </div>
-          </div>
-        )}
-      </dl>
-
-      <div className="border-t border-ink/10 pt-3.5 text-sm text-slate space-y-1.5">
-        <p className="flex items-center gap-1.5 text-ink font-medium">
-          <Users
-            className="h-3.5 w-3.5 text-petrol shrink-0"
-            strokeWidth={1.75}
-          />
-          {pricing.isOnRequest
-            ? tx(locale, "Demo quote request (on request)", "Zapytanie o wycenę (na zapytanie)")
-            : departureOption.availability.instantConfirmation
-              ? tx(locale, "Demo confirmation preview", "Podgląd potwierdzenia rezerwacji")
-              : tx(locale, "Demo confirmation request", "Zgłoszenie do potwierdzenia organizatora")}
-        </p>
-        <p className="flex items-start gap-1.5 leading-relaxed">
-          <Info
-            className="h-3.5 w-3.5 text-petrol shrink-0 mt-0.5"
-            strokeWidth={1.75}
-          />
-          <span>{messages.booking.voucher.descConfirmed}</span>
-        </p>
-        <p className="flex items-center gap-1.5 text-olive">
-          <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          {tx(locale, "Printable adaymore demo voucher included.", "W komplecie podgląd vouchera adaymore do wydruku i pobrania.")}
-        </p>
-      </div>
-    </>
+  const submitLabel = pricing.isOnRequest
+    ? tx(locale, "Send request", "Wyślij zapytanie")
+    : tx(locale, "Continue to payment", "Przejdź do płatności");
+  const submitButton = (className: string) => (
+    <Button
+      type="submit"
+      form="checkout-form"
+      size="lg"
+      data-testid="checkout-continue"
+      disabled={blocked || isSubmitting}
+      className={className}
+    >
+      {submitLabel}
+      <ArrowRight className="h-4 w-4 max-sm:hidden" aria-hidden />
+    </Button>
   );
 
   return (
-    <div className="bg-ivory">
-      {/* Editorial adaymore Header */}
-      <header className="bg-ivory">
-        <div className="page-shell pb-8 pt-6 sm:pb-10 sm:pt-10">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <LocaleLink
-              href={`/tours/${tour.slug}`}
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-petrol hover:text-accent transition-colors"
-            >
-              <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-              {copy.backToExcursion}
-            </LocaleLink>
-            <Badge tone="linen">{copy.demoBadge}</Badge>
-          </div>
-          <h1 className="mt-3 type-display-page max-w-4xl text-ink">
-            <SplitTitle parts={copy.title} />
-          </h1>
-          <p className={cn(
-              "mt-3 max-w-2xl text-base leading-relaxed text-slate sm:text-lg",
-              step > 1 && "max-lg:hidden",
-            )}
-          >
-            {copy.subtitle}
-          </p>
-        </div>
-      </header>
-
-      {/* 7-Step Progress Strip */}
-      <div className="border-b border-ink/10 bg-linen">
-        <div className="page-shell py-4 sm:py-5">
-          <CheckoutStepper
-            currentStep={step}
-            maxReachableStep={maxReachableStep}
-            onStepSelect={(target) => {
-              setStep(target);
-              scrollPageToTop();
-            }}
-          />
-        </div>
-      </div>
-
-      <div className="has-mobile-bar page-shell pt-6 pb-28 sm:pt-8 lg:pb-14">
-        {/* Collapsible Booking Summary (Mobile & Tablet < lg) */}
-        <div className="mb-5 lg:hidden rounded-[1.25rem] bg-linen">
-          <button
-            type="button"
-            data-testid="mobile-summary-toggle"
-            aria-expanded={mobileSummaryOpen}
-            aria-controls="mobile-checkout-summary-panel"
-            onClick={() => setMobileSummaryOpen((open) => !open)}
-            className="flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
-          >
-            <span className="flex items-center gap-2 min-w-0">
-              <span className="text-sm font-semibold text-ink">
-                {mobileSummaryOpen
-                  ? tx(locale, "Hide summary", "Ukryj podsumowanie")
-                  : tx(locale, "Show summary", "Pokaż podsumowanie")}
-              </span>
-              <span className="text-slate" aria-hidden="true">
-                ·
-              </span>
-              <span className="tabular-nums text-sm font-semibold text-accent truncate">
-                {totalDisplayLabel}
-              </span>
-            </span>
-            {mobileSummaryOpen ? (
-              <ChevronUp
-                className="h-4 w-4 text-slate shrink-0"
-                strokeWidth={1.75}
-              />
-            ) : (
-              <ChevronDown
-                className="h-4 w-4 text-slate shrink-0"
-                strokeWidth={1.75}
-              />
-            )}
-          </button>
-
-          {mobileSummaryOpen && (
-            <div
-              id="mobile-checkout-summary-panel"
-              data-testid="mobile-summary-panel"
-              className="border-t border-ink/10 px-4 py-4 space-y-4"
-            >
-              <div className="border-b border-ink/10 pb-2.5">
-                <p className="tabular-nums text-[13px] text-petrol">
-                  {mc.summaryTitle}
-                </p>
-                <p className="mt-0.5 font-display text-lg text-ink">
-                  {tour.title}
-                </p>
-              </div>
-              {renderPriceBreakdown(false)}
-            </div>
-          )}
-        </div>
-
-        {/* Main 2-column grid */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Active Step */}
-          <div className="lg:col-span-8 space-y-6 min-w-0">
-            {/* ==============================================================
-                STEP 1: BOOKING REVIEW
-                ============================================================== */}
-            {step === 1 && (
-              <section
-                data-testid="checkout-step-1"
-                aria-labelledby="step1-heading"
-                className="space-y-6"
-              >
-                {/* Excursion Overview Banner */}
-                <div className="overflow-hidden rounded-2xl bg-paper">
-                  <div className="grid grid-cols-1 sm:grid-cols-12">
-                    <div className="relative aspect-[16/10] sm:aspect-auto sm:col-span-4 bg-linen">
-                      {coverImage ? (
-                        <Image
-                          src={coverImage.src}
-                          alt={coverImage.alt}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 280px"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-full min-h-[160px] items-center justify-center tabular-nums text-sm text-slate">
-                          {tour.destinationRegion}
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-5 sm:col-span-8 space-y-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge tone="linen">
-                          {categoryMeta?.shortName ?? tour.category}
-                        </Badge>
-                        <Badge
-                          tone={
-                            variant.tourType === "private"
-                              ? "petrol"
-                              : "mediterranean"
-                          }
-                        >
-                          {experienceTierLabel}
-                        </Badge>
-                        <VerificationBadge
-                          confirmationStatus={tour.confirmationStatus}
-                          status={tour.verificationStatus}
-                          compact
-                        />
-                      </div>
-                      <h2
-                        id="step1-heading"
-                        className="font-display text-xl sm:text-[1.32rem] leading-tight text-ink"
-                      >
-                        {tour.title}
-                      </h2>
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate">
-                        <span className="inline-flex items-center gap-1.5 tabular-nums text-ink">
-                          <Clock
-                            className="h-3.5 w-3.5 text-accent"
-                            strokeWidth={1.75}
-                          />
-                          {formatDurationLocalized(
-                            departureOption.schedule.durationHours,
-                            departureOption.schedule.durationDays,
-                            locale,
-                          )}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 tabular-nums text-ink">
-                          <Calendar
-                            className="h-3.5 w-3.5 text-petrol"
-                            strokeWidth={1.75}
-                          />
-                          {scheduleSpanText(departureOption.schedule.departureTime, departureOption.schedule.returnTime, locale)}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <MapPin
-                            className="h-3.5 w-3.5 text-petrol"
-                            strokeWidth={1.75}
-                          />
-                          {hubMeta?.name ?? departureOption.cityName}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Inline Configuration Controls */}
-                <div className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6">
-                  <div className="border-b border-ink/10 pb-4">
-                    <h3 className="mt-1 text-2xl leading-tight text-ink">
-                      {tx(locale, "Your excursion", "Sprawdź i dostosuj szczegóły wycieczki")}
-                    </h3>
-                    <p className="mt-0.5 text-sm text-slate">
-                      {tx(locale, "Adjust departure city, travel date, Standard vs VIP variant and traveller count.", "Dostosuj miasto wyjazdu, datę, wariant (Standard lub VIP) i liczbę uczestników.")}
-                    </p>
-                  </div>
-
-                  {/* Departure City & Date */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="min-w-0">
-                      <label
-                        htmlFor="checkout-city"
-                        className="block text-[13px] font-medium text-slate mb-1.5"
-                      >
-                        {messages.tourDetail.bookingPanel.selectDepartureCity}
-                      </label>
-                      <select
-                        id="checkout-city"
-                        data-testid="checkout-city-select"
-                        value={departureOption.citySlug}
-                        onChange={(e) =>
-                          handleDepartureCityChange(
-                            e.target.value as DepartureHubSlug,
-                          )
-                        }
-                        className="field"
-                      >
-                        {tour.departureOptions
-                          .filter((opt) => opt.isAvailable)
-                          .map((opt) => (
-                            <option key={opt.citySlug} value={opt.citySlug}>
-                              {getDepartureHubMeta(opt.citySlug, locale)
-                                ?.name ?? opt.cityName}{" "}
-                              ({scheduleTimeText(opt.schedule.departureTime, locale)})
-                            </option>
-                          ))}
-                      </select>
-                    </div>
-
-                    <div className="min-w-0">
-                      <label
-                        htmlFor="checkout-date"
-                        className="block text-[13px] font-medium text-slate mb-1.5"
-                      >
-                        {messages.tourDetail.bookingPanel.selectDate}
-                      </label>
-                      <input
-                        id="checkout-date"
-                        data-testid="checkout-date-input"
-                        type="date"
-                        min={todayIso}
-                        value={checkoutDraft.date}
-                        aria-invalid={!dateValidation.available}
-                        aria-describedby={
-                          !dateValidation.available
-                            ? "checkout-date-error-msg"
-                            : undefined
-                        }
-                        onChange={(e) => updateDraft({ date: e.target.value })}
-                        className="field min-w-0 max-w-full tabular-nums"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Date validation alert */}
-                  {!dateValidation.available && (
-                    <div
-                      id="checkout-date-error-msg"
-                      role="alert"
-                      data-testid="checkout-date-error"
-                      className="rounded-2xl bg-terracotta/15 p-3.5 text-sm text-ink space-y-2"
-                    >
-                      <div className="flex items-start gap-2">
-                        <AlertCircle
-                          className="h-4 w-4 text-accent shrink-0 mt-0.5"
-                          strokeWidth={1.75}
-                        />
-                        <div>
-                          <p className="font-semibold text-accent">
-                            {messages.availability.unavailable}
-                          </p>
-                          <p className="mt-0.5 text-ink/85">
-                            {dateValidation.reason}
-                          </p>
-                        </div>
-                      </div>
-                      {nextAvailableDates.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-2 pt-1">
-                          <span className="text-sm font-medium text-slate">
-                            {
-                              messages.tourDetail.bookingPanel
-                                .nextAvailableDates
-                            }
-                            :
-                          </span>
-                          {nextAvailableDates.map((d) => (
-                            <button
-                              key={d}
-                              type="button"
-                              onClick={() => updateDraft({ date: d })}
-                              className="inline-flex min-h-[44px] sm:min-h-[32px] items-center rounded-full border border-ink/20 bg-paper px-3 py-2 sm:px-2.5 sm:py-1 tabular-nums text-sm text-ink hover:border-terracotta cursor-pointer"
-                            >
-                              {formatDateLocalized(d, locale)}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Tour Variant (Standard vs VIP) */}
-                  <div>
-                    <span className="block tabular-nums text-[13px] text-slate mb-2">
-                      {messages.tourDetail.bookingPanel.selectOption}
-                    </span>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      {departureOption.variants.map((v) => {
-                        const active = v.id === variant.id;
-                        const rule = v.priceRule;
-                        const priceSummary =
-                          rule.basis === "per-person" &&
-                          rule.adultPrice &&
-                          rule.adultPrice > 0
-                            ? `${formatPriceEur(rule.adultPrice, locale)} ${messages.terminology.perPerson}`
-                            : messages.terminology.priceOnRequest;
-                        return (
-                          <button
-                            key={v.id}
-                            type="button"
-                            data-testid={`checkout-variant-${v.tourType}`}
-                            onClick={() => handleVariantChange(v.id)}
-                            className={cn(
-                              "rounded-2xl border p-4 text-left transition-colors cursor-pointer",
-                              active
-                                ? "border-petrol bg-ivory ring-1 ring-petrol/20"
-                                : "border-ink/15 bg-paper/65 hover:bg-ivory",
-                            )}
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="tabular-nums text-[13px] text-petrol">
-                                {getOptionTierBadgeLabel(v.tourType, locale)}
-                              </span>
-                              <span className="tabular-nums text-sm font-semibold text-ink">
-                                {priceSummary}
-                              </span>
-                            </div>
-                            <p className="mt-1.5 text-sm font-semibold text-ink">
-                              {v.title}
-                            </p>
-                            {v.vehicleLabel && (
-                              <p className="mt-0.5 text-sm text-slate">
-                                {v.vehicleLabel} ·{" "}
-                                {tx(locale, "Up to {0} guests", "Do {0} os.", rule.maxParticipants)}
-                              </p>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Travellers Steppers */}
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="tabular-nums text-[13px] text-slate">
-                        {mc.travellersSectionTitle} ·{" "}
-                        {tx(locale, "up to", "maks.")}{" "}
-                        {variant.priceRule.maxParticipants}
-                      </span>
-                      {checkoutDraft.children > 0 && (
-                        <span className="text-sm text-olive font-medium">
-                          {tx(locale, "Children up to 12 pay half the adult price", "Dzieci do 12 lat płacą połowę ceny osoby dorosłej")}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      {/* Adults */}
-                      <div className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3.5 py-2.5">
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-ink">
-                            {mc.adultLabel}
-                          </p>
-                          <p className="text-sm text-slate">
-                            {tx(locale, "Age {0}+", "Wiek {0}+", variant.priceRule.childMaxAge + 1)}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            aria-label={
-                              tx(locale, "Decrease adults", "Zmniejsz liczbę dorosłych")
-                            }
-                            onClick={() => handleAdultsChange(-1)}
-                            disabled={checkoutDraft.adults <= 1}
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
-                          >
-                            <Minus className="h-4 w-4" strokeWidth={1.75} />
-                          </button>
-                          <span
-                            data-testid="checkout-adults-count"
-                            className="w-7 text-center tabular-nums text-sm font-semibold"
-                          >
-                            {checkoutDraft.adults}
-                          </span>
-                          <button
-                            type="button"
-                            aria-label={
-                              tx(locale, "Increase adults", "Zwiększ liczbę dorosłych")
-                            }
-                            data-testid="checkout-adults-plus"
-                            onClick={() => handleAdultsChange(1)}
-                            disabled={
-                              pricing.totalParticipants >=
-                              variant.priceRule.maxParticipants
-                            }
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
-                          >
-                            <Plus className="h-4 w-4" strokeWidth={1.75} />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Children */}
-                      <div className="flex items-center justify-between gap-2 rounded-2xl bg-paper px-3.5 py-2.5">
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-ink">
-                            {mc.childLabel}
-                          </p>
-                          <p className="text-sm text-slate">
-                            {tx(locale, "Ages 0–{0}", "Wiek 0–{0}", variant.priceRule.childMaxAge)}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            aria-label={
-                              tx(locale, "Decrease children", "Zmniejsz liczbę dzieci")
-                            }
-                            onClick={() => handleChildrenChange(-1)}
-                            disabled={checkoutDraft.children <= 0}
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
-                          >
-                            <Minus className="h-4 w-4" strokeWidth={1.75} />
-                          </button>
-                          <span
-                            data-testid="checkout-children-count"
-                            className="w-7 text-center tabular-nums text-sm font-semibold"
-                          >
-                            {checkoutDraft.children}
-                          </span>
-                          <button
-                            type="button"
-                            aria-label={
-                              tx(locale, "Increase children", "Zwiększ liczbę dzieci")
-                            }
-                            data-testid="checkout-children-plus"
-                            onClick={() => handleChildrenChange(1)}
-                            disabled={
-                              pricing.totalParticipants >=
-                              variant.priceRule.maxParticipants
-                            }
-                            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ink/20 bg-paper text-ink disabled:opacity-40 cursor-pointer touch-manipulation"
-                          >
-                            <Plus className="h-4 w-4" strokeWidth={1.75} />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Child ages selector */}
-                    {checkoutDraft.children > 0 && (
-                      <div className="rounded-2xl bg-paper p-3.5">
-                        <p className="text-sm font-medium text-ink mb-2">
-                          {tx(locale, "Age of each child", "Wiek każdego dziecka")}
-                        </p>
-                        <div className="flex flex-wrap gap-3">
-                          {Array.from({ length: checkoutDraft.children }).map(
-                            (_, idx) => {
-                              const age = checkoutDraft.childAges[idx] ?? 8;
-                              return (
-                                <label
-                                  key={idx}
-                                  className="flex items-center gap-2 text-sm text-slate"
-                                >
-                                  <span>
-                                    {tx(locale, "Child {0}:", "Dziecko {0}:", idx + 1)}
-                                  </span>
-                                  <select
-                                    value={age}
-                                    onChange={(e) =>
-                                      handleChildAgeChange(
-                                        idx,
-                                        Number(e.target.value),
-                                      )
-                                    }
-                                    className="min-h-[44px] sm:min-h-[36px] rounded-full border border-ink/20 bg-paper px-2.5 py-1.5 tabular-nums text-base sm:text-sm text-ink"
-                                  >
-                                    {Array.from(
-                                      {
-                                        length:
-                                          variant.priceRule.childMaxAge + 1,
-                                      },
-                                      (__, a) => (
-                                        <option key={a} value={a}>
-                                          {tx(locale, "{0} yrs", "{0} lat", a)}
-                                        </option>
-                                      ),
-                                    )}
-                                  </select>
-                                </label>
-                              );
-                            },
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {pricing.capacityWarning && (
-                      <p
-                        role="alert"
-                        className="flex items-center gap-2 rounded-2xl bg-terracotta/15 px-3 py-2 text-sm font-medium text-accent"
-                      >
-                        <AlertCircle
-                          className="h-4 w-4 shrink-0"
-                          strokeWidth={1.75}
-                        />
-                        {pricing.capacityWarning}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Guiding Language Preference */}
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="checkout-guiding-language"
-                      className="block tabular-nums text-[13px] text-slate"
-                    >
-                      {copy.guidingLanguageLabel}
-                    </label>
-                    <select
-                      id="checkout-guiding-language"
-                      data-testid="checkout-guiding-language"
-                      value={checkoutDraft.guidingLanguage ?? ""}
-                      onChange={(e) =>
-                        updateDraft({
-                          guidingLanguage:
-                            (e.target.value as GuideLanguage) || undefined,
-                        })
-                      }
-                      className="w-full sm:max-w-xs min-h-[44px] rounded-2xl bg-paper px-3 py-2.5 text-base text-ink focus:border-petrol"
-                    >
-                      <option value="">{copy.guidingLanguageNone}</option>
-                      {CHECKOUT_GUIDE_LANGUAGES.map((code) => (
-                        <option key={code} value={code}>
-                          {formatGuideLanguages([code], locale)}
-                        </option>
-                      ))}
-                    </select>
-                    <p className="text-sm text-slate">
-                      {copy.guidingLanguageNote}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-end gap-3 border-t border-ink/10 pt-5">
-                    <Button
-                      variant="primary"
-                      size="lg"
-                      data-testid="checkout-continue-step2"
-                      disabled={isStep1Blocked}
-                      onClick={handleContinueFromStep1}
-                      className="w-full sm:w-auto min-h-[44px] whitespace-normal text-center"
-                    >
-                      {tx(locale, "Next: your details", "Przejdź do danych kontaktowych")}
-                      <ArrowRight
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                    </Button>
-                  </div>
-                </div>
-              </section>
-            )}
-
-            {/* ==============================================================
-                STEP 2: CUSTOMER INFORMATION (CONTACT)
-                ============================================================== */}
-            {step === 2 && (
-              <section
-                data-testid="checkout-step-2"
-                aria-labelledby="step2-heading"
-                className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink/10 pb-4">
-                  <div>
-                    <h2
-                      id="step2-heading"
-                      className="mt-1 text-2xl leading-tight text-ink"
-                    >
-                      {mc.contactSectionTitle}
-                    </h2>
-                    <p className="mt-1 text-sm text-slate">
-                      {tx(locale, "For your voucher. Demo: your details stay in this browser.", "Potrzebne do vouchera. Wersja demo: dane zostają w tej przeglądarce.")}
-                    </p>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    data-testid="autofill-demo-guest"
-                    onClick={handleAutofillDemoCustomer}
-                    className="min-h-[44px] sm:min-h-[36px]"
-                  >
-                    {tx(locale, "Autofill demo guest", "Wypełnij przykładowe dane")}
-                  </Button>
-                </div>
-
-                <form
-                  ref={contactFormRef}
-                  onSubmit={handleDetailsSubmit}
-                  onChange={persistSessionDraft}
-                  noValidate
-                  className="space-y-5"
-                >
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="firstName"
-                        className="block tabular-nums text-[13px] text-ink mb-1.5"
-                      >
-                        {mc.firstName} *
-                      </label>
-                      <input
-                        id="firstName"
-                        data-testid="input-first-name"
-                        type="text"
-                        inputMode="text"
-                        autoComplete="given-name"
-                        enterKeyHint="next"
-                        aria-invalid={Boolean(contactErrors.firstName)}
-                        aria-describedby={
-                          contactErrors.firstName
-                            ? "firstName-error"
-                            : undefined
-                        }
-                        {...registerContact("firstName")}
-                        className={cn(
-                          "field",
-                          contactErrors.firstName
-                            ? "border-terracotta"
-                            : "border-sand",
-                        )}
-                      />
-                      {contactErrors.firstName && (
-                        <p
-                          id="firstName-error"
-                          role="alert"
-                          className="mt-1 text-sm font-medium text-accent"
-                        >
-                          {contactErrors.firstName.message}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="lastName"
-                        className="block tabular-nums text-[13px] text-ink mb-1.5"
-                      >
-                        {mc.lastName} *
-                      </label>
-                      <input
-                        id="lastName"
-                        data-testid="input-last-name"
-                        type="text"
-                        inputMode="text"
-                        autoComplete="family-name"
-                        enterKeyHint="next"
-                        aria-invalid={Boolean(contactErrors.lastName)}
-                        aria-describedby={
-                          contactErrors.lastName ? "lastName-error" : undefined
-                        }
-                        {...registerContact("lastName")}
-                        className={cn(
-                          "field",
-                          contactErrors.lastName
-                            ? "border-terracotta"
-                            : "border-sand",
-                        )}
-                      />
-                      {contactErrors.lastName && (
-                        <p
-                          id="lastName-error"
-                          role="alert"
-                          className="mt-1 text-sm font-medium text-accent"
-                        >
-                          {contactErrors.lastName.message}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="block tabular-nums text-[13px] text-ink mb-1.5"
-                      >
-                        {mc.email} *
-                      </label>
-                      <input
-                        id="email"
-                        data-testid="input-email"
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        enterKeyHint="next"
-                        placeholder={
-                          tx(locale, "traveller@example.test", "podrozny@example.test")
-                        }
-                        aria-invalid={Boolean(contactErrors.email)}
-                        aria-describedby={
-                          contactErrors.email ? "email-error" : undefined
-                        }
-                        {...registerContact("email")}
-                        className={cn(
-                          "field",
-                          contactErrors.email
-                            ? "border-terracotta"
-                            : "border-sand",
-                        )}
-                      />
-                      {contactErrors.email && (
-                        <p
-                          id="email-error"
-                          role="alert"
-                          className="mt-1 text-sm font-medium text-accent"
-                        >
-                          {contactErrors.email.message}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="phone"
-                        className="block tabular-nums text-[13px] text-ink mb-1.5"
-                      >
-                        {mc.phone} *
-                      </label>
-                      <input
-                        id="phone"
-                        data-testid="input-phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        enterKeyHint="next"
-                        placeholder={
-                          tx(locale, "+44 7700 900112", "+48 500 120 340")
-                        }
-                        aria-invalid={Boolean(contactErrors.phone)}
-                        aria-describedby={
-                          contactErrors.phone ? "phone-error" : undefined
-                        }
-                        {...registerContact("phone")}
-                        className={cn(
-                          "field",
-                          contactErrors.phone
-                            ? "border-terracotta"
-                            : "border-sand",
-                        )}
-                      />
-                      {contactErrors.phone && (
-                        <p
-                          id="phone-error"
-                          role="alert"
-                          className="mt-1 text-sm font-medium text-accent"
-                        >
-                          {contactErrors.phone.message}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="whatsapp"
-                        className="block tabular-nums text-[13px] text-ink mb-1.5"
-                      >
-                        {mc.whatsapp}
-                      </label>
-                      <input
-                        id="whatsapp"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        enterKeyHint="next"
-                        placeholder={
-                          tx(locale, "Optional", "Opcjonalnie (tryb podglądu)")
-                        }
-                        {...registerContact("whatsapp")}
-                        className="field"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="nationality"
-                        className="block tabular-nums text-[13px] text-ink mb-1.5"
-                      >
-                        {mc.nationality.replace(/\s*\(.*\)$/, "")} *
-                      </label>
-                      <input
-                        id="nationality"
-                        data-testid="input-nationality"
-                        type="text"
-                        inputMode="text"
-                        autoComplete="country-name"
-                        enterKeyHint="done"
-                        placeholder={
-                          tx(locale, "e.g. United Kingdom, Poland, France", "np. Polska, Wielka Brytania, Francja")
-                        }
-                        aria-invalid={Boolean(contactErrors.nationality)}
-                        aria-describedby={
-                          contactErrors.nationality
-                            ? "nationality-error"
-                            : undefined
-                        }
-                        {...registerContact("nationality")}
-                        className={cn(
-                          "field",
-                          contactErrors.nationality
-                            ? "border-terracotta"
-                            : "border-sand",
-                        )}
-                      />
-                      {contactErrors.nationality && (
-                        <p
-                          id="nationality-error"
-                          role="alert"
-                          className="mt-1 text-sm font-medium text-accent"
-                        >
-                          {contactErrors.nationality.message}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <details
-                    data-testid="checkout-companions"
-                    className="group rounded-2xl bg-paper p-4 sm:p-5"
-                  >
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                      {tx(locale, "Names of the others and notes (optional)", "Imiona pozostałych osób i uwagi (opcjonalnie)")}
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90"
-                        strokeWidth={1.75}
-                      />
-                    </summary>
-                    <div className="mt-4 space-y-4">
-                        <div>
-                          <label
-                            htmlFor="step3-lead-notes"
-                            className="block text-[13px] font-medium text-slate mb-1.5"
-                          >
-                            {tx(locale, "Dietary or mobility notes (optional)", "Uwagi o diecie lub dostępności (opcjonalnie)")}
-                          </label>
-                          <input
-                            id="step3-lead-notes"
-                            type="text"
-                            value={leadNotesStep3}
-                            onChange={(e) => setLeadNotesStep3Override(e.target.value)}
-                            placeholder={
-                              tx(locale, "e.g. vegetarian meal, folding stroller", "np. posiłek wegetariański, wózek dziecięcy")
-                            }
-                            className="field"
-                          />
-                        </div>
-                      {/* Additional Companions (when party > 1) */}
-                      {expectedAdditionalCount > 0 ? (
-                        <div className="space-y-3">
-                          <p className="tabular-nums text-[13px] text-slate">
-                            {tx(locale, "Additional Travellers ({0}) — names optional", "Dodatkowi uczestnicy ({0}) — imiona opcjonalne", expectedAdditionalCount)}
-                          </p>
-                          <div className="space-y-3">
-                            {syncedAdditionalGuests.map((guest, idx) => {
-                              const roleLabel =
-                                guest.type === "child"
-                                  ? tx(locale, "Child ({0} yrs)", "Dziecko ({0} lat)", guest.age ?? 8)
-                                  : guest.type === "infant"
-                                    ? tx(locale, "Infant (<2 yrs)", "Niemowlę (<2 lata)")
-                                    : tx(locale, "Adult {0}", "Dorosły {0}", idx + 2);
-                              return (
-                                <div
-                                  key={idx}
-                                  className="rounded-2xl bg-paper p-4 space-y-3"
-                                >
-                                  <span className="tabular-nums text-[13px] text-petrol">
-                                    {roleLabel}
-                                  </span>
-                                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                    <input
-                                      type="text"
-                                      aria-label={`${roleLabel} ${mc.firstName}`}
-                                      placeholder={`${mc.firstName} (${tx(locale, "optional", "opcjonalnie")})`}
-                                      value={guest.firstName}
-                                      onChange={(e) => {
-                                        const next = [...syncedAdditionalGuests];
-                                        next[idx] = {
-                                          ...next[idx],
-                                          firstName: e.target.value,
-                                        };
-                                        setAdditionalGuests(next);
-                                      }}
-                                      className="field"
-                                    />
-                                    <input
-                                      type="text"
-                                      aria-label={`${roleLabel} ${mc.lastName}`}
-                                      placeholder={`${mc.lastName} (${tx(locale, "optional", "opcjonalnie")})`}
-                                      value={guest.lastName}
-                                      onChange={(e) => {
-                                        const next = [...syncedAdditionalGuests];
-                                        next[idx] = {
-                                          ...next[idx],
-                                          lastName: e.target.value,
-                                        };
-                                        setAdditionalGuests(next);
-                                      }}
-                                      className="field"
-                                    />
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
-                  </details>
-                </form>
-              </section>
-            )}
-
-            {/* ==============================================================
-                STEP 2 (continued): HOTEL PICKUP, on the same step as the
-                contact details so the guest fills one page, not two.
-                ============================================================== */}
-            {step === 2 && (
-              <section
-                data-testid="checkout-pickup-section"
-                aria-labelledby="step4-heading"
-                className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6"
-              >
-                <div className="border-b border-ink/10 pb-4">
-                  <h2
-                    id="step4-heading"
-                    className="mt-1 text-2xl leading-tight text-ink"
-                  >
-                    {mc.pickupSectionTitle}
-                  </h2>
-                  <p className="mt-1 text-sm text-slate">
-                    {tx(locale, "Where we collect you in {0}.", "Miejsce, z którego odbierzemy Cię w mieście {0}.", hubMeta?.name ?? departureOption.cityName)}
-                  </p>
-                </div>
-
-                <form
-                  ref={pickupFormRef}
-                  onSubmit={handleDetailsSubmit}
-                  onChange={persistSessionDraft}
-                  noValidate
-                  className="space-y-5"
-                >
-                  {!hasHotelSchedule && (
-                  <div>
-                    <label
-                      htmlFor="checkout-pickup-zone"
-                      className="block tabular-nums text-[13px] text-ink mb-1.5"
-                    >
-                      {mc.pickupZoneLabel} (
-                      {hubMeta?.name ?? departureOption.cityName})
-                    </label>
-                    <select
-                      id="checkout-pickup-zone"
-                      data-testid="checkout-pickup-zone"
-                      value={selectedPickupLocation?.id ?? ""}
-                      onChange={(e) =>
-                        updateDraft({ pickupLocationId: e.target.value })
-                      }
-                      className="field"
-                    >
-                      {availablePickups.map((loc) => (
-                        <option key={loc.id} value={loc.id}>
-                          {loc.name} (
-                          {pickupWindowText(
-                            loc.pickupWindow,
-                            departureOption.schedule.departureTime,
-                            locale,
-                          )}
-                          )
-                        </option>
-                      ))}
-                    </select>
-                    {selectedPickupLocation?.notes && (
-                      <p className="mt-1.5 text-sm text-slate">
-                        {selectedPickupLocation.notes}
-                      </p>
-                    )}
-                  </div>
-                  )}
-
-                  {hasHotelSchedule && checkoutDraft ? (
-                    <div>
-                      <HotelPickupPicker
-                        key={pickupPickerKey}
-                        tourSlug={checkoutDraft.tourSlug}
-                        city={checkoutDraft.departureCitySlug}
-                        testId="checkout"
-                        value={{
-                          hotelId: checkoutDraft.pickupHotelId,
-                          hotelText: checkoutDraft.hotelName ?? checkoutDraft.pickupHotel,
-                          session: checkoutDraft.pickupSession,
-                          time: checkoutDraft.pickupTime,
-                        }}
-                        onChange={handleHotelPickupChange}
-                        promptNote={tx(locale, "Choose your hotel to see your pickup time. Don't know it yet? Leave this empty and send it later.", "Wybierz hotel, aby zobaczyć godzinę odbioru. Nie znasz go jeszcze? Zostaw puste i podaj go później.")}
-                      />
-                      {pickupErrors.pickupHotel && (
-                        <p role="alert" className="mt-1 text-sm font-medium text-accent">
-                          {pickupErrors.pickupHotel.message}
-                        </p>
-                      )}
-                    </div>
-                  ) : (
-                  <div>
-                    <label
-                      htmlFor="pickupHotel"
-                      className="block tabular-nums text-[13px] text-ink mb-1.5"
-                    >
-                      {mc.hotelLabel} ({hubMeta?.name ?? departureOption.cityName})
-                    </label>
-                    <p className="mb-1.5 text-[13px] leading-snug text-slate">
-                      {tx(locale, "Don't know it yet? Leave this empty and send it later.", "Nie znasz go jeszcze? Zostaw puste i podaj go później.")}
-                    </p>
-                    <input
-                      id="pickupHotel"
-                      data-testid="input-pickup-hotel"
-                      type="text"
-                      inputMode="text"
-                      autoComplete="street-address"
-                      enterKeyHint="next"
-                      placeholder={mc.hotelPlaceholder}
-                      aria-invalid={Boolean(pickupErrors.pickupHotel)}
-                      aria-describedby={
-                        pickupErrors.pickupHotel
-                          ? "pickupHotel-error"
-                          : undefined
-                      }
-                      {...registerPickup("pickupHotel")}
-                      className={cn(
-                        "field",
-                        pickupErrors.pickupHotel
-                          ? "border-terracotta"
-                          : "border-sand",
-                      )}
-                    />
-                    {pickupErrors.pickupHotel && (
-                      <p
-                        id="pickupHotel-error"
-                        role="alert"
-                        className="mt-1 text-sm font-medium text-accent"
-                      >
-                        {pickupErrors.pickupHotel.message}
-                      </p>
-                    )}
-                  </div>
-                  )}
-
-                  <div>
-                    <label
-                      htmlFor="specialRequests"
-                      className="block tabular-nums text-[13px] text-ink mb-1.5"
-                    >
-                      {mc.specialRequestsLabel}
-                    </label>
-                    <textarea
-                      id="specialRequests"
-                      rows={3}
-                      enterKeyHint="done"
-                      placeholder={mc.specialRequestsPlaceholder}
-                      aria-invalid={Boolean(pickupErrors.specialRequests)}
-                      {...registerPickup("specialRequests")}
-                      className="field"
-                    />
-                  </div>
-
-                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
-                    <Button
-                      variant="outline"
-                      size="md"
-                      data-testid="checkout-back-review"
-                      onClick={() => {
-                        setStep(1);
-                        scrollPageToTop();
-                      }}
-                      className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                    >
-                      <ArrowLeft
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      {tx(locale, "Back", "Wróć do przeglądu wycieczki")}
-                    </Button>
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="lg"
-                      data-testid="checkout-continue-step5"
-                      className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                    >
-                      {tx(locale, "Next: summary", "Przejdź do podsumowania i warunków")}
-                      <ArrowRight
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                    </Button>
-                  </div>
-                </form>
-              </section>
-            )}
-
-            {/* ==============================================================
-                STEP 5: PRICE BREAKDOWN, PROMO CODE & CONDITIONS
-                ============================================================== */}
-            {step === 5 && (
-              <section
-                data-testid="checkout-step-5"
-                aria-labelledby="step5-heading"
-                className="space-y-6"
-              >
-                <div className="rounded-[1.25rem] bg-linen p-5 sm:p-7 space-y-6">
-                  <div className="border-b border-ink/10 pb-4">
-                    <h2
-                      id="step5-heading"
-                      className="mt-1 text-2xl leading-tight text-ink"
-                    >
-                      {tx(locale, "Summary and price", "Podsumowanie i cena")}
-                    </h2>
-                    <p className="mt-1 text-sm text-slate">
-                      {tx(locale, "Check the details and the price. You choose how to pay on the next step.", "Sprawdź dane i ceny. Formę płatności wybierzesz w następnym kroku.")}
-                    </p>
-                  </div>
-
-                  {/* Reservation & Customer Summary */}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl bg-paper p-4 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="tabular-nums text-[13px] text-petrol">
-                          {mc.summaryTitle}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setStep(1);
-                            scrollPageToTop();
-                          }}
-                          className="inline-flex min-h-[36px] items-center text-sm font-semibold text-accent hover:underline cursor-pointer"
-                        >
-                          {messages.common.edit}
-                        </button>
-                      </div>
-                      <p className="font-display text-lg text-ink">
-                        {tour.title}
-                      </p>
-                      <dl className="space-y-1 text-sm text-slate">
-                        <div className="flex justify-between gap-2">
-                          <dt>{messages.booking.voucher.travelDate}</dt>
-                          <dd className="tabular-nums text-ink">
-                            {formatDateLocalized(checkoutDraft.date, locale)}
-                          </dd>
-                        </div>
-                        <div className="flex justify-between gap-2">
-                          <dt>{messages.booking.voucher.departureCity}</dt>
-                          <dd className="text-ink text-right">
-                            {hubMeta?.name ?? departureOption.cityName}
-                          </dd>
-                        </div>
-                        <div className="flex justify-between gap-2">
-                          <dt>{messages.booking.voucher.departureReturn}</dt>
-                          <dd className="tabular-nums text-ink text-right">
-                            {scheduleSpanText(departureOption.schedule.departureTime, departureOption.schedule.returnTime, locale)} (
-                            {formatDurationLocalized(
-                              departureOption.schedule.durationHours,
-                              departureOption.schedule.durationDays,
-                              locale,
-                            )}
-                            )
-                          </dd>
-                        </div>
-                        <div className="flex justify-between gap-2">
-                          <dt>{messages.tourDetail.groupType}</dt>
-                          <dd className="text-ink text-right">
-                            {experienceTierLabel} · {variant.title}
-                          </dd>
-                        </div>
-                        <div className="flex justify-between gap-2">
-                          <dt>{messages.booking.voucher.participants}</dt>
-                          <dd className="text-ink text-right">
-                            {formatPartySummary(
-                              checkoutDraft.adults,
-                              checkoutDraft.children,
-                              checkoutDraft.infants,
-                              locale,
-                            )}
-                          </dd>
-                        </div>
-                        {guidingLanguageLabel && (
-                          <div className="flex justify-between gap-2">
-                            <dt>{copy.guidingLanguageSummaryLabel}</dt>
-                            <dd className="text-ink text-right font-medium">
-                              {guidingLanguageLabel}
-                            </dd>
-                          </div>
-                        )}
-                      </dl>
-                    </div>
-
-                    <div className="rounded-2xl bg-paper p-4 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="tabular-nums text-[13px] text-petrol">
-                          {messages.booking.voucher.leadTravellerTitle}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setStep(2);
-                            scrollPageToTop();
-                          }}
-                          className="inline-flex min-h-[36px] items-center text-sm font-semibold text-accent hover:underline cursor-pointer"
-                        >
-                          {messages.common.edit}
-                        </button>
-                      </div>
-                      {savedCustomer ? (
-                        <dl className="space-y-1 text-sm text-slate">
-                          <div className="flex justify-between gap-2">
-                            <dt>{messages.booking.voucher.leadGuest}</dt>
-                            <dd className="font-medium text-ink">
-                              {savedCustomer.firstName} {savedCustomer.lastName}
-                            </dd>
-                          </div>
-                          <div className="flex justify-between gap-2">
-                            <dt>{messages.booking.voucher.email}</dt>
-                            <dd className="text-ink break-all text-right">
-                              {savedCustomer.email}
-                            </dd>
-                          </div>
-                          <div className="flex justify-between gap-2">
-                            <dt>{messages.booking.voucher.phone}</dt>
-                            <dd className="tabular-nums text-ink">
-                              {savedCustomer.phone}
-                            </dd>
-                          </div>
-                          <div className="flex justify-between gap-2">
-                            <dt>{messages.booking.voucher.nationality}</dt>
-                            <dd className="text-ink">
-                              {savedCustomer.nationality}
-                            </dd>
-                          </div>
-                          <div className="flex justify-between gap-2 pt-1 border-t border-ink/10">
-                            <dt>{messages.booking.voucher.hotelAddress}</dt>
-                            <dd className="text-ink text-right">
-                              {shownHotel(savedCustomer, locale)}
-                            </dd>
-                          </div>
-                          {pickupTimeLine(locale, checkoutDraft) && (
-                            <div
-                              data-testid="checkout-summary-pickup-time"
-                              className="flex justify-between gap-2"
-                            >
-                              <dt>{tx(locale, "Pickup time", "Godzina odbioru")}</dt>
-                              <dd className="text-ink text-right">
-                                {pickupTimeLine(locale, checkoutDraft)}
-                              </dd>
-                            </div>
-                          )}
-                        </dl>
-                      ) : (
-                        <p className="text-sm text-slate">
-                          {tx(locale, "Please complete contact & hotel details.", "Uzupełnij dane kontaktowe i hotel.")}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Promo Code / Discount Module */}
-                  {/* Most visitors have no code, so the field waits behind a
-                      link and opens by itself once a code is in use. */}
-                  {!pricing.isOnRequest && (
-                    <details
-                      data-testid="checkout-promo"
-                      open={Boolean(pricing.discount || promoError) || undefined}
-                      className="rounded-2xl bg-paper p-4 sm:p-5"
-                    >
-                      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[15px] font-semibold text-petrol [&::-webkit-details-marker]:hidden">
-                        <Tag className="h-4 w-4" strokeWidth={1.75} />
-                        {tx(locale, "Have a promo code?", "Masz kod rabatowy?")}
-                      </summary>
-                      <div className="mt-3 space-y-3">
-                      <label htmlFor="checkout-promo-input" className="sr-only">
-                        {mc.promo.label}
-                      </label>
-                      <p className="text-[13px] text-slate">{mc.promo.hint}</p>
-
-                      {pricing.discount ? (
-                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-olive/15 px-3.5 py-2.5 text-sm">
-                          <div className="flex items-center gap-2 text-ink">
-                            <Check
-                              className="h-4 w-4 text-olive shrink-0"
-                              strokeWidth={2}
-                            />
-                            <span>
-                              <strong>{pricing.discount.code}</strong> —{" "}
-                              {pricing.discount.label} (−
-                              {formatPriceEur(pricing.discount.amount, locale)})
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            data-testid="checkout-promo-remove"
-                            onClick={handleRemovePromo}
-                            className="inline-flex min-h-[36px] items-center gap-1 tabular-nums text-[13px] text-accent hover:underline cursor-pointer"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                            {mc.promo.removeBtn}
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col sm:flex-row gap-2.5">
-                          <input
-                            id="checkout-promo-input"
-                            data-testid="checkout-promo-input"
-                            type="text"
-                            value={promoInput}
-                            onChange={(e) => {
-                              setPromoInputOverride(e.target.value);
-                              if (promoError) setPromoError(null);
-                            }}
-                            placeholder={mc.promo.placeholder}
-                            className="field sm:flex-1 tabular-nums placeholder:normal-case"
-                          />
-                          <Button
-                            type="button"
-                            variant="petrol"
-                            size="md"
-                            data-testid="checkout-promo-apply"
-                            onClick={handleApplyPromo}
-                            className="min-h-[44px] sm:w-auto"
-                          >
-                            {mc.promo.applyBtn}
-                          </Button>
-                        </div>
-                      )}
-
-                      {promoError && (
-                        <p
-                          role="alert"
-                          data-testid="checkout-promo-error"
-                          className="text-sm font-medium text-accent"
-                        >
-                          {promoError}
-                        </p>
-                      )}
-                      </div>
-                    </details>
-                  )}
-
-                  {/* How to pay is chosen once, on the payment page. Only the
-                      on-request notice stays here. */}
-                  <div className="space-y-3">
-                    {pricing.isOnRequest ? (
-                      <div
-                        data-testid="on-request-routing-notice"
-                        className="rounded-2xl bg-aqua/45 p-4 text-sm text-ink space-y-1.5"
-                      >
-                        <p className="font-semibold text-petrol">
-                          {tx(locale, "Request a price (nothing is charged)", "Zapytanie o wycenę (bez płatności)")}
-                        </p>
-                        <p className="leading-relaxed">
-                          {mc.onRequestSubmitDesc} (
-                          <span className="tabular-nums">ADM-2026-...</span>) —{" "}
-                          {messages.booking.voucher.descOnRequest}
-                        </p>
-                      </div>
-                    ) : null}
-                  </div>
-
-                  <DepartureRuleNote
-                    trips={[
-                      {
-                        tier: variant.tourType === "private" ? "vip" : "standard",
-                        durationDays: departureOption.schedule.durationDays,
-                      },
-                    ]}
-                    people={checkoutDraft.adults + checkoutDraft.children}
-                    locale={locale}
-                    className="rounded-2xl bg-paper p-4 text-sm leading-relaxed"
-                  />
-
-                  {/* Cancellation & Operational Conditions */}
-                  <div className="rounded-2xl bg-paper p-4 space-y-2.5">
-                    <div className="flex items-center gap-2">
-                      <ShieldCheck
-                        className="h-4 w-4 text-olive shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      <h3 className="text-sm font-semibold text-ink">
-                        {tx(locale, "Cancellation and pickup", "Warunki anulacji i odbioru (orientacyjne)")}
-                      </h3>
-                    </div>
-                    <p className="text-sm text-slate leading-relaxed">
-                      {tour.cancellationPolicy}
-                    </p>
-                    <p className="text-sm text-slate leading-relaxed">
-                      {tx(locale, "Illustrative pickup window: ", "Orientacyjne okno odbioru: ")}
-                      <span className="tabular-nums text-ink">
-                        {selectedPickupLocation
-                          ? pickupWindowText(
-                              selectedPickupLocation.pickupWindow,
-                              departureOption.schedule.departureTime,
-                              locale,
-                            )
-                          : scheduleTimeText(departureOption.schedule.departureTime, locale)}
-                      </span>
-                      {tx(locale, ". Final pickup time and cancellation terms are confirmed by the local operator.", ". Dokładną godzinę odbioru oraz zasady anulacji potwierdza lokalny organizator.")}
-                    </p>
-                    <p className="text-[13px] text-slate border-t border-ink/10 pt-2">
-                      {messages.brand.demoDisclaimer}
-                    </p>
-                  </div>
-
-                  {/* Mandatory Terms Consent */}
-                  <div className="space-y-2">
-                    <label className="flex min-h-[48px] items-start gap-3 rounded-2xl bg-paper p-3.5 cursor-pointer">
-                      <input
-                        ref={termsCheckboxRef}
-                        type="checkbox"
-                        data-testid="terms-consent-checkbox"
-                        checked={termsAccepted}
-                        aria-invalid={Boolean(termsError)}
-                        aria-describedby={
-                          termsError ? "terms-consent-error-msg" : undefined
-                        }
-                        onChange={(e) => {
-                          setTermsAccepted(e.target.checked);
-                          if (e.target.checked) setTermsError(null);
-                        }}
-                        className="mt-0.5 h-5 w-5 shrink-0 accent-terracotta"
-                      />
-                      <span className="text-sm text-ink leading-relaxed">
-                        <RichText
-                          locale={locale}
-                          en="I acknowledge the illustrative cancellation conditions and <0>Booking Terms & Conditions</0>, and understand that this demo reservation is saved only in this browser — no payment will be charged and no booking or email will be sent to the operator."
-                          pl="Zapoznałem/am się z orientacyjnymi zasadami anulacji oraz <0>Regulaminem rezerwacji</0> i rozumiem, że ta rezerwacja podglądowa zapisywana jest wyłącznie w mojej przeglądarce — żadna płatność nie zostanie pobrana ani wysłana do organizatora."
-                          tags={{
-                            0: (children) => (
-                              <LocaleLink
-                                href="/terms"
-                                className="font-semibold text-petrol underline underline-offset-2 hover:text-accent"
-                              >
-                                {children}
-                              </LocaleLink>
-                            ),
-                          }}
-                        />
-                      </span>
-                    </label>
-                    {termsError && (
-                      <p
-                        id="terms-consent-error-msg"
-                        role="alert"
-                        data-testid="terms-consent-error"
-                        className="text-sm font-medium text-accent"
-                      >
-                        {termsError}
-                      </p>
-                    )}
-                    {submitError && (
-                      <p
-                        role="alert"
-                        className="text-sm font-medium text-accent"
-                      >
-                        {submitError}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t border-ink/10 pt-5">
-                    <Button
-                      variant="outline"
-                      size="md"
-                      onClick={() => {
-                        setStep(2);
-                        scrollPageToTop();
-                      }}
-                      className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                    >
-                      <ArrowLeft
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                      {tx(locale, "Back", "Wróć do danych i odbioru")}
-                    </Button>
-                    <Button
-                      variant="primary"
-                      size="lg"
-                      disabled={isSubmitting}
-                      data-testid="checkout-proceed-payment"
-                      onClick={handleStep5Proceed}
-                      className="min-h-[44px] w-full sm:w-auto whitespace-normal text-center"
-                    >
-                      {pricing.isOnRequest
-                        ? isSubmitting
-                          ? tx(locale, "Saving your request…", "Zapisywanie zapytania...")
-                          : mc.submitQuoteRequest
-                        : mc.continueToPayment}
-                      <ArrowRight
-                        className="h-4 w-4 shrink-0"
-                        strokeWidth={1.75}
-                      />
-                    </Button>
-                  </div>
-                </div>
-              </section>
-            )}
-          </div>
-
-          {/* Right Column: Sticky Itemized Price Breakdown (Desktop lg+) */}
-          <aside className="hidden lg:block lg:col-span-4">
-            <div className="lg:sticky lg:top-24 rounded-[1.25rem] bg-linen overflow-hidden">
-              <div className="bg-petrol px-5 py-4 text-ivory">
-                <p className="tabular-nums text-[13px] text-aqua">
-                  {mc.summaryTitle}
-                </p>
-                <h2 className="mt-1 text-xl text-ivory">
-                  {tour.title}
-                </h2>
-              </div>
-              <div className="p-5 sm:p-6 space-y-5">
-                {renderPriceBreakdown(true)}
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-
-      {/* Mobile Sticky Bottom Action Bar */}
-      <div
-        data-testid="mobile-checkout-bar"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-ivory/95 backdrop-blur-sm px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden shadow-[0_-4px_16px_rgba(32,37,33,0.06)]"
+    <CheckoutFrame
+      step={2}
+      title={tx(locale, "Your details", "Twoje dane")}
+      back={backToTrip}
+      backLabel={tx(locale, "Back to excursion", "Wróć do wycieczki")}
+      trip={<CheckoutTrip draft={draft} resolved={resolved} pricing={pricing} page="checkout" />}
+    >
+      <form
+        id="checkout-form"
+        noValidate
+        data-testid="checkout-details"
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+        className="space-y-4"
       >
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="tabular-nums text-[13px] text-slate truncate">
-              {pricing.isOnRequest
-                ? messages.tourCard.onRequest
-                : messages.tourDetail.bookingPanel.totalLabel}
-            </p>
-            <p className="font-display text-lg text-ink leading-tight truncate">
-              {totalDisplayLabel}
-            </p>
-          </div>
+        {blocked && (
+          <p role="alert" data-testid="checkout-blocked" className="border-l-4 border-terracotta pl-3 font-semibold text-accent">
+            {availability.available ? pricing.capacityWarning : availability.reason}{" "}
+            <LocaleLink href={backToTrip} className="text-ink underline underline-offset-4">
+              {tx(locale, "Change", "Zmień")}
+            </LocaleLink>
+          </p>
+        )}
 
-          {step === 1 && (
-            <Button
-              variant="primary"
-              size="md"
-              data-testid="mobile-checkout-continue"
-              disabled={isStep1Blocked}
-              onClick={handleContinueFromStep1}
-              className="min-h-[44px] shrink-0"
-            >
-              {tx(locale, "Continue", "Dalej")}
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-            </Button>
+        <ContactFields contact={contact} notes={false} />
+
+        {!hotelKnown && (
+        <div data-testid="checkout-pickup-section">
+          {hasSchedule ? (
+            <HotelPickupPicker
+              tourSlug={tour.slug}
+              city={departureOption.citySlug}
+              value={{
+                hotelId: getListedHotel(draft.pickupHotelId, departureOption.citySlug) ? draft.pickupHotelId : undefined,
+                hotelText: draft.pickupHotel,
+                session: draft.pickupSession,
+              }}
+              onChange={setPickup}
+              promptNote={tx(locale, "Choose it to see your pickup time, or leave it empty and tell us later.", "Wybierz go, aby zobaczyć godzinę odbioru, albo zostaw puste i podaj później.")}
+              testId="checkout"
+            />
+          ) : (
+            <label className={labelClass}>
+              {copy.hotel}
+              <input
+                type="text"
+                autoComplete="off"
+                maxLength={200}
+                data-testid="input-pickup-hotel"
+                value={draft.pickupHotel}
+                onChange={(event) => updateDraft({ pickupHotel: event.target.value, hotelName: event.target.value || undefined })}
+                className="field mt-1 text-ink"
+              />
+            </label>
           )}
-          {step === 2 && (
-            <Button
-              variant="primary"
-              size="md"
-              data-testid="mobile-checkout-continue"
-              onClick={() => handleDetailsSubmit()}
-              className="min-h-[44px] shrink-0"
-            >
-              {tx(locale, "Summary", "Podsumowanie")}
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-            </Button>
-          )}
-          {step === 5 && (
-            <Button
-              variant="primary"
-              size="md"
-              data-testid="mobile-checkout-continue"
-              disabled={isSubmitting}
-              onClick={handleStep5Proceed}
-              className="min-h-[44px] shrink-0"
-            >
-              {pricing.isOnRequest
-                ? isSubmitting
-                  ? tx(locale, "Submitting...", "Zapisywanie...")
-                  : tx(locale, "Send request", "Wyślij zapytanie")
-                : tx(locale, "Continue to payment", "Do płatności")}
-              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} />
-            </Button>
+          {!hasSchedule && !draft.pickupHotel.trim() && (
+            <p className="mt-1.5 text-[13px] text-slate">
+              {tx(locale, "Not booked yet? Leave it empty and tell us later.", "Nie masz jeszcze hotelu? Zostaw puste i podaj go później.")}
+            </p>
           )}
         </div>
-      </div>
-    </div>
+        )}
+
+        <details
+          data-testid="checkout-more"
+          // Open when it already holds something the guest said.
+          open={Boolean(draft.promoCode || draft.specialRequests || draft.guidingLanguage || saved?.whatsapp) || undefined}
+          className="group border-y border-ink/15 [&[open]]:pb-4"
+        >
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+            {tx(locale, "Add a guide language, note or code", "Dodaj język przewodnika, uwagi lub kod")}
+            <Plus className="h-4 w-4 shrink-0 text-accent transition-transform group-open:rotate-45" aria-hidden />
+          </summary>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <label className={labelClass}>
+              {copy.language}
+              <select
+                data-testid="checkout-language"
+                value={draft.guidingLanguage ?? ""}
+                onChange={(event) => updateDraft({ guidingLanguage: (event.target.value || undefined) as GuideLanguage | undefined })}
+                className="field mt-1 cursor-pointer text-ink"
+              >
+                <option value="">{copy.noPreference}</option>
+                {CHECKOUT_GUIDE_LANGUAGES.map((code) => (
+                  <option key={code} value={code}>
+                    {formatGuideLanguages([code], locale)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={labelClass}>
+              {tx(locale, "WhatsApp, if different", "WhatsApp, jeśli inny")}
+              <input
+                type="tel"
+                inputMode="tel"
+                autoComplete="off"
+                data-testid="checkout-whatsapp"
+                value={whatsapp}
+                onChange={(event) => setWhatsapp(event.target.value)}
+                className="field mt-1 text-ink"
+              />
+            </label>
+            <label className={`${labelClass} sm:col-span-2`}>
+              {copy.requests}
+              <textarea
+                rows={2}
+                maxLength={1500}
+                data-testid="checkout-note"
+                value={draft.specialRequests}
+                onChange={(event) => updateDraft({ specialRequests: event.target.value })}
+                placeholder={copy.requestsHint}
+                className="field mt-1 text-ink"
+              />
+            </label>
+            {!pricing.isOnRequest && (
+              <div className="sm:col-span-2">
+                <label htmlFor="checkout-promo-input" className={labelClass}>
+                  {copy.promo}
+                </label>
+                <div className="mt-1 flex items-center gap-2">
+                  <input
+                    id="checkout-promo-input"
+                    data-testid="checkout-promo-input"
+                    type="text"
+                    autoComplete="off"
+                    value={promoInput}
+                    onChange={(event) => {
+                      setPromoInput(event.target.value);
+                      setPromoError(null);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        event.preventDefault();
+                        applyPromo();
+                      }
+                    }}
+                    aria-invalid={Boolean(promoError)}
+                    className="field"
+                  />
+                  {draft.promoCode ? (
+                    <Button variant="outline" data-testid="checkout-promo-remove" onClick={removePromo} className="shrink-0">
+                      {mc.promo.removeBtn}
+                    </Button>
+                  ) : (
+                    <Button variant="outline" data-testid="checkout-promo-apply" onClick={applyPromo} className="shrink-0">
+                      {mc.promo.applyBtn}
+                    </Button>
+                  )}
+                </div>
+                {promoError && (
+                  <p role="alert" data-testid="checkout-promo-error" className="mt-1 text-sm font-semibold text-accent">
+                    {promoError}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </details>
+
+        <div data-testid="checkout-conditions" className="space-y-1.5 text-[13px] leading-snug text-slate">
+          <DepartureRuleNote
+            trips={[{ tier: variant.tourType === "private" ? "vip" : "standard", durationDays: departureOption.schedule.durationDays }]}
+            people={draft.adults + draft.children}
+            locale={locale}
+          />
+          <p>{tour.cancellationPolicy}</p>
+          <p>{messages.brand.demoDisclaimer}</p>
+        </div>
+
+        <div>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
+            <input
+              ref={termsRef}
+              type="checkbox"
+              data-testid="terms-consent-checkbox"
+              checked={terms}
+              aria-invalid={termsError}
+              aria-describedby={termsError ? "terms-consent-error" : undefined}
+              onChange={(event) => {
+                setTerms(event.target.checked);
+                if (event.target.checked) setTermsError(false);
+              }}
+              className="h-6 w-6 shrink-0 accent-terracotta"
+            />
+            <span>
+              <RichText
+                locale={locale}
+                en="I accept the <0>booking terms</0>."
+                pl="Akceptuję <0>regulamin rezerwacji</0>."
+                tags={{
+                  0: (children) => (
+                    <LocaleLink href="/terms" className="font-semibold text-petrol underline underline-offset-2 hover:text-accent">
+                      {children}
+                    </LocaleLink>
+                  ),
+                }}
+              />
+            </span>
+          </label>
+          {termsError && (
+            <p id="terms-consent-error" role={contact.errors.firstName ? undefined : "alert"} data-testid="terms-consent-error" className="mt-1 text-sm font-semibold text-accent">
+              {tx(locale, "Please accept the terms to continue.", "Zaakceptuj regulamin, aby kontynuować.")}
+            </p>
+          )}
+          {submitError && (
+            <p role="alert" className="mt-1 text-sm font-semibold text-accent">
+              {submitError}
+            </p>
+          )}
+        </div>
+
+        {submitButton("w-full max-lg:hidden")}
+      </form>
+
+      <CheckoutBar
+        amount={pricing.isOnRequest ? messages.terminology.priceOnRequest : formatPriceEur(pricing.total, locale)}
+        note={formatPartySummary(draft.adults, draft.children, draft.infants, locale)}
+      >
+        {submitButton("shrink-0 px-5")}
+      </CheckoutBar>
+    </CheckoutFrame>
   );
 }

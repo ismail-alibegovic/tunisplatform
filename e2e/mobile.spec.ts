@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { continueFromDetails, fillGuest } from "./helpers/booking";
 
 const MOBILE_PROFILES = [
   { name: "iPhone 14 (390x844)", width: 390, height: 844 },
@@ -152,25 +153,12 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
       await page.waitForURL(/\/checkout$/);
       await assertNoHorizontalOverflow(page, `${profile.name} /checkout`);
 
-      // 8. Checkout mobile flow: collapsible summary + 7-step flow (Steps 1-5 -> Payment)
-      await expect(page.getByTestId("mobile-summary-toggle")).toBeVisible();
-      await page.getByTestId("mobile-summary-toggle").click();
-      await expect(page.getByTestId("mobile-summary-panel")).toBeVisible();
-      await page.getByTestId("mobile-summary-toggle").click();
-
-      await expect(page.getByTestId("checkout-step-2")).toBeVisible();
-      await page.getByTestId("autofill-demo-guest").click();
-      await page.getByTestId("checkout-companions").locator("summary").click();
-      await assertNoHorizontalOverflow(page, `${profile.name} /checkout companions`);
+      // 8. The details, then the payment
+      await fillGuest(page);
+      await page.getByTestId("checkout-more").locator("summary").click();
+      await assertNoHorizontalOverflow(page, `${profile.name} /checkout with everything open`);
       await expect(page.getByTestId("checkout-pickup-section")).toBeVisible();
-      // A town with an operator pickup sheet asks for the hotel in the hotel picker.
-  await expect(page.getByTestId("input-pickup-hotel").or(page.getByTestId("checkout-hotel-input"))).not.toHaveValue("");
-      await page.getByTestId("checkout-continue-step5").click();
-
-      await expect(page.getByTestId("checkout-step-5")).toBeVisible();
-      await assertNoHorizontalOverflow(page, `${profile.name} /checkout step 5`);
-      await page.getByTestId("terms-consent-checkbox").check();
-      await page.getByTestId("checkout-proceed-payment").click();
+      await continueFromDetails(page);
       await page.waitForURL(/\/checkout\/payment/);
       await assertNoHorizontalOverflow(page, `${profile.name} /checkout/payment`);
 
@@ -221,6 +209,9 @@ test.describe("adaymore Mobile UX — End-to-End Mobile Journeys & Viewport Swee
 
     // Sticky bottom bar appears with estimate
     await expect(page.getByTestId("tb-mobile-sticky-bar")).toBeVisible();
+
+    // The list stays open for more; the plan is one tap away.
+    await page.getByTestId("tb-view-plan").click();
 
     // Trips are ordered by their day; the day select offers only days that work.
     const firstMoveDay = page.locator("[data-testid^='tb-item-move-day-']").first();

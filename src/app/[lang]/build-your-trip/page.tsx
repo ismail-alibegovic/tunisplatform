@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import { TripBuilderClient } from "@/components/trip-builder/TripBuilderClient";
 import type { BuilderAttraction } from "@/components/trip-builder/tripBuilderTypes";
@@ -98,49 +97,31 @@ export default async function BuildYourTripPage({
   });
 
   const pickupLocations = destinations.flatMap((d) => d.pickupZones);
-  const heroPhoto = photo("el-jem-exterior");
 
   return (
     <div className="bg-ivory">
-      {/* Editorial Header */}
-      <header className="pb-6 pt-5 sm:pb-8 sm:pt-8">
-        <div className="page-shell">
-          <Crumbs
-            locale={locale}
-            items={[{ label: copy.crumbHome, href: "/" }]}
-            current={copy.crumbCurrent}
-          />
-
-          <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[1fr_1.1fr]">
-            <div>
-          <h1 className="type-display-page mt-3 text-[clamp(2.2rem,5vw,4.25rem)] leading-[0.98]">
+      <header className="page-shell pb-4 pt-4 sm:pt-6">
+        <Crumbs
+          locale={locale}
+          items={[{ label: copy.crumbHome, href: "/" }]}
+          current={copy.crumbCurrent}
+        />
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-x-12 gap-y-1.5">
+          <h1 className="type-display-section">
             <SplitTitle parts={copy.heroTitle} />
           </h1>
-          <p className="mt-3 max-w-2xl leading-relaxed text-slate sm:text-lg">
-            {copy.heroBody}
-          </p>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">
-            {journeys.bridge.plan}{" "}
+          <p className="max-w-lg text-[15px] leading-snug text-slate">
+            <span className="max-sm:hidden">
+              {copy.heroBody} {journeys.bridge.plan}{" "}
+            </span>
             <LocaleLink
               href="/tailor-made"
               data-testid="plan-to-tailor-made"
-              className="inline-block py-1 font-bold underline decoration-terracotta decoration-2 underline-offset-4 hover:text-accent"
+              className="inline-block py-1 font-bold text-ink underline decoration-terracotta decoration-2 underline-offset-4 hover:text-accent"
             >
               {journeys.split.journeyPlan}
             </LocaleLink>
           </p>
-            </div>
-            <div className="relative hidden aspect-[21/8] overflow-hidden rounded-[1.75rem] bg-linen lg:block">
-              <Image
-                src={heroPhoto.src}
-                alt={heroPhoto.alt}
-                fill
-                priority
-                sizes="(max-width: 1023px) 1px, 45vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
         </div>
       </header>
 

@@ -27,11 +27,11 @@ export function SummerArches({ tours }: { tours: TourView[] }) {
             key={tour.slug}
             className={cn(
               "w-[min(62vw,15.5rem)] shrink-0 snap-start",
-              i % 2 === 1 && "sm:pt-14",
+              i % 2 === 1 && "sm:pt-10",
             )}
           >
             <LocaleLink href={`/tours/${tour.slug}`} className="group block">
-              <span className="arch relative block aspect-[5/8] bg-petrol">
+              <span className="overflow-hidden rounded-[1.5rem] relative block aspect-[5/8] bg-petrol">
                 <Image
                   src={tour.image.src}
                   alt={tour.image.alt}

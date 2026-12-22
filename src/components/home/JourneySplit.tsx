@@ -36,16 +36,16 @@ export function JourneySplit({
     },
   ];
   return (
-    <section data-testid="home-journey-split" className="page-shell pt-14 sm:pt-24">
+    <section data-testid="home-journey-split" className="page-shell pt-8 sm:pt-14">
       <h2 className="type-display-section">
         <SplitTitle parts={copy.title} />
       </h2>
-      <SeasonalOrder className="mt-7 grid gap-4 sm:mt-10 md:grid-cols-2 lg:gap-6">
+      <SeasonalOrder className="mt-5 grid gap-3 sm:gap-4 sm:mt-7 md:grid-cols-2 lg:gap-6">
         {sides.map(({ key, image, title, body, main, second }) => (
           <div
             key={key}
             data-side={key}
-            className="on-dark relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-petrol-deep p-5 text-ivory sm:min-h-[34rem] sm:p-8"
+            className="on-dark relative isolate flex min-h-[15.5rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-petrol-deep p-5 text-ivory sm:min-h-[18rem] sm:p-7"
           >
             <Image
               src={image.src}
@@ -54,12 +54,12 @@ export function JourneySplit({
               sizes="(max-width: 767px) 94vw, 46vw"
               className="-z-20 object-cover"
             />
-            <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0)_22%,rgba(4,42,48,0.92)_84%)]" />
-            <h3 className="text-[clamp(1.9rem,3.4vw,3rem)] leading-none tracking-[-0.045em]">
+            <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,42,48,0.35)_0%,rgba(4,42,48,0.84)_30%,rgba(4,42,48,0.95)_100%)] sm:bg-[linear-gradient(180deg,rgba(4,42,48,0)_18%,rgba(4,42,48,0.8)_55%,rgba(4,42,48,0.95)_100%)]" />
+            <h3 className="text-[clamp(1.6rem,2.8vw,2.4rem)] leading-none tracking-[-0.045em]">
               {title}
             </h3>
-            <p className="mt-3 max-w-md leading-relaxed">{body}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="mt-2 max-w-md leading-snug sm:leading-relaxed">{body}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
               <LocaleLink
                 href={main.href}
                 className={buttonVariants({ size: "lg" })}

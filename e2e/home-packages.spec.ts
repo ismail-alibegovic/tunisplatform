@@ -4,8 +4,6 @@ import packages from "../data/packages.json";
 
 // The homepage sells the packages: the hero names the offer, the packages follow at once.
 const active = packages.filter((pkg) => !("withdrawn" in pkg));
-const djerba = active.filter((pkg) => pkg.slug.startsWith("djerba-"));
-const coast = active.filter((pkg) => !pkg.slug.startsWith("djerba-"));
 const euros = (text: string) => Number(/€\s?(\d+)/.exec(text)![1]);
 
 test("on a phone the packages start right after the hero", async ({ page }) => {
@@ -33,23 +31,49 @@ test("the hero's offer is the largest discount and the lowest price on the page"
   await expect(hero).toContainText(`€${Math.min(...prices)}`);
 });
 
-test("every active package of the chosen region is offered, each with one way in", async ({ page }) => {
+test("each town opens its own packages, with that town's prices", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 850 });
   await page.goto("/en");
   await waitForInteractive(page);
   const section = page.getByTestId("home-packages");
+  const towns = section.getByTestId("package-towns").getByRole("button");
+  await expect(towns).toHaveText(["Monastir", "Tunis", "Hammamet", "Mahdia", "Sousse", "Port El Kantaoui", "Djerba"]);
   const links = section.locator("a[href*='/en/packages/']");
   const offered = async () =>
-    (await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")!.split("/").pop()!))).sort();
+    (await links.evaluateAll((all) => all.map((a) => new URL((a as HTMLAnchorElement).href).pathname.split("/").pop()!))).sort();
 
-  expect(await offered()).toEqual(coast.map((pkg) => pkg.slug).sort());
-  await section.getByRole("button", { name: "Djerba" }).click();
-  expect(await offered()).toEqual(djerba.map((pkg) => pkg.slug).sort());
-  await section.getByRole("button", { name: "Coast" }).click();
+  const seen = new Set<string>();
+  for (const town of ["monastir", "hammamet", "djerba"]) {
+    await section.getByTestId(`package-town-${town}`).click();
+    await expect(section.getByTestId(`package-town-${town}`)).toHaveAttribute("aria-pressed", "true");
+    const slugs = await offered();
+    expect(slugs.length).toBeGreaterThan(0);
+    slugs.forEach((slug) => seen.add(slug));
+    // The island's packages never mix with the mainland's.
+    expect(slugs.every((slug) => slug.startsWith("djerba-") === (town === "djerba"))).toBe(true);
+    // Cards in a row are the same size, whatever they hold.
+    const boxes = await section.locator("article").evaluateAll((cards) =>
+      cards.map((card) => { const { width, height } = card.getBoundingClientRect(); return [Math.round(width), Math.round(height)]; }));
+    for (const box of boxes) expect(box).toEqual(boxes[0]);
+  }
+  expect([...seen].sort()).toEqual(active.map((pkg) => pkg.slug).sort());
 
-  const card = section.getByTestId("package-card-essential-tunisia");
+  // The card's price is the price of the page it opens.
+  await section.getByTestId("package-town-hammamet").click();
+  const card = section.locator("article").first();
   await expect(card.getByRole("link")).toHaveCount(1);
-  const price = euros(await card.getByTestId("package-amount-essential-tunisia").innerText());
+  const price = euros(await card.locator("[data-testid^='package-amount-']").innerText());
   await card.getByRole("link").click();
-  await expect(page).toHaveURL(/\/en\/packages\/essential-tunisia$/);
+  await expect(page).toHaveURL(/\/en\/packages\/[a-z-]+\?city=hammamet$/);
+  await expect(page.getByTestId("package-city")).toHaveValue("hammamet");
   await expect(page.getByTestId("package-summary-price")).toContainText(`€${price}`);
+});
+
+test("the packages page can be narrowed to one town", async ({ page }) => {
+  await page.goto("/en/packages");
+  await waitForInteractive(page);
+  const cards = page.getByTestId("packages-list").locator("article");
+  await expect(cards).toHaveCount(active.length);
+  await page.getByTestId("package-town-djerba").click();
+  await expect(cards).toHaveCount(active.filter((pkg) => pkg.slug.startsWith("djerba-")).length);
 });

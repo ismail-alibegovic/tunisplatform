@@ -8,26 +8,20 @@ import {
   useMemo,
   useState,
   useSyncExternalStore,
-  type FocusEvent,
   type FormEvent,
 } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Minus, Plus } from "lucide-react";
-import { formatGuideLanguages } from "@/components/about/GuideCard";
-import {
-  formatActiveDuration,
-  getCancellationSummary,
-} from "@/components/tour-detail/tourDetailFormat";
+import { ContactFields, useContact } from "@/components/journeys/ContactFields";
+import { formatActiveDuration } from "@/components/tour-detail/tourDetailFormat";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { DepartureRuleNote } from "@/components/ui/DepartureRuleNote";
 import { useHistorySheet } from "@/lib/useHistorySheet";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import { DayLine } from "@/components/ui/DayLine";
 import { SaveButton } from "@/components/ui/SaveButton";
 import { useLocale } from "@/context/LocaleContext";
 import { useLocaleSwitchCarry } from "@/lib/useLocaleSwitchCarry";
-import { pickupWindowText } from "@/lib/pickupTime";
 import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import {
   describePickupSelection,
@@ -37,7 +31,7 @@ import {
   type PickupSelection,
 } from "@/lib/hotelPickup";
 import { useTravelPreferences } from "@/context/TravelPreferencesContext";
-import { saveCheckoutProgress } from "@/components/checkout/checkoutSession";
+import { BOOKING_HASH, bookingChoiceQuery } from "@/components/checkout/checkoutSession";
 import {
   getNextAvailableDates,
   getSeasonSuitability,
@@ -52,9 +46,8 @@ import {
   formatReturnDayOffset,
   localizeAvailabilityResult,
 } from "@/lib/i18n/formatting";
-import { getSiteCopy } from "@/lib/i18n/site";
 import { fill, getPageCopy } from "@/lib/i18n/pages";
-import { calculateBookingPrice, validatePromoCode } from "@/lib/pricing";
+import { calculateBookingPrice } from "@/lib/pricing";
 import { quoteService } from "@/lib/services/quoteService";
 import {
   getExperienceTierLabel,
@@ -64,7 +57,6 @@ import { cn, parseIsoDate, toIsoDateString } from "@/lib/utils";
 import type {
   CheckoutDraft,
   DepartureHubSlug,
-  GuideLanguage,
   PickupLocation,
   Tour,
   TourDepartureOption,
@@ -80,11 +72,6 @@ export interface StickyBookingModuleProps {
   onVariantChange?: (variant: TourVariant) => void;
 }
 
-/** Languages the team guides in. A preference, confirmed after booking. */
-const TEAM_LANGUAGES: GuideLanguage[] = ["pl", "en", "de", "fr", "bs", "sr"];
-
-const fieldClass =
-  "field";
 const labelClass = "block text-[15px] text-slate";
 
 function subscribeDesktopQuery(listener: () => void): () => void {
@@ -153,10 +140,9 @@ export function StickyBookingModule({
   const router = useRouter();
   const { locale, messages } = useLocale();
   const bp = messages.tourDetail.bookingPanel;
-  const promoMessages = messages.checkout.promo;
   const copy = getPageCopy(locale).booking;
 
-  const { setCheckoutDraft } = useTravelPreferences();
+  const { checkoutDraft, setCheckoutDraft } = useTravelPreferences();
   const isDesktop = useSyncExternalStore(
     subscribeDesktopQuery,
     getDesktopSnapshot,
@@ -189,8 +175,6 @@ export function StickyBookingModule({
     Math.max(2, activeOption.variants[0]?.priceRule.minParticipants ?? 1),
   );
   const [children, setChildren] = useState<number>(0);
-  const [childAges, setChildAges] = useState<number[]>([]);
-  const [customPickupId, setCustomPickupId] = useState<string>("");
   const [hotelName, setHotelName] = useState<string>("");
   const [pickup, setPickup] = useState<PickupSelection>({});
   // Excursions with an operator timetable for this town pick a hotel from the
@@ -199,16 +183,13 @@ export function StickyBookingModule({
   const hasHotelSchedule = hasPickupSchedule(tour.slug, activeOption.citySlug);
   const needsPickupSession = pickupSessionsFor(tour.slug, activeOption.citySlug).filter((s) => s.session !== null).length > 1;
   const pickupIncomplete = hasHotelSchedule && needsPickupSession && !pickup.session;
-  const [guidingLanguage, setGuidingLanguage] = useState<GuideLanguage | "">(
-    "",
-  );
-  const [specialRequests, setSpecialRequests] = useState<string>("");
+  const [askedSession, setAskedSession] = useState(false);
   const mobileSheet = useHistorySheet("tourBooking");
-
-  // Promotional code state
-  const [promoInput, setPromoInput] = useState<string>("");
-  const [appliedPromoCode, setAppliedPromoCode] = useState<string>("");
-  const [promoError, setPromoError] = useState<string | null>(null);
+  // "Change" at the checkout comes back here, to the choice itself.
+  const openSheet = mobileSheet.open;
+  useEffect(() => {
+    if (window.location.hash === BOOKING_HASH && !getDesktopSnapshot()) openSheet();
+  }, [openSheet]);
 
   // Party, date, tier and hotel chosen earlier (hero, catalogue, price list) arrive in the URL.
   const search = useSyncExternalStore(
@@ -237,9 +218,7 @@ export function StickyBookingModule({
     if (urlAdults !== null) setAdults(urlAdults);
     const urlChildren = count("children", 0);
     if (urlChildren !== null) {
-      const fitting = Math.min(urlChildren, limit - (urlAdults ?? adults));
-      setChildren(fitting);
-      setChildAges(Array(fitting).fill(8));
+      setChildren(Math.min(urlChildren, limit - (urlAdults ?? adults)));
     }
     const urlDate = params.get("date");
     if (urlDate && parseIsoDate(urlDate)) setCustomDate(urlDate);
@@ -252,6 +231,12 @@ export function StickyBookingModule({
       const variant = activeOption.variants.find((option) => option.tourType === type);
       setSelectedVariantId(variant?.id ?? "");
       setSelectedVariantType(type);
+    }
+    // An excursion with several options (camp or hotel) names the exact one.
+    const named = activeOption.variants.find((option) => option.id === params.get("option"));
+    if (named) {
+      setSelectedVariantId(named.id);
+      setSelectedVariantType(named.tourType);
     }
   }
 
@@ -278,12 +263,8 @@ export function StickyBookingModule({
 
   // Dedicated VIP Experience Request modal state (when a tour/city has no fixed VIP variant)
   const [isVipModalOpen, setIsVipModalOpen] = useState(false);
-  const [vipFirstName, setVipFirstName] = useState("");
-  const [vipLastName, setVipLastName] = useState("");
-  const [vipEmail, setVipEmail] = useState("");
-  const [vipPhone, setVipPhone] = useState("");
+  const vipContact = useContact("vip");
   const [vipHotel, setVipHotel] = useState("");
-  const [vipNotes, setVipNotes] = useState("");
   const [vipFormError, setVipFormError] = useState<string | null>(null);
   const [vipReceiptRef, setVipReceiptRef] = useState<string | null>(null);
 
@@ -323,15 +304,7 @@ export function StickyBookingModule({
     return filtered.length > 0 ? filtered : allCityPickups;
   }, [pickupLocationsByCity, activeOption]);
 
-  const selectedPickupId = useMemo(() => {
-    if (
-      customPickupId &&
-      pickupOptions.some((loc) => loc.id === customPickupId)
-    ) {
-      return customPickupId;
-    }
-    return pickupOptions[0]?.id ?? "";
-  }, [customPickupId, pickupOptions]);
+  const selectedPickupId = pickupOptions.length === 1 ? pickupOptions[0].id : undefined;
 
   const { referenceDate, isDemoSeasonFallback } = useMemo(
     // `today` only re-runs this once the browser's date is known.
@@ -367,12 +340,7 @@ export function StickyBookingModule({
         priceRule: activeVariant.priceRule,
         adults,
         children,
-        childAges,
         paymentMode: "deposit",
-        promoCode:
-          !effectiveVipEnquiryMode && appliedPromoCode
-            ? appliedPromoCode
-            : undefined,
         tourDurationHours: activeOption.schedule.durationHours,
         tourDurationDays: activeOption.schedule.durationDays,
         locale,
@@ -381,9 +349,6 @@ export function StickyBookingModule({
       activeVariant.priceRule,
       adults,
       children,
-      childAges,
-      effectiveVipEnquiryMode,
-      appliedPromoCode,
       activeOption.schedule.durationHours,
       activeOption.schedule.durationDays,
       locale,
@@ -405,8 +370,7 @@ export function StickyBookingModule({
     ? dateValidation.available && totalGuests >= 1 && totalGuests <= 12
     : dateValidation.available &&
       !priceResult.capacityExceeded &&
-      !priceResult.belowMinimumParticipants &&
-      !pickupIncomplete;
+      !priceResult.belowMinimumParticipants;
 
   const effectiveAvailabilityStatus: AvailabilityStatus =
     !dateValidation.available
@@ -449,11 +413,6 @@ export function StickyBookingModule({
     [tour, activeOption, locale],
   );
 
-  const cancellationSummary = useMemo(
-    () => getCancellationSummary(tour, locale),
-    [tour, locale],
-  );
-
   // Header unit price strictly reflects the currently selected Standard or VIP tier
   const activeUnitAmount = useMemo(() => {
     if (effectiveVipEnquiryMode || activeVariant.priceRule.basis === "on-request") {
@@ -473,52 +432,8 @@ export function StickyBookingModule({
   const isVipSelected =
     effectiveVipEnquiryMode || activeVariant.tourType === "private";
 
-  const transportNote = effectiveVipEnquiryMode
-    ? null
-    : activeVariant.vehicleLabel;
-
-  const activeDiscount = !effectiveVipEnquiryMode ? priceResult.discount : null;
-
-  const displayedPromoError =
-    promoError ??
-    (!effectiveVipEnquiryMode &&
-    appliedPromoCode &&
-    priceResult.promoValidation &&
-    !priceResult.promoValidation.valid
-      ? priceResult.promoValidation.reason
-      : null);
-
-  const handleApplyPromo = () => {
-    const subtotalBeforeDiscount = priceResult.baseTotal;
-
-    const validation = validatePromoCode(promoInput, {
-      isOnRequest: effectiveIsOnRequest,
-      subtotal: subtotalBeforeDiscount,
-      tourDurationHours: activeOption.schedule.durationHours,
-      tourDurationDays: activeOption.schedule.durationDays,
-      locale,
-    });
-
-    if (!validation.valid) {
-      setAppliedPromoCode("");
-      setPromoError(validation.reason ?? promoMessages.invalidUnknown);
-      return;
-    }
-
-    setPromoError(null);
-    setAppliedPromoCode(validation.code);
-    setPromoInput(validation.code);
-  };
-
-  const handleRemovePromo = () => {
-    setAppliedPromoCode("");
-    setPromoInput("");
-    setPromoError(null);
-  };
-
   const handleSelectVariant = (variant: TourVariant) => {
     setIsVipEnquiryMode(false);
-    setPromoError(null);
     setSelectedVariantId(variant.id);
     setSelectedVariantType(variant.tourType);
     const nextMin = variant.priceRule.minParticipants;
@@ -529,9 +444,6 @@ export function StickyBookingModule({
       const remainingForChildren = Math.max(0, nextMax - clampedAdults);
       setAdults(clampedAdults);
       setChildren(Math.min(children, remainingForChildren));
-      setChildAges((prev) =>
-        prev.slice(0, Math.min(children, remainingForChildren)),
-      );
     } else if (nextTotal < nextMin) {
       setAdults(nextMin - children);
     }
@@ -539,12 +451,10 @@ export function StickyBookingModule({
 
   const handleSelectVipEnquiry = () => {
     setIsVipEnquiryMode(true);
-    setPromoError(null);
     setSelectedVariantType("private");
     if (adults + children > 12) {
       setAdults(2);
       setChildren(0);
-      setChildAges([]);
     }
   };
 
@@ -562,26 +472,24 @@ export function StickyBookingModule({
       const next = prev + delta;
       if (next < 0) return 0;
       if (adults + next > maxParticipants) return prev;
-      setChildAges((ages) => {
-        if (next > ages.length) {
-          return [...ages, ...Array(next - ages.length).fill(8)];
-        }
-        return ages.slice(0, next);
-      });
       return next;
-    });
-  };
-
-  const handleChildAgeChange = (index: number, age: number) => {
-    setChildAges((prev) => {
-      const copy = [...prev];
-      copy[index] = age;
-      return copy;
     });
   };
 
   const handleProceedToCheckout = () => {
     if (!canSubmitBooking) return;
+    if (pickupIncomplete) {
+      // Show what is missing and take the guest there.
+      setAskedSession(true);
+      window.requestAnimationFrame(() => {
+        const choice = [
+          ...document.querySelectorAll<HTMLElement>("[data-testid='booking-session-morning']"),
+        ].find((el) => el.offsetParent !== null);
+        choice?.focus({ preventScroll: true });
+        choice?.closest("[data-testid='booking-pickup-section']")?.scrollIntoView({ block: "nearest" });
+      });
+      return;
+    }
 
     if (effectiveVipEnquiryMode) {
       setVipFormError(null);
@@ -591,9 +499,6 @@ export function StickyBookingModule({
         : hotelName.trim();
       if (!vipHotel && vipHotelSeed) {
         setVipHotel(vipHotelSeed);
-      }
-      if (!vipNotes && specialRequests.trim()) {
-        setVipNotes(specialRequests.trim());
       }
       mobileSheet.close();
       setIsVipModalOpen(true);
@@ -605,6 +510,13 @@ export function StickyBookingModule({
       : null;
     const trimmedHotel = described ? described.hotel.trim() : hotelName.trim();
 
+    // Changing the trip keeps what the guest already told us at the checkout.
+    const earlier = checkoutDraft?.tourSlug === tour.slug ? checkoutDraft : null;
+    const keptHotel =
+      !hasHotelSchedule && !trimmedHotel && earlier?.departureCitySlug === activeOption.citySlug
+        ? earlier.pickupHotel
+        : trimmedHotel;
+
     const draft: CheckoutDraft = {
       countrySlug: tour.countrySlug ?? "tunisia",
       tourSlug: tour.slug,
@@ -614,10 +526,10 @@ export function StickyBookingModule({
       adults,
       children,
       infants: 0,
-      childAges: childAges.slice(0, children),
-      pickupLocationId: selectedPickupId || undefined,
-      pickupHotel: trimmedHotel,
-      hotelName: trimmedHotel || undefined,
+      childAges: [],
+      pickupLocationId: selectedPickupId,
+      pickupHotel: keptHotel,
+      hotelName: keptHotel || undefined,
       ...(hasHotelSchedule
         ? {
             pickupHotelId: pickup.hotelId,
@@ -626,22 +538,23 @@ export function StickyBookingModule({
             pickupTimeStatus: described?.time ? ("scheduled" as const) : ("guide-confirmed" as const),
           }
         : {}),
-      promoCode: activeDiscount?.code,
-      discountAmount: activeDiscount?.amount,
-      discountLabel: activeDiscount?.label,
+      promoCode: earlier?.promoCode,
       paymentMode: priceResult.isOnRequest ? "pay-later" : "deposit",
-      guidingLanguage: guidingLanguage || undefined,
-      specialRequests: specialRequests.trim(),
+      guidingLanguage: earlier?.guidingLanguage,
+      specialRequests: earlier?.specialRequests ?? "",
       locale,
       experienceTierLabel: getExperienceTierLabel(activeVariant.tourType, locale),
       updatedAt: new Date().toISOString(),
     };
 
     setCheckoutDraft(draft);
-    // Town, date, tier and travellers were all chosen on this page, so the
-    // checkout opens on the guest's details; the review stays one tap back.
-    saveCheckoutProgress({ tourSlug: tour.slug, step: 2, maxReachableStep: 2 });
-    // The sheet stays in the history: Back from the checkout returns to the choice.
+    // The choice goes into this page's address, so Back from the checkout finds
+    // it again; on a phone the sheet stays open in the history.
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}?${bookingChoiceQuery(draft, activeVariant)}`,
+    );
     router.push(`/${locale}/checkout`);
   };
 
@@ -649,27 +562,7 @@ export function StickyBookingModule({
     event.preventDefault();
     setVipFormError(null);
 
-    if (!vipFirstName.trim() || !vipLastName.trim()) {
-      setVipFormError(
-        tx(locale, "Please enter your first and last name.", "Podaj imię i nazwisko osoby kontaktowej."),
-      );
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vipEmail.trim())) {
-      setVipFormError(messages.checkout.validation.emailInvalid);
-      return;
-    }
-    if (vipPhone.trim().length < 6) {
-      setVipFormError(messages.checkout.validation.phoneRequired);
-      return;
-    }
-
-    const selectedPickupLoc = pickupOptions.find(
-      (loc) => loc.id === selectedPickupId,
-    );
-    const pickupContext = selectedPickupLoc
-      ? `${selectedPickupLoc.name} (${pickupWindowText(selectedPickupLoc.pickupWindow, activeOption.schedule.departureTime, locale)})`
-      : activeOption.cityName;
+    if (!vipContact.validate()) return;
 
     try {
       const created = quoteService.submitCustomTripRequest({
@@ -683,19 +576,9 @@ export function StickyBookingModule({
         interests: [tour.category],
         selectedTourSlugs: [tour.slug],
         budgetBand: "comfort",
-        pickupHotel: vipHotel.trim() || hotelName.trim() || pickupContext,
-        leadTraveller: {
-          firstName: vipFirstName.trim(),
-          lastName: vipLastName.trim(),
-          email: vipEmail.trim(),
-          phone: vipPhone.trim(),
-          type: "adult",
-        },
-        notes: `[${activeExperienceTierLabel}] ${tour.title} · ${activeOption.cityName} · ${selectedDate}${
-          guidingLanguage
-            ? ` · ${copy.language}: ${formatGuideLanguages([guidingLanguage], locale)}`
-            : ""
-        }${vipNotes.trim() ? ` · ${vipNotes.trim()}` : ""}`,
+        pickupHotel: vipHotel.trim() || hotelName.trim() || activeOption.cityName,
+        leadTraveller: vipContact.lead,
+        notes: `[${activeExperienceTierLabel}] ${tour.title} · ${activeOption.cityName} · ${selectedDate}${vipContact.values.notes.trim() ? ` · ${vipContact.values.notes.trim()}` : ""}`,
         locale,
       });
       setVipReceiptRef(created.reference ?? "ADQ-PREVIEW");
@@ -708,28 +591,12 @@ export function StickyBookingModule({
     }
   };
 
-  const handleSheetFocusCapture = (event: FocusEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement | null;
-    if (!target) return;
-    if (
-      target.tagName === "INPUT" ||
-      target.tagName === "SELECT" ||
-      target.tagName === "TEXTAREA"
-    ) {
-      window.setTimeout(() => {
-        target.scrollIntoView({ block: "center", behavior: "smooth" });
-      }, 160);
-    }
-  };
-
   const primaryCtaLabel =
     isVipSelected && effectiveIsOnRequest
       ? bp.requestVipQuote
       : effectiveIsOnRequest
         ? messages.common.requestQuote
         : bp.reserveNow;
-
-  const standardTierDesc = tx(locale, "Join a shared excursion and discover Tunisia together with other travellers.", "Weź udział w wycieczce grupowej i odkrywaj Tunezję razem z innymi podróżnymi.");
 
   const vipTierDesc = tx(locale, "Enjoy a more personal experience with arrangements tailored to your preferences.", "Skorzystaj z bardziej indywidualnej formy zwiedzania, dopasowanej do Twoich oczekiwań.");
 
@@ -790,7 +657,7 @@ export function StickyBookingModule({
     min: number,
     actions: [string, string],
   ) => (
-    <div className="flex items-center justify-between gap-3 py-2">
+    <div className="flex items-center justify-between gap-3 py-1">
       <div>
         <p className="text-lg font-bold leading-tight">{label}</p>
         <p className="text-[13px] text-slate">{note}</p>
@@ -827,30 +694,86 @@ export function StickyBookingModule({
     </div>
   );
 
-  const priceRow = (
-    label: string,
-    amount: string,
-    testId?: string,
-    className?: string,
-  ) => (
-    <div className={cn("flex items-baseline justify-between gap-4", className)}>
-      <dt>{label}</dt>
-      <dd data-testid={testId} className="shrink-0 font-semibold tabular-nums">
-        {amount}
-      </dd>
+  const rule = activeVariant.priceRule;
+
+  const status = !today ? (
+    <p className="min-h-[1.5rem]" aria-hidden />
+  ) : dateValidation.available ? (
+    <p data-testid="booking-time-select" aria-label={copy.runs} className="text-[13px] tabular-nums text-slate">
+      <span
+        data-testid="booking-availability-status"
+        data-availability-status={effectiveAvailabilityStatus}
+        className="font-bold text-olive"
+      >
+        {effectiveAvailabilityLabel}
+      </span>
+      {" · "}
+      {/^\d/.test(activeOption.schedule.departureTime) &&
+        `${activeOption.schedule.departureTime} → ${formatReturnDayOffset(activeOption.schedule.returnTime, locale)} · `}
+      {activeDurationLabel}
+    </p>
+  ) : (
+    <div
+      role="alert"
+      data-testid="booking-availability-error"
+      className="border-l-4 border-terracotta pl-3 text-[15px]"
+    >
+      <p
+        data-testid="booking-availability-status"
+        data-availability-status={effectiveAvailabilityStatus}
+        className="font-bold text-accent"
+      >
+        {effectiveAvailabilityLabel}
+      </p>
+      {availabilityDetail && <p>{availabilityDetail}</p>}
+      {suggestedDates.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-4">
+          <span className="text-slate">{bp.nextAvailableDates}:</span>
+          {suggestedDates.map((d) => (
+            <button
+              key={d}
+              type="button"
+              onClick={() => setCustomDate(d)}
+              className="min-h-11 cursor-pointer font-bold underline decoration-terracotta decoration-2 underline-offset-4"
+            >
+              {formatDateLocalized(d, locale)}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 
-  const rule = activeVariant.priceRule;
+  const hasPriceRows =
+    children > 0 &&
+    !effectiveIsOnRequest &&
+    priceResult.adultUnitPrice !== null &&
+    priceResult.childUnitPrice !== null;
 
+  /** What the total is made of, once children pay a different price. */
+  const priceRows = hasPriceRows ? (
+    <dl className="space-y-1 border-t border-ink/15 pt-3 text-[15px]">
+      <div className="flex items-baseline justify-between gap-4">
+        <dt>{`${copy.adults}, ${adults} × ${money(priceResult.adultUnitPrice ?? 0)}`}</dt>
+        <dd data-testid="price-adult-subtotal" className="shrink-0 font-semibold tabular-nums">
+          {money(priceResult.adultSubtotal ?? 0)}
+        </dd>
+      </div>
+      <div className="flex items-baseline justify-between gap-4">
+        <dt>{`${copy.children} ${copy.childDiscount}, ${priceResult.chargeableChildren} × ${money(priceResult.childUnitPrice ?? 0)}`}</dt>
+        <dd data-testid="price-child-subtotal" className="shrink-0 font-semibold tabular-nums">
+          {money(priceResult.childSubtotal ?? 0)}
+        </dd>
+      </div>
+    </dl>
+  ) : null;
+
+  /** Town, date, option, party: all a guest has to choose here. The rest is asked once, at the checkout. */
   const renderConfiguratorForm = (inSheet: boolean) => (
-    <div
-      className="space-y-7"
-      onFocusCapture={inSheet ? handleSheetFocusCapture : undefined}
-    >
+    <div className={cn("space-y-3", inSheet && "pb-1")}>
       {!inSheet && (
         <div className="flex items-start justify-between gap-3">
-          <h2 className="text-[1.75rem] leading-none">{copy.title}</h2>
+          <h2 className="text-[1.6rem] leading-none">{copy.title}</h2>
           <SaveButton
             slug={tour.slug}
             itemType="tour"
@@ -861,206 +784,64 @@ export function StickyBookingModule({
         </div>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-        <div>
-          <label htmlFor="booking-city-select" className={labelClass}>
-            {copy.from}
-          </label>
-          <select
-            id="booking-city-select"
-            data-testid="booking-city-select"
-            value={activeOption.citySlug}
-            onChange={(event) =>
-              onChangeCitySlug(event.target.value as DepartureHubSlug)
-            }
-            className={cn(fieldClass, "cursor-pointer")}
-          >
-            {availableOptions.map((opt) => (
-              <option key={opt.citySlug} value={opt.citySlug}>
-                {opt.cityName}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="booking-date-input" className={labelClass}>
-            {copy.date}
-          </label>
-          <input
-            id="booking-date-input"
-            data-testid="booking-date-input"
-            type="date"
-            value={selectedDate}
-            suppressHydrationWarning
-            onChange={(event) => setCustomDate(event.target.value)}
-            className={cn(
-              fieldClass,
-              !dateValidation.available && "border-terracotta",
-            )}
-          />
-        </div>
-      </div>
-
-      <div className="!mt-4">
-        {!today ? (
-          <p className="min-h-[1.5rem]" aria-hidden />
-        ) : dateValidation.available ? (
-          <p className="text-[15px]">
-            <span
-              data-testid="booking-availability-status"
-              data-availability-status={effectiveAvailabilityStatus}
-              className="font-bold text-olive"
+      <div className="space-y-2">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="min-w-0">
+            <label htmlFor="booking-city-select" className={labelClass}>
+              {copy.from}
+            </label>
+            <select
+              id="booking-city-select"
+              data-testid="booking-city-select"
+              value={activeOption.citySlug}
+              onChange={(event) =>
+                onChangeCitySlug(event.target.value as DepartureHubSlug)
+              }
+              className="field mt-1 cursor-pointer"
             >
-              {effectiveAvailabilityLabel}
-            </span>
-            , {formatDateLocalized(selectedDate, locale)}
-          </p>
-        ) : (
-          <div
-            role="alert"
-            data-testid="booking-availability-error"
-            className="border-l-4 border-terracotta pl-4"
-          >
-            <p
-              data-testid="booking-availability-status"
-              data-availability-status={effectiveAvailabilityStatus}
-              className="font-bold text-accent"
-            >
-              {effectiveAvailabilityLabel}
-            </p>
-            {availabilityDetail && (
-              <p className="text-[15px]">{availabilityDetail}</p>
-            )}
-            {suggestedDates.length > 0 && (
-              <div className="mt-1 flex flex-wrap items-center gap-x-4">
-                <span className="text-[15px] text-slate">
-                  {bp.nextAvailableDates}:
-                </span>
-                {suggestedDates.map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setCustomDate(d)}
-                    className="min-h-11 cursor-pointer text-[15px] font-bold underline decoration-terracotta decoration-2 underline-offset-4"
-                  >
-                    {formatDateLocalized(d, locale)}
-                  </button>
-                ))}
-              </div>
-            )}
+              {availableOptions.map((opt) => (
+                <option key={opt.citySlug} value={opt.citySlug}>
+                  {opt.cityName}
+                </option>
+              ))}
+            </select>
           </div>
-        )}
+          <div className="min-w-0">
+            <label htmlFor="booking-date-input" className={labelClass}>
+              {copy.date}
+            </label>
+            <input
+              id="booking-date-input"
+              data-testid="booking-date-input"
+              type="date"
+              value={selectedDate}
+              suppressHydrationWarning
+              onChange={(event) => setCustomDate(event.target.value)}
+              className={cn(
+                "field mt-1",
+                !dateValidation.available && "border-terracotta",
+              )}
+            />
+          </div>
+        </div>
+        {status}
         {today && dateValidation.available && heatCaution && (
-          <p
-            data-testid="booking-heat-notice"
-            className="mt-2 border-l-4 border-terracotta pl-3 text-[15px]"
-          >
+          <p data-testid="booking-heat-notice" className="text-[13px] font-medium text-accent">
             {messages.availability.suitability.heatCaution}
           </p>
         )}
         {today && isDemoSeasonFallback && activeOption.availability.seasonStart && (
-          <p className="mt-1 text-[13px] text-slate">
+          <p className="text-[13px] text-slate">
             {copy.season}:{" "}
             {formatDateLocalized(activeOption.availability.seasonStart, locale)}
             {" – "}
-            {formatDateLocalized(
-              activeOption.availability.seasonEnd ?? "",
-              locale,
-            )}
+            {formatDateLocalized(activeOption.availability.seasonEnd ?? "", locale)}
           </p>
         )}
-        <div
-          data-testid="booking-time-select"
-          className="mt-4"
-          aria-label={copy.runs}
-        >
-          <p className="mb-2 flex justify-between gap-3 text-[15px] font-semibold tabular-nums">
-            <span>
-              {activeOption.schedule.departureTime} →{" "}
-              {formatReturnDayOffset(activeOption.schedule.returnTime, locale)}
-            </span>
-            <span className="text-right font-medium text-slate">
-              {activeDurationLabel}
-            </span>
-          </p>
-          <DayLine
-            departure={activeOption.schedule.departureTime}
-            back={activeOption.schedule.returnTime}
-            days={activeOption.schedule.durationDays}
-            locale={locale}
-            showTimes={false}
-          />
-        </div>
       </div>
 
-      {/* Standard or VIP */}
       <fieldset>
-        <legend className={labelClass}>{copy.option}</legend>
-        <div className="mt-2 grid gap-2">
-          {tiers.map((tier) => {
-            const vip = tier.tourType === "private";
-            return (
-              <button
-                key={tier.key}
-                type="button"
-                data-testid={tier.testId}
-                data-tour-type={tier.tourType}
-                aria-pressed={tier.selected}
-                onClick={tier.select}
-                className={cn(
-                  "grid cursor-pointer grid-cols-[1fr_auto] gap-x-4 gap-y-1 rounded-2xl border-2 p-4 text-left transition-colors",
-                  tier.selected
-                    ? vip
-                      ? "border-petrol bg-petrol text-ivory"
-                      : "border-ink bg-ivory"
-                    : "border-ink/15 hover:border-ink/50",
-                )}
-              >
-                <span className="text-lg font-extrabold leading-tight tracking-[-0.02em]">
-                  {tier.title}
-                </span>
-                <span className="text-right">
-                  <span
-                    className={cn(
-                      "block font-extrabold leading-tight tracking-[-0.03em]",
-                      tier.price ? "text-xl" : "text-[15px]",
-                    )}
-                  >
-                    {tier.price ?? onRequestLabel}
-                  </span>
-                  {tier.price && (
-                    <span className="block text-[13px] opacity-80">
-                      {tier.quotePrice ? quoteUnitLabel(tier.quotePrice, locale) : messages.terminology.perPerson}
-                    </span>
-                  )}
-                </span>
-                {tier.selected && (
-                  <span className="col-span-2 text-[15px] leading-snug opacity-90">
-                    {vip ? vipTierDesc : standardTierDesc}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-        {transportNote && (
-          <p className="mt-2 text-[13px] text-slate">{transportNote}</p>
-        )}
-        <DepartureRuleNote
-          trips={[{ tier: isVipSelected ? "vip" : "standard", durationDays: activeOption.schedule.durationDays }]}
-          locale={locale}
-          className="mt-2 text-[13px] leading-snug text-slate"
-        />
-        {!effectiveVipEnquiryMode && priceStatusLabel(activeVariant.priceRule.priceStatus, locale) && (
-          <p data-testid="booking-price-status" className="mt-2 text-[13px] text-slate">
-            {priceStatusLabel(activeVariant.priceRule.priceStatus, locale)}
-          </p>
-        )}
-      </fieldset>
-
-      {/* Travellers */}
-      <fieldset>
-        <legend className={labelClass}>{copy.travellers}</legend>
+        <legend className="sr-only">{copy.travellers}</legend>
         {stepper(
           "adults",
           copy.adults,
@@ -1079,319 +860,117 @@ export function StickyBookingModule({
           0,
           [tx(locale, "Decrease children", "Zmniejsz liczbę dzieci"), tx(locale, "Increase children", "Zwiększ liczbę dzieci")],
         )}
-        {children > 0 && (
-          <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-3">
-            {Array.from({ length: children }, (_, idx) => (
-              <label key={idx} className={labelClass}>
-                {fill(copy.childAge, { n: idx + 1 })}
-                <select
-                  data-testid={`child-age-${idx}`}
-                  value={childAges[idx] ?? 8}
-                  onChange={(event) =>
-                    handleChildAgeChange(idx, Number(event.target.value))
-                  }
-                  className={cn(fieldClass, "cursor-pointer")}
-                >
-                  {Array.from({ length: rule.childMaxAge + 1 }, (_, age) => (
-                    <option key={age} value={age}>
-                      {age}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-          </div>
-        )}
         {!effectiveVipEnquiryMode && priceResult.capacityWarning ? (
           <p
             role="alert"
             data-testid="booking-capacity-warning"
-            className="mt-2 font-semibold text-accent"
+            className="mt-1 font-semibold text-accent"
           >
             {priceResult.capacityWarning}
           </p>
         ) : (
           totalGuests >= maxParticipants && (
-            <p className="mt-2 text-[15px] text-slate">
-              {fill(copy.capacity, {
-                min: minParticipants,
-                max: maxParticipants,
-              })}
+            <p className="mt-1 text-[13px] text-slate">
+              {fill(copy.capacity, { min: minParticipants, max: maxParticipants })}
             </p>
           )
         )}
       </fieldset>
 
+      {/* Standard or VIP */}
+      <fieldset>
+        <legend className="sr-only">{copy.option}</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {tiers.map((tier) => {
+            const vip = tier.tourType === "private";
+            return (
+              <button
+                key={tier.key}
+                type="button"
+                data-testid={tier.testId}
+                data-tour-type={tier.tourType}
+                aria-pressed={tier.selected}
+                onClick={tier.select}
+                className={cn(
+                  "flex min-h-14 min-w-0 cursor-pointer flex-col justify-between rounded-2xl border-2 px-3.5 py-2 text-left transition-colors",
+                  tier.selected
+                    ? vip
+                      ? "border-petrol bg-petrol text-ivory"
+                      : "border-ink bg-ivory"
+                    : "border-ink/15 hover:border-ink/50",
+                )}
+              >
+                <span className="text-[15px] font-bold leading-tight">{tier.title}</span>
+                <span className="mt-0.5 leading-tight">
+                  <span className={cn("font-extrabold tracking-[-0.03em]", tier.price ? "text-xl" : "text-[15px]")}>
+                    {tier.price ?? onRequestLabel}
+                  </span>
+                  {tier.price && (
+                    <span className="ml-1 text-[13px] opacity-80">
+                      {tier.quotePrice ? quoteUnitLabel(tier.quotePrice, locale) : messages.terminology.perPerson}
+                    </span>
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {isVipSelected && (
+          <p className="mt-2 text-[13px] leading-snug text-slate">{vipTierDesc}</p>
+        )}
+        <DepartureRuleNote
+          trips={[{ tier: isVipSelected ? "vip" : "standard", durationDays: activeOption.schedule.durationDays }]}
+          locale={locale}
+          className="mt-2 text-[13px] leading-snug text-slate"
+        />
+        {!effectiveVipEnquiryMode && priceStatusLabel(activeVariant.priceRule.priceStatus, locale) && (
+          <p data-testid="booking-price-status" className="mt-1 text-[13px] text-slate">
+            {priceStatusLabel(activeVariant.priceRule.priceStatus, locale)}
+          </p>
+        )}
+      </fieldset>
+
+      {/* The hotel gives the pickup time; it can also wait until the checkout. */}
       {hasHotelSchedule && (
-        <div className="border-t border-ink/15 py-5" data-testid="booking-pickup-section">
-          <HotelPickupPicker key={`${activeOption.citySlug}${seenSearch}`} tourSlug={tour.slug} city={activeOption.citySlug} value={pickup} onChange={setPickup} testId="booking" />
-          {pickupIncomplete && (
-            <p className="mt-2 text-[13px] text-slate" data-testid="booking-pickup-incomplete">
+        <div data-testid="booking-pickup-section">
+          {askedSession && pickupIncomplete && (
+            <p role="alert" className="mb-2 font-semibold text-accent" data-testid="booking-pickup-incomplete">
               {tx(locale, "Choose morning or afternoon to continue.", "Wybierz rano lub po południu, aby kontynuować.")}
             </p>
           )}
+          <HotelPickupPicker key={`${activeOption.citySlug}${seenSearch}`} tourSlug={tour.slug} city={activeOption.citySlug} value={pickup} onChange={setPickup} testId="booking" />
         </div>
       )}
 
-      {/* Everything that can wait */}
-      <details className="group border-y border-ink/15 [&[open]]:pb-5">
-        <summary
-          data-testid="booking-more-toggle"
-          className="flex min-h-12 cursor-pointer list-none items-center justify-between font-bold [&::-webkit-details-marker]:hidden"
-        >
-          {copy.more}
-          <Plus className="h-4 w-4 text-accent transition-transform group-open:rotate-45" />
-        </summary>
-        <div className="space-y-5 pt-2">
-          {!hasHotelSchedule && (
-          <label className={labelClass}>
-            {copy.hotel}
-            <input
-              id="booking-hotel-input"
-              data-testid="booking-hotel-input"
-              type="text"
-              value={hotelName}
-              onChange={(event) => setHotelName(event.target.value)}
-              placeholder={messages.checkout.hotelPlaceholder}
-              className={fieldClass}
-            />
-          </label>
-          )}
-          {!hasHotelSchedule && pickupOptions.length > 0 && (
-            <label className={labelClass}>
-              {copy.pickup}
-              <select
-                id="booking-pickup-select"
-                data-testid="booking-pickup-select"
-                value={selectedPickupId}
-                onChange={(event) => setCustomPickupId(event.target.value)}
-                className={cn(fieldClass, "cursor-pointer")}
-              >
-                {pickupOptions.map((loc) => (
-                  <option key={loc.id} value={loc.id}>
-                    {loc.name} (
-                    {pickupWindowText(
-                      loc.pickupWindow,
-                      activeOption.schedule.departureTime,
-                      locale,
-                    )}
-                    )
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          <div>
-            <label htmlFor="booking-language-select" className={labelClass}>
-              {copy.language}
-            </label>
-            <select
-              id="booking-language-select"
-              data-testid="booking-language-select"
-              value={guidingLanguage}
-              onChange={(event) =>
-                setGuidingLanguage(event.target.value as GuideLanguage | "")
-              }
-              className={cn(fieldClass, "cursor-pointer")}
-            >
-              <option value="">{copy.noPreference}</option>
-              {TEAM_LANGUAGES.map((code) => (
-                <option key={code} value={code}>
-                  {formatGuideLanguages([code], locale)}
-                </option>
-              ))}
-            </select>
-            <p className="mt-1.5 text-[13px] text-slate">{copy.languageNote}</p>
-          </div>
-          <label className={labelClass}>
-            {copy.requests}
-            <textarea
-              data-testid="booking-requests-input"
-              rows={2}
-              maxLength={600}
-              value={specialRequests}
-              onChange={(event) => setSpecialRequests(event.target.value)}
-              placeholder={copy.requestsHint}
-              className={cn(fieldClass, "h-auto py-3")}
-            />
-          </label>
-        </div>
-      </details>
+      {priceRows}
 
-      {/* Code */}
-      <div className="!mt-5">
-        <label htmlFor="booking-promo-input" className={labelClass}>
-          {copy.promo}
-        </label>
-        <div className="flex items-end gap-3">
-          <input
-            id="booking-promo-input"
-            data-testid="booking-promo-input"
-            type="text"
-            value={promoInput}
-            onChange={(event) => {
-              setPromoInput(event.target.value);
-              if (promoError) setPromoError(null);
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                event.preventDefault();
-                handleApplyPromo();
-              }
-            }}
-            placeholder={promoMessages.placeholder}
-            aria-invalid={Boolean(displayedPromoError)}
-            className={fieldClass}
-          />
+      {!inSheet && (
+        <div className="border-t border-ink/15 pt-3">
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-lg font-bold">{bp.totalLabel}</span>
+            <span
+              data-testid="booking-total-price"
+              aria-live="polite"
+              className={cn(
+                "text-right font-extrabold leading-none tracking-[-0.05em]",
+                effectiveIsOnRequest ? "text-2xl" : "text-[2.2rem]",
+              )}
+            >
+              {totalLabel}
+            </span>
+          </div>
           <Button
-            variant="outline"
-            size="sm"
-            data-testid="booking-promo-apply"
-            onClick={handleApplyPromo}
-            className="min-h-11 shrink-0 border-ink/25"
+            size="lg"
+            data-testid="booking-submit-btn"
+            disabled={!canSubmitBooking}
+            onClick={handleProceedToCheckout}
+            className="mt-3 w-full"
           >
-            {promoMessages.applyBtn}
+            {primaryCtaLabel}
           </Button>
         </div>
-        {activeDiscount && (
-          <p className="mt-2 flex items-center justify-between gap-3 text-[15px] font-semibold text-olive">
-            <span>
-              {promoMessages.appliedNote}: {activeDiscount.code}
-            </span>
-            <button
-              type="button"
-              data-testid="booking-promo-remove"
-              onClick={handleRemovePromo}
-              className="min-h-11 cursor-pointer text-ink underline underline-offset-4"
-            >
-              {promoMessages.removeBtn}
-            </button>
-          </p>
-        )}
-        {displayedPromoError && (
-          <p
-            role="alert"
-            data-testid="booking-promo-error"
-            className="mt-2 text-[15px] font-semibold text-accent"
-          >
-            {displayedPromoError}
-          </p>
-        )}
-        {!activeDiscount && !displayedPromoError && (
-          <p className="mt-2 text-[13px] text-slate">{promoMessages.hint}</p>
-        )}
-      </div>
-
-      {/* Price */}
-      <div className="border-t border-ink/15 pt-5">
-        <dl className="space-y-1.5">
-          {effectiveIsOnRequest ||
-          priceResult.adultUnitPrice === null ||
-          priceResult.adultSubtotal === null ||
-          priceResult.baseTotal === null ? (
-            priceRow(copy.quote, onRequestLabel, "price-base-subtotal")
-          ) : (
-            <>
-              {children > 0 ? (
-                <>
-                  {priceRow(
-                    `${copy.adults}, ${adults} × ${money(priceResult.adultUnitPrice)}`,
-                    money(priceResult.adultSubtotal),
-                    "price-adult-subtotal",
-                  )}
-                  {priceResult.chargeableChildren > 0 &&
-                    priceResult.childUnitPrice !== null &&
-                    priceRow(
-                      `${copy.children} ${copy.childDiscount}, ${priceResult.chargeableChildren} × ${money(priceResult.childUnitPrice ?? 0)}`,
-                      money(priceResult.childSubtotal ?? 0),
-                      "price-child-subtotal",
-                    )}
-                  <span data-testid="price-base-subtotal" className="sr-only">
-                    {money(priceResult.baseTotal)}
-                  </span>
-                </>
-              ) : (
-                priceRow(
-                  `${copy.adults}, ${adults} × ${money(priceResult.adultUnitPrice)}`,
-                  money(priceResult.baseTotal),
-                  "price-base-subtotal",
-                )
-              )}
-              {activeDiscount && activeDiscount.amount > 0 && (
-                <div data-testid="booking-discount-row">
-                  {priceRow(
-                    activeDiscount.label,
-                    `−${money(activeDiscount.amount)}`,
-                    undefined,
-                    "text-olive",
-                  )}
-                </div>
-              )}
-            </>
-          )}
-        </dl>
-
-        {!inSheet && (
-          <>
-            <div className="mt-4 flex items-end justify-between gap-4">
-              <span className="text-lg font-bold">{bp.totalLabel}</span>
-              <span
-                data-testid="booking-total-price"
-                aria-live="polite"
-                className={cn(
-                  "text-right font-extrabold leading-none tracking-[-0.05em]",
-                  effectiveIsOnRequest ? "text-2xl" : "text-[2.6rem]",
-                )}
-              >
-                {totalLabel}
-              </span>
-            </div>
-            <Button
-              size="lg"
-              data-testid="booking-submit-btn"
-              disabled={!canSubmitBooking}
-              onClick={handleProceedToCheckout}
-              className="mt-5 w-full"
-            >
-              {primaryCtaLabel}
-            </Button>
-          </>
-        )}
-        <p className="mt-4 text-[13px] leading-relaxed text-slate">
-          {effectiveIsOnRequest
-            ? `${bp.priceOnRequestNote} `
-            : priceResult.deposit.amountDueNow !== null &&
-              `${fill(copy.deposit, {
-                pct: rule.depositPercentage,
-                amount: formatPrice(
-                  priceResult.deposit.amountDueNow,
-                  priceResult.currency,
-                  { showDecimals: true, locale },
-                ),
-              })} `}
-          {getSiteCopy(locale).demo.terms} {cancellationSummary} {copy.demo}
-        </p>
-      </div>
+      )}
     </div>
-  );
-
-  const vipField = (
-    label: string,
-    type: string,
-    value: string,
-    onChange: (value: string) => void,
-    required = true,
-  ) => (
-    <label className={labelClass}>
-      {label}
-      <input
-        type={type}
-        required={required}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={fieldClass}
-      />
-    </label>
   );
 
   return (
@@ -1401,7 +980,7 @@ export function StickyBookingModule({
           id="book"
           aria-label={copy.title}
           data-testid="desktop-booking-module"
-          className="scroll-mt-28 rounded-[1.75rem] bg-linen p-6 xl:p-8"
+          className="scroll-mt-28 rounded-[1.75rem] bg-linen px-6 py-5"
         >
           {renderConfiguratorForm(false)}
         </aside>
@@ -1513,7 +1092,7 @@ export function StickyBookingModule({
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleVipEnquirySubmit} className="space-y-5">
+          <form noValidate onSubmit={handleVipEnquirySubmit} className="space-y-5">
             <p className="text-[15px] text-slate">
               {formatAdultsCount(adults, locale)}
               {children > 0 && `, ${formatChildrenCount(children, locale)}`},{" "}
@@ -1524,31 +1103,14 @@ export function StickyBookingModule({
                 {vipFormError}
               </p>
             )}
-            <div className="grid gap-5 sm:grid-cols-2">
-              {vipField(
-                messages.checkout.firstName,
-                "text",
-                vipFirstName,
-                setVipFirstName,
-              )}
-              {vipField(
-                messages.checkout.lastName,
-                "text",
-                vipLastName,
-                setVipLastName,
-              )}
-              {vipField(messages.checkout.email, "email", vipEmail, setVipEmail)}
-              {vipField(messages.checkout.phone, "tel", vipPhone, setVipPhone)}
-            </div>
-            {vipField(copy.hotel, "text", vipHotel, setVipHotel, false)}
+            <ContactFields contact={vipContact} />
             <label className={labelClass}>
-              {copy.requests}
-              <textarea
-                rows={3}
-                value={vipNotes}
-                onChange={(event) => setVipNotes(event.target.value)}
-                placeholder={copy.requestsHint}
-                className={cn(fieldClass, "h-auto py-3")}
+              {copy.hotel}
+              <input
+                type="text"
+                value={vipHotel}
+                onChange={(event) => setVipHotel(event.target.value)}
+                className="field mt-1.5"
               />
             </label>
             <Button type="submit" size="lg" className="w-full">
