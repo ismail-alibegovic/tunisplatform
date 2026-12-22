@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { waitForInteractive } from "./helpers/ready";
 
-// Acceptance corrections of 21 December 2026: one-town package prices, the
+// Acceptance corrections of 21 December 2026: the
 // hotel's own pickup time from the price list to the voucher, circuit dates
 // across languages. Times are typed from the operator's printed sheets.
 const visible = (page: Page, id: string) => page.getByTestId(id).filter({ visible: true }).first();
@@ -24,80 +24,6 @@ async function switchLanguage(page: Page, code: string) {
   await page.waitForURL(new RegExp(`/${code}/`));
   await waitForInteractive(page);
 }
-
-const storedRequest = (page: Page) =>
-  page.evaluate(() => {
-    for (const key of Object.keys(localStorage)) {
-      const text = localStorage.getItem(key) ?? "";
-      if (!text.includes("packageOffer")) continue;
-      const list = JSON.parse(text);
-      return Array.isArray(list) ? list[0] : list;
-    }
-    return null;
-  });
-
-test.describe("package price", () => {
-  test("a town changed by hand takes the package price away and asks for a quote", async ({ page }) => {
-    await open(page, "/en/build-your-trip?package=essential-tunisia&city=monastir");
-    await expect(visible(page, "tb-package-minimum")).toContainText("Minimum 4 adults");
-    await expect(visible(page, "tb-package-minimum")).toContainText("Proposed minimum");
-    // Below the minimum: a quote, not a booking.
-    await expect(visible(page, "tb-estimate-request")).toContainText(/quote/i);
-    await visible(page, "tb-package-set-minimum").click();
-    await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "true");
-    await expect(visible(page, "tb-package")).toContainText("all 3 excursions included");
-    await expect(visible(page, "tb-estimate-request")).toContainText(/Request booking/);
-
-    await visible(page, "tb-item-city-el-jem-kairouan-day").selectOption("sousse");
-    await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "false");
-    await expect(page.getByTestId("tb-breakdown-discount")).toHaveCount(0);
-    await expect(visible(page, "tb-package-issues")).toContainText("Monastir");
-    await expect(visible(page, "tb-estimate-request")).toContainText(/quote/i);
-
-    await visible(page, "tb-package-one-town").click();
-    await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "true");
-
-    // Moving the whole stay moves the package with it and prices it there.
-    await visible(page, "tb-departure-city").selectOption("sousse");
-    await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "true");
-    // A town the package does not serve gets a quote, not a package price.
-    await visible(page, "tb-departure-city").selectOption("djerba");
-    await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "false");
-  });
-
-  test("the request and its confirmation repeat what the package price covers", async ({ page }) => {
-    await open(page, "/en/build-your-trip?package=djerba-culture-and-crocodiles&city=djerba");
-    await visible(page, "tb-package-set-minimum").click();
-    await visible(page, "tb-estimate-request").click();
-    const recap = page.getByTestId("tb-request-recap").getByTestId("package-recap");
-    for (const text of ["€72", "per person", "both excursions included", "€80 booked separately", "Save €8", "Djerba", "Minimum 4 adults", "Proposed minimum"]) {
-      await expect(recap).toContainText(text);
-    }
-    await expect(page.getByTestId("tb-recap-party")).toContainText("€288");
-    await page.locator("#tb-first-name").fill("Amira");
-    await page.locator("#tb-last-name").fill("Test");
-    await page.locator("#tb-email").fill("amira@example.com");
-    await page.locator("#tb-phone").fill("+48123456789");
-    await page.getByTestId("tb-submit-quote").click();
-    await expect(page.getByTestId("tb-quote-confirmation").getByTestId("package-recap")).toContainText("both excursions included");
-    const offer = (await storedRequest(page)).packageOffer;
-    expect(offer).toMatchObject({ slug: "djerba-culture-and-crocodiles", eligible: true, discountPerAdult: 8, totalPerAdult: 72, minAdults: 4, minAdultsStatus: "proposed" });
-  });
-
-  test("a package link moves a plan in progress to its town, and a removed package stays removed", async ({ page }) => {
-    await open(page, "/en/build-your-trip?tours=el-jem-kairouan-day&city=sousse");
-    await expect.poll(() => page.evaluate(() => localStorage.getItem("adaymore_trip_draft_v1"))).not.toBeNull();
-    await open(page, "/en/build-your-trip?package=essential-tunisia&city=monastir");
-    await expect(visible(page, "tb-departure-city")).toHaveValue("monastir");
-    await visible(page, "tb-package-set-minimum").click();
-    await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "true");
-    await visible(page, "tb-package-remove").click();
-    await page.reload();
-    await waitForInteractive(page);
-    await expect(visible(page, "tb-item-el-jem-kairouan-day")).toBeVisible();
-    await expect(page.getByTestId("tb-package")).toHaveCount(0);
-  });
-});
 
 test.describe("hotel pickup", () => {
   test("one hotel, one time: price list, weekly schedule, detail, checkout, payment, voucher, booking", async ({ page }) => {

@@ -12,8 +12,7 @@ import { fill } from "@/lib/i18n/pages";
 import { getTripBuilderCopy } from "@/lib/i18n/tripBuilderCopy";
 import { findListedHotelByName, hasPickupSchedule, plannedPickupText } from "@/lib/hotelPickup";
 import { pickLocalized } from "@/lib/i18n/catalog";
-import { getPackagesCopy } from "@/lib/i18n/packages";
-import { getPackage, unitPrice } from "@/lib/packages";
+import { unitPrice } from "@/lib/packages";
 import { partyTotal } from "@/lib/pricing";
 import { getPlaceIds } from "@/lib/recommend";
 import { daysBetween, type TripPlan } from "@/lib/tripPlan";
@@ -51,7 +50,6 @@ export function createPlanDocument({
   pickupName,
   locale,
   today,
-  packageDiscount = 0,
 }: {
   plan: TripPlan;
   name: string;
@@ -60,8 +58,6 @@ export function createPlanDocument({
   pickupName?: string;
   locale: ActiveLocale;
   today: string;
-  /** Euros off per adult, as the planner worked it out; 0 when the package does not qualify. */
-  packageDiscount?: number;
 }): PlanDocument {
   const copy = getDiscoverCopy(locale).doc;
   const setup = getTripBuilderCopy(locale).setup;
@@ -135,8 +131,6 @@ export function createPlanDocument({
   });
 
   const priced = trips.flatMap(({ amount }) => amount ?? []);
-  const pkg = packageDiscount > 0 && plan.package ? getPackage(plan.package) : undefined;
-  const discount = pkg ? partyTotal(packageDiscount, plan.adults, plan.children) : 0;
   const party = [formatAdultsCount(plan.adults, locale)];
   if (plan.children > 0) {
     party.push(formatChildrenCount(plan.children, locale));
@@ -163,33 +157,22 @@ export function createPlanDocument({
     ],
     days,
     pricesTitle: copy.estimate,
-    prices: [
-      ...trips.map(({ tour, amount }) => ({
-        title: tour.title,
-        amount: amount === null ? copy.onRequest : formatPriceEur(amount, locale),
-      })),
-      ...(pkg
-        ? [
-            {
-              title: `${getPackagesCopy(locale).discount}: ${pickLocalized(pkg.title, locale)}`,
-              amount: `-${formatPriceEur(discount, locale)}`,
-            },
-          ]
-        : []),
-    ],
+    prices: trips.map(({ tour, amount }) => ({
+      title: tour.title,
+      amount: amount === null ? copy.onRequest : formatPriceEur(amount, locale),
+    })),
     total:
       priced.length > 0
         ? {
             label: copy.estimateTotal,
             amount: formatPriceEur(
-              priced.reduce((sum, amount) => sum + amount, 0) - discount,
+              priced.reduce((sum, amount) => sum + amount, 0),
               locale,
             ),
             note:
               [
                 priced.length < trips.length ? copy.partial : null,
                 plan.children > 0 ? copy.childRates : null,
-                pkg?.status === "proposed" ? getPackagesCopy(locale).planNote : null,
               ]
                 .filter(Boolean)
                 .join(" ") || undefined,

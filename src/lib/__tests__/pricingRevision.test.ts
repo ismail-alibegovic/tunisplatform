@@ -290,86 +290,29 @@ describe("packages", () => {
   });
 
   const essential = PACKAGES.find((p) => p.slug === "essential-tunisia")!;
-  const trips = (extra: Partial<PlanTrip>[] = []): PlanTrip[] => [
-    ...essential.tours.map((slug, i) => ({ id: `t${i}`, slug, city })),
-    ...extra.map((e, i) => ({ id: `x${i}`, slug: e.slug!, city: e.city ?? city, option: e.option })),
-  ];
+  const planTrips = (): PlanTrip[] => essential.tours.map((slug, i) => ({ id: `t${i}`, slug, city }));
 
-  it("discount the plan once, for the whole party", () => {
-    const plan = pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug });
+  it("leave a plan of one's own at the normal prices, even with the same excursions", () => {
     const quote = quotePackage(essential, bySlug, city)!;
-    expect(plan.package?.eligible).toBe(true);
+    const plan = pricePlan({ trips: planTrips(), tours: bySlug, tier: "standard", adults: 4 });
     expect(plan.subtotal).toBe(quote.combined);
-    expect(plan.discount).toBe(quote.saving);
-    expect(plan.perPerson).toBe(quote.price);
-    expect(plan.party).toBe(quote.price * 4);
-  });
-
-  it("never discount a supplement or a second copy of an excursion", () => {
-    const base = pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug });
+    expect(plan.perPerson).toBe(quote.combined);
+    expect(plan.party).toBe(quote.combined * 4);
     const camp = pricePlan({
-      trips: trips().map((t) => (t.slug === "two-day-sahara-express" ? { ...t, option: "camp" as const } : t)),
+      trips: planTrips().map((t) => (t.slug === "two-day-sahara-express" ? { ...t, option: "camp" as const } : t)),
       tours: bySlug,
       tier: "standard",
       adults: 4,
-      packageSlug: essential.slug,
     });
     expect(camp.supplements).toBe(20);
-    expect(camp.discount).toBe(base.discount);
-    expect(camp.perPerson).toBe(base.perPerson + 20);
-    const twice = pricePlan({
-      trips: trips([{ slug: "el-jem-kairouan-day" }]),
+    expect(camp.perPerson).toBe(quote.combined + 20);
+    const vip = pricePlan({
+      trips: [{ id: "v", slug: "nine-day-unesco-heritage-journey", city }, ...planTrips()],
       tours: bySlug,
-      tier: "standard",
+      tier: "vip",
       adults: 4,
-      packageSlug: essential.slug,
     });
-    expect(twice.discount).toBe(base.discount);
-    expect(twice.subtotal).toBe(base.subtotal + 45);
-  });
-
-  it("withhold the discount when the package is broken", () => {
-    const run = (input: Partial<Parameters<typeof pricePlan>[0]>) =>
-      pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug, ...input });
-    const missing = run({ trips: trips().slice(1) });
-    expect(missing.discount).toBe(0);
-    expect(missing.package?.issues).toEqual([{ issue: "missing", slug: essential.tours[0] }]);
-    const clash = run({ clashing: new Set(["t0"]) });
-    expect(clash.discount).toBe(0);
-    expect(clash.package?.issues[0].issue).toBe("clash");
-    const roman = PACKAGES.find((p) => p.slug === "roman-tunisia")!;
-    const wrongTown = pricePlan({
-      trips: roman.tours.map((slug, i) => ({ id: `r${i}`, slug, city: "monastir" as const })),
-      tours: bySlug,
-      tier: "standard",
-      adults: 4,
-      packageSlug: roman.slug,
-    });
-    expect(wrongTown.discount).toBe(0);
-    expect(wrongTown.package?.issues.map((i) => i.issue)).toContain("city");
-    const vip = run({ tier: "vip", trips: [{ id: "v", slug: "nine-day-unesco-heritage-journey", city }, ...trips()] });
     expect(vip.onRequest).toBe(1);
-  });
-
-  it("need one departure town for all, the one the guest stays in", () => {
-    const run = (input: Partial<Parameters<typeof pricePlan>[0]>) =>
-      pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug, stayCity: city, ...input });
-    expect(run({}).package?.eligible).toBe(true);
-    // Each excursion leaves from Sousse too, so only the mix is wrong.
-    const mixed = run({ trips: trips().map((t, i) => (i === 0 ? { ...t, city: "sousse" as const } : t)) });
-    expect(mixed.package?.issues).toEqual([{ issue: "mixed-cities" }]);
-    expect(mixed.discount).toBe(0);
-    const elsewhere = run({ stayCity: "sousse" });
-    expect(elsewhere.package?.issues).toEqual([{ issue: "mixed-cities" }]);
-    expect(run({ stayCity: "sousse", trips: trips().map((t) => ({ ...t, city: "sousse" as const })) }).package?.eligible).toBe(true);
-  });
-
-  it("withhold the discount for a day that is not possible or outside the stay", () => {
-    const late = pricePlan({
-      trips: trips(), tours: bySlug, tier: "standard", adults: 4, packageSlug: essential.slug, unavailable: new Set(["t1"]),
-    });
-    expect(late.package?.issues).toEqual([{ issue: "date", slug: essential.tours[1] }]);
-    expect(late.discount).toBe(0);
   });
 
   it("fit the stay they recommend: every excursion runs on its own day from every town", () => {
@@ -414,20 +357,6 @@ describe("packages", () => {
     expect(say("de")).toEqual(["beide Ausflüge inklusive", "alle 3 Ausflüge inklusive", "alle 5 Ausflüge inklusive"]);
     expect(say("it")).toEqual(["entrambe le escursioni incluse", "tutte le 3 escursioni incluse", "tutte le 5 escursioni incluse"]);
     expect(say("bs")).toEqual(["oba izleta uključena", "sva 3 izleta uključena", "svih 5 izleta uključeno"]);
-  });
-
-  it("apply the package price only from the package minimum, counting adults", () => {
-    expect(essential.minGuests).toEqual({ value: 4, status: "proposed" });
-    const run = (adults: number) =>
-      pricePlan({ trips: trips(), tours: bySlug, tier: "standard", adults, packageSlug: essential.slug });
-    const three = run(3);
-    expect(three.discount).toBe(0);
-    expect(three.package?.eligible).toBe(false);
-    expect(three.package?.issues).toEqual([{ issue: "minimum" }]);
-    expect(three.perPerson).toBe(three.subtotal);
-    const four = run(4);
-    expect(four.package?.eligible).toBe(true);
-    expect(four.party).toBe(four.perPerson * 4);
   });
 
   it("price the Djerba culture and crocodiles proposal from the two operator prices, once", () => {

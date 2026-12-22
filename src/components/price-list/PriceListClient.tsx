@@ -4,7 +4,7 @@ import { HotelPickupPicker } from "@/components/pickup/HotelPickupPicker";
 import { formatPickupRanges } from "@/lib/pickupDisplay";
 import { getListedHotel, hasHotelList, pickupTimesForHotel, plannedPickupText } from "@/lib/hotelPickup";
 import { getPackagesCopy } from "@/lib/i18n/packages";
-import type { PackageMinimum } from "@/lib/packages";
+import { getDepartureRuleCopy } from "@/lib/departureRule";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { Copy, MessageCircle, Printer } from "lucide-react";
 import { guideLanguageLabel } from "@/components/tours/CatalogueFilterFields";
@@ -41,7 +41,6 @@ export interface PackageRow {
   title: string;
   excursions: number;
   titles: string[];
-  minGuests: PackageMinimum;
   cities: Partial<Record<DepartureHubSlug, { price: number; combined: number; percent: number }>>;
   proposed: Partial<Record<DepartureHubSlug, number>>;
 }
@@ -664,8 +663,7 @@ export function PriceListClient({ locale, hubs, rows, packages, proposals, whats
                         )}
                       </p>
                       <p className="text-[13px] text-slate">
-                        {pkg.minGuests ? packagesCopy.minimum(pkg.minGuests.value) : packagesCopy.minimumUnset}
-                        {pkg.minGuests?.status === "proposed" && ` · ${packagesCopy.minimumProposed}`}
+                        {getDepartureRuleCopy(locale).line}
                       </p>
                       {proposed !== undefined && proposed !== quote.price && (
                         <p className="mt-1 text-[13px] font-semibold text-accent" data-testid="proposed-price">

@@ -221,16 +221,14 @@ describe("plan document", () => {
     expect(doc.days[4].entries[0].detail).toBe("continues");
   });
 
-  it("takes a package discount off once and names the hotel's pickup", () => {
+  it("prices an old plan that names a package like any other, and names the hotel's pickup", () => {
     const doc = createPlanDocument({
       plan: { ...PLAN, adults: 4, children: 0, hotel: "Habib", package: "essential-tunisia", trips: [{ slug: "two-day-sahara-express", date: "2027-05-06", city: "monastir", option: "camp" }] },
-      name: "x", tours: en.getAllTours(), placeNames: names("en"), locale: "en", today: "2026-12-14", packageDiscount: 21,
+      name: "x", tours: en.getAllTours(), placeNames: names("en"), locale: "en", today: "2026-12-14",
     });
-    expect(doc.prices.map((p) => p.amount)).toEqual(["€560", "-€84"]);
-    expect(doc.total?.amount).toBe("€476");
-    expect(doc.total?.note).toMatch(/pending operator approval/);
+    expect(doc.prices.map((p) => p.amount)).toEqual(["€560"]);
+    expect(doc.total?.amount).toBe("€560");
     expect(planToText(doc)).toContain("Planned pickup 05:45");
-    expect(toPrintable(planToText(doc))).toContain("-€84");
   });
 
   it("is fully Polish in Polish", () => {

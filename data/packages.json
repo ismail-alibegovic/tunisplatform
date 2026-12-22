@@ -12,10 +12,6 @@
       "value": 10
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Essential Tunisia"
     },
@@ -36,10 +32,6 @@
       "value": 8
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Roman Tunisia"
     },
@@ -60,10 +52,6 @@
       "value": 7
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Family Getaway"
     },
@@ -88,10 +76,6 @@
       "value": 7
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Family Days on Land"
     },
@@ -116,10 +100,6 @@
       "value": 7
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Authentic Tunisia"
     },
@@ -140,10 +120,6 @@
       "value": 8
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Sahara & Beyond"
     },
@@ -164,10 +140,6 @@
       "value": 5
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Short Escapes"
     },
@@ -190,10 +162,6 @@
       "value": 10
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Grand Tunisia Experience"
     },
@@ -213,10 +181,6 @@
       "value": 10
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Djerba Culture & Crocodiles"
     },
@@ -237,10 +201,6 @@
       "value": 8
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Djerba Essential Experience"
     },
@@ -261,10 +221,6 @@
       "value": 7
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Djerba Culture & Traditions"
     },
@@ -285,10 +241,6 @@
       "value": 7
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Djerba Family Discovery"
     },
@@ -308,10 +260,6 @@
       "value": 8
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Djerba Sahara Adventure"
     },
@@ -331,10 +279,6 @@
       "value": 8
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Djerba Star Wars Experience"
     },
@@ -356,10 +300,6 @@
       "value": 10
     },
     "status": "proposed",
-    "minGuests": {
-      "value": 4,
-      "status": "proposed"
-    },
     "title": {
       "en": "Grand Djerba & South Discovery"
     },

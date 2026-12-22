@@ -7726,19 +7726,6 @@
   "pl": true,
   "fn": "(combined, saving) => `${combined} booked separately · Save ${saving}`"
  },
- "189xux5jlfk": {
-  "en": "ƒ packages.minimum",
-  "pl": true,
-  "fn": "(n) => `Minimum ${n} adults`"
- },
- "1ed6s7lg45i": {
-  "en": "Proposed minimum, to be confirmed by the operator. Children do not count towards it.",
-  "pl": true
- },
- "1ycacbfmtj7": {
-  "en": "Minimum group size to be confirmed. Send a request for a quote.",
-  "pl": true
- },
  "wf95ghx1ub": {
   "en": "ƒ packages.stay",
   "pl": true,
@@ -7753,19 +7740,6 @@
   "en": "ƒ packages.alsoFrom",
   "pl": true,
   "fn": "(cities) => `also from ${cities}`"
- },
- "wfnefoxlw7": {
-  "en": "Minimum group",
-  "pl": true
- },
- "123k9jbju86": {
-  "en": "ƒ packages.setMinimum",
-  "pl": true,
-  "fn": "(n) => `Plan for ${n} adults`"
- },
- "1jdnsykw707": {
-  "en": "Recommended stay",
-  "pl": true
  },
  "5bn2o07j77": {
   "en": "View package",
@@ -7858,82 +7832,8 @@
   "en": "Package",
   "pl": true
  },
- "23j7grttx45": {
-  "en": "Package discount applied",
-  "pl": true
- },
- "1pu943menxc": {
-  "en": "No package discount yet",
-  "pl": true
- },
- "whesemx7dt": {
-  "en": "ƒ packages.issue.missing",
-  "pl": true,
-  "fn": "(title) => `${title} is not in the plan.`"
- },
- "1cp6id4xtaf": {
-  "en": "ƒ packages.issue.city",
-  "pl": true,
-  "fn": "(title) => `${title} does not leave from the town chosen for it.`"
- },
- "ff59ktuy17": {
-  "en": "ƒ packages.issue.on-request",
-  "pl": true,
-  "fn": "(title) => `${title} is on request from this town.`"
- },
- "1dwv3pmrbay": {
-  "en": "ƒ packages.issue.mixed-cities",
-  "pl": true,
-  "fn": "(town) => `The package price needs every excursion to leave from ${town}, the town you stay in.`"
- },
- "1ef150bl0e4": {
-  "en": "ƒ packages.issue.clash",
-  "pl": true,
-  "fn": "(title) => `${title} clashes with another trip.`"
- },
- "1pe5nwrgdsw": {
-  "en": "ƒ packages.issue.date",
-  "pl": true,
-  "fn": "(title) => `${title} cannot go on the day chosen for it, or falls outside your stay.`"
- },
- "lryls3hga5": {
-  "en": "ƒ packages.issue.minimum",
-  "pl": true,
-  "fn": "(n) => `The package price needs at least ${n} adults. With fewer, send a request and the operator quotes your party.`"
- },
- "18uh3jttkiu": {
-  "en": "ƒ packages.issue.minimum-unset",
-  "pl": true,
-  "fn": "() => \"The package's minimum group size is still to be confirmed, so it is quoted on request.\""
- },
- "2cx1jkx2anv": {
-  "en": "ƒ packages.oneTown",
-  "pl": true,
-  "fn": "(town) => `Leave from ${town} for all`"
- },
- "9x99tglj6t": {
-  "en": "ƒ packages.notInTown",
-  "pl": true,
-  "fn": "(town) => `This package does not leave from ${town} as a whole. Choose another town or send a request.`"
- },
- "1g7rjauu7cp": {
-  "en": "Send a request: the operator prices this combination for you.",
-  "pl": true
- },
- "zt8nznkr2f": {
-  "en": "Remove package",
-  "pl": true
- },
- "234dkjxpd69": {
-  "en": "Add the missing excursions",
-  "pl": true
- },
  "wa9gt88olt": {
   "en": "Options chosen",
-  "pl": true
- },
- "2a7yrgi7on8": {
-  "en": "Package discount",
   "pl": true
  },
  "nshb9exupx": {
@@ -7945,9 +7845,10 @@
   "pl": true,
   "fn": "(who) => `For ${who}`"
  },
- "1jr7tbuzj5y": {
-  "en": "Proposed package discount, pending operator approval. It applies once, to the package's own excursions, not to options.",
-  "pl": true
+ "dw9nunqgi9": {
+  "en": "ƒ packages.asPackage",
+  "pl": true,
+  "fn": "(price) => `Available as a package for ${price} per person`"
  },
  "b96zozr7vd": {
   "en": "Every excursion,",

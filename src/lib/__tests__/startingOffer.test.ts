@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { resolveBookingDisplayData } from "@/components/booking/bookingDisplay";
 import { ACTIVE_LOCALES } from "@/config/locales";
 import { getLocalizedCatalogService, getLocalizedCollections } from "@/lib/localizeData";
-import { ALL_PACKAGES, PACKAGES, getPackage, pricePlan } from "@/lib/packages";
+import { ALL_PACKAGES, PACKAGES, getPackage } from "@/lib/packages";
 import { getPackageViews } from "@/lib/packagesServer";
 import { DEMO_SEED_BOOKINGS } from "@/lib/storage";
 import { isExcludedSupplierTour } from "@/lib/supplierPricing";
@@ -75,17 +75,6 @@ describe("starting offer cleanup", () => {
       expect(getPackage(slug)).toBeUndefined();
       expect(PACKAGES.some((p) => p.slug === slug)).toBe(false);
     }
-    // A plan saved with a withdrawn package keeps its excursions at their own prices.
-    const tours = new Map((await getLocalizedCatalogService("en")).getAllTours().map((t) => [t.slug, t]));
-    const plan = pricePlan({
-      trips: [{ id: "a", slug: "friguia-animal-park-family-safari", city: "monastir" }],
-      tours,
-      tier: "standard",
-      adults: 4,
-      packageSlug: "family-getaway",
-    });
-    expect(plan.package).toBeNull();
-    expect(plan.discount).toBe(0);
   });
 
   for (const locale of ACTIVE_LOCALES) {

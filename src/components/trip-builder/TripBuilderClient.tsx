@@ -134,8 +134,7 @@ import {
 import { tx } from "@/lib/i18n/catalog";
 import { hubRegion, tourServesRegion } from "@/lib/hubRegion";
 import { getPackagesCopy } from "@/lib/i18n/packages";
-import { PackageRecap } from "@/components/packages/PackageRecap";
-import { getPackage, packageCities, pricePlan, unitPrice, variantChoices } from "@/lib/packages";
+import { matchingPackage, pricePlan, quotePackage, unitPrice, variantChoices } from "@/lib/packages";
 
 export interface TripBuilderClientProps {
   tours: Tour[];
@@ -526,7 +525,6 @@ function TripBuilderPlanner({
   const urlCityParam = searchParams.get("city");
   const urlToursParam = searchParams.get("tours");
   const urlCollectionParam = searchParams.get("collection");
-  const urlPackage = getPackage(searchParams.get("package") ?? "");
   const urlTabParam = searchParams.get("tab");
 
   const [activeTab, setActiveTab] = useState<"excursions" | "transfer">(() =>
@@ -545,14 +543,12 @@ function TripBuilderPlanner({
   const referenceDate = useMemo(() => new Date(), []);
 
   const collectionRecommendedCity = useMemo(() => {
-    // A package link without a town starts from a town the package leaves from.
-    if (urlPackage) return packageCities(urlPackage, tourBySlug)[0] ?? null;
     if (!urlCollectionParam) return null;
     return (
       collections.find((c) => c.slug === urlCollectionParam)?.recommendedHub ??
       null
     );
-  }, [urlCollectionParam, collections, urlPackage, tourBySlug]);
+  }, [urlCollectionParam, collections]);
 
   const urlValidCity =
     urlCityParam && hubs.some((h) => h.slug === urlCityParam)
@@ -590,10 +586,6 @@ function TripBuilderPlanner({
     "shared" | "private"
   >(() => (searchParams.get("format") === "vip" ? "private" : "shared"));
   const [selectedPickupId, setSelectedPickupId] = useState<string>("");
-  // One package at a time; its discount is worked out from the plan itself.
-  const [packageSlug, setPackageSlug] = useState<string | null>(
-    () => shared?.package ?? urlPackage?.slug ?? null,
-  );
   const [hotelName, setHotelName] = useState<string>("");
   const [pickedHotelId, setPickedHotelId] = useState<string | undefined>(undefined);
   const [hotelTouched, setHotelTouched] = useState(false);
@@ -623,11 +615,7 @@ function TripBuilderPlanner({
     const baseDate = getDefaultStartDate();
     const initialSlugs: { slug: string; dayHint?: number }[] = [];
 
-    if (urlPackage) {
-      for (const s of urlPackage.tours) {
-        if (tourBySlug.has(s)) initialSlugs.push({ slug: s });
-      }
-    } else if (urlToursParam) {
+    if (urlToursParam) {
       const split = urlToursParam
         .split(",")
         .map((s) => s.trim())
@@ -704,7 +692,6 @@ function TripBuilderPlanner({
     setAttractionItems(toPlaceItems(plan));
     if (plan.hotel) setHotelName(plan.hotel);
     setSelectedPickupId(plan.pickupId);
-    setPackageSlug(plan.package ?? null);
   };
 
   // Once the browser's own data can be read, the plan in progress comes back
@@ -726,24 +713,9 @@ function TripBuilderPlanner({
       setSelectedPickupId(stay.pickupId);
     }
     if (!shared && tripDraft && !isPlanEmpty(tripDraft)) {
-      // A package leaves as a whole from its own town: the plan moves there with it.
-      const moves = urlPackage && linkCity && linkCity !== tripDraft.city;
-      if (moves) setHotelName("");
       applyPlan(
         addToPlan(
-          urlPackage && linkCity
-            ? {
-                ...tripDraft,
-                package: urlPackage.slug,
-                city: linkCity,
-                ...(moves ? { hotel: "", pickupId: "" } : {}),
-                trips: tripDraft.trips.map((trip) =>
-                  tourBySlug.get(trip.slug)?.departureCitySlugs.includes(linkCity)
-                    ? { ...trip, city: linkCity }
-                    : trip,
-                ),
-              }
-            : tripDraft,
+          tripDraft,
           {
             trips: items.map(({ tourSlug, departureCitySlug: city }) => ({
               slug: tourSlug,
@@ -1420,10 +1392,8 @@ function TripBuilderPlanner({
         date: item.assignedDate,
       })),
       freeDates,
-      ...(packageSlug ? { package: packageSlug } : {}),
     }),
     [
-      packageSlug,
       startDate,
       endDate,
       departureCitySlug,
@@ -1582,7 +1552,7 @@ function TripBuilderPlanner({
   }, [plannedTrips, tripDays, referenceDate]);
 
   const tier = transportPreference === "private" ? "vip" : "standard";
-  // Per adult and for the party, with options and the package discount.
+  // Per adult and for the party, with the options chosen.
   const planPricing = useMemo(
     () =>
       pricePlan({
@@ -1596,36 +1566,16 @@ function TripBuilderPlanner({
         tier,
         adults,
         children,
-        packageSlug,
-        stayCity: departureCitySlug,
-        clashing: new Set(conflicts.flatMap((conflict) => conflict.itemIds)),
-        unavailable: new Set([
-          ...availabilityWarnings.map((warning) => warning.itemId),
-          ...items
-            .filter((item) => {
-              const days = tourBySlug.get(item.tourSlug)?.durationDays ?? 1;
-              return item.assignedDate < startDate || spanOf(item.assignedDate, days).at(-1)! > endDate;
-            })
-            .map((item) => item.id),
-        ]),
       }),
-    [items, tourBySlug, tier, adults, children, packageSlug, departureCitySlug, conflicts, availabilityWarnings, startDate, endDate],
+    [items, tourBySlug, tier, adults, children],
   );
-  const activePackage = packageSlug ? getPackage(packageSlug) : undefined;
   const packagesCopy = getPackagesCopy(locale);
-  const packageRunsFromTown =
-    !!activePackage && packageCities(activePackage, tourBySlug).includes(departureCitySlug);
-  const packageRecap = (onDark: boolean) =>
-    activePackage && (
-      <PackageRecap
-        pkg={activePackage}
-        pricing={planPricing}
-        titles={activePackage.tours.map((slug) => tourBySlug.get(slug)?.title ?? slug)}
-        town={activeCityMeta?.name ?? departureCitySlug}
-        locale={locale}
-        onDark={onDark}
-      />
-    );
+  // The same excursions as a ready-made package cost less: say so, with its own page.
+  const packageOffer = useMemo(() => {
+    const pkg = tier === "standard" ? matchingPackage(items.map((item) => item.tourSlug)) : undefined;
+    const quote = pkg && quotePackage(pkg, tourBySlug, departureCitySlug);
+    return quote ? { slug: pkg.slug, price: quote.price } : null;
+  }, [items, tourBySlug, tier, departureCitySlug]);
 
   // Prices per adult for the chosen format, and for the party with its children at half price.
   const perPerson = useMemo(() => {
@@ -1817,20 +1767,6 @@ function TripBuilderPlanner({
       selectedOptions: items.flatMap((item) =>
         item.option ? [{ tourSlug: item.tourSlug, option: item.option }] : [],
       ),
-      packageOffer:
-        activePackage && planPricing.package
-          ? {
-              slug: activePackage.slug,
-              eligible: planPricing.package.eligible,
-              subtotalPerAdult: planPricing.subtotal,
-              supplementsPerAdult: planPricing.supplements,
-              discountPerAdult: planPricing.discount,
-              totalPerAdult: planPricing.perPerson,
-              status: activePackage.status,
-              minAdults: activePackage.minGuests?.value ?? null,
-              minAdultsStatus: activePackage.minGuests?.status,
-            }
-          : undefined,
       pickupHotel: pickupLabel || undefined,
       leadTraveller: {
         firstName: firstName.trim(),
@@ -1889,12 +1825,10 @@ function TripBuilderPlanner({
   const isRequestOpen =
     ready && totalPlannedCount > 0 && searchParams.get("request") === "1";
   // A trip with no price in the chosen format (e.g. VIP-only in a Standard plan) needs a quote too.
-  // A package that does not qualify is quoted; removing it makes the trips bookable one by one.
   const asksForQuote =
     !tripTotal.isCompleteTotal ||
     planPricing.onRequest > 0 ||
-    hasBlockingIssues ||
-    planPricing.package?.eligible === false;
+    hasBlockingIssues;
   const requestLabel = submittedQuote
     ? copy.request.view
     : asksForQuote
@@ -1976,7 +1910,6 @@ function TripBuilderPlanner({
           </dd>
         </div>
       </dl>
-      {packageRecap(false)}
 
       <p className="text-sm leading-relaxed text-slate">
         {copy.quote.confirmationNotice}
@@ -2336,7 +2269,6 @@ function TripBuilderPlanner({
                   setItems([]);
                   setAttractionItems([]);
                   setFreeDates([]);
-                  setPackageSlug(null);
                 }}
                 className="min-h-11 cursor-pointer text-sm font-semibold text-slate hover:text-accent"
               >
@@ -3547,7 +3479,7 @@ function TripBuilderPlanner({
                     "rounded-[1.5rem] bg-linen p-5 shadow-[0_18px_40px_-28px_rgba(4,42,48,0.55)] sm:p-6",
                     // With the price breakdown the panel is too tall to float over the plan;
                     // the header's "Book my plan" stays in reach.
-                    !(perPerson.chosen !== null && (activePackage || planPricing.supplements > 0)) && "lg:sticky lg:bottom-4",
+                    !(perPerson.chosen !== null && planPricing.supplements > 0) && "lg:sticky lg:bottom-4",
                   )}
                 >
                   {totalPlannedCount === 0 ? (
@@ -3595,97 +3527,8 @@ function TripBuilderPlanner({
                         ) : (
                           <p className="text-2xl font-extrabold text-petrol">{messages.terminology.priceOnRequest}</p>
                         )}
-                        {perPerson.chosen !== null && (activePackage || planPricing.supplements > 0) && (
+                        {perPerson.chosen !== null && planPricing.supplements > 0 && (
                           <div data-testid="tb-price-breakdown" className="mt-3 space-y-2 border-t border-ink/15 pt-3">
-                            {activePackage && planPricing.package && (
-                              <div
-                                data-testid="tb-package"
-                                data-eligible={planPricing.package.eligible}
-                                className="space-y-1"
-                              >
-                                <p className="flex flex-wrap items-center justify-between gap-x-3 text-[15px] font-bold">
-                                  <span>
-                                    {packagesCopy.planTitle}: {pickLocalized(activePackage.title, locale)}
-                                  </span>
-                                  <button
-                                    type="button"
-                                    data-testid="tb-package-remove"
-                                    onClick={() => setPackageSlug(null)}
-                                    className="min-h-11 cursor-pointer text-[13px] font-semibold text-slate underline underline-offset-4 hover:text-accent"
-                                  >
-                                    {packagesCopy.remove}
-                                  </button>
-                                </p>
-                                <p className={cn("text-[13px] font-semibold", planPricing.package.eligible ? "text-olive" : "text-accent")}>
-                                  {planPricing.package.eligible
-                                    ? `${packagesCopy.eligible} · ${packagesCopy.allIncluded(activePackage.tours.length)}`
-                                    : packagesCopy.notEligible}
-                                </p>
-                                <p data-testid="tb-package-minimum" className="text-[13px] leading-snug text-slate">
-                                  {activePackage.minGuests ? packagesCopy.minimum(activePackage.minGuests.value) : packagesCopy.minimumUnset}
-                                  {activePackage.minGuests?.status === "proposed" && ` · ${packagesCopy.minimumProposed}`}
-                                </p>
-                                {planPricing.package.issues.length > 0 && (
-                                  <ul data-testid="tb-package-issues" className="space-y-1 text-[13px] leading-snug">
-                                    {planPricing.package.issues.map(({ issue, slug: issueSlug }) => {
-                                      const issueTour = issueSlug ? tourBySlug.get(issueSlug) : undefined;
-                                      const title = issueTour?.title ?? issueSlug ?? "";
-                                      return (
-                                        <li key={`${issue}-${issueSlug}`} className="flex flex-wrap items-center gap-x-2">
-                                          {issue === "mixed-cities" && !packageRunsFromTown
-                                            ? packagesCopy.notInTown(activeCityMeta?.name ?? departureCitySlug)
-                                            : packagesCopy.issue[issue](
-                                                issue === "minimum"
-                                                  ? String(activePackage.minGuests?.value ?? "")
-                                                  : issue === "mixed-cities"
-                                                    ? (activeCityMeta?.name ?? departureCitySlug)
-                                                    : title,
-                                              )}
-                                          {issue === "mixed-cities" && packageRunsFromTown && (
-                                            <button
-                                              type="button"
-                                              data-testid="tb-package-one-town"
-                                              onClick={() =>
-                                                setItems((current) =>
-                                                  current.map((item) =>
-                                                    planPricing.package!.tripIds.includes(item.id)
-                                                      ? { ...item, departureCitySlug }
-                                                      : item,
-                                                  ),
-                                                )
-                                              }
-                                              className="min-h-11 cursor-pointer font-bold underline underline-offset-4 hover:text-accent"
-                                            >
-                                              {packagesCopy.oneTown(activeCityMeta?.name ?? departureCitySlug)}
-                                            </button>
-                                          )}
-                                          {issue === "minimum" && activePackage.minGuests && (
-                                            <button
-                                              type="button"
-                                              data-testid="tb-package-set-minimum"
-                                              onClick={() => setAdults(activePackage.minGuests!.value)}
-                                              className="min-h-11 cursor-pointer font-bold underline underline-offset-4 hover:text-accent"
-                                            >
-                                              {packagesCopy.setMinimum(activePackage.minGuests.value)}
-                                            </button>
-                                          )}
-                                          {issue === "missing" && issueTour && (
-                                            <button
-                                              type="button"
-                                              onClick={() => addTourToTrip(issueTour)}
-                                              className="min-h-11 cursor-pointer font-bold underline underline-offset-4 hover:text-accent"
-                                            >
-                                              <Plus className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
-                                              {issueTour.title}
-                                            </button>
-                                          )}
-                                        </li>
-                                      );
-                                    })}
-                                  </ul>
-                                )}
-                              </div>
-                            )}
                             <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 text-[14px] tabular-nums">
                               <dt className="text-slate">{packagesCopy.subtotal}</dt>
                               <dd data-testid="tb-breakdown-subtotal" className="text-right">{formatPriceEur(planPricing.subtotal, locale)}</dd>
@@ -3695,21 +3538,22 @@ function TripBuilderPlanner({
                                   <dd data-testid="tb-breakdown-supplements" className="text-right">+{formatPriceEur(planPricing.supplements, locale)}</dd>
                                 </>
                               )}
-                              {planPricing.discount > 0 && (
-                                <>
-                                  <dt className="text-slate">{packagesCopy.discount}</dt>
-                                  <dd data-testid="tb-breakdown-discount" className="text-right font-bold text-olive">−{formatPriceEur(planPricing.discount, locale)}</dd>
-                                </>
-                              )}
                               <dt className="font-bold">{packagesCopy.total}</dt>
                               <dd data-testid="tb-breakdown-total" className="text-right font-bold">{formatPriceEur(planPricing.perPerson, locale)}</dd>
                               <dt className="text-slate">{packagesCopy.party(formatPartySummary(adults, children, 0, locale))}</dt>
                               <dd data-testid="tb-breakdown-party" className="text-right">{formatPriceEur(planPricing.party, locale)}</dd>
                             </dl>
-                            {activePackage?.status === "proposed" && (
-                              <p className="text-[12px] leading-snug text-slate">{packagesCopy.planNote}</p>
-                            )}
                           </div>
+                        )}
+                        {packageOffer && (
+                          <LocaleLink
+                            href={`/packages/${packageOffer.slug}?city=${departureCitySlug}`}
+                            data-testid="tb-package-offer"
+                            className="mt-1 inline-flex min-h-11 items-center gap-2 text-[15px] font-bold underline decoration-terracotta decoration-2 underline-offset-[5px] hover:text-accent"
+                          >
+                            {packagesCopy.asPackage(formatPriceEur(packageOffer.price, locale))}
+                            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          </LocaleLink>
                         )}
                         {perPerson.onRequest > 0 && perPerson.chosen !== null && (
                           <p className="text-[13px] text-slate">
@@ -3781,7 +3625,6 @@ function TripBuilderPlanner({
                 pickupName={
                   cityPickups.find((p) => p.id === selectedPickupId)?.name
                 }
-                packageDiscount={planPricing.discount}
                 onOpen={openPlan}
               />
             </div>
@@ -3814,7 +3657,6 @@ function TripBuilderPlanner({
                     </p>
                   </div>
                   {partyText && <p data-testid="tb-recap-party" className="text-sm tabular-nums">{partyText}</p>}
-                  {activePackage && <div className="border-t border-ivory/20 pt-3">{packageRecap(true)}</div>}
                   <p className="text-sm leading-snug">
                     {formatDateLocalized(startDate, locale)} –{" "}
                     {formatDateLocalized(endDate, locale)}

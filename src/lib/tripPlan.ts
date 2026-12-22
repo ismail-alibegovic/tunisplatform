@@ -39,7 +39,7 @@ export const TripPlanSchema = z.object({
     .max(MAX_ENTRIES),
   places: z.array(z.object({ id: slug, date: isoDate })).max(MAX_ENTRIES),
   freeDates: z.array(isoDate).max(MAX_PLAN_DAYS).default([]),
-  /** The excursion package the plan was started from, if any. */
+  /** Older plans could be started from a package; it no longer changes anything. */
   package: slug.optional(),
 });
 export type TripPlan = z.infer<typeof TripPlanSchema>;

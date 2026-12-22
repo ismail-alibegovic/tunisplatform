@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { TripBuilderClient } from "@/components/trip-builder/TripBuilderClient";
 import type { BuilderAttraction } from "@/components/trip-builder/tripBuilderTypes";
 import { Crumbs } from "@/components/ui/Crumbs";
@@ -14,6 +14,7 @@ import {
   getLocalizedCollections,
   getLocalizedDestinations,
   getLocalizedTours, getLocalizedAttractions } from "@/lib/localizeData";
+import { getPackage } from "@/lib/packages";
 import { getPhotoLookup } from "@/lib/photos";
 import { pickLocalized } from "@/lib/i18n/catalog";
 
@@ -46,6 +47,11 @@ export default async function BuildYourTripPage({
   const [{ lang }, query] = await Promise.all([params, searchParams]);
   if (!isActiveLocale(lang)) {
     notFound();
+  }
+  // Packages are booked on their own page; older links to the planner lead there.
+  if (typeof query.package === "string" && getPackage(query.package)) {
+    const city = typeof query.city === "string" ? `?city=${encodeURIComponent(query.city)}` : "";
+    redirect(`/${lang}/packages/${query.package}${city}`);
   }
   const locale: ActiveLocale = lang;
   const copy = getTripBuilderCopy(locale);

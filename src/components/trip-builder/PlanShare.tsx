@@ -21,7 +21,6 @@ export function PlanShare({
   tours,
   placeNames,
   pickupName,
-  packageDiscount,
   onOpen,
 }: {
   plan: TripPlan;
@@ -29,7 +28,6 @@ export function PlanShare({
   placeNames: Readonly<Record<string, string>>;
   pickupName?: string;
   /** Euros off per adult when the plan's package qualifies. */
-  packageDiscount: number;
   onOpen: (plan: SavedPlan) => void;
 }) {
   const { locale } = useLocale();
@@ -48,7 +46,6 @@ export function PlanShare({
       tours,
       placeNames,
       pickupName,
-      packageDiscount,
       locale,
       today: toIsoDateString(new Date()),
     });

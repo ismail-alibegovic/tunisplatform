@@ -27,15 +27,12 @@ test.describe("Excursion packages", () => {
       const cards = page.getByTestId("packages-list").locator("[data-testid^='package-card-']");
       // Withdrawn packages (they lost an excursion) are not listed.
       await expect(cards).toHaveCount(packages.filter((p) => !("withdrawn" in p)).length);
-      await expect(page.getByTestId(`package-book-${ESSENTIAL.slug}`)).toHaveAttribute(
-        "href",
-        new RegExp(`/${lang}/build-your-trip\\?package=${ESSENTIAL.slug}&city=`),
-      );
+      await expect(page.getByTestId(`package-view-${ESSENTIAL.slug}`)).toHaveAttribute("href", `/${lang}/packages/${ESSENTIAL.slug}`);
       expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
     });
   }
 
-  test("the homepage shows three packages and links to all of them", async ({ page }) => {
+  test("the homepage shows three packages in full and links to all of them", async ({ page }) => {
     await page.goto("/en");
     const section = page.getByTestId("home-packages");
     await expect(section.locator("[data-testid^='package-card-']")).toHaveCount(3);
@@ -43,37 +40,60 @@ test.describe("Excursion packages", () => {
     await expect(page).toHaveURL(/\/en\/packages$/);
   });
 
-  test("a package page shows its excursions and a price per town", async ({ page }) => {
+  test("a package page shows its excursions, the rule and the price from the chosen town", async ({ page }) => {
     await page.goto(`/en/packages/${ESSENTIAL.slug}`);
     await expect(page.getByTestId("package-all-included")).toContainText(`all ${ESSENTIAL.tours.length} excursions included`);
-    await expect(page.getByTestId("package-minimum")).toContainText("Minimum 4 adults");
+    await expect(page.getByTestId("package-minimum")).toContainText("at least 4 people");
     await expect(page.getByTestId("package-items").locator("> li")).toHaveCount(ESSENTIAL.tours.length);
-    await expect(page.getByTestId("package-town-monastir")).toContainText(euro(combined - saving));
+    await page.getByTestId("package-city").selectOption("monastir");
+    await expect(page.getByTestId("package-summary-price")).toContainText(euro(combined - saving));
     await expect(page.locator("main")).toContainText(/proposed/i);
   });
 
-  test("booking a package fills the planner and takes the discount off once", async ({ page }) => {
+  test("an old planner link to a package opens the package page", async ({ page }) => {
     await page.goto(`/en/build-your-trip?package=${ESSENTIAL.slug}&city=monastir`);
-    await waitForInteractive(page);
-    for (const slug of ESSENTIAL.tours) await expect(visible(page, `tb-item-${slug}`)).toBeVisible();
-    // Two adults are below the package minimum: no discount, a quote instead.
-    await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "false");
-    await expect(page.getByTestId("tb-breakdown-discount")).toHaveCount(0);
-    await visible(page, "tb-package-set-minimum").click();
-    await expect(visible(page, "tb-package")).toHaveAttribute("data-eligible", "true");
-    await expect(visible(page, "tb-breakdown-subtotal")).toHaveText(euro(combined));
-    await expect(visible(page, "tb-breakdown-discount")).toHaveText(`−${euro(saving)}`);
-    await expect(visible(page, "tb-breakdown-total")).toHaveText(euro(combined - saving));
+    await expect(page).toHaveURL(new RegExp(`/en/packages/${ESSENTIAL.slug}\\?city=monastir$`));
+    for (const slug of ["family-getaway", "no-such-package"]) {
+      const response = await page.goto(`/en/build-your-trip?package=${slug}`);
+      expect(response?.status(), slug).toBe(200);
+      await expect(page, slug).toHaveURL(/\/en\/build-your-trip/);
+    }
+  });
 
-    // A camp night adds €20; the discount stays the same.
+  test("a plan of one's own keeps the normal prices and points to the matching package", async ({ page }) => {
+    await page.goto(`/en/build-your-trip?tours=${ESSENTIAL.tours.join(",")}&city=monastir`);
+    await waitForInteractive(page);
+    await expect(visible(page, "tb-price-estimate")).toContainText(euro(combined));
+    const offer = visible(page, "tb-package-offer");
+    await expect(offer).toContainText(euro(combined - saving));
+    await expect(offer).toHaveAttribute("href", `/en/packages/${ESSENTIAL.slug}?city=monastir`);
+    // Without one of the excursions there is no such package.
+    await visible(page, `tb-item-remove-${ESSENTIAL.tours[0]}`).click();
+    await expect(page.getByTestId("tb-package-offer")).toHaveCount(0);
+  });
+
+  test("an option adds its own supplement in the planner", async ({ page }) => {
+    await page.goto(`/en/build-your-trip?tours=${ESSENTIAL.tours.join(",")}&city=monastir`);
+    await waitForInteractive(page);
     await visible(page, "tb-item-option-two-day-sahara-express").selectOption("camp");
     await expect(visible(page, "tb-breakdown-supplements")).toHaveText("+€20");
-    await expect(visible(page, "tb-breakdown-discount")).toHaveText(`−${euro(saving)}`);
-    await expect(visible(page, "tb-breakdown-total")).toHaveText(euro(combined - saving + 20));
+    await expect(visible(page, "tb-breakdown-total")).toHaveText(euro(combined + 20));
+  });
 
-    // Taking the package away removes the discount.
-    await visible(page, "tb-package-remove").click();
-    await expect(page.getByTestId("tb-breakdown-discount")).toHaveCount(0);
+  test("a plan saved with a package opens at the normal prices", async ({ page }) => {
+    await page.goto("/en/packages");
+    await page.evaluate((tours) => {
+      const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+      localStorage.setItem("adaymore_trip_draft_v1", JSON.stringify({
+        start: day(30), end: day(40), city: "monastir", adults: 4, children: 0, tier: "standard", hotel: "", pickupId: "",
+        trips: tours.map((slug, i) => ({ slug, date: day(31 + i * 2), city: "monastir" })), places: [], freeDates: [], package: "essential-tunisia",
+      }));
+    }, ESSENTIAL.tours);
+    await page.goto("/en/build-your-trip");
+    await waitForInteractive(page);
+    await expect(visible(page, "tb-price-estimate")).toContainText(euro(combined));
+    await expect(visible(page, "tb-price-estimate")).toContainText(euro(combined * 4));
+    await expect(page.getByTestId("tb-package")).toHaveCount(0);
   });
 
   test("the Sahara Express offers a hotel or a camp night", async ({ page }) => {

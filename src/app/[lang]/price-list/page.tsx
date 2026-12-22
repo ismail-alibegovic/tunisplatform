@@ -69,7 +69,6 @@ export default async function PriceListPage({ params }: { params: Params }) {
       title: pickLocalized(view.pkg.title, lang),
       excursions: view.pkg.tours.length,
       titles: view.titles,
-      minGuests: view.pkg.minGuests,
       cities: Object.fromEntries(
         view.quotes.map((quote) => [quote.city, { price: quote.price, combined: quote.combined, percent: quote.savingPercent }]),
       ),
