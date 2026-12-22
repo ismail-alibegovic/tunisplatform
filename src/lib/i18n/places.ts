@@ -208,7 +208,6 @@ const en = {
       "The team brings over 20 years of professional tourism and tour guiding experience in Tunisia. They know which site is quiet in the morning, where lunch is worth the stop and how long the drive really takes.",
       "We started in Monastir because so much is close: El Jem, Kairouan, the Kuriat Islands and the old towns of the coast. From there the excursions spread to five more towns.",
     ],
-    guidesTitle: ["Meet", "your guides."],
     howTitle: ["How we", "work."],
     how: [
       ["Short days first", "Most guests want one good outing, not a tour of the whole country. The two-day Sahara trips include an overnight stay."],
@@ -438,7 +437,6 @@ const pl: Copy<typeof en> = {
       "Zespół ma ponad 20 lat doświadczenia w turystyce i profesjonalnym przewodnictwie w Tunezji. Wie, gdzie rano jest spokojnie, gdzie warto zatrzymać się na obiad i ile naprawdę trwa przejazd.",
       "Zaczynamy w Monastyrze, bo stamtąd wszędzie jest blisko: do El Dżem, Kairuanu, na Wyspy Kuriat i do starych miast wybrzeża. Wycieczki ruszają też z pięciu innych miast.",
     ],
-    guidesTitle: ["Poznaj", "przewodników."],
     howTitle: ["Jak", "pracujemy."],
     how: [
       ["Najpierw krótkie wycieczki", "Większość gości chce jednej dobrej wycieczki, a nie objazdu całego kraju. Trasy kilkudniowe czekają, gdy masz ochotę na więcej."],

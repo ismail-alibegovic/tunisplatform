@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
-import { GuideCard } from "@/components/about/GuideCard";
+import { TeamPoints } from "@/components/about/TeamPoints";
 import { ThemeRail } from "@/components/discover/ThemeRail";
 import { Handpicked } from "@/components/home/Handpicked";
 import {
@@ -18,7 +18,7 @@ import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, type ActiveLocale, localeAlternates } from "@/config/locales";
-import { getGuides, getMediaManifest } from "@/lib/data";
+import { getMediaManifest } from "@/lib/data";
 import { formatClock, getDaySpan } from "@/lib/dayline";
 import { getMessages } from "@/lib/i18n";
 import { getPlacesCopy } from "@/lib/i18n/places";
@@ -110,12 +110,11 @@ export default async function HomePage({
   const copy = getSiteCopy(locale);
   const messages = getMessages(locale);
 
-  const [catalog, manifest, mediaText, guides, towns, places, circuits, packages] =
+  const [catalog, manifest, mediaText, towns, places, circuits, packages] =
     await Promise.all([
       getLocalizedCatalogService(locale),
       getMediaManifest(),
       getLocalizedMediaMap(locale),
-      getGuides(),
       getLocalizedDestinations(locale),
       getLocalizedAttractions(lang),
       getLocalizedCircuits(locale),
@@ -395,7 +394,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Team and guides */}
+      {/* The team */}
       <section>
         <div className="page-shell grid gap-x-20 gap-y-6 py-8 sm:py-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
@@ -419,18 +418,9 @@ export default async function HomePage({
           </div>
           <div className="lg:pt-4">
             <h3 className="text-[clamp(1.8rem,3vw,2.6rem)] leading-none">
-              {copy.team.guides}
+              <SplitTitle parts={copy.team.pointsTitle} />
             </h3>
-            <ul className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
-              {guides.map((guide) => (
-                <li key={guide.id} className="py-4">
-                  <GuideCard guide={guide} locale={locale} bioClassName="max-sm:hidden" />
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm leading-relaxed text-slate">
-              {copy.team.note}
-            </p>
+            <TeamPoints points={copy.team.points} className="mt-6 gap-6 sm:mt-8 sm:gap-7" />
           </div>
         </div>
       </section>

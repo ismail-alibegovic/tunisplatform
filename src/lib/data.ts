@@ -13,8 +13,6 @@ import {
   CollectionSchema,
   DepartureCitySchema,
   type DepartureHubSlug,
-  type Guide,
-  GuideSchema,
   PickupLocationSchema,
   type RoadRoute,
   RoadRouteSchema,
@@ -143,14 +141,6 @@ export async function getExtendedCollections(): Promise<ExtendedCollection[]> {
 /** Every attraction record, shared by excursions, maps and the trip builder. */
 export async function getAttractions(): Promise<Attraction[]> {
   return readDataFile("attractions.json", z.array(AttractionSchema));
-}
-
-/** Guides that may be shown, in display order. */
-export async function getGuides(): Promise<Guide[]> {
-  const guides = await readDataFile("guides.json", z.array(GuideSchema));
-  return guides
-    .filter((guide) => guide.available)
-    .sort((a, b) => a.order - b.order);
 }
 
 export type TourRoadRoutesByCity = Partial<Record<DepartureHubSlug, RoadRoute>>;

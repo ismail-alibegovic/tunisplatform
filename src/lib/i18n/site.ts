@@ -267,13 +267,14 @@ const en = {
   team: {
     big: "20+",
     title: "years of experience.",
-    body: "Discover more with experienced local professionals, multilingual guiding and a passion for memorable journeys.",
-    lead: "Discover more with a team bringing over 20 years of professional tourism and tour guiding experience.",
-    guides: "Meet your guides",
-    speaks: "Speaks",
-    photoSoon: "Portrait to follow",
+    lead: "One local team that has been taking guests around Tunisia for more than 20 years. We know the roads, the people and the best time to be in each place.",
+    pointsTitle: ["People who love", "showing Tunisia."],
+    points: [
+      ["At home in Tunisia", "From Roman arenas to the quiet edge of the Sahara, we take you to places we know well."],
+      ["In a language you know", "Between us we guide in Polish, German, English, French, Bosnian and Serbian."],
+      ["Looked after all day", "We take care of the pickup, the road and the stops. You just enjoy the day."],
+    ],
     cta: "About the team",
-    note: "You can ask for a guiding language when you book. The team confirms who will guide your day.",
   },
   guideIntro: {
     title: ["Know the place", "before you go."],
@@ -588,13 +589,14 @@ const pl: SiteCopy = {
   team: {
     big: "20+",
     title: "lat doświadczenia.",
-    body: "Odkrywaj więcej z doświadczonymi lokalnymi przewodnikami, którzy łączą wiedzę, znajomość języków i pasję do podróżowania.",
-    lead: "Odkrywaj więcej z zespołem, który ma ponad 20 lat doświadczenia w turystyce i profesjonalnym przewodnictwie.",
-    guides: "Poznaj przewodników",
-    speaks: "Języki",
-    photoSoon: "Zdjęcie wkrótce",
+    lead: "Jeden lokalny zespół, który od ponad 20 lat pokazuje gościom Tunezję. Znamy drogi, ludzi i najlepszą porę na każde miejsce.",
+    pointsTitle: ["Ludzie, którzy kochają", "pokazywać Tunezję."],
+    points: [
+      ["W Tunezji jak w domu", "Od rzymskich aren po cichy skraj Sahary: zabieramy Cię tam, gdzie znamy każdy zakątek."],
+      ["W języku, który znasz", "Oprowadzamy po polsku, niemiecku, angielsku, francusku, bośniacku i serbsku."],
+      ["Opieka przez cały dzień", "Zajmujemy się odbiorem, trasą i postojami. Ty po prostu cieszysz się dniem."],
+    ],
     cta: "O zespole",
-    note: "Przy rezerwacji możesz poprosić o język oprowadzania. Zespół potwierdzi, kto poprowadzi Twoją wycieczkę.",
   },
   guideIntro: {
     title: ["Poznaj miejsce,", "zanim wyjedziesz."],

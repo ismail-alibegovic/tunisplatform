@@ -234,14 +234,12 @@ async function runtimePass() {
   await localize.getLocalizedCollections(PLACEHOLDER);
   await localize.getLocalizedMediaMap(PLACEHOLDER);
 
-  // Attractions and guides ({ en: {...}, pl: {...} }), read on the server.
+  // Attractions ({ en: {...}, pl: {...} }), read on the server.
   const walkEn = (value, file) => {
     for (const s of stringLeavesOfValue(value)) add("data", s, { pl: true, file });
   };
   const attractions = JSON.parse(readFileSync(path.join(ROOT, "data/attractions.json"), "utf8"));
   for (const a of attractions.attractions ?? attractions) walkEn(a.en, "data/attractions.json");
-  const guides = JSON.parse(readFileSync(path.join(ROOT, "data/guides.json"), "utf8"));
-  for (const g of guides.guides ?? guides) walkEn(g.en, "data/guides.json");
   delete globalThis[catalog.RECORDER_KEY];
 }
 

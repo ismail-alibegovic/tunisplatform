@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { GuideCard } from "@/components/about/GuideCard";
+import { TeamPoints } from "@/components/about/TeamPoints";
 import { buttonVariants } from "@/components/ui/Button";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { isActiveLocale, localeAlternates } from "@/config/locales";
 import { getLocalizedDepartureHubs } from "@/config/navigation";
-import { getGuides } from "@/lib/data";
 import { getPlacesCopy } from "@/lib/i18n/places";
 import { getSiteCopy } from "@/lib/i18n/site";
 import { getPhotoLookup } from "@/lib/photos";
@@ -34,10 +33,7 @@ export default async function AboutPage({ params }: { params: Params }) {
   if (!isActiveLocale(lang)) notFound();
   const copy = getPlacesCopy(lang).about;
   const team = getSiteCopy(lang).team;
-  const [guides, photo] = await Promise.all([
-    getGuides(),
-    getPhotoLookup(lang),
-  ]);
+  const photo = await getPhotoLookup(lang);
   const hero = photo("monastir-from-ribat-tower");
   const second = photo("kairouan-mosque-courtyard");
 
@@ -83,18 +79,12 @@ export default async function AboutPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section id="guides" className="scroll-mt-16 bg-linen py-8 sm:py-10">
+      <section id="team" className="scroll-mt-16 bg-linen py-9 sm:py-14">
         <div className="page-shell">
           <h2 className="type-display-section">
-            <SplitTitle parts={copy.guidesTitle} />
+            <SplitTitle parts={team.pointsTitle} />
           </h2>
-          <h3 className="sr-only">{team.guides}</h3>
-          <div className="mt-8 grid gap-x-12 gap-y-8 xl:grid-cols-2">
-            {guides.map((guide) => (
-              <GuideCard key={guide.id} guide={guide} locale={lang} size="lg" />
-            ))}
-          </div>
-          <p className="mt-8 max-w-xl text-[15px]">{team.note}</p>
+          <TeamPoints points={team.points} className="mt-7 gap-x-12 gap-y-7 sm:mt-10 lg:grid-cols-3" />
         </div>
       </section>
 

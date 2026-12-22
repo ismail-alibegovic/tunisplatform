@@ -19,7 +19,6 @@ import {
   getAttractions,
   getDestinationDossiers,
   getExtendedCollections,
-  getGuides,
   getMediaManifest,
   getRoadRoutes,
   getTourFaqs,
@@ -608,16 +607,6 @@ describe("catalogue data integrity & schema conformance", () => {
       }
     }
     expect(await getRoadRoutes("kuriat-islands-sea-escape")).toEqual({});
-  });
-
-  it("describes both guides as supplied, with no invented surname or photo", async () => {
-    const guides = await getGuides();
-    expect(guides.map((g) => [g.name, g.languages])).toEqual([
-      ["Maher Sghair", ["pl", "de", "en", "fr"]],
-      ["Zouhaier", ["bs", "sr", "en", "fr"]],
-    ]);
-    expect(guides.every((g) => g.photoImageId === null)).toBe(true);
-    expect(guides.every((g) => g.tourSlugs.length === 0)).toBe(true);
   });
 });
 

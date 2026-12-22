@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Plus } from "lucide-react";
-import { formatGuideLanguages } from "@/components/about/GuideCard";
+import { formatGuideLanguages } from "@/lib/i18n/guideLanguages";
 import {
   CheckoutBar,
   CheckoutFrame,

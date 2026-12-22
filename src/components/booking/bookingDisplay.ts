@@ -1,4 +1,4 @@
-import { formatGuideLanguages } from "@/components/about/GuideCard";
+import { formatGuideLanguages } from "@/lib/i18n/guideLanguages";
 import type { BadgeTone } from "@/components/ui/Badge";
 import { brandConfig, getBrandCopy } from "@/config/brand";
 import { pickupTimeLine, shownHotel } from "@/lib/pickupDisplay";

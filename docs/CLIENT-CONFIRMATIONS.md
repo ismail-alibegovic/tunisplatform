@@ -142,7 +142,7 @@ Twelve excursions were added from public competitor research, so the operator ha
 
 | Item | What the preview does | To confirm |
 |---|---|---|
-| Guides | Maher Sghair (Polish, German, English, French) and Zouhaier (Bosnian, Serbian, English, French), as supplied | Portraits, Zouhaier's surname if it should appear, and consent to publish both profiles |
+| Team | One team with more than 20 years of experience; no single guide is named, by decision of 22 December 2026 | Nothing |
 | Experience | "20+ years" describes the team, not the company | Nothing, if correct |
 | Spelling | The client brief says Zouhaier. Older parts of this document say Zohajr | Which spelling is right |
 

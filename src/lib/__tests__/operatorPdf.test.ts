@@ -203,7 +203,6 @@ describe("operator PDF: removed boat products are not advertised (PDF-02, PDF-05
     "data/excursions.json",
     "data/packages.json",
     "data/routes.json",
-    "data/guides.json",
     "data/countries.json",
     ...walk("data/i18n").filter((f) => !/media\.|text\./.test(f) || /text\./.test(f)),
   ].filter((f) => !/media|tours-sans-soucis\.pl\.json/.test(f));

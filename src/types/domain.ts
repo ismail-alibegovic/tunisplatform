@@ -533,28 +533,6 @@ export const AttractionSchema = z.object({
 export type Attraction = z.infer<typeof AttractionSchema>;
 
 
-const LocalizedGuideSchema = z.object({
-  role: z.string().min(1),
-  bio: z.string().min(1),
-});
-
-export const GuideSchema = z.object({
-  id: z.string().min(1),
-  name: z.string().min(1),
-  countrySlug: z.string().min(1),
-  order: z.number().int(),
-  available: z.boolean(),
-  /** Null until the guide supplies an approved photo. Never generated. */
-  photoImageId: z.string().nullable(),
-  languages: z.array(GuideLanguageSchema).min(1),
-  specialties: z.array(z.string()).default([]),
-  regions: z.array(z.string()).default([]),
-  tourSlugs: z.array(z.string()).default([]),
-  en: LocalizedGuideSchema,
-  pl: LocalizedGuideSchema,
-});
-export type Guide = z.infer<typeof GuideSchema>;
-
 /** Road geometry per departure city, precomputed by scripts/build-routes.mjs. */
 export const RoadRouteSchema = z.object({
   key: z.string(),
