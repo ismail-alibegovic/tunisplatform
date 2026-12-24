@@ -10,10 +10,10 @@ export type { PickupSelection, PickupSession } from "@/lib/djerbaPickup";
  * Hotel pickup times for every departure town, in one place.
  *
  * - Djerba: the operator's 2025 island timetable (see djerbaPickup.ts).
- * - Monastir, Hammamet, Sousse/Port El Kantaoui and Mahdia: the operator's
- *   printed pickup sheets and Mahdia message of 20 December 2026, kept in
- *   data/mainland-pickup.json exactly as printed (one row per hotel, one
- *   column per excursion family).
+ * - Monastir, Hammamet and Sousse/Port El Kantaoui: the operator's printed
+ *   pickup sheets of 20 December 2026. Mahdia: the operator's Word document of
+ *   24 December 2026. Kept in data/mainland-pickup.json exactly as written
+ *   (one row per hotel, one column per excursion family).
  *
  * A time is given only when the guest's hotel is printed on the sheet of the
  * town they leave from and the excursion is mapped to a printed column. In

@@ -397,8 +397,7 @@
       "13:35",
       "06:30"
      ],
-     "status": "held",
-     "holdReason": "Printed alone on a separate page with the same seven columns. Font and times match the Monastir sheet (identical to Mouradi Skanes), but the page carries no heading, so its zone awaits operator confirmation."
+     "status": "active"
     }
    ]
   },
@@ -1603,52 +1602,150 @@
     "mahdia"
    ],
    "source": {
-    "document": "Operator WhatsApp message",
-    "heading": "TUNIS / KAIROUAN/EL JEM/ MIR + SAHARA + EL JEM/MIR HALF DAY",
-    "receivedOn": "2026-12-20",
+    "document": "Operator Word document",
+    "heading": "HORAIRES DE RAMASSAGE DES EXCURSIONS (MAH)",
+    "receivedOn": "2026-12-24",
     "provenance": "operator-supplied",
     "confirmation": "operator-timetable",
-    "note": "'Melia El Mansour' (Tunis list) and 'Melia Mahdia' (second list) are kept apart until the operator says whether they are one hotel. 'MIR' is kept as written (probably Monastir)."
+    "note": "Pickup times only. Replaces the WhatsApp message of 20 December 2026. The two shorter El Jem days are not named in the document and keep sharing the Kairouan/El Jem times, as that message stated."
    },
    "columns": [
-    "tunis",
-    "kair-eljem-mir"
+    "sud-2j",
+    "tcsbs-01j",
+    "kair-eljem",
+    "uthina-sidi-bou",
+    "friguia-half",
+    "friguia-zulu",
+    "bizerte-01j"
    ],
    "families": [
     {
-     "id": "tunis",
-     "sourceLabel": "TUNIS",
+     "id": "sud-2j",
+     "sourceLabel": "SUD 2J",
+     "productSlugs": [
+      "two-day-sahara-express"
+     ],
+     "match": "probable",
+     "note": "The classic two-day south programme. Other two-day desert trips are not mapped until the operator confirms they use the same pickup."
+    },
+    {
+     "id": "tcsbs-01j",
+     "sourceLabel": "TCSBS 01J",
      "productSlugs": [
       "tunis-medina-carthage-sidi-bou-said"
      ],
      "match": "exact",
-     "note": "Destination Tunis, not a Tunis hotel timetable."
+     "note": "Tunis, Carthage, Sidi Bou Saïd, one day."
     },
     {
-     "id": "kair-eljem-mir",
-     "sourceLabel": "KAIROUAN/EL JEM/ MIR + SAHARA + EL JEM/MIR HALF DAY",
+     "id": "kair-eljem",
+     "sourceLabel": "KAIR/ELJEM",
      "productSlugs": [
+      "el-jem-kairouan-day",
       "el-jem-kairouan-monastir-heritage",
-      "two-day-sahara-express",
       "el-jem-monastir-day"
      ],
      "match": "probable",
-     "note": "Kairouan/El Jem/Monastir day, the Sahara trip and the El Jem/Monastir shorter day share these times."
+     "note": "Kairouan and El Jem day."
+    },
+    {
+     "id": "uthina-sidi-bou",
+     "sourceLabel": "UDHNA/SIDI BOU",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Oudhna (Uthina) and Sidi Bou Saïd: no Adaymore product yet."
+    },
+    {
+     "id": "friguia-half",
+     "sourceLabel": "FRIGUIA 1/2",
+     "productSlugs": [
+      "friguia-animal-park-family-safari"
+     ],
+     "match": "exact",
+     "note": "Friguia half day (morning)."
+    },
+    {
+     "id": "friguia-zulu",
+     "sourceLabel": "FRIGUIA ZULU",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Afternoon Friguia programme with the Zulu show: no Adaymore product yet; never merged with the half day."
+    },
+    {
+     "id": "bizerte-01j",
+     "sourceLabel": "BIZERTE 01J",
+     "productSlugs": [],
+     "match": "no-product",
+     "note": "Bizerte day: no Adaymore day excursion yet."
     }
    ],
    "hotels": [
     {
      "id": "mahdia-ibero-r-el-mansour",
-     "sourceLabel": "Ibero. R. El Mansour",
+     "sourceLabel": "Royal Mansour",
      "display": "Iberostar Royal El Mansour",
      "spellingVariants": [
       "ibero",
       "iberostar",
-      "royal el mansour"
+      "royal el mansour",
+      "iberostar royal el mansour"
      ],
      "times": [
+      "07:20",
       "04:50",
-      "07:10"
+      "07:20",
+      "04:50",
+      "06:25",
+      "12:10",
+      "04:50"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-el-mehdi",
+     "sourceLabel": "El Mehdi",
+     "display": "El Mehdi",
+     "spellingVariants": [],
+     "times": [
+      "07:15",
+      "04:50",
+      "07:15",
+      "04:50",
+      "06:25",
+      "12:10",
+      "04:50"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-borj",
+     "sourceLabel": "Borj",
+     "display": "Borj",
+     "spellingVariants": [],
+     "times": [
+      "07:15",
+      "04:55",
+      "07:15",
+      "04:55",
+      "06:30",
+      "12:15",
+      "04:55"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-mouradi-cap-mahdia",
+     "sourceLabel": "Mouradi Cap Mahdia",
+     "display": "Mouradi Cap Mahdia",
+     "spellingVariants": [],
+     "times": [
+      "07:15",
+      "04:55",
+      "07:15",
+      "04:55",
+      "06:30",
+      "12:15",
+      "04:55"
      ],
      "status": "active"
     },
@@ -1660,21 +1757,61 @@
       "melia el mansour"
      ],
      "times": [
+      "07:10",
       "05:00",
-      null
+      "07:10",
+      "05:00",
+      "06:35",
+      "12:20",
+      "05:00"
      ],
      "status": "active"
     },
     {
-     "id": "mahdia-melia-mahdia",
-     "sourceLabel": "Melia Mahdia",
-     "display": "Meliá Mahdia",
-     "spellingVariants": [
-      "melia mahdia"
-     ],
+     "id": "mahdia-thalassa-mahdia",
+     "sourceLabel": "Thalassa Mahdia",
+     "display": "Thalassa Mahdia",
+     "spellingVariants": [],
      "times": [
-      null,
-      "07:00"
+      "07:05",
+      "05:05",
+      "07:05",
+      "05:05",
+      "06:35",
+      "12:20",
+      "05:05"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-mahdia-beach",
+     "sourceLabel": "Mahdia Beach",
+     "display": "Mahdia Beach",
+     "spellingVariants": [],
+     "times": [
+      "06:40",
+      "05:10",
+      "06:40",
+      "05:10",
+      "06:40",
+      "12:20",
+      "05:10"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-el-mouradi-mahdia",
+     "sourceLabel": "El Mouradi Mahdia",
+     "display": "El Mouradi Mahdia",
+     "spellingVariants": [],
+     "times": [
+      "06:45",
+      "05:10",
+      "06:45",
+      "05:10",
+      "06:40",
+      "12:20",
+      "05:10"
      ],
      "status": "active"
     },
@@ -1684,8 +1821,13 @@
      "display": "Nour Palace",
      "spellingVariants": [],
      "times": [
-      "05:10",
-      "06:50"
+      "06:45",
+      "05:15",
+      "06:45",
+      "05:15",
+      "06:45",
+      "12:30",
+      "05:15"
      ],
      "status": "active"
     },
@@ -1695,8 +1837,45 @@
      "display": "Mahdia Palace",
      "spellingVariants": [],
      "times": [
+      "06:50",
       "05:15",
-      "06:45"
+      "06:50",
+      "05:15",
+      "06:45",
+      "12:30",
+      "05:15"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-caribbean-world-mahdia",
+     "sourceLabel": "Caribbean world Mahdia",
+     "display": "Caribbean World Mahdia",
+     "spellingVariants": [],
+     "times": [
+      "07:00",
+      "05:20",
+      "07:00",
+      "05:20",
+      "06:50",
+      "12:30",
+      "05:20"
+     ],
+     "status": "active"
+    },
+    {
+     "id": "mahdia-thapsus",
+     "sourceLabel": "Thapsus",
+     "display": "Thapsus",
+     "spellingVariants": [],
+     "times": [
+      "07:00",
+      "05:20",
+      "07:00",
+      "05:20",
+      "06:50",
+      "12:30",
+      "05:20"
      ],
      "status": "active"
     }

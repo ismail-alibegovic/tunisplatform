@@ -72,7 +72,10 @@ against the photos. Raw spellings are kept as `sourceLabel`; display names are n
 
 - The Sousse sheet serves Sousse and Port El Kantaoui.
 - "Riadh Palms/Mövenpick" is one printed row and is shown as two hotels with the same times.
-- **Blue Beach is held:** its sheet has no town heading, so it is not shown.
+- **Update, 24 December 2026:** the operator sent Word documents for the four towns.
+  Monastir, Hammamet and Sousse match the photographs. The Monastir document includes
+  Blue Beach, so it is now shown. The Mahdia document (12 hotels, the same seven columns)
+  replaces the Mahdia WhatsApp message.
 - Sheet columns with no product on the site (Friguia Zulu, Oudhna/Uthina, Bizerte) are not shown.
 - A hotel with no time on a sheet gets "Your guide will confirm your pickup time".
 
@@ -99,9 +102,10 @@ The first full run found 31 failures, all fixed before the run above:
 1. **Package minimums.** Is 4 the right minimum for each package? Do children count towards it?
 2. **Package discounts.** All discounts are proposals, including 10% on Djerba Culture & Crocodiles. Please approve or change them.
 3. **Cultural day.** Is the EUR 35 day shared or private, and is there a minimum party?
-4. **Blue Beach sheet.** Which town does it belong to?
-5. **Meliá in Mahdia.** Are "Melia El Mansour" and "Melia Mahdia" the same hotel?
-6. **"MIR" column (Mahdia).** Which excursions does it cover besides El Jem and Kairouan?
+4. ~~Blue Beach sheet.~~ Answered: Monastir.
+5. ~~Meliá in Mahdia.~~ The Mahdia document lists only "Melia El Mansour"; "Melia Mahdia" was removed.
+6. **Shorter El Jem days (Mahdia).** The document does not name the El Jem/Monastir days.
+   They use the Kairouan/El Jem times. Is that right?
 7. **"SUD 2J" column.** Does it apply to every two-day southern trip, or only the Sahara Express?
 8. **Friguia Zulu, Oudhna/Uthina and Bizerte columns.** Should these become products?
 9. **Sousse and Port El Kantaoui.** Should both towns keep using the Sousse sheet?
