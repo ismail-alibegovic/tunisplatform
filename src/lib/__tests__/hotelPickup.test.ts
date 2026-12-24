@@ -14,8 +14,9 @@ import {
 } from "../hotelPickup";
 
 /**
- * The operator's mainland pickup sheets (photographs of 20 December 2026),
- * typed again from the photographs, one printed row per line, columns:
+ * The operator's mainland pickup sheets: Monastir, Hammamet and Sousse from the
+ * photographs of 20 December 2026, matched by the Word documents of 24 December
+ * 2026, which also give the full Mahdia sheet. Typed again from the source, one printed row per line, columns:
  * SUD 2J, TCSBS 01J, KAIR/ELJEM, UDHNA/SIDI BOU, FRIGUIA 1/2, FRIGUIA ZULU, BIZERTE 01J.
  * Each data row must match exactly; a change to the data needs a new source.
  */
@@ -98,13 +99,25 @@ const PRINTED: [string, string, string][] = [
   ["sousse", "Palm Marina", "05:55 07:10 05:55 07:10 08:20 14:00 07:10"],
   ["sousse", "Kantaoui Bay", "05:55 07:10 05:55 07:10 08:20 14:00 07:10"],
   ["sousse", "Belle Vue Parck", "05:55 07:10 05:55 07:10 08:20 14:00 07:10"],
+  ["mahdia", "Royal Mansour", "07:20 04:50 07:20 04:50 06:25 12:10 04:50"],
+  ["mahdia", "El Mehdi", "07:15 04:50 07:15 04:50 06:25 12:10 04:50"],
+  ["mahdia", "Borj", "07:15 04:55 07:15 04:55 06:30 12:15 04:55"],
+  ["mahdia", "Mouradi Cap Mahdia", "07:15 04:55 07:15 04:55 06:30 12:15 04:55"],
+  ["mahdia", "Melia El Mansour", "07:10 05:00 07:10 05:00 06:35 12:20 05:00"],
+  ["mahdia", "Thalassa Mahdia", "07:05 05:05 07:05 05:05 06:35 12:20 05:05"],
+  ["mahdia", "Mahdia Beach", "06:40 05:10 06:40 05:10 06:40 12:20 05:10"],
+  ["mahdia", "El Mouradi Mahdia", "06:45 05:10 06:45 05:10 06:40 12:20 05:10"],
+  ["mahdia", "Nour Palace", "06:45 05:15 06:45 05:15 06:45 12:30 05:15"],
+  ["mahdia", "Mahdia Palace", "06:50 05:15 06:50 05:15 06:45 12:30 05:15"],
+  ["mahdia", "Caribbean world Mahdia", "07:00 05:20 07:00 05:20 06:50 12:30 05:20"],
+  ["mahdia", "Thapsus", "07:00 05:20 07:00 05:20 06:50 12:30 05:20"],
 ];
 
 const sheet = (id: string) => MAINLAND_SHEETS.find((s) => s.id === id)!;
 
 describe("mainland pickup sheets match the printed source", () => {
   it("has one data row per printed row, no duplicates", () => {
-    const counts = { monastir: 19, hammamet: 35, sousse: 24 };
+    const counts = { monastir: 19, hammamet: 35, sousse: 24, mahdia: 12 };
     for (const [id, n] of Object.entries(counts)) {
       expect(new Set(sheet(id).hotels.map((h) => h.sourceLabel)).size).toBe(n);
     }
@@ -116,17 +129,6 @@ describe("mainland pickup sheets match the printed source", () => {
     const rows = sheet(id).hotels.filter((h) => h.sourceLabel === label);
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) expect(row.times.join(" ")).toBe(times);
-  });
-
-  it("keeps the Mahdia message exactly, without merging the two Meliá names", () => {
-    const m = Object.fromEntries(sheet("mahdia").hotels.map((h) => [h.sourceLabel, h.times]));
-    expect(m).toEqual({
-      "Ibero. R. El Mansour": ["04:50", "07:10"],
-      "Melia El Mansour": ["05:00", null],
-      "Melia Mahdia": [null, "07:00"],
-      "Nour Palace": ["05:10", "06:50"],
-      "Mahdia Palace": ["05:15", "06:45"],
-    });
   });
 });
 
@@ -157,7 +159,7 @@ describe("resolving a mainland pickup", () => {
   });
 
   it("never maps the afternoon Friguia Zulu, Oudhna or Bizerte columns to a product", () => {
-    for (const s of MAINLAND_SHEETS.filter((x) => x.id !== "mahdia")) {
+    for (const s of MAINLAND_SHEETS) {
       for (const id of ["friguia-zulu", "uthina-sidi-bou", "bizerte-01j"]) {
         expect(s.families.find((f) => f.id === id)?.productSlugs).toEqual([]);
       }
@@ -181,17 +183,24 @@ describe("resolving a mainland pickup", () => {
     expect(searchPickupHotels("monastir", "caribien")[0]?.hotel.sourceLabel).toBe("Caribien world Mon");
   });
 
-  it("holds Blue Beach until its zone is confirmed", () => {
-    expect(searchPickupHotels("monastir", "blue beach")).toEqual([]);
-    expect(findListedHotelByName("monastir", "Blue Beach")).toBeUndefined();
+  it("lists Blue Beach, which the Monastir document includes", () => {
+    expect(pick("monastir", "el-jem-kairouan-day", "Blue Beach")).toMatchObject({ kind: "scheduled", time: "06:30" });
   });
 
-  it("uses the Mahdia times only for the excursions the message names", () => {
-    expect(pick("mahdia", "tunis-medina-carthage-sidi-bou-said", "Nour Palace")).toMatchObject({ time: "05:10" });
-    expect(pick("mahdia", "el-jem-kairouan-monastir-heritage", "Nour Palace")).toMatchObject({ time: "06:50" });
-    expect(pick("mahdia", "two-day-sahara-express", "Mahdia Palace")).toMatchObject({ time: "06:45" });
-    expect(pick("mahdia", "el-jem-kairouan-monastir-heritage", "Meliá El Mansour")).toEqual({ kind: "guide-confirmed", reason: "no-time-for-hotel" });
-    expect(hasPickupSchedule("friguia-animal-park-family-safari", "mahdia")).toBe(false);
+  it("uses the Mahdia document's columns, like the other towns", () => {
+    expect(pick("mahdia", "tunis-medina-carthage-sidi-bou-said", "Nour Palace")).toMatchObject({ time: "05:15" });
+    expect(pick("mahdia", "el-jem-kairouan-day", "Nour Palace")).toMatchObject({ time: "06:45" });
+    expect(pick("mahdia", "two-day-sahara-express", "Mahdia Palace")).toMatchObject({ time: "06:50" });
+    expect(pick("mahdia", "friguia-animal-park-family-safari", "Thapsus")).toMatchObject({ time: "06:50" });
+  });
+
+  it("gives the two shorter Mahdia El Jem days the Kairouan/El Jem times", () => {
+    expect(pick("mahdia", "el-jem-kairouan-monastir-heritage", "Borj")).toMatchObject({ time: "07:15" });
+    expect(pick("mahdia", "el-jem-monastir-day", "Borj")).toMatchObject({ time: "07:15" });
+  });
+
+  it("still finds the Mahdia Iberostar by the name used before", () => {
+    expect(findListedHotelByName("mahdia", "Iberostar Royal El Mansour")?.sourceLabel).toBe("Royal Mansour");
   });
 
   it("has no timetable for Tunis hotels, circuits or unknown towns", () => {
