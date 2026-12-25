@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Discover Your Trip editorial palette */
+  /* discoveryourtrip editorial palette */
   --bg-ivory: #F5F0E6;
   --bg-linen: #EDE5D6;
   --bg-limestone: #EDE5D6;
@@ -569,14 +569,14 @@ body.scroll-lock {
 
 /* Smaller dots on phones, where the stops of a long route crowd. The tap area stays 44px. */
 @media (max-width: 40rem) {
-  .dyt-pin-dot {
+  .discoveryourtrip-pin-dot {
     width: 24px !important;
     height: 24px !important;
     font-size: 12px !important;
   }
 }
 
-.leaflet-tooltip.dyt-map-label {
+.leaflet-tooltip.discoveryourtrip-map-label {
   padding: 1px 7px;
   border: 0;
   border-radius: 999px;
@@ -587,7 +587,7 @@ body.scroll-lock {
   box-shadow: none;
 }
 
-.leaflet-tooltip.dyt-map-label::before {
+.leaflet-tooltip.discoveryourtrip-map-label::before {
   display: none;
 }
 
@@ -650,7 +650,7 @@ body.scroll-lock {
 }
 
 .tunaya-map-pin,
-.dyt-map-pin {
+.discoveryourtrip-map-pin {
   background: transparent;
   border: none;
 }

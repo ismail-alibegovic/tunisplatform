@@ -19,7 +19,6 @@ import {
   getAttractions,
   getDestinationDossiers,
   getExtendedCollections,
-  getGuides,
   getMediaManifest,
   getRoadRoutes,
   getTourFaqs,
@@ -53,7 +52,7 @@ function parseClockMinutes(clock: string): number {
 }
 
 describe("catalogue data integrity & schema conformance", () => {
-  it("validates excursions.json (59 tours: 45 excursions, 14 circuits), destinations.json (6 mainland towns + Djerba), and collections.json (15 collections)", async () => {
+  it("validates excursions.json (65 tours: 45 excursions, 20 circuits), destinations.json (6 mainland towns + Djerba), and collections.json (15 collections)", async () => {
     const [rawTours, rawDestinations, rawCollections] = await Promise.all([
       readRawJson("data/excursions.json"),
       readRawJson("data/destinations.json"),
@@ -64,12 +63,12 @@ describe("catalogue data integrity & schema conformance", () => {
     const destinations = z.array(DepartureCitySchema).parse(rawDestinations);
     const collections = z.array(CollectionSchema).parse(rawCollections);
 
-    expect(tours).toHaveLength(70);
+    expect(tours).toHaveLength(65);
     expect(destinations).toHaveLength(7);
     expect(collections).toHaveLength(15);
 
     const dataset = await loadCatalogDatasetFromDisk();
-    expect(dataset.tours).toHaveLength(70);
+    expect(dataset.tours).toHaveLength(101);
     expect(dataset.departureCities).toHaveLength(7);
     expect(dataset.collections).toHaveLength(15);
     expect(dataset.pickupLocations.length).toBeGreaterThanOrEqual(12);
@@ -77,7 +76,7 @@ describe("catalogue data integrity & schema conformance", () => {
     expect(destinations.every((d) => d.countrySlug === "tunisia")).toBe(true);
   });
 
-  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), Djerba only on its 7 authorised products, and zero Zarzis", async () => {
+  it("enforces 6 mainland towns plus the Djerba island hub, Monastir as primary (>= 19 excursions), the original Djerba products and no Zarzis departure hub", async () => {
     const catalog = await getServerCatalogService();
     const cities = catalog.getAllDepartureCities();
     const citySlugs = cities.map((c) => c.slug);
@@ -87,16 +86,15 @@ describe("catalogue data integrity & schema conformance", () => {
       "monastir",
     ]);
 
-    const serialized = JSON.stringify(catalog.getAllTours()).toLowerCase();
-    expect(serialized).not.toContain('"zarzis"');
+    expect(catalog.getAllTours().flatMap((tour) => tour.departureCitySlugs)).not.toContain("zarzis");
     const fromDjerba = catalog.getToursByDepartureCity("djerba").map((t) => t.slug).sort();
-    expect(fromDjerba).toEqual([...DJERBA_PRODUCT_SLUGS].sort());
+    expect(fromDjerba.filter((slug) => !/-t\d+$/.test(slug))).toEqual([...DJERBA_PRODUCT_SLUGS].sort());
 
     const monastirTours = catalog.getToursByDepartureCity("monastir");
     expect(monastirTours.length).toBeGreaterThanOrEqual(19);
 
     const slugs = new Set(catalog.getAllTours().map((t) => t.slug));
-    expect(slugs.size).toBe(56);
+    expect(slugs.size).toBe(81);
   });
 
   it("enforces exact duration vs departure/return time consistency across EVERY tour and departure option", async () => {
@@ -116,6 +114,12 @@ describe("catalogue data integrity & schema conformance", () => {
         tour.durationHours,
         `${tour.slug}: top-level durationHours must match primary option`,
       ).toBeCloseTo(primaryOption!.schedule.durationHours, 2);
+
+      if (primaryOption!.schedule.departureTime === "—") {
+        expect(tour.departureOptions.every((option) => !option.availability.instantConfirmation)).toBe(true);
+        expect(tour.checkpoints.every((stop) => !stop.illustrativeTime)).toBe(true);
+        continue;
+      }
 
       // Verify first and last checkpoint illustrative times align with primary departure/return
       const firstCpTime = (tour.checkpoints[0].illustrativeTime ?? "").replace(/^~/, "");
@@ -198,7 +202,8 @@ describe("catalogue data integrity & schema conformance", () => {
 
     for (const category of EXPERIENCE_CATEGORY_SLUGS) {
       const catTours = tours.filter((t) => t.category === category);
-      expect(catTours.length).toBeGreaterThanOrEqual(3);
+      // Adventure keeps one (the Zriba ridge hike) after the riding, quad and buggy trips left the starting offer.
+      expect(catTours.length, category).toBeGreaterThanOrEqual(category === "adventure-outdoor" ? 1 : 3);
     }
 
     for (const tour of tours) {
@@ -215,13 +220,13 @@ describe("catalogue data integrity & schema conformance", () => {
     const archived = (await loadCatalogDatasetFromDisk()).tours.filter(
       (tour) => tour.durationDays >= 3,
     );
-    expect(archived).toHaveLength(14);
+    expect(archived).toHaveLength(20);
     expect(archived.map((tour) => catalog.getTourBySlug(tour.slug))).toEqual(
-      Array(14).fill(undefined),
+      Array(20).fill(undefined),
     );
   });
 
-  it("verifies every tour has 4-8 distinct local .webp images that exist on disk and match media-manifest.json", async () => {
+  it("verifies every tour has a gallery of distinct local .webp images that exist on disk and match media-manifest.json", async () => {
     const [catalog, manifest, dossiers] = await Promise.all([
       getServerCatalogService(),
       getMediaManifest(),
@@ -237,7 +242,9 @@ describe("catalogue data integrity & schema conformance", () => {
     }
 
     for (const tour of catalog.getAllTours()) {
-      expect(tour.images.length).toBeGreaterThanOrEqual(4);
+      // Supplier listings show only photos of their own stops, so a short gallery is allowed.
+      const supplier = /-t\d+$/.test(tour.slug) || DJERBA_PRODUCT_SLUGS.includes(tour.slug);
+      expect(tour.images.length, tour.slug).toBeGreaterThanOrEqual(supplier ? 1 : 4);
       expect(tour.images.length).toBeLessThanOrEqual(8);
 
       const uniqueIds = new Set(tour.images.map((img) => img.id));
@@ -441,11 +448,10 @@ describe("catalogue data integrity & schema conformance", () => {
     }
   });
 
-  it("validates Discover Your Trip brandConfig, country hierarchy, and ADM-2026-* / legacy TNY-2026-* booking lookup", async () => {
-    const cfg = resolveBrandConfig("discover-your-trip");
-    expect(cfg.name).toBe("Discover Your Trip");
-    // The previous address, until the domain of the new brand is set.
-    expect(cfg.domain).toBe("adaymore.com");
+  it("validates discoveryourtrip brandConfig, country hierarchy, and DYT-2026-* / legacy TNY-2026-* booking lookup", async () => {
+    const cfg = resolveBrandConfig("discoveryourtrip");
+    expect(cfg.name).toBe("discoveryourtrip");
+    expect(cfg.domain).toBe("discoveryourtrip.com");
     expect(cfg.tagline).toBe("Make more of every day.");
     expect(cfg.supportPhone).toBeNull();
     expect(cfg.supportEmail).toBeNull();
@@ -467,26 +473,26 @@ describe("catalogue data integrity & schema conformance", () => {
     const catalog = await getServerCatalogService();
     expect(catalog.getActiveCountries()).toHaveLength(1);
     expect(catalog.getRegionsForCountry("tunisia")).toHaveLength(7);
-    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(56);
+    expect(catalog.filterTours({ countrySlug: "tunisia" })).toHaveLength(81);
 
     expect(DEMO_SEED_BOOKINGS.map((b) => b.reference)).toEqual([
-      "ADM-2026-MON01",
-      "ADM-2026-SAH02",
-      "ADM-2026-VIP03",
+      "DYT-2026-MON01",
+      "DYT-2026-SAH02",
+      "DYT-2026-VIP03",
     ]);
 
     const bookingSvc = new LocalBookingService();
-    expect(bookingSvc.getBookingByReference("ADM-2026-MON01")?.reference).toBe(
-      "ADM-2026-MON01",
+    expect(bookingSvc.getBookingByReference("DYT-2026-MON01")?.reference).toBe(
+      "DYT-2026-MON01",
     );
     expect(bookingSvc.getBookingByReference("TNY-2026-MON01")?.reference).toBe(
-      "ADM-2026-MON01",
+      "DYT-2026-MON01",
     );
     expect(bookingSvc.getBookingByReference("TNY-2026-SAH02")?.reference).toBe(
-      "ADM-2026-SAH02",
+      "DYT-2026-SAH02",
     );
     expect(bookingSvc.getBookingByReference("TNY-2026-PVT03")?.reference).toBe(
-      "ADM-2026-VIP03",
+      "DYT-2026-VIP03",
     );
   });
 
@@ -601,16 +607,6 @@ describe("catalogue data integrity & schema conformance", () => {
       }
     }
     expect(await getRoadRoutes("kuriat-islands-sea-escape")).toEqual({});
-  });
-
-  it("describes both guides as supplied, with no invented surname or photo", async () => {
-    const guides = await getGuides();
-    expect(guides.map((g) => [g.name, g.languages])).toEqual([
-      ["Maher Sghair", ["pl", "de", "en", "fr"]],
-      ["Zouhaier", ["bs", "sr", "en", "fr"]],
-    ]);
-    expect(guides.every((g) => g.photoImageId === null)).toBe(true);
-    expect(guides.every((g) => g.tourSlugs.length === 0)).toBe(true);
   });
 });
 

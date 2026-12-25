@@ -63,7 +63,7 @@ const EN_FAQ_GROUPS: FaqCategoryGroup[] = /* i18n-source */ [
       {
         question: "Are real payments charged on this preview platform?",
         answer:
-          "No. Discover Your Trip is a preview platform prepared for local Tunisian operations. Booking, quote, and transfer forms save locally in your browser so you can test the full experience — no real payment is processed and no email or reservation is sent to the operator.",
+          "No. discoveryourtrip is a preview platform prepared for local Tunisian operations. Booking, quote, and transfer forms save locally in your browser so you can test the full experience — no real payment is processed and no email or reservation is sent to the operator.",
       },
     ],
   },

@@ -1,86 +1,36 @@
 import { brandConfig } from "@/config/brand";
 import { cn } from "@/lib/utils";
+import { LOGO_DISCOVER, LOGO_YOURTRIP } from "./logoPaths";
 
-export type BrandLogoVariant =
-  | "wordmark"
-  | "symbol"
-  | "horizontal"
-  | "compact"
-  | "monochrome";
-
-export type BrandLogoTone = "dark" | "light" | "petrol";
+export type BrandLogoTone = "dark" | "light";
 
 export interface BrandLogoProps {
-  variant?: BrandLogoVariant;
+  /** One line where there is room for it; two lines on a phone. */
+  layout?: "line" | "stacked";
   tone?: BrandLogoTone;
+  /** Sets the size: give a width (w-…) and the height follows. */
   className?: string;
-  showSubtitle?: boolean;
-  /** Two lines, for places too narrow for the whole name. */
-  stacked?: boolean;
-  label?: string;
 }
 
-const TONE_CLASS: Record<BrandLogoTone, string> = {
-  dark: "text-petrol",
-  light: "text-ivory",
-  petrol: "text-petrol",
-};
-
 /**
- * The Discover Your Trip wordmark: tight, closed by a terracotta dot (the sun
- * at the end of the day). The symbol is the same "D" and dot on their own.
- * Size it with a font-size class; the dot scales with the letters.
+ * The discoveryourtrip wordmark, closed by a terracotta dot (the sun at the end
+ * of the day). It is drawn, not typed, so it looks the same in every browser.
  */
-export function BrandLogo({
-  variant = "wordmark",
-  tone = "dark",
-  className,
-  showSubtitle = false,
-  stacked = false,
-  label,
-}: BrandLogoProps) {
-  const isSymbol = variant === "symbol";
-  const text = isSymbol ? brandConfig.name.charAt(0) : brandConfig.name;
-  const breakAt = stacked && !isSymbol ? text.indexOf(" ") : -1;
-
+export function BrandLogo({ layout = "line", tone = "dark", className }: BrandLogoProps) {
+  const stacked = layout === "stacked";
   return (
-    <span
+    <svg
       role="img"
-      aria-label={label ?? brandConfig.name}
-      className={cn(
-        "inline-flex flex-col items-start text-[1.6rem] leading-none",
-        TONE_CLASS[tone],
-        className,
-      )}
+      aria-label={brandConfig.name}
+      viewBox={stacked ? "0 0 818 388" : "0 0 1622 212"}
+      fill="currentColor"
+      className={cn("block h-auto", tone === "light" ? "text-ivory" : "text-petrol", className)}
     >
-      {breakAt > 0 && (
-        <span
-          aria-hidden="true"
-          className="whitespace-nowrap font-extrabold leading-[0.95] tracking-[-0.055em]"
-        >
-          {text.slice(0, breakAt)}
-        </span>
-      )}
-      <span
-        aria-hidden="true"
-        className="inline-flex items-baseline whitespace-nowrap font-extrabold leading-none tracking-[-0.055em]"
-      >
-        {breakAt > 0 ? text.slice(breakAt + 1) : text}
-        <span
-          className={cn(
-            "ml-[0.07em] inline-block h-[0.2em] w-[0.2em] rounded-full",
-            variant === "monochrome" ? "bg-current" : "bg-terracotta",
-          )}
-        />
-      </span>
-      {showSubtitle && (
-        <span
-          aria-hidden="true"
-          className="mt-1.5 text-[13px] font-medium leading-none opacity-75"
-        >
-          {brandConfig.operatorRegion}
-        </span>
-      )}
-    </span>
+      <path d={LOGO_DISCOVER} />
+      <g transform={stacked ? "translate(-994 176)" : "translate(-189 0)"}>
+        <path d={LOGO_YOURTRIP} />
+        <circle cx="1791" cy="140.5" r="19.8" className="fill-terracotta" />
+      </g>
+    </svg>
   );
 }

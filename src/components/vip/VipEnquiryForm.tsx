@@ -99,9 +99,9 @@ export function VipEnquiryForm({ vipTours, hubs }: VipEnquiryFormProps) {
         setCitySlug(custom.detail.citySlug);
       }
     };
-    window.addEventListener("dyt:vip-preselect", handlePreselect);
+    window.addEventListener("discoveryourtrip:vip-preselect", handlePreselect);
     return () => {
-      window.removeEventListener("dyt:vip-preselect", handlePreselect);
+      window.removeEventListener("discoveryourtrip:vip-preselect", handlePreselect);
     };
   }, []);
 

@@ -53,7 +53,7 @@
         "adult": 110
       },
       "comparability": "exact",
-      "rationale": "Discover Your Trip EUR 140 is the operator's explicit two-day camp rule (approved) and is 27% above the competitor's EUR 110. EUR 105 is 4.5% below. Conflicts with the approved rule: operator decision required; costs unknown.",
+      "rationale": "discoveryourtrip EUR 140 is the operator's explicit two-day camp rule (approved) and is 27% above the competitor's EUR 110. EUR 105 is 4.5% below. Conflicts with the approved rule: operator decision required; costs unknown.",
       "status": "proposed-competitive"
     },
     {
@@ -143,7 +143,7 @@
         "adult": 50
       },
       "comparability": "partial",
-      "rationale": "Equal today (EUR 50) while Discover Your Trip may exclude entry fees. EUR 48 is 4% below, and only meaningful once entry inclusion is confirmed.",
+      "rationale": "Equal today (EUR 50) while discoveryourtrip may exclude entry fees. EUR 48 is 4% below, and only meaningful once entry inclusion is confirmed.",
       "status": "proposed-competitive"
     },
     {
@@ -161,7 +161,7 @@
         "adult": 35
       },
       "comparability": "exact",
-      "rationale": "Discover Your Trip EUR 40 vs EUR 35 (+14%). EUR 33 is 5.7% below. The operator wrote EUR 35 for Friguia (applied as the Hammamet 'from' price): proposed alternative only.",
+      "rationale": "discoveryourtrip EUR 40 vs EUR 35 (+14%). EUR 33 is 5.7% below. The operator wrote EUR 35 for Friguia (applied as the Hammamet 'from' price): proposed alternative only.",
       "status": "proposed-competitive"
     },
     {

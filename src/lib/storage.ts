@@ -52,9 +52,13 @@ const LEGACY_STORAGE_KEYS = {
 } as const;
 
 export const LEGACY_BOOKING_REFERENCE_MAP: Record<string, string> = {
-  "TNY-2026-MON01": "ADM-2026-MON01",
-  "TNY-2026-SAH02": "ADM-2026-SAH02",
-  "TNY-2026-PVT03": "ADM-2026-VIP03",
+  "TNY-2026-MON01": "DYT-2026-MON01",
+  "TNY-2026-SAH02": "DYT-2026-SAH02",
+  "TNY-2026-PVT03": "DYT-2026-VIP03",
+  // The numbers from before the discoveryourtrip name.
+  "ADM-2026-MON01": "DYT-2026-MON01",
+  "ADM-2026-SAH02": "DYT-2026-SAH02",
+  "ADM-2026-VIP03": "DYT-2026-VIP03",
 };
 
 export function resolveBookingReferenceAlias(reference: string): string {
@@ -65,7 +69,7 @@ export function resolveBookingReferenceAlias(reference: string): string {
 export const DEMO_SEED_BOOKINGS: Booking[] = [
   {
     id: "booking-demo-mon01",
-    reference: "ADM-2026-MON01",
+    reference: "DYT-2026-MON01",
     countrySlug: "tunisia",
     tourSlug: "el-jem-kairouan-monastir-heritage",
     tourTitle: "El Jem Amphitheatre, Kairouan Great Mosque & Monastir Ribat",
@@ -127,13 +131,13 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
   },
   {
     id: "booking-demo-sah02",
-    reference: "ADM-2026-SAH02",
+    reference: "DYT-2026-SAH02",
     countrySlug: "tunisia",
     tourSlug: "two-day-sahara-express",
     tourTitle: "2-Day Sahara Express: El Jem, Matmata, Douz Dunes & Chott El Jerid",
     departureCitySlug: "monastir",
     variantId: "mon-sah-grp",
-    variantTitle: "2-Day Shared 4x4 / Coach Circuit + Desert Camp",
+    variantTitle: "2-Day Shared 4x4 / Coach Circuit + Hotel Night",
     tourType: "group",
     date: "2026-06-20",
     departureTime: "06:30",
@@ -181,7 +185,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
       transactionReference: "DEMO-TXN-SAH02",
     },
     status: "confirmed",
-    specialRequests: "Vegetarian dinner option for one adult at the desert camp.",
+    specialRequests: "Vegetarian dinner option for one adult at the hotel.",
     childAges: [9],
     guidingLanguage: "pl",
     createdAt: "2026-05-14T14:30:00.000Z",
@@ -190,7 +194,7 @@ export const DEMO_SEED_BOOKINGS: Booking[] = [
   },
   {
     id: "booking-demo-vip03",
-    reference: "ADM-2026-VIP03",
+    reference: "DYT-2026-VIP03",
     countrySlug: "tunisia",
     tourSlug: "tunis-medina-carthage-sidi-bou-said",
     tourTitle: "VIP Tunis Medina, Carthage & Sidi Bou Saïd Cultural Day",
@@ -557,6 +561,7 @@ export function migrateStoredBookings(stored: unknown[]): Booking[] {
   return stored.flatMap((entry) => {
     const parsed = BookingSchema.safeParse(entry);
     if (parsed.success) {
+      parsed.data.reference = resolveBookingReferenceAlias(parsed.data.reference);
       const legacyExtras = legacyExtrasTotal(entry);
       if (legacyExtras > 0) {
         const seed = parsed.data.isDemoSeed ? seeds.get(parsed.data.id) : undefined;
@@ -622,7 +627,14 @@ export function getCheckoutDraft(): CheckoutDraft | null {
     clearCheckoutDraft();
     return null;
   }
-  return parsed.data;
+  // Older drafts counted babies apart; every child up to 12 now pays the same.
+  const { infants, children, childAges } = parsed.data;
+  return {
+    ...parsed.data,
+    infants: 0,
+    children: children + infants,
+    childAges: [...childAges, ...Array.from({ length: infants }, () => 1)],
+  };
 }
 
 export function saveCheckoutDraft(draft: CheckoutDraft): void {
@@ -692,7 +704,7 @@ export function saveTransferRequest(
 }
 
 /** Fired in this tab when the season choice or the travel dates change. */
-export const TRAVEL_SEASON_EVENT = "dyt:travel-season";
+export const TRAVEL_SEASON_EVENT = "discoveryourtrip:travel-season";
 
 function announceTravelSeason(): void {
   if (isBrowser()) window.dispatchEvent(new Event(TRAVEL_SEASON_EVENT));

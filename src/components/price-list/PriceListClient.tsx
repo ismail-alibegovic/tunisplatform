@@ -58,7 +58,7 @@ interface Props {
 
 type TierFilter = "all" | PriceTier;
 const MAX_RANGE_DAYS = 31;
-const URL_EVENT = "dyt:price-list-url";
+const URL_EVENT = "discoveryourtrip:price-list-url";
 
 function subscribe(onChange: () => void) {
   window.addEventListener("popstate", onChange);

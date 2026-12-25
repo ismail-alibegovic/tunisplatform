@@ -69,7 +69,7 @@ export function prefixHrefWithLocale(
 }
 
 /** Fired just before the language changes, so a page can keep its choices. */
-export const LOCALE_SWITCH_EVENT = "dyt:locale-switch";
+export const LOCALE_SWITCH_EVENT = "discoveryourtrip:locale-switch";
 
 export interface LocaleSwitchDetail {
   /** The query the next page opens with; listeners may add to it. */

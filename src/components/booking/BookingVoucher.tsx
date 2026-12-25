@@ -118,7 +118,7 @@ export function BookingVoucher({
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `discover-your-trip-voucher-${booking.reference}-${locale}.html`;
+    link.download = `discoveryourtrip-voucher-${booking.reference}-${locale}.html`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -260,7 +260,7 @@ export function BookingVoucher({
           </div>
         </div>
 
-        {/* Printable Discover Your Trip Demo Voucher */}
+        {/* Printable discoveryourtrip Demo Voucher */}
         <article
           aria-label={`${v.htmlTitlePrefix} ${booking.reference}`}
           className="print-voucher overflow-hidden rounded-2xl bg-paper"

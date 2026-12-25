@@ -50,7 +50,7 @@ function createPinIcon(marker: DestinationMapMarker, index: number): L.DivIcon {
       ? `<span style="width:10px;height:10px;border-radius:50%;background:${ink};"></span>`
       : text;
   return L.divIcon({
-    className: "dyt-map-pin",
+    className: "discoveryourtrip-map-pin",
     iconSize: [44, 44],
     iconAnchor: [22, 22],
     popupAnchor: [0, -14],

@@ -1334,7 +1334,7 @@ export function CheckoutFlow({
         </p>
         <p className="flex items-center gap-1.5 text-olive">
           <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-          {tx(locale, "Printable Discover Your Trip demo voucher included.", "W komplecie podgląd vouchera Discover Your Trip do wydruku i pobrania.")}
+          {tx(locale, "Printable discoveryourtrip demo voucher included.", "W komplecie podgląd vouchera discoveryourtrip do wydruku i pobrania.")}
         </p>
       </div>
     </>

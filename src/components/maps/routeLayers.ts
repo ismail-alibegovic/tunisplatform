@@ -70,10 +70,10 @@ export function buildPin({
     ? `box-shadow:0 0 0 4px ${IVORY},0 0 0 7px ${TERRACOTTA};transform:scale(1.1);`
     : `box-shadow:0 0 0 2px ${IVORY};`;
   return L.divIcon({
-    className: "dyt-map-pin",
+    className: "discoveryourtrip-map-pin",
     iconSize: [44, 44],
     iconAnchor: [22, 22],
-    html: `<button type="button" data-testid="${testId}" aria-label="${label}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span class="dyt-pin-dot" style="width:34px;height:34px;border-radius:9999px;background:${background};color:${color};display:flex;align-items:center;justify-content:center;font-family:var(--font-sans),sans-serif;font-size:15px;font-weight:800;${ring}">${text}</span></button>`,
+    html: `<button type="button" data-testid="${testId}" aria-label="${label}" style="width:44px;height:44px;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span class="discoveryourtrip-pin-dot" style="width:34px;height:34px;border-radius:9999px;background:${background};color:${color};display:flex;align-items:center;justify-content:center;font-family:var(--font-sans),sans-serif;font-size:15px;font-weight:800;${ring}">${text}</span></button>`,
   });
 }
 

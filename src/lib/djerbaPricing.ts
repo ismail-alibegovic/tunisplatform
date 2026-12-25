@@ -2,7 +2,7 @@ import pricing from "../../data/djerba-pricing.json";
 
 /**
  * Djerba pricing rule from the operator update of 20 December 2026:
- * the Discover Your Trip price is EUR 10 below the verified competitor price for a
+ * the discoveryourtrip price is EUR 10 below the verified competitor price for a
  * comparable product, in the same pricing unit. Mainland prices are not
  * touched by this module. See docs/DJERBA-SUPPLIER-RESEARCH.md.
  */
@@ -25,7 +25,7 @@ export type DjerbaProposal =
 const roundCents = (value: number) => Math.round(value * 100) / 100;
 
 /**
- * Proposes an Discover Your Trip price from a verified competitor price. The units must
+ * Proposes an discoveryourtrip price from a verified competitor price. The units must
  * match: a per-person reduction is never taken from a per-buggy or per-group
  * price. Returns "pending" rather than inventing, rounding to zero or going
  * negative. The reduction is applied once; nothing else is discounted.
